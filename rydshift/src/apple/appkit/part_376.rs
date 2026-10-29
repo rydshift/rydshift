@@ -3,212 +3,176 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsSliderAccessory {
-    /// `AppKit.NSSliderAccessory.isAccessibilityFrontmost()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityFrontmost()"))]
-    pub fn is_accessibility_frontmost(&self) -> bool {
+impl NsSharingServicePickerTouchBarItem {
+    /// `AppKit.NSSharingServicePickerTouchBarItem.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsSharingServicePickerTouchBarItemDelegate> {
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.setAccessibilityFrontmost(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityFrontmost(_:)")
-    )]
-    pub fn set_accessibility_frontmost(&self, accessibility_frontmost: bool) {
-        let _ = accessibility_frontmost;
+    /// Sets `AppKit.NSSharingServicePickerTouchBarItem.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyNsSharingServicePickerTouchBarItemDelegate>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.setAccessibilityFocusedWindow(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityFocusedWindow(_:)")
-    )]
-    pub fn set_accessibility_focused_window(
-        &self,
-        accessibility_focused_window: Option<&NsObject>,
-    ) {
-        let _ = accessibility_focused_window;
+    /// `AppKit.NSSharingServicePickerTouchBarItem.isEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
+    pub fn is_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.setAccessibilityWindows(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityWindows(_:)"))]
-    pub fn set_accessibility_windows(&self, accessibility_windows: Option<&[&NsObject]>) {
-        let _ = accessibility_windows;
+    /// Sets `AppKit.NSSharingServicePickerTouchBarItem.isEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
+    pub fn set_is_enabled(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.setAccessibilityExtrasMenuBar(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityExtrasMenuBar(_:)")
-    )]
-    pub fn set_accessibility_extras_menu_bar(
-        &self,
-        accessibility_extras_menu_bar: Option<&NsObject>,
-    ) {
-        let _ = accessibility_extras_menu_bar;
+    /// `AppKit.NSSharingServicePickerTouchBarItem.buttonTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonTitle"))]
+    pub fn button_title(&self) -> String {
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.setAccessibilityMenuBar(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityMenuBar(_:)"))]
-    pub fn set_accessibility_menu_bar(&self, accessibility_menu_bar: Option<&NsObject>) {
-        let _ = accessibility_menu_bar;
+    /// Sets `AppKit.NSSharingServicePickerTouchBarItem.buttonTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonTitle", set))]
+    pub fn set_button_title(&self, value: &str) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.setAccessibilityColumnTitles(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityColumnTitles(_:)")
-    )]
-    pub fn set_accessibility_column_titles(
-        &self,
-        accessibility_column_titles: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_column_titles;
+    /// `AppKit.NSSharingServicePickerTouchBarItem.buttonImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonImage"))]
+    pub fn button_image(&self) -> Option<NsImage> {
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.isAccessibilityOrderedByRow()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "isAccessibilityOrderedByRow()")
-    )]
-    pub fn is_accessibility_ordered_by_row(&self) -> bool {
+    /// Sets `AppKit.NSSharingServicePickerTouchBarItem.buttonImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonImage", set))]
+    pub fn set_button_image(&self, value: Option<&NsImage>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.setAccessibilityOrderedByRow(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityOrderedByRow(_:)")
-    )]
-    pub fn set_accessibility_ordered_by_row(&self, accessibility_ordered_by_row: bool) {
-        let _ = accessibility_ordered_by_row;
-        match self.absent {}
+    /// `AppKit.NSSharingServicePickerTouchBarItem.init(identifier:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
+    pub fn with_identifier(
+        main: MainThread,
+        identifier: &NsTouchBarItemIdentifier,
+    ) -> NsSharingServicePickerTouchBarItem {
+        let _ = identifier;
+        main.never()
     }
 
-    /// `AppKit.NSSliderAccessory.accessibilityHorizontalUnits()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityHorizontalUnits()")
-    )]
-    pub fn accessibility_horizontal_units(&self) -> NsAccessibilityUnits {
+    /// `AppKit.NSSharingServicePickerTouchBarItem.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(
+        main: MainThread,
+        coder: &NsCoder,
+    ) -> Option<NsSharingServicePickerTouchBarItem> {
+        let _ = coder;
+        main.never()
+    }
+}
+
+/// `any AppKit.NSSharingServicePickerTouchBarItemDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSSharingServicePickerTouchBarItemDelegate")
+)]
+pub struct AnyNsSharingServicePickerTouchBarItemDelegate {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsSharingServicePickerTouchBarItemDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsSliderAccessory {
-    /// `AppKit.NSSliderAccessory.setAccessibilityHorizontalUnits(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityHorizontalUnits(_:)")
-    )]
-    pub fn set_accessibility_horizontal_units(
-        &self,
-        accessibility_horizontal_units: NsAccessibilityUnits,
-    ) {
-        let _ = accessibility_horizontal_units;
+impl AnyNsSharingServicePickerTouchBarItemDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsSharingServicePickerTouchBarItemDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSSharingService.SharingContentScope`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSSharingService.SharingContentScope")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsSharingServiceSharingContentScope(pub isize);
+
+impl NsSharingServiceSharingContentScope {
+    /// `AppKit.NSSharingService.SharingContentScope.item`.
+    pub const ITEM: NsSharingServiceSharingContentScope = NsSharingServiceSharingContentScope(0);
+
+    /// `AppKit.NSSharingService.SharingContentScope.partial`.
+    pub const PARTIAL: NsSharingServiceSharingContentScope = NsSharingServiceSharingContentScope(1);
+
+    /// `AppKit.NSSharingService.SharingContentScope.full`.
+    pub const FULL: NsSharingServiceSharingContentScope = NsSharingServiceSharingContentScope(2);
+}
+
+/// `AppKit.NSSlider`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSSlider", main_actor))]
+pub struct NsSlider {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsSlider {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsSlider {
+    /// The value as a `AppKit.NSControl`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_control(&self) -> NsControl {
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.accessibilityVerticalUnits()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityVerticalUnits()")
-    )]
-    pub fn accessibility_vertical_units(&self) -> NsAccessibilityUnits {
+    /// The value as a `AppKit.NSView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_view(&self) -> NsView {
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.setAccessibilityVerticalUnits(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityVerticalUnits(_:)")
-    )]
-    pub fn set_accessibility_vertical_units(
-        &self,
-        accessibility_vertical_units: NsAccessibilityUnits,
-    ) {
-        let _ = accessibility_vertical_units;
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_responder(&self) -> NsResponder {
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.accessibilityHorizontalUnitDescription()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityHorizontalUnitDescription()")
-    )]
-    pub fn accessibility_horizontal_unit_description(&self) -> Option<String> {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.setAccessibilityHorizontalUnitDescription(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityHorizontalUnitDescription(_:)")
-    )]
-    pub fn set_accessibility_horizontal_unit_description(
-        &self,
-        accessibility_horizontal_unit_description: Option<&str>,
-    ) {
-        let _ = accessibility_horizontal_unit_description;
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSSlider`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsSlider> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSSliderAccessory.accessibilityVerticalUnitDescription()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityVerticalUnitDescription()")
-    )]
-    pub fn accessibility_vertical_unit_description(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.setAccessibilityVerticalUnitDescription(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityVerticalUnitDescription(_:)")
-    )]
-    pub fn set_accessibility_vertical_unit_description(
-        &self,
-        accessibility_vertical_unit_description: Option<&str>,
-    ) {
-        let _ = accessibility_vertical_unit_description;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.setAccessibilityHandles(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHandles(_:)"))]
-    pub fn set_accessibility_handles(&self, accessibility_handles: Option<&[&NsObject]>) {
-        let _ = accessibility_handles;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.setAccessibilityWarningValue(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityWarningValue(_:)")
-    )]
-    pub fn set_accessibility_warning_value(&self, accessibility_warning_value: Option<&NsObject>) {
-        let _ = accessibility_warning_value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.setAccessibilityCriticalValue(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityCriticalValue(_:)")
-    )]
-    pub fn set_accessibility_critical_value(
-        &self,
-        accessibility_critical_value: Option<&NsObject>,
-    ) {
-        let _ = accessibility_critical_value;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsSlider) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

@@ -4,212 +4,244 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsColor {
-    /// `AppKit.NSColor.linearExposure`.
+    /// `AppKit.NSColor.secondaryLabelColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "linearExposure", available = "macOS 26.0")
+        rydshift_tool::apple(static_property = "secondaryLabelColor")
     )]
-    pub fn linear_exposure(&self, since: SinceMacos26_0) -> f64 {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSColor.init(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(from:)"))]
-    pub fn with_from(platform: Platform, paste_board: &NsPasteboard) -> Option<NsColor> {
-        let _ = paste_board;
+    pub fn secondary_label_color(platform: Platform) -> NsColor {
         platform.never()
     }
 
-    /// `AppKit.NSColor.write(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "write(to:)"))]
-    pub fn write(&self, paste_board: &NsPasteboard) {
-        let _ = paste_board;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSColor.drawSwatch(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawSwatch(in:)"))]
-    pub fn draw_swatch(&self, rect: CgRect) {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSColor.init(cgColor:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgColor:)"))]
-    pub fn with_cg_color(platform: Platform, cg_color: &CgColor) -> Option<NsColor> {
-        let _ = cg_color;
+    /// `AppKit.NSColor.tertiaryLabelColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tertiaryLabelColor"))]
+    pub fn tertiary_label_color(platform: Platform) -> NsColor {
         platform.never()
     }
 
-    /// `AppKit.NSColor.cgColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgColor"))]
-    pub fn cg_color(&self) -> CgColor {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSColor.init(pasteboardPropertyList:ofType:)`.
+    /// `AppKit.NSColor.quaternaryLabelColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(pasteboardPropertyList:ofType:)")
+        rydshift_tool::apple(static_property = "quaternaryLabelColor")
     )]
-    pub fn with_pasteboard_property_list_of_type(
-        platform: Platform,
-        property_list: &NsObject,
-        type_: &NsPasteboardPasteboardType,
-    ) -> Option<NsColor> {
-        let _ = (property_list, type_);
+    pub fn quaternary_label_color(platform: Platform) -> NsColor {
         platform.never()
     }
 
-    /// `AppKit.NSColor.systemColorsDidChangeNotification`.
+    /// `AppKit.NSColor.quinaryLabel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "quinaryLabel"))]
+    pub fn quinary_label(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.linkColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "linkColor"))]
+    pub fn link_color(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.placeholderTextColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "systemColorsDidChangeNotification")
+        rydshift_tool::apple(static_property = "placeholderTextColor")
     )]
-    pub fn system_colors_did_change_notification(platform: Platform) -> NsNotificationName {
+    pub fn placeholder_text_color(platform: Platform) -> NsColor {
         platform.never()
     }
 
-    /// `AppKit.NSColor.accessibilityName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessibilityName"))]
-    pub fn accessibility_name(&self) -> String {
-        match self.absent {}
+    /// `AppKit.NSColor.windowFrameTextColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "windowFrameTextColor")
+    )]
+    pub fn window_frame_text_color(platform: Platform) -> NsColor {
+        platform.never()
     }
 
-    /// `AppKit.NSColor.readableTypes(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "readableTypes(for:)"))]
-    pub fn readable_types(
-        platform: Platform,
-        pasteboard: &NsPasteboard,
-    ) -> Vec<NsPasteboardPasteboardType> {
-        let _ = pasteboard;
+    /// `AppKit.NSColor.selectedMenuItemTextColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectedMenuItemTextColor")
+    )]
+    pub fn selected_menu_item_text_color(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.alternateSelectedControlTextColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "alternateSelectedControlTextColor")
+    )]
+    pub fn alternate_selected_control_text_color(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.headerTextColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "headerTextColor"))]
+    pub fn header_text_color(platform: Platform) -> NsColor {
         platform.never()
     }
 }
 
 impl NsColor {
-    /// `AppKit.NSColor.readingOptions(forType:pasteboard:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "readingOptions(forType:pasteboard:)")
-    )]
-    pub fn reading_options(
-        platform: Platform,
-        type_: &NsPasteboardPasteboardType,
-        pasteboard: &NsPasteboard,
-    ) -> NsPasteboardReadingOptions {
-        let _ = (type_, pasteboard);
+    /// `AppKit.NSColor.separatorColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "separatorColor"))]
+    pub fn separator_color(platform: Platform) -> NsColor {
         platform.never()
     }
 
-    /// `AppKit.NSColor.writableTypes(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writableTypes(for:)"))]
-    pub fn writable_types(&self, pasteboard: &NsPasteboard) -> Vec<NsPasteboardPasteboardType> {
-        let _ = pasteboard;
-        match self.absent {}
+    /// `AppKit.NSColor.gridColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gridColor"))]
+    pub fn grid_color(platform: Platform) -> NsColor {
+        platform.never()
     }
 
-    /// `AppKit.NSColor.writingOptions(forType:pasteboard:)`.
+    /// `AppKit.NSColor.windowBackgroundColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "writingOptions(forType:pasteboard:)")
+        rydshift_tool::apple(static_property = "windowBackgroundColor")
     )]
-    pub fn writing_options(
-        &self,
-        type_: &NsPasteboardPasteboardType,
-        pasteboard: &NsPasteboard,
-    ) -> NsPasteboardWritingOptions {
-        let _ = (type_, pasteboard);
-        match self.absent {}
+    pub fn window_background_color(platform: Platform) -> NsColor {
+        platform.never()
     }
 
-    /// `AppKit.NSColor.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSColor.supportsSecureCoding`.
+    /// `AppKit.NSColor.underPageBackgroundColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
+        rydshift_tool::apple(static_property = "underPageBackgroundColor")
     )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
+    pub fn under_page_background_color(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.controlBackgroundColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "controlBackgroundColor")
+    )]
+    pub fn control_background_color(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.selectedContentBackgroundColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectedContentBackgroundColor")
+    )]
+    pub fn selected_content_background_color(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.unemphasizedSelectedContentBackgroundColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "unemphasizedSelectedContentBackgroundColor")
+    )]
+    pub fn unemphasized_selected_content_background_color(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.alternatingContentBackgroundColors`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "alternatingContentBackgroundColors")
+    )]
+    pub fn alternating_content_background_colors(platform: Platform) -> Vec<NsColor> {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.findHighlightColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "findHighlightColor"))]
+    pub fn find_highlight_color(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.textColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "textColor"))]
+    pub fn text_color(platform: Platform) -> NsColor {
         platform.never()
     }
 }
 
-/// `any AppKit.NSColorChanging`.
-#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSColorChanging"))]
-pub struct AnyNsColorChanging {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AnyNsColorChanging {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl AnyNsColorChanging {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsColorChanging) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-/// `AppKit.NSColor.ColorType`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSColor.ColorType"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsColorColorType(pub isize);
-
-impl NsColorColorType {
-    /// `AppKit.NSColor.ColorType.componentBased`.
-    pub const COMPONENT_BASED: NsColorColorType = NsColorColorType(0);
-
-    /// `AppKit.NSColor.ColorType.pattern`.
-    pub const PATTERN: NsColorColorType = NsColorColorType(1);
-
-    /// `AppKit.NSColor.ColorType.catalog`.
-    pub const CATALOG: NsColorColorType = NsColorColorType(2);
-}
-
-/// `AppKit.NSColorList`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSColorList"))]
-pub struct NsColorList {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsColorList {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsColorList {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+impl NsColor {
+    /// `AppKit.NSColor.textBackgroundColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textBackgroundColor")
+    )]
+    pub fn text_background_color(platform: Platform) -> NsColor {
+        platform.never()
     }
 
-    /// The value, where `object` is a `AppKit.NSColorList`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsColorList> {
-        let _ = object;
-        None
+    /// `AppKit.NSColor.textInsertionPointColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textInsertionPointColor")
+    )]
+    pub fn text_insertion_point_color(platform: Platform) -> NsColor {
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsColorList) -> bool {
-        let _ = other;
-        match self.absent {}
+    /// `AppKit.NSColor.selectedTextColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedTextColor"))]
+    pub fn selected_text_color(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.selectedTextBackgroundColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectedTextBackgroundColor")
+    )]
+    pub fn selected_text_background_color(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.unemphasizedSelectedTextBackgroundColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "unemphasizedSelectedTextBackgroundColor")
+    )]
+    pub fn unemphasized_selected_text_background_color(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.unemphasizedSelectedTextColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "unemphasizedSelectedTextColor")
+    )]
+    pub fn unemphasized_selected_text_color(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.controlColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "controlColor"))]
+    pub fn control_color(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.controlTextColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "controlTextColor"))]
+    pub fn control_text_color(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.selectedControlColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectedControlColor")
+    )]
+    pub fn selected_control_color(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.selectedControlTextColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectedControlTextColor")
+    )]
+    pub fn selected_control_text_color(platform: Platform) -> NsColor {
+        platform.never()
     }
 }

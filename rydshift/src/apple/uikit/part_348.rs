@@ -3,222 +3,115 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiSplitViewController {
-    /// Sets `UIKit.UISplitViewController.minimumSecondaryColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "minimumSecondaryColumnWidth",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_minimum_secondary_column_width(&self, since: SinceIos26_0Catalyst26_0, value: f64) {
-        let _ = (since, value);
+impl UiSearchTextField {
+    /// `UIKit.UISearchTextField.allowsDeletingTokens`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsDeletingTokens"))]
+    pub fn allows_deleting_tokens(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.preferredInspectorColumnWidthFraction`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "preferredInspectorColumnWidthFraction",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn preferred_inspector_column_width_fraction(
-        &self,
-        since: SinceIos26_0Catalyst26_0,
-    ) -> f64 {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISplitViewController.preferredInspectorColumnWidthFraction`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "preferredInspectorColumnWidthFraction",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_preferred_inspector_column_width_fraction(
-        &self,
-        since: SinceIos26_0Catalyst26_0,
-        value: f64,
-    ) {
-        let _ = (since, value);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISplitViewController.preferredInspectorColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "preferredInspectorColumnWidth",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn preferred_inspector_column_width(&self, since: SinceIos26_0Catalyst26_0) -> f64 {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISplitViewController.preferredInspectorColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "preferredInspectorColumnWidth",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_preferred_inspector_column_width(
-        &self,
-        since: SinceIos26_0Catalyst26_0,
-        value: f64,
-    ) {
-        let _ = (since, value);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISplitViewController.minimumInspectorColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "minimumInspectorColumnWidth",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn minimum_inspector_column_width(&self, since: SinceIos26_0Catalyst26_0) -> f64 {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISplitViewController.minimumInspectorColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "minimumInspectorColumnWidth",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_minimum_inspector_column_width(&self, since: SinceIos26_0Catalyst26_0, value: f64) {
-        let _ = (since, value);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISplitViewController.maximumInspectorColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "maximumInspectorColumnWidth",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn maximum_inspector_column_width(&self, since: SinceIos26_0Catalyst26_0) -> f64 {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISplitViewController.maximumInspectorColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "maximumInspectorColumnWidth",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_maximum_inspector_column_width(&self, since: SinceIos26_0Catalyst26_0, value: f64) {
-        let _ = (since, value);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISplitViewController.primaryEdge`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryEdge"))]
-    pub fn primary_edge(&self) -> UiSplitViewControllerPrimaryEdge {
-        match self.absent {}
-    }
-}
-
-impl UiSplitViewController {
-    /// Sets `UIKit.UISplitViewController.primaryEdge`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryEdge", set))]
-    pub fn set_primary_edge(&self, value: UiSplitViewControllerPrimaryEdge) {
+    /// Sets `UIKit.UISearchTextField.allowsDeletingTokens`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsDeletingTokens", set))]
+    pub fn set_allows_deleting_tokens(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.show(_:sender:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "show(_:sender:)"))]
-    pub fn show_sender(&self, vc: &UiViewController, sender: Option<&NsObject>) {
-        let _ = (vc, sender);
+    /// `UIKit.UISearchTextField.allowsCopyingTokens`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsCopyingTokens"))]
+    pub fn allows_copying_tokens(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.showDetailViewController(_:sender:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "showDetailViewController(_:sender:)")
-    )]
-    pub fn show_detail_view_controller(&self, vc: &UiViewController, sender: Option<&NsObject>) {
-        let _ = (vc, sender);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISplitViewController.primaryBackgroundStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryBackgroundStyle"))]
-    pub fn primary_background_style(&self) -> UiSplitViewControllerBackgroundStyle {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISplitViewController.primaryBackgroundStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "primaryBackgroundStyle", set)
-    )]
-    pub fn set_primary_background_style(&self, value: UiSplitViewControllerBackgroundStyle) {
+    /// Sets `UIKit.UISearchTextField.allowsCopyingTokens`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsCopyingTokens", set))]
+    pub fn set_allows_copying_tokens(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.automaticDimension`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automaticDimension"))]
-    pub fn automatic_dimension(main: MainThread) -> f64 {
+    /// `UIKit.UISearchTextField.searchSuggestions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchSuggestions"))]
+    pub fn search_suggestions(&self) -> Option<Vec<AnyUiSearchSuggestion>> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISearchTextField.searchSuggestions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchSuggestions", set))]
+    pub fn set_search_suggestions(&self, value: Option<&[&AnyUiSearchSuggestion]>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchTextField.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiSearchTextField {
+        let _ = frame;
         main.never()
     }
 
-    /// `UIKit.UISplitViewController.init()`.
+    /// `UIKit.UISearchTextField.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiSearchTextField> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UISearchTextField.init(frame:primaryAction:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
+    pub fn with_frame_primary_action(
+        main: MainThread,
+        frame: CgRect,
+        primary_action: Option<&UiAction>,
+    ) -> UiSearchTextField {
+        let _ = (frame, primary_action);
+        main.never()
+    }
+
+    /// `UIKit.UISearchTextField.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiSplitViewController {
+    pub fn new(main: MainThread) -> UiSearchTextField {
         main.never()
     }
 }
 
-/// `UIKit.UISplitViewController.BackgroundStyle`.
+/// `any UIKit.UISearchTextFieldDelegate`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "UIKit.UISplitViewController.BackgroundStyle")
+    rydshift_tool::apple(protocol = "UIKit.UISearchTextFieldDelegate", main_actor)
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiSplitViewControllerBackgroundStyle(pub isize);
-
-impl UiSplitViewControllerBackgroundStyle {
-    /// `UIKit.UISplitViewController.BackgroundStyle.none`.
-    pub const NONE: UiSplitViewControllerBackgroundStyle = UiSplitViewControllerBackgroundStyle(0);
-
-    /// `UIKit.UISplitViewController.BackgroundStyle.sidebar`.
-    pub const SIDEBAR: UiSplitViewControllerBackgroundStyle =
-        UiSplitViewControllerBackgroundStyle(1);
+pub struct AnyUiSearchTextFieldDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-/// `UIKit.UISplitViewController.Column`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UISplitViewController.Column")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiSplitViewControllerColumn(pub isize);
+impl Clone for AnyUiSearchTextFieldDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiSearchTextFieldDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiSearchTextFieldDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUiSearchTextFieldDelegate {
+    /// An object that conforms to `UIKit.UISearchTextFieldDelegate` by `value`'s impl of `UiSearchTextFieldDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiSearchTextFieldDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiSearchTextFieldDelegate {
+        let _ = value;
+        main.never()
+    }
+}

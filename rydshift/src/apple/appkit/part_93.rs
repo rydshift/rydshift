@@ -4,195 +4,225 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsCell {
-    /// `AppKit.NSCell.stopTracking(last:current:in:mouseIsUp:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "stopTracking(last:current:in:mouseIsUp:)")
-    )]
-    pub fn stop_tracking(
-        &self,
-        last_point: CgPoint,
-        stop_point: CgPoint,
-        control_view: &NsView,
-        flag: bool,
-    ) {
-        let _ = (last_point, stop_point, control_view, flag);
+    /// `AppKit.NSCell.doubleValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue"))]
+    pub fn double_value(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.trackMouse(with:in:of:untilMouseUp:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "trackMouse(with:in:of:untilMouseUp:)")
-    )]
-    pub fn track_mouse(
-        &self,
-        event: &NsEvent,
-        cell_frame: CgRect,
-        control_view: &NsView,
-        flag: bool,
-    ) -> bool {
-        let _ = (event, cell_frame, control_view, flag);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.edit(withFrame:in:editor:delegate:event:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "edit(withFrame:in:editor:delegate:event:)")
-    )]
-    pub fn edit(
-        &self,
-        rect: CgRect,
-        control_view: &NsView,
-        text_obj: &NsText,
-        delegate: Option<&NsObject>,
-        event: Option<&NsEvent>,
-    ) {
-        let _ = (rect, control_view, text_obj, delegate, event);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.select(withFrame:in:editor:delegate:start:length:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "select(withFrame:in:editor:delegate:start:length:)")
-    )]
-    pub fn select(
-        &self,
-        rect: CgRect,
-        control_view: &NsView,
-        text_obj: &NsText,
-        delegate: Option<&NsObject>,
-        sel_start: isize,
-        sel_length: isize,
-    ) {
-        let _ = (
-            rect,
-            control_view,
-            text_obj,
-            delegate,
-            sel_start,
-            sel_length,
-        );
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.endEditing(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endEditing(_:)"))]
-    pub fn end_editing(&self, text_obj: &NsText) {
-        let _ = text_obj;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.resetCursorRect(_:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resetCursorRect(_:in:)"))]
-    pub fn reset_cursor_rect(&self, cell_frame: CgRect, control_view: &NsView) {
-        let _ = (cell_frame, control_view);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.menu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu"))]
-    pub fn menu(&self) -> Option<NsMenu> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.menu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu", set))]
-    pub fn set_menu(&self, value: Option<&NsMenu>) {
+    /// Sets `AppKit.NSCell.doubleValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue", set))]
+    pub fn set_double_value(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.menu(for:in:of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "menu(for:in:of:)"))]
-    pub fn menu_for_in_of(
-        &self,
-        event: &NsEvent,
-        cell_frame: CgRect,
-        view: &NsView,
-    ) -> Option<NsMenu> {
-        let _ = (event, cell_frame, view);
+    /// `AppKit.NSCell.integerValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "integerValue"))]
+    pub fn integer_value(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.defaultMenu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultMenu"))]
-    pub fn default_menu(main: MainThread) -> Option<NsMenu> {
-        main.never()
+    /// Sets `AppKit.NSCell.integerValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "integerValue", set))]
+    pub fn set_integer_value(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.takeIntValueFrom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeIntValueFrom(_:)"))]
+    pub fn take_int_value_from(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.takeFloatValueFrom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeFloatValueFrom(_:)"))]
+    pub fn take_float_value_from(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.takeDoubleValueFrom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeDoubleValueFrom(_:)"))]
+    pub fn take_double_value_from(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.takeStringValueFrom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeStringValueFrom(_:)"))]
+    pub fn take_string_value_from(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.takeObjectValueFrom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeObjectValueFrom(_:)"))]
+    pub fn take_object_value_from(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.takeIntegerValueFrom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeIntegerValueFrom(_:)"))]
+    pub fn take_integer_value_from(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 }
 
 impl NsCell {
-    /// `AppKit.NSCell.sendsActionOnEndEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sendsActionOnEndEditing"))]
-    pub fn sends_action_on_end_editing(&self) -> bool {
+    /// `AppKit.NSCell.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
+    pub fn image(&self) -> Option<NsImage> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSCell.sendsActionOnEndEditing`.
+    /// Sets `AppKit.NSCell.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
+    pub fn set_image(&self, value: Option<&NsImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.controlSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlSize"))]
+    pub fn control_size(&self) -> NsControlControlSize {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.controlSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlSize", set))]
+    pub fn set_control_size(&self, value: NsControlControlSize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.cellAttribute(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cellAttribute(_:)"))]
+    pub fn cell_attribute(&self, parameter: NsCellAttribute) -> isize {
+        let _ = parameter;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setCellAttribute(_:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setCellAttribute(_:to:)"))]
+    pub fn set_cell_attribute(&self, parameter: NsCellAttribute, value: isize) {
+        let _ = (parameter, value);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.imageRect(forBounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "imageRect(forBounds:)"))]
+    pub fn image_rect(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.titleRect(forBounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "titleRect(forBounds:)"))]
+    pub fn title_rect(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.drawingRect(forBounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawingRect(forBounds:)"))]
+    pub fn drawing_rect(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.cellSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellSize"))]
+    pub fn cell_size(&self) -> CgSize {
+        match self.absent {}
+    }
+}
+
+impl NsCell {
+    /// `AppKit.NSCell.cellSize(forBounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cellSize(forBounds:)"))]
+    pub fn cell_size_for_bounds(&self, rect: CgRect) -> CgSize {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.highlightColor(withFrame:in:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "sendsActionOnEndEditing", set)
+        rydshift_tool::apple(method = "highlightColor(withFrame:in:)")
     )]
-    pub fn set_sends_action_on_end_editing(&self, value: bool) {
-        let _ = value;
+    pub fn highlight_color(&self, cell_frame: CgRect, control_view: &NsView) -> Option<NsColor> {
+        let _ = (cell_frame, control_view);
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.baseWritingDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection"))]
-    pub fn base_writing_direction(&self) -> NsWritingDirection {
+    /// `AppKit.NSCell.calcDrawInfo(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "calcDrawInfo(_:)"))]
+    pub fn calc_draw_info(&self, rect: CgRect) {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSCell.baseWritingDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection", set))]
-    pub fn set_base_writing_direction(&self, value: NsWritingDirection) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.lineBreakMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode"))]
-    pub fn line_break_mode(&self) -> NsLineBreakMode {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.lineBreakMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode", set))]
-    pub fn set_line_break_mode(&self, value: NsLineBreakMode) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.allowsUndo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsUndo"))]
-    pub fn allows_undo(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.allowsUndo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsUndo", set))]
-    pub fn set_allows_undo(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.truncatesLastVisibleLine`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "truncatesLastVisibleLine"))]
-    pub fn truncates_last_visible_line(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.truncatesLastVisibleLine`.
+    /// `AppKit.NSCell.setUpFieldEditorAttributes(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "truncatesLastVisibleLine", set)
+        rydshift_tool::apple(method = "setUpFieldEditorAttributes(_:)")
     )]
-    pub fn set_truncates_last_visible_line(&self, value: bool) {
-        let _ = value;
+    pub fn set_up_field_editor_attributes(&self, text_obj: &NsText) -> NsText {
+        let _ = text_obj;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.drawInterior(withFrame:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawInterior(withFrame:in:)"))]
+    pub fn draw_interior(&self, cell_frame: CgRect, control_view: &NsView) {
+        let _ = (cell_frame, control_view);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.draw(withFrame:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(withFrame:in:)"))]
+    pub fn draw_with_frame_in(&self, cell_frame: CgRect, control_view: &NsView) {
+        let _ = (cell_frame, control_view);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.highlight(_:withFrame:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "highlight(_:withFrame:in:)"))]
+    pub fn highlight(&self, flag: bool, cell_frame: CgRect, control_view: &NsView) {
+        let _ = (flag, cell_frame, control_view);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.mouseDownFlags`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mouseDownFlags"))]
+    pub fn mouse_down_flags(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.startTracking(at:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startTracking(at:in:)"))]
+    pub fn start_tracking(&self, start_point: CgPoint, control_view: &NsView) -> bool {
+        let _ = (start_point, control_view);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.continueTracking(last:current:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "continueTracking(last:current:in:)")
+    )]
+    pub fn continue_tracking(
+        &self,
+        last_point: CgPoint,
+        current_point: CgPoint,
+        control_view: &NsView,
+    ) -> bool {
+        let _ = (last_point, current_point, control_view);
         match self.absent {}
     }
 }

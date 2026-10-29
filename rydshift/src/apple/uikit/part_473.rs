@@ -3,205 +3,233 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiViewController {
-    /// `UIKit.UIViewController.prefersPointerLocked`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersPointerLocked"))]
-    pub fn prefers_pointer_locked(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.setNeedsUpdateOfPrefersPointerLocked()`.
+impl UiUpdateLink {
+    /// `UIKit.UIUpdateLink.init(windowScene:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setNeedsUpdateOfPrefersPointerLocked()")
+        rydshift_tool::apple(init = "init(windowScene:)", available = "iOS 18.0")
     )]
-    pub fn set_needs_update_of_prefers_pointer_locked(&self) {
-        match self.absent {}
+    pub fn with_window_scene(main: MainThread, window_scene: &UiWindowScene) -> UiUpdateLink {
+        let _ = window_scene;
+        main.never()
     }
 
-    /// `UIKit.UIViewController.setNeedsUpdateContentUnavailableConfiguration()`.
+    /// `UIKit.UIUpdateLink.init(view:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setNeedsUpdateContentUnavailableConfiguration()")
+        rydshift_tool::apple(init = "init(view:)", available = "iOS 18.0")
     )]
-    pub fn set_needs_update_content_unavailable_configuration(&self) {
-        match self.absent {}
+    pub fn with_view(main: MainThread, view: &UiView) -> UiUpdateLink {
+        let _ = view;
+        main.never()
     }
 
-    /// `UIKit.UIViewController.childForInterfaceOrientationLock`.
+    /// `UIKit.UIUpdateLink.addAction(to:handler:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "childForInterfaceOrientationLock",
-            available = "iOS 26.0, macCatalyst 26.0"
+            method = "addAction(to:handler:)",
+            available = "iOS 18.0",
+            callback = "main"
         )
     )]
-    pub fn child_for_interface_orientation_lock(
+    pub fn add_action_to_handler(
         &self,
-        since: SinceIos26_0Catalyst26_0,
-    ) -> Option<UiViewController> {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.prefersInterfaceOrientationLocked`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "prefersInterfaceOrientationLocked",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn prefers_interface_orientation_locked(&self, since: SinceIos26_0Catalyst26_0) -> bool {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.setNeedsUpdateOfPrefersInterfaceOrientationLocked()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "setNeedsUpdateOfPrefersInterfaceOrientationLocked()",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_needs_update_of_prefers_interface_orientation_locked(
-        &self,
-        since: SinceIos26_0Catalyst26_0,
+        phase: &UiUpdateActionPhase,
+        handler: Box<dyn FnMut(UiUpdateLink, UiUpdateInfo)>,
     ) {
-        let _ = since;
+        let _ = (phase, handler);
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.updateTraitsIfNeeded()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateTraitsIfNeeded()"))]
-    pub fn update_traits_if_needed(&self) {
+    /// `UIKit.UIUpdateLink.isEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isEnabled", available = "iOS 18.0")
+    )]
+    pub fn is_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.showDetailTargetDidChangeNotification`.
+    /// Sets `UIKit.UIUpdateLink.isEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "showDetailTargetDidChangeNotification")
+        rydshift_tool::apple(property = "isEnabled", set, available = "iOS 18.0")
     )]
-    pub fn show_detail_target_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn set_is_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIViewController.hierarchyInconsistencyException`.
+    /// `UIKit.UIUpdateLink.requiresContinuousUpdates`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "hierarchyInconsistencyException")
+        rydshift_tool::apple(property = "requiresContinuousUpdates", available = "iOS 18.0")
     )]
-    pub fn hierarchy_inconsistency_exception(main: MainThread) -> NsExceptionName {
-        main.never()
+    pub fn requires_continuous_updates(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `UIKit.UIViewController.childViewControllerForTouchBar`.
+    /// Sets `UIKit.UIUpdateLink.requiresContinuousUpdates`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "requiresContinuousUpdates", set, available = "iOS 18.0")
+    )]
+    pub fn set_requires_continuous_updates(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIUpdateLink.wantsLowLatencyEventDispatch`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "wantsLowLatencyEventDispatch", available = "iOS 18.0")
+    )]
+    pub fn wants_low_latency_event_dispatch(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIUpdateLink.wantsLowLatencyEventDispatch`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "childViewControllerForTouchBar",
-            available = "macCatalyst 18.0"
+            property = "wantsLowLatencyEventDispatch",
+            set,
+            available = "iOS 18.0"
         )
     )]
-    pub fn child_view_controller_for_touch_bar(&self) -> Option<UiViewController> {
+    pub fn set_wants_low_latency_event_dispatch(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIUpdateLink.wantsImmediatePresentation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "wantsImmediatePresentation", available = "iOS 18.0")
+    )]
+    pub fn wants_immediate_presentation(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl UiViewController {
-    /// `UIKit.UIViewController.setNeedsTouchBarUpdate()`.
+impl UiUpdateLink {
+    /// Sets `UIKit.UIUpdateLink.wantsImmediatePresentation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setNeedsTouchBarUpdate()", available = "macCatalyst 18.0")
+        rydshift_tool::apple(property = "wantsImmediatePresentation", set, available = "iOS 18.0")
     )]
-    pub fn set_needs_touch_bar_update(&self) {
+    pub fn set_wants_immediate_presentation(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiViewController {
-        main.never()
-    }
-
-    /// `UIKit.UIViewController.preferredContentSizeDidChange(forChildContentContainer:)`.
+    /// `UIKit.UIUpdateLink.currentUpdateInfo()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "preferredContentSizeDidChange(forChildContentContainer:)")
+        rydshift_tool::apple(method = "currentUpdateInfo()", available = "iOS 18.0")
     )]
-    pub fn preferred_content_size_did_change(&self, container: &AnyUiContentContainer) {
-        let _ = container;
+    pub fn current_update_info(&self) -> Option<UiUpdateInfo> {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.systemLayoutFittingSizeDidChange(forChildContentContainer:)`.
+    /// `UIKit.UIUpdateLink.addAction(handler:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            method = "systemLayoutFittingSizeDidChange(forChildContentContainer:)"
+            method = "addAction(handler:)",
+            available = "iOS 18.0",
+            callback = "main"
         )
     )]
-    pub fn system_layout_fitting_size_did_change(&self, container: &AnyUiContentContainer) {
-        let _ = container;
+    pub fn add_action_handler(&self, handler: Box<dyn FnMut(UiUpdateLink, UiUpdateInfo)>) {
+        let _ = handler;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.size(forChildContentContainer:withParentContainerSize:)`.
+    /// `UIKit.UIUpdateLink.init(windowScene:actionHandler:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "size(forChildContentContainer:withParentContainerSize:)")
+        rydshift_tool::apple(
+            init = "init(windowScene:actionHandler:)",
+            available = "iOS 18.0",
+            callback = "main"
+        )
     )]
-    pub fn size(&self, container: &AnyUiContentContainer, parent_size: CgSize) -> CgSize {
-        let _ = (container, parent_size);
-        match self.absent {}
+    pub fn with_window_scene_action_handler(
+        main: MainThread,
+        window_scene: &UiWindowScene,
+        handler: Box<dyn FnMut(UiUpdateLink, UiUpdateInfo)>,
+    ) -> UiUpdateLink {
+        let _ = (window_scene, handler);
+        main.never()
     }
 
-    /// `UIKit.UIViewController.viewWillTransition(to:with:)`.
+    /// `UIKit.UIUpdateLink.init(view:actionHandler:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "viewWillTransition(to:with:)")
+        rydshift_tool::apple(
+            init = "init(view:actionHandler:)",
+            available = "iOS 18.0",
+            callback = "main"
+        )
     )]
-    pub fn view_will_transition(
-        &self,
-        size: CgSize,
-        coordinator: &AnyUiViewControllerTransitionCoordinator,
-    ) {
-        let _ = (size, coordinator);
-        match self.absent {}
+    pub fn with_view_action_handler(
+        main: MainThread,
+        view: &UiView,
+        handler: Box<dyn FnMut(UiUpdateLink, UiUpdateInfo)>,
+    ) -> UiUpdateLink {
+        let _ = (view, handler);
+        main.never()
     }
 
-    /// `UIKit.UIViewController.willTransition(to:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willTransition(to:with:)"))]
-    pub fn will_transition(
-        &self,
-        new_collection: &UiTraitCollection,
-        coordinator: &AnyUiViewControllerTransitionCoordinator,
-    ) {
-        let _ = (new_collection, coordinator);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.contains(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
-    pub fn contains(&self, environment: &AnyUiFocusEnvironment) -> bool {
-        let _ = environment;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.preferredFocusEnvironments`.
+    /// `UIKit.UIUpdateLink.init()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "preferredFocusEnvironments")
+        rydshift_tool::apple(init = "init()", available = "iOS 18.0")
     )]
-    pub fn preferred_focus_environments(&self) -> Vec<AnyUiFocusEnvironment> {
+    pub fn new(main: MainThread) -> UiUpdateLink {
+        main.never()
+    }
+}
+
+/// `any UIKit.UIUserActivityRestoring`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIUserActivityRestoring", main_actor)
+)]
+pub struct AnyUiUserActivityRestoring {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiUserActivityRestoring {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
+}
 
-    /// `UIKit.UIViewController.parentFocusEnvironment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parentFocusEnvironment"))]
-    pub fn parent_focus_environment(&self) -> Option<AnyUiFocusEnvironment> {
+impl AnyUiUserActivityRestoring {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiUserActivityRestoring) -> bool {
+        let _ = other;
         match self.absent {}
+    }
+}
+
+impl AnyUiUserActivityRestoring {
+    /// An object that conforms to `UIKit.UIUserActivityRestoring` by `value`'s impl of `UiUserActivityRestoring`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiUserActivityRestoring>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiUserActivityRestoring {
+        let _ = value;
+        main.never()
     }
 }

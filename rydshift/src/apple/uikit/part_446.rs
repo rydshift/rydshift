@@ -3,178 +3,188 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTraitCollection {
-    /// `UIKit.UITraitCollection.init(preferredContentSizeCategory:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(preferredContentSizeCategory:)")
-    )]
-    pub fn with_preferred_content_size_category(
-        platform: Platform,
-        preferred_content_size_category: &UiContentSizeCategory,
-    ) -> UiTraitCollection {
-        let _ = preferred_content_size_category;
-        platform.never()
-    }
+impl UiTextSearchOptionsWordMatchMethod {
+    /// `UIKit.UITextSearchOptions.WordMatchMethod.contains`.
+    pub const CONTAINS: UiTextSearchOptionsWordMatchMethod = UiTextSearchOptionsWordMatchMethod(0);
 
-    /// `UIKit.UITraitCollection.preferredContentSizeCategory`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredContentSizeCategory")
-    )]
-    pub fn preferred_content_size_category(&self) -> UiContentSizeCategory {
-        match self.absent {}
-    }
+    /// `UIKit.UITextSearchOptions.WordMatchMethod.startsWith`.
+    pub const STARTS_WITH: UiTextSearchOptionsWordMatchMethod =
+        UiTextSearchOptionsWordMatchMethod(1);
 
-    /// `UIKit.UITraitCollection.init(displayGamut:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(displayGamut:)"))]
-    pub fn with_display_gamut(
-        platform: Platform,
-        display_gamut: UiDisplayGamut,
-    ) -> UiTraitCollection {
-        let _ = display_gamut;
-        platform.never()
-    }
+    /// `UIKit.UITextSearchOptions.WordMatchMethod.fullWord`.
+    pub const FULL_WORD: UiTextSearchOptionsWordMatchMethod = UiTextSearchOptionsWordMatchMethod(2);
+}
 
-    /// `UIKit.UITraitCollection.displayGamut`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayGamut"))]
-    pub fn display_gamut(&self) -> UiDisplayGamut {
-        match self.absent {}
-    }
+/// `UIKit.UITextSearchingFindSession`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UITextSearchingFindSession", main_actor)
+)]
+pub struct UiTextSearchingFindSession {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// `UIKit.UITraitCollection.init(accessibilityContrast:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(accessibilityContrast:)"))]
-    pub fn with_accessibility_contrast(
-        platform: Platform,
-        accessibility_contrast: UiAccessibilityContrast,
-    ) -> UiTraitCollection {
-        let _ = accessibility_contrast;
-        platform.never()
-    }
-
-    /// `UIKit.UITraitCollection.accessibilityContrast`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessibilityContrast"))]
-    pub fn accessibility_contrast(&self) -> UiAccessibilityContrast {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITraitCollection.init(userInterfaceLevel:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(userInterfaceLevel:)"))]
-    pub fn with_user_interface_level(
-        platform: Platform,
-        user_interface_level: UiUserInterfaceLevel,
-    ) -> UiTraitCollection {
-        let _ = user_interface_level;
-        platform.never()
-    }
-
-    /// `UIKit.UITraitCollection.userInterfaceLevel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userInterfaceLevel"))]
-    pub fn user_interface_level(&self) -> UiUserInterfaceLevel {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITraitCollection.init(legibilityWeight:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(legibilityWeight:)"))]
-    pub fn with_legibility_weight(
-        platform: Platform,
-        legibility_weight: UiLegibilityWeight,
-    ) -> UiTraitCollection {
-        let _ = legibility_weight;
-        platform.never()
-    }
-
-    /// `UIKit.UITraitCollection.legibilityWeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "legibilityWeight"))]
-    pub fn legibility_weight(&self) -> UiLegibilityWeight {
+impl Clone for UiTextSearchingFindSession {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiTraitCollection {
-    /// `UIKit.UITraitCollection.init(activeAppearance:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(activeAppearance:)"))]
-    pub fn with_active_appearance(
-        platform: Platform,
-        user_interface_active_appearance: UiUserInterfaceActiveAppearance,
-    ) -> UiTraitCollection {
-        let _ = user_interface_active_appearance;
-        platform.never()
-    }
-
-    /// `UIKit.UITraitCollection.activeAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "activeAppearance"))]
-    pub fn active_appearance(&self) -> UiUserInterfaceActiveAppearance {
+impl UiTextSearchingFindSession {
+    /// The value as a `UIKit.UIFindSession`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_find_session(&self) -> UiFindSession {
         match self.absent {}
     }
 
-    /// `UIKit.UITraitCollection.init(toolbarItemPresentationSize:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(toolbarItemPresentationSize:)")
-    )]
-    pub fn with_toolbar_item_presentation_size(
-        platform: Platform,
-        toolbar_item_presentation_size: UinsToolbarItemPresentationSize,
-    ) -> UiTraitCollection {
-        let _ = toolbar_item_presentation_size;
-        platform.never()
-    }
-
-    /// `UIKit.UITraitCollection.toolbarItemPresentationSize`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "toolbarItemPresentationSize")
-    )]
-    pub fn toolbar_item_presentation_size(&self) -> UinsToolbarItemPresentationSize {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UITraitCollection.init(imageDynamicRange:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(imageDynamicRange:)"))]
-    pub fn with_image_dynamic_range(
-        platform: Platform,
-        image_dynamic_range: UiImageDynamicRange,
-    ) -> UiTraitCollection {
-        let _ = image_dynamic_range;
-        platform.never()
+    /// The value, where `object` is a `UIKit.UITextSearchingFindSession`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTextSearchingFindSession> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UITraitCollection.imageDynamicRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageDynamicRange"))]
-    pub fn image_dynamic_range(&self) -> UiImageDynamicRange {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTextSearchingFindSession) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiTextSearchingFindSession {
+    /// `UIKit.UITextSearchingFindSession.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTextSearchingFindSession {
+        main.never()
+    }
+}
+
+/// `UIKit.UITextSelectionDisplayInteraction`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UITextSelectionDisplayInteraction", main_actor)
+)]
+pub struct UiTextSelectionDisplayInteraction {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTextSelectionDisplayInteraction {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiTextSelectionDisplayInteraction {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UITraitCollection.init(sceneCaptureState:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(sceneCaptureState:)"))]
-    pub fn with_scene_capture_state(
-        platform: Platform,
-        scene_capture_state: UiSceneCaptureState,
-    ) -> UiTraitCollection {
-        let _ = scene_capture_state;
-        platform.never()
+    /// The value, where `object` is a `UIKit.UITextSelectionDisplayInteraction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTextSelectionDisplayInteraction> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UITraitCollection.sceneCaptureState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sceneCaptureState"))]
-    pub fn scene_capture_state(&self) -> UiSceneCaptureState {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTextSelectionDisplayInteraction) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiTextSelectionDisplayInteraction {
+    /// `UIKit.UITextSelectionDisplayInteraction.isActivated`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isActivated"))]
+    pub fn is_activated(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UITraitCollection.init(listEnvironment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(listEnvironment:)"))]
-    pub fn with_list_environment(
-        platform: Platform,
-        list_environment: UiListEnvironment,
-    ) -> UiTraitCollection {
-        let _ = list_environment;
-        platform.never()
+    /// Sets `UIKit.UITextSelectionDisplayInteraction.isActivated`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isActivated", set))]
+    pub fn set_is_activated(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitCollection.listEnvironment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "listEnvironment"))]
-    pub fn list_environment(&self) -> UiListEnvironment {
+    /// `UIKit.UITextSelectionDisplayInteraction.textInput`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textInput"))]
+    pub fn text_input(&self) -> Option<AnyUiTextInput> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextSelectionDisplayInteraction.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiTextSelectionDisplayInteractionDelegate> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextSelectionDisplayInteraction.init(textInput:delegate:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textInput:delegate:)"))]
+    pub fn with_text_input_delegate(
+        main: MainThread,
+        text_input: &AnyUiTextInput,
+        delegate: &AnyUiTextSelectionDisplayInteractionDelegate,
+    ) -> UiTextSelectionDisplayInteraction {
+        let _ = (text_input, delegate);
+        main.never()
+    }
+
+    /// `UIKit.UITextSelectionDisplayInteraction.layoutManagedSubviews()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layoutManagedSubviews()"))]
+    pub fn layout_managed_subviews(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextSelectionDisplayInteraction.setNeedsSelectionUpdate()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNeedsSelectionUpdate()"))]
+    pub fn set_needs_selection_update(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextSelectionDisplayInteraction.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTextSelectionDisplayInteraction {
+        main.never()
+    }
+
+    /// `UIKit.UITextSelectionDisplayInteraction.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
+    pub fn view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextSelectionDisplayInteraction.willMove(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(to:)"))]
+    pub fn will_move(&self, view: Option<&UiView>) {
+        let _ = view;
+        match self.absent {}
+    }
+}
+
+impl UiTextSelectionDisplayInteraction {
+    /// `UIKit.UITextSelectionDisplayInteraction.didMove(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMove(to:)"))]
+    pub fn did_move(&self, view: Option<&UiView>) {
+        let _ = view;
         match self.absent {}
     }
 }

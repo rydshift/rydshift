@@ -3,208 +3,178 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCellConfigurationState {
-    /// `UIKit.UICellConfigurationState.isPinned`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPinned"))]
-    pub fn is_pinned(&self) -> bool {
+impl UiCellAccessoryOutlineDisclosureOptions {
+    /// `UIKit.UICellAccessory.OutlineDisclosureOptions.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
+    pub fn style(&self) -> UiCellAccessoryOutlineDisclosureOptionsStyle {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICellConfigurationState.isPinned`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPinned", set))]
-    pub fn set_is_pinned(&mut self, value: bool) {
+    /// Sets `UIKit.UICellAccessory.OutlineDisclosureOptions.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
+    pub fn set_style(&mut self, value: UiCellAccessoryOutlineDisclosureOptionsStyle) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICellConfigurationState.isEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing"))]
-    pub fn is_editing(&self) -> bool {
+    /// `UIKit.UICellAccessory.OutlineDisclosureOptions.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICellConfigurationState.isEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing", set))]
-    pub fn set_is_editing(&mut self, value: bool) {
+    /// Sets `UIKit.UICellAccessory.OutlineDisclosureOptions.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&mut self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICellConfigurationState.isExpanded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExpanded"))]
-    pub fn is_expanded(&self) -> bool {
+    /// `UIKit.UICellAccessory.OutlineDisclosureOptions.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
+    pub fn tint_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICellConfigurationState.isExpanded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExpanded", set))]
-    pub fn set_is_expanded(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICellConfigurationState.isSwiped`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSwiped"))]
-    pub fn is_swiped(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICellConfigurationState.isSwiped`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSwiped", set))]
-    pub fn set_is_swiped(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICellConfigurationState.isReordering`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isReordering"))]
-    pub fn is_reordering(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICellConfigurationState.isReordering`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isReordering", set))]
-    pub fn set_is_reordering(&mut self, value: bool) {
+    /// Sets `UIKit.UICellAccessory.OutlineDisclosureOptions.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
+    pub fn set_tint_color(&mut self, value: Option<&UiColor>) {
         let _ = value;
         match self.absent {}
     }
 }
 
-impl UiCellConfigurationState {
-    /// `UIKit.UICellConfigurationState.cellDragState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellDragState"))]
-    pub fn cell_drag_state(&self) -> UiCellConfigurationStateDragState {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICellConfigurationState.cellDragState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellDragState", set))]
-    pub fn set_cell_drag_state(&mut self, value: UiCellConfigurationStateDragState) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICellConfigurationState.cellDropState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellDropState"))]
-    pub fn cell_drop_state(&self) -> UiCellConfigurationStateDropState {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICellConfigurationState.cellDropState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellDropState", set))]
-    pub fn set_cell_drop_state(&mut self, value: UiCellConfigurationStateDropState) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICellConfigurationState.init(traitCollection:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(traitCollection:)"))]
-    pub fn with_trait_collection(
-        platform: Platform,
-        trait_collection: &UiTraitCollection,
-    ) -> UiCellConfigurationState {
-        let _ = trait_collection;
-        platform.never()
-    }
-
-    /// `UIKit.UICellConfigurationState.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `UIKit.UICellConfigurationState.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `UIKit.UICellConfigurationState.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UICellConfigurationState.DragState`.
+/// `UIKit.UICellAccessory.OutlineDisclosureOptions.Style`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "UIKit.UICellConfigurationState.DragState")
+    rydshift_tool::apple(cases = "UIKit.UICellAccessory.OutlineDisclosureOptions.Style")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiCellConfigurationStateDragState {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "lifting"))]
-    Lifting,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "dragging"))]
-    Dragging,
+pub enum UiCellAccessoryOutlineDisclosureOptionsStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
+    Automatic,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "header"))]
+    Header,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cell"))]
+    Cell,
 }
 
-/// `UIKit.UICellConfigurationState.DropState`.
+/// `UIKit.UICellAccessory.PopUpMenuOptions`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "UIKit.UICellConfigurationState.DropState")
+    rydshift_tool::apple(structure = "UIKit.UICellAccessory.PopUpMenuOptions")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiCellConfigurationStateDropState {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "notTargeted"))]
-    NotTargeted,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "targeted"))]
-    Targeted,
-}
-
-/// `UIKit.UICloudSharingController`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UICloudSharingController", main_actor)
-)]
-pub struct UiCloudSharingController {
+pub struct UiCellAccessoryPopUpMenuOptions {
     pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiCloudSharingController {
+impl Clone for UiCellAccessoryPopUpMenuOptions {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiCloudSharingController {
-    /// The value as a `UIKit.UIViewController`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view_controller(&self) -> UiViewController {
+impl UiCellAccessoryPopUpMenuOptions {
+    /// `UIKit.UICellAccessory.PopUpMenuOptions.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
         match self.absent {}
     }
 
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
+    /// Sets `UIKit.UICellAccessory.PopUpMenuOptions.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&mut self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `UIKit.UICellAccessory.PopUpMenuOptions.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
+    pub fn tint_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UICloudSharingController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiCloudSharingController> {
-        let _ = object;
-        None
+    /// Sets `UIKit.UICellAccessory.PopUpMenuOptions.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
+    pub fn set_tint_color(&mut self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UICellAccessory.ReorderOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UICellAccessory.ReorderOptions")
+)]
+pub struct UiCellAccessoryReorderOptions {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiCellAccessoryReorderOptions {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiCellAccessoryReorderOptions {
+    /// `UIKit.UICellAccessory.ReorderOptions.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiCloudSharingController) -> bool {
-        let _ = other;
+    /// Sets `UIKit.UICellAccessory.ReorderOptions.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICellAccessory.ReorderOptions.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
+    pub fn tint_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICellAccessory.ReorderOptions.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
+    pub fn set_tint_color(&mut self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICellAccessory.ReorderOptions.showsVerticalSeparator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsVerticalSeparator"))]
+    pub fn shows_vertical_separator(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICellAccessory.ReorderOptions.showsVerticalSeparator`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "showsVerticalSeparator", set)
+    )]
+    pub fn set_shows_vertical_separator(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UICellConfigurationState`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UICellConfigurationState")
+)]
+pub struct UiCellConfigurationState {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiCellConfigurationState {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

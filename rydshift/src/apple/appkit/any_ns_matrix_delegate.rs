@@ -38,13 +38,99 @@ impl AnyNsMatrixDelegate {
 /// `AppKit.NSMatrixDelegate`, which a type conforms to through an adapter: `AnyNsMatrixDelegate::new`.
 #[cfg_attr(rydshift, rydshift_tool::apple(adapter = "AppKit.NSMatrixDelegate"))]
 pub trait NsMatrixDelegate: Sized + 'static {
-    optional_requirement!("control(_:didFailToFormatString:errorDescription:)" fn control_did_fail_to_format_string_error_description(&self, main: MainThread, control: NsControl, string: String, error: Option<String>) -> bool);
-    optional_requirement!("control(_:didFailToValidatePartialString:errorDescription:)" fn control_did_fail_to_validate_partial_string_error_description(&self, main: MainThread, control: NsControl, string: String, error: Option<String>));
-    optional_requirement!("controlTextDidBeginEditing(_:)" fn control_text_did_begin_editing(&self, main: MainThread, obj: Notification));
-    optional_requirement!("controlTextDidChange(_:)" fn control_text_did_change(&self, main: MainThread, obj: Notification));
-    optional_requirement!("controlTextDidEndEditing(_:)" fn control_text_did_end_editing(&self, main: MainThread, obj: Notification));
-    optional_requirement!("control(_:textShouldBeginEditing:)" fn control_text_should_begin_editing(&self, main: MainThread, control: NsControl, field_editor: NsText) -> bool);
-    optional_requirement!("control(_:textShouldEndEditing:)" fn control_text_should_end_editing(&self, main: MainThread, control: NsControl, field_editor: NsText) -> bool);
+    /// `AppKit.NSMatrixDelegate.control(_:didFailToFormatString:errorDescription:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "control(_:didFailToFormatString:errorDescription:)")
+    )]
+    fn control_did_fail_to_format_string_error_description(
+        &self,
+        main: MainThread,
+        control: NsControl,
+        string: String,
+        error: Option<String>,
+    ) -> bool {
+        let _ = (control, string, error);
+        main.never()
+    }
+
+    /// `AppKit.NSMatrixDelegate.control(_:didFailToValidatePartialString:errorDescription:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            requirement = "control(_:didFailToValidatePartialString:errorDescription:)"
+        )
+    )]
+    fn control_did_fail_to_validate_partial_string_error_description(
+        &self,
+        main: MainThread,
+        control: NsControl,
+        string: String,
+        error: Option<String>,
+    ) {
+        let _ = (control, string, error);
+        main.never()
+    }
+
+    /// `AppKit.NSMatrixDelegate.controlTextDidBeginEditing(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "controlTextDidBeginEditing(_:)")
+    )]
+    fn control_text_did_begin_editing(&self, main: MainThread, obj: Notification) {
+        let _ = obj;
+        main.never()
+    }
+
+    /// `AppKit.NSMatrixDelegate.controlTextDidChange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "controlTextDidChange(_:)")
+    )]
+    fn control_text_did_change(&self, main: MainThread, obj: Notification) {
+        let _ = obj;
+        main.never()
+    }
+
+    /// `AppKit.NSMatrixDelegate.controlTextDidEndEditing(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "controlTextDidEndEditing(_:)")
+    )]
+    fn control_text_did_end_editing(&self, main: MainThread, obj: Notification) {
+        let _ = obj;
+        main.never()
+    }
+
+    /// `AppKit.NSMatrixDelegate.control(_:textShouldBeginEditing:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "control(_:textShouldBeginEditing:)")
+    )]
+    fn control_text_should_begin_editing(
+        &self,
+        main: MainThread,
+        control: NsControl,
+        field_editor: NsText,
+    ) -> bool {
+        let _ = (control, field_editor);
+        main.never()
+    }
+
+    /// `AppKit.NSMatrixDelegate.control(_:textShouldEndEditing:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "control(_:textShouldEndEditing:)")
+    )]
+    fn control_text_should_end_editing(
+        &self,
+        main: MainThread,
+        control: NsControl,
+        field_editor: NsText,
+    ) -> bool {
+        let _ = (control, field_editor);
+        main.never()
+    }
 }
 
 /// `AppKit.NSMatrix.Mode`.
@@ -101,77 +187,5 @@ impl NsMediaLibraryBrowserController {
     pub fn identical(&self, other: &NsMediaLibraryBrowserController) -> bool {
         let _ = other;
         match self.absent {}
-    }
-}
-
-impl NsMediaLibraryBrowserController {
-    /// `AppKit.NSMediaLibraryBrowserController.shared`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
-    pub fn shared(platform: Platform) -> NsMediaLibraryBrowserController {
-        platform.never()
-    }
-
-    /// `AppKit.NSMediaLibraryBrowserController.isVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVisible"))]
-    pub fn is_visible(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMediaLibraryBrowserController.isVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVisible", set))]
-    pub fn set_is_visible(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMediaLibraryBrowserController.frame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame"))]
-    pub fn frame(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMediaLibraryBrowserController.frame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame", set))]
-    pub fn set_frame(&self, value: CgRect) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMediaLibraryBrowserController.mediaLibraries`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mediaLibraries"))]
-    pub fn media_libraries(&self) -> NsMediaLibraryBrowserControllerLibrary {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMediaLibraryBrowserController.mediaLibraries`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mediaLibraries", set))]
-    pub fn set_media_libraries(&self, value: NsMediaLibraryBrowserControllerLibrary) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMediaLibraryBrowserController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsMediaLibraryBrowserController {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSMediaLibraryBrowserController.Library`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSMediaLibraryBrowserController.Library", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsMediaLibraryBrowserControllerLibrary(pub usize);
-
-impl std::ops::BitOr for NsMediaLibraryBrowserControllerLibrary {
-    type Output = NsMediaLibraryBrowserControllerLibrary;
-
-    fn bitor(
-        self,
-        other: NsMediaLibraryBrowserControllerLibrary,
-    ) -> NsMediaLibraryBrowserControllerLibrary {
-        NsMediaLibraryBrowserControllerLibrary(self.0 | other.0)
     }
 }

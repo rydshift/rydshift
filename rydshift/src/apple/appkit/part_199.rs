@@ -3,155 +3,178 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsGestureRecognizer {
-    /// `AppKit.NSGestureRecognizer.delaysRotationEvents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delaysRotationEvents"))]
-    pub fn delays_rotation_events(&self) -> bool {
-        match self.absent {}
-    }
+impl NsFontTraitMask {
+    /// `AppKit.NSFontTraitMask.italicFontMask`.
+    pub const ITALIC_FONT_MASK: NsFontTraitMask = NsFontTraitMask(1);
 
-    /// Sets `AppKit.NSGestureRecognizer.delaysRotationEvents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delaysRotationEvents", set))]
-    pub fn set_delays_rotation_events(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `AppKit.NSFontTraitMask.boldFontMask`.
+    pub const BOLD_FONT_MASK: NsFontTraitMask = NsFontTraitMask(2);
 
-    /// `AppKit.NSGestureRecognizer.location(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "location(in:)"))]
-    pub fn location(&self, view: Option<&NsView>) -> CgPoint {
-        let _ = view;
-        match self.absent {}
-    }
+    /// `AppKit.NSFontTraitMask.unboldFontMask`.
+    pub const UNBOLD_FONT_MASK: NsFontTraitMask = NsFontTraitMask(4);
 
-    /// `AppKit.NSGestureRecognizer.name`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "name", available = "macOS 26.0")
-    )]
-    pub fn name(&self, since: SinceMacos26_0) -> Option<String> {
-        let _ = since;
-        match self.absent {}
-    }
+    /// `AppKit.NSFontTraitMask.nonStandardCharacterSetFontMask`.
+    pub const NON_STANDARD_CHARACTER_SET_FONT_MASK: NsFontTraitMask = NsFontTraitMask(8);
 
-    /// Sets `AppKit.NSGestureRecognizer.name`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "name", set, available = "macOS 26.0")
-    )]
-    pub fn set_name(&self, since: SinceMacos26_0, value: Option<&str>) {
-        let _ = (since, value);
-        match self.absent {}
-    }
+    /// `AppKit.NSFontTraitMask.narrowFontMask`.
+    pub const NARROW_FONT_MASK: NsFontTraitMask = NsFontTraitMask(16);
 
-    /// `AppKit.NSGestureRecognizer.modifierFlags`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "modifierFlags", available = "macOS 26.0")
-    )]
-    pub fn modifier_flags(&self, since: SinceMacos26_0) -> NsEventModifierFlags {
-        let _ = since;
-        match self.absent {}
-    }
+    /// `AppKit.NSFontTraitMask.expandedFontMask`.
+    pub const EXPANDED_FONT_MASK: NsFontTraitMask = NsFontTraitMask(32);
 
-    /// `AppKit.NSGestureRecognizer.allowedTouchTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedTouchTypes"))]
-    pub fn allowed_touch_types(&self) -> NsTouchTouchTypeMask {
-        match self.absent {}
-    }
+    /// `AppKit.NSFontTraitMask.condensedFontMask`.
+    pub const CONDENSED_FONT_MASK: NsFontTraitMask = NsFontTraitMask(64);
 
-    /// Sets `AppKit.NSGestureRecognizer.allowedTouchTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedTouchTypes", set))]
-    pub fn set_allowed_touch_types(&self, value: NsTouchTouchTypeMask) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `AppKit.NSFontTraitMask.smallCapsFontMask`.
+    pub const SMALL_CAPS_FONT_MASK: NsFontTraitMask = NsFontTraitMask(128);
 
-    /// `AppKit.NSGestureRecognizer.reset()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reset()"))]
-    pub fn reset(&self) {
-        match self.absent {}
-    }
+    /// `AppKit.NSFontTraitMask.posterFontMask`.
+    pub const POSTER_FONT_MASK: NsFontTraitMask = NsFontTraitMask(256);
 
-    /// `AppKit.NSGestureRecognizer.canPrevent(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canPrevent(_:)"))]
-    pub fn can_prevent(&self, prevented_gesture_recognizer: &NsGestureRecognizer) -> bool {
-        let _ = prevented_gesture_recognizer;
+    /// `AppKit.NSFontTraitMask.compressedFontMask`.
+    pub const COMPRESSED_FONT_MASK: NsFontTraitMask = NsFontTraitMask(512);
+
+    /// `AppKit.NSFontTraitMask.fixedPitchFontMask`.
+    pub const FIXED_PITCH_FONT_MASK: NsFontTraitMask = NsFontTraitMask(1024);
+
+    /// `AppKit.NSFontTraitMask.unitalicFontMask`.
+    pub const UNITALIC_FONT_MASK: NsFontTraitMask = NsFontTraitMask(16777216);
+}
+
+/// `AppKit.NSFont.Weight`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "AppKit.NSFont.Weight"))]
+pub struct NsFontWeight {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsFontWeight {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsGestureRecognizer {
-    /// `AppKit.NSGestureRecognizer.canBePrevented(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canBePrevented(by:)"))]
-    pub fn can_be_prevented(&self, preventing_gesture_recognizer: &NsGestureRecognizer) -> bool {
-        let _ = preventing_gesture_recognizer;
-        match self.absent {}
+impl NsFontWeight {
+    /// `AppKit.NSFont.Weight.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: f64) -> NsFontWeight {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `AppKit.NSGestureRecognizer.shouldRequireFailure(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "shouldRequireFailure(of:)"))]
-    pub fn should_require_failure(&self, other_gesture_recognizer: &NsGestureRecognizer) -> bool {
-        let _ = other_gesture_recognizer;
-        match self.absent {}
+    /// `AppKit.NSFont.Weight.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: f64) -> NsFontWeight {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `AppKit.NSGestureRecognizer.shouldBeRequiredToFail(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "shouldBeRequiredToFail(by:)"))]
-    pub fn should_be_required_to_fail(
-        &self,
-        other_gesture_recognizer: &NsGestureRecognizer,
-    ) -> bool {
-        let _ = other_gesture_recognizer;
-        match self.absent {}
+    /// `AppKit.NSFont.Weight.ultraLight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ultraLight"))]
+    pub fn ultra_light(platform: Platform) -> NsFontWeight {
+        platform.never()
     }
 
-    /// `AppKit.NSGestureRecognizer.mouseDown(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseDown(with:)"))]
-    pub fn mouse_down(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
+    /// `AppKit.NSFont.Weight.thin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "thin"))]
+    pub fn thin(platform: Platform) -> NsFontWeight {
+        platform.never()
     }
 
-    /// `AppKit.NSGestureRecognizer.rightMouseDown(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseDown(with:)"))]
-    pub fn right_mouse_down(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
+    /// `AppKit.NSFont.Weight.light`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "light"))]
+    pub fn light(platform: Platform) -> NsFontWeight {
+        platform.never()
     }
 
-    /// `AppKit.NSGestureRecognizer.otherMouseDown(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseDown(with:)"))]
-    pub fn other_mouse_down(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
+    /// `AppKit.NSFont.Weight.regular`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "regular"))]
+    pub fn regular(platform: Platform) -> NsFontWeight {
+        platform.never()
     }
 
-    /// `AppKit.NSGestureRecognizer.mouseUp(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseUp(with:)"))]
-    pub fn mouse_up(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
+    /// `AppKit.NSFont.Weight.medium`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "medium"))]
+    pub fn medium(platform: Platform) -> NsFontWeight {
+        platform.never()
     }
 
-    /// `AppKit.NSGestureRecognizer.rightMouseUp(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseUp(with:)"))]
-    pub fn right_mouse_up(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
+    /// `AppKit.NSFont.Weight.semibold`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "semibold"))]
+    pub fn semibold(platform: Platform) -> NsFontWeight {
+        platform.never()
     }
 
-    /// `AppKit.NSGestureRecognizer.otherMouseUp(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseUp(with:)"))]
-    pub fn other_mouse_up(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
+    /// `AppKit.NSFont.Weight.bold`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bold"))]
+    pub fn bold(platform: Platform) -> NsFontWeight {
+        platform.never()
     }
 
-    /// `AppKit.NSGestureRecognizer.mouseDragged(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseDragged(with:)"))]
-    pub fn mouse_dragged(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSFont.Weight.heavy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "heavy"))]
+    pub fn heavy(platform: Platform) -> NsFontWeight {
+        platform.never()
+    }
+}
+
+impl NsFontWeight {
+    /// `AppKit.NSFont.Weight.black`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "black"))]
+    pub fn black(platform: Platform) -> NsFontWeight {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSFont.Width`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "AppKit.NSFont.Width"))]
+pub struct NsFontWidth {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsFontWidth {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
+    }
+}
+
+impl NsFontWidth {
+    /// `AppKit.NSFont.Width.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: f64) -> NsFontWidth {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.Width.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: f64) -> NsFontWidth {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.Width.compressed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "compressed"))]
+    pub fn compressed(platform: Platform) -> NsFontWidth {
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.Width.condensed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "condensed"))]
+    pub fn condensed(platform: Platform) -> NsFontWidth {
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.Width.standard`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "standard"))]
+    pub fn standard(platform: Platform) -> NsFontWidth {
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.Width.expanded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "expanded"))]
+    pub fn expanded(platform: Platform) -> NsFontWidth {
+        platform.never()
     }
 }

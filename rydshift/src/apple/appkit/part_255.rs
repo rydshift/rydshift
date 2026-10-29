@@ -4,195 +4,198 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsMenu {
-    /// `AppKit.NSMenu.accessibilityNumberOfCharacters()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityNumberOfCharacters()")
-    )]
-    pub fn accessibility_number_of_characters(&self) -> isize {
+    /// `AppKit.NSMenu.isAccessibilityRequired()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityRequired()"))]
+    pub fn is_accessibility_required(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityNumberOfCharacters(_:)`.
+    /// `AppKit.NSMenu.setAccessibilityRequired(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityNumberOfCharacters(_:)")
+        rydshift_tool::apple(method = "setAccessibilityRequired(_:)")
     )]
-    pub fn set_accessibility_number_of_characters(
+    pub fn set_accessibility_required(&self, accessibility_required: bool) {
+        let _ = accessibility_required;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.accessibilityCustomRotors()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityCustomRotors()"))]
+    pub fn accessibility_custom_rotors(&self) -> Vec<NsAccessibilityCustomRotor> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.setAccessibilityCustomRotors(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityCustomRotors(_:)")
+    )]
+    pub fn set_accessibility_custom_rotors(
         &self,
-        accessibility_number_of_characters: isize,
+        accessibility_custom_rotors: &[&NsAccessibilityCustomRotor],
     ) {
-        let _ = accessibility_number_of_characters;
+        let _ = accessibility_custom_rotors;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.accessibilitySelectedText()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilitySelectedText()"))]
-    pub fn accessibility_selected_text(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilitySelectedText(_:)`.
+    /// `AppKit.NSMenu.accessibilityUserInputLabels()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySelectedText(_:)")
+        rydshift_tool::apple(method = "accessibilityUserInputLabels()")
     )]
-    pub fn set_accessibility_selected_text(&self, accessibility_selected_text: Option<&str>) {
-        let _ = accessibility_selected_text;
+    pub fn accessibility_user_input_labels(&self) -> Option<Vec<String>> {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.accessibilitySelectedTextRange()`.
+    /// `AppKit.NSMenu.setAccessibilityUserInputLabels(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilitySelectedTextRange()")
+        rydshift_tool::apple(method = "setAccessibilityUserInputLabels(_:)")
     )]
-    pub fn accessibility_selected_text_range(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilitySelectedTextRange(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySelectedTextRange(_:)")
-    )]
-    pub fn set_accessibility_selected_text_range(
+    pub fn set_accessibility_user_input_labels(
         &self,
-        accessibility_selected_text_range: NsRange,
+        accessibility_user_input_labels: Option<&[&str]>,
     ) {
-        let _ = accessibility_selected_text_range;
+        let _ = accessibility_user_input_labels;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.accessibilitySelectedTextRanges()`.
+    /// `AppKit.NSMenu.accessibilityAttributedUserInputLabels()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilitySelectedTextRanges()")
+        rydshift_tool::apple(method = "accessibilityAttributedUserInputLabels()")
     )]
-    pub fn accessibility_selected_text_ranges(&self) -> Option<Vec<NsValue>> {
+    pub fn accessibility_attributed_user_input_labels(&self) -> Option<Vec<NsAttributedString>> {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilitySelectedTextRanges(_:)`.
+    /// `AppKit.NSMenu.setAccessibilityAttributedUserInputLabels(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySelectedTextRanges(_:)")
+        rydshift_tool::apple(method = "setAccessibilityAttributedUserInputLabels(_:)")
     )]
-    pub fn set_accessibility_selected_text_ranges(
+    pub fn set_accessibility_attributed_user_input_labels(
         &self,
-        accessibility_selected_text_ranges: Option<&[&NsValue]>,
+        accessibility_attributed_user_input_labels: Option<&[&NsAttributedString]>,
     ) {
-        let _ = accessibility_selected_text_ranges;
+        let _ = accessibility_attributed_user_input_labels;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityToolbarButton(_:)`.
+    /// `AppKit.NSMenu.setAccessibilityApplicationFocusedUIElement(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityToolbarButton(_:)")
+        rydshift_tool::apple(method = "setAccessibilityApplicationFocusedUIElement(_:)")
     )]
-    pub fn set_accessibility_toolbar_button(
+    pub fn set_accessibility_application_focused_ui_element(
         &self,
-        accessibility_toolbar_button: Option<&NsObject>,
+        accessibility_application_focused_ui_element: Option<&NsObject>,
     ) {
-        let _ = accessibility_toolbar_button;
+        let _ = accessibility_application_focused_ui_element;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.isAccessibilityModal()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityModal()"))]
-    pub fn is_accessibility_modal(&self) -> bool {
+    /// `AppKit.NSMenu.setAccessibilityMainWindow(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMainWindow(_:)")
+    )]
+    pub fn set_accessibility_main_window(&self, accessibility_main_window: Option<&NsObject>) {
+        let _ = accessibility_main_window;
         match self.absent {}
     }
 }
 
 impl NsMenu {
-    /// `AppKit.NSMenu.setAccessibilityModal(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityModal(_:)"))]
-    pub fn set_accessibility_modal(&self, accessibility_modal: bool) {
-        let _ = accessibility_modal;
+    /// `AppKit.NSMenu.isAccessibilityHidden()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityHidden()"))]
+    pub fn is_accessibility_hidden(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityProxy(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityProxy(_:)"))]
-    pub fn set_accessibility_proxy(&self, accessibility_proxy: Option<&NsObject>) {
-        let _ = accessibility_proxy;
+    /// `AppKit.NSMenu.setAccessibilityHidden(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHidden(_:)"))]
+    pub fn set_accessibility_hidden(&self, accessibility_hidden: bool) {
+        let _ = accessibility_hidden;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.isAccessibilityMain()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityMain()"))]
-    pub fn is_accessibility_main(&self) -> bool {
+    /// `AppKit.NSMenu.isAccessibilityFrontmost()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityFrontmost()"))]
+    pub fn is_accessibility_frontmost(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityMain(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityMain(_:)"))]
-    pub fn set_accessibility_main(&self, accessibility_main: bool) {
-        let _ = accessibility_main;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityFullScreenButton(_:)`.
+    /// `AppKit.NSMenu.setAccessibilityFrontmost(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityFullScreenButton(_:)")
+        rydshift_tool::apple(method = "setAccessibilityFrontmost(_:)")
     )]
-    pub fn set_accessibility_full_screen_button(
+    pub fn set_accessibility_frontmost(&self, accessibility_frontmost: bool) {
+        let _ = accessibility_frontmost;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.setAccessibilityFocusedWindow(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityFocusedWindow(_:)")
+    )]
+    pub fn set_accessibility_focused_window(
         &self,
-        accessibility_full_screen_button: Option<&NsObject>,
+        accessibility_focused_window: Option<&NsObject>,
     ) {
-        let _ = accessibility_full_screen_button;
+        let _ = accessibility_focused_window;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityGrowArea(_:)`.
+    /// `AppKit.NSMenu.setAccessibilityWindows(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityWindows(_:)"))]
+    pub fn set_accessibility_windows(&self, accessibility_windows: Option<&[&NsObject]>) {
+        let _ = accessibility_windows;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.setAccessibilityExtrasMenuBar(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityGrowArea(_:)")
+        rydshift_tool::apple(method = "setAccessibilityExtrasMenuBar(_:)")
     )]
-    pub fn set_accessibility_grow_area(&self, accessibility_grow_area: Option<&NsObject>) {
-        let _ = accessibility_grow_area;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.accessibilityDocument()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityDocument()"))]
-    pub fn accessibility_document(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityDocument(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDocument(_:)")
-    )]
-    pub fn set_accessibility_document(&self, accessibility_document: Option<&str>) {
-        let _ = accessibility_document;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityDefaultButton(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDefaultButton(_:)")
-    )]
-    pub fn set_accessibility_default_button(
+    pub fn set_accessibility_extras_menu_bar(
         &self,
-        accessibility_default_button: Option<&NsObject>,
+        accessibility_extras_menu_bar: Option<&NsObject>,
     ) {
-        let _ = accessibility_default_button;
+        let _ = accessibility_extras_menu_bar;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityCloseButton(_:)`.
+    /// `AppKit.NSMenu.setAccessibilityMenuBar(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityMenuBar(_:)"))]
+    pub fn set_accessibility_menu_bar(&self, accessibility_menu_bar: Option<&NsObject>) {
+        let _ = accessibility_menu_bar;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.setAccessibilityColumnTitles(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityCloseButton(_:)")
+        rydshift_tool::apple(method = "setAccessibilityColumnTitles(_:)")
     )]
-    pub fn set_accessibility_close_button(&self, accessibility_close_button: Option<&NsObject>) {
-        let _ = accessibility_close_button;
+    pub fn set_accessibility_column_titles(
+        &self,
+        accessibility_column_titles: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_column_titles;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.isAccessibilityOrderedByRow()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "isAccessibilityOrderedByRow()")
+    )]
+    pub fn is_accessibility_ordered_by_row(&self) -> bool {
         match self.absent {}
     }
 }

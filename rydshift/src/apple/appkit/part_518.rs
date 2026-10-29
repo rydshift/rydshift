@@ -4,231 +4,214 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsView {
-    /// `AppKit.NSView.setAccessibilitySelectedColumns(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySelectedColumns(_:)")
-    )]
-    pub fn set_accessibility_selected_columns(
-        &self,
-        accessibility_selected_columns: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_selected_columns;
+    /// `AppKit.NSView.canBecomeKeyView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canBecomeKeyView"))]
+    pub fn can_become_key_view(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilitySortDirection()`.
+    /// `AppKit.NSView.setKeyboardFocusRingNeedsDisplay(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilitySortDirection()")
+        rydshift_tool::apple(method = "setKeyboardFocusRingNeedsDisplay(_:)")
     )]
-    pub fn accessibility_sort_direction(&self) -> NsAccessibilitySortDirection {
+    pub fn set_keyboard_focus_ring_needs_display(&self, rect: CgRect) {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilitySortDirection(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySortDirection(_:)")
-    )]
-    pub fn set_accessibility_sort_direction(
-        &self,
-        accessibility_sort_direction: NsAccessibilitySortDirection,
-    ) {
-        let _ = accessibility_sort_direction;
+    /// `AppKit.NSView.focusRingType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusRingType"))]
+    pub fn focus_ring_type(&self) -> NsFocusRingType {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityRowHeaderUIElements(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityRowHeaderUIElements(_:)")
-    )]
-    pub fn set_accessibility_row_header_ui_elements(
-        &self,
-        accessibility_row_header_ui_elements: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_row_header_ui_elements;
+    /// Sets `AppKit.NSView.focusRingType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusRingType", set))]
+    pub fn set_focus_ring_type(&self, value: NsFocusRingType) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilitySelectedCells(_:)`.
+    /// `AppKit.NSView.defaultFocusRingType`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySelectedCells(_:)")
+        rydshift_tool::apple(static_property = "defaultFocusRingType")
     )]
-    pub fn set_accessibility_selected_cells(
-        &self,
-        accessibility_selected_cells: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_selected_cells;
+    pub fn default_focus_ring_type(main: MainThread) -> NsFocusRingType {
+        main.never()
+    }
+
+    /// `AppKit.NSView.drawFocusRingMask()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawFocusRingMask()"))]
+    pub fn draw_focus_ring_mask(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityVisibleCells(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityVisibleCells(_:)")
-    )]
-    pub fn set_accessibility_visible_cells(
-        &self,
-        accessibility_visible_cells: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_visible_cells;
+    /// `AppKit.NSView.focusRingMaskBounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusRingMaskBounds"))]
+    pub fn focus_ring_mask_bounds(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityColumnHeaderUIElements(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityColumnHeaderUIElements(_:)")
-    )]
-    pub fn set_accessibility_column_header_ui_elements(
-        &self,
-        accessibility_column_header_ui_elements: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_column_header_ui_elements;
+    /// `AppKit.NSView.noteFocusRingMaskChanged()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "noteFocusRingMaskChanged()"))]
+    pub fn note_focus_ring_mask_changed(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilityRowIndexRange()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityRowIndexRange()")
-    )]
-    pub fn accessibility_row_index_range(&self) -> NsRange {
+    /// `AppKit.NSView.writeEPS(inside:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writeEPS(inside:to:)"))]
+    pub fn write_eps(&self, rect: CgRect, pasteboard: &NsPasteboard) {
+        let _ = (rect, pasteboard);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityRowIndexRange(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityRowIndexRange(_:)")
-    )]
-    pub fn set_accessibility_row_index_range(&self, accessibility_row_index_range: NsRange) {
-        let _ = accessibility_row_index_range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityColumnIndexRange()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityColumnIndexRange()")
-    )]
-    pub fn accessibility_column_index_range(&self) -> NsRange {
+    /// `AppKit.NSView.dataWithEPS(inside:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataWithEPS(inside:)"))]
+    pub fn data_with_eps(&self, rect: CgRect) -> Vec<u8> {
+        let _ = rect;
         match self.absent {}
     }
 }
 
 impl NsView {
-    /// `AppKit.NSView.setAccessibilityColumnIndexRange(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityColumnIndexRange(_:)")
-    )]
-    pub fn set_accessibility_column_index_range(&self, accessibility_column_index_range: NsRange) {
-        let _ = accessibility_column_index_range;
+    /// `AppKit.NSView.writePDF(inside:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writePDF(inside:to:)"))]
+    pub fn write_pdf(&self, rect: CgRect, pasteboard: &NsPasteboard) {
+        let _ = (rect, pasteboard);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilityInsertionPointLineNumber()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityInsertionPointLineNumber()")
-    )]
-    pub fn accessibility_insertion_point_line_number(&self) -> isize {
+    /// `AppKit.NSView.dataWithPDF(inside:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataWithPDF(inside:)"))]
+    pub fn data_with_pdf(&self, rect: CgRect) -> Vec<u8> {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityInsertionPointLineNumber(_:)`.
+    /// `AppKit.NSView.printView(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "printView(_:)"))]
+    pub fn print_view(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.heightAdjustLimit`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "heightAdjustLimit"))]
+    pub fn height_adjust_limit(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.widthAdjustLimit`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "widthAdjustLimit"))]
+    pub fn width_adjust_limit(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.rectForPage(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rectForPage(_:)"))]
+    pub fn rect_for_page(&self, page: isize) -> CgRect {
+        let _ = page;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.locationOfPrintRect(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "locationOfPrintRect(_:)"))]
+    pub fn location_of_print_rect(&self, rect: CgRect) -> CgPoint {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.drawPageBorder(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawPageBorder(with:)"))]
+    pub fn draw_page_border(&self, border_size: CgSize) {
+        let _ = border_size;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.pageHeader`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pageHeader"))]
+    pub fn page_header(&self) -> NsAttributedString {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.pageFooter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pageFooter"))]
+    pub fn page_footer(&self) -> NsAttributedString {
+        match self.absent {}
+    }
+}
+
+impl NsView {
+    /// `AppKit.NSView.printJobTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printJobTitle"))]
+    pub fn print_job_title(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.beginDocument()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginDocument()"))]
+    pub fn begin_document(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.endDocument()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endDocument()"))]
+    pub fn end_document(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.beginPage(in:atPlacement:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginPage(in:atPlacement:)"))]
+    pub fn begin_page(&self, rect: CgRect, location: CgPoint) {
+        let _ = (rect, location);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.endPage()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endPage()"))]
+    pub fn end_page(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.beginDraggingSession(with:event:source:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityInsertionPointLineNumber(_:)")
+        rydshift_tool::apple(method = "beginDraggingSession(with:event:source:)")
     )]
-    pub fn set_accessibility_insertion_point_line_number(
+    pub fn begin_dragging_session(
         &self,
-        accessibility_insertion_point_line_number: isize,
-    ) {
-        let _ = accessibility_insertion_point_line_number;
+        items: &[&NsDraggingItem],
+        event: &NsEvent,
+        source: &AnyNsDraggingSource,
+    ) -> NsDraggingSession {
+        let _ = (items, event, source);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilitySharedCharacterRange()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilitySharedCharacterRange()")
-    )]
-    pub fn accessibility_shared_character_range(&self) -> NsRange {
+    /// `AppKit.NSView.registeredDraggedTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "registeredDraggedTypes"))]
+    pub fn registered_dragged_types(&self) -> Vec<NsPasteboardPasteboardType> {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilitySharedCharacterRange(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySharedCharacterRange(_:)")
-    )]
-    pub fn set_accessibility_shared_character_range(
-        &self,
-        accessibility_shared_character_range: NsRange,
-    ) {
-        let _ = accessibility_shared_character_range;
+    /// `AppKit.NSView.registerForDraggedTypes(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "registerForDraggedTypes(_:)"))]
+    pub fn register_for_dragged_types(&self, new_types: &[&NsPasteboardPasteboardType]) {
+        let _ = new_types;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilitySharedTextUIElements(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySharedTextUIElements(_:)")
-    )]
-    pub fn set_accessibility_shared_text_ui_elements(
-        &self,
-        accessibility_shared_text_ui_elements: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_shared_text_ui_elements;
+    /// `AppKit.NSView.unregisterDraggedTypes()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unregisterDraggedTypes()"))]
+    pub fn unregister_dragged_types(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilityVisibleCharacterRange()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityVisibleCharacterRange()")
-    )]
-    pub fn accessibility_visible_character_range(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.setAccessibilityVisibleCharacterRange(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityVisibleCharacterRange(_:)")
-    )]
-    pub fn set_accessibility_visible_character_range(
-        &self,
-        accessibility_visible_character_range: NsRange,
-    ) {
-        let _ = accessibility_visible_character_range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityNumberOfCharacters()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityNumberOfCharacters()")
-    )]
-    pub fn accessibility_number_of_characters(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.setAccessibilityNumberOfCharacters(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityNumberOfCharacters(_:)")
-    )]
-    pub fn set_accessibility_number_of_characters(
-        &self,
-        accessibility_number_of_characters: isize,
-    ) {
-        let _ = accessibility_number_of_characters;
+    /// `AppKit.NSView.isInFullScreenMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isInFullScreenMode"))]
+    pub fn is_in_full_screen_mode(&self) -> bool {
         match self.absent {}
     }
 }

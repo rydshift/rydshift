@@ -4,240 +4,154 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiCollectionViewController {
-    /// `UIKit.UICollectionViewController.collectionView(_:willPerformPreviewActionForMenuWith:animator:)`.
+    /// `UIKit.UICollectionViewController.collectionView(_:willDisplay:forItemAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collectionView(_:willDisplay:forItemAt:)")
+    )]
+    pub fn collection_view_will_display_for_item_at(
+        &self,
+        collection_view: &UiCollectionView,
+        cell: &UiCollectionViewCell,
+        index_path: &IndexPath,
+    ) {
+        let _ = (collection_view, cell, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewController.collectionView(_:willDisplaySupplementaryView:forElementKind:at:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            method = "collectionView(_:willPerformPreviewActionForMenuWith:animator:)"
+            method = "collectionView(_:willDisplaySupplementaryView:forElementKind:at:)"
         )
     )]
-    pub fn collection_view_will_perform_preview_action_for_menu_with_animator(
+    pub fn collection_view_will_display_supplementary_view_for_element_kind_at(
         &self,
         collection_view: &UiCollectionView,
-        configuration: &UiContextMenuConfiguration,
-        animator: &AnyUiContextMenuInteractionCommitAnimating,
+        view: &UiCollectionReusableView,
+        element_kind: &str,
+        index_path: &IndexPath,
     ) {
-        let _ = (collection_view, configuration, animator);
+        let _ = (collection_view, view, element_kind, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:willDisplayContextMenu:animator:)`.
+    /// `UIKit.UICollectionViewController.collectionView(_:didEndDisplaying:forItemAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "collectionView(_:willDisplayContextMenu:animator:)")
+        rydshift_tool::apple(method = "collectionView(_:didEndDisplaying:forItemAt:)")
     )]
-    pub fn collection_view_will_display_context_menu_animator(
+    pub fn collection_view_did_end_displaying_for_item_at(
         &self,
         collection_view: &UiCollectionView,
-        configuration: &UiContextMenuConfiguration,
-        animator: Option<&AnyUiContextMenuInteractionAnimating>,
+        cell: &UiCollectionViewCell,
+        index_path: &IndexPath,
     ) {
-        let _ = (collection_view, configuration, animator);
+        let _ = (collection_view, cell, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:willEndContextMenuInteraction:animator:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:willEndContextMenuInteraction:animator:)")
-    )]
-    pub fn collection_view_will_end_context_menu_interaction_animator(
-        &self,
-        collection_view: &UiCollectionView,
-        configuration: &UiContextMenuConfiguration,
-        animator: Option<&AnyUiContextMenuInteractionAnimating>,
-    ) {
-        let _ = (collection_view, configuration, animator);
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewController.collectionView(_:sceneActivationConfigurationForItemAt:point:)`.
+    /// `UIKit.UICollectionViewController.collectionView(_:didEndDisplayingSupplementaryView:forElementOfKind:at:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            method = "collectionView(_:sceneActivationConfigurationForItemAt:point:)"
+            method = "collectionView(_:didEndDisplayingSupplementaryView:forElementOfKind:at:)"
         )
     )]
-    pub fn collection_view_scene_activation_configuration_for_item_at_point(
+    pub fn collection_view_did_end_displaying_supplementary_view_for_element_of_kind_at(
+        &self,
+        collection_view: &UiCollectionView,
+        view: &UiCollectionReusableView,
+        element_kind: &str,
+        index_path: &IndexPath,
+    ) {
+        let _ = (collection_view, view, element_kind, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewController.collectionView(_:transitionLayoutForOldLayout:newLayout:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collectionView(_:transitionLayoutForOldLayout:newLayout:)")
+    )]
+    pub fn collection_view_transition_layout_for_old_layout_new_layout(
+        &self,
+        collection_view: &UiCollectionView,
+        from_layout: &UiCollectionViewLayout,
+        to_layout: &UiCollectionViewLayout,
+    ) -> UiCollectionViewTransitionLayout {
+        let _ = (collection_view, from_layout, to_layout);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewController.collectionView(_:canFocusItemAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collectionView(_:canFocusItemAt:)")
+    )]
+    pub fn collection_view_can_focus_item_at(
         &self,
         collection_view: &UiCollectionView,
         index_path: &IndexPath,
-        point: CgPoint,
-    ) -> Option<UiWindowSceneActivationConfiguration> {
-        let _ = (collection_view, index_path, point);
+    ) -> bool {
+        let _ = (collection_view, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.scrollViewDidScroll(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollViewDidScroll(_:)"))]
-    pub fn scroll_view_did_scroll(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewController.scrollViewDidZoom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollViewDidZoom(_:)"))]
-    pub fn scroll_view_did_zoom(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewController.scrollViewWillBeginDragging(_:)`.
+    /// `UIKit.UICollectionViewController.collectionView(_:shouldUpdateFocusIn:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "scrollViewWillBeginDragging(_:)")
+        rydshift_tool::apple(method = "collectionView(_:shouldUpdateFocusIn:)")
     )]
-    pub fn scroll_view_will_begin_dragging(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewController.scrollViewDidEndDragging(_:willDecelerate:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewDidEndDragging(_:willDecelerate:)")
-    )]
-    pub fn scroll_view_did_end_dragging(&self, scroll_view: &UiScrollView, decelerate: bool) {
-        let _ = (scroll_view, decelerate);
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewController.scrollViewWillBeginDecelerating(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewWillBeginDecelerating(_:)")
-    )]
-    pub fn scroll_view_will_begin_decelerating(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewController.scrollViewDidEndDecelerating(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewDidEndDecelerating(_:)")
-    )]
-    pub fn scroll_view_did_end_decelerating(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
-        match self.absent {}
-    }
-}
-
-impl UiCollectionViewController {
-    /// `UIKit.UICollectionViewController.scrollViewDidEndScrollingAnimation(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewDidEndScrollingAnimation(_:)")
-    )]
-    pub fn scroll_view_did_end_scrolling_animation(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewController.viewForZooming(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewForZooming(in:)"))]
-    pub fn view_for_zooming(&self, scroll_view: &UiScrollView) -> Option<UiView> {
-        let _ = scroll_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewController.scrollViewWillBeginZooming(_:with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewWillBeginZooming(_:with:)")
-    )]
-    pub fn scroll_view_will_begin_zooming(
+    pub fn collection_view_should_update_focus_in(
         &self,
-        scroll_view: &UiScrollView,
-        view: Option<&UiView>,
-    ) {
-        let _ = (scroll_view, view);
+        collection_view: &UiCollectionView,
+        context: &UiCollectionViewFocusUpdateContext,
+    ) -> bool {
+        let _ = (collection_view, context);
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.scrollViewDidEndZooming(_:with:atScale:)`.
+    /// `UIKit.UICollectionViewController.collectionView(_:didUpdateFocusIn:with:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "scrollViewDidEndZooming(_:with:atScale:)")
+        rydshift_tool::apple(method = "collectionView(_:didUpdateFocusIn:with:)")
     )]
-    pub fn scroll_view_did_end_zooming(
+    pub fn collection_view_did_update_focus_in_with(
         &self,
-        scroll_view: &UiScrollView,
-        view: Option<&UiView>,
-        scale: f64,
+        collection_view: &UiCollectionView,
+        context: &UiCollectionViewFocusUpdateContext,
+        coordinator: &UiFocusAnimationCoordinator,
     ) {
-        let _ = (scroll_view, view, scale);
+        let _ = (collection_view, context, coordinator);
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.scrollViewShouldScrollToTop(_:)`.
+    /// `UIKit.UICollectionViewController.indexPathForPreferredFocusedView(in:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "scrollViewShouldScrollToTop(_:)")
+        rydshift_tool::apple(method = "indexPathForPreferredFocusedView(in:)")
     )]
-    pub fn scroll_view_should_scroll_to_top(&self, scroll_view: &UiScrollView) -> bool {
-        let _ = scroll_view;
+    pub fn index_path_for_preferred_focused_view(
+        &self,
+        collection_view: &UiCollectionView,
+    ) -> Option<IndexPath> {
+        let _ = collection_view;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.scrollViewDidScrollToTop(_:)`.
+    /// `UIKit.UICollectionViewController.collectionView(_:selectionFollowsFocusForItemAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "scrollViewDidScrollToTop(_:)")
+        rydshift_tool::apple(method = "collectionView(_:selectionFollowsFocusForItemAt:)")
     )]
-    pub fn scroll_view_did_scroll_to_top(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
+    pub fn collection_view_selection_follows_focus_for_item_at(
+        &self,
+        collection_view: &UiCollectionView,
+        index_path: &IndexPath,
+    ) -> bool {
+        let _ = (collection_view, index_path);
         match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewController.scrollViewDidChangeAdjustedContentInset(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewDidChangeAdjustedContentInset(_:)")
-    )]
-    pub fn scroll_view_did_change_adjusted_content_inset(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
-        match self.absent {}
-    }
-}
-
-/// `any UIKit.UICollectionViewDataSource`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UICollectionViewDataSource", main_actor)
-)]
-pub struct AnyUiCollectionViewDataSource {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiCollectionViewDataSource {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiCollectionViewDataSource {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiCollectionViewDataSource) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyUiCollectionViewDataSource {
-    /// An object that conforms to `UIKit.UICollectionViewDataSource` by `value`'s impl of `UiCollectionViewDataSource`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiCollectionViewDataSource>(
-        main: MainThread,
-        value: T,
-    ) -> AnyUiCollectionViewDataSource {
-        let _ = value;
-        main.never()
     }
 }

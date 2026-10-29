@@ -4,213 +4,229 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsArrayController {
-    /// `AppKit.NSArrayController.canSelectPrevious`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canSelectPrevious"))]
-    pub fn can_select_previous(&self) -> bool {
+    /// `AppKit.NSArrayController.rearrangeObjects()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rearrangeObjects()"))]
+    pub fn rearrange_objects(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSArrayController.addObject(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addObject(_:)"))]
-    pub fn add_object(&self, object: &NsObject) {
-        let _ = object;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.add(contentsOf:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "add(contentsOf:)"))]
-    pub fn add_(&self, objects: &[&NsObject]) {
-        let _ = objects;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.insert(_:atArrangedObjectIndex:)`.
+    /// `AppKit.NSArrayController.automaticallyRearrangesObjects`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insert(_:atArrangedObjectIndex:)")
+        rydshift_tool::apple(property = "automaticallyRearrangesObjects")
     )]
-    pub fn insert_at_arranged_object_index(&self, object: &NsObject, index: isize) {
-        let _ = (object, index);
+    pub fn automatically_rearranges_objects(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSArrayController.insert(contentsOf:atArrangedObjectIndexes:)`.
+    /// Sets `AppKit.NSArrayController.automaticallyRearrangesObjects`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insert(contentsOf:atArrangedObjectIndexes:)")
+        rydshift_tool::apple(property = "automaticallyRearrangesObjects", set)
     )]
-    pub fn insert_contents_of_at_arranged_object_indexes(
-        &self,
-        objects: &[&NsObject],
-        indexes: &IndexSet,
-    ) {
-        let _ = (objects, indexes);
+    pub fn set_automatically_rearranges_objects(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSArrayController.remove(atArrangedObjectIndex:)`.
+    /// `AppKit.NSArrayController.automaticRearrangementKeyPaths`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "remove(atArrangedObjectIndex:)")
+        rydshift_tool::apple(property = "automaticRearrangementKeyPaths")
     )]
-    pub fn remove_at_arranged_object_index(&self, index: isize) {
-        let _ = index;
+    pub fn automatic_rearrangement_key_paths(&self) -> Option<Vec<String>> {
         match self.absent {}
     }
 
-    /// `AppKit.NSArrayController.remove(atArrangedObjectIndexes:)`.
+    /// `AppKit.NSArrayController.didChangeArrangementCriteria()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "remove(atArrangedObjectIndexes:)")
+        rydshift_tool::apple(method = "didChangeArrangementCriteria()")
     )]
-    pub fn remove_at_arranged_object_indexes(&self, indexes: &IndexSet) {
-        let _ = indexes;
+    pub fn did_change_arrangement_criteria(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSArrayController.removeObject(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeObject(_:)"))]
-    pub fn remove_object(&self, object: &NsObject) {
-        let _ = object;
+    /// `AppKit.NSArrayController.sortDescriptors`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sortDescriptors"))]
+    pub fn sort_descriptors(&self) -> Vec<NsSortDescriptor> {
         match self.absent {}
     }
 
-    /// `AppKit.NSArrayController.remove(contentsOf:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(contentsOf:)"))]
-    pub fn remove_contents_of(&self, objects: &[&NsObject]) {
-        let _ = objects;
+    /// Sets `AppKit.NSArrayController.sortDescriptors`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sortDescriptors", set))]
+    pub fn set_sort_descriptors(&self, value: &[&NsSortDescriptor]) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSArrayController.init(content:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(content:)"))]
-    pub fn with_content(platform: Platform, content: Option<&NsObject>) -> NsArrayController {
-        let _ = content;
-        platform.never()
+    /// `AppKit.NSArrayController.filterPredicate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "filterPredicate"))]
+    pub fn filter_predicate(&self) -> Option<NsPredicate> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSArrayController.filterPredicate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "filterPredicate", set))]
+    pub fn set_filter_predicate(&self, value: Option<&NsPredicate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSArrayController.clearsFilterPredicateOnInsertion`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "clearsFilterPredicateOnInsertion")
+    )]
+    pub fn clears_filter_predicate_on_insertion(&self) -> bool {
+        match self.absent {}
     }
 }
 
 impl NsArrayController {
-    /// `AppKit.NSArrayController.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsArrayController> {
-        let _ = coder;
-        platform.never()
+    /// Sets `AppKit.NSArrayController.clearsFilterPredicateOnInsertion`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "clearsFilterPredicateOnInsertion", set)
+    )]
+    pub fn set_clears_filter_predicate_on_insertion(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSArrayController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsArrayController {
-        platform.never()
+    /// `AppKit.NSArrayController.avoidsEmptySelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "avoidsEmptySelection"))]
+    pub fn avoids_empty_selection(&self) -> bool {
+        match self.absent {}
     }
-}
 
-/// `Foundation.NSAttributedString.DocumentAttributeKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.NSAttributedString.DocumentAttributeKey")
-)]
-pub struct NsAttributedStringDocumentAttributeKey {
-    pub(crate) absent: Absent,
-}
+    /// Sets `AppKit.NSArrayController.avoidsEmptySelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "avoidsEmptySelection", set))]
+    pub fn set_avoids_empty_selection(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
 
-impl Clone for NsAttributedStringDocumentAttributeKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSArrayController.preservesSelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preservesSelection"))]
+    pub fn preserves_selection(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSArrayController.preservesSelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preservesSelection", set))]
+    pub fn set_preserves_selection(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSArrayController.selectsInsertedObjects`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectsInsertedObjects"))]
+    pub fn selects_inserted_objects(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSArrayController.selectsInsertedObjects`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "selectsInsertedObjects", set)
+    )]
+    pub fn set_selects_inserted_objects(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSArrayController.alwaysUsesMultipleValuesMarker`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "alwaysUsesMultipleValuesMarker")
+    )]
+    pub fn always_uses_multiple_values_marker(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSArrayController.alwaysUsesMultipleValuesMarker`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "alwaysUsesMultipleValuesMarker", set)
+    )]
+    pub fn set_always_uses_multiple_values_marker(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSArrayController.setSelectionIndexes(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSelectionIndexes(_:)"))]
+    pub fn set_selection_indexes(&self, indexes: &IndexSet) -> bool {
+        let _ = indexes;
         match self.absent {}
     }
 }
 
-impl NsAttributedStringDocumentAttributeKey {
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", module = "AppKit"))]
-    pub fn new(platform: Platform, raw_value: &str) -> NsAttributedStringDocumentAttributeKey {
-        let _ = raw_value;
-        platform.never()
+impl NsArrayController {
+    /// `AppKit.NSArrayController.selectionIndexes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionIndexes"))]
+    pub fn selection_indexes(&self) -> IndexSet {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.init(rawValue:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(rawValue:)", module = "AppKit")
-    )]
-    pub fn with_raw_value(
-        platform: Platform,
-        raw_value: &str,
-    ) -> NsAttributedStringDocumentAttributeKey {
-        let _ = raw_value;
-        platform.never()
+    /// `AppKit.NSArrayController.setSelectionIndex(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSelectionIndex(_:)"))]
+    pub fn set_selection_index(&self, index: isize) -> bool {
+        let _ = index;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.documentType`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "documentType", module = "AppKit")
-    )]
-    pub fn document_type(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSArrayController.selectionIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionIndex"))]
+    pub fn selection_index(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.characterEncoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "characterEncoding", module = "AppKit")
-    )]
-    pub fn character_encoding(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSArrayController.addSelectionIndexes(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addSelectionIndexes(_:)"))]
+    pub fn add_selection_indexes(&self, indexes: &IndexSet) -> bool {
+        let _ = indexes;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.defaultAttributes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultAttributes", module = "AppKit")
-    )]
-    pub fn default_attributes(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSArrayController.removeSelectionIndexes(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeSelectionIndexes(_:)"))]
+    pub fn remove_selection_indexes(&self, indexes: &IndexSet) -> bool {
+        let _ = indexes;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.paperSize`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "paperSize", module = "AppKit")
-    )]
-    pub fn paper_size(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSArrayController.setSelectedObjects(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSelectedObjects(_:)"))]
+    pub fn set_selected_objects(&self, objects: &[&NsObject]) -> bool {
+        let _ = objects;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.viewSize`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "viewSize", module = "AppKit")
-    )]
-    pub fn view_size(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSArrayController.addSelectedObjects(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addSelectedObjects(_:)"))]
+    pub fn add_selected_objects(&self, objects: &[&NsObject]) -> bool {
+        let _ = objects;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.viewZoom`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "viewZoom", module = "AppKit")
-    )]
-    pub fn view_zoom(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSArrayController.removeSelectedObjects(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeSelectedObjects(_:)"))]
+    pub fn remove_selected_objects(&self, objects: &[&NsObject]) -> bool {
+        let _ = objects;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.viewMode`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "viewMode", module = "AppKit")
-    )]
-    pub fn view_mode(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSArrayController.canInsert`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canInsert"))]
+    pub fn can_insert(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.defaultFontExcluded`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultFontExcluded", module = "AppKit")
-    )]
-    pub fn default_font_excluded(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSArrayController.canSelectNext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canSelectNext"))]
+    pub fn can_select_next(&self) -> bool {
+        match self.absent {}
     }
 }

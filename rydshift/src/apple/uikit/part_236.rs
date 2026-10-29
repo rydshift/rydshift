@@ -3,221 +3,124 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiLayoutGuide {
-    /// `UIKit.UILayoutGuide.rightAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightAnchor"))]
-    pub fn right_anchor(&self) -> NsLayoutXAxisAnchor {
-        match self.absent {}
-    }
+impl UiKeyboardHidUsage {
+    /// `UIKit.UIKeyboardHIDUsage.keyboardErrorRollOver`.
+    pub const KEYBOARD_ERROR_ROLL_OVER: UiKeyboardHidUsage = UiKeyboardHidUsage(1);
 
-    /// `UIKit.UILayoutGuide.topAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topAnchor"))]
-    pub fn top_anchor(&self) -> NsLayoutYAxisAnchor {
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardPOSTFail`.
+    pub const KEYBOARD_POST_FAIL: UiKeyboardHidUsage = UiKeyboardHidUsage(2);
 
-    /// `UIKit.UILayoutGuide.bottomAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomAnchor"))]
-    pub fn bottom_anchor(&self) -> NsLayoutYAxisAnchor {
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardErrorUndefined`.
+    pub const KEYBOARD_ERROR_UNDEFINED: UiKeyboardHidUsage = UiKeyboardHidUsage(3);
 
-    /// `UIKit.UILayoutGuide.widthAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "widthAnchor"))]
-    pub fn width_anchor(&self) -> NsLayoutDimension {
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardA`.
+    pub const KEYBOARD_A: UiKeyboardHidUsage = UiKeyboardHidUsage(4);
 
-    /// `UIKit.UILayoutGuide.heightAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "heightAnchor"))]
-    pub fn height_anchor(&self) -> NsLayoutDimension {
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardB`.
+    pub const KEYBOARD_B: UiKeyboardHidUsage = UiKeyboardHidUsage(5);
 
-    /// `UIKit.UILayoutGuide.centerXAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "centerXAnchor"))]
-    pub fn center_x_anchor(&self) -> NsLayoutXAxisAnchor {
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardC`.
+    pub const KEYBOARD_C: UiKeyboardHidUsage = UiKeyboardHidUsage(6);
 
-    /// `UIKit.UILayoutGuide.centerYAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "centerYAnchor"))]
-    pub fn center_y_anchor(&self) -> NsLayoutYAxisAnchor {
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardD`.
+    pub const KEYBOARD_D: UiKeyboardHidUsage = UiKeyboardHidUsage(7);
 
-    /// `UIKit.UILayoutGuide.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiLayoutGuide> {
-        let _ = coder;
-        main.never()
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardE`.
+    pub const KEYBOARD_E: UiKeyboardHidUsage = UiKeyboardHidUsage(8);
 
-    /// `UIKit.UILayoutGuide.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiLayoutGuide {
-        main.never()
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardF`.
+    pub const KEYBOARD_F: UiKeyboardHidUsage = UiKeyboardHidUsage(9);
 
-    /// `UIKit.UILayoutGuide.frame(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frame(in:)"))]
-    pub fn frame(&self, reference_view: &UiView) -> Option<CgRect> {
-        let _ = reference_view;
-        match self.absent {}
-    }
-}
+    /// `UIKit.UIKeyboardHIDUsage.keyboardG`.
+    pub const KEYBOARD_G: UiKeyboardHidUsage = UiKeyboardHidUsage(10);
 
-impl UiLayoutGuide {
-    /// `UIKit.UILayoutGuide.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-}
+    /// `UIKit.UIKeyboardHIDUsage.keyboardH`.
+    pub const KEYBOARD_H: UiKeyboardHidUsage = UiKeyboardHidUsage(11);
 
-/// `any UIKit.UILayoutGuideAspectFitting`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UILayoutGuideAspectFitting")
-)]
-pub struct AnyUiLayoutGuideAspectFitting {
-    pub(crate) absent: Absent,
-}
+    /// `UIKit.UIKeyboardHIDUsage.keyboardI`.
+    pub const KEYBOARD_I: UiKeyboardHidUsage = UiKeyboardHidUsage(12);
 
-impl Clone for AnyUiLayoutGuideAspectFitting {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
+    /// `UIKit.UIKeyboardHIDUsage.keyboardJ`.
+    pub const KEYBOARD_J: UiKeyboardHidUsage = UiKeyboardHidUsage(13);
 
-impl AnyUiLayoutGuideAspectFitting {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiLayoutGuideAspectFitting) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
+    /// `UIKit.UIKeyboardHIDUsage.keyboardK`.
+    pub const KEYBOARD_K: UiKeyboardHidUsage = UiKeyboardHidUsage(14);
 
-/// `UIKit.UILayoutPriority`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UILayoutPriority"))]
-pub struct UiLayoutPriority {
-    pub(crate) absent: Absent,
-}
+    /// `UIKit.UIKeyboardHIDUsage.keyboardL`.
+    pub const KEYBOARD_L: UiKeyboardHidUsage = UiKeyboardHidUsage(15);
 
-impl Clone for UiLayoutPriority {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
+    /// `UIKit.UIKeyboardHIDUsage.keyboardM`.
+    pub const KEYBOARD_M: UiKeyboardHidUsage = UiKeyboardHidUsage(16);
 
-impl UiLayoutPriority {
-    /// `UIKit.UILayoutPriority.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: f32) -> UiLayoutPriority {
-        let _ = raw_value;
-        platform.never()
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardN`.
+    pub const KEYBOARD_N: UiKeyboardHidUsage = UiKeyboardHidUsage(17);
 
-    /// `UIKit.UILayoutPriority.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: f32) -> UiLayoutPriority {
-        let _ = raw_value;
-        platform.never()
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardO`.
+    pub const KEYBOARD_O: UiKeyboardHidUsage = UiKeyboardHidUsage(18);
 
-    /// `UIKit.UILayoutPriority.required`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "required"))]
-    pub fn required(platform: Platform) -> UiLayoutPriority {
-        platform.never()
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardP`.
+    pub const KEYBOARD_P: UiKeyboardHidUsage = UiKeyboardHidUsage(19);
 
-    /// `UIKit.UILayoutPriority.defaultHigh`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultHigh"))]
-    pub fn default_high(platform: Platform) -> UiLayoutPriority {
-        platform.never()
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardQ`.
+    pub const KEYBOARD_Q: UiKeyboardHidUsage = UiKeyboardHidUsage(20);
 
-    /// `UIKit.UILayoutPriority.dragThatCanResizeScene`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "dragThatCanResizeScene")
-    )]
-    pub fn drag_that_can_resize_scene(platform: Platform) -> UiLayoutPriority {
-        platform.never()
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardR`.
+    pub const KEYBOARD_R: UiKeyboardHidUsage = UiKeyboardHidUsage(21);
 
-    /// `UIKit.UILayoutPriority.sceneSizeStayPut`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sceneSizeStayPut"))]
-    pub fn scene_size_stay_put(platform: Platform) -> UiLayoutPriority {
-        platform.never()
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardS`.
+    pub const KEYBOARD_S: UiKeyboardHidUsage = UiKeyboardHidUsage(22);
 
-    /// `UIKit.UILayoutPriority.dragThatCannotResizeScene`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "dragThatCannotResizeScene")
-    )]
-    pub fn drag_that_cannot_resize_scene(platform: Platform) -> UiLayoutPriority {
-        platform.never()
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardT`.
+    pub const KEYBOARD_T: UiKeyboardHidUsage = UiKeyboardHidUsage(23);
 
-    /// `UIKit.UILayoutPriority.defaultLow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultLow"))]
-    pub fn default_low(platform: Platform) -> UiLayoutPriority {
-        platform.never()
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardU`.
+    pub const KEYBOARD_U: UiKeyboardHidUsage = UiKeyboardHidUsage(24);
 
-    /// `UIKit.UILayoutPriority.fittingSizeLevel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fittingSizeLevel"))]
-    pub fn fitting_size_level(platform: Platform) -> UiLayoutPriority {
-        platform.never()
-    }
-}
+    /// `UIKit.UIKeyboardHIDUsage.keyboardV`.
+    pub const KEYBOARD_V: UiKeyboardHidUsage = UiKeyboardHidUsage(25);
 
-/// `any UIKit.UILayoutSupport`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UILayoutSupport", main_actor)
-)]
-pub struct AnyUiLayoutSupport {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
+    /// `UIKit.UIKeyboardHIDUsage.keyboardW`.
+    pub const KEYBOARD_W: UiKeyboardHidUsage = UiKeyboardHidUsage(26);
 
-impl Clone for AnyUiLayoutSupport {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
+    /// `UIKit.UIKeyboardHIDUsage.keyboardX`.
+    pub const KEYBOARD_X: UiKeyboardHidUsage = UiKeyboardHidUsage(27);
 
-impl AnyUiLayoutSupport {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiLayoutSupport) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
+    /// `UIKit.UIKeyboardHIDUsage.keyboardY`.
+    pub const KEYBOARD_Y: UiKeyboardHidUsage = UiKeyboardHidUsage(28);
 
-/// `UIKit.UILegibilityWeight`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UILegibilityWeight"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiLegibilityWeight(pub isize);
+    /// `UIKit.UIKeyboardHIDUsage.keyboardZ`.
+    pub const KEYBOARD_Z: UiKeyboardHidUsage = UiKeyboardHidUsage(29);
 
-impl UiLegibilityWeight {
-    /// `UIKit.UILegibilityWeight.unspecified`.
-    pub const UNSPECIFIED: UiLegibilityWeight = UiLegibilityWeight(-1);
+    /// `UIKit.UIKeyboardHIDUsage.keyboard1`.
+    pub const KEYBOARD_1: UiKeyboardHidUsage = UiKeyboardHidUsage(30);
 
-    /// `UIKit.UILegibilityWeight.regular`.
-    pub const REGULAR: UiLegibilityWeight = UiLegibilityWeight(0);
+    /// `UIKit.UIKeyboardHIDUsage.keyboard2`.
+    pub const KEYBOARD_2: UiKeyboardHidUsage = UiKeyboardHidUsage(31);
 
-    /// `UIKit.UILegibilityWeight.bold`.
-    pub const BOLD: UiLegibilityWeight = UiLegibilityWeight(1);
+    /// `UIKit.UIKeyboardHIDUsage.keyboard3`.
+    pub const KEYBOARD_3: UiKeyboardHidUsage = UiKeyboardHidUsage(32);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboard4`.
+    pub const KEYBOARD_4: UiKeyboardHidUsage = UiKeyboardHidUsage(33);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboard5`.
+    pub const KEYBOARD_5: UiKeyboardHidUsage = UiKeyboardHidUsage(34);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboard6`.
+    pub const KEYBOARD_6: UiKeyboardHidUsage = UiKeyboardHidUsage(35);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboard7`.
+    pub const KEYBOARD_7: UiKeyboardHidUsage = UiKeyboardHidUsage(36);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboard8`.
+    pub const KEYBOARD_8: UiKeyboardHidUsage = UiKeyboardHidUsage(37);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboard9`.
+    pub const KEYBOARD_9: UiKeyboardHidUsage = UiKeyboardHidUsage(38);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboard0`.
+    pub const KEYBOARD_0: UiKeyboardHidUsage = UiKeyboardHidUsage(39);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboardReturnOrEnter`.
+    pub const KEYBOARD_RETURN_OR_ENTER: UiKeyboardHidUsage = UiKeyboardHidUsage(40);
 }

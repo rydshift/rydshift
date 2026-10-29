@@ -3,197 +3,188 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsToolbar {
-    /// `AppKit.NSToolbar.displayMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayMode"))]
-    pub fn display_mode(&self) -> NsToolbarDisplayMode {
+impl NsTextView {
+    /// `AppKit.NSTextView.allowedInputSourceLocales`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedInputSourceLocales"))]
+    pub fn allowed_input_source_locales(&self) -> Option<Vec<String>> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSToolbar.displayMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayMode", set))]
-    pub fn set_display_mode(&self, value: NsToolbarDisplayMode) {
+    /// Sets `AppKit.NSTextView.allowedInputSourceLocales`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowedInputSourceLocales", set)
+    )]
+    pub fn set_allowed_input_source_locales(&self, value: Option<&[&str]>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSToolbar.selectedItemIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedItemIdentifier"))]
-    pub fn selected_item_identifier(&self) -> Option<NsToolbarItemIdentifier> {
+    /// `AppKit.NSTextView.isWritingToolsActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isWritingToolsActive"))]
+    pub fn is_writing_tools_active(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSToolbar.selectedItemIdentifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "selectedItemIdentifier", set)
-    )]
-    pub fn set_selected_item_identifier(&self, value: Option<&NsToolbarItemIdentifier>) {
+    /// `AppKit.NSTextView.writingToolsBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior"))]
+    pub fn writing_tools_behavior(&self) -> NsWritingToolsBehavior {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.writingToolsBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior", set))]
+    pub fn set_writing_tools_behavior(&self, value: NsWritingToolsBehavior) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSToolbar.allowsUserCustomization`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsUserCustomization"))]
-    pub fn allows_user_customization(&self) -> bool {
+    /// `AppKit.NSTextView.allowedWritingToolsResultOptions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowedWritingToolsResultOptions")
+    )]
+    pub fn allowed_writing_tools_result_options(&self) -> NsWritingToolsResultOptions {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSToolbar.allowsUserCustomization`.
+    /// Sets `AppKit.NSTextView.allowedWritingToolsResultOptions`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsUserCustomization", set)
+        rydshift_tool::apple(property = "allowedWritingToolsResultOptions", set)
     )]
-    pub fn set_allows_user_customization(&self, value: bool) {
+    pub fn set_allowed_writing_tools_result_options(&self, value: NsWritingToolsResultOptions) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSToolbar.allowsDisplayModeCustomization`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsDisplayModeCustomization")
-    )]
-    pub fn allows_display_mode_customization(&self) -> bool {
+    /// `AppKit.NSTextView.smartInsertDeleteEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartInsertDeleteEnabled"))]
+    pub fn smart_insert_delete_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSToolbar.allowsDisplayModeCustomization`.
+    /// Sets `AppKit.NSTextView.smartInsertDeleteEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsDisplayModeCustomization", set)
+        rydshift_tool::apple(property = "smartInsertDeleteEnabled", set)
     )]
-    pub fn set_allows_display_mode_customization(&self, value: bool) {
+    pub fn set_smart_insert_delete_enabled(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSToolbar.items`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "items"))]
-    pub fn items(&self) -> Vec<NsToolbarItem> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSToolbar.visibleItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "visibleItems"))]
-    pub fn visible_items(&self) -> Option<Vec<NsToolbarItem>> {
+    /// `AppKit.NSTextView.smartDeleteRange(forProposedRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "smartDeleteRange(forProposedRange:)")
+    )]
+    pub fn smart_delete_range(&self, proposed_char_range: NsRange) -> NsRange {
+        let _ = proposed_char_range;
         match self.absent {}
     }
 }
 
-impl NsToolbar {
-    /// `AppKit.NSToolbar.itemIdentifiers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemIdentifiers"))]
-    pub fn item_identifiers(&self) -> Vec<NsToolbarItemIdentifier> {
+impl NsTextView {
+    /// `AppKit.NSTextView.toggleSmartInsertDelete(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleSmartInsertDelete(_:)"))]
+    pub fn toggle_smart_insert_delete(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSToolbar.itemIdentifiers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemIdentifiers", set))]
-    pub fn set_item_identifiers(&self, value: &[&NsToolbarItemIdentifier]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSToolbar.autosavesConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosavesConfiguration"))]
-    pub fn autosaves_configuration(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSToolbar.autosavesConfiguration`.
+    /// `AppKit.NSTextView.smartInsert(beforeStringFor:replacing:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "autosavesConfiguration", set)
+        rydshift_tool::apple(method = "smartInsert(beforeStringFor:replacing:)")
     )]
-    pub fn set_autosaves_configuration(&self, value: bool) {
-        let _ = value;
+    pub fn smart_insert_before_string_for_replacing(
+        &self,
+        paste_string: &str,
+        char_range_to_replace: NsRange,
+    ) -> Option<String> {
+        let _ = (paste_string, char_range_to_replace);
         match self.absent {}
     }
 
-    /// `AppKit.NSToolbar.validateVisibleItems()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateVisibleItems()"))]
-    pub fn validate_visible_items(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSToolbar.allowsExtensionItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsExtensionItems"))]
-    pub fn allows_extension_items(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSToolbar.allowsExtensionItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsExtensionItems", set))]
-    pub fn set_allows_extension_items(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSToolbar.willAddItemNotification`.
+    /// `AppKit.NSTextView.smartInsert(afterStringFor:replacing:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "willAddItemNotification")
+        rydshift_tool::apple(method = "smartInsert(afterStringFor:replacing:)")
     )]
-    pub fn will_add_item_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn smart_insert_after_string_for_replacing(
+        &self,
+        paste_string: &str,
+        char_range_to_replace: NsRange,
+    ) -> Option<String> {
+        let _ = (paste_string, char_range_to_replace);
+        match self.absent {}
     }
 
-    /// `AppKit.NSToolbar.didRemoveItemNotification`.
+    /// `AppKit.NSTextView.isAutomaticQuoteSubstitutionEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didRemoveItemNotification")
+        rydshift_tool::apple(property = "isAutomaticQuoteSubstitutionEnabled")
     )]
-    pub fn did_remove_item_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-}
-
-/// `any AppKit.NSToolbarDelegate`.
-#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSToolbarDelegate"))]
-pub struct AnyNsToolbarDelegate {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AnyNsToolbarDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    pub fn is_automatic_quote_substitution_enabled(&self) -> bool {
         match self.absent {}
     }
-}
 
-impl AnyNsToolbarDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsToolbarDelegate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyNsToolbarDelegate {
-    /// An object that conforms to `AppKit.NSToolbarDelegate` by `value`'s impl of `NsToolbarDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: NsToolbarDelegate>(main: MainThread, value: T) -> AnyNsToolbarDelegate {
+    /// Sets `AppKit.NSTextView.isAutomaticQuoteSubstitutionEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isAutomaticQuoteSubstitutionEnabled", set)
+    )]
+    pub fn set_is_automatic_quote_substitution_enabled(&self, value: bool) {
         let _ = value;
-        main.never()
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.toggleAutomaticQuoteSubstitution(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "toggleAutomaticQuoteSubstitution(_:)")
+    )]
+    pub fn toggle_automatic_quote_substitution(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.isAutomaticLinkDetectionEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isAutomaticLinkDetectionEnabled")
+    )]
+    pub fn is_automatic_link_detection_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.isAutomaticLinkDetectionEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isAutomaticLinkDetectionEnabled", set)
+    )]
+    pub fn set_is_automatic_link_detection_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.toggleAutomaticLinkDetection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "toggleAutomaticLinkDetection(_:)")
+    )]
+    pub fn toggle_automatic_link_detection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.isAutomaticDataDetectionEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isAutomaticDataDetectionEnabled")
+    )]
+    pub fn is_automatic_data_detection_enabled(&self) -> bool {
+        match self.absent {}
     }
 }
-
-/// `AppKit.NSToolbarDelegate`, which a type conforms to through an adapter: `AnyNsToolbarDelegate::new`.
-#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "AppKit.NSToolbarDelegate"))]
-pub trait NsToolbarDelegate: Sized + 'static {
-    optional_requirement!("toolbarAllowedItemIdentifiers(_:)" fn toolbar_allowed_item_identifiers(&self, main: MainThread, toolbar: NsToolbar) -> Vec<NsToolbarItemIdentifier>);
-    optional_requirement!("toolbarDefaultItemIdentifiers(_:)" fn toolbar_default_item_identifiers(&self, main: MainThread, toolbar: NsToolbar) -> Vec<NsToolbarItemIdentifier>);
-    optional_requirement!("toolbarDidRemoveItem(_:)" fn toolbar_did_remove_item(&self, main: MainThread, notification: Notification));
-    optional_requirement!("toolbar(_:itemForItemIdentifier:willBeInsertedIntoToolbar:)" fn toolbar_item_for_item_identifier_will_be_inserted_into_toolbar(&self, main: MainThread, toolbar: NsToolbar, item_identifier: NsToolbarItemIdentifier, flag: bool) -> Option<NsToolbarItem>);
-    optional_requirement!("toolbar(_:itemIdentifier:canBeInsertedAt:)" fn toolbar_item_identifier_can_be_inserted_at(&self, main: MainThread, toolbar: NsToolbar, item_identifier: NsToolbarItemIdentifier, index: isize) -> bool);
-    optional_requirement!("toolbarSelectableItemIdentifiers(_:)" fn toolbar_selectable_item_identifiers(&self, main: MainThread, toolbar: NsToolbar) -> Vec<NsToolbarItemIdentifier>);
-    optional_requirement!("toolbarWillAddItem(_:)" fn toolbar_will_add_item(&self, main: MainThread, notification: Notification));
-}
-
-/// `AppKit.NSToolbar.DisplayMode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSToolbar.DisplayMode"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsToolbarDisplayMode(pub usize);

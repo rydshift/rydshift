@@ -3,208 +3,180 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextViewportLayoutController {
-    /// `AppKit.NSTextViewportLayoutController.init(textLayoutManager:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textLayoutManager:)"))]
-    pub fn with_text_layout_manager(
-        platform: Platform,
-        text_layout_manager: &NsTextLayoutManager,
-    ) -> NsTextViewportLayoutController {
-        let _ = text_layout_manager;
-        platform.never()
-    }
-
-    /// `AppKit.NSTextViewportLayoutController.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyNsTextViewportLayoutControllerDelegate> {
+impl NsTextView {
+    /// `AppKit.NSTextView.rulerView(_:shouldMove:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:shouldMove:)"))]
+    pub fn ruler_view_should_move(&self, ruler: &NsRulerView, marker: &NsRulerMarker) -> bool {
+        let _ = (ruler, marker);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextViewportLayoutController.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyNsTextViewportLayoutControllerDelegate>) {
-        let _ = value;
+    /// `AppKit.NSTextView.rulerView(_:shouldAdd:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:shouldAdd:)"))]
+    pub fn ruler_view_should_add(&self, ruler: &NsRulerView, marker: &NsRulerMarker) -> bool {
+        let _ = (ruler, marker);
         match self.absent {}
     }
 
-    /// `AppKit.NSTextViewportLayoutController.textLayoutManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textLayoutManager"))]
-    pub fn text_layout_manager(&self) -> Option<NsTextLayoutManager> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextViewportLayoutController.viewportBounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewportBounds"))]
-    pub fn viewport_bounds(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextViewportLayoutController.viewportRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewportRange"))]
-    pub fn viewport_range(&self) -> Option<NsTextRange> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextViewportLayoutController.layoutViewport()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layoutViewport()"))]
-    pub fn layout_viewport(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextViewportLayoutController.relocateViewport(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "relocateViewport(to:)"))]
-    pub fn relocate_viewport(&self, text_location: &AnyNsTextLocation) -> f64 {
-        let _ = text_location;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextViewportLayoutController.adjustViewport(byVerticalOffset:)`.
+    /// `AppKit.NSTextView.rulerView(_:willMove:toLocation:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "adjustViewport(byVerticalOffset:)")
+        rydshift_tool::apple(method = "rulerView(_:willMove:toLocation:)")
     )]
-    pub fn adjust_viewport(&self, vertical_offset: f64) {
-        let _ = vertical_offset;
-        match self.absent {}
-    }
-}
-
-/// `any AppKit.NSTextViewportLayoutControllerDelegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "AppKit.NSTextViewportLayoutControllerDelegate")
-)]
-pub struct AnyNsTextViewportLayoutControllerDelegate {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AnyNsTextViewportLayoutControllerDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl AnyNsTextViewportLayoutControllerDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsTextViewportLayoutControllerDelegate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-/// `AppKit.NSTintConfiguration`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTintConfiguration"))]
-pub struct NsTintConfiguration {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsTintConfiguration {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsTintConfiguration {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    pub fn ruler_view_will_move_to_location(
+        &self,
+        ruler: &NsRulerView,
+        marker: &NsRulerMarker,
+        location: f64,
+    ) -> f64 {
+        let _ = (ruler, marker, location);
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSTintConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTintConfiguration> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTintConfiguration) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsTintConfiguration {
-    /// `AppKit.NSTintConfiguration.default`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
-    pub fn default(platform: Platform) -> NsTintConfiguration {
-        platform.never()
-    }
-
-    /// `AppKit.NSTintConfiguration.monochrome`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "monochrome"))]
-    pub fn monochrome(platform: Platform) -> NsTintConfiguration {
-        platform.never()
-    }
-
-    /// `AppKit.NSTintConfiguration.init(preferredColor:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(preferredColor:)"))]
-    pub fn with_preferred_color(platform: Platform, color: &NsColor) -> NsTintConfiguration {
-        let _ = color;
-        platform.never()
-    }
-
-    /// `AppKit.NSTintConfiguration.init(fixedColor:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(fixedColor:)"))]
-    pub fn with_fixed_color(platform: Platform, color: &NsColor) -> NsTintConfiguration {
-        let _ = color;
-        platform.never()
-    }
-
-    /// `AppKit.NSTintConfiguration.baseTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseTintColor"))]
-    pub fn base_tint_color(&self) -> Option<NsColor> {
+    /// `AppKit.NSTextView.rulerView(_:shouldRemove:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:shouldRemove:)"))]
+    pub fn ruler_view_should_remove(&self, ruler: &NsRulerView, marker: &NsRulerMarker) -> bool {
+        let _ = (ruler, marker);
         match self.absent {}
     }
 
-    /// `AppKit.NSTintConfiguration.equivalentContentTintColor`.
+    /// `AppKit.NSTextView.rulerView(_:willAdd:atLocation:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "equivalentContentTintColor")
+        rydshift_tool::apple(method = "rulerView(_:willAdd:atLocation:)")
     )]
-    pub fn equivalent_content_tint_color(&self) -> Option<NsColor> {
+    pub fn ruler_view_will_add_at_location(
+        &self,
+        ruler: &NsRulerView,
+        marker: &NsRulerMarker,
+        location: f64,
+    ) -> f64 {
+        let _ = (ruler, marker, location);
         match self.absent {}
     }
 
-    /// `AppKit.NSTintConfiguration.adaptsToUserAccentColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "adaptsToUserAccentColor"))]
-    pub fn adapts_to_user_accent_color(&self) -> bool {
+    /// `AppKit.NSTextView.rulerView(_:handleMouseDownWith:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "rulerView(_:handleMouseDownWith:)")
+    )]
+    pub fn ruler_view_handle_mouse_down_with(&self, ruler: &NsRulerView, event: &NsEvent) {
+        let _ = (ruler, event);
         match self.absent {}
     }
 
-    /// `AppKit.NSTintConfiguration.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTintConfiguration> {
-        let _ = coder;
-        platform.never()
+    /// `AppKit.NSTextView.setNeedsDisplay(_:avoidAdditionalLayout:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setNeedsDisplay(_:avoidAdditionalLayout:)")
+    )]
+    pub fn set_needs_display(&self, rect: CgRect, flag: bool) {
+        let _ = (rect, flag);
+        match self.absent {}
     }
 
-    /// `AppKit.NSTintConfiguration.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsTintConfiguration {
-        platform.never()
+    /// `AppKit.NSTextView.shouldDrawInsertionPoint`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldDrawInsertionPoint"))]
+    pub fn should_draw_insertion_point(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSTintConfiguration.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
+    /// `AppKit.NSTextView.drawInsertionPoint(in:color:turnedOn:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "drawInsertionPoint(in:color:turnedOn:)")
+    )]
+    pub fn draw_insertion_point(&self, rect: CgRect, color: &NsColor, flag: bool) {
+        let _ = (rect, color, flag);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.drawBackground(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawBackground(in:)"))]
+    pub fn draw_background(&self, rect: CgRect) {
+        let _ = rect;
         match self.absent {}
     }
 }
 
-impl NsTintConfiguration {
-    /// `AppKit.NSTintConfiguration.supportsSecureCoding`.
+impl NsTextView {
+    /// `AppKit.NSTextView.updateRuler()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateRuler()"))]
+    pub fn update_ruler(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.updateFontPanel()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateFontPanel()"))]
+    pub fn update_font_panel(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.updateDragTypeRegistration()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
+        rydshift_tool::apple(method = "updateDragTypeRegistration()")
     )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
+    pub fn update_drag_type_registration(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.selectionRange(forProposedRange:granularity:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "selectionRange(forProposedRange:granularity:)")
+    )]
+    pub fn selection_range(
+        &self,
+        proposed_char_range: NsRange,
+        granularity: NsSelectionGranularity,
+    ) -> NsRange {
+        let _ = (proposed_char_range, granularity);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.clicked(onLink:at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "clicked(onLink:at:)"))]
+    pub fn clicked(&self, link: &NsObject, char_index: isize) {
+        let _ = (link, char_index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.startSpeaking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startSpeaking(_:)"))]
+    pub fn start_speaking(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.stopSpeaking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stopSpeaking(_:)"))]
+    pub fn stop_speaking(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.setLayoutOrientation(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setLayoutOrientation(_:)"))]
+    pub fn set_layout_orientation(&self, orientation: NsLayoutManagerTextLayoutOrientation) {
+        let _ = orientation;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.changeLayoutOrientation(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "changeLayoutOrientation(_:)"))]
+    pub fn change_layout_orientation(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.characterIndexForInsertion(at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "characterIndexForInsertion(at:)")
+    )]
+    pub fn character_index_for_insertion(&self, point: CgPoint) -> isize {
+        let _ = point;
+        match self.absent {}
     }
 }

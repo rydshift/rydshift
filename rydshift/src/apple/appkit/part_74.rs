@@ -3,177 +3,240 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsBitmapImageRep {
-    /// `AppKit.NSBitmapImageRep.init(cgImage:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgImage:)"))]
-    pub fn with_cg_image(platform: Platform, cg_image: &CgImage) -> NsBitmapImageRep {
-        let _ = cg_image;
+impl NsBindingOption {
+    /// `AppKit.NSBindingOption.displayName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "displayName"))]
+    pub fn display_name(platform: Platform) -> NsBindingOption {
         platform.never()
     }
 
-    /// `AppKit.NSBitmapImageRep.imageReps(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "imageReps(with:)"))]
-    pub fn image_reps(platform: Platform, data: &[u8]) -> Vec<NsImageRep> {
-        let _ = data;
+    /// `AppKit.NSBindingOption.displayPattern`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "displayPattern"))]
+    pub fn display_pattern(platform: Platform) -> NsBindingOption {
         platform.never()
     }
 
-    /// `AppKit.NSBitmapImageRep.init(data:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(data:)"))]
-    pub fn with_data(platform: Platform, data: &[u8]) -> Option<NsBitmapImageRep> {
-        let _ = data;
+    /// `AppKit.NSBindingOption.contentPlacementTag`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "contentPlacementTag")
+    )]
+    pub fn content_placement_tag(platform: Platform) -> NsBindingOption {
         platform.never()
     }
 
-    /// `AppKit.NSBitmapImageRep.isPlanar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPlanar"))]
-    pub fn is_planar(&self) -> bool {
+    /// `AppKit.NSBindingOption.handlesContentAsCompoundValue`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "handlesContentAsCompoundValue")
+    )]
+    pub fn handles_content_as_compound_value(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.insertsNullPlaceholder`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "insertsNullPlaceholder")
+    )]
+    pub fn inserts_null_placeholder(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.invokesSeparatelyWithArrayObjects`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "invokesSeparatelyWithArrayObjects")
+    )]
+    pub fn invokes_separately_with_array_objects(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.multipleValuesPlaceholder`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "multipleValuesPlaceholder")
+    )]
+    pub fn multiple_values_placeholder(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.noSelectionPlaceholder`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "noSelectionPlaceholder")
+    )]
+    pub fn no_selection_placeholder(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.notApplicablePlaceholder`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "notApplicablePlaceholder")
+    )]
+    pub fn not_applicable_placeholder(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.nullPlaceholder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nullPlaceholder"))]
+    pub fn null_placeholder(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+}
+
+impl NsBindingOption {
+    /// `AppKit.NSBindingOption.raisesForNotApplicableKeys`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "raisesForNotApplicableKeys")
+    )]
+    pub fn raises_for_not_applicable_keys(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.predicateFormat`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "predicateFormat"))]
+    pub fn predicate_format(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.selectorName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectorName"))]
+    pub fn selector_name(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.selectsAllWhenSettingContent`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectsAllWhenSettingContent")
+    )]
+    pub fn selects_all_when_setting_content(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.validatesImmediately`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "validatesImmediately")
+    )]
+    pub fn validates_immediately(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.valueTransformerName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "valueTransformerName")
+    )]
+    pub fn value_transformer_name(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.valueTransformer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "valueTransformer"))]
+    pub fn value_transformer(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSBindingSelectionMarker`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSBindingSelectionMarker")
+)]
+pub struct NsBindingSelectionMarker {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsBindingSelectionMarker {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsBindingSelectionMarker {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSBitmapImageRep.samplesPerPixel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "samplesPerPixel"))]
-    pub fn samples_per_pixel(&self) -> isize {
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSBindingSelectionMarker`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsBindingSelectionMarker> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSBitmapImageRep.bitsPerPixel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bitsPerPixel"))]
-    pub fn bits_per_pixel(&self) -> isize {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsBindingSelectionMarker) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `AppKit.NSBitmapImageRep.bytesPerRow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bytesPerRow"))]
-    pub fn bytes_per_row(&self) -> isize {
-        match self.absent {}
+impl NsBindingSelectionMarker {
+    /// `AppKit.NSBindingSelectionMarker.multipleValues`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "multipleValues"))]
+    pub fn multiple_values(platform: Platform) -> NsBindingSelectionMarker {
+        platform.never()
     }
 
-    /// `AppKit.NSBitmapImageRep.bytesPerPlane`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bytesPerPlane"))]
-    pub fn bytes_per_plane(&self) -> isize {
-        match self.absent {}
+    /// `AppKit.NSBindingSelectionMarker.noSelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "noSelection"))]
+    pub fn no_selection(platform: Platform) -> NsBindingSelectionMarker {
+        platform.never()
     }
 
-    /// `AppKit.NSBitmapImageRep.numberOfPlanes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfPlanes"))]
-    pub fn number_of_planes(&self) -> isize {
-        match self.absent {}
+    /// `AppKit.NSBindingSelectionMarker.notApplicable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "notApplicable"))]
+    pub fn not_applicable(platform: Platform) -> NsBindingSelectionMarker {
+        platform.never()
     }
+}
 
-    /// `AppKit.NSBitmapImageRep.bitmapFormat`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bitmapFormat"))]
-    pub fn bitmap_format(&self) -> NsBitmapImageRepFormat {
+/// `AppKit.NSBitmapImageRep`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSBitmapImageRep"))]
+pub struct NsBitmapImageRep {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsBitmapImageRep {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl NsBitmapImageRep {
-    /// `AppKit.NSBitmapImageRep.setCompression(_:factor:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setCompression(_:factor:)"))]
-    pub fn set_compression(&self, compression: NsBitmapImageRepTiffCompression, factor: f32) {
-        let _ = (compression, factor);
+    /// The value as a `AppKit.NSImageRep`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_image_rep(&self) -> NsImageRep {
         match self.absent {}
     }
 
-    /// `AppKit.NSBitmapImageRep.tiffRepresentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tiffRepresentation"))]
-    pub fn tiff_representation(&self) -> Option<Vec<u8>> {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSBitmapImageRep.tiffRepresentation(using:factor:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tiffRepresentation(using:factor:)")
-    )]
-    pub fn tiff_representation_using_factor(
-        &self,
-        comp: NsBitmapImageRepTiffCompression,
-        factor: f32,
-    ) -> Option<Vec<u8>> {
-        let _ = (comp, factor);
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSBitmapImageRep`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsBitmapImageRep> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSBitmapImageRep.tiffRepresentationOfImageReps(in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "tiffRepresentationOfImageReps(in:)")
-    )]
-    pub fn tiff_representation_of_image_reps_in(
-        platform: Platform,
-        array: &[&NsImageRep],
-    ) -> Option<Vec<u8>> {
-        let _ = array;
-        platform.never()
-    }
-
-    /// `AppKit.NSBitmapImageRep.tiffRepresentationOfImageReps(in:using:factor:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "tiffRepresentationOfImageReps(in:using:factor:)")
-    )]
-    pub fn tiff_representation_of_image_reps_in_using_factor(
-        platform: Platform,
-        array: &[&NsImageRep],
-        comp: NsBitmapImageRepTiffCompression,
-        factor: f32,
-    ) -> Option<Vec<u8>> {
-        let _ = (array, comp, factor);
-        platform.never()
-    }
-
-    /// `AppKit.NSBitmapImageRep.localizedName(forTIFFCompressionType:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "localizedName(forTIFFCompressionType:)")
-    )]
-    pub fn localized_name(
-        platform: Platform,
-        compression: NsBitmapImageRepTiffCompression,
-    ) -> Option<String> {
-        let _ = compression;
-        platform.never()
-    }
-
-    /// `AppKit.NSBitmapImageRep.canBeCompressed(using:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canBeCompressed(using:)"))]
-    pub fn can_be_compressed(&self, compression: NsBitmapImageRepTiffCompression) -> bool {
-        let _ = compression;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBitmapImageRep.colorize(byMappingGray:to:blackMapping:whiteMapping:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "colorize(byMappingGray:to:blackMapping:whiteMapping:)")
-    )]
-    pub fn colorize(
-        &self,
-        mid_point: f64,
-        mid_point_color: Option<&NsColor>,
-        shadow_color: Option<&NsColor>,
-        light_color: Option<&NsColor>,
-    ) {
-        let _ = (mid_point, mid_point_color, shadow_color, light_color);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBitmapImageRep.incrementalLoad(from:complete:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "incrementalLoad(from:complete:)")
-    )]
-    pub fn incremental_load(&self, data: &[u8], complete: bool) -> isize {
-        let _ = (data, complete);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBitmapImageRep.setColor(_:atX:y:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setColor(_:atX:y:)"))]
-    pub fn set_color(&self, color: &NsColor, x: isize, y: isize) {
-        let _ = (color, x, y);
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsBitmapImageRep) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

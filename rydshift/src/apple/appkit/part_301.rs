@@ -3,257 +3,158 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPopover {
-    /// Sets `AppKit.NSPopover.hasFullSizeContent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasFullSizeContent", set))]
-    pub fn set_has_full_size_content(&self, value: bool) {
+impl NsPickerTouchBarItem {
+    /// `AppKit.NSPickerTouchBarItem.selectionMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionMode"))]
+    pub fn selection_mode(&self) -> NsPickerTouchBarItemSelectionMode {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPickerTouchBarItem.selectionMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionMode", set))]
+    pub fn set_selection_mode(&self, value: NsPickerTouchBarItemSelectionMode) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.show(relativeTo:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "show(relativeTo:)"))]
-    pub fn show(&self, toolbar_item: &NsToolbarItem) {
-        let _ = toolbar_item;
+    /// `AppKit.NSPickerTouchBarItem.numberOfOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfOptions"))]
+    pub fn number_of_options(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.performClose(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performClose(_:)"))]
-    pub fn perform_close(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// Sets `AppKit.NSPickerTouchBarItem.numberOfOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfOptions", set))]
+    pub fn set_number_of_options(&self, value: isize) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.close()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
-    pub fn close(&self) {
+    /// `AppKit.NSPickerTouchBarItem.setImage(_:at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setImage(_:at:)"))]
+    pub fn set_image(&self, image: Option<&NsImage>, index: isize) {
+        let _ = (image, index);
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.closeReasonUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "closeReasonUserInfoKey")
-    )]
-    pub fn close_reason_user_info_key(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `AppKit.NSPopover.willShowNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willShowNotification")
-    )]
-    pub fn will_show_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSPopover.didShowNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didShowNotification")
-    )]
-    pub fn did_show_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSPopover.willCloseNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willCloseNotification")
-    )]
-    pub fn will_close_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSPopover.didCloseNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didCloseNotification")
-    )]
-    pub fn did_close_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSPopover.accessibilityLayoutPoint(forScreenPoint:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityLayoutPoint(forScreenPoint:)")
-    )]
-    pub fn accessibility_layout_point(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
-        match self.absent {}
-    }
-}
-
-impl NsPopover {
-    /// `AppKit.NSPopover.accessibilityLayoutSize(forScreenSize:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityLayoutSize(forScreenSize:)")
-    )]
-    pub fn accessibility_layout_size(&self, size: CgSize) -> CgSize {
-        let _ = size;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityScreenPoint(forLayoutPoint:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityScreenPoint(forLayoutPoint:)")
-    )]
-    pub fn accessibility_screen_point(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityScreenSize(forLayoutSize:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityScreenSize(forLayoutSize:)")
-    )]
-    pub fn accessibility_screen_size(&self, size: CgSize) -> CgSize {
-        let _ = size;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityAttributedString(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityAttributedString(for:)")
-    )]
-    pub fn accessibility_attributed_string(&self, range: NsRange) -> Option<NsAttributedString> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityRange(forLine:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityRange(forLine:)")
-    )]
-    pub fn accessibility_range_for_line(&self, line: isize) -> NsRange {
-        let _ = line;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityString(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityString(for:)"))]
-    pub fn accessibility_string(&self, range: NsRange) -> Option<String> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityRange(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRange(for:)"))]
-    pub fn accessibility_range_for(&self, point: CgPoint) -> NsRange {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityFrame(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFrame(for:)"))]
-    pub fn accessibility_frame_for(&self, range: NsRange) -> CgRect {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityRTF(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRTF(for:)"))]
-    pub fn accessibility_rtf(&self, range: NsRange) -> Option<Vec<u8>> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityStyleRange(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityStyleRange(for:)")
-    )]
-    pub fn accessibility_style_range(&self, index: isize) -> NsRange {
-        let _ = index;
-        match self.absent {}
-    }
-}
-
-impl NsPopover {
-    /// `AppKit.NSPopover.accessibilityLine(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLine(for:)"))]
-    pub fn accessibility_line(&self, index: isize) -> isize {
+    /// `AppKit.NSPickerTouchBarItem.image(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "image(at:)"))]
+    pub fn image(&self, index: isize) -> Option<NsImage> {
         let _ = index;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.accessibilityPerformCancel()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformCancel()")
-    )]
-    pub fn accessibility_perform_cancel(&self) -> bool {
+    /// `AppKit.NSPickerTouchBarItem.setLabel(_:at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setLabel(_:at:)"))]
+    pub fn set_label(&self, label: &str, index: isize) {
+        let _ = (label, index);
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.accessibilityPerformConfirm()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformConfirm()")
-    )]
-    pub fn accessibility_perform_confirm(&self) -> bool {
+    /// `AppKit.NSPickerTouchBarItem.label(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "label(at:)"))]
+    pub fn label(&self, index: isize) -> Option<String> {
+        let _ = index;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.accessibilityPerformDecrement()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformDecrement()")
-    )]
-    pub fn accessibility_perform_decrement(&self) -> bool {
+    /// `AppKit.NSPickerTouchBarItem.isEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
+    pub fn is_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.accessibilityPerformDelete()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformDelete()")
-    )]
-    pub fn accessibility_perform_delete(&self) -> bool {
+    /// Sets `AppKit.NSPickerTouchBarItem.isEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
+    pub fn set_is_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsPickerTouchBarItem {
+    /// `AppKit.NSPickerTouchBarItem.setEnabled(_:at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setEnabled(_:at:)"))]
+    pub fn set_enabled(&self, enabled: bool, index: isize) {
+        let _ = (enabled, index);
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.accessibilityPerformIncrement()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformIncrement()")
-    )]
-    pub fn accessibility_perform_increment(&self) -> bool {
+    /// `AppKit.NSPickerTouchBarItem.isEnabled(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEnabled(at:)"))]
+    pub fn is_enabled_at(&self, index: isize) -> bool {
+        let _ = index;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.accessibilityPerformPick()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityPerformPick()"))]
-    pub fn accessibility_perform_pick(&self) -> bool {
+    /// `AppKit.NSPickerTouchBarItem.customizationLabel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel"))]
+    pub fn customization_label(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.accessibilityPerformPress()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityPerformPress()"))]
-    pub fn accessibility_perform_press(&self) -> bool {
+    /// Sets `AppKit.NSPickerTouchBarItem.customizationLabel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel", set))]
+    pub fn set_customization_label(&self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.accessibilityPerformRaise()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityPerformRaise()"))]
-    pub fn accessibility_perform_raise(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSPickerTouchBarItem.init(identifier:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
+    pub fn with_identifier(
+        main: MainThread,
+        identifier: &NsTouchBarItemIdentifier,
+    ) -> NsPickerTouchBarItem {
+        let _ = identifier;
+        main.never()
     }
 
-    /// `AppKit.NSPopover.accessibilityPerformShowAlternateUI()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformShowAlternateUI()")
-    )]
-    pub fn accessibility_perform_show_alternate_ui(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSPickerTouchBarItem.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsPickerTouchBarItem> {
+        let _ = coder;
+        main.never()
     }
+}
+
+/// `AppKit.NSPickerTouchBarItem.ControlRepresentation`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSPickerTouchBarItem.ControlRepresentation")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsPickerTouchBarItemControlRepresentation(pub isize);
+
+impl NsPickerTouchBarItemControlRepresentation {
+    /// `AppKit.NSPickerTouchBarItem.ControlRepresentation.automatic`.
+    pub const AUTOMATIC: NsPickerTouchBarItemControlRepresentation =
+        NsPickerTouchBarItemControlRepresentation(0);
+
+    /// `AppKit.NSPickerTouchBarItem.ControlRepresentation.expanded`.
+    pub const EXPANDED: NsPickerTouchBarItemControlRepresentation =
+        NsPickerTouchBarItemControlRepresentation(1);
+
+    /// `AppKit.NSPickerTouchBarItem.ControlRepresentation.collapsed`.
+    pub const COLLAPSED: NsPickerTouchBarItemControlRepresentation =
+        NsPickerTouchBarItemControlRepresentation(2);
+}
+
+/// `AppKit.NSPickerTouchBarItem.SelectionMode`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSPickerTouchBarItem.SelectionMode")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsPickerTouchBarItemSelectionMode(pub isize);
+
+impl NsPickerTouchBarItemSelectionMode {
+    /// `AppKit.NSPickerTouchBarItem.SelectionMode.selectOne`.
+    pub const SELECT_ONE: NsPickerTouchBarItemSelectionMode = NsPickerTouchBarItemSelectionMode(0);
+
+    /// `AppKit.NSPickerTouchBarItem.SelectionMode.selectAny`.
+    pub const SELECT_ANY: NsPickerTouchBarItemSelectionMode = NsPickerTouchBarItemSelectionMode(1);
+
+    /// `AppKit.NSPickerTouchBarItem.SelectionMode.momentary`.
+    pub const MOMENTARY: NsPickerTouchBarItemSelectionMode = NsPickerTouchBarItemSelectionMode(2);
 }

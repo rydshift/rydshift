@@ -3,261 +3,234 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTableView {
-    /// `AppKit.NSTableView.textView(_:willChangeSelectionFromCharacterRange:toCharacterRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "textView(_:willChangeSelectionFromCharacterRange:toCharacterRange:)"
-        )
-    )]
-    pub fn text_view_will_change_selection_from_character_range_to_character_range(
-        &self,
-        text_view: &NsTextView,
-        old_selected_char_range: NsRange,
-        new_selected_char_range: NsRange,
-    ) -> NsRange {
-        let _ = (text_view, old_selected_char_range, new_selected_char_range);
+impl NsTableRowView {
+    /// `AppKit.NSTableRowView.selectionHighlightStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionHighlightStyle"))]
+    pub fn selection_highlight_style(&self) -> NsTableViewSelectionHighlightStyle {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.textView(_:willChangeSelectionFromCharacterRanges:toCharacterRanges:)`.
+    /// Sets `AppKit.NSTableRowView.selectionHighlightStyle`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "textView(_:willChangeSelectionFromCharacterRanges:toCharacterRanges:)"
-        )
+        rydshift_tool::apple(property = "selectionHighlightStyle", set)
     )]
-    pub fn text_view_will_change_selection_from_character_ranges_to_character_ranges(
-        &self,
-        text_view: &NsTextView,
-        old_selected_char_ranges: &[&NsValue],
-        new_selected_char_ranges: &[&NsValue],
-    ) -> Vec<NsValue> {
-        let _ = (
-            text_view,
-            old_selected_char_ranges,
-            new_selected_char_ranges,
-        );
+    pub fn set_selection_highlight_style(&self, value: NsTableViewSelectionHighlightStyle) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.textView(_:shouldChangeTextInRanges:replacementStrings:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textView(_:shouldChangeTextInRanges:replacementStrings:)")
-    )]
-    pub fn text_view_should_change_text_in_ranges_replacement_strings(
-        &self,
-        text_view: &NsTextView,
-        affected_ranges: &[&NsValue],
-        replacement_strings: Option<&[&str]>,
-    ) -> bool {
-        let _ = (text_view, affected_ranges, replacement_strings);
+    /// `AppKit.NSTableRowView.isEmphasized`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEmphasized"))]
+    pub fn is_emphasized(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.textViewDidChangeSelection(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textViewDidChangeSelection(_:)")
-    )]
-    pub fn text_view_did_change_selection(&self, notification: &Notification) {
-        let _ = notification;
+    /// Sets `AppKit.NSTableRowView.isEmphasized`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEmphasized", set))]
+    pub fn set_is_emphasized(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.textViewDidChangeTypingAttributes(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textViewDidChangeTypingAttributes(_:)")
-    )]
-    pub fn text_view_did_change_typing_attributes(&self, notification: &Notification) {
-        let _ = notification;
+    /// `AppKit.NSTableRowView.isGroupRowStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isGroupRowStyle"))]
+    pub fn is_group_row_style(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.textView(_:willDisplayToolTip:forCharacterAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textView(_:willDisplayToolTip:forCharacterAt:)")
-    )]
-    pub fn text_view_will_display_tool_tip_for_character_at(
-        &self,
-        text_view: &NsTextView,
-        tooltip: &str,
-        character_index: isize,
-    ) -> Option<String> {
-        let _ = (text_view, tooltip, character_index);
+    /// Sets `AppKit.NSTableRowView.isGroupRowStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isGroupRowStyle", set))]
+    pub fn set_is_group_row_style(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.textView(_:shouldChangeTextIn:replacementString:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textView(_:shouldChangeTextIn:replacementString:)")
-    )]
-    pub fn text_view_should_change_text_in_replacement_string(
-        &self,
-        text_view: &NsTextView,
-        affected_char_range: NsRange,
-        replacement_string: Option<&str>,
-    ) -> bool {
-        let _ = (text_view, affected_char_range, replacement_string);
+    /// `AppKit.NSTableRowView.isSelected`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected"))]
+    pub fn is_selected(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.textView(_:shouldSetSpellingState:range:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textView(_:shouldSetSpellingState:range:)")
-    )]
-    pub fn text_view_should_set_spelling_state_range(
-        &self,
-        text_view: &NsTextView,
-        value: isize,
-        affected_char_range: NsRange,
-    ) -> isize {
-        let _ = (text_view, value, affected_char_range);
+    /// Sets `AppKit.NSTableRowView.isSelected`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected", set))]
+    pub fn set_is_selected(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.textView(_:menu:for:at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textView(_:menu:for:at:)"))]
-    pub fn text_view_menu_for_at(
-        &self,
-        view: &NsTextView,
-        menu: &NsMenu,
-        event: &NsEvent,
-        char_index: isize,
-    ) -> Option<NsMenu> {
-        let _ = (view, menu, event, char_index);
+    /// `AppKit.NSTableRowView.isPreviousRowSelected`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPreviousRowSelected"))]
+    pub fn is_previous_row_selected(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.textView(_:urlForContentsOf:at:)`.
+    /// Sets `AppKit.NSTableRowView.isPreviousRowSelected`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "textView(_:urlForContentsOf:at:)")
+        rydshift_tool::apple(property = "isPreviousRowSelected", set)
     )]
-    pub fn text_view_url_for_contents_of_at(
-        &self,
-        text_view: &NsTextView,
-        text_attachment: &NsTextAttachment,
-        char_index: isize,
-    ) -> Option<Url> {
-        let _ = (text_view, text_attachment, char_index);
+    pub fn set_is_previous_row_selected(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsTableView {
-    /// `AppKit.NSTableView.textView(_:willShow:forItems:)`.
+impl NsTableRowView {
+    /// `AppKit.NSTableRowView.isNextRowSelected`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isNextRowSelected"))]
+    pub fn is_next_row_selected(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTableRowView.isNextRowSelected`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isNextRowSelected", set))]
+    pub fn set_is_next_row_selected(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableRowView.isFloating`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFloating"))]
+    pub fn is_floating(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTableRowView.isFloating`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFloating", set))]
+    pub fn set_is_floating(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableRowView.isTargetForDropOperation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTargetForDropOperation"))]
+    pub fn is_target_for_drop_operation(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTableRowView.isTargetForDropOperation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "textView(_:willShow:forItems:)")
+        rydshift_tool::apple(property = "isTargetForDropOperation", set)
     )]
-    pub fn text_view_will_show_for_items(
+    pub fn set_is_target_for_drop_operation(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableRowView.draggingDestinationFeedbackStyle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "draggingDestinationFeedbackStyle")
+    )]
+    pub fn dragging_destination_feedback_style(
         &self,
-        text_view: &NsTextView,
-        service_picker: &NsSharingServicePicker,
-        items: &[&NsObject],
-    ) -> Option<NsSharingServicePicker> {
-        let _ = (text_view, service_picker, items);
+    ) -> NsTableViewDraggingDestinationFeedbackStyle {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.undoManager(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "undoManager(for:)"))]
-    pub fn undo_manager(&self, view: &NsTextView) -> Option<UndoManager> {
-        let _ = view;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.textView(_:shouldUpdateTouchBarItemIdentifiers:)`.
+    /// Sets `AppKit.NSTableRowView.draggingDestinationFeedbackStyle`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "textView(_:shouldUpdateTouchBarItemIdentifiers:)")
+        rydshift_tool::apple(property = "draggingDestinationFeedbackStyle", set)
     )]
-    pub fn text_view_should_update_touch_bar_item_identifiers(
+    pub fn set_dragging_destination_feedback_style(
         &self,
-        text_view: &NsTextView,
-        identifiers: &[&NsTouchBarItemIdentifier],
-    ) -> Vec<NsTouchBarItemIdentifier> {
-        let _ = (text_view, identifiers);
+        value: NsTableViewDraggingDestinationFeedbackStyle,
+    ) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.textView(_:candidates:forSelectedRange:)`.
+    /// `AppKit.NSTableRowView.indentationForDropOperation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "textView(_:candidates:forSelectedRange:)")
+        rydshift_tool::apple(property = "indentationForDropOperation")
     )]
-    pub fn text_view_candidates_for_selected_range(
-        &self,
-        text_view: &NsTextView,
-        candidates: &[&NsTextCheckingResult],
-        selected_range: NsRange,
-    ) -> Vec<NsTextCheckingResult> {
-        let _ = (text_view, candidates, selected_range);
+    pub fn indentation_for_drop_operation(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.textView(_:shouldSelectCandidateAt:)`.
+    /// Sets `AppKit.NSTableRowView.indentationForDropOperation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "textView(_:shouldSelectCandidateAt:)")
+        rydshift_tool::apple(property = "indentationForDropOperation", set)
     )]
-    pub fn text_view_should_select_candidate_at(
-        &self,
-        text_view: &NsTextView,
-        index: isize,
-    ) -> bool {
-        let _ = (text_view, index);
+    pub fn set_indentation_for_drop_operation(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsTableRowView {
+    /// `AppKit.NSTableRowView.interiorBackgroundStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "interiorBackgroundStyle"))]
+    pub fn interior_background_style(&self) -> NsViewBackgroundStyle {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.textViewWritingToolsWillBegin(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textViewWritingToolsWillBegin(_:)")
-    )]
-    pub fn text_view_writing_tools_will_begin(&self, text_view: &NsTextView) {
-        let _ = text_view;
+    /// `AppKit.NSTableRowView.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> NsColor {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.textViewWritingToolsDidEnd(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textViewWritingToolsDidEnd(_:)")
-    )]
-    pub fn text_view_writing_tools_did_end(&self, text_view: &NsTextView) {
-        let _ = text_view;
+    /// Sets `AppKit.NSTableRowView.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&self, value: &NsColor) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.textView(_:writingToolsIgnoredRangesInEnclosingRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textView(_:writingToolsIgnoredRangesInEnclosingRange:)")
-    )]
-    pub fn text_view_writing_tools_ignored_ranges_in_enclosing_range(
-        &self,
-        text_view: &NsTextView,
-        enclosing_range: NsRange,
-    ) -> Vec<NsValue> {
-        let _ = (text_view, enclosing_range);
+    /// `AppKit.NSTableRowView.drawBackground(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawBackground(in:)"))]
+    pub fn draw_background(&self, dirty_rect: CgRect) {
+        let _ = dirty_rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.validateUserInterfaceItem(_:)`.
+    /// `AppKit.NSTableRowView.drawSelection(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawSelection(in:)"))]
+    pub fn draw_selection(&self, dirty_rect: CgRect) {
+        let _ = dirty_rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableRowView.drawSeparator(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawSeparator(in:)"))]
+    pub fn draw_separator(&self, dirty_rect: CgRect) {
+        let _ = dirty_rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableRowView.drawDraggingDestinationFeedback(in:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "validateUserInterfaceItem(_:)")
+        rydshift_tool::apple(method = "drawDraggingDestinationFeedback(in:)")
     )]
-    pub fn validate_user_interface_item(&self, item: &AnyNsValidatedUserInterfaceItem) -> bool {
-        let _ = item;
+    pub fn draw_dragging_destination_feedback(&self, dirty_rect: CgRect) {
+        let _ = dirty_rect;
         match self.absent {}
+    }
+
+    /// `AppKit.NSTableRowView.numberOfColumns`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfColumns"))]
+    pub fn number_of_columns(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableRowView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsTableRowView {
+        let _ = frame_rect;
+        main.never()
+    }
+
+    /// `AppKit.NSTableRowView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsTableRowView> {
+        let _ = coder;
+        main.never()
     }
 }

@@ -3,202 +3,189 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsString {
-    /// `Foundation.NSString.readableTypes(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "readableTypes(for:)", module = "AppKit")
-    )]
-    pub fn readable_types(
-        platform: Platform,
-        pasteboard: &NsPasteboard,
-    ) -> Vec<NsPasteboardPasteboardType> {
-        let _ = pasteboard;
-        platform.never()
-    }
+impl NsWritingDirection {
+    /// `AppKit.NSWritingDirection.natural`.
+    pub const NATURAL: NsWritingDirection = NsWritingDirection(-1);
 
-    /// `Foundation.NSString.readingOptions(forType:pasteboard:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "readingOptions(forType:pasteboard:)",
-            module = "AppKit"
-        )
-    )]
-    pub fn reading_options(
-        platform: Platform,
-        type_: &NsPasteboardPasteboardType,
-        pasteboard: &NsPasteboard,
-    ) -> NsPasteboardReadingOptions {
-        let _ = (type_, pasteboard);
-        platform.never()
-    }
+    /// `AppKit.NSWritingDirection.leftToRight`.
+    pub const LEFT_TO_RIGHT: NsWritingDirection = NsWritingDirection(0);
 
-    /// `Foundation.NSString.init(pasteboardPropertyList:ofType:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(pasteboardPropertyList:ofType:)", module = "AppKit")
-    )]
-    pub fn with_pasteboard_property_list_of_type(
-        platform: Platform,
-        property_list: &NsObject,
-        type_: &NsPasteboardPasteboardType,
-    ) -> Option<NsString> {
-        let _ = (property_list, type_);
-        platform.never()
-    }
+    /// `AppKit.NSWritingDirection.rightToLeft`.
+    pub const RIGHT_TO_LEFT: NsWritingDirection = NsWritingDirection(1);
+}
 
-    /// `Foundation.NSString.writableTypes(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "writableTypes(for:)", module = "AppKit")
-    )]
-    pub fn writable_types(&self, pasteboard: &NsPasteboard) -> Vec<NsPasteboardPasteboardType> {
-        let _ = pasteboard;
-        match self.absent {}
-    }
+/// `AppKit.NSWritingDirectionFormatType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSWritingDirectionFormatType")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWritingDirectionFormatType(pub isize);
 
-    /// `Foundation.NSString.writingOptions(forType:pasteboard:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "writingOptions(forType:pasteboard:)", module = "AppKit")
-    )]
-    pub fn writing_options(
-        &self,
-        type_: &NsPasteboardPasteboardType,
-        pasteboard: &NsPasteboard,
-    ) -> NsPasteboardWritingOptions {
-        let _ = (type_, pasteboard);
+impl NsWritingDirectionFormatType {
+    /// `AppKit.NSWritingDirectionFormatType.embedding`.
+    pub const EMBEDDING: NsWritingDirectionFormatType = NsWritingDirectionFormatType(0);
+
+    /// `AppKit.NSWritingDirectionFormatType.override`.
+    pub const OVERRIDE: NsWritingDirectionFormatType = NsWritingDirectionFormatType(2);
+}
+
+/// `AppKit.NSWritingToolsBehavior`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSWritingToolsBehavior"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWritingToolsBehavior(pub isize);
+
+impl NsWritingToolsBehavior {
+    /// `AppKit.NSWritingToolsBehavior.none`.
+    pub const NONE: NsWritingToolsBehavior = NsWritingToolsBehavior(-1);
+
+    /// `AppKit.NSWritingToolsBehavior.default`.
+    pub const DEFAULT: NsWritingToolsBehavior = NsWritingToolsBehavior(0);
+
+    /// `AppKit.NSWritingToolsBehavior.complete`.
+    pub const COMPLETE: NsWritingToolsBehavior = NsWritingToolsBehavior(1);
+
+    /// `AppKit.NSWritingToolsBehavior.limited`.
+    pub const LIMITED: NsWritingToolsBehavior = NsWritingToolsBehavior(2);
+}
+
+/// `AppKit.NSWritingToolsResultOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSWritingToolsResultOptions", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWritingToolsResultOptions(pub usize);
+
+impl std::ops::BitOr for NsWritingToolsResultOptions {
+    type Output = NsWritingToolsResultOptions;
+
+    fn bitor(self, other: NsWritingToolsResultOptions) -> NsWritingToolsResultOptions {
+        NsWritingToolsResultOptions(self.0 | other.0)
+    }
+}
+
+impl NsWritingToolsResultOptions {
+    /// `AppKit.NSWritingToolsResultOptions.plainText`.
+    pub const PLAIN_TEXT: NsWritingToolsResultOptions = NsWritingToolsResultOptions(1);
+
+    /// `AppKit.NSWritingToolsResultOptions.richText`.
+    pub const RICH_TEXT: NsWritingToolsResultOptions = NsWritingToolsResultOptions(2);
+
+    /// `AppKit.NSWritingToolsResultOptions.list`.
+    pub const LIST: NsWritingToolsResultOptions = NsWritingToolsResultOptions(4);
+
+    /// `AppKit.NSWritingToolsResultOptions.table`.
+    pub const TABLE: NsWritingToolsResultOptions = NsWritingToolsResultOptions(8);
+
+    /// `AppKit.NSWritingToolsResultOptions.presentationIntent`.
+    pub const PRESENTATION_INTENT: NsWritingToolsResultOptions = NsWritingToolsResultOptions(16);
+}
+
+/// `AppKit.NSATSTypesetter`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSATSTypesetter"))]
+pub struct NsatsTypesetter {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsatsTypesetter {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl Nsurl {
-    /// `Foundation.NSURL.init(from:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(from:)", module = "AppKit")
-    )]
-    pub fn with_from(platform: Platform, paste_board: &NsPasteboard) -> Option<Nsurl> {
-        let _ = paste_board;
-        platform.never()
-    }
-
-    /// `Foundation.NSURL.write(to:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "write(to:)", module = "AppKit")
-    )]
-    pub fn write(&self, paste_board: &NsPasteboard) {
-        let _ = paste_board;
+impl NsatsTypesetter {
+    /// The value as a `AppKit.NSTypesetter`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_typesetter(&self) -> NsTypesetter {
         match self.absent {}
     }
 
-    /// `Foundation.NSURL.readableTypes(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "readableTypes(for:)", module = "AppKit")
-    )]
-    pub fn readable_types(
-        platform: Platform,
-        pasteboard: &NsPasteboard,
-    ) -> Vec<NsPasteboardPasteboardType> {
-        let _ = pasteboard;
-        platform.never()
-    }
-
-    /// `Foundation.NSURL.readingOptions(forType:pasteboard:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "readingOptions(forType:pasteboard:)",
-            module = "AppKit"
-        )
-    )]
-    pub fn reading_options(
-        platform: Platform,
-        type_: &NsPasteboardPasteboardType,
-        pasteboard: &NsPasteboard,
-    ) -> NsPasteboardReadingOptions {
-        let _ = (type_, pasteboard);
-        platform.never()
-    }
-
-    /// `Foundation.NSURL.init(pasteboardPropertyList:ofType:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(pasteboardPropertyList:ofType:)", module = "AppKit")
-    )]
-    pub fn with_pasteboard_property_list_of_type(
-        platform: Platform,
-        property_list: &NsObject,
-        type_: &NsPasteboardPasteboardType,
-    ) -> Option<Nsurl> {
-        let _ = (property_list, type_);
-        platform.never()
-    }
-
-    /// `Foundation.NSURL.writableTypes(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "writableTypes(for:)", module = "AppKit")
-    )]
-    pub fn writable_types(&self, pasteboard: &NsPasteboard) -> Vec<NsPasteboardPasteboardType> {
-        let _ = pasteboard;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `Foundation.NSURL.writingOptions(forType:pasteboard:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "writingOptions(forType:pasteboard:)", module = "AppKit")
-    )]
-    pub fn writing_options(
-        &self,
-        type_: &NsPasteboardPasteboardType,
-        pasteboard: &NsPasteboard,
-    ) -> NsPasteboardWritingOptions {
-        let _ = (type_, pasteboard);
+    /// The value, where `object` is a `AppKit.NSATSTypesetter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsatsTypesetter> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsatsTypesetter) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl RunLoopMode {
-    /// `Foundation.RunLoop.Mode.modalPanel`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "modalPanel", module = "AppKit")
-    )]
-    pub fn modal_panel(platform: Platform) -> RunLoopMode {
+impl NsatsTypesetter {
+    /// `AppKit.NSATSTypesetter.shared`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
+    pub fn shared(platform: Platform) -> NsatsTypesetter {
         platform.never()
     }
 
-    /// `Foundation.RunLoop.Mode.eventTracking`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "eventTracking", module = "AppKit")
-    )]
-    pub fn event_tracking(platform: Platform) -> RunLoopMode {
-        platform.never()
-    }
-}
-
-impl UrlResourceValues {
-    /// `Foundation.URLResourceValues.labelColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "labelColor", module = "AppKit")
-    )]
-    pub fn label_color(&self) -> Option<NsColor> {
+    /// `AppKit.NSATSTypesetter.usesFontLeading`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFontLeading"))]
+    pub fn uses_font_leading(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.customIcon`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "customIcon", module = "AppKit")
-    )]
-    pub fn custom_icon(&self) -> Option<NsImage> {
+    /// Sets `AppKit.NSATSTypesetter.usesFontLeading`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFontLeading", set))]
+    pub fn set_uses_font_leading(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSATSTypesetter.typesetterBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "typesetterBehavior"))]
+    pub fn typesetter_behavior(&self) -> NsLayoutManagerTypesetterBehavior {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSATSTypesetter.typesetterBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "typesetterBehavior", set))]
+    pub fn set_typesetter_behavior(&self, value: NsLayoutManagerTypesetterBehavior) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSATSTypesetter.hyphenationFactor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hyphenationFactor"))]
+    pub fn hyphenation_factor(&self) -> f32 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSATSTypesetter.hyphenationFactor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hyphenationFactor", set))]
+    pub fn set_hyphenation_factor(&self, value: f32) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSATSTypesetter.lineFragmentPadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineFragmentPadding"))]
+    pub fn line_fragment_padding(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSATSTypesetter.lineFragmentPadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineFragmentPadding", set))]
+    pub fn set_line_fragment_padding(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSATSTypesetter.substituteFont(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "substituteFont(for:)"))]
+    pub fn substitute_font(&self, original_font: &NsFont) -> NsFont {
+        let _ = original_font;
         match self.absent {}
     }
 }

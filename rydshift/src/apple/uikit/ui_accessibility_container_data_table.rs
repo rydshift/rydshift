@@ -28,8 +28,33 @@ pub trait UiAccessibilityContainerDataTable: Sized + 'static {
         column: isize,
     ) -> Option<AnyUiAccessibilityContainerDataTableCell>;
 
-    optional_requirement!("accessibilityHeaderElements(forColumn:)" fn accessibility_header_elements_for_column(&self, main: MainThread, column: isize) -> Option<Vec<AnyUiAccessibilityContainerDataTableCell>>);
-    optional_requirement!("accessibilityHeaderElements(forRow:)" fn accessibility_header_elements_for_row(&self, main: MainThread, row: isize) -> Option<Vec<AnyUiAccessibilityContainerDataTableCell>>);
+    /// `UIKit.UIAccessibilityContainerDataTable.accessibilityHeaderElements(forColumn:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "accessibilityHeaderElements(forColumn:)")
+    )]
+    fn accessibility_header_elements_for_column(
+        &self,
+        main: MainThread,
+        column: isize,
+    ) -> Option<Vec<AnyUiAccessibilityContainerDataTableCell>> {
+        let _ = column;
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibilityContainerDataTable.accessibilityHeaderElements(forRow:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "accessibilityHeaderElements(forRow:)")
+    )]
+    fn accessibility_header_elements_for_row(
+        &self,
+        main: MainThread,
+        row: isize,
+    ) -> Option<Vec<AnyUiAccessibilityContainerDataTableCell>> {
+        let _ = row;
+        main.never()
+    }
 
     /// `UIKit.UIAccessibilityContainerDataTable.accessibilityRowCount()`.
     #[cfg_attr(
@@ -165,45 +190,4 @@ impl UiAccessibilityContrast {
 
     /// `UIKit.UIAccessibilityContrast.high`.
     pub const HIGH: UiAccessibilityContrast = UiAccessibilityContrast(1);
-}
-
-/// `UIKit.UIAccessibilityCustomAction`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIAccessibilityCustomAction", main_actor)
-)]
-pub struct UiAccessibilityCustomAction {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiAccessibilityCustomAction {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiAccessibilityCustomAction {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIAccessibilityCustomAction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiAccessibilityCustomAction> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiAccessibilityCustomAction) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
 }

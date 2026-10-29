@@ -4,187 +4,162 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiButton {
-    /// `UIKit.UIButton.image(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "image(for:)"))]
-    pub fn image(&self, state: UiControlState) -> Option<UiImage> {
-        let _ = state;
+    /// `UIKit.UIButton.role`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "role"))]
+    pub fn role(&self) -> UiButtonRole {
         match self.absent {}
     }
 
-    /// `UIKit.UIButton.backgroundImage(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "backgroundImage(for:)"))]
-    pub fn background_image(&self, state: UiControlState) -> Option<UiImage> {
-        let _ = state;
+    /// Sets `UIKit.UIButton.role`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "role", set))]
+    pub fn set_role(&self, value: UiButtonRole) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIButton.preferredSymbolConfigurationForImage(in:)`.
+    /// `UIKit.UIButton.isPointerInteractionEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "preferredSymbolConfigurationForImage(in:)")
+        rydshift_tool::apple(property = "isPointerInteractionEnabled")
     )]
-    pub fn preferred_symbol_configuration_for_image(
-        &self,
-        state: UiControlState,
-    ) -> Option<UiImageSymbolConfiguration> {
-        let _ = state;
+    pub fn is_pointer_interaction_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIButton.attributedTitle(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attributedTitle(for:)"))]
-    pub fn attributed_title(&self, state: UiControlState) -> Option<NsAttributedString> {
-        let _ = state;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.currentTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentTitle"))]
-    pub fn current_title(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.currentTitleColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentTitleColor"))]
-    pub fn current_title_color(&self) -> UiColor {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.currentTitleShadowColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentTitleShadowColor"))]
-    pub fn current_title_shadow_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.currentImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentImage"))]
-    pub fn current_image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.currentBackgroundImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentBackgroundImage"))]
-    pub fn current_background_image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.currentPreferredSymbolConfiguration`.
+    /// Sets `UIKit.UIButton.isPointerInteractionEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "currentPreferredSymbolConfiguration")
+        rydshift_tool::apple(property = "isPointerInteractionEnabled", set)
     )]
-    pub fn current_preferred_symbol_configuration(&self) -> Option<UiImageSymbolConfiguration> {
+    pub fn set_is_pointer_interaction_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIButton.menu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu"))]
+    pub fn menu(&self) -> Option<UiMenu> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIButton.menu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu", set))]
+    pub fn set_menu(&self, value: Option<&UiMenu>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIButton.preferredMenuElementOrder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredMenuElementOrder"))]
+    pub fn preferred_menu_element_order(&self) -> UiContextMenuConfigurationElementOrder {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIButton.preferredMenuElementOrder`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredMenuElementOrder", set)
+    )]
+    pub fn set_preferred_menu_element_order(&self, value: UiContextMenuConfigurationElementOrder) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIButton.changesSelectionAsPrimaryAction`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "changesSelectionAsPrimaryAction")
+    )]
+    pub fn changes_selection_as_primary_action(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIButton.changesSelectionAsPrimaryAction`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "changesSelectionAsPrimaryAction", set)
+    )]
+    pub fn set_changes_selection_as_primary_action(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
 impl UiButton {
-    /// `UIKit.UIButton.currentAttributedTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentAttributedTitle"))]
-    pub fn current_attributed_title(&self) -> Option<NsAttributedString> {
+    /// `UIKit.UIButton.setTitle(_:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setTitle(_:for:)"))]
+    pub fn set_title(&self, title: Option<&str>, state: UiControlState) {
+        let _ = (title, state);
         match self.absent {}
     }
 
-    /// `UIKit.UIButton.titleLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleLabel"))]
-    pub fn title_label(&self) -> Option<UiLabel> {
+    /// `UIKit.UIButton.setTitleColor(_:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setTitleColor(_:for:)"))]
+    pub fn set_title_color(&self, color: Option<&UiColor>, state: UiControlState) {
+        let _ = (color, state);
         match self.absent {}
     }
 
-    /// `UIKit.UIButton.imageView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageView"))]
-    pub fn image_view(&self) -> Option<UiImageView> {
+    /// `UIKit.UIButton.setTitleShadowColor(_:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setTitleShadowColor(_:for:)"))]
+    pub fn set_title_shadow_color(&self, color: Option<&UiColor>, state: UiControlState) {
+        let _ = (color, state);
         match self.absent {}
     }
 
-    /// `UIKit.UIButton.subtitleLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitleLabel"))]
-    pub fn subtitle_label(&self) -> Option<UiLabel> {
+    /// `UIKit.UIButton.setImage(_:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setImage(_:for:)"))]
+    pub fn set_image(&self, image: Option<&UiImage>, state: UiControlState) {
+        let _ = (image, state);
         match self.absent {}
     }
 
-    /// `UIKit.UIButton.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiButton {
-        main.never()
+    /// `UIKit.UIButton.setBackgroundImage(_:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setBackgroundImage(_:for:)"))]
+    pub fn set_background_image(&self, image: Option<&UiImage>, state: UiControlState) {
+        let _ = (image, state);
+        match self.absent {}
     }
 
-    /// `UIKit.UIButton.adjustsImageSizeForAccessibilityContentSizeCategory`.
+    /// `UIKit.UIButton.setPreferredSymbolConfiguration(_:forImageIn:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "adjustsImageSizeForAccessibilityContentSizeCategory")
+        rydshift_tool::apple(method = "setPreferredSymbolConfiguration(_:forImageIn:)")
     )]
-    pub fn adjusts_image_size_for_accessibility_content_size_category(&self) -> bool {
+    pub fn set_preferred_symbol_configuration(
+        &self,
+        configuration: Option<&UiImageSymbolConfiguration>,
+        state: UiControlState,
+    ) {
+        let _ = (configuration, state);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIButton.adjustsImageSizeForAccessibilityContentSizeCategory`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "adjustsImageSizeForAccessibilityContentSizeCategory",
-            set
-        )
-    )]
-    pub fn set_adjusts_image_size_for_accessibility_content_size_category(&self, value: bool) {
-        let _ = value;
+    /// `UIKit.UIButton.setAttributedTitle(_:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAttributedTitle(_:for:)"))]
+    pub fn set_attributed_title(&self, title: Option<&NsAttributedString>, state: UiControlState) {
+        let _ = (title, state);
         match self.absent {}
     }
 
-    /// `UIKit.UIButton.isSpringLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded"))]
-    pub fn is_spring_loaded(&self) -> bool {
+    /// `UIKit.UIButton.title(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "title(for:)"))]
+    pub fn title(&self, state: UiControlState) -> Option<String> {
+        let _ = state;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIButton.isSpringLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded", set))]
-    pub fn set_is_spring_loaded(&self, value: bool) {
-        let _ = value;
+    /// `UIKit.UIButton.titleColor(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "titleColor(for:)"))]
+    pub fn title_color(&self, state: UiControlState) -> Option<UiColor> {
+        let _ = state;
         match self.absent {}
     }
-}
 
-/// `UIKit.UIButton.ButtonType`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIButton.ButtonType"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiButtonButtonType(pub isize);
-
-impl UiButtonButtonType {
-    /// `UIKit.UIButton.ButtonType.custom`.
-    pub const CUSTOM: UiButtonButtonType = UiButtonButtonType(0);
-
-    /// `UIKit.UIButton.ButtonType.system`.
-    pub const SYSTEM: UiButtonButtonType = UiButtonButtonType(1);
-
-    /// `UIKit.UIButton.ButtonType.detailDisclosure`.
-    pub const DETAIL_DISCLOSURE: UiButtonButtonType = UiButtonButtonType(2);
-
-    /// `UIKit.UIButton.ButtonType.infoLight`.
-    pub const INFO_LIGHT: UiButtonButtonType = UiButtonButtonType(3);
-
-    /// `UIKit.UIButton.ButtonType.infoDark`.
-    pub const INFO_DARK: UiButtonButtonType = UiButtonButtonType(4);
-
-    /// `UIKit.UIButton.ButtonType.contactAdd`.
-    pub const CONTACT_ADD: UiButtonButtonType = UiButtonButtonType(5);
-
-    /// `UIKit.UIButton.ButtonType.close`.
-    pub const CLOSE: UiButtonButtonType = UiButtonButtonType(7);
-}
-
-/// `UIKit.UIButton.Configuration`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIButton.Configuration")
-)]
-pub struct UiButtonConfiguration {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiButtonConfiguration {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `UIKit.UIButton.titleShadowColor(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "titleShadowColor(for:)"))]
+    pub fn title_shadow_color(&self, state: UiControlState) -> Option<UiColor> {
+        let _ = state;
         match self.absent {}
     }
 }

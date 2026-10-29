@@ -50,8 +50,35 @@ impl AnyUiPencilInteractionDelegate {
     rydshift_tool::apple(adapter = "UIKit.UIPencilInteractionDelegate")
 )]
 pub trait UiPencilInteractionDelegate: Sized + 'static {
-    optional_requirement!("pencilInteraction(_:didReceiveSqueeze:)" fn pencil_interaction_did_receive_squeeze(&self, main: MainThread, interaction: UiPencilInteraction, squeeze: UiPencilInteractionSqueeze));
-    optional_requirement!("pencilInteraction(_:didReceiveTap:)" fn pencil_interaction_did_receive_tap(&self, main: MainThread, interaction: UiPencilInteraction, tap: UiPencilInteractionTap));
+    /// `UIKit.UIPencilInteractionDelegate.pencilInteraction(_:didReceiveSqueeze:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "pencilInteraction(_:didReceiveSqueeze:)")
+    )]
+    fn pencil_interaction_did_receive_squeeze(
+        &self,
+        main: MainThread,
+        interaction: UiPencilInteraction,
+        squeeze: UiPencilInteractionSqueeze,
+    ) {
+        let _ = (interaction, squeeze);
+        main.never()
+    }
+
+    /// `UIKit.UIPencilInteractionDelegate.pencilInteraction(_:didReceiveTap:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "pencilInteraction(_:didReceiveTap:)")
+    )]
+    fn pencil_interaction_did_receive_tap(
+        &self,
+        main: MainThread,
+        interaction: UiPencilInteraction,
+        tap: UiPencilInteractionTap,
+    ) {
+        let _ = (interaction, tap);
+        main.never()
+    }
 }
 
 /// `UIKit.UIPencilInteraction.Phase`.
@@ -183,28 +210,3 @@ impl UiPencilInteractionTap {
         match self.absent {}
     }
 }
-
-impl UiPencilInteractionTap {
-    /// `UIKit.UIPencilInteraction.Tap.timestamp`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timestamp"))]
-    pub fn timestamp(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPencilInteraction.Tap.hoverPose`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hoverPose"))]
-    pub fn hover_pose(&self) -> Option<UiPencilHoverPose> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPencilInteraction.Tap.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiPencilInteractionTap {
-        main.never()
-    }
-}
-
-/// `UIKit.UIPencilPreferredAction`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIPencilPreferredAction"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiPencilPreferredAction(pub isize);

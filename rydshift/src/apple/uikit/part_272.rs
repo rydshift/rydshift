@@ -3,170 +3,214 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiPasteControlConfiguration {
-    /// `UIKit.UIPasteControl.Configuration.cornerStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cornerStyle"))]
-    pub fn corner_style(&self) -> UiButtonConfigurationCornerStyle {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPasteControl.Configuration.cornerStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cornerStyle", set))]
-    pub fn set_corner_style(&self, value: UiButtonConfigurationCornerStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteControl.Configuration.displayMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayMode"))]
-    pub fn display_mode(&self) -> UiPasteControlDisplayMode {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPasteControl.Configuration.displayMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayMode", set))]
-    pub fn set_display_mode(&self, value: UiPasteControlDisplayMode) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteControl.Configuration.cornerRadius`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cornerRadius"))]
-    pub fn corner_radius(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPasteControl.Configuration.cornerRadius`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cornerRadius", set))]
-    pub fn set_corner_radius(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteControl.Configuration.imagePlacement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imagePlacement"))]
-    pub fn image_placement(&self) -> NsDirectionalRectEdge {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPasteControl.Configuration.imagePlacement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imagePlacement", set))]
-    pub fn set_image_placement(&self, value: NsDirectionalRectEdge) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteControl.Configuration.baseForegroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseForegroundColor"))]
-    pub fn base_foreground_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPasteControl.Configuration.baseForegroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseForegroundColor", set))]
-    pub fn set_base_foreground_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl UiPasteControlConfiguration {
-    /// `UIKit.UIPasteControl.Configuration.baseBackgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseBackgroundColor"))]
-    pub fn base_background_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPasteControl.Configuration.baseBackgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseBackgroundColor", set))]
-    pub fn set_base_background_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteControl.Configuration.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiPasteControlConfiguration> {
-        let _ = coder;
+impl UiNib {
+    /// `UIKit.UINib.init(nibName:bundle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
+    pub fn with_nib_name_bundle(
+        main: MainThread,
+        name: &str,
+        bundle_or_nil: Option<&Bundle>,
+    ) -> UiNib {
+        let _ = (name, bundle_or_nil);
         main.never()
     }
 
-    /// `UIKit.UIPasteControl.Configuration.init()`.
+    /// `UIKit.UINib.init(data:bundle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(data:bundle:)"))]
+    pub fn with_data_bundle(
+        main: MainThread,
+        data: &[u8],
+        bundle_or_nil: Option<&Bundle>,
+    ) -> UiNib {
+        let _ = (data, bundle_or_nil);
+        main.never()
+    }
+
+    /// `UIKit.UINib.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiPasteControlConfiguration {
-        main.never()
-    }
-
-    /// `UIKit.UIPasteControl.Configuration.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteControl.Configuration.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(main: MainThread) -> bool {
+    pub fn new(main: MainThread) -> UiNib {
         main.never()
     }
 }
 
-/// `UIKit.UIPasteControl.DisplayMode`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIPasteControl.DisplayMode")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiPasteControlDisplayMode(pub usize);
-
-impl UiPasteControlDisplayMode {
-    /// `UIKit.UIPasteControl.DisplayMode.iconAndLabel`.
-    pub const ICON_AND_LABEL: UiPasteControlDisplayMode = UiPasteControlDisplayMode(0);
-
-    /// `UIKit.UIPasteControl.DisplayMode.iconOnly`.
-    pub const ICON_ONLY: UiPasteControlDisplayMode = UiPasteControlDisplayMode(1);
-
-    /// `UIKit.UIPasteControl.DisplayMode.labelOnly`.
-    pub const LABEL_ONLY: UiPasteControlDisplayMode = UiPasteControlDisplayMode(2);
-
-    /// `UIKit.UIPasteControl.DisplayMode.arrowAndLabel`.
-    pub const ARROW_AND_LABEL: UiPasteControlDisplayMode = UiPasteControlDisplayMode(3);
-}
-
-/// `UIKit.UIPasteboard`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIPasteboard"))]
-pub struct UiPasteboard {
+/// `UIKit.UINib.OptionsKey`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UINib.OptionsKey"))]
+pub struct UiNibOptionsKey {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiPasteboard {
+impl Clone for UiNibOptionsKey {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiPasteboard {
+impl UiNibOptionsKey {
+    /// `UIKit.UINib.OptionsKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
+    pub fn with_raw_value(main: MainThread, raw_value: &str) -> UiNibOptionsKey {
+        let _ = raw_value;
+        main.never()
+    }
+
+    /// `UIKit.UINib.OptionsKey.externalObjects`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "externalObjects", main_actor)
+    )]
+    pub fn external_objects(main: MainThread) -> UiNibOptionsKey {
+        main.never()
+    }
+}
+
+/// `UIKit.UINotificationFeedbackGenerator`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UINotificationFeedbackGenerator", main_actor)
+)]
+pub struct UiNotificationFeedbackGenerator {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiNotificationFeedbackGenerator {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiNotificationFeedbackGenerator {
+    /// The value as a `UIKit.UIFeedbackGenerator`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_feedback_generator(&self) -> UiFeedbackGenerator {
+        match self.absent {}
+    }
+
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIPasteboard`.
+    /// The value, where `object` is a `UIKit.UINotificationFeedbackGenerator`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiPasteboard> {
+    pub fn downcast(object: &NsObject) -> Option<UiNotificationFeedbackGenerator> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiPasteboard) -> bool {
+    pub fn identical(&self, other: &UiNotificationFeedbackGenerator) -> bool {
         let _ = other;
         match self.absent {}
+    }
+}
+
+impl UiNotificationFeedbackGenerator {
+    /// `UIKit.UINotificationFeedbackGenerator.notificationOccurred(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "notificationOccurred(_:)"))]
+    pub fn notification_occurred(
+        &self,
+        notification_type: UiNotificationFeedbackGeneratorFeedbackType,
+    ) {
+        let _ = notification_type;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINotificationFeedbackGenerator.notificationOccurred(_:at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "notificationOccurred(_:at:)"))]
+    pub fn notification_occurred_at(
+        &self,
+        notification_type: UiNotificationFeedbackGeneratorFeedbackType,
+        location: CgPoint,
+    ) {
+        let _ = (notification_type, location);
+        match self.absent {}
+    }
+
+    /// `UIKit.UINotificationFeedbackGenerator.init(view:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:)"))]
+    pub fn with_view(main: MainThread, view: &UiView) -> UiNotificationFeedbackGenerator {
+        let _ = view;
+        main.never()
+    }
+}
+
+/// `UIKit.UINotificationFeedbackGenerator.FeedbackType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UINotificationFeedbackGenerator.FeedbackType")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiNotificationFeedbackGeneratorFeedbackType(pub isize);
+
+impl UiNotificationFeedbackGeneratorFeedbackType {
+    /// `UIKit.UINotificationFeedbackGenerator.FeedbackType.success`.
+    pub const SUCCESS: UiNotificationFeedbackGeneratorFeedbackType =
+        UiNotificationFeedbackGeneratorFeedbackType(0);
+
+    /// `UIKit.UINotificationFeedbackGenerator.FeedbackType.warning`.
+    pub const WARNING: UiNotificationFeedbackGeneratorFeedbackType =
+        UiNotificationFeedbackGeneratorFeedbackType(1);
+
+    /// `UIKit.UINotificationFeedbackGenerator.FeedbackType.error`.
+    pub const ERROR: UiNotificationFeedbackGeneratorFeedbackType =
+        UiNotificationFeedbackGeneratorFeedbackType(2);
+}
+
+/// `any UIKit.UIObjectRestoration`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIObjectRestoration", main_actor)
+)]
+pub struct AnyUiObjectRestoration {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiObjectRestoration {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiObjectRestoration {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiObjectRestoration) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UIOffset`.
+#[cfg_attr(rydshift, rydshift_tool::apple(record = "UIKit.UIOffset"))]
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub struct UiOffset {
+    #[cfg_attr(rydshift, rydshift_tool::apple(member = "horizontal"))]
+    pub horizontal: f64,
+    #[cfg_attr(rydshift, rydshift_tool::apple(member = "vertical"))]
+    pub vertical: f64,
+}
+
+impl UiOffset {
+    /// `UIKit.UIOffset.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiOffset {
+        platform.never()
+    }
+
+    /// `UIKit.UIOffset.zero`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zero"))]
+    pub fn zero(platform: Platform) -> UiOffset {
+        platform.never()
     }
 }

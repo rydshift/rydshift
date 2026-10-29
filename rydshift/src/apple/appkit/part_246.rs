@@ -3,253 +3,210 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsMenu {
-    /// Sets `AppKit.NSMenu.showsStateColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsStateColumn", set))]
-    pub fn set_shows_state_column(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.userInterfaceLayoutDirection`.
+impl NsMatrix {
+    /// `AppKit.NSMatrix.scrollCellToVisible(atRow:column:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "userInterfaceLayoutDirection")
+        rydshift_tool::apple(method = "scrollCellToVisible(atRow:column:)")
     )]
-    pub fn user_interface_layout_direction(&self) -> NsUserInterfaceLayoutDirection {
+    pub fn scroll_cell_to_visible(&self, row: isize, col: isize) {
+        let _ = (row, col);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSMenu.userInterfaceLayoutDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "userInterfaceLayoutDirection", set)
-    )]
-    pub fn set_user_interface_layout_direction(&self, value: NsUserInterfaceLayoutDirection) {
+    /// `AppKit.NSMatrix.mouseDownFlags`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mouseDownFlags"))]
+    pub fn mouse_down_flags(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMatrix.mouseDown(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseDown(with:)"))]
+    pub fn mouse_down(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMatrix.performKeyEquivalent(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performKeyEquivalent(with:)"))]
+    pub fn perform_key_equivalent(&self, event: &NsEvent) -> bool {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMatrix.sendAction()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendAction()"))]
+    pub fn send_action(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMatrix.sendDoubleAction()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendDoubleAction()"))]
+    pub fn send_double_action(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMatrix.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsMatrixDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMatrix.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyNsMatrixDelegate>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.presentationStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentationStyle"))]
-    pub fn presentation_style(&self) -> NsMenuPresentationStyle {
+    /// `AppKit.NSMatrix.textShouldBeginEditing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textShouldBeginEditing(_:)"))]
+    pub fn text_should_begin_editing(&self, text_object: &NsText) -> bool {
+        let _ = text_object;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSMenu.presentationStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentationStyle", set))]
-    pub fn set_presentation_style(&self, value: NsMenuPresentationStyle) {
-        let _ = value;
+    /// `AppKit.NSMatrix.textShouldEndEditing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textShouldEndEditing(_:)"))]
+    pub fn text_should_end_editing(&self, text_object: &NsText) -> bool {
+        let _ = text_object;
+        match self.absent {}
+    }
+}
+
+impl NsMatrix {
+    /// `AppKit.NSMatrix.textDidBeginEditing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textDidBeginEditing(_:)"))]
+    pub fn text_did_begin_editing(&self, notification: &Notification) {
+        let _ = notification;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.selectionMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionMode"))]
-    pub fn selection_mode(&self) -> NsMenuSelectionMode {
+    /// `AppKit.NSMatrix.textDidEndEditing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textDidEndEditing(_:)"))]
+    pub fn text_did_end_editing(&self, notification: &Notification) {
+        let _ = notification;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSMenu.selectionMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionMode", set))]
-    pub fn set_selection_mode(&self, value: NsMenuSelectionMode) {
-        let _ = value;
+    /// `AppKit.NSMatrix.textDidChange(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textDidChange(_:)"))]
+    pub fn text_did_change(&self, notification: &Notification) {
+        let _ = notification;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.selectedItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedItems"))]
-    pub fn selected_items(&self) -> Vec<NsMenuItem> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenu.selectedItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedItems", set))]
-    pub fn set_selected_items(&self, value: &[&NsMenuItem]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.submenuAction(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "submenuAction(_:)"))]
-    pub fn submenu_action(&self, sender: Option<&NsObject>) {
+    /// `AppKit.NSMatrix.selectText(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectText(_:)"))]
+    pub fn select_text(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }
-}
 
-impl NsMenu {
-    /// `AppKit.NSMenu.propertiesToUpdate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "propertiesToUpdate"))]
-    pub fn properties_to_update(&self) -> NsMenuProperties {
+    /// `AppKit.NSMatrix.selectText(atRow:column:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectText(atRow:column:)"))]
+    pub fn select_text_at_row_column(&self, row: isize, col: isize) -> Option<NsCell> {
+        let _ = (row, col);
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.willSendActionNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willSendActionNotification")
-    )]
-    pub fn will_send_action_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    /// `AppKit.NSMatrix.acceptsFirstMouse(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "acceptsFirstMouse(for:)"))]
+    pub fn accepts_first_mouse(&self, event: Option<&NsEvent>) -> bool {
+        let _ = event;
+        match self.absent {}
     }
 
-    /// `AppKit.NSMenu.didSendActionNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didSendActionNotification")
-    )]
-    pub fn did_send_action_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    /// `AppKit.NSMatrix.resetCursorRects()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resetCursorRects()"))]
+    pub fn reset_cursor_rects(&self) {
+        match self.absent {}
     }
 
-    /// `AppKit.NSMenu.didAddItemNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didAddItemNotification")
-    )]
-    pub fn did_add_item_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    /// `AppKit.NSMatrix.setToolTip(_:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setToolTip(_:for:)"))]
+    pub fn set_tool_tip(&self, tool_tip_string: Option<&str>, cell: &NsCell) {
+        let _ = (tool_tip_string, cell);
+        match self.absent {}
     }
 
-    /// `AppKit.NSMenu.didRemoveItemNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didRemoveItemNotification")
-    )]
-    pub fn did_remove_item_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    /// `AppKit.NSMatrix.toolTip(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toolTip(for:)"))]
+    pub fn tool_tip(&self, cell: &NsCell) -> Option<String> {
+        let _ = cell;
+        match self.absent {}
     }
 
-    /// `AppKit.NSMenu.didChangeItemNotification`.
+    /// `AppKit.NSMatrix.autorecalculatesCellSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autorecalculatesCellSize"))]
+    pub fn autorecalculates_cell_size(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+impl NsMatrix {
+    /// Sets `AppKit.NSMatrix.autorecalculatesCellSize`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didChangeItemNotification")
+        rydshift_tool::apple(property = "autorecalculatesCellSize", set)
     )]
-    pub fn did_change_item_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    pub fn set_autorecalculates_cell_size(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSMenu.didBeginTrackingNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didBeginTrackingNotification")
-    )]
-    pub fn did_begin_tracking_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    /// `AppKit.NSMatrix.selectedCell()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectedCell()"))]
+    pub fn selected_cell(&self) -> Option<NsCell> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSMenu.didEndTrackingNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didEndTrackingNotification")
-    )]
-    pub fn did_end_tracking_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    /// `AppKit.NSMatrix.tabKeyTraversesCells`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabKeyTraversesCells"))]
+    pub fn tab_key_traverses_cells(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSMenu.init()`.
+    /// Sets `AppKit.NSMatrix.tabKeyTraversesCells`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabKeyTraversesCells", set))]
+    pub fn set_tab_key_traverses_cells(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMatrix.keyCell`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyCell"))]
+    pub fn key_cell(&self) -> Option<NsCell> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMatrix.keyCell`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyCell", set))]
+    pub fn set_key_cell(&self, value: Option<&NsCell>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMatrix.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsMatrix> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSMatrix.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsMenu {
-        platform.never()
+    pub fn new(main: MainThread) -> NsMatrix {
+        main.never()
     }
 
-    /// `AppKit.NSMenu.accessibilityLayoutPoint(forScreenPoint:)`.
+    /// `AppKit.NSMatrix.validateUserInterfaceItem(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityLayoutPoint(forScreenPoint:)")
+        rydshift_tool::apple(method = "validateUserInterfaceItem(_:)")
     )]
-    pub fn accessibility_layout_point(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
-        match self.absent {}
-    }
-}
-
-impl NsMenu {
-    /// `AppKit.NSMenu.accessibilityLayoutSize(forScreenSize:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityLayoutSize(forScreenSize:)")
-    )]
-    pub fn accessibility_layout_size(&self, size: CgSize) -> CgSize {
-        let _ = size;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.accessibilityScreenPoint(forLayoutPoint:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityScreenPoint(forLayoutPoint:)")
-    )]
-    pub fn accessibility_screen_point(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.accessibilityScreenSize(forLayoutSize:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityScreenSize(forLayoutSize:)")
-    )]
-    pub fn accessibility_screen_size(&self, size: CgSize) -> CgSize {
-        let _ = size;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.accessibilityAttributedString(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityAttributedString(for:)")
-    )]
-    pub fn accessibility_attributed_string(&self, range: NsRange) -> Option<NsAttributedString> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.accessibilityRange(forLine:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityRange(forLine:)")
-    )]
-    pub fn accessibility_range_for_line(&self, line: isize) -> NsRange {
-        let _ = line;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.accessibilityString(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityString(for:)"))]
-    pub fn accessibility_string(&self, range: NsRange) -> Option<String> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.accessibilityRange(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRange(for:)"))]
-    pub fn accessibility_range_for(&self, point: CgPoint) -> NsRange {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.accessibilityFrame(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFrame(for:)"))]
-    pub fn accessibility_frame_for(&self, range: NsRange) -> CgRect {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.accessibilityRTF(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRTF(for:)"))]
-    pub fn accessibility_rtf(&self, range: NsRange) -> Option<Vec<u8>> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.accessibilityStyleRange(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityStyleRange(for:)")
-    )]
-    pub fn accessibility_style_range(&self, index: isize) -> NsRange {
-        let _ = index;
+    pub fn validate_user_interface_item(&self, item: &AnyNsValidatedUserInterfaceItem) -> bool {
+        let _ = item;
         match self.absent {}
     }
 }

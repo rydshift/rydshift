@@ -3,86 +3,161 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsDatePicker {
-    /// `AppKit.NSDatePicker.presentsCalendarOverlay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentsCalendarOverlay"))]
-    pub fn presents_calendar_overlay(&self) -> bool {
+impl NsCursor {
+    /// `AppKit.NSCursor.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSDatePicker.presentsCalendarOverlay`.
+    /// `AppKit.NSCursor.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "presentsCalendarOverlay", set)
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn set_presents_calendar_overlay(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDatePicker.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyNsDatePickerCellDelegate> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDatePicker.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyNsDatePickerCellDelegate>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDatePicker.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsDatePicker {
-        let _ = frame_rect;
-        main.never()
-    }
-
-    /// `AppKit.NSDatePicker.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsDatePicker> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSDatePicker.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsDatePicker {
-        main.never()
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
     }
 }
 
-/// `AppKit.NSDatePickerCell`.
+/// `AppKit.NSCursor.FrameResizeDirection`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "AppKit.NSDatePickerCell", main_actor)
+    rydshift_tool::apple(cases = "AppKit.NSCursor.FrameResizeDirection")
 )]
-pub struct NsDatePickerCell {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsCursorFrameResizeDirection {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "inward"))]
+    Inward,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "outward"))]
+    Outward,
 }
 
-impl Clone for NsDatePickerCell {
+/// `AppKit.NSCursor.FrameResizeDirection.Set`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSCursor.FrameResizeDirection.Set")
+)]
+pub struct NsCursorFrameResizeDirectionSet {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsCursorFrameResizeDirectionSet {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsDatePickerCell {
-    /// The value as a `AppKit.NSActionCell`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_action_cell(&self) -> NsActionCell {
+impl NsCursorFrameResizeDirectionSet {
+    /// `AppKit.NSCursor.FrameResizeDirection.Set.inward`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "inward"))]
+    pub fn inward(platform: Platform) -> NsCursorFrameResizeDirectionSet {
+        platform.never()
+    }
+
+    /// `AppKit.NSCursor.FrameResizeDirection.Set.outward`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "outward"))]
+    pub fn outward(platform: Platform) -> NsCursorFrameResizeDirectionSet {
+        platform.never()
+    }
+
+    /// `AppKit.NSCursor.FrameResizeDirection.Set.all`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "all"))]
+    pub fn all(platform: Platform) -> NsCursorFrameResizeDirectionSet {
+        platform.never()
+    }
+
+    /// `AppKit.NSCursor.FrameResizeDirection.Set.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(
+        platform: Platform,
+        direction: NsCursorFrameResizeDirection,
+    ) -> NsCursorFrameResizeDirectionSet {
+        let _ = direction;
+        platform.never()
+    }
+
+    /// `AppKit.NSCursor.FrameResizeDirection.Set.contains(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
+    pub fn contains(&self, member: NsCursorFrameResizeDirection) -> bool {
+        let _ = member;
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSCell`, a class it descends from.
+    /// `AppKit.NSCursor.FrameResizeDirection.Set.remove(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:)"))]
+    pub fn remove(
+        &mut self,
+        member: NsCursorFrameResizeDirection,
+    ) -> Option<NsCursorFrameResizeDirection> {
+        let _ = member;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCursor.FrameResizeDirection.Set.update(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "update(with:)"))]
+    pub fn update(
+        &mut self,
+        new_member: NsCursorFrameResizeDirection,
+    ) -> Option<NsCursorFrameResizeDirection> {
+        let _ = new_member;
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSCursor.FrameResizePosition`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSCursor.FrameResizePosition")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsCursorFrameResizePosition(pub usize);
+
+impl NsCursorFrameResizePosition {
+    /// `AppKit.NSCursor.FrameResizePosition.top`.
+    pub const TOP: NsCursorFrameResizePosition = NsCursorFrameResizePosition(1);
+
+    /// `AppKit.NSCursor.FrameResizePosition.left`.
+    pub const LEFT: NsCursorFrameResizePosition = NsCursorFrameResizePosition(2);
+
+    /// `AppKit.NSCursor.FrameResizePosition.bottom`.
+    pub const BOTTOM: NsCursorFrameResizePosition = NsCursorFrameResizePosition(4);
+
+    /// `AppKit.NSCursor.FrameResizePosition.right`.
+    pub const RIGHT: NsCursorFrameResizePosition = NsCursorFrameResizePosition(8);
+
+    /// `AppKit.NSCursor.FrameResizePosition.topLeft`.
+    pub const TOP_LEFT: NsCursorFrameResizePosition = NsCursorFrameResizePosition(3);
+
+    /// `AppKit.NSCursor.FrameResizePosition.topRight`.
+    pub const TOP_RIGHT: NsCursorFrameResizePosition = NsCursorFrameResizePosition(9);
+
+    /// `AppKit.NSCursor.FrameResizePosition.bottomLeft`.
+    pub const BOTTOM_LEFT: NsCursorFrameResizePosition = NsCursorFrameResizePosition(6);
+
+    /// `AppKit.NSCursor.FrameResizePosition.bottomRight`.
+    pub const BOTTOM_RIGHT: NsCursorFrameResizePosition = NsCursorFrameResizePosition(12);
+}
+
+/// `AppKit.NSCustomImageRep`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSCustomImageRep"))]
+pub struct NsCustomImageRep {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsCustomImageRep {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsCustomImageRep {
+    /// The value as a `AppKit.NSImageRep`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_cell(&self) -> NsCell {
+    pub fn as_ns_image_rep(&self) -> NsImageRep {
         match self.absent {}
     }
 
@@ -92,85 +167,32 @@ impl NsDatePickerCell {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSDatePickerCell`.
+    /// The value, where `object` is a `AppKit.NSCustomImageRep`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsDatePickerCell> {
+    pub fn downcast(object: &NsObject) -> Option<NsCustomImageRep> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsDatePickerCell) -> bool {
+    pub fn identical(&self, other: &NsCustomImageRep) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NsDatePickerCell {
-    /// `AppKit.NSDatePickerCell.init(textCell:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textCell:)"))]
-    pub fn with_text_cell(main: MainThread, string: &str) -> NsDatePickerCell {
-        let _ = string;
-        main.never()
+impl NsCustomImageRep {
+    /// `AppKit.NSCustomImageRep.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsCustomImageRep {
+        platform.never()
     }
 
-    /// `AppKit.NSDatePickerCell.init(coder:)`.
+    /// `AppKit.NSCustomImageRep.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsDatePickerCell {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsCustomImageRep> {
         let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSDatePickerCell.datePickerStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "datePickerStyle"))]
-    pub fn date_picker_style(&self) -> NsDatePickerStyle {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDatePickerCell.datePickerStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "datePickerStyle", set))]
-    pub fn set_date_picker_style(&self, value: NsDatePickerStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDatePickerCell.drawsBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground"))]
-    pub fn draws_background(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDatePickerCell.drawsBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground", set))]
-    pub fn set_draws_background(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDatePickerCell.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
-    pub fn background_color(&self) -> NsColor {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDatePickerCell.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
-    pub fn set_background_color(&self, value: &NsColor) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDatePickerCell.textColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor"))]
-    pub fn text_color(&self) -> NsColor {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDatePickerCell.textColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor", set))]
-    pub fn set_text_color(&self, value: &NsColor) {
-        let _ = value;
-        match self.absent {}
+        platform.never()
     }
 }

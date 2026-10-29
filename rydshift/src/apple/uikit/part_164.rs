@@ -3,161 +3,160 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiDocument {
-    /// `UIKit.UIDocument.init(fileURL:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(fileURL:)"))]
-    pub fn with_file_url(platform: Platform, url: &Url) -> UiDocument {
-        let _ = url;
-        platform.never()
-    }
+impl UiControlEvent {
+    /// `UIKit.UIControl.Event.touchDown`.
+    pub const TOUCH_DOWN: UiControlEvent = UiControlEvent(1);
 
-    /// `UIKit.UIDocument.fileURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileURL"))]
-    pub fn file_url(&self) -> Url {
-        match self.absent {}
-    }
+    /// `UIKit.UIControl.Event.touchDownRepeat`.
+    pub const TOUCH_DOWN_REPEAT: UiControlEvent = UiControlEvent(2);
 
-    /// `UIKit.UIDocument.localizedName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedName"))]
-    pub fn localized_name(&self) -> String {
-        match self.absent {}
-    }
+    /// `UIKit.UIControl.Event.touchDragInside`.
+    pub const TOUCH_DRAG_INSIDE: UiControlEvent = UiControlEvent(4);
 
-    /// `UIKit.UIDocument.fileType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileType"))]
-    pub fn file_type(&self) -> Option<String> {
-        match self.absent {}
-    }
+    /// `UIKit.UIControl.Event.touchDragOutside`.
+    pub const TOUCH_DRAG_OUTSIDE: UiControlEvent = UiControlEvent(8);
 
-    /// `UIKit.UIDocument.fileModificationDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileModificationDate"))]
-    pub fn file_modification_date(&self) -> Option<Date> {
-        match self.absent {}
-    }
+    /// `UIKit.UIControl.Event.touchDragEnter`.
+    pub const TOUCH_DRAG_ENTER: UiControlEvent = UiControlEvent(16);
 
-    /// Sets `UIKit.UIDocument.fileModificationDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileModificationDate", set))]
-    pub fn set_file_modification_date(&self, value: Option<&Date>) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIControl.Event.touchDragExit`.
+    pub const TOUCH_DRAG_EXIT: UiControlEvent = UiControlEvent(32);
 
-    /// `UIKit.UIDocument.documentState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentState"))]
-    pub fn document_state(&self) -> UiDocumentState {
-        match self.absent {}
-    }
+    /// `UIKit.UIControl.Event.touchUpInside`.
+    pub const TOUCH_UP_INSIDE: UiControlEvent = UiControlEvent(64);
 
-    /// `UIKit.UIDocument.progress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "progress"))]
-    pub fn progress(&self) -> Option<Progress> {
-        match self.absent {}
-    }
+    /// `UIKit.UIControl.Event.touchUpOutside`.
+    pub const TOUCH_UP_OUTSIDE: UiControlEvent = UiControlEvent(128);
 
-    /// `UIKit.UIDocument.load(fromContents:ofType:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "load(fromContents:ofType:)", throws)
-    )]
-    pub fn load(&self, contents: &NsObject, type_name: Option<&str>) -> Result<(), Error> {
-        let _ = (contents, type_name);
-        match self.absent {}
-    }
+    /// `UIKit.UIControl.Event.touchCancel`.
+    pub const TOUCH_CANCEL: UiControlEvent = UiControlEvent(256);
 
-    /// `UIKit.UIDocument.disableEditing()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "disableEditing()"))]
-    pub fn disable_editing(&self) {
+    /// `UIKit.UIControl.Event.valueChanged`.
+    pub const VALUE_CHANGED: UiControlEvent = UiControlEvent(4096);
+
+    /// `UIKit.UIControl.Event.primaryActionTriggered`.
+    pub const PRIMARY_ACTION_TRIGGERED: UiControlEvent = UiControlEvent(8192);
+
+    /// `UIKit.UIControl.Event.menuActionTriggered`.
+    pub const MENU_ACTION_TRIGGERED: UiControlEvent = UiControlEvent(16384);
+
+    /// `UIKit.UIControl.Event.editingDidBegin`.
+    pub const EDITING_DID_BEGIN: UiControlEvent = UiControlEvent(65536);
+
+    /// `UIKit.UIControl.Event.editingChanged`.
+    pub const EDITING_CHANGED: UiControlEvent = UiControlEvent(131072);
+
+    /// `UIKit.UIControl.Event.editingDidEnd`.
+    pub const EDITING_DID_END: UiControlEvent = UiControlEvent(262144);
+
+    /// `UIKit.UIControl.Event.editingDidEndOnExit`.
+    pub const EDITING_DID_END_ON_EXIT: UiControlEvent = UiControlEvent(524288);
+
+    /// `UIKit.UIControl.Event.allTouchEvents`.
+    pub const ALL_TOUCH_EVENTS: UiControlEvent = UiControlEvent(4095);
+
+    /// `UIKit.UIControl.Event.allEditingEvents`.
+    pub const ALL_EDITING_EVENTS: UiControlEvent = UiControlEvent(983040);
+
+    /// `UIKit.UIControl.Event.applicationReserved`.
+    pub const APPLICATION_RESERVED: UiControlEvent = UiControlEvent(251658240);
+
+    /// `UIKit.UIControl.Event.systemReserved`.
+    pub const SYSTEM_RESERVED: UiControlEvent = UiControlEvent(4026531840);
+
+    /// `UIKit.UIControl.Event.allEvents`.
+    pub const ALL_EVENTS: UiControlEvent = UiControlEvent(4294967295);
+}
+
+/// `UIKit.UIControl.State`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIControl.State", options))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiControlState(pub usize);
+
+impl std::ops::BitOr for UiControlState {
+    type Output = UiControlState;
+
+    fn bitor(self, other: UiControlState) -> UiControlState {
+        UiControlState(self.0 | other.0)
+    }
+}
+
+impl UiControlState {
+    /// `UIKit.UIControl.State.normal`.
+    pub const NORMAL: UiControlState = UiControlState(0);
+
+    /// `UIKit.UIControl.State.highlighted`.
+    pub const HIGHLIGHTED: UiControlState = UiControlState(1);
+
+    /// `UIKit.UIControl.State.disabled`.
+    pub const DISABLED: UiControlState = UiControlState(2);
+
+    /// `UIKit.UIControl.State.selected`.
+    pub const SELECTED: UiControlState = UiControlState(4);
+
+    /// `UIKit.UIControl.State.focused`.
+    pub const FOCUSED: UiControlState = UiControlState(8);
+
+    /// `UIKit.UIControl.State.application`.
+    pub const APPLICATION: UiControlState = UiControlState(16711680);
+
+    /// `UIKit.UIControl.State.reserved`.
+    pub const RESERVED: UiControlState = UiControlState(4278190080);
+}
+
+/// `UIKit.UICornerCurve`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UICornerCurve"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiCornerCurve(pub isize);
+
+impl UiCornerCurve {
+    /// `UIKit.UICornerCurve.automatic`.
+    pub const AUTOMATIC: UiCornerCurve = UiCornerCurve(0);
+
+    /// `UIKit.UICornerCurve.circular`.
+    pub const CIRCULAR: UiCornerCurve = UiCornerCurve(1);
+
+    /// `UIKit.UICornerCurve.continuous`.
+    pub const CONTINUOUS: UiCornerCurve = UiCornerCurve(2);
+}
+
+/// `UIKit.UICubicTimingParameters`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UICubicTimingParameters", main_actor)
+)]
+pub struct UiCubicTimingParameters {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiCubicTimingParameters {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiDocument {
-    /// `UIKit.UIDocument.enableEditing()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "enableEditing()"))]
-    pub fn enable_editing(&self) {
+impl UiCubicTimingParameters {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UIDocument.undoManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager"))]
-    pub fn undo_manager(&self) -> Option<UndoManager> {
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UICubicTimingParameters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiCubicTimingParameters> {
+        let _ = object;
+        None
     }
 
-    /// Sets `UIKit.UIDocument.undoManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager", set))]
-    pub fn set_undo_manager(&self, value: Option<&UndoManager>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.hasUnsavedChanges`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasUnsavedChanges"))]
-    pub fn has_unsaved_changes(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.updateChangeCount(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateChangeCount(_:)"))]
-    pub fn update_change_count(&self, change: UiDocumentChangeKind) {
-        let _ = change;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.updateChangeCount(withToken:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "updateChangeCount(withToken:for:)")
-    )]
-    pub fn update_change_count_with_token_for(
-        &self,
-        change_count_token: &NsObject,
-        save_operation: UiDocumentSaveOperation,
-    ) {
-        let _ = (change_count_token, save_operation);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.savingFileType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "savingFileType"))]
-    pub fn saving_file_type(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.fileNameExtension(forType:saveOperation:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "fileNameExtension(forType:saveOperation:)")
-    )]
-    pub fn file_name_extension(
-        &self,
-        type_name: Option<&str>,
-        save_operation: UiDocumentSaveOperation,
-    ) -> String {
-        let _ = (type_name, save_operation);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.writeContents(_:to:for:originalContentsURL:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "writeContents(_:to:for:originalContentsURL:)", throws)
-    )]
-    pub fn write_contents(
-        &self,
-        contents: &NsObject,
-        url: &Url,
-        save_operation: UiDocumentSaveOperation,
-        original_contents_url: Option<&Url>,
-    ) -> Result<(), Error> {
-        let _ = (contents, url, save_operation, original_contents_url);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.read(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "read(from:)", throws))]
-    pub fn read(&self, url: &Url) -> Result<(), Error> {
-        let _ = url;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiCubicTimingParameters) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

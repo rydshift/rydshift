@@ -3,207 +3,170 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsText {
-    /// Sets `AppKit.NSText.importsGraphics`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "importsGraphics", set))]
-    pub fn set_imports_graphics(&self, value: bool) {
+impl NsTableView {
+    /// Sets `AppKit.NSTableView.autosaveTableColumns`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosaveTableColumns", set))]
+    pub fn set_autosave_table_columns(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSText.isFieldEditor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFieldEditor"))]
-    pub fn is_field_editor(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSText.isFieldEditor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFieldEditor", set))]
-    pub fn set_is_field_editor(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.usesFontPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFontPanel"))]
-    pub fn uses_font_panel(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSText.usesFontPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFontPanel", set))]
-    pub fn set_uses_font_panel(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.drawsBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground"))]
-    pub fn draws_background(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSText.drawsBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground", set))]
-    pub fn set_draws_background(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
-    pub fn background_color(&self) -> Option<NsColor> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSText.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
-    pub fn set_background_color(&self, value: Option<&NsColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.isRulerVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRulerVisible"))]
-    pub fn is_ruler_visible(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl NsText {
-    /// `AppKit.NSText.selectedRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedRange"))]
-    pub fn selected_range(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSText.selectedRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedRange", set))]
-    pub fn set_selected_range(&self, value: NsRange) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.scrollRangeToVisible(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollRangeToVisible(_:)"))]
-    pub fn scroll_range_to_visible(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
-    pub fn font(&self) -> Option<NsFont> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSText.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
-    pub fn set_font(&self, value: Option<&NsFont>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.textColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor"))]
-    pub fn text_color(&self) -> Option<NsColor> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSText.textColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor", set))]
-    pub fn set_text_color(&self, value: Option<&NsColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.alignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment"))]
-    pub fn alignment(&self) -> NsTextAlignment {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSText.alignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment", set))]
-    pub fn set_alignment(&self, value: NsTextAlignment) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.baseWritingDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection"))]
-    pub fn base_writing_direction(&self) -> NsWritingDirection {
-        match self.absent {}
-    }
-}
-
-impl NsText {
-    /// Sets `AppKit.NSText.baseWritingDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection", set))]
-    pub fn set_base_writing_direction(&self, value: NsWritingDirection) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.setTextColor(_:range:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setTextColor(_:range:)"))]
-    pub fn set_text_color_range(&self, color: Option<&NsColor>, range: NsRange) {
-        let _ = (color, range);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.setFont(_:range:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFont(_:range:)"))]
-    pub fn set_font_range(&self, font: &NsFont, range: NsRange) {
-        let _ = (font, range);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.maxSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxSize"))]
-    pub fn max_size(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSText.maxSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxSize", set))]
-    pub fn set_max_size(&self, value: CgSize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.minSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minSize"))]
-    pub fn min_size(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSText.minSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minSize", set))]
-    pub fn set_min_size(&self, value: CgSize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.isHorizontallyResizable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHorizontallyResizable"))]
-    pub fn is_horizontally_resizable(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSText.isHorizontallyResizable`.
+    /// `AppKit.NSTableView.editColumn(_:row:with:select:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isHorizontallyResizable", set)
+        rydshift_tool::apple(method = "editColumn(_:row:with:select:)")
     )]
-    pub fn set_is_horizontally_resizable(&self, value: bool) {
+    pub fn edit_column(&self, column: isize, row: isize, event: Option<&NsEvent>, select: bool) {
+        let _ = (column, row, event, select);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.drawRow(_:clipRect:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawRow(_:clipRect:)"))]
+    pub fn draw_row(&self, row: isize, clip_rect: CgRect) {
+        let _ = (row, clip_rect);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.highlightSelection(inClipRect:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "highlightSelection(inClipRect:)")
+    )]
+    pub fn highlight_selection(&self, clip_rect: CgRect) {
+        let _ = clip_rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.drawGrid(inClipRect:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawGrid(inClipRect:)"))]
+    pub fn draw_grid(&self, clip_rect: CgRect) {
+        let _ = clip_rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.drawBackground(inClipRect:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawBackground(inClipRect:)"))]
+    pub fn draw_background(&self, clip_rect: CgRect) {
+        let _ = clip_rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.view(atColumn:row:makeIfNecessary:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "view(atColumn:row:makeIfNecessary:)")
+    )]
+    pub fn view(&self, column: isize, row: isize, make_if_necessary: bool) -> Option<NsView> {
+        let _ = (column, row, make_if_necessary);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.rowView(atRow:makeIfNecessary:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "rowView(atRow:makeIfNecessary:)")
+    )]
+    pub fn row_view(&self, row: isize, make_if_necessary: bool) -> Option<NsTableRowView> {
+        let _ = (row, make_if_necessary);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.row(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "row(for:)"))]
+    pub fn row_for(&self, view: &NsView) -> isize {
+        let _ = view;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.column(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "column(for:)"))]
+    pub fn column_for(&self, view: &NsView) -> isize {
+        let _ = view;
+        match self.absent {}
+    }
+}
+
+impl NsTableView {
+    /// `AppKit.NSTableView.makeView(withIdentifier:owner:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeView(withIdentifier:owner:)")
+    )]
+    pub fn make_view(
+        &self,
+        identifier: &NsUserInterfaceItemIdentifier,
+        owner: Option<&NsObject>,
+    ) -> Option<NsView> {
+        let _ = (identifier, owner);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.enumerateAvailableRowViews(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "enumerateAvailableRowViews(_:)", callback = "during")
+    )]
+    pub fn enumerate_available_row_views(&self, handler: Box<dyn FnMut(NsTableRowView, isize)>) {
+        let _ = handler;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.floatsGroupRows`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatsGroupRows"))]
+    pub fn floats_group_rows(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTableView.floatsGroupRows`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatsGroupRows", set))]
+    pub fn set_floats_group_rows(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSText.isVerticallyResizable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVerticallyResizable"))]
-    pub fn is_vertically_resizable(&self) -> bool {
+    /// `AppKit.NSTableView.rowActionsVisible`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowActionsVisible"))]
+    pub fn row_actions_visible(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTableView.rowActionsVisible`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowActionsVisible", set))]
+    pub fn set_row_actions_visible(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.beginUpdates()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginUpdates()"))]
+    pub fn begin_updates(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.endUpdates()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endUpdates()"))]
+    pub fn end_updates(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.insertRows(at:withAnimation:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insertRows(at:withAnimation:)")
+    )]
+    pub fn insert_rows(&self, indexes: &IndexSet, animation_options: NsTableViewAnimationOptions) {
+        let _ = (indexes, animation_options);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.removeRows(at:withAnimation:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeRows(at:withAnimation:)")
+    )]
+    pub fn remove_rows(&self, indexes: &IndexSet, animation_options: NsTableViewAnimationOptions) {
+        let _ = (indexes, animation_options);
         match self.absent {}
     }
 }

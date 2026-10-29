@@ -3,216 +3,169 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiSimpleTextPrintFormatter {
-    /// `UIKit.UISimpleTextPrintFormatter.init(text:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(text:)"))]
-    pub fn with_text(platform: Platform, text: &str) -> UiSimpleTextPrintFormatter {
-        let _ = text;
-        platform.never()
+impl UiSearchController {
+    /// `UIKit.UISearchController.init(searchResultsController:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(searchResultsController:)")
+    )]
+    pub fn with_search_results_controller(
+        main: MainThread,
+        search_results_controller: Option<&UiViewController>,
+    ) -> UiSearchController {
+        let _ = search_results_controller;
+        main.never()
     }
 
-    /// `UIKit.UISimpleTextPrintFormatter.init(attributedText:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(attributedText:)"))]
-    pub fn with_attributed_text(
-        platform: Platform,
-        attributed_text: &NsAttributedString,
-    ) -> UiSimpleTextPrintFormatter {
-        let _ = attributed_text;
-        platform.never()
+    /// `UIKit.UISearchController.init(nibName:bundle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
+    pub fn with_nib_name_bundle(
+        main: MainThread,
+        nib_name_or_nil: Option<&str>,
+        nib_bundle_or_nil: Option<&Bundle>,
+    ) -> UiSearchController {
+        let _ = (nib_name_or_nil, nib_bundle_or_nil);
+        main.never()
     }
 
-    /// `UIKit.UISimpleTextPrintFormatter.text`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text"))]
-    pub fn text(&self) -> Option<String> {
+    /// `UIKit.UISearchController.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiSearchController> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UISearchController.searchResultsUpdater`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchResultsUpdater"))]
+    pub fn search_results_updater(&self) -> Option<AnyUiSearchResultsUpdating> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISimpleTextPrintFormatter.text`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text", set))]
-    pub fn set_text(&self, value: Option<&str>) {
+    /// Sets `UIKit.UISearchController.searchResultsUpdater`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchResultsUpdater", set))]
+    pub fn set_search_results_updater(&self, value: Option<&AnyUiSearchResultsUpdating>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISimpleTextPrintFormatter.attributedText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText"))]
-    pub fn attributed_text(&self) -> Option<NsAttributedString> {
+    /// `UIKit.UISearchController.isActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isActive"))]
+    pub fn is_active(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISimpleTextPrintFormatter.attributedText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText", set))]
-    pub fn set_attributed_text(&self, value: Option<&NsAttributedString>) {
+    /// Sets `UIKit.UISearchController.isActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isActive", set))]
+    pub fn set_is_active(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISimpleTextPrintFormatter.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
-    pub fn font(&self) -> Option<UiFont> {
+    /// `UIKit.UISearchController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiSearchControllerDelegate> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISimpleTextPrintFormatter.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
-    pub fn set_font(&self, value: Option<&UiFont>) {
+    /// Sets `UIKit.UISearchController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiSearchControllerDelegate>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISimpleTextPrintFormatter.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color"))]
-    pub fn color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISimpleTextPrintFormatter.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color", set))]
-    pub fn set_color(&self, value: Option<&UiColor>) {
-        let _ = value;
+    /// `UIKit.UISearchController.obscuresBackgroundDuringPresentation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "obscuresBackgroundDuringPresentation")
+    )]
+    pub fn obscures_background_during_presentation(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl UiSimpleTextPrintFormatter {
-    /// `UIKit.UISimpleTextPrintFormatter.textAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAlignment"))]
-    pub fn text_alignment(&self) -> NsTextAlignment {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISimpleTextPrintFormatter.textAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAlignment", set))]
-    pub fn set_text_alignment(&self, value: NsTextAlignment) {
+impl UiSearchController {
+    /// Sets `UIKit.UISearchController.obscuresBackgroundDuringPresentation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "obscuresBackgroundDuringPresentation", set)
+    )]
+    pub fn set_obscures_background_during_presentation(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISimpleTextPrintFormatter.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiSimpleTextPrintFormatter {
-        platform.never()
-    }
-}
-
-/// `UIKit.UISlider`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UISlider", main_actor))]
-pub struct UiSlider {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiSlider {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiSlider {
-    /// The value as a `UIKit.UIControl`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_control(&self) -> UiControl {
+    /// `UIKit.UISearchController.hidesNavigationBarDuringPresentation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "hidesNavigationBarDuringPresentation")
+    )]
+    pub fn hides_navigation_bar_during_presentation(&self) -> bool {
         match self.absent {}
     }
 
-    /// The value as a `UIKit.UIView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view(&self) -> UiView {
-        match self.absent {}
-    }
-
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UISlider`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiSlider> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiSlider) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiSlider {
-    /// `UIKit.UISlider.value`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "value"))]
-    pub fn value(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISlider.value`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "value", set))]
-    pub fn set_value(&self, value: f32) {
+    /// Sets `UIKit.UISearchController.hidesNavigationBarDuringPresentation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "hidesNavigationBarDuringPresentation", set)
+    )]
+    pub fn set_hides_navigation_bar_during_presentation(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISlider.minimumValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumValue"))]
-    pub fn minimum_value(&self) -> f32 {
+    /// `UIKit.UISearchController.searchResultsController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchResultsController"))]
+    pub fn search_results_controller(&self) -> Option<UiViewController> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISlider.minimumValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumValue", set))]
-    pub fn set_minimum_value(&self, value: f32) {
+    /// `UIKit.UISearchController.searchBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchBar"))]
+    pub fn search_bar(&self) -> UiSearchBar {
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchController.searchBarPlacement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchBarPlacement"))]
+    pub fn search_bar_placement(&self) -> UiNavigationItemSearchBarPlacement {
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchController.automaticallyShowsSearchResultsController`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticallyShowsSearchResultsController")
+    )]
+    pub fn automatically_shows_search_results_controller(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISearchController.automaticallyShowsSearchResultsController`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticallyShowsSearchResultsController", set)
+    )]
+    pub fn set_automatically_shows_search_results_controller(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISlider.maximumValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumValue"))]
-    pub fn maximum_value(&self) -> f32 {
+    /// `UIKit.UISearchController.showsSearchResultsController`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "showsSearchResultsController")
+    )]
+    pub fn shows_search_results_controller(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISlider.maximumValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumValue", set))]
-    pub fn set_maximum_value(&self, value: f32) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.minimumValueImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumValueImage"))]
-    pub fn minimum_value_image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISlider.minimumValueImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumValueImage", set))]
-    pub fn set_minimum_value_image(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.maximumValueImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumValueImage"))]
-    pub fn maximum_value_image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISlider.maximumValueImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumValueImage", set))]
-    pub fn set_maximum_value_image(&self, value: Option<&UiImage>) {
+    /// Sets `UIKit.UISearchController.showsSearchResultsController`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "showsSearchResultsController", set)
+    )]
+    pub fn set_shows_search_results_controller(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }

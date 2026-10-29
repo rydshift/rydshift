@@ -3,211 +3,210 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCommandAlternate {
-    /// `UIKit.UICommandAlternate.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> String {
+impl UiColor {
+    /// `UIKit.UIColor.purple`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "purple"))]
+    pub fn purple(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.brown`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "brown"))]
+    pub fn brown(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.clear`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "clear"))]
+    pub fn clear(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.set()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set()"))]
+    pub fn set(&self) {
         match self.absent {}
     }
 
-    /// `UIKit.UICommandAlternate.modifierFlags`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modifierFlags"))]
-    pub fn modifier_flags(&self) -> UiKeyModifierFlags {
+    /// `UIKit.UIColor.setFill()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFill()"))]
+    pub fn set_fill(&self) {
         match self.absent {}
     }
 
-    /// `UIKit.UICommandAlternate.init(coder:)`.
+    /// `UIKit.UIColor.setStroke()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setStroke()"))]
+    pub fn set_stroke(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIColor.withAlphaComponent(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withAlphaComponent(_:)"))]
+    pub fn with_alpha_component(&self, alpha: f64) -> UiColor {
+        let _ = alpha;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIColor.cgColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgColor"))]
+    pub fn cg_color(&self) -> CgColor {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIColor.linearExposure`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "linearExposure",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn linear_exposure(&self, since: SinceIos26_0Catalyst26_0) -> f64 {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIColor.standardDynamicRange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "standardDynamicRange",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn standard_dynamic_range(&self, since: SinceIos26_0Catalyst26_0) -> UiColor {
+        let _ = since;
+        match self.absent {}
+    }
+}
+
+impl UiColor {
+    /// `UIKit.UIColor.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiCommandAlternate> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UiColor> {
         let _ = coder;
-        main.never()
+        platform.never()
     }
 
-    /// `UIKit.UICommandAlternate.init()`.
+    /// `UIKit.UIColor.init(named:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(named:)"))]
+    pub fn with_named(platform: Platform, name: &str) -> Option<UiColor> {
+        let _ = name;
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.init(named:in:compatibleWith:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(named:in:compatibleWith:)")
+    )]
+    pub fn with_named_in_compatible_with(
+        platform: Platform,
+        name: &str,
+        bundle: Option<&Bundle>,
+        trait_collection: Option<&UiTraitCollection>,
+    ) -> Option<UiColor> {
+        let _ = (name, bundle, trait_collection);
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.resolvedColor(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resolvedColor(with:)"))]
+    pub fn resolved_color(&self, trait_collection: &UiTraitCollection) -> UiColor {
+        let _ = trait_collection;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIColor.withProminence(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withProminence(_:)"))]
+    pub fn with_prominence(&self, prominence: UiColorProminence) -> UiColor {
+        let _ = prominence;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIColor.prominence`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prominence"))]
+    pub fn prominence(&self) -> UiColorProminence {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIColor.accessibilityName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessibilityName"))]
+    pub fn accessibility_name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIColor.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCommandAlternate {
-        main.never()
+    pub fn new(platform: Platform) -> UiColor {
+        platform.never()
     }
 
-    /// `UIKit.UICommandAlternate.encode(with:)`.
+    /// `UIKit.UIColor.encode(with:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
     pub fn encode(&self, coder: &NsCoder) {
         let _ = coder;
         match self.absent {}
     }
 
-    /// `UIKit.UICommandAlternate.supportsSecureCoding`.
+    /// `UIKit.UIColor.readableTypeIdentifiersForItemProvider`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "readableTypeIdentifiersForItemProvider")
+    )]
+    pub fn readable_type_identifiers_for_item_provider(platform: Platform) -> Vec<String> {
+        platform.never()
+    }
+}
+
+impl UiColor {
+    /// `UIKit.UIColor.object(withItemProviderData:typeIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "object(withItemProviderData:typeIdentifier:)",
+            throws
+        )
+    )]
+    pub fn object(
+        platform: Platform,
+        data: &[u8],
+        type_identifier: &str,
+    ) -> Result<UiColor, Error> {
+        let _ = (data, type_identifier);
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.writableTypeIdentifiersForItemProvider`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "writableTypeIdentifiersForItemProvider")
+    )]
+    pub fn writable_type_identifiers_for_item_provider(platform: Platform) -> Vec<String> {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.itemProviderVisibilityForRepresentation(withTypeIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "itemProviderVisibilityForRepresentation(withTypeIdentifier:)"
+        )
+    )]
+    pub fn item_provider_visibility_for_representation(
+        platform: Platform,
+        type_identifier: &str,
+    ) -> NsItemProviderRepresentationVisibility {
+        let _ = type_identifier;
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn supports_secure_coding(main: MainThread) -> bool {
-        main.never()
-    }
-}
-
-/// `UIKit.UIConfigurationColorTransformer`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIConfigurationColorTransformer")
-)]
-pub struct UiConfigurationColorTransformer {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiConfigurationColorTransformer {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiConfigurationColorTransformer {
-    /// `UIKit.UIConfigurationColorTransformer.callAsFunction(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "callAsFunction(_:)"))]
-    pub fn call_as_function(&self, input: &UiColor) -> UiColor {
-        let _ = input;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIConfigurationColorTransformer.grayscale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "grayscale"))]
-    pub fn grayscale(platform: Platform) -> UiConfigurationColorTransformer {
+    pub fn supports_secure_coding(platform: Platform) -> bool {
         platform.never()
-    }
-
-    /// `UIKit.UIConfigurationColorTransformer.preferredTint`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "preferredTint"))]
-    pub fn preferred_tint(platform: Platform) -> UiConfigurationColorTransformer {
-        platform.never()
-    }
-
-    /// `UIKit.UIConfigurationColorTransformer.monochromeTint`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "monochromeTint"))]
-    pub fn monochrome_tint(platform: Platform) -> UiConfigurationColorTransformer {
-        platform.never()
-    }
-}
-
-/// `UIKit.UIConfigurationStateCustomKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIConfigurationStateCustomKey")
-)]
-pub struct UiConfigurationStateCustomKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiConfigurationStateCustomKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiConfigurationStateCustomKey {
-    /// `UIKit.UIConfigurationStateCustomKey.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> UiConfigurationStateCustomKey {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `UIKit.UIConfigurationStateCustomKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UiConfigurationStateCustomKey {
-        let _ = raw_value;
-        platform.never()
-    }
-}
-
-/// `UIKit.UIConfigurationTextAttributesTransformer`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIConfigurationTextAttributesTransformer")
-)]
-pub struct UiConfigurationTextAttributesTransformer {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiConfigurationTextAttributesTransformer {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiConfigurationTextAttributesTransformer {
-    /// `UIKit.UIConfigurationTextAttributesTransformer.callAsFunction(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "callAsFunction(_:)"))]
-    pub fn call_as_function(&self, input: &AttributeContainer) -> AttributeContainer {
-        let _ = input;
-        match self.absent {}
-    }
-}
-
-/// `any UIKit.UIContentContainer`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIContentContainer", main_actor)
-)]
-pub struct AnyUiContentContainer {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiContentContainer {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiContentContainer {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiContentContainer) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIContentInsetsReference`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIContentInsetsReference"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiContentInsetsReference(pub isize);
-
-impl UiContentInsetsReference {
-    /// `UIKit.UIContentInsetsReference.automatic`.
-    pub const AUTOMATIC: UiContentInsetsReference = UiContentInsetsReference(0);
-
-    /// `UIKit.UIContentInsetsReference.none`.
-    pub const NONE: UiContentInsetsReference = UiContentInsetsReference(1);
-
-    /// `UIKit.UIContentInsetsReference.safeArea`.
-    pub const SAFE_AREA: UiContentInsetsReference = UiContentInsetsReference(2);
-
-    /// `UIKit.UIContentInsetsReference.layoutMargins`.
-    pub const LAYOUT_MARGINS: UiContentInsetsReference = UiContentInsetsReference(3);
-
-    /// `UIKit.UIContentInsetsReference.readableContent`.
-    pub const READABLE_CONTENT: UiContentInsetsReference = UiContentInsetsReference(4);
-}
-
-/// `UIKit.UIContentSizeCategory`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIContentSizeCategory")
-)]
-pub struct UiContentSizeCategory {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiContentSizeCategory {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
     }
 }

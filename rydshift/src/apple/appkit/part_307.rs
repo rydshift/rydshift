@@ -4,214 +4,256 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsPopover {
-    /// `AppKit.NSPopover.setAccessibilityWarningValue(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityWarningValue(_:)")
-    )]
-    pub fn set_accessibility_warning_value(&self, accessibility_warning_value: Option<&NsObject>) {
-        let _ = accessibility_warning_value;
+    /// Sets `AppKit.NSPopover.hasFullSizeContent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasFullSizeContent", set))]
+    pub fn set_has_full_size_content(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.setAccessibilityCriticalValue(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityCriticalValue(_:)")
-    )]
-    pub fn set_accessibility_critical_value(
-        &self,
-        accessibility_critical_value: Option<&NsObject>,
-    ) {
-        let _ = accessibility_critical_value;
+    /// `AppKit.NSPopover.show(relativeTo:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "show(relativeTo:)"))]
+    pub fn show(&self, toolbar_item: &NsToolbarItem) {
+        let _ = toolbar_item;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.isAccessibilityDisclosed()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityDisclosed()"))]
-    pub fn is_accessibility_disclosed(&self) -> bool {
+    /// `AppKit.NSPopover.performClose(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performClose(_:)"))]
+    pub fn perform_close(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.setAccessibilityDisclosed(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDisclosed(_:)")
-    )]
-    pub fn set_accessibility_disclosed(&self, accessibility_disclosed: bool) {
-        let _ = accessibility_disclosed;
+    /// `AppKit.NSPopover.close()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
+    pub fn close(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.setAccessibilityDisclosedByRow(_:)`.
+    /// `AppKit.NSPopover.closeReasonUserInfoKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDisclosedByRow(_:)")
+        rydshift_tool::apple(static_property = "closeReasonUserInfoKey")
     )]
-    pub fn set_accessibility_disclosed_by_row(
-        &self,
-        accessibility_disclosed_by_row: Option<&NsObject>,
-    ) {
-        let _ = accessibility_disclosed_by_row;
-        match self.absent {}
+    pub fn close_reason_user_info_key(main: MainThread) -> String {
+        main.never()
     }
 
-    /// `AppKit.NSPopover.setAccessibilityDisclosedRows(_:)`.
+    /// `AppKit.NSPopover.willShowNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDisclosedRows(_:)")
+        rydshift_tool::apple(static_property = "willShowNotification")
     )]
-    pub fn set_accessibility_disclosed_rows(
-        &self,
-        accessibility_disclosed_rows: Option<&NsObject>,
-    ) {
-        let _ = accessibility_disclosed_rows;
-        match self.absent {}
+    pub fn will_show_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSPopover.accessibilityDisclosureLevel()`.
+    /// `AppKit.NSPopover.didShowNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityDisclosureLevel()")
+        rydshift_tool::apple(static_property = "didShowNotification")
     )]
-    pub fn accessibility_disclosure_level(&self) -> isize {
-        match self.absent {}
+    pub fn did_show_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSPopover.setAccessibilityDisclosureLevel(_:)`.
+    /// `AppKit.NSPopover.willCloseNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDisclosureLevel(_:)")
+        rydshift_tool::apple(static_property = "willCloseNotification")
     )]
-    pub fn set_accessibility_disclosure_level(&self, accessibility_disclosure_level: isize) {
-        let _ = accessibility_disclosure_level;
-        match self.absent {}
+    pub fn will_close_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSPopover.setAccessibilityMarkerUIElements(_:)`.
+    /// `AppKit.NSPopover.didCloseNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMarkerUIElements(_:)")
+        rydshift_tool::apple(static_property = "didCloseNotification")
     )]
-    pub fn set_accessibility_marker_ui_elements(
-        &self,
-        accessibility_marker_ui_elements: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_marker_ui_elements;
-        match self.absent {}
+    pub fn did_close_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSPopover.setAccessibilityMarkerValues(_:)`.
+    /// `AppKit.NSPopover.accessibilityLayoutPoint(forScreenPoint:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMarkerValues(_:)")
+        rydshift_tool::apple(method = "accessibilityLayoutPoint(forScreenPoint:)")
     )]
-    pub fn set_accessibility_marker_values(&self, accessibility_marker_values: Option<&NsObject>) {
-        let _ = accessibility_marker_values;
+    pub fn accessibility_layout_point(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
         match self.absent {}
     }
 }
 
 impl NsPopover {
-    /// `AppKit.NSPopover.setAccessibilityMarkerGroupUIElement(_:)`.
+    /// `AppKit.NSPopover.accessibilityLayoutSize(forScreenSize:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMarkerGroupUIElement(_:)")
+        rydshift_tool::apple(method = "accessibilityLayoutSize(forScreenSize:)")
     )]
-    pub fn set_accessibility_marker_group_ui_element(
-        &self,
-        accessibility_marker_group_ui_element: Option<&NsObject>,
-    ) {
-        let _ = accessibility_marker_group_ui_element;
+    pub fn accessibility_layout_size(&self, size: CgSize) -> CgSize {
+        let _ = size;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.accessibilityUnits()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityUnits()"))]
-    pub fn accessibility_units(&self) -> NsAccessibilityUnits {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.setAccessibilityUnits(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityUnits(_:)"))]
-    pub fn set_accessibility_units(&self, accessibility_units: NsAccessibilityUnits) {
-        let _ = accessibility_units;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityUnitDescription()`.
+    /// `AppKit.NSPopover.accessibilityScreenPoint(forLayoutPoint:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityUnitDescription()")
+        rydshift_tool::apple(method = "accessibilityScreenPoint(forLayoutPoint:)")
     )]
-    pub fn accessibility_unit_description(&self) -> Option<String> {
+    pub fn accessibility_screen_point(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.setAccessibilityUnitDescription(_:)`.
+    /// `AppKit.NSPopover.accessibilityScreenSize(forLayoutSize:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityUnitDescription(_:)")
+        rydshift_tool::apple(method = "accessibilityScreenSize(forLayoutSize:)")
     )]
-    pub fn set_accessibility_unit_description(&self, accessibility_unit_description: Option<&str>) {
-        let _ = accessibility_unit_description;
+    pub fn accessibility_screen_size(&self, size: CgSize) -> CgSize {
+        let _ = size;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.accessibilityRulerMarkerType()`.
+    /// `AppKit.NSPopover.accessibilityAttributedString(for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityRulerMarkerType()")
+        rydshift_tool::apple(method = "accessibilityAttributedString(for:)")
     )]
-    pub fn accessibility_ruler_marker_type(&self) -> NsAccessibilityRulerMarkerType {
+    pub fn accessibility_attributed_string(&self, range: NsRange) -> Option<NsAttributedString> {
+        let _ = range;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.setAccessibilityRulerMarkerType(_:)`.
+    /// `AppKit.NSPopover.accessibilityRange(forLine:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityRulerMarkerType(_:)")
+        rydshift_tool::apple(method = "accessibilityRange(forLine:)")
     )]
-    pub fn set_accessibility_ruler_marker_type(
-        &self,
-        accessibility_ruler_marker_type: NsAccessibilityRulerMarkerType,
-    ) {
-        let _ = accessibility_ruler_marker_type;
+    pub fn accessibility_range_for_line(&self, line: isize) -> NsRange {
+        let _ = line;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.accessibilityMarkerTypeDescription()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityMarkerTypeDescription()")
-    )]
-    pub fn accessibility_marker_type_description(&self) -> Option<String> {
+    /// `AppKit.NSPopover.accessibilityString(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityString(for:)"))]
+    pub fn accessibility_string(&self, range: NsRange) -> Option<String> {
+        let _ = range;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.setAccessibilityMarkerTypeDescription(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMarkerTypeDescription(_:)")
-    )]
-    pub fn set_accessibility_marker_type_description(
-        &self,
-        accessibility_marker_type_description: Option<&str>,
-    ) {
-        let _ = accessibility_marker_type_description;
+    /// `AppKit.NSPopover.accessibilityRange(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRange(for:)"))]
+    pub fn accessibility_range_for(&self, point: CgPoint) -> NsRange {
+        let _ = point;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.setAccessibilityHorizontalScrollBar(_:)`.
+    /// `AppKit.NSPopover.accessibilityFrame(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFrame(for:)"))]
+    pub fn accessibility_frame_for(&self, range: NsRange) -> CgRect {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.accessibilityRTF(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRTF(for:)"))]
+    pub fn accessibility_rtf(&self, range: NsRange) -> Option<Vec<u8>> {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.accessibilityStyleRange(for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityHorizontalScrollBar(_:)")
+        rydshift_tool::apple(method = "accessibilityStyleRange(for:)")
     )]
-    pub fn set_accessibility_horizontal_scroll_bar(
-        &self,
-        accessibility_horizontal_scroll_bar: Option<&NsObject>,
-    ) {
-        let _ = accessibility_horizontal_scroll_bar;
+    pub fn accessibility_style_range(&self, index: isize) -> NsRange {
+        let _ = index;
+        match self.absent {}
+    }
+}
+
+impl NsPopover {
+    /// `AppKit.NSPopover.accessibilityLine(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLine(for:)"))]
+    pub fn accessibility_line(&self, index: isize) -> isize {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.accessibilityPerformCancel()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityPerformCancel()")
+    )]
+    pub fn accessibility_perform_cancel(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.accessibilityPerformConfirm()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityPerformConfirm()")
+    )]
+    pub fn accessibility_perform_confirm(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.accessibilityPerformDecrement()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityPerformDecrement()")
+    )]
+    pub fn accessibility_perform_decrement(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.accessibilityPerformDelete()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityPerformDelete()")
+    )]
+    pub fn accessibility_perform_delete(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.accessibilityPerformIncrement()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityPerformIncrement()")
+    )]
+    pub fn accessibility_perform_increment(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.accessibilityPerformPick()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityPerformPick()"))]
+    pub fn accessibility_perform_pick(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.accessibilityPerformPress()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityPerformPress()"))]
+    pub fn accessibility_perform_press(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.accessibilityPerformRaise()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityPerformRaise()"))]
+    pub fn accessibility_perform_raise(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.accessibilityPerformShowAlternateUI()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityPerformShowAlternateUI()")
+    )]
+    pub fn accessibility_perform_show_alternate_ui(&self) -> bool {
         match self.absent {}
     }
 }

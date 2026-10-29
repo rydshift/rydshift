@@ -205,3 +205,31 @@ pub trait UiTextInputTokenizer: Sized + 'static {
         direction: UiTextDirection,
     ) -> Option<UiTextRange>;
 }
+
+/// `any UIKit.UITextInputTraits`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UITextInputTraits", main_actor)
+)]
+pub struct AnyUiTextInputTraits {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiTextInputTraits {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiTextInputTraits {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiTextInputTraits) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}

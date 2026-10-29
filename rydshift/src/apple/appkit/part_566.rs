@@ -3,205 +3,194 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAttributedString {
-    /// `Foundation.NSAttributedString.draw(with:options:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "draw(with:options:)", module = "AppKit")
-    )]
-    pub fn draw_with_options(&self, rect: CgRect, options: NsStringDrawingOptions) {
-        let _ = (rect, options);
-        match self.absent {}
-    }
+impl NsWindowSharingType {
+    /// `AppKit.NSWindow.SharingType.none`.
+    pub const NONE: NsWindowSharingType = NsWindowSharingType(0);
 
-    /// `Foundation.NSAttributedString.boundingRect(with:options:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "boundingRect(with:options:)", module = "AppKit")
-    )]
-    pub fn bounding_rect_with_options(
-        &self,
-        size: CgSize,
-        options: NsStringDrawingOptions,
-    ) -> CgRect {
-        let _ = (size, options);
-        match self.absent {}
-    }
+    /// `AppKit.NSWindow.SharingType.readOnly`.
+    pub const READ_ONLY: NsWindowSharingType = NsWindowSharingType(1);
+}
 
-    /// `Foundation.NSAttributedString.lineBreak(before:within:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "lineBreak(before:within:)", module = "AppKit")
-    )]
-    pub fn line_break(&self, location: isize, a_range: NsRange) -> isize {
-        let _ = (location, a_range);
-        match self.absent {}
-    }
+/// `AppKit.NSWindow.StyleMask`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSWindow.StyleMask", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWindowStyleMask(pub usize);
 
-    /// `Foundation.NSAttributedString.lineBreakByHyphenating(before:within:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "lineBreakByHyphenating(before:within:)", module = "AppKit")
-    )]
-    pub fn line_break_by_hyphenating(&self, location: isize, a_range: NsRange) -> isize {
-        let _ = (location, a_range);
-        match self.absent {}
-    }
+impl std::ops::BitOr for NsWindowStyleMask {
+    type Output = NsWindowStyleMask;
 
-    /// `Foundation.NSAttributedString.doubleClick(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "doubleClick(at:)", module = "AppKit")
-    )]
-    pub fn double_click(&self, location: isize) -> NsRange {
-        let _ = location;
-        match self.absent {}
+    fn bitor(self, other: NsWindowStyleMask) -> NsWindowStyleMask {
+        NsWindowStyleMask(self.0 | other.0)
     }
+}
 
-    /// `Foundation.NSAttributedString.nextWord(from:forward:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "nextWord(from:forward:)", module = "AppKit")
-    )]
-    pub fn next_word(&self, location: isize, is_forward: bool) -> isize {
-        let _ = (location, is_forward);
-        match self.absent {}
-    }
+impl NsWindowStyleMask {
+    /// `AppKit.NSWindow.StyleMask.borderless`.
+    pub const BORDERLESS: NsWindowStyleMask = NsWindowStyleMask(0);
 
-    /// `Foundation.NSAttributedString.range(of:at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "range(of:at:)", module = "AppKit")
-    )]
-    pub fn range_of_at_ns_text_block(&self, block: &NsTextBlock, location: isize) -> NsRange {
-        let _ = (block, location);
-        match self.absent {}
-    }
+    /// `AppKit.NSWindow.StyleMask.titled`.
+    pub const TITLED: NsWindowStyleMask = NsWindowStyleMask(1);
 
-    /// `Foundation.NSAttributedString.range(of:at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "range(of:at:)", module = "AppKit")
-    )]
-    pub fn range_of_at_ns_text_table(&self, table: &NsTextTable, location: isize) -> NsRange {
-        let _ = (table, location);
-        match self.absent {}
-    }
+    /// `AppKit.NSWindow.StyleMask.closable`.
+    pub const CLOSABLE: NsWindowStyleMask = NsWindowStyleMask(2);
 
-    /// `Foundation.NSAttributedString.range(of:at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "range(of:at:)", module = "AppKit")
-    )]
-    pub fn range_of_at_ns_text_list(&self, list: &NsTextList, location: isize) -> NsRange {
-        let _ = (list, location);
-        match self.absent {}
-    }
+    /// `AppKit.NSWindow.StyleMask.miniaturizable`.
+    pub const MINIATURIZABLE: NsWindowStyleMask = NsWindowStyleMask(4);
 
-    /// `Foundation.NSAttributedString.itemNumber(in:at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "itemNumber(in:at:)", module = "AppKit")
-    )]
-    pub fn item_number(&self, list: &NsTextList, location: isize) -> isize {
-        let _ = (list, location);
+    /// `AppKit.NSWindow.StyleMask.resizable`.
+    pub const RESIZABLE: NsWindowStyleMask = NsWindowStyleMask(8);
+
+    /// `AppKit.NSWindow.StyleMask.unifiedTitleAndToolbar`.
+    pub const UNIFIED_TITLE_AND_TOOLBAR: NsWindowStyleMask = NsWindowStyleMask(4096);
+
+    /// `AppKit.NSWindow.StyleMask.fullScreen`.
+    pub const FULL_SCREEN: NsWindowStyleMask = NsWindowStyleMask(16384);
+
+    /// `AppKit.NSWindow.StyleMask.fullSizeContentView`.
+    pub const FULL_SIZE_CONTENT_VIEW: NsWindowStyleMask = NsWindowStyleMask(32768);
+
+    /// `AppKit.NSWindow.StyleMask.utilityWindow`.
+    pub const UTILITY_WINDOW: NsWindowStyleMask = NsWindowStyleMask(16);
+
+    /// `AppKit.NSWindow.StyleMask.docModalWindow`.
+    pub const DOC_MODAL_WINDOW: NsWindowStyleMask = NsWindowStyleMask(64);
+
+    /// `AppKit.NSWindow.StyleMask.nonactivatingPanel`.
+    pub const NONACTIVATING_PANEL: NsWindowStyleMask = NsWindowStyleMask(128);
+
+    /// `AppKit.NSWindow.StyleMask.hudWindow`.
+    pub const HUD_WINDOW: NsWindowStyleMask = NsWindowStyleMask(8192);
+}
+
+/// `AppKit.NSWindowTab`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSWindowTab"))]
+pub struct NsWindowTab {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsWindowTab {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsAttributedString {
-    /// `Foundation.NSAttributedString.textTypes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textTypes", module = "AppKit")
-    )]
-    pub fn text_types(platform: Platform) -> Vec<String> {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.textUnfilteredTypes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textUnfilteredTypes", module = "AppKit")
-    )]
-    pub fn text_unfiltered_types(platform: Platform) -> Vec<String> {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.containsAttachments`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "containsAttachments", module = "AppKit")
-    )]
-    pub fn contains_attachments(&self) -> bool {
+impl NsWindowTab {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.readableTypes(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "readableTypes(for:)", module = "AppKit")
-    )]
-    pub fn readable_types(
-        platform: Platform,
-        pasteboard: &NsPasteboard,
-    ) -> Vec<NsPasteboardPasteboardType> {
-        let _ = pasteboard;
-        platform.never()
+    /// The value, where `object` is a `AppKit.NSWindowTab`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsWindowTab> {
+        let _ = object;
+        None
     }
 
-    /// `Foundation.NSAttributedString.readingOptions(forType:pasteboard:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "readingOptions(forType:pasteboard:)",
-            module = "AppKit"
-        )
-    )]
-    pub fn reading_options(
-        platform: Platform,
-        type_: &NsPasteboardPasteboardType,
-        pasteboard: &NsPasteboard,
-    ) -> NsPasteboardReadingOptions {
-        let _ = (type_, pasteboard);
-        platform.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsWindowTab) -> bool {
+        let _ = other;
+        match self.absent {}
     }
+}
 
-    /// `Foundation.NSAttributedString.init(pasteboardPropertyList:ofType:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(pasteboardPropertyList:ofType:)", module = "AppKit")
-    )]
-    pub fn with_pasteboard_property_list_of_type(
-        platform: Platform,
-        property_list: &NsObject,
-        type_: &NsPasteboardPasteboardType,
-    ) -> Option<NsAttributedString> {
-        let _ = (property_list, type_);
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.writableTypes(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "writableTypes(for:)", module = "AppKit")
-    )]
-    pub fn writable_types(&self, pasteboard: &NsPasteboard) -> Vec<NsPasteboardPasteboardType> {
-        let _ = pasteboard;
+impl NsWindowTab {
+    /// `AppKit.NSWindowTab.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.writingOptions(forType:pasteboard:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "writingOptions(forType:pasteboard:)", module = "AppKit")
-    )]
-    pub fn writing_options(
-        &self,
-        type_: &NsPasteboardPasteboardType,
-        pasteboard: &NsPasteboard,
-    ) -> NsPasteboardWritingOptions {
-        let _ = (type_, pasteboard);
+    /// Sets `AppKit.NSWindowTab.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
+    pub fn set_title(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindowTab.attributedTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedTitle"))]
+    pub fn attributed_title(&self) -> Option<NsAttributedString> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindowTab.attributedTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedTitle", set))]
+    pub fn set_attributed_title(&self, value: Option<&NsAttributedString>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindowTab.toolTip`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTip"))]
+    pub fn tool_tip(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindowTab.toolTip`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTip", set))]
+    pub fn set_tool_tip(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindowTab.accessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView"))]
+    pub fn accessory_view(&self) -> Option<NsView> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindowTab.accessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView", set))]
+    pub fn set_accessory_view(&self, value: Option<&NsView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindowTab.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsWindowTab {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSWindowTabGroup`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSWindowTabGroup"))]
+pub struct NsWindowTabGroup {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsWindowTabGroup {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsWindowTabGroup {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSWindowTabGroup`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsWindowTabGroup> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsWindowTabGroup) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

@@ -3,219 +3,207 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiPrintPageRenderer {
-    /// `UIKit.UIPrintPageRenderer.headerHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerHeight"))]
-    pub fn header_height(&self) -> f64 {
+impl UiPopoverPresentationController {
+    /// `UIKit.UIPopoverPresentationController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiPopoverPresentationControllerDelegate> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIPrintPageRenderer.headerHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerHeight", set))]
-    pub fn set_header_height(&self, value: f64) {
+    /// Sets `UIKit.UIPopoverPresentationController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiPopoverPresentationControllerDelegate>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPrintPageRenderer.footerHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "footerHeight"))]
-    pub fn footer_height(&self) -> f64 {
+    /// `UIKit.UIPopoverPresentationController.permittedArrowDirections`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "permittedArrowDirections"))]
+    pub fn permitted_arrow_directions(&self) -> UiPopoverArrowDirection {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIPrintPageRenderer.footerHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "footerHeight", set))]
-    pub fn set_footer_height(&self, value: f64) {
+    /// Sets `UIKit.UIPopoverPresentationController.permittedArrowDirections`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "permittedArrowDirections", set)
+    )]
+    pub fn set_permitted_arrow_directions(&self, value: UiPopoverArrowDirection) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPrintPageRenderer.paperRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paperRect"))]
-    pub fn paper_rect(&self) -> CgRect {
+    /// `UIKit.UIPopoverPresentationController.sourceView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sourceView"))]
+    pub fn source_view(&self) -> Option<UiView> {
         match self.absent {}
     }
 
-    /// `UIKit.UIPrintPageRenderer.printableRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printableRect"))]
-    pub fn printable_rect(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintPageRenderer.numberOfPages`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfPages"))]
-    pub fn number_of_pages(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintPageRenderer.printFormatters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printFormatters"))]
-    pub fn print_formatters(&self) -> Option<Vec<UiPrintFormatter>> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPrintPageRenderer.printFormatters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printFormatters", set))]
-    pub fn set_print_formatters(&self, value: Option<&[&UiPrintFormatter]>) {
+    /// Sets `UIKit.UIPopoverPresentationController.sourceView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sourceView", set))]
+    pub fn set_source_view(&self, value: Option<&UiView>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPrintPageRenderer.printFormattersForPage(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "printFormattersForPage(at:)"))]
-    pub fn print_formatters_for_page(&self, page_index: isize) -> Option<Vec<UiPrintFormatter>> {
-        let _ = page_index;
+    /// `UIKit.UIPopoverPresentationController.sourceRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sourceRect"))]
+    pub fn source_rect(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPopoverPresentationController.sourceRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sourceRect", set))]
+    pub fn set_source_rect(&self, value: CgRect) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPopoverPresentationController.canOverlapSourceViewRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canOverlapSourceViewRect"))]
+    pub fn can_overlap_source_view_rect(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPopoverPresentationController.canOverlapSourceViewRect`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "canOverlapSourceViewRect", set)
+    )]
+    pub fn set_can_overlap_source_view_rect(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl UiPrintPageRenderer {
-    /// `UIKit.UIPrintPageRenderer.addPrintFormatter(_:startingAtPageAt:)`.
+impl UiPopoverPresentationController {
+    /// `UIKit.UIPopoverPresentationController.sourceItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sourceItem"))]
+    pub fn source_item(&self) -> Option<AnyUiPopoverPresentationControllerSourceItem> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPopoverPresentationController.sourceItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sourceItem", set))]
+    pub fn set_source_item(&self, value: Option<&AnyUiPopoverPresentationControllerSourceItem>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPopoverPresentationController.arrowDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arrowDirection"))]
+    pub fn arrow_direction(&self) -> UiPopoverArrowDirection {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPopoverPresentationController.passthroughViews`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passthroughViews"))]
+    pub fn passthrough_views(&self) -> Option<Vec<UiView>> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPopoverPresentationController.passthroughViews`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passthroughViews", set))]
+    pub fn set_passthrough_views(&self, value: Option<&[&UiView]>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPopoverPresentationController.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPopoverPresentationController.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPopoverPresentationController.popoverLayoutMargins`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "popoverLayoutMargins"))]
+    pub fn popover_layout_margins(&self) -> UiEdgeInsets {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPopoverPresentationController.popoverLayoutMargins`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "popoverLayoutMargins", set))]
+    pub fn set_popover_layout_margins(&self, value: UiEdgeInsets) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPopoverPresentationController.adaptiveSheetPresentationController`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "addPrintFormatter(_:startingAtPageAt:)")
+        rydshift_tool::apple(property = "adaptiveSheetPresentationController")
     )]
-    pub fn add_print_formatter(&self, formatter: &UiPrintFormatter, page_index: isize) {
-        let _ = (formatter, page_index);
+    pub fn adaptive_sheet_presentation_controller(&self) -> UiSheetPresentationController {
         match self.absent {}
     }
+}
 
-    /// `UIKit.UIPrintPageRenderer.currentRenderingQuality(forRequested:)`.
+impl UiPopoverPresentationController {
+    /// `UIKit.UIPopoverPresentationController.init(presentedViewController:presenting:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "currentRenderingQuality(forRequested:)")
+        rydshift_tool::apple(init = "init(presentedViewController:presenting:)")
     )]
-    pub fn current_rendering_quality(
-        &self,
-        requested_rendering_quality: UiPrintRenderingQuality,
-    ) -> UiPrintRenderingQuality {
-        let _ = requested_rendering_quality;
-        match self.absent {}
+    pub fn with_presented_view_controller_presenting(
+        main: MainThread,
+        presented_view_controller: &UiViewController,
+        presenting_view_controller: Option<&UiViewController>,
+    ) -> UiPopoverPresentationController {
+        let _ = (presented_view_controller, presenting_view_controller);
+        main.never()
     }
 
-    /// `UIKit.UIPrintPageRenderer.prepare(forDrawingPages:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepare(forDrawingPages:)"))]
-    pub fn prepare(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintPageRenderer.drawPage(at:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawPage(at:in:)"))]
-    pub fn draw_page(&self, page_index: isize, printable_rect: CgRect) {
-        let _ = (page_index, printable_rect);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintPageRenderer.drawPrintFormatter(_:forPageAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "drawPrintFormatter(_:forPageAt:)")
-    )]
-    pub fn draw_print_formatter(&self, print_formatter: &UiPrintFormatter, page_index: isize) {
-        let _ = (print_formatter, page_index);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintPageRenderer.drawHeaderForPage(at:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawHeaderForPage(at:in:)"))]
-    pub fn draw_header_for_page(&self, page_index: isize, header_rect: CgRect) {
-        let _ = (page_index, header_rect);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintPageRenderer.drawContentForPage(at:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawContentForPage(at:in:)"))]
-    pub fn draw_content_for_page(&self, page_index: isize, content_rect: CgRect) {
-        let _ = (page_index, content_rect);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintPageRenderer.drawFooterForPage(at:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawFooterForPage(at:in:)"))]
-    pub fn draw_footer_for_page(&self, page_index: isize, footer_rect: CgRect) {
-        let _ = (page_index, footer_rect);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintPageRenderer.init()`.
+    /// `UIKit.UIPopoverPresentationController.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiPrintPageRenderer {
-        platform.never()
+    pub fn new(main: MainThread) -> UiPopoverPresentationController {
+        main.never()
     }
 }
 
-/// `UIKit.UIPrintPaper`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIPrintPaper"))]
-pub struct UiPrintPaper {
+/// `any UIKit.UIPopoverPresentationControllerDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIPopoverPresentationControllerDelegate", main_actor)
+)]
+pub struct AnyUiPopoverPresentationControllerDelegate {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiPrintPaper {
+impl Clone for AnyUiPopoverPresentationControllerDelegate {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiPrintPaper {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIPrintPaper`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiPrintPaper> {
-        let _ = object;
-        None
-    }
-
+impl AnyUiPopoverPresentationControllerDelegate {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiPrintPaper) -> bool {
+    pub fn identical(&self, other: &AnyUiPopoverPresentationControllerDelegate) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiPrintPaper {
-    /// `UIKit.UIPrintPaper.bestPaper(forPageSize:withPapersFrom:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "bestPaper(forPageSize:withPapersFrom:)")
-    )]
-    pub fn best_paper(
-        platform: Platform,
-        content_size: CgSize,
-        paper_list: &[&UiPrintPaper],
-    ) -> UiPrintPaper {
-        let _ = (content_size, paper_list);
-        platform.never()
-    }
-
-    /// `UIKit.UIPrintPaper.paperSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paperSize"))]
-    pub fn paper_size(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintPaper.printableRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printableRect"))]
-    pub fn printable_rect(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintPaper.printRect()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "printRect()"))]
-    pub fn print_rect(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintPaper.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiPrintPaper {
-        platform.never()
+impl AnyUiPopoverPresentationControllerDelegate {
+    /// An object that conforms to `UIKit.UIPopoverPresentationControllerDelegate` by `value`'s impl of `UiPopoverPresentationControllerDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiPopoverPresentationControllerDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiPopoverPresentationControllerDelegate {
+        let _ = value;
+        main.never()
     }
 }

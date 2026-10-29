@@ -9,8 +9,34 @@
     rydshift_tool::apple(adapter = "UIKit.UIVideoEditorControllerDelegate")
 )]
 pub trait UiVideoEditorControllerDelegate: Sized + 'static {
-    optional_requirement!("videoEditorController(_:didSaveEditedVideoToPath:)" fn video_editor_controller(&self, main: MainThread, editor: UiVideoEditorController, edited_video_path: String));
-    optional_requirement!("videoEditorControllerDidCancel(_:)" fn video_editor_controller_did_cancel(&self, main: MainThread, editor: UiVideoEditorController));
+    /// `UIKit.UIVideoEditorControllerDelegate.videoEditorController(_:didSaveEditedVideoToPath:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "videoEditorController(_:didSaveEditedVideoToPath:)")
+    )]
+    fn video_editor_controller(
+        &self,
+        main: MainThread,
+        editor: UiVideoEditorController,
+        edited_video_path: String,
+    ) {
+        let _ = (editor, edited_video_path);
+        main.never()
+    }
+
+    /// `UIKit.UIVideoEditorControllerDelegate.videoEditorControllerDidCancel(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "videoEditorControllerDidCancel(_:)")
+    )]
+    fn video_editor_controller_did_cancel(
+        &self,
+        main: MainThread,
+        editor: UiVideoEditorController,
+    ) {
+        let _ = editor;
+        main.never()
+    }
 }
 
 /// `UIKit.UIView`.

@@ -3,193 +3,240 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl AnyUiPageViewControllerDelegate {
-    /// An object that conforms to `UIKit.UIPageViewControllerDelegate` by `value`'s impl of `UiPageViewControllerDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiPageViewControllerDelegate>(
-        main: MainThread,
-        value: T,
-    ) -> AnyUiPageViewControllerDelegate {
+impl UiNavigationItem {
+    /// `UIKit.UINavigationItem.setHidesBackButton(_:animated:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setHidesBackButton(_:animated:)")
+    )]
+    pub fn set_hides_back_button_animated(&self, hides_back_button: bool, animated: bool) {
+        let _ = (hides_back_button, animated);
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationItem.backButtonDisplayMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backButtonDisplayMode"))]
+    pub fn back_button_display_mode(&self) -> UiNavigationItemBackButtonDisplayMode {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationItem.backButtonDisplayMode`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "backButtonDisplayMode", set)
+    )]
+    pub fn set_back_button_display_mode(&self, value: UiNavigationItemBackButtonDisplayMode) {
         let _ = value;
-        main.never()
+        match self.absent {}
     }
-}
 
-/// `UIKit.UIPageViewControllerDelegate`, which a type conforms to through an adapter: `AnyUiPageViewControllerDelegate::new`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(adapter = "UIKit.UIPageViewControllerDelegate")
-)]
-pub trait UiPageViewControllerDelegate: Sized + 'static {
-    optional_requirement!("pageViewController(_:didFinishAnimating:previousViewControllers:transitionCompleted:)" fn page_view_controller_did_finish_animating_previous_view_controllers_transition_completed(&self, main: MainThread, page_view_controller: UiPageViewController, finished: bool, previous_view_controllers: Vec<UiViewController>, completed: bool));
-    optional_requirement!("pageViewControllerPreferredInterfaceOrientationForPresentation(_:)" fn page_view_controller_preferred_interface_orientation_for_presentation(&self, main: MainThread, page_view_controller: UiPageViewController) -> UiInterfaceOrientation);
-    optional_requirement!("pageViewController(_:spineLocationFor:)" fn page_view_controller_spine_location_for(&self, main: MainThread, page_view_controller: UiPageViewController, orientation: UiInterfaceOrientation) -> UiPageViewControllerSpineLocation);
-    optional_requirement!("pageViewControllerSupportedInterfaceOrientations(_:)" fn page_view_controller_supported_interface_orientations(&self, main: MainThread, page_view_controller: UiPageViewController) -> UiInterfaceOrientationMask);
-    optional_requirement!("pageViewController(_:willTransitionTo:)" fn page_view_controller_will_transition_to(&self, main: MainThread, page_view_controller: UiPageViewController, pending_view_controllers: Vec<UiViewController>));
-}
+    /// `UIKit.UINavigationItem.backAction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backAction"))]
+    pub fn back_action(&self) -> Option<UiAction> {
+        match self.absent {}
+    }
 
-/// `UIKit.UIPageViewController.NavigationDirection`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIPageViewController.NavigationDirection")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiPageViewControllerNavigationDirection(pub isize);
+    /// Sets `UIKit.UINavigationItem.backAction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backAction", set))]
+    pub fn set_back_action(&self, value: Option<&UiAction>) {
+        let _ = value;
+        match self.absent {}
+    }
 
-impl UiPageViewControllerNavigationDirection {
-    /// `UIKit.UIPageViewController.NavigationDirection.forward`.
-    pub const FORWARD: UiPageViewControllerNavigationDirection =
-        UiPageViewControllerNavigationDirection(0);
+    /// `UIKit.UINavigationItem.documentProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentProperties"))]
+    pub fn document_properties(&self) -> Option<UiDocumentProperties> {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIPageViewController.NavigationDirection.reverse`.
-    pub const REVERSE: UiPageViewControllerNavigationDirection =
-        UiPageViewControllerNavigationDirection(1);
-}
+    /// Sets `UIKit.UINavigationItem.documentProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentProperties", set))]
+    pub fn set_document_properties(&self, value: Option<&UiDocumentProperties>) {
+        let _ = value;
+        match self.absent {}
+    }
 
-/// `UIKit.UIPageViewController.NavigationOrientation`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIPageViewController.NavigationOrientation")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiPageViewControllerNavigationOrientation(pub isize);
+    /// `UIKit.UINavigationItem.leftBarButtonItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftBarButtonItems"))]
+    pub fn left_bar_button_items(&self) -> Option<Vec<UiBarButtonItem>> {
+        match self.absent {}
+    }
 
-impl UiPageViewControllerNavigationOrientation {
-    /// `UIKit.UIPageViewController.NavigationOrientation.horizontal`.
-    pub const HORIZONTAL: UiPageViewControllerNavigationOrientation =
-        UiPageViewControllerNavigationOrientation(0);
+    /// Sets `UIKit.UINavigationItem.leftBarButtonItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftBarButtonItems", set))]
+    pub fn set_left_bar_button_items(&self, value: Option<&[&UiBarButtonItem]>) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `UIKit.UIPageViewController.NavigationOrientation.vertical`.
-    pub const VERTICAL: UiPageViewControllerNavigationOrientation =
-        UiPageViewControllerNavigationOrientation(1);
-}
-
-/// `UIKit.UIPageViewController.OptionsKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIPageViewController.OptionsKey")
-)]
-pub struct UiPageViewControllerOptionsKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiPageViewControllerOptionsKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `UIKit.UINavigationItem.rightBarButtonItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightBarButtonItems"))]
+    pub fn right_bar_button_items(&self) -> Option<Vec<UiBarButtonItem>> {
         match self.absent {}
     }
 }
 
-impl UiPageViewControllerOptionsKey {
-    /// `UIKit.UIPageViewController.OptionsKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: &str) -> UiPageViewControllerOptionsKey {
-        let _ = raw_value;
-        main.never()
+impl UiNavigationItem {
+    /// Sets `UIKit.UINavigationItem.rightBarButtonItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightBarButtonItems", set))]
+    pub fn set_right_bar_button_items(&self, value: Option<&[&UiBarButtonItem]>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIPageViewController.OptionsKey.spineLocation`.
+    /// `UIKit.UINavigationItem.setLeftBarButtonItems(_:animated:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "spineLocation", main_actor)
+        rydshift_tool::apple(method = "setLeftBarButtonItems(_:animated:)")
     )]
-    pub fn spine_location(main: MainThread) -> UiPageViewControllerOptionsKey {
-        main.never()
+    pub fn set_left_bar_button_items_animated(
+        &self,
+        items: Option<&[&UiBarButtonItem]>,
+        animated: bool,
+    ) {
+        let _ = (items, animated);
+        match self.absent {}
     }
 
-    /// `UIKit.UIPageViewController.OptionsKey.interPageSpacing`.
+    /// `UIKit.UINavigationItem.setRightBarButtonItems(_:animated:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "interPageSpacing", main_actor)
+        rydshift_tool::apple(method = "setRightBarButtonItems(_:animated:)")
     )]
-    pub fn inter_page_spacing(main: MainThread) -> UiPageViewControllerOptionsKey {
-        main.never()
+    pub fn set_right_bar_button_items_animated(
+        &self,
+        items: Option<&[&UiBarButtonItem]>,
+        animated: bool,
+    ) {
+        let _ = (items, animated);
+        match self.absent {}
     }
-}
 
-/// `UIKit.UIPageViewController.SpineLocation`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIPageViewController.SpineLocation")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiPageViewControllerSpineLocation(pub isize);
+    /// `UIKit.UINavigationItem.leftItemsSupplementBackButton`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "leftItemsSupplementBackButton")
+    )]
+    pub fn left_items_supplement_back_button(&self) -> bool {
+        match self.absent {}
+    }
 
-impl UiPageViewControllerSpineLocation {
-    /// `UIKit.UIPageViewController.SpineLocation.none`.
-    pub const NONE: UiPageViewControllerSpineLocation = UiPageViewControllerSpineLocation(0);
+    /// Sets `UIKit.UINavigationItem.leftItemsSupplementBackButton`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "leftItemsSupplementBackButton", set)
+    )]
+    pub fn set_left_items_supplement_back_button(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `UIKit.UIPageViewController.SpineLocation.min`.
-    pub const MIN: UiPageViewControllerSpineLocation = UiPageViewControllerSpineLocation(1);
+    /// `UIKit.UINavigationItem.leftBarButtonItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftBarButtonItem"))]
+    pub fn left_bar_button_item(&self) -> Option<UiBarButtonItem> {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIPageViewController.SpineLocation.mid`.
-    pub const MID: UiPageViewControllerSpineLocation = UiPageViewControllerSpineLocation(2);
+    /// Sets `UIKit.UINavigationItem.leftBarButtonItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftBarButtonItem", set))]
+    pub fn set_left_bar_button_item(&self, value: Option<&UiBarButtonItem>) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `UIKit.UIPageViewController.SpineLocation.max`.
-    pub const MAX: UiPageViewControllerSpineLocation = UiPageViewControllerSpineLocation(3);
-}
+    /// `UIKit.UINavigationItem.rightBarButtonItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightBarButtonItem"))]
+    pub fn right_bar_button_item(&self) -> Option<UiBarButtonItem> {
+        match self.absent {}
+    }
 
-/// `UIKit.UIPageViewController.TransitionStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIPageViewController.TransitionStyle")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiPageViewControllerTransitionStyle(pub isize);
+    /// Sets `UIKit.UINavigationItem.rightBarButtonItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightBarButtonItem", set))]
+    pub fn set_right_bar_button_item(&self, value: Option<&UiBarButtonItem>) {
+        let _ = value;
+        match self.absent {}
+    }
 
-impl UiPageViewControllerTransitionStyle {
-    /// `UIKit.UIPageViewController.TransitionStyle.pageCurl`.
-    pub const PAGE_CURL: UiPageViewControllerTransitionStyle =
-        UiPageViewControllerTransitionStyle(0);
-
-    /// `UIKit.UIPageViewController.TransitionStyle.scroll`.
-    pub const SCROLL: UiPageViewControllerTransitionStyle = UiPageViewControllerTransitionStyle(1);
-}
-
-/// `UIKit.UIPanGestureRecognizer`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIPanGestureRecognizer", main_actor)
-)]
-pub struct UiPanGestureRecognizer {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiPanGestureRecognizer {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// `UIKit.UINavigationItem.setLeftBarButton(_:animated:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setLeftBarButton(_:animated:)")
+    )]
+    pub fn set_left_bar_button(&self, item: Option<&UiBarButtonItem>, animated: bool) {
+        let _ = (item, animated);
         match self.absent {}
     }
 }
 
-impl UiPanGestureRecognizer {
-    /// The value as a `UIKit.UIGestureRecognizer`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_gesture_recognizer(&self) -> UiGestureRecognizer {
+impl UiNavigationItem {
+    /// `UIKit.UINavigationItem.setRightBarButton(_:animated:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setRightBarButton(_:animated:)")
+    )]
+    pub fn set_right_bar_button(&self, item: Option<&UiBarButtonItem>, animated: bool) {
+        let _ = (item, animated);
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `UIKit.UINavigationItem.customizationIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationIdentifier"))]
+    pub fn customization_identifier(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIPanGestureRecognizer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiPanGestureRecognizer> {
-        let _ = object;
-        None
+    /// Sets `UIKit.UINavigationItem.customizationIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "customizationIdentifier", set)
+    )]
+    pub fn set_customization_identifier(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiPanGestureRecognizer) -> bool {
-        let _ = other;
+    /// `UIKit.UINavigationItem.leadingItemGroups`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leadingItemGroups"))]
+    pub fn leading_item_groups(&self) -> Vec<UiBarButtonItemGroup> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationItem.leadingItemGroups`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leadingItemGroups", set))]
+    pub fn set_leading_item_groups(&self, value: &[&UiBarButtonItemGroup]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationItem.centerItemGroups`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "centerItemGroups"))]
+    pub fn center_item_groups(&self) -> Vec<UiBarButtonItemGroup> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationItem.centerItemGroups`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "centerItemGroups", set))]
+    pub fn set_center_item_groups(&self, value: &[&UiBarButtonItemGroup]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationItem.trailingItemGroups`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trailingItemGroups"))]
+    pub fn trailing_item_groups(&self) -> Vec<UiBarButtonItemGroup> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationItem.trailingItemGroups`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trailingItemGroups", set))]
+    pub fn set_trailing_item_groups(&self, value: &[&UiBarButtonItemGroup]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationItem.pinnedTrailingGroup`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pinnedTrailingGroup"))]
+    pub fn pinned_trailing_group(&self) -> Option<UiBarButtonItemGroup> {
         match self.absent {}
     }
 }

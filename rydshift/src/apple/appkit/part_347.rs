@@ -3,212 +3,195 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsScrollerStyle {
-    /// `AppKit.NSScroller.Style.legacy`.
-    pub const LEGACY: NsScrollerStyle = NsScrollerStyle(0);
-
-    /// `AppKit.NSScroller.Style.overlay`.
-    pub const OVERLAY: NsScrollerStyle = NsScrollerStyle(1);
-}
-
-/// `AppKit.NSScroller.UsableParts`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSScroller.UsableParts"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsScrollerUsableParts(pub usize);
-
-impl NsScrollerUsableParts {
-    /// `AppKit.NSScroller.UsableParts.noScrollerParts`.
-    pub const NO_SCROLLER_PARTS: NsScrollerUsableParts = NsScrollerUsableParts(0);
-
-    /// `AppKit.NSScroller.UsableParts.allScrollerParts`.
-    pub const ALL_SCROLLER_PARTS: NsScrollerUsableParts = NsScrollerUsableParts(2);
-}
-
-/// `AppKit.NSScrubber`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSScrubber", main_actor)
-)]
-pub struct NsScrubber {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsScrubber {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsScrubber {
-    /// The value as a `AppKit.NSView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_view(&self) -> NsView {
+impl NsScreen {
+    /// `AppKit.NSScreen.auxiliaryTopLeftArea`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "auxiliaryTopLeftArea"))]
+    pub fn auxiliary_top_left_area(&self) -> Option<CgRect> {
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
+    /// `AppKit.NSScreen.auxiliaryTopRightArea`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "auxiliaryTopRightArea"))]
+    pub fn auxiliary_top_right_area(&self) -> Option<CgRect> {
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSScrubber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsScrubber> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsScrubber) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsScrubber {
-    /// `AppKit.NSScrubber.dataSource`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataSource"))]
-    pub fn data_source(&self) -> Option<AnyNsScrubberDataSource> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrubber.dataSource`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataSource", set))]
-    pub fn set_data_source(&self, value: Option<&AnyNsScrubberDataSource>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubber.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyNsScrubberDelegate> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrubber.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyNsScrubberDelegate>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubber.scrubberLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrubberLayout"))]
-    pub fn scrubber_layout(&self) -> NsScrubberLayout {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrubber.scrubberLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrubberLayout", set))]
-    pub fn set_scrubber_layout(&self, value: &NsScrubberLayout) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubber.numberOfItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfItems"))]
-    pub fn number_of_items(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubber.highlightedIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "highlightedIndex"))]
-    pub fn highlighted_index(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubber.selectedIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedIndex"))]
-    pub fn selected_index(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrubber.selectedIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedIndex", set))]
-    pub fn set_selected_index(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsScrubber {
-    /// `AppKit.NSScrubber.mode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mode"))]
-    pub fn mode(&self) -> NsScrubberMode {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrubber.mode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mode", set))]
-    pub fn set_mode(&self, value: NsScrubberMode) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubber.itemAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemAlignment"))]
-    pub fn item_alignment(&self) -> NsScrubberAlignment {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrubber.itemAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemAlignment", set))]
-    pub fn set_item_alignment(&self, value: NsScrubberAlignment) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubber.isContinuous`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isContinuous"))]
-    pub fn is_continuous(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrubber.isContinuous`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isContinuous", set))]
-    pub fn set_is_continuous(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubber.floatsSelectionViews`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatsSelectionViews"))]
-    pub fn floats_selection_views(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrubber.floatsSelectionViews`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatsSelectionViews", set))]
-    pub fn set_floats_selection_views(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubber.selectionBackgroundStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionBackgroundStyle"))]
-    pub fn selection_background_style(&self) -> Option<NsScrubberSelectionStyle> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrubber.selectionBackgroundStyle`.
+    /// `AppKit.NSScreen.cgDirectDisplayID`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "selectionBackgroundStyle", set)
+        rydshift_tool::apple(property = "cgDirectDisplayID", available = "macOS 26.0")
     )]
-    pub fn set_selection_background_style(&self, value: Option<&NsScrubberSelectionStyle>) {
-        let _ = value;
+    pub fn cg_direct_display_id(&self, since: SinceMacos26_0) -> Option<u32> {
+        let _ = since;
         match self.absent {}
+    }
+
+    /// `AppKit.NSScreen.screens`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "screens"))]
+    pub fn screens(platform: Platform) -> Vec<NsScreen> {
+        platform.never()
+    }
+
+    /// `AppKit.NSScreen.main`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "main"))]
+    pub fn main(platform: Platform) -> Option<NsScreen> {
+        platform.never()
+    }
+
+    /// `AppKit.NSScreen.deepest`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "deepest"))]
+    pub fn deepest(platform: Platform) -> Option<NsScreen> {
+        platform.never()
+    }
+
+    /// `AppKit.NSScreen.screensHaveSeparateSpaces`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "screensHaveSeparateSpaces")
+    )]
+    pub fn screens_have_separate_spaces(platform: Platform) -> bool {
+        platform.never()
+    }
+
+    /// `AppKit.NSScreen.depth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "depth"))]
+    pub fn depth(&self) -> NsWindowDepth {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScreen.frame`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame"))]
+    pub fn frame(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScreen.visibleFrame`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "visibleFrame"))]
+    pub fn visible_frame(&self) -> CgRect {
+        match self.absent {}
+    }
+}
+
+impl NsScreen {
+    /// `AppKit.NSScreen.colorSpace`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colorSpace"))]
+    pub fn color_space(&self) -> Option<NsColorSpace> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScreen.canRepresent(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canRepresent(_:)"))]
+    pub fn can_represent(&self, display_gamut: NsDisplayGamut) -> bool {
+        let _ = display_gamut;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScreen.convertRectToBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertRectToBacking(_:)"))]
+    pub fn convert_rect_to_backing(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScreen.convertRectFromBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertRectFromBacking(_:)"))]
+    pub fn convert_rect_from_backing(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScreen.backingScaleFactor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backingScaleFactor"))]
+    pub fn backing_scale_factor(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScreen.localizedName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedName"))]
+    pub fn localized_name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScreen.safeAreaInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "safeAreaInsets"))]
+    pub fn safe_area_insets(&self) -> NsEdgeInsets {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScreen.maximumExtendedDynamicRangeColorComponentValue`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "maximumExtendedDynamicRangeColorComponentValue")
+    )]
+    pub fn maximum_extended_dynamic_range_color_component_value(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScreen.maximumPotentialExtendedDynamicRangeColorComponentValue`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "maximumPotentialExtendedDynamicRangeColorComponentValue")
+    )]
+    pub fn maximum_potential_extended_dynamic_range_color_component_value(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScreen.maximumReferenceExtendedDynamicRangeColorComponentValue`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "maximumReferenceExtendedDynamicRangeColorComponentValue")
+    )]
+    pub fn maximum_reference_extended_dynamic_range_color_component_value(&self) -> f64 {
+        match self.absent {}
+    }
+}
+
+impl NsScreen {
+    /// `AppKit.NSScreen.maximumFramesPerSecond`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumFramesPerSecond"))]
+    pub fn maximum_frames_per_second(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScreen.minimumRefreshInterval`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumRefreshInterval"))]
+    pub fn minimum_refresh_interval(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScreen.maximumRefreshInterval`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumRefreshInterval"))]
+    pub fn maximum_refresh_interval(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScreen.displayUpdateGranularity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayUpdateGranularity"))]
+    pub fn display_update_granularity(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScreen.lastDisplayUpdateTimestamp`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "lastDisplayUpdateTimestamp")
+    )]
+    pub fn last_display_update_timestamp(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScreen.colorSpaceDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "colorSpaceDidChangeNotification")
+    )]
+    pub fn color_space_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `AppKit.NSScreen.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsScreen {
+        platform.never()
     }
 }

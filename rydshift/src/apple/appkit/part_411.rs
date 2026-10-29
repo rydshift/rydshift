@@ -3,219 +3,211 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTableColumn {
-    /// `AppKit.NSTableColumn.init(identifier:)`.
+impl NsStepperTouchBarItem {
+    /// `AppKit.NSStepperTouchBarItem.init(identifier:formatter:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:formatter:)"))]
+    pub fn with_identifier_formatter(
+        main: MainThread,
+        identifier: &NsTouchBarItemIdentifier,
+        formatter: &Formatter,
+    ) -> NsStepperTouchBarItem {
+        let _ = (identifier, formatter);
+        main.never()
+    }
+
+    /// `AppKit.NSStepperTouchBarItem.init(identifier:drawingHandler:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(identifier:drawingHandler:)", callback = "main")
+    )]
+    pub fn with_identifier_drawing_handler(
+        main: MainThread,
+        identifier: &NsTouchBarItemIdentifier,
+        drawing_handler: Box<dyn FnMut(CgRect, f64)>,
+    ) -> NsStepperTouchBarItem {
+        let _ = (identifier, drawing_handler);
+        main.never()
+    }
+
+    /// `AppKit.NSStepperTouchBarItem.maxValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxValue"))]
+    pub fn max_value(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSStepperTouchBarItem.maxValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxValue", set))]
+    pub fn set_max_value(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStepperTouchBarItem.minValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minValue"))]
+    pub fn min_value(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSStepperTouchBarItem.minValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minValue", set))]
+    pub fn set_min_value(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStepperTouchBarItem.increment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "increment"))]
+    pub fn increment(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSStepperTouchBarItem.increment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "increment", set))]
+    pub fn set_increment(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStepperTouchBarItem.value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "value"))]
+    pub fn value(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSStepperTouchBarItem.value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "value", set))]
+    pub fn set_value(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsStepperTouchBarItem {
+    /// `AppKit.NSStepperTouchBarItem.customizationLabel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel"))]
+    pub fn customization_label(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSStepperTouchBarItem.customizationLabel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel", set))]
+    pub fn set_customization_label(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStepperTouchBarItem.init(identifier:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
     pub fn with_identifier(
         main: MainThread,
-        identifier: &NsUserInterfaceItemIdentifier,
-    ) -> NsTableColumn {
+        identifier: &NsTouchBarItemIdentifier,
+    ) -> NsStepperTouchBarItem {
         let _ = identifier;
         main.never()
     }
 
-    /// `AppKit.NSTableColumn.init(coder:)`.
+    /// `AppKit.NSStepperTouchBarItem.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsTableColumn {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsStepperTouchBarItem> {
         let _ = coder;
         main.never()
     }
+}
 
-    /// `AppKit.NSTableColumn.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
-    pub fn identifier(&self) -> NsUserInterfaceItemIdentifier {
-        match self.absent {}
-    }
+/// `AppKit.NSStoryboard`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSStoryboard"))]
+pub struct NsStoryboard {
+    pub(crate) absent: Absent,
+}
 
-    /// Sets `AppKit.NSTableColumn.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
-    pub fn set_identifier(&self, value: &NsUserInterfaceItemIdentifier) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableColumn.tableView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableView"))]
-    pub fn table_view(&self) -> Option<NsTableView> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableColumn.tableView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableView", set))]
-    pub fn set_table_view(&self, value: Option<&NsTableView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableColumn.width`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "width"))]
-    pub fn width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableColumn.width`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "width", set))]
-    pub fn set_width(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableColumn.minWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minWidth"))]
-    pub fn min_width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableColumn.minWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minWidth", set))]
-    pub fn set_min_width(&self, value: f64) {
-        let _ = value;
+impl Clone for NsStoryboard {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsTableColumn {
-    /// `AppKit.NSTableColumn.maxWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxWidth"))]
-    pub fn max_width(&self) -> f64 {
+impl NsStoryboard {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTableColumn.maxWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxWidth", set))]
-    pub fn set_max_width(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSStoryboard`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsStoryboard> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSTableColumn.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableColumn.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
-    pub fn set_title(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableColumn.headerCell`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerCell"))]
-    pub fn header_cell(&self) -> NsTableHeaderCell {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableColumn.headerCell`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerCell", set))]
-    pub fn set_header_cell(&self, value: &NsTableHeaderCell) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableColumn.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
-    pub fn is_editable(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableColumn.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable", set))]
-    pub fn set_is_editable(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableColumn.sizeToFit()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeToFit()"))]
-    pub fn size_to_fit(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableColumn.sortDescriptorPrototype`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sortDescriptorPrototype"))]
-    pub fn sort_descriptor_prototype(&self) -> Option<NsSortDescriptor> {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsStoryboard) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl NsTableColumn {
-    /// Sets `AppKit.NSTableColumn.sortDescriptorPrototype`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "sortDescriptorPrototype", set)
-    )]
-    pub fn set_sort_descriptor_prototype(&self, value: Option<&NsSortDescriptor>) {
-        let _ = value;
-        match self.absent {}
+impl NsStoryboard {
+    /// `AppKit.NSStoryboard.main`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "main"))]
+    pub fn main(platform: Platform) -> Option<NsStoryboard> {
+        platform.never()
     }
 
-    /// `AppKit.NSTableColumn.resizingMask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizingMask"))]
-    pub fn resizing_mask(&self) -> NsTableColumnResizingOptions {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableColumn.resizingMask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizingMask", set))]
-    pub fn set_resizing_mask(&self, value: NsTableColumnResizingOptions) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableColumn.headerToolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerToolTip"))]
-    pub fn header_tool_tip(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableColumn.headerToolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerToolTip", set))]
-    pub fn set_header_tool_tip(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableColumn.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
-    pub fn is_hidden(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableColumn.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
-    pub fn set_is_hidden(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableColumn.init()`.
+    /// `AppKit.NSStoryboard.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsTableColumn {
-        main.never()
+    pub fn new(platform: Platform) -> NsStoryboard {
+        platform.never()
     }
+}
 
-    /// `AppKit.NSTableColumn.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
+/// `AppKit.NSStoryboardSegue`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSStoryboardSegue"))]
+pub struct NsStoryboardSegue {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsStoryboardSegue {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-/// `AppKit.NSTableColumn.ResizingOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSTableColumn.ResizingOptions", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsTableColumnResizingOptions(pub usize);
+impl NsStoryboardSegue {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
 
-impl std::ops::BitOr for NsTableColumnResizingOptions {
-    type Output = NsTableColumnResizingOptions;
+    /// The value, where `object` is a `AppKit.NSStoryboardSegue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsStoryboardSegue> {
+        let _ = object;
+        None
+    }
 
-    fn bitor(self, other: NsTableColumnResizingOptions) -> NsTableColumnResizingOptions {
-        NsTableColumnResizingOptions(self.0 | other.0)
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsStoryboardSegue) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsStoryboardSegue {
+    /// `AppKit.NSStoryboardSegue.perform()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "perform()"))]
+    pub fn perform(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStoryboardSegue.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsStoryboardSegue {
+        platform.never()
     }
 }

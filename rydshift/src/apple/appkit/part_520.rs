@@ -4,235 +4,226 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsView {
-    /// `AppKit.NSView.isAccessibilityMinimized()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityMinimized()"))]
-    pub fn is_accessibility_minimized(&self) -> bool {
+    /// `AppKit.NSView.rightAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightAnchor"))]
+    pub fn right_anchor(&self) -> NsLayoutXAxisAnchor {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityMinimized(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMinimized(_:)")
-    )]
-    pub fn set_accessibility_minimized(&self, accessibility_minimized: bool) {
-        let _ = accessibility_minimized;
+    /// `AppKit.NSView.topAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topAnchor"))]
+    pub fn top_anchor(&self) -> NsLayoutYAxisAnchor {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilityCustomActions()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityCustomActions()")
-    )]
-    pub fn accessibility_custom_actions(&self) -> Option<Vec<NsAccessibilityCustomAction>> {
+    /// `AppKit.NSView.bottomAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomAnchor"))]
+    pub fn bottom_anchor(&self) -> NsLayoutYAxisAnchor {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityCustomActions(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityCustomActions(_:)")
-    )]
-    pub fn set_accessibility_custom_actions(
-        &self,
-        accessibility_custom_actions: Option<&[&NsAccessibilityCustomAction]>,
-    ) {
-        let _ = accessibility_custom_actions;
+    /// `AppKit.NSView.widthAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "widthAnchor"))]
+    pub fn width_anchor(&self) -> NsLayoutDimension {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.animator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animator()"))]
-    pub fn animator(&self) -> NsView {
+    /// `AppKit.NSView.heightAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "heightAnchor"))]
+    pub fn height_anchor(&self) -> NsLayoutDimension {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.appearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "appearance"))]
-    pub fn appearance(&self) -> Option<NsAppearance> {
+    /// `AppKit.NSView.centerXAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "centerXAnchor"))]
+    pub fn center_x_anchor(&self) -> NsLayoutXAxisAnchor {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSView.appearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "appearance", set))]
-    pub fn set_appearance(&self, value: Option<&NsAppearance>) {
-        let _ = value;
+    /// `AppKit.NSView.centerYAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "centerYAnchor"))]
+    pub fn center_y_anchor(&self) -> NsLayoutYAxisAnchor {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.effectiveAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "effectiveAppearance"))]
-    pub fn effective_appearance(&self) -> NsAppearance {
+    /// `AppKit.NSView.firstBaselineAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstBaselineAnchor"))]
+    pub fn first_baseline_anchor(&self) -> NsLayoutYAxisAnchor {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.draggingEntered(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draggingEntered(_:)"))]
-    pub fn dragging_entered(&self, sender: &AnyNsDraggingInfo) -> NsDragOperation {
-        let _ = sender;
+    /// `AppKit.NSView.lastBaselineAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastBaselineAnchor"))]
+    pub fn last_baseline_anchor(&self) -> NsLayoutYAxisAnchor {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.draggingUpdated(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draggingUpdated(_:)"))]
-    pub fn dragging_updated(&self, sender: &AnyNsDraggingInfo) -> NsDragOperation {
-        let _ = sender;
+    /// `AppKit.NSView.constraints`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "constraints"))]
+    pub fn constraints(&self) -> Vec<NsLayoutConstraint> {
         match self.absent {}
     }
 }
 
 impl NsView {
-    /// `AppKit.NSView.draggingExited(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draggingExited(_:)"))]
-    pub fn dragging_exited(&self, sender: Option<&AnyNsDraggingInfo>) {
-        let _ = sender;
+    /// `AppKit.NSView.addConstraint(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addConstraint(_:)"))]
+    pub fn add_constraint(&self, constraint: &NsLayoutConstraint) {
+        let _ = constraint;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.prepareForDragOperation(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepareForDragOperation(_:)"))]
-    pub fn prepare_for_drag_operation(&self, sender: &AnyNsDraggingInfo) -> bool {
-        let _ = sender;
+    /// `AppKit.NSView.addConstraints(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addConstraints(_:)"))]
+    pub fn add_constraints(&self, constraints: &[&NsLayoutConstraint]) {
+        let _ = constraints;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.performDragOperation(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performDragOperation(_:)"))]
-    pub fn perform_drag_operation(&self, sender: &AnyNsDraggingInfo) -> bool {
-        let _ = sender;
+    /// `AppKit.NSView.removeConstraint(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeConstraint(_:)"))]
+    pub fn remove_constraint(&self, constraint: &NsLayoutConstraint) {
+        let _ = constraint;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.concludeDragOperation(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "concludeDragOperation(_:)"))]
-    pub fn conclude_drag_operation(&self, sender: Option<&AnyNsDraggingInfo>) {
-        let _ = sender;
+    /// `AppKit.NSView.removeConstraints(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeConstraints(_:)"))]
+    pub fn remove_constraints(&self, constraints: &[&NsLayoutConstraint]) {
+        let _ = constraints;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.draggingEnded(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draggingEnded(_:)"))]
-    pub fn dragging_ended(&self, sender: &AnyNsDraggingInfo) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.wantsPeriodicDraggingUpdates()`.
+    /// `AppKit.NSView.updateConstraintsForSubtreeIfNeeded()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "wantsPeriodicDraggingUpdates()")
+        rydshift_tool::apple(method = "updateConstraintsForSubtreeIfNeeded()")
     )]
-    pub fn wants_periodic_dragging_updates(&self) -> bool {
+    pub fn update_constraints_for_subtree_if_needed(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.updateDraggingItemsForDrag(_:)`.
+    /// `AppKit.NSView.updateConstraints()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateConstraints()"))]
+    pub fn update_constraints(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.needsUpdateConstraints`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsUpdateConstraints"))]
+    pub fn needs_update_constraints(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.needsUpdateConstraints`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "updateDraggingItemsForDrag(_:)")
+        rydshift_tool::apple(property = "needsUpdateConstraints", set)
     )]
-    pub fn update_dragging_items_for_drag(&self, sender: Option<&AnyNsDraggingInfo>) {
-        let _ = sender;
+    pub fn set_needs_update_constraints(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
-    pub fn identifier(&self) -> Option<NsUserInterfaceItemIdentifier> {
+    /// `AppKit.NSView.translatesAutoresizingMaskIntoConstraints`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "translatesAutoresizingMaskIntoConstraints")
+    )]
+    pub fn translates_autoresizing_mask_into_constraints(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSView.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
-    pub fn set_identifier(&self, value: Option<&NsUserInterfaceItemIdentifier>) {
+    /// Sets `AppKit.NSView.translatesAutoresizingMaskIntoConstraints`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "translatesAutoresizingMaskIntoConstraints", set)
+    )]
+    pub fn set_translates_autoresizing_mask_into_constraints(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 }
 
-/// `AppKit.NSViewAnimation`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSViewAnimation"))]
-pub struct NsViewAnimation {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsViewAnimation {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsViewAnimation {
-    /// The value as a `AppKit.NSAnimation`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_animation(&self) -> NsAnimation {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSViewAnimation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsViewAnimation> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsViewAnimation) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsViewAnimation {
-    /// `AppKit.NSViewAnimation.init(duration:animationCurve:)`.
+impl NsView {
+    /// `AppKit.NSView.requiresConstraintBasedLayout`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(duration:animationCurve:)")
+        rydshift_tool::apple(static_property = "requiresConstraintBasedLayout")
     )]
-    pub fn with_duration_animation_curve(
-        platform: Platform,
-        duration: f64,
-        animation_curve: NsAnimationCurve,
-    ) -> NsViewAnimation {
-        let _ = (duration, animation_curve);
-        platform.never()
+    pub fn requires_constraint_based_layout(main: MainThread) -> bool {
+        main.never()
     }
 
-    /// `AppKit.NSViewAnimation.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsViewAnimation> {
-        let _ = coder;
-        platform.never()
+    /// `AppKit.NSView.alignmentRect(forFrame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "alignmentRect(forFrame:)"))]
+    pub fn alignment_rect(&self, frame: CgRect) -> CgRect {
+        let _ = frame;
+        match self.absent {}
     }
 
-    /// `AppKit.NSViewAnimation.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsViewAnimation {
-        platform.never()
+    /// `AppKit.NSView.frame(forAlignmentRect:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frame(forAlignmentRect:)"))]
+    pub fn frame_for_alignment_rect(&self, alignment_rect: CgRect) -> CgRect {
+        let _ = alignment_rect;
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSViewAnimation.EffectName`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSViewAnimation.EffectName")
-)]
-pub struct NsViewAnimationEffectName {
-    pub(crate) absent: Absent,
-}
+    /// `AppKit.NSView.alignmentRectInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignmentRectInsets"))]
+    pub fn alignment_rect_insets(&self) -> NsEdgeInsets {
+        match self.absent {}
+    }
 
-impl Clone for NsViewAnimationEffectName {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSView.firstBaselineOffsetFromTop`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "firstBaselineOffsetFromTop")
+    )]
+    pub fn first_baseline_offset_from_top(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.lastBaselineOffsetFromBottom`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "lastBaselineOffsetFromBottom")
+    )]
+    pub fn last_baseline_offset_from_bottom(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.baselineOffsetFromBottom`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baselineOffsetFromBottom"))]
+    pub fn baseline_offset_from_bottom(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.intrinsicContentSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intrinsicContentSize"))]
+    pub fn intrinsic_content_size(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.invalidateIntrinsicContentSize()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "invalidateIntrinsicContentSize()")
+    )]
+    pub fn invalidate_intrinsic_content_size(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.contentHuggingPriority(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "contentHuggingPriority(for:)")
+    )]
+    pub fn content_hugging_priority(
+        &self,
+        orientation: NsLayoutConstraintOrientation,
+    ) -> NsLayoutConstraintPriority {
+        let _ = orientation;
         match self.absent {}
     }
 }

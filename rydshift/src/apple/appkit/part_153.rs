@@ -3,179 +3,226 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCursor {
-    /// `AppKit.NSCursor.push()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "push()"))]
-    pub fn push(&self) {
+impl NsControl {
+    /// Sets `AppKit.NSControl.baseWritingDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection", set))]
+    pub fn set_base_writing_direction(&self, value: NsWritingDirection) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCursor.set()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set()"))]
-    pub fn set(&self) {
+    /// `AppKit.NSControl.allowsExpansionToolTips`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsExpansionToolTips"))]
+    pub fn allows_expansion_tool_tips(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSCursor.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
-    pub fn current(platform: Platform) -> NsCursor {
-        platform.never()
-    }
-
-    /// `AppKit.NSCursor.arrow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "arrow"))]
-    pub fn arrow(platform: Platform) -> NsCursor {
-        platform.never()
-    }
-
-    /// `AppKit.NSCursor.crosshair`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "crosshair"))]
-    pub fn crosshair(platform: Platform) -> NsCursor {
-        platform.never()
-    }
-
-    /// `AppKit.NSCursor.disappearingItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "disappearingItem"))]
-    pub fn disappearing_item(platform: Platform) -> NsCursor {
-        platform.never()
-    }
-
-    /// `AppKit.NSCursor.operationNotAllowed`.
+    /// Sets `AppKit.NSControl.allowsExpansionToolTips`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "operationNotAllowed")
+        rydshift_tool::apple(property = "allowsExpansionToolTips", set)
     )]
-    pub fn operation_not_allowed(platform: Platform) -> NsCursor {
-        platform.never()
+    pub fn set_allows_expansion_tool_tips(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSCursor.dragLink`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "dragLink"))]
-    pub fn drag_link(platform: Platform) -> NsCursor {
-        platform.never()
+    /// `AppKit.NSControl.expansionFrame(withFrame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "expansionFrame(withFrame:)"))]
+    pub fn expansion_frame(&self, content_frame: CgRect) -> CgRect {
+        let _ = content_frame;
+        match self.absent {}
     }
 
-    /// `AppKit.NSCursor.dragCopy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "dragCopy"))]
-    pub fn drag_copy(platform: Platform) -> NsCursor {
-        platform.never()
+    /// `AppKit.NSControl.draw(withExpansionFrame:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "draw(withExpansionFrame:in:)")
+    )]
+    pub fn draw(&self, content_frame: CgRect, view: &NsView) {
+        let _ = (content_frame, view);
+        match self.absent {}
     }
 
-    /// `AppKit.NSCursor.contextualMenu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "contextualMenu"))]
-    pub fn contextual_menu(platform: Platform) -> NsCursor {
-        platform.never()
+    /// `AppKit.NSControl.currentEditor()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "currentEditor()"))]
+    pub fn current_editor(&self) -> Option<NsText> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.abortEditing()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "abortEditing()"))]
+    pub fn abort_editing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.validateEditing()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateEditing()"))]
+    pub fn validate_editing(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.edit(withFrame:editor:delegate:event:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "edit(withFrame:editor:delegate:event:)")
+    )]
+    pub fn edit(
+        &self,
+        rect: CgRect,
+        text_obj: &NsText,
+        delegate: Option<&NsObject>,
+        event: &NsEvent,
+    ) {
+        let _ = (rect, text_obj, delegate, event);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.select(withFrame:editor:delegate:start:length:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "select(withFrame:editor:delegate:start:length:)")
+    )]
+    pub fn select(
+        &self,
+        rect: CgRect,
+        text_obj: &NsText,
+        delegate: Option<&NsObject>,
+        sel_start: isize,
+        sel_length: isize,
+    ) {
+        let _ = (rect, text_obj, delegate, sel_start, sel_length);
+        match self.absent {}
     }
 }
 
-impl NsCursor {
-    /// `AppKit.NSCursor.pointingHand`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pointingHand"))]
-    pub fn pointing_hand(platform: Platform) -> NsCursor {
-        platform.never()
+impl NsControl {
+    /// `AppKit.NSControl.endEditing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endEditing(_:)"))]
+    pub fn end_editing(&self, text_obj: &NsText) {
+        let _ = text_obj;
+        match self.absent {}
     }
 
-    /// `AppKit.NSCursor.closedHand`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "closedHand"))]
-    pub fn closed_hand(platform: Platform) -> NsCursor {
-        platform.never()
+    /// `AppKit.NSControl.cell`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cell"))]
+    pub fn cell(&self) -> Option<NsCell> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSCursor.openHand`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "openHand"))]
-    pub fn open_hand(platform: Platform) -> NsCursor {
-        platform.never()
+    /// Sets `AppKit.NSControl.cell`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cell", set))]
+    pub fn set_cell(&self, value: Option<&NsCell>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSCursor.iBeam`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "iBeam"))]
-    pub fn i_beam(platform: Platform) -> NsCursor {
-        platform.never()
+    /// `AppKit.NSControl.selectedCell()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectedCell()"))]
+    pub fn selected_cell(&self) -> Option<NsCell> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSCursor.iBeamCursorForVerticalLayout`.
+    /// `AppKit.NSControl.selectedTag()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectedTag()"))]
+    pub fn selected_tag(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.updateCell(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateCell(_:)"))]
+    pub fn update_cell(&self, cell: &NsCell) {
+        let _ = cell;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.updateCellInside(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateCellInside(_:)"))]
+    pub fn update_cell_inside(&self, cell: &NsCell) {
+        let _ = cell;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.drawCellInside(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawCellInside(_:)"))]
+    pub fn draw_cell_inside(&self, cell: &NsCell) {
+        let _ = cell;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.drawCell(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawCell(_:)"))]
+    pub fn draw_cell(&self, cell: &NsCell) {
+        let _ = cell;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.selectCell(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectCell(_:)"))]
+    pub fn select_cell(&self, cell: &NsCell) {
+        let _ = cell;
+        match self.absent {}
+    }
+}
+
+impl NsControl {
+    /// `AppKit.NSControl.textDidBeginEditingNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "iBeamCursorForVerticalLayout")
+        rydshift_tool::apple(static_property = "textDidBeginEditingNotification")
     )]
-    pub fn i_beam_cursor_for_vertical_layout(platform: Platform) -> NsCursor {
-        platform.never()
+    pub fn text_did_begin_editing_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSCursor.zoomIn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zoomIn"))]
-    pub fn zoom_in(platform: Platform) -> NsCursor {
-        platform.never()
+    /// `AppKit.NSControl.textDidEndEditingNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textDidEndEditingNotification")
+    )]
+    pub fn text_did_end_editing_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSCursor.zoomOut`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zoomOut"))]
-    pub fn zoom_out(platform: Platform) -> NsCursor {
-        platform.never()
+    /// `AppKit.NSControl.textDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textDidChangeNotification")
+    )]
+    pub fn text_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSCursor.columnResize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "columnResize"))]
-    pub fn column_resize(platform: Platform) -> NsCursor {
-        platform.never()
-    }
-
-    /// `AppKit.NSCursor.rowResize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rowResize"))]
-    pub fn row_resize(platform: Platform) -> NsCursor {
-        platform.never()
-    }
-
-    /// `AppKit.NSCursor.init()`.
+    /// `AppKit.NSControl.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsCursor {
-        platform.never()
+    pub fn new(main: MainThread) -> NsControl {
+        main.never()
     }
 }
 
-impl NsCursor {
-    /// `AppKit.NSCursor.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCursor.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSCursor.FrameResizeDirection`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSCursor.FrameResizeDirection")
-)]
+/// `AppKit.NSControl.ControlSize`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSControl.ControlSize"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsCursorFrameResizeDirection {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "inward"))]
-    Inward,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "outward"))]
-    Outward,
+pub struct NsControlControlSize(pub usize);
+
+impl NsControlControlSize {
+    /// `AppKit.NSControl.ControlSize.regular`.
+    pub const REGULAR: NsControlControlSize = NsControlControlSize(0);
+
+    /// `AppKit.NSControl.ControlSize.small`.
+    pub const SMALL: NsControlControlSize = NsControlControlSize(1);
+
+    /// `AppKit.NSControl.ControlSize.mini`.
+    pub const MINI: NsControlControlSize = NsControlControlSize(2);
+
+    /// `AppKit.NSControl.ControlSize.large`.
+    pub const LARGE: NsControlControlSize = NsControlControlSize(3);
+
+    /// `AppKit.NSControl.ControlSize.extraLarge`.
+    pub const EXTRA_LARGE: NsControlControlSize = NsControlControlSize(4);
 }
 
-/// `AppKit.NSCursor.FrameResizeDirection.Set`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSCursor.FrameResizeDirection.Set")
-)]
-pub struct NsCursorFrameResizeDirectionSet {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsCursorFrameResizeDirectionSet {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
+/// `AppKit.NSControl.ImagePosition`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSControl.ImagePosition"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsControlImagePosition(pub usize);

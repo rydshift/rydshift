@@ -3,187 +3,226 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsLayoutManager {
-    /// `AppKit.NSLayoutManager.setLineFragmentRect(_:forGlyphRange:usedRect:)`.
+impl NsLayoutDimension {
+    /// `AppKit.NSLayoutDimension.constraint(equalToConstant:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setLineFragmentRect(_:forGlyphRange:usedRect:)")
+        rydshift_tool::apple(method = "constraint(equalToConstant:)")
     )]
-    pub fn set_line_fragment_rect(
+    pub fn constraint_equal_to_constant(&self, c: f64) -> NsLayoutConstraint {
+        let _ = c;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutDimension.constraint(greaterThanOrEqualToConstant:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "constraint(greaterThanOrEqualToConstant:)")
+    )]
+    pub fn constraint_greater_than_or_equal_to_constant(&self, c: f64) -> NsLayoutConstraint {
+        let _ = c;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutDimension.constraint(lessThanOrEqualToConstant:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "constraint(lessThanOrEqualToConstant:)")
+    )]
+    pub fn constraint_less_than_or_equal_to_constant(&self, c: f64) -> NsLayoutConstraint {
+        let _ = c;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutDimension.constraint(equalTo:multiplier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "constraint(equalTo:multiplier:)")
+    )]
+    pub fn constraint_equal_to_multiplier(
         &self,
-        fragment_rect: CgRect,
-        glyph_range: NsRange,
-        used_rect: CgRect,
-    ) {
-        let _ = (fragment_rect, glyph_range, used_rect);
+        anchor: &NsLayoutDimension,
+        m: f64,
+    ) -> NsLayoutConstraint {
+        let _ = (anchor, m);
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.setExtraLineFragmentRect(_:usedRect:textContainer:)`.
+    /// `AppKit.NSLayoutDimension.constraint(greaterThanOrEqualTo:multiplier:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setExtraLineFragmentRect(_:usedRect:textContainer:)")
+        rydshift_tool::apple(method = "constraint(greaterThanOrEqualTo:multiplier:)")
     )]
-    pub fn set_extra_line_fragment_rect(
+    pub fn constraint_greater_than_or_equal_to_multiplier(
         &self,
-        fragment_rect: CgRect,
-        used_rect: CgRect,
-        container: &NsTextContainer,
-    ) {
-        let _ = (fragment_rect, used_rect, container);
+        anchor: &NsLayoutDimension,
+        m: f64,
+    ) -> NsLayoutConstraint {
+        let _ = (anchor, m);
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.setLocation(_:forStartOfGlyphRange:)`.
+    /// `AppKit.NSLayoutDimension.constraint(lessThanOrEqualTo:multiplier:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setLocation(_:forStartOfGlyphRange:)")
+        rydshift_tool::apple(method = "constraint(lessThanOrEqualTo:multiplier:)")
     )]
-    pub fn set_location(&self, location: CgPoint, glyph_range: NsRange) {
-        let _ = (location, glyph_range);
+    pub fn constraint_less_than_or_equal_to_multiplier(
+        &self,
+        anchor: &NsLayoutDimension,
+        m: f64,
+    ) -> NsLayoutConstraint {
+        let _ = (anchor, m);
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.setNotShownAttribute(_:forGlyphAt:)`.
+    /// `AppKit.NSLayoutDimension.constraint(equalTo:multiplier:constant:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setNotShownAttribute(_:forGlyphAt:)")
+        rydshift_tool::apple(method = "constraint(equalTo:multiplier:constant:)")
     )]
-    pub fn set_not_shown_attribute(&self, flag: bool, glyph_index: isize) {
-        let _ = (flag, glyph_index);
+    pub fn constraint_equal_to_multiplier_constant(
+        &self,
+        anchor: &NsLayoutDimension,
+        m: f64,
+        c: f64,
+    ) -> NsLayoutConstraint {
+        let _ = (anchor, m, c);
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.setDrawsOutsideLineFragment(_:forGlyphAt:)`.
+    /// `AppKit.NSLayoutDimension.constraint(greaterThanOrEqualTo:multiplier:constant:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setDrawsOutsideLineFragment(_:forGlyphAt:)")
+        rydshift_tool::apple(method = "constraint(greaterThanOrEqualTo:multiplier:constant:)")
     )]
-    pub fn set_draws_outside_line_fragment(&self, flag: bool, glyph_index: isize) {
-        let _ = (flag, glyph_index);
+    pub fn constraint_greater_than_or_equal_to_multiplier_constant(
+        &self,
+        anchor: &NsLayoutDimension,
+        m: f64,
+        c: f64,
+    ) -> NsLayoutConstraint {
+        let _ = (anchor, m, c);
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.setAttachmentSize(_:forGlyphRange:)`.
+    /// `AppKit.NSLayoutDimension.constraint(lessThanOrEqualTo:multiplier:constant:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAttachmentSize(_:forGlyphRange:)")
+        rydshift_tool::apple(method = "constraint(lessThanOrEqualTo:multiplier:constant:)")
     )]
-    pub fn set_attachment_size(&self, attachment_size: CgSize, glyph_range: NsRange) {
-        let _ = (attachment_size, glyph_range);
+    pub fn constraint_less_than_or_equal_to_multiplier_constant(
+        &self,
+        anchor: &NsLayoutDimension,
+        m: f64,
+        c: f64,
+    ) -> NsLayoutConstraint {
+        let _ = (anchor, m, c);
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.firstUnlaidCharacterIndex()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "firstUnlaidCharacterIndex()"))]
-    pub fn first_unlaid_character_index(&self) -> isize {
-        match self.absent {}
+    /// `AppKit.NSLayoutDimension.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsLayoutDimension {
+        platform.never()
     }
+}
 
-    /// `AppKit.NSLayoutManager.firstUnlaidGlyphIndex()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "firstUnlaidGlyphIndex()"))]
-    pub fn first_unlaid_glyph_index(&self) -> isize {
-        match self.absent {}
-    }
+/// `AppKit.NSLayoutGuide`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSLayoutGuide"))]
+pub struct NsLayoutGuide {
+    pub(crate) absent: Absent,
+}
 
-    /// `AppKit.NSLayoutManager.usedRect(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "usedRect(for:)"))]
-    pub fn used_rect(&self, container: &NsTextContainer) -> CgRect {
-        let _ = container;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.extraLineFragmentRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "extraLineFragmentRect"))]
-    pub fn extra_line_fragment_rect(&self) -> CgRect {
+impl Clone for NsLayoutGuide {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsLayoutManager {
-    /// `AppKit.NSLayoutManager.extraLineFragmentUsedRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "extraLineFragmentUsedRect"))]
-    pub fn extra_line_fragment_used_rect(&self) -> CgRect {
+impl NsLayoutGuide {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.extraLineFragmentTextContainer`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "extraLineFragmentTextContainer")
-    )]
-    pub fn extra_line_fragment_text_container(&self) -> Option<NsTextContainer> {
+    /// The value, where `object` is a `AppKit.NSLayoutGuide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsLayoutGuide> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsLayoutGuide) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsLayoutGuide {
+    /// `AppKit.NSLayoutGuide.frame`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame"))]
+    pub fn frame(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.location(forGlyphAt:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "location(forGlyphAt:)"))]
-    pub fn location(&self, glyph_index: isize) -> CgPoint {
-        let _ = glyph_index;
+    /// `AppKit.NSLayoutGuide.owningView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "owningView"))]
+    pub fn owning_view(&self) -> Option<NsView> {
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.notShownAttribute(forGlyphAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "notShownAttribute(forGlyphAt:)")
-    )]
-    pub fn not_shown_attribute(&self, glyph_index: isize) -> bool {
-        let _ = glyph_index;
+    /// Sets `AppKit.NSLayoutGuide.owningView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "owningView", set))]
+    pub fn set_owning_view(&self, value: Option<&NsView>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.drawsOutsideLineFragment(forGlyphAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "drawsOutsideLineFragment(forGlyphAt:)")
-    )]
-    pub fn draws_outside_line_fragment(&self, glyph_index: isize) -> bool {
-        let _ = glyph_index;
+    /// `AppKit.NSLayoutGuide.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> NsUserInterfaceItemIdentifier {
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.attachmentSize(forGlyphAt:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attachmentSize(forGlyphAt:)"))]
-    pub fn attachment_size(&self, glyph_index: isize) -> CgSize {
-        let _ = glyph_index;
+    /// Sets `AppKit.NSLayoutGuide.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
+    pub fn set_identifier(&self, value: &NsUserInterfaceItemIdentifier) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.truncatedGlyphRange(inLineFragmentForGlyphAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "truncatedGlyphRange(inLineFragmentForGlyphAt:)")
-    )]
-    pub fn truncated_glyph_range(&self, glyph_index: isize) -> NsRange {
-        let _ = glyph_index;
+    /// `AppKit.NSLayoutGuide.leadingAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leadingAnchor"))]
+    pub fn leading_anchor(&self) -> NsLayoutXAxisAnchor {
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.glyphRange(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "glyphRange(for:)"))]
-    pub fn glyph_range_for(&self, container: &NsTextContainer) -> NsRange {
-        let _ = container;
+    /// `AppKit.NSLayoutGuide.trailingAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trailingAnchor"))]
+    pub fn trailing_anchor(&self) -> NsLayoutXAxisAnchor {
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.range(ofNominallySpacedGlyphsContaining:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "range(ofNominallySpacedGlyphsContaining:)")
-    )]
-    pub fn range(&self, glyph_index: isize) -> NsRange {
-        let _ = glyph_index;
+    /// `AppKit.NSLayoutGuide.leftAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftAnchor"))]
+    pub fn left_anchor(&self) -> NsLayoutXAxisAnchor {
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.boundingRect(forGlyphRange:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "boundingRect(forGlyphRange:in:)")
-    )]
-    pub fn bounding_rect(&self, glyph_range: NsRange, container: &NsTextContainer) -> CgRect {
-        let _ = (glyph_range, container);
+    /// `AppKit.NSLayoutGuide.rightAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightAnchor"))]
+    pub fn right_anchor(&self) -> NsLayoutXAxisAnchor {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutGuide.topAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topAnchor"))]
+    pub fn top_anchor(&self) -> NsLayoutYAxisAnchor {
         match self.absent {}
     }
 }

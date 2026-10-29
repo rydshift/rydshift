@@ -3,214 +3,218 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextField {
-    /// `UIKit.UITextField.borderStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "borderStyle"))]
-    pub fn border_style(&self) -> UiTextFieldBorderStyle {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.borderStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "borderStyle", set))]
-    pub fn set_border_style(&self, value: UiTextFieldBorderStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.placeholder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "placeholder"))]
-    pub fn placeholder(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.placeholder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "placeholder", set))]
-    pub fn set_placeholder(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.attributedPlaceholder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedPlaceholder"))]
-    pub fn attributed_placeholder(&self) -> Option<NsAttributedString> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.attributedPlaceholder`.
+impl UiTableViewController {
+    /// `UIKit.UITableViewController.indexPathForPreferredFocusedView(in:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "attributedPlaceholder", set)
+        rydshift_tool::apple(method = "indexPathForPreferredFocusedView(in:)")
     )]
-    pub fn set_attributed_placeholder(&self, value: Option<&NsAttributedString>) {
-        let _ = value;
+    pub fn index_path_for_preferred_focused_view(
+        &self,
+        table_view: &UiTableView,
+    ) -> Option<IndexPath> {
+        let _ = table_view;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.clearsOnBeginEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearsOnBeginEditing"))]
-    pub fn clears_on_begin_editing(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.clearsOnBeginEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearsOnBeginEditing", set))]
-    pub fn set_clears_on_begin_editing(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.adjustsFontSizeToFitWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "adjustsFontSizeToFitWidth"))]
-    pub fn adjusts_font_size_to_fit_width(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.adjustsFontSizeToFitWidth`.
+    /// `UIKit.UITableViewController.tableView(_:selectionFollowsFocusForRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "adjustsFontSizeToFitWidth", set)
+        rydshift_tool::apple(method = "tableView(_:selectionFollowsFocusForRowAt:)")
     )]
-    pub fn set_adjusts_font_size_to_fit_width(&self, value: bool) {
-        let _ = value;
+    pub fn table_view_selection_follows_focus_for_row_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) -> bool {
+        let _ = (table_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:shouldSpringLoadRowAt:with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:shouldSpringLoadRowAt:with:)")
+    )]
+    pub fn table_view_should_spring_load_row_at_with(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+        context: &AnyUiSpringLoadedInteractionContext,
+    ) -> bool {
+        let _ = (table_view, index_path, context);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:shouldBeginMultipleSelectionInteractionAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:shouldBeginMultipleSelectionInteractionAt:)")
+    )]
+    pub fn table_view_should_begin_multiple_selection_interaction_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) -> bool {
+        let _ = (table_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:didBeginMultipleSelectionInteractionAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:didBeginMultipleSelectionInteractionAt:)")
+    )]
+    pub fn table_view_did_begin_multiple_selection_interaction_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) {
+        let _ = (table_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableViewDidEndMultipleSelectionInteraction(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableViewDidEndMultipleSelectionInteraction(_:)")
+    )]
+    pub fn table_view_did_end_multiple_selection_interaction(&self, table_view: &UiTableView) {
+        let _ = table_view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:contextMenuConfigurationForRowAt:point:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:contextMenuConfigurationForRowAt:point:)")
+    )]
+    pub fn table_view_context_menu_configuration_for_row_at_point(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+        point: CgPoint,
+    ) -> Option<UiContextMenuConfiguration> {
+        let _ = (table_view, index_path, point);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:previewForHighlightingContextMenuWithConfiguration:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "tableView(_:previewForHighlightingContextMenuWithConfiguration:)"
+        )
+    )]
+    pub fn table_view_preview_for_highlighting_context_menu_with_configuration(
+        &self,
+        table_view: &UiTableView,
+        configuration: &UiContextMenuConfiguration,
+    ) -> Option<UiTargetedPreview> {
+        let _ = (table_view, configuration);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:previewForDismissingContextMenuWithConfiguration:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "tableView(_:previewForDismissingContextMenuWithConfiguration:)"
+        )
+    )]
+    pub fn table_view_preview_for_dismissing_context_menu_with_configuration(
+        &self,
+        table_view: &UiTableView,
+        configuration: &UiContextMenuConfiguration,
+    ) -> Option<UiTargetedPreview> {
+        let _ = (table_view, configuration);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:willPerformPreviewActionForMenuWith:animator:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "tableView(_:willPerformPreviewActionForMenuWith:animator:)"
+        )
+    )]
+    pub fn table_view_will_perform_preview_action_for_menu_with_animator(
+        &self,
+        table_view: &UiTableView,
+        configuration: &UiContextMenuConfiguration,
+        animator: &AnyUiContextMenuInteractionCommitAnimating,
+    ) {
+        let _ = (table_view, configuration, animator);
         match self.absent {}
     }
 }
 
-impl UiTextField {
-    /// `UIKit.UITextField.minimumFontSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumFontSize"))]
-    pub fn minimum_font_size(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.minimumFontSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumFontSize", set))]
-    pub fn set_minimum_font_size(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyUiTextFieldDelegate> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyUiTextFieldDelegate>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.background`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "background"))]
-    pub fn background(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.background`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "background", set))]
-    pub fn set_background(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.disabledBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "disabledBackground"))]
-    pub fn disabled_background(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.disabledBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "disabledBackground", set))]
-    pub fn set_disabled_background(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.isEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing"))]
-    pub fn is_editing(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.allowsEditingTextAttributes`.
+impl UiTableViewController {
+    /// `UIKit.UITableViewController.tableView(_:willDisplayContextMenu:animator:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsEditingTextAttributes")
+        rydshift_tool::apple(method = "tableView(_:willDisplayContextMenu:animator:)")
     )]
-    pub fn allows_editing_text_attributes(&self) -> bool {
+    pub fn table_view_will_display_context_menu_animator(
+        &self,
+        table_view: &UiTableView,
+        configuration: &UiContextMenuConfiguration,
+        animator: Option<&AnyUiContextMenuInteractionAnimating>,
+    ) {
+        let _ = (table_view, configuration, animator);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:willEndContextMenuInteraction:animator:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:willEndContextMenuInteraction:animator:)")
+    )]
+    pub fn table_view_will_end_context_menu_interaction_animator(
+        &self,
+        table_view: &UiTableView,
+        configuration: &UiContextMenuConfiguration,
+        animator: Option<&AnyUiContextMenuInteractionAnimating>,
+    ) {
+        let _ = (table_view, configuration, animator);
         match self.absent {}
     }
 }
 
-impl UiTextField {
-    /// Sets `UIKit.UITextField.allowsEditingTextAttributes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsEditingTextAttributes", set)
-    )]
-    pub fn set_allows_editing_text_attributes(&self, value: bool) {
+/// `any UIKit.UITableViewDataSource`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UITableViewDataSource", main_actor)
+)]
+pub struct AnyUiTableViewDataSource {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiTableViewDataSource {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiTableViewDataSource {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiTableViewDataSource) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUiTableViewDataSource {
+    /// An object that conforms to `UIKit.UITableViewDataSource` by `value`'s impl of `UiTableViewDataSource`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiTableViewDataSource>(main: MainThread, value: T) -> AnyUiTableViewDataSource {
         let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.clearButtonMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearButtonMode"))]
-    pub fn clear_button_mode(&self) -> UiTextFieldViewMode {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.clearButtonMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearButtonMode", set))]
-    pub fn set_clear_button_mode(&self, value: UiTextFieldViewMode) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.leftView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftView"))]
-    pub fn left_view(&self) -> Option<UiView> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.leftView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftView", set))]
-    pub fn set_left_view(&self, value: Option<&UiView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.leftViewMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftViewMode"))]
-    pub fn left_view_mode(&self) -> UiTextFieldViewMode {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.leftViewMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftViewMode", set))]
-    pub fn set_left_view_mode(&self, value: UiTextFieldViewMode) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.rightView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightView"))]
-    pub fn right_view(&self) -> Option<UiView> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.rightView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightView", set))]
-    pub fn set_right_view(&self, value: Option<&UiView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.rightViewMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightViewMode"))]
-    pub fn right_view_mode(&self) -> UiTextFieldViewMode {
-        match self.absent {}
+        main.never()
     }
 }

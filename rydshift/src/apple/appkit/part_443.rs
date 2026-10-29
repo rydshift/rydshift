@@ -3,215 +3,200 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextField {
-    /// Sets `AppKit.NSTextField.preferredMaxLayoutWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredMaxLayoutWidth", set)
-    )]
-    pub fn set_preferred_max_layout_width(&self, value: f64) {
+impl NsTextBlock {
+    /// `AppKit.NSTextBlock.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> Option<NsColor> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextBlock.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&self, value: Option<&NsColor>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextField.maximumNumberOfLines`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumNumberOfLines"))]
-    pub fn maximum_number_of_lines(&self) -> isize {
+    /// `AppKit.NSTextBlock.setBorderColor(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setBorderColor(_:)"))]
+    pub fn set_border_color(&self, color: Option<&NsColor>) {
+        let _ = color;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextField.maximumNumberOfLines`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumNumberOfLines", set))]
-    pub fn set_maximum_number_of_lines(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextField.allowsDefaultTighteningForTruncation`.
+    /// `AppKit.NSTextBlock.rectForLayout(at:in:textContainer:characterRange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsDefaultTighteningForTruncation")
+        rydshift_tool::apple(method = "rectForLayout(at:in:textContainer:characterRange:)")
     )]
-    pub fn allows_default_tightening_for_truncation(&self) -> bool {
+    pub fn rect_for_layout(
+        &self,
+        starting_point: CgPoint,
+        rect: CgRect,
+        text_container: &NsTextContainer,
+        char_range: NsRange,
+    ) -> CgRect {
+        let _ = (starting_point, rect, text_container, char_range);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextField.allowsDefaultTighteningForTruncation`.
+    /// `AppKit.NSTextBlock.boundsRect(forContentRect:in:textContainer:characterRange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsDefaultTighteningForTruncation", set)
+        rydshift_tool::apple(
+            method = "boundsRect(forContentRect:in:textContainer:characterRange:)"
+        )
     )]
-    pub fn set_allows_default_tightening_for_truncation(&self, value: bool) {
-        let _ = value;
+    pub fn bounds_rect(
+        &self,
+        content_rect: CgRect,
+        rect: CgRect,
+        text_container: &NsTextContainer,
+        char_range: NsRange,
+    ) -> CgRect {
+        let _ = (content_rect, rect, text_container, char_range);
         match self.absent {}
     }
 
-    /// `AppKit.NSTextField.lineBreakStrategy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakStrategy"))]
-    pub fn line_break_strategy(&self) -> NsParagraphStyleLineBreakStrategy {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextField.lineBreakStrategy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakStrategy", set))]
-    pub fn set_line_break_strategy(&self, value: NsParagraphStyleLineBreakStrategy) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextField.allowsWritingTools`.
+    /// `AppKit.NSTextBlock.drawBackground(withFrame:in:characterRange:layoutManager:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsWritingTools", available = "macOS 15.2")
+        rydshift_tool::apple(
+            method = "drawBackground(withFrame:in:characterRange:layoutManager:)"
+        )
     )]
-    pub fn allows_writing_tools(&self, since: SinceMacos15_2) -> bool {
-        let _ = since;
+    pub fn draw_background(
+        &self,
+        frame_rect: CgRect,
+        control_view: &NsView,
+        char_range: NsRange,
+        layout_manager: &NsLayoutManager,
+    ) {
+        let _ = (frame_rect, control_view, char_range, layout_manager);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextField.allowsWritingTools`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsWritingTools", set, available = "macOS 15.2")
-    )]
-    pub fn set_allows_writing_tools(&self, since: SinceMacos15_2, value: bool) {
-        let _ = (since, value);
+    /// `AppKit.NSTextBlock.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextBlock> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `AppKit.NSTextBlock.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextField.allowsWritingToolsAffordance`.
+    /// `AppKit.NSTextBlock.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsWritingToolsAffordance", available = "macOS 15.4")
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn allows_writing_tools_affordance(&self, since: SinceMacos15_4) -> bool {
-        let _ = since;
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSTextBlock.Dimension`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSTextBlock.Dimension"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTextBlockDimension(pub usize);
+
+impl NsTextBlockDimension {
+    /// `AppKit.NSTextBlock.Dimension.width`.
+    pub const WIDTH: NsTextBlockDimension = NsTextBlockDimension(0);
+
+    /// `AppKit.NSTextBlock.Dimension.minimumWidth`.
+    pub const MINIMUM_WIDTH: NsTextBlockDimension = NsTextBlockDimension(1);
+
+    /// `AppKit.NSTextBlock.Dimension.maximumWidth`.
+    pub const MAXIMUM_WIDTH: NsTextBlockDimension = NsTextBlockDimension(2);
+
+    /// `AppKit.NSTextBlock.Dimension.height`.
+    pub const HEIGHT: NsTextBlockDimension = NsTextBlockDimension(4);
+
+    /// `AppKit.NSTextBlock.Dimension.minimumHeight`.
+    pub const MINIMUM_HEIGHT: NsTextBlockDimension = NsTextBlockDimension(5);
+
+    /// `AppKit.NSTextBlock.Dimension.maximumHeight`.
+    pub const MAXIMUM_HEIGHT: NsTextBlockDimension = NsTextBlockDimension(6);
+}
+
+/// `AppKit.NSTextBlock.Layer`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSTextBlock.Layer"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTextBlockLayer(pub isize);
+
+impl NsTextBlockLayer {
+    /// `AppKit.NSTextBlock.Layer.padding`.
+    pub const PADDING: NsTextBlockLayer = NsTextBlockLayer(-1);
+
+    /// `AppKit.NSTextBlock.Layer.border`.
+    pub const BORDER: NsTextBlockLayer = NsTextBlockLayer(0);
+
+    /// `AppKit.NSTextBlock.Layer.margin`.
+    pub const MARGIN: NsTextBlockLayer = NsTextBlockLayer(1);
+}
+
+/// `AppKit.NSTextBlock.ValueType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSTextBlock.ValueType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTextBlockValueType(pub usize);
+
+impl NsTextBlockValueType {
+    /// `AppKit.NSTextBlock.ValueType.absoluteValueType`.
+    pub const ABSOLUTE_VALUE_TYPE: NsTextBlockValueType = NsTextBlockValueType(0);
+
+    /// `AppKit.NSTextBlock.ValueType.percentageValueType`.
+    pub const PERCENTAGE_VALUE_TYPE: NsTextBlockValueType = NsTextBlockValueType(1);
+}
+
+/// `AppKit.NSTextBlock.VerticalAlignment`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSTextBlock.VerticalAlignment")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTextBlockVerticalAlignment(pub usize);
+
+impl NsTextBlockVerticalAlignment {
+    /// `AppKit.NSTextBlock.VerticalAlignment.topAlignment`.
+    pub const TOP_ALIGNMENT: NsTextBlockVerticalAlignment = NsTextBlockVerticalAlignment(0);
+
+    /// `AppKit.NSTextBlock.VerticalAlignment.middleAlignment`.
+    pub const MIDDLE_ALIGNMENT: NsTextBlockVerticalAlignment = NsTextBlockVerticalAlignment(1);
+
+    /// `AppKit.NSTextBlock.VerticalAlignment.bottomAlignment`.
+    pub const BOTTOM_ALIGNMENT: NsTextBlockVerticalAlignment = NsTextBlockVerticalAlignment(2);
+
+    /// `AppKit.NSTextBlock.VerticalAlignment.baselineAlignment`.
+    pub const BASELINE_ALIGNMENT: NsTextBlockVerticalAlignment = NsTextBlockVerticalAlignment(3);
+}
+
+/// `any AppKit.NSTextCheckingClient`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSTextCheckingClient")
+)]
+pub struct AnyNsTextCheckingClient {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsTextCheckingClient {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsTextField {
-    /// Sets `AppKit.NSTextField.allowsWritingToolsAffordance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "allowsWritingToolsAffordance",
-            set,
-            available = "macOS 15.4"
-        )
-    )]
-    pub fn set_allows_writing_tools_affordance(&self, since: SinceMacos15_4, value: bool) {
-        let _ = (since, value);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextField.placeholderStrings`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "placeholderStrings", available = "macOS 26.0")
-    )]
-    pub fn placeholder_strings(&self, since: SinceMacos26_0) -> Vec<String> {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextField.placeholderStrings`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "placeholderStrings", set, available = "macOS 26.0")
-    )]
-    pub fn set_placeholder_strings(&self, since: SinceMacos26_0, value: &[&str]) {
-        let _ = (since, value);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextField.placeholderAttributedStrings`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "placeholderAttributedStrings", available = "macOS 26.0")
-    )]
-    pub fn placeholder_attributed_strings(&self, since: SinceMacos26_0) -> Vec<NsAttributedString> {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextField.placeholderAttributedStrings`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "placeholderAttributedStrings",
-            set,
-            available = "macOS 26.0"
-        )
-    )]
-    pub fn set_placeholder_attributed_strings(
-        &self,
-        since: SinceMacos26_0,
-        value: &[&NsAttributedString],
-    ) {
-        let _ = (since, value);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextField.resolvesNaturalAlignmentWithBaseWritingDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "resolvesNaturalAlignmentWithBaseWritingDirection",
-            available = "macOS 26.0"
-        )
-    )]
-    pub fn resolves_natural_alignment_with_base_writing_direction(
-        &self,
-        since: SinceMacos26_0,
-    ) -> bool {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextField.resolvesNaturalAlignmentWithBaseWritingDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "resolvesNaturalAlignmentWithBaseWritingDirection",
-            set,
-            available = "macOS 26.0"
-        )
-    )]
-    pub fn set_resolves_natural_alignment_with_base_writing_direction(
-        &self,
-        since: SinceMacos26_0,
-        value: bool,
-    ) {
-        let _ = (since, value);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextField.isAutomaticTextCompletionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticTextCompletionEnabled")
-    )]
-    pub fn is_automatic_text_completion_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextField.isAutomaticTextCompletionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticTextCompletionEnabled", set)
-    )]
-    pub fn set_is_automatic_text_completion_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextField.allowsCharacterPickerTouchBarItem`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsCharacterPickerTouchBarItem")
-    )]
-    pub fn allows_character_picker_touch_bar_item(&self) -> bool {
+impl AnyNsTextCheckingClient {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsTextCheckingClient) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

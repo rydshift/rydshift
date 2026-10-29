@@ -23,7 +23,7 @@ use crate::apple::foundation::{
     NsString, NsTextCheckingResult, NsUserActivity, NsValue, Nsurl, OperationQueue, Progress,
     RunLoopMode, TimeZone, UndoManager, Url, UrlResourceValues, UserDefaults,
 };
-use crate::apple::host::{Absent, Error, MainThread, Platform, optional_requirement};
+use crate::apple::host::{Absent, Error, MainThread, Platform};
 
 include!("includes_1.rs");
 include!("includes_2.rs");

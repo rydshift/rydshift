@@ -3,222 +3,224 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsGridView {
-    /// `AppKit.NSGridView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsGridView {
-        let _ = frame_rect;
-        main.never()
+impl NsGraphicsContext {
+    /// `AppKit.NSGraphicsContext.init(bitmapImageRep:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(bitmapImageRep:)"))]
+    pub fn with_bitmap_image_rep(
+        platform: Platform,
+        bitmap_rep: &NsBitmapImageRep,
+    ) -> Option<NsGraphicsContext> {
+        let _ = bitmap_rep;
+        platform.never()
     }
 
-    /// `AppKit.NSGridView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsGridView> {
-        let _ = coder;
-        main.never()
+    /// `AppKit.NSGraphicsContext.init(cgContext:flipped:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgContext:flipped:)"))]
+    pub fn with_cg_context_flipped(
+        platform: Platform,
+        graphics_port: &CgContext,
+        initial_flipped_state: bool,
+    ) -> NsGraphicsContext {
+        let _ = (graphics_port, initial_flipped_state);
+        platform.never()
     }
 
-    /// `AppKit.NSGridView.init(numberOfColumns:rows:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(numberOfColumns:rows:)"))]
-    pub fn with_number_of_columns_rows(
-        main: MainThread,
-        column_count: isize,
-        row_count: isize,
-    ) -> NsGridView {
-        let _ = (column_count, row_count);
-        main.never()
+    /// `AppKit.NSGraphicsContext.current`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
+    pub fn current(platform: Platform) -> Option<NsGraphicsContext> {
+        platform.never()
     }
 
-    /// `AppKit.NSGridView.init(views:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(views:)"))]
-    pub fn with_views(main: MainThread, rows: &[&[&NsView]]) -> NsGridView {
-        let _ = rows;
-        main.never()
+    /// Sets `AppKit.NSGraphicsContext.current`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current", set))]
+    pub fn set_current(platform: Platform, value: Option<&NsGraphicsContext>) {
+        let _ = value;
+        platform.never()
     }
 
-    /// `AppKit.NSGridView.numberOfRows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfRows"))]
-    pub fn number_of_rows(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.numberOfColumns`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfColumns"))]
-    pub fn number_of_columns(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.row(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "row(at:)"))]
-    pub fn row(&self, index: isize) -> NsGridRow {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.index(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(of:)"))]
-    pub fn index_of_ns_grid_row(&self, row: &NsGridRow) -> isize {
-        let _ = row;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.column(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "column(at:)"))]
-    pub fn column(&self, index: isize) -> NsGridColumn {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.index(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(of:)"))]
-    pub fn index_of_ns_grid_column(&self, column: &NsGridColumn) -> isize {
-        let _ = column;
-        match self.absent {}
-    }
-}
-
-impl NsGridView {
-    /// `AppKit.NSGridView.cell(atColumnIndex:rowIndex:)`.
+    /// `AppKit.NSGraphicsContext.currentContextDrawingToScreen()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "cell(atColumnIndex:rowIndex:)")
+        rydshift_tool::apple(static_method = "currentContextDrawingToScreen()")
     )]
-    pub fn cell_at_column_index_row_index(
-        &self,
-        column_index: isize,
-        row_index: isize,
-    ) -> NsGridCell {
-        let _ = (column_index, row_index);
+    pub fn current_context_drawing_to_screen(platform: Platform) -> bool {
+        platform.never()
+    }
+
+    /// `AppKit.NSGraphicsContext.isDrawingToScreen`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDrawingToScreen"))]
+    pub fn is_drawing_to_screen(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSGridView.cell(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cell(for:)"))]
-    pub fn cell_for(&self, view: &NsView) -> Option<NsGridCell> {
-        let _ = view;
+    /// `AppKit.NSGraphicsContext.flushGraphics()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "flushGraphics()"))]
+    pub fn flush_graphics(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSGridView.addRow(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addRow(with:)"))]
-    pub fn add_row(&self, views: &[&NsView]) -> NsGridRow {
-        let _ = views;
+    /// `AppKit.NSGraphicsContext.cgContext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgContext"))]
+    pub fn cg_context(&self) -> CgContext {
         match self.absent {}
     }
 
-    /// `AppKit.NSGridView.insertRow(at:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertRow(at:with:)"))]
-    pub fn insert_row(&self, index: isize, views: &[&NsView]) -> NsGridRow {
-        let _ = (index, views);
+    /// `AppKit.NSGraphicsContext.isFlipped`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFlipped"))]
+    pub fn is_flipped(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSGridView.moveRow(at:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveRow(at:to:)"))]
-    pub fn move_row(&self, from_index: isize, to_index: isize) {
-        let _ = (from_index, to_index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.removeRow(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeRow(at:)"))]
-    pub fn remove_row(&self, index: isize) {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.addColumn(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addColumn(with:)"))]
-    pub fn add_column(&self, views: &[&NsView]) -> NsGridColumn {
-        let _ = views;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.insertColumn(at:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertColumn(at:with:)"))]
-    pub fn insert_column(&self, index: isize, views: &[&NsView]) -> NsGridColumn {
-        let _ = (index, views);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.moveColumn(at:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveColumn(at:to:)"))]
-    pub fn move_column(&self, from_index: isize, to_index: isize) {
-        let _ = (from_index, to_index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.removeColumn(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeColumn(at:)"))]
-    pub fn remove_column(&self, index: isize) {
-        let _ = index;
+    /// `AppKit.NSGraphicsContext.shouldAntialias`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldAntialias"))]
+    pub fn should_antialias(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl NsGridView {
-    /// `AppKit.NSGridView.xPlacement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "xPlacement"))]
-    pub fn x_placement(&self) -> NsGridCellPlacement {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSGridView.xPlacement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "xPlacement", set))]
-    pub fn set_x_placement(&self, value: NsGridCellPlacement) {
+impl NsGraphicsContext {
+    /// Sets `AppKit.NSGraphicsContext.shouldAntialias`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldAntialias", set))]
+    pub fn set_should_antialias(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSGridView.yPlacement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "yPlacement"))]
-    pub fn y_placement(&self) -> NsGridCellPlacement {
+    /// `AppKit.NSGraphicsContext.imageInterpolation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageInterpolation"))]
+    pub fn image_interpolation(&self) -> NsImageInterpolation {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSGridView.yPlacement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "yPlacement", set))]
-    pub fn set_y_placement(&self, value: NsGridCellPlacement) {
+    /// Sets `AppKit.NSGraphicsContext.imageInterpolation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageInterpolation", set))]
+    pub fn set_image_interpolation(&self, value: NsImageInterpolation) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSGridView.rowAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowAlignment"))]
-    pub fn row_alignment(&self) -> NsGridRowAlignment {
+    /// `AppKit.NSGraphicsContext.patternPhase`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "patternPhase"))]
+    pub fn pattern_phase(&self) -> CgPoint {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSGridView.rowAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowAlignment", set))]
-    pub fn set_row_alignment(&self, value: NsGridRowAlignment) {
+    /// Sets `AppKit.NSGraphicsContext.patternPhase`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "patternPhase", set))]
+    pub fn set_pattern_phase(&self, value: CgPoint) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSGridView.rowSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowSpacing"))]
-    pub fn row_spacing(&self) -> f64 {
+    /// `AppKit.NSGraphicsContext.compositingOperation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "compositingOperation"))]
+    pub fn compositing_operation(&self) -> NsCompositingOperation {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSGridView.rowSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowSpacing", set))]
-    pub fn set_row_spacing(&self, value: f64) {
+    /// Sets `AppKit.NSGraphicsContext.compositingOperation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "compositingOperation", set))]
+    pub fn set_compositing_operation(&self, value: NsCompositingOperation) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSGridView.columnSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "columnSpacing"))]
-    pub fn column_spacing(&self) -> f64 {
+    /// `AppKit.NSGraphicsContext.colorRenderingIntent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colorRenderingIntent"))]
+    pub fn color_rendering_intent(&self) -> NsColorRenderingIntent {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSGridView.columnSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "columnSpacing", set))]
-    pub fn set_column_spacing(&self, value: f64) {
+    /// Sets `AppKit.NSGraphicsContext.colorRenderingIntent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colorRenderingIntent", set))]
+    pub fn set_color_rendering_intent(&self, value: NsColorRenderingIntent) {
         let _ = value;
         match self.absent {}
+    }
+
+    /// `AppKit.NSGraphicsContext.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsGraphicsContext {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSGraphicsContext.AttributeKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSGraphicsContext.AttributeKey")
+)]
+pub struct NsGraphicsContextAttributeKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsGraphicsContextAttributeKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsGraphicsContextAttributeKey {
+    /// `AppKit.NSGraphicsContext.AttributeKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsGraphicsContextAttributeKey {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSGraphicsContext.AttributeKey.destination`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "destination"))]
+    pub fn destination(platform: Platform) -> NsGraphicsContextAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSGraphicsContext.AttributeKey.representationFormat`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "representationFormat")
+    )]
+    pub fn representation_format(platform: Platform) -> NsGraphicsContextAttributeKey {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSGraphicsContext.RepresentationFormatName`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSGraphicsContext.RepresentationFormatName")
+)]
+pub struct NsGraphicsContextRepresentationFormatName {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsGraphicsContextRepresentationFormatName {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsGraphicsContextRepresentationFormatName {
+    /// `AppKit.NSGraphicsContext.RepresentationFormatName.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(
+        platform: Platform,
+        raw_value: &str,
+    ) -> NsGraphicsContextRepresentationFormatName {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSGraphicsContext.RepresentationFormatName.postScript`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "postScript"))]
+    pub fn post_script(platform: Platform) -> NsGraphicsContextRepresentationFormatName {
+        platform.never()
+    }
+
+    /// `AppKit.NSGraphicsContext.RepresentationFormatName.pdf`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pdf"))]
+    pub fn pdf(platform: Platform) -> NsGraphicsContextRepresentationFormatName {
+        platform.never()
     }
 }

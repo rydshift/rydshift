@@ -3,165 +3,222 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextAlignment {
-    /// `AppKit.NSTextAlignment.left`.
-    pub const LEFT: NsTextAlignment = NsTextAlignment(0);
-
-    /// `AppKit.NSTextAlignment.center`.
-    pub const CENTER: NsTextAlignment = NsTextAlignment(2);
-
-    /// `AppKit.NSTextAlignment.right`.
-    pub const RIGHT: NsTextAlignment = NsTextAlignment(1);
-
-    /// `AppKit.NSTextAlignment.justified`.
-    pub const JUSTIFIED: NsTextAlignment = NsTextAlignment(3);
-
-    /// `AppKit.NSTextAlignment.natural`.
-    pub const NATURAL: NsTextAlignment = NsTextAlignment(4);
-}
-
-/// `AppKit.NSTextAlternatives`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTextAlternatives"))]
-pub struct NsTextAlternatives {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsTextAlternatives {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsTextAlternatives {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsTableView {
+    /// `AppKit.NSTableView.accessibilityRows()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRows()"))]
+    pub fn accessibility_rows(&self) -> Option<Vec<AnyNsAccessibilityRow>> {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSTextAlternatives`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTextAlternatives> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTextAlternatives) -> bool {
-        let _ = other;
+    /// `AppKit.NSTableView.accessibilitySelectedRows()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilitySelectedRows()"))]
+    pub fn accessibility_selected_rows(&self) -> Option<Vec<AnyNsAccessibilityRow>> {
         match self.absent {}
     }
-}
 
-impl NsTextAlternatives {
-    /// `AppKit.NSTextAlternatives.init(primaryString:alternativeStrings:)`.
+    /// `AppKit.NSTableView.setAccessibilitySelectedRows(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(primaryString:alternativeStrings:)")
+        rydshift_tool::apple(method = "setAccessibilitySelectedRows(_:)")
     )]
-    pub fn with_primary_string_alternative_strings(
-        platform: Platform,
-        primary_string: &str,
-        alternative_strings: &[&str],
-    ) -> NsTextAlternatives {
-        let _ = (primary_string, alternative_strings);
-        platform.never()
-    }
-
-    /// `AppKit.NSTextAlternatives.primaryString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryString"))]
-    pub fn primary_string(&self) -> String {
+    pub fn set_accessibility_selected_rows(&self, selected_rows: &[&AnyNsAccessibilityRow]) {
+        let _ = selected_rows;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextAlternatives.alternativeStrings`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alternativeStrings"))]
-    pub fn alternative_strings(&self) -> Vec<String> {
+    /// `AppKit.NSTableView.accessibilityVisibleRows()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityVisibleRows()"))]
+    pub fn accessibility_visible_rows(&self) -> Option<Vec<AnyNsAccessibilityRow>> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextAlternatives.noteSelectedAlternativeString(_:)`.
+    /// `AppKit.NSTableView.draggingSession(_:sourceOperationMaskFor:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "noteSelectedAlternativeString(_:)")
+        rydshift_tool::apple(method = "draggingSession(_:sourceOperationMaskFor:)")
     )]
-    pub fn note_selected_alternative_string(&self, alternative_string: &str) {
-        let _ = alternative_string;
+    pub fn dragging_session_source_operation_mask_for(
+        &self,
+        session: &NsDraggingSession,
+        context: NsDraggingContext,
+    ) -> NsDragOperation {
+        let _ = (session, context);
         match self.absent {}
     }
 
-    /// `AppKit.NSTextAlternatives.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextAlternatives> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSTextAlternatives.selectedAlternativeStringNotification`.
+    /// `AppKit.NSTableView.draggingSession(_:willBeginAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "selectedAlternativeStringNotification")
+        rydshift_tool::apple(method = "draggingSession(_:willBeginAt:)")
     )]
-    pub fn selected_alternative_string_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextAlternatives.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsTextAlternatives {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextAlternatives.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
+    pub fn dragging_session_will_begin_at(
+        &self,
+        session: &NsDraggingSession,
+        screen_point: CgPoint,
+    ) {
+        let _ = (session, screen_point);
         match self.absent {}
     }
 
-    /// `AppKit.NSTextAlternatives.supportsSecureCoding`.
+    /// `AppKit.NSTableView.draggingSession(_:movedTo:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draggingSession(_:movedTo:)"))]
+    pub fn dragging_session_moved_to(&self, session: &NsDraggingSession, screen_point: CgPoint) {
+        let _ = (session, screen_point);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.draggingSession(_:endedAt:operation:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
+        rydshift_tool::apple(method = "draggingSession(_:endedAt:operation:)")
     )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
+    pub fn dragging_session_ended_at_operation(
+        &self,
+        session: &NsDraggingSession,
+        screen_point: CgPoint,
+        operation: NsDragOperation,
+    ) {
+        let _ = (session, screen_point, operation);
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSTextAttachment`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTextAttachment"))]
-pub struct NsTextAttachment {
-    pub(crate) absent: Absent,
-}
+    /// `AppKit.NSTableView.ignoreModifierKeys(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "ignoreModifierKeys(for:)"))]
+    pub fn ignore_modifier_keys(&self, session: &NsDraggingSession) -> bool {
+        let _ = session;
+        match self.absent {}
+    }
 
-impl Clone for NsTextAttachment {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSTableView.textShouldBeginEditing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textShouldBeginEditing(_:)"))]
+    pub fn text_should_begin_editing(&self, text_object: &NsText) -> bool {
+        let _ = text_object;
         match self.absent {}
     }
 }
 
-impl NsTextAttachment {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsTableView {
+    /// `AppKit.NSTableView.textShouldEndEditing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textShouldEndEditing(_:)"))]
+    pub fn text_should_end_editing(&self, text_object: &NsText) -> bool {
+        let _ = text_object;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSTextAttachment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTextAttachment> {
-        let _ = object;
-        None
+    /// `AppKit.NSTableView.textDidBeginEditing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textDidBeginEditing(_:)"))]
+    pub fn text_did_begin_editing(&self, notification: &Notification) {
+        let _ = notification;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTextAttachment) -> bool {
-        let _ = other;
+    /// `AppKit.NSTableView.textDidEndEditing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textDidEndEditing(_:)"))]
+    pub fn text_did_end_editing(&self, notification: &Notification) {
+        let _ = notification;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.textDidChange(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textDidChange(_:)"))]
+    pub fn text_did_change(&self, notification: &Notification) {
+        let _ = notification;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.textView(_:clickedOnLink:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "textView(_:clickedOnLink:at:)")
+    )]
+    pub fn text_view_clicked_on_link_at(
+        &self,
+        text_view: &NsTextView,
+        link: &NsObject,
+        char_index: isize,
+    ) -> bool {
+        let _ = (text_view, link, char_index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.textView(_:clickedOn:in:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "textView(_:clickedOn:in:at:)")
+    )]
+    pub fn text_view_clicked_on_in_at(
+        &self,
+        text_view: &NsTextView,
+        cell: &AnyNsTextAttachmentCellProtocol,
+        cell_frame: CgRect,
+        char_index: isize,
+    ) {
+        let _ = (text_view, cell, cell_frame, char_index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.textView(_:doubleClickedOn:in:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "textView(_:doubleClickedOn:in:at:)")
+    )]
+    pub fn text_view_double_clicked_on_in_at(
+        &self,
+        text_view: &NsTextView,
+        cell: &AnyNsTextAttachmentCellProtocol,
+        cell_frame: CgRect,
+        char_index: isize,
+    ) {
+        let _ = (text_view, cell, cell_frame, char_index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.textView(_:draggedCell:in:event:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "textView(_:draggedCell:in:event:at:)")
+    )]
+    pub fn text_view_dragged_cell_in_event_at(
+        &self,
+        view: &NsTextView,
+        cell: &AnyNsTextAttachmentCellProtocol,
+        rect: CgRect,
+        event: &NsEvent,
+        char_index: isize,
+    ) {
+        let _ = (view, cell, rect, event, char_index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.textView(_:writablePasteboardTypesFor:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "textView(_:writablePasteboardTypesFor:at:)")
+    )]
+    pub fn text_view_writable_pasteboard_types_for_at(
+        &self,
+        view: &NsTextView,
+        cell: &AnyNsTextAttachmentCellProtocol,
+        char_index: isize,
+    ) -> Vec<NsPasteboardPasteboardType> {
+        let _ = (view, cell, char_index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.textView(_:write:at:to:type:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "textView(_:write:at:to:type:)")
+    )]
+    pub fn text_view_write_at_to_type(
+        &self,
+        view: &NsTextView,
+        cell: &AnyNsTextAttachmentCellProtocol,
+        char_index: isize,
+        pboard: &NsPasteboard,
+        type_: &NsPasteboardPasteboardType,
+    ) -> bool {
+        let _ = (view, cell, char_index, pboard, type_);
         match self.absent {}
     }
 }

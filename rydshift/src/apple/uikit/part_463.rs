@@ -3,257 +3,221 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiView {
-    /// `UIKit.UIView.systemLayoutSizeFitting(_:withHorizontalFittingPriority:verticalFittingPriority:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "systemLayoutSizeFitting(_:withHorizontalFittingPriority:verticalFittingPriority:)"
-        )
-    )]
-    pub fn system_layout_size_fitting_with_horizontal_fitting_priority_vertical_fitting_priority(
-        &self,
-        target_size: CgSize,
-        horizontal_fitting_priority: &UiLayoutPriority,
-        vertical_fitting_priority: &UiLayoutPriority,
-    ) -> CgSize {
-        let _ = (
-            target_size,
-            horizontal_fitting_priority,
-            vertical_fitting_priority,
-        );
-        match self.absent {}
-    }
+impl UiTouchPhase {
+    /// `UIKit.UITouch.Phase.began`.
+    pub const BEGAN: UiTouchPhase = UiTouchPhase(0);
 
-    /// `UIKit.UIView.layoutGuides`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutGuides"))]
-    pub fn layout_guides(&self) -> Vec<UiLayoutGuide> {
-        match self.absent {}
-    }
+    /// `UIKit.UITouch.Phase.moved`.
+    pub const MOVED: UiTouchPhase = UiTouchPhase(1);
 
-    /// `UIKit.UIView.addLayoutGuide(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addLayoutGuide(_:)"))]
-    pub fn add_layout_guide(&self, layout_guide: &UiLayoutGuide) {
-        let _ = layout_guide;
-        match self.absent {}
-    }
+    /// `UIKit.UITouch.Phase.stationary`.
+    pub const STATIONARY: UiTouchPhase = UiTouchPhase(2);
 
-    /// `UIKit.UIView.removeLayoutGuide(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeLayoutGuide(_:)"))]
-    pub fn remove_layout_guide(&self, layout_guide: &UiLayoutGuide) {
-        let _ = layout_guide;
-        match self.absent {}
-    }
+    /// `UIKit.UITouch.Phase.ended`.
+    pub const ENDED: UiTouchPhase = UiTouchPhase(3);
 
-    /// `UIKit.UIView.leadingAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leadingAnchor"))]
-    pub fn leading_anchor(&self) -> NsLayoutXAxisAnchor {
-        match self.absent {}
-    }
+    /// `UIKit.UITouch.Phase.cancelled`.
+    pub const CANCELLED: UiTouchPhase = UiTouchPhase(4);
 
-    /// `UIKit.UIView.trailingAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trailingAnchor"))]
-    pub fn trailing_anchor(&self) -> NsLayoutXAxisAnchor {
-        match self.absent {}
-    }
+    /// `UIKit.UITouch.Phase.regionEntered`.
+    pub const REGION_ENTERED: UiTouchPhase = UiTouchPhase(5);
 
-    /// `UIKit.UIView.leftAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftAnchor"))]
-    pub fn left_anchor(&self) -> NsLayoutXAxisAnchor {
-        match self.absent {}
-    }
+    /// `UIKit.UITouch.Phase.regionMoved`.
+    pub const REGION_MOVED: UiTouchPhase = UiTouchPhase(6);
 
-    /// `UIKit.UIView.rightAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightAnchor"))]
-    pub fn right_anchor(&self) -> NsLayoutXAxisAnchor {
-        match self.absent {}
-    }
+    /// `UIKit.UITouch.Phase.regionExited`.
+    pub const REGION_EXITED: UiTouchPhase = UiTouchPhase(7);
+}
 
-    /// `UIKit.UIView.topAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topAnchor"))]
-    pub fn top_anchor(&self) -> NsLayoutYAxisAnchor {
-        match self.absent {}
-    }
+/// `UIKit.UITouch.Properties`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UITouch.Properties", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTouchProperties(pub isize);
 
-    /// `UIKit.UIView.bottomAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomAnchor"))]
-    pub fn bottom_anchor(&self) -> NsLayoutYAxisAnchor {
+impl std::ops::BitOr for UiTouchProperties {
+    type Output = UiTouchProperties;
+
+    fn bitor(self, other: UiTouchProperties) -> UiTouchProperties {
+        UiTouchProperties(self.0 | other.0)
+    }
+}
+
+impl UiTouchProperties {
+    /// `UIKit.UITouch.Properties.force`.
+    pub const FORCE: UiTouchProperties = UiTouchProperties(1);
+
+    /// `UIKit.UITouch.Properties.azimuth`.
+    pub const AZIMUTH: UiTouchProperties = UiTouchProperties(2);
+
+    /// `UIKit.UITouch.Properties.altitude`.
+    pub const ALTITUDE: UiTouchProperties = UiTouchProperties(4);
+
+    /// `UIKit.UITouch.Properties.location`.
+    pub const LOCATION: UiTouchProperties = UiTouchProperties(8);
+
+    /// `UIKit.UITouch.Properties.roll`.
+    pub const ROLL: UiTouchProperties = UiTouchProperties(16);
+}
+
+/// `UIKit.UITouch.TouchType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UITouch.TouchType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTouchTouchType(pub isize);
+
+impl UiTouchTouchType {
+    /// `UIKit.UITouch.TouchType.direct`.
+    pub const DIRECT: UiTouchTouchType = UiTouchTouchType(0);
+
+    /// `UIKit.UITouch.TouchType.indirect`.
+    pub const INDIRECT: UiTouchTouchType = UiTouchTouchType(1);
+
+    /// `UIKit.UITouch.TouchType.pencil`.
+    pub const PENCIL: UiTouchTouchType = UiTouchTouchType(2);
+
+    /// `UIKit.UITouch.TouchType.indirectPointer`.
+    pub const INDIRECT_POINTER: UiTouchTouchType = UiTouchTouchType(3);
+}
+
+/// `UIKit.UITrackingLayoutGuide`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UITrackingLayoutGuide", main_actor)
+)]
+pub struct UiTrackingLayoutGuide {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTrackingLayoutGuide {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiView {
-    /// `UIKit.UIView.widthAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "widthAnchor"))]
-    pub fn width_anchor(&self) -> NsLayoutDimension {
+impl UiTrackingLayoutGuide {
+    /// The value as a `UIKit.UILayoutGuide`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_layout_guide(&self) -> UiLayoutGuide {
         match self.absent {}
     }
 
-    /// `UIKit.UIView.heightAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "heightAnchor"))]
-    pub fn height_anchor(&self) -> NsLayoutDimension {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UIView.centerXAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "centerXAnchor"))]
-    pub fn center_x_anchor(&self) -> NsLayoutXAxisAnchor {
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UITrackingLayoutGuide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTrackingLayoutGuide> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UIView.centerYAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "centerYAnchor"))]
-    pub fn center_y_anchor(&self) -> NsLayoutYAxisAnchor {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTrackingLayoutGuide) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `UIKit.UIView.firstBaselineAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstBaselineAnchor"))]
-    pub fn first_baseline_anchor(&self) -> NsLayoutYAxisAnchor {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.lastBaselineAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastBaselineAnchor"))]
-    pub fn last_baseline_anchor(&self) -> NsLayoutYAxisAnchor {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.constraintsAffectingLayout(for:)`.
+impl UiTrackingLayoutGuide {
+    /// `UIKit.UITrackingLayoutGuide.setConstraints(_:activeWhenNearEdge:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "constraintsAffectingLayout(for:)")
+        rydshift_tool::apple(method = "setConstraints(_:activeWhenNearEdge:)")
     )]
-    pub fn constraints_affecting_layout(
+    pub fn set_constraints_active_when_near_edge(
         &self,
-        axis: NsLayoutConstraintAxis,
+        tracking_constraints: &[&NsLayoutConstraint],
+        edge: NsDirectionalRectEdge,
+    ) {
+        let _ = (tracking_constraints, edge);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITrackingLayoutGuide.constraints(activeWhenNearEdge:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "constraints(activeWhenNearEdge:)")
+    )]
+    pub fn constraints_active_when_near_edge(
+        &self,
+        edge: NsDirectionalRectEdge,
     ) -> Vec<NsLayoutConstraint> {
-        let _ = axis;
+        let _ = edge;
         match self.absent {}
     }
 
-    /// `UIKit.UIView.hasAmbiguousLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasAmbiguousLayout"))]
-    pub fn has_ambiguous_layout(&self) -> bool {
+    /// `UIKit.UITrackingLayoutGuide.setConstraints(_:activeWhenAwayFrom:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setConstraints(_:activeWhenAwayFrom:)")
+    )]
+    pub fn set_constraints_active_when_away_from(
+        &self,
+        tracking_constraints: &[&NsLayoutConstraint],
+        edge: NsDirectionalRectEdge,
+    ) {
+        let _ = (tracking_constraints, edge);
         match self.absent {}
     }
 
-    /// `UIKit.UIView.exerciseAmbiguityInLayout()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "exerciseAmbiguityInLayout()"))]
-    pub fn exercise_ambiguity_in_layout(&self) {
+    /// `UIKit.UITrackingLayoutGuide.constraints(activeWhenAwayFrom:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "constraints(activeWhenAwayFrom:)")
+    )]
+    pub fn constraints_active_when_away_from(
+        &self,
+        edge: NsDirectionalRectEdge,
+    ) -> Vec<NsLayoutConstraint> {
+        let _ = edge;
         match self.absent {}
     }
 
-    /// `UIKit.UIView.restorationIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "restorationIdentifier"))]
-    pub fn restoration_identifier(&self) -> Option<String> {
+    /// `UIKit.UITrackingLayoutGuide.removeAllTrackedConstraints()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeAllTrackedConstraints()")
+    )]
+    pub fn remove_all_tracked_constraints(&self) {
         match self.absent {}
+    }
+
+    /// `UIKit.UITrackingLayoutGuide.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTrackingLayoutGuide> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UITrackingLayoutGuide.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTrackingLayoutGuide {
+        main.never()
     }
 }
 
-impl UiView {
-    /// Sets `UIKit.UIView.restorationIdentifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "restorationIdentifier", set)
-    )]
-    pub fn set_restoration_identifier(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
+/// `UIKit.UITraitAccessibilityContrast`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UITraitAccessibilityContrast")
+)]
+pub struct UiTraitAccessibilityContrast {
+    pub(crate) absent: Absent,
+}
 
-    /// `UIKit.UIView.encodeRestorableState(with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "encodeRestorableState(with:)")
-    )]
-    pub fn encode_restorable_state(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.decodeRestorableState(with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "decodeRestorableState(with:)")
-    )]
-    pub fn decode_restorable_state(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.snapshotView(afterScreenUpdates:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "snapshotView(afterScreenUpdates:)")
-    )]
-    pub fn snapshot_view(&self, after_updates: bool) -> Option<UiView> {
-        let _ = after_updates;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.resizableSnapshotView(from:afterScreenUpdates:withCapInsets:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "resizableSnapshotView(from:afterScreenUpdates:withCapInsets:)"
-        )
-    )]
-    pub fn resizable_snapshot_view(
-        &self,
-        rect: CgRect,
-        after_updates: bool,
-        cap_insets: UiEdgeInsets,
-    ) -> Option<UiView> {
-        let _ = (rect, after_updates, cap_insets);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.drawHierarchy(in:afterScreenUpdates:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "drawHierarchy(in:afterScreenUpdates:)")
-    )]
-    pub fn draw_hierarchy(&self, rect: CgRect, after_updates: bool) -> bool {
-        let _ = (rect, after_updates);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.overrideUserInterfaceStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "overrideUserInterfaceStyle")
-    )]
-    pub fn override_user_interface_style(&self) -> UiUserInterfaceStyle {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIView.overrideUserInterfaceStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "overrideUserInterfaceStyle", set)
-    )]
-    pub fn set_override_user_interface_style(&self, value: UiUserInterfaceStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.minimumContentSizeCategory`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "minimumContentSizeCategory")
-    )]
-    pub fn minimum_content_size_category(&self) -> Option<UiContentSizeCategory> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIView.minimumContentSizeCategory`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "minimumContentSizeCategory", set)
-    )]
-    pub fn set_minimum_content_size_category(&self, value: Option<&UiContentSizeCategory>) {
-        let _ = value;
+impl Clone for UiTraitAccessibilityContrast {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

@@ -3,229 +3,226 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiSlider {
-    /// `UIKit.UISlider.isContinuous`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isContinuous"))]
-    pub fn is_continuous(&self) -> bool {
+impl UiSearchController {
+    /// `UIKit.UISearchController.automaticallyShowsCancelButton`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticallyShowsCancelButton")
+    )]
+    pub fn automatically_shows_cancel_button(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISlider.isContinuous`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isContinuous", set))]
-    pub fn set_is_continuous(&self, value: bool) {
+    /// Sets `UIKit.UISearchController.automaticallyShowsCancelButton`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticallyShowsCancelButton", set)
+    )]
+    pub fn set_automatically_shows_cancel_button(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISlider.minimumTrackTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumTrackTintColor"))]
-    pub fn minimum_track_tint_color(&self) -> Option<UiColor> {
+    /// `UIKit.UISearchController.scopeBarActivation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scopeBarActivation"))]
+    pub fn scope_bar_activation(&self) -> UiSearchControllerScopeBarActivation {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISlider.minimumTrackTintColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "minimumTrackTintColor", set)
-    )]
-    pub fn set_minimum_track_tint_color(&self, value: Option<&UiColor>) {
+    /// Sets `UIKit.UISearchController.scopeBarActivation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scopeBarActivation", set))]
+    pub fn set_scope_bar_activation(&self, value: UiSearchControllerScopeBarActivation) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISlider.maximumTrackTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumTrackTintColor"))]
-    pub fn maximum_track_tint_color(&self) -> Option<UiColor> {
+    /// `UIKit.UISearchController.searchSuggestions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchSuggestions"))]
+    pub fn search_suggestions(&self) -> Option<Vec<AnyUiSearchSuggestion>> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISlider.maximumTrackTintColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "maximumTrackTintColor", set)
-    )]
-    pub fn set_maximum_track_tint_color(&self, value: Option<&UiColor>) {
+    /// Sets `UIKit.UISearchController.searchSuggestions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchSuggestions", set))]
+    pub fn set_search_suggestions(&self, value: Option<&[&AnyUiSearchSuggestion]>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISlider.thumbTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "thumbTintColor"))]
-    pub fn thumb_tint_color(&self) -> Option<UiColor> {
+    /// `UIKit.UISearchController.ignoresSearchSuggestionsForSearchBarPlacementStacked`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "ignoresSearchSuggestionsForSearchBarPlacementStacked")
+    )]
+    pub fn ignores_search_suggestions_for_search_bar_placement_stacked(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISlider.thumbTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "thumbTintColor", set))]
-    pub fn set_thumb_tint_color(&self, value: Option<&UiColor>) {
+    /// Sets `UIKit.UISearchController.ignoresSearchSuggestionsForSearchBarPlacementStacked`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "ignoresSearchSuggestionsForSearchBarPlacementStacked",
+            set
+        )
+    )]
+    pub fn set_ignores_search_suggestions_for_search_bar_placement_stacked(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISlider.setValue(_:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setValue(_:animated:)"))]
-    pub fn set_value_animated(&self, value: f32, animated: bool) {
-        let _ = (value, animated);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.setThumbImage(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setThumbImage(_:for:)"))]
-    pub fn set_thumb_image(&self, image: Option<&UiImage>, state: UiControlState) {
-        let _ = (image, state);
-        match self.absent {}
-    }
-}
-
-impl UiSlider {
-    /// `UIKit.UISlider.setMinimumTrackImage(_:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setMinimumTrackImage(_:for:)")
-    )]
-    pub fn set_minimum_track_image(&self, image: Option<&UiImage>, state: UiControlState) {
-        let _ = (image, state);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.setMaximumTrackImage(_:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setMaximumTrackImage(_:for:)")
-    )]
-    pub fn set_maximum_track_image(&self, image: Option<&UiImage>, state: UiControlState) {
-        let _ = (image, state);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.thumbImage(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "thumbImage(for:)"))]
-    pub fn thumb_image(&self, state: UiControlState) -> Option<UiImage> {
-        let _ = state;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.minimumTrackImage(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "minimumTrackImage(for:)"))]
-    pub fn minimum_track_image(&self, state: UiControlState) -> Option<UiImage> {
-        let _ = state;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.maximumTrackImage(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "maximumTrackImage(for:)"))]
-    pub fn maximum_track_image(&self, state: UiControlState) -> Option<UiImage> {
-        let _ = state;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.currentThumbImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentThumbImage"))]
-    pub fn current_thumb_image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.currentMinimumTrackImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentMinimumTrackImage"))]
-    pub fn current_minimum_track_image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.currentMaximumTrackImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentMaximumTrackImage"))]
-    pub fn current_maximum_track_image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.minimumValueImageRect(forBounds:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "minimumValueImageRect(forBounds:)")
-    )]
-    pub fn minimum_value_image_rect(&self, bounds: CgRect) -> CgRect {
-        let _ = bounds;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.maximumValueImageRect(forBounds:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "maximumValueImageRect(forBounds:)")
-    )]
-    pub fn maximum_value_image_rect(&self, bounds: CgRect) -> CgRect {
-        let _ = bounds;
-        match self.absent {}
-    }
-}
-
-impl UiSlider {
-    /// `UIKit.UISlider.trackRect(forBounds:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "trackRect(forBounds:)"))]
-    pub fn track_rect(&self, bounds: CgRect) -> CgRect {
-        let _ = bounds;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.thumbRect(forBounds:trackRect:value:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "thumbRect(forBounds:trackRect:value:)")
-    )]
-    pub fn thumb_rect(&self, bounds: CgRect, rect: CgRect, value: f32) -> CgRect {
-        let _ = (bounds, rect, value);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.behavioralStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "behavioralStyle"))]
-    pub fn behavioral_style(&self) -> UiBehavioralStyle {
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.preferredBehavioralStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredBehavioralStyle"))]
-    pub fn preferred_behavioral_style(&self) -> UiBehavioralStyle {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISlider.preferredBehavioralStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredBehavioralStyle", set)
-    )]
-    pub fn set_preferred_behavioral_style(&self, value: UiBehavioralStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiSlider {
-        let _ = frame;
-        main.never()
-    }
-
-    /// `UIKit.UISlider.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiSlider> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UISlider.init(frame:primaryAction:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
-    pub fn with_frame_primary_action(
-        main: MainThread,
-        frame: CgRect,
-        primary_action: Option<&UiAction>,
-    ) -> UiSlider {
-        let _ = (frame, primary_action);
-        main.never()
-    }
-
-    /// `UIKit.UISlider.init()`.
+    /// `UIKit.UISearchController.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiSlider {
+    pub fn new(main: MainThread) -> UiSearchController {
+        main.never()
+    }
+
+    /// `UIKit.UISearchController.transitionDuration(using:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "transitionDuration(using:)"))]
+    pub fn transition_duration(
+        &self,
+        transition_context: Option<&AnyUiViewControllerContextTransitioning>,
+    ) -> f64 {
+        let _ = transition_context;
+        match self.absent {}
+    }
+}
+
+impl UiSearchController {
+    /// `UIKit.UISearchController.animateTransition(using:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animateTransition(using:)"))]
+    pub fn animate_transition(&self, transition_context: &AnyUiViewControllerContextTransitioning) {
+        let _ = transition_context;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchController.interruptibleAnimator(using:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "interruptibleAnimator(using:)")
+    )]
+    pub fn interruptible_animator(
+        &self,
+        transition_context: &AnyUiViewControllerContextTransitioning,
+    ) -> AnyUiViewImplicitlyAnimating {
+        let _ = transition_context;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchController.animationEnded(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animationEnded(_:)"))]
+    pub fn animation_ended(&self, transition_completed: bool) {
+        let _ = transition_completed;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchController.animationController(forPresented:presenting:source:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "animationController(forPresented:presenting:source:)")
+    )]
+    pub fn animation_controller_for_presented_presenting_source(
+        &self,
+        presented: &UiViewController,
+        presenting: &UiViewController,
+        source: &UiViewController,
+    ) -> Option<AnyUiViewControllerAnimatedTransitioning> {
+        let _ = (presented, presenting, source);
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchController.animationController(forDismissed:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "animationController(forDismissed:)")
+    )]
+    pub fn animation_controller_for_dismissed(
+        &self,
+        dismissed: &UiViewController,
+    ) -> Option<AnyUiViewControllerAnimatedTransitioning> {
+        let _ = dismissed;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchController.interactionControllerForPresentation(using:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "interactionControllerForPresentation(using:)")
+    )]
+    pub fn interaction_controller_for_presentation(
+        &self,
+        animator: &AnyUiViewControllerAnimatedTransitioning,
+    ) -> Option<AnyUiViewControllerInteractiveTransitioning> {
+        let _ = animator;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchController.interactionControllerForDismissal(using:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "interactionControllerForDismissal(using:)")
+    )]
+    pub fn interaction_controller_for_dismissal(
+        &self,
+        animator: &AnyUiViewControllerAnimatedTransitioning,
+    ) -> Option<AnyUiViewControllerInteractiveTransitioning> {
+        let _ = animator;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchController.presentationController(forPresented:presenting:source:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "presentationController(forPresented:presenting:source:)")
+    )]
+    pub fn presentation_controller(
+        &self,
+        presented: &UiViewController,
+        presenting: Option<&UiViewController>,
+        source: &UiViewController,
+    ) -> Option<UiPresentationController> {
+        let _ = (presented, presenting, source);
+        match self.absent {}
+    }
+}
+
+/// `any UIKit.UISearchControllerDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UISearchControllerDelegate", main_actor)
+)]
+pub struct AnyUiSearchControllerDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiSearchControllerDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiSearchControllerDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiSearchControllerDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUiSearchControllerDelegate {
+    /// An object that conforms to `UIKit.UISearchControllerDelegate` by `value`'s impl of `UiSearchControllerDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiSearchControllerDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiSearchControllerDelegate {
+        let _ = value;
         main.never()
     }
 }

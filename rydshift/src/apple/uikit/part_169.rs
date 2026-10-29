@@ -3,89 +3,115 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiDocumentBrowserViewControllerImportMode {
-    /// `UIKit.UIDocumentBrowserViewController.ImportMode.none`.
-    pub const NONE: UiDocumentBrowserViewControllerImportMode =
-        UiDocumentBrowserViewControllerImportMode(0);
-
-    /// `UIKit.UIDocumentBrowserViewController.ImportMode.copy`.
-    pub const COPY: UiDocumentBrowserViewControllerImportMode =
-        UiDocumentBrowserViewControllerImportMode(1);
-
-    /// `UIKit.UIDocumentBrowserViewController.ImportMode.move`.
-    pub const MOVE: UiDocumentBrowserViewControllerImportMode =
-        UiDocumentBrowserViewControllerImportMode(2);
-}
-
-/// `UIKit.UIDocument.ChangeKind`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIDocument.ChangeKind"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiDocumentChangeKind(pub isize);
-
-impl UiDocumentChangeKind {
-    /// `UIKit.UIDocument.ChangeKind.done`.
-    pub const DONE: UiDocumentChangeKind = UiDocumentChangeKind(0);
-
-    /// `UIKit.UIDocument.ChangeKind.undone`.
-    pub const UNDONE: UiDocumentChangeKind = UiDocumentChangeKind(1);
-
-    /// `UIKit.UIDocument.ChangeKind.redone`.
-    pub const REDONE: UiDocumentChangeKind = UiDocumentChangeKind(2);
-
-    /// `UIKit.UIDocument.ChangeKind.cleared`.
-    pub const CLEARED: UiDocumentChangeKind = UiDocumentChangeKind(3);
-}
-
-/// `UIKit.UIDocument.CreationIntent`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIDocument.CreationIntent")
-)]
-pub struct UiDocumentCreationIntent {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiDocumentCreationIntent {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+impl UiDevice {
+    /// `UIKit.UIDevice.playInputClick()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "playInputClick()"))]
+    pub fn play_input_click(&self) {
         match self.absent {}
     }
+
+    /// `UIKit.UIDevice.orientationDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "orientationDidChangeNotification")
+    )]
+    pub fn orientation_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIDevice.batteryStateDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "batteryStateDidChangeNotification")
+    )]
+    pub fn battery_state_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIDevice.batteryLevelDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "batteryLevelDidChangeNotification")
+    )]
+    pub fn battery_level_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIDevice.proximityStateDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "proximityStateDidChangeNotification")
+    )]
+    pub fn proximity_state_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIDevice.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiDevice {
+        main.never()
+    }
 }
 
-impl UiDocumentCreationIntent {
-    /// `UIKit.UIDocument.CreationIntent.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> UiDocumentCreationIntent {
-        let _ = raw_value;
-        platform.never()
-    }
+/// `UIKit.UIDevice.BatteryState`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIDevice.BatteryState"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiDeviceBatteryState(pub isize);
 
-    /// `UIKit.UIDocument.CreationIntent.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UiDocumentCreationIntent {
-        let _ = raw_value;
-        platform.never()
-    }
+impl UiDeviceBatteryState {
+    /// `UIKit.UIDevice.BatteryState.unknown`.
+    pub const UNKNOWN: UiDeviceBatteryState = UiDeviceBatteryState(0);
 
-    /// `UIKit.UIDocument.CreationIntent.default`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
-    pub fn default(platform: Platform) -> UiDocumentCreationIntent {
-        platform.never()
-    }
+    /// `UIKit.UIDevice.BatteryState.unplugged`.
+    pub const UNPLUGGED: UiDeviceBatteryState = UiDeviceBatteryState(1);
+
+    /// `UIKit.UIDevice.BatteryState.charging`.
+    pub const CHARGING: UiDeviceBatteryState = UiDeviceBatteryState(2);
+
+    /// `UIKit.UIDevice.BatteryState.full`.
+    pub const FULL: UiDeviceBatteryState = UiDeviceBatteryState(3);
 }
 
-/// `UIKit.UIDocumentInteractionController`.
+/// `UIKit.UIDeviceOrientation`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIDeviceOrientation"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiDeviceOrientation(pub isize);
+
+impl UiDeviceOrientation {
+    /// `UIKit.UIDeviceOrientation.unknown`.
+    pub const UNKNOWN: UiDeviceOrientation = UiDeviceOrientation(0);
+
+    /// `UIKit.UIDeviceOrientation.portrait`.
+    pub const PORTRAIT: UiDeviceOrientation = UiDeviceOrientation(1);
+
+    /// `UIKit.UIDeviceOrientation.portraitUpsideDown`.
+    pub const PORTRAIT_UPSIDE_DOWN: UiDeviceOrientation = UiDeviceOrientation(2);
+
+    /// `UIKit.UIDeviceOrientation.landscapeLeft`.
+    pub const LANDSCAPE_LEFT: UiDeviceOrientation = UiDeviceOrientation(3);
+
+    /// `UIKit.UIDeviceOrientation.landscapeRight`.
+    pub const LANDSCAPE_RIGHT: UiDeviceOrientation = UiDeviceOrientation(4);
+
+    /// `UIKit.UIDeviceOrientation.faceUp`.
+    pub const FACE_UP: UiDeviceOrientation = UiDeviceOrientation(5);
+
+    /// `UIKit.UIDeviceOrientation.faceDown`.
+    pub const FACE_DOWN: UiDeviceOrientation = UiDeviceOrientation(6);
+}
+
+/// `UIKit.UIDictationPhrase`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIDocumentInteractionController", main_actor)
+    rydshift_tool::apple(class = "UIKit.UIDictationPhrase", main_actor)
 )]
-pub struct UiDocumentInteractionController {
+pub struct UiDictationPhrase {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiDocumentInteractionController {
+impl Clone for UiDictationPhrase {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -93,91 +119,98 @@ impl Clone for UiDocumentInteractionController {
     }
 }
 
-impl UiDocumentInteractionController {
+impl UiDictationPhrase {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIDocumentInteractionController`.
+    /// The value, where `object` is a `UIKit.UIDictationPhrase`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiDocumentInteractionController> {
+    pub fn downcast(object: &NsObject) -> Option<UiDictationPhrase> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiDocumentInteractionController) -> bool {
+    pub fn identical(&self, other: &UiDictationPhrase) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiDocumentInteractionController {
-    /// `UIKit.UIDocumentInteractionController.init(url:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(url:)"))]
-    pub fn with_url(main: MainThread, url: &Url) -> UiDocumentInteractionController {
-        let _ = url;
+impl UiDictationPhrase {
+    /// `UIKit.UIDictationPhrase.text`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text"))]
+    pub fn text(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDictationPhrase.alternativeInterpretations`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "alternativeInterpretations")
+    )]
+    pub fn alternative_interpretations(&self) -> Option<Vec<String>> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDictationPhrase.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiDictationPhrase {
         main.never()
     }
+}
 
-    /// `UIKit.UIDocumentInteractionController.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyUiDocumentInteractionControllerDelegate> {
+/// `UIKit.UIDisplayGamut`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIDisplayGamut"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiDisplayGamut(pub isize);
+
+impl UiDisplayGamut {
+    /// `UIKit.UIDisplayGamut.unspecified`.
+    pub const UNSPECIFIED: UiDisplayGamut = UiDisplayGamut(-1);
+
+    /// `UIKit.UIDisplayGamut.SRGB`.
+    pub const SRGB: UiDisplayGamut = UiDisplayGamut(0);
+
+    /// `UIKit.UIDisplayGamut.P3`.
+    pub const P_3: UiDisplayGamut = UiDisplayGamut(1);
+}
+
+/// `UIKit.UIDocument`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIDocument"))]
+pub struct UiDocument {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiDocument {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiDocument {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIDocumentInteractionController.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyUiDocumentInteractionControllerDelegate>) {
-        let _ = value;
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UIDocument`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiDocument> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UIDocumentInteractionController.url`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
-    pub fn url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocumentInteractionController.url`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url", set))]
-    pub fn set_url(&self, value: Option<&Url>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentInteractionController.uti`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "uti"))]
-    pub fn uti(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocumentInteractionController.uti`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "uti", set))]
-    pub fn set_uti(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentInteractionController.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
-    pub fn name(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocumentInteractionController.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name", set))]
-    pub fn set_name(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentInteractionController.icons`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "icons"))]
-    pub fn icons(&self) -> Vec<UiImage> {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiDocument) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

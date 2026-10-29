@@ -4,211 +4,223 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsView {
-    /// `AppKit.NSView.isAccessibilityFrontmost()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityFrontmost()"))]
-    pub fn is_accessibility_frontmost(&self) -> bool {
+    /// `AppKit.NSView.convertToLayer(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToLayer(_:)"))]
+    pub fn convert_to_layer_cg_rect(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityFrontmost(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityFrontmost(_:)")
-    )]
-    pub fn set_accessibility_frontmost(&self, accessibility_frontmost: bool) {
-        let _ = accessibility_frontmost;
+    /// `AppKit.NSView.convertFromLayer(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromLayer(_:)"))]
+    pub fn convert_from_layer_cg_rect(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityFocusedWindow(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityFocusedWindow(_:)")
-    )]
-    pub fn set_accessibility_focused_window(
-        &self,
-        accessibility_focused_window: Option<&NsObject>,
-    ) {
-        let _ = accessibility_focused_window;
+    /// `AppKit.NSView.canDrawConcurrently`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canDrawConcurrently"))]
+    pub fn can_draw_concurrently(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityWindows(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityWindows(_:)"))]
-    pub fn set_accessibility_windows(&self, accessibility_windows: Option<&[&NsObject]>) {
-        let _ = accessibility_windows;
+    /// Sets `AppKit.NSView.canDrawConcurrently`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canDrawConcurrently", set))]
+    pub fn set_can_draw_concurrently(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityExtrasMenuBar(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityExtrasMenuBar(_:)")
-    )]
-    pub fn set_accessibility_extras_menu_bar(
-        &self,
-        accessibility_extras_menu_bar: Option<&NsObject>,
-    ) {
-        let _ = accessibility_extras_menu_bar;
+    /// `AppKit.NSView.setNeedsDisplay(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNeedsDisplay(_:)"))]
+    pub fn set_needs_display_cg_rect(&self, invalid_rect: CgRect) {
+        let _ = invalid_rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityMenuBar(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityMenuBar(_:)"))]
-    pub fn set_accessibility_menu_bar(&self, accessibility_menu_bar: Option<&NsObject>) {
-        let _ = accessibility_menu_bar;
+    /// `AppKit.NSView.needsDisplay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsDisplay"))]
+    pub fn needs_display(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityColumnTitles(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityColumnTitles(_:)")
-    )]
-    pub fn set_accessibility_column_titles(
-        &self,
-        accessibility_column_titles: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_column_titles;
+    /// Sets `AppKit.NSView.needsDisplay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsDisplay", set))]
+    pub fn set_needs_display_bool(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.isAccessibilityOrderedByRow()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "isAccessibilityOrderedByRow()")
-    )]
-    pub fn is_accessibility_ordered_by_row(&self) -> bool {
+    /// `AppKit.NSView.focusView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "focusView"))]
+    pub fn focus_view(main: MainThread) -> Option<NsView> {
+        main.never()
+    }
+
+    /// `AppKit.NSView.visibleRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "visibleRect"))]
+    pub fn visible_rect(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityOrderedByRow(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityOrderedByRow(_:)")
-    )]
-    pub fn set_accessibility_ordered_by_row(&self, accessibility_ordered_by_row: bool) {
-        let _ = accessibility_ordered_by_row;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityHorizontalUnits()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityHorizontalUnits()")
-    )]
-    pub fn accessibility_horizontal_units(&self) -> NsAccessibilityUnits {
+    /// `AppKit.NSView.display()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "display()"))]
+    pub fn display(&self) {
         match self.absent {}
     }
 }
 
 impl NsView {
-    /// `AppKit.NSView.setAccessibilityHorizontalUnits(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityHorizontalUnits(_:)")
-    )]
-    pub fn set_accessibility_horizontal_units(
-        &self,
-        accessibility_horizontal_units: NsAccessibilityUnits,
-    ) {
-        let _ = accessibility_horizontal_units;
+    /// `AppKit.NSView.displayIfNeeded()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "displayIfNeeded()"))]
+    pub fn display_if_needed(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilityVerticalUnits()`.
+    /// `AppKit.NSView.displayIfNeededIgnoringOpacity()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityVerticalUnits()")
+        rydshift_tool::apple(method = "displayIfNeededIgnoringOpacity()")
     )]
-    pub fn accessibility_vertical_units(&self) -> NsAccessibilityUnits {
+    pub fn display_if_needed_ignoring_opacity(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityVerticalUnits(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityVerticalUnits(_:)")
-    )]
-    pub fn set_accessibility_vertical_units(
-        &self,
-        accessibility_vertical_units: NsAccessibilityUnits,
-    ) {
-        let _ = accessibility_vertical_units;
+    /// `AppKit.NSView.display(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "display(_:)"))]
+    pub fn display_cg_rect(&self, rect: CgRect) {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilityHorizontalUnitDescription()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityHorizontalUnitDescription()")
-    )]
-    pub fn accessibility_horizontal_unit_description(&self) -> Option<String> {
+    /// `AppKit.NSView.displayIfNeeded(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "displayIfNeeded(_:)"))]
+    pub fn display_if_needed_cg_rect(&self, rect: CgRect) {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityHorizontalUnitDescription(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityHorizontalUnitDescription(_:)")
-    )]
-    pub fn set_accessibility_horizontal_unit_description(
-        &self,
-        accessibility_horizontal_unit_description: Option<&str>,
-    ) {
-        let _ = accessibility_horizontal_unit_description;
+    /// `AppKit.NSView.displayIgnoringOpacity(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "displayIgnoringOpacity(_:)"))]
+    pub fn display_ignoring_opacity(&self, rect: CgRect) {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilityVerticalUnitDescription()`.
+    /// `AppKit.NSView.displayIfNeededIgnoringOpacity(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityVerticalUnitDescription()")
+        rydshift_tool::apple(method = "displayIfNeededIgnoringOpacity(_:)")
     )]
-    pub fn accessibility_vertical_unit_description(&self) -> Option<String> {
+    pub fn display_if_needed_ignoring_opacity_cg_rect(&self, rect: CgRect) {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityVerticalUnitDescription(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityVerticalUnitDescription(_:)")
-    )]
-    pub fn set_accessibility_vertical_unit_description(
-        &self,
-        accessibility_vertical_unit_description: Option<&str>,
-    ) {
-        let _ = accessibility_vertical_unit_description;
+    /// `AppKit.NSView.draw(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(_:)"))]
+    pub fn draw(&self, dirty_rect: CgRect) {
+        let _ = dirty_rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityHandles(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHandles(_:)"))]
-    pub fn set_accessibility_handles(&self, accessibility_handles: Option<&[&NsObject]>) {
-        let _ = accessibility_handles;
+    /// `AppKit.NSView.displayIgnoringOpacity(_:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "displayIgnoringOpacity(_:in:)")
+    )]
+    pub fn display_ignoring_opacity_in(&self, rect: CgRect, context: &NsGraphicsContext) {
+        let _ = (rect, context);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityWarningValue(_:)`.
+    /// `AppKit.NSView.bitmapImageRepForCachingDisplay(in:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityWarningValue(_:)")
+        rydshift_tool::apple(method = "bitmapImageRepForCachingDisplay(in:)")
     )]
-    pub fn set_accessibility_warning_value(&self, accessibility_warning_value: Option<&NsObject>) {
-        let _ = accessibility_warning_value;
+    pub fn bitmap_image_rep_for_caching_display(&self, rect: CgRect) -> Option<NsBitmapImageRep> {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityCriticalValue(_:)`.
+    /// `AppKit.NSView.cacheDisplay(in:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cacheDisplay(in:to:)"))]
+    pub fn cache_display(&self, rect: CgRect, bitmap_image_rep: &NsBitmapImageRep) {
+        let _ = (rect, bitmap_image_rep);
+        match self.absent {}
+    }
+}
+
+impl NsView {
+    /// `AppKit.NSView.viewWillDraw()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillDraw()"))]
+    pub fn view_will_draw(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.scroll(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scroll(_:)"))]
+    pub fn scroll(&self, point: CgPoint) {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.scrollToVisible(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollToVisible(_:)"))]
+    pub fn scroll_to_visible(&self, rect: CgRect) -> bool {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.autoscroll(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "autoscroll(with:)"))]
+    pub fn autoscroll(&self, event: &NsEvent) -> bool {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.adjustScroll(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "adjustScroll(_:)"))]
+    pub fn adjust_scroll(&self, new_visible: CgRect) -> CgRect {
+        let _ = new_visible;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.translateRectsNeedingDisplay(in:by:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityCriticalValue(_:)")
+        rydshift_tool::apple(method = "translateRectsNeedingDisplay(in:by:)")
     )]
-    pub fn set_accessibility_critical_value(
-        &self,
-        accessibility_critical_value: Option<&NsObject>,
-    ) {
-        let _ = accessibility_critical_value;
+    pub fn translate_rects_needing_display(&self, clip_rect: CgRect, delta: CgSize) {
+        let _ = (clip_rect, delta);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.hitTest(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hitTest(_:)"))]
+    pub fn hit_test(&self, point: CgPoint) -> Option<NsView> {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.isMousePoint(_:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isMousePoint(_:in:)"))]
+    pub fn is_mouse_point(&self, point: CgPoint, rect: CgRect) -> bool {
+        let _ = (point, rect);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.viewWithTag(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWithTag(_:)"))]
+    pub fn view_with_tag(&self, tag: isize) -> Option<NsView> {
+        let _ = tag;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.tag`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tag"))]
+    pub fn tag(&self) -> isize {
         match self.absent {}
     }
 }

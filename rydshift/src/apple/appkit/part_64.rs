@@ -4,208 +4,185 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsAttributedStringDocumentAttributeKey {
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.manager`.
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.readOnly`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "manager", module = "AppKit")
+        rydshift_tool::apple(static_property = "readOnly", module = "AppKit")
     )]
-    pub fn manager(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+    pub fn read_only(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.category`.
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.backgroundColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "category", module = "AppKit")
+        rydshift_tool::apple(static_property = "backgroundColor", module = "AppKit")
     )]
-    pub fn category(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+    pub fn background_color(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.appearance`.
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.hyphenationFactor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "appearance", module = "AppKit")
+        rydshift_tool::apple(static_property = "hyphenationFactor", module = "AppKit")
     )]
-    pub fn appearance(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+    pub fn hyphenation_factor(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.excludedElements`.
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.defaultTabInterval`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "excludedElements", module = "AppKit")
+        rydshift_tool::apple(static_property = "defaultTabInterval", module = "AppKit")
     )]
-    pub fn excluded_elements(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+    pub fn default_tab_interval(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.textEncodingName`.
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.textLayoutSections`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "textEncodingName", module = "AppKit")
+        rydshift_tool::apple(static_property = "textLayoutSections", module = "AppKit")
     )]
-    pub fn text_encoding_name(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+    pub fn text_layout_sections(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.prefixSpaces`.
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.textScaling`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "prefixSpaces", module = "AppKit")
+        rydshift_tool::apple(static_property = "textScaling", module = "AppKit")
     )]
-    pub fn prefix_spaces(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+    pub fn text_scaling(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.leftMargin`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "leftMargin", module = "AppKit")
-    )]
-    pub fn left_margin(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.rightMargin`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "rightMargin", module = "AppKit")
-    )]
-    pub fn right_margin(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.topMargin`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "topMargin", module = "AppKit")
-    )]
-    pub fn top_margin(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.bottomMargin`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "bottomMargin", module = "AppKit")
-    )]
-    pub fn bottom_margin(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
-    }
-}
-
-/// `Foundation.NSAttributedString.DocumentReadingOptionKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.NSAttributedString.DocumentReadingOptionKey")
-)]
-pub struct NsAttributedStringDocumentReadingOptionKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsAttributedStringDocumentReadingOptionKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsAttributedStringDocumentReadingOptionKey {
-    /// `AppKit.NSAttributedString.DocumentReadingOptionKey.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", module = "AppKit"))]
-    pub fn new(platform: Platform, raw_value: &str) -> NsAttributedStringDocumentReadingOptionKey {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `AppKit.NSAttributedString.DocumentReadingOptionKey.init(rawValue:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(rawValue:)", module = "AppKit")
-    )]
-    pub fn with_raw_value(
-        platform: Platform,
-        raw_value: &str,
-    ) -> NsAttributedStringDocumentReadingOptionKey {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `AppKit.NSAttributedString.DocumentReadingOptionKey.documentType`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "documentType", module = "AppKit")
-    )]
-    pub fn document_type(platform: Platform) -> NsAttributedStringDocumentReadingOptionKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSAttributedString.DocumentReadingOptionKey.defaultAttributes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultAttributes", module = "AppKit")
-    )]
-    pub fn default_attributes(platform: Platform) -> NsAttributedStringDocumentReadingOptionKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSAttributedString.DocumentReadingOptionKey.characterEncoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "characterEncoding", module = "AppKit")
-    )]
-    pub fn character_encoding(platform: Platform) -> NsAttributedStringDocumentReadingOptionKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSAttributedString.DocumentReadingOptionKey.targetTextScaling`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "targetTextScaling", module = "AppKit")
-    )]
-    pub fn target_text_scaling(platform: Platform) -> NsAttributedStringDocumentReadingOptionKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSAttributedString.DocumentReadingOptionKey.sourceTextScaling`.
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.sourceTextScaling`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(static_property = "sourceTextScaling", module = "AppKit")
     )]
-    pub fn source_text_scaling(platform: Platform) -> NsAttributedStringDocumentReadingOptionKey {
+    pub fn source_text_scaling(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSAttributedString.DocumentReadingOptionKey.textKit1ListMarkerFormatDocumentOption`.
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.cocoaVersion`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "textKit1ListMarkerFormatDocumentOption",
-            module = "AppKit"
-        )
+        rydshift_tool::apple(static_property = "cocoaVersion", module = "AppKit")
     )]
-    pub fn text_kit1_list_marker_format_document_option(
-        platform: Platform,
-    ) -> NsAttributedStringDocumentReadingOptionKey {
+    pub fn cocoa_version(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSAttributedString.DocumentReadingOptionKey.textEncodingName`.
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.converted`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "textEncodingName", module = "AppKit")
+        rydshift_tool::apple(static_property = "converted", module = "AppKit")
     )]
-    pub fn text_encoding_name(platform: Platform) -> NsAttributedStringDocumentReadingOptionKey {
+    pub fn converted(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSAttributedString.DocumentReadingOptionKey.baseURL`.
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.fileType`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "baseURL", module = "AppKit")
+        rydshift_tool::apple(static_property = "fileType", module = "AppKit")
     )]
-    pub fn base_url(platform: Platform) -> NsAttributedStringDocumentReadingOptionKey {
+    pub fn file_type(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+        platform.never()
+    }
+}
+
+impl NsAttributedStringDocumentAttributeKey {
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.title`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "title", module = "AppKit")
+    )]
+    pub fn title(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.company`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "company", module = "AppKit")
+    )]
+    pub fn company(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.copyright`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "copyright", module = "AppKit")
+    )]
+    pub fn copyright(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.subject`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "subject", module = "AppKit")
+    )]
+    pub fn subject(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.author`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "author", module = "AppKit")
+    )]
+    pub fn author(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.keywords`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "keywords", module = "AppKit")
+    )]
+    pub fn keywords(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.comment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "comment", module = "AppKit")
+    )]
+    pub fn comment(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.editor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "editor", module = "AppKit")
+    )]
+    pub fn editor(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.creationTime`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creationTime", module = "AppKit")
+    )]
+    pub fn creation_time(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.modificationTime`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "modificationTime", module = "AppKit")
+    )]
+    pub fn modification_time(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 }

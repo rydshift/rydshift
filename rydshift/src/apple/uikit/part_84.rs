@@ -3,169 +3,197 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiBarButtonItemStateAppearance {
-    /// `UIKit.UIBarButtonItemStateAppearance.titlePositionAdjustment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titlePositionAdjustment"))]
-    pub fn title_position_adjustment(&self) -> UiOffset {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarButtonItemStateAppearance.titlePositionAdjustment`.
+impl UiBarButtonItemGroup {
+    /// `UIKit.UIBarButtonItemGroup.fixedGroup(representativeItem:items:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "titlePositionAdjustment", set)
+        rydshift_tool::apple(static_method = "fixedGroup(representativeItem:items:)")
     )]
-    pub fn set_title_position_adjustment(&self, value: UiOffset) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarButtonItemStateAppearance.backgroundImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundImage"))]
-    pub fn background_image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarButtonItemStateAppearance.backgroundImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundImage", set))]
-    pub fn set_background_image(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarButtonItemStateAppearance.backgroundImagePositionAdjustment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "backgroundImagePositionAdjustment")
-    )]
-    pub fn background_image_position_adjustment(&self) -> UiOffset {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarButtonItemStateAppearance.backgroundImagePositionAdjustment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "backgroundImagePositionAdjustment", set)
-    )]
-    pub fn set_background_image_position_adjustment(&self, value: UiOffset) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarButtonItemStateAppearance.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiBarButtonItemStateAppearance {
+    pub fn fixed_group(
+        main: MainThread,
+        representative_item: Option<&UiBarButtonItem>,
+        items: &[&UiBarButtonItem],
+    ) -> UiBarButtonItemGroup {
+        let _ = (representative_item, items);
         main.never()
     }
+
+    /// `UIKit.UIBarButtonItemGroup.movableGroup(customizationIdentifier:representativeItem:items:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "movableGroup(customizationIdentifier:representativeItem:items:)"
+        )
+    )]
+    pub fn movable_group(
+        main: MainThread,
+        customization_identifier: &str,
+        representative_item: Option<&UiBarButtonItem>,
+        items: &[&UiBarButtonItem],
+    ) -> UiBarButtonItemGroup {
+        let _ = (customization_identifier, representative_item, items);
+        main.never()
+    }
+
+    /// `UIKit.UIBarButtonItemGroup.optionalGroup(customizationIdentifier:isInDefaultCustomization:representativeItem:items:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "optionalGroup(customizationIdentifier:isInDefaultCustomization:representativeItem:items:)"
+        )
+    )]
+    pub fn optional_group(
+        main: MainThread,
+        customization_identifier: &str,
+        is_in_default_customization: bool,
+        representative_item: Option<&UiBarButtonItem>,
+        items: &[&UiBarButtonItem],
+    ) -> UiBarButtonItemGroup {
+        let _ = (
+            customization_identifier,
+            is_in_default_customization,
+            representative_item,
+            items,
+        );
+        main.never()
+    }
+
+    /// `UIKit.UIBarButtonItemGroup.init(barButtonItems:representativeItem:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(barButtonItems:representativeItem:)")
+    )]
+    pub fn with_bar_button_items_representative_item(
+        main: MainThread,
+        bar_button_items: &[&UiBarButtonItem],
+        representative_item: Option<&UiBarButtonItem>,
+    ) -> UiBarButtonItemGroup {
+        let _ = (bar_button_items, representative_item);
+        main.never()
+    }
+
+    /// `UIKit.UIBarButtonItemGroup.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiBarButtonItemGroup> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UIBarButtonItemGroup.fixedSpace()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "fixedSpace()",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn fixed_space(main: MainThread, since: SinceIos26_0Catalyst26_0) -> UiBarButtonItemGroup {
+        let _ = since;
+        main.never()
+    }
+
+    /// `UIKit.UIBarButtonItemGroup.barButtonItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barButtonItems"))]
+    pub fn bar_button_items(&self) -> Vec<UiBarButtonItem> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarButtonItemGroup.barButtonItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barButtonItems", set))]
+    pub fn set_bar_button_items(&self, value: &[&UiBarButtonItem]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItemGroup.representativeItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representativeItem"))]
+    pub fn representative_item(&self) -> Option<UiBarButtonItem> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarButtonItemGroup.representativeItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representativeItem", set))]
+    pub fn set_representative_item(&self, value: Option<&UiBarButtonItem>) {
+        let _ = value;
+        match self.absent {}
+    }
 }
 
-/// `UIKit.UIBarButtonItem.Style`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIBarButtonItem.Style"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiBarButtonItemStyle(pub isize);
+impl UiBarButtonItemGroup {
+    /// `UIKit.UIBarButtonItemGroup.isDisplayingRepresentativeItem`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isDisplayingRepresentativeItem")
+    )]
+    pub fn is_displaying_representative_item(&self) -> bool {
+        match self.absent {}
+    }
 
-impl UiBarButtonItemStyle {
-    /// `UIKit.UIBarButtonItem.Style.plain`.
-    pub const PLAIN: UiBarButtonItemStyle = UiBarButtonItemStyle(0);
+    /// `UIKit.UIBarButtonItemGroup.alwaysAvailable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alwaysAvailable"))]
+    pub fn always_available(&self) -> bool {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIBarButtonItem.Style.prominent`.
-    pub const PROMINENT: UiBarButtonItemStyle = UiBarButtonItemStyle(2);
+    /// Sets `UIKit.UIBarButtonItemGroup.alwaysAvailable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alwaysAvailable", set))]
+    pub fn set_always_available(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItemGroup.menuRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuRepresentation"))]
+    pub fn menu_representation(&self) -> Option<UiMenuElement> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarButtonItemGroup.menuRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuRepresentation", set))]
+    pub fn set_menu_representation(&self, value: Option<&UiMenuElement>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItemGroup.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarButtonItemGroup.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItemGroup.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiBarButtonItemGroup {
+        main.never()
+    }
+
+    /// `UIKit.UIBarButtonItemGroup.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
 }
 
-/// `UIKit.UIBarButtonItem.SystemItem`.
+/// `UIKit.UIBarButtonItemStateAppearance`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIBarButtonItem.SystemItem")
+    rydshift_tool::apple(class = "UIKit.UIBarButtonItemStateAppearance", main_actor)
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiBarButtonItemSystemItem(pub isize);
-
-impl UiBarButtonItemSystemItem {
-    /// `UIKit.UIBarButtonItem.SystemItem.done`.
-    pub const DONE: UiBarButtonItemSystemItem = UiBarButtonItemSystemItem(0);
-
-    /// `UIKit.UIBarButtonItem.SystemItem.cancel`.
-    pub const CANCEL: UiBarButtonItemSystemItem = UiBarButtonItemSystemItem(1);
-
-    /// `UIKit.UIBarButtonItem.SystemItem.edit`.
-    pub const EDIT: UiBarButtonItemSystemItem = UiBarButtonItemSystemItem(2);
-
-    /// `UIKit.UIBarButtonItem.SystemItem.save`.
-    pub const SAVE: UiBarButtonItemSystemItem = UiBarButtonItemSystemItem(3);
-
-    /// `UIKit.UIBarButtonItem.SystemItem.add`.
-    pub const ADD: UiBarButtonItemSystemItem = UiBarButtonItemSystemItem(4);
-
-    /// `UIKit.UIBarButtonItem.SystemItem.flexibleSpace`.
-    pub const FLEXIBLE_SPACE: UiBarButtonItemSystemItem = UiBarButtonItemSystemItem(5);
-
-    /// `UIKit.UIBarButtonItem.SystemItem.fixedSpace`.
-    pub const FIXED_SPACE: UiBarButtonItemSystemItem = UiBarButtonItemSystemItem(6);
-
-    /// `UIKit.UIBarButtonItem.SystemItem.compose`.
-    pub const COMPOSE: UiBarButtonItemSystemItem = UiBarButtonItemSystemItem(7);
-
-    /// `UIKit.UIBarButtonItem.SystemItem.reply`.
-    pub const REPLY: UiBarButtonItemSystemItem = UiBarButtonItemSystemItem(8);
-
-    /// `UIKit.UIBarButtonItem.SystemItem.action`.
-    pub const ACTION: UiBarButtonItemSystemItem = UiBarButtonItemSystemItem(9);
-
-    /// `UIKit.UIBarButtonItem.SystemItem.organize`.
-    pub const ORGANIZE: UiBarButtonItemSystemItem = UiBarButtonItemSystemItem(10);
-
-    /// `UIKit.UIBarButtonItem.SystemItem.bookmarks`.
-    pub const BOOKMARKS: UiBarButtonItemSystemItem = UiBarButtonItemSystemItem(11);
-
-    /// `UIKit.UIBarButtonItem.SystemItem.search`.
-    pub const SEARCH: UiBarButtonItemSystemItem = UiBarButtonItemSystemItem(12);
-
-    /// `UIKit.UIBarButtonItem.SystemItem.refresh`.
-    pub const REFRESH: UiBarButtonItemSystemItem = UiBarButtonItemSystemItem(13);
-
-    /// `UIKit.UIBarButtonItem.SystemItem.stop`.
-    pub const STOP: UiBarButtonItemSystemItem = UiBarButtonItemSystemItem(14);
-
-    /// `UIKit.UIBarButtonItem.SystemItem.camera`.
-    pub const CAMERA: UiBarButtonItemSystemItem = UiBarButtonItemSystemItem(15);
-
-    /// `UIKit.UIBarButtonItem.SystemItem.trash`.
-    pub const TRASH: UiBarButtonItemSystemItem = UiBarButtonItemSystemItem(16);
-
-    /// `UIKit.UIBarButtonItem.SystemItem.play`.
-    pub const PLAY: UiBarButtonItemSystemItem = UiBarButtonItemSystemItem(17);
-
-    /// `UIKit.UIBarButtonItem.SystemItem.pause`.
-    pub const PAUSE: UiBarButtonItemSystemItem = UiBarButtonItemSystemItem(18);
-
-    /// `UIKit.UIBarButtonItem.SystemItem.rewind`.
-    pub const REWIND: UiBarButtonItemSystemItem = UiBarButtonItemSystemItem(19);
-
-    /// `UIKit.UIBarButtonItem.SystemItem.fastForward`.
-    pub const FAST_FORWARD: UiBarButtonItemSystemItem = UiBarButtonItemSystemItem(20);
-
-    /// `UIKit.UIBarButtonItem.SystemItem.undo`.
-    pub const UNDO: UiBarButtonItemSystemItem = UiBarButtonItemSystemItem(21);
-
-    /// `UIKit.UIBarButtonItem.SystemItem.redo`.
-    pub const REDO: UiBarButtonItemSystemItem = UiBarButtonItemSystemItem(22);
-
-    /// `UIKit.UIBarButtonItem.SystemItem.close`.
-    pub const CLOSE: UiBarButtonItemSystemItem = UiBarButtonItemSystemItem(24);
-
-    /// `UIKit.UIBarButtonItem.SystemItem.writingTools`.
-    pub const WRITING_TOOLS: UiBarButtonItemSystemItem = UiBarButtonItemSystemItem(25);
-}
-
-/// `UIKit.UIBarItem`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIBarItem", main_actor))]
-pub struct UiBarItem {
+pub struct UiBarButtonItemStateAppearance {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiBarItem {
+impl Clone for UiBarButtonItemStateAppearance {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -173,23 +201,23 @@ impl Clone for UiBarItem {
     }
 }
 
-impl UiBarItem {
+impl UiBarButtonItemStateAppearance {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIBarItem`.
+    /// The value, where `object` is a `UIKit.UIBarButtonItemStateAppearance`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiBarItem> {
+    pub fn downcast(object: &NsObject) -> Option<UiBarButtonItemStateAppearance> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiBarItem) -> bool {
+    pub fn identical(&self, other: &UiBarButtonItemStateAppearance) -> bool {
         let _ = other;
         match self.absent {}
     }

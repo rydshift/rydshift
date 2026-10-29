@@ -3,210 +3,193 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsSound {
-    /// `AppKit.NSSound.resume()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resume()"))]
-    pub fn resume(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSound.stop()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stop()"))]
-    pub fn stop(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSound.isPlaying`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPlaying"))]
-    pub fn is_playing(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSound.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyNsSoundDelegate> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSound.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyNsSoundDelegate>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSound.duration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duration"))]
-    pub fn duration(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSound.volume`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volume"))]
-    pub fn volume(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSound.volume`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volume", set))]
-    pub fn set_volume(&self, value: f32) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSound.currentTime`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentTime"))]
-    pub fn current_time(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSound.currentTime`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentTime", set))]
-    pub fn set_current_time(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsSound {
-    /// `AppKit.NSSound.loops`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "loops"))]
-    pub fn loops(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSound.loops`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "loops", set))]
-    pub fn set_loops(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSound.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsSound> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSSound.init(pasteboardPropertyList:ofType:)`.
+impl NsSliderAccessory {
+    /// `AppKit.NSSliderAccessory.setAccessibilityAllowedValues(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(pasteboardPropertyList:ofType:)")
+        rydshift_tool::apple(method = "setAccessibilityAllowedValues(_:)")
     )]
-    pub fn with_pasteboard_property_list_of_type(
-        platform: Platform,
-        property_list: &NsObject,
-        type_: &NsPasteboardPasteboardType,
-    ) -> Option<NsSound> {
-        let _ = (property_list, type_);
-        platform.never()
-    }
-
-    /// `AppKit.NSSound.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsSound {
-        platform.never()
-    }
-
-    /// `AppKit.NSSound.readableTypes(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "readableTypes(for:)"))]
-    pub fn readable_types(
-        platform: Platform,
-        pasteboard: &NsPasteboard,
-    ) -> Vec<NsPasteboardPasteboardType> {
-        let _ = pasteboard;
-        platform.never()
-    }
-
-    /// `AppKit.NSSound.readingOptions(forType:pasteboard:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "readingOptions(forType:pasteboard:)")
-    )]
-    pub fn reading_options(
-        platform: Platform,
-        type_: &NsPasteboardPasteboardType,
-        pasteboard: &NsPasteboard,
-    ) -> NsPasteboardReadingOptions {
-        let _ = (type_, pasteboard);
-        platform.never()
-    }
-
-    /// `AppKit.NSSound.writableTypes(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writableTypes(for:)"))]
-    pub fn writable_types(&self, pasteboard: &NsPasteboard) -> Vec<NsPasteboardPasteboardType> {
-        let _ = pasteboard;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSound.writingOptions(forType:pasteboard:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "writingOptions(forType:pasteboard:)")
-    )]
-    pub fn writing_options(
+    pub fn set_accessibility_allowed_values(
         &self,
-        type_: &NsPasteboardPasteboardType,
-        pasteboard: &NsPasteboard,
-    ) -> NsPasteboardWritingOptions {
-        let _ = (type_, pasteboard);
+        accessibility_allowed_values: Option<&[&NsNumber]>,
+    ) {
+        let _ = accessibility_allowed_values;
         match self.absent {}
     }
 
-    /// `AppKit.NSSound.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-}
-
-impl NsSound {
-    /// `AppKit.NSSound.supportsSecureCoding`.
+    /// `AppKit.NSSliderAccessory.setAccessibilityLabelUIElements(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
+        rydshift_tool::apple(method = "setAccessibilityLabelUIElements(_:)")
     )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
+    pub fn set_accessibility_label_ui_elements(
+        &self,
+        accessibility_label_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_label_ui_elements;
+        match self.absent {}
     }
-}
 
-/// `any AppKit.NSSoundDelegate`.
-#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSSoundDelegate"))]
-pub struct AnyNsSoundDelegate {
-    pub(crate) absent: Absent,
-}
+    /// `AppKit.NSSliderAccessory.accessibilityLabelValue()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLabelValue()"))]
+    pub fn accessibility_label_value(&self) -> f32 {
+        match self.absent {}
+    }
 
-impl Clone for AnyNsSoundDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSSliderAccessory.setAccessibilityLabelValue(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityLabelValue(_:)")
+    )]
+    pub fn set_accessibility_label_value(&self, accessibility_label_value: f32) {
+        let _ = accessibility_label_value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilitySplitters(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySplitters(_:)")
+    )]
+    pub fn set_accessibility_splitters(&self, accessibility_splitters: Option<&[&NsObject]>) {
+        let _ = accessibility_splitters;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityDecrementButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDecrementButton(_:)")
+    )]
+    pub fn set_accessibility_decrement_button(
+        &self,
+        accessibility_decrement_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_decrement_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityIncrementButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityIncrementButton(_:)")
+    )]
+    pub fn set_accessibility_increment_button(
+        &self,
+        accessibility_increment_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_increment_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityTabs(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityTabs(_:)"))]
+    pub fn set_accessibility_tabs(&self, accessibility_tabs: Option<&[&NsObject]>) {
+        let _ = accessibility_tabs;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityHeader(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHeader(_:)"))]
+    pub fn set_accessibility_header(&self, accessibility_header: Option<&NsObject>) {
+        let _ = accessibility_header;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.accessibilityColumnCount()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityColumnCount()"))]
+    pub fn accessibility_column_count(&self) -> isize {
         match self.absent {}
     }
 }
 
-impl AnyNsSoundDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsSoundDelegate) -> bool {
-        let _ = other;
+impl NsSliderAccessory {
+    /// `AppKit.NSSliderAccessory.setAccessibilityColumnCount(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityColumnCount(_:)")
+    )]
+    pub fn set_accessibility_column_count(&self, accessibility_column_count: isize) {
+        let _ = accessibility_column_count;
         match self.absent {}
     }
-}
 
-impl AnyNsSoundDelegate {
-    /// An object that conforms to `AppKit.NSSoundDelegate` by `value`'s impl of `NsSoundDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: NsSoundDelegate>(main: MainThread, value: T) -> AnyNsSoundDelegate {
-        let _ = value;
-        main.never()
+    /// `AppKit.NSSliderAccessory.accessibilityRowCount()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRowCount()"))]
+    pub fn accessibility_row_count(&self) -> isize {
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSSoundDelegate`, which a type conforms to through an adapter: `AnyNsSoundDelegate::new`.
-#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "AppKit.NSSoundDelegate"))]
-pub trait NsSoundDelegate: Sized + 'static {
-    optional_requirement!("sound(_:didFinishPlaying:)" fn sound(&self, main: MainThread, sound: NsSound, flag: bool));
+    /// `AppKit.NSSliderAccessory.setAccessibilityRowCount(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityRowCount(_:)")
+    )]
+    pub fn set_accessibility_row_count(&self, accessibility_row_count: isize) {
+        let _ = accessibility_row_count;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.accessibilityIndex()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityIndex()"))]
+    pub fn accessibility_index(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityIndex(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityIndex(_:)"))]
+    pub fn set_accessibility_index(&self, accessibility_index: isize) {
+        let _ = accessibility_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityColumns(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityColumns(_:)"))]
+    pub fn set_accessibility_columns(&self, accessibility_columns: Option<&[&NsObject]>) {
+        let _ = accessibility_columns;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityRows(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityRows(_:)"))]
+    pub fn set_accessibility_rows(&self, accessibility_rows: Option<&[&NsObject]>) {
+        let _ = accessibility_rows;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityVisibleRows(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVisibleRows(_:)")
+    )]
+    pub fn set_accessibility_visible_rows(&self, accessibility_visible_rows: Option<&[&NsObject]>) {
+        let _ = accessibility_visible_rows;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilitySelectedRows(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedRows(_:)")
+    )]
+    pub fn set_accessibility_selected_rows(
+        &self,
+        accessibility_selected_rows: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_selected_rows;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityVisibleColumns(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVisibleColumns(_:)")
+    )]
+    pub fn set_accessibility_visible_columns(
+        &self,
+        accessibility_visible_columns: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_visible_columns;
+        match self.absent {}
+    }
 }

@@ -3,176 +3,201 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiImage {
-    /// `UIKit.UIImage.init(data:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(data:)"))]
-    pub fn with_data(platform: Platform, data: &[u8]) -> Option<UiImage> {
-        let _ = data;
-        platform.never()
-    }
-
-    /// `UIKit.UIImage.init(data:scale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(data:scale:)"))]
-    pub fn with_data_scale(platform: Platform, data: &[u8], scale: f64) -> Option<UiImage> {
-        let _ = (data, scale);
-        platform.never()
-    }
-
-    /// `UIKit.UIImage.init(cgImage:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgImage:)"))]
-    pub fn with_cg_image(platform: Platform, cg_image: &CgImage) -> UiImage {
-        let _ = cg_image;
-        platform.never()
-    }
-
-    /// `UIKit.UIImage.init(cgImage:scale:orientation:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(cgImage:scale:orientation:)")
-    )]
-    pub fn with_cg_image_scale_orientation(
-        platform: Platform,
-        cg_image: &CgImage,
-        scale: f64,
-        orientation: UiImageOrientation,
-    ) -> UiImage {
-        let _ = (cg_image, scale, orientation);
-        platform.never()
-    }
-
-    /// `UIKit.UIImage.size`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "size"))]
-    pub fn size(&self) -> CgSize {
+impl UiGestureRecognizer {
+    /// `UIKit.UIGestureRecognizer.location(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "location(in:)"))]
+    pub fn location_in(&self, view: Option<&UiView>) -> CgPoint {
+        let _ = view;
         match self.absent {}
     }
 
-    /// `UIKit.UIImage.cgImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgImage"))]
-    pub fn cg_image(&self) -> Option<CgImage> {
+    /// `UIKit.UIGestureRecognizer.numberOfTouches`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTouches"))]
+    pub fn number_of_touches(&self) -> isize {
         match self.absent {}
     }
 
-    /// `UIKit.UIImage.imageOrientation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageOrientation"))]
-    pub fn image_orientation(&self) -> UiImageOrientation {
+    /// `UIKit.UIGestureRecognizer.location(ofTouch:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "location(ofTouch:in:)"))]
+    pub fn location_of_touch_in(&self, touch_index: isize, view: Option<&UiView>) -> CgPoint {
+        let _ = (touch_index, view);
         match self.absent {}
     }
 
-    /// `UIKit.UIImage.scale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scale"))]
-    pub fn scale(&self) -> f64 {
+    /// `UIKit.UIGestureRecognizer.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
+    pub fn name(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `UIKit.UIImage.isSymbolImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSymbolImage"))]
-    pub fn is_symbol_image(&self) -> bool {
+    /// Sets `UIKit.UIGestureRecognizer.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name", set))]
+    pub fn set_name(&self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIImage.animatedImageNamed(_:duration:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "animatedImageNamed(_:duration:)")
-    )]
-    pub fn animated_image_named(platform: Platform, name: &str, duration: f64) -> Option<UiImage> {
-        let _ = (name, duration);
-        platform.never()
+    /// `UIKit.UIGestureRecognizer.modifierFlags`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modifierFlags"))]
+    pub fn modifier_flags(&self) -> UiKeyModifierFlags {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIGestureRecognizer.buttonMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonMask"))]
+    pub fn button_mask(&self) -> UiEventButtonMask {
+        match self.absent {}
     }
 }
 
-impl UiImage {
-    /// `UIKit.UIImage.animatedResizableImageNamed(_:capInsets:duration:)`.
+/// `any UIKit.UIGestureRecognizerDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIGestureRecognizerDelegate", main_actor)
+)]
+pub struct AnyUiGestureRecognizerDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiGestureRecognizerDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiGestureRecognizerDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiGestureRecognizerDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUiGestureRecognizerDelegate {
+    /// An object that conforms to `UIKit.UIGestureRecognizerDelegate` by `value`'s impl of `UiGestureRecognizerDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiGestureRecognizerDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiGestureRecognizerDelegate {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `UIKit.UIGestureRecognizerDelegate`, which a type conforms to through an adapter: `AnyUiGestureRecognizerDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "UIKit.UIGestureRecognizerDelegate")
+)]
+pub trait UiGestureRecognizerDelegate: Sized + 'static {
+    /// `UIKit.UIGestureRecognizerDelegate.gestureRecognizer(_:shouldBeRequiredToFailBy:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "animatedResizableImageNamed(_:capInsets:duration:)")
+        rydshift_tool::apple(requirement = "gestureRecognizer(_:shouldBeRequiredToFailBy:)")
     )]
-    pub fn animated_resizable_image_named_cap_insets_duration(
-        platform: Platform,
-        name: &str,
-        cap_insets: UiEdgeInsets,
-        duration: f64,
-    ) -> Option<UiImage> {
-        let _ = (name, cap_insets, duration);
-        platform.never()
+    fn gesture_recognizer_should_be_required_to_fail_by(
+        &self,
+        main: MainThread,
+        gesture_recognizer: UiGestureRecognizer,
+        other_gesture_recognizer: UiGestureRecognizer,
+    ) -> bool {
+        let _ = (gesture_recognizer, other_gesture_recognizer);
+        main.never()
     }
 
-    /// `UIKit.UIImage.animatedResizableImageNamed(_:capInsets:resizingMode:duration:)`.
+    /// `UIKit.UIGestureRecognizerDelegate.gestureRecognizerShouldBegin(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "gestureRecognizerShouldBegin(_:)")
+    )]
+    fn gesture_recognizer_should_begin(
+        &self,
+        main: MainThread,
+        gesture_recognizer: UiGestureRecognizer,
+    ) -> bool {
+        let _ = gesture_recognizer;
+        main.never()
+    }
+
+    /// `UIKit.UIGestureRecognizerDelegate.gestureRecognizer(_:shouldReceive:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "gestureRecognizer(_:shouldReceive:)")
+    )]
+    fn gesture_recognizer_should_receive(
+        &self,
+        main: MainThread,
+        gesture_recognizer: UiGestureRecognizer,
+        touch: UiTouch,
+    ) -> bool {
+        let _ = (gesture_recognizer, touch);
+        main.never()
+    }
+
+    /// `UIKit.UIGestureRecognizerDelegate.gestureRecognizer(_:shouldRecognizeSimultaneouslyWith:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            static_method = "animatedResizableImageNamed(_:capInsets:resizingMode:duration:)"
+            requirement = "gestureRecognizer(_:shouldRecognizeSimultaneouslyWith:)"
         )
     )]
-    pub fn animated_resizable_image_named_cap_insets_resizing_mode_duration(
-        platform: Platform,
-        name: &str,
-        cap_insets: UiEdgeInsets,
-        resizing_mode: UiImageResizingMode,
-        duration: f64,
-    ) -> Option<UiImage> {
-        let _ = (name, cap_insets, resizing_mode, duration);
-        platform.never()
+    fn gesture_recognizer_should_recognize_simultaneously_with(
+        &self,
+        main: MainThread,
+        gesture_recognizer: UiGestureRecognizer,
+        other_gesture_recognizer: UiGestureRecognizer,
+    ) -> bool {
+        let _ = (gesture_recognizer, other_gesture_recognizer);
+        main.never()
     }
 
-    /// `UIKit.UIImage.animatedImage(with:duration:)`.
+    /// `UIKit.UIGestureRecognizerDelegate.gestureRecognizer(_:shouldRequireFailureOf:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "animatedImage(with:duration:)")
+        rydshift_tool::apple(requirement = "gestureRecognizer(_:shouldRequireFailureOf:)")
     )]
-    pub fn animated_image(
-        platform: Platform,
-        images: &[&UiImage],
-        duration: f64,
-    ) -> Option<UiImage> {
-        let _ = (images, duration);
-        platform.never()
+    fn gesture_recognizer_should_require_failure_of(
+        &self,
+        main: MainThread,
+        gesture_recognizer: UiGestureRecognizer,
+        other_gesture_recognizer: UiGestureRecognizer,
+    ) -> bool {
+        let _ = (gesture_recognizer, other_gesture_recognizer);
+        main.never()
     }
+}
 
-    /// `UIKit.UIImage.images`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "images"))]
-    pub fn images(&self) -> Option<Vec<UiImage>> {
-        match self.absent {}
-    }
+/// `UIKit.UIGestureRecognizer.State`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UIGestureRecognizer.State")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiGestureRecognizerState(pub isize);
 
-    /// `UIKit.UIImage.duration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duration"))]
-    pub fn duration(&self) -> f64 {
-        match self.absent {}
-    }
+impl UiGestureRecognizerState {
+    /// `UIKit.UIGestureRecognizer.State.possible`.
+    pub const POSSIBLE: UiGestureRecognizerState = UiGestureRecognizerState(0);
 
-    /// `UIKit.UIImage.draw(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(at:)"))]
-    pub fn draw_at(&self, point: CgPoint) {
-        let _ = point;
-        match self.absent {}
-    }
+    /// `UIKit.UIGestureRecognizer.State.began`.
+    pub const BEGAN: UiGestureRecognizerState = UiGestureRecognizerState(1);
 
-    /// `UIKit.UIImage.draw(at:blendMode:alpha:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(at:blendMode:alpha:)"))]
-    pub fn draw_at_blend_mode_alpha(&self, point: CgPoint, blend_mode: CgBlendMode, alpha: f64) {
-        let _ = (point, blend_mode, alpha);
-        match self.absent {}
-    }
+    /// `UIKit.UIGestureRecognizer.State.changed`.
+    pub const CHANGED: UiGestureRecognizerState = UiGestureRecognizerState(2);
 
-    /// `UIKit.UIImage.draw(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(in:)"))]
-    pub fn draw_in(&self, rect: CgRect) {
-        let _ = rect;
-        match self.absent {}
-    }
+    /// `UIKit.UIGestureRecognizer.State.ended`.
+    pub const ENDED: UiGestureRecognizerState = UiGestureRecognizerState(3);
 
-    /// `UIKit.UIImage.draw(in:blendMode:alpha:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(in:blendMode:alpha:)"))]
-    pub fn draw_in_blend_mode_alpha(&self, rect: CgRect, blend_mode: CgBlendMode, alpha: f64) {
-        let _ = (rect, blend_mode, alpha);
-        match self.absent {}
-    }
+    /// `UIKit.UIGestureRecognizer.State.cancelled`.
+    pub const CANCELLED: UiGestureRecognizerState = UiGestureRecognizerState(4);
 
-    /// `UIKit.UIImage.drawAsPattern(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawAsPattern(in:)"))]
-    pub fn draw_as_pattern(&self, rect: CgRect) {
-        let _ = rect;
-        match self.absent {}
-    }
+    /// `UIKit.UIGestureRecognizer.State.failed`.
+    pub const FAILED: UiGestureRecognizerState = UiGestureRecognizerState(5);
 }

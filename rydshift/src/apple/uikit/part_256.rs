@@ -3,232 +3,245 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiNavigationController {
-    /// Sets `UIKit.UINavigationController.viewControllers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewControllers", set))]
-    pub fn set_view_controllers(&self, value: &[&UiViewController]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationController.setViewControllers(_:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setViewControllers(_:animated:)")
-    )]
-    pub fn set_view_controllers_animated(
-        &self,
-        view_controllers: &[&UiViewController],
-        animated: bool,
-    ) {
-        let _ = (view_controllers, animated);
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationController.isNavigationBarHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isNavigationBarHidden"))]
-    pub fn is_navigation_bar_hidden(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UINavigationController.isNavigationBarHidden`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isNavigationBarHidden", set)
-    )]
-    pub fn set_is_navigation_bar_hidden(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationController.setNavigationBarHidden(_:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setNavigationBarHidden(_:animated:)")
-    )]
-    pub fn set_navigation_bar_hidden(&self, hidden: bool, animated: bool) {
-        let _ = (hidden, animated);
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationController.navigationBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "navigationBar"))]
-    pub fn navigation_bar(&self) -> UiNavigationBar {
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationController.isToolbarHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isToolbarHidden"))]
-    pub fn is_toolbar_hidden(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UINavigationController.isToolbarHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isToolbarHidden", set))]
-    pub fn set_is_toolbar_hidden(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationController.setToolbarHidden(_:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setToolbarHidden(_:animated:)")
-    )]
-    pub fn set_toolbar_hidden(&self, hidden: bool, animated: bool) {
-        let _ = (hidden, animated);
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationController.toolbar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolbar"))]
-    pub fn toolbar(&self) -> Option<UiToolbar> {
-        match self.absent {}
-    }
-}
-
-impl UiNavigationController {
-    /// `UIKit.UINavigationController.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyUiNavigationControllerDelegate> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UINavigationController.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyUiNavigationControllerDelegate>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationController.interactivePopGestureRecognizer`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "interactivePopGestureRecognizer")
-    )]
-    pub fn interactive_pop_gesture_recognizer(&self) -> Option<UiGestureRecognizer> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationController.interactiveContentPopGestureRecognizer`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "interactiveContentPopGestureRecognizer",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn interactive_content_pop_gesture_recognizer(
-        &self,
-        since: SinceIos26_0Catalyst26_0,
-    ) -> Option<UiGestureRecognizer> {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationController.show(_:sender:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "show(_:sender:)"))]
-    pub fn show(&self, vc: &UiViewController, sender: Option<&NsObject>) {
-        let _ = (vc, sender);
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationController.hidesBarsWhenKeyboardAppears`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "hidesBarsWhenKeyboardAppears")
-    )]
-    pub fn hides_bars_when_keyboard_appears(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UINavigationController.hidesBarsWhenKeyboardAppears`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "hidesBarsWhenKeyboardAppears", set)
-    )]
-    pub fn set_hides_bars_when_keyboard_appears(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationController.hidesBarsOnSwipe`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesBarsOnSwipe"))]
-    pub fn hides_bars_on_swipe(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UINavigationController.hidesBarsOnSwipe`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesBarsOnSwipe", set))]
-    pub fn set_hides_bars_on_swipe(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationController.barHideOnSwipeGestureRecognizer`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "barHideOnSwipeGestureRecognizer")
-    )]
-    pub fn bar_hide_on_swipe_gesture_recognizer(&self) -> UiPanGestureRecognizer {
-        match self.absent {}
-    }
-}
-
-impl UiNavigationController {
-    /// `UIKit.UINavigationController.hidesBarsWhenVerticallyCompact`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "hidesBarsWhenVerticallyCompact")
-    )]
-    pub fn hides_bars_when_vertically_compact(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UINavigationController.hidesBarsWhenVerticallyCompact`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "hidesBarsWhenVerticallyCompact", set)
-    )]
-    pub fn set_hides_bars_when_vertically_compact(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationController.hidesBarsOnTap`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesBarsOnTap"))]
-    pub fn hides_bars_on_tap(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UINavigationController.hidesBarsOnTap`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesBarsOnTap", set))]
-    pub fn set_hides_bars_on_tap(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationController.barHideOnTapGestureRecognizer`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "barHideOnTapGestureRecognizer")
-    )]
-    pub fn bar_hide_on_tap_gesture_recognizer(&self) -> UiTapGestureRecognizer {
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationController.hideShowBarDuration`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "hideShowBarDuration")
-    )]
-    pub fn hide_show_bar_duration(main: MainThread) -> f64 {
+impl UiMenuIdentifier {
+    /// `UIKit.UIMenu.Identifier.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
+    pub fn new(main: MainThread, raw_value: &str) -> UiMenuIdentifier {
+        let _ = raw_value;
         main.never()
     }
 
-    /// `UIKit.UINavigationController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiNavigationController {
+    /// `UIKit.UIMenu.Identifier.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
+    pub fn with_raw_value(main: MainThread, raw_value: &str) -> UiMenuIdentifier {
+        let _ = raw_value;
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.application`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "application", main_actor)
+    )]
+    pub fn application(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.file`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "file", main_actor))]
+    pub fn file(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.edit`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "edit", main_actor))]
+    pub fn edit(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "view", main_actor))]
+    pub fn view(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.window`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "window", main_actor))]
+    pub fn window(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.help`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "help", main_actor))]
+    pub fn help(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.about`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "about", main_actor))]
+    pub fn about(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.preferences`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "preferences", main_actor)
+    )]
+    pub fn preferences(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+}
+
+impl UiMenuIdentifier {
+    /// `UIKit.UIMenu.Identifier.services`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "services", main_actor)
+    )]
+    pub fn services(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.hide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hide", main_actor))]
+    pub fn hide(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.quit`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "quit", main_actor))]
+    pub fn quit(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.newItem`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "newItem",
+            main_actor,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn new_item(main: MainThread, since: SinceIos26_0Catalyst26_0) -> UiMenuIdentifier {
+        let _ = since;
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.open`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "open", main_actor))]
+    pub fn open(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.openRecent`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "openRecent", main_actor)
+    )]
+    pub fn open_recent(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.close`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "close", main_actor))]
+    pub fn close(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.print`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "print", main_actor))]
+    pub fn print(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.document`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "document", main_actor)
+    )]
+    pub fn document(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.undoRedo`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "undoRedo", main_actor)
+    )]
+    pub fn undo_redo(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+}
+
+impl UiMenuIdentifier {
+    /// `UIKit.UIMenu.Identifier.standardEdit`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "standardEdit", main_actor)
+    )]
+    pub fn standard_edit(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.find`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "find", main_actor))]
+    pub fn find(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.findPanel`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "findPanel",
+            main_actor,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn find_panel(main: MainThread, since: SinceIos26_0Catalyst26_0) -> UiMenuIdentifier {
+        let _ = since;
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.replace`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "replace", main_actor)
+    )]
+    pub fn replace(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.share`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "share", main_actor))]
+    pub fn share(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.textStyle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textStyle", main_actor)
+    )]
+    pub fn text_style(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.spelling`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "spelling", main_actor)
+    )]
+    pub fn spelling(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.spellingPanel`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "spellingPanel", main_actor)
+    )]
+    pub fn spelling_panel(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.spellingOptions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "spellingOptions", main_actor)
+    )]
+    pub fn spelling_options(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.substitutions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "substitutions", main_actor)
+    )]
+    pub fn substitutions(main: MainThread) -> UiMenuIdentifier {
         main.never()
     }
 }

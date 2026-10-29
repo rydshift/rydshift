@@ -61,24 +61,6 @@ impl MainThread {
     }
 }
 
-/// A requirement of a protocol that a conforming type may leave out, as a method of the trait that
-/// stands for the protocol: one line of what Swift names it and the method's signature. Its body
-/// runs nothing natively, since no proof exists, and only the platform calls it in a translation,
-/// where an impl leaves it out.
-#[cfg(any(feature = "appkit", feature = "uikit"))]
-macro_rules! optional_requirement {
-    ($requirement:literal fn $name:ident(&self, $main:ident: MainThread $(, $param:ident: $ty:ty)*) $(-> $output:ty)?) => {
-        #[doc = concat!("`", $requirement, "`.")]
-        #[cfg_attr(rydshift, rydshift_tool::apple(requirement = $requirement))]
-        fn $name(&self, $main: MainThread $(, $param: $ty)*) $(-> $output)? {
-            let _ = ($($param,)*);
-            $main.never()
-        }
-    };
-}
-#[cfg(any(feature = "appkit", feature = "uikit"))]
-pub(crate) use optional_requirement;
-
 /// What a binding that throws threw: Swift's `any Error`.
 #[cfg_attr(rydshift, rydshift_tool::apple(error))]
 pub struct Error {

@@ -3,237 +3,189 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiPageControl {
-    /// `UIKit.UIPageControl.currentPageIndicatorTintColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "currentPageIndicatorTintColor")
-    )]
-    pub fn current_page_indicator_tint_color(&self) -> Option<UiColor> {
+impl UiNavigationController {
+    /// `UIKit.UINavigationController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiNavigationControllerDelegate> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIPageControl.currentPageIndicatorTintColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "currentPageIndicatorTintColor", set)
-    )]
-    pub fn set_current_page_indicator_tint_color(&self, value: Option<&UiColor>) {
+    /// Sets `UIKit.UINavigationController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiNavigationControllerDelegate>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPageControl.backgroundStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundStyle"))]
-    pub fn background_style(&self) -> UiPageControlBackgroundStyle {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPageControl.backgroundStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundStyle", set))]
-    pub fn set_background_style(&self, value: UiPageControlBackgroundStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.direction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "direction"))]
-    pub fn direction(&self) -> UiPageControlDirection {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPageControl.direction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "direction", set))]
-    pub fn set_direction(&self, value: UiPageControlDirection) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.interactionState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "interactionState"))]
-    pub fn interaction_state(&self) -> UiPageControlInteractionState {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.allowsContinuousInteraction`.
+    /// `UIKit.UINavigationController.interactivePopGestureRecognizer`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsContinuousInteraction")
+        rydshift_tool::apple(property = "interactivePopGestureRecognizer")
     )]
-    pub fn allows_continuous_interaction(&self) -> bool {
+    pub fn interactive_pop_gesture_recognizer(&self) -> Option<UiGestureRecognizer> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIPageControl.allowsContinuousInteraction`.
+    /// `UIKit.UINavigationController.interactiveContentPopGestureRecognizer`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsContinuousInteraction", set)
+        rydshift_tool::apple(
+            property = "interactiveContentPopGestureRecognizer",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn set_allows_continuous_interaction(&self, value: bool) {
+    pub fn interactive_content_pop_gesture_recognizer(
+        &self,
+        since: SinceIos26_0Catalyst26_0,
+    ) -> Option<UiGestureRecognizer> {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationController.show(_:sender:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "show(_:sender:)"))]
+    pub fn show(&self, vc: &UiViewController, sender: Option<&NsObject>) {
+        let _ = (vc, sender);
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationController.hidesBarsWhenKeyboardAppears`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "hidesBarsWhenKeyboardAppears")
+    )]
+    pub fn hides_bars_when_keyboard_appears(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationController.hidesBarsWhenKeyboardAppears`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "hidesBarsWhenKeyboardAppears", set)
+    )]
+    pub fn set_hides_bars_when_keyboard_appears(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPageControl.preferredIndicatorImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredIndicatorImage"))]
-    pub fn preferred_indicator_image(&self) -> Option<UiImage> {
+    /// `UIKit.UINavigationController.hidesBarsOnSwipe`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesBarsOnSwipe"))]
+    pub fn hides_bars_on_swipe(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationController.hidesBarsOnSwipe`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesBarsOnSwipe", set))]
+    pub fn set_hides_bars_on_swipe(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationController.barHideOnSwipeGestureRecognizer`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "barHideOnSwipeGestureRecognizer")
+    )]
+    pub fn bar_hide_on_swipe_gesture_recognizer(&self) -> UiPanGestureRecognizer {
         match self.absent {}
     }
 }
 
-impl UiPageControl {
-    /// Sets `UIKit.UIPageControl.preferredIndicatorImage`.
+impl UiNavigationController {
+    /// `UIKit.UINavigationController.hidesBarsWhenVerticallyCompact`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "preferredIndicatorImage", set)
+        rydshift_tool::apple(property = "hidesBarsWhenVerticallyCompact")
     )]
-    pub fn set_preferred_indicator_image(&self, value: Option<&UiImage>) {
+    pub fn hides_bars_when_vertically_compact(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationController.hidesBarsWhenVerticallyCompact`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "hidesBarsWhenVerticallyCompact", set)
+    )]
+    pub fn set_hides_bars_when_vertically_compact(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPageControl.indicatorImage(forPage:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indicatorImage(forPage:)"))]
-    pub fn indicator_image(&self, page: isize) -> Option<UiImage> {
-        let _ = page;
+    /// `UIKit.UINavigationController.hidesBarsOnTap`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesBarsOnTap"))]
+    pub fn hides_bars_on_tap(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIPageControl.setIndicatorImage(_:forPage:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setIndicatorImage(_:forPage:)")
-    )]
-    pub fn set_indicator_image(&self, image: Option<&UiImage>, page: isize) {
-        let _ = (image, page);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.preferredCurrentPageIndicatorImage`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredCurrentPageIndicatorImage")
-    )]
-    pub fn preferred_current_page_indicator_image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPageControl.preferredCurrentPageIndicatorImage`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredCurrentPageIndicatorImage", set)
-    )]
-    pub fn set_preferred_current_page_indicator_image(&self, value: Option<&UiImage>) {
+    /// Sets `UIKit.UINavigationController.hidesBarsOnTap`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesBarsOnTap", set))]
+    pub fn set_hides_bars_on_tap(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPageControl.currentPageIndicatorImage(forPage:)`.
+    /// `UIKit.UINavigationController.barHideOnTapGestureRecognizer`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "currentPageIndicatorImage(forPage:)")
+        rydshift_tool::apple(property = "barHideOnTapGestureRecognizer")
     )]
-    pub fn current_page_indicator_image(&self, page: isize) -> Option<UiImage> {
-        let _ = page;
+    pub fn bar_hide_on_tap_gesture_recognizer(&self) -> UiTapGestureRecognizer {
         match self.absent {}
     }
 
-    /// `UIKit.UIPageControl.setCurrentPageIndicatorImage(_:forPage:)`.
+    /// `UIKit.UINavigationController.hideShowBarDuration`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setCurrentPageIndicatorImage(_:forPage:)")
+        rydshift_tool::apple(static_property = "hideShowBarDuration")
     )]
-    pub fn set_current_page_indicator_image(&self, image: Option<&UiImage>, page: isize) {
-        let _ = (image, page);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.size(forNumberOfPages:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "size(forNumberOfPages:)"))]
-    pub fn size(&self, page_count: isize) -> CgSize {
-        let _ = page_count;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiPageControl {
-        let _ = frame;
+    pub fn hide_show_bar_duration(main: MainThread) -> f64 {
         main.never()
     }
 
-    /// `UIKit.UIPageControl.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiPageControl> {
-        let _ = coder;
-        main.never()
-    }
-}
-
-impl UiPageControl {
-    /// `UIKit.UIPageControl.init(frame:primaryAction:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
-    pub fn with_frame_primary_action(
-        main: MainThread,
-        frame: CgRect,
-        primary_action: Option<&UiAction>,
-    ) -> UiPageControl {
-        let _ = (frame, primary_action);
-        main.never()
-    }
-
-    /// `UIKit.UIPageControl.init()`.
+    /// `UIKit.UINavigationController.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiPageControl {
+    pub fn new(main: MainThread) -> UiNavigationController {
         main.never()
     }
 }
 
-/// `UIKit.UIPageControl.BackgroundStyle`.
+/// `any UIKit.UINavigationControllerDelegate`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIPageControl.BackgroundStyle")
+    rydshift_tool::apple(protocol = "UIKit.UINavigationControllerDelegate", main_actor)
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiPageControlBackgroundStyle(pub isize);
-
-impl UiPageControlBackgroundStyle {
-    /// `UIKit.UIPageControl.BackgroundStyle.automatic`.
-    pub const AUTOMATIC: UiPageControlBackgroundStyle = UiPageControlBackgroundStyle(0);
-
-    /// `UIKit.UIPageControl.BackgroundStyle.prominent`.
-    pub const PROMINENT: UiPageControlBackgroundStyle = UiPageControlBackgroundStyle(1);
-
-    /// `UIKit.UIPageControl.BackgroundStyle.minimal`.
-    pub const MINIMAL: UiPageControlBackgroundStyle = UiPageControlBackgroundStyle(2);
+pub struct AnyUiNavigationControllerDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-/// `UIKit.UIPageControl.Direction`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIPageControl.Direction"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiPageControlDirection(pub isize);
-
-impl UiPageControlDirection {
-    /// `UIKit.UIPageControl.Direction.natural`.
-    pub const NATURAL: UiPageControlDirection = UiPageControlDirection(0);
-
-    /// `UIKit.UIPageControl.Direction.leftToRight`.
-    pub const LEFT_TO_RIGHT: UiPageControlDirection = UiPageControlDirection(1);
-
-    /// `UIKit.UIPageControl.Direction.rightToLeft`.
-    pub const RIGHT_TO_LEFT: UiPageControlDirection = UiPageControlDirection(2);
-
-    /// `UIKit.UIPageControl.Direction.topToBottom`.
-    pub const TOP_TO_BOTTOM: UiPageControlDirection = UiPageControlDirection(3);
-
-    /// `UIKit.UIPageControl.Direction.bottomToTop`.
-    pub const BOTTOM_TO_TOP: UiPageControlDirection = UiPageControlDirection(4);
+impl Clone for AnyUiNavigationControllerDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
 }
 
-/// `UIKit.UIPageControl.InteractionState`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIPageControl.InteractionState")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiPageControlInteractionState(pub isize);
+impl AnyUiNavigationControllerDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiNavigationControllerDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUiNavigationControllerDelegate {
+    /// An object that conforms to `UIKit.UINavigationControllerDelegate` by `value`'s impl of `UiNavigationControllerDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiNavigationControllerDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiNavigationControllerDelegate {
+        let _ = value;
+        main.never()
+    }
+}

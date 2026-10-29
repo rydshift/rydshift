@@ -3,38 +3,79 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsciImageRep {
-    /// `AppKit.NSCIImageRep.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsciImageRep {
-        platform.never()
-    }
+impl NsWindowCollectionBehavior {
+    /// `AppKit.NSWindow.CollectionBehavior.canJoinAllSpaces`.
+    pub const CAN_JOIN_ALL_SPACES: NsWindowCollectionBehavior = NsWindowCollectionBehavior(1);
 
-    /// `AppKit.NSCIImageRep.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsciImageRep> {
-        let _ = coder;
-        platform.never()
-    }
+    /// `AppKit.NSWindow.CollectionBehavior.moveToActiveSpace`.
+    pub const MOVE_TO_ACTIVE_SPACE: NsWindowCollectionBehavior = NsWindowCollectionBehavior(2);
+
+    /// `AppKit.NSWindow.CollectionBehavior.managed`.
+    pub const MANAGED: NsWindowCollectionBehavior = NsWindowCollectionBehavior(4);
+
+    /// `AppKit.NSWindow.CollectionBehavior.transient`.
+    pub const TRANSIENT: NsWindowCollectionBehavior = NsWindowCollectionBehavior(8);
+
+    /// `AppKit.NSWindow.CollectionBehavior.stationary`.
+    pub const STATIONARY: NsWindowCollectionBehavior = NsWindowCollectionBehavior(16);
+
+    /// `AppKit.NSWindow.CollectionBehavior.participatesInCycle`.
+    pub const PARTICIPATES_IN_CYCLE: NsWindowCollectionBehavior = NsWindowCollectionBehavior(32);
+
+    /// `AppKit.NSWindow.CollectionBehavior.ignoresCycle`.
+    pub const IGNORES_CYCLE: NsWindowCollectionBehavior = NsWindowCollectionBehavior(64);
+
+    /// `AppKit.NSWindow.CollectionBehavior.fullScreenPrimary`.
+    pub const FULL_SCREEN_PRIMARY: NsWindowCollectionBehavior = NsWindowCollectionBehavior(128);
+
+    /// `AppKit.NSWindow.CollectionBehavior.fullScreenAuxiliary`.
+    pub const FULL_SCREEN_AUXILIARY: NsWindowCollectionBehavior = NsWindowCollectionBehavior(256);
+
+    /// `AppKit.NSWindow.CollectionBehavior.fullScreenNone`.
+    pub const FULL_SCREEN_NONE: NsWindowCollectionBehavior = NsWindowCollectionBehavior(512);
+
+    /// `AppKit.NSWindow.CollectionBehavior.fullScreenAllowsTiling`.
+    pub const FULL_SCREEN_ALLOWS_TILING: NsWindowCollectionBehavior =
+        NsWindowCollectionBehavior(2048);
+
+    /// `AppKit.NSWindow.CollectionBehavior.fullScreenDisallowsTiling`.
+    pub const FULL_SCREEN_DISALLOWS_TILING: NsWindowCollectionBehavior =
+        NsWindowCollectionBehavior(4096);
+
+    /// `AppKit.NSWindow.CollectionBehavior.primary`.
+    pub const PRIMARY: NsWindowCollectionBehavior = NsWindowCollectionBehavior(65536);
+
+    /// `AppKit.NSWindow.CollectionBehavior.auxiliary`.
+    pub const AUXILIARY: NsWindowCollectionBehavior = NsWindowCollectionBehavior(131072);
+
+    /// `AppKit.NSWindow.CollectionBehavior.canJoinAllApplications`.
+    pub const CAN_JOIN_ALL_APPLICATIONS: NsWindowCollectionBehavior =
+        NsWindowCollectionBehavior(262144);
 }
 
-/// `AppKit.NSPDFImageRep`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSPDFImageRep"))]
-pub struct NspdfImageRep {
+/// `AppKit.NSWindowController`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSWindowController", main_actor)
+)]
+pub struct NsWindowController {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for NspdfImageRep {
+impl Clone for NsWindowController {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NspdfImageRep {
-    /// The value as a `AppKit.NSImageRep`, a class it descends from.
+impl NsWindowController {
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_image_rep(&self) -> NsImageRep {
+    pub fn as_ns_responder(&self) -> NsResponder {
         match self.absent {}
     }
 
@@ -44,175 +85,100 @@ impl NspdfImageRep {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSPDFImageRep`.
+    /// The value, where `object` is a `AppKit.NSWindowController`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NspdfImageRep> {
+    pub fn downcast(object: &NsObject) -> Option<NsWindowController> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NspdfImageRep) -> bool {
+    pub fn identical(&self, other: &NsWindowController) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NspdfImageRep {
-    /// `AppKit.NSPDFImageRep.init(data:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(data:)"))]
-    pub fn with_data(platform: Platform, pdf_data: &[u8]) -> Option<NspdfImageRep> {
-        let _ = pdf_data;
-        platform.never()
+impl NsWindowController {
+    /// `AppKit.NSWindowController.init(window:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(window:)"))]
+    pub fn with_window(main: MainThread, window: Option<&NsWindow>) -> NsWindowController {
+        let _ = window;
+        main.never()
     }
 
-    /// `AppKit.NSPDFImageRep.pdfRepresentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pdfRepresentation"))]
-    pub fn pdf_representation(&self) -> Vec<u8> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPDFImageRep.bounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds"))]
-    pub fn bounds(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPDFImageRep.currentPage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentPage"))]
-    pub fn current_page(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPDFImageRep.currentPage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentPage", set))]
-    pub fn set_current_page(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPDFImageRep.pageCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pageCount"))]
-    pub fn page_count(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPDFImageRep.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NspdfImageRep {
-        platform.never()
-    }
-
-    /// `AppKit.NSPDFImageRep.init(coder:)`.
+    /// `AppKit.NSWindowController.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NspdfImageRep> {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsWindowController> {
         let _ = coder;
-        platform.never()
+        main.never()
     }
-}
 
-/// `AppKit.NSPDFInfo`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSPDFInfo"))]
-pub struct NspdfInfo {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NspdfInfo {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
+    /// `AppKit.NSWindowController.init(windowNibPath:owner:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(windowNibPath:owner:)"))]
+    pub fn with_window_nib_path_owner(
+        main: MainThread,
+        window_nib_path: &str,
+        owner: &NsObject,
+    ) -> NsWindowController {
+        let _ = (window_nib_path, owner);
+        main.never()
     }
-}
 
-impl NspdfInfo {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `AppKit.NSWindowController.windowNibPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windowNibPath"))]
+    pub fn window_nib_path(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSPDFInfo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NspdfInfo> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NspdfInfo) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NspdfInfo {
-    /// `AppKit.NSPDFInfo.url`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
-    pub fn url(&self) -> Option<Url> {
+    /// `AppKit.NSWindowController.shouldCascadeWindows`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldCascadeWindows"))]
+    pub fn should_cascade_windows(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPDFInfo.url`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url", set))]
-    pub fn set_url(&self, value: Option<&Url>) {
+    /// Sets `AppKit.NSWindowController.shouldCascadeWindows`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldCascadeWindows", set))]
+    pub fn set_should_cascade_windows(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPDFInfo.isFileExtensionHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFileExtensionHidden"))]
-    pub fn is_file_extension_hidden(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPDFInfo.isFileExtensionHidden`.
+    /// `AppKit.NSWindowController.previewRepresentableActivityItems`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isFileExtensionHidden", set)
+        rydshift_tool::apple(property = "previewRepresentableActivityItems")
     )]
-    pub fn set_is_file_extension_hidden(&self, value: bool) {
+    pub fn preview_representable_activity_items(
+        &self,
+    ) -> Option<Vec<AnyNsPreviewRepresentableActivityItem>> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindowController.previewRepresentableActivityItems`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "previewRepresentableActivityItems", set)
+    )]
+    pub fn set_preview_representable_activity_items(
+        &self,
+        value: Option<&[&AnyNsPreviewRepresentableActivityItem]>,
+    ) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPDFInfo.tagNames`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tagNames"))]
-    pub fn tag_names(&self) -> Vec<String> {
+    /// `AppKit.NSWindowController.setDocumentEdited(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setDocumentEdited(_:)"))]
+    pub fn set_document_edited(&self, dirty_flag: bool) {
+        let _ = dirty_flag;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPDFInfo.tagNames`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tagNames", set))]
-    pub fn set_tag_names(&self, value: &[&str]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPDFInfo.orientation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orientation"))]
-    pub fn orientation(&self) -> NsPrintInfoPaperOrientation {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPDFInfo.orientation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orientation", set))]
-    pub fn set_orientation(&self, value: NsPrintInfoPaperOrientation) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPDFInfo.paperSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paperSize"))]
-    pub fn paper_size(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPDFInfo.paperSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paperSize", set))]
-    pub fn set_paper_size(&self, value: CgSize) {
-        let _ = value;
+    /// `AppKit.NSWindowController.shouldCloseDocument`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldCloseDocument"))]
+    pub fn should_close_document(&self) -> bool {
         match self.absent {}
     }
 }

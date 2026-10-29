@@ -3,197 +3,177 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsLevelIndicator {
-    /// `AppKit.NSLevelIndicator.criticalValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "criticalValue"))]
-    pub fn critical_value(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLevelIndicator.criticalValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "criticalValue", set))]
-    pub fn set_critical_value(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLevelIndicator.tickMarkPosition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tickMarkPosition"))]
-    pub fn tick_mark_position(&self) -> NsSliderTickMarkPosition {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLevelIndicator.tickMarkPosition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tickMarkPosition", set))]
-    pub fn set_tick_mark_position(&self, value: NsSliderTickMarkPosition) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLevelIndicator.numberOfTickMarks`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTickMarks"))]
-    pub fn number_of_tick_marks(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLevelIndicator.numberOfTickMarks`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTickMarks", set))]
-    pub fn set_number_of_tick_marks(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLevelIndicator.numberOfMajorTickMarks`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfMajorTickMarks"))]
-    pub fn number_of_major_tick_marks(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLevelIndicator.numberOfMajorTickMarks`.
+impl NsLayoutManager {
+    /// `AppKit.NSLayoutManager.glyphRange(forBoundingRect:in:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "numberOfMajorTickMarks", set)
+        rydshift_tool::apple(method = "glyphRange(forBoundingRect:in:)")
     )]
-    pub fn set_number_of_major_tick_marks(&self, value: isize) {
-        let _ = value;
+    pub fn glyph_range_for_bounding_rect_in(
+        &self,
+        bounds: CgRect,
+        container: &NsTextContainer,
+    ) -> NsRange {
+        let _ = (bounds, container);
         match self.absent {}
     }
 
-    /// `AppKit.NSLevelIndicator.tickMarkValue(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tickMarkValue(at:)"))]
-    pub fn tick_mark_value(&self, index: isize) -> f64 {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLevelIndicator.rectOfTickMark(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rectOfTickMark(at:)"))]
-    pub fn rect_of_tick_mark(&self, index: isize) -> CgRect {
-        let _ = index;
-        match self.absent {}
-    }
-}
-
-impl NsLevelIndicator {
-    /// `AppKit.NSLevelIndicator.fillColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fillColor"))]
-    pub fn fill_color(&self) -> Option<NsColor> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLevelIndicator.fillColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fillColor", set))]
-    pub fn set_fill_color(&self, value: Option<&NsColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLevelIndicator.warningFillColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "warningFillColor"))]
-    pub fn warning_fill_color(&self) -> Option<NsColor> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLevelIndicator.warningFillColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "warningFillColor", set))]
-    pub fn set_warning_fill_color(&self, value: Option<&NsColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLevelIndicator.criticalFillColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "criticalFillColor"))]
-    pub fn critical_fill_color(&self) -> Option<NsColor> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLevelIndicator.criticalFillColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "criticalFillColor", set))]
-    pub fn set_critical_fill_color(&self, value: Option<&NsColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLevelIndicator.drawsTieredCapacityLevels`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsTieredCapacityLevels"))]
-    pub fn draws_tiered_capacity_levels(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLevelIndicator.drawsTieredCapacityLevels`.
+    /// `AppKit.NSLayoutManager.glyphRange(forBoundingRectWithoutAdditionalLayout:in:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "drawsTieredCapacityLevels", set)
+        rydshift_tool::apple(method = "glyphRange(forBoundingRectWithoutAdditionalLayout:in:)")
     )]
-    pub fn set_draws_tiered_capacity_levels(&self, value: bool) {
-        let _ = value;
+    pub fn glyph_range_for_bounding_rect_without_additional_layout_in(
+        &self,
+        bounds: CgRect,
+        container: &NsTextContainer,
+    ) -> NsRange {
+        let _ = (bounds, container);
         match self.absent {}
     }
 
-    /// `AppKit.NSLevelIndicator.placeholderVisibility`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "placeholderVisibility"))]
-    pub fn placeholder_visibility(&self) -> NsLevelIndicatorPlaceholderVisibility {
+    /// `AppKit.NSLayoutManager.glyphIndex(for:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "glyphIndex(for:in:)"))]
+    pub fn glyph_index(&self, point: CgPoint, container: &NsTextContainer) -> isize {
+        let _ = (point, container);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSLevelIndicator.placeholderVisibility`.
+    /// `AppKit.NSLayoutManager.fractionOfDistanceThroughGlyph(for:in:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "placeholderVisibility", set)
+        rydshift_tool::apple(method = "fractionOfDistanceThroughGlyph(for:in:)")
     )]
-    pub fn set_placeholder_visibility(&self, value: NsLevelIndicatorPlaceholderVisibility) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsLevelIndicator {
-    /// `AppKit.NSLevelIndicator.ratingImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ratingImage"))]
-    pub fn rating_image(&self) -> Option<NsImage> {
+    pub fn fraction_of_distance_through_glyph(
+        &self,
+        point: CgPoint,
+        container: &NsTextContainer,
+    ) -> f64 {
+        let _ = (point, container);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSLevelIndicator.ratingImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ratingImage", set))]
-    pub fn set_rating_image(&self, value: Option<&NsImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLevelIndicator.ratingPlaceholderImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ratingPlaceholderImage"))]
-    pub fn rating_placeholder_image(&self) -> Option<NsImage> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLevelIndicator.ratingPlaceholderImage`.
+    /// `AppKit.NSLayoutManager.drawBackground(forGlyphRange:at:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "ratingPlaceholderImage", set)
+        rydshift_tool::apple(method = "drawBackground(forGlyphRange:at:)")
     )]
-    pub fn set_rating_placeholder_image(&self, value: Option<&NsImage>) {
-        let _ = value;
+    pub fn draw_background(&self, glyphs_to_show: NsRange, origin: CgPoint) {
+        let _ = (glyphs_to_show, origin);
         match self.absent {}
     }
 
-    /// `AppKit.NSLevelIndicator.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsLevelIndicator {
-        let _ = frame_rect;
-        main.never()
+    /// `AppKit.NSLayoutManager.drawGlyphs(forGlyphRange:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "drawGlyphs(forGlyphRange:at:)")
+    )]
+    pub fn draw_glyphs(&self, glyphs_to_show: NsRange, origin: CgPoint) {
+        let _ = (glyphs_to_show, origin);
+        match self.absent {}
     }
 
-    /// `AppKit.NSLevelIndicator.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsLevelIndicator> {
-        let _ = coder;
-        main.never()
+    /// `AppKit.NSLayoutManager.drawUnderline(forGlyphRange:underlineType:baselineOffset:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "drawUnderline(forGlyphRange:underlineType:baselineOffset:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)"
+        )
+    )]
+    pub fn draw_underline(
+        &self,
+        glyph_range: NsRange,
+        underline_val: NsUnderlineStyle,
+        baseline_offset: f64,
+        line_rect: CgRect,
+        line_glyph_range: NsRange,
+        container_origin: CgPoint,
+    ) {
+        let _ = (
+            glyph_range,
+            underline_val,
+            baseline_offset,
+            line_rect,
+            line_glyph_range,
+            container_origin,
+        );
+        match self.absent {}
     }
 
-    /// `AppKit.NSLevelIndicator.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsLevelIndicator {
-        main.never()
+    /// `AppKit.NSLayoutManager.underlineGlyphRange(_:underlineType:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "underlineGlyphRange(_:underlineType:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)"
+        )
+    )]
+    pub fn underline_glyph_range(
+        &self,
+        glyph_range: NsRange,
+        underline_val: NsUnderlineStyle,
+        line_rect: CgRect,
+        line_glyph_range: NsRange,
+        container_origin: CgPoint,
+    ) {
+        let _ = (
+            glyph_range,
+            underline_val,
+            line_rect,
+            line_glyph_range,
+            container_origin,
+        );
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.drawStrikethrough(forGlyphRange:strikethroughType:baselineOffset:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "drawStrikethrough(forGlyphRange:strikethroughType:baselineOffset:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)"
+        )
+    )]
+    pub fn draw_strikethrough(
+        &self,
+        glyph_range: NsRange,
+        strikethrough_val: NsUnderlineStyle,
+        baseline_offset: f64,
+        line_rect: CgRect,
+        line_glyph_range: NsRange,
+        container_origin: CgPoint,
+    ) {
+        let _ = (
+            glyph_range,
+            strikethrough_val,
+            baseline_offset,
+            line_rect,
+            line_glyph_range,
+            container_origin,
+        );
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.strikethroughGlyphRange(_:strikethroughType:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "strikethroughGlyphRange(_:strikethroughType:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)"
+        )
+    )]
+    pub fn strikethrough_glyph_range(
+        &self,
+        glyph_range: NsRange,
+        strikethrough_val: NsUnderlineStyle,
+        line_rect: CgRect,
+        line_glyph_range: NsRange,
+        container_origin: CgPoint,
+    ) {
+        let _ = (
+            glyph_range,
+            strikethrough_val,
+            line_rect,
+            line_glyph_range,
+            container_origin,
+        );
+        match self.absent {}
     }
 }

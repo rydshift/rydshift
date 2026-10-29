@@ -3,219 +3,206 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsRulerView {
-    /// Sets `AppKit.NSRulerView.clientView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clientView", set))]
-    pub fn set_client_view(&self, value: Option<&NsView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerView.addMarker(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addMarker(_:)"))]
-    pub fn add_marker(&self, marker: &NsRulerMarker) {
-        let _ = marker;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerView.removeMarker(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeMarker(_:)"))]
-    pub fn remove_marker(&self, marker: &NsRulerMarker) {
-        let _ = marker;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerView.markers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "markers"))]
-    pub fn markers(&self) -> Option<Vec<NsRulerMarker>> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSRulerView.markers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "markers", set))]
-    pub fn set_markers(&self, value: Option<&[&NsRulerMarker]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerView.trackMarker(_:withMouseEvent:)`.
+impl NsResponder {
+    /// `AppKit.NSResponder.deleteBackwardByDecomposingPreviousCharacter(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "trackMarker(_:withMouseEvent:)")
+        rydshift_tool::apple(method = "deleteBackwardByDecomposingPreviousCharacter(_:)")
     )]
-    pub fn track_marker(&self, marker: &NsRulerMarker, event: &NsEvent) -> bool {
-        let _ = (marker, event);
+    pub fn delete_backward_by_decomposing_previous_character(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.accessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView"))]
-    pub fn accessory_view(&self) -> Option<NsView> {
+    /// `AppKit.NSResponder.deleteWordForward(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteWordForward(_:)"))]
+    pub fn delete_word_forward(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSRulerView.accessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView", set))]
-    pub fn set_accessory_view(&self, value: Option<&NsView>) {
-        let _ = value;
+    /// `AppKit.NSResponder.deleteWordBackward(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteWordBackward(_:)"))]
+    pub fn delete_word_backward(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.moveRulerline(fromLocation:toLocation:)`.
+    /// `AppKit.NSResponder.deleteToBeginningOfLine(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteToBeginningOfLine(_:)"))]
+    pub fn delete_to_beginning_of_line(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.deleteToEndOfLine(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteToEndOfLine(_:)"))]
+    pub fn delete_to_end_of_line(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.deleteToBeginningOfParagraph(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "moveRulerline(fromLocation:toLocation:)")
+        rydshift_tool::apple(method = "deleteToBeginningOfParagraph(_:)")
     )]
-    pub fn move_rulerline(&self, old_location: f64, new_location: f64) {
-        let _ = (old_location, new_location);
+    pub fn delete_to_beginning_of_paragraph(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.invalidateHashMarks()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateHashMarks()"))]
-    pub fn invalidate_hash_marks(&self) {
-        match self.absent {}
-    }
-}
-
-impl NsRulerView {
-    /// `AppKit.NSRulerView.drawHashMarksAndLabels(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawHashMarksAndLabels(in:)"))]
-    pub fn draw_hash_marks_and_labels(&self, rect: CgRect) {
-        let _ = rect;
+    /// `AppKit.NSResponder.deleteToEndOfParagraph(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteToEndOfParagraph(_:)"))]
+    pub fn delete_to_end_of_paragraph(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.drawMarkers(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawMarkers(in:)"))]
-    pub fn draw_markers(&self, rect: CgRect) {
-        let _ = rect;
+    /// `AppKit.NSResponder.yank(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "yank(_:)"))]
+    pub fn yank(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.isFlipped`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFlipped"))]
-    pub fn is_flipped(&self) -> bool {
+    /// `AppKit.NSResponder.complete(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "complete(_:)"))]
+    pub fn complete(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsRulerView {
-        let _ = frame_rect;
-        main.never()
-    }
-
-    /// `AppKit.NSRulerView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsRulerView {
-        main.never()
-    }
-}
-
-/// `AppKit.NSRulerView.Orientation`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSRulerView.Orientation"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsRulerViewOrientation(pub usize);
-
-impl NsRulerViewOrientation {
-    /// `AppKit.NSRulerView.Orientation.horizontalRuler`.
-    pub const HORIZONTAL_RULER: NsRulerViewOrientation = NsRulerViewOrientation(0);
-
-    /// `AppKit.NSRulerView.Orientation.verticalRuler`.
-    pub const VERTICAL_RULER: NsRulerViewOrientation = NsRulerViewOrientation(1);
-}
-
-/// `AppKit.NSRulerView.UnitName`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSRulerView.UnitName")
-)]
-pub struct NsRulerViewUnitName {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsRulerViewUnitName {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSResponder.setMark(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setMark(_:)"))]
+    pub fn set_mark(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }
 
-impl NsRulerViewUnitName {
-    /// `AppKit.NSRulerView.UnitName.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
-    pub fn new(main: MainThread, raw_value: &str) -> NsRulerViewUnitName {
-        let _ = raw_value;
-        main.never()
+impl NsResponder {
+    /// `AppKit.NSResponder.deleteToMark(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteToMark(_:)"))]
+    pub fn delete_to_mark(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.UnitName.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: &str) -> NsRulerViewUnitName {
-        let _ = raw_value;
-        main.never()
+    /// `AppKit.NSResponder.selectToMark(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectToMark(_:)"))]
+    pub fn select_to_mark(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.UnitName.inches`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "inches", main_actor))]
-    pub fn inches(main: MainThread) -> NsRulerViewUnitName {
-        main.never()
+    /// `AppKit.NSResponder.swapWithMark(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "swapWithMark(_:)"))]
+    pub fn swap_with_mark(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.UnitName.centimeters`.
+    /// `AppKit.NSResponder.cancelOperation(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancelOperation(_:)"))]
+    pub fn cancel_operation(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.makeBaseWritingDirectionNatural(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "centimeters", main_actor)
+        rydshift_tool::apple(method = "makeBaseWritingDirectionNatural(_:)")
     )]
-    pub fn centimeters(main: MainThread) -> NsRulerViewUnitName {
-        main.never()
+    pub fn make_base_writing_direction_natural(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.UnitName.points`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "points", main_actor))]
-    pub fn points(main: MainThread) -> NsRulerViewUnitName {
-        main.never()
+    /// `AppKit.NSResponder.makeBaseWritingDirectionLeftToRight(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeBaseWritingDirectionLeftToRight(_:)")
+    )]
+    pub fn make_base_writing_direction_left_to_right(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.UnitName.picas`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "picas", main_actor))]
-    pub fn picas(main: MainThread) -> NsRulerViewUnitName {
-        main.never()
+    /// `AppKit.NSResponder.makeBaseWritingDirectionRightToLeft(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeBaseWritingDirectionRightToLeft(_:)")
+    )]
+    pub fn make_base_writing_direction_right_to_left(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSRunningApplication`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSRunningApplication"))]
-pub struct NsRunningApplication {
-    pub(crate) absent: Absent,
-}
+    /// `AppKit.NSResponder.makeTextWritingDirectionNatural(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeTextWritingDirectionNatural(_:)")
+    )]
+    pub fn make_text_writing_direction_natural(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
 
-impl Clone for NsRunningApplication {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSResponder.makeTextWritingDirectionLeftToRight(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeTextWritingDirectionLeftToRight(_:)")
+    )]
+    pub fn make_text_writing_direction_left_to_right(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.makeTextWritingDirectionRightToLeft(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeTextWritingDirectionRightToLeft(_:)")
+    )]
+    pub fn make_text_writing_direction_right_to_left(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }
 
-impl NsRunningApplication {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsResponder {
+    /// `AppKit.NSResponder.quickLookPreviewItems(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "quickLookPreviewItems(_:)"))]
+    pub fn quick_look_preview_items(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSRunningApplication`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsRunningApplication> {
-        let _ = object;
-        None
+    /// `AppKit.NSResponder.showContextMenuForSelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "showContextMenuForSelection(_:)")
+    )]
+    pub fn show_context_menu_for_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsRunningApplication) -> bool {
-        let _ = other;
+    /// `AppKit.NSResponder.restoreUserActivityState(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "restoreUserActivityState(_:)")
+    )]
+    pub fn restore_user_activity_state(&self, user_activity: &NsUserActivity) {
+        let _ = user_activity;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 }

@@ -3,163 +3,124 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiProgressView {
-    /// `UIKit.UIProgressView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiProgressView {
-        let _ = frame;
-        main.never()
-    }
-
-    /// `UIKit.UIProgressView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiProgressView> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UIProgressView.init(progressViewStyle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(progressViewStyle:)"))]
-    pub fn with_progress_view_style(
-        main: MainThread,
-        style: UiProgressViewStyle,
-    ) -> UiProgressView {
-        let _ = style;
-        main.never()
-    }
-
-    /// `UIKit.UIProgressView.progressViewStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "progressViewStyle"))]
-    pub fn progress_view_style(&self) -> UiProgressViewStyle {
+impl UiPress {
+    /// `UIKit.UIPress.timestamp`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timestamp"))]
+    pub fn timestamp(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIProgressView.progressViewStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "progressViewStyle", set))]
-    pub fn set_progress_view_style(&self, value: UiProgressViewStyle) {
-        let _ = value;
+    /// `UIKit.UIPress.phase`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "phase"))]
+    pub fn phase(&self) -> UiPressPhase {
         match self.absent {}
     }
 
-    /// `UIKit.UIProgressView.progress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "progress"))]
-    pub fn progress(&self) -> f32 {
+    /// `UIKit.UIPress.type`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "type"))]
+    pub fn type_(&self) -> UiPressPressType {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIProgressView.progress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "progress", set))]
-    pub fn set_progress(&self, value: f32) {
-        let _ = value;
+    /// `UIKit.UIPress.window`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "window"))]
+    pub fn window(&self) -> Option<UiWindow> {
         match self.absent {}
     }
 
-    /// `UIKit.UIProgressView.progressTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "progressTintColor"))]
-    pub fn progress_tint_color(&self) -> Option<UiColor> {
+    /// `UIKit.UIPress.responder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "responder"))]
+    pub fn responder(&self) -> Option<UiResponder> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIProgressView.progressTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "progressTintColor", set))]
-    pub fn set_progress_tint_color(&self, value: Option<&UiColor>) {
-        let _ = value;
+    /// `UIKit.UIPress.gestureRecognizers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gestureRecognizers"))]
+    pub fn gesture_recognizers(&self) -> Option<Vec<UiGestureRecognizer>> {
         match self.absent {}
     }
 
-    /// `UIKit.UIProgressView.trackTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trackTintColor"))]
-    pub fn track_tint_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-}
-
-impl UiProgressView {
-    /// Sets `UIKit.UIProgressView.trackTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trackTintColor", set))]
-    pub fn set_track_tint_color(&self, value: Option<&UiColor>) {
-        let _ = value;
+    /// `UIKit.UIPress.force`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "force"))]
+    pub fn force(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `UIKit.UIProgressView.progressImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "progressImage"))]
-    pub fn progress_image(&self) -> Option<UiImage> {
+    /// `UIKit.UIPress.key`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "key"))]
+    pub fn key(&self) -> Option<UiKey> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIProgressView.progressImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "progressImage", set))]
-    pub fn set_progress_image(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIProgressView.trackImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trackImage"))]
-    pub fn track_image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIProgressView.trackImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trackImage", set))]
-    pub fn set_track_image(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIProgressView.setProgress(_:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setProgress(_:animated:)"))]
-    pub fn set_progress_animated(&self, progress: f32, animated: bool) {
-        let _ = (progress, animated);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIProgressView.observedProgress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "observedProgress"))]
-    pub fn observed_progress(&self) -> Option<Progress> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIProgressView.observedProgress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "observedProgress", set))]
-    pub fn set_observed_progress(&self, value: Option<&Progress>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIProgressView.init()`.
+    /// `UIKit.UIPress.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiProgressView {
-        main.never()
+    pub fn new(platform: Platform) -> UiPress {
+        platform.never()
     }
 }
 
-/// `UIKit.UIProgressView.Style`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIProgressView.Style"))]
+/// `UIKit.UIPress.Phase`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIPress.Phase"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiProgressViewStyle(pub isize);
+pub struct UiPressPhase(pub isize);
 
-impl UiProgressViewStyle {
-    /// `UIKit.UIProgressView.Style.default`.
-    pub const DEFAULT: UiProgressViewStyle = UiProgressViewStyle(0);
+impl UiPressPhase {
+    /// `UIKit.UIPress.Phase.began`.
+    pub const BEGAN: UiPressPhase = UiPressPhase(0);
 
-    /// `UIKit.UIProgressView.Style.bar`.
-    pub const BAR: UiProgressViewStyle = UiProgressViewStyle(1);
+    /// `UIKit.UIPress.Phase.changed`.
+    pub const CHANGED: UiPressPhase = UiPressPhase(1);
+
+    /// `UIKit.UIPress.Phase.stationary`.
+    pub const STATIONARY: UiPressPhase = UiPressPhase(2);
+
+    /// `UIKit.UIPress.Phase.ended`.
+    pub const ENDED: UiPressPhase = UiPressPhase(3);
+
+    /// `UIKit.UIPress.Phase.cancelled`.
+    pub const CANCELLED: UiPressPhase = UiPressPhase(4);
 }
 
-/// `UIKit.UIPushBehavior`.
+/// `UIKit.UIPress.PressType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIPress.PressType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiPressPressType(pub isize);
+
+impl UiPressPressType {
+    /// `UIKit.UIPress.PressType.upArrow`.
+    pub const UP_ARROW: UiPressPressType = UiPressPressType(0);
+
+    /// `UIKit.UIPress.PressType.downArrow`.
+    pub const DOWN_ARROW: UiPressPressType = UiPressPressType(1);
+
+    /// `UIKit.UIPress.PressType.leftArrow`.
+    pub const LEFT_ARROW: UiPressPressType = UiPressPressType(2);
+
+    /// `UIKit.UIPress.PressType.rightArrow`.
+    pub const RIGHT_ARROW: UiPressPressType = UiPressPressType(3);
+
+    /// `UIKit.UIPress.PressType.select`.
+    pub const SELECT: UiPressPressType = UiPressPressType(4);
+
+    /// `UIKit.UIPress.PressType.menu`.
+    pub const MENU: UiPressPressType = UiPressPressType(5);
+
+    /// `UIKit.UIPress.PressType.playPause`.
+    pub const PLAY_PAUSE: UiPressPressType = UiPressPressType(6);
+}
+
+/// `UIKit.UIPressesEvent`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIPushBehavior", main_actor)
+    rydshift_tool::apple(class = "UIKit.UIPressesEvent", main_actor)
 )]
-pub struct UiPushBehavior {
+pub struct UiPressesEvent {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiPushBehavior {
+impl Clone for UiPressesEvent {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -167,10 +128,10 @@ impl Clone for UiPushBehavior {
     }
 }
 
-impl UiPushBehavior {
-    /// The value as a `UIKit.UIDynamicBehavior`, a class it descends from.
+impl UiPressesEvent {
+    /// The value as a `UIKit.UIEvent`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_dynamic_behavior(&self) -> UiDynamicBehavior {
+    pub fn as_ui_event(&self) -> UiEvent {
         match self.absent {}
     }
 
@@ -180,16 +141,52 @@ impl UiPushBehavior {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIPushBehavior`.
+    /// The value, where `object` is a `UIKit.UIPressesEvent`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiPushBehavior> {
+    pub fn downcast(object: &NsObject) -> Option<UiPressesEvent> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiPushBehavior) -> bool {
+    pub fn identical(&self, other: &UiPressesEvent) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiPressesEvent {
+    /// `UIKit.UIPressesEvent.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiPressesEvent {
+        main.never()
+    }
+}
+
+/// `any UIKit.UIPreviewActionItem`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIPreviewActionItem", main_actor)
+)]
+pub struct AnyUiPreviewActionItem {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiPreviewActionItem {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiPreviewActionItem {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiPreviewActionItem) -> bool {
         let _ = other;
         match self.absent {}
     }

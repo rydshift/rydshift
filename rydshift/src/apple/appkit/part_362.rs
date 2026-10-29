@@ -3,222 +3,203 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsSegmentedControl {
-    /// `AppKit.NSSegmentedControl.segmentCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "segmentCount"))]
-    pub fn segment_count(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSegmentedControl.segmentCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "segmentCount", set))]
-    pub fn set_segment_count(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSegmentedControl.selectedSegment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedSegment"))]
-    pub fn selected_segment(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSegmentedControl.selectedSegment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedSegment", set))]
-    pub fn set_selected_segment(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSegmentedControl.selectSegment(withTag:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectSegment(withTag:)"))]
-    pub fn select_segment(&self, tag: isize) -> bool {
-        let _ = tag;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSegmentedControl.setWidth(_:forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setWidth(_:forSegment:)"))]
-    pub fn set_width(&self, width: f64, segment: isize) {
-        let _ = (width, segment);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSegmentedControl.width(forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "width(forSegment:)"))]
-    pub fn width(&self, segment: isize) -> f64 {
-        let _ = segment;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSegmentedControl.setImage(_:forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setImage(_:forSegment:)"))]
-    pub fn set_image(&self, image: Option<&NsImage>, segment: isize) {
-        let _ = (image, segment);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSegmentedControl.image(forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "image(forSegment:)"))]
-    pub fn image(&self, segment: isize) -> Option<NsImage> {
-        let _ = segment;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSegmentedControl.setImageScaling(_:forSegment:)`.
+impl NsSearchField {
+    /// `AppKit.NSSearchField.recentsTitleMenuItemTag`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setImageScaling(_:forSegment:)")
+        rydshift_tool::apple(static_property = "recentsTitleMenuItemTag")
     )]
-    pub fn set_image_scaling(&self, scaling: NsImageScaling, segment: isize) {
-        let _ = (scaling, segment);
+    pub fn recents_title_menu_item_tag(main: MainThread) -> isize {
+        main.never()
+    }
+
+    /// `AppKit.NSSearchField.recentsMenuItemTag`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "recentsMenuItemTag"))]
+    pub fn recents_menu_item_tag(main: MainThread) -> isize {
+        main.never()
+    }
+
+    /// `AppKit.NSSearchField.clearRecentsMenuItemTag`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "clearRecentsMenuItemTag")
+    )]
+    pub fn clear_recents_menu_item_tag(main: MainThread) -> isize {
+        main.never()
+    }
+
+    /// `AppKit.NSSearchField.noRecentsMenuItemTag`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "noRecentsMenuItemTag")
+    )]
+    pub fn no_recents_menu_item_tag(main: MainThread) -> isize {
+        main.never()
+    }
+
+    /// `AppKit.NSSearchField.searchTextBounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchTextBounds"))]
+    pub fn search_text_bounds(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSearchField.searchButtonBounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchButtonBounds"))]
+    pub fn search_button_bounds(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSearchField.cancelButtonBounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cancelButtonBounds"))]
+    pub fn cancel_button_bounds(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSearchField.recentSearches`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "recentSearches"))]
+    pub fn recent_searches(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSearchField.recentSearches`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "recentSearches", set))]
+    pub fn set_recent_searches(&self, value: &[&str]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSearchField.searchMenuTemplate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchMenuTemplate"))]
+    pub fn search_menu_template(&self) -> Option<NsMenu> {
         match self.absent {}
     }
 }
 
-impl NsSegmentedControl {
-    /// `AppKit.NSSegmentedControl.imageScaling(forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "imageScaling(forSegment:)"))]
-    pub fn image_scaling(&self, segment: isize) -> NsImageScaling {
-        let _ = segment;
+impl NsSearchField {
+    /// Sets `AppKit.NSSearchField.searchMenuTemplate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchMenuTemplate", set))]
+    pub fn set_search_menu_template(&self, value: Option<&NsMenu>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSegmentedControl.setLabel(_:forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setLabel(_:forSegment:)"))]
-    pub fn set_label(&self, label: &str, segment: isize) {
-        let _ = (label, segment);
+    /// `AppKit.NSSearchField.sendsWholeSearchString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sendsWholeSearchString"))]
+    pub fn sends_whole_search_string(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSSegmentedControl.label(forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "label(forSegment:)"))]
-    pub fn label(&self, segment: isize) -> Option<String> {
-        let _ = segment;
+    /// Sets `AppKit.NSSearchField.sendsWholeSearchString`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "sendsWholeSearchString", set)
+    )]
+    pub fn set_sends_whole_search_string(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSegmentedControl.setMenu(_:forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setMenu(_:forSegment:)"))]
-    pub fn set_menu(&self, menu: Option<&NsMenu>, segment: isize) {
-        let _ = (menu, segment);
+    /// `AppKit.NSSearchField.maximumRecents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumRecents"))]
+    pub fn maximum_recents(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSSegmentedControl.menu(forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "menu(forSegment:)"))]
-    pub fn menu(&self, segment: isize) -> Option<NsMenu> {
-        let _ = segment;
+    /// Sets `AppKit.NSSearchField.maximumRecents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumRecents", set))]
+    pub fn set_maximum_recents(&self, value: isize) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSegmentedControl.setSelected(_:forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSelected(_:forSegment:)"))]
-    pub fn set_selected(&self, selected: bool, segment: isize) {
-        let _ = (selected, segment);
+    /// `AppKit.NSSearchField.sendsSearchStringImmediately`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "sendsSearchStringImmediately")
+    )]
+    pub fn sends_search_string_immediately(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSSegmentedControl.isSelected(forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isSelected(forSegment:)"))]
-    pub fn is_selected(&self, segment: isize) -> bool {
-        let _ = segment;
+    /// Sets `AppKit.NSSearchField.sendsSearchStringImmediately`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "sendsSearchStringImmediately", set)
+    )]
+    pub fn set_sends_search_string_immediately(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSegmentedControl.setEnabled(_:forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setEnabled(_:forSegment:)"))]
-    pub fn set_enabled(&self, enabled: bool, segment: isize) {
-        let _ = (enabled, segment);
+    /// `AppKit.NSSearchField.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsSearchFieldDelegate> {
         match self.absent {}
     }
 
-    /// `AppKit.NSSegmentedControl.isEnabled(forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEnabled(forSegment:)"))]
-    pub fn is_enabled(&self, segment: isize) -> bool {
-        let _ = segment;
+    /// Sets `AppKit.NSSearchField.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyNsSearchFieldDelegate>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSegmentedControl.setToolTip(_:forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setToolTip(_:forSegment:)"))]
-    pub fn set_tool_tip(&self, tool_tip: Option<&str>, segment: isize) {
-        let _ = (tool_tip, segment);
-        match self.absent {}
+    /// `AppKit.NSSearchField.init(labelWithString:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(labelWithString:)"))]
+    pub fn with_label_with_string(main: MainThread, string_value: &str) -> NsSearchField {
+        let _ = string_value;
+        main.never()
     }
 }
 
-impl NsSegmentedControl {
-    /// `AppKit.NSSegmentedControl.toolTip(forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toolTip(forSegment:)"))]
-    pub fn tool_tip(&self, segment: isize) -> Option<String> {
-        let _ = segment;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSegmentedControl.setTag(_:forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setTag(_:forSegment:)"))]
-    pub fn set_tag(&self, tag: isize, segment: isize) {
-        let _ = (tag, segment);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSegmentedControl.tag(forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tag(forSegment:)"))]
-    pub fn tag(&self, segment: isize) -> isize {
-        let _ = segment;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSegmentedControl.setShowsMenuIndicator(_:forSegment:)`.
+impl NsSearchField {
+    /// `AppKit.NSSearchField.init(wrappingLabelWithString:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setShowsMenuIndicator(_:forSegment:)")
+        rydshift_tool::apple(init = "init(wrappingLabelWithString:)")
     )]
-    pub fn set_shows_menu_indicator(&self, shows_menu_indicator: bool, segment: isize) {
-        let _ = (shows_menu_indicator, segment);
-        match self.absent {}
+    pub fn with_wrapping_label_with_string(main: MainThread, string_value: &str) -> NsSearchField {
+        let _ = string_value;
+        main.never()
     }
 
-    /// `AppKit.NSSegmentedControl.showsMenuIndicator(forSegment:)`.
+    /// `AppKit.NSSearchField.init(labelWithAttributedString:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "showsMenuIndicator(forSegment:)")
+        rydshift_tool::apple(init = "init(labelWithAttributedString:)")
     )]
-    pub fn shows_menu_indicator(&self, segment: isize) -> bool {
-        let _ = segment;
-        match self.absent {}
+    pub fn with_label_with_attributed_string(
+        main: MainThread,
+        attributed_string_value: &NsAttributedString,
+    ) -> NsSearchField {
+        let _ = attributed_string_value;
+        main.never()
     }
 
-    /// `AppKit.NSSegmentedControl.segmentStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "segmentStyle"))]
-    pub fn segment_style(&self) -> NsSegmentedControlStyle {
-        match self.absent {}
+    /// `AppKit.NSSearchField.init(string:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
+    pub fn with_string(main: MainThread, string_value: &str) -> NsSearchField {
+        let _ = string_value;
+        main.never()
     }
 
-    /// Sets `AppKit.NSSegmentedControl.segmentStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "segmentStyle", set))]
-    pub fn set_segment_style(&self, value: NsSegmentedControlStyle) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSSearchField.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsSearchField {
+        let _ = frame_rect;
+        main.never()
     }
 
-    /// `AppKit.NSSegmentedControl.isSpringLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded"))]
-    pub fn is_spring_loaded(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSSearchField.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsSearchField> {
+        let _ = coder;
+        main.never()
     }
 
-    /// Sets `AppKit.NSSegmentedControl.isSpringLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded", set))]
-    pub fn set_is_spring_loaded(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSegmentedControl.trackingMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trackingMode"))]
-    pub fn tracking_mode(&self) -> NsSegmentedControlSwitchTracking {
-        match self.absent {}
+    /// `AppKit.NSSearchField.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsSearchField {
+        main.never()
     }
 }

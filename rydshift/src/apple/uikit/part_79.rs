@@ -3,170 +3,224 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiBarButtonItem {
-    /// `UIKit.UIBarButtonItem.init(systemItem:primaryAction:menu:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(systemItem:primaryAction:menu:)")
-    )]
-    pub fn with_system_item_primary_action_menu(
-        main: MainThread,
-        system_item: UiBarButtonItemSystemItem,
-        primary_action: Option<&UiAction>,
-        menu: Option<&UiMenu>,
-    ) -> UiBarButtonItem {
-        let _ = (system_item, primary_action, menu);
+impl UiBarAppearance {
+    /// `UIKit.UIBarAppearance.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiBarAppearance {
         main.never()
     }
 
-    /// `UIKit.UIBarButtonItem.init(title:image:primaryAction:menu:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(title:image:primaryAction:menu:)")
-    )]
-    pub fn with_title_image_primary_action_menu(
-        main: MainThread,
-        title: Option<&str>,
-        image: Option<&UiImage>,
-        primary_action: Option<&UiAction>,
-        menu: Option<&UiMenu>,
-    ) -> UiBarButtonItem {
-        let _ = (title, image, primary_action, menu);
+    /// `UIKit.UIBarAppearance.init(idiom:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(idiom:)"))]
+    pub fn with_idiom(main: MainThread, idiom: UiUserInterfaceIdiom) -> UiBarAppearance {
+        let _ = idiom;
         main.never()
     }
 
-    /// `UIKit.UIBarButtonItem.creatingOptionalGroup(customizationIdentifier:isInDefaultCustomization:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "creatingOptionalGroup(customizationIdentifier:isInDefaultCustomization:)"
-        )
-    )]
-    pub fn creating_optional_group(
-        &self,
-        customization_identifier: &str,
-        is_in_default_customization: bool,
-    ) -> UiBarButtonItemGroup {
-        let _ = (customization_identifier, is_in_default_customization);
+    /// `UIKit.UIBarAppearance.idiom`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "idiom"))]
+    pub fn idiom(&self) -> UiUserInterfaceIdiom {
         match self.absent {}
     }
 
-    /// `UIKit.UIBarButtonItem.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiBarButtonItem {
+    /// `UIKit.UIBarAppearance.init(barAppearance:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(barAppearance:)"))]
+    pub fn with_bar_appearance(
+        main: MainThread,
+        bar_appearance: &UiBarAppearance,
+    ) -> UiBarAppearance {
+        let _ = bar_appearance;
         main.never()
     }
 
-    /// `UIKit.UIBarButtonItem.init(coder:)`.
+    /// `UIKit.UIBarAppearance.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiBarButtonItem> {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> UiBarAppearance {
         let _ = coder;
         main.never()
     }
 
-    /// `UIKit.UIBarButtonItem.init(customView:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(customView:)"))]
-    pub fn with_custom_view(main: MainThread, custom_view: &UiView) -> UiBarButtonItem {
-        let _ = custom_view;
-        main.never()
+    /// `UIKit.UIBarAppearance.copy()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "copy()"))]
+    pub fn copy(&self) -> UiBarAppearance {
+        match self.absent {}
     }
 
-    /// `UIKit.UIBarButtonItem.fixedSpace(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "fixedSpace(_:)"))]
-    pub fn fixed_space_f64(main: MainThread, width: f64) -> UiBarButtonItem {
-        let _ = width;
-        main.never()
-    }
-
-    /// `UIKit.UIBarButtonItem.flexibleSpace()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "flexibleSpace()"))]
-    pub fn flexible_space(main: MainThread) -> UiBarButtonItem {
-        main.never()
-    }
-
-    /// `UIKit.UIBarButtonItem.fixedSpace()`.
+    /// `UIKit.UIBarAppearance.configureWithDefaultBackground()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_method = "fixedSpace()",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(method = "configureWithDefaultBackground()")
     )]
-    pub fn fixed_space(main: MainThread, since: SinceIos26_0Catalyst26_0) -> UiBarButtonItem {
-        let _ = since;
-        main.never()
+    pub fn configure_with_default_background(&self) {
+        match self.absent {}
     }
 
-    /// `UIKit.UIBarButtonItem.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
-    pub fn style(&self) -> UiBarButtonItemStyle {
+    /// `UIKit.UIBarAppearance.configureWithOpaqueBackground()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "configureWithOpaqueBackground()")
+    )]
+    pub fn configure_with_opaque_background(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarAppearance.configureWithTransparentBackground()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "configureWithTransparentBackground()")
+    )]
+    pub fn configure_with_transparent_background(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarAppearance.backgroundEffect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundEffect"))]
+    pub fn background_effect(&self) -> Option<UiBlurEffect> {
+        match self.absent {}
+    }
+}
+
+impl UiBarAppearance {
+    /// Sets `UIKit.UIBarAppearance.backgroundEffect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundEffect", set))]
+    pub fn set_background_effect(&self, value: Option<&UiBlurEffect>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarAppearance.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarAppearance.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarAppearance.backgroundImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundImage"))]
+    pub fn background_image(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarAppearance.backgroundImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundImage", set))]
+    pub fn set_background_image(&self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarAppearance.backgroundImageContentMode`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "backgroundImageContentMode")
+    )]
+    pub fn background_image_content_mode(&self) -> UiViewContentMode {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarAppearance.backgroundImageContentMode`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "backgroundImageContentMode", set)
+    )]
+    pub fn set_background_image_content_mode(&self, value: UiViewContentMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarAppearance.shadowColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowColor"))]
+    pub fn shadow_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarAppearance.shadowColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowColor", set))]
+    pub fn set_shadow_color(&self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarAppearance.shadowImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowImage"))]
+    pub fn shadow_image(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+}
+
+impl UiBarAppearance {
+    /// Sets `UIKit.UIBarAppearance.shadowImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowImage", set))]
+    pub fn set_shadow_image(&self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarAppearance.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarAppearance.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(main: MainThread) -> bool {
+        main.never()
+    }
+}
+
+/// `UIKit.UIBarButtonItem`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIBarButtonItem", main_actor)
+)]
+pub struct UiBarButtonItem {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiBarButtonItem {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
 impl UiBarButtonItem {
-    /// Sets `UIKit.UIBarButtonItem.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
-    pub fn set_style(&self, value: UiBarButtonItemStyle) {
-        let _ = value;
+    /// The value as a `UIKit.UIBarItem`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_bar_item(&self) -> UiBarItem {
         match self.absent {}
     }
 
-    /// `UIKit.UIBarButtonItem.width`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "width"))]
-    pub fn width(&self) -> f64 {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIBarButtonItem.width`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "width", set))]
-    pub fn set_width(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UIBarButtonItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiBarButtonItem> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UIBarButtonItem.customView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customView"))]
-    pub fn custom_view(&self) -> Option<UiView> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarButtonItem.customView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customView", set))]
-    pub fn set_custom_view(&self, value: Option<&UiView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarButtonItem.primaryAction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryAction"))]
-    pub fn primary_action(&self) -> Option<UiAction> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarButtonItem.primaryAction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryAction", set))]
-    pub fn set_primary_action(&self, value: Option<&UiAction>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarButtonItem.menu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu"))]
-    pub fn menu(&self) -> Option<UiMenu> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarButtonItem.menu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu", set))]
-    pub fn set_menu(&self, value: Option<&UiMenu>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarButtonItem.preferredMenuElementOrder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredMenuElementOrder"))]
-    pub fn preferred_menu_element_order(&self) -> UiContextMenuConfigurationElementOrder {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiBarButtonItem) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

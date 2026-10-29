@@ -3,245 +3,224 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiScrollView {
-    /// `UIKit.UIScrollView.bounces`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounces"))]
-    pub fn bounces(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIScrollView.bounces`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounces", set))]
-    pub fn set_bounces(&self, value: bool) {
+impl UiScene {
+    /// Sets `UIKit.UIScene.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
+    pub fn set_title(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIScrollView.bouncesHorizontally`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bouncesHorizontally"))]
-    pub fn bounces_horizontally(&self) -> bool {
+    /// `UIKit.UIScene.subtitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle"))]
+    pub fn subtitle(&self) -> String {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIScrollView.bouncesHorizontally`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bouncesHorizontally", set))]
-    pub fn set_bounces_horizontally(&self, value: bool) {
+    /// Sets `UIKit.UIScene.subtitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle", set))]
+    pub fn set_subtitle(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIScrollView.bouncesVertically`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bouncesVertically"))]
-    pub fn bounces_vertically(&self) -> bool {
+    /// `UIKit.UIScene.activationConditions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "activationConditions"))]
+    pub fn activation_conditions(&self) -> UiSceneActivationConditions {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIScrollView.bouncesVertically`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bouncesVertically", set))]
-    pub fn set_bounces_vertically(&self, value: bool) {
+    /// Sets `UIKit.UIScene.activationConditions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "activationConditions", set))]
+    pub fn set_activation_conditions(&self, value: &UiSceneActivationConditions) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIScrollView.alwaysBounceVertical`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alwaysBounceVertical"))]
-    pub fn always_bounce_vertical(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIScrollView.alwaysBounceVertical`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alwaysBounceVertical", set))]
-    pub fn set_always_bounce_vertical(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScrollView.alwaysBounceHorizontal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alwaysBounceHorizontal"))]
-    pub fn always_bounce_horizontal(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIScrollView.alwaysBounceHorizontal`.
+    /// `UIKit.UIScene.willConnectNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "alwaysBounceHorizontal", set)
+        rydshift_tool::apple(static_property = "willConnectNotification")
     )]
-    pub fn set_always_bounce_horizontal(&self, value: bool) {
-        let _ = value;
+    pub fn will_connect_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIScene.didDisconnectNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didDisconnectNotification")
+    )]
+    pub fn did_disconnect_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIScene.didActivateNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didActivateNotification")
+    )]
+    pub fn did_activate_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIScene.willDeactivateNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willDeactivateNotification")
+    )]
+    pub fn will_deactivate_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIScene.willEnterForegroundNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willEnterForegroundNotification")
+    )]
+    pub fn will_enter_foreground_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+}
+
+impl UiScene {
+    /// `UIKit.UIScene.didEnterBackgroundNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didEnterBackgroundNotification")
+    )]
+    pub fn did_enter_background_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIScene.pointerLockState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pointerLockState"))]
+    pub fn pointer_lock_state(&self) -> Option<UiPointerLockState> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScene.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiScene {
+        main.never()
+    }
+}
+
+/// `UIKit.UISceneActivationConditions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UISceneActivationConditions", main_actor)
+)]
+pub struct UiSceneActivationConditions {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiSceneActivationConditions {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiScrollView {
-    /// `UIKit.UIScrollView.isPagingEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPagingEnabled"))]
-    pub fn is_paging_enabled(&self) -> bool {
+impl UiSceneActivationConditions {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIScrollView.isPagingEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPagingEnabled", set))]
-    pub fn set_is_paging_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UISceneActivationConditions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiSceneActivationConditions> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UIScrollView.isScrollEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isScrollEnabled"))]
-    pub fn is_scroll_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIScrollView.isScrollEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isScrollEnabled", set))]
-    pub fn set_is_scroll_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScrollView.transfersHorizontalScrollingToParent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "transfersHorizontalScrollingToParent")
-    )]
-    pub fn transfers_horizontal_scrolling_to_parent(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIScrollView.transfersHorizontalScrollingToParent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "transfersHorizontalScrollingToParent", set)
-    )]
-    pub fn set_transfers_horizontal_scrolling_to_parent(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScrollView.transfersVerticalScrollingToParent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "transfersVerticalScrollingToParent")
-    )]
-    pub fn transfers_vertical_scrolling_to_parent(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIScrollView.transfersVerticalScrollingToParent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "transfersVerticalScrollingToParent", set)
-    )]
-    pub fn set_transfers_vertical_scrolling_to_parent(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScrollView.showsVerticalScrollIndicator`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "showsVerticalScrollIndicator")
-    )]
-    pub fn shows_vertical_scroll_indicator(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIScrollView.showsVerticalScrollIndicator`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "showsVerticalScrollIndicator", set)
-    )]
-    pub fn set_shows_vertical_scroll_indicator(&self, value: bool) {
-        let _ = value;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiSceneActivationConditions) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl UiScrollView {
-    /// `UIKit.UIScrollView.showsHorizontalScrollIndicator`.
+impl UiSceneActivationConditions {
+    /// `UIKit.UISceneActivationConditions.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiSceneActivationConditions {
+        main.never()
+    }
+
+    /// `UIKit.UISceneActivationConditions.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(
+        main: MainThread,
+        a_decoder: &NsCoder,
+    ) -> Option<UiSceneActivationConditions> {
+        let _ = a_decoder;
+        main.never()
+    }
+
+    /// `UIKit.UISceneActivationConditions.canActivateForTargetContentIdentifierPredicate`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "showsHorizontalScrollIndicator")
+        rydshift_tool::apple(property = "canActivateForTargetContentIdentifierPredicate")
     )]
-    pub fn shows_horizontal_scroll_indicator(&self) -> bool {
+    pub fn can_activate_for_target_content_identifier_predicate(&self) -> NsPredicate {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIScrollView.showsHorizontalScrollIndicator`.
+    /// Sets `UIKit.UISceneActivationConditions.canActivateForTargetContentIdentifierPredicate`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "showsHorizontalScrollIndicator", set)
+        rydshift_tool::apple(property = "canActivateForTargetContentIdentifierPredicate", set)
     )]
-    pub fn set_shows_horizontal_scroll_indicator(&self, value: bool) {
+    pub fn set_can_activate_for_target_content_identifier_predicate(&self, value: &NsPredicate) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIScrollView.indicatorStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indicatorStyle"))]
-    pub fn indicator_style(&self) -> UiScrollViewIndicatorStyle {
+    /// `UIKit.UISceneActivationConditions.prefersToActivateForTargetContentIdentifierPredicate`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "prefersToActivateForTargetContentIdentifierPredicate")
+    )]
+    pub fn prefers_to_activate_for_target_content_identifier_predicate(&self) -> NsPredicate {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIScrollView.indicatorStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indicatorStyle", set))]
-    pub fn set_indicator_style(&self, value: UiScrollViewIndicatorStyle) {
+    /// Sets `UIKit.UISceneActivationConditions.prefersToActivateForTargetContentIdentifierPredicate`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "prefersToActivateForTargetContentIdentifierPredicate",
+            set
+        )
+    )]
+    pub fn set_prefers_to_activate_for_target_content_identifier_predicate(
+        &self,
+        value: &NsPredicate,
+    ) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIScrollView.verticalScrollIndicatorInsets`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "verticalScrollIndicatorInsets")
-    )]
-    pub fn vertical_scroll_indicator_insets(&self) -> UiEdgeInsets {
+    /// `UIKit.UISceneActivationConditions.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIScrollView.verticalScrollIndicatorInsets`.
+    /// `UIKit.UISceneActivationConditions.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "verticalScrollIndicatorInsets", set)
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn set_vertical_scroll_indicator_insets(&self, value: UiEdgeInsets) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScrollView.horizontalScrollIndicatorInsets`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "horizontalScrollIndicatorInsets")
-    )]
-    pub fn horizontal_scroll_indicator_insets(&self) -> UiEdgeInsets {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIScrollView.horizontalScrollIndicatorInsets`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "horizontalScrollIndicatorInsets", set)
-    )]
-    pub fn set_horizontal_scroll_indicator_insets(&self, value: UiEdgeInsets) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScrollView.scrollIndicatorInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollIndicatorInsets"))]
-    pub fn scroll_indicator_insets(&self) -> UiEdgeInsets {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIScrollView.scrollIndicatorInsets`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "scrollIndicatorInsets", set)
-    )]
-    pub fn set_scroll_indicator_insets(&self, value: UiEdgeInsets) {
-        let _ = value;
-        match self.absent {}
+    pub fn supports_secure_coding(main: MainThread) -> bool {
+        main.never()
     }
 }

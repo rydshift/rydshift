@@ -3,173 +3,192 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCellAccessoryPopUpMenuOptions {
-    /// `UIKit.UICellAccessory.PopUpMenuOptions.isHidden`.
+impl UiCellAccessoryInsertOptions {
+    /// `UIKit.UICellAccessory.InsertOptions.isHidden`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
     pub fn is_hidden(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICellAccessory.PopUpMenuOptions.isHidden`.
+    /// Sets `UIKit.UICellAccessory.InsertOptions.isHidden`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
     pub fn set_is_hidden(&mut self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICellAccessory.PopUpMenuOptions.tintColor`.
+    /// `UIKit.UICellAccessory.InsertOptions.tintColor`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
     pub fn tint_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICellAccessory.PopUpMenuOptions.tintColor`.
+    /// Sets `UIKit.UICellAccessory.InsertOptions.tintColor`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
     pub fn set_tint_color(&mut self, value: Option<&UiColor>) {
         let _ = value;
         match self.absent {}
     }
+
+    /// `UIKit.UICellAccessory.InsertOptions.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICellAccessory.InsertOptions.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&mut self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
 }
 
-/// `UIKit.UICellAccessory.ReorderOptions`.
+/// `UIKit.UICellAccessory.LabelOptions`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.UICellAccessory.ReorderOptions")
+    rydshift_tool::apple(structure = "UIKit.UICellAccessory.LabelOptions")
 )]
-pub struct UiCellAccessoryReorderOptions {
+pub struct UiCellAccessoryLabelOptions {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiCellAccessoryReorderOptions {
+impl Clone for UiCellAccessoryLabelOptions {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiCellAccessoryReorderOptions {
-    /// `UIKit.UICellAccessory.ReorderOptions.isHidden`.
+impl UiCellAccessoryLabelOptions {
+    /// `UIKit.UICellAccessory.LabelOptions.isHidden`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
     pub fn is_hidden(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICellAccessory.ReorderOptions.isHidden`.
+    /// Sets `UIKit.UICellAccessory.LabelOptions.isHidden`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
     pub fn set_is_hidden(&mut self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICellAccessory.ReorderOptions.tintColor`.
+    /// `UIKit.UICellAccessory.LabelOptions.tintColor`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
     pub fn tint_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICellAccessory.ReorderOptions.tintColor`.
+    /// Sets `UIKit.UICellAccessory.LabelOptions.tintColor`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
     pub fn set_tint_color(&mut self, value: Option<&UiColor>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICellAccessory.ReorderOptions.showsVerticalSeparator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsVerticalSeparator"))]
-    pub fn shows_vertical_separator(&self) -> bool {
+    /// `UIKit.UICellAccessory.LabelOptions.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
+    pub fn font(&self) -> UiFont {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICellAccessory.ReorderOptions.showsVerticalSeparator`.
+    /// Sets `UIKit.UICellAccessory.LabelOptions.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
+    pub fn set_font(&mut self, value: &UiFont) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICellAccessory.LabelOptions.adjustsFontForContentSizeCategory`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "showsVerticalSeparator", set)
+        rydshift_tool::apple(property = "adjustsFontForContentSizeCategory")
     )]
-    pub fn set_shows_vertical_separator(&mut self, value: bool) {
+    pub fn adjusts_font_for_content_size_category(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICellAccessory.LabelOptions.adjustsFontForContentSizeCategory`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "adjustsFontForContentSizeCategory", set)
+    )]
+    pub fn set_adjusts_font_for_content_size_category(&mut self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 }
 
-/// `UIKit.UICellConfigurationState`.
+/// `UIKit.UICellAccessory.MultiselectOptions`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.UICellConfigurationState")
+    rydshift_tool::apple(structure = "UIKit.UICellAccessory.MultiselectOptions")
 )]
-pub struct UiCellConfigurationState {
+pub struct UiCellAccessoryMultiselectOptions {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiCellConfigurationState {
+impl Clone for UiCellAccessoryMultiselectOptions {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiCellConfigurationState {
-    /// `UIKit.UICellConfigurationState.traitCollection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitCollection"))]
-    pub fn trait_collection(&self) -> UiTraitCollection {
+impl UiCellAccessoryMultiselectOptions {
+    /// `UIKit.UICellAccessory.MultiselectOptions.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICellConfigurationState.traitCollection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitCollection", set))]
-    pub fn set_trait_collection(&mut self, value: &UiTraitCollection) {
+    /// Sets `UIKit.UICellAccessory.MultiselectOptions.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&mut self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICellConfigurationState.isDisabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDisabled"))]
-    pub fn is_disabled(&self) -> bool {
+    /// `UIKit.UICellAccessory.MultiselectOptions.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
+    pub fn tint_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICellConfigurationState.isDisabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDisabled", set))]
-    pub fn set_is_disabled(&mut self, value: bool) {
+    /// Sets `UIKit.UICellAccessory.MultiselectOptions.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
+    pub fn set_tint_color(&mut self, value: Option<&UiColor>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICellConfigurationState.isHighlighted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted"))]
-    pub fn is_highlighted(&self) -> bool {
+    /// `UIKit.UICellAccessory.MultiselectOptions.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICellConfigurationState.isHighlighted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted", set))]
-    pub fn set_is_highlighted(&mut self, value: bool) {
+    /// Sets `UIKit.UICellAccessory.MultiselectOptions.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&mut self, value: Option<&UiColor>) {
         let _ = value;
         match self.absent {}
     }
+}
 
-    /// `UIKit.UICellConfigurationState.isSelected`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected"))]
-    pub fn is_selected(&self) -> bool {
-        match self.absent {}
-    }
+/// `UIKit.UICellAccessory.OutlineDisclosureOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UICellAccessory.OutlineDisclosureOptions")
+)]
+pub struct UiCellAccessoryOutlineDisclosureOptions {
+    pub(crate) absent: Absent,
+}
 
-    /// Sets `UIKit.UICellConfigurationState.isSelected`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected", set))]
-    pub fn set_is_selected(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICellConfigurationState.isFocused`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFocused"))]
-    pub fn is_focused(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICellConfigurationState.isFocused`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFocused", set))]
-    pub fn set_is_focused(&mut self, value: bool) {
-        let _ = value;
+impl Clone for UiCellAccessoryOutlineDisclosureOptions {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

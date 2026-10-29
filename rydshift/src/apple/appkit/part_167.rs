@@ -4,232 +4,187 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsDocument {
-    /// `AppKit.NSDocument.defaultDraftName()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "defaultDraftName()"))]
-    pub fn default_draft_name(&self) -> String {
+    /// `AppKit.NSDocument.fileModificationDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileModificationDate"))]
+    pub fn file_modification_date(&self) -> Option<Date> {
         match self.absent {}
     }
 
-    /// `AppKit.NSDocument.windowForSheet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windowForSheet"))]
-    pub fn window_for_sheet(&self) -> Option<NsWindow> {
+    /// Sets `AppKit.NSDocument.fileModificationDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileModificationDate", set))]
+    pub fn set_file_modification_date(&self, value: Option<&Date>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSDocument.readableTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "readableTypes"))]
-    pub fn readable_types(main: MainThread) -> Vec<String> {
-        main.never()
-    }
-
-    /// `AppKit.NSDocument.writableTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "writableTypes"))]
-    pub fn writable_types(main: MainThread) -> Vec<String> {
-        main.never()
-    }
-
-    /// `AppKit.NSDocument.isNativeType(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "isNativeType(_:)"))]
-    pub fn is_native_type(main: MainThread, type_: &str) -> bool {
-        let _ = type_;
-        main.never()
-    }
-
-    /// `AppKit.NSDocument.writableTypes(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writableTypes(for:)"))]
-    pub fn writable_types_for(&self, save_operation: NsDocumentSaveOperationType) -> Vec<String> {
-        let _ = save_operation;
+    /// `AppKit.NSDocument.isDraft`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDraft"))]
+    pub fn is_draft(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSDocument.fileNameExtension(forType:saveOperation:)`.
+    /// Sets `AppKit.NSDocument.isDraft`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDraft", set))]
+    pub fn set_is_draft(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.continueActivity(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "fileNameExtension(forType:saveOperation:)")
+        rydshift_tool::apple(method = "continueActivity(_:)", callback = "during")
     )]
-    pub fn file_name_extension(
+    pub fn continue_activity(&self, block: Box<dyn FnMut()>) {
+        let _ = block;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.continueAsynchronousWorkOnMainThread(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "continueAsynchronousWorkOnMainThread(_:)",
+            callback = "main"
+        )
+    )]
+    pub fn continue_asynchronous_work_on_main_thread(&self, block: Box<dyn FnMut()>) {
+        let _ = block;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.performSynchronousFileAccess(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "performSynchronousFileAccess(_:)", callback = "during")
+    )]
+    pub fn perform_synchronous_file_access(&self, block: Box<dyn FnMut()>) {
+        let _ = block;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.revertToSaved(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "revertToSaved(_:)"))]
+    pub fn revert_to_saved(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.revert(toContentsOf:ofType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "revert(toContentsOf:ofType:)", throws)
+    )]
+    pub fn revert(&self, url: &Url, type_name: &str) -> Result<(), Error> {
+        let _ = (url, type_name);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.read(from:ofType:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "read(from:ofType:)", throws))]
+    pub fn read_from_of_type_url(&self, url: &Url, type_name: &str) -> Result<(), Error> {
+        let _ = (url, type_name);
+        match self.absent {}
+    }
+}
+
+impl NsDocument {
+    /// `AppKit.NSDocument.read(from:ofType:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "read(from:ofType:)", throws))]
+    pub fn read_from_of_type_file_wrapper(
         &self,
+        file_wrapper: &FileWrapper,
+        type_name: &str,
+    ) -> Result<(), Error> {
+        let _ = (file_wrapper, type_name);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.read(from:ofType:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "read(from:ofType:)", throws))]
+    pub fn read_from_of_type_u8(&self, data: &[u8], type_name: &str) -> Result<(), Error> {
+        let _ = (data, type_name);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.isEntireFileLoaded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEntireFileLoaded"))]
+    pub fn is_entire_file_loaded(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.write(to:ofType:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "write(to:ofType:)", throws))]
+    pub fn write_to_of_type(&self, url: &Url, type_name: &str) -> Result<(), Error> {
+        let _ = (url, type_name);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.fileWrapper(ofType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "fileWrapper(ofType:)", throws)
+    )]
+    pub fn file_wrapper(&self, type_name: &str) -> Result<FileWrapper, Error> {
+        let _ = type_name;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.data(ofType:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "data(ofType:)", throws))]
+    pub fn data(&self, type_name: &str) -> Result<Vec<u8>, Error> {
+        let _ = type_name;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.unblockUserInteraction()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unblockUserInteraction()"))]
+    pub fn unblock_user_interaction(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.autosavingIsImplicitlyCancellable`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "autosavingIsImplicitlyCancellable")
+    )]
+    pub fn autosaving_is_implicitly_cancellable(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.writeSafely(to:ofType:for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "writeSafely(to:ofType:for:)", throws)
+    )]
+    pub fn write_safely(
+        &self,
+        url: &Url,
         type_name: &str,
         save_operation: NsDocumentSaveOperationType,
-    ) -> Option<String> {
-        let _ = (type_name, save_operation);
+    ) -> Result<(), Error> {
+        let _ = (url, type_name, save_operation);
         match self.absent {}
     }
 
-    /// `AppKit.NSDocument.validateUserInterfaceItem(_:)`.
+    /// `AppKit.NSDocument.write(to:ofType:for:originalContentsURL:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "validateUserInterfaceItem(_:)")
+        rydshift_tool::apple(method = "write(to:ofType:for:originalContentsURL:)", throws)
     )]
-    pub fn validate_user_interface_item(&self, item: &AnyNsValidatedUserInterfaceItem) -> bool {
-        let _ = item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.usesUbiquitousStorage`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "usesUbiquitousStorage")
-    )]
-    pub fn uses_ubiquitous_storage(main: MainThread) -> bool {
-        main.never()
-    }
-
-    /// `AppKit.NSDocument.presentedItemURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentedItemURL"))]
-    pub fn presented_item_url(&self) -> Option<Url> {
+    pub fn write_to_of_type_for_original_contents_url(
+        &self,
+        url: &Url,
+        type_name: &str,
+        save_operation: NsDocumentSaveOperationType,
+        absolute_original_contents_url: Option<&Url>,
+    ) -> Result<(), Error> {
+        let _ = (
+            url,
+            type_name,
+            save_operation,
+            absolute_original_contents_url,
+        );
         match self.absent {}
     }
 }
-
-impl NsDocument {
-    /// `AppKit.NSDocument.presentedItemDidMove(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidMove(to:)"))]
-    pub fn presented_item_did_move(&self, new_url: &Url) {
-        let _ = new_url;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.presentedItemDidChange()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidChange()"))]
-    pub fn presented_item_did_change(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.presentedItemDidGain(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidGain(_:)"))]
-    pub fn presented_item_did_gain(&self, version: &NsFileVersion) {
-        let _ = version;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.presentedItemDidLose(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidLose(_:)"))]
-    pub fn presented_item_did_lose(&self, version: &NsFileVersion) {
-        let _ = version;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.presentedItemDidResolveConflict(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentedItemDidResolveConflict(_:)")
-    )]
-    pub fn presented_item_did_resolve_conflict(&self, version: &NsFileVersion) {
-        let _ = version;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.objectDidBeginEditing(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "objectDidBeginEditing(_:)"))]
-    pub fn object_did_begin_editing(&self, editor: &AnyNsEditor) {
-        let _ = editor;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.objectDidEndEditing(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "objectDidEndEditing(_:)"))]
-    pub fn object_did_end_editing(&self, editor: &AnyNsEditor) {
-        let _ = editor;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.validateMenuItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateMenuItem(_:)"))]
-    pub fn validate_menu_item(&self, menu_item: &NsMenuItem) -> bool {
-        let _ = menu_item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.restoreUserActivityState(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "restoreUserActivityState(_:)")
-    )]
-    pub fn restore_user_activity_state(&self, user_activity: &NsUserActivity) {
-        let _ = user_activity;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.presentedItemOperationQueue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "presentedItemOperationQueue")
-    )]
-    pub fn presented_item_operation_queue(&self) -> OperationQueue {
-        match self.absent {}
-    }
-}
-
-impl NsDocument {
-    /// `AppKit.NSDocument.primaryPresentedItemURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryPresentedItemURL"))]
-    pub fn primary_presented_item_url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.presentedSubitemDidAppear(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentedSubitemDidAppear(at:)")
-    )]
-    pub fn presented_subitem_did_appear(&self, url: &Url) {
-        let _ = url;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.presentedSubitem(at:didMoveTo:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentedSubitem(at:didMoveTo:)")
-    )]
-    pub fn presented_subitem_at_did_move_to(&self, old_url: &Url, new_url: &Url) {
-        let _ = (old_url, new_url);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.presentedSubitemDidChange(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentedSubitemDidChange(at:)")
-    )]
-    pub fn presented_subitem_did_change(&self, url: &Url) {
-        let _ = url;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.presentedSubitem(at:didGain:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentedSubitem(at:didGain:)")
-    )]
-    pub fn presented_subitem_at_did_gain(&self, url: &Url, version: &NsFileVersion) {
-        let _ = (url, version);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.presentedSubitem(at:didLose:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentedSubitem(at:didLose:)")
-    )]
-    pub fn presented_subitem_at_did_lose(&self, url: &Url, version: &NsFileVersion) {
-        let _ = (url, version);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.presentedSubitem(at:didResolve:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentedSubitem(at:didResolve:)")
-    )]
-    pub fn presented_subitem_at_did_resolve(&self, url: &Url, version: &NsFileVersion) {
-        let _ = (url, version);
-        match self.absent {}
-    }
-}
-
-/// `AppKit.NSDocument.ChangeType`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSDocument.ChangeType"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsDocumentChangeType(pub usize);

@@ -3,216 +3,233 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiViewKeyframeAnimationOptions {
-    /// `UIKit.UIView.KeyframeAnimationOptions.layoutSubviews`.
-    pub const LAYOUT_SUBVIEWS: UiViewKeyframeAnimationOptions = UiViewKeyframeAnimationOptions(1);
-
-    /// `UIKit.UIView.KeyframeAnimationOptions.allowUserInteraction`.
-    pub const ALLOW_USER_INTERACTION: UiViewKeyframeAnimationOptions =
-        UiViewKeyframeAnimationOptions(2);
-
-    /// `UIKit.UIView.KeyframeAnimationOptions.beginFromCurrentState`.
-    pub const BEGIN_FROM_CURRENT_STATE: UiViewKeyframeAnimationOptions =
-        UiViewKeyframeAnimationOptions(4);
-
-    /// `UIKit.UIView.KeyframeAnimationOptions.repeat`.
-    pub const REPEAT: UiViewKeyframeAnimationOptions = UiViewKeyframeAnimationOptions(8);
-
-    /// `UIKit.UIView.KeyframeAnimationOptions.autoreverse`.
-    pub const AUTOREVERSE: UiViewKeyframeAnimationOptions = UiViewKeyframeAnimationOptions(16);
-
-    /// `UIKit.UIView.KeyframeAnimationOptions.overrideInheritedDuration`.
-    pub const OVERRIDE_INHERITED_DURATION: UiViewKeyframeAnimationOptions =
-        UiViewKeyframeAnimationOptions(32);
-
-    /// `UIKit.UIView.KeyframeAnimationOptions.overrideInheritedOptions`.
-    pub const OVERRIDE_INHERITED_OPTIONS: UiViewKeyframeAnimationOptions =
-        UiViewKeyframeAnimationOptions(512);
-
-    /// `UIKit.UIView.KeyframeAnimationOptions.calculationModeLinear`.
-    pub const CALCULATION_MODE_LINEAR: UiViewKeyframeAnimationOptions =
-        UiViewKeyframeAnimationOptions(0);
-
-    /// `UIKit.UIView.KeyframeAnimationOptions.calculationModeDiscrete`.
-    pub const CALCULATION_MODE_DISCRETE: UiViewKeyframeAnimationOptions =
-        UiViewKeyframeAnimationOptions(1024);
-
-    /// `UIKit.UIView.KeyframeAnimationOptions.calculationModePaced`.
-    pub const CALCULATION_MODE_PACED: UiViewKeyframeAnimationOptions =
-        UiViewKeyframeAnimationOptions(2048);
-
-    /// `UIKit.UIView.KeyframeAnimationOptions.calculationModeCubic`.
-    pub const CALCULATION_MODE_CUBIC: UiViewKeyframeAnimationOptions =
-        UiViewKeyframeAnimationOptions(3072);
-
-    /// `UIKit.UIView.KeyframeAnimationOptions.calculationModeCubicPaced`.
-    pub const CALCULATION_MODE_CUBIC_PACED: UiViewKeyframeAnimationOptions =
-        UiViewKeyframeAnimationOptions(4096);
-}
-
-/// `UIKit.UIViewPrintFormatter`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIViewPrintFormatter"))]
-pub struct UiViewPrintFormatter {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiViewPrintFormatter {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiViewPrintFormatter {
-    /// The value as a `UIKit.UIPrintFormatter`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_print_formatter(&self) -> UiPrintFormatter {
+impl UiView {
+    /// `UIKit.UIView.didMoveToSuperview()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMoveToSuperview()"))]
+    pub fn did_move_to_superview(&self) {
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `UIKit.UIView.willMove(toWindow:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(toWindow:)"))]
+    pub fn will_move_to_window(&self, new_window: Option<&UiWindow>) {
+        let _ = new_window;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIViewPrintFormatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiViewPrintFormatter> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiViewPrintFormatter) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiViewPrintFormatter {
-    /// `UIKit.UIViewPrintFormatter.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
-    pub fn view(&self) -> UiView {
+    /// `UIKit.UIView.didMoveToWindow()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMoveToWindow()"))]
+    pub fn did_move_to_window(&self) {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewPrintFormatter.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiViewPrintFormatter {
-        platform.never()
-    }
-}
-
-/// `UIKit.UIViewPropertyAnimator`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIViewPropertyAnimator", main_actor)
-)]
-pub struct UiViewPropertyAnimator {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiViewPropertyAnimator {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiViewPropertyAnimator {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `UIKit.UIView.isDescendant(of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isDescendant(of:)"))]
+    pub fn is_descendant(&self, view: &UiView) -> bool {
+        let _ = view;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIViewPropertyAnimator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiViewPropertyAnimator> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiViewPropertyAnimator) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiViewPropertyAnimator {
-    /// `UIKit.UIViewPropertyAnimator.timingParameters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timingParameters"))]
-    pub fn timing_parameters(&self) -> Option<AnyUiTimingCurveProvider> {
+    /// `UIKit.UIView.viewWithTag(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWithTag(_:)"))]
+    pub fn view_with_tag(&self, tag: isize) -> Option<UiView> {
+        let _ = tag;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewPropertyAnimator.duration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duration"))]
-    pub fn duration(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.delay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delay"))]
-    pub fn delay(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.isUserInteractionEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isUserInteractionEnabled"))]
-    pub fn is_user_interaction_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewPropertyAnimator.isUserInteractionEnabled`.
+    /// `UIKit.UIView.setNeedsUpdateProperties()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isUserInteractionEnabled", set)
+        rydshift_tool::apple(
+            method = "setNeedsUpdateProperties()",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn set_is_user_interaction_enabled(&self, value: bool) {
-        let _ = value;
+    pub fn set_needs_update_properties(&self, since: SinceIos26_0Catalyst26_0) {
+        let _ = since;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewPropertyAnimator.isManualHitTestingEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isManualHitTestingEnabled"))]
-    pub fn is_manual_hit_testing_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewPropertyAnimator.isManualHitTestingEnabled`.
+    /// `UIKit.UIView.updateProperties()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isManualHitTestingEnabled", set)
+        rydshift_tool::apple(
+            method = "updateProperties()",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn set_is_manual_hit_testing_enabled(&self, value: bool) {
+    pub fn update_properties(&self, since: SinceIos26_0Catalyst26_0) {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.updatePropertiesIfNeeded()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "updatePropertiesIfNeeded()",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn update_properties_if_needed(&self, since: SinceIos26_0Catalyst26_0) {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.setNeedsLayout()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNeedsLayout()"))]
+    pub fn set_needs_layout(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.layoutIfNeeded()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layoutIfNeeded()"))]
+    pub fn layout_if_needed(&self) {
+        match self.absent {}
+    }
+}
+
+impl UiView {
+    /// `UIKit.UIView.layoutSubviews()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layoutSubviews()"))]
+    pub fn layout_subviews(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.layoutMargins`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutMargins"))]
+    pub fn layout_margins(&self) -> UiEdgeInsets {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIView.layoutMargins`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutMargins", set))]
+    pub fn set_layout_margins(&self, value: UiEdgeInsets) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewPropertyAnimator.isInterruptible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isInterruptible"))]
-    pub fn is_interruptible(&self) -> bool {
+    /// `UIKit.UIView.directionalLayoutMargins`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "directionalLayoutMargins"))]
+    pub fn directional_layout_margins(&self) -> NsDirectionalEdgeInsets {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIViewPropertyAnimator.isInterruptible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isInterruptible", set))]
-    pub fn set_is_interruptible(&self, value: bool) {
+    /// Sets `UIKit.UIView.directionalLayoutMargins`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "directionalLayoutMargins", set)
+    )]
+    pub fn set_directional_layout_margins(&self, value: NsDirectionalEdgeInsets) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewPropertyAnimator.scrubsLinearly`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrubsLinearly"))]
-    pub fn scrubs_linearly(&self) -> bool {
+    /// `UIKit.UIView.preservesSuperviewLayoutMargins`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preservesSuperviewLayoutMargins")
+    )]
+    pub fn preserves_superview_layout_margins(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIView.preservesSuperviewLayoutMargins`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preservesSuperviewLayoutMargins", set)
+    )]
+    pub fn set_preserves_superview_layout_margins(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.insetsLayoutMarginsFromSafeArea`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "insetsLayoutMarginsFromSafeArea")
+    )]
+    pub fn insets_layout_margins_from_safe_area(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIView.insetsLayoutMarginsFromSafeArea`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "insetsLayoutMarginsFromSafeArea", set)
+    )]
+    pub fn set_insets_layout_margins_from_safe_area(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.layoutMarginsDidChange()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layoutMarginsDidChange()"))]
+    pub fn layout_margins_did_change(&self) {
+        match self.absent {}
+    }
+}
+
+impl UiView {
+    /// `UIKit.UIView.safeAreaInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "safeAreaInsets"))]
+    pub fn safe_area_insets(&self) -> UiEdgeInsets {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.safeAreaInsetsDidChange()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "safeAreaInsetsDidChange()"))]
+    pub fn safe_area_insets_did_change(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.layoutMarginsGuide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutMarginsGuide"))]
+    pub fn layout_margins_guide(&self) -> UiLayoutGuide {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.readableContentGuide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "readableContentGuide"))]
+    pub fn readable_content_guide(&self) -> UiLayoutGuide {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.safeAreaLayoutGuide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "safeAreaLayoutGuide"))]
+    pub fn safe_area_layout_guide(&self) -> UiLayoutGuide {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.keyboardLayoutGuide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardLayoutGuide"))]
+    pub fn keyboard_layout_guide(&self) -> UiKeyboardLayoutGuide {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.draw(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(_:)"))]
+    pub fn draw(&self, rect: CgRect) {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.setNeedsDisplay()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNeedsDisplay()"))]
+    pub fn set_needs_display(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.setNeedsDisplay(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNeedsDisplay(_:)"))]
+    pub fn set_needs_display_cg_rect(&self, rect: CgRect) {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.clipsToBounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clipsToBounds"))]
+    pub fn clips_to_bounds(&self) -> bool {
         match self.absent {}
     }
 }

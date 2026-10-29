@@ -3,124 +3,215 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiKeyboardHidUsage {
-    /// `UIKit.UIKeyboardHIDUsage.keyboardDownArrow`.
-    pub const KEYBOARD_DOWN_ARROW: UiKeyboardHidUsage = UiKeyboardHidUsage(81);
+impl UiImpactFeedbackGenerator {
+    /// `UIKit.UIImpactFeedbackGenerator.init(style:view:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(style:view:)"))]
+    pub fn with_style_view(
+        main: MainThread,
+        style: UiImpactFeedbackGeneratorFeedbackStyle,
+        view: &UiView,
+    ) -> UiImpactFeedbackGenerator {
+        let _ = (style, view);
+        main.never()
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardUpArrow`.
-    pub const KEYBOARD_UP_ARROW: UiKeyboardHidUsage = UiKeyboardHidUsage(82);
+    /// `UIKit.UIImpactFeedbackGenerator.impactOccurred()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "impactOccurred()"))]
+    pub fn impact_occurred(&self) {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keypadNumLock`.
-    pub const KEYPAD_NUM_LOCK: UiKeyboardHidUsage = UiKeyboardHidUsage(83);
+    /// `UIKit.UIImpactFeedbackGenerator.impactOccurred(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "impactOccurred(at:)"))]
+    pub fn impact_occurred_at(&self, location: CgPoint) {
+        let _ = location;
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keypadSlash`.
-    pub const KEYPAD_SLASH: UiKeyboardHidUsage = UiKeyboardHidUsage(84);
+    /// `UIKit.UIImpactFeedbackGenerator.impactOccurred(intensity:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "impactOccurred(intensity:)"))]
+    pub fn impact_occurred_intensity(&self, intensity: f64) {
+        let _ = intensity;
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keypadAsterisk`.
-    pub const KEYPAD_ASTERISK: UiKeyboardHidUsage = UiKeyboardHidUsage(85);
+    /// `UIKit.UIImpactFeedbackGenerator.impactOccurred(intensity:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "impactOccurred(intensity:at:)")
+    )]
+    pub fn impact_occurred_intensity_at(&self, intensity: f64, location: CgPoint) {
+        let _ = (intensity, location);
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keypadHyphen`.
-    pub const KEYPAD_HYPHEN: UiKeyboardHidUsage = UiKeyboardHidUsage(86);
+    /// `UIKit.UIImpactFeedbackGenerator.init(view:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:)"))]
+    pub fn with_view(main: MainThread, view: &UiView) -> UiImpactFeedbackGenerator {
+        let _ = view;
+        main.never()
+    }
+}
 
-    /// `UIKit.UIKeyboardHIDUsage.keypadPlus`.
-    pub const KEYPAD_PLUS: UiKeyboardHidUsage = UiKeyboardHidUsage(87);
+/// `UIKit.UIImpactFeedbackGenerator.FeedbackStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UIImpactFeedbackGenerator.FeedbackStyle")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiImpactFeedbackGeneratorFeedbackStyle(pub isize);
 
-    /// `UIKit.UIKeyboardHIDUsage.keypadEnter`.
-    pub const KEYPAD_ENTER: UiKeyboardHidUsage = UiKeyboardHidUsage(88);
+impl UiImpactFeedbackGeneratorFeedbackStyle {
+    /// `UIKit.UIImpactFeedbackGenerator.FeedbackStyle.light`.
+    pub const LIGHT: UiImpactFeedbackGeneratorFeedbackStyle =
+        UiImpactFeedbackGeneratorFeedbackStyle(0);
 
-    /// `UIKit.UIKeyboardHIDUsage.keypad1`.
-    pub const KEYPAD_1: UiKeyboardHidUsage = UiKeyboardHidUsage(89);
+    /// `UIKit.UIImpactFeedbackGenerator.FeedbackStyle.medium`.
+    pub const MEDIUM: UiImpactFeedbackGeneratorFeedbackStyle =
+        UiImpactFeedbackGeneratorFeedbackStyle(1);
 
-    /// `UIKit.UIKeyboardHIDUsage.keypad2`.
-    pub const KEYPAD_2: UiKeyboardHidUsage = UiKeyboardHidUsage(90);
+    /// `UIKit.UIImpactFeedbackGenerator.FeedbackStyle.heavy`.
+    pub const HEAVY: UiImpactFeedbackGeneratorFeedbackStyle =
+        UiImpactFeedbackGeneratorFeedbackStyle(2);
 
-    /// `UIKit.UIKeyboardHIDUsage.keypad3`.
-    pub const KEYPAD_3: UiKeyboardHidUsage = UiKeyboardHidUsage(91);
+    /// `UIKit.UIImpactFeedbackGenerator.FeedbackStyle.soft`.
+    pub const SOFT: UiImpactFeedbackGeneratorFeedbackStyle =
+        UiImpactFeedbackGeneratorFeedbackStyle(3);
 
-    /// `UIKit.UIKeyboardHIDUsage.keypad4`.
-    pub const KEYPAD_4: UiKeyboardHidUsage = UiKeyboardHidUsage(92);
+    /// `UIKit.UIImpactFeedbackGenerator.FeedbackStyle.rigid`.
+    pub const RIGID: UiImpactFeedbackGeneratorFeedbackStyle =
+        UiImpactFeedbackGeneratorFeedbackStyle(4);
+}
 
-    /// `UIKit.UIKeyboardHIDUsage.keypad5`.
-    pub const KEYPAD_5: UiKeyboardHidUsage = UiKeyboardHidUsage(93);
+/// `UIKit.UIInputView`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIInputView", main_actor)
+)]
+pub struct UiInputView {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// `UIKit.UIKeyboardHIDUsage.keypad6`.
-    pub const KEYPAD_6: UiKeyboardHidUsage = UiKeyboardHidUsage(94);
+impl Clone for UiInputView {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
 
-    /// `UIKit.UIKeyboardHIDUsage.keypad7`.
-    pub const KEYPAD_7: UiKeyboardHidUsage = UiKeyboardHidUsage(95);
+impl UiInputView {
+    /// The value as a `UIKit.UIView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view(&self) -> UiView {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keypad8`.
-    pub const KEYPAD_8: UiKeyboardHidUsage = UiKeyboardHidUsage(96);
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keypad9`.
-    pub const KEYPAD_9: UiKeyboardHidUsage = UiKeyboardHidUsage(97);
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keypad0`.
-    pub const KEYPAD_0: UiKeyboardHidUsage = UiKeyboardHidUsage(98);
+    /// The value, where `object` is a `UIKit.UIInputView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiInputView> {
+        let _ = object;
+        None
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keypadPeriod`.
-    pub const KEYPAD_PERIOD: UiKeyboardHidUsage = UiKeyboardHidUsage(99);
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiInputView) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardNonUSBackslash`.
-    pub const KEYBOARD_NON_US_BACKSLASH: UiKeyboardHidUsage = UiKeyboardHidUsage(100);
+impl UiInputView {
+    /// `UIKit.UIInputView.inputViewStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputViewStyle"))]
+    pub fn input_view_style(&self) -> UiInputViewStyle {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardApplication`.
-    pub const KEYBOARD_APPLICATION: UiKeyboardHidUsage = UiKeyboardHidUsage(101);
+    /// `UIKit.UIInputView.allowsSelfSizing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsSelfSizing"))]
+    pub fn allows_self_sizing(&self) -> bool {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardPower`.
-    pub const KEYBOARD_POWER: UiKeyboardHidUsage = UiKeyboardHidUsage(102);
+    /// Sets `UIKit.UIInputView.allowsSelfSizing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsSelfSizing", set))]
+    pub fn set_allows_self_sizing(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keypadEqualSign`.
-    pub const KEYPAD_EQUAL_SIGN: UiKeyboardHidUsage = UiKeyboardHidUsage(103);
+    /// `UIKit.UIInputView.init(frame:inputViewStyle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:inputViewStyle:)"))]
+    pub fn with_frame_input_view_style(
+        main: MainThread,
+        frame: CgRect,
+        input_view_style: UiInputViewStyle,
+    ) -> UiInputView {
+        let _ = (frame, input_view_style);
+        main.never()
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardF13`.
-    pub const KEYBOARD_F_13: UiKeyboardHidUsage = UiKeyboardHidUsage(104);
+    /// `UIKit.UIInputView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiInputView> {
+        let _ = coder;
+        main.never()
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardF14`.
-    pub const KEYBOARD_F_14: UiKeyboardHidUsage = UiKeyboardHidUsage(105);
+    /// `UIKit.UIInputView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiInputView {
+        let _ = frame;
+        main.never()
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardF15`.
-    pub const KEYBOARD_F_15: UiKeyboardHidUsage = UiKeyboardHidUsage(106);
+    /// `UIKit.UIInputView.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiInputView {
+        main.never()
+    }
+}
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardF16`.
-    pub const KEYBOARD_F_16: UiKeyboardHidUsage = UiKeyboardHidUsage(107);
+/// `any UIKit.UIInputViewAudioFeedback`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIInputViewAudioFeedback", main_actor)
+)]
+pub struct AnyUiInputViewAudioFeedback {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardF17`.
-    pub const KEYBOARD_F_17: UiKeyboardHidUsage = UiKeyboardHidUsage(108);
+impl Clone for AnyUiInputViewAudioFeedback {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardF18`.
-    pub const KEYBOARD_F_18: UiKeyboardHidUsage = UiKeyboardHidUsage(109);
-
-    /// `UIKit.UIKeyboardHIDUsage.keyboardF19`.
-    pub const KEYBOARD_F_19: UiKeyboardHidUsage = UiKeyboardHidUsage(110);
-
-    /// `UIKit.UIKeyboardHIDUsage.keyboardF20`.
-    pub const KEYBOARD_F_20: UiKeyboardHidUsage = UiKeyboardHidUsage(111);
-
-    /// `UIKit.UIKeyboardHIDUsage.keyboardF21`.
-    pub const KEYBOARD_F_21: UiKeyboardHidUsage = UiKeyboardHidUsage(112);
-
-    /// `UIKit.UIKeyboardHIDUsage.keyboardF22`.
-    pub const KEYBOARD_F_22: UiKeyboardHidUsage = UiKeyboardHidUsage(113);
-
-    /// `UIKit.UIKeyboardHIDUsage.keyboardF23`.
-    pub const KEYBOARD_F_23: UiKeyboardHidUsage = UiKeyboardHidUsage(114);
-
-    /// `UIKit.UIKeyboardHIDUsage.keyboardF24`.
-    pub const KEYBOARD_F_24: UiKeyboardHidUsage = UiKeyboardHidUsage(115);
-
-    /// `UIKit.UIKeyboardHIDUsage.keyboardExecute`.
-    pub const KEYBOARD_EXECUTE: UiKeyboardHidUsage = UiKeyboardHidUsage(116);
-
-    /// `UIKit.UIKeyboardHIDUsage.keyboardHelp`.
-    pub const KEYBOARD_HELP: UiKeyboardHidUsage = UiKeyboardHidUsage(117);
-
-    /// `UIKit.UIKeyboardHIDUsage.keyboardMenu`.
-    pub const KEYBOARD_MENU: UiKeyboardHidUsage = UiKeyboardHidUsage(118);
-
-    /// `UIKit.UIKeyboardHIDUsage.keyboardSelect`.
-    pub const KEYBOARD_SELECT: UiKeyboardHidUsage = UiKeyboardHidUsage(119);
-
-    /// `UIKit.UIKeyboardHIDUsage.keyboardStop`.
-    pub const KEYBOARD_STOP: UiKeyboardHidUsage = UiKeyboardHidUsage(120);
+impl AnyUiInputViewAudioFeedback {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiInputViewAudioFeedback) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
 }

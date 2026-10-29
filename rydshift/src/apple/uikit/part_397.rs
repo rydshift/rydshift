@@ -3,215 +3,213 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTapGestureRecognizer {
-    /// `UIKit.UITapGestureRecognizer.numberOfTapsRequired`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTapsRequired"))]
-    pub fn number_of_taps_required(&self) -> isize {
+impl UiTableViewCell {
+    /// `UIKit.UITableViewCell.editingStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editingStyle"))]
+    pub fn editing_style(&self) -> UiTableViewCellEditingStyle {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITapGestureRecognizer.numberOfTapsRequired`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTapsRequired", set))]
-    pub fn set_number_of_taps_required(&self, value: isize) {
+    /// `UIKit.UITableViewCell.showsReorderControl`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsReorderControl"))]
+    pub fn shows_reorder_control(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableViewCell.showsReorderControl`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsReorderControl", set))]
+    pub fn set_shows_reorder_control(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITapGestureRecognizer.numberOfTouchesRequired`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTouchesRequired"))]
-    pub fn number_of_touches_required(&self) -> isize {
+    /// `UIKit.UITableViewCell.shouldIndentWhileEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldIndentWhileEditing"))]
+    pub fn should_indent_while_editing(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITapGestureRecognizer.numberOfTouchesRequired`.
+    /// Sets `UIKit.UITableViewCell.shouldIndentWhileEditing`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "numberOfTouchesRequired", set)
+        rydshift_tool::apple(property = "shouldIndentWhileEditing", set)
     )]
-    pub fn set_number_of_touches_required(&self, value: isize) {
+    pub fn set_should_indent_while_editing(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITapGestureRecognizer.buttonMaskRequired`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonMaskRequired"))]
-    pub fn button_mask_required(&self) -> UiEventButtonMask {
+    /// `UIKit.UITableViewCell.accessoryType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryType"))]
+    pub fn accessory_type(&self) -> UiTableViewCellAccessoryType {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITapGestureRecognizer.buttonMaskRequired`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonMaskRequired", set))]
-    pub fn set_button_mask_required(&self, value: UiEventButtonMask) {
+    /// Sets `UIKit.UITableViewCell.accessoryType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryType", set))]
+    pub fn set_accessory_type(&self, value: UiTableViewCellAccessoryType) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITapGestureRecognizer.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTapGestureRecognizer {
-        main.never()
+    /// `UIKit.UITableViewCell.accessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView"))]
+    pub fn accessory_view(&self) -> Option<UiView> {
+        match self.absent {}
     }
 
-    /// `UIKit.UITapGestureRecognizer.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTapGestureRecognizer> {
-        let _ = coder;
-        main.never()
+    /// Sets `UIKit.UITableViewCell.accessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView", set))]
+    pub fn set_accessory_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
     }
-}
 
-/// `UIKit.UITargetedDragPreview`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UITargetedDragPreview", main_actor)
-)]
-pub struct UiTargetedDragPreview {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiTargetedDragPreview {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// `UIKit.UITableViewCell.editingAccessoryType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editingAccessoryType"))]
+    pub fn editing_accessory_type(&self) -> UiTableViewCellAccessoryType {
         match self.absent {}
     }
 }
 
-impl UiTargetedDragPreview {
-    /// The value as a `UIKit.UITargetedPreview`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_targeted_preview(&self) -> UiTargetedPreview {
+impl UiTableViewCell {
+    /// Sets `UIKit.UITableViewCell.editingAccessoryType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editingAccessoryType", set))]
+    pub fn set_editing_accessory_type(&self, value: UiTableViewCellAccessoryType) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `UIKit.UITableViewCell.editingAccessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editingAccessoryView"))]
+    pub fn editing_accessory_view(&self) -> Option<UiView> {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UITargetedDragPreview`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTargetedDragPreview> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTargetedDragPreview) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiTargetedDragPreview {
-    /// `UIKit.UITargetedDragPreview.retargetedPreview(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "retargetedPreview(with:)"))]
-    pub fn retargeted_preview(&self, new_target: &UiDragPreviewTarget) -> UiTargetedDragPreview {
-        let _ = new_target;
+    /// Sets `UIKit.UITableViewCell.editingAccessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editingAccessoryView", set))]
+    pub fn set_editing_accessory_view(&self, value: Option<&UiView>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITargetedDragPreview.init(for:target:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(for:target:)"))]
-    pub fn with_for_target(
-        main: MainThread,
-        url: &Url,
-        target: &UiDragPreviewTarget,
-    ) -> UiTargetedDragPreview {
-        let _ = (url, target);
-        main.never()
+    /// `UIKit.UITableViewCell.indentationLevel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indentationLevel"))]
+    pub fn indentation_level(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `UIKit.UITargetedDragPreview.init(for:title:target:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(for:title:target:)"))]
-    pub fn with_for_title_target(
-        main: MainThread,
-        url: &Url,
-        title: Option<&str>,
-        target: &UiDragPreviewTarget,
-    ) -> UiTargetedDragPreview {
-        let _ = (url, title, target);
-        main.never()
+    /// Sets `UIKit.UITableViewCell.indentationLevel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indentationLevel", set))]
+    pub fn set_indentation_level(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITargetedDragPreview.init(view:parameters:target:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:parameters:target:)"))]
-    pub fn with_view_parameters_target(
-        main: MainThread,
-        view: &UiView,
-        parameters: &UiPreviewParameters,
-        target: &UiPreviewTarget,
-    ) -> UiTargetedDragPreview {
-        let _ = (view, parameters, target);
-        main.never()
+    /// `UIKit.UITableViewCell.indentationWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indentationWidth"))]
+    pub fn indentation_width(&self) -> f64 {
+        match self.absent {}
     }
 
-    /// `UIKit.UITargetedDragPreview.init(view:parameters:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:parameters:)"))]
-    pub fn with_view_parameters(
-        main: MainThread,
-        view: &UiView,
-        parameters: &UiPreviewParameters,
-    ) -> UiTargetedDragPreview {
-        let _ = (view, parameters);
-        main.never()
+    /// Sets `UIKit.UITableViewCell.indentationWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indentationWidth", set))]
+    pub fn set_indentation_width(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITargetedDragPreview.init(view:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:)"))]
-    pub fn with_view(main: MainThread, view: &UiView) -> UiTargetedDragPreview {
-        let _ = view;
-        main.never()
+    /// `UIKit.UITableViewCell.separatorInset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorInset"))]
+    pub fn separator_inset(&self) -> UiEdgeInsets {
+        match self.absent {}
     }
 
-    /// `UIKit.UITargetedDragPreview.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTargetedDragPreview {
-        main.never()
+    /// Sets `UIKit.UITableViewCell.separatorInset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorInset", set))]
+    pub fn set_separator_inset(&self, value: UiEdgeInsets) {
+        let _ = value;
+        match self.absent {}
     }
-}
 
-/// `UIKit.UITargetedPreview`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UITargetedPreview", main_actor)
-)]
-pub struct UiTargetedPreview {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiTargetedPreview {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// `UIKit.UITableViewCell.isEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing"))]
+    pub fn is_editing(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl UiTargetedPreview {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl UiTableViewCell {
+    /// Sets `UIKit.UITableViewCell.isEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing", set))]
+    pub fn set_is_editing(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UITargetedPreview`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTargetedPreview> {
-        let _ = object;
-        None
+    /// `UIKit.UITableViewCell.setEditing(_:animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setEditing(_:animated:)"))]
+    pub fn set_editing(&self, editing: bool, animated: bool) {
+        let _ = (editing, animated);
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTargetedPreview) -> bool {
-        let _ = other;
+    /// `UIKit.UITableViewCell.showingDeleteConfirmation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showingDeleteConfirmation"))]
+    pub fn showing_delete_confirmation(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewCell.focusStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusStyle"))]
+    pub fn focus_style(&self) -> UiTableViewCellFocusStyle {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableViewCell.focusStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusStyle", set))]
+    pub fn set_focus_style(&self, value: UiTableViewCellFocusStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewCell.willTransition(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willTransition(to:)"))]
+    pub fn will_transition(&self, state: UiTableViewCellStateMask) {
+        let _ = state;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewCell.didTransition(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didTransition(to:)"))]
+    pub fn did_transition(&self, state: UiTableViewCellStateMask) {
+        let _ = state;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewCell.dragStateDidChange(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dragStateDidChange(_:)"))]
+    pub fn drag_state_did_change(&self, drag_state: UiTableViewCellDragState) {
+        let _ = drag_state;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewCell.userInteractionEnabledWhileDragging`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "userInteractionEnabledWhileDragging")
+    )]
+    pub fn user_interaction_enabled_while_dragging(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableViewCell.userInteractionEnabledWhileDragging`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "userInteractionEnabledWhileDragging", set)
+    )]
+    pub fn set_user_interaction_enabled_while_dragging(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }

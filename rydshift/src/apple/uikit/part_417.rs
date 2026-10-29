@@ -3,194 +3,163 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextFormattingViewControllerFormattingDescriptor {
-    /// `UIKit.UITextFormattingViewController.FormattingDescriptor.fonts`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "fonts", main_actor, available = "iOS 18.0")
-    )]
-    pub fn fonts(&self, main: MainThread) -> Vec<UiFont> {
+impl UiTargetedPreview {
+    /// `UIKit.UITargetedPreview.init(view:parameters:target:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:parameters:target:)"))]
+    pub fn with_view_parameters_target(
+        main: MainThread,
+        view: &UiView,
+        parameters: &UiPreviewParameters,
+        target: &UiPreviewTarget,
+    ) -> UiTargetedPreview {
+        let _ = (view, parameters, target);
         main.never()
     }
 
-    /// Sets `UIKit.UITextFormattingViewController.FormattingDescriptor.fonts`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "fonts", set, main_actor, available = "iOS 18.0")
-    )]
-    pub fn set_fonts(&mut self, main: MainThread, value: &[&UiFont]) {
-        let _ = value;
+    /// `UIKit.UITargetedPreview.init(view:parameters:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:parameters:)"))]
+    pub fn with_view_parameters(
+        main: MainThread,
+        view: &UiView,
+        parameters: &UiPreviewParameters,
+    ) -> UiTargetedPreview {
+        let _ = (view, parameters);
         main.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.FormattingDescriptor.textColors`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "textColors", main_actor, available = "iOS 18.0")
-    )]
-    pub fn text_colors(&self, main: MainThread) -> Vec<UiColor> {
+    /// `UIKit.UITargetedPreview.init(view:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:)"))]
+    pub fn with_view(main: MainThread, view: &UiView) -> UiTargetedPreview {
+        let _ = view;
         main.never()
     }
 
-    /// Sets `UIKit.UITextFormattingViewController.FormattingDescriptor.textColors`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "textColors", set, main_actor, available = "iOS 18.0")
-    )]
-    pub fn set_text_colors(&mut self, main: MainThread, value: &[&UiColor]) {
-        let _ = value;
-        main.never()
+    /// `UIKit.UITargetedPreview.target`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "target"))]
+    pub fn target(&self) -> UiPreviewTarget {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.FormattingDescriptor.lineHeight`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "lineHeight", main_actor, available = "iOS 18.0")
-    )]
-    pub fn line_height(&self, main: MainThread) -> Option<f64> {
-        main.never()
+    /// `UIKit.UITargetedPreview.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
+    pub fn view(&self) -> UiView {
+        match self.absent {}
     }
 
-    /// Sets `UIKit.UITextFormattingViewController.FormattingDescriptor.lineHeight`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "lineHeight", set, main_actor, available = "iOS 18.0")
-    )]
-    pub fn set_line_height(&mut self, main: MainThread, value: Option<f64>) {
-        let _ = value;
-        main.never()
+    /// `UIKit.UITargetedPreview.parameters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parameters"))]
+    pub fn parameters(&self) -> UiPreviewParameters {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.FormattingDescriptor.underlinePresent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "underlinePresent", main_actor, available = "iOS 18.0")
-    )]
-    pub fn underline_present(&self, main: MainThread) -> bool {
-        main.never()
+    /// `UIKit.UITargetedPreview.size`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "size"))]
+    pub fn size(&self) -> CgSize {
+        match self.absent {}
     }
 
-    /// Sets `UIKit.UITextFormattingViewController.FormattingDescriptor.underlinePresent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "underlinePresent",
-            set,
-            main_actor,
-            available = "iOS 18.0"
-        )
-    )]
-    pub fn set_underline_present(&mut self, main: MainThread, value: bool) {
-        let _ = value;
-        main.never()
+    /// `UIKit.UITargetedPreview.retargetedPreview(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "retargetedPreview(with:)"))]
+    pub fn retargeted_preview(&self, new_target: &UiPreviewTarget) -> UiTargetedPreview {
+        let _ = new_target;
+        match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.FormattingDescriptor.strikethroughPresent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "strikethroughPresent",
-            main_actor,
-            available = "iOS 18.0"
-        )
-    )]
-    pub fn strikethrough_present(&self, main: MainThread) -> bool {
-        main.never()
-    }
-
-    /// Sets `UIKit.UITextFormattingViewController.FormattingDescriptor.strikethroughPresent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "strikethroughPresent",
-            set,
-            main_actor,
-            available = "iOS 18.0"
-        )
-    )]
-    pub fn set_strikethrough_present(&mut self, main: MainThread, value: bool) {
-        let _ = value;
+    /// `UIKit.UITargetedPreview.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTargetedPreview {
         main.never()
     }
 }
 
-impl UiTextFormattingViewControllerFormattingDescriptor {
-    /// `UIKit.UITextFormattingViewController.FormattingDescriptor.formattingStyleKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "formattingStyleKey", main_actor, available = "iOS 18.0")
-    )]
-    pub fn formatting_style_key(&self, main: MainThread) -> Option<String> {
-        main.never()
-    }
+/// `UIKit.UITextAlternativeStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UITextAlternativeStyle"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTextAlternativeStyle(pub isize);
 
-    /// Sets `UIKit.UITextFormattingViewController.FormattingDescriptor.formattingStyleKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "formattingStyleKey",
-            set,
-            main_actor,
-            available = "iOS 18.0"
-        )
-    )]
-    pub fn set_formatting_style_key(&mut self, main: MainThread, value: Option<&str>) {
-        let _ = value;
-        main.never()
-    }
+impl UiTextAlternativeStyle {
+    /// `UIKit.UITextAlternativeStyle.none`.
+    pub const NONE: UiTextAlternativeStyle = UiTextAlternativeStyle(0);
 
-    /// `UIKit.UITextFormattingViewController.FormattingDescriptor.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", main_actor, available = "iOS 18.0")
-    )]
-    pub fn new(main: MainThread) -> UiTextFormattingViewControllerFormattingDescriptor {
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingViewController.FormattingDescriptor.init(string:range:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(string:range:)", main_actor, available = "iOS 18.0")
-    )]
-    pub fn with_string_range(
-        main: MainThread,
-        string: &NsAttributedString,
-        range: NsRange,
-    ) -> UiTextFormattingViewControllerFormattingDescriptor {
-        let _ = (string, range);
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingViewController.FormattingDescriptor.init(attributes:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(attributes:)", main_actor, available = "iOS 18.0")
-    )]
-    pub fn with_attributes(
-        main: MainThread,
-        attributes: &AttributeContainer,
-    ) -> UiTextFormattingViewControllerFormattingDescriptor {
-        let _ = attributes;
-        main.never()
-    }
+    /// `UIKit.UITextAlternativeStyle.lowConfidence`.
+    pub const LOW_CONFIDENCE: UiTextAlternativeStyle = UiTextAlternativeStyle(1);
 }
 
-/// `UIKit.UITextFormattingViewController.FormattingStyle`.
+/// `UIKit.UITextAutocapitalizationType`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(
-        structure = "UIKit.UITextFormattingViewController.FormattingStyle",
-        available = "iOS 18.0"
-    )
+    rydshift_tool::apple(raw = "UIKit.UITextAutocapitalizationType")
 )]
-pub struct UiTextFormattingViewControllerFormattingStyle {
-    pub(crate) absent: Absent,
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTextAutocapitalizationType(pub isize);
+
+impl UiTextAutocapitalizationType {
+    /// `UIKit.UITextAutocapitalizationType.none`.
+    pub const NONE: UiTextAutocapitalizationType = UiTextAutocapitalizationType(0);
+
+    /// `UIKit.UITextAutocapitalizationType.words`.
+    pub const WORDS: UiTextAutocapitalizationType = UiTextAutocapitalizationType(1);
+
+    /// `UIKit.UITextAutocapitalizationType.sentences`.
+    pub const SENTENCES: UiTextAutocapitalizationType = UiTextAutocapitalizationType(2);
+
+    /// `UIKit.UITextAutocapitalizationType.allCharacters`.
+    pub const ALL_CHARACTERS: UiTextAutocapitalizationType = UiTextAutocapitalizationType(3);
 }
 
-impl Clone for UiTextFormattingViewControllerFormattingStyle {
+/// `UIKit.UITextAutocorrectionType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UITextAutocorrectionType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTextAutocorrectionType(pub isize);
+
+impl UiTextAutocorrectionType {
+    /// `UIKit.UITextAutocorrectionType.default`.
+    pub const DEFAULT: UiTextAutocorrectionType = UiTextAutocorrectionType(0);
+
+    /// `UIKit.UITextAutocorrectionType.no`.
+    pub const NO: UiTextAutocorrectionType = UiTextAutocorrectionType(1);
+
+    /// `UIKit.UITextAutocorrectionType.yes`.
+    pub const YES: UiTextAutocorrectionType = UiTextAutocorrectionType(2);
+}
+
+/// `UIKit.UITextChecker`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UITextChecker", main_actor)
+)]
+pub struct UiTextChecker {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTextChecker {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiTextChecker {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UITextChecker`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTextChecker> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTextChecker) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

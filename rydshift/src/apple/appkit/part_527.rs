@@ -3,175 +3,212 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsVisualEffectView {
-    /// Sets `AppKit.NSVisualEffectView.isEmphasized`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEmphasized", set))]
-    pub fn set_is_emphasized(&self, value: bool) {
-        let _ = value;
+impl NsView {
+    /// `AppKit.NSView.isAccessibilityFrontmost()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityFrontmost()"))]
+    pub fn is_accessibility_frontmost(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSVisualEffectView.viewDidMoveToWindow()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidMoveToWindow()"))]
-    pub fn view_did_move_to_window(&self) {
+    /// `AppKit.NSView.setAccessibilityFrontmost(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityFrontmost(_:)")
+    )]
+    pub fn set_accessibility_frontmost(&self, accessibility_frontmost: bool) {
+        let _ = accessibility_frontmost;
         match self.absent {}
     }
 
-    /// `AppKit.NSVisualEffectView.viewWillMove(toWindow:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillMove(toWindow:)"))]
-    pub fn view_will_move(&self, new_window: Option<&NsWindow>) {
-        let _ = new_window;
+    /// `AppKit.NSView.setAccessibilityFocusedWindow(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityFocusedWindow(_:)")
+    )]
+    pub fn set_accessibility_focused_window(
+        &self,
+        accessibility_focused_window: Option<&NsObject>,
+    ) {
+        let _ = accessibility_focused_window;
         match self.absent {}
     }
 
-    /// `AppKit.NSVisualEffectView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsVisualEffectView {
-        let _ = frame_rect;
-        main.never()
+    /// `AppKit.NSView.setAccessibilityWindows(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityWindows(_:)"))]
+    pub fn set_accessibility_windows(&self, accessibility_windows: Option<&[&NsObject]>) {
+        let _ = accessibility_windows;
+        match self.absent {}
     }
 
-    /// `AppKit.NSVisualEffectView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsVisualEffectView> {
-        let _ = coder;
-        main.never()
+    /// `AppKit.NSView.setAccessibilityExtrasMenuBar(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityExtrasMenuBar(_:)")
+    )]
+    pub fn set_accessibility_extras_menu_bar(
+        &self,
+        accessibility_extras_menu_bar: Option<&NsObject>,
+    ) {
+        let _ = accessibility_extras_menu_bar;
+        match self.absent {}
     }
 
-    /// `AppKit.NSVisualEffectView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsVisualEffectView {
-        main.never()
+    /// `AppKit.NSView.setAccessibilityMenuBar(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityMenuBar(_:)"))]
+    pub fn set_accessibility_menu_bar(&self, accessibility_menu_bar: Option<&NsObject>) {
+        let _ = accessibility_menu_bar;
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSVisualEffectView.BlendingMode`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSVisualEffectView.BlendingMode")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsVisualEffectViewBlendingMode(pub isize);
+    /// `AppKit.NSView.setAccessibilityColumnTitles(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityColumnTitles(_:)")
+    )]
+    pub fn set_accessibility_column_titles(
+        &self,
+        accessibility_column_titles: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_column_titles;
+        match self.absent {}
+    }
 
-impl NsVisualEffectViewBlendingMode {
-    /// `AppKit.NSVisualEffectView.BlendingMode.behindWindow`.
-    pub const BEHIND_WINDOW: NsVisualEffectViewBlendingMode = NsVisualEffectViewBlendingMode(0);
+    /// `AppKit.NSView.isAccessibilityOrderedByRow()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "isAccessibilityOrderedByRow()")
+    )]
+    pub fn is_accessibility_ordered_by_row(&self) -> bool {
+        match self.absent {}
+    }
 
-    /// `AppKit.NSVisualEffectView.BlendingMode.withinWindow`.
-    pub const WITHIN_WINDOW: NsVisualEffectViewBlendingMode = NsVisualEffectViewBlendingMode(1);
-}
+    /// `AppKit.NSView.setAccessibilityOrderedByRow(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityOrderedByRow(_:)")
+    )]
+    pub fn set_accessibility_ordered_by_row(&self, accessibility_ordered_by_row: bool) {
+        let _ = accessibility_ordered_by_row;
+        match self.absent {}
+    }
 
-/// `AppKit.NSVisualEffectView.Material`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSVisualEffectView.Material")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsVisualEffectViewMaterial(pub isize);
-
-impl NsVisualEffectViewMaterial {
-    /// `AppKit.NSVisualEffectView.Material.titlebar`.
-    pub const TITLEBAR: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(3);
-
-    /// `AppKit.NSVisualEffectView.Material.selection`.
-    pub const SELECTION: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(4);
-
-    /// `AppKit.NSVisualEffectView.Material.menu`.
-    pub const MENU: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(5);
-
-    /// `AppKit.NSVisualEffectView.Material.popover`.
-    pub const POPOVER: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(6);
-
-    /// `AppKit.NSVisualEffectView.Material.sidebar`.
-    pub const SIDEBAR: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(7);
-
-    /// `AppKit.NSVisualEffectView.Material.headerView`.
-    pub const HEADER_VIEW: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(10);
-
-    /// `AppKit.NSVisualEffectView.Material.sheet`.
-    pub const SHEET: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(11);
-
-    /// `AppKit.NSVisualEffectView.Material.windowBackground`.
-    pub const WINDOW_BACKGROUND: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(12);
-
-    /// `AppKit.NSVisualEffectView.Material.hudWindow`.
-    pub const HUD_WINDOW: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(13);
-
-    /// `AppKit.NSVisualEffectView.Material.fullScreenUI`.
-    pub const FULL_SCREEN_UI: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(15);
-
-    /// `AppKit.NSVisualEffectView.Material.toolTip`.
-    pub const TOOL_TIP: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(17);
-
-    /// `AppKit.NSVisualEffectView.Material.contentBackground`.
-    pub const CONTENT_BACKGROUND: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(18);
-
-    /// `AppKit.NSVisualEffectView.Material.underWindowBackground`.
-    pub const UNDER_WINDOW_BACKGROUND: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(21);
-
-    /// `AppKit.NSVisualEffectView.Material.underPageBackground`.
-    pub const UNDER_PAGE_BACKGROUND: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(22);
-}
-
-/// `AppKit.NSVisualEffectView.State`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSVisualEffectView.State")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsVisualEffectViewState(pub isize);
-
-impl NsVisualEffectViewState {
-    /// `AppKit.NSVisualEffectView.State.followsWindowActiveState`.
-    pub const FOLLOWS_WINDOW_ACTIVE_STATE: NsVisualEffectViewState = NsVisualEffectViewState(0);
-
-    /// `AppKit.NSVisualEffectView.State.active`.
-    pub const ACTIVE: NsVisualEffectViewState = NsVisualEffectViewState(1);
-
-    /// `AppKit.NSVisualEffectView.State.inactive`.
-    pub const INACTIVE: NsVisualEffectViewState = NsVisualEffectViewState(2);
-}
-
-/// `AppKit.NSWindow`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSWindow", main_actor))]
-pub struct NsWindow {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsWindow {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// `AppKit.NSView.accessibilityHorizontalUnits()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityHorizontalUnits()")
+    )]
+    pub fn accessibility_horizontal_units(&self) -> NsAccessibilityUnits {
         match self.absent {}
     }
 }
 
-impl NsWindow {
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
+impl NsView {
+    /// `AppKit.NSView.setAccessibilityHorizontalUnits(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityHorizontalUnits(_:)")
+    )]
+    pub fn set_accessibility_horizontal_units(
+        &self,
+        accessibility_horizontal_units: NsAccessibilityUnits,
+    ) {
+        let _ = accessibility_horizontal_units;
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `AppKit.NSView.accessibilityVerticalUnits()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityVerticalUnits()")
+    )]
+    pub fn accessibility_vertical_units(&self) -> NsAccessibilityUnits {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSWindow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsWindow> {
-        let _ = object;
-        None
+    /// `AppKit.NSView.setAccessibilityVerticalUnits(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVerticalUnits(_:)")
+    )]
+    pub fn set_accessibility_vertical_units(
+        &self,
+        accessibility_vertical_units: NsAccessibilityUnits,
+    ) {
+        let _ = accessibility_vertical_units;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsWindow) -> bool {
-        let _ = other;
+    /// `AppKit.NSView.accessibilityHorizontalUnitDescription()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityHorizontalUnitDescription()")
+    )]
+    pub fn accessibility_horizontal_unit_description(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityHorizontalUnitDescription(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityHorizontalUnitDescription(_:)")
+    )]
+    pub fn set_accessibility_horizontal_unit_description(
+        &self,
+        accessibility_horizontal_unit_description: Option<&str>,
+    ) {
+        let _ = accessibility_horizontal_unit_description;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.accessibilityVerticalUnitDescription()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityVerticalUnitDescription()")
+    )]
+    pub fn accessibility_vertical_unit_description(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityVerticalUnitDescription(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVerticalUnitDescription(_:)")
+    )]
+    pub fn set_accessibility_vertical_unit_description(
+        &self,
+        accessibility_vertical_unit_description: Option<&str>,
+    ) {
+        let _ = accessibility_vertical_unit_description;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityHandles(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHandles(_:)"))]
+    pub fn set_accessibility_handles(&self, accessibility_handles: Option<&[&NsObject]>) {
+        let _ = accessibility_handles;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityWarningValue(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityWarningValue(_:)")
+    )]
+    pub fn set_accessibility_warning_value(&self, accessibility_warning_value: Option<&NsObject>) {
+        let _ = accessibility_warning_value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityCriticalValue(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityCriticalValue(_:)")
+    )]
+    pub fn set_accessibility_critical_value(
+        &self,
+        accessibility_critical_value: Option<&NsObject>,
+    ) {
+        let _ = accessibility_critical_value;
         match self.absent {}
     }
 }

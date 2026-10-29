@@ -3,227 +3,210 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiPanGestureRecognizer {
-    /// `UIKit.UIPanGestureRecognizer.minimumNumberOfTouches`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumNumberOfTouches"))]
-    pub fn minimum_number_of_touches(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPanGestureRecognizer.minimumNumberOfTouches`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "minimumNumberOfTouches", set)
-    )]
-    pub fn set_minimum_number_of_touches(&self, value: isize) {
+impl UiNavigationItem {
+    /// Sets `UIKit.UINavigationItem.pinnedTrailingGroup`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pinnedTrailingGroup", set))]
+    pub fn set_pinned_trailing_group(&self, value: Option<&UiBarButtonItemGroup>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPanGestureRecognizer.maximumNumberOfTouches`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumNumberOfTouches"))]
-    pub fn maximum_number_of_touches(&self) -> isize {
+    /// `UIKit.UINavigationItem.additionalOverflowItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "additionalOverflowItems"))]
+    pub fn additional_overflow_items(&self) -> Option<UiDeferredMenuElement> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIPanGestureRecognizer.maximumNumberOfTouches`.
+    /// Sets `UIKit.UINavigationItem.additionalOverflowItems`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "maximumNumberOfTouches", set)
+        rydshift_tool::apple(property = "additionalOverflowItems", set)
     )]
-    pub fn set_maximum_number_of_touches(&self, value: isize) {
+    pub fn set_additional_overflow_items(&self, value: Option<&UiDeferredMenuElement>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPanGestureRecognizer.translation(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "translation(in:)"))]
-    pub fn translation(&self, view: Option<&UiView>) -> CgPoint {
-        let _ = view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPanGestureRecognizer.setTranslation(_:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setTranslation(_:in:)"))]
-    pub fn set_translation(&self, translation: CgPoint, view: Option<&UiView>) {
-        let _ = (translation, view);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPanGestureRecognizer.velocity(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "velocity(in:)"))]
-    pub fn velocity(&self, view: Option<&UiView>) -> CgPoint {
-        let _ = view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPanGestureRecognizer.allowedScrollTypesMask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedScrollTypesMask"))]
-    pub fn allowed_scroll_types_mask(&self) -> UiScrollTypeMask {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPanGestureRecognizer.allowedScrollTypesMask`.
+    /// `UIKit.UINavigationItem.overflowPresentationSource`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowedScrollTypesMask", set)
+        rydshift_tool::apple(property = "overflowPresentationSource")
     )]
-    pub fn set_allowed_scroll_types_mask(&self, value: UiScrollTypeMask) {
+    pub fn overflow_presentation_source(
+        &self,
+    ) -> Option<AnyUiPopoverPresentationControllerSourceItem> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationItem.largeTitleDisplayMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "largeTitleDisplayMode"))]
+    pub fn large_title_display_mode(&self) -> UiNavigationItemLargeTitleDisplayMode {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationItem.largeTitleDisplayMode`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "largeTitleDisplayMode", set)
+    )]
+    pub fn set_large_title_display_mode(&self, value: UiNavigationItemLargeTitleDisplayMode) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPanGestureRecognizer.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiPanGestureRecognizer {
-        main.never()
-    }
-}
-
-impl UiPanGestureRecognizer {
-    /// `UIKit.UIPanGestureRecognizer.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiPanGestureRecognizer> {
-        let _ = coder;
-        main.never()
-    }
-}
-
-/// `UIKit.UIPasteConfiguration`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIPasteConfiguration", main_actor)
-)]
-pub struct UiPasteConfiguration {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiPasteConfiguration {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiPasteConfiguration {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `UIKit.UINavigationItem.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
+    pub fn style(&self) -> UiNavigationItemItemStyle {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIPasteConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiPasteConfiguration> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiPasteConfiguration) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiPasteConfiguration {
-    /// `UIKit.UIPasteConfiguration.acceptableTypeIdentifiers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "acceptableTypeIdentifiers"))]
-    pub fn acceptable_type_identifiers(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPasteConfiguration.acceptableTypeIdentifiers`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "acceptableTypeIdentifiers", set)
-    )]
-    pub fn set_acceptable_type_identifiers(&self, value: &[&str]) {
+    /// Sets `UIKit.UINavigationItem.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
+    pub fn set_style(&self, value: UiNavigationItemItemStyle) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPasteConfiguration.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiPasteConfiguration {
-        main.never()
-    }
-
-    /// `UIKit.UIPasteConfiguration.init(acceptableTypeIdentifiers:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(acceptableTypeIdentifiers:)")
-    )]
-    pub fn with_acceptable_type_identifiers(
-        main: MainThread,
-        acceptable_type_identifiers: &[&str],
-    ) -> UiPasteConfiguration {
-        let _ = acceptable_type_identifiers;
-        main.never()
-    }
-
-    /// `UIKit.UIPasteConfiguration.addAcceptableTypeIdentifiers(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "addAcceptableTypeIdentifiers(_:)")
-    )]
-    pub fn add_acceptable_type_identifiers(&self, acceptable_type_identifiers: &[&str]) {
-        let _ = acceptable_type_identifiers;
+    /// `UIKit.UINavigationItem.searchController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchController"))]
+    pub fn search_controller(&self) -> Option<UiSearchController> {
         match self.absent {}
     }
 
-    /// `UIKit.UIPasteConfiguration.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiPasteConfiguration> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UIPasteConfiguration.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteConfiguration.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(main: MainThread) -> bool {
-        main.never()
-    }
-}
-
-/// `any UIKit.UIPasteConfigurationSupporting`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIPasteConfigurationSupporting", main_actor)
-)]
-pub struct AnyUiPasteConfigurationSupporting {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiPasteConfigurationSupporting {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// Sets `UIKit.UINavigationItem.searchController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchController", set))]
+    pub fn set_search_controller(&self, value: Option<&UiSearchController>) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl AnyUiPasteConfigurationSupporting {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiPasteConfigurationSupporting) -> bool {
-        let _ = other;
+impl UiNavigationItem {
+    /// `UIKit.UINavigationItem.hidesSearchBarWhenScrolling`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "hidesSearchBarWhenScrolling")
+    )]
+    pub fn hides_search_bar_when_scrolling(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationItem.hidesSearchBarWhenScrolling`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "hidesSearchBarWhenScrolling", set)
+    )]
+    pub fn set_hides_search_bar_when_scrolling(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationItem.preferredSearchBarPlacement`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredSearchBarPlacement")
+    )]
+    pub fn preferred_search_bar_placement(&self) -> UiNavigationItemSearchBarPlacement {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationItem.preferredSearchBarPlacement`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredSearchBarPlacement", set)
+    )]
+    pub fn set_preferred_search_bar_placement(&self, value: UiNavigationItemSearchBarPlacement) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationItem.searchBarPlacement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchBarPlacement"))]
+    pub fn search_bar_placement(&self) -> UiNavigationItemSearchBarPlacement {
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationItem.searchBarPlacementBarButtonItem`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "searchBarPlacementBarButtonItem",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn search_bar_placement_bar_button_item(
+        &self,
+        since: SinceIos26_0Catalyst26_0,
+    ) -> UiBarButtonItem {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationItem.searchBarPlacementAllowsToolbarIntegration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "searchBarPlacementAllowsToolbarIntegration",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn search_bar_placement_allows_toolbar_integration(
+        &self,
+        since: SinceIos26_0Catalyst26_0,
+    ) -> bool {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationItem.searchBarPlacementAllowsToolbarIntegration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "searchBarPlacementAllowsToolbarIntegration",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_search_bar_placement_allows_toolbar_integration(
+        &self,
+        since: SinceIos26_0Catalyst26_0,
+        value: bool,
+    ) {
+        let _ = (since, value);
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationItem.searchBarPlacementAllowsExternalIntegration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "searchBarPlacementAllowsExternalIntegration",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn search_bar_placement_allows_external_integration(
+        &self,
+        since: SinceIos26_0Catalyst26_0,
+    ) -> bool {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationItem.searchBarPlacementAllowsExternalIntegration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "searchBarPlacementAllowsExternalIntegration",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_search_bar_placement_allows_external_integration(
+        &self,
+        since: SinceIos26_0Catalyst26_0,
+        value: bool,
+    ) {
+        let _ = (since, value);
         match self.absent {}
     }
 }

@@ -3,124 +3,224 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiKeyboardHidUsage {
-    /// `UIKit.UIKeyboardHIDUsage.keyboardEscape`.
-    pub const KEYBOARD_ESCAPE: UiKeyboardHidUsage = UiKeyboardHidUsage(41);
+impl UiImageView {
+    /// `UIKit.UIImageView.isHighlighted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted"))]
+    pub fn is_highlighted(&self) -> bool {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardDeleteOrBackspace`.
-    pub const KEYBOARD_DELETE_OR_BACKSPACE: UiKeyboardHidUsage = UiKeyboardHidUsage(42);
+    /// Sets `UIKit.UIImageView.isHighlighted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted", set))]
+    pub fn set_is_highlighted(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardTab`.
-    pub const KEYBOARD_TAB: UiKeyboardHidUsage = UiKeyboardHidUsage(43);
+    /// `UIKit.UIImageView.animationImages`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationImages"))]
+    pub fn animation_images(&self) -> Option<Vec<UiImage>> {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardSpacebar`.
-    pub const KEYBOARD_SPACEBAR: UiKeyboardHidUsage = UiKeyboardHidUsage(44);
+    /// Sets `UIKit.UIImageView.animationImages`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationImages", set))]
+    pub fn set_animation_images(&self, value: Option<&[&UiImage]>) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardHyphen`.
-    pub const KEYBOARD_HYPHEN: UiKeyboardHidUsage = UiKeyboardHidUsage(45);
+    /// `UIKit.UIImageView.highlightedAnimationImages`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "highlightedAnimationImages")
+    )]
+    pub fn highlighted_animation_images(&self) -> Option<Vec<UiImage>> {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardEqualSign`.
-    pub const KEYBOARD_EQUAL_SIGN: UiKeyboardHidUsage = UiKeyboardHidUsage(46);
+    /// Sets `UIKit.UIImageView.highlightedAnimationImages`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "highlightedAnimationImages", set)
+    )]
+    pub fn set_highlighted_animation_images(&self, value: Option<&[&UiImage]>) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardOpenBracket`.
-    pub const KEYBOARD_OPEN_BRACKET: UiKeyboardHidUsage = UiKeyboardHidUsage(47);
+    /// `UIKit.UIImageView.animationDuration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationDuration"))]
+    pub fn animation_duration(&self) -> f64 {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardCloseBracket`.
-    pub const KEYBOARD_CLOSE_BRACKET: UiKeyboardHidUsage = UiKeyboardHidUsage(48);
+    /// Sets `UIKit.UIImageView.animationDuration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationDuration", set))]
+    pub fn set_animation_duration(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardBackslash`.
-    pub const KEYBOARD_BACKSLASH: UiKeyboardHidUsage = UiKeyboardHidUsage(49);
+    /// `UIKit.UIImageView.animationRepeatCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationRepeatCount"))]
+    pub fn animation_repeat_count(&self) -> isize {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardNonUSPound`.
-    pub const KEYBOARD_NON_US_POUND: UiKeyboardHidUsage = UiKeyboardHidUsage(50);
+    /// Sets `UIKit.UIImageView.animationRepeatCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationRepeatCount", set))]
+    pub fn set_animation_repeat_count(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+}
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardSemicolon`.
-    pub const KEYBOARD_SEMICOLON: UiKeyboardHidUsage = UiKeyboardHidUsage(51);
+impl UiImageView {
+    /// `UIKit.UIImageView.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
+    pub fn tint_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardQuote`.
-    pub const KEYBOARD_QUOTE: UiKeyboardHidUsage = UiKeyboardHidUsage(52);
+    /// Sets `UIKit.UIImageView.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
+    pub fn set_tint_color(&self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardGraveAccentAndTilde`.
-    pub const KEYBOARD_GRAVE_ACCENT_AND_TILDE: UiKeyboardHidUsage = UiKeyboardHidUsage(53);
+    /// `UIKit.UIImageView.startAnimating()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startAnimating()"))]
+    pub fn start_animating(&self) {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardComma`.
-    pub const KEYBOARD_COMMA: UiKeyboardHidUsage = UiKeyboardHidUsage(54);
+    /// `UIKit.UIImageView.stopAnimating()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stopAnimating()"))]
+    pub fn stop_animating(&self) {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardPeriod`.
-    pub const KEYBOARD_PERIOD: UiKeyboardHidUsage = UiKeyboardHidUsage(55);
+    /// `UIKit.UIImageView.isAnimating`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAnimating"))]
+    pub fn is_animating(&self) -> bool {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardSlash`.
-    pub const KEYBOARD_SLASH: UiKeyboardHidUsage = UiKeyboardHidUsage(56);
+    /// `UIKit.UIImageView.preferredImageDynamicRange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredImageDynamicRange")
+    )]
+    pub fn preferred_image_dynamic_range(&self) -> UiImageDynamicRange {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardCapsLock`.
-    pub const KEYBOARD_CAPS_LOCK: UiKeyboardHidUsage = UiKeyboardHidUsage(57);
+    /// Sets `UIKit.UIImageView.preferredImageDynamicRange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredImageDynamicRange", set)
+    )]
+    pub fn set_preferred_image_dynamic_range(&self, value: UiImageDynamicRange) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardF1`.
-    pub const KEYBOARD_F_1: UiKeyboardHidUsage = UiKeyboardHidUsage(58);
+    /// `UIKit.UIImageView.imageDynamicRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageDynamicRange"))]
+    pub fn image_dynamic_range(&self) -> UiImageDynamicRange {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardF2`.
-    pub const KEYBOARD_F_2: UiKeyboardHidUsage = UiKeyboardHidUsage(59);
+    /// `UIKit.UIImageView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiImageView {
+        let _ = frame;
+        main.never()
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardF3`.
-    pub const KEYBOARD_F_3: UiKeyboardHidUsage = UiKeyboardHidUsage(60);
+    /// `UIKit.UIImageView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiImageView> {
+        let _ = coder;
+        main.never()
+    }
+}
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardF4`.
-    pub const KEYBOARD_F_4: UiKeyboardHidUsage = UiKeyboardHidUsage(61);
+impl UiImageView {
+    /// `UIKit.UIImageView.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiImageView {
+        main.never()
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardF5`.
-    pub const KEYBOARD_F_5: UiKeyboardHidUsage = UiKeyboardHidUsage(62);
+    /// `UIKit.UIImageView.adjustsImageSizeForAccessibilityContentSizeCategory`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "adjustsImageSizeForAccessibilityContentSizeCategory")
+    )]
+    pub fn adjusts_image_size_for_accessibility_content_size_category(&self) -> bool {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardF6`.
-    pub const KEYBOARD_F_6: UiKeyboardHidUsage = UiKeyboardHidUsage(63);
+    /// Sets `UIKit.UIImageView.adjustsImageSizeForAccessibilityContentSizeCategory`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "adjustsImageSizeForAccessibilityContentSizeCategory",
+            set
+        )
+    )]
+    pub fn set_adjusts_image_size_for_accessibility_content_size_category(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+}
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardF7`.
-    pub const KEYBOARD_F_7: UiKeyboardHidUsage = UiKeyboardHidUsage(64);
+/// `UIKit.UIImpactFeedbackGenerator`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIImpactFeedbackGenerator", main_actor)
+)]
+pub struct UiImpactFeedbackGenerator {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardF8`.
-    pub const KEYBOARD_F_8: UiKeyboardHidUsage = UiKeyboardHidUsage(65);
+impl Clone for UiImpactFeedbackGenerator {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardF9`.
-    pub const KEYBOARD_F_9: UiKeyboardHidUsage = UiKeyboardHidUsage(66);
+impl UiImpactFeedbackGenerator {
+    /// The value as a `UIKit.UIFeedbackGenerator`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_feedback_generator(&self) -> UiFeedbackGenerator {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardF10`.
-    pub const KEYBOARD_F_10: UiKeyboardHidUsage = UiKeyboardHidUsage(67);
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardF11`.
-    pub const KEYBOARD_F_11: UiKeyboardHidUsage = UiKeyboardHidUsage(68);
+    /// The value, where `object` is a `UIKit.UIImpactFeedbackGenerator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiImpactFeedbackGenerator> {
+        let _ = object;
+        None
+    }
 
-    /// `UIKit.UIKeyboardHIDUsage.keyboardF12`.
-    pub const KEYBOARD_F_12: UiKeyboardHidUsage = UiKeyboardHidUsage(69);
-
-    /// `UIKit.UIKeyboardHIDUsage.keyboardPrintScreen`.
-    pub const KEYBOARD_PRINT_SCREEN: UiKeyboardHidUsage = UiKeyboardHidUsage(70);
-
-    /// `UIKit.UIKeyboardHIDUsage.keyboardScrollLock`.
-    pub const KEYBOARD_SCROLL_LOCK: UiKeyboardHidUsage = UiKeyboardHidUsage(71);
-
-    /// `UIKit.UIKeyboardHIDUsage.keyboardPause`.
-    pub const KEYBOARD_PAUSE: UiKeyboardHidUsage = UiKeyboardHidUsage(72);
-
-    /// `UIKit.UIKeyboardHIDUsage.keyboardInsert`.
-    pub const KEYBOARD_INSERT: UiKeyboardHidUsage = UiKeyboardHidUsage(73);
-
-    /// `UIKit.UIKeyboardHIDUsage.keyboardHome`.
-    pub const KEYBOARD_HOME: UiKeyboardHidUsage = UiKeyboardHidUsage(74);
-
-    /// `UIKit.UIKeyboardHIDUsage.keyboardPageUp`.
-    pub const KEYBOARD_PAGE_UP: UiKeyboardHidUsage = UiKeyboardHidUsage(75);
-
-    /// `UIKit.UIKeyboardHIDUsage.keyboardDeleteForward`.
-    pub const KEYBOARD_DELETE_FORWARD: UiKeyboardHidUsage = UiKeyboardHidUsage(76);
-
-    /// `UIKit.UIKeyboardHIDUsage.keyboardEnd`.
-    pub const KEYBOARD_END: UiKeyboardHidUsage = UiKeyboardHidUsage(77);
-
-    /// `UIKit.UIKeyboardHIDUsage.keyboardPageDown`.
-    pub const KEYBOARD_PAGE_DOWN: UiKeyboardHidUsage = UiKeyboardHidUsage(78);
-
-    /// `UIKit.UIKeyboardHIDUsage.keyboardRightArrow`.
-    pub const KEYBOARD_RIGHT_ARROW: UiKeyboardHidUsage = UiKeyboardHidUsage(79);
-
-    /// `UIKit.UIKeyboardHIDUsage.keyboardLeftArrow`.
-    pub const KEYBOARD_LEFT_ARROW: UiKeyboardHidUsage = UiKeyboardHidUsage(80);
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiImpactFeedbackGenerator) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
 }

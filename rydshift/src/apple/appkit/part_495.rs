@@ -3,171 +3,218 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTypesetter {
-    /// `AppKit.NSTypesetter.bidiProcessingEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bidiProcessingEnabled"))]
-    pub fn bidi_processing_enabled(&self) -> bool {
+impl NsToolbar {
+    /// `AppKit.NSToolbar.itemIdentifiers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemIdentifiers"))]
+    pub fn item_identifiers(&self) -> Vec<NsToolbarItemIdentifier> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTypesetter.bidiProcessingEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "bidiProcessingEnabled", set)
-    )]
-    pub fn set_bidi_processing_enabled(&self, value: bool) {
+    /// Sets `AppKit.NSToolbar.itemIdentifiers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemIdentifiers", set))]
+    pub fn set_item_identifiers(&self, value: &[&NsToolbarItemIdentifier]) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTypesetter.attributedString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedString"))]
-    pub fn attributed_string(&self) -> Option<NsAttributedString> {
+    /// `AppKit.NSToolbar.autosavesConfiguration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosavesConfiguration"))]
+    pub fn autosaves_configuration(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTypesetter.attributedString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedString", set))]
-    pub fn set_attributed_string(&self, value: Option<&NsAttributedString>) {
+    /// Sets `AppKit.NSToolbar.autosavesConfiguration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "autosavesConfiguration", set)
+    )]
+    pub fn set_autosaves_configuration(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTypesetter.setParagraphGlyphRange(_:separatorGlyphRange:)`.
+    /// `AppKit.NSToolbar.validateVisibleItems()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateVisibleItems()"))]
+    pub fn validate_visible_items(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSToolbar.allowsExtensionItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsExtensionItems"))]
+    pub fn allows_extension_items(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSToolbar.allowsExtensionItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsExtensionItems", set))]
+    pub fn set_allows_extension_items(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSToolbar.willAddItemNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setParagraphGlyphRange(_:separatorGlyphRange:)")
+        rydshift_tool::apple(static_property = "willAddItemNotification")
     )]
-    pub fn set_paragraph_glyph_range(
-        &self,
-        paragraph_range: NsRange,
-        paragraph_separator_range: NsRange,
-    ) {
-        let _ = (paragraph_range, paragraph_separator_range);
-        match self.absent {}
+    pub fn will_add_item_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSTypesetter.paragraphGlyphRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paragraphGlyphRange"))]
-    pub fn paragraph_glyph_range(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTypesetter.paragraphSeparatorGlyphRange`.
+    /// `AppKit.NSToolbar.didRemoveItemNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "paragraphSeparatorGlyphRange")
+        rydshift_tool::apple(static_property = "didRemoveItemNotification")
     )]
-    pub fn paragraph_separator_glyph_range(&self) -> NsRange {
-        match self.absent {}
+    pub fn did_remove_item_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
+}
 
-    /// `AppKit.NSTypesetter.paragraphCharacterRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paragraphCharacterRange"))]
-    pub fn paragraph_character_range(&self) -> NsRange {
-        match self.absent {}
-    }
+/// `any AppKit.NSToolbarDelegate`.
+#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSToolbarDelegate"))]
+pub struct AnyNsToolbarDelegate {
+    pub(crate) absent: Absent,
+}
 
-    /// `AppKit.NSTypesetter.paragraphSeparatorCharacterRange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "paragraphSeparatorCharacterRange")
-    )]
-    pub fn paragraph_separator_character_range(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTypesetter.beginParagraph()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginParagraph()"))]
-    pub fn begin_paragraph(&self) {
+impl Clone for AnyNsToolbarDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsTypesetter {
-    /// `AppKit.NSTypesetter.endParagraph()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endParagraph()"))]
-    pub fn end_paragraph(&self) {
+impl AnyNsToolbarDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsToolbarDelegate) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `AppKit.NSTypesetter.beginLine(withGlyphAt:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginLine(withGlyphAt:)"))]
-    pub fn begin_line(&self, glyph_index: isize) {
-        let _ = glyph_index;
-        match self.absent {}
+impl AnyNsToolbarDelegate {
+    /// An object that conforms to `AppKit.NSToolbarDelegate` by `value`'s impl of `NsToolbarDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsToolbarDelegate>(main: MainThread, value: T) -> AnyNsToolbarDelegate {
+        let _ = value;
+        main.never()
     }
+}
 
-    /// `AppKit.NSTypesetter.endLine(withGlyphRange:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endLine(withGlyphRange:)"))]
-    pub fn end_line(&self, line_glyph_range: NsRange) {
-        let _ = line_glyph_range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTypesetter.lineSpacing(afterGlyphAt:withProposedLineFragmentRect:)`.
+/// `AppKit.NSToolbarDelegate`, which a type conforms to through an adapter: `AnyNsToolbarDelegate::new`.
+#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "AppKit.NSToolbarDelegate"))]
+pub trait NsToolbarDelegate: Sized + 'static {
+    /// `AppKit.NSToolbarDelegate.toolbarAllowedItemIdentifiers(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "lineSpacing(afterGlyphAt:withProposedLineFragmentRect:)")
+        rydshift_tool::apple(requirement = "toolbarAllowedItemIdentifiers(_:)")
     )]
-    pub fn line_spacing(&self, glyph_index: isize, rect: CgRect) -> f64 {
-        let _ = (glyph_index, rect);
-        match self.absent {}
+    fn toolbar_allowed_item_identifiers(
+        &self,
+        main: MainThread,
+        toolbar: NsToolbar,
+    ) -> Vec<NsToolbarItemIdentifier> {
+        let _ = toolbar;
+        main.never()
     }
 
-    /// `AppKit.NSTypesetter.paragraphSpacing(beforeGlyphAt:withProposedLineFragmentRect:)`.
+    /// `AppKit.NSToolbarDelegate.toolbarDefaultItemIdentifiers(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "toolbarDefaultItemIdentifiers(_:)")
+    )]
+    fn toolbar_default_item_identifiers(
+        &self,
+        main: MainThread,
+        toolbar: NsToolbar,
+    ) -> Vec<NsToolbarItemIdentifier> {
+        let _ = toolbar;
+        main.never()
+    }
+
+    /// `AppKit.NSToolbarDelegate.toolbarDidRemoveItem(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "toolbarDidRemoveItem(_:)")
+    )]
+    fn toolbar_did_remove_item(&self, main: MainThread, notification: Notification) {
+        let _ = notification;
+        main.never()
+    }
+
+    /// `AppKit.NSToolbarDelegate.toolbar(_:itemForItemIdentifier:willBeInsertedIntoToolbar:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            method = "paragraphSpacing(beforeGlyphAt:withProposedLineFragmentRect:)"
+            requirement = "toolbar(_:itemForItemIdentifier:willBeInsertedIntoToolbar:)"
         )
     )]
-    pub fn paragraph_spacing_before_glyph_at_with_proposed_line_fragment_rect(
+    fn toolbar_item_for_item_identifier_will_be_inserted_into_toolbar(
         &self,
-        glyph_index: isize,
-        rect: CgRect,
-    ) -> f64 {
-        let _ = (glyph_index, rect);
-        match self.absent {}
+        main: MainThread,
+        toolbar: NsToolbar,
+        item_identifier: NsToolbarItemIdentifier,
+        flag: bool,
+    ) -> Option<NsToolbarItem> {
+        let _ = (toolbar, item_identifier, flag);
+        main.never()
     }
 
-    /// `AppKit.NSTypesetter.paragraphSpacing(afterGlyphAt:withProposedLineFragmentRect:)`.
+    /// `AppKit.NSToolbarDelegate.toolbar(_:itemIdentifier:canBeInsertedAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "paragraphSpacing(afterGlyphAt:withProposedLineFragmentRect:)"
-        )
+        rydshift_tool::apple(requirement = "toolbar(_:itemIdentifier:canBeInsertedAt:)")
     )]
-    pub fn paragraph_spacing_after_glyph_at_with_proposed_line_fragment_rect(
+    fn toolbar_item_identifier_can_be_inserted_at(
         &self,
-        glyph_index: isize,
-        rect: CgRect,
-    ) -> f64 {
-        let _ = (glyph_index, rect);
-        match self.absent {}
+        main: MainThread,
+        toolbar: NsToolbar,
+        item_identifier: NsToolbarItemIdentifier,
+        index: isize,
+    ) -> bool {
+        let _ = (toolbar, item_identifier, index);
+        main.never()
     }
 
-    /// `AppKit.NSTypesetter.layoutManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutManager"))]
-    pub fn layout_manager(&self) -> Option<NsLayoutManager> {
-        match self.absent {}
+    /// `AppKit.NSToolbarDelegate.toolbarSelectableItemIdentifiers(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "toolbarSelectableItemIdentifiers(_:)")
+    )]
+    fn toolbar_selectable_item_identifiers(
+        &self,
+        main: MainThread,
+        toolbar: NsToolbar,
+    ) -> Vec<NsToolbarItemIdentifier> {
+        let _ = toolbar;
+        main.never()
     }
 
-    /// `AppKit.NSTypesetter.textContainers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContainers"))]
-    pub fn text_containers(&self) -> Option<NsArray> {
-        match self.absent {}
+    /// `AppKit.NSToolbarDelegate.toolbarWillAddItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "toolbarWillAddItem(_:)"))]
+    fn toolbar_will_add_item(&self, main: MainThread, notification: Notification) {
+        let _ = notification;
+        main.never()
     }
+}
 
-    /// `AppKit.NSTypesetter.currentTextContainer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentTextContainer"))]
-    pub fn current_text_container(&self) -> Option<NsTextContainer> {
-        match self.absent {}
-    }
+/// `AppKit.NSToolbar.DisplayMode`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSToolbar.DisplayMode"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsToolbarDisplayMode(pub usize);
 
-    /// `AppKit.NSTypesetter.currentParagraphStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentParagraphStyle"))]
-    pub fn current_paragraph_style(&self) -> Option<NsParagraphStyle> {
-        match self.absent {}
-    }
+impl NsToolbarDisplayMode {
+    /// `AppKit.NSToolbar.DisplayMode.default`.
+    pub const DEFAULT: NsToolbarDisplayMode = NsToolbarDisplayMode(0);
+
+    /// `AppKit.NSToolbar.DisplayMode.iconAndLabel`.
+    pub const ICON_AND_LABEL: NsToolbarDisplayMode = NsToolbarDisplayMode(1);
+
+    /// `AppKit.NSToolbar.DisplayMode.iconOnly`.
+    pub const ICON_ONLY: NsToolbarDisplayMode = NsToolbarDisplayMode(2);
+
+    /// `AppKit.NSToolbar.DisplayMode.labelOnly`.
+    pub const LABEL_ONLY: NsToolbarDisplayMode = NsToolbarDisplayMode(3);
 }

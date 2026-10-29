@@ -3,233 +3,187 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiUpdateLink {
-    /// `UIKit.UIUpdateLink.init(windowScene:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(windowScene:)", available = "iOS 18.0")
-    )]
-    pub fn with_window_scene(main: MainThread, window_scene: &UiWindowScene) -> UiUpdateLink {
-        let _ = window_scene;
-        main.never()
+impl UiTextView {
+    /// `UIKit.UITextView.firstRect(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "firstRect(for:)"))]
+    pub fn first_rect(&self, range: &UiTextRange) -> CgRect {
+        let _ = range;
+        match self.absent {}
     }
 
-    /// `UIKit.UIUpdateLink.init(view:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(view:)", available = "iOS 18.0")
-    )]
-    pub fn with_view(main: MainThread, view: &UiView) -> UiUpdateLink {
-        let _ = view;
-        main.never()
+    /// `UIKit.UITextView.caretRect(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "caretRect(for:)"))]
+    pub fn caret_rect(&self, position: &UiTextPosition) -> CgRect {
+        let _ = position;
+        match self.absent {}
     }
 
-    /// `UIKit.UIUpdateLink.addAction(to:handler:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "addAction(to:handler:)",
-            available = "iOS 18.0",
-            callback = "main"
-        )
-    )]
-    pub fn add_action_to_handler(
+    /// `UIKit.UITextView.selectionRects(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectionRects(for:)"))]
+    pub fn selection_rects(&self, range: &UiTextRange) -> Vec<UiTextSelectionRect> {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.closestPosition(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "closestPosition(to:)"))]
+    pub fn closest_position_to(&self, point: CgPoint) -> Option<UiTextPosition> {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.closestPosition(to:within:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "closestPosition(to:within:)"))]
+    pub fn closest_position_to_within(
         &self,
-        phase: &UiUpdateActionPhase,
-        handler: Box<dyn FnMut(UiUpdateLink, UiUpdateInfo)>,
+        point: CgPoint,
+        range: &UiTextRange,
+    ) -> Option<UiTextPosition> {
+        let _ = (point, range);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.characterRange(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterRange(at:)"))]
+    pub fn character_range_at(&self, point: CgPoint) -> Option<UiTextRange> {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.shouldChangeText(in:replacementText:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "shouldChangeText(in:replacementText:)")
+    )]
+    pub fn should_change_text(&self, range: &UiTextRange, text: &str) -> bool {
+        let _ = (range, text);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.position(within:atCharacterOffset:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "position(within:atCharacterOffset:)")
+    )]
+    pub fn position_within_at_character_offset(
+        &self,
+        range: &UiTextRange,
+        offset: isize,
+    ) -> Option<UiTextPosition> {
+        let _ = (range, offset);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.characterOffset(of:within:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterOffset(of:within:)"))]
+    pub fn character_offset(&self, position: &UiTextPosition, range: &UiTextRange) -> isize {
+        let _ = (position, range);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.textInputView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textInputView"))]
+    pub fn text_input_view(&self) -> UiView {
+        match self.absent {}
+    }
+}
+
+impl UiTextView {
+    /// `UIKit.UITextView.selectionAffinity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionAffinity"))]
+    pub fn selection_affinity(&self) -> UiTextStorageDirection {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.selectionAffinity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionAffinity", set))]
+    pub fn set_selection_affinity(&self, value: UiTextStorageDirection) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.insertDictationResult(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertDictationResult(_:)"))]
+    pub fn insert_dictation_result(&self, dictation_result: &[&UiDictationPhrase]) {
+        let _ = dictation_result;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.dictationRecordingDidEnd()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dictationRecordingDidEnd()"))]
+    pub fn dictation_recording_did_end(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.dictationRecognitionFailed()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "dictationRecognitionFailed()")
+    )]
+    pub fn dictation_recognition_failed(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.frame(forDictationResultPlaceholder:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "frame(forDictationResultPlaceholder:)")
+    )]
+    pub fn frame(&self, placeholder: &NsObject) -> CgRect {
+        let _ = placeholder;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.removeDictationResultPlaceholder(_:willInsertResult:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeDictationResultPlaceholder(_:willInsertResult:)")
+    )]
+    pub fn remove_dictation_result_placeholder(
+        &self,
+        placeholder: &NsObject,
+        will_insert_result: bool,
     ) {
-        let _ = (phase, handler);
+        let _ = (placeholder, will_insert_result);
         match self.absent {}
     }
 
-    /// `UIKit.UIUpdateLink.isEnabled`.
+    /// `UIKit.UITextView.insertText(_:alternatives:style:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isEnabled", available = "iOS 18.0")
+        rydshift_tool::apple(method = "insertText(_:alternatives:style:)")
     )]
-    pub fn is_enabled(&self) -> bool {
+    pub fn insert_text_alternatives_style(
+        &self,
+        text: &str,
+        alternatives: &[&str],
+        style: UiTextAlternativeStyle,
+    ) {
+        let _ = (text, alternatives, style);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIUpdateLink.isEnabled`.
+    /// `UIKit.UITextView.setAttributedMarkedText(_:selectedRange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isEnabled", set, available = "iOS 18.0")
+        rydshift_tool::apple(method = "setAttributedMarkedText(_:selectedRange:)")
     )]
-    pub fn set_is_enabled(&self, value: bool) {
-        let _ = value;
+    pub fn set_attributed_marked_text(
+        &self,
+        marked_text: Option<&NsAttributedString>,
+        selected_range: NsRange,
+    ) {
+        let _ = (marked_text, selected_range);
         match self.absent {}
     }
 
-    /// `UIKit.UIUpdateLink.requiresContinuousUpdates`.
+    /// `UIKit.UITextView.insertTextPlaceholder(with:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "requiresContinuousUpdates", available = "iOS 18.0")
+        rydshift_tool::apple(method = "insertTextPlaceholder(with:)")
     )]
-    pub fn requires_continuous_updates(&self) -> bool {
+    pub fn insert_text_placeholder(&self, size: CgSize) -> UiTextPlaceholder {
+        let _ = size;
         match self.absent {}
-    }
-
-    /// Sets `UIKit.UIUpdateLink.requiresContinuousUpdates`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "requiresContinuousUpdates", set, available = "iOS 18.0")
-    )]
-    pub fn set_requires_continuous_updates(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIUpdateLink.wantsLowLatencyEventDispatch`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "wantsLowLatencyEventDispatch", available = "iOS 18.0")
-    )]
-    pub fn wants_low_latency_event_dispatch(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIUpdateLink.wantsLowLatencyEventDispatch`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "wantsLowLatencyEventDispatch",
-            set,
-            available = "iOS 18.0"
-        )
-    )]
-    pub fn set_wants_low_latency_event_dispatch(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIUpdateLink.wantsImmediatePresentation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "wantsImmediatePresentation", available = "iOS 18.0")
-    )]
-    pub fn wants_immediate_presentation(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl UiUpdateLink {
-    /// Sets `UIKit.UIUpdateLink.wantsImmediatePresentation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "wantsImmediatePresentation", set, available = "iOS 18.0")
-    )]
-    pub fn set_wants_immediate_presentation(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIUpdateLink.currentUpdateInfo()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "currentUpdateInfo()", available = "iOS 18.0")
-    )]
-    pub fn current_update_info(&self) -> Option<UiUpdateInfo> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIUpdateLink.addAction(handler:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "addAction(handler:)",
-            available = "iOS 18.0",
-            callback = "main"
-        )
-    )]
-    pub fn add_action_handler(&self, handler: Box<dyn FnMut(UiUpdateLink, UiUpdateInfo)>) {
-        let _ = handler;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIUpdateLink.init(windowScene:actionHandler:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(windowScene:actionHandler:)",
-            available = "iOS 18.0",
-            callback = "main"
-        )
-    )]
-    pub fn with_window_scene_action_handler(
-        main: MainThread,
-        window_scene: &UiWindowScene,
-        handler: Box<dyn FnMut(UiUpdateLink, UiUpdateInfo)>,
-    ) -> UiUpdateLink {
-        let _ = (window_scene, handler);
-        main.never()
-    }
-
-    /// `UIKit.UIUpdateLink.init(view:actionHandler:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(view:actionHandler:)",
-            available = "iOS 18.0",
-            callback = "main"
-        )
-    )]
-    pub fn with_view_action_handler(
-        main: MainThread,
-        view: &UiView,
-        handler: Box<dyn FnMut(UiUpdateLink, UiUpdateInfo)>,
-    ) -> UiUpdateLink {
-        let _ = (view, handler);
-        main.never()
-    }
-
-    /// `UIKit.UIUpdateLink.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "iOS 18.0")
-    )]
-    pub fn new(main: MainThread) -> UiUpdateLink {
-        main.never()
-    }
-}
-
-/// `any UIKit.UIUserActivityRestoring`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIUserActivityRestoring", main_actor)
-)]
-pub struct AnyUiUserActivityRestoring {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiUserActivityRestoring {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiUserActivityRestoring {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiUserActivityRestoring) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyUiUserActivityRestoring {
-    /// An object that conforms to `UIKit.UIUserActivityRestoring` by `value`'s impl of `UiUserActivityRestoring`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiUserActivityRestoring>(
-        main: MainThread,
-        value: T,
-    ) -> AnyUiUserActivityRestoring {
-        let _ = value;
-        main.never()
     }
 }

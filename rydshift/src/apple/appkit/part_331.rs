@@ -4,205 +4,220 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsResponder {
-    /// `AppKit.NSResponder.deleteBackwardByDecomposingPreviousCharacter(_:)`.
+    /// `AppKit.NSResponder.restorableStateKeyPaths`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "deleteBackwardByDecomposingPreviousCharacter(_:)")
+        rydshift_tool::apple(static_property = "restorableStateKeyPaths")
     )]
-    pub fn delete_backward_by_decomposing_previous_character(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+    pub fn restorable_state_key_paths(main: MainThread) -> Vec<String> {
+        main.never()
     }
 
-    /// `AppKit.NSResponder.deleteWordForward(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteWordForward(_:)"))]
-    pub fn delete_word_forward(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+    /// `AppKit.NSResponder.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsResponder {
+        main.never()
     }
 
-    /// `AppKit.NSResponder.deleteWordBackward(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteWordBackward(_:)"))]
-    pub fn delete_word_backward(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.deleteToBeginningOfLine(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteToBeginningOfLine(_:)"))]
-    pub fn delete_to_beginning_of_line(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.deleteToEndOfLine(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteToEndOfLine(_:)"))]
-    pub fn delete_to_end_of_line(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.deleteToBeginningOfParagraph(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "deleteToBeginningOfParagraph(_:)")
-    )]
-    pub fn delete_to_beginning_of_paragraph(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.deleteToEndOfParagraph(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteToEndOfParagraph(_:)"))]
-    pub fn delete_to_end_of_paragraph(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.yank(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "yank(_:)"))]
-    pub fn yank(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.complete(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "complete(_:)"))]
-    pub fn complete(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.setMark(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setMark(_:)"))]
-    pub fn set_mark(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-}
-
-impl NsResponder {
-    /// `AppKit.NSResponder.deleteToMark(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteToMark(_:)"))]
-    pub fn delete_to_mark(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.selectToMark(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectToMark(_:)"))]
-    pub fn select_to_mark(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.swapWithMark(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "swapWithMark(_:)"))]
-    pub fn swap_with_mark(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.cancelOperation(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancelOperation(_:)"))]
-    pub fn cancel_operation(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.makeBaseWritingDirectionNatural(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "makeBaseWritingDirectionNatural(_:)")
-    )]
-    pub fn make_base_writing_direction_natural(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.makeBaseWritingDirectionLeftToRight(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "makeBaseWritingDirectionLeftToRight(_:)")
-    )]
-    pub fn make_base_writing_direction_left_to_right(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.makeBaseWritingDirectionRightToLeft(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "makeBaseWritingDirectionRightToLeft(_:)")
-    )]
-    pub fn make_base_writing_direction_right_to_left(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.makeTextWritingDirectionNatural(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "makeTextWritingDirectionNatural(_:)")
-    )]
-    pub fn make_text_writing_direction_natural(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.makeTextWritingDirectionLeftToRight(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "makeTextWritingDirectionLeftToRight(_:)")
-    )]
-    pub fn make_text_writing_direction_left_to_right(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.makeTextWritingDirectionRightToLeft(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "makeTextWritingDirectionRightToLeft(_:)")
-    )]
-    pub fn make_text_writing_direction_right_to_left(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-}
-
-impl NsResponder {
-    /// `AppKit.NSResponder.quickLookPreviewItems(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "quickLookPreviewItems(_:)"))]
-    pub fn quick_look_preview_items(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.showContextMenuForSelection(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "showContextMenuForSelection(_:)")
-    )]
-    pub fn show_context_menu_for_selection(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.restoreUserActivityState(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "restoreUserActivityState(_:)")
-    )]
-    pub fn restore_user_activity_state(&self, user_activity: &NsUserActivity) {
-        let _ = user_activity;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
+    /// `AppKit.NSResponder.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsResponder> {
         let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSResponder.nextResponder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nextResponder"))]
+    pub fn next_responder(&self) -> Option<NsResponder> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSResponder.nextResponder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nextResponder", set))]
+    pub fn set_next_responder(&self, value: Option<&NsResponder>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.performKeyEquivalent(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performKeyEquivalent(with:)"))]
+    pub fn perform_key_equivalent(&self, event: &NsEvent) -> bool {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.mouseDown(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseDown(with:)"))]
+    pub fn mouse_down(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.rightMouseDown(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseDown(with:)"))]
+    pub fn right_mouse_down(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.otherMouseDown(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseDown(with:)"))]
+    pub fn other_mouse_down(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.mouseUp(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseUp(with:)"))]
+    pub fn mouse_up(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+}
+
+impl NsResponder {
+    /// `AppKit.NSResponder.rightMouseUp(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseUp(with:)"))]
+    pub fn right_mouse_up(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.otherMouseUp(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseUp(with:)"))]
+    pub fn other_mouse_up(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.mouseMoved(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseMoved(with:)"))]
+    pub fn mouse_moved(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.mouseDragged(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseDragged(with:)"))]
+    pub fn mouse_dragged(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.mouseCancelled(with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "mouseCancelled(with:)", available = "macOS 26.0")
+    )]
+    pub fn mouse_cancelled(&self, since: SinceMacos26_0, event: &NsEvent) {
+        let _ = (since, event);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.scrollWheel(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollWheel(with:)"))]
+    pub fn scroll_wheel(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.rightMouseDragged(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseDragged(with:)"))]
+    pub fn right_mouse_dragged(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.otherMouseDragged(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseDragged(with:)"))]
+    pub fn other_mouse_dragged(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.mouseEntered(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseEntered(with:)"))]
+    pub fn mouse_entered(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.mouseExited(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseExited(with:)"))]
+    pub fn mouse_exited(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+}
+
+impl NsResponder {
+    /// `AppKit.NSResponder.keyDown(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "keyDown(with:)"))]
+    pub fn key_down(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.keyUp(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "keyUp(with:)"))]
+    pub fn key_up(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.flagsChanged(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "flagsChanged(with:)"))]
+    pub fn flags_changed(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.tabletPoint(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tabletPoint(with:)"))]
+    pub fn tablet_point(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.tabletProximity(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tabletProximity(with:)"))]
+    pub fn tablet_proximity(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.cursorUpdate(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cursorUpdate(with:)"))]
+    pub fn cursor_update(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.magnify(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "magnify(with:)"))]
+    pub fn magnify(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.rotate(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rotate(with:)"))]
+    pub fn rotate(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.swipe(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "swipe(with:)"))]
+    pub fn swipe(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.beginGesture(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginGesture(with:)"))]
+    pub fn begin_gesture(&self, event: &NsEvent) {
+        let _ = event;
         match self.absent {}
     }
 }

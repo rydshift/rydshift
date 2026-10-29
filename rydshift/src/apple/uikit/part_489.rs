@@ -3,226 +3,173 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiWritingToolsResultOptions {
-    /// `UIKit.UIWritingToolsResultOptions.plainText`.
-    pub const PLAIN_TEXT: UiWritingToolsResultOptions = UiWritingToolsResultOptions(1);
-
-    /// `UIKit.UIWritingToolsResultOptions.richText`.
-    pub const RICH_TEXT: UiWritingToolsResultOptions = UiWritingToolsResultOptions(2);
-
-    /// `UIKit.UIWritingToolsResultOptions.list`.
-    pub const LIST: UiWritingToolsResultOptions = UiWritingToolsResultOptions(4);
-
-    /// `UIKit.UIWritingToolsResultOptions.table`.
-    pub const TABLE: UiWritingToolsResultOptions = UiWritingToolsResultOptions(8);
-
-    /// `UIKit.UIWritingToolsResultOptions.presentationIntent`.
-    pub const PRESENTATION_INTENT: UiWritingToolsResultOptions = UiWritingToolsResultOptions(16);
-}
-
-/// `UIKit.UIHDRHeadroomUsageLimit`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIHDRHeadroomUsageLimit"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UihdrHeadroomUsageLimit(pub isize);
-
-impl UihdrHeadroomUsageLimit {
-    /// `UIKit.UIHDRHeadroomUsageLimit.unspecified`.
-    pub const UNSPECIFIED: UihdrHeadroomUsageLimit = UihdrHeadroomUsageLimit(-1);
-
-    /// `UIKit.UIHDRHeadroomUsageLimit.active`.
-    pub const ACTIVE: UihdrHeadroomUsageLimit = UihdrHeadroomUsageLimit(0);
-
-    /// `UIKit.UIHDRHeadroomUsageLimit.inactive`.
-    pub const INACTIVE: UihdrHeadroomUsageLimit = UihdrHeadroomUsageLimit(1);
-}
-
-/// `UIKit.UINSToolbarItemPresentationSize`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UINSToolbarItemPresentationSize")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UinsToolbarItemPresentationSize(pub isize);
-
-impl UinsToolbarItemPresentationSize {
-    /// `UIKit.UINSToolbarItemPresentationSize.unspecified`.
-    pub const UNSPECIFIED: UinsToolbarItemPresentationSize = UinsToolbarItemPresentationSize(-1);
-
-    /// `UIKit.UINSToolbarItemPresentationSize.regular`.
-    pub const REGULAR: UinsToolbarItemPresentationSize = UinsToolbarItemPresentationSize(0);
-
-    /// `UIKit.UINSToolbarItemPresentationSize.small`.
-    pub const SMALL: UinsToolbarItemPresentationSize = UinsToolbarItemPresentationSize(1);
-
-    /// `UIKit.UINSToolbarItemPresentationSize.large`.
-    pub const LARGE: UinsToolbarItemPresentationSize = UinsToolbarItemPresentationSize(3);
-}
-
-impl CgRect {
-    /// `CoreFoundation.CGRect.inset(by:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "inset(by:)", module = "UIKit")
-    )]
-    pub fn inset(&self, platform: Platform, insets: UiEdgeInsets) -> CgRect {
-        let _ = insets;
-        platform.never()
-    }
-}
-
-impl IndexPath {
-    /// `Foundation.IndexPath.init(row:section:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(row:section:)", module = "UIKit")
-    )]
-    pub fn with_row_section(platform: Platform, row: isize, section: isize) -> IndexPath {
-        let _ = (row, section);
-        platform.never()
-    }
-
-    /// `Foundation.IndexPath.row`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "row", module = "UIKit"))]
-    pub fn row(&self) -> isize {
+impl UiViewController {
+    /// `UIKit.UIViewController.nibName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nibName"))]
+    pub fn nib_name(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.IndexPath.row`.
+    /// `UIKit.UIViewController.nibBundle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nibBundle"))]
+    pub fn nib_bundle(&self) -> Option<Bundle> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.storyboard`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "storyboard"))]
+    pub fn storyboard(&self) -> Option<UiStoryboard> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.performSegue(withIdentifier:sender:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "row", set, module = "UIKit")
+        rydshift_tool::apple(method = "performSegue(withIdentifier:sender:)")
     )]
-    pub fn set_row(&mut self, value: isize) {
-        let _ = value;
+    pub fn perform_segue(&self, identifier: &str, sender: Option<&NsObject>) {
+        let _ = (identifier, sender);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.shouldPerformSegue(withIdentifier:sender:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "shouldPerformSegue(withIdentifier:sender:)")
+    )]
+    pub fn should_perform_segue(&self, identifier: &str, sender: Option<&NsObject>) -> bool {
+        let _ = (identifier, sender);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.prepare(for:sender:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepare(for:sender:)"))]
+    pub fn prepare(&self, segue: &UiStoryboardSegue, sender: Option<&NsObject>) {
+        let _ = (segue, sender);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.allowedChildrenForUnwinding(from:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "allowedChildrenForUnwinding(from:)")
+    )]
+    pub fn allowed_children_for_unwinding(
+        &self,
+        source: &UiStoryboardUnwindSegueSource,
+    ) -> Vec<UiViewController> {
+        let _ = source;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.childContaining(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "childContaining(_:)"))]
+    pub fn child_containing(
+        &self,
+        source: &UiStoryboardUnwindSegueSource,
+    ) -> Option<UiViewController> {
+        let _ = source;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.unwind(for:towards:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unwind(for:towards:)"))]
+    pub fn unwind(&self, unwind_segue: &UiStoryboardSegue, subsequent_vc: &UiViewController) {
+        let _ = (unwind_segue, subsequent_vc);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.viewWillAppear(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillAppear(_:)"))]
+    pub fn view_will_appear(&self, animated: bool) {
+        let _ = animated;
         match self.absent {}
     }
 }
 
-impl NsAttributedStringKey {
-    /// `Foundation.NSAttributedString.Key.writingToolsExclusionAttributeName`.
+impl UiViewController {
+    /// `UIKit.UIViewController.viewIsAppearing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewIsAppearing(_:)"))]
+    pub fn view_is_appearing(&self, animated: bool) {
+        let _ = animated;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.viewDidAppear(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidAppear(_:)"))]
+    pub fn view_did_appear(&self, animated: bool) {
+        let _ = animated;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.viewWillDisappear(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillDisappear(_:)"))]
+    pub fn view_will_disappear(&self, animated: bool) {
+        let _ = animated;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.viewDidDisappear(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidDisappear(_:)"))]
+    pub fn view_did_disappear(&self, animated: bool) {
+        let _ = animated;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.setNeedsUpdateProperties()`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            static_property = "writingToolsExclusionAttributeName",
-            available = "iOS 18.2, macCatalyst 18.2",
-            module = "UIKit"
+            method = "setNeedsUpdateProperties()",
+            available = "iOS 26.0, macCatalyst 26.0"
         )
     )]
-    pub fn writing_tools_exclusion_attribute_name(
-        platform: Platform,
-        since: SinceIos18_2Catalyst18_2,
-    ) -> NsAttributedStringKey {
+    pub fn set_needs_update_properties(&self, since: SinceIos26_0Catalyst26_0) {
         let _ = since;
-        platform.never()
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.textItemTag`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textItemTag", module = "UIKit")
-    )]
-    pub fn text_item_tag(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.accessibilitySpeechPunctuation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilitySpeechPunctuation", module = "UIKit")
-    )]
-    pub fn accessibility_speech_punctuation(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.accessibilitySpeechLanguage`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilitySpeechLanguage", module = "UIKit")
-    )]
-    pub fn accessibility_speech_language(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.accessibilitySpeechPitch`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilitySpeechPitch", module = "UIKit")
-    )]
-    pub fn accessibility_speech_pitch(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.accessibilitySpeechQueueAnnouncement`.
+    /// `UIKit.UIViewController.updateProperties()`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            static_property = "accessibilitySpeechQueueAnnouncement",
-            module = "UIKit"
+            method = "updateProperties()",
+            available = "iOS 26.0, macCatalyst 26.0"
         )
     )]
-    pub fn accessibility_speech_queue_announcement(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    pub fn update_properties(&self, since: SinceIos26_0Catalyst26_0) {
+        let _ = since;
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilitySpeechAnnouncementPriority`.
+    /// `UIKit.UIViewController.updatePropertiesIfNeeded()`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            static_property = "accessibilitySpeechAnnouncementPriority",
-            module = "UIKit"
+            method = "updatePropertiesIfNeeded()",
+            available = "iOS 26.0, macCatalyst 26.0"
         )
     )]
-    pub fn accessibility_speech_announcement_priority(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    pub fn update_properties_if_needed(&self, since: SinceIos26_0Catalyst26_0) {
+        let _ = since;
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilitySpeechIPANotation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilitySpeechIPANotation", module = "UIKit")
-    )]
-    pub fn accessibility_speech_ipa_notation(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `UIKit.UIViewController.viewWillLayoutSubviews()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillLayoutSubviews()"))]
+    pub fn view_will_layout_subviews(&self) {
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilitySpeechSpellOut`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilitySpeechSpellOut", module = "UIKit")
-    )]
-    pub fn accessibility_speech_spell_out(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `UIKit.UIViewController.viewDidLayoutSubviews()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidLayoutSubviews()"))]
+    pub fn view_did_layout_subviews(&self) {
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityTextHeadingLevel`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityTextHeadingLevel", module = "UIKit")
-    )]
-    pub fn accessibility_text_heading_level(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-}
-
-impl NsAttributedStringKey {
-    /// `Foundation.NSAttributedString.Key.accessibilityTextCustom`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityTextCustom", module = "UIKit")
-    )]
-    pub fn accessibility_text_custom(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.UIAccessibilityTextAttributeContext`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "UIAccessibilityTextAttributeContext",
-            module = "UIKit"
-        )
-    )]
-    pub fn ui_accessibility_text_attribute_context(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `UIKit.UIViewController.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> Option<String> {
+        match self.absent {}
     }
 }

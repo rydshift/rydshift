@@ -3,192 +3,149 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextDropProposalProgressMode {
-    /// `UIKit.UITextDropProposal.ProgressMode.system`.
-    pub const SYSTEM: UiTextDropProposalProgressMode = UiTextDropProposalProgressMode(0);
-
-    /// `UIKit.UITextDropProposal.ProgressMode.custom`.
-    pub const CUSTOM: UiTextDropProposalProgressMode = UiTextDropProposalProgressMode(1);
-}
-
-/// `any UIKit.UITextDropRequest`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UITextDropRequest", main_actor)
-)]
-pub struct AnyUiTextDropRequest {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiTextDropRequest {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiTextDropRequest {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiTextDropRequest) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-/// `any UIKit.UITextDroppable`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UITextDroppable", main_actor)
-)]
-pub struct AnyUiTextDroppable {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiTextDroppable {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiTextDroppable {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiTextDroppable) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UITextField`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UITextField", main_actor)
-)]
-pub struct UiTextField {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiTextField {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiTextField {
-    /// The value as a `UIKit.UIControl`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_control(&self) -> UiControl {
+impl UiTableViewController {
+    /// `UIKit.UITableViewController.tableView(_:leadingSwipeActionsConfigurationForRowAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:leadingSwipeActionsConfigurationForRowAt:)")
+    )]
+    pub fn table_view_leading_swipe_actions_configuration_for_row_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) -> Option<UiSwipeActionsConfiguration> {
+        let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// The value as a `UIKit.UIView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view(&self) -> UiView {
+    /// `UIKit.UITableViewController.tableView(_:trailingSwipeActionsConfigurationForRowAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:trailingSwipeActionsConfigurationForRowAt:)")
+    )]
+    pub fn table_view_trailing_swipe_actions_configuration_for_row_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) -> Option<UiSwipeActionsConfiguration> {
+        let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
+    /// `UIKit.UITableViewController.tableView(_:shouldIndentWhileEditingRowAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:shouldIndentWhileEditingRowAt:)")
+    )]
+    pub fn table_view_should_indent_while_editing_row_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) -> bool {
+        let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `UIKit.UITableViewController.tableView(_:willBeginEditingRowAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:willBeginEditingRowAt:)")
+    )]
+    pub fn table_view_will_begin_editing_row_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) {
+        let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UITextField`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextField> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextField) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiTextField {
-    /// `UIKit.UITextField.text`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text"))]
-    pub fn text(&self) -> Option<String> {
+    /// `UIKit.UITableViewController.tableView(_:didEndEditingRowAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:didEndEditingRowAt:)")
+    )]
+    pub fn table_view_did_end_editing_row_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: Option<&IndexPath>,
+    ) {
+        let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextField.text`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text", set))]
-    pub fn set_text(&self, value: Option<&str>) {
-        let _ = value;
+    /// `UIKit.UITableViewController.tableView(_:targetIndexPathForMoveFromRowAt:toProposedIndexPath:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "tableView(_:targetIndexPathForMoveFromRowAt:toProposedIndexPath:)"
+        )
+    )]
+    pub fn table_view_target_index_path_for_move_from_row_at_to_proposed_index_path(
+        &self,
+        table_view: &UiTableView,
+        source_index_path: &IndexPath,
+        proposed_destination_index_path: &IndexPath,
+    ) -> IndexPath {
+        let _ = (
+            table_view,
+            source_index_path,
+            proposed_destination_index_path,
+        );
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.attributedText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText"))]
-    pub fn attributed_text(&self) -> Option<NsAttributedString> {
+    /// `UIKit.UITableViewController.tableView(_:indentationLevelForRowAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:indentationLevelForRowAt:)")
+    )]
+    pub fn table_view_indentation_level_for_row_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) -> isize {
+        let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextField.attributedText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText", set))]
-    pub fn set_attributed_text(&self, value: Option<&NsAttributedString>) {
-        let _ = value;
+    /// `UIKit.UITableViewController.tableView(_:canFocusRowAt:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tableView(_:canFocusRowAt:)"))]
+    pub fn table_view_can_focus_row_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) -> bool {
+        let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.textColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor"))]
-    pub fn text_color(&self) -> Option<UiColor> {
+    /// `UIKit.UITableViewController.tableView(_:shouldUpdateFocusIn:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:shouldUpdateFocusIn:)")
+    )]
+    pub fn table_view_should_update_focus_in(
+        &self,
+        table_view: &UiTableView,
+        context: &UiTableViewFocusUpdateContext,
+    ) -> bool {
+        let _ = (table_view, context);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextField.textColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor", set))]
-    pub fn set_text_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
-    pub fn font(&self) -> Option<UiFont> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
-    pub fn set_font(&self, value: Option<&UiFont>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.textAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAlignment"))]
-    pub fn text_alignment(&self) -> NsTextAlignment {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.textAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAlignment", set))]
-    pub fn set_text_alignment(&self, value: NsTextAlignment) {
-        let _ = value;
+    /// `UIKit.UITableViewController.tableView(_:didUpdateFocusIn:with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:didUpdateFocusIn:with:)")
+    )]
+    pub fn table_view_did_update_focus_in_with(
+        &self,
+        table_view: &UiTableView,
+        context: &UiTableViewFocusUpdateContext,
+        coordinator: &UiFocusAnimationCoordinator,
+    ) {
+        let _ = (table_view, context, coordinator);
         match self.absent {}
     }
 }

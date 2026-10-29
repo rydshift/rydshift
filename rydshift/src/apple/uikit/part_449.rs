@@ -3,229 +3,216 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTraitListEnvironment {
-    /// `UIKit.UITraitListEnvironment.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UiListEnvironment {
-        platform.never()
+impl UiTextView {
+    /// Sets `UIKit.UITextView.textColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor", set))]
+    pub fn set_text_color(&self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitListEnvironment.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
+    /// `UIKit.UITextView.textAlignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAlignment"))]
+    pub fn text_alignment(&self) -> NsTextAlignment {
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitListEnvironment.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
+    /// Sets `UIKit.UITextView.textAlignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAlignment", set))]
+    pub fn set_text_alignment(&self, value: NsTextAlignment) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitListEnvironment.affectsColorAppearance`.
+    /// `UIKit.UITextView.isEditable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
+    pub fn is_editable(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.isEditable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable", set))]
+    pub fn set_is_editable(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.isSelectable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectable"))]
+    pub fn is_selectable(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.isSelectable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectable", set))]
+    pub fn set_is_selectable(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.dataDetectorTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataDetectorTypes"))]
+    pub fn data_detector_types(&self) -> UiDataDetectorTypes {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.dataDetectorTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataDetectorTypes", set))]
+    pub fn set_data_detector_types(&self, value: UiDataDetectorTypes) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.allowsEditingTextAttributes`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
+        rydshift_tool::apple(property = "allowsEditingTextAttributes")
     )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `UIKit.UITraitOverrides`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UITraitOverrides"))]
-pub struct UiTraitOverrides {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTraitOverrides {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    pub fn allows_editing_text_attributes(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl UiTraitOverrides {
-    /// `UIKit.UITraitOverrides.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITraitOverrides.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UITraitPreferredContentSizeCategory`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitPreferredContentSizeCategory")
-)]
-pub struct UiTraitPreferredContentSizeCategory {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTraitPreferredContentSizeCategory {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiTraitPreferredContentSizeCategory {
-    /// `UIKit.UITraitPreferredContentSizeCategory.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UiContentSizeCategory {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitPreferredContentSizeCategory.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitPreferredContentSizeCategory.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitPreferredContentSizeCategory.affectsColorAppearance`.
+impl UiTextView {
+    /// Sets `UIKit.UITextView.allowsEditingTextAttributes`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
+        rydshift_tool::apple(property = "allowsEditingTextAttributes", set)
     )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
-        platform.never()
+    pub fn set_allows_editing_text_attributes(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
-}
 
-/// `UIKit.UITraitSceneCaptureState`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitSceneCaptureState")
-)]
-pub struct UiTraitSceneCaptureState {
-    pub(crate) absent: Absent,
-}
+    /// `UIKit.UITextView.attributedText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText"))]
+    pub fn attributed_text(&self) -> Option<NsAttributedString> {
+        match self.absent {}
+    }
 
-impl Clone for UiTraitSceneCaptureState {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// Sets `UIKit.UITextView.attributedText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText", set))]
+    pub fn set_attributed_text(&self, value: Option<&NsAttributedString>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.scrollRangeToVisible(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollRangeToVisible(_:)"))]
+    pub fn scroll_range_to_visible(&self, range: NsRange) {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.inputView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputView"))]
+    pub fn input_view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.inputView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputView", set))]
+    pub fn set_input_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.inputAccessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputAccessoryView"))]
+    pub fn input_accessory_view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.inputAccessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputAccessoryView", set))]
+    pub fn set_input_accessory_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.clearsOnInsertion`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearsOnInsertion"))]
+    pub fn clears_on_insertion(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.clearsOnInsertion`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearsOnInsertion", set))]
+    pub fn set_clears_on_insertion(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl UiTraitSceneCaptureState {
-    /// `UIKit.UITraitSceneCaptureState.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UiSceneCaptureState {
-        platform.never()
+impl UiTextView {
+    /// `UIKit.UITextView.init(frame:textContainer:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:textContainer:)"))]
+    pub fn with_frame_text_container(
+        main: MainThread,
+        frame: CgRect,
+        text_container: Option<&NsTextContainer>,
+    ) -> UiTextView {
+        let _ = (frame, text_container);
+        main.never()
     }
 
-    /// `UIKit.UITraitSceneCaptureState.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
+    /// `UIKit.UITextView.init(usingTextLayoutManager:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(usingTextLayoutManager:)"))]
+    pub fn with_using_text_layout_manager(
+        main: MainThread,
+        using_text_layout_manager: bool,
+    ) -> UiTextView {
+        let _ = using_text_layout_manager;
+        main.never()
     }
 
-    /// `UIKit.UITraitSceneCaptureState.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
+    /// `UIKit.UITextView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTextView> {
+        let _ = coder;
+        main.never()
     }
 
-    /// `UIKit.UITraitSceneCaptureState.affectsColorAppearance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
-    )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `UIKit.UITraitToolbarItemPresentationSize`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitToolbarItemPresentationSize")
-)]
-pub struct UiTraitToolbarItemPresentationSize {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTraitToolbarItemPresentationSize {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `UIKit.UITextView.textContainer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContainer"))]
+    pub fn text_container(&self) -> NsTextContainer {
         match self.absent {}
     }
-}
 
-impl UiTraitToolbarItemPresentationSize {
-    /// `UIKit.UITraitToolbarItemPresentationSize.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UinsToolbarItemPresentationSize {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitToolbarItemPresentationSize.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitToolbarItemPresentationSize.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitToolbarItemPresentationSize.affectsColorAppearance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
-    )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `UIKit.UITraitTypesettingLanguage`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitTypesettingLanguage")
-)]
-pub struct UiTraitTypesettingLanguage {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTraitTypesettingLanguage {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `UIKit.UITextView.textContainerInset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContainerInset"))]
+    pub fn text_container_inset(&self) -> UiEdgeInsets {
         match self.absent {}
     }
-}
 
-impl UiTraitTypesettingLanguage {
-    /// `UIKit.UITraitTypesettingLanguage.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> Option<LocaleLanguage> {
-        platform.never()
+    /// Sets `UIKit.UITextView.textContainerInset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContainerInset", set))]
+    pub fn set_text_container_inset(&self, value: UiEdgeInsets) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitTypesettingLanguage.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
+    /// `UIKit.UITextView.textLayoutManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textLayoutManager"))]
+    pub fn text_layout_manager(&self) -> Option<NsTextLayoutManager> {
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitTypesettingLanguage.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
+    /// `UIKit.UITextView.layoutManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutManager"))]
+    pub fn layout_manager(&self) -> NsLayoutManager {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.textStorage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textStorage"))]
+    pub fn text_storage(&self) -> NsTextStorage {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.usesStandardTextScaling`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesStandardTextScaling"))]
+    pub fn uses_standard_text_scaling(&self) -> bool {
+        match self.absent {}
     }
 }

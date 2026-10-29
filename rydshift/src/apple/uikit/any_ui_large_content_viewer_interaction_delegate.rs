@@ -50,9 +50,47 @@ impl AnyUiLargeContentViewerInteractionDelegate {
     rydshift_tool::apple(adapter = "UIKit.UILargeContentViewerInteractionDelegate")
 )]
 pub trait UiLargeContentViewerInteractionDelegate: Sized + 'static {
-    optional_requirement!("largeContentViewerInteraction(_:didEndOn:at:)" fn large_content_viewer_interaction_did_end_on_at(&self, main: MainThread, interaction: UiLargeContentViewerInteraction, item: Option<AnyUiLargeContentViewerItem>, point: CgPoint));
-    optional_requirement!("largeContentViewerInteraction(_:itemAt:)" fn large_content_viewer_interaction_item_at(&self, main: MainThread, interaction: UiLargeContentViewerInteraction, point: CgPoint) -> Option<AnyUiLargeContentViewerItem>);
-    optional_requirement!("viewController(for:)" fn view_controller(&self, main: MainThread, interaction: UiLargeContentViewerInteraction) -> UiViewController);
+    /// `UIKit.UILargeContentViewerInteractionDelegate.largeContentViewerInteraction(_:didEndOn:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "largeContentViewerInteraction(_:didEndOn:at:)")
+    )]
+    fn large_content_viewer_interaction_did_end_on_at(
+        &self,
+        main: MainThread,
+        interaction: UiLargeContentViewerInteraction,
+        item: Option<AnyUiLargeContentViewerItem>,
+        point: CgPoint,
+    ) {
+        let _ = (interaction, item, point);
+        main.never()
+    }
+
+    /// `UIKit.UILargeContentViewerInteractionDelegate.largeContentViewerInteraction(_:itemAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "largeContentViewerInteraction(_:itemAt:)")
+    )]
+    fn large_content_viewer_interaction_item_at(
+        &self,
+        main: MainThread,
+        interaction: UiLargeContentViewerInteraction,
+        point: CgPoint,
+    ) -> Option<AnyUiLargeContentViewerItem> {
+        let _ = (interaction, point);
+        main.never()
+    }
+
+    /// `UIKit.UILargeContentViewerInteractionDelegate.viewController(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "viewController(for:)"))]
+    fn view_controller(
+        &self,
+        main: MainThread,
+        interaction: UiLargeContentViewerInteraction,
+    ) -> UiViewController {
+        let _ = interaction;
+        main.never()
+    }
 }
 
 /// `any UIKit.UILargeContentViewerItem`.
@@ -120,77 +158,6 @@ impl UiLayoutGuide {
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
     pub fn identical(&self, other: &UiLayoutGuide) -> bool {
         let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiLayoutGuide {
-    /// `UIKit.UILayoutGuide.constraintsAffectingLayout(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "constraintsAffectingLayout(for:)")
-    )]
-    pub fn constraints_affecting_layout(
-        &self,
-        axis: NsLayoutConstraintAxis,
-    ) -> Vec<NsLayoutConstraint> {
-        let _ = axis;
-        match self.absent {}
-    }
-
-    /// `UIKit.UILayoutGuide.hasAmbiguousLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasAmbiguousLayout"))]
-    pub fn has_ambiguous_layout(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UILayoutGuide.layoutFrame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutFrame"))]
-    pub fn layout_frame(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `UIKit.UILayoutGuide.owningView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "owningView"))]
-    pub fn owning_view(&self) -> Option<UiView> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UILayoutGuide.owningView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "owningView", set))]
-    pub fn set_owning_view(&self, value: Option<&UiView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UILayoutGuide.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
-    pub fn identifier(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UILayoutGuide.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
-    pub fn set_identifier(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UILayoutGuide.leadingAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leadingAnchor"))]
-    pub fn leading_anchor(&self) -> NsLayoutXAxisAnchor {
-        match self.absent {}
-    }
-
-    /// `UIKit.UILayoutGuide.trailingAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trailingAnchor"))]
-    pub fn trailing_anchor(&self) -> NsLayoutXAxisAnchor {
-        match self.absent {}
-    }
-
-    /// `UIKit.UILayoutGuide.leftAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftAnchor"))]
-    pub fn left_anchor(&self) -> NsLayoutXAxisAnchor {
         match self.absent {}
     }
 }

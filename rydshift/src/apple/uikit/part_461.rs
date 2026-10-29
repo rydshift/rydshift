@@ -3,190 +3,233 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiView {
-    /// `UIKit.UIView.setAnimationsEnabled(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "setAnimationsEnabled(_:)")
-    )]
-    pub fn set_animations_enabled(main: MainThread, enabled: bool) {
-        let _ = enabled;
-        main.never()
-    }
-
-    /// `UIKit.UIView.areAnimationsEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "areAnimationsEnabled")
-    )]
-    pub fn are_animations_enabled(main: MainThread) -> bool {
-        main.never()
-    }
-
-    /// `UIKit.UIView.performWithoutAnimation(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "performWithoutAnimation(_:)", callback = "during")
-    )]
-    pub fn perform_without_animation(
-        main: MainThread,
-        actions_without_animation: Box<dyn FnMut()>,
-    ) {
-        let _ = actions_without_animation;
-        main.never()
-    }
-
-    /// `UIKit.UIView.inheritedAnimationDuration`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "inheritedAnimationDuration")
-    )]
-    pub fn inherited_animation_duration(main: MainThread) -> f64 {
-        main.never()
-    }
-
-    /// `UIKit.UIView.animate(withDuration:animations:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "animate(withDuration:animations:)",
-            callback = "main"
-        )
-    )]
-    pub fn animate(main: MainThread, duration: f64, animations: Box<dyn FnMut()>) {
-        let _ = (duration, animations);
-        main.never()
-    }
-
-    /// `UIKit.UIView.modifyAnimations(withRepeatCount:autoreverses:animations:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "modifyAnimations(withRepeatCount:autoreverses:animations:)",
-            callback = "during"
-        )
-    )]
-    pub fn modify_animations(
-        main: MainThread,
-        count: f64,
-        autoreverses: bool,
-        animations: Box<dyn FnMut()>,
-    ) {
-        let _ = (count, autoreverses, animations);
-        main.never()
-    }
-
-    /// `UIKit.UIView.addKeyframe(withRelativeStartTime:relativeDuration:animations:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "addKeyframe(withRelativeStartTime:relativeDuration:animations:)",
-            callback = "main"
-        )
-    )]
-    pub fn add_keyframe(
-        main: MainThread,
-        frame_start_time: f64,
-        frame_duration: f64,
-        animations: Box<dyn FnMut()>,
-    ) {
-        let _ = (frame_start_time, frame_duration, animations);
-        main.never()
-    }
-
-    /// `UIKit.UIView.gestureRecognizers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gestureRecognizers"))]
-    pub fn gesture_recognizers(&self) -> Option<Vec<UiGestureRecognizer>> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIView.gestureRecognizers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gestureRecognizers", set))]
-    pub fn set_gesture_recognizers(&self, value: Option<&[&UiGestureRecognizer]>) {
+impl UiToolbar {
+    /// Sets `UIKit.UIToolbar.scrollEdgeAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollEdgeAppearance", set))]
+    pub fn set_scroll_edge_appearance(&self, value: Option<&UiToolbarAppearance>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIView.addGestureRecognizer(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addGestureRecognizer(_:)"))]
-    pub fn add_gesture_recognizer(&self, gesture_recognizer: &UiGestureRecognizer) {
-        let _ = gesture_recognizer;
+    /// `UIKit.UIToolbar.compactScrollEdgeAppearance`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "compactScrollEdgeAppearance")
+    )]
+    pub fn compact_scroll_edge_appearance(&self) -> Option<UiToolbarAppearance> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIToolbar.compactScrollEdgeAppearance`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "compactScrollEdgeAppearance", set)
+    )]
+    pub fn set_compact_scroll_edge_appearance(&self, value: Option<&UiToolbarAppearance>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIToolbar.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiToolbarDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIToolbar.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiToolbarDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIToolbar.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiToolbar {
+        let _ = frame;
+        main.never()
+    }
+
+    /// `UIKit.UIToolbar.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiToolbar> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UIToolbar.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiToolbar {
+        main.never()
+    }
+
+    /// `UIKit.UIToolbar.barPosition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barPosition"))]
+    pub fn bar_position(&self) -> UiBarPosition {
         match self.absent {}
     }
 }
 
-impl UiView {
-    /// `UIKit.UIView.removeGestureRecognizer(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeGestureRecognizer(_:)"))]
-    pub fn remove_gesture_recognizer(&self, gesture_recognizer: &UiGestureRecognizer) {
-        let _ = gesture_recognizer;
+/// `UIKit.UIToolbarAppearance`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIToolbarAppearance", main_actor)
+)]
+pub struct UiToolbarAppearance {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiToolbarAppearance {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiToolbarAppearance {
+    /// The value as a `UIKit.UIBarAppearance`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_bar_appearance(&self) -> UiBarAppearance {
         match self.absent {}
     }
 
-    /// `UIKit.UIView.gestureRecognizerShouldBegin(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "gestureRecognizerShouldBegin(_:)")
-    )]
-    pub fn gesture_recognizer_should_begin(
-        &self,
-        gesture_recognizer: &UiGestureRecognizer,
-    ) -> bool {
-        let _ = gesture_recognizer;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UIView.addMotionEffect(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addMotionEffect(_:)"))]
-    pub fn add_motion_effect(&self, effect: &UiMotionEffect) {
-        let _ = effect;
+    /// The value, where `object` is a `UIKit.UIToolbarAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiToolbarAppearance> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiToolbarAppearance) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiToolbarAppearance {
+    /// `UIKit.UIToolbarAppearance.buttonAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonAppearance"))]
+    pub fn button_appearance(&self) -> UiBarButtonItemAppearance {
         match self.absent {}
     }
 
-    /// `UIKit.UIView.removeMotionEffect(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeMotionEffect(_:)"))]
-    pub fn remove_motion_effect(&self, effect: &UiMotionEffect) {
-        let _ = effect;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.motionEffects`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "motionEffects"))]
-    pub fn motion_effects(&self) -> Vec<UiMotionEffect> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIView.motionEffects`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "motionEffects", set))]
-    pub fn set_motion_effects(&self, value: &[&UiMotionEffect]) {
+    /// Sets `UIKit.UIToolbarAppearance.buttonAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonAppearance", set))]
+    pub fn set_button_appearance(&self, value: &UiBarButtonItemAppearance) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIView.constraints`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "constraints"))]
-    pub fn constraints(&self) -> Vec<NsLayoutConstraint> {
+    /// `UIKit.UIToolbarAppearance.prominentButtonAppearance`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "prominentButtonAppearance",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn prominent_button_appearance(
+        &self,
+        since: SinceIos26_0Catalyst26_0,
+    ) -> UiBarButtonItemAppearance {
+        let _ = since;
         match self.absent {}
     }
 
-    /// `UIKit.UIView.addConstraint(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addConstraint(_:)"))]
-    pub fn add_constraint(&self, constraint: &NsLayoutConstraint) {
-        let _ = constraint;
+    /// Sets `UIKit.UIToolbarAppearance.prominentButtonAppearance`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "prominentButtonAppearance",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_prominent_button_appearance(
+        &self,
+        since: SinceIos26_0Catalyst26_0,
+        value: &UiBarButtonItemAppearance,
+    ) {
+        let _ = (since, value);
         match self.absent {}
     }
 
-    /// `UIKit.UIView.addConstraints(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addConstraints(_:)"))]
-    pub fn add_constraints(&self, constraints: &[&NsLayoutConstraint]) {
-        let _ = constraints;
-        match self.absent {}
+    /// `UIKit.UIToolbarAppearance.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiToolbarAppearance {
+        main.never()
     }
 
-    /// `UIKit.UIView.removeConstraint(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeConstraint(_:)"))]
-    pub fn remove_constraint(&self, constraint: &NsLayoutConstraint) {
-        let _ = constraint;
+    /// `UIKit.UIToolbarAppearance.init(idiom:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(idiom:)"))]
+    pub fn with_idiom(main: MainThread, idiom: UiUserInterfaceIdiom) -> UiToolbarAppearance {
+        let _ = idiom;
+        main.never()
+    }
+
+    /// `UIKit.UIToolbarAppearance.init(barAppearance:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(barAppearance:)"))]
+    pub fn with_bar_appearance(
+        main: MainThread,
+        bar_appearance: &UiBarAppearance,
+    ) -> UiToolbarAppearance {
+        let _ = bar_appearance;
+        main.never()
+    }
+
+    /// `UIKit.UIToolbarAppearance.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> UiToolbarAppearance {
+        let _ = coder;
+        main.never()
+    }
+}
+
+/// `any UIKit.UIToolbarDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIToolbarDelegate", main_actor)
+)]
+pub struct AnyUiToolbarDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiToolbarDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
+    }
+}
+
+impl AnyUiToolbarDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiToolbarDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUiToolbarDelegate {
+    /// An object that conforms to `UIKit.UIToolbarDelegate` by `value`'s impl of `UiToolbarDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiToolbarDelegate>(main: MainThread, value: T) -> AnyUiToolbarDelegate {
+        let _ = value;
+        main.never()
     }
 }

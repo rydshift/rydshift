@@ -3,237 +3,210 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiViewController {
-    /// `UIKit.UIViewController.setContentScrollView(_:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setContentScrollView(_:for:)")
-    )]
-    pub fn set_content_scroll_view_for(
-        &self,
-        scroll_view: Option<&UiScrollView>,
-        edge: NsDirectionalRectEdge,
-    ) {
-        let _ = (scroll_view, edge);
-        match self.absent {}
+impl UiTransitionContextViewKey {
+    /// `UIKit.UITransitionContextViewKey.from`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "from"))]
+    pub fn from(platform: Platform) -> UiTransitionContextViewKey {
+        platform.never()
     }
 
-    /// `UIKit.UIViewController.contentScrollView(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contentScrollView(for:)"))]
-    pub fn content_scroll_view(&self, edge: NsDirectionalRectEdge) -> Option<UiScrollView> {
-        let _ = edge;
-        match self.absent {}
+    /// `UIKit.UITransitionContextViewKey.to`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "to"))]
+    pub fn to(platform: Platform) -> UiTransitionContextViewKey {
+        platform.never()
     }
 
-    /// `UIKit.UIViewController.preferredContentSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredContentSize"))]
-    pub fn preferred_content_size(&self) -> CgSize {
-        match self.absent {}
+    /// `UIKit.UITransitionContextViewKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UiTransitionContextViewKey {
+        let _ = raw_value;
+        platform.never()
     }
+}
 
-    /// Sets `UIKit.UIViewController.preferredContentSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredContentSize", set))]
-    pub fn set_preferred_content_size(&self, value: CgSize) {
-        let _ = value;
-        match self.absent {}
-    }
+/// `UIKit.UIUpdateActionPhase`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        class = "UIKit.UIUpdateActionPhase",
+        main_actor,
+        available = "iOS 18.0"
+    )
+)]
+pub struct UiUpdateActionPhase {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// `UIKit.UIViewController.preferredStatusBarStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredStatusBarStyle"))]
-    pub fn preferred_status_bar_style(&self) -> UiStatusBarStyle {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.prefersStatusBarHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersStatusBarHidden"))]
-    pub fn prefers_status_bar_hidden(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.preferredStatusBarUpdateAnimation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredStatusBarUpdateAnimation")
-    )]
-    pub fn preferred_status_bar_update_animation(&self) -> UiStatusBarAnimation {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.setNeedsStatusBarAppearanceUpdate()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setNeedsStatusBarAppearanceUpdate()")
-    )]
-    pub fn set_needs_status_bar_appearance_update(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.show(_:sender:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "show(_:sender:)"))]
-    pub fn show(&self, vc: &UiViewController, sender: Option<&NsObject>) {
-        let _ = (vc, sender);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.showDetailViewController(_:sender:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "showDetailViewController(_:sender:)")
-    )]
-    pub fn show_detail_view_controller(&self, vc: &UiViewController, sender: Option<&NsObject>) {
-        let _ = (vc, sender);
+impl Clone for UiUpdateActionPhase {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiViewController {
-    /// `UIKit.UIViewController.overrideUserInterfaceStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "overrideUserInterfaceStyle")
-    )]
-    pub fn override_user_interface_style(&self) -> UiUserInterfaceStyle {
+impl UiUpdateActionPhase {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIViewController.overrideUserInterfaceStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "overrideUserInterfaceStyle", set)
-    )]
-    pub fn set_override_user_interface_style(&self, value: UiUserInterfaceStyle) {
-        let _ = value;
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UIUpdateActionPhase`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiUpdateActionPhase> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UIViewController.supportedInterfaceOrientations`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "supportedInterfaceOrientations")
-    )]
-    pub fn supported_interface_orientations(&self) -> UiInterfaceOrientationMask {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.preferredInterfaceOrientationForPresentation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredInterfaceOrientationForPresentation")
-    )]
-    pub fn preferred_interface_orientation_for_presentation(&self) -> UiInterfaceOrientation {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.setNeedsUpdateOfSupportedInterfaceOrientations()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setNeedsUpdateOfSupportedInterfaceOrientations()")
-    )]
-    pub fn set_needs_update_of_supported_interface_orientations(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.isEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing"))]
-    pub fn is_editing(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewController.isEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing", set))]
-    pub fn set_is_editing(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.setEditing(_:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setEditing(_:animated:)"))]
-    pub fn set_editing(&self, editing: bool, animated: bool) {
-        let _ = (editing, animated);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.editButtonItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editButtonItem"))]
-    pub fn edit_button_item(&self) -> UiBarButtonItem {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.children`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "children"))]
-    pub fn children(&self) -> Vec<UiViewController> {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiUpdateActionPhase) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl UiViewController {
-    /// `UIKit.UIViewController.addChild(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addChild(_:)"))]
-    pub fn add_child(&self, child_controller: &UiViewController) {
-        let _ = child_controller;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.removeFromParent()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeFromParent()"))]
-    pub fn remove_from_parent(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.beginAppearanceTransition(_:animated:)`.
+impl UiUpdateActionPhase {
+    /// `UIKit.UIUpdateActionPhase.afterUpdateScheduled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "beginAppearanceTransition(_:animated:)")
+        rydshift_tool::apple(static_property = "afterUpdateScheduled", available = "iOS 18.0")
     )]
-    pub fn begin_appearance_transition(&self, is_appearing: bool, animated: bool) {
-        let _ = (is_appearing, animated);
-        match self.absent {}
+    pub fn after_update_scheduled(main: MainThread) -> UiUpdateActionPhase {
+        main.never()
     }
 
-    /// `UIKit.UIViewController.endAppearanceTransition()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endAppearanceTransition()"))]
-    pub fn end_appearance_transition(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.childForStatusBarStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "childForStatusBarStyle"))]
-    pub fn child_for_status_bar_style(&self) -> Option<UiViewController> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.childForStatusBarHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "childForStatusBarHidden"))]
-    pub fn child_for_status_bar_hidden(&self) -> Option<UiViewController> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.shouldAutomaticallyForwardAppearanceMethods`.
+    /// `UIKit.UIUpdateActionPhase.beforeEventDispatch`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "shouldAutomaticallyForwardAppearanceMethods")
+        rydshift_tool::apple(static_property = "beforeEventDispatch", available = "iOS 18.0")
     )]
-    pub fn should_automatically_forward_appearance_methods(&self) -> bool {
-        match self.absent {}
+    pub fn before_event_dispatch(main: MainThread) -> UiUpdateActionPhase {
+        main.never()
     }
 
-    /// `UIKit.UIViewController.willMove(toParent:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(toParent:)"))]
-    pub fn will_move(&self, parent: Option<&UiViewController>) {
-        let _ = parent;
-        match self.absent {}
+    /// `UIKit.UIUpdateActionPhase.afterEventDispatch`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "afterEventDispatch", available = "iOS 18.0")
+    )]
+    pub fn after_event_dispatch(main: MainThread) -> UiUpdateActionPhase {
+        main.never()
     }
 
-    /// `UIKit.UIViewController.didMove(toParent:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMove(toParent:)"))]
-    pub fn did_move(&self, parent: Option<&UiViewController>) {
-        let _ = parent;
-        match self.absent {}
+    /// `UIKit.UIUpdateActionPhase.beforeCADisplayLinkDispatch`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "beforeCADisplayLinkDispatch",
+            available = "iOS 18.0"
+        )
+    )]
+    pub fn before_ca_display_link_dispatch(main: MainThread) -> UiUpdateActionPhase {
+        main.never()
     }
 
-    /// `UIKit.UIViewController.restorationIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "restorationIdentifier"))]
-    pub fn restoration_identifier(&self) -> Option<String> {
-        match self.absent {}
+    /// `UIKit.UIUpdateActionPhase.afterCADisplayLinkDispatch`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "afterCADisplayLinkDispatch",
+            available = "iOS 18.0"
+        )
+    )]
+    pub fn after_ca_display_link_dispatch(main: MainThread) -> UiUpdateActionPhase {
+        main.never()
+    }
+
+    /// `UIKit.UIUpdateActionPhase.beforeCATransactionCommit`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "beforeCATransactionCommit",
+            available = "iOS 18.0"
+        )
+    )]
+    pub fn before_ca_transaction_commit(main: MainThread) -> UiUpdateActionPhase {
+        main.never()
+    }
+
+    /// `UIKit.UIUpdateActionPhase.afterCATransactionCommit`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "afterCATransactionCommit", available = "iOS 18.0")
+    )]
+    pub fn after_ca_transaction_commit(main: MainThread) -> UiUpdateActionPhase {
+        main.never()
+    }
+
+    /// `UIKit.UIUpdateActionPhase.beforeLowLatencyEventDispatch`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "beforeLowLatencyEventDispatch",
+            available = "iOS 18.0"
+        )
+    )]
+    pub fn before_low_latency_event_dispatch(main: MainThread) -> UiUpdateActionPhase {
+        main.never()
+    }
+
+    /// `UIKit.UIUpdateActionPhase.afterLowLatencyEventDispatch`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "afterLowLatencyEventDispatch",
+            available = "iOS 18.0"
+        )
+    )]
+    pub fn after_low_latency_event_dispatch(main: MainThread) -> UiUpdateActionPhase {
+        main.never()
+    }
+
+    /// `UIKit.UIUpdateActionPhase.beforeLowLatencyCATransactionCommit`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "beforeLowLatencyCATransactionCommit",
+            available = "iOS 18.0"
+        )
+    )]
+    pub fn before_low_latency_ca_transaction_commit(main: MainThread) -> UiUpdateActionPhase {
+        main.never()
+    }
+}
+
+impl UiUpdateActionPhase {
+    /// `UIKit.UIUpdateActionPhase.afterLowLatencyCATransactionCommit`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "afterLowLatencyCATransactionCommit",
+            available = "iOS 18.0"
+        )
+    )]
+    pub fn after_low_latency_ca_transaction_commit(main: MainThread) -> UiUpdateActionPhase {
+        main.never()
+    }
+
+    /// `UIKit.UIUpdateActionPhase.afterUpdateComplete`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "afterUpdateComplete", available = "iOS 18.0")
+    )]
+    pub fn after_update_complete(main: MainThread) -> UiUpdateActionPhase {
+        main.never()
+    }
+
+    /// `UIKit.UIUpdateActionPhase.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", available = "iOS 18.0")
+    )]
+    pub fn new(main: MainThread) -> UiUpdateActionPhase {
+        main.never()
     }
 }

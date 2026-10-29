@@ -20,8 +20,6 @@ import { codeUnitOrder } from "../bindings/order.ts";
 const ROOT = new URL("../../", import.meta.url).pathname;
 const CRATE = `${ROOT}rydshift/src/apple/`;
 const REPORT = `${ROOT}tooling/apple/skipped.txt`;
-/** The tree's limit on a file's lines, which `tooling/tests/line_limit.rs` holds it to. */
-const LINE_LIMIT = 500;
 
 const inputs = await loadInputs();
 const model = buildModel(inputs.graphs);
@@ -44,28 +42,13 @@ const requirements = adapters.kept.filter((requirement) => names.has(bindingKey(
 const tokens = new Map<string, Availability>();
 for (const binding of bindings) if (binding.token !== null) tokens.set(binding.token, binding.availability);
 
-// A protocol is adoptable where its trait, which cannot be split, fits in one file as rustfmt
-// writes it: each that does not is left out, and the files written again.
-const unadoptable = new Map(adapters.unadoptable);
-for (;;) {
-	const adoptable = new Set([...types.values()].filter((type) => type.kind.kind === "protocol" && !unadoptable.has(type.precise)).map((type) => type.precise));
-	const rust = rustFiles({ types, bindings, requirements: requirements.filter((requirement) => adoptable.has(requirement.owner ?? "")), adoptable, names, tokens, values: raw.values });
-	for (const directory of [...RUST_MODULES.map((config) => config.name), "available"]) await cleared(`${CRATE}${directory}`);
-	await write(CRATE, rust);
-	await formatted(CRATE, rust.keys(), ROOT);
-	let refusedNow = 0;
-	for (const path of rust.keys()) {
-		if ((await Deno.readTextFile(`${CRATE}${path}`)).split("\n").length - 1 <= LINE_LIMIT) continue;
-		const protocol = [...adoptable].find((precise) => rust.get(path)?.includes(`pub trait ${types.get(precise)?.rust ?? ""}: `));
-		if (protocol === undefined) throw new Error(`${path} is longer than the tree's ${LINE_LIMIT} lines, and holds no trait to leave out`);
-		unadoptable.set(protocol, "a trait of more requirements than one file holds");
-		refusedNow += 1;
-	}
-	if (refusedNow === 0) {
-		console.log(`${types.size} types, ${bindings.length} bindings, ${adoptable.size} adoptable protocols, ${tokens.size} tokens`);
-		break;
-	}
-}
+const unadoptable = adapters.unadoptable;
+const adoptable = new Set([...types.values()].filter((type) => type.kind.kind === "protocol" && !unadoptable.has(type.precise)).map((type) => type.precise));
+const rust = rustFiles({ types, bindings, requirements: requirements.filter((requirement) => adoptable.has(requirement.owner ?? "")), adoptable, names, tokens, values: raw.values });
+for (const directory of [...RUST_MODULES.map((config) => config.name), "available"]) await cleared(`${CRATE}${directory}`);
+await write(CRATE, rust);
+await formatted(CRATE, rust.keys(), ROOT);
+console.log(`${types.size} types, ${bindings.length} bindings, ${adoptable.size} adoptable protocols, ${tokens.size} tokens`);
 
 const refused = [...unadoptable].map(([precise, reason]) => ({ what: `${types.get(precise)?.swift ?? precise} (adapter)`, reason }));
 const skipped = [...chosenTypes.skipped, ...chosen.skipped, ...probed.skipped, ...named.skipped, ...chosenRequirements.skipped, ...adapters.skipped, ...namedRequirements.skipped, ...refused];

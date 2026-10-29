@@ -3,224 +3,204 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiSearchBar {
-    /// `UIKit.UISearchBar.spellCheckingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellCheckingType"))]
-    pub fn spell_checking_type(&self) -> UiTextSpellCheckingType {
+impl UiScreen {
+    /// `UIKit.UIScreen.bounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds"))]
+    pub fn bounds(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISearchBar.spellCheckingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellCheckingType", set))]
-    pub fn set_spell_checking_type(&self, value: UiTextSpellCheckingType) {
+    /// `UIKit.UIScreen.scale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scale"))]
+    pub fn scale(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScreen.availableModes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "availableModes"))]
+    pub fn available_modes(&self) -> Vec<UiScreenMode> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScreen.preferredMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredMode"))]
+    pub fn preferred_mode(&self) -> Option<UiScreenMode> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScreen.currentMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentMode"))]
+    pub fn current_mode(&self) -> Option<UiScreenMode> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScreen.currentMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentMode", set))]
+    pub fn set_current_mode(&self, value: Option<&UiScreenMode>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISearchBar.smartQuotesType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartQuotesType"))]
-    pub fn smart_quotes_type(&self) -> UiTextSmartQuotesType {
+    /// `UIKit.UIScreen.overscanCompensation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "overscanCompensation"))]
+    pub fn overscan_compensation(&self) -> UiScreenOverscanCompensation {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISearchBar.smartQuotesType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartQuotesType", set))]
-    pub fn set_smart_quotes_type(&self, value: UiTextSmartQuotesType) {
+    /// Sets `UIKit.UIScreen.overscanCompensation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "overscanCompensation", set))]
+    pub fn set_overscan_compensation(&self, value: UiScreenOverscanCompensation) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISearchBar.smartDashesType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartDashesType"))]
-    pub fn smart_dashes_type(&self) -> UiTextSmartDashesType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.smartDashesType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartDashesType", set))]
-    pub fn set_smart_dashes_type(&self, value: UiTextSmartDashesType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.smartInsertDeleteType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartInsertDeleteType"))]
-    pub fn smart_insert_delete_type(&self) -> UiTextSmartInsertDeleteType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.smartInsertDeleteType`.
+    /// `UIKit.UIScreen.overscanCompensationInsets`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "smartInsertDeleteType", set)
+        rydshift_tool::apple(property = "overscanCompensationInsets")
     )]
-    pub fn set_smart_insert_delete_type(&self, value: UiTextSmartInsertDeleteType) {
-        let _ = value;
+    pub fn overscan_compensation_insets(&self) -> UiEdgeInsets {
         match self.absent {}
     }
 
-    /// `UIKit.UISearchBar.inlinePredictionType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inlinePredictionType"))]
-    pub fn inline_prediction_type(&self) -> UiTextInlinePredictionType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.inlinePredictionType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inlinePredictionType", set))]
-    pub fn set_inline_prediction_type(&self, value: UiTextInlinePredictionType) {
-        let _ = value;
+    /// `UIKit.UIScreen.mirrored`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mirrored"))]
+    pub fn mirrored(&self) -> Option<UiScreen> {
         match self.absent {}
     }
 }
 
-impl UiSearchBar {
-    /// `UIKit.UISearchBar.mathExpressionCompletionType`.
+impl UiScreen {
+    /// `UIKit.UIScreen.brightness`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "brightness"))]
+    pub fn brightness(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScreen.brightness`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "brightness", set))]
+    pub fn set_brightness(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScreen.wantsSoftwareDimming`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsSoftwareDimming"))]
+    pub fn wants_software_dimming(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScreen.wantsSoftwareDimming`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsSoftwareDimming", set))]
+    pub fn set_wants_software_dimming(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScreen.nativeBounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nativeBounds"))]
+    pub fn native_bounds(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScreen.nativeScale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nativeScale"))]
+    pub fn native_scale(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScreen.maximumFramesPerSecond`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumFramesPerSecond"))]
+    pub fn maximum_frames_per_second(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScreen.calibratedLatency`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calibratedLatency"))]
+    pub fn calibrated_latency(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScreen.referenceDisplayModeStatus`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "mathExpressionCompletionType")
+        rydshift_tool::apple(property = "referenceDisplayModeStatus")
     )]
-    pub fn math_expression_completion_type(&self) -> UiTextMathExpressionCompletionType {
+    pub fn reference_display_mode_status(&self) -> UiScreenReferenceDisplayModeStatus {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISearchBar.mathExpressionCompletionType`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "mathExpressionCompletionType", set)
-    )]
-    pub fn set_math_expression_completion_type(&self, value: UiTextMathExpressionCompletionType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.keyboardType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardType"))]
-    pub fn keyboard_type(&self) -> UiKeyboardType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.keyboardType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardType", set))]
-    pub fn set_keyboard_type(&self, value: UiKeyboardType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.keyboardAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardAppearance"))]
-    pub fn keyboard_appearance(&self) -> UiKeyboardAppearance {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.keyboardAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardAppearance", set))]
-    pub fn set_keyboard_appearance(&self, value: UiKeyboardAppearance) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.returnKeyType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "returnKeyType"))]
-    pub fn return_key_type(&self) -> UiReturnKeyType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.returnKeyType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "returnKeyType", set))]
-    pub fn set_return_key_type(&self, value: UiReturnKeyType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.enablesReturnKeyAutomatically`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "enablesReturnKeyAutomatically")
-    )]
-    pub fn enables_return_key_automatically(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.enablesReturnKeyAutomatically`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "enablesReturnKeyAutomatically", set)
-    )]
-    pub fn set_enables_return_key_automatically(&self, value: bool) {
-        let _ = value;
+    /// `UIKit.UIScreen.currentEDRHeadroom`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentEDRHeadroom"))]
+    pub fn current_edr_headroom(&self) -> f64 {
         match self.absent {}
     }
 }
 
-impl UiSearchBar {
-    /// `UIKit.UISearchBar.isSecureTextEntry`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSecureTextEntry"))]
-    pub fn is_secure_text_entry(&self) -> bool {
+impl UiScreen {
+    /// `UIKit.UIScreen.potentialEDRHeadroom`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "potentialEDRHeadroom"))]
+    pub fn potential_edr_headroom(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISearchBar.isSecureTextEntry`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSecureTextEntry", set))]
-    pub fn set_is_secure_text_entry(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.textContentType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContentType"))]
-    pub fn text_content_type(&self) -> Option<UiTextContentType> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.textContentType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContentType", set))]
-    pub fn set_text_content_type(&self, value: Option<&UiTextContentType>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.passwordRules`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passwordRules"))]
-    pub fn password_rules(&self) -> Option<UiTextInputPasswordRules> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.passwordRules`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passwordRules", set))]
-    pub fn set_password_rules(&self, value: Option<&UiTextInputPasswordRules>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.writingToolsBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior"))]
-    pub fn writing_tools_behavior(&self) -> UiWritingToolsBehavior {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.writingToolsBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior", set))]
-    pub fn set_writing_tools_behavior(&self, value: UiWritingToolsBehavior) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.allowedWritingToolsResultOptions`.
+    /// `UIKit.UIScreen.snapshotView(afterScreenUpdates:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowedWritingToolsResultOptions")
+        rydshift_tool::apple(method = "snapshotView(afterScreenUpdates:)")
     )]
-    pub fn allowed_writing_tools_result_options(&self) -> UiWritingToolsResultOptions {
+    pub fn snapshot_view(&self, after_updates: bool) -> UiView {
+        let _ = after_updates;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISearchBar.allowedWritingToolsResultOptions`.
+    /// `UIKit.UIScreen.modeDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowedWritingToolsResultOptions", set)
+        rydshift_tool::apple(static_property = "modeDidChangeNotification")
     )]
-    pub fn set_allowed_writing_tools_result_options(&self, value: UiWritingToolsResultOptions) {
-        let _ = value;
+    pub fn mode_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIScreen.brightnessDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "brightnessDidChangeNotification")
+    )]
+    pub fn brightness_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIScreen.capturedDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "capturedDidChangeNotification")
+    )]
+    pub fn captured_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIScreen.referenceDisplayModeStatusDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "referenceDisplayModeStatusDidChangeNotification")
+    )]
+    pub fn reference_display_mode_status_did_change_notification(
+        main: MainThread,
+    ) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIScreen.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiScreen {
+        main.never()
+    }
+
+    /// `UIKit.UIScreen.traitCollection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitCollection"))]
+    pub fn trait_collection(&self) -> UiTraitCollection {
         match self.absent {}
     }
 }

@@ -3,61 +3,107 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiSwipeActionsConfiguration {
-    /// `UIKit.UISwipeActionsConfiguration.init(actions:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(actions:)"))]
-    pub fn with_actions(
-        main: MainThread,
-        actions: &[&UiContextualAction],
-    ) -> UiSwipeActionsConfiguration {
-        let _ = actions;
-        main.never()
+impl UiSimpleTextPrintFormatter {
+    /// `UIKit.UISimpleTextPrintFormatter.init(text:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(text:)"))]
+    pub fn with_text(platform: Platform, text: &str) -> UiSimpleTextPrintFormatter {
+        let _ = text;
+        platform.never()
     }
 
-    /// `UIKit.UISwipeActionsConfiguration.actions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "actions"))]
-    pub fn actions(&self) -> Vec<UiContextualAction> {
+    /// `UIKit.UISimpleTextPrintFormatter.init(attributedText:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(attributedText:)"))]
+    pub fn with_attributed_text(
+        platform: Platform,
+        attributed_text: &NsAttributedString,
+    ) -> UiSimpleTextPrintFormatter {
+        let _ = attributed_text;
+        platform.never()
+    }
+
+    /// `UIKit.UISimpleTextPrintFormatter.text`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text"))]
+    pub fn text(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `UIKit.UISwipeActionsConfiguration.performsFirstActionWithFullSwipe`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "performsFirstActionWithFullSwipe")
-    )]
-    pub fn performs_first_action_with_full_swipe(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISwipeActionsConfiguration.performsFirstActionWithFullSwipe`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "performsFirstActionWithFullSwipe", set)
-    )]
-    pub fn set_performs_first_action_with_full_swipe(&self, value: bool) {
+    /// Sets `UIKit.UISimpleTextPrintFormatter.text`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text", set))]
+    pub fn set_text(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISwipeActionsConfiguration.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiSwipeActionsConfiguration {
-        main.never()
+    /// `UIKit.UISimpleTextPrintFormatter.attributedText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText"))]
+    pub fn attributed_text(&self) -> Option<NsAttributedString> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISimpleTextPrintFormatter.attributedText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText", set))]
+    pub fn set_attributed_text(&self, value: Option<&NsAttributedString>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISimpleTextPrintFormatter.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
+    pub fn font(&self) -> Option<UiFont> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISimpleTextPrintFormatter.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
+    pub fn set_font(&self, value: Option<&UiFont>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISimpleTextPrintFormatter.color`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color"))]
+    pub fn color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISimpleTextPrintFormatter.color`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color", set))]
+    pub fn set_color(&self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
     }
 }
 
-/// `UIKit.UISwipeGestureRecognizer`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UISwipeGestureRecognizer", main_actor)
-)]
-pub struct UiSwipeGestureRecognizer {
+impl UiSimpleTextPrintFormatter {
+    /// `UIKit.UISimpleTextPrintFormatter.textAlignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAlignment"))]
+    pub fn text_alignment(&self) -> NsTextAlignment {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISimpleTextPrintFormatter.textAlignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAlignment", set))]
+    pub fn set_text_alignment(&self, value: NsTextAlignment) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISimpleTextPrintFormatter.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiSimpleTextPrintFormatter {
+        platform.never()
+    }
+}
+
+/// `UIKit.UISlider`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UISlider", main_actor))]
+pub struct UiSlider {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiSwipeGestureRecognizer {
+impl Clone for UiSlider {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -65,10 +111,22 @@ impl Clone for UiSwipeGestureRecognizer {
     }
 }
 
-impl UiSwipeGestureRecognizer {
-    /// The value as a `UIKit.UIGestureRecognizer`, a class it descends from.
+impl UiSlider {
+    /// The value as a `UIKit.UIControl`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_gesture_recognizer(&self) -> UiGestureRecognizer {
+    pub fn as_ui_control(&self) -> UiControl {
+        match self.absent {}
+    }
+
+    /// The value as a `UIKit.UIView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view(&self) -> UiView {
+        match self.absent {}
+    }
+
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
         match self.absent {}
     }
 
@@ -78,91 +136,84 @@ impl UiSwipeGestureRecognizer {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UISwipeGestureRecognizer`.
+    /// The value, where `object` is a `UIKit.UISlider`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiSwipeGestureRecognizer> {
+    pub fn downcast(object: &NsObject) -> Option<UiSlider> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiSwipeGestureRecognizer) -> bool {
+    pub fn identical(&self, other: &UiSlider) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiSwipeGestureRecognizer {
-    /// `UIKit.UISwipeGestureRecognizer.numberOfTouchesRequired`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTouchesRequired"))]
-    pub fn number_of_touches_required(&self) -> isize {
+impl UiSlider {
+    /// `UIKit.UISlider.value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "value"))]
+    pub fn value(&self) -> f32 {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISwipeGestureRecognizer.numberOfTouchesRequired`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "numberOfTouchesRequired", set)
-    )]
-    pub fn set_number_of_touches_required(&self, value: isize) {
+    /// Sets `UIKit.UISlider.value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "value", set))]
+    pub fn set_value(&self, value: f32) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISwipeGestureRecognizer.direction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "direction"))]
-    pub fn direction(&self) -> UiSwipeGestureRecognizerDirection {
+    /// `UIKit.UISlider.minimumValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumValue"))]
+    pub fn minimum_value(&self) -> f32 {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISwipeGestureRecognizer.direction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "direction", set))]
-    pub fn set_direction(&self, value: UiSwipeGestureRecognizerDirection) {
+    /// Sets `UIKit.UISlider.minimumValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumValue", set))]
+    pub fn set_minimum_value(&self, value: f32) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISwipeGestureRecognizer.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiSwipeGestureRecognizer {
-        main.never()
+    /// `UIKit.UISlider.maximumValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumValue"))]
+    pub fn maximum_value(&self) -> f32 {
+        match self.absent {}
     }
 
-    /// `UIKit.UISwipeGestureRecognizer.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiSwipeGestureRecognizer> {
-        let _ = coder;
-        main.never()
+    /// Sets `UIKit.UISlider.maximumValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumValue", set))]
+    pub fn set_maximum_value(&self, value: f32) {
+        let _ = value;
+        match self.absent {}
     }
-}
 
-/// `UIKit.UISwipeGestureRecognizer.Direction`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UISwipeGestureRecognizer.Direction", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiSwipeGestureRecognizerDirection(pub usize);
-
-impl std::ops::BitOr for UiSwipeGestureRecognizerDirection {
-    type Output = UiSwipeGestureRecognizerDirection;
-
-    fn bitor(self, other: UiSwipeGestureRecognizerDirection) -> UiSwipeGestureRecognizerDirection {
-        UiSwipeGestureRecognizerDirection(self.0 | other.0)
+    /// `UIKit.UISlider.minimumValueImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumValueImage"))]
+    pub fn minimum_value_image(&self) -> Option<UiImage> {
+        match self.absent {}
     }
-}
 
-impl UiSwipeGestureRecognizerDirection {
-    /// `UIKit.UISwipeGestureRecognizer.Direction.right`.
-    pub const RIGHT: UiSwipeGestureRecognizerDirection = UiSwipeGestureRecognizerDirection(1);
+    /// Sets `UIKit.UISlider.minimumValueImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumValueImage", set))]
+    pub fn set_minimum_value_image(&self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `UIKit.UISwipeGestureRecognizer.Direction.left`.
-    pub const LEFT: UiSwipeGestureRecognizerDirection = UiSwipeGestureRecognizerDirection(2);
+    /// `UIKit.UISlider.maximumValueImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumValueImage"))]
+    pub fn maximum_value_image(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
 
-    /// `UIKit.UISwipeGestureRecognizer.Direction.up`.
-    pub const UP: UiSwipeGestureRecognizerDirection = UiSwipeGestureRecognizerDirection(4);
-
-    /// `UIKit.UISwipeGestureRecognizer.Direction.down`.
-    pub const DOWN: UiSwipeGestureRecognizerDirection = UiSwipeGestureRecognizerDirection(8);
+    /// Sets `UIKit.UISlider.maximumValueImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumValueImage", set))]
+    pub fn set_maximum_value_image(&self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
+    }
 }

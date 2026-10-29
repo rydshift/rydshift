@@ -3,186 +3,237 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCoder {
-    /// `Foundation.NSCoder.string(for:)`.
+impl UiViewController {
+    /// `UIKit.UIViewController.setContentScrollView(_:for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "string(for:)", module = "UIKit")
+        rydshift_tool::apple(method = "setContentScrollView(_:for:)")
     )]
-    pub fn string_for_ui_offset(platform: Platform, offset: UiOffset) -> String {
-        let _ = offset;
-        platform.never()
+    pub fn set_content_scroll_view_for(
+        &self,
+        scroll_view: Option<&UiScrollView>,
+        edge: NsDirectionalRectEdge,
+    ) {
+        let _ = (scroll_view, edge);
+        match self.absent {}
     }
 
-    /// `Foundation.NSCoder.cgPoint(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "cgPoint(for:)", module = "UIKit")
-    )]
-    pub fn cg_point(platform: Platform, string: &str) -> CgPoint {
-        let _ = string;
-        platform.never()
+    /// `UIKit.UIViewController.contentScrollView(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contentScrollView(for:)"))]
+    pub fn content_scroll_view(&self, edge: NsDirectionalRectEdge) -> Option<UiScrollView> {
+        let _ = edge;
+        match self.absent {}
     }
 
-    /// `Foundation.NSCoder.cgVector(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "cgVector(for:)", module = "UIKit")
-    )]
-    pub fn cg_vector(platform: Platform, string: &str) -> CgVector {
-        let _ = string;
-        platform.never()
+    /// `UIKit.UIViewController.preferredContentSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredContentSize"))]
+    pub fn preferred_content_size(&self) -> CgSize {
+        match self.absent {}
     }
 
-    /// `Foundation.NSCoder.cgSize(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "cgSize(for:)", module = "UIKit")
-    )]
-    pub fn cg_size(platform: Platform, string: &str) -> CgSize {
-        let _ = string;
-        platform.never()
+    /// Sets `UIKit.UIViewController.preferredContentSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredContentSize", set))]
+    pub fn set_preferred_content_size(&self, value: CgSize) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.NSCoder.cgRect(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "cgRect(for:)", module = "UIKit")
-    )]
-    pub fn cg_rect(platform: Platform, string: &str) -> CgRect {
-        let _ = string;
-        platform.never()
+    /// `UIKit.UIViewController.preferredStatusBarStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredStatusBarStyle"))]
+    pub fn preferred_status_bar_style(&self) -> UiStatusBarStyle {
+        match self.absent {}
     }
 
-    /// `Foundation.NSCoder.cgAffineTransform(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "cgAffineTransform(for:)", module = "UIKit")
-    )]
-    pub fn cg_affine_transform(platform: Platform, string: &str) -> CgAffineTransform {
-        let _ = string;
-        platform.never()
+    /// `UIKit.UIViewController.prefersStatusBarHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersStatusBarHidden"))]
+    pub fn prefers_status_bar_hidden(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `Foundation.NSCoder.uiEdgeInsets(for:)`.
+    /// `UIKit.UIViewController.preferredStatusBarUpdateAnimation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "uiEdgeInsets(for:)", module = "UIKit")
+        rydshift_tool::apple(property = "preferredStatusBarUpdateAnimation")
     )]
-    pub fn ui_edge_insets(platform: Platform, string: &str) -> UiEdgeInsets {
-        let _ = string;
-        platform.never()
+    pub fn preferred_status_bar_update_animation(&self) -> UiStatusBarAnimation {
+        match self.absent {}
     }
 
-    /// `Foundation.NSCoder.nsDirectionalEdgeInsets(for:)`.
+    /// `UIKit.UIViewController.setNeedsStatusBarAppearanceUpdate()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "nsDirectionalEdgeInsets(for:)", module = "UIKit")
+        rydshift_tool::apple(method = "setNeedsStatusBarAppearanceUpdate()")
     )]
-    pub fn ns_directional_edge_insets(platform: Platform, string: &str) -> NsDirectionalEdgeInsets {
-        let _ = string;
-        platform.never()
+    pub fn set_needs_status_bar_appearance_update(&self) {
+        match self.absent {}
     }
 
-    /// `Foundation.NSCoder.uiOffset(for:)`.
+    /// `UIKit.UIViewController.show(_:sender:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "show(_:sender:)"))]
+    pub fn show(&self, vc: &UiViewController, sender: Option<&NsObject>) {
+        let _ = (vc, sender);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.showDetailViewController(_:sender:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "uiOffset(for:)", module = "UIKit")
+        rydshift_tool::apple(method = "showDetailViewController(_:sender:)")
     )]
-    pub fn ui_offset(platform: Platform, string: &str) -> UiOffset {
-        let _ = string;
-        platform.never()
+    pub fn show_detail_view_controller(&self, vc: &UiViewController, sender: Option<&NsObject>) {
+        let _ = (vc, sender);
+        match self.absent {}
     }
 }
 
-impl NsDecimalNumber {
-    /// `Foundation.NSDecimalNumber.init(cgPoint:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgPoint:)"))]
-    pub fn with_cg_point(platform: Platform, point: CgPoint) -> NsDecimalNumber {
-        let _ = point;
-        platform.never()
+impl UiViewController {
+    /// `UIKit.UIViewController.overrideUserInterfaceStyle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "overrideUserInterfaceStyle")
+    )]
+    pub fn override_user_interface_style(&self) -> UiUserInterfaceStyle {
+        match self.absent {}
     }
 
-    /// `Foundation.NSDecimalNumber.init(cgVector:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgVector:)"))]
-    pub fn with_cg_vector(platform: Platform, vector: CgVector) -> NsDecimalNumber {
-        let _ = vector;
-        platform.never()
+    /// Sets `UIKit.UIViewController.overrideUserInterfaceStyle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "overrideUserInterfaceStyle", set)
+    )]
+    pub fn set_override_user_interface_style(&self, value: UiUserInterfaceStyle) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.NSDecimalNumber.init(cgSize:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgSize:)"))]
-    pub fn with_cg_size(platform: Platform, size: CgSize) -> NsDecimalNumber {
-        let _ = size;
-        platform.never()
+    /// `UIKit.UIViewController.supportedInterfaceOrientations`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "supportedInterfaceOrientations")
+    )]
+    pub fn supported_interface_orientations(&self) -> UiInterfaceOrientationMask {
+        match self.absent {}
     }
 
-    /// `Foundation.NSDecimalNumber.init(cgRect:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgRect:)"))]
-    pub fn with_cg_rect(platform: Platform, rect: CgRect) -> NsDecimalNumber {
-        let _ = rect;
-        platform.never()
+    /// `UIKit.UIViewController.preferredInterfaceOrientationForPresentation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredInterfaceOrientationForPresentation")
+    )]
+    pub fn preferred_interface_orientation_for_presentation(&self) -> UiInterfaceOrientation {
+        match self.absent {}
     }
 
-    /// `Foundation.NSDecimalNumber.init(cgAffineTransform:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgAffineTransform:)"))]
-    pub fn with_cg_affine_transform(
-        platform: Platform,
-        transform: CgAffineTransform,
-    ) -> NsDecimalNumber {
-        let _ = transform;
-        platform.never()
+    /// `UIKit.UIViewController.setNeedsUpdateOfSupportedInterfaceOrientations()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setNeedsUpdateOfSupportedInterfaceOrientations()")
+    )]
+    pub fn set_needs_update_of_supported_interface_orientations(&self) {
+        match self.absent {}
     }
 
-    /// `Foundation.NSDecimalNumber.init(uiEdgeInsets:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(uiEdgeInsets:)"))]
-    pub fn with_ui_edge_insets(platform: Platform, insets: UiEdgeInsets) -> NsDecimalNumber {
-        let _ = insets;
-        platform.never()
+    /// `UIKit.UIViewController.isEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing"))]
+    pub fn is_editing(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `Foundation.NSDecimalNumber.init(directionalEdgeInsets:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(directionalEdgeInsets:)"))]
-    pub fn with_directional_edge_insets(
-        platform: Platform,
-        insets: NsDirectionalEdgeInsets,
-    ) -> NsDecimalNumber {
-        let _ = insets;
-        platform.never()
+    /// Sets `UIKit.UIViewController.isEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing", set))]
+    pub fn set_is_editing(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.NSDecimalNumber.init(uiOffset:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(uiOffset:)"))]
-    pub fn with_ui_offset(platform: Platform, insets: UiOffset) -> NsDecimalNumber {
-        let _ = insets;
-        platform.never()
+    /// `UIKit.UIViewController.setEditing(_:animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setEditing(_:animated:)"))]
+    pub fn set_editing(&self, editing: bool, animated: bool) {
+        let _ = (editing, animated);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.editButtonItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editButtonItem"))]
+    pub fn edit_button_item(&self) -> UiBarButtonItem {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.children`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "children"))]
+    pub fn children(&self) -> Vec<UiViewController> {
+        match self.absent {}
     }
 }
 
-impl NsIndexPath {
-    /// `Foundation.NSIndexPath.init(row:section:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(row:section:)", module = "UIKit")
-    )]
-    pub fn with_row_section(platform: Platform, row: isize, section: isize) -> NsIndexPath {
-        let _ = (row, section);
-        platform.never()
+impl UiViewController {
+    /// `UIKit.UIViewController.addChild(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addChild(_:)"))]
+    pub fn add_child(&self, child_controller: &UiViewController) {
+        let _ = child_controller;
+        match self.absent {}
     }
 
-    /// `Foundation.NSIndexPath.init(item:section:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(item:section:)", module = "UIKit")
-    )]
-    pub fn with_item_section(platform: Platform, item: isize, section: isize) -> NsIndexPath {
-        let _ = (item, section);
-        platform.never()
+    /// `UIKit.UIViewController.removeFromParent()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeFromParent()"))]
+    pub fn remove_from_parent(&self) {
+        match self.absent {}
     }
 
-    /// `Foundation.NSIndexPath.row`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "row", module = "UIKit"))]
-    pub fn row(&self) -> isize {
+    /// `UIKit.UIViewController.beginAppearanceTransition(_:animated:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "beginAppearanceTransition(_:animated:)")
+    )]
+    pub fn begin_appearance_transition(&self, is_appearing: bool, animated: bool) {
+        let _ = (is_appearing, animated);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.endAppearanceTransition()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endAppearanceTransition()"))]
+    pub fn end_appearance_transition(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.childForStatusBarStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "childForStatusBarStyle"))]
+    pub fn child_for_status_bar_style(&self) -> Option<UiViewController> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.childForStatusBarHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "childForStatusBarHidden"))]
+    pub fn child_for_status_bar_hidden(&self) -> Option<UiViewController> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.shouldAutomaticallyForwardAppearanceMethods`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "shouldAutomaticallyForwardAppearanceMethods")
+    )]
+    pub fn should_automatically_forward_appearance_methods(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.willMove(toParent:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(toParent:)"))]
+    pub fn will_move(&self, parent: Option<&UiViewController>) {
+        let _ = parent;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.didMove(toParent:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMove(toParent:)"))]
+    pub fn did_move(&self, parent: Option<&UiViewController>) {
+        let _ = parent;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.restorationIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "restorationIdentifier"))]
+    pub fn restoration_identifier(&self) -> Option<String> {
         match self.absent {}
     }
 }

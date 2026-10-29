@@ -3,219 +3,207 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTableView {
-    /// `UIKit.UITableView.init(frame:style:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:style:)"))]
-    pub fn with_frame_style(
+impl UiStoryboardUnwindSegueSource {
+    /// `UIKit.UIStoryboardUnwindSegueSource.source`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "source"))]
+    pub fn source(&self) -> UiViewController {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIStoryboardUnwindSegueSource.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiStoryboardUnwindSegueSource {
+        main.never()
+    }
+}
+
+/// `UIKit.UISwipeActionsConfiguration`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UISwipeActionsConfiguration", main_actor)
+)]
+pub struct UiSwipeActionsConfiguration {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiSwipeActionsConfiguration {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiSwipeActionsConfiguration {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UISwipeActionsConfiguration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiSwipeActionsConfiguration> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiSwipeActionsConfiguration) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiSwipeActionsConfiguration {
+    /// `UIKit.UISwipeActionsConfiguration.init(actions:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(actions:)"))]
+    pub fn with_actions(
         main: MainThread,
-        frame: CgRect,
-        style: UiTableViewStyle,
-    ) -> UiTableView {
-        let _ = (frame, style);
+        actions: &[&UiContextualAction],
+    ) -> UiSwipeActionsConfiguration {
+        let _ = actions;
         main.never()
     }
 
-    /// `UIKit.UITableView.init(coder:)`.
+    /// `UIKit.UISwipeActionsConfiguration.actions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "actions"))]
+    pub fn actions(&self) -> Vec<UiContextualAction> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UISwipeActionsConfiguration.performsFirstActionWithFullSwipe`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "performsFirstActionWithFullSwipe")
+    )]
+    pub fn performs_first_action_with_full_swipe(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISwipeActionsConfiguration.performsFirstActionWithFullSwipe`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "performsFirstActionWithFullSwipe", set)
+    )]
+    pub fn set_performs_first_action_with_full_swipe(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISwipeActionsConfiguration.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiSwipeActionsConfiguration {
+        main.never()
+    }
+}
+
+/// `UIKit.UISwipeGestureRecognizer`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UISwipeGestureRecognizer", main_actor)
+)]
+pub struct UiSwipeGestureRecognizer {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiSwipeGestureRecognizer {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiSwipeGestureRecognizer {
+    /// The value as a `UIKit.UIGestureRecognizer`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_gesture_recognizer(&self) -> UiGestureRecognizer {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UISwipeGestureRecognizer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiSwipeGestureRecognizer> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiSwipeGestureRecognizer) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiSwipeGestureRecognizer {
+    /// `UIKit.UISwipeGestureRecognizer.numberOfTouchesRequired`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTouchesRequired"))]
+    pub fn number_of_touches_required(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISwipeGestureRecognizer.numberOfTouchesRequired`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "numberOfTouchesRequired", set)
+    )]
+    pub fn set_number_of_touches_required(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISwipeGestureRecognizer.direction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "direction"))]
+    pub fn direction(&self) -> UiSwipeGestureRecognizerDirection {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISwipeGestureRecognizer.direction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "direction", set))]
+    pub fn set_direction(&self, value: UiSwipeGestureRecognizerDirection) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISwipeGestureRecognizer.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiSwipeGestureRecognizer {
+        main.never()
+    }
+
+    /// `UIKit.UISwipeGestureRecognizer.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTableView> {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiSwipeGestureRecognizer> {
         let _ = coder;
         main.never()
     }
-
-    /// `UIKit.UITableView.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
-    pub fn style(&self) -> UiTableViewStyle {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.dataSource`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataSource"))]
-    pub fn data_source(&self) -> Option<AnyUiTableViewDataSource> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.dataSource`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataSource", set))]
-    pub fn set_data_source(&self, value: Option<&AnyUiTableViewDataSource>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyUiTableViewDelegate> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyUiTableViewDelegate>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.prefetchDataSource`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefetchDataSource"))]
-    pub fn prefetch_data_source(&self) -> Option<AnyUiTableViewDataSourcePrefetching> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.prefetchDataSource`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefetchDataSource", set))]
-    pub fn set_prefetch_data_source(&self, value: Option<&AnyUiTableViewDataSourcePrefetching>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.isPrefetchingEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPrefetchingEnabled"))]
-    pub fn is_prefetching_enabled(&self) -> bool {
-        match self.absent {}
-    }
 }
 
-impl UiTableView {
-    /// Sets `UIKit.UITableView.isPrefetchingEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPrefetchingEnabled", set))]
-    pub fn set_is_prefetching_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+/// `UIKit.UISwipeGestureRecognizer.Direction`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UISwipeGestureRecognizer.Direction", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiSwipeGestureRecognizerDirection(pub usize);
 
-    /// `UIKit.UITableView.dragDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dragDelegate"))]
-    pub fn drag_delegate(&self) -> Option<AnyUiTableViewDragDelegate> {
-        match self.absent {}
-    }
+impl std::ops::BitOr for UiSwipeGestureRecognizerDirection {
+    type Output = UiSwipeGestureRecognizerDirection;
 
-    /// Sets `UIKit.UITableView.dragDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dragDelegate", set))]
-    pub fn set_drag_delegate(&self, value: Option<&AnyUiTableViewDragDelegate>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.dropDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dropDelegate"))]
-    pub fn drop_delegate(&self) -> Option<AnyUiTableViewDropDelegate> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.dropDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dropDelegate", set))]
-    pub fn set_drop_delegate(&self, value: Option<&AnyUiTableViewDropDelegate>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.rowHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowHeight"))]
-    pub fn row_height(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.rowHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowHeight", set))]
-    pub fn set_row_height(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.sectionHeaderHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sectionHeaderHeight"))]
-    pub fn section_header_height(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.sectionHeaderHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sectionHeaderHeight", set))]
-    pub fn set_section_header_height(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.sectionFooterHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sectionFooterHeight"))]
-    pub fn section_footer_height(&self) -> f64 {
-        match self.absent {}
-    }
-}
-
-impl UiTableView {
-    /// Sets `UIKit.UITableView.sectionFooterHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sectionFooterHeight", set))]
-    pub fn set_section_footer_height(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.estimatedRowHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "estimatedRowHeight"))]
-    pub fn estimated_row_height(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.estimatedRowHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "estimatedRowHeight", set))]
-    pub fn set_estimated_row_height(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.estimatedSectionHeaderHeight`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "estimatedSectionHeaderHeight")
-    )]
-    pub fn estimated_section_header_height(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.estimatedSectionHeaderHeight`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "estimatedSectionHeaderHeight", set)
-    )]
-    pub fn set_estimated_section_header_height(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.estimatedSectionFooterHeight`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "estimatedSectionFooterHeight")
-    )]
-    pub fn estimated_section_footer_height(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.estimatedSectionFooterHeight`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "estimatedSectionFooterHeight", set)
-    )]
-    pub fn set_estimated_section_footer_height(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.fillerRowHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fillerRowHeight"))]
-    pub fn filler_row_height(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.fillerRowHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fillerRowHeight", set))]
-    pub fn set_filler_row_height(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.sectionHeaderTopPadding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sectionHeaderTopPadding"))]
-    pub fn section_header_top_padding(&self) -> f64 {
-        match self.absent {}
+    fn bitor(self, other: UiSwipeGestureRecognizerDirection) -> UiSwipeGestureRecognizerDirection {
+        UiSwipeGestureRecognizerDirection(self.0 | other.0)
     }
 }

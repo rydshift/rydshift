@@ -3,198 +3,206 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextFormattingViewControllerTextAlignment {
-    /// `UIKit.UITextFormattingViewController.TextAlignment.init(nsTextAlignment:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(nsTextAlignment:)", main_actor, available = "iOS 18.0")
-    )]
-    pub fn with_ns_text_alignment(
-        main: MainThread,
-        ns_text_alignment: NsTextAlignment,
-    ) -> UiTextFormattingViewControllerTextAlignment {
-        let _ = ns_text_alignment;
-        main.never()
+impl UiTextContentType {
+    /// `UIKit.UITextContentType.location`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "location"))]
+    pub fn location(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.TextAlignment.nsTextAlignment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "nsTextAlignment", main_actor, available = "iOS 18.0")
-    )]
-    pub fn ns_text_alignment(&self, main: MainThread) -> NsTextAlignment {
-        main.never()
+    /// `UIKit.UITextContentType.fullStreetAddress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fullStreetAddress"))]
+    pub fn full_street_address(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.TextAlignment.init(rawValue:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(rawValue:)", main_actor, available = "iOS 18.0")
-    )]
-    pub fn with_raw_value(
-        main: MainThread,
-        raw_value: &str,
-    ) -> UiTextFormattingViewControllerTextAlignment {
-        let _ = raw_value;
-        main.never()
+    /// `UIKit.UITextContentType.streetAddressLine1`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "streetAddressLine1"))]
+    pub fn street_address_line1(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.TextAlignment.left`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "left", main_actor, available = "iOS 18.0")
-    )]
-    pub fn left(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
-        main.never()
+    /// `UIKit.UITextContentType.streetAddressLine2`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "streetAddressLine2"))]
+    pub fn street_address_line2(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.TextAlignment.center`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "center", main_actor, available = "iOS 18.0")
-    )]
-    pub fn center(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
-        main.never()
+    /// `UIKit.UITextContentType.addressCity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "addressCity"))]
+    pub fn address_city(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.TextAlignment.right`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "right", main_actor, available = "iOS 18.0")
-    )]
-    pub fn right(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
-        main.never()
+    /// `UIKit.UITextContentType.addressState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "addressState"))]
+    pub fn address_state(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.TextAlignment.justified`.
+    /// `UIKit.UITextContentType.addressCityAndState`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "justified", main_actor, available = "iOS 18.0")
+        rydshift_tool::apple(static_property = "addressCityAndState")
     )]
-    pub fn justified(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
-        main.never()
+    pub fn address_city_and_state(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.TextAlignment.natural`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "natural", main_actor, available = "iOS 18.0")
-    )]
-    pub fn natural(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
-        main.never()
+    /// `UIKit.UITextContentType.sublocality`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sublocality"))]
+    pub fn sublocality(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.countryName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "countryName"))]
+    pub fn country_name(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.postalCode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "postalCode"))]
+    pub fn postal_code(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 }
 
-/// `UIKit.UITextFormattingViewController.TextList`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        structure = "UIKit.UITextFormattingViewController.TextList",
-        available = "iOS 18.0"
-    )
-)]
-pub struct UiTextFormattingViewControllerTextList {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTextFormattingViewControllerTextList {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiTextFormattingViewControllerTextList {
-    /// `UIKit.UITextFormattingViewController.TextList.init(rawValue:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(rawValue:)", main_actor, available = "iOS 18.0")
-    )]
-    pub fn with_raw_value(
-        main: MainThread,
-        raw_value: &str,
-    ) -> UiTextFormattingViewControllerTextList {
-        let _ = raw_value;
-        main.never()
+impl UiTextContentType {
+    /// `UIKit.UITextContentType.telephoneNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "telephoneNumber"))]
+    pub fn telephone_number(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.TextList.disc`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "disc", main_actor, available = "iOS 18.0")
-    )]
-    pub fn disc(main: MainThread) -> UiTextFormattingViewControllerTextList {
-        main.never()
+    /// `UIKit.UITextContentType.emailAddress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "emailAddress"))]
+    pub fn email_address(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.TextList.hyphen`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "hyphen", main_actor, available = "iOS 18.0")
-    )]
-    pub fn hyphen(main: MainThread) -> UiTextFormattingViewControllerTextList {
-        main.never()
+    /// `UIKit.UITextContentType.URL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "URL"))]
+    pub fn url(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.TextList.decimal`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "decimal", main_actor, available = "iOS 18.0")
-    )]
-    pub fn decimal(main: MainThread) -> UiTextFormattingViewControllerTextList {
-        main.never()
+    /// `UIKit.UITextContentType.creditCardNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "creditCardNumber"))]
+    pub fn credit_card_number(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.TextList.other`.
+    /// `UIKit.UITextContentType.username`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "username"))]
+    pub fn username(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.password`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "password"))]
+    pub fn password(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.newPassword`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "newPassword"))]
+    pub fn new_password(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.oneTimeCode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "oneTimeCode"))]
+    pub fn one_time_code(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.shipmentTrackingNumber`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "other", main_actor, available = "iOS 18.0")
+        rydshift_tool::apple(static_property = "shipmentTrackingNumber")
     )]
-    pub fn other(main: MainThread) -> UiTextFormattingViewControllerTextList {
-        main.never()
+    pub fn shipment_tracking_number(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.flightNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "flightNumber"))]
+    pub fn flight_number(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 }
 
-/// `UIKit.UITextGranularity`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UITextGranularity"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiTextGranularity(pub isize);
+impl UiTextContentType {
+    /// `UIKit.UITextContentType.dateTime`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "dateTime"))]
+    pub fn date_time(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
 
-impl UiTextGranularity {
-    /// `UIKit.UITextGranularity.character`.
-    pub const CHARACTER: UiTextGranularity = UiTextGranularity(0);
+    /// `UIKit.UITextContentType.birthdate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdate"))]
+    pub fn birthdate(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
 
-    /// `UIKit.UITextGranularity.word`.
-    pub const WORD: UiTextGranularity = UiTextGranularity(1);
+    /// `UIKit.UITextContentType.birthdateDay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdateDay"))]
+    pub fn birthdate_day(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
 
-    /// `UIKit.UITextGranularity.sentence`.
-    pub const SENTENCE: UiTextGranularity = UiTextGranularity(2);
+    /// `UIKit.UITextContentType.birthdateMonth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdateMonth"))]
+    pub fn birthdate_month(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
 
-    /// `UIKit.UITextGranularity.paragraph`.
-    pub const PARAGRAPH: UiTextGranularity = UiTextGranularity(3);
+    /// `UIKit.UITextContentType.birthdateYear`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdateYear"))]
+    pub fn birthdate_year(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
 
-    /// `UIKit.UITextGranularity.line`.
-    pub const LINE: UiTextGranularity = UiTextGranularity(4);
+    /// `UIKit.UITextContentType.creditCardSecurityCode`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardSecurityCode")
+    )]
+    pub fn credit_card_security_code(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
 
-    /// `UIKit.UITextGranularity.document`.
-    pub const DOCUMENT: UiTextGranularity = UiTextGranularity(5);
-}
+    /// `UIKit.UITextContentType.creditCardName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "creditCardName"))]
+    pub fn credit_card_name(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
 
-/// `UIKit.UITextInlinePredictionType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UITextInlinePredictionType")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiTextInlinePredictionType(pub isize);
+    /// `UIKit.UITextContentType.creditCardGivenName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardGivenName")
+    )]
+    pub fn credit_card_given_name(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
 
-impl UiTextInlinePredictionType {
-    /// `UIKit.UITextInlinePredictionType.default`.
-    pub const DEFAULT: UiTextInlinePredictionType = UiTextInlinePredictionType(0);
+    /// `UIKit.UITextContentType.creditCardMiddleName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardMiddleName")
+    )]
+    pub fn credit_card_middle_name(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
 
-    /// `UIKit.UITextInlinePredictionType.no`.
-    pub const NO: UiTextInlinePredictionType = UiTextInlinePredictionType(1);
-
-    /// `UIKit.UITextInlinePredictionType.yes`.
-    pub const YES: UiTextInlinePredictionType = UiTextInlinePredictionType(2);
+    /// `UIKit.UITextContentType.creditCardFamilyName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardFamilyName")
+    )]
+    pub fn credit_card_family_name(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
 }

@@ -3,212 +3,228 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTabView {
-    /// Sets `AppKit.NSTabView.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
-    pub fn set_font(&self, value: &NsFont) {
-        let _ = value;
+impl NsStackView {
+    /// `AppKit.NSStackView.removeArrangedSubview(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeArrangedSubview(_:)"))]
+    pub fn remove_arranged_subview(&self, view: &NsView) {
+        let _ = view;
         match self.absent {}
     }
 
-    /// `AppKit.NSTabView.tabViewType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabViewType"))]
-    pub fn tab_view_type(&self) -> NsTabViewTabType {
+    /// `AppKit.NSStackView.detachedViews`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "detachedViews"))]
+    pub fn detached_views(&self) -> Vec<NsView> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTabView.tabViewType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabViewType", set))]
-    pub fn set_tab_view_type(&self, value: NsTabViewTabType) {
-        let _ = value;
+    /// `AppKit.NSStackView.setVisibilityPriority(_:for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setVisibilityPriority(_:for:)")
+    )]
+    pub fn set_visibility_priority(&self, priority: &NsStackViewVisibilityPriority, view: &NsView) {
+        let _ = (priority, view);
         match self.absent {}
     }
 
-    /// `AppKit.NSTabView.tabPosition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabPosition"))]
-    pub fn tab_position(&self) -> NsTabViewTabPosition {
+    /// `AppKit.NSStackView.visibilityPriority(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "visibilityPriority(for:)"))]
+    pub fn visibility_priority(&self, view: &NsView) -> NsStackViewVisibilityPriority {
+        let _ = view;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTabView.tabPosition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabPosition", set))]
-    pub fn set_tab_position(&self, value: NsTabViewTabPosition) {
-        let _ = value;
+    /// `AppKit.NSStackView.clippingResistancePriority(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "clippingResistancePriority(for:)")
+    )]
+    pub fn clipping_resistance_priority(
+        &self,
+        orientation: NsLayoutConstraintOrientation,
+    ) -> NsLayoutConstraintPriority {
+        let _ = orientation;
         match self.absent {}
     }
 
-    /// `AppKit.NSTabView.tabViewBorderType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabViewBorderType"))]
-    pub fn tab_view_border_type(&self) -> NsTabViewTabViewBorderType {
+    /// `AppKit.NSStackView.setClippingResistancePriority(_:for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setClippingResistancePriority(_:for:)")
+    )]
+    pub fn set_clipping_resistance_priority(
+        &self,
+        clipping_resistance_priority: &NsLayoutConstraintPriority,
+        orientation: NsLayoutConstraintOrientation,
+    ) {
+        let _ = (clipping_resistance_priority, orientation);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTabView.tabViewBorderType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabViewBorderType", set))]
-    pub fn set_tab_view_border_type(&self, value: NsTabViewTabViewBorderType) {
-        let _ = value;
+    /// `AppKit.NSStackView.huggingPriority(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "huggingPriority(for:)"))]
+    pub fn hugging_priority(
+        &self,
+        orientation: NsLayoutConstraintOrientation,
+    ) -> NsLayoutConstraintPriority {
+        let _ = orientation;
         match self.absent {}
     }
 
-    /// `AppKit.NSTabView.tabViewItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabViewItems"))]
-    pub fn tab_view_items(&self) -> Vec<NsTabViewItem> {
+    /// `AppKit.NSStackView.setHuggingPriority(_:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setHuggingPriority(_:for:)"))]
+    pub fn set_hugging_priority(
+        &self,
+        hugging_priority: &NsLayoutConstraintPriority,
+        orientation: NsLayoutConstraintOrientation,
+    ) {
+        let _ = (hugging_priority, orientation);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTabView.tabViewItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabViewItems", set))]
-    pub fn set_tab_view_items(&self, value: &[&NsTabViewItem]) {
-        let _ = value;
+    /// `AppKit.NSStackView.addView(_:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addView(_:in:)"))]
+    pub fn add_view(&self, view: &NsView, gravity: NsStackViewGravity) {
+        let _ = (view, gravity);
         match self.absent {}
     }
 
-    /// `AppKit.NSTabView.allowsTruncatedLabels`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsTruncatedLabels"))]
-    pub fn allows_truncated_labels(&self) -> bool {
+    /// `AppKit.NSStackView.insertView(_:at:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertView(_:at:in:)"))]
+    pub fn insert_view(&self, view: &NsView, index: isize, gravity: NsStackViewGravity) {
+        let _ = (view, index, gravity);
         match self.absent {}
     }
 }
 
-impl NsTabView {
-    /// Sets `AppKit.NSTabView.allowsTruncatedLabels`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsTruncatedLabels", set)
-    )]
-    pub fn set_allows_truncated_labels(&self, value: bool) {
-        let _ = value;
+impl NsStackView {
+    /// `AppKit.NSStackView.removeView(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeView(_:)"))]
+    pub fn remove_view(&self, view: &NsView) {
+        let _ = view;
         match self.absent {}
     }
 
-    /// `AppKit.NSTabView.minimumSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumSize"))]
-    pub fn minimum_size(&self) -> CgSize {
+    /// `AppKit.NSStackView.views(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "views(in:)"))]
+    pub fn views_in(&self, gravity: NsStackViewGravity) -> Vec<NsView> {
+        let _ = gravity;
         match self.absent {}
     }
 
-    /// `AppKit.NSTabView.drawsBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground"))]
-    pub fn draws_background(&self) -> bool {
+    /// `AppKit.NSStackView.setViews(_:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setViews(_:in:)"))]
+    pub fn set_views(&self, views: &[&NsView], gravity: NsStackViewGravity) {
+        let _ = (views, gravity);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTabView.drawsBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground", set))]
-    pub fn set_draws_background(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSStackView.views`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "views"))]
+    pub fn views(&self) -> Vec<NsView> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTabView.controlSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlSize"))]
-    pub fn control_size(&self) -> NsControlControlSize {
-        match self.absent {}
+    /// `AppKit.NSStackView.useDefaultSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "useDefaultSpacing"))]
+    pub fn use_default_spacing(main: MainThread) -> f64 {
+        main.never()
     }
 
-    /// Sets `AppKit.NSTabView.controlSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlSize", set))]
-    pub fn set_control_size(&self, value: NsControlControlSize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabView.addTabViewItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addTabViewItem(_:)"))]
-    pub fn add_tab_view_item(&self, tab_view_item: &NsTabViewItem) {
-        let _ = tab_view_item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabView.insertTabViewItem(_:at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertTabViewItem(_:at:)"))]
-    pub fn insert_tab_view_item(&self, tab_view_item: &NsTabViewItem, index: isize) {
-        let _ = (tab_view_item, index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabView.removeTabViewItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeTabViewItem(_:)"))]
-    pub fn remove_tab_view_item(&self, tab_view_item: &NsTabViewItem) {
-        let _ = tab_view_item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabView.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyNsTabViewDelegate> {
-        match self.absent {}
-    }
-}
-
-impl NsTabView {
-    /// Sets `AppKit.NSTabView.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyNsTabViewDelegate>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabView.tabViewItem(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tabViewItem(at:)"))]
-    pub fn tab_view_item_at_cg_point(&self, point: CgPoint) -> Option<NsTabViewItem> {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabView.contentRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentRect"))]
-    pub fn content_rect(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabView.numberOfTabViewItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTabViewItems"))]
-    pub fn number_of_tab_view_items(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabView.indexOfTabViewItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexOfTabViewItem(_:)"))]
-    pub fn index_of_tab_view_item(&self, tab_view_item: &NsTabViewItem) -> isize {
-        let _ = tab_view_item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabView.tabViewItem(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tabViewItem(at:)"))]
-    pub fn tab_view_item_at_isize(&self, index: isize) -> NsTabViewItem {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabView.indexOfTabViewItem(withIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "indexOfTabViewItem(withIdentifier:)")
-    )]
-    pub fn index_of_tab_view_item_with_identifier(&self, identifier: &NsObject) -> isize {
-        let _ = identifier;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabView.init(frame:)`.
+    /// `AppKit.NSStackView.init(frame:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsTabView {
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsStackView {
         let _ = frame_rect;
         main.never()
     }
 
-    /// `AppKit.NSTabView.init(coder:)`.
+    /// `AppKit.NSStackView.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsTabView> {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsStackView> {
         let _ = coder;
         main.never()
     }
 
-    /// `AppKit.NSTabView.init()`.
+    /// `AppKit.NSStackView.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsTabView {
+    pub fn new(main: MainThread) -> NsStackView {
         main.never()
     }
 }
+
+/// `any AppKit.NSStackViewDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSStackViewDelegate")
+)]
+pub struct AnyNsStackViewDelegate {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsStackViewDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsStackViewDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsStackViewDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyNsStackViewDelegate {
+    /// An object that conforms to `AppKit.NSStackViewDelegate` by `value`'s impl of `NsStackViewDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsStackViewDelegate>(main: MainThread, value: T) -> AnyNsStackViewDelegate {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `AppKit.NSStackViewDelegate`, which a type conforms to through an adapter: `AnyNsStackViewDelegate::new`.
+#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "AppKit.NSStackViewDelegate"))]
+pub trait NsStackViewDelegate: Sized + 'static {
+    /// `AppKit.NSStackViewDelegate.stackView(_:didReattach:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "stackView(_:didReattach:)")
+    )]
+    fn stack_view_did_reattach(
+        &self,
+        main: MainThread,
+        stack_view: NsStackView,
+        views: Vec<NsView>,
+    ) {
+        let _ = (stack_view, views);
+        main.never()
+    }
+
+    /// `AppKit.NSStackViewDelegate.stackView(_:willDetach:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "stackView(_:willDetach:)")
+    )]
+    fn stack_view_will_detach(
+        &self,
+        main: MainThread,
+        stack_view: NsStackView,
+        views: Vec<NsView>,
+    ) {
+        let _ = (stack_view, views);
+        main.never()
+    }
+}
+
+/// `AppKit.NSStackView.Distribution`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSStackView.Distribution")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsStackViewDistribution(pub isize);

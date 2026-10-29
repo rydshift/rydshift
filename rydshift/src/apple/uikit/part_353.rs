@@ -3,211 +3,187 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiStackView {
-    /// `UIKit.UIStackView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiStackView {
-        let _ = frame;
-        main.never()
+impl UiShape {
+    /// `UIKit.UIShape.rect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rect"))]
+    pub fn rect(platform: Platform) -> UiShape {
+        platform.never()
     }
 
-    /// `UIKit.UIStackView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> UiStackView {
-        let _ = coder;
-        main.never()
+    /// `UIKit.UIShape.capsule`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "capsule"))]
+    pub fn capsule(platform: Platform) -> UiShape {
+        platform.never()
     }
 
-    /// `UIKit.UIStackView.init(arrangedSubviews:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(arrangedSubviews:)"))]
-    pub fn with_arranged_subviews(main: MainThread, views: &[&UiView]) -> UiStackView {
-        let _ = views;
-        main.never()
+    /// `UIKit.UIShape.circle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "circle"))]
+    pub fn circle(platform: Platform) -> UiShape {
+        platform.never()
     }
 
-    /// `UIKit.UIStackView.arrangedSubviews`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arrangedSubviews"))]
-    pub fn arranged_subviews(&self) -> Vec<UiView> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStackView.addArrangedSubview(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addArrangedSubview(_:)"))]
-    pub fn add_arranged_subview(&self, view: &UiView) {
-        let _ = view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStackView.removeArrangedSubview(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeArrangedSubview(_:)"))]
-    pub fn remove_arranged_subview(&self, view: &UiView) {
-        let _ = view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStackView.insertArrangedSubview(_:at:)`.
+    /// `UIKit.UIShape.rect(cornerRadius:cornerCurve:maskedCorners:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertArrangedSubview(_:at:)")
+        rydshift_tool::apple(static_method = "rect(cornerRadius:cornerCurve:maskedCorners:)")
     )]
-    pub fn insert_arranged_subview(&self, view: &UiView, stack_index: isize) {
-        let _ = (view, stack_index);
+    pub fn rect_corner_radius_corner_curve_masked_corners(
+        platform: Platform,
+        corner_radius: f64,
+        corner_curve: UiCornerCurve,
+        masked_corners: UiRectCorner,
+    ) -> UiShape {
+        let _ = (corner_radius, corner_curve, masked_corners);
+        platform.never()
+    }
+
+    /// `UIKit.UIShape.fixedRect(_:cornerRadius:cornerCurve:maskedCorners:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "fixedRect(_:cornerRadius:cornerCurve:maskedCorners:)"
+        )
+    )]
+    pub fn fixed_rect(
+        platform: Platform,
+        rect: CgRect,
+        corner_radius: f64,
+        corner_curve: UiCornerCurve,
+        masked_corners: UiRectCorner,
+    ) -> UiShape {
+        let _ = (rect, corner_radius, corner_curve, masked_corners);
+        platform.never()
+    }
+
+    /// `UIKit.UIShape.path(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "path(_:)"))]
+    pub fn path(platform: Platform, path: &UiBezierPath) -> UiShape {
+        let _ = path;
+        platform.never()
+    }
+
+    /// `UIKit.UIShape.inset(by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "inset(by:)"))]
+    pub fn inset_by_ui_edge_insets(&self, insets: UiEdgeInsets) -> UiShape {
+        let _ = insets;
         match self.absent {}
     }
 
-    /// `UIKit.UIStackView.axis`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "axis"))]
-    pub fn axis(&self) -> NsLayoutConstraintAxis {
+    /// `UIKit.UIShape.inset(by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "inset(by:)"))]
+    pub fn inset_by_f64(&self, amount: f64) -> UiShape {
+        let _ = amount;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIStackView.axis`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "axis", set))]
-    pub fn set_axis(&self, value: NsLayoutConstraintAxis) {
-        let _ = value;
+    /// `UIKit.UIShape.resolve(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resolve(in:)"))]
+    pub fn resolve(&self, context: &UiShapeResolutionContext) -> UiShapeResolved {
+        let _ = context;
         match self.absent {}
     }
 
-    /// `UIKit.UIStackView.distribution`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "distribution"))]
-    pub fn distribution(&self) -> UiStackViewDistribution {
+    /// `UIKit.UIShape.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
         match self.absent {}
     }
 }
 
-impl UiStackView {
-    /// Sets `UIKit.UIStackView.distribution`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "distribution", set))]
-    pub fn set_distribution(&self, value: UiStackViewDistribution) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStackView.alignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment"))]
-    pub fn alignment(&self) -> UiStackViewAlignment {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIStackView.alignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment", set))]
-    pub fn set_alignment(&self, value: UiStackViewAlignment) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStackView.spacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spacing"))]
-    pub fn spacing(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIStackView.spacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spacing", set))]
-    pub fn set_spacing(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStackView.setCustomSpacing(_:after:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setCustomSpacing(_:after:)"))]
-    pub fn set_custom_spacing(&self, spacing: f64, arranged_subview: &UiView) {
-        let _ = (spacing, arranged_subview);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStackView.customSpacing(after:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "customSpacing(after:)"))]
-    pub fn custom_spacing(&self, arranged_subview: &UiView) -> f64 {
-        let _ = arranged_subview;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStackView.isBaselineRelativeArrangement`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isBaselineRelativeArrangement")
-    )]
-    pub fn is_baseline_relative_arrangement(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIStackView.isBaselineRelativeArrangement`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isBaselineRelativeArrangement", set)
-    )]
-    pub fn set_is_baseline_relative_arrangement(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStackView.isLayoutMarginsRelativeArrangement`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isLayoutMarginsRelativeArrangement")
-    )]
-    pub fn is_layout_margins_relative_arrangement(&self) -> bool {
+impl UiShape {
+    /// `UIKit.UIShape.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
         match self.absent {}
     }
 }
 
-impl UiStackView {
-    /// Sets `UIKit.UIStackView.isLayoutMarginsRelativeArrangement`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isLayoutMarginsRelativeArrangement", set)
-    )]
-    pub fn set_is_layout_margins_relative_arrangement(&self, value: bool) {
-        let _ = value;
+/// `UIKit.UIShape.ResolutionContext`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIShape.ResolutionContext")
+)]
+pub struct UiShapeResolutionContext {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiShapeResolutionContext {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiShapeResolutionContext {
+    /// `UIKit.UIShape.ResolutionContext.contentShape`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentShape"))]
+    pub fn content_shape(&self) -> UiShapeResolved {
         match self.absent {}
     }
 
-    /// `UIKit.UIStackView.spacingUseDefault`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "spacingUseDefault"))]
-    pub fn spacing_use_default(main: MainThread) -> f64 {
-        main.never()
-    }
-
-    /// `UIKit.UIStackView.spacingUseSystem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "spacingUseSystem"))]
-    pub fn spacing_use_system(main: MainThread) -> f64 {
-        main.never()
-    }
-
-    /// `UIKit.UIStackView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiStackView {
-        main.never()
+    /// Sets `UIKit.UIShape.ResolutionContext.contentShape`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentShape", set))]
+    pub fn set_content_shape(&mut self, value: &UiShapeResolved) {
+        let _ = value;
+        match self.absent {}
     }
 }
 
-/// `UIKit.UIStackView.Alignment`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIStackView.Alignment"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiStackViewAlignment(pub isize);
-
-impl UiStackViewAlignment {
-    /// `UIKit.UIStackView.Alignment.fill`.
-    pub const FILL: UiStackViewAlignment = UiStackViewAlignment(0);
-
-    /// `UIKit.UIStackView.Alignment.leading`.
-    pub const LEADING: UiStackViewAlignment = UiStackViewAlignment(1);
-
-    /// `UIKit.UIStackView.Alignment.firstBaseline`.
-    pub const FIRST_BASELINE: UiStackViewAlignment = UiStackViewAlignment(2);
-
-    /// `UIKit.UIStackView.Alignment.center`.
-    pub const CENTER: UiStackViewAlignment = UiStackViewAlignment(3);
-
-    /// `UIKit.UIStackView.Alignment.trailing`.
-    pub const TRAILING: UiStackViewAlignment = UiStackViewAlignment(4);
-
-    /// `UIKit.UIStackView.Alignment.lastBaseline`.
-    pub const LAST_BASELINE: UiStackViewAlignment = UiStackViewAlignment(5);
+/// `UIKit.UIShape.Resolved`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UIShape.Resolved"))]
+pub struct UiShapeResolved {
+    pub(crate) absent: Absent,
 }
 
-/// `UIKit.UIStackView.Distribution`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIStackView.Distribution"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiStackViewDistribution(pub isize);
+impl Clone for UiShapeResolved {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiShapeResolved {
+    /// `UIKit.UIShape.Resolved.shape`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shape"))]
+    pub fn shape(&self) -> UiShape {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIShape.Resolved.boundingRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "boundingRect"))]
+    pub fn bounding_rect(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIShape.Resolved.path`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "path"))]
+    pub fn path(&self) -> UiBezierPath {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIShape.Resolved.inset(by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "inset(by:)"))]
+    pub fn inset_by_ui_edge_insets(&self, insets: UiEdgeInsets) -> UiShapeResolved {
+        let _ = insets;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIShape.Resolved.inset(by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "inset(by:)"))]
+    pub fn inset_by_f64(&self, amount: f64) -> UiShapeResolved {
+        let _ = amount;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIShape.Resolved.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIShape.Resolved.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
+        match self.absent {}
+    }
+}

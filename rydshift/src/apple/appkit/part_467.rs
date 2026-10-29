@@ -3,180 +3,219 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextView {
-    /// `AppKit.NSTextView.rulerView(_:shouldMove:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:shouldMove:)"))]
-    pub fn ruler_view_should_move(&self, ruler: &NsRulerView, marker: &NsRulerMarker) -> bool {
-        let _ = (ruler, marker);
+impl NsTextList {
+    /// `AppKit.NSTextList.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsTextList {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextList.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.rulerView(_:shouldAdd:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:shouldAdd:)"))]
-    pub fn ruler_view_should_add(&self, ruler: &NsRulerView, marker: &NsRulerMarker) -> bool {
-        let _ = (ruler, marker);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.rulerView(_:willMove:toLocation:)`.
+    /// `AppKit.NSTextList.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "rulerView(_:willMove:toLocation:)")
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn ruler_view_will_move_to_location(
-        &self,
-        ruler: &NsRulerView,
-        marker: &NsRulerMarker,
-        location: f64,
-    ) -> f64 {
-        let _ = (ruler, marker, location);
-        match self.absent {}
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
     }
+}
 
-    /// `AppKit.NSTextView.rulerView(_:shouldRemove:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:shouldRemove:)"))]
-    pub fn ruler_view_should_remove(&self, ruler: &NsRulerView, marker: &NsRulerMarker) -> bool {
-        let _ = (ruler, marker);
-        match self.absent {}
-    }
+/// `AppKit.NSTextListElement`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTextListElement"))]
+pub struct NsTextListElement {
+    pub(crate) absent: Absent,
+}
 
-    /// `AppKit.NSTextView.rulerView(_:willAdd:atLocation:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "rulerView(_:willAdd:atLocation:)")
-    )]
-    pub fn ruler_view_will_add_at_location(
-        &self,
-        ruler: &NsRulerView,
-        marker: &NsRulerMarker,
-        location: f64,
-    ) -> f64 {
-        let _ = (ruler, marker, location);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.rulerView(_:handleMouseDownWith:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "rulerView(_:handleMouseDownWith:)")
-    )]
-    pub fn ruler_view_handle_mouse_down_with(&self, ruler: &NsRulerView, event: &NsEvent) {
-        let _ = (ruler, event);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.setNeedsDisplay(_:avoidAdditionalLayout:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setNeedsDisplay(_:avoidAdditionalLayout:)")
-    )]
-    pub fn set_needs_display(&self, rect: CgRect, flag: bool) {
-        let _ = (rect, flag);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.shouldDrawInsertionPoint`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldDrawInsertionPoint"))]
-    pub fn should_draw_insertion_point(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.drawInsertionPoint(in:color:turnedOn:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "drawInsertionPoint(in:color:turnedOn:)")
-    )]
-    pub fn draw_insertion_point(&self, rect: CgRect, color: &NsColor, flag: bool) {
-        let _ = (rect, color, flag);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.drawBackground(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawBackground(in:)"))]
-    pub fn draw_background(&self, rect: CgRect) {
-        let _ = rect;
+impl Clone for NsTextListElement {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsTextView {
-    /// `AppKit.NSTextView.updateRuler()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateRuler()"))]
-    pub fn update_ruler(&self) {
+impl NsTextListElement {
+    /// The value as a `AppKit.NSTextParagraph`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_text_paragraph(&self) -> NsTextParagraph {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.updateFontPanel()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateFontPanel()"))]
-    pub fn update_font_panel(&self) {
+    /// The value as a `AppKit.NSTextElement`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_text_element(&self) -> NsTextElement {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.updateDragTypeRegistration()`.
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSTextListElement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsTextListElement> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsTextListElement) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsTextListElement {
+    /// `AppKit.NSTextListElement.init(children:textList:nestingLevel:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "updateDragTypeRegistration()")
+        rydshift_tool::apple(init = "init(children:textList:nestingLevel:)")
     )]
-    pub fn update_drag_type_registration(&self) {
+    pub fn with_children_text_list_nesting_level(
+        platform: Platform,
+        children: &[&NsTextListElement],
+        text_list: &NsTextList,
+        nesting_level: isize,
+    ) -> Option<NsTextListElement> {
+        let _ = (children, text_list, nesting_level);
+        platform.never()
+    }
+
+    /// `AppKit.NSTextListElement.textList`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textList"))]
+    pub fn text_list(&self) -> NsTextList {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.selectionRange(forProposedRange:granularity:)`.
+    /// `AppKit.NSTextListElement.contents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contents"))]
+    pub fn contents(&self) -> Option<NsAttributedString> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextListElement.attributedString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedString"))]
+    pub fn attributed_string(&self) -> NsAttributedString {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextListElement.childElements`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "childElements"))]
+    pub fn child_elements(&self) -> Vec<NsTextListElement> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextListElement.parent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parent"))]
+    pub fn parent(&self) -> Option<NsTextListElement> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextListElement.init(textContentManager:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textContentManager:)"))]
+    pub fn with_text_content_manager(
+        platform: Platform,
+        text_content_manager: Option<&NsTextContentManager>,
+    ) -> NsTextListElement {
+        let _ = text_content_manager;
+        platform.never()
+    }
+
+    /// `AppKit.NSTextListElement.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsTextListElement {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSTextList.MarkerFormat`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSTextList.MarkerFormat")
+)]
+pub struct NsTextListMarkerFormat {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsTextListMarkerFormat {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsTextListMarkerFormat {
+    /// `AppKit.NSTextList.MarkerFormat.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> NsTextListMarkerFormat {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSTextList.MarkerFormat.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsTextListMarkerFormat {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSTextList.MarkerFormat.box`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "box"))]
+    pub fn box_(platform: Platform) -> NsTextListMarkerFormat {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextList.MarkerFormat.check`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "check"))]
+    pub fn check(platform: Platform) -> NsTextListMarkerFormat {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextList.MarkerFormat.circle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "circle"))]
+    pub fn circle(platform: Platform) -> NsTextListMarkerFormat {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextList.MarkerFormat.diamond`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "diamond"))]
+    pub fn diamond(platform: Platform) -> NsTextListMarkerFormat {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextList.MarkerFormat.disc`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "disc"))]
+    pub fn disc(platform: Platform) -> NsTextListMarkerFormat {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextList.MarkerFormat.hyphen`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hyphen"))]
+    pub fn hyphen(platform: Platform) -> NsTextListMarkerFormat {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextList.MarkerFormat.square`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "square"))]
+    pub fn square(platform: Platform) -> NsTextListMarkerFormat {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextList.MarkerFormat.lowercaseHexadecimal`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "selectionRange(forProposedRange:granularity:)")
+        rydshift_tool::apple(static_property = "lowercaseHexadecimal")
     )]
-    pub fn selection_range(
-        &self,
-        proposed_char_range: NsRange,
-        granularity: NsSelectionGranularity,
-    ) -> NsRange {
-        let _ = (proposed_char_range, granularity);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.clicked(onLink:at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "clicked(onLink:at:)"))]
-    pub fn clicked(&self, link: &NsObject, char_index: isize) {
-        let _ = (link, char_index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.startSpeaking(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startSpeaking(_:)"))]
-    pub fn start_speaking(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.stopSpeaking(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stopSpeaking(_:)"))]
-    pub fn stop_speaking(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.setLayoutOrientation(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setLayoutOrientation(_:)"))]
-    pub fn set_layout_orientation(&self, orientation: NsLayoutManagerTextLayoutOrientation) {
-        let _ = orientation;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.changeLayoutOrientation(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "changeLayoutOrientation(_:)"))]
-    pub fn change_layout_orientation(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.characterIndexForInsertion(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "characterIndexForInsertion(at:)")
-    )]
-    pub fn character_index_for_insertion(&self, point: CgPoint) -> isize {
-        let _ = point;
-        match self.absent {}
+    pub fn lowercase_hexadecimal(platform: Platform) -> NsTextListMarkerFormat {
+        platform.never()
     }
 }

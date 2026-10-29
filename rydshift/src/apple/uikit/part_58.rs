@@ -3,6 +3,55 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
+impl UiAccessibilityZoomType {
+    /// `UIKit.UIAccessibility.ZoomType.insertionPoint`.
+    pub const INSERTION_POINT: UiAccessibilityZoomType = UiAccessibilityZoomType(0);
+}
+
+/// `UIKit.UIAction`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIAction", main_actor))]
+pub struct UiAction {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiAction {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiAction {
+    /// The value as a `UIKit.UIMenuElement`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_menu_element(&self) -> UiMenuElement {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UIAction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiAction> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiAction) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
 impl UiAction {
     /// `UIKit.UIAction.title`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
@@ -132,100 +181,6 @@ pub struct UiActionIdentifier {
 impl Clone for UiActionIdentifier {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiActionIdentifier {
-    /// `UIKit.UIAction.Identifier.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
-    pub fn new(main: MainThread, raw_value: &str) -> UiActionIdentifier {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `UIKit.UIAction.Identifier.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: &str) -> UiActionIdentifier {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `UIKit.UIAction.Identifier.paste`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "paste", main_actor))]
-    pub fn paste(main: MainThread) -> UiActionIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIAction.Identifier.pasteAndMatchStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "pasteAndMatchStyle", main_actor)
-    )]
-    pub fn paste_and_match_style(main: MainThread) -> UiActionIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIAction.Identifier.pasteAndGo`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "pasteAndGo", main_actor)
-    )]
-    pub fn paste_and_go(main: MainThread) -> UiActionIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIAction.Identifier.pasteAndSearch`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "pasteAndSearch", main_actor)
-    )]
-    pub fn paste_and_search(main: MainThread) -> UiActionIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIAction.Identifier.newFromPasteboard`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "newFromPasteboard",
-            main_actor,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn new_from_pasteboard(
-        main: MainThread,
-        since: SinceIos26_0Catalyst26_0,
-    ) -> UiActionIdentifier {
-        let _ = since;
-        main.never()
-    }
-}
-
-/// `any UIKit.UIActionSheetDelegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIActionSheetDelegate", main_actor)
-)]
-pub struct AnyUiActionSheetDelegate {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiActionSheetDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiActionSheetDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiActionSheetDelegate) -> bool {
-        let _ = other;
         match self.absent {}
     }
 }

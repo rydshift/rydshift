@@ -3,187 +3,179 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextView {
-    /// `AppKit.NSTextView.stronglyReferencesTextStorage`.
+impl NsTextListMarkerFormat {
+    /// `AppKit.NSTextList.MarkerFormat.uppercaseHexadecimal`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "stronglyReferencesTextStorage")
+        rydshift_tool::apple(static_property = "uppercaseHexadecimal")
     )]
-    pub fn strongly_references_text_storage(main: MainThread) -> bool {
-        main.never()
+    pub fn uppercase_hexadecimal(platform: Platform) -> NsTextListMarkerFormat {
+        platform.never()
     }
 
-    /// `AppKit.NSTextView.performValidatedReplacement(in:with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "performValidatedReplacement(in:with:)")
-    )]
-    pub fn perform_validated_replacement(
-        &self,
-        range: NsRange,
-        attributed_string: &NsAttributedString,
-    ) -> bool {
-        let _ = (range, attributed_string);
-        match self.absent {}
+    /// `AppKit.NSTextList.MarkerFormat.octal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "octal"))]
+    pub fn octal(platform: Platform) -> NsTextListMarkerFormat {
+        platform.never()
     }
 
-    /// `AppKit.NSTextView.usesAdaptiveColorMappingForDarkAppearance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "usesAdaptiveColorMappingForDarkAppearance")
-    )]
-    pub fn uses_adaptive_color_mapping_for_dark_appearance(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSTextList.MarkerFormat.lowercaseAlpha`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lowercaseAlpha"))]
+    pub fn lowercase_alpha(platform: Platform) -> NsTextListMarkerFormat {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSTextView.usesAdaptiveColorMappingForDarkAppearance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "usesAdaptiveColorMappingForDarkAppearance", set)
-    )]
-    pub fn set_uses_adaptive_color_mapping_for_dark_appearance(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSTextList.MarkerFormat.uppercaseAlpha`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "uppercaseAlpha"))]
+    pub fn uppercase_alpha(platform: Platform) -> NsTextListMarkerFormat {
+        platform.never()
     }
 
-    /// `AppKit.NSTextView.complete(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "complete(_:)"))]
-    pub fn complete(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+    /// `AppKit.NSTextList.MarkerFormat.lowercaseLatin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lowercaseLatin"))]
+    pub fn lowercase_latin(platform: Platform) -> NsTextListMarkerFormat {
+        platform.never()
     }
 
-    /// `AppKit.NSTextView.rangeForUserCompletion`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeForUserCompletion"))]
-    pub fn range_for_user_completion(&self) -> NsRange {
-        match self.absent {}
+    /// `AppKit.NSTextList.MarkerFormat.uppercaseLatin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "uppercaseLatin"))]
+    pub fn uppercase_latin(platform: Platform) -> NsTextListMarkerFormat {
+        platform.never()
     }
 
-    /// `AppKit.NSTextView.insertCompletion(_:forPartialWordRange:movement:isFinal:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "insertCompletion(_:forPartialWordRange:movement:isFinal:)")
-    )]
-    pub fn insert_completion(&self, word: &str, char_range: NsRange, movement: isize, flag: bool) {
-        let _ = (word, char_range, movement, flag);
-        match self.absent {}
+    /// `AppKit.NSTextList.MarkerFormat.lowercaseRoman`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lowercaseRoman"))]
+    pub fn lowercase_roman(platform: Platform) -> NsTextListMarkerFormat {
+        platform.never()
     }
 
-    /// `AppKit.NSTextView.writablePasteboardTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writablePasteboardTypes"))]
-    pub fn writable_pasteboard_types(&self) -> Vec<NsPasteboardPasteboardType> {
-        match self.absent {}
+    /// `AppKit.NSTextList.MarkerFormat.uppercaseRoman`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "uppercaseRoman"))]
+    pub fn uppercase_roman(platform: Platform) -> NsTextListMarkerFormat {
+        platform.never()
     }
 
-    /// `AppKit.NSTextView.writeSelection(to:type:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writeSelection(to:type:)"))]
-    pub fn write_selection_to_type(
-        &self,
-        pboard: &NsPasteboard,
-        type_: &NsPasteboardPasteboardType,
-    ) -> bool {
-        let _ = (pboard, type_);
-        match self.absent {}
+    /// `AppKit.NSTextList.MarkerFormat.decimal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "decimal"))]
+    pub fn decimal(platform: Platform) -> NsTextListMarkerFormat {
+        platform.never()
     }
+}
 
-    /// `AppKit.NSTextView.writeSelection(to:types:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writeSelection(to:types:)"))]
-    pub fn write_selection_to_types(
-        &self,
-        pboard: &NsPasteboard,
-        types: &[&NsPasteboardPasteboardType],
-    ) -> bool {
-        let _ = (pboard, types);
+/// `AppKit.NSTextList.Options`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSTextList.Options", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTextListOptions(pub usize);
+
+impl std::ops::BitOr for NsTextListOptions {
+    type Output = NsTextListOptions;
+
+    fn bitor(self, other: NsTextListOptions) -> NsTextListOptions {
+        NsTextListOptions(self.0 | other.0)
+    }
+}
+
+impl NsTextListOptions {
+    /// `AppKit.NSTextList.Options.prependEnclosingMarker`.
+    pub const PREPEND_ENCLOSING_MARKER: NsTextListOptions = NsTextListOptions(1);
+}
+
+/// `any AppKit.NSTextLocation`.
+#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSTextLocation"))]
+pub struct AnyNsTextLocation {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsTextLocation {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsTextView {
-    /// `AppKit.NSTextView.readablePasteboardTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "readablePasteboardTypes"))]
-    pub fn readable_pasteboard_types(&self) -> Vec<NsPasteboardPasteboardType> {
+impl AnyNsTextLocation {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsTextLocation) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSTextMovement`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSTextMovement"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTextMovement(pub isize);
+
+impl NsTextMovement {
+    /// `AppKit.NSTextMovement.return`.
+    pub const RETURN: NsTextMovement = NsTextMovement(16);
+
+    /// `AppKit.NSTextMovement.tab`.
+    pub const TAB: NsTextMovement = NsTextMovement(17);
+
+    /// `AppKit.NSTextMovement.backtab`.
+    pub const BACKTAB: NsTextMovement = NsTextMovement(18);
+
+    /// `AppKit.NSTextMovement.left`.
+    pub const LEFT: NsTextMovement = NsTextMovement(19);
+
+    /// `AppKit.NSTextMovement.right`.
+    pub const RIGHT: NsTextMovement = NsTextMovement(20);
+
+    /// `AppKit.NSTextMovement.up`.
+    pub const UP: NsTextMovement = NsTextMovement(21);
+
+    /// `AppKit.NSTextMovement.down`.
+    pub const DOWN: NsTextMovement = NsTextMovement(22);
+
+    /// `AppKit.NSTextMovement.cancel`.
+    pub const CANCEL: NsTextMovement = NsTextMovement(23);
+
+    /// `AppKit.NSTextMovement.other`.
+    pub const OTHER: NsTextMovement = NsTextMovement(0);
+}
+
+/// `AppKit.NSTextParagraph`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTextParagraph"))]
+pub struct NsTextParagraph {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsTextParagraph {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsTextParagraph {
+    /// The value as a `AppKit.NSTextElement`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_text_element(&self) -> NsTextElement {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.preferredPasteboardType(from:restrictedToTypesFrom:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "preferredPasteboardType(from:restrictedToTypesFrom:)")
-    )]
-    pub fn preferred_pasteboard_type(
-        &self,
-        available_types: &[&NsPasteboardPasteboardType],
-        allowed_types: Option<&[&NsPasteboardPasteboardType]>,
-    ) -> Option<NsPasteboardPasteboardType> {
-        let _ = (available_types, allowed_types);
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.readSelection(from:type:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "readSelection(from:type:)"))]
-    pub fn read_selection_from_type(
-        &self,
-        pboard: &NsPasteboard,
-        type_: &NsPasteboardPasteboardType,
-    ) -> bool {
-        let _ = (pboard, type_);
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSTextParagraph`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsTextParagraph> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSTextView.readSelection(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "readSelection(from:)"))]
-    pub fn read_selection_from(&self, pboard: &NsPasteboard) -> bool {
-        let _ = pboard;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.registerForServices()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "registerForServices()")
-    )]
-    pub fn register_for_services(main: MainThread) {
-        main.never()
-    }
-
-    /// `AppKit.NSTextView.pasteAsPlainText(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pasteAsPlainText(_:)"))]
-    pub fn paste_as_plain_text(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.pasteAsRichText(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pasteAsRichText(_:)"))]
-    pub fn paste_as_rich_text(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.dragSelection(with:offset:slideBack:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "dragSelection(with:offset:slideBack:)")
-    )]
-    pub fn drag_selection(&self, event: &NsEvent, mouse_offset: CgSize, slide_back: bool) -> bool {
-        let _ = (event, mouse_offset, slide_back);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.acceptableDragTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "acceptableDragTypes"))]
-    pub fn acceptable_drag_types(&self) -> Vec<NsPasteboardPasteboardType> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.dragOperation(for:type:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dragOperation(for:type:)"))]
-    pub fn drag_operation(
-        &self,
-        drag_info: &AnyNsDraggingInfo,
-        type_: &NsPasteboardPasteboardType,
-    ) -> NsDragOperation {
-        let _ = (drag_info, type_);
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsTextParagraph) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

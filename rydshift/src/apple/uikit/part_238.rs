@@ -3,228 +3,124 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiListContentConfiguration {
-    /// `UIKit.UIListContentConfiguration.cell()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "cell()"))]
-    pub fn cell(platform: Platform) -> UiListContentConfiguration {
-        platform.never()
-    }
+impl UiKeyboardHidUsage {
+    /// `UIKit.UIKeyboardHIDUsage.keyboardDownArrow`.
+    pub const KEYBOARD_DOWN_ARROW: UiKeyboardHidUsage = UiKeyboardHidUsage(81);
 
-    /// `UIKit.UIListContentConfiguration.subtitleCell()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "subtitleCell()"))]
-    pub fn subtitle_cell(platform: Platform) -> UiListContentConfiguration {
-        platform.never()
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardUpArrow`.
+    pub const KEYBOARD_UP_ARROW: UiKeyboardHidUsage = UiKeyboardHidUsage(82);
 
-    /// `UIKit.UIListContentConfiguration.valueCell()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "valueCell()"))]
-    pub fn value_cell(platform: Platform) -> UiListContentConfiguration {
-        platform.never()
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keypadNumLock`.
+    pub const KEYPAD_NUM_LOCK: UiKeyboardHidUsage = UiKeyboardHidUsage(83);
 
-    /// `UIKit.UIListContentConfiguration.header()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "header()"))]
-    pub fn header(platform: Platform) -> UiListContentConfiguration {
-        platform.never()
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keypadSlash`.
+    pub const KEYPAD_SLASH: UiKeyboardHidUsage = UiKeyboardHidUsage(84);
 
-    /// `UIKit.UIListContentConfiguration.footer()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "footer()"))]
-    pub fn footer(platform: Platform) -> UiListContentConfiguration {
-        platform.never()
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keypadAsterisk`.
+    pub const KEYPAD_ASTERISK: UiKeyboardHidUsage = UiKeyboardHidUsage(85);
 
-    /// `UIKit.UIListContentConfiguration.prominentInsetGroupedHeader()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "prominentInsetGroupedHeader()")
-    )]
-    pub fn prominent_inset_grouped_header(platform: Platform) -> UiListContentConfiguration {
-        platform.never()
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keypadHyphen`.
+    pub const KEYPAD_HYPHEN: UiKeyboardHidUsage = UiKeyboardHidUsage(86);
 
-    /// `UIKit.UIListContentConfiguration.extraProminentInsetGroupedHeader()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "extraProminentInsetGroupedHeader()")
-    )]
-    pub fn extra_prominent_inset_grouped_header(platform: Platform) -> UiListContentConfiguration {
-        platform.never()
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keypadPlus`.
+    pub const KEYPAD_PLUS: UiKeyboardHidUsage = UiKeyboardHidUsage(87);
 
-    /// `UIKit.UIListContentConfiguration.accompaniedSidebarCell()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "accompaniedSidebarCell()")
-    )]
-    pub fn accompanied_sidebar_cell(platform: Platform) -> UiListContentConfiguration {
-        platform.never()
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keypadEnter`.
+    pub const KEYPAD_ENTER: UiKeyboardHidUsage = UiKeyboardHidUsage(88);
 
-    /// `UIKit.UIListContentConfiguration.accompaniedSidebarSubtitleCell()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "accompaniedSidebarSubtitleCell()")
-    )]
-    pub fn accompanied_sidebar_subtitle_cell(platform: Platform) -> UiListContentConfiguration {
-        platform.never()
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keypad1`.
+    pub const KEYPAD_1: UiKeyboardHidUsage = UiKeyboardHidUsage(89);
 
-    /// `UIKit.UIListContentConfiguration.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-}
+    /// `UIKit.UIKeyboardHIDUsage.keypad2`.
+    pub const KEYPAD_2: UiKeyboardHidUsage = UiKeyboardHidUsage(90);
 
-impl UiListContentConfiguration {
-    /// Sets `UIKit.UIListContentConfiguration.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
-    pub fn set_image(&mut self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keypad3`.
+    pub const KEYPAD_3: UiKeyboardHidUsage = UiKeyboardHidUsage(91);
 
-    /// `UIKit.UIListContentConfiguration.imageProperties`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageProperties"))]
-    pub fn image_properties(&self) -> UiListContentConfigurationImageProperties {
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keypad4`.
+    pub const KEYPAD_4: UiKeyboardHidUsage = UiKeyboardHidUsage(92);
 
-    /// Sets `UIKit.UIListContentConfiguration.imageProperties`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageProperties", set))]
-    pub fn set_image_properties(&mut self, value: &UiListContentConfigurationImageProperties) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keypad5`.
+    pub const KEYPAD_5: UiKeyboardHidUsage = UiKeyboardHidUsage(93);
 
-    /// `UIKit.UIListContentConfiguration.text`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text"))]
-    pub fn text(&self) -> Option<String> {
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keypad6`.
+    pub const KEYPAD_6: UiKeyboardHidUsage = UiKeyboardHidUsage(94);
 
-    /// Sets `UIKit.UIListContentConfiguration.text`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text", set))]
-    pub fn set_text(&mut self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keypad7`.
+    pub const KEYPAD_7: UiKeyboardHidUsage = UiKeyboardHidUsage(95);
 
-    /// `UIKit.UIListContentConfiguration.attributedText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText"))]
-    pub fn attributed_text(&self) -> Option<NsAttributedString> {
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keypad8`.
+    pub const KEYPAD_8: UiKeyboardHidUsage = UiKeyboardHidUsage(96);
 
-    /// Sets `UIKit.UIListContentConfiguration.attributedText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText", set))]
-    pub fn set_attributed_text(&mut self, value: Option<&NsAttributedString>) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keypad9`.
+    pub const KEYPAD_9: UiKeyboardHidUsage = UiKeyboardHidUsage(97);
 
-    /// `UIKit.UIListContentConfiguration.textProperties`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textProperties"))]
-    pub fn text_properties(&self) -> UiListContentConfigurationTextProperties {
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keypad0`.
+    pub const KEYPAD_0: UiKeyboardHidUsage = UiKeyboardHidUsage(98);
 
-    /// Sets `UIKit.UIListContentConfiguration.textProperties`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textProperties", set))]
-    pub fn set_text_properties(&mut self, value: &UiListContentConfigurationTextProperties) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keypadPeriod`.
+    pub const KEYPAD_PERIOD: UiKeyboardHidUsage = UiKeyboardHidUsage(99);
 
-    /// `UIKit.UIListContentConfiguration.secondaryText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryText"))]
-    pub fn secondary_text(&self) -> Option<String> {
-        match self.absent {}
-    }
-}
+    /// `UIKit.UIKeyboardHIDUsage.keyboardNonUSBackslash`.
+    pub const KEYBOARD_NON_US_BACKSLASH: UiKeyboardHidUsage = UiKeyboardHidUsage(100);
 
-impl UiListContentConfiguration {
-    /// Sets `UIKit.UIListContentConfiguration.secondaryText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryText", set))]
-    pub fn set_secondary_text(&mut self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardApplication`.
+    pub const KEYBOARD_APPLICATION: UiKeyboardHidUsage = UiKeyboardHidUsage(101);
 
-    /// `UIKit.UIListContentConfiguration.secondaryAttributedText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryAttributedText"))]
-    pub fn secondary_attributed_text(&self) -> Option<NsAttributedString> {
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardPower`.
+    pub const KEYBOARD_POWER: UiKeyboardHidUsage = UiKeyboardHidUsage(102);
 
-    /// Sets `UIKit.UIListContentConfiguration.secondaryAttributedText`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "secondaryAttributedText", set)
-    )]
-    pub fn set_secondary_attributed_text(&mut self, value: Option<&NsAttributedString>) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keypadEqualSign`.
+    pub const KEYPAD_EQUAL_SIGN: UiKeyboardHidUsage = UiKeyboardHidUsage(103);
 
-    /// `UIKit.UIListContentConfiguration.secondaryTextProperties`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryTextProperties"))]
-    pub fn secondary_text_properties(&self) -> UiListContentConfigurationTextProperties {
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardF13`.
+    pub const KEYBOARD_F_13: UiKeyboardHidUsage = UiKeyboardHidUsage(104);
 
-    /// Sets `UIKit.UIListContentConfiguration.secondaryTextProperties`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "secondaryTextProperties", set)
-    )]
-    pub fn set_secondary_text_properties(
-        &mut self,
-        value: &UiListContentConfigurationTextProperties,
-    ) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardF14`.
+    pub const KEYBOARD_F_14: UiKeyboardHidUsage = UiKeyboardHidUsage(105);
 
-    /// `UIKit.UIListContentConfiguration.directionalLayoutMargins`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "directionalLayoutMargins"))]
-    pub fn directional_layout_margins(&self) -> NsDirectionalEdgeInsets {
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardF15`.
+    pub const KEYBOARD_F_15: UiKeyboardHidUsage = UiKeyboardHidUsage(106);
 
-    /// Sets `UIKit.UIListContentConfiguration.directionalLayoutMargins`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "directionalLayoutMargins", set)
-    )]
-    pub fn set_directional_layout_margins(&mut self, value: NsDirectionalEdgeInsets) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardF16`.
+    pub const KEYBOARD_F_16: UiKeyboardHidUsage = UiKeyboardHidUsage(107);
 
-    /// `UIKit.UIListContentConfiguration.prefersSideBySideTextAndSecondaryText`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "prefersSideBySideTextAndSecondaryText")
-    )]
-    pub fn prefers_side_by_side_text_and_secondary_text(&self) -> bool {
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardF17`.
+    pub const KEYBOARD_F_17: UiKeyboardHidUsage = UiKeyboardHidUsage(108);
 
-    /// Sets `UIKit.UIListContentConfiguration.prefersSideBySideTextAndSecondaryText`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "prefersSideBySideTextAndSecondaryText", set)
-    )]
-    pub fn set_prefers_side_by_side_text_and_secondary_text(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardF18`.
+    pub const KEYBOARD_F_18: UiKeyboardHidUsage = UiKeyboardHidUsage(109);
 
-    /// `UIKit.UIListContentConfiguration.imageToTextPadding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageToTextPadding"))]
-    pub fn image_to_text_padding(&self) -> f64 {
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardF19`.
+    pub const KEYBOARD_F_19: UiKeyboardHidUsage = UiKeyboardHidUsage(110);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboardF20`.
+    pub const KEYBOARD_F_20: UiKeyboardHidUsage = UiKeyboardHidUsage(111);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboardF21`.
+    pub const KEYBOARD_F_21: UiKeyboardHidUsage = UiKeyboardHidUsage(112);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboardF22`.
+    pub const KEYBOARD_F_22: UiKeyboardHidUsage = UiKeyboardHidUsage(113);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboardF23`.
+    pub const KEYBOARD_F_23: UiKeyboardHidUsage = UiKeyboardHidUsage(114);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboardF24`.
+    pub const KEYBOARD_F_24: UiKeyboardHidUsage = UiKeyboardHidUsage(115);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboardExecute`.
+    pub const KEYBOARD_EXECUTE: UiKeyboardHidUsage = UiKeyboardHidUsage(116);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboardHelp`.
+    pub const KEYBOARD_HELP: UiKeyboardHidUsage = UiKeyboardHidUsage(117);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboardMenu`.
+    pub const KEYBOARD_MENU: UiKeyboardHidUsage = UiKeyboardHidUsage(118);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboardSelect`.
+    pub const KEYBOARD_SELECT: UiKeyboardHidUsage = UiKeyboardHidUsage(119);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboardStop`.
+    pub const KEYBOARD_STOP: UiKeyboardHidUsage = UiKeyboardHidUsage(120);
 }

@@ -3,176 +3,237 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCellAttribute {
-    /// `AppKit.NSCell.Attribute.cellDisabled`.
-    pub const CELL_DISABLED: NsCellAttribute = NsCellAttribute(0);
-
-    /// `AppKit.NSCell.Attribute.cellState`.
-    pub const CELL_STATE: NsCellAttribute = NsCellAttribute(1);
-
-    /// `AppKit.NSCell.Attribute.pushInCell`.
-    pub const PUSH_IN_CELL: NsCellAttribute = NsCellAttribute(2);
-
-    /// `AppKit.NSCell.Attribute.cellEditable`.
-    pub const CELL_EDITABLE: NsCellAttribute = NsCellAttribute(3);
-
-    /// `AppKit.NSCell.Attribute.changeGrayCell`.
-    pub const CHANGE_GRAY_CELL: NsCellAttribute = NsCellAttribute(4);
-
-    /// `AppKit.NSCell.Attribute.cellHighlighted`.
-    pub const CELL_HIGHLIGHTED: NsCellAttribute = NsCellAttribute(5);
-
-    /// `AppKit.NSCell.Attribute.cellLightsByContents`.
-    pub const CELL_LIGHTS_BY_CONTENTS: NsCellAttribute = NsCellAttribute(6);
-
-    /// `AppKit.NSCell.Attribute.cellLightsByGray`.
-    pub const CELL_LIGHTS_BY_GRAY: NsCellAttribute = NsCellAttribute(7);
-
-    /// `AppKit.NSCell.Attribute.changeBackgroundCell`.
-    pub const CHANGE_BACKGROUND_CELL: NsCellAttribute = NsCellAttribute(8);
-
-    /// `AppKit.NSCell.Attribute.cellLightsByBackground`.
-    pub const CELL_LIGHTS_BY_BACKGROUND: NsCellAttribute = NsCellAttribute(9);
-
-    /// `AppKit.NSCell.Attribute.cellIsBordered`.
-    pub const CELL_IS_BORDERED: NsCellAttribute = NsCellAttribute(10);
-
-    /// `AppKit.NSCell.Attribute.cellHasOverlappingImage`.
-    pub const CELL_HAS_OVERLAPPING_IMAGE: NsCellAttribute = NsCellAttribute(11);
-
-    /// `AppKit.NSCell.Attribute.cellHasImageHorizontal`.
-    pub const CELL_HAS_IMAGE_HORIZONTAL: NsCellAttribute = NsCellAttribute(12);
-
-    /// `AppKit.NSCell.Attribute.cellHasImageOnLeftOrBottom`.
-    pub const CELL_HAS_IMAGE_ON_LEFT_OR_BOTTOM: NsCellAttribute = NsCellAttribute(13);
-
-    /// `AppKit.NSCell.Attribute.cellChangesContents`.
-    pub const CELL_CHANGES_CONTENTS: NsCellAttribute = NsCellAttribute(14);
-
-    /// `AppKit.NSCell.Attribute.cellIsInsetButton`.
-    pub const CELL_IS_INSET_BUTTON: NsCellAttribute = NsCellAttribute(15);
-
-    /// `AppKit.NSCell.Attribute.cellAllowsMixedState`.
-    pub const CELL_ALLOWS_MIXED_STATE: NsCellAttribute = NsCellAttribute(16);
-}
-
-/// `AppKit.NSCell.CellType`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSCell.CellType"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsCellCellType(pub usize);
-
-impl NsCellCellType {
-    /// `AppKit.NSCell.CellType.nullCellType`.
-    pub const NULL_CELL_TYPE: NsCellCellType = NsCellCellType(0);
-
-    /// `AppKit.NSCell.CellType.textCellType`.
-    pub const TEXT_CELL_TYPE: NsCellCellType = NsCellCellType(1);
-
-    /// `AppKit.NSCell.CellType.imageCellType`.
-    pub const IMAGE_CELL_TYPE: NsCellCellType = NsCellCellType(2);
-}
-
-/// `AppKit.NSCell.HitResult`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSCell.HitResult", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsCellHitResult(pub usize);
-
-impl std::ops::BitOr for NsCellHitResult {
-    type Output = NsCellHitResult;
-
-    fn bitor(self, other: NsCellHitResult) -> NsCellHitResult {
-        NsCellHitResult(self.0 | other.0)
+impl NsCell {
+    /// `AppKit.NSCell.setAccessibilitySelectedTextRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedTextRange(_:)")
+    )]
+    pub fn set_accessibility_selected_text_range(
+        &self,
+        accessibility_selected_text_range: NsRange,
+    ) {
+        let _ = accessibility_selected_text_range;
+        match self.absent {}
     }
-}
 
-impl NsCellHitResult {
-    /// `AppKit.NSCell.HitResult.contentArea`.
-    pub const CONTENT_AREA: NsCellHitResult = NsCellHitResult(1);
-
-    /// `AppKit.NSCell.HitResult.editableTextArea`.
-    pub const EDITABLE_TEXT_AREA: NsCellHitResult = NsCellHitResult(2);
-
-    /// `AppKit.NSCell.HitResult.trackableArea`.
-    pub const TRACKABLE_AREA: NsCellHitResult = NsCellHitResult(4);
-}
-
-/// `AppKit.NSCell.StyleMask`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSCell.StyleMask", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsCellStyleMask(pub usize);
-
-impl std::ops::BitOr for NsCellStyleMask {
-    type Output = NsCellStyleMask;
-
-    fn bitor(self, other: NsCellStyleMask) -> NsCellStyleMask {
-        NsCellStyleMask(self.0 | other.0)
+    /// `AppKit.NSCell.accessibilitySelectedTextRanges()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilitySelectedTextRanges()")
+    )]
+    pub fn accessibility_selected_text_ranges(&self) -> Option<Vec<NsValue>> {
+        match self.absent {}
     }
-}
 
-impl NsCellStyleMask {
-    /// `AppKit.NSCell.StyleMask.contentsCellMask`.
-    pub const CONTENTS_CELL_MASK: NsCellStyleMask = NsCellStyleMask(1);
+    /// `AppKit.NSCell.setAccessibilitySelectedTextRanges(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedTextRanges(_:)")
+    )]
+    pub fn set_accessibility_selected_text_ranges(
+        &self,
+        accessibility_selected_text_ranges: Option<&[&NsValue]>,
+    ) {
+        let _ = accessibility_selected_text_ranges;
+        match self.absent {}
+    }
 
-    /// `AppKit.NSCell.StyleMask.pushInCellMask`.
-    pub const PUSH_IN_CELL_MASK: NsCellStyleMask = NsCellStyleMask(2);
+    /// `AppKit.NSCell.setAccessibilityToolbarButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityToolbarButton(_:)")
+    )]
+    pub fn set_accessibility_toolbar_button(
+        &self,
+        accessibility_toolbar_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_toolbar_button;
+        match self.absent {}
+    }
 
-    /// `AppKit.NSCell.StyleMask.changeGrayCellMask`.
-    pub const CHANGE_GRAY_CELL_MASK: NsCellStyleMask = NsCellStyleMask(4);
+    /// `AppKit.NSCell.isAccessibilityModal()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityModal()"))]
+    pub fn is_accessibility_modal(&self) -> bool {
+        match self.absent {}
+    }
 
-    /// `AppKit.NSCell.StyleMask.changeBackgroundCellMask`.
-    pub const CHANGE_BACKGROUND_CELL_MASK: NsCellStyleMask = NsCellStyleMask(8);
-}
+    /// `AppKit.NSCell.setAccessibilityModal(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityModal(_:)"))]
+    pub fn set_accessibility_modal(&self, accessibility_modal: bool) {
+        let _ = accessibility_modal;
+        match self.absent {}
+    }
 
-/// `any AppKit.NSChangeSpelling`.
-#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSChangeSpelling"))]
-pub struct AnyNsChangeSpelling {
-    pub(crate) absent: Absent,
-}
+    /// `AppKit.NSCell.setAccessibilityProxy(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityProxy(_:)"))]
+    pub fn set_accessibility_proxy(&self, accessibility_proxy: Option<&NsObject>) {
+        let _ = accessibility_proxy;
+        match self.absent {}
+    }
 
-impl Clone for AnyNsChangeSpelling {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSCell.isAccessibilityMain()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityMain()"))]
+    pub fn is_accessibility_main(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilityMain(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityMain(_:)"))]
+    pub fn set_accessibility_main(&self, accessibility_main: bool) {
+        let _ = accessibility_main;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilityFullScreenButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityFullScreenButton(_:)")
+    )]
+    pub fn set_accessibility_full_screen_button(
+        &self,
+        accessibility_full_screen_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_full_screen_button;
         match self.absent {}
     }
 }
 
-impl AnyNsChangeSpelling {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsChangeSpelling) -> bool {
-        let _ = other;
+impl NsCell {
+    /// `AppKit.NSCell.setAccessibilityGrowArea(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityGrowArea(_:)")
+    )]
+    pub fn set_accessibility_grow_area(&self, accessibility_grow_area: Option<&NsObject>) {
+        let _ = accessibility_grow_area;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.accessibilityDocument()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityDocument()"))]
+    pub fn accessibility_document(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilityDocument(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDocument(_:)")
+    )]
+    pub fn set_accessibility_document(&self, accessibility_document: Option<&str>) {
+        let _ = accessibility_document;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilityDefaultButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDefaultButton(_:)")
+    )]
+    pub fn set_accessibility_default_button(
+        &self,
+        accessibility_default_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_default_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilityCloseButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityCloseButton(_:)")
+    )]
+    pub fn set_accessibility_close_button(&self, accessibility_close_button: Option<&NsObject>) {
+        let _ = accessibility_close_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilityZoomButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityZoomButton(_:)")
+    )]
+    pub fn set_accessibility_zoom_button(&self, accessibility_zoom_button: Option<&NsObject>) {
+        let _ = accessibility_zoom_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilityMinimizeButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMinimizeButton(_:)")
+    )]
+    pub fn set_accessibility_minimize_button(
+        &self,
+        accessibility_minimize_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_minimize_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.isAccessibilityMinimized()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityMinimized()"))]
+    pub fn is_accessibility_minimized(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilityMinimized(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMinimized(_:)")
+    )]
+    pub fn set_accessibility_minimized(&self, accessibility_minimized: bool) {
+        let _ = accessibility_minimized;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.accessibilityCustomActions()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityCustomActions()")
+    )]
+    pub fn accessibility_custom_actions(&self) -> Option<Vec<NsAccessibilityCustomAction>> {
         match self.absent {}
     }
 }
 
-/// `AppKit.NSCharacterCollection`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSCharacterCollection"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsCharacterCollection(pub usize);
+impl NsCell {
+    /// `AppKit.NSCell.setAccessibilityCustomActions(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityCustomActions(_:)")
+    )]
+    pub fn set_accessibility_custom_actions(
+        &self,
+        accessibility_custom_actions: Option<&[&NsAccessibilityCustomAction]>,
+    ) {
+        let _ = accessibility_custom_actions;
+        match self.absent {}
+    }
 
-impl NsCharacterCollection {
-    /// `AppKit.NSCharacterCollection.identityMappingCharacterCollection`.
-    pub const IDENTITY_MAPPING_CHARACTER_COLLECTION: NsCharacterCollection =
-        NsCharacterCollection(0);
+    /// `AppKit.NSCell.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> Option<NsUserInterfaceItemIdentifier> {
+        match self.absent {}
+    }
 
-    /// `AppKit.NSCharacterCollection.adobeCNS1CharacterCollection`.
-    pub const ADOBE_CNS_1_CHARACTER_COLLECTION: NsCharacterCollection = NsCharacterCollection(1);
+    /// Sets `AppKit.NSCell.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
+    pub fn set_identifier(&self, value: Option<&NsUserInterfaceItemIdentifier>) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `AppKit.NSCharacterCollection.adobeGB1CharacterCollection`.
-    pub const ADOBE_GB_1_CHARACTER_COLLECTION: NsCharacterCollection = NsCharacterCollection(2);
-
-    /// `AppKit.NSCharacterCollection.adobeJapan1CharacterCollection`.
-    pub const ADOBE_JAPAN_1_CHARACTER_COLLECTION: NsCharacterCollection = NsCharacterCollection(3);
-
-    /// `AppKit.NSCharacterCollection.adobeJapan2CharacterCollection`.
-    pub const ADOBE_JAPAN_2_CHARACTER_COLLECTION: NsCharacterCollection = NsCharacterCollection(4);
-
-    /// `AppKit.NSCharacterCollection.adobeKorea1CharacterCollection`.
-    pub const ADOBE_KOREA_1_CHARACTER_COLLECTION: NsCharacterCollection = NsCharacterCollection(5);
+    /// `AppKit.NSCell.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
 }
+
+/// `AppKit.NSCell.Attribute`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSCell.Attribute"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsCellAttribute(pub usize);

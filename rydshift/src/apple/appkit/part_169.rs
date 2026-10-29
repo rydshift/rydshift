@@ -3,198 +3,230 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsDocumentController {
-    /// `AppKit.NSDocumentController.newDocument(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "newDocument(_:)"))]
-    pub fn new_document(&self, sender: Option<&NsObject>) {
+impl NsDocument {
+    /// `AppKit.NSDocument.runPageLayout(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "runPageLayout(_:)"))]
+    pub fn run_page_layout(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSDocumentController.openUntitledDocumentAndDisplay(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "openUntitledDocumentAndDisplay(_:)", throws)
-    )]
-    pub fn open_untitled_document_and_display(
-        &self,
-        display_document: bool,
-    ) -> Result<NsDocument, Error> {
-        let _ = display_document;
+    /// `AppKit.NSDocument.preparePageLayout(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "preparePageLayout(_:)"))]
+    pub fn prepare_page_layout(&self, page_layout: &NsPageLayout) -> bool {
+        let _ = page_layout;
         match self.absent {}
     }
 
-    /// `AppKit.NSDocumentController.makeUntitledDocument(ofType:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "makeUntitledDocument(ofType:)", throws)
-    )]
-    pub fn make_untitled_document(&self, type_name: &str) -> Result<NsDocument, Error> {
-        let _ = type_name;
+    /// `AppKit.NSDocument.shouldChangePrintInfo(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "shouldChangePrintInfo(_:)"))]
+    pub fn should_change_print_info(&self, new_print_info: &NsPrintInfo) -> bool {
+        let _ = new_print_info;
         match self.absent {}
     }
 
-    /// `AppKit.NSDocumentController.openDocument(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "openDocument(_:)"))]
-    pub fn open_document(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSDocument.printInfo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printInfo"))]
+    pub fn print_info(&self) -> NsPrintInfo {
         match self.absent {}
     }
 
-    /// `AppKit.NSDocumentController.urlsFromRunningOpenPanel()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "urlsFromRunningOpenPanel()"))]
-    pub fn urls_from_running_open_panel(&self) -> Option<Vec<Url>> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.runModalOpenPanel(_:forTypes:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "runModalOpenPanel(_:forTypes:)")
-    )]
-    pub fn run_modal_open_panel(&self, open_panel: &NsOpenPanel, types: Option<&[&str]>) -> isize {
-        let _ = (open_panel, types);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.beginOpenPanel(completionHandler:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "beginOpenPanel(completionHandler:)", callback = "main")
-    )]
-    pub fn begin_open_panel_completion_handler(
-        &self,
-        completion_handler: Box<dyn FnMut(Option<Vec<Url>>)>,
-    ) {
-        let _ = completion_handler;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.beginOpenPanel(_:forTypes:completionHandler:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "beginOpenPanel(_:forTypes:completionHandler:)",
-            callback = "main"
-        )
-    )]
-    pub fn begin_open_panel_for_types_completion_handler(
-        &self,
-        open_panel: &NsOpenPanel,
-        in_types: Option<&[&str]>,
-        completion_handler: Box<dyn FnMut(isize)>,
-    ) {
-        let _ = (open_panel, in_types, completion_handler);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.makeDocument(withContentsOf:ofType:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "makeDocument(withContentsOf:ofType:)", throws)
-    )]
-    pub fn make_document_with_contents_of_of_type(
-        &self,
-        url: &Url,
-        type_name: &str,
-    ) -> Result<NsDocument, Error> {
-        let _ = (url, type_name);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.makeDocument(for:withContentsOf:ofType:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "makeDocument(for:withContentsOf:ofType:)", throws)
-    )]
-    pub fn make_document_for_with_contents_of_of_type(
-        &self,
-        url_or_nil: Option<&Url>,
-        contents_url: &Url,
-        type_name: &str,
-    ) -> Result<NsDocument, Error> {
-        let _ = (url_or_nil, contents_url, type_name);
-        match self.absent {}
-    }
-}
-
-impl NsDocumentController {
-    /// `AppKit.NSDocumentController.autosavingDelay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosavingDelay"))]
-    pub fn autosaving_delay(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDocumentController.autosavingDelay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosavingDelay", set))]
-    pub fn set_autosaving_delay(&self, value: f64) {
+    /// Sets `AppKit.NSDocument.printInfo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printInfo", set))]
+    pub fn set_print_info(&self, value: &NsPrintInfo) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSDocumentController.saveAllDocuments(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "saveAllDocuments(_:)"))]
-    pub fn save_all_documents(&self, sender: Option<&NsObject>) {
+    /// `AppKit.NSDocument.printDocument(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "printDocument(_:)"))]
+    pub fn print_document(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSDocumentController.hasEditedDocuments`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasEditedDocuments"))]
-    pub fn has_edited_documents(&self) -> bool {
+    /// `AppKit.NSDocument.saveToPDF(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "saveToPDF(_:)"))]
+    pub fn save_to_pdf(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSDocumentController.duplicateDocument(withContentsOf:copying:displayName:)`.
+    /// `AppKit.NSDocument.pdfPrintOperation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pdfPrintOperation"))]
+    pub fn pdf_print_operation(&self) -> NsPrintOperation {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.allowsDocumentSharing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsDocumentSharing"))]
+    pub fn allows_document_sharing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.prepare(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepare(_:)"))]
+    pub fn prepare(&self, sharing_service_picker: &NsSharingServicePicker) {
+        let _ = sharing_service_picker;
+        match self.absent {}
+    }
+}
+
+impl NsDocument {
+    /// `AppKit.NSDocument.previewRepresentableActivityItems`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "duplicateDocument(withContentsOf:copying:displayName:)",
-            throws
-        )
+        rydshift_tool::apple(property = "previewRepresentableActivityItems")
     )]
-    pub fn duplicate_document(
+    pub fn preview_representable_activity_items(
         &self,
-        url: &Url,
-        duplicate_by_copying: bool,
-        display_name_or_nil: Option<&str>,
-    ) -> Result<NsDocument, Error> {
-        let _ = (url, duplicate_by_copying, display_name_or_nil);
+    ) -> Option<Vec<AnyNsPreviewRepresentableActivityItem>> {
         match self.absent {}
     }
 
-    /// `AppKit.NSDocumentController.allowsAutomaticShareMenu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsAutomaticShareMenu"))]
-    pub fn allows_automatic_share_menu(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.standardShareMenuItem()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "standardShareMenuItem()"))]
-    pub fn standard_share_menu_item(&self) -> NsMenuItem {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.maximumRecentDocumentCount`.
+    /// Sets `AppKit.NSDocument.previewRepresentableActivityItems`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "maximumRecentDocumentCount")
+        rydshift_tool::apple(property = "previewRepresentableActivityItems", set)
     )]
-    pub fn maximum_recent_document_count(&self) -> isize {
+    pub fn set_preview_representable_activity_items(
+        &self,
+        value: Option<&[&AnyNsPreviewRepresentableActivityItem]>,
+    ) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSDocumentController.clearRecentDocuments(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "clearRecentDocuments(_:)"))]
-    pub fn clear_recent_documents(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSDocument.isDocumentEdited`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDocumentEdited"))]
+    pub fn is_document_edited(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSDocumentController.noteNewRecentDocument(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "noteNewRecentDocument(_:)"))]
-    pub fn note_new_recent_document(&self, document: &NsDocument) {
-        let _ = document;
+    /// `AppKit.NSDocument.isInViewingMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isInViewingMode"))]
+    pub fn is_in_viewing_mode(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.updateChangeCount(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateChangeCount(_:)"))]
+    pub fn update_change_count(&self, change: NsDocumentChangeType) {
+        let _ = change;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.updateChangeCount(withToken:for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "updateChangeCount(withToken:for:)")
+    )]
+    pub fn update_change_count_with_token_for(
+        &self,
+        change_count_token: &NsObject,
+        save_operation: NsDocumentSaveOperationType,
+    ) {
+        let _ = (change_count_token, save_operation);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.undoManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager"))]
+    pub fn undo_manager(&self) -> Option<UndoManager> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSDocument.undoManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager", set))]
+    pub fn set_undo_manager(&self, value: Option<&UndoManager>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.hasUndoManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasUndoManager"))]
+    pub fn has_undo_manager(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSDocument.hasUndoManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasUndoManager", set))]
+    pub fn set_has_undo_manager(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsDocument {
+    /// `AppKit.NSDocument.makeWindowControllers()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeWindowControllers()"))]
+    pub fn make_window_controllers(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.windowControllerWillLoadNib(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "windowControllerWillLoadNib(_:)")
+    )]
+    pub fn window_controller_will_load_nib(&self, window_controller: &NsWindowController) {
+        let _ = window_controller;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.windowControllerDidLoadNib(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "windowControllerDidLoadNib(_:)")
+    )]
+    pub fn window_controller_did_load_nib(&self, window_controller: &NsWindowController) {
+        let _ = window_controller;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.setWindow(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setWindow(_:)"))]
+    pub fn set_window(&self, window: Option<&NsWindow>) {
+        let _ = window;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.addWindowController(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addWindowController(_:)"))]
+    pub fn add_window_controller(&self, window_controller: &NsWindowController) {
+        let _ = window_controller;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.removeWindowController(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeWindowController(_:)"))]
+    pub fn remove_window_controller(&self, window_controller: &NsWindowController) {
+        let _ = window_controller;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.showWindows()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "showWindows()"))]
+    pub fn show_windows(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.windowControllers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windowControllers"))]
+    pub fn window_controllers(&self) -> Vec<NsWindowController> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.displayName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayName"))]
+    pub fn display_name(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSDocument.displayName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayName", set))]
+    pub fn set_display_name(&self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 }

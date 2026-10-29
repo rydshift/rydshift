@@ -9,15 +9,82 @@
     rydshift_tool::apple(adapter = "AppKit.NSDraggingDestination")
 )]
 pub trait NsDraggingDestination: Sized + 'static {
-    optional_requirement!("concludeDragOperation(_:)" fn conclude_drag_operation(&self, main: MainThread, sender: Option<AnyNsDraggingInfo>));
-    optional_requirement!("draggingEnded(_:)" fn dragging_ended(&self, main: MainThread, sender: AnyNsDraggingInfo));
-    optional_requirement!("draggingEntered(_:)" fn dragging_entered(&self, main: MainThread, sender: AnyNsDraggingInfo) -> NsDragOperation);
-    optional_requirement!("draggingExited(_:)" fn dragging_exited(&self, main: MainThread, sender: Option<AnyNsDraggingInfo>));
-    optional_requirement!("draggingUpdated(_:)" fn dragging_updated(&self, main: MainThread, sender: AnyNsDraggingInfo) -> NsDragOperation);
-    optional_requirement!("performDragOperation(_:)" fn perform_drag_operation(&self, main: MainThread, sender: AnyNsDraggingInfo) -> bool);
-    optional_requirement!("prepareForDragOperation(_:)" fn prepare_for_drag_operation(&self, main: MainThread, sender: AnyNsDraggingInfo) -> bool);
-    optional_requirement!("updateDraggingItemsForDrag(_:)" fn update_dragging_items_for_drag(&self, main: MainThread, sender: Option<AnyNsDraggingInfo>));
-    optional_requirement!("wantsPeriodicDraggingUpdates()" fn wants_periodic_dragging_updates(&self, main: MainThread) -> bool);
+    /// `AppKit.NSDraggingDestination.concludeDragOperation(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "concludeDragOperation(_:)")
+    )]
+    fn conclude_drag_operation(&self, main: MainThread, sender: Option<AnyNsDraggingInfo>) {
+        let _ = sender;
+        main.never()
+    }
+
+    /// `AppKit.NSDraggingDestination.draggingEnded(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "draggingEnded(_:)"))]
+    fn dragging_ended(&self, main: MainThread, sender: AnyNsDraggingInfo) {
+        let _ = sender;
+        main.never()
+    }
+
+    /// `AppKit.NSDraggingDestination.draggingEntered(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "draggingEntered(_:)"))]
+    fn dragging_entered(&self, main: MainThread, sender: AnyNsDraggingInfo) -> NsDragOperation {
+        let _ = sender;
+        main.never()
+    }
+
+    /// `AppKit.NSDraggingDestination.draggingExited(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "draggingExited(_:)"))]
+    fn dragging_exited(&self, main: MainThread, sender: Option<AnyNsDraggingInfo>) {
+        let _ = sender;
+        main.never()
+    }
+
+    /// `AppKit.NSDraggingDestination.draggingUpdated(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "draggingUpdated(_:)"))]
+    fn dragging_updated(&self, main: MainThread, sender: AnyNsDraggingInfo) -> NsDragOperation {
+        let _ = sender;
+        main.never()
+    }
+
+    /// `AppKit.NSDraggingDestination.performDragOperation(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "performDragOperation(_:)")
+    )]
+    fn perform_drag_operation(&self, main: MainThread, sender: AnyNsDraggingInfo) -> bool {
+        let _ = sender;
+        main.never()
+    }
+
+    /// `AppKit.NSDraggingDestination.prepareForDragOperation(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "prepareForDragOperation(_:)")
+    )]
+    fn prepare_for_drag_operation(&self, main: MainThread, sender: AnyNsDraggingInfo) -> bool {
+        let _ = sender;
+        main.never()
+    }
+
+    /// `AppKit.NSDraggingDestination.updateDraggingItemsForDrag(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "updateDraggingItemsForDrag(_:)")
+    )]
+    fn update_dragging_items_for_drag(&self, main: MainThread, sender: Option<AnyNsDraggingInfo>) {
+        let _ = sender;
+        main.never()
+    }
+
+    /// `AppKit.NSDraggingDestination.wantsPeriodicDraggingUpdates()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "wantsPeriodicDraggingUpdates()")
+    )]
+    fn wants_periodic_dragging_updates(&self, main: MainThread) -> bool {
+        main.never()
+    }
 }
 
 /// `AppKit.NSDraggingFormation`.
@@ -135,41 +202,6 @@ impl AnyNsDraggingInfo {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
     pub fn identical(&self, other: &AnyNsDraggingInfo) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-/// `AppKit.NSDraggingItem`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSDraggingItem"))]
-pub struct NsDraggingItem {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsDraggingItem {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsDraggingItem {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSDraggingItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsDraggingItem> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsDraggingItem) -> bool {
         let _ = other;
         match self.absent {}
     }

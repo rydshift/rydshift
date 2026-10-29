@@ -3,190 +3,186 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsImageRep {
-    /// Sets `AppKit.NSImageRep.layoutDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutDirection", set))]
-    pub fn set_layout_direction(&self, value: NsImageLayoutDirection) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImageRep.canInit(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "canInit(with:)"))]
-    pub fn can_init_with_u8(platform: Platform, data: &[u8]) -> bool {
-        let _ = data;
-        platform.never()
-    }
-
-    /// `AppKit.NSImageRep.imageUnfilteredTypes`.
+impl NsImage {
+    /// `AppKit.NSImage.touchBarSkipToEndTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "imageUnfilteredTypes")
+        rydshift_tool::apple(static_property = "touchBarSkipToEndTemplateName")
     )]
-    pub fn image_unfiltered_types(platform: Platform) -> Vec<String> {
+    pub fn touch_bar_skip_to_end_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImageRep.imageTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imageTypes"))]
-    pub fn image_types(platform: Platform) -> Vec<String> {
-        platform.never()
-    }
-
-    /// `AppKit.NSImageRep.canInit(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "canInit(with:)"))]
-    pub fn can_init_with_ns_pasteboard(platform: Platform, pasteboard: &NsPasteboard) -> bool {
-        let _ = pasteboard;
-        platform.never()
-    }
-
-    /// `AppKit.NSImageRep.imageReps(withContentsOfFile:)`.
+    /// `AppKit.NSImage.touchBarSkipToStartTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "imageReps(withContentsOfFile:)")
+        rydshift_tool::apple(static_property = "touchBarSkipToStartTemplateName")
     )]
-    pub fn image_reps_with_contents_of_file(
-        platform: Platform,
-        filename: &str,
-    ) -> Option<Vec<NsImageRep>> {
-        let _ = filename;
+    pub fn touch_bar_skip_to_start_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImageRep.init(contentsOfFile:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(contentsOfFile:)"))]
-    pub fn with_contents_of_file(platform: Platform, filename: &str) -> Option<NsImageRep> {
-        let _ = filename;
-        platform.never()
-    }
-
-    /// `AppKit.NSImageRep.imageReps(withContentsOf:)`.
+    /// `AppKit.NSImage.touchBarSlideshowTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "imageReps(withContentsOf:)")
+        rydshift_tool::apple(static_property = "touchBarSlideshowTemplateName")
     )]
-    pub fn image_reps_with_contents_of(platform: Platform, url: &Url) -> Option<Vec<NsImageRep>> {
-        let _ = url;
+    pub fn touch_bar_slideshow_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImageRep.init(contentsOf:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(contentsOf:)"))]
-    pub fn with_contents_of(platform: Platform, url: &Url) -> Option<NsImageRep> {
-        let _ = url;
-        platform.never()
-    }
-
-    /// `AppKit.NSImageRep.imageReps(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "imageReps(with:)"))]
-    pub fn image_reps_with(
-        platform: Platform,
-        pasteboard: &NsPasteboard,
-    ) -> Option<Vec<NsImageRep>> {
-        let _ = pasteboard;
-        platform.never()
-    }
-}
-
-impl NsImageRep {
-    /// `AppKit.NSImageRep.init(pasteboard:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(pasteboard:)"))]
-    pub fn with_pasteboard(platform: Platform, pasteboard: &NsPasteboard) -> Option<NsImageRep> {
-        let _ = pasteboard;
-        platform.never()
-    }
-
-    /// `AppKit.NSImageRep.registryDidChangeNotification`.
+    /// `AppKit.NSImage.touchBarTagIconTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "registryDidChangeNotification")
+        rydshift_tool::apple(static_property = "touchBarTagIconTemplateName")
     )]
-    pub fn registry_did_change_notification(platform: Platform) -> NsNotificationName {
+    pub fn touch_bar_tag_icon_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImageRep.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-}
-
-/// `AppKit.NSImageRep.HintKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSImageRep.HintKey")
-)]
-pub struct NsImageRepHintKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsImageRepHintKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsImageRepHintKey {
-    /// `AppKit.NSImageRep.HintKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsImageRepHintKey {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `AppKit.NSImageRep.HintKey.ctm`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ctm"))]
-    pub fn ctm(platform: Platform) -> NsImageRepHintKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSImageRep.HintKey.interpolation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "interpolation"))]
-    pub fn interpolation(platform: Platform) -> NsImageRepHintKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSImageRep.HintKey.userInterfaceLayoutDirection`.
+    /// `AppKit.NSImage.touchBarTextBoldTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "userInterfaceLayoutDirection")
+        rydshift_tool::apple(static_property = "touchBarTextBoldTemplateName")
     )]
-    pub fn user_interface_layout_direction(platform: Platform) -> NsImageRepHintKey {
+    pub fn touch_bar_text_bold_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarTextBoxTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarTextBoxTemplateName")
+    )]
+    pub fn touch_bar_text_box_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarTextCenterAlignTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarTextCenterAlignTemplateName")
+    )]
+    pub fn touch_bar_text_center_align_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarTextItalicTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarTextItalicTemplateName")
+    )]
+    pub fn touch_bar_text_italic_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarTextJustifiedAlignTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarTextJustifiedAlignTemplateName")
+    )]
+    pub fn touch_bar_text_justified_align_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarTextLeftAlignTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarTextLeftAlignTemplateName")
+    )]
+    pub fn touch_bar_text_left_align_template_name(platform: Platform) -> String {
         platform.never()
     }
 }
 
-/// `AppKit.NSImage.ResizingMode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSImage.ResizingMode"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsImageResizingMode(pub isize);
+impl NsImage {
+    /// `AppKit.NSImage.touchBarTextListTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarTextListTemplateName")
+    )]
+    pub fn touch_bar_text_list_template_name(platform: Platform) -> String {
+        platform.never()
+    }
 
-impl NsImageResizingMode {
-    /// `AppKit.NSImage.ResizingMode.tile`.
-    pub const TILE: NsImageResizingMode = NsImageResizingMode(1);
+    /// `AppKit.NSImage.touchBarTextRightAlignTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarTextRightAlignTemplateName")
+    )]
+    pub fn touch_bar_text_right_align_template_name(platform: Platform) -> String {
+        platform.never()
+    }
 
-    /// `AppKit.NSImage.ResizingMode.stretch`.
-    pub const STRETCH: NsImageResizingMode = NsImageResizingMode(0);
-}
+    /// `AppKit.NSImage.touchBarTextStrikethroughTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarTextStrikethroughTemplateName")
+    )]
+    pub fn touch_bar_text_strikethrough_template_name(platform: Platform) -> String {
+        platform.never()
+    }
 
-/// `AppKit.NSImageScaling`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSImageScaling"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsImageScaling(pub usize);
+    /// `AppKit.NSImage.touchBarTextUnderlineTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarTextUnderlineTemplateName")
+    )]
+    pub fn touch_bar_text_underline_template_name(platform: Platform) -> String {
+        platform.never()
+    }
 
-impl NsImageScaling {
-    /// `AppKit.NSImageScaling.scaleProportionallyDown`.
-    pub const SCALE_PROPORTIONALLY_DOWN: NsImageScaling = NsImageScaling(0);
+    /// `AppKit.NSImage.touchBarUserAddTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarUserAddTemplateName")
+    )]
+    pub fn touch_bar_user_add_template_name(platform: Platform) -> String {
+        platform.never()
+    }
 
-    /// `AppKit.NSImageScaling.scaleAxesIndependently`.
-    pub const SCALE_AXES_INDEPENDENTLY: NsImageScaling = NsImageScaling(1);
+    /// `AppKit.NSImage.touchBarUserGroupTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarUserGroupTemplateName")
+    )]
+    pub fn touch_bar_user_group_template_name(platform: Platform) -> String {
+        platform.never()
+    }
 
-    /// `AppKit.NSImageScaling.scaleNone`.
-    pub const SCALE_NONE: NsImageScaling = NsImageScaling(2);
+    /// `AppKit.NSImage.touchBarUserTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarUserTemplateName")
+    )]
+    pub fn touch_bar_user_template_name(platform: Platform) -> String {
+        platform.never()
+    }
 
-    /// `AppKit.NSImageScaling.scaleProportionallyUpOrDown`.
-    pub const SCALE_PROPORTIONALLY_UP_OR_DOWN: NsImageScaling = NsImageScaling(3);
+    /// `AppKit.NSImage.touchBarVolumeDownTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarVolumeDownTemplateName")
+    )]
+    pub fn touch_bar_volume_down_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarVolumeUpTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarVolumeUpTemplateName")
+    )]
+    pub fn touch_bar_volume_up_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarPlayheadTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarPlayheadTemplateName")
+    )]
+    pub fn touch_bar_playhead_template_name(platform: Platform) -> String {
+        platform.never()
+    }
 }

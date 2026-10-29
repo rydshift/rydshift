@@ -3,221 +3,195 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsResponder {
-    /// `AppKit.NSResponder.restorableStateKeyPaths`.
+impl NsPrintOperation {
+    /// `AppKit.NSPrintOperation.init(view:printInfo:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:printInfo:)"))]
+    pub fn with_view_print_info(
+        main: MainThread,
+        view: &NsView,
+        print_info: &NsPrintInfo,
+    ) -> NsPrintOperation {
+        let _ = (view, print_info);
+        main.never()
+    }
+
+    /// `AppKit.NSPrintOperation.pdfOperation(with:inside:to:printInfo:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "restorableStateKeyPaths")
+        rydshift_tool::apple(static_method = "pdfOperation(with:inside:to:printInfo:)")
     )]
-    pub fn restorable_state_key_paths(main: MainThread) -> Vec<String> {
+    pub fn pdf_operation_with_inside_to_print_info(
+        main: MainThread,
+        view: &NsView,
+        rect: CgRect,
+        data: &NsMutableData,
+        print_info: &NsPrintInfo,
+    ) -> NsPrintOperation {
+        let _ = (view, rect, data, print_info);
         main.never()
     }
 
-    /// `AppKit.NSResponder.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsResponder {
+    /// `AppKit.NSPrintOperation.pdfOperation(with:inside:toPath:printInfo:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "pdfOperation(with:inside:toPath:printInfo:)")
+    )]
+    pub fn pdf_operation_with_inside_to_path_print_info(
+        main: MainThread,
+        view: &NsView,
+        rect: CgRect,
+        path: &str,
+        print_info: &NsPrintInfo,
+    ) -> NsPrintOperation {
+        let _ = (view, rect, path, print_info);
         main.never()
     }
 
-    /// `AppKit.NSResponder.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsResponder> {
-        let _ = coder;
+    /// `AppKit.NSPrintOperation.epsOperation(with:inside:to:printInfo:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "epsOperation(with:inside:to:printInfo:)")
+    )]
+    pub fn eps_operation_with_inside_to_print_info(
+        main: MainThread,
+        view: &NsView,
+        rect: CgRect,
+        data: &NsMutableData,
+        print_info: &NsPrintInfo,
+    ) -> NsPrintOperation {
+        let _ = (view, rect, data, print_info);
         main.never()
     }
 
-    /// `AppKit.NSResponder.nextResponder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nextResponder"))]
-    pub fn next_responder(&self) -> Option<NsResponder> {
+    /// `AppKit.NSPrintOperation.epsOperation(with:inside:toPath:printInfo:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "epsOperation(with:inside:toPath:printInfo:)")
+    )]
+    pub fn eps_operation_with_inside_to_path_print_info(
+        main: MainThread,
+        view: &NsView,
+        rect: CgRect,
+        path: &str,
+        print_info: &NsPrintInfo,
+    ) -> NsPrintOperation {
+        let _ = (view, rect, path, print_info);
+        main.never()
+    }
+
+    /// `AppKit.NSPrintOperation.init(view:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:)"))]
+    pub fn with_view(main: MainThread, view: &NsView) -> NsPrintOperation {
+        let _ = view;
+        main.never()
+    }
+
+    /// `AppKit.NSPrintOperation.pdfOperation(with:inside:to:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "pdfOperation(with:inside:to:)")
+    )]
+    pub fn pdf_operation_with_inside_to(
+        main: MainThread,
+        view: &NsView,
+        rect: CgRect,
+        data: &NsMutableData,
+    ) -> NsPrintOperation {
+        let _ = (view, rect, data);
+        main.never()
+    }
+
+    /// `AppKit.NSPrintOperation.epsOperation(with:inside:to:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "epsOperation(with:inside:to:)")
+    )]
+    pub fn eps_operation_with_inside_to(
+        main: MainThread,
+        view: &NsView,
+        rect: CgRect,
+        data: Option<&NsMutableData>,
+    ) -> NsPrintOperation {
+        let _ = (view, rect, data);
+        main.never()
+    }
+
+    /// `AppKit.NSPrintOperation.current`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
+    pub fn current(main: MainThread) -> Option<NsPrintOperation> {
+        main.never()
+    }
+
+    /// Sets `AppKit.NSPrintOperation.current`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current", set))]
+    pub fn set_current(main: MainThread, value: Option<&NsPrintOperation>) {
+        let _ = value;
+        main.never()
+    }
+}
+
+impl NsPrintOperation {
+    /// `AppKit.NSPrintOperation.isCopyingOperation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isCopyingOperation"))]
+    pub fn is_copying_operation(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSResponder.nextResponder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nextResponder", set))]
-    pub fn set_next_responder(&self, value: Option<&NsResponder>) {
+    /// `AppKit.NSPrintOperation.preferredRenderingQuality`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredRenderingQuality"))]
+    pub fn preferred_rendering_quality(&self) -> NsPrintOperationRenderingQuality {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPrintOperation.jobTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "jobTitle"))]
+    pub fn job_title(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPrintOperation.jobTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "jobTitle", set))]
+    pub fn set_job_title(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.performKeyEquivalent(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performKeyEquivalent(with:)"))]
-    pub fn perform_key_equivalent(&self, event: &NsEvent) -> bool {
-        let _ = event;
+    /// `AppKit.NSPrintOperation.showsPrintPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsPrintPanel"))]
+    pub fn shows_print_panel(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.mouseDown(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseDown(with:)"))]
-    pub fn mouse_down(&self, event: &NsEvent) {
-        let _ = event;
+    /// Sets `AppKit.NSPrintOperation.showsPrintPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsPrintPanel", set))]
+    pub fn set_shows_print_panel(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.rightMouseDown(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseDown(with:)"))]
-    pub fn right_mouse_down(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSPrintOperation.showsProgressPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsProgressPanel"))]
+    pub fn shows_progress_panel(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.otherMouseDown(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseDown(with:)"))]
-    pub fn other_mouse_down(&self, event: &NsEvent) {
-        let _ = event;
+    /// Sets `AppKit.NSPrintOperation.showsProgressPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsProgressPanel", set))]
+    pub fn set_shows_progress_panel(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.mouseUp(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseUp(with:)"))]
-    pub fn mouse_up(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-}
-
-impl NsResponder {
-    /// `AppKit.NSResponder.rightMouseUp(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseUp(with:)"))]
-    pub fn right_mouse_up(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSPrintOperation.printPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printPanel"))]
+    pub fn print_panel(&self) -> NsPrintPanel {
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.otherMouseUp(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseUp(with:)"))]
-    pub fn other_mouse_up(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.mouseMoved(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseMoved(with:)"))]
-    pub fn mouse_moved(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.mouseDragged(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseDragged(with:)"))]
-    pub fn mouse_dragged(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.mouseCancelled(with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "mouseCancelled(with:)", available = "macOS 26.0")
-    )]
-    pub fn mouse_cancelled(&self, since: SinceMacos26_0, event: &NsEvent) {
-        let _ = (since, event);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.scrollWheel(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollWheel(with:)"))]
-    pub fn scroll_wheel(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.rightMouseDragged(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseDragged(with:)"))]
-    pub fn right_mouse_dragged(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.otherMouseDragged(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseDragged(with:)"))]
-    pub fn other_mouse_dragged(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.mouseEntered(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseEntered(with:)"))]
-    pub fn mouse_entered(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.mouseExited(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseExited(with:)"))]
-    pub fn mouse_exited(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-}
-
-impl NsResponder {
-    /// `AppKit.NSResponder.keyDown(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "keyDown(with:)"))]
-    pub fn key_down(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.keyUp(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "keyUp(with:)"))]
-    pub fn key_up(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.flagsChanged(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "flagsChanged(with:)"))]
-    pub fn flags_changed(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.tabletPoint(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tabletPoint(with:)"))]
-    pub fn tablet_point(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.tabletProximity(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tabletProximity(with:)"))]
-    pub fn tablet_proximity(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.cursorUpdate(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cursorUpdate(with:)"))]
-    pub fn cursor_update(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.magnify(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "magnify(with:)"))]
-    pub fn magnify(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.rotate(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rotate(with:)"))]
-    pub fn rotate(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.swipe(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "swipe(with:)"))]
-    pub fn swipe(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.beginGesture(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginGesture(with:)"))]
-    pub fn begin_gesture(&self, event: &NsEvent) {
-        let _ = event;
+    /// Sets `AppKit.NSPrintOperation.printPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printPanel", set))]
+    pub fn set_print_panel(&self, value: &NsPrintPanel) {
+        let _ = value;
         match self.absent {}
     }
 }

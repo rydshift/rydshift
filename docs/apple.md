@@ -79,10 +79,8 @@ graph says, and Catalyst has what iOS has where it says nothing of its own.
   (`AnyNsWindowDelegate`), which a delegate property takes, and a trait (`NsWindowDelegate`) a type
   of Rust's conforms to through an adapter. The trait's methods are the protocol's requirements
   and those of the protocols it inherits but `NSObject`'s, each of the main actor's; one the
-  protocol does not require has a body, which runs nothing, written as a line of
-  `rydshift::apple::host`'s `optional_requirement!` so that a trait of many fits a file. A protocol
-  is adoptable where every requirement it requires is bound, Swift takes its adapter on each
-  platform, and its trait fits in one file once formatted; an optional one that is not bound is
+  protocol does not require has a body, which runs nothing. A protocol is adoptable where every
+  requirement it requires is bound and Swift takes its adapter on each platform; an optional one that is not bound is
   left out, which the platform then sees as one the adapter does not respond to.
 - **Raw values** are in no graph: a program the generator compiles and runs on the Mac reads
   each.

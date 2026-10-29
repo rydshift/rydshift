@@ -3,173 +3,229 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiViewController {
-    /// `UIKit.UIViewController.nibName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nibName"))]
-    pub fn nib_name(&self) -> Option<String> {
-        match self.absent {}
+impl UiTraitListEnvironment {
+    /// `UIKit.UITraitListEnvironment.defaultValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
+    pub fn default_value(platform: Platform) -> UiListEnvironment {
+        platform.never()
     }
 
-    /// `UIKit.UIViewController.nibBundle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nibBundle"))]
-    pub fn nib_bundle(&self) -> Option<Bundle> {
-        match self.absent {}
+    /// `UIKit.UITraitListEnvironment.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
+    pub fn name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `UIKit.UIViewController.storyboard`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "storyboard"))]
-    pub fn storyboard(&self) -> Option<UiStoryboard> {
-        match self.absent {}
+    /// `UIKit.UITraitListEnvironment.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
+    pub fn identifier(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `UIKit.UIViewController.performSegue(withIdentifier:sender:)`.
+    /// `UIKit.UITraitListEnvironment.affectsColorAppearance`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "performSegue(withIdentifier:sender:)")
+        rydshift_tool::apple(static_property = "affectsColorAppearance")
     )]
-    pub fn perform_segue(&self, identifier: &str, sender: Option<&NsObject>) {
-        let _ = (identifier, sender);
-        match self.absent {}
+    pub fn affects_color_appearance(platform: Platform) -> bool {
+        platform.never()
     }
+}
 
-    /// `UIKit.UIViewController.shouldPerformSegue(withIdentifier:sender:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "shouldPerformSegue(withIdentifier:sender:)")
-    )]
-    pub fn should_perform_segue(&self, identifier: &str, sender: Option<&NsObject>) -> bool {
-        let _ = (identifier, sender);
-        match self.absent {}
-    }
+/// `UIKit.UITraitOverrides`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UITraitOverrides"))]
+pub struct UiTraitOverrides {
+    pub(crate) absent: Absent,
+}
 
-    /// `UIKit.UIViewController.prepare(for:sender:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepare(for:sender:)"))]
-    pub fn prepare(&self, segue: &UiStoryboardSegue, sender: Option<&NsObject>) {
-        let _ = (segue, sender);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.allowedChildrenForUnwinding(from:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "allowedChildrenForUnwinding(from:)")
-    )]
-    pub fn allowed_children_for_unwinding(
-        &self,
-        source: &UiStoryboardUnwindSegueSource,
-    ) -> Vec<UiViewController> {
-        let _ = source;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.childContaining(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "childContaining(_:)"))]
-    pub fn child_containing(
-        &self,
-        source: &UiStoryboardUnwindSegueSource,
-    ) -> Option<UiViewController> {
-        let _ = source;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.unwind(for:towards:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unwind(for:towards:)"))]
-    pub fn unwind(&self, unwind_segue: &UiStoryboardSegue, subsequent_vc: &UiViewController) {
-        let _ = (unwind_segue, subsequent_vc);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.viewWillAppear(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillAppear(_:)"))]
-    pub fn view_will_appear(&self, animated: bool) {
-        let _ = animated;
+impl Clone for UiTraitOverrides {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiViewController {
-    /// `UIKit.UIViewController.viewIsAppearing(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewIsAppearing(_:)"))]
-    pub fn view_is_appearing(&self, animated: bool) {
-        let _ = animated;
+impl UiTraitOverrides {
+    /// `UIKit.UITraitOverrides.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.viewDidAppear(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidAppear(_:)"))]
-    pub fn view_did_appear(&self, animated: bool) {
-        let _ = animated;
+    /// `UIKit.UITraitOverrides.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
         match self.absent {}
     }
+}
 
-    /// `UIKit.UIViewController.viewWillDisappear(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillDisappear(_:)"))]
-    pub fn view_will_disappear(&self, animated: bool) {
-        let _ = animated;
+/// `UIKit.UITraitPreferredContentSizeCategory`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UITraitPreferredContentSizeCategory")
+)]
+pub struct UiTraitPreferredContentSizeCategory {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiTraitPreferredContentSizeCategory {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `UIKit.UIViewController.viewDidDisappear(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidDisappear(_:)"))]
-    pub fn view_did_disappear(&self, animated: bool) {
-        let _ = animated;
-        match self.absent {}
+impl UiTraitPreferredContentSizeCategory {
+    /// `UIKit.UITraitPreferredContentSizeCategory.defaultValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
+    pub fn default_value(platform: Platform) -> UiContentSizeCategory {
+        platform.never()
     }
 
-    /// `UIKit.UIViewController.setNeedsUpdateProperties()`.
+    /// `UIKit.UITraitPreferredContentSizeCategory.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
+    pub fn name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `UIKit.UITraitPreferredContentSizeCategory.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
+    pub fn identifier(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `UIKit.UITraitPreferredContentSizeCategory.affectsColorAppearance`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "setNeedsUpdateProperties()",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(static_property = "affectsColorAppearance")
     )]
-    pub fn set_needs_update_properties(&self, since: SinceIos26_0Catalyst26_0) {
-        let _ = since;
+    pub fn affects_color_appearance(platform: Platform) -> bool {
+        platform.never()
+    }
+}
+
+/// `UIKit.UITraitSceneCaptureState`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UITraitSceneCaptureState")
+)]
+pub struct UiTraitSceneCaptureState {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiTraitSceneCaptureState {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `UIKit.UIViewController.updateProperties()`.
+impl UiTraitSceneCaptureState {
+    /// `UIKit.UITraitSceneCaptureState.defaultValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
+    pub fn default_value(platform: Platform) -> UiSceneCaptureState {
+        platform.never()
+    }
+
+    /// `UIKit.UITraitSceneCaptureState.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
+    pub fn name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `UIKit.UITraitSceneCaptureState.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
+    pub fn identifier(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `UIKit.UITraitSceneCaptureState.affectsColorAppearance`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "updateProperties()",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(static_property = "affectsColorAppearance")
     )]
-    pub fn update_properties(&self, since: SinceIos26_0Catalyst26_0) {
-        let _ = since;
+    pub fn affects_color_appearance(platform: Platform) -> bool {
+        platform.never()
+    }
+}
+
+/// `UIKit.UITraitToolbarItemPresentationSize`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UITraitToolbarItemPresentationSize")
+)]
+pub struct UiTraitToolbarItemPresentationSize {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiTraitToolbarItemPresentationSize {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `UIKit.UIViewController.updatePropertiesIfNeeded()`.
+impl UiTraitToolbarItemPresentationSize {
+    /// `UIKit.UITraitToolbarItemPresentationSize.defaultValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
+    pub fn default_value(platform: Platform) -> UinsToolbarItemPresentationSize {
+        platform.never()
+    }
+
+    /// `UIKit.UITraitToolbarItemPresentationSize.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
+    pub fn name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `UIKit.UITraitToolbarItemPresentationSize.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
+    pub fn identifier(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `UIKit.UITraitToolbarItemPresentationSize.affectsColorAppearance`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "updatePropertiesIfNeeded()",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(static_property = "affectsColorAppearance")
     )]
-    pub fn update_properties_if_needed(&self, since: SinceIos26_0Catalyst26_0) {
-        let _ = since;
+    pub fn affects_color_appearance(platform: Platform) -> bool {
+        platform.never()
+    }
+}
+
+/// `UIKit.UITraitTypesettingLanguage`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UITraitTypesettingLanguage")
+)]
+pub struct UiTraitTypesettingLanguage {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiTraitTypesettingLanguage {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `UIKit.UIViewController.viewWillLayoutSubviews()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillLayoutSubviews()"))]
-    pub fn view_will_layout_subviews(&self) {
-        match self.absent {}
+impl UiTraitTypesettingLanguage {
+    /// `UIKit.UITraitTypesettingLanguage.defaultValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
+    pub fn default_value(platform: Platform) -> Option<LocaleLanguage> {
+        platform.never()
     }
 
-    /// `UIKit.UIViewController.viewDidLayoutSubviews()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidLayoutSubviews()"))]
-    pub fn view_did_layout_subviews(&self) {
-        match self.absent {}
+    /// `UIKit.UITraitTypesettingLanguage.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
+    pub fn name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `UIKit.UIViewController.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> Option<String> {
-        match self.absent {}
+    /// `UIKit.UITraitTypesettingLanguage.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
+    pub fn identifier(platform: Platform) -> String {
+        platform.never()
     }
 }

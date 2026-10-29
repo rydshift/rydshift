@@ -3,181 +3,211 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl AnyUiGestureRecognizerDelegate {
-    /// An object that conforms to `UIKit.UIGestureRecognizerDelegate` by `value`'s impl of `UiGestureRecognizerDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiGestureRecognizerDelegate>(
-        main: MainThread,
-        value: T,
-    ) -> AnyUiGestureRecognizerDelegate {
-        let _ = value;
-        main.never()
+impl UiFontDescriptor {
+    /// `UIKit.UIFontDescriptor.withSize(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withSize(_:)"))]
+    pub fn with_size(&self, new_point_size: f64) -> UiFontDescriptor {
+        let _ = new_point_size;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFontDescriptor.withMatrix(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "withMatrix(_:)", available = "iOS 18.0")
+    )]
+    pub fn with_matrix(&self, matrix: CgAffineTransform) -> UiFontDescriptor {
+        let _ = matrix;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFontDescriptor.withFace(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withFace(_:)"))]
+    pub fn with_face(&self, new_face: &str) -> UiFontDescriptor {
+        let _ = new_face;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFontDescriptor.withFamily(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withFamily(_:)"))]
+    pub fn with_family(&self, new_family: &str) -> UiFontDescriptor {
+        let _ = new_family;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFontDescriptor.withSymbolicTraits(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withSymbolicTraits(_:)"))]
+    pub fn with_symbolic_traits(
+        &self,
+        symbolic_traits: UiFontDescriptorSymbolicTraits,
+    ) -> Option<UiFontDescriptor> {
+        let _ = symbolic_traits;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFontDescriptor.withDesign(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withDesign(_:)"))]
+    pub fn with_design(&self, design: &UiFontDescriptorSystemDesign) -> Option<UiFontDescriptor> {
+        let _ = design;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFontDescriptor.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFontDescriptor.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
     }
 }
 
-/// `UIKit.UIGestureRecognizerDelegate`, which a type conforms to through an adapter: `AnyUiGestureRecognizerDelegate::new`.
+/// `UIKit.UIFontDescriptor.AttributeName`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(adapter = "UIKit.UIGestureRecognizerDelegate")
+    rydshift_tool::apple(structure = "UIKit.UIFontDescriptor.AttributeName")
 )]
-pub trait UiGestureRecognizerDelegate: Sized + 'static {
-    optional_requirement!("gestureRecognizer(_:shouldBeRequiredToFailBy:)" fn gesture_recognizer_should_be_required_to_fail_by(&self, main: MainThread, gesture_recognizer: UiGestureRecognizer, other_gesture_recognizer: UiGestureRecognizer) -> bool);
-    optional_requirement!("gestureRecognizerShouldBegin(_:)" fn gesture_recognizer_should_begin(&self, main: MainThread, gesture_recognizer: UiGestureRecognizer) -> bool);
-    optional_requirement!("gestureRecognizer(_:shouldReceive:)" fn gesture_recognizer_should_receive(&self, main: MainThread, gesture_recognizer: UiGestureRecognizer, touch: UiTouch) -> bool);
-    optional_requirement!("gestureRecognizer(_:shouldRecognizeSimultaneouslyWith:)" fn gesture_recognizer_should_recognize_simultaneously_with(&self, main: MainThread, gesture_recognizer: UiGestureRecognizer, other_gesture_recognizer: UiGestureRecognizer) -> bool);
-    optional_requirement!("gestureRecognizer(_:shouldRequireFailureOf:)" fn gesture_recognizer_should_require_failure_of(&self, main: MainThread, gesture_recognizer: UiGestureRecognizer, other_gesture_recognizer: UiGestureRecognizer) -> bool);
-}
-
-/// `UIKit.UIGestureRecognizer.State`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIGestureRecognizer.State")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiGestureRecognizerState(pub isize);
-
-impl UiGestureRecognizerState {
-    /// `UIKit.UIGestureRecognizer.State.possible`.
-    pub const POSSIBLE: UiGestureRecognizerState = UiGestureRecognizerState(0);
-
-    /// `UIKit.UIGestureRecognizer.State.began`.
-    pub const BEGAN: UiGestureRecognizerState = UiGestureRecognizerState(1);
-
-    /// `UIKit.UIGestureRecognizer.State.changed`.
-    pub const CHANGED: UiGestureRecognizerState = UiGestureRecognizerState(2);
-
-    /// `UIKit.UIGestureRecognizer.State.ended`.
-    pub const ENDED: UiGestureRecognizerState = UiGestureRecognizerState(3);
-
-    /// `UIKit.UIGestureRecognizer.State.cancelled`.
-    pub const CANCELLED: UiGestureRecognizerState = UiGestureRecognizerState(4);
-
-    /// `UIKit.UIGestureRecognizer.State.failed`.
-    pub const FAILED: UiGestureRecognizerState = UiGestureRecognizerState(5);
-}
-
-/// `UIKit.UIGraphicsImageRenderer`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIGraphicsImageRenderer")
-)]
-pub struct UiGraphicsImageRenderer {
+pub struct UiFontDescriptorAttributeName {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiGraphicsImageRenderer {
+impl Clone for UiFontDescriptorAttributeName {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiGraphicsImageRenderer {
-    /// The value as a `UIKit.UIGraphicsRenderer`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_graphics_renderer(&self) -> UiGraphicsRenderer {
-        match self.absent {}
+impl UiFontDescriptorAttributeName {
+    /// `UIKit.UIFontDescriptor.AttributeName.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UiFontDescriptorAttributeName {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+    /// `UIKit.UIFontDescriptor.AttributeName.family`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "family"))]
+    pub fn family(platform: Platform) -> UiFontDescriptorAttributeName {
+        platform.never()
     }
 
-    /// The value, where `object` is a `UIKit.UIGraphicsImageRenderer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiGraphicsImageRenderer> {
-        let _ = object;
-        None
+    /// `UIKit.UIFontDescriptor.AttributeName.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
+    pub fn name(platform: Platform) -> UiFontDescriptorAttributeName {
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiGraphicsImageRenderer) -> bool {
-        let _ = other;
+    /// `UIKit.UIFontDescriptor.AttributeName.face`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "face"))]
+    pub fn face(platform: Platform) -> UiFontDescriptorAttributeName {
+        platform.never()
+    }
+
+    /// `UIKit.UIFontDescriptor.AttributeName.size`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "size"))]
+    pub fn size(platform: Platform) -> UiFontDescriptorAttributeName {
+        platform.never()
+    }
+
+    /// `UIKit.UIFontDescriptor.AttributeName.visibleName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "visibleName"))]
+    pub fn visible_name(platform: Platform) -> UiFontDescriptorAttributeName {
+        platform.never()
+    }
+
+    /// `UIKit.UIFontDescriptor.AttributeName.matrix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "matrix"))]
+    pub fn matrix(platform: Platform) -> UiFontDescriptorAttributeName {
+        platform.never()
+    }
+
+    /// `UIKit.UIFontDescriptor.AttributeName.characterSet`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "characterSet"))]
+    pub fn character_set(platform: Platform) -> UiFontDescriptorAttributeName {
+        platform.never()
+    }
+
+    /// `UIKit.UIFontDescriptor.AttributeName.cascadeList`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cascadeList"))]
+    pub fn cascade_list(platform: Platform) -> UiFontDescriptorAttributeName {
+        platform.never()
+    }
+
+    /// `UIKit.UIFontDescriptor.AttributeName.traits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "traits"))]
+    pub fn traits(platform: Platform) -> UiFontDescriptorAttributeName {
+        platform.never()
+    }
+}
+
+impl UiFontDescriptorAttributeName {
+    /// `UIKit.UIFontDescriptor.AttributeName.fixedAdvance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fixedAdvance"))]
+    pub fn fixed_advance(platform: Platform) -> UiFontDescriptorAttributeName {
+        platform.never()
+    }
+
+    /// `UIKit.UIFontDescriptor.AttributeName.featureSettings`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "featureSettings"))]
+    pub fn feature_settings(platform: Platform) -> UiFontDescriptorAttributeName {
+        platform.never()
+    }
+
+    /// `UIKit.UIFontDescriptor.AttributeName.textStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "textStyle"))]
+    pub fn text_style(platform: Platform) -> UiFontDescriptorAttributeName {
+        platform.never()
+    }
+}
+
+/// `UIKit.UIFontDescriptor.FeatureKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIFontDescriptor.FeatureKey")
+)]
+pub struct UiFontDescriptorFeatureKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiFontDescriptorFeatureKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiGraphicsImageRenderer {
-    /// `UIKit.UIGraphicsImageRenderer.init(size:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(size:)"))]
-    pub fn with_size(platform: Platform, size: CgSize) -> UiGraphicsImageRenderer {
-        let _ = size;
+impl UiFontDescriptorFeatureKey {
+    /// `UIKit.UIFontDescriptor.FeatureKey.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> UiFontDescriptorFeatureKey {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `UIKit.UIGraphicsImageRenderer.init(size:format:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(size:format:)"))]
-    pub fn with_size_format(
-        platform: Platform,
-        size: CgSize,
-        format: &UiGraphicsImageRendererFormat,
-    ) -> UiGraphicsImageRenderer {
-        let _ = (size, format);
+    /// `UIKit.UIFontDescriptor.FeatureKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UiFontDescriptorFeatureKey {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `UIKit.UIGraphicsImageRenderer.init(bounds:format:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(bounds:format:)"))]
-    pub fn with_bounds_format(
-        platform: Platform,
-        bounds: CgRect,
-        format: &UiGraphicsImageRendererFormat,
-    ) -> UiGraphicsImageRenderer {
-        let _ = (bounds, format);
+    /// `UIKit.UIFontDescriptor.FeatureKey.type`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "type"))]
+    pub fn type_(platform: Platform) -> UiFontDescriptorFeatureKey {
         platform.never()
     }
 
-    /// `UIKit.UIGraphicsImageRenderer.image(actions:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "image(actions:)", callback = "during")
-    )]
-    pub fn image(&self, actions: Box<dyn FnMut(UiGraphicsImageRendererContext)>) -> UiImage {
-        let _ = actions;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIGraphicsImageRenderer.pngData(actions:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "pngData(actions:)", callback = "during")
-    )]
-    pub fn png_data(&self, actions: Box<dyn FnMut(UiGraphicsImageRendererContext)>) -> Vec<u8> {
-        let _ = actions;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIGraphicsImageRenderer.jpegData(withCompressionQuality:actions:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "jpegData(withCompressionQuality:actions:)",
-            callback = "during"
-        )
-    )]
-    pub fn jpeg_data(
-        &self,
-        compression_quality: f64,
-        actions: Box<dyn FnMut(UiGraphicsImageRendererContext)>,
-    ) -> Vec<u8> {
-        let _ = (compression_quality, actions);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIGraphicsImageRenderer.init(bounds:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(bounds:)"))]
-    pub fn with_bounds(platform: Platform, bounds: CgRect) -> UiGraphicsImageRenderer {
-        let _ = bounds;
-        platform.never()
-    }
-
-    /// `UIKit.UIGraphicsImageRenderer.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiGraphicsImageRenderer {
+    /// `UIKit.UIFontDescriptor.FeatureKey.selector`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selector"))]
+    pub fn selector(platform: Platform) -> UiFontDescriptorFeatureKey {
         platform.never()
     }
 }

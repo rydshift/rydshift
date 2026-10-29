@@ -3,217 +3,202 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPopoverTouchBarItem {
-    /// `AppKit.NSPopoverTouchBarItem.popoverTouchBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "popoverTouchBar"))]
-    pub fn popover_touch_bar(&self) -> NsTouchBar {
+impl NsPopover {
+    /// `AppKit.NSPopover.isAccessibilityHidden()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityHidden()"))]
+    pub fn is_accessibility_hidden(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPopoverTouchBarItem.popoverTouchBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "popoverTouchBar", set))]
-    pub fn set_popover_touch_bar(&self, value: &NsTouchBar) {
-        let _ = value;
+    /// `AppKit.NSPopover.setAccessibilityHidden(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHidden(_:)"))]
+    pub fn set_accessibility_hidden(&self, accessibility_hidden: bool) {
+        let _ = accessibility_hidden;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopoverTouchBarItem.customizationLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel"))]
-    pub fn customization_label(&self) -> Option<String> {
+    /// `AppKit.NSPopover.isAccessibilityFrontmost()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityFrontmost()"))]
+    pub fn is_accessibility_frontmost(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPopoverTouchBarItem.customizationLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel", set))]
-    pub fn set_customization_label(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopoverTouchBarItem.collapsedRepresentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collapsedRepresentation"))]
-    pub fn collapsed_representation(&self) -> NsView {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPopoverTouchBarItem.collapsedRepresentation`.
+    /// `AppKit.NSPopover.setAccessibilityFrontmost(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "collapsedRepresentation", set)
+        rydshift_tool::apple(method = "setAccessibilityFrontmost(_:)")
     )]
-    pub fn set_collapsed_representation(&self, value: &NsView) {
-        let _ = value;
+    pub fn set_accessibility_frontmost(&self, accessibility_frontmost: bool) {
+        let _ = accessibility_frontmost;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopoverTouchBarItem.collapsedRepresentationImage`.
+    /// `AppKit.NSPopover.setAccessibilityFocusedWindow(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "collapsedRepresentationImage")
+        rydshift_tool::apple(method = "setAccessibilityFocusedWindow(_:)")
     )]
-    pub fn collapsed_representation_image(&self) -> Option<NsImage> {
+    pub fn set_accessibility_focused_window(
+        &self,
+        accessibility_focused_window: Option<&NsObject>,
+    ) {
+        let _ = accessibility_focused_window;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPopoverTouchBarItem.collapsedRepresentationImage`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "collapsedRepresentationImage", set)
-    )]
-    pub fn set_collapsed_representation_image(&self, value: Option<&NsImage>) {
-        let _ = value;
+    /// `AppKit.NSPopover.setAccessibilityWindows(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityWindows(_:)"))]
+    pub fn set_accessibility_windows(&self, accessibility_windows: Option<&[&NsObject]>) {
+        let _ = accessibility_windows;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopoverTouchBarItem.collapsedRepresentationLabel`.
+    /// `AppKit.NSPopover.setAccessibilityExtrasMenuBar(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "collapsedRepresentationLabel")
+        rydshift_tool::apple(method = "setAccessibilityExtrasMenuBar(_:)")
     )]
-    pub fn collapsed_representation_label(&self) -> String {
+    pub fn set_accessibility_extras_menu_bar(
+        &self,
+        accessibility_extras_menu_bar: Option<&NsObject>,
+    ) {
+        let _ = accessibility_extras_menu_bar;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPopoverTouchBarItem.collapsedRepresentationLabel`.
+    /// `AppKit.NSPopover.setAccessibilityMenuBar(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityMenuBar(_:)"))]
+    pub fn set_accessibility_menu_bar(&self, accessibility_menu_bar: Option<&NsObject>) {
+        let _ = accessibility_menu_bar;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityColumnTitles(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "collapsedRepresentationLabel", set)
+        rydshift_tool::apple(method = "setAccessibilityColumnTitles(_:)")
     )]
-    pub fn set_collapsed_representation_label(&self, value: &str) {
-        let _ = value;
+    pub fn set_accessibility_column_titles(
+        &self,
+        accessibility_column_titles: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_column_titles;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.isAccessibilityOrderedByRow()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "isAccessibilityOrderedByRow()")
+    )]
+    pub fn is_accessibility_ordered_by_row(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl NsPopoverTouchBarItem {
-    /// `AppKit.NSPopoverTouchBarItem.pressAndHoldTouchBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pressAndHoldTouchBar"))]
-    pub fn press_and_hold_touch_bar(&self) -> Option<NsTouchBar> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPopoverTouchBarItem.pressAndHoldTouchBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pressAndHoldTouchBar", set))]
-    pub fn set_press_and_hold_touch_bar(&self, value: Option<&NsTouchBar>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopoverTouchBarItem.showsCloseButton`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsCloseButton"))]
-    pub fn shows_close_button(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPopoverTouchBarItem.showsCloseButton`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsCloseButton", set))]
-    pub fn set_shows_close_button(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopoverTouchBarItem.showPopover(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "showPopover(_:)"))]
-    pub fn show_popover(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopoverTouchBarItem.dismissPopover(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dismissPopover(_:)"))]
-    pub fn dismiss_popover(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopoverTouchBarItem.makeStandardActivatePopoverGestureRecognizer()`.
+impl NsPopover {
+    /// `AppKit.NSPopover.setAccessibilityOrderedByRow(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "makeStandardActivatePopoverGestureRecognizer()")
+        rydshift_tool::apple(method = "setAccessibilityOrderedByRow(_:)")
     )]
-    pub fn make_standard_activate_popover_gesture_recognizer(&self) -> NsGestureRecognizer {
+    pub fn set_accessibility_ordered_by_row(&self, accessibility_ordered_by_row: bool) {
+        let _ = accessibility_ordered_by_row;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopoverTouchBarItem.init(identifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
-    pub fn with_identifier(
-        main: MainThread,
-        identifier: &NsTouchBarItemIdentifier,
-    ) -> NsPopoverTouchBarItem {
-        let _ = identifier;
-        main.never()
-    }
-
-    /// `AppKit.NSPopoverTouchBarItem.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsPopoverTouchBarItem> {
-        let _ = coder;
-        main.never()
-    }
-}
-
-/// `AppKit.NSPredicateEditor`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSPredicateEditor", main_actor)
-)]
-pub struct NsPredicateEditor {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsPredicateEditor {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsPredicateEditor {
-    /// The value as a `AppKit.NSRuleEditor`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_rule_editor(&self) -> NsRuleEditor {
+    /// `AppKit.NSPopover.accessibilityHorizontalUnits()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityHorizontalUnits()")
+    )]
+    pub fn accessibility_horizontal_units(&self) -> NsAccessibilityUnits {
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSControl`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_control(&self) -> NsControl {
+    /// `AppKit.NSPopover.setAccessibilityHorizontalUnits(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityHorizontalUnits(_:)")
+    )]
+    pub fn set_accessibility_horizontal_units(
+        &self,
+        accessibility_horizontal_units: NsAccessibilityUnits,
+    ) {
+        let _ = accessibility_horizontal_units;
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_view(&self) -> NsView {
+    /// `AppKit.NSPopover.accessibilityVerticalUnits()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityVerticalUnits()")
+    )]
+    pub fn accessibility_vertical_units(&self) -> NsAccessibilityUnits {
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
+    /// `AppKit.NSPopover.setAccessibilityVerticalUnits(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVerticalUnits(_:)")
+    )]
+    pub fn set_accessibility_vertical_units(
+        &self,
+        accessibility_vertical_units: NsAccessibilityUnits,
+    ) {
+        let _ = accessibility_vertical_units;
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `AppKit.NSPopover.accessibilityHorizontalUnitDescription()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityHorizontalUnitDescription()")
+    )]
+    pub fn accessibility_horizontal_unit_description(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSPredicateEditor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsPredicateEditor> {
-        let _ = object;
-        None
+    /// `AppKit.NSPopover.setAccessibilityHorizontalUnitDescription(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityHorizontalUnitDescription(_:)")
+    )]
+    pub fn set_accessibility_horizontal_unit_description(
+        &self,
+        accessibility_horizontal_unit_description: Option<&str>,
+    ) {
+        let _ = accessibility_horizontal_unit_description;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsPredicateEditor) -> bool {
-        let _ = other;
+    /// `AppKit.NSPopover.accessibilityVerticalUnitDescription()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityVerticalUnitDescription()")
+    )]
+    pub fn accessibility_vertical_unit_description(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityVerticalUnitDescription(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVerticalUnitDescription(_:)")
+    )]
+    pub fn set_accessibility_vertical_unit_description(
+        &self,
+        accessibility_vertical_unit_description: Option<&str>,
+    ) {
+        let _ = accessibility_vertical_unit_description;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityHandles(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHandles(_:)"))]
+    pub fn set_accessibility_handles(&self, accessibility_handles: Option<&[&NsObject]>) {
+        let _ = accessibility_handles;
         match self.absent {}
     }
 }

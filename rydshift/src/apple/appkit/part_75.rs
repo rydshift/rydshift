@@ -4,183 +4,176 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsBitmapImageRep {
-    /// `AppKit.NSBitmapImageRep.colorAt(x:y:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "colorAt(x:y:)"))]
-    pub fn color_at(&self, x: isize, y: isize) -> Option<NsColor> {
-        let _ = (x, y);
+    /// `AppKit.NSBitmapImageRep.init(cgImage:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgImage:)"))]
+    pub fn with_cg_image(platform: Platform, cg_image: &CgImage) -> NsBitmapImageRep {
+        let _ = cg_image;
+        platform.never()
+    }
+
+    /// `AppKit.NSBitmapImageRep.imageReps(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "imageReps(with:)"))]
+    pub fn image_reps(platform: Platform, data: &[u8]) -> Vec<NsImageRep> {
+        let _ = data;
+        platform.never()
+    }
+
+    /// `AppKit.NSBitmapImageRep.init(data:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(data:)"))]
+    pub fn with_data(platform: Platform, data: &[u8]) -> Option<NsBitmapImageRep> {
+        let _ = data;
+        platform.never()
+    }
+
+    /// `AppKit.NSBitmapImageRep.isPlanar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPlanar"))]
+    pub fn is_planar(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSBitmapImageRep.cgImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgImage"))]
-    pub fn cg_image(&self) -> Option<CgImage> {
+    /// `AppKit.NSBitmapImageRep.samplesPerPixel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "samplesPerPixel"))]
+    pub fn samples_per_pixel(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSBitmapImageRep.colorSpace`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colorSpace"))]
-    pub fn color_space(&self) -> NsColorSpace {
+    /// `AppKit.NSBitmapImageRep.bitsPerPixel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bitsPerPixel"))]
+    pub fn bits_per_pixel(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSBitmapImageRep.converting(to:renderingIntent:)`.
+    /// `AppKit.NSBitmapImageRep.bytesPerRow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bytesPerRow"))]
+    pub fn bytes_per_row(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBitmapImageRep.bytesPerPlane`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bytesPerPlane"))]
+    pub fn bytes_per_plane(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBitmapImageRep.numberOfPlanes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfPlanes"))]
+    pub fn number_of_planes(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBitmapImageRep.bitmapFormat`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bitmapFormat"))]
+    pub fn bitmap_format(&self) -> NsBitmapImageRepFormat {
+        match self.absent {}
+    }
+}
+
+impl NsBitmapImageRep {
+    /// `AppKit.NSBitmapImageRep.setCompression(_:factor:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setCompression(_:factor:)"))]
+    pub fn set_compression(&self, compression: NsBitmapImageRepTiffCompression, factor: f32) {
+        let _ = (compression, factor);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBitmapImageRep.tiffRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tiffRepresentation"))]
+    pub fn tiff_representation(&self) -> Option<Vec<u8>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBitmapImageRep.tiffRepresentation(using:factor:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "converting(to:renderingIntent:)")
+        rydshift_tool::apple(method = "tiffRepresentation(using:factor:)")
     )]
-    pub fn converting(
+    pub fn tiff_representation_using_factor(
         &self,
-        target_space: &NsColorSpace,
-        rendering_intent: NsColorRenderingIntent,
-    ) -> Option<NsBitmapImageRep> {
-        let _ = (target_space, rendering_intent);
+        comp: NsBitmapImageRepTiffCompression,
+        factor: f32,
+    ) -> Option<Vec<u8>> {
+        let _ = (comp, factor);
         match self.absent {}
     }
 
-    /// `AppKit.NSBitmapImageRep.retagging(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "retagging(with:)"))]
-    pub fn retagging(&self, new_space: &NsColorSpace) -> Option<NsBitmapImageRep> {
-        let _ = new_space;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBitmapImageRep.setProperty(_:withValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setProperty(_:withValue:)"))]
-    pub fn set_property(&self, property: &NsBitmapImageRepPropertyKey, value: Option<&NsObject>) {
-        let _ = (property, value);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBitmapImageRep.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsBitmapImageRep {
-        platform.never()
-    }
-
-    /// `AppKit.NSBitmapImageRep.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsBitmapImageRep> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSBitmapImageRep.supportsSecureCoding`.
+    /// `AppKit.NSBitmapImageRep.tiffRepresentationOfImageReps(in:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
+        rydshift_tool::apple(static_method = "tiffRepresentationOfImageReps(in:)")
     )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
+    pub fn tiff_representation_of_image_reps_in(
+        platform: Platform,
+        array: &[&NsImageRep],
+    ) -> Option<Vec<u8>> {
+        let _ = array;
         platform.never()
     }
-}
 
-/// `AppKit.NSBitmapImageRep.FileType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSBitmapImageRep.FileType")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsBitmapImageRepFileType(pub usize);
-
-impl NsBitmapImageRepFileType {
-    /// `AppKit.NSBitmapImageRep.FileType.tiff`.
-    pub const TIFF: NsBitmapImageRepFileType = NsBitmapImageRepFileType(0);
-
-    /// `AppKit.NSBitmapImageRep.FileType.bmp`.
-    pub const BMP: NsBitmapImageRepFileType = NsBitmapImageRepFileType(1);
-
-    /// `AppKit.NSBitmapImageRep.FileType.gif`.
-    pub const GIF: NsBitmapImageRepFileType = NsBitmapImageRepFileType(2);
-
-    /// `AppKit.NSBitmapImageRep.FileType.jpeg`.
-    pub const JPEG: NsBitmapImageRepFileType = NsBitmapImageRepFileType(3);
-
-    /// `AppKit.NSBitmapImageRep.FileType.png`.
-    pub const PNG: NsBitmapImageRepFileType = NsBitmapImageRepFileType(4);
-
-    /// `AppKit.NSBitmapImageRep.FileType.jpeg2000`.
-    pub const JPEG_2000: NsBitmapImageRepFileType = NsBitmapImageRepFileType(5);
-}
-
-/// `AppKit.NSBitmapImageRep.Format`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSBitmapImageRep.Format", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsBitmapImageRepFormat(pub usize);
-
-impl std::ops::BitOr for NsBitmapImageRepFormat {
-    type Output = NsBitmapImageRepFormat;
-
-    fn bitor(self, other: NsBitmapImageRepFormat) -> NsBitmapImageRepFormat {
-        NsBitmapImageRepFormat(self.0 | other.0)
+    /// `AppKit.NSBitmapImageRep.tiffRepresentationOfImageReps(in:using:factor:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "tiffRepresentationOfImageReps(in:using:factor:)")
+    )]
+    pub fn tiff_representation_of_image_reps_in_using_factor(
+        platform: Platform,
+        array: &[&NsImageRep],
+        comp: NsBitmapImageRepTiffCompression,
+        factor: f32,
+    ) -> Option<Vec<u8>> {
+        let _ = (array, comp, factor);
+        platform.never()
     }
-}
 
-impl NsBitmapImageRepFormat {
-    /// `AppKit.NSBitmapImageRep.Format.alphaFirst`.
-    pub const ALPHA_FIRST: NsBitmapImageRepFormat = NsBitmapImageRepFormat(1);
+    /// `AppKit.NSBitmapImageRep.localizedName(forTIFFCompressionType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "localizedName(forTIFFCompressionType:)")
+    )]
+    pub fn localized_name(
+        platform: Platform,
+        compression: NsBitmapImageRepTiffCompression,
+    ) -> Option<String> {
+        let _ = compression;
+        platform.never()
+    }
 
-    /// `AppKit.NSBitmapImageRep.Format.alphaNonpremultiplied`.
-    pub const ALPHA_NONPREMULTIPLIED: NsBitmapImageRepFormat = NsBitmapImageRepFormat(2);
+    /// `AppKit.NSBitmapImageRep.canBeCompressed(using:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canBeCompressed(using:)"))]
+    pub fn can_be_compressed(&self, compression: NsBitmapImageRepTiffCompression) -> bool {
+        let _ = compression;
+        match self.absent {}
+    }
 
-    /// `AppKit.NSBitmapImageRep.Format.floatingPointSamples`.
-    pub const FLOATING_POINT_SAMPLES: NsBitmapImageRepFormat = NsBitmapImageRepFormat(4);
+    /// `AppKit.NSBitmapImageRep.colorize(byMappingGray:to:blackMapping:whiteMapping:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "colorize(byMappingGray:to:blackMapping:whiteMapping:)")
+    )]
+    pub fn colorize(
+        &self,
+        mid_point: f64,
+        mid_point_color: Option<&NsColor>,
+        shadow_color: Option<&NsColor>,
+        light_color: Option<&NsColor>,
+    ) {
+        let _ = (mid_point, mid_point_color, shadow_color, light_color);
+        match self.absent {}
+    }
 
-    /// `AppKit.NSBitmapImageRep.Format.sixteenBitLittleEndian`.
-    pub const SIXTEEN_BIT_LITTLE_ENDIAN: NsBitmapImageRepFormat = NsBitmapImageRepFormat(256);
+    /// `AppKit.NSBitmapImageRep.incrementalLoad(from:complete:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "incrementalLoad(from:complete:)")
+    )]
+    pub fn incremental_load(&self, data: &[u8], complete: bool) -> isize {
+        let _ = (data, complete);
+        match self.absent {}
+    }
 
-    /// `AppKit.NSBitmapImageRep.Format.thirtyTwoBitLittleEndian`.
-    pub const THIRTY_TWO_BIT_LITTLE_ENDIAN: NsBitmapImageRepFormat = NsBitmapImageRepFormat(512);
-
-    /// `AppKit.NSBitmapImageRep.Format.sixteenBitBigEndian`.
-    pub const SIXTEEN_BIT_BIG_ENDIAN: NsBitmapImageRepFormat = NsBitmapImageRepFormat(1024);
-
-    /// `AppKit.NSBitmapImageRep.Format.thirtyTwoBitBigEndian`.
-    pub const THIRTY_TWO_BIT_BIG_ENDIAN: NsBitmapImageRepFormat = NsBitmapImageRepFormat(2048);
-}
-
-/// `AppKit.NSBitmapImageRep.LoadStatus`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSBitmapImageRep.LoadStatus")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsBitmapImageRepLoadStatus(pub isize);
-
-impl NsBitmapImageRepLoadStatus {
-    /// `AppKit.NSBitmapImageRep.LoadStatus.unknownType`.
-    pub const UNKNOWN_TYPE: NsBitmapImageRepLoadStatus = NsBitmapImageRepLoadStatus(-1);
-
-    /// `AppKit.NSBitmapImageRep.LoadStatus.readingHeader`.
-    pub const READING_HEADER: NsBitmapImageRepLoadStatus = NsBitmapImageRepLoadStatus(-2);
-
-    /// `AppKit.NSBitmapImageRep.LoadStatus.willNeedAllData`.
-    pub const WILL_NEED_ALL_DATA: NsBitmapImageRepLoadStatus = NsBitmapImageRepLoadStatus(-3);
-
-    /// `AppKit.NSBitmapImageRep.LoadStatus.invalidData`.
-    pub const INVALID_DATA: NsBitmapImageRepLoadStatus = NsBitmapImageRepLoadStatus(-4);
-
-    /// `AppKit.NSBitmapImageRep.LoadStatus.unexpectedEOF`.
-    pub const UNEXPECTED_EOF: NsBitmapImageRepLoadStatus = NsBitmapImageRepLoadStatus(-5);
-
-    /// `AppKit.NSBitmapImageRep.LoadStatus.completed`.
-    pub const COMPLETED: NsBitmapImageRepLoadStatus = NsBitmapImageRepLoadStatus(-6);
-}
-
-/// `AppKit.NSBitmapImageRep.PropertyKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSBitmapImageRep.PropertyKey")
-)]
-pub struct NsBitmapImageRepPropertyKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsBitmapImageRepPropertyKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSBitmapImageRep.setColor(_:atX:y:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setColor(_:atX:y:)"))]
+    pub fn set_color(&self, color: &NsColor, x: isize, y: isize) {
+        let _ = (color, x, y);
         match self.absent {}
     }
 }

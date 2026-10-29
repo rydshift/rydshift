@@ -3,218 +3,212 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsExceptionName {
-    /// `Foundation.NSExceptionName.NSRTFPropertyStackOverflowException`.
+impl NsWorkspace {
+    /// `AppKit.NSWorkspace.accessibilityDisplayShouldIncreaseContrast`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "NSRTFPropertyStackOverflowException",
-            module = "AppKit"
-        )
+        rydshift_tool::apple(property = "accessibilityDisplayShouldIncreaseContrast")
     )]
-    pub fn nsrtf_property_stack_overflow_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
+    pub fn accessibility_display_should_increase_contrast(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `Foundation.NSExceptionName.appKitIgnoredException`.
+    /// `AppKit.NSWorkspace.accessibilityDisplayShouldDifferentiateWithoutColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "appKitIgnoredException", module = "AppKit")
+        rydshift_tool::apple(property = "accessibilityDisplayShouldDifferentiateWithoutColor")
     )]
-    pub fn app_kit_ignored_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
+    pub fn accessibility_display_should_differentiate_without_color(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `Foundation.NSExceptionName.badComparisonException`.
+    /// `AppKit.NSWorkspace.accessibilityDisplayShouldReduceTransparency`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "badComparisonException", module = "AppKit")
+        rydshift_tool::apple(property = "accessibilityDisplayShouldReduceTransparency")
     )]
-    pub fn bad_comparison_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
+    pub fn accessibility_display_should_reduce_transparency(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `Foundation.NSExceptionName.imageCacheException`.
+    /// `AppKit.NSWorkspace.accessibilityDisplayShouldReduceMotion`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "imageCacheException", module = "AppKit")
+        rydshift_tool::apple(property = "accessibilityDisplayShouldReduceMotion")
     )]
-    pub fn image_cache_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
+    pub fn accessibility_display_should_reduce_motion(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `Foundation.NSExceptionName.nibLoadingException`.
+    /// `AppKit.NSWorkspace.accessibilityDisplayShouldInvertColors`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "nibLoadingException", module = "AppKit")
+        rydshift_tool::apple(property = "accessibilityDisplayShouldInvertColors")
     )]
-    pub fn nib_loading_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
+    pub fn accessibility_display_should_invert_colors(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `Foundation.NSExceptionName.browserIllegalDelegateException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "browserIllegalDelegateException",
-            module = "AppKit"
-        )
-    )]
-    pub fn browser_illegal_delegate_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
+    /// `AppKit.NSWorkspace.isVoiceOverEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVoiceOverEnabled"))]
+    pub fn is_voice_over_enabled(&self) -> bool {
+        match self.absent {}
     }
-}
 
-impl NsIndexPath {
-    /// `Foundation.NSIndexPath.init(forItem:inSection:)`.
+    /// `AppKit.NSWorkspace.isSwitchControlEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSwitchControlEnabled"))]
+    pub fn is_switch_control_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWorkspace.accessibilityDisplayOptionsDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(forItem:inSection:)", module = "AppKit")
+        rydshift_tool::apple(static_property = "accessibilityDisplayOptionsDidChangeNotification")
     )]
-    pub fn with_for_item_in_section(
+    pub fn accessibility_display_options_did_change_notification(
         platform: Platform,
-        item: isize,
-        section: isize,
-    ) -> NsIndexPath {
-        let _ = (item, section);
+    ) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `AppKit.NSWorkspace.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsWorkspace {
         platform.never()
     }
 }
 
-impl NsItemProvider {
-    /// `Foundation.NSItemProvider.sourceFrame`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "sourceFrame", module = "AppKit")
-    )]
-    pub fn source_frame(&self) -> CgRect {
-        match self.absent {}
-    }
+/// `AppKit.NSWorkspace.Authorization`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSWorkspace.Authorization")
+)]
+pub struct NsWorkspaceAuthorization {
+    pub(crate) absent: Absent,
+}
 
-    /// `Foundation.NSItemProvider.containerFrame`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "containerFrame", module = "AppKit")
-    )]
-    pub fn container_frame(&self) -> CgRect {
+impl Clone for NsWorkspaceAuthorization {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsMutableAttributedString {
-    /// `Foundation.NSMutableAttributedString.updateAttachments(fromPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "updateAttachments(fromPath:)", module = "AppKit")
-    )]
-    pub fn update_attachments(&self, path: &str) {
-        let _ = path;
+impl NsWorkspaceAuthorization {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `Foundation.NSMutableAttributedString.fixFontAttribute(in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "fixFontAttribute(in:)", module = "AppKit")
-    )]
-    pub fn fix_font_attribute(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSWorkspace.Authorization`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsWorkspaceAuthorization> {
+        let _ = object;
+        None
     }
 
-    /// `Foundation.NSMutableAttributedString.fixParagraphStyleAttribute(in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "fixParagraphStyleAttribute(in:)", module = "AppKit")
-    )]
-    pub fn fix_paragraph_style_attribute(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.fixAttachmentAttribute(in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "fixAttachmentAttribute(in:)", module = "AppKit")
-    )]
-    pub fn fix_attachment_attribute(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.superscriptRange(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "superscriptRange(_:)", module = "AppKit")
-    )]
-    pub fn superscript_range(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.subscriptRange(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "subscriptRange(_:)", module = "AppKit")
-    )]
-    pub fn subscript_range(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.unscriptRange(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "unscriptRange(_:)", module = "AppKit")
-    )]
-    pub fn unscript_range(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.applyFontTraits(_:range:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "applyFontTraits(_:range:)", module = "AppKit")
-    )]
-    pub fn apply_font_traits(&self, trait_mask: NsFontTraitMask, range: NsRange) {
-        let _ = (trait_mask, range);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.setAlignment(_:range:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAlignment(_:range:)", module = "AppKit")
-    )]
-    pub fn set_alignment(&self, alignment: NsTextAlignment, range: NsRange) {
-        let _ = (alignment, range);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.setBaseWritingDirection(_:range:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setBaseWritingDirection(_:range:)", module = "AppKit")
-    )]
-    pub fn set_base_writing_direction(
-        &self,
-        writing_direction: NsWritingDirection,
-        range: NsRange,
-    ) {
-        let _ = (writing_direction, range);
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsWorkspaceAuthorization) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl NsMutableAttributedString {
-    /// `Foundation.NSMutableAttributedString.init(attachment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(attachment:)"))]
-    pub fn with_attachment(
-        platform: Platform,
-        attachment: &NsTextAttachment,
-    ) -> NsMutableAttributedString {
-        let _ = attachment;
+impl NsWorkspaceAuthorization {
+    /// `AppKit.NSWorkspace.Authorization.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsWorkspaceAuthorization {
         platform.never()
     }
+}
+
+/// `AppKit.NSWorkspace.AuthorizationType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSWorkspace.AuthorizationType")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWorkspaceAuthorizationType(pub isize);
+
+impl NsWorkspaceAuthorizationType {
+    /// `AppKit.NSWorkspace.AuthorizationType.createSymbolicLink`.
+    pub const CREATE_SYMBOLIC_LINK: NsWorkspaceAuthorizationType = NsWorkspaceAuthorizationType(0);
+
+    /// `AppKit.NSWorkspace.AuthorizationType.setAttributes`.
+    pub const SET_ATTRIBUTES: NsWorkspaceAuthorizationType = NsWorkspaceAuthorizationType(1);
+
+    /// `AppKit.NSWorkspace.AuthorizationType.replaceFile`.
+    pub const REPLACE_FILE: NsWorkspaceAuthorizationType = NsWorkspaceAuthorizationType(2);
+}
+
+/// `AppKit.NSWorkspace.DesktopImageOptionKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSWorkspace.DesktopImageOptionKey")
+)]
+pub struct NsWorkspaceDesktopImageOptionKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsWorkspaceDesktopImageOptionKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsWorkspaceDesktopImageOptionKey {
+    /// `AppKit.NSWorkspace.DesktopImageOptionKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsWorkspaceDesktopImageOptionKey {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSWorkspace.DesktopImageOptionKey.imageScaling`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imageScaling"))]
+    pub fn image_scaling(platform: Platform) -> NsWorkspaceDesktopImageOptionKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSWorkspace.DesktopImageOptionKey.allowClipping`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "allowClipping"))]
+    pub fn allow_clipping(platform: Platform) -> NsWorkspaceDesktopImageOptionKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSWorkspace.DesktopImageOptionKey.fillColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fillColor"))]
+    pub fn fill_color(platform: Platform) -> NsWorkspaceDesktopImageOptionKey {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSWorkspace.IconCreationOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSWorkspace.IconCreationOptions", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWorkspaceIconCreationOptions(pub usize);
+
+impl std::ops::BitOr for NsWorkspaceIconCreationOptions {
+    type Output = NsWorkspaceIconCreationOptions;
+
+    fn bitor(self, other: NsWorkspaceIconCreationOptions) -> NsWorkspaceIconCreationOptions {
+        NsWorkspaceIconCreationOptions(self.0 | other.0)
+    }
+}
+
+impl NsWorkspaceIconCreationOptions {
+    /// `AppKit.NSWorkspace.IconCreationOptions.excludeQuickDrawElementsIconCreationOption`.
+    pub const EXCLUDE_QUICK_DRAW_ELEMENTS_ICON_CREATION_OPTION: NsWorkspaceIconCreationOptions =
+        NsWorkspaceIconCreationOptions(2);
+
+    /// `AppKit.NSWorkspace.IconCreationOptions.exclude10_4ElementsIconCreationOption`.
+    pub const EXCLUDE_10_4_ELEMENTS_ICON_CREATION_OPTION: NsWorkspaceIconCreationOptions =
+        NsWorkspaceIconCreationOptions(4);
 }

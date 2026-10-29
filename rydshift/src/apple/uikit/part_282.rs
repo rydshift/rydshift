@@ -3,234 +3,171 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiPointerAccessoryPosition {
-    /// `UIKit.UIPointerAccessory.Position.defaultOffset`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultOffset", main_actor)
-    )]
-    pub fn default_offset(main: MainThread) -> f64 {
-        main.never()
+impl UiPasteboard {
+    /// `UIKit.UIPasteboard.general`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "general"))]
+    pub fn general(platform: Platform) -> UiPasteboard {
+        platform.never()
     }
 
-    /// `UIKit.UIPointerAccessory.Position.offset`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "offset", main_actor))]
-    pub fn offset(&self, main: MainThread) -> f64 {
-        main.never()
+    /// `UIKit.UIPasteboard.init(name:create:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:create:)"))]
+    pub fn with_name_create(
+        platform: Platform,
+        pasteboard_name: &UiPasteboardName,
+        create: bool,
+    ) -> Option<UiPasteboard> {
+        let _ = (pasteboard_name, create);
+        platform.never()
     }
 
-    /// Sets `UIKit.UIPointerAccessory.Position.offset`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "offset", set, main_actor))]
-    pub fn set_offset(&mut self, main: MainThread, value: f64) {
-        let _ = value;
-        main.never()
+    /// `UIKit.UIPasteboard.withUniqueName()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "withUniqueName()"))]
+    pub fn with_unique_name(platform: Platform) -> UiPasteboard {
+        platform.never()
     }
 
-    /// `UIKit.UIPointerAccessory.Position.angle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "angle", main_actor))]
-    pub fn angle(&self, main: MainThread) -> f64 {
-        main.never()
-    }
-
-    /// Sets `UIKit.UIPointerAccessory.Position.angle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "angle", set, main_actor))]
-    pub fn set_angle(&mut self, main: MainThread, value: f64) {
-        let _ = value;
-        main.never()
-    }
-
-    /// `UIKit.UIPointerAccessory.Position.init(offset:angle:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(offset:angle:)", main_actor)
-    )]
-    pub fn with_offset_angle(
-        main: MainThread,
-        offset: f64,
-        angle: f64,
-    ) -> UiPointerAccessoryPosition {
-        let _ = (offset, angle);
-        main.never()
-    }
-
-    /// `UIKit.UIPointerAccessory.Position.top`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "top", main_actor))]
-    pub fn top(main: MainThread) -> UiPointerAccessoryPosition {
-        main.never()
-    }
-
-    /// `UIKit.UIPointerAccessory.Position.topRight`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "topRight", main_actor)
-    )]
-    pub fn top_right(main: MainThread) -> UiPointerAccessoryPosition {
-        main.never()
-    }
-
-    /// `UIKit.UIPointerAccessory.Position.right`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "right", main_actor))]
-    pub fn right(main: MainThread) -> UiPointerAccessoryPosition {
-        main.never()
-    }
-
-    /// `UIKit.UIPointerAccessory.Position.bottomRight`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "bottomRight", main_actor)
-    )]
-    pub fn bottom_right(main: MainThread) -> UiPointerAccessoryPosition {
-        main.never()
-    }
-}
-
-impl UiPointerAccessoryPosition {
-    /// `UIKit.UIPointerAccessory.Position.bottom`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bottom", main_actor))]
-    pub fn bottom(main: MainThread) -> UiPointerAccessoryPosition {
-        main.never()
-    }
-
-    /// `UIKit.UIPointerAccessory.Position.bottomLeft`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "bottomLeft", main_actor)
-    )]
-    pub fn bottom_left(main: MainThread) -> UiPointerAccessoryPosition {
-        main.never()
-    }
-
-    /// `UIKit.UIPointerAccessory.Position.left`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "left", main_actor))]
-    pub fn left(main: MainThread) -> UiPointerAccessoryPosition {
-        main.never()
-    }
-
-    /// `UIKit.UIPointerAccessory.Position.topLeft`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "topLeft", main_actor)
-    )]
-    pub fn top_left(main: MainThread) -> UiPointerAccessoryPosition {
-        main.never()
-    }
-}
-
-/// `UIKit.UIPointerEffect.TintMode`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIPointerEffect.TintMode")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiPointerEffectTintMode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "overlay"))]
-    Overlay,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "underlay"))]
-    Underlay,
-}
-
-/// `UIKit.UIPointerInteraction`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIPointerInteraction", main_actor)
-)]
-pub struct UiPointerInteraction {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiPointerInteraction {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiPointerInteraction {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `UIKit.UIPasteboard.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
+    pub fn name(&self) -> UiPasteboardName {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIPointerInteraction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiPointerInteraction> {
-        let _ = object;
-        None
+    /// `UIKit.UIPasteboard.remove(withName:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "remove(withName:)"))]
+    pub fn remove(platform: Platform, pasteboard_name: &UiPasteboardName) {
+        let _ = pasteboard_name;
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiPointerInteraction) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiPointerInteraction {
-    /// `UIKit.UIPointerInteraction.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyUiPointerInteractionDelegate> {
+    /// `UIKit.UIPasteboard.isPersistent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPersistent"))]
+    pub fn is_persistent(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIPointerInteraction.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
-    pub fn is_enabled(&self) -> bool {
+    /// `UIKit.UIPasteboard.changeCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "changeCount"))]
+    pub fn change_count(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIPointerInteraction.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
-    pub fn set_is_enabled(&self, value: bool) {
+    /// `UIKit.UIPasteboard.itemProviders`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemProviders"))]
+    pub fn item_providers(&self) -> Vec<NsItemProvider> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPasteboard.itemProviders`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemProviders", set))]
+    pub fn set_item_providers(&self, value: &[&NsItemProvider]) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPointerInteraction.init(delegate:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(delegate:)"))]
-    pub fn with_delegate(
-        main: MainThread,
-        delegate: Option<&AnyUiPointerInteractionDelegate>,
-    ) -> UiPointerInteraction {
-        let _ = delegate;
-        main.never()
+    /// `UIKit.UIPasteboard.setItemProviders(_:localOnly:expirationDate:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setItemProviders(_:localOnly:expirationDate:)")
+    )]
+    pub fn set_item_providers_local_only_expiration_date(
+        &self,
+        item_providers: &[&NsItemProvider],
+        local_only: bool,
+        expiration_date: Option<&Date>,
+    ) {
+        let _ = (item_providers, local_only, expiration_date);
+        match self.absent {}
     }
+}
 
-    /// `UIKit.UIPointerInteraction.invalidate()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidate()"))]
-    pub fn invalidate(&self) {
+impl UiPasteboard {
+    /// `UIKit.UIPasteboard.setObjects(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setObjects(_:)"))]
+    pub fn set_objects(&self, objects: &[&AnyNsItemProviderWriting]) {
+        let _ = objects;
         match self.absent {}
     }
 
-    /// `UIKit.UIPointerInteraction.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiPointerInteraction {
-        main.never()
-    }
-
-    /// `UIKit.UIPointerInteraction.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
-    pub fn view(&self) -> Option<UiView> {
+    /// `UIKit.UIPasteboard.setObjects(_:localOnly:expirationDate:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setObjects(_:localOnly:expirationDate:)")
+    )]
+    pub fn set_objects_local_only_expiration_date(
+        &self,
+        objects: &[&AnyNsItemProviderWriting],
+        local_only: bool,
+        expiration_date: Option<&Date>,
+    ) {
+        let _ = (objects, local_only, expiration_date);
         match self.absent {}
     }
 
-    /// `UIKit.UIPointerInteraction.willMove(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(to:)"))]
-    pub fn will_move(&self, view: Option<&UiView>) {
-        let _ = view;
+    /// `UIKit.UIPasteboard.types`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "types"))]
+    pub fn types(&self) -> Vec<String> {
         match self.absent {}
     }
 
-    /// `UIKit.UIPointerInteraction.didMove(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMove(to:)"))]
-    pub fn did_move(&self, view: Option<&UiView>) {
-        let _ = view;
+    /// `UIKit.UIPasteboard.contains(pasteboardTypes:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(pasteboardTypes:)"))]
+    pub fn contains_pasteboard_types(&self, pasteboard_types: &[&str]) -> bool {
+        let _ = pasteboard_types;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.data(forPasteboardType:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "data(forPasteboardType:)"))]
+    pub fn data_for_pasteboard_type(&self, pasteboard_type: &str) -> Option<Vec<u8>> {
+        let _ = pasteboard_type;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.setValue(_:forPasteboardType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setValue(_:forPasteboardType:)")
+    )]
+    pub fn set_value(&self, value: &NsObject, pasteboard_type: &str) {
+        let _ = (value, pasteboard_type);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.setData(_:forPasteboardType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setData(_:forPasteboardType:)")
+    )]
+    pub fn set_data(&self, data: &[u8], pasteboard_type: &str) {
+        let _ = (data, pasteboard_type);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.numberOfItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfItems"))]
+    pub fn number_of_items(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.types(forItemSet:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "types(forItemSet:)"))]
+    pub fn types_for_item_set(&self, item_set: Option<&IndexSet>) -> Option<Vec<Vec<String>>> {
+        let _ = item_set;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.contains(pasteboardTypes:inItemSet:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "contains(pasteboardTypes:inItemSet:)")
+    )]
+    pub fn contains_pasteboard_types_in_item_set(
+        &self,
+        pasteboard_types: &[&str],
+        item_set: Option<&IndexSet>,
+    ) -> bool {
+        let _ = (pasteboard_types, item_set);
         match self.absent {}
     }
 }

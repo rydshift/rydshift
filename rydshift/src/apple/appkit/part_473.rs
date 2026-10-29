@@ -3,179 +3,221 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextView {
-    /// Sets `AppKit.NSTextView.isAutomaticDataDetectionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticDataDetectionEnabled", set)
-    )]
-    pub fn set_is_automatic_data_detection_enabled(&self, value: bool) {
+impl NsTextStorage {
+    /// `AppKit.NSTextStorage.foregroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "foregroundColor"))]
+    pub fn foreground_color(&self) -> Option<NsColor> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextStorage.foregroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "foregroundColor", set))]
+    pub fn set_foreground_color(&self, value: Option<&NsColor>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.toggleAutomaticDataDetection(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "toggleAutomaticDataDetection(_:)")
-    )]
-    pub fn toggle_automatic_data_detection(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSTextStorage.layoutManagers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutManagers"))]
+    pub fn layout_managers(&self) -> Vec<NsLayoutManager> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.isAutomaticDashSubstitutionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticDashSubstitutionEnabled")
-    )]
-    pub fn is_automatic_dash_substitution_enabled(&self) -> bool {
+    /// `AppKit.NSTextStorage.addLayoutManager(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addLayoutManager(_:)"))]
+    pub fn add_layout_manager(&self, a_layout_manager: &NsLayoutManager) {
+        let _ = a_layout_manager;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.isAutomaticDashSubstitutionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticDashSubstitutionEnabled", set)
-    )]
-    pub fn set_is_automatic_dash_substitution_enabled(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSTextStorage.removeLayoutManager(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeLayoutManager(_:)"))]
+    pub fn remove_layout_manager(&self, a_layout_manager: &NsLayoutManager) {
+        let _ = a_layout_manager;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.toggleAutomaticDashSubstitution(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "toggleAutomaticDashSubstitution(_:)")
-    )]
-    pub fn toggle_automatic_dash_substitution(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSTextStorage.editedMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editedMask"))]
+    pub fn edited_mask(&self) -> NsTextStorageEditActions {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.isAutomaticTextReplacementEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticTextReplacementEnabled")
-    )]
-    pub fn is_automatic_text_replacement_enabled(&self) -> bool {
+    /// `AppKit.NSTextStorage.editedRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editedRange"))]
+    pub fn edited_range(&self) -> NsRange {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.isAutomaticTextReplacementEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticTextReplacementEnabled", set)
-    )]
-    pub fn set_is_automatic_text_replacement_enabled(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSTextStorage.changeInLength`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "changeInLength"))]
+    pub fn change_in_length(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.toggleAutomaticTextReplacement(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "toggleAutomaticTextReplacement(_:)")
-    )]
-    pub fn toggle_automatic_text_replacement(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSTextStorage.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsTextStorageDelegate> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.isAutomaticSpellingCorrectionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticSpellingCorrectionEnabled")
-    )]
-    pub fn is_automatic_spelling_correction_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.isAutomaticSpellingCorrectionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticSpellingCorrectionEnabled", set)
-    )]
-    pub fn set_is_automatic_spelling_correction_enabled(&self, value: bool) {
+    /// Sets `AppKit.NSTextStorage.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyNsTextStorageDelegate>) {
         let _ = value;
         match self.absent {}
     }
 }
 
-impl NsTextView {
-    /// `AppKit.NSTextView.toggleAutomaticSpellingCorrection(_:)`.
+impl NsTextStorage {
+    /// `AppKit.NSTextStorage.edited(_:range:changeInLength:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "toggleAutomaticSpellingCorrection(_:)")
+        rydshift_tool::apple(method = "edited(_:range:changeInLength:)")
     )]
-    pub fn toggle_automatic_spelling_correction(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn edited(
+        &self,
+        edited_mask: NsTextStorageEditActions,
+        edited_range: NsRange,
+        delta: isize,
+    ) {
+        let _ = (edited_mask, edited_range, delta);
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.enabledTextCheckingTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "enabledTextCheckingTypes"))]
-    pub fn enabled_text_checking_types(&self) -> u64 {
+    /// `AppKit.NSTextStorage.processEditing()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "processEditing()"))]
+    pub fn process_editing(&self) {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.enabledTextCheckingTypes`.
+    /// `AppKit.NSTextStorage.fixesAttributesLazily`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fixesAttributesLazily"))]
+    pub fn fixes_attributes_lazily(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextStorage.invalidateAttributes(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateAttributes(in:)"))]
+    pub fn invalidate_attributes(&self, range: NsRange) {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextStorage.ensureAttributesAreFixed(in:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "enabledTextCheckingTypes", set)
+        rydshift_tool::apple(method = "ensureAttributesAreFixed(in:)")
     )]
-    pub fn set_enabled_text_checking_types(&self, value: u64) {
+    pub fn ensure_attributes_are_fixed(&self, range: NsRange) {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextStorage.textStorageObserver`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textStorageObserver"))]
+    pub fn text_storage_observer(&self) -> Option<AnyNsTextStorageObserving> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextStorage.textStorageObserver`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textStorageObserver", set))]
+    pub fn set_text_storage_observer(&self, value: Option<&AnyNsTextStorageObserving>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.orderFrontSubstitutionsPanel(_:)`.
+    /// `AppKit.NSTextStorage.willProcessEditingNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "orderFrontSubstitutionsPanel(_:)")
+        rydshift_tool::apple(static_property = "willProcessEditingNotification")
     )]
-    pub fn order_front_substitutions_panel(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+    pub fn will_process_editing_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `AppKit.NSTextView.checkTextInSelection(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "checkTextInSelection(_:)"))]
-    pub fn check_text_in_selection(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+    /// `AppKit.NSTextStorage.didProcessEditingNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didProcessEditingNotification")
+    )]
+    pub fn did_process_editing_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `AppKit.NSTextView.checkTextInDocument(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "checkTextInDocument(_:)"))]
-    pub fn check_text_in_document(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+    /// `AppKit.NSTextStorage.init(attachment:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(attachment:)"))]
+    pub fn with_attachment(platform: Platform, attachment: &NsTextAttachment) -> NsTextStorage {
+        let _ = attachment;
+        platform.never()
+    }
+}
+
+impl NsTextStorage {
+    /// `AppKit.NSTextStorage.init(contentsOf:options:baseURL:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(contentsOf:options:baseURL:)", throws)
+    )]
+    pub fn with_contents_of_options_base_url(
+        platform: Platform,
+        url: &Url,
+        options: &AttributedStringMarkdownParsingOptions,
+        base_url: Option<&Url>,
+    ) -> Result<NsTextStorage, Error> {
+        let _ = (url, options, base_url);
+        platform.never()
     }
 
-    /// `AppKit.NSTextView.usesFindPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFindPanel"))]
-    pub fn uses_find_panel(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSTextStorage.init(markdown:options:baseURL:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(markdown:options:baseURL:)", throws)
+    )]
+    pub fn with_markdown_options_base_url(
+        platform: Platform,
+        markdown: &[u8],
+        options: &AttributedStringMarkdownParsingOptions,
+        base_url: Option<&Url>,
+    ) -> Result<NsTextStorage, Error> {
+        let _ = (markdown, options, base_url);
+        platform.never()
     }
 
-    /// Sets `AppKit.NSTextView.usesFindPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFindPanel", set))]
-    pub fn set_uses_find_panel(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSTextStorage.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new_attributed_string(platform: Platform, attr_str: &AttributedString) -> NsTextStorage {
+        let _ = attr_str;
+        platform.never()
     }
 
-    /// `AppKit.NSTextView.usesFindBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFindBar"))]
-    pub fn uses_find_bar(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSTextStorage.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextStorage> {
+        let _ = coder;
+        platform.never()
     }
 
-    /// Sets `AppKit.NSTextView.usesFindBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFindBar", set))]
-    pub fn set_uses_find_bar(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSTextStorage.init(string:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
+    pub fn with_string(platform: Platform, str: &str) -> NsTextStorage {
+        let _ = str;
+        platform.never()
+    }
+
+    /// `AppKit.NSTextStorage.init(attributedString:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(attributedString:)"))]
+    pub fn with_attributed_string(
+        platform: Platform,
+        attr_str: &NsAttributedString,
+    ) -> NsTextStorage {
+        let _ = attr_str;
+        platform.never()
+    }
+
+    /// `AppKit.NSTextStorage.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsTextStorage {
+        platform.never()
     }
 }

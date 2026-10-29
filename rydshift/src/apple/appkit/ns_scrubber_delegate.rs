@@ -6,12 +6,80 @@
 /// `AppKit.NSScrubberDelegate`, which a type conforms to through an adapter: `AnyNsScrubberDelegate::new`.
 #[cfg_attr(rydshift, rydshift_tool::apple(adapter = "AppKit.NSScrubberDelegate"))]
 pub trait NsScrubberDelegate: Sized + 'static {
-    optional_requirement!("didBeginInteracting(with:)" fn did_begin_interacting(&self, main: MainThread, scrubber: NsScrubber));
-    optional_requirement!("didCancelInteracting(with:)" fn did_cancel_interacting(&self, main: MainThread, scrubber: NsScrubber));
-    optional_requirement!("didFinishInteracting(with:)" fn did_finish_interacting(&self, main: MainThread, scrubber: NsScrubber));
-    optional_requirement!("scrubber(_:didChangeVisibleRange:)" fn scrubber_did_change_visible_range(&self, main: MainThread, scrubber: NsScrubber, visible_range: NsRange));
-    optional_requirement!("scrubber(_:didHighlightItemAt:)" fn scrubber_did_highlight_item_at(&self, main: MainThread, scrubber: NsScrubber, highlighted_index: isize));
-    optional_requirement!("scrubber(_:didSelectItemAt:)" fn scrubber_did_select_item_at(&self, main: MainThread, scrubber: NsScrubber, selected_index: isize));
+    /// `AppKit.NSScrubberDelegate.didBeginInteracting(with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "didBeginInteracting(with:)")
+    )]
+    fn did_begin_interacting(&self, main: MainThread, scrubber: NsScrubber) {
+        let _ = scrubber;
+        main.never()
+    }
+
+    /// `AppKit.NSScrubberDelegate.didCancelInteracting(with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "didCancelInteracting(with:)")
+    )]
+    fn did_cancel_interacting(&self, main: MainThread, scrubber: NsScrubber) {
+        let _ = scrubber;
+        main.never()
+    }
+
+    /// `AppKit.NSScrubberDelegate.didFinishInteracting(with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "didFinishInteracting(with:)")
+    )]
+    fn did_finish_interacting(&self, main: MainThread, scrubber: NsScrubber) {
+        let _ = scrubber;
+        main.never()
+    }
+
+    /// `AppKit.NSScrubberDelegate.scrubber(_:didChangeVisibleRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "scrubber(_:didChangeVisibleRange:)")
+    )]
+    fn scrubber_did_change_visible_range(
+        &self,
+        main: MainThread,
+        scrubber: NsScrubber,
+        visible_range: NsRange,
+    ) {
+        let _ = (scrubber, visible_range);
+        main.never()
+    }
+
+    /// `AppKit.NSScrubberDelegate.scrubber(_:didHighlightItemAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "scrubber(_:didHighlightItemAt:)")
+    )]
+    fn scrubber_did_highlight_item_at(
+        &self,
+        main: MainThread,
+        scrubber: NsScrubber,
+        highlighted_index: isize,
+    ) {
+        let _ = (scrubber, highlighted_index);
+        main.never()
+    }
+
+    /// `AppKit.NSScrubberDelegate.scrubber(_:didSelectItemAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "scrubber(_:didSelectItemAt:)")
+    )]
+    fn scrubber_did_select_item_at(
+        &self,
+        main: MainThread,
+        scrubber: NsScrubber,
+        selected_index: isize,
+    ) {
+        let _ = (scrubber, selected_index);
+        main.never()
+    }
 }
 
 /// `AppKit.NSScrubberFlowLayout`.
@@ -148,18 +216,4 @@ impl AnyNsScrubberFlowLayoutDelegate {
         let _ = value;
         main.never()
     }
-}
-
-/// `AppKit.NSScrubberFlowLayoutDelegate`, which a type conforms to through an adapter: `AnyNsScrubberFlowLayoutDelegate::new`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(adapter = "AppKit.NSScrubberFlowLayoutDelegate")
-)]
-pub trait NsScrubberFlowLayoutDelegate: Sized + 'static {
-    optional_requirement!("didBeginInteracting(with:)" fn did_begin_interacting(&self, main: MainThread, scrubber: NsScrubber));
-    optional_requirement!("didCancelInteracting(with:)" fn did_cancel_interacting(&self, main: MainThread, scrubber: NsScrubber));
-    optional_requirement!("didFinishInteracting(with:)" fn did_finish_interacting(&self, main: MainThread, scrubber: NsScrubber));
-    optional_requirement!("scrubber(_:didChangeVisibleRange:)" fn scrubber_did_change_visible_range(&self, main: MainThread, scrubber: NsScrubber, visible_range: NsRange));
-    optional_requirement!("scrubber(_:didHighlightItemAt:)" fn scrubber_did_highlight_item_at(&self, main: MainThread, scrubber: NsScrubber, highlighted_index: isize));
-    optional_requirement!("scrubber(_:didSelectItemAt:)" fn scrubber_did_select_item_at(&self, main: MainThread, scrubber: NsScrubber, selected_index: isize));
 }

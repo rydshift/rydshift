@@ -4,192 +4,179 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsWindow {
-    /// `AppKit.NSWindow.accessibilitySubrole()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilitySubrole()"))]
-    pub fn accessibility_subrole(&self) -> Option<NsAccessibilitySubrole> {
+    /// `AppKit.NSWindow.enableSnapshotRestoration()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "enableSnapshotRestoration()"))]
+    pub fn enable_snapshot_restoration(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilitySubrole(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilitySubrole(_:)"))]
-    pub fn set_accessibility_subrole(
-        &self,
-        accessibility_subrole: Option<&NsAccessibilitySubrole>,
-    ) {
-        let _ = accessibility_subrole;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.accessibilityTitle()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityTitle()"))]
-    pub fn accessibility_title(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityTitle(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityTitle(_:)"))]
-    pub fn set_accessibility_title(&self, accessibility_title: Option<&str>) {
-        let _ = accessibility_title;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityTitleUIElement(_:)`.
+    /// `AppKit.NSWindow.frameRect(forContentRect:styleMask:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityTitleUIElement(_:)")
+        rydshift_tool::apple(static_method = "frameRect(forContentRect:styleMask:)")
     )]
-    pub fn set_accessibility_title_ui_element(
-        &self,
-        accessibility_title_ui_element: Option<&NsObject>,
-    ) {
-        let _ = accessibility_title_ui_element;
-        match self.absent {}
+    pub fn frame_rect_for_content_rect_style_mask(
+        main: MainThread,
+        c_rect: CgRect,
+        style: NsWindowStyleMask,
+    ) -> CgRect {
+        let _ = (c_rect, style);
+        main.never()
     }
 
-    /// `AppKit.NSWindow.setAccessibilityNextContents(_:)`.
+    /// `AppKit.NSWindow.contentRect(forFrameRect:styleMask:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityNextContents(_:)")
+        rydshift_tool::apple(static_method = "contentRect(forFrameRect:styleMask:)")
     )]
-    pub fn set_accessibility_next_contents(
-        &self,
-        accessibility_next_contents: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_next_contents;
-        match self.absent {}
+    pub fn content_rect_for_frame_rect_style_mask(
+        main: MainThread,
+        f_rect: CgRect,
+        style: NsWindowStyleMask,
+    ) -> CgRect {
+        let _ = (f_rect, style);
+        main.never()
     }
 
-    /// `AppKit.NSWindow.accessibilityOrientation()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityOrientation()"))]
-    pub fn accessibility_orientation(&self) -> NsAccessibilityOrientation {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityOrientation(_:)`.
+    /// `AppKit.NSWindow.minFrameWidth(withTitle:styleMask:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityOrientation(_:)")
+        rydshift_tool::apple(static_method = "minFrameWidth(withTitle:styleMask:)")
     )]
-    pub fn set_accessibility_orientation(
-        &self,
-        accessibility_orientation: NsAccessibilityOrientation,
-    ) {
-        let _ = accessibility_orientation;
+    pub fn min_frame_width(main: MainThread, title: &str, style: NsWindowStyleMask) -> f64 {
+        let _ = (title, style);
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.defaultDepthLimit`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultDepthLimit"))]
+    pub fn default_depth_limit(main: MainThread) -> NsWindowDepth {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.frameRect(forContentRect:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frameRect(forContentRect:)"))]
+    pub fn frame_rect_for_content_rect(&self, content_rect: CgRect) -> CgRect {
+        let _ = content_rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityOverflowButton(_:)`.
+    /// `AppKit.NSWindow.contentRect(forFrameRect:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contentRect(forFrameRect:)"))]
+    pub fn content_rect_for_frame_rect(&self, frame_rect: CgRect) -> CgRect {
+        let _ = frame_rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.init(contentRect:styleMask:backing:defer:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityOverflowButton(_:)")
+        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:)")
     )]
-    pub fn set_accessibility_overflow_button(
-        &self,
-        accessibility_overflow_button: Option<&NsObject>,
-    ) {
-        let _ = accessibility_overflow_button;
-        match self.absent {}
+    pub fn with_content_rect_style_mask_backing_defer(
+        main: MainThread,
+        content_rect: CgRect,
+        style: NsWindowStyleMask,
+        backing_store_type: NsWindowBackingStoreType,
+        flag: bool,
+    ) -> NsWindow {
+        let _ = (content_rect, style, backing_store_type, flag);
+        main.never()
     }
 
-    /// `AppKit.NSWindow.setAccessibilityParent(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityParent(_:)"))]
-    pub fn set_accessibility_parent(&self, accessibility_parent: Option<&NsObject>) {
-        let _ = accessibility_parent;
+    /// `AppKit.NSWindow.init(contentRect:styleMask:backing:defer:screen:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:screen:)")
+    )]
+    pub fn with_content_rect_style_mask_backing_defer_screen(
+        main: MainThread,
+        content_rect: CgRect,
+        style: NsWindowStyleMask,
+        backing_store_type: NsWindowBackingStoreType,
+        flag: bool,
+        screen: Option<&NsScreen>,
+    ) -> NsWindow {
+        let _ = (content_rect, style, backing_store_type, flag, screen);
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> String {
         match self.absent {}
     }
 }
 
 impl NsWindow {
-    /// `AppKit.NSWindow.accessibilityPlaceholderValue()`.
+    /// Sets `AppKit.NSWindow.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
+    pub fn set_title(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.subtitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle"))]
+    pub fn subtitle(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.subtitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle", set))]
+    pub fn set_subtitle(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.titleVisibility`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleVisibility"))]
+    pub fn title_visibility(&self) -> NsWindowTitleVisibility {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.titleVisibility`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleVisibility", set))]
+    pub fn set_title_visibility(&self, value: NsWindowTitleVisibility) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.titlebarAppearsTransparent`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityPlaceholderValue()")
+        rydshift_tool::apple(property = "titlebarAppearsTransparent")
     )]
-    pub fn accessibility_placeholder_value(&self) -> Option<String> {
+    pub fn titlebar_appears_transparent(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityPlaceholderValue(_:)`.
+    /// Sets `AppKit.NSWindow.titlebarAppearsTransparent`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityPlaceholderValue(_:)")
+        rydshift_tool::apple(property = "titlebarAppearsTransparent", set)
     )]
-    pub fn set_accessibility_placeholder_value(
-        &self,
-        accessibility_placeholder_value: Option<&str>,
-    ) {
-        let _ = accessibility_placeholder_value;
+    pub fn set_titlebar_appears_transparent(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityPreviousContents(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityPreviousContents(_:)")
-    )]
-    pub fn set_accessibility_previous_contents(
-        &self,
-        accessibility_previous_contents: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_previous_contents;
+    /// `AppKit.NSWindow.toolbarStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolbarStyle"))]
+    pub fn toolbar_style(&self) -> NsWindowToolbarStyle {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilityRole()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRole()"))]
-    pub fn accessibility_role(&self) -> Option<NsAccessibilityRole> {
+    /// Sets `AppKit.NSWindow.toolbarStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolbarStyle", set))]
+    pub fn set_toolbar_style(&self, value: NsWindowToolbarStyle) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityRole(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityRole(_:)"))]
-    pub fn set_accessibility_role(&self, accessibility_role: Option<&NsAccessibilityRole>) {
-        let _ = accessibility_role;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.accessibilityRoleDescription()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityRoleDescription()")
-    )]
-    pub fn accessibility_role_description(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityRoleDescription(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityRoleDescription(_:)")
-    )]
-    pub fn set_accessibility_role_description(&self, accessibility_role_description: Option<&str>) {
-        let _ = accessibility_role_description;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilitySearchButton(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySearchButton(_:)")
-    )]
-    pub fn set_accessibility_search_button(&self, accessibility_search_button: Option<&NsObject>) {
-        let _ = accessibility_search_button;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilitySearchMenu(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySearchMenu(_:)")
-    )]
-    pub fn set_accessibility_search_menu(&self, accessibility_search_menu: Option<&NsObject>) {
-        let _ = accessibility_search_menu;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.isAccessibilitySelected()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilitySelected()"))]
-    pub fn is_accessibility_selected(&self) -> bool {
+    /// `AppKit.NSWindow.contentLayoutRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentLayoutRect"))]
+    pub fn content_layout_rect(&self) -> CgRect {
         match self.absent {}
     }
 }

@@ -4,248 +4,195 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsCell {
-    /// `AppKit.NSCell.userInterfaceLayoutDirection`.
+    /// `AppKit.NSCell.stopTracking(last:current:in:mouseIsUp:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "userInterfaceLayoutDirection")
+        rydshift_tool::apple(method = "stopTracking(last:current:in:mouseIsUp:)")
     )]
-    pub fn user_interface_layout_direction(&self) -> NsUserInterfaceLayoutDirection {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.userInterfaceLayoutDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "userInterfaceLayoutDirection", set)
-    )]
-    pub fn set_user_interface_layout_direction(&self, value: NsUserInterfaceLayoutDirection) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.fieldEditor(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fieldEditor(for:)"))]
-    pub fn field_editor(&self, control_view: &NsView) -> Option<NsTextView> {
-        let _ = control_view;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.usesSingleLineMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesSingleLineMode"))]
-    pub fn uses_single_line_mode(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.usesSingleLineMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesSingleLineMode", set))]
-    pub fn set_uses_single_line_mode(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.draggingImageComponents(withFrame:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "draggingImageComponents(withFrame:in:)")
-    )]
-    pub fn dragging_image_components(
+    pub fn stop_tracking(
         &self,
-        frame: CgRect,
-        view: &NsView,
-    ) -> Vec<NsDraggingImageComponent> {
-        let _ = (frame, view);
+        last_point: CgPoint,
+        stop_point: CgPoint,
+        control_view: &NsView,
+        flag: bool,
+    ) {
+        let _ = (last_point, stop_point, control_view, flag);
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.refusesFirstResponder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "refusesFirstResponder"))]
-    pub fn refuses_first_responder(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.refusesFirstResponder`.
+    /// `AppKit.NSCell.trackMouse(with:in:of:untilMouseUp:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "refusesFirstResponder", set)
+        rydshift_tool::apple(method = "trackMouse(with:in:of:untilMouseUp:)")
     )]
-    pub fn set_refuses_first_responder(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.acceptsFirstResponder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "acceptsFirstResponder"))]
-    pub fn accepts_first_responder(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.showsFirstResponder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsFirstResponder"))]
-    pub fn shows_first_responder(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl NsCell {
-    /// Sets `AppKit.NSCell.showsFirstResponder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsFirstResponder", set))]
-    pub fn set_shows_first_responder(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.performClick(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performClick(_:)"))]
-    pub fn perform_click(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.focusRingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusRingType"))]
-    pub fn focus_ring_type(&self) -> NsFocusRingType {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.focusRingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusRingType", set))]
-    pub fn set_focus_ring_type(&self, value: NsFocusRingType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.defaultFocusRingType`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultFocusRingType")
-    )]
-    pub fn default_focus_ring_type(main: MainThread) -> NsFocusRingType {
-        main.never()
-    }
-
-    /// `AppKit.NSCell.drawFocusRingMask(withFrame:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "drawFocusRingMask(withFrame:in:)")
-    )]
-    pub fn draw_focus_ring_mask(&self, cell_frame: CgRect, control_view: &NsView) {
-        let _ = (cell_frame, control_view);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.focusRingMaskBounds(forFrame:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "focusRingMaskBounds(forFrame:in:)")
-    )]
-    pub fn focus_ring_mask_bounds(&self, cell_frame: CgRect, control_view: &NsView) -> CgRect {
-        let _ = (cell_frame, control_view);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.wantsNotificationForMarkedText`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "wantsNotificationForMarkedText")
-    )]
-    pub fn wants_notification_for_marked_text(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.attributedStringValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedStringValue"))]
-    pub fn attributed_string_value(&self) -> NsAttributedString {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.attributedStringValue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "attributedStringValue", set)
-    )]
-    pub fn set_attributed_string_value(&self, value: &NsAttributedString) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsCell {
-    /// `AppKit.NSCell.allowsEditingTextAttributes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsEditingTextAttributes")
-    )]
-    pub fn allows_editing_text_attributes(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.allowsEditingTextAttributes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsEditingTextAttributes", set)
-    )]
-    pub fn set_allows_editing_text_attributes(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.importsGraphics`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "importsGraphics"))]
-    pub fn imports_graphics(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.importsGraphics`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "importsGraphics", set))]
-    pub fn set_imports_graphics(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.allowsMixedState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsMixedState"))]
-    pub fn allows_mixed_state(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.allowsMixedState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsMixedState", set))]
-    pub fn set_allows_mixed_state(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.nextState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nextState"))]
-    pub fn next_state(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.setNextState()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNextState()"))]
-    pub fn set_next_state(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.hitTest(for:in:of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hitTest(for:in:of:)"))]
-    pub fn hit_test(
+    pub fn track_mouse(
         &self,
         event: &NsEvent,
         cell_frame: CgRect,
         control_view: &NsView,
-    ) -> NsCellHitResult {
-        let _ = (event, cell_frame, control_view);
+        flag: bool,
+    ) -> bool {
+        let _ = (event, cell_frame, control_view, flag);
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.expansionFrame(withFrame:in:)`.
+    /// `AppKit.NSCell.edit(withFrame:in:editor:delegate:event:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "expansionFrame(withFrame:in:)")
+        rydshift_tool::apple(method = "edit(withFrame:in:editor:delegate:event:)")
     )]
-    pub fn expansion_frame(&self, cell_frame: CgRect, view: &NsView) -> CgRect {
-        let _ = (cell_frame, view);
+    pub fn edit(
+        &self,
+        rect: CgRect,
+        control_view: &NsView,
+        text_obj: &NsText,
+        delegate: Option<&NsObject>,
+        event: Option<&NsEvent>,
+    ) {
+        let _ = (rect, control_view, text_obj, delegate, event);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.select(withFrame:in:editor:delegate:start:length:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "select(withFrame:in:editor:delegate:start:length:)")
+    )]
+    pub fn select(
+        &self,
+        rect: CgRect,
+        control_view: &NsView,
+        text_obj: &NsText,
+        delegate: Option<&NsObject>,
+        sel_start: isize,
+        sel_length: isize,
+    ) {
+        let _ = (
+            rect,
+            control_view,
+            text_obj,
+            delegate,
+            sel_start,
+            sel_length,
+        );
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.endEditing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endEditing(_:)"))]
+    pub fn end_editing(&self, text_obj: &NsText) {
+        let _ = text_obj;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.resetCursorRect(_:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resetCursorRect(_:in:)"))]
+    pub fn reset_cursor_rect(&self, cell_frame: CgRect, control_view: &NsView) {
+        let _ = (cell_frame, control_view);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.menu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu"))]
+    pub fn menu(&self) -> Option<NsMenu> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.menu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu", set))]
+    pub fn set_menu(&self, value: Option<&NsMenu>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.menu(for:in:of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "menu(for:in:of:)"))]
+    pub fn menu_for_in_of(
+        &self,
+        event: &NsEvent,
+        cell_frame: CgRect,
+        view: &NsView,
+    ) -> Option<NsMenu> {
+        let _ = (event, cell_frame, view);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.defaultMenu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultMenu"))]
+    pub fn default_menu(main: MainThread) -> Option<NsMenu> {
+        main.never()
+    }
+}
+
+impl NsCell {
+    /// `AppKit.NSCell.sendsActionOnEndEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sendsActionOnEndEditing"))]
+    pub fn sends_action_on_end_editing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.sendsActionOnEndEditing`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "sendsActionOnEndEditing", set)
+    )]
+    pub fn set_sends_action_on_end_editing(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.baseWritingDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection"))]
+    pub fn base_writing_direction(&self) -> NsWritingDirection {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.baseWritingDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection", set))]
+    pub fn set_base_writing_direction(&self, value: NsWritingDirection) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.lineBreakMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode"))]
+    pub fn line_break_mode(&self) -> NsLineBreakMode {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.lineBreakMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode", set))]
+    pub fn set_line_break_mode(&self, value: NsLineBreakMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.allowsUndo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsUndo"))]
+    pub fn allows_undo(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.allowsUndo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsUndo", set))]
+    pub fn set_allows_undo(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.truncatesLastVisibleLine`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "truncatesLastVisibleLine"))]
+    pub fn truncates_last_visible_line(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.truncatesLastVisibleLine`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "truncatesLastVisibleLine", set)
+    )]
+    pub fn set_truncates_last_visible_line(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }

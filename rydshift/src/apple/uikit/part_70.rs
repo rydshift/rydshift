@@ -4,6 +4,102 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiApplication {
+    /// `UIKit.UIApplication.completeStateRestoration()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "completeStateRestoration()"))]
+    pub fn complete_state_restoration(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIApplication.ignoreSnapshotOnNextApplicationLaunch()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "ignoreSnapshotOnNextApplicationLaunch()")
+    )]
+    pub fn ignore_snapshot_on_next_application_launch(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIApplication.registerObject(forStateRestoration:restorationIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "registerObject(forStateRestoration:restorationIdentifier:)"
+        )
+    )]
+    pub fn register_object(
+        main: MainThread,
+        object: &AnyUiStateRestoring,
+        restoration_identifier: &str,
+    ) {
+        let _ = (object, restoration_identifier);
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.didEnterBackgroundNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didEnterBackgroundNotification")
+    )]
+    pub fn did_enter_background_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.willEnterForegroundNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willEnterForegroundNotification")
+    )]
+    pub fn will_enter_foreground_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.didFinishLaunchingNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didFinishLaunchingNotification")
+    )]
+    pub fn did_finish_launching_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.didBecomeActiveNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didBecomeActiveNotification")
+    )]
+    pub fn did_become_active_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.willResignActiveNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willResignActiveNotification")
+    )]
+    pub fn will_resign_active_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.didReceiveMemoryWarningNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didReceiveMemoryWarningNotification")
+    )]
+    pub fn did_receive_memory_warning_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.willTerminateNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willTerminateNotification")
+    )]
+    pub fn will_terminate_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+}
+
+impl UiApplication {
     /// `UIKit.UIApplication.significantTimeChangeNotification`.
     #[cfg_attr(
         rydshift,
@@ -157,44 +253,6 @@ impl UiApplication {
     /// `UIKit.UIApplication.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
     pub fn new(main: MainThread) -> UiApplication {
-        main.never()
-    }
-}
-
-/// `any UIKit.UIApplicationDelegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIApplicationDelegate", main_actor)
-)]
-pub struct AnyUiApplicationDelegate {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiApplicationDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiApplicationDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiApplicationDelegate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyUiApplicationDelegate {
-    /// An object that conforms to `UIKit.UIApplicationDelegate` by `value`'s impl of `UiApplicationDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiApplicationDelegate>(main: MainThread, value: T) -> AnyUiApplicationDelegate {
-        let _ = value;
         main.never()
     }
 }

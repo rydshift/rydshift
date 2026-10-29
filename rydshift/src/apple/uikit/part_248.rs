@@ -3,252 +3,213 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiMenuIdentifier {
-    /// `UIKit.UIMenu.Identifier.services`.
+impl UiListContentConfigurationImageProperties {
+    /// `UIKit.UIListContentConfiguration.ImageProperties.preferredSymbolConfiguration`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "services", main_actor)
+        rydshift_tool::apple(property = "preferredSymbolConfiguration")
     )]
-    pub fn services(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    pub fn preferred_symbol_configuration(&self) -> Option<UiImageSymbolConfiguration> {
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.hide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hide", main_actor))]
-    pub fn hide(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIMenu.Identifier.quit`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "quit", main_actor))]
-    pub fn quit(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIMenu.Identifier.newItem`.
+    /// Sets `UIKit.UIListContentConfiguration.ImageProperties.preferredSymbolConfiguration`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "newItem",
-            main_actor,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(property = "preferredSymbolConfiguration", set)
     )]
-    pub fn new_item(main: MainThread, since: SinceIos26_0Catalyst26_0) -> UiMenuIdentifier {
-        let _ = since;
-        main.never()
+    pub fn set_preferred_symbol_configuration(
+        &mut self,
+        value: Option<&UiImageSymbolConfiguration>,
+    ) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.open`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "open", main_actor))]
-    pub fn open(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// `UIKit.UIListContentConfiguration.ImageProperties.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
+    pub fn tint_color(&self) -> Option<UiColor> {
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.openRecent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "openRecent", main_actor)
-    )]
-    pub fn open_recent(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// Sets `UIKit.UIListContentConfiguration.ImageProperties.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
+    pub fn set_tint_color(&mut self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.close`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "close", main_actor))]
-    pub fn close(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// `UIKit.UIListContentConfiguration.ImageProperties.tintColorTransformer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColorTransformer"))]
+    pub fn tint_color_transformer(&self) -> Option<UiConfigurationColorTransformer> {
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.print`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "print", main_actor))]
-    pub fn print(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// Sets `UIKit.UIListContentConfiguration.ImageProperties.tintColorTransformer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColorTransformer", set))]
+    pub fn set_tint_color_transformer(&mut self, value: Option<&UiConfigurationColorTransformer>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.document`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "document", main_actor)
-    )]
-    pub fn document(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// `UIKit.UIListContentConfiguration.ImageProperties.resolvedTintColor(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resolvedTintColor(for:)"))]
+    pub fn resolved_tint_color(&self, tint_color: &UiColor) -> UiColor {
+        let _ = tint_color;
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.undoRedo`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "undoRedo", main_actor)
-    )]
-    pub fn undo_redo(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// `UIKit.UIListContentConfiguration.ImageProperties.cornerRadius`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cornerRadius"))]
+    pub fn corner_radius(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIListContentConfiguration.ImageProperties.cornerRadius`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cornerRadius", set))]
+    pub fn set_corner_radius(&mut self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIListContentConfiguration.ImageProperties.maximumSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumSize"))]
+    pub fn maximum_size(&self) -> CgSize {
+        match self.absent {}
     }
 }
 
-impl UiMenuIdentifier {
-    /// `UIKit.UIMenu.Identifier.standardEdit`.
+impl UiListContentConfigurationImageProperties {
+    /// Sets `UIKit.UIListContentConfiguration.ImageProperties.maximumSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumSize", set))]
+    pub fn set_maximum_size(&mut self, value: CgSize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIListContentConfiguration.ImageProperties.reservedLayoutSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "reservedLayoutSize"))]
+    pub fn reserved_layout_size(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIListContentConfiguration.ImageProperties.reservedLayoutSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "reservedLayoutSize", set))]
+    pub fn set_reserved_layout_size(&mut self, value: CgSize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIListContentConfiguration.ImageProperties.accessibilityIgnoresInvertColors`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "standardEdit", main_actor)
+        rydshift_tool::apple(property = "accessibilityIgnoresInvertColors")
     )]
-    pub fn standard_edit(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    pub fn accessibility_ignores_invert_colors(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.find`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "find", main_actor))]
-    pub fn find(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIMenu.Identifier.findPanel`.
+    /// Sets `UIKit.UIListContentConfiguration.ImageProperties.accessibilityIgnoresInvertColors`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "findPanel",
-            main_actor,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(property = "accessibilityIgnoresInvertColors", set)
     )]
-    pub fn find_panel(main: MainThread, since: SinceIos26_0Catalyst26_0) -> UiMenuIdentifier {
-        let _ = since;
-        main.never()
+    pub fn set_accessibility_ignores_invert_colors(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.replace`.
+    /// `UIKit.UIListContentConfiguration.ImageProperties.strokeColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strokeColor"))]
+    pub fn stroke_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIListContentConfiguration.ImageProperties.strokeColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strokeColor", set))]
+    pub fn set_stroke_color(&mut self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIListContentConfiguration.ImageProperties.strokeColorTransformer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strokeColorTransformer"))]
+    pub fn stroke_color_transformer(&self) -> Option<UiConfigurationColorTransformer> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIListContentConfiguration.ImageProperties.strokeColorTransformer`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "replace", main_actor)
+        rydshift_tool::apple(property = "strokeColorTransformer", set)
     )]
-    pub fn replace(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    pub fn set_stroke_color_transformer(
+        &mut self,
+        value: Option<&UiConfigurationColorTransformer>,
+    ) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.share`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "share", main_actor))]
-    pub fn share(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIMenu.Identifier.textStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textStyle", main_actor)
-    )]
-    pub fn text_style(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIMenu.Identifier.spelling`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "spelling", main_actor)
-    )]
-    pub fn spelling(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIMenu.Identifier.spellingPanel`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "spellingPanel", main_actor)
-    )]
-    pub fn spelling_panel(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIMenu.Identifier.spellingOptions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "spellingOptions", main_actor)
-    )]
-    pub fn spelling_options(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIMenu.Identifier.substitutions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "substitutions", main_actor)
-    )]
-    pub fn substitutions(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// `UIKit.UIListContentConfiguration.ImageProperties.resolvedStrokeColor(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resolvedStrokeColor(for:)"))]
+    pub fn resolved_stroke_color(&self, tint_color: &UiColor) -> UiColor {
+        let _ = tint_color;
+        match self.absent {}
     }
 }
 
-impl UiMenuIdentifier {
-    /// `UIKit.UIMenu.Identifier.substitutionsPanel`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "substitutionsPanel", main_actor)
-    )]
-    pub fn substitutions_panel(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+impl UiListContentConfigurationImageProperties {
+    /// `UIKit.UIListContentConfiguration.ImageProperties.strokeWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strokeWidth"))]
+    pub fn stroke_width(&self) -> f64 {
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.substitutionOptions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "substitutionOptions", main_actor)
-    )]
-    pub fn substitution_options(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// Sets `UIKit.UIListContentConfiguration.ImageProperties.strokeWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strokeWidth", set))]
+    pub fn set_stroke_width(&mut self, value: f64) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.transformations`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "transformations", main_actor)
-    )]
-    pub fn transformations(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// `UIKit.UIListContentConfiguration.ImageProperties.standardDimension`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "standardDimension"))]
+    pub fn standard_dimension(platform: Platform) -> f64 {
+        platform.never()
     }
 
-    /// `UIKit.UIMenu.Identifier.speech`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "speech", main_actor))]
-    pub fn speech(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// `UIKit.UIListContentConfiguration.ImageProperties.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.lookup`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lookup", main_actor))]
-    pub fn lookup(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// `UIKit.UIListContentConfiguration.ImageProperties.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.learn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "learn", main_actor))]
-    pub fn learn(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// `UIKit.UIListContentConfiguration.ImageProperties.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
+        match self.absent {}
     }
+}
 
-    /// `UIKit.UIMenu.Identifier.format`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "format", main_actor))]
-    pub fn format(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
+/// `UIKit.UIListContentConfiguration.TextProperties`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIListContentConfiguration.TextProperties")
+)]
+pub struct UiListContentConfigurationTextProperties {
+    pub(crate) absent: Absent,
+}
 
-    /// `UIKit.UIMenu.Identifier.autoFill`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "autoFill", main_actor)
-    )]
-    pub fn auto_fill(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIMenu.Identifier.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "font", main_actor))]
-    pub fn font(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIMenu.Identifier.textSize`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textSize", main_actor)
-    )]
-    pub fn text_size(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+impl Clone for UiListContentConfigurationTextProperties {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
 }

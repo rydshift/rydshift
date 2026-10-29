@@ -3,246 +3,216 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsOutlineView {
-    /// `AppKit.NSOutlineView.insertItems(at:inParent:withAnimation:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "insertItems(at:inParent:withAnimation:)")
-    )]
-    pub fn insert_items(
-        &self,
-        indexes: &IndexSet,
-        parent: Option<&NsObject>,
-        animation_options: NsTableViewAnimationOptions,
-    ) {
-        let _ = (indexes, parent, animation_options);
+impl NsMutableParagraphStyle {
+    /// `AppKit.NSMutableParagraphStyle.paragraphSpacingBefore`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paragraphSpacingBefore"))]
+    pub fn paragraph_spacing_before(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `AppKit.NSOutlineView.removeItems(at:inParent:withAnimation:)`.
+    /// Sets `AppKit.NSMutableParagraphStyle.paragraphSpacingBefore`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "removeItems(at:inParent:withAnimation:)")
+        rydshift_tool::apple(property = "paragraphSpacingBefore", set)
     )]
-    pub fn remove_items(
-        &self,
-        indexes: &IndexSet,
-        parent: Option<&NsObject>,
-        animation_options: NsTableViewAnimationOptions,
-    ) {
-        let _ = (indexes, parent, animation_options);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSOutlineView.moveItem(at:inParent:to:inParent:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "moveItem(at:inParent:to:inParent:)")
-    )]
-    pub fn move_item(
-        &self,
-        from_index: isize,
-        old_parent: Option<&NsObject>,
-        to_index: isize,
-        new_parent: Option<&NsObject>,
-    ) {
-        let _ = (from_index, old_parent, to_index, new_parent);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSOutlineView.userInterfaceLayoutDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "userInterfaceLayoutDirection")
-    )]
-    pub fn user_interface_layout_direction(&self) -> NsUserInterfaceLayoutDirection {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSOutlineView.userInterfaceLayoutDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "userInterfaceLayoutDirection", set)
-    )]
-    pub fn set_user_interface_layout_direction(&self, value: NsUserInterfaceLayoutDirection) {
+    pub fn set_paragraph_spacing_before(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSOutlineView.stronglyReferencesItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stronglyReferencesItems"))]
-    pub fn strongly_references_items(&self) -> bool {
+    /// `AppKit.NSMutableParagraphStyle.hyphenationFactor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hyphenationFactor"))]
+    pub fn hyphenation_factor(&self) -> f32 {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSOutlineView.stronglyReferencesItems`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "stronglyReferencesItems", set)
-    )]
-    pub fn set_strongly_references_items(&self, value: bool) {
+    /// Sets `AppKit.NSMutableParagraphStyle.hyphenationFactor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hyphenationFactor", set))]
+    pub fn set_hyphenation_factor(&self, value: f32) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSOutlineView.disclosureButtonIdentifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "disclosureButtonIdentifier")
-    )]
-    pub fn disclosure_button_identifier(main: MainThread) -> NsUserInterfaceItemIdentifier {
-        main.never()
+    /// `AppKit.NSMutableParagraphStyle.usesDefaultHyphenation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesDefaultHyphenation"))]
+    pub fn uses_default_hyphenation(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSOutlineView.showHideButtonIdentifier`.
+    /// Sets `AppKit.NSMutableParagraphStyle.usesDefaultHyphenation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "showHideButtonIdentifier")
+        rydshift_tool::apple(property = "usesDefaultHyphenation", set)
     )]
-    pub fn show_hide_button_identifier(main: MainThread) -> NsUserInterfaceItemIdentifier {
-        main.never()
+    pub fn set_uses_default_hyphenation(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSOutlineView.selectionDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "selectionDidChangeNotification")
-    )]
-    pub fn selection_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSMutableParagraphStyle.tabStops`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabStops"))]
+    pub fn tab_stops(&self) -> Option<Vec<NsTextTab>> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMutableParagraphStyle.tabStops`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabStops", set))]
+    pub fn set_tab_stops(&self, value: Option<&[&NsTextTab]>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMutableParagraphStyle.defaultTabInterval`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultTabInterval"))]
+    pub fn default_tab_interval(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMutableParagraphStyle.defaultTabInterval`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultTabInterval", set))]
+    pub fn set_default_tab_interval(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
     }
 }
 
-impl NsOutlineView {
-    /// `AppKit.NSOutlineView.columnDidMoveNotification`.
+impl NsMutableParagraphStyle {
+    /// `AppKit.NSMutableParagraphStyle.allowsDefaultTighteningForTruncation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "columnDidMoveNotification")
+        rydshift_tool::apple(property = "allowsDefaultTighteningForTruncation")
     )]
-    pub fn column_did_move_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn allows_default_tightening_for_truncation(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSOutlineView.columnDidResizeNotification`.
+    /// Sets `AppKit.NSMutableParagraphStyle.allowsDefaultTighteningForTruncation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "columnDidResizeNotification")
+        rydshift_tool::apple(property = "allowsDefaultTighteningForTruncation", set)
     )]
-    pub fn column_did_resize_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn set_allows_default_tightening_for_truncation(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSOutlineView.selectionIsChangingNotification`.
+    /// `AppKit.NSMutableParagraphStyle.lineBreakStrategy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakStrategy"))]
+    pub fn line_break_strategy(&self) -> NsParagraphStyleLineBreakStrategy {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMutableParagraphStyle.lineBreakStrategy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakStrategy", set))]
+    pub fn set_line_break_strategy(&self, value: NsParagraphStyleLineBreakStrategy) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMutableParagraphStyle.textLists`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textLists"))]
+    pub fn text_lists(&self) -> Vec<NsTextList> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMutableParagraphStyle.textLists`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textLists", set))]
+    pub fn set_text_lists(&self, value: &[&NsTextList]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMutableParagraphStyle.addTabStop(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addTabStop(_:)"))]
+    pub fn add_tab_stop(&self, an_object: &NsTextTab) {
+        let _ = an_object;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMutableParagraphStyle.removeTabStop(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeTabStop(_:)"))]
+    pub fn remove_tab_stop(&self, an_object: &NsTextTab) {
+        let _ = an_object;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMutableParagraphStyle.setParagraphStyle(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setParagraphStyle(_:)"))]
+    pub fn set_paragraph_style(&self, obj: &NsParagraphStyle) {
+        let _ = obj;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMutableParagraphStyle.alignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment"))]
+    pub fn alignment(&self) -> NsTextAlignment {
+        match self.absent {}
+    }
+}
+
+impl NsMutableParagraphStyle {
+    /// Sets `AppKit.NSMutableParagraphStyle.alignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment", set))]
+    pub fn set_alignment(&self, value: NsTextAlignment) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMutableParagraphStyle.tighteningFactorForTruncation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "selectionIsChangingNotification")
+        rydshift_tool::apple(property = "tighteningFactorForTruncation")
     )]
-    pub fn selection_is_changing_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn tightening_factor_for_truncation(&self) -> f32 {
+        match self.absent {}
     }
 
-    /// `AppKit.NSOutlineView.itemWillExpandNotification`.
+    /// Sets `AppKit.NSMutableParagraphStyle.tighteningFactorForTruncation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "itemWillExpandNotification")
+        rydshift_tool::apple(property = "tighteningFactorForTruncation", set)
     )]
-    pub fn item_will_expand_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn set_tightening_factor_for_truncation(&self, value: f32) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSOutlineView.itemDidExpandNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "itemDidExpandNotification")
-    )]
-    pub fn item_did_expand_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSMutableParagraphStyle.textBlocks`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textBlocks"))]
+    pub fn text_blocks(&self) -> Vec<NsTextBlock> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSOutlineView.itemWillCollapseNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "itemWillCollapseNotification")
-    )]
-    pub fn item_will_collapse_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// Sets `AppKit.NSMutableParagraphStyle.textBlocks`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textBlocks", set))]
+    pub fn set_text_blocks(&self, value: &[&NsTextBlock]) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSOutlineView.itemDidCollapseNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "itemDidCollapseNotification")
-    )]
-    pub fn item_did_collapse_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSMutableParagraphStyle.headerLevel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerLevel"))]
+    pub fn header_level(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `AppKit.NSOutlineView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsOutlineView {
-        let _ = frame_rect;
-        main.never()
+    /// Sets `AppKit.NSMutableParagraphStyle.headerLevel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerLevel", set))]
+    pub fn set_header_level(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSOutlineView.init(coder:)`.
+    /// `AppKit.NSMutableParagraphStyle.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsOutlineView> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsMutableParagraphStyle> {
         let _ = coder;
-        main.never()
+        platform.never()
     }
 
-    /// `AppKit.NSOutlineView.init()`.
+    /// `AppKit.NSMutableParagraphStyle.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsOutlineView {
-        main.never()
+    pub fn new(platform: Platform) -> NsMutableParagraphStyle {
+        platform.never()
     }
-}
-
-/// `any AppKit.NSOutlineViewDataSource`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "AppKit.NSOutlineViewDataSource")
-)]
-pub struct AnyNsOutlineViewDataSource {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AnyNsOutlineViewDataSource {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl AnyNsOutlineViewDataSource {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsOutlineViewDataSource) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyNsOutlineViewDataSource {
-    /// An object that conforms to `AppKit.NSOutlineViewDataSource` by `value`'s impl of `NsOutlineViewDataSource`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: NsOutlineViewDataSource>(
-        main: MainThread,
-        value: T,
-    ) -> AnyNsOutlineViewDataSource {
-        let _ = value;
-        main.never()
-    }
-}
-
-/// `AppKit.NSOutlineViewDataSource`, which a type conforms to through an adapter: `AnyNsOutlineViewDataSource::new`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(adapter = "AppKit.NSOutlineViewDataSource")
-)]
-pub trait NsOutlineViewDataSource: Sized + 'static {
-    optional_requirement!("outlineView(_:draggingSession:endedAt:operation:)" fn outline_view_dragging_session_ended_at_operation(&self, main: MainThread, outline_view: NsOutlineView, session: NsDraggingSession, screen_point: CgPoint, operation: NsDragOperation));
-    optional_requirement!("outlineView(_:sortDescriptorsDidChange:)" fn outline_view_sort_descriptors_did_change(&self, main: MainThread, outline_view: NsOutlineView, old_descriptors: Vec<NsSortDescriptor>));
-    optional_requirement!("outlineView(_:updateDraggingItemsForDrag:)" fn outline_view_update_dragging_items_for_drag(&self, main: MainThread, outline_view: NsOutlineView, dragging_info: AnyNsDraggingInfo));
 }

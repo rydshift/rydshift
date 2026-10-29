@@ -3,149 +3,184 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTableViewController {
-    /// `UIKit.UITableViewController.tableView(_:leadingSwipeActionsConfigurationForRowAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:leadingSwipeActionsConfigurationForRowAt:)")
-    )]
-    pub fn table_view_leading_swipe_actions_configuration_for_row_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) -> Option<UiSwipeActionsConfiguration> {
-        let _ = (table_view, index_path);
+impl UiTabBarItemPositioning {
+    /// `UIKit.UITabBar.ItemPositioning.automatic`.
+    pub const AUTOMATIC: UiTabBarItemPositioning = UiTabBarItemPositioning(0);
+
+    /// `UIKit.UITabBar.ItemPositioning.fill`.
+    pub const FILL: UiTabBarItemPositioning = UiTabBarItemPositioning(1);
+
+    /// `UIKit.UITabBar.ItemPositioning.centered`.
+    pub const CENTERED: UiTabBarItemPositioning = UiTabBarItemPositioning(2);
+}
+
+/// `UIKit.UITabBarItemStateAppearance`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UITabBarItemStateAppearance", main_actor)
+)]
+pub struct UiTabBarItemStateAppearance {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTabBarItemStateAppearance {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiTabBarItemStateAppearance {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:trailingSwipeActionsConfigurationForRowAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:trailingSwipeActionsConfigurationForRowAt:)")
-    )]
-    pub fn table_view_trailing_swipe_actions_configuration_for_row_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) -> Option<UiSwipeActionsConfiguration> {
-        let _ = (table_view, index_path);
+    /// The value, where `object` is a `UIKit.UITabBarItemStateAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTabBarItemStateAppearance> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTabBarItemStateAppearance) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiTabBarItemStateAppearance {
+    /// `UIKit.UITabBarItemStateAppearance.titlePositionAdjustment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titlePositionAdjustment"))]
+    pub fn title_position_adjustment(&self) -> UiOffset {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:shouldIndentWhileEditingRowAt:)`.
+    /// Sets `UIKit.UITabBarItemStateAppearance.titlePositionAdjustment`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:shouldIndentWhileEditingRowAt:)")
+        rydshift_tool::apple(property = "titlePositionAdjustment", set)
     )]
-    pub fn table_view_should_indent_while_editing_row_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) -> bool {
-        let _ = (table_view, index_path);
+    pub fn set_title_position_adjustment(&self, value: UiOffset) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:willBeginEditingRowAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:willBeginEditingRowAt:)")
-    )]
-    pub fn table_view_will_begin_editing_row_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) {
-        let _ = (table_view, index_path);
+    /// `UIKit.UITabBarItemStateAppearance.iconColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "iconColor"))]
+    pub fn icon_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:didEndEditingRowAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:didEndEditingRowAt:)")
-    )]
-    pub fn table_view_did_end_editing_row_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: Option<&IndexPath>,
-    ) {
-        let _ = (table_view, index_path);
+    /// Sets `UIKit.UITabBarItemStateAppearance.iconColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "iconColor", set))]
+    pub fn set_icon_color(&self, value: Option<&UiColor>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:targetIndexPathForMoveFromRowAt:toProposedIndexPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "tableView(_:targetIndexPathForMoveFromRowAt:toProposedIndexPath:)"
-        )
-    )]
-    pub fn table_view_target_index_path_for_move_from_row_at_to_proposed_index_path(
-        &self,
-        table_view: &UiTableView,
-        source_index_path: &IndexPath,
-        proposed_destination_index_path: &IndexPath,
-    ) -> IndexPath {
-        let _ = (
-            table_view,
-            source_index_path,
-            proposed_destination_index_path,
-        );
+    /// `UIKit.UITabBarItemStateAppearance.badgePositionAdjustment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "badgePositionAdjustment"))]
+    pub fn badge_position_adjustment(&self) -> UiOffset {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:indentationLevelForRowAt:)`.
+    /// Sets `UIKit.UITabBarItemStateAppearance.badgePositionAdjustment`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:indentationLevelForRowAt:)")
+        rydshift_tool::apple(property = "badgePositionAdjustment", set)
     )]
-    pub fn table_view_indentation_level_for_row_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) -> isize {
-        let _ = (table_view, index_path);
+    pub fn set_badge_position_adjustment(&self, value: UiOffset) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:canFocusRowAt:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tableView(_:canFocusRowAt:)"))]
-    pub fn table_view_can_focus_row_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) -> bool {
-        let _ = (table_view, index_path);
+    /// `UIKit.UITabBarItemStateAppearance.badgeBackgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "badgeBackgroundColor"))]
+    pub fn badge_background_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:shouldUpdateFocusIn:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:shouldUpdateFocusIn:)")
-    )]
-    pub fn table_view_should_update_focus_in(
-        &self,
-        table_view: &UiTableView,
-        context: &UiTableViewFocusUpdateContext,
-    ) -> bool {
-        let _ = (table_view, context);
+    /// Sets `UIKit.UITabBarItemStateAppearance.badgeBackgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "badgeBackgroundColor", set))]
+    pub fn set_badge_background_color(&self, value: Option<&UiColor>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:didUpdateFocusIn:with:)`.
+    /// `UIKit.UITabBarItemStateAppearance.badgeTitlePositionAdjustment`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:didUpdateFocusIn:with:)")
+        rydshift_tool::apple(property = "badgeTitlePositionAdjustment")
     )]
-    pub fn table_view_did_update_focus_in_with(
-        &self,
-        table_view: &UiTableView,
-        context: &UiTableViewFocusUpdateContext,
-        coordinator: &UiFocusAnimationCoordinator,
-    ) {
-        let _ = (table_view, context, coordinator);
+    pub fn badge_title_position_adjustment(&self) -> UiOffset {
         match self.absent {}
     }
+
+    /// Sets `UIKit.UITabBarItemStateAppearance.badgeTitlePositionAdjustment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "badgeTitlePositionAdjustment", set)
+    )]
+    pub fn set_badge_title_position_adjustment(&self, value: UiOffset) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl UiTabBarItemStateAppearance {
+    /// `UIKit.UITabBarItemStateAppearance.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTabBarItemStateAppearance {
+        main.never()
+    }
+}
+
+/// `UIKit.UITabBarItem.SystemItem`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UITabBarItem.SystemItem"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTabBarItemSystemItem(pub isize);
+
+impl UiTabBarItemSystemItem {
+    /// `UIKit.UITabBarItem.SystemItem.more`.
+    pub const MORE: UiTabBarItemSystemItem = UiTabBarItemSystemItem(0);
+
+    /// `UIKit.UITabBarItem.SystemItem.favorites`.
+    pub const FAVORITES: UiTabBarItemSystemItem = UiTabBarItemSystemItem(1);
+
+    /// `UIKit.UITabBarItem.SystemItem.featured`.
+    pub const FEATURED: UiTabBarItemSystemItem = UiTabBarItemSystemItem(2);
+
+    /// `UIKit.UITabBarItem.SystemItem.topRated`.
+    pub const TOP_RATED: UiTabBarItemSystemItem = UiTabBarItemSystemItem(3);
+
+    /// `UIKit.UITabBarItem.SystemItem.recents`.
+    pub const RECENTS: UiTabBarItemSystemItem = UiTabBarItemSystemItem(4);
+
+    /// `UIKit.UITabBarItem.SystemItem.contacts`.
+    pub const CONTACTS: UiTabBarItemSystemItem = UiTabBarItemSystemItem(5);
+
+    /// `UIKit.UITabBarItem.SystemItem.history`.
+    pub const HISTORY: UiTabBarItemSystemItem = UiTabBarItemSystemItem(6);
+
+    /// `UIKit.UITabBarItem.SystemItem.bookmarks`.
+    pub const BOOKMARKS: UiTabBarItemSystemItem = UiTabBarItemSystemItem(7);
+
+    /// `UIKit.UITabBarItem.SystemItem.search`.
+    pub const SEARCH: UiTabBarItemSystemItem = UiTabBarItemSystemItem(8);
+
+    /// `UIKit.UITabBarItem.SystemItem.downloads`.
+    pub const DOWNLOADS: UiTabBarItemSystemItem = UiTabBarItemSystemItem(9);
+
+    /// `UIKit.UITabBarItem.SystemItem.mostRecent`.
+    pub const MOST_RECENT: UiTabBarItemSystemItem = UiTabBarItemSystemItem(10);
+
+    /// `UIKit.UITabBarItem.SystemItem.mostViewed`.
+    pub const MOST_VIEWED: UiTabBarItemSystemItem = UiTabBarItemSystemItem(11);
 }

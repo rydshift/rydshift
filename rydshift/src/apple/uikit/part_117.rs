@@ -3,90 +3,136 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCollectionViewCompositionalLayoutConfiguration {
-    /// `UIKit.UICollectionViewCompositionalLayoutConfiguration.scrollDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollDirection"))]
-    pub fn scroll_direction(&self) -> UiCollectionViewScrollDirection {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionViewCompositionalLayoutConfiguration.scrollDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollDirection", set))]
-    pub fn set_scroll_direction(&self, value: UiCollectionViewScrollDirection) {
+impl UiCollectionViewCell {
+    /// Sets `UIKit.UICollectionViewCell.isSelected`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected", set))]
+    pub fn set_is_selected(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewCompositionalLayoutConfiguration.interSectionSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "interSectionSpacing"))]
-    pub fn inter_section_spacing(&self) -> f64 {
+    /// `UIKit.UICollectionViewCell.isHighlighted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted"))]
+    pub fn is_highlighted(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICollectionViewCompositionalLayoutConfiguration.interSectionSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "interSectionSpacing", set))]
-    pub fn set_inter_section_spacing(&self, value: f64) {
+    /// Sets `UIKit.UICollectionViewCell.isHighlighted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted", set))]
+    pub fn set_is_highlighted(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewCompositionalLayoutConfiguration.boundarySupplementaryItems`.
+    /// `UIKit.UICollectionViewCell.dragStateDidChange(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dragStateDidChange(_:)"))]
+    pub fn drag_state_did_change(&self, drag_state: UiCollectionViewCellDragState) {
+        let _ = drag_state;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewCell.automaticallyUpdatesBackgroundConfiguration`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "boundarySupplementaryItems")
+        rydshift_tool::apple(property = "automaticallyUpdatesBackgroundConfiguration")
     )]
-    pub fn boundary_supplementary_items(&self) -> Vec<NsCollectionLayoutBoundarySupplementaryItem> {
+    pub fn automatically_updates_background_configuration(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICollectionViewCompositionalLayoutConfiguration.boundarySupplementaryItems`.
+    /// Sets `UIKit.UICollectionViewCell.automaticallyUpdatesBackgroundConfiguration`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "boundarySupplementaryItems", set)
+        rydshift_tool::apple(property = "automaticallyUpdatesBackgroundConfiguration", set)
     )]
-    pub fn set_boundary_supplementary_items(
-        &self,
-        value: &[&NsCollectionLayoutBoundarySupplementaryItem],
-    ) {
+    pub fn set_automatically_updates_background_configuration(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewCompositionalLayoutConfiguration.contentInsetsReference`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentInsetsReference"))]
-    pub fn content_insets_reference(&self) -> UiContentInsetsReference {
+    /// `UIKit.UICollectionViewCell.backgroundView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundView"))]
+    pub fn background_view(&self) -> Option<UiView> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICollectionViewCompositionalLayoutConfiguration.contentInsetsReference`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "contentInsetsReference", set)
-    )]
-    pub fn set_content_insets_reference(&self, value: UiContentInsetsReference) {
+    /// Sets `UIKit.UICollectionViewCell.backgroundView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundView", set))]
+    pub fn set_background_view(&self, value: Option<&UiView>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewCompositionalLayoutConfiguration.init()`.
+    /// `UIKit.UICollectionViewCell.selectedBackgroundView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedBackgroundView"))]
+    pub fn selected_background_view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICollectionViewCell.selectedBackgroundView`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "selectedBackgroundView", set)
+    )]
+    pub fn set_selected_background_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl UiCollectionViewCell {
+    /// `UIKit.UICollectionViewCell.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiCollectionViewCell {
+        let _ = frame;
+        main.never()
+    }
+
+    /// `UIKit.UICollectionViewCell.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiCollectionViewCell> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UICollectionViewCell.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCollectionViewCompositionalLayoutConfiguration {
+    pub fn new(main: MainThread) -> UiCollectionViewCell {
         main.never()
     }
 }
 
-/// `UIKit.UICollectionViewController`.
+/// `UIKit.UICollectionViewCell.DragState`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UICollectionViewController", main_actor)
+    rydshift_tool::apple(raw = "UIKit.UICollectionViewCell.DragState")
 )]
-pub struct UiCollectionViewController {
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiCollectionViewCellDragState(pub isize);
+
+impl UiCollectionViewCellDragState {
+    /// `UIKit.UICollectionViewCell.DragState.none`.
+    pub const NONE: UiCollectionViewCellDragState = UiCollectionViewCellDragState(0);
+
+    /// `UIKit.UICollectionViewCell.DragState.lifting`.
+    pub const LIFTING: UiCollectionViewCellDragState = UiCollectionViewCellDragState(1);
+
+    /// `UIKit.UICollectionViewCell.DragState.dragging`.
+    pub const DRAGGING: UiCollectionViewCellDragState = UiCollectionViewCellDragState(2);
+}
+
+/// `UIKit.UICollectionViewCompositionalLayout`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UICollectionViewCompositionalLayout", main_actor)
+)]
+pub struct UiCollectionViewCompositionalLayout {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiCollectionViewController {
+impl Clone for UiCollectionViewCompositionalLayout {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -94,16 +140,10 @@ impl Clone for UiCollectionViewController {
     }
 }
 
-impl UiCollectionViewController {
-    /// The value as a `UIKit.UIViewController`, a class it descends from.
+impl UiCollectionViewCompositionalLayout {
+    /// The value as a `UIKit.UICollectionViewLayout`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view_controller(&self) -> UiViewController {
-        match self.absent {}
-    }
-
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
+    pub fn as_ui_collection_view_layout(&self) -> UiCollectionViewLayout {
         match self.absent {}
     }
 
@@ -113,104 +153,17 @@ impl UiCollectionViewController {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UICollectionViewController`.
+    /// The value, where `object` is a `UIKit.UICollectionViewCompositionalLayout`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiCollectionViewController> {
+    pub fn downcast(object: &NsObject) -> Option<UiCollectionViewCompositionalLayout> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiCollectionViewController) -> bool {
+    pub fn identical(&self, other: &UiCollectionViewCompositionalLayout) -> bool {
         let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiCollectionViewController {
-    /// `UIKit.UICollectionViewController.init(collectionViewLayout:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(collectionViewLayout:)"))]
-    pub fn with_collection_view_layout(
-        main: MainThread,
-        layout: &UiCollectionViewLayout,
-    ) -> UiCollectionViewController {
-        let _ = layout;
-        main.never()
-    }
-
-    /// `UIKit.UICollectionViewController.init(nibName:bundle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
-    pub fn with_nib_name_bundle(
-        main: MainThread,
-        nib_name_or_nil: Option<&str>,
-        nib_bundle_or_nil: Option<&Bundle>,
-    ) -> UiCollectionViewController {
-        let _ = (nib_name_or_nil, nib_bundle_or_nil);
-        main.never()
-    }
-
-    /// `UIKit.UICollectionViewController.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiCollectionViewController> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UICollectionViewController.collectionView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionView"))]
-    pub fn collection_view(&self) -> Option<UiCollectionView> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionViewController.collectionView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionView", set))]
-    pub fn set_collection_view(&self, value: Option<&UiCollectionView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewController.clearsSelectionOnViewWillAppear`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "clearsSelectionOnViewWillAppear")
-    )]
-    pub fn clears_selection_on_view_will_appear(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionViewController.clearsSelectionOnViewWillAppear`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "clearsSelectionOnViewWillAppear", set)
-    )]
-    pub fn set_clears_selection_on_view_will_appear(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewController.useLayoutToLayoutNavigationTransitions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "useLayoutToLayoutNavigationTransitions")
-    )]
-    pub fn use_layout_to_layout_navigation_transitions(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionViewController.useLayoutToLayoutNavigationTransitions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "useLayoutToLayoutNavigationTransitions", set)
-    )]
-    pub fn set_use_layout_to_layout_navigation_transitions(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewController.collectionViewLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionViewLayout"))]
-    pub fn collection_view_layout(&self) -> UiCollectionViewLayout {
         match self.absent {}
     }
 }

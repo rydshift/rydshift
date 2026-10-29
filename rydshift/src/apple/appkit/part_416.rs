@@ -3,224 +3,221 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTableView {
-    /// `AppKit.NSTableView.usesAlternatingRowBackgroundColors`.
+impl NsTabViewController {
+    /// `AppKit.NSTabViewController.toolbar(_:itemForItemIdentifier:willBeInsertedIntoToolbar:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "usesAlternatingRowBackgroundColors")
+        rydshift_tool::apple(
+            method = "toolbar(_:itemForItemIdentifier:willBeInsertedIntoToolbar:)"
+        )
     )]
-    pub fn uses_alternating_row_background_colors(&self) -> bool {
+    pub fn toolbar_item_for_item_identifier_will_be_inserted_into_toolbar(
+        &self,
+        toolbar: &NsToolbar,
+        item_identifier: &NsToolbarItemIdentifier,
+        flag: bool,
+    ) -> Option<NsToolbarItem> {
+        let _ = (toolbar, item_identifier, flag);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTableView.usesAlternatingRowBackgroundColors`.
+    /// `AppKit.NSTabViewController.toolbarDefaultItemIdentifiers(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "usesAlternatingRowBackgroundColors", set)
+        rydshift_tool::apple(method = "toolbarDefaultItemIdentifiers(_:)")
     )]
-    pub fn set_uses_alternating_row_background_colors(&self, value: bool) {
-        let _ = value;
+    pub fn toolbar_default_item_identifiers(
+        &self,
+        toolbar: &NsToolbar,
+    ) -> Vec<NsToolbarItemIdentifier> {
+        let _ = toolbar;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
-    pub fn background_color(&self) -> NsColor {
+    /// `AppKit.NSTabViewController.toolbarAllowedItemIdentifiers(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "toolbarAllowedItemIdentifiers(_:)")
+    )]
+    pub fn toolbar_allowed_item_identifiers(
+        &self,
+        toolbar: &NsToolbar,
+    ) -> Vec<NsToolbarItemIdentifier> {
+        let _ = toolbar;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTableView.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
-    pub fn set_background_color(&self, value: &NsColor) {
-        let _ = value;
+    /// `AppKit.NSTabViewController.toolbarSelectableItemIdentifiers(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "toolbarSelectableItemIdentifiers(_:)")
+    )]
+    pub fn toolbar_selectable_item_identifiers(
+        &self,
+        toolbar: &NsToolbar,
+    ) -> Vec<NsToolbarItemIdentifier> {
+        let _ = toolbar;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.gridColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gridColor"))]
-    pub fn grid_color(&self) -> NsColor {
+    /// `AppKit.NSTabViewController.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsTabViewController> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSTabViewController.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsTabViewController {
+        main.never()
+    }
+
+    /// `AppKit.NSTabViewController.tabViewDidChangeNumberOfTabViewItems(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tabViewDidChangeNumberOfTabViewItems(_:)")
+    )]
+    pub fn tab_view_did_change_number_of_tab_view_items(&self, tab_view: &NsTabView) {
+        let _ = tab_view;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTableView.gridColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gridColor", set))]
-    pub fn set_grid_color(&self, value: &NsColor) {
-        let _ = value;
+    /// `AppKit.NSTabViewController.toolbar(_:itemIdentifier:canBeInsertedAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "toolbar(_:itemIdentifier:canBeInsertedAt:)")
+    )]
+    pub fn toolbar_item_identifier_can_be_inserted_at(
+        &self,
+        toolbar: &NsToolbar,
+        item_identifier: &NsToolbarItemIdentifier,
+        index: isize,
+    ) -> bool {
+        let _ = (toolbar, item_identifier, index);
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.rowSizeStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowSizeStyle"))]
-    pub fn row_size_style(&self) -> NsTableViewRowSizeStyle {
+    /// `AppKit.NSTabViewController.toolbarWillAddItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toolbarWillAddItem(_:)"))]
+    pub fn toolbar_will_add_item(&self, notification: &Notification) {
+        let _ = notification;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTableView.rowSizeStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowSizeStyle", set))]
-    pub fn set_row_size_style(&self, value: NsTableViewRowSizeStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.effectiveRowSizeStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "effectiveRowSizeStyle"))]
-    pub fn effective_row_size_style(&self) -> NsTableViewRowSizeStyle {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.rowHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowHeight"))]
-    pub fn row_height(&self) -> f64 {
+    /// `AppKit.NSTabViewController.toolbarDidRemoveItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toolbarDidRemoveItem(_:)"))]
+    pub fn toolbar_did_remove_item(&self, notification: &Notification) {
+        let _ = notification;
         match self.absent {}
     }
 }
 
-impl NsTableView {
-    /// Sets `AppKit.NSTableView.rowHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowHeight", set))]
-    pub fn set_row_height(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
+/// `AppKit.NSTabViewController.TabStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSTabViewController.TabStyle")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTabViewControllerTabStyle(pub isize);
 
-    /// `AppKit.NSTableView.noteHeightOfRows(withIndexesChanged:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "noteHeightOfRows(withIndexesChanged:)")
-    )]
-    pub fn note_height_of_rows(&self, index_set: &IndexSet) {
-        let _ = index_set;
-        match self.absent {}
-    }
+impl NsTabViewControllerTabStyle {
+    /// `AppKit.NSTabViewController.TabStyle.segmentedControlOnTop`.
+    pub const SEGMENTED_CONTROL_ON_TOP: NsTabViewControllerTabStyle =
+        NsTabViewControllerTabStyle(0);
 
-    /// `AppKit.NSTableView.tableColumns`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableColumns"))]
-    pub fn table_columns(&self) -> Vec<NsTableColumn> {
-        match self.absent {}
-    }
+    /// `AppKit.NSTabViewController.TabStyle.segmentedControlOnBottom`.
+    pub const SEGMENTED_CONTROL_ON_BOTTOM: NsTabViewControllerTabStyle =
+        NsTabViewControllerTabStyle(1);
 
-    /// `AppKit.NSTableView.numberOfColumns`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfColumns"))]
-    pub fn number_of_columns(&self) -> isize {
-        match self.absent {}
-    }
+    /// `AppKit.NSTabViewController.TabStyle.toolbar`.
+    pub const TOOLBAR: NsTabViewControllerTabStyle = NsTabViewControllerTabStyle(2);
 
-    /// `AppKit.NSTableView.numberOfRows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfRows"))]
-    pub fn number_of_rows(&self) -> isize {
-        match self.absent {}
-    }
+    /// `AppKit.NSTabViewController.TabStyle.unspecified`.
+    pub const UNSPECIFIED: NsTabViewControllerTabStyle = NsTabViewControllerTabStyle(-1);
+}
 
-    /// `AppKit.NSTableView.addTableColumn(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addTableColumn(_:)"))]
-    pub fn add_table_column(&self, table_column: &NsTableColumn) {
-        let _ = table_column;
-        match self.absent {}
-    }
+/// `any AppKit.NSTabViewDelegate`.
+#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSTabViewDelegate"))]
+pub struct AnyNsTabViewDelegate {
+    pub(crate) absent: Absent,
+}
 
-    /// `AppKit.NSTableView.removeTableColumn(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeTableColumn(_:)"))]
-    pub fn remove_table_column(&self, table_column: &NsTableColumn) {
-        let _ = table_column;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.moveColumn(_:toColumn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveColumn(_:toColumn:)"))]
-    pub fn move_column(&self, old_index: isize, new_index: isize) {
-        let _ = (old_index, new_index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.column(withIdentifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "column(withIdentifier:)"))]
-    pub fn column_with_identifier(&self, identifier: &NsUserInterfaceItemIdentifier) -> isize {
-        let _ = identifier;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.tableColumn(withIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableColumn(withIdentifier:)")
-    )]
-    pub fn table_column(
-        &self,
-        identifier: &NsUserInterfaceItemIdentifier,
-    ) -> Option<NsTableColumn> {
-        let _ = identifier;
+impl Clone for AnyNsTabViewDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsTableView {
-    /// `AppKit.NSTableView.tile()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tile()"))]
-    pub fn tile(&self) {
+impl AnyNsTabViewDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsTabViewDelegate) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `AppKit.NSTableView.sizeToFit()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeToFit()"))]
-    pub fn size_to_fit(&self) {
-        match self.absent {}
+impl AnyNsTabViewDelegate {
+    /// An object that conforms to `AppKit.NSTabViewDelegate` by `value`'s impl of `NsTabViewDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsTabViewDelegate>(main: MainThread, value: T) -> AnyNsTabViewDelegate {
+        let _ = value;
+        main.never()
     }
+}
 
-    /// `AppKit.NSTableView.sizeLastColumnToFit()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeLastColumnToFit()"))]
-    pub fn size_last_column_to_fit(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.scrollRowToVisible(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollRowToVisible(_:)"))]
-    pub fn scroll_row_to_visible(&self, row: isize) {
-        let _ = row;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.scrollColumnToVisible(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollColumnToVisible(_:)"))]
-    pub fn scroll_column_to_visible(&self, column: isize) {
-        let _ = column;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.reloadData()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadData()"))]
-    pub fn reload_data(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.noteNumberOfRowsChanged()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "noteNumberOfRowsChanged()"))]
-    pub fn note_number_of_rows_changed(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.reloadData(forRowIndexes:columnIndexes:)`.
+/// `AppKit.NSTabViewDelegate`, which a type conforms to through an adapter: `AnyNsTabViewDelegate::new`.
+#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "AppKit.NSTabViewDelegate"))]
+pub trait NsTabViewDelegate: Sized + 'static {
+    /// `AppKit.NSTabViewDelegate.tabViewDidChangeNumberOfTabViewItems(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "reloadData(forRowIndexes:columnIndexes:)")
+        rydshift_tool::apple(requirement = "tabViewDidChangeNumberOfTabViewItems(_:)")
     )]
-    pub fn reload_data_for_row_indexes_column_indexes(
+    fn tab_view_did_change_number_of_tab_view_items(&self, main: MainThread, tab_view: NsTabView) {
+        let _ = tab_view;
+        main.never()
+    }
+
+    /// `AppKit.NSTabViewDelegate.tabView(_:didSelect:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "tabView(_:didSelect:)"))]
+    fn tab_view_did_select(
         &self,
-        row_indexes: &IndexSet,
-        column_indexes: &IndexSet,
+        main: MainThread,
+        tab_view: NsTabView,
+        tab_view_item: Option<NsTabViewItem>,
     ) {
-        let _ = (row_indexes, column_indexes);
-        match self.absent {}
+        let _ = (tab_view, tab_view_item);
+        main.never()
     }
 
-    /// `AppKit.NSTableView.editedColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editedColumn"))]
-    pub fn edited_column(&self) -> isize {
-        match self.absent {}
+    /// `AppKit.NSTabViewDelegate.tabView(_:shouldSelect:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "tabView(_:shouldSelect:)")
+    )]
+    fn tab_view_should_select(
+        &self,
+        main: MainThread,
+        tab_view: NsTabView,
+        tab_view_item: Option<NsTabViewItem>,
+    ) -> bool {
+        let _ = (tab_view, tab_view_item);
+        main.never()
     }
 
-    /// `AppKit.NSTableView.editedRow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editedRow"))]
-    pub fn edited_row(&self) -> isize {
-        match self.absent {}
+    /// `AppKit.NSTabViewDelegate.tabView(_:willSelect:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "tabView(_:willSelect:)"))]
+    fn tab_view_will_select(
+        &self,
+        main: MainThread,
+        tab_view: NsTabView,
+        tab_view_item: Option<NsTabViewItem>,
+    ) {
+        let _ = (tab_view, tab_view_item);
+        main.never()
     }
 }

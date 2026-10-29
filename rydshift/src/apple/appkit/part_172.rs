@@ -3,147 +3,198 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsDraggingItem {
-    /// `AppKit.NSDraggingItem.init(pasteboardWriter:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(pasteboardWriter:)"))]
-    pub fn with_pasteboard_writer(
-        platform: Platform,
-        pasteboard_writer: &AnyNsPasteboardWriting,
-    ) -> NsDraggingItem {
-        let _ = pasteboard_writer;
-        platform.never()
-    }
-
-    /// `AppKit.NSDraggingItem.draggingFrame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingFrame"))]
-    pub fn dragging_frame(&self) -> CgRect {
+impl NsDocumentController {
+    /// `AppKit.NSDocumentController.newDocument(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "newDocument(_:)"))]
+    pub fn new_document(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSDraggingItem.draggingFrame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingFrame", set))]
-    pub fn set_dragging_frame(&self, value: CgRect) {
+    /// `AppKit.NSDocumentController.openUntitledDocumentAndDisplay(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "openUntitledDocumentAndDisplay(_:)", throws)
+    )]
+    pub fn open_untitled_document_and_display(
+        &self,
+        display_document: bool,
+    ) -> Result<NsDocument, Error> {
+        let _ = display_document;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.makeUntitledDocument(ofType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeUntitledDocument(ofType:)", throws)
+    )]
+    pub fn make_untitled_document(&self, type_name: &str) -> Result<NsDocument, Error> {
+        let _ = type_name;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.openDocument(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "openDocument(_:)"))]
+    pub fn open_document(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.urlsFromRunningOpenPanel()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "urlsFromRunningOpenPanel()"))]
+    pub fn urls_from_running_open_panel(&self) -> Option<Vec<Url>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.runModalOpenPanel(_:forTypes:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "runModalOpenPanel(_:forTypes:)")
+    )]
+    pub fn run_modal_open_panel(&self, open_panel: &NsOpenPanel, types: Option<&[&str]>) -> isize {
+        let _ = (open_panel, types);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.beginOpenPanel(completionHandler:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "beginOpenPanel(completionHandler:)", callback = "main")
+    )]
+    pub fn begin_open_panel_completion_handler(
+        &self,
+        completion_handler: Box<dyn FnMut(Option<Vec<Url>>)>,
+    ) {
+        let _ = completion_handler;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.beginOpenPanel(_:forTypes:completionHandler:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "beginOpenPanel(_:forTypes:completionHandler:)",
+            callback = "main"
+        )
+    )]
+    pub fn begin_open_panel_for_types_completion_handler(
+        &self,
+        open_panel: &NsOpenPanel,
+        in_types: Option<&[&str]>,
+        completion_handler: Box<dyn FnMut(isize)>,
+    ) {
+        let _ = (open_panel, in_types, completion_handler);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.makeDocument(withContentsOf:ofType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeDocument(withContentsOf:ofType:)", throws)
+    )]
+    pub fn make_document_with_contents_of_of_type(
+        &self,
+        url: &Url,
+        type_name: &str,
+    ) -> Result<NsDocument, Error> {
+        let _ = (url, type_name);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.makeDocument(for:withContentsOf:ofType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeDocument(for:withContentsOf:ofType:)", throws)
+    )]
+    pub fn make_document_for_with_contents_of_of_type(
+        &self,
+        url_or_nil: Option<&Url>,
+        contents_url: &Url,
+        type_name: &str,
+    ) -> Result<NsDocument, Error> {
+        let _ = (url_or_nil, contents_url, type_name);
+        match self.absent {}
+    }
+}
+
+impl NsDocumentController {
+    /// `AppKit.NSDocumentController.autosavingDelay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosavingDelay"))]
+    pub fn autosaving_delay(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSDocumentController.autosavingDelay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosavingDelay", set))]
+    pub fn set_autosaving_delay(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSDraggingItem.setDraggingFrame(_:contents:)`.
+    /// `AppKit.NSDocumentController.saveAllDocuments(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "saveAllDocuments(_:)"))]
+    pub fn save_all_documents(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.hasEditedDocuments`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasEditedDocuments"))]
+    pub fn has_edited_documents(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.duplicateDocument(withContentsOf:copying:displayName:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setDraggingFrame(_:contents:)")
+        rydshift_tool::apple(
+            method = "duplicateDocument(withContentsOf:copying:displayName:)",
+            throws
+        )
     )]
-    pub fn set_dragging_frame_contents(&self, frame: CgRect, contents: Option<&NsObject>) {
-        let _ = (frame, contents);
+    pub fn duplicate_document(
+        &self,
+        url: &Url,
+        duplicate_by_copying: bool,
+        display_name_or_nil: Option<&str>,
+    ) -> Result<NsDocument, Error> {
+        let _ = (url, duplicate_by_copying, display_name_or_nil);
         match self.absent {}
     }
 
-    /// `AppKit.NSDraggingItem.imageComponents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageComponents"))]
-    pub fn image_components(&self) -> Option<Vec<NsDraggingImageComponent>> {
-        match self.absent {}
-    }
-}
-
-/// `AppKit.NSDraggingItemEnumerationOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSDraggingItemEnumerationOptions", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsDraggingItemEnumerationOptions(pub usize);
-
-impl std::ops::BitOr for NsDraggingItemEnumerationOptions {
-    type Output = NsDraggingItemEnumerationOptions;
-
-    fn bitor(self, other: NsDraggingItemEnumerationOptions) -> NsDraggingItemEnumerationOptions {
-        NsDraggingItemEnumerationOptions(self.0 | other.0)
-    }
-}
-
-impl NsDraggingItemEnumerationOptions {
-    /// `AppKit.NSDraggingItemEnumerationOptions.concurrent`.
-    pub const CONCURRENT: NsDraggingItemEnumerationOptions = NsDraggingItemEnumerationOptions(1);
-
-    /// `AppKit.NSDraggingItemEnumerationOptions.clearNonenumeratedImages`.
-    pub const CLEAR_NONENUMERATED_IMAGES: NsDraggingItemEnumerationOptions =
-        NsDraggingItemEnumerationOptions(65536);
-}
-
-/// `AppKit.NSDraggingItem.ImageComponentKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSDraggingItem.ImageComponentKey")
-)]
-pub struct NsDraggingItemImageComponentKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsDraggingItemImageComponentKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsDraggingItemImageComponentKey {
-    /// `AppKit.NSDraggingItem.ImageComponentKey.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> NsDraggingItemImageComponentKey {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `AppKit.NSDraggingItem.ImageComponentKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsDraggingItemImageComponentKey {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `AppKit.NSDraggingItem.ImageComponentKey.icon`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "icon"))]
-    pub fn icon(platform: Platform) -> NsDraggingItemImageComponentKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSDraggingItem.ImageComponentKey.label`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "label"))]
-    pub fn label(platform: Platform) -> NsDraggingItemImageComponentKey {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSDraggingSession`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSDraggingSession"))]
-pub struct NsDraggingSession {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsDraggingSession {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsDraggingSession {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `AppKit.NSDocumentController.allowsAutomaticShareMenu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsAutomaticShareMenu"))]
+    pub fn allows_automatic_share_menu(&self) -> bool {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSDraggingSession`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsDraggingSession> {
-        let _ = object;
-        None
+    /// `AppKit.NSDocumentController.standardShareMenuItem()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "standardShareMenuItem()"))]
+    pub fn standard_share_menu_item(&self) -> NsMenuItem {
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsDraggingSession) -> bool {
-        let _ = other;
+    /// `AppKit.NSDocumentController.maximumRecentDocumentCount`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "maximumRecentDocumentCount")
+    )]
+    pub fn maximum_recent_document_count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.clearRecentDocuments(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "clearRecentDocuments(_:)"))]
+    pub fn clear_recent_documents(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.noteNewRecentDocument(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "noteNewRecentDocument(_:)"))]
+    pub fn note_new_recent_document(&self, document: &NsDocument) {
+        let _ = document;
         match self.absent {}
     }
 }

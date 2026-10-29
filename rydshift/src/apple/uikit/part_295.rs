@@ -3,102 +3,109 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiPrintInteractionController {
-    /// `UIKit.UIPrintInteractionController.showsPaperSelectionForLoadedPapers`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "showsPaperSelectionForLoadedPapers")
-    )]
-    pub fn shows_paper_selection_for_loaded_papers(&self) -> bool {
+impl UiPopoverBackgroundView {
+    /// `UIKit.UIPopoverBackgroundView.arrowOffset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arrowOffset"))]
+    pub fn arrow_offset(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIPrintInteractionController.showsPaperSelectionForLoadedPapers`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "showsPaperSelectionForLoadedPapers", set)
-    )]
-    pub fn set_shows_paper_selection_for_loaded_papers(&self, value: bool) {
+    /// Sets `UIKit.UIPopoverBackgroundView.arrowOffset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arrowOffset", set))]
+    pub fn set_arrow_offset(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPrintInteractionController.showsPaperOrientation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsPaperOrientation"))]
-    pub fn shows_paper_orientation(&self) -> bool {
+    /// `UIKit.UIPopoverBackgroundView.arrowDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arrowDirection"))]
+    pub fn arrow_direction(&self) -> UiPopoverArrowDirection {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIPrintInteractionController.showsPaperOrientation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "showsPaperOrientation", set)
-    )]
-    pub fn set_shows_paper_orientation(&self, value: bool) {
+    /// Sets `UIKit.UIPopoverBackgroundView.arrowDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arrowDirection", set))]
+    pub fn set_arrow_direction(&self, value: UiPopoverArrowDirection) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPrintInteractionController.printPaper`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printPaper"))]
-    pub fn print_paper(&self) -> Option<UiPrintPaper> {
-        match self.absent {}
+    /// `UIKit.UIPopoverBackgroundView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiPopoverBackgroundView {
+        let _ = frame;
+        main.never()
     }
 
-    /// `UIKit.UIPrintInteractionController.printPageRenderer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printPageRenderer"))]
-    pub fn print_page_renderer(&self) -> Option<UiPrintPageRenderer> {
-        match self.absent {}
+    /// `UIKit.UIPopoverBackgroundView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiPopoverBackgroundView> {
+        let _ = coder;
+        main.never()
     }
 
-    /// Sets `UIKit.UIPrintInteractionController.printPageRenderer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printPageRenderer", set))]
-    pub fn set_print_page_renderer(&self, value: Option<&UiPrintPageRenderer>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintInteractionController.printFormatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printFormatter"))]
-    pub fn print_formatter(&self) -> Option<UiPrintFormatter> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPrintInteractionController.printFormatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printFormatter", set))]
-    pub fn set_print_formatter(&self, value: Option<&UiPrintFormatter>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintInteractionController.dismiss(animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dismiss(animated:)"))]
-    pub fn dismiss(&self, animated: bool) {
-        let _ = animated;
-        match self.absent {}
-    }
-}
-
-impl UiPrintInteractionController {
-    /// `UIKit.UIPrintInteractionController.init()`.
+    /// `UIKit.UIPopoverBackgroundView.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiPrintInteractionController {
+    pub fn new(main: MainThread) -> UiPopoverBackgroundView {
+        main.never()
+    }
+
+    /// `UIKit.UIPopoverBackgroundView.arrowBase()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "arrowBase()"))]
+    pub fn arrow_base(main: MainThread) -> f64 {
+        main.never()
+    }
+
+    /// `UIKit.UIPopoverBackgroundView.contentViewInsets()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "contentViewInsets()"))]
+    pub fn content_view_insets(main: MainThread) -> UiEdgeInsets {
+        main.never()
+    }
+
+    /// `UIKit.UIPopoverBackgroundView.arrowHeight()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "arrowHeight()"))]
+    pub fn arrow_height(main: MainThread) -> f64 {
         main.never()
     }
 }
 
-/// `any UIKit.UIPrintInteractionControllerDelegate`.
+/// `any UIKit.UIPopoverBackgroundViewMethods`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIPrintInteractionControllerDelegate", main_actor)
+    rydshift_tool::apple(protocol = "UIKit.UIPopoverBackgroundViewMethods")
 )]
-pub struct AnyUiPrintInteractionControllerDelegate {
+pub struct AnyUiPopoverBackgroundViewMethods {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyUiPopoverBackgroundViewMethods {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyUiPopoverBackgroundViewMethods {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiPopoverBackgroundViewMethods) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `any UIKit.UIPopoverControllerDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIPopoverControllerDelegate", main_actor)
+)]
+pub struct AnyUiPopoverControllerDelegate {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for AnyUiPrintInteractionControllerDelegate {
+impl Clone for AnyUiPopoverControllerDelegate {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -106,74 +113,77 @@ impl Clone for AnyUiPrintInteractionControllerDelegate {
     }
 }
 
-impl AnyUiPrintInteractionControllerDelegate {
+impl AnyUiPopoverControllerDelegate {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiPrintInteractionControllerDelegate) -> bool {
+    pub fn identical(&self, other: &AnyUiPopoverControllerDelegate) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl AnyUiPrintInteractionControllerDelegate {
-    /// An object that conforms to `UIKit.UIPrintInteractionControllerDelegate` by `value`'s impl of `UiPrintInteractionControllerDelegate`, holding `value` until
+impl AnyUiPopoverControllerDelegate {
+    /// An object that conforms to `UIKit.UIPopoverControllerDelegate` by `value`'s impl of `UiPopoverControllerDelegate`, holding `value` until
     /// the platform and Rust let go of it.
     #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiPrintInteractionControllerDelegate>(
+    pub fn new<T: UiPopoverControllerDelegate>(
         main: MainThread,
         value: T,
-    ) -> AnyUiPrintInteractionControllerDelegate {
+    ) -> AnyUiPopoverControllerDelegate {
         let _ = value;
         main.never()
     }
 }
 
-/// `UIKit.UIPrintInteractionControllerDelegate`, which a type conforms to through an adapter: `AnyUiPrintInteractionControllerDelegate::new`.
+/// `UIKit.UIPopoverControllerDelegate`, which a type conforms to through an adapter: `AnyUiPopoverControllerDelegate::new`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(adapter = "UIKit.UIPrintInteractionControllerDelegate")
+    rydshift_tool::apple(adapter = "UIKit.UIPopoverControllerDelegate")
 )]
-pub trait UiPrintInteractionControllerDelegate: Sized + 'static {
-    optional_requirement!("printInteractionController(_:choosePaper:)" fn print_interaction_controller(&self, main: MainThread, print_interaction_controller: UiPrintInteractionController, paper_list: Vec<UiPrintPaper>) -> UiPrintPaper);
-    optional_requirement!("printInteractionControllerDidDismissPrinterOptions(_:)" fn print_interaction_controller_did_dismiss_printer_options(&self, main: MainThread, print_interaction_controller: UiPrintInteractionController));
-    optional_requirement!("printInteractionControllerDidFinishJob(_:)" fn print_interaction_controller_did_finish_job(&self, main: MainThread, print_interaction_controller: UiPrintInteractionController));
-    optional_requirement!("printInteractionControllerDidPresentPrinterOptions(_:)" fn print_interaction_controller_did_present_printer_options(&self, main: MainThread, print_interaction_controller: UiPrintInteractionController));
-    optional_requirement!("printInteractionControllerParentViewController(_:)" fn print_interaction_controller_parent_view_controller(&self, main: MainThread, print_interaction_controller: UiPrintInteractionController) -> Option<UiViewController>);
-    optional_requirement!("printInteractionControllerWillDismissPrinterOptions(_:)" fn print_interaction_controller_will_dismiss_printer_options(&self, main: MainThread, print_interaction_controller: UiPrintInteractionController));
-    optional_requirement!("printInteractionControllerWillPresentPrinterOptions(_:)" fn print_interaction_controller_will_present_printer_options(&self, main: MainThread, print_interaction_controller: UiPrintInteractionController));
-    optional_requirement!("printInteractionControllerWillStartJob(_:)" fn print_interaction_controller_will_start_job(&self, main: MainThread, print_interaction_controller: UiPrintInteractionController));
-}
+pub trait UiPopoverControllerDelegate: Sized + 'static {}
 
-/// `UIKit.UIPrintPageRenderer`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIPrintPageRenderer"))]
-pub struct UiPrintPageRenderer {
+/// `UIKit.UIPopoverPresentationController`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIPopoverPresentationController", main_actor)
+)]
+pub struct UiPopoverPresentationController {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiPrintPageRenderer {
+impl Clone for UiPopoverPresentationController {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiPrintPageRenderer {
+impl UiPopoverPresentationController {
+    /// The value as a `UIKit.UIPresentationController`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_presentation_controller(&self) -> UiPresentationController {
+        match self.absent {}
+    }
+
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIPrintPageRenderer`.
+    /// The value, where `object` is a `UIKit.UIPopoverPresentationController`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiPrintPageRenderer> {
+    pub fn downcast(object: &NsObject) -> Option<UiPopoverPresentationController> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiPrintPageRenderer) -> bool {
+    pub fn identical(&self, other: &UiPopoverPresentationController) -> bool {
         let _ = other;
         match self.absent {}
     }

@@ -4,208 +4,208 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsWindow {
-    /// `AppKit.NSWindow.accessibilityVerticalUnitDescription()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityVerticalUnitDescription()")
-    )]
-    pub fn accessibility_vertical_unit_description(&self) -> Option<String> {
+    /// `AppKit.NSWindow.isDocumentEdited`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDocumentEdited"))]
+    pub fn is_document_edited(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityVerticalUnitDescription(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityVerticalUnitDescription(_:)")
-    )]
-    pub fn set_accessibility_vertical_unit_description(
-        &self,
-        accessibility_vertical_unit_description: Option<&str>,
-    ) {
-        let _ = accessibility_vertical_unit_description;
+    /// Sets `AppKit.NSWindow.isDocumentEdited`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDocumentEdited", set))]
+    pub fn set_is_document_edited(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityHandles(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHandles(_:)"))]
-    pub fn set_accessibility_handles(&self, accessibility_handles: Option<&[&NsObject]>) {
-        let _ = accessibility_handles;
+    /// `AppKit.NSWindow.isVisible`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVisible"))]
+    pub fn is_visible(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityWarningValue(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityWarningValue(_:)")
-    )]
-    pub fn set_accessibility_warning_value(&self, accessibility_warning_value: Option<&NsObject>) {
-        let _ = accessibility_warning_value;
+    /// `AppKit.NSWindow.isKeyWindow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isKeyWindow"))]
+    pub fn is_key_window(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityCriticalValue(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityCriticalValue(_:)")
-    )]
-    pub fn set_accessibility_critical_value(
-        &self,
-        accessibility_critical_value: Option<&NsObject>,
-    ) {
-        let _ = accessibility_critical_value;
+    /// `AppKit.NSWindow.isMainWindow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMainWindow"))]
+    pub fn is_main_window(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isAccessibilityDisclosed()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityDisclosed()"))]
-    pub fn is_accessibility_disclosed(&self) -> bool {
+    /// `AppKit.NSWindow.canBecomeKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canBecomeKey"))]
+    pub fn can_become_key(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityDisclosed(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDisclosed(_:)")
-    )]
-    pub fn set_accessibility_disclosed(&self, accessibility_disclosed: bool) {
-        let _ = accessibility_disclosed;
+    /// `AppKit.NSWindow.canBecomeMain`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canBecomeMain"))]
+    pub fn can_become_main(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityDisclosedByRow(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDisclosedByRow(_:)")
-    )]
-    pub fn set_accessibility_disclosed_by_row(
-        &self,
-        accessibility_disclosed_by_row: Option<&NsObject>,
-    ) {
-        let _ = accessibility_disclosed_by_row;
+    /// `AppKit.NSWindow.makeKey()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeKey()"))]
+    pub fn make_key(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityDisclosedRows(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDisclosedRows(_:)")
-    )]
-    pub fn set_accessibility_disclosed_rows(
-        &self,
-        accessibility_disclosed_rows: Option<&NsObject>,
-    ) {
-        let _ = accessibility_disclosed_rows;
+    /// `AppKit.NSWindow.makeMain()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeMain()"))]
+    pub fn make_main(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilityDisclosureLevel()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityDisclosureLevel()")
-    )]
-    pub fn accessibility_disclosure_level(&self) -> isize {
+    /// `AppKit.NSWindow.becomeKey()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "becomeKey()"))]
+    pub fn become_key(&self) {
         match self.absent {}
     }
 }
 
 impl NsWindow {
-    /// `AppKit.NSWindow.setAccessibilityDisclosureLevel(_:)`.
+    /// `AppKit.NSWindow.resignKey()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resignKey()"))]
+    pub fn resign_key(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.becomeMain()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "becomeMain()"))]
+    pub fn become_main(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.resignMain()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resignMain()"))]
+    pub fn resign_main(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.worksWhenModal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "worksWhenModal"))]
+    pub fn works_when_modal(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.preventsApplicationTerminationWhenModal`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDisclosureLevel(_:)")
+        rydshift_tool::apple(property = "preventsApplicationTerminationWhenModal")
     )]
-    pub fn set_accessibility_disclosure_level(&self, accessibility_disclosure_level: isize) {
-        let _ = accessibility_disclosure_level;
+    pub fn prevents_application_termination_when_modal(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityMarkerUIElements(_:)`.
+    /// Sets `AppKit.NSWindow.preventsApplicationTerminationWhenModal`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMarkerUIElements(_:)")
+        rydshift_tool::apple(property = "preventsApplicationTerminationWhenModal", set)
     )]
-    pub fn set_accessibility_marker_ui_elements(
-        &self,
-        accessibility_marker_ui_elements: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_marker_ui_elements;
+    pub fn set_prevents_application_termination_when_modal(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityMarkerValues(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMarkerValues(_:)")
-    )]
-    pub fn set_accessibility_marker_values(&self, accessibility_marker_values: Option<&NsObject>) {
-        let _ = accessibility_marker_values;
+    /// `AppKit.NSWindow.convertToScreen(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToScreen(_:)"))]
+    pub fn convert_to_screen(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityMarkerGroupUIElement(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMarkerGroupUIElement(_:)")
-    )]
-    pub fn set_accessibility_marker_group_ui_element(
-        &self,
-        accessibility_marker_group_ui_element: Option<&NsObject>,
-    ) {
-        let _ = accessibility_marker_group_ui_element;
+    /// `AppKit.NSWindow.convertFromScreen(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromScreen(_:)"))]
+    pub fn convert_from_screen(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilityUnits()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityUnits()"))]
-    pub fn accessibility_units(&self) -> NsAccessibilityUnits {
+    /// `AppKit.NSWindow.convertPoint(toScreen:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertPoint(toScreen:)"))]
+    pub fn convert_point_to_screen(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityUnits(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityUnits(_:)"))]
-    pub fn set_accessibility_units(&self, accessibility_units: NsAccessibilityUnits) {
-        let _ = accessibility_units;
+    /// `AppKit.NSWindow.convertPoint(fromScreen:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertPoint(fromScreen:)"))]
+    pub fn convert_point_from_screen(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
+        match self.absent {}
+    }
+}
+
+impl NsWindow {
+    /// `AppKit.NSWindow.convertToBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToBacking(_:)"))]
+    pub fn convert_to_backing(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilityUnitDescription()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityUnitDescription()")
-    )]
-    pub fn accessibility_unit_description(&self) -> Option<String> {
+    /// `AppKit.NSWindow.convertFromBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromBacking(_:)"))]
+    pub fn convert_from_backing(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityUnitDescription(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityUnitDescription(_:)")
-    )]
-    pub fn set_accessibility_unit_description(&self, accessibility_unit_description: Option<&str>) {
-        let _ = accessibility_unit_description;
+    /// `AppKit.NSWindow.convertPointToBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertPointToBacking(_:)"))]
+    pub fn convert_point_to_backing(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilityRulerMarkerType()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityRulerMarkerType()")
-    )]
-    pub fn accessibility_ruler_marker_type(&self) -> NsAccessibilityRulerMarkerType {
+    /// `AppKit.NSWindow.convertPointFromBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertPointFromBacking(_:)"))]
+    pub fn convert_point_from_backing(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityRulerMarkerType(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityRulerMarkerType(_:)")
-    )]
-    pub fn set_accessibility_ruler_marker_type(
-        &self,
-        accessibility_ruler_marker_type: NsAccessibilityRulerMarkerType,
-    ) {
-        let _ = accessibility_ruler_marker_type;
+    /// `AppKit.NSWindow.backingScaleFactor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backingScaleFactor"))]
+    pub fn backing_scale_factor(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.performClose(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performClose(_:)"))]
+    pub fn perform_close(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.performMiniaturize(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performMiniaturize(_:)"))]
+    pub fn perform_miniaturize(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.performZoom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performZoom(_:)"))]
+    pub fn perform_zoom(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.dataWithEPS(inside:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataWithEPS(inside:)"))]
+    pub fn data_with_eps(&self, rect: CgRect) -> Vec<u8> {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.dataWithPDF(inside:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataWithPDF(inside:)"))]
+    pub fn data_with_pdf(&self, rect: CgRect) -> Vec<u8> {
+        let _ = rect;
         match self.absent {}
     }
 }

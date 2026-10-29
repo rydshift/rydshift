@@ -3,207 +3,194 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPopover {
-    /// `AppKit.NSPopover.setAccessibilityTitle(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityTitle(_:)"))]
-    pub fn set_accessibility_title(&self, accessibility_title: Option<&str>) {
-        let _ = accessibility_title;
+impl NsPopUpButton {
+    /// `AppKit.NSPopUpButton.numberOfItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfItems"))]
+    pub fn number_of_items(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.setAccessibilityTitleUIElement(_:)`.
+    /// `AppKit.NSPopUpButton.index(of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(of:)"))]
+    pub fn index_(&self, item: &NsMenuItem) -> isize {
+        let _ = item;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.indexOfItem(withTitle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexOfItem(withTitle:)"))]
+    pub fn index_of_item_with_title(&self, title: &str) -> isize {
+        let _ = title;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.indexOfItem(withTag:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexOfItem(withTag:)"))]
+    pub fn index_of_item_with_tag(&self, tag: isize) -> isize {
+        let _ = tag;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.indexOfItem(withRepresentedObject:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityTitleUIElement(_:)")
+        rydshift_tool::apple(method = "indexOfItem(withRepresentedObject:)")
     )]
-    pub fn set_accessibility_title_ui_element(
-        &self,
-        accessibility_title_ui_element: Option<&NsObject>,
-    ) {
-        let _ = accessibility_title_ui_element;
+    pub fn index_of_item_with_represented_object(&self, obj: Option<&NsObject>) -> isize {
+        let _ = obj;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.setAccessibilityNextContents(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityNextContents(_:)")
-    )]
-    pub fn set_accessibility_next_contents(
-        &self,
-        accessibility_next_contents: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_next_contents;
+    /// `AppKit.NSPopUpButton.item(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "item(at:)"))]
+    pub fn item_at(&self, index: isize) -> Option<NsMenuItem> {
+        let _ = index;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.accessibilityOrientation()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityOrientation()"))]
-    pub fn accessibility_orientation(&self) -> NsAccessibilityOrientation {
+    /// `AppKit.NSPopUpButton.item(withTitle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "item(withTitle:)"))]
+    pub fn item_with_title(&self, title: &str) -> Option<NsMenuItem> {
+        let _ = title;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.setAccessibilityOrientation(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityOrientation(_:)")
-    )]
-    pub fn set_accessibility_orientation(
-        &self,
-        accessibility_orientation: NsAccessibilityOrientation,
-    ) {
-        let _ = accessibility_orientation;
+    /// `AppKit.NSPopUpButton.lastItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastItem"))]
+    pub fn last_item(&self) -> Option<NsMenuItem> {
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.setAccessibilityOverflowButton(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityOverflowButton(_:)")
-    )]
-    pub fn set_accessibility_overflow_button(
-        &self,
-        accessibility_overflow_button: Option<&NsObject>,
-    ) {
-        let _ = accessibility_overflow_button;
+    /// `AppKit.NSPopUpButton.select(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "select(_:)"))]
+    pub fn select(&self, item: Option<&NsMenuItem>) {
+        let _ = item;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.setAccessibilityParent(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityParent(_:)"))]
-    pub fn set_accessibility_parent(&self, accessibility_parent: Option<&NsObject>) {
-        let _ = accessibility_parent;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityPlaceholderValue()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPlaceholderValue()")
-    )]
-    pub fn accessibility_placeholder_value(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.setAccessibilityPlaceholderValue(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityPlaceholderValue(_:)")
-    )]
-    pub fn set_accessibility_placeholder_value(
-        &self,
-        accessibility_placeholder_value: Option<&str>,
-    ) {
-        let _ = accessibility_placeholder_value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.setAccessibilityPreviousContents(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityPreviousContents(_:)")
-    )]
-    pub fn set_accessibility_previous_contents(
-        &self,
-        accessibility_previous_contents: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_previous_contents;
+    /// `AppKit.NSPopUpButton.selectItem(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectItem(at:)"))]
+    pub fn select_item_at(&self, index: isize) {
+        let _ = index;
         match self.absent {}
     }
 }
 
-impl NsPopover {
-    /// `AppKit.NSPopover.accessibilityRole()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRole()"))]
-    pub fn accessibility_role(&self) -> Option<NsAccessibilityRole> {
+impl NsPopUpButton {
+    /// `AppKit.NSPopUpButton.selectItem(withTitle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectItem(withTitle:)"))]
+    pub fn select_item_with_title(&self, title: &str) {
+        let _ = title;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.setAccessibilityRole(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityRole(_:)"))]
-    pub fn set_accessibility_role(&self, accessibility_role: Option<&NsAccessibilityRole>) {
-        let _ = accessibility_role;
+    /// `AppKit.NSPopUpButton.selectItem(withTag:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectItem(withTag:)"))]
+    pub fn select_item_with_tag(&self, tag: isize) -> bool {
+        let _ = tag;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.accessibilityRoleDescription()`.
+    /// `AppKit.NSPopUpButton.setTitle(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setTitle(_:)"))]
+    pub fn set_title(&self, string: &str) {
+        let _ = string;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.selectedItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedItem"))]
+    pub fn selected_item(&self) -> Option<NsMenuItem> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.indexOfSelectedItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexOfSelectedItem"))]
+    pub fn index_of_selected_item(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.synchronizeTitleAndSelectedItem()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityRoleDescription()")
+        rydshift_tool::apple(method = "synchronizeTitleAndSelectedItem()")
     )]
-    pub fn accessibility_role_description(&self) -> Option<String> {
+    pub fn synchronize_title_and_selected_item(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.setAccessibilityRoleDescription(_:)`.
+    /// `AppKit.NSPopUpButton.itemTitle(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "itemTitle(at:)"))]
+    pub fn item_title(&self, index: isize) -> String {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.itemTitles`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemTitles"))]
+    pub fn item_titles(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.titleOfSelectedItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleOfSelectedItem"))]
+    pub fn title_of_selected_item(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.selectedTag()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectedTag()"))]
+    pub fn selected_tag(&self) -> isize {
+        match self.absent {}
+    }
+}
+
+impl NsPopUpButton {
+    /// `AppKit.NSPopUpButton.willPopUpNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityRoleDescription(_:)")
+        rydshift_tool::apple(static_property = "willPopUpNotification")
     )]
-    pub fn set_accessibility_role_description(&self, accessibility_role_description: Option<&str>) {
-        let _ = accessibility_role_description;
-        match self.absent {}
+    pub fn will_pop_up_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSPopover.setAccessibilitySearchButton(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySearchButton(_:)")
-    )]
-    pub fn set_accessibility_search_button(&self, accessibility_search_button: Option<&NsObject>) {
-        let _ = accessibility_search_button;
-        match self.absent {}
+    /// `AppKit.NSPopUpButton.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsPopUpButton {
+        let _ = frame_rect;
+        main.never()
     }
 
-    /// `AppKit.NSPopover.setAccessibilitySearchMenu(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySearchMenu(_:)")
-    )]
-    pub fn set_accessibility_search_menu(&self, accessibility_search_menu: Option<&NsObject>) {
-        let _ = accessibility_search_menu;
-        match self.absent {}
+    /// `AppKit.NSPopUpButton.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsPopUpButton> {
+        let _ = coder;
+        main.never()
     }
 
-    /// `AppKit.NSPopover.isAccessibilitySelected()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilitySelected()"))]
-    pub fn is_accessibility_selected(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSPopUpButton.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsPopUpButton {
+        main.never()
     }
+}
 
-    /// `AppKit.NSPopover.setAccessibilitySelected(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySelected(_:)")
-    )]
-    pub fn set_accessibility_selected(&self, accessibility_selected: bool) {
-        let _ = accessibility_selected;
-        match self.absent {}
-    }
+/// `AppKit.NSPopUpButton.ArrowPosition`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSPopUpButton.ArrowPosition")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsPopUpButtonArrowPosition(pub usize);
 
-    /// `AppKit.NSPopover.setAccessibilitySelectedChildren(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySelectedChildren(_:)")
-    )]
-    pub fn set_accessibility_selected_children(
-        &self,
-        accessibility_selected_children: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_selected_children;
-        match self.absent {}
-    }
+impl NsPopUpButtonArrowPosition {
+    /// `AppKit.NSPopUpButton.ArrowPosition.noArrow`.
+    pub const NO_ARROW: NsPopUpButtonArrowPosition = NsPopUpButtonArrowPosition(0);
 
-    /// `AppKit.NSPopover.setAccessibilityServesAsTitleForUIElements(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityServesAsTitleForUIElements(_:)")
-    )]
-    pub fn set_accessibility_serves_as_title_for_ui_elements(
-        &self,
-        accessibility_serves_as_title_for_ui_elements: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_serves_as_title_for_ui_elements;
-        match self.absent {}
-    }
+    /// `AppKit.NSPopUpButton.ArrowPosition.arrowAtCenter`.
+    pub const ARROW_AT_CENTER: NsPopUpButtonArrowPosition = NsPopUpButtonArrowPosition(1);
+
+    /// `AppKit.NSPopUpButton.ArrowPosition.arrowAtBottom`.
+    pub const ARROW_AT_BOTTOM: NsPopUpButtonArrowPosition = NsPopUpButtonArrowPosition(2);
 }

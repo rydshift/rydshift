@@ -3,60 +3,47 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiSheetPresentationController {
-    /// Sets `UIKit.UISheetPresentationController.prefersScrollingExpandsWhenScrolledToEdge`.
+impl UiSearchBar {
+    /// `UIKit.UISearchBar.allowsNumberPadPopover`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "prefersScrollingExpandsWhenScrolledToEdge", set)
+        rydshift_tool::apple(
+            property = "allowsNumberPadPopover",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn set_prefers_scrolling_expands_when_scrolled_to_edge(&self, value: bool) {
-        let _ = value;
+    pub fn allows_number_pad_popover(&self, since: SinceIos26_0Catalyst26_0) -> bool {
+        let _ = since;
         match self.absent {}
     }
 
-    /// `UIKit.UISheetPresentationController.animateChanges(_:)`.
+    /// Sets `UIKit.UISearchBar.allowsNumberPadPopover`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "animateChanges(_:)", callback = "during")
+        rydshift_tool::apple(
+            property = "allowsNumberPadPopover",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn animate_changes(&self, changes: Box<dyn FnMut()>) {
-        let _ = changes;
+    pub fn set_allows_number_pad_popover(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
+        let _ = (since, value);
         match self.absent {}
-    }
-
-    /// `UIKit.UISheetPresentationController.init(presentedViewController:presenting:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(presentedViewController:presenting:)")
-    )]
-    pub fn with_presented_view_controller_presenting(
-        main: MainThread,
-        presented_view_controller: &UiViewController,
-        presenting_view_controller: Option<&UiViewController>,
-    ) -> UiSheetPresentationController {
-        let _ = (presented_view_controller, presenting_view_controller);
-        main.never()
-    }
-
-    /// `UIKit.UISheetPresentationController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiSheetPresentationController {
-        main.never()
     }
 }
 
-/// `any UIKit.UISheetPresentationControllerDelegate`.
+/// `any UIKit.UISearchBarDelegate`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UISheetPresentationControllerDelegate", main_actor)
+    rydshift_tool::apple(protocol = "UIKit.UISearchBarDelegate", main_actor)
 )]
-pub struct AnyUiSheetPresentationControllerDelegate {
+pub struct AnyUiSearchBarDelegate {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for AnyUiSheetPresentationControllerDelegate {
+impl Clone for AnyUiSearchBarDelegate {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -64,83 +51,177 @@ impl Clone for AnyUiSheetPresentationControllerDelegate {
     }
 }
 
-impl AnyUiSheetPresentationControllerDelegate {
+impl AnyUiSearchBarDelegate {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiSheetPresentationControllerDelegate) -> bool {
+    pub fn identical(&self, other: &AnyUiSearchBarDelegate) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl AnyUiSheetPresentationControllerDelegate {
-    /// An object that conforms to `UIKit.UISheetPresentationControllerDelegate` by `value`'s impl of `UiSheetPresentationControllerDelegate`, holding `value` until
+impl AnyUiSearchBarDelegate {
+    /// An object that conforms to `UIKit.UISearchBarDelegate` by `value`'s impl of `UiSearchBarDelegate`, holding `value` until
     /// the platform and Rust let go of it.
     #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiSheetPresentationControllerDelegate>(
-        main: MainThread,
-        value: T,
-    ) -> AnyUiSheetPresentationControllerDelegate {
+    pub fn new<T: UiSearchBarDelegate>(main: MainThread, value: T) -> AnyUiSearchBarDelegate {
         let _ = value;
         main.never()
     }
 }
 
-/// `UIKit.UISheetPresentationControllerDelegate`, which a type conforms to through an adapter: `AnyUiSheetPresentationControllerDelegate::new`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(adapter = "UIKit.UISheetPresentationControllerDelegate")
-)]
-pub trait UiSheetPresentationControllerDelegate: Sized + 'static {
-    optional_requirement!("adaptivePresentationStyle(for:)" fn adaptive_presentation_style_for(&self, main: MainThread, controller: UiPresentationController) -> UiModalPresentationStyle);
-    optional_requirement!("adaptivePresentationStyle(for:traitCollection:)" fn adaptive_presentation_style_for_trait_collection(&self, main: MainThread, controller: UiPresentationController, trait_collection: UiTraitCollection) -> UiModalPresentationStyle);
-    optional_requirement!("presentationControllerDidAttemptToDismiss(_:)" fn presentation_controller_did_attempt_to_dismiss(&self, main: MainThread, presentation_controller: UiPresentationController));
-    optional_requirement!("presentationControllerDidDismiss(_:)" fn presentation_controller_did_dismiss(&self, main: MainThread, presentation_controller: UiPresentationController));
-    optional_requirement!("presentationController(_:prepare:)" fn presentation_controller_prepare(&self, main: MainThread, presentation_controller: UiPresentationController, adaptive_presentation_controller: UiPresentationController));
-    optional_requirement!("presentationControllerShouldDismiss(_:)" fn presentation_controller_should_dismiss(&self, main: MainThread, presentation_controller: UiPresentationController) -> bool);
-    optional_requirement!("presentationController(_:viewControllerForAdaptivePresentationStyle:)" fn presentation_controller_view_controller_for_adaptive_presentation_style(&self, main: MainThread, controller: UiPresentationController, style: UiModalPresentationStyle) -> Option<UiViewController>);
-    optional_requirement!("presentationControllerWillDismiss(_:)" fn presentation_controller_will_dismiss(&self, main: MainThread, presentation_controller: UiPresentationController));
-    optional_requirement!("presentationController(_:willPresentWithAdaptiveStyle:transitionCoordinator:)" fn presentation_controller_will_present_with_adaptive_style_transition_coordinator(&self, main: MainThread, presentation_controller: UiPresentationController, style: UiModalPresentationStyle, transition_coordinator: Option<AnyUiViewControllerTransitionCoordinator>));
-    optional_requirement!("sheetPresentationControllerDidChangeSelectedDetentIdentifier(_:)" fn sheet_presentation_controller_did_change_selected_detent_identifier(&self, main: MainThread, sheet_presentation_controller: UiSheetPresentationController));
-}
+/// `UIKit.UISearchBarDelegate`, which a type conforms to through an adapter: `AnyUiSearchBarDelegate::new`.
+#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "UIKit.UISearchBarDelegate"))]
+pub trait UiSearchBarDelegate: Sized + 'static {
+    /// `UIKit.UISearchBarDelegate.position(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "position(for:)"))]
+    fn position(&self, main: MainThread, bar: AnyUiBarPositioning) -> UiBarPosition {
+        let _ = bar;
+        main.never()
+    }
 
-/// `UIKit.UISheetPresentationController.Detent`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UISheetPresentationController.Detent", main_actor)
-)]
-pub struct UiSheetPresentationControllerDetent {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
+    /// `UIKit.UISearchBarDelegate.searchBarBookmarkButtonClicked(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "searchBarBookmarkButtonClicked(_:)")
+    )]
+    fn search_bar_bookmark_button_clicked(&self, main: MainThread, search_bar: UiSearchBar) {
+        let _ = search_bar;
+        main.never()
+    }
 
-impl Clone for UiSheetPresentationControllerDetent {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
+    /// `UIKit.UISearchBarDelegate.searchBarCancelButtonClicked(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "searchBarCancelButtonClicked(_:)")
+    )]
+    fn search_bar_cancel_button_clicked(&self, main: MainThread, search_bar: UiSearchBar) {
+        let _ = search_bar;
+        main.never()
+    }
+
+    /// `UIKit.UISearchBarDelegate.searchBarResultsListButtonClicked(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "searchBarResultsListButtonClicked(_:)")
+    )]
+    fn search_bar_results_list_button_clicked(&self, main: MainThread, search_bar: UiSearchBar) {
+        let _ = search_bar;
+        main.never()
+    }
+
+    /// `UIKit.UISearchBarDelegate.searchBarSearchButtonClicked(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "searchBarSearchButtonClicked(_:)")
+    )]
+    fn search_bar_search_button_clicked(&self, main: MainThread, search_bar: UiSearchBar) {
+        let _ = search_bar;
+        main.never()
+    }
+
+    /// `UIKit.UISearchBarDelegate.searchBar(_:selectedScopeButtonIndexDidChange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "searchBar(_:selectedScopeButtonIndexDidChange:)")
+    )]
+    fn search_bar_selected_scope_button_index_did_change(
+        &self,
+        main: MainThread,
+        search_bar: UiSearchBar,
+        selected_scope: isize,
+    ) {
+        let _ = (search_bar, selected_scope);
+        main.never()
+    }
+
+    /// `UIKit.UISearchBarDelegate.searchBarShouldBeginEditing(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "searchBarShouldBeginEditing(_:)")
+    )]
+    fn search_bar_should_begin_editing(&self, main: MainThread, search_bar: UiSearchBar) -> bool {
+        let _ = search_bar;
+        main.never()
+    }
+
+    /// `UIKit.UISearchBarDelegate.searchBarShouldEndEditing(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "searchBarShouldEndEditing(_:)")
+    )]
+    fn search_bar_should_end_editing(&self, main: MainThread, search_bar: UiSearchBar) -> bool {
+        let _ = search_bar;
+        main.never()
+    }
+
+    /// `UIKit.UISearchBarDelegate.searchBarTextDidBeginEditing(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "searchBarTextDidBeginEditing(_:)")
+    )]
+    fn search_bar_text_did_begin_editing(&self, main: MainThread, search_bar: UiSearchBar) {
+        let _ = search_bar;
+        main.never()
+    }
+
+    /// `UIKit.UISearchBarDelegate.searchBar(_:textDidChange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "searchBar(_:textDidChange:)")
+    )]
+    fn search_bar_text_did_change(
+        &self,
+        main: MainThread,
+        search_bar: UiSearchBar,
+        search_text: String,
+    ) {
+        let _ = (search_bar, search_text);
+        main.never()
+    }
+
+    /// `UIKit.UISearchBarDelegate.searchBarTextDidEndEditing(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "searchBarTextDidEndEditing(_:)")
+    )]
+    fn search_bar_text_did_end_editing(&self, main: MainThread, search_bar: UiSearchBar) {
+        let _ = search_bar;
+        main.never()
     }
 }
 
-impl UiSheetPresentationControllerDetent {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
+/// `UIKit.UISearchBar.Icon`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UISearchBar.Icon"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiSearchBarIcon(pub isize);
 
-    /// The value, where `object` is a `UIKit.UISheetPresentationController.Detent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiSheetPresentationControllerDetent> {
-        let _ = object;
-        None
-    }
+impl UiSearchBarIcon {
+    /// `UIKit.UISearchBar.Icon.search`.
+    pub const SEARCH: UiSearchBarIcon = UiSearchBarIcon(0);
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiSheetPresentationControllerDetent) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
+    /// `UIKit.UISearchBar.Icon.clear`.
+    pub const CLEAR: UiSearchBarIcon = UiSearchBarIcon(1);
+
+    /// `UIKit.UISearchBar.Icon.bookmark`.
+    pub const BOOKMARK: UiSearchBarIcon = UiSearchBarIcon(2);
+
+    /// `UIKit.UISearchBar.Icon.resultsList`.
+    pub const RESULTS_LIST: UiSearchBarIcon = UiSearchBarIcon(3);
+}
+
+/// `UIKit.UISearchBar.Style`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UISearchBar.Style"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiSearchBarStyle(pub usize);
+
+impl UiSearchBarStyle {
+    /// `UIKit.UISearchBar.Style.default`.
+    pub const DEFAULT: UiSearchBarStyle = UiSearchBarStyle(0);
+
+    /// `UIKit.UISearchBar.Style.prominent`.
+    pub const PROMINENT: UiSearchBarStyle = UiSearchBarStyle(1);
+
+    /// `UIKit.UISearchBar.Style.minimal`.
+    pub const MINIMAL: UiSearchBarStyle = UiSearchBarStyle(2);
 }

@@ -3,198 +3,196 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsSplitView {
-    /// `AppKit.NSSplitView.isSubviewCollapsed(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isSubviewCollapsed(_:)"))]
-    pub fn is_subview_collapsed(&self, subview: &NsView) -> bool {
-        let _ = subview;
+impl NsSliderTouchBarItem {
+    /// `AppKit.NSSliderTouchBarItem.minimumValueAccessory`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumValueAccessory"))]
+    pub fn minimum_value_accessory(&self) -> Option<NsSliderAccessory> {
         match self.absent {}
     }
 
-    /// `AppKit.NSSplitView.minPossiblePositionOfDivider(at:)`.
+    /// Sets `AppKit.NSSliderTouchBarItem.minimumValueAccessory`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "minPossiblePositionOfDivider(at:)")
+        rydshift_tool::apple(property = "minimumValueAccessory", set)
     )]
-    pub fn min_possible_position_of_divider(&self, divider_index: isize) -> f64 {
-        let _ = divider_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSplitView.maxPossiblePositionOfDivider(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "maxPossiblePositionOfDivider(at:)")
-    )]
-    pub fn max_possible_position_of_divider(&self, divider_index: isize) -> f64 {
-        let _ = divider_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSplitView.setPosition(_:ofDividerAt:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setPosition(_:ofDividerAt:)"))]
-    pub fn set_position(&self, position: f64, divider_index: isize) {
-        let _ = (position, divider_index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSplitView.holdingPriorityForSubview(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "holdingPriorityForSubview(at:)")
-    )]
-    pub fn holding_priority_for_subview(&self, subview_index: isize) -> NsLayoutConstraintPriority {
-        let _ = subview_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSplitView.setHoldingPriority(_:forSubviewAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setHoldingPriority(_:forSubviewAt:)")
-    )]
-    pub fn set_holding_priority(
-        &self,
-        priority: &NsLayoutConstraintPriority,
-        subview_index: isize,
-    ) {
-        let _ = (priority, subview_index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSplitView.arrangesAllSubviews`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arrangesAllSubviews"))]
-    pub fn arranges_all_subviews(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSplitView.arrangesAllSubviews`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arrangesAllSubviews", set))]
-    pub fn set_arranges_all_subviews(&self, value: bool) {
+    pub fn set_minimum_value_accessory(&self, value: Option<&NsSliderAccessory>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSplitView.arrangedSubviews`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arrangedSubviews"))]
-    pub fn arranged_subviews(&self) -> Vec<NsView> {
+    /// `AppKit.NSSliderTouchBarItem.maximumValueAccessory`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumValueAccessory"))]
+    pub fn maximum_value_accessory(&self) -> Option<NsSliderAccessory> {
         match self.absent {}
     }
 
-    /// `AppKit.NSSplitView.addArrangedSubview(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addArrangedSubview(_:)"))]
-    pub fn add_arranged_subview(&self, view: &NsView) {
-        let _ = view;
-        match self.absent {}
-    }
-}
-
-impl NsSplitView {
-    /// `AppKit.NSSplitView.insertArrangedSubview(_:at:)`.
+    /// Sets `AppKit.NSSliderTouchBarItem.maximumValueAccessory`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertArrangedSubview(_:at:)")
+        rydshift_tool::apple(property = "maximumValueAccessory", set)
     )]
-    pub fn insert_arranged_subview(&self, view: &NsView, index: isize) {
-        let _ = (view, index);
+    pub fn set_maximum_value_accessory(&self, value: Option<&NsSliderAccessory>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSplitView.removeArrangedSubview(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeArrangedSubview(_:)"))]
-    pub fn remove_arranged_subview(&self, view: &NsView) {
-        let _ = view;
+    /// `AppKit.NSSliderTouchBarItem.valueAccessoryWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "valueAccessoryWidth"))]
+    pub fn value_accessory_width(&self) -> NsSliderAccessoryWidth {
         match self.absent {}
     }
 
-    /// `AppKit.NSSplitView.willResizeSubviewsNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willResizeSubviewsNotification")
-    )]
-    pub fn will_resize_subviews_notification(main: MainThread) -> NsNotificationName {
+    /// Sets `AppKit.NSSliderTouchBarItem.valueAccessoryWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "valueAccessoryWidth", set))]
+    pub fn set_value_accessory_width(&self, value: &NsSliderAccessoryWidth) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderTouchBarItem.customizationLabel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel"))]
+    pub fn customization_label(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSliderTouchBarItem.customizationLabel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel", set))]
+    pub fn set_customization_label(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderTouchBarItem.init(identifier:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
+    pub fn with_identifier(
+        main: MainThread,
+        identifier: &NsTouchBarItemIdentifier,
+    ) -> NsSliderTouchBarItem {
+        let _ = identifier;
         main.never()
     }
 
-    /// `AppKit.NSSplitView.didResizeSubviewsNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didResizeSubviewsNotification")
-    )]
-    pub fn did_resize_subviews_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSSplitView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsSplitView {
-        let _ = frame_rect;
-        main.never()
-    }
-
-    /// `AppKit.NSSplitView.init(coder:)`.
+    /// `AppKit.NSSliderTouchBarItem.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsSplitView> {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsSliderTouchBarItem> {
         let _ = coder;
         main.never()
     }
-
-    /// `AppKit.NSSplitView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsSplitView {
-        main.never()
-    }
 }
 
-/// `AppKit.NSSplitViewController`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSSplitViewController", main_actor)
-)]
-pub struct NsSplitViewController {
+/// `AppKit.NSSound`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSSound"))]
+pub struct NsSound {
     pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
 }
 
-impl Clone for NsSplitViewController {
+impl Clone for NsSound {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsSplitViewController {
-    /// The value as a `AppKit.NSViewController`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_view_controller(&self) -> NsViewController {
-        match self.absent {}
-    }
-
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
-        match self.absent {}
-    }
-
+impl NsSound {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSSplitViewController`.
+    /// The value, where `object` is a `AppKit.NSSound`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsSplitViewController> {
+    pub fn downcast(object: &NsObject) -> Option<NsSound> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsSplitViewController) -> bool {
+    pub fn identical(&self, other: &NsSound) -> bool {
         let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsSound {
+    /// `AppKit.NSSound.beep()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "beep()"))]
+    pub fn beep(platform: Platform) {
+        platform.never()
+    }
+
+    /// `AppKit.NSSound.init(contentsOf:byReference:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(contentsOf:byReference:)"))]
+    pub fn with_contents_of_by_reference(
+        platform: Platform,
+        url: &Url,
+        by_ref: bool,
+    ) -> Option<NsSound> {
+        let _ = (url, by_ref);
+        platform.never()
+    }
+
+    /// `AppKit.NSSound.init(contentsOfFile:byReference:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(contentsOfFile:byReference:)")
+    )]
+    pub fn with_contents_of_file_by_reference(
+        platform: Platform,
+        path: &str,
+        by_ref: bool,
+    ) -> Option<NsSound> {
+        let _ = (path, by_ref);
+        platform.never()
+    }
+
+    /// `AppKit.NSSound.init(data:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(data:)"))]
+    pub fn with_data(platform: Platform, data: &[u8]) -> Option<NsSound> {
+        let _ = data;
+        platform.never()
+    }
+
+    /// `AppKit.NSSound.canInit(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "canInit(with:)"))]
+    pub fn can_init(platform: Platform, pasteboard: &NsPasteboard) -> bool {
+        let _ = pasteboard;
+        platform.never()
+    }
+
+    /// `AppKit.NSSound.soundUnfilteredTypes`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "soundUnfilteredTypes")
+    )]
+    pub fn sound_unfiltered_types(platform: Platform) -> Vec<String> {
+        platform.never()
+    }
+
+    /// `AppKit.NSSound.init(pasteboard:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(pasteboard:)"))]
+    pub fn with_pasteboard(platform: Platform, pasteboard: &NsPasteboard) -> Option<NsSound> {
+        let _ = pasteboard;
+        platform.never()
+    }
+
+    /// `AppKit.NSSound.write(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "write(to:)"))]
+    pub fn write(&self, pasteboard: &NsPasteboard) {
+        let _ = pasteboard;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSound.play()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "play()"))]
+    pub fn play(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSound.pause()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pause()"))]
+    pub fn pause(&self) -> bool {
         match self.absent {}
     }
 }

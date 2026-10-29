@@ -3,226 +3,195 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsControl {
-    /// Sets `AppKit.NSControl.baseWritingDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection", set))]
-    pub fn set_base_writing_direction(&self, value: NsWritingDirection) {
+impl NsComboButton {
+    /// `AppKit.NSComboButton.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSComboButton.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
+    pub fn set_title(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.allowsExpansionToolTips`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsExpansionToolTips"))]
-    pub fn allows_expansion_tool_tips(&self) -> bool {
+    /// `AppKit.NSComboButton.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
+    pub fn image(&self) -> Option<NsImage> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSControl.allowsExpansionToolTips`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsExpansionToolTips", set)
-    )]
-    pub fn set_allows_expansion_tool_tips(&self, value: bool) {
+    /// Sets `AppKit.NSComboButton.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
+    pub fn set_image(&self, value: Option<&NsImage>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.expansionFrame(withFrame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "expansionFrame(withFrame:)"))]
-    pub fn expansion_frame(&self, content_frame: CgRect) -> CgRect {
-        let _ = content_frame;
+    /// `AppKit.NSComboButton.imageScaling`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageScaling"))]
+    pub fn image_scaling(&self) -> NsImageScaling {
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.draw(withExpansionFrame:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "draw(withExpansionFrame:in:)")
-    )]
-    pub fn draw(&self, content_frame: CgRect, view: &NsView) {
-        let _ = (content_frame, view);
+    /// Sets `AppKit.NSComboButton.imageScaling`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageScaling", set))]
+    pub fn set_image_scaling(&self, value: NsImageScaling) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.currentEditor()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "currentEditor()"))]
-    pub fn current_editor(&self) -> Option<NsText> {
+    /// `AppKit.NSComboButton.menu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu"))]
+    pub fn menu(&self) -> NsMenu {
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.abortEditing()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "abortEditing()"))]
-    pub fn abort_editing(&self) -> bool {
+    /// Sets `AppKit.NSComboButton.menu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu", set))]
+    pub fn set_menu(&self, value: &NsMenu) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.validateEditing()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateEditing()"))]
-    pub fn validate_editing(&self) {
+    /// `AppKit.NSComboButton.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
+    pub fn style(&self) -> NsComboButtonStyle {
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.edit(withFrame:editor:delegate:event:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "edit(withFrame:editor:delegate:event:)")
-    )]
-    pub fn edit(
-        &self,
-        rect: CgRect,
-        text_obj: &NsText,
-        delegate: Option<&NsObject>,
-        event: &NsEvent,
-    ) {
-        let _ = (rect, text_obj, delegate, event);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.select(withFrame:editor:delegate:start:length:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "select(withFrame:editor:delegate:start:length:)")
-    )]
-    pub fn select(
-        &self,
-        rect: CgRect,
-        text_obj: &NsText,
-        delegate: Option<&NsObject>,
-        sel_start: isize,
-        sel_length: isize,
-    ) {
-        let _ = (rect, text_obj, delegate, sel_start, sel_length);
+    /// Sets `AppKit.NSComboButton.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
+    pub fn set_style(&self, value: NsComboButtonStyle) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsControl {
-    /// `AppKit.NSControl.endEditing(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endEditing(_:)"))]
-    pub fn end_editing(&self, text_obj: &NsText) {
-        let _ = text_obj;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.cell`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cell"))]
-    pub fn cell(&self) -> Option<NsCell> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSControl.cell`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cell", set))]
-    pub fn set_cell(&self, value: Option<&NsCell>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.selectedCell()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectedCell()"))]
-    pub fn selected_cell(&self) -> Option<NsCell> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.selectedTag()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectedTag()"))]
-    pub fn selected_tag(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.updateCell(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateCell(_:)"))]
-    pub fn update_cell(&self, cell: &NsCell) {
-        let _ = cell;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.updateCellInside(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateCellInside(_:)"))]
-    pub fn update_cell_inside(&self, cell: &NsCell) {
-        let _ = cell;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.drawCellInside(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawCellInside(_:)"))]
-    pub fn draw_cell_inside(&self, cell: &NsCell) {
-        let _ = cell;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.drawCell(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawCell(_:)"))]
-    pub fn draw_cell(&self, cell: &NsCell) {
-        let _ = cell;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.selectCell(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectCell(_:)"))]
-    pub fn select_cell(&self, cell: &NsCell) {
-        let _ = cell;
-        match self.absent {}
-    }
-}
-
-impl NsControl {
-    /// `AppKit.NSControl.textDidBeginEditingNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textDidBeginEditingNotification")
-    )]
-    pub fn text_did_begin_editing_notification(main: MainThread) -> NsNotificationName {
+impl NsComboButton {
+    /// `AppKit.NSComboButton.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsComboButton {
+        let _ = frame_rect;
         main.never()
     }
 
-    /// `AppKit.NSControl.textDidEndEditingNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textDidEndEditingNotification")
-    )]
-    pub fn text_did_end_editing_notification(main: MainThread) -> NsNotificationName {
+    /// `AppKit.NSComboButton.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsComboButton> {
+        let _ = coder;
         main.never()
     }
 
-    /// `AppKit.NSControl.textDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textDidChangeNotification")
-    )]
-    pub fn text_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSControl.init()`.
+    /// `AppKit.NSComboButton.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsControl {
+    pub fn new(main: MainThread) -> NsComboButton {
         main.never()
     }
 }
 
-/// `AppKit.NSControl.ControlSize`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSControl.ControlSize"))]
+/// `AppKit.NSComboButton.Style`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSComboButton.Style"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsControlControlSize(pub usize);
+pub struct NsComboButtonStyle(pub isize);
 
-impl NsControlControlSize {
-    /// `AppKit.NSControl.ControlSize.regular`.
-    pub const REGULAR: NsControlControlSize = NsControlControlSize(0);
+impl NsComboButtonStyle {
+    /// `AppKit.NSComboButton.Style.split`.
+    pub const SPLIT: NsComboButtonStyle = NsComboButtonStyle(0);
 
-    /// `AppKit.NSControl.ControlSize.small`.
-    pub const SMALL: NsControlControlSize = NsControlControlSize(1);
-
-    /// `AppKit.NSControl.ControlSize.mini`.
-    pub const MINI: NsControlControlSize = NsControlControlSize(2);
-
-    /// `AppKit.NSControl.ControlSize.large`.
-    pub const LARGE: NsControlControlSize = NsControlControlSize(3);
-
-    /// `AppKit.NSControl.ControlSize.extraLarge`.
-    pub const EXTRA_LARGE: NsControlControlSize = NsControlControlSize(4);
+    /// `AppKit.NSComboButton.Style.unified`.
+    pub const UNIFIED: NsComboButtonStyle = NsComboButtonStyle(1);
 }
 
-/// `AppKit.NSControl.ImagePosition`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSControl.ImagePosition"))]
+/// `AppKit.NSCompositingOperation`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSCompositingOperation"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsControlImagePosition(pub usize);
+pub struct NsCompositingOperation(pub usize);
+
+impl NsCompositingOperation {
+    /// `AppKit.NSCompositingOperation.clear`.
+    pub const CLEAR: NsCompositingOperation = NsCompositingOperation(0);
+
+    /// `AppKit.NSCompositingOperation.copy`.
+    pub const COPY: NsCompositingOperation = NsCompositingOperation(1);
+
+    /// `AppKit.NSCompositingOperation.sourceOver`.
+    pub const SOURCE_OVER: NsCompositingOperation = NsCompositingOperation(2);
+
+    /// `AppKit.NSCompositingOperation.sourceIn`.
+    pub const SOURCE_IN: NsCompositingOperation = NsCompositingOperation(3);
+
+    /// `AppKit.NSCompositingOperation.sourceOut`.
+    pub const SOURCE_OUT: NsCompositingOperation = NsCompositingOperation(4);
+
+    /// `AppKit.NSCompositingOperation.sourceAtop`.
+    pub const SOURCE_ATOP: NsCompositingOperation = NsCompositingOperation(5);
+
+    /// `AppKit.NSCompositingOperation.destinationOver`.
+    pub const DESTINATION_OVER: NsCompositingOperation = NsCompositingOperation(6);
+
+    /// `AppKit.NSCompositingOperation.destinationIn`.
+    pub const DESTINATION_IN: NsCompositingOperation = NsCompositingOperation(7);
+
+    /// `AppKit.NSCompositingOperation.destinationOut`.
+    pub const DESTINATION_OUT: NsCompositingOperation = NsCompositingOperation(8);
+
+    /// `AppKit.NSCompositingOperation.destinationAtop`.
+    pub const DESTINATION_ATOP: NsCompositingOperation = NsCompositingOperation(9);
+
+    /// `AppKit.NSCompositingOperation.xor`.
+    pub const XOR: NsCompositingOperation = NsCompositingOperation(10);
+
+    /// `AppKit.NSCompositingOperation.plusDarker`.
+    pub const PLUS_DARKER: NsCompositingOperation = NsCompositingOperation(11);
+
+    /// `AppKit.NSCompositingOperation.plusLighter`.
+    pub const PLUS_LIGHTER: NsCompositingOperation = NsCompositingOperation(13);
+
+    /// `AppKit.NSCompositingOperation.multiply`.
+    pub const MULTIPLY: NsCompositingOperation = NsCompositingOperation(14);
+
+    /// `AppKit.NSCompositingOperation.screen`.
+    pub const SCREEN: NsCompositingOperation = NsCompositingOperation(15);
+
+    /// `AppKit.NSCompositingOperation.overlay`.
+    pub const OVERLAY: NsCompositingOperation = NsCompositingOperation(16);
+
+    /// `AppKit.NSCompositingOperation.darken`.
+    pub const DARKEN: NsCompositingOperation = NsCompositingOperation(17);
+
+    /// `AppKit.NSCompositingOperation.lighten`.
+    pub const LIGHTEN: NsCompositingOperation = NsCompositingOperation(18);
+
+    /// `AppKit.NSCompositingOperation.colorDodge`.
+    pub const COLOR_DODGE: NsCompositingOperation = NsCompositingOperation(19);
+
+    /// `AppKit.NSCompositingOperation.colorBurn`.
+    pub const COLOR_BURN: NsCompositingOperation = NsCompositingOperation(20);
+
+    /// `AppKit.NSCompositingOperation.softLight`.
+    pub const SOFT_LIGHT: NsCompositingOperation = NsCompositingOperation(21);
+
+    /// `AppKit.NSCompositingOperation.hardLight`.
+    pub const HARD_LIGHT: NsCompositingOperation = NsCompositingOperation(22);
+
+    /// `AppKit.NSCompositingOperation.difference`.
+    pub const DIFFERENCE: NsCompositingOperation = NsCompositingOperation(23);
+
+    /// `AppKit.NSCompositingOperation.exclusion`.
+    pub const EXCLUSION: NsCompositingOperation = NsCompositingOperation(24);
+
+    /// `AppKit.NSCompositingOperation.hue`.
+    pub const HUE: NsCompositingOperation = NsCompositingOperation(25);
+
+    /// `AppKit.NSCompositingOperation.saturation`.
+    pub const SATURATION: NsCompositingOperation = NsCompositingOperation(26);
+
+    /// `AppKit.NSCompositingOperation.color`.
+    pub const COLOR: NsCompositingOperation = NsCompositingOperation(27);
+
+    /// `AppKit.NSCompositingOperation.luminosity`.
+    pub const LUMINOSITY: NsCompositingOperation = NsCompositingOperation(28);
+}

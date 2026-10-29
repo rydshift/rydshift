@@ -9,8 +9,35 @@
     rydshift_tool::apple(adapter = "UIKit.UICalendarSelectionMultiDateDelegate")
 )]
 pub trait UiCalendarSelectionMultiDateDelegate: Sized + 'static {
-    optional_requirement!("multiDateSelection(_:canDeselectDate:)" fn multi_date_selection_can_deselect_date(&self, main: MainThread, selection: UiCalendarSelectionMultiDate, date_components: DateComponents) -> bool);
-    optional_requirement!("multiDateSelection(_:canSelectDate:)" fn multi_date_selection_can_select_date(&self, main: MainThread, selection: UiCalendarSelectionMultiDate, date_components: DateComponents) -> bool);
+    /// `UIKit.UICalendarSelectionMultiDateDelegate.multiDateSelection(_:canDeselectDate:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "multiDateSelection(_:canDeselectDate:)")
+    )]
+    fn multi_date_selection_can_deselect_date(
+        &self,
+        main: MainThread,
+        selection: UiCalendarSelectionMultiDate,
+        date_components: DateComponents,
+    ) -> bool {
+        let _ = (selection, date_components);
+        main.never()
+    }
+
+    /// `UIKit.UICalendarSelectionMultiDateDelegate.multiDateSelection(_:canSelectDate:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "multiDateSelection(_:canSelectDate:)")
+    )]
+    fn multi_date_selection_can_select_date(
+        &self,
+        main: MainThread,
+        selection: UiCalendarSelectionMultiDate,
+        date_components: DateComponents,
+    ) -> bool {
+        let _ = (selection, date_components);
+        main.never()
+    }
 
     /// `UIKit.UICalendarSelectionMultiDateDelegate.multiDateSelection(_:didDeselectDate:)`.
     #[cfg_attr(
@@ -175,7 +202,20 @@ impl AnyUiCalendarSelectionSingleDateDelegate {
     rydshift_tool::apple(adapter = "UIKit.UICalendarSelectionSingleDateDelegate")
 )]
 pub trait UiCalendarSelectionSingleDateDelegate: Sized + 'static {
-    optional_requirement!("dateSelection(_:canSelectDate:)" fn date_selection_can_select_date(&self, main: MainThread, selection: UiCalendarSelectionSingleDate, date_components: Option<DateComponents>) -> bool);
+    /// `UIKit.UICalendarSelectionSingleDateDelegate.dateSelection(_:canSelectDate:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "dateSelection(_:canSelectDate:)")
+    )]
+    fn date_selection_can_select_date(
+        &self,
+        main: MainThread,
+        selection: UiCalendarSelectionSingleDate,
+        date_components: Option<DateComponents>,
+    ) -> bool {
+        let _ = (selection, date_components);
+        main.never()
+    }
 
     /// `UIKit.UICalendarSelectionSingleDateDelegate.dateSelection(_:didSelectDate:)`.
     #[cfg_attr(

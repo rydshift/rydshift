@@ -3,201 +3,217 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiSearchSuggestionItem {
-    /// `UIKit.UISearchSuggestionItem.init(localizedSuggestion:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(localizedSuggestion:)"))]
-    pub fn with_localized_suggestion(main: MainThread, suggestion: &str) -> UiSearchSuggestionItem {
-        let _ = suggestion;
-        main.never()
+impl UiScrollView {
+    /// `UIKit.UIScrollView.decelerationRate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decelerationRate"))]
+    pub fn deceleration_rate(&self) -> UiScrollViewDecelerationRate {
+        match self.absent {}
     }
 
-    /// `UIKit.UISearchSuggestionItem.init(localizedSuggestion:localizedDescription:)`.
+    /// Sets `UIKit.UIScrollView.decelerationRate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decelerationRate", set))]
+    pub fn set_deceleration_rate(&self, value: &UiScrollViewDecelerationRate) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.indexDisplayMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexDisplayMode"))]
+    pub fn index_display_mode(&self) -> UiScrollViewIndexDisplayMode {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.indexDisplayMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexDisplayMode", set))]
+    pub fn set_index_display_mode(&self, value: UiScrollViewIndexDisplayMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.setContentOffset(_:animated:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(localizedSuggestion:localizedDescription:)")
+        rydshift_tool::apple(method = "setContentOffset(_:animated:)")
     )]
-    pub fn with_localized_suggestion_localized_description(
-        main: MainThread,
-        suggestion: &str,
-        description: Option<&str>,
-    ) -> UiSearchSuggestionItem {
-        let _ = (suggestion, description);
-        main.never()
+    pub fn set_content_offset_animated(&self, content_offset: CgPoint, animated: bool) {
+        let _ = (content_offset, animated);
+        match self.absent {}
     }
 
-    /// `UIKit.UISearchSuggestionItem.init(localizedSuggestion:localizedDescription:iconImage:)`.
+    /// `UIKit.UIScrollView.scrollRectToVisible(_:animated:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(localizedSuggestion:localizedDescription:iconImage:)")
+        rydshift_tool::apple(method = "scrollRectToVisible(_:animated:)")
     )]
-    pub fn with_localized_suggestion_localized_description_icon_image(
-        main: MainThread,
-        suggestion: &str,
-        description: Option<&str>,
-        icon_image: Option<&UiImage>,
-    ) -> UiSearchSuggestionItem {
-        let _ = (suggestion, description, icon_image);
-        main.never()
+    pub fn scroll_rect_to_visible(&self, rect: CgRect, animated: bool) {
+        let _ = (rect, animated);
+        match self.absent {}
     }
 
-    /// `UIKit.UISearchSuggestionItem.init(localizedAttributedSuggestion:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(localizedAttributedSuggestion:)")
-    )]
-    pub fn with_localized_attributed_suggestion(
-        main: MainThread,
-        suggestion: &NsAttributedString,
-    ) -> UiSearchSuggestionItem {
-        let _ = suggestion;
-        main.never()
+    /// `UIKit.UIScrollView.flashScrollIndicators()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "flashScrollIndicators()"))]
+    pub fn flash_scroll_indicators(&self) {
+        match self.absent {}
     }
 
-    /// `UIKit.UISearchSuggestionItem.init(localizedAttributedSuggestion:localizedDescription:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(localizedAttributedSuggestion:localizedDescription:)")
-    )]
-    pub fn with_localized_attributed_suggestion_localized_description(
-        main: MainThread,
-        suggestion: &NsAttributedString,
-        description: Option<&str>,
-    ) -> UiSearchSuggestionItem {
-        let _ = (suggestion, description);
-        main.never()
-    }
-
-    /// `UIKit.UISearchSuggestionItem.init(localizedAttributedSuggestion:localizedDescription:iconImage:)`.
+    /// `UIKit.UIScrollView.withScrollIndicatorsShown(forContentOffsetChanges:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            init = "init(localizedAttributedSuggestion:localizedDescription:iconImage:)"
+            method = "withScrollIndicatorsShown(forContentOffsetChanges:)",
+            callback = "during"
         )
     )]
-    pub fn with_localized_attributed_suggestion_localized_description_icon_image(
-        main: MainThread,
-        suggestion: &NsAttributedString,
-        description: Option<&str>,
-        icon_image: Option<&UiImage>,
-    ) -> UiSearchSuggestionItem {
-        let _ = (suggestion, description, icon_image);
-        main.never()
+    pub fn with_scroll_indicators_shown(&self, changes: Box<dyn FnMut()>) {
+        let _ = changes;
+        match self.absent {}
     }
 
-    /// `UIKit.UISearchSuggestionItem.localizedAttributedSuggestion`.
+    /// `UIKit.UIScrollView.isTracking`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTracking"))]
+    pub fn is_tracking(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.isDragging`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDragging"))]
+    pub fn is_dragging(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+impl UiScrollView {
+    /// `UIKit.UIScrollView.isDecelerating`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDecelerating"))]
+    pub fn is_decelerating(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.isScrollAnimating`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isScrollAnimating"))]
+    pub fn is_scroll_animating(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.delaysContentTouches`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delaysContentTouches"))]
+    pub fn delays_content_touches(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.delaysContentTouches`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delaysContentTouches", set))]
+    pub fn set_delays_content_touches(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.canCancelContentTouches`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canCancelContentTouches"))]
+    pub fn can_cancel_content_touches(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.canCancelContentTouches`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "localizedAttributedSuggestion")
+        rydshift_tool::apple(property = "canCancelContentTouches", set)
     )]
-    pub fn localized_attributed_suggestion(&self) -> Option<NsAttributedString> {
+    pub fn set_can_cancel_content_touches(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISearchSuggestionItem.localizedSuggestion`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedSuggestion"))]
-    pub fn localized_suggestion(&self) -> Option<String> {
+    /// `UIKit.UIScrollView.touchesShouldCancel(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "touchesShouldCancel(in:)"))]
+    pub fn touches_should_cancel(&self, view: &UiView) -> bool {
+        let _ = view;
         match self.absent {}
     }
 
-    /// `UIKit.UISearchSuggestionItem.localizedDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedDescription"))]
-    pub fn localized_description(&self) -> Option<String> {
+    /// `UIKit.UIScrollView.minimumZoomScale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumZoomScale"))]
+    pub fn minimum_zoom_scale(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `UIKit.UISearchSuggestionItem.iconImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "iconImage"))]
-    pub fn icon_image(&self) -> Option<UiImage> {
+    /// Sets `UIKit.UIScrollView.minimumZoomScale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumZoomScale", set))]
+    pub fn set_minimum_zoom_scale(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
-}
 
-impl UiSearchSuggestionItem {
-    /// `UIKit.UISearchSuggestionItem.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiSearchSuggestionItem {
-        main.never()
-    }
-}
-
-/// `UIKit.UISearchTab`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UISearchTab", main_actor)
-)]
-pub struct UiSearchTab {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiSearchTab {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// `UIKit.UIScrollView.maximumZoomScale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumZoomScale"))]
+    pub fn maximum_zoom_scale(&self) -> f64 {
         match self.absent {}
     }
 }
 
-impl UiSearchTab {
-    /// The value as a `UIKit.UITab`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_tab(&self) -> UiTab {
+impl UiScrollView {
+    /// Sets `UIKit.UIScrollView.maximumZoomScale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumZoomScale", set))]
+    pub fn set_maximum_zoom_scale(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `UIKit.UIScrollView.zoomScale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zoomScale"))]
+    pub fn zoom_scale(&self) -> f64 {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UISearchTab`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiSearchTab> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiSearchTab) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiSearchTab {
-    /// `UIKit.UISearchTab.automaticallyActivatesSearch`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "automaticallyActivatesSearch",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn automatically_activates_search(&self, since: SinceIos26_0Catalyst26_0) -> bool {
-        let _ = since;
+    /// Sets `UIKit.UIScrollView.zoomScale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zoomScale", set))]
+    pub fn set_zoom_scale(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISearchTab.automaticallyActivatesSearch`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "automaticallyActivatesSearch",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_automatically_activates_search(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
-        let _ = (since, value);
+    /// `UIKit.UIScrollView.setZoomScale(_:animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setZoomScale(_:animated:)"))]
+    pub fn set_zoom_scale_animated(&self, scale: f64, animated: bool) {
+        let _ = (scale, animated);
         match self.absent {}
     }
 
-    /// `UIKit.UISearchTab.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiSearchTab {
-        main.never()
+    /// `UIKit.UIScrollView.zoom(to:animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "zoom(to:animated:)"))]
+    pub fn zoom(&self, rect: CgRect, animated: bool) {
+        let _ = (rect, animated);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.bouncesZoom`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bouncesZoom"))]
+    pub fn bounces_zoom(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.bouncesZoom`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bouncesZoom", set))]
+    pub fn set_bounces_zoom(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.isZooming`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isZooming"))]
+    pub fn is_zooming(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.isZoomBouncing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isZoomBouncing"))]
+    pub fn is_zoom_bouncing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.isZoomAnimating`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isZoomAnimating"))]
+    pub fn is_zoom_animating(&self) -> bool {
+        match self.absent {}
     }
 }

@@ -3,223 +3,247 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPersistentDocument {
-    /// `AppKit.NSPersistentDocument.persistentStoreType(forFileType:)`.
+impl NsPasteboardPasteboardType {
+    /// `AppKit.NSPasteboard.PasteboardType.fileContentsType(forPathExtension:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "persistentStoreType(forFileType:)")
+        rydshift_tool::apple(static_method = "fileContentsType(forPathExtension:)")
     )]
-    pub fn persistent_store_type(&self, file_type: &str) -> String {
+    pub fn file_contents_type(
+        platform: Platform,
+        file_type: &str,
+    ) -> Option<NsPasteboardPasteboardType> {
         let _ = file_type;
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.representedPathExtension`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representedPathExtension"))]
+    pub fn represented_path_extension(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSPersistentDocument.write(to:ofType:for:originalContentsURL:)`.
+    /// `AppKit.NSPasteboard.PasteboardType.representedPathExtensions(from:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "write(to:ofType:for:originalContentsURL:)", throws)
+        rydshift_tool::apple(static_method = "representedPathExtensions(from:)")
     )]
-    pub fn write(
-        &self,
-        absolute_url: &Url,
-        type_name: &str,
-        save_operation: NsDocumentSaveOperationType,
-        absolute_original_contents_url: Option<&Url>,
-    ) -> Result<(), Error> {
-        let _ = (
-            absolute_url,
-            type_name,
-            save_operation,
-            absolute_original_contents_url,
-        );
-        match self.absent {}
+    pub fn represented_path_extensions(
+        platform: Platform,
+        pboard_types: &[&NsPasteboardPasteboardType],
+    ) -> Option<Vec<String>> {
+        let _ = pboard_types;
+        platform.never()
     }
 
-    /// `AppKit.NSPersistentDocument.read(from:ofType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "read(from:ofType:)", throws))]
-    pub fn read(&self, absolute_url: &Url, type_name: &str) -> Result<(), Error> {
-        let _ = (absolute_url, type_name);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPersistentDocument.revert(toContentsOf:ofType:)`.
+    /// `AppKit.NSPasteboard.PasteboardType.findPanelSearchOptions`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "revert(toContentsOf:ofType:)", throws)
+        rydshift_tool::apple(static_property = "findPanelSearchOptions")
     )]
-    pub fn revert(&self, in_absolute_url: &Url, in_type_name: &str) -> Result<(), Error> {
-        let _ = (in_absolute_url, in_type_name);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPersistentDocument.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsPersistentDocument {
-        main.never()
-    }
-
-    /// `AppKit.NSPersistentDocument.init(type:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(type:)", throws))]
-    pub fn with_type(main: MainThread, type_name: &str) -> Result<NsPersistentDocument, Error> {
-        let _ = type_name;
-        main.never()
-    }
-
-    /// `AppKit.NSPersistentDocument.init(contentsOf:ofType:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(contentsOf:ofType:)", throws)
-    )]
-    pub fn with_contents_of_of_type(
-        main: MainThread,
-        url: &Url,
-        type_name: &str,
-    ) -> Result<NsPersistentDocument, Error> {
-        let _ = (url, type_name);
-        main.never()
-    }
-
-    /// `AppKit.NSPersistentDocument.init(for:withContentsOf:ofType:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(for:withContentsOf:ofType:)", throws)
-    )]
-    pub fn with_for_with_contents_of_of_type(
-        main: MainThread,
-        url_or_nil: Option<&Url>,
-        contents_url: &Url,
-        type_name: &str,
-    ) -> Result<NsPersistentDocument, Error> {
-        let _ = (url_or_nil, contents_url, type_name);
-        main.never()
+    pub fn find_panel_search_options(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
     }
 }
 
-/// `AppKit.NSPickerTouchBarItem`.
+/// `AppKit.NSPasteboard.PasteboardType.FindPanelSearchOptionKey`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "AppKit.NSPickerTouchBarItem", main_actor)
+    rydshift_tool::apple(
+        structure = "AppKit.NSPasteboard.PasteboardType.FindPanelSearchOptionKey"
+    )
 )]
-pub struct NsPickerTouchBarItem {
+pub struct NsPasteboardPasteboardTypeFindPanelSearchOptionKey {
     pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
 }
 
-impl Clone for NsPickerTouchBarItem {
+impl Clone for NsPasteboardPasteboardTypeFindPanelSearchOptionKey {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsPickerTouchBarItem {
-    /// The value as a `AppKit.NSTouchBarItem`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_touch_bar_item(&self) -> NsTouchBarItem {
+impl NsPasteboardPasteboardTypeFindPanelSearchOptionKey {
+    /// `AppKit.NSPasteboard.PasteboardType.FindPanelSearchOptionKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(
+        platform: Platform,
+        raw_value: &str,
+    ) -> NsPasteboardPasteboardTypeFindPanelSearchOptionKey {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.FindPanelSearchOptionKey.findPanelCaseInsensitiveSearch`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "findPanelCaseInsensitiveSearch")
+    )]
+    pub fn find_panel_case_insensitive_search(
+        platform: Platform,
+    ) -> NsPasteboardPasteboardTypeFindPanelSearchOptionKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.FindPanelSearchOptionKey.findPanelSubstringMatch`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "findPanelSubstringMatch")
+    )]
+    pub fn find_panel_substring_match(
+        platform: Platform,
+    ) -> NsPasteboardPasteboardTypeFindPanelSearchOptionKey {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSPasteboard.PasteboardType.TextFinderOptionKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSPasteboard.PasteboardType.TextFinderOptionKey")
+)]
+pub struct NsPasteboardPasteboardTypeTextFinderOptionKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsPasteboardPasteboardTypeTextFinderOptionKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsPasteboardPasteboardTypeTextFinderOptionKey {
+    /// `AppKit.NSPasteboard.PasteboardType.TextFinderOptionKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(
+        platform: Platform,
+        raw_value: &str,
+    ) -> NsPasteboardPasteboardTypeTextFinderOptionKey {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.TextFinderOptionKey.textFinderCaseInsensitiveKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textFinderCaseInsensitiveKey")
+    )]
+    pub fn text_finder_case_insensitive_key(
+        platform: Platform,
+    ) -> NsPasteboardPasteboardTypeTextFinderOptionKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.TextFinderOptionKey.textFinderMatchingTypeKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textFinderMatchingTypeKey")
+    )]
+    pub fn text_finder_matching_type_key(
+        platform: Platform,
+    ) -> NsPasteboardPasteboardTypeTextFinderOptionKey {
+        platform.never()
+    }
+}
+
+/// `any AppKit.NSPasteboardReading`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSPasteboardReading")
+)]
+pub struct AnyNsPasteboardReading {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsPasteboardReading {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// The value, where `object` is a `AppKit.NSPickerTouchBarItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsPickerTouchBarItem> {
-        let _ = object;
-        None
-    }
-
+impl AnyNsPasteboardReading {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsPickerTouchBarItem) -> bool {
+    pub fn identical(&self, other: &AnyNsPasteboardReading) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NsPickerTouchBarItem {
-    /// `AppKit.NSPickerTouchBarItem.controlRepresentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlRepresentation"))]
-    pub fn control_representation(&self) -> NsPickerTouchBarItemControlRepresentation {
+/// `AppKit.NSPasteboard.ReadingOptionKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSPasteboard.ReadingOptionKey")
+)]
+pub struct NsPasteboardReadingOptionKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsPasteboardReadingOptionKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// Sets `AppKit.NSPickerTouchBarItem.controlRepresentation`.
+impl NsPasteboardReadingOptionKey {
+    /// `AppKit.NSPasteboard.ReadingOptionKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsPasteboardReadingOptionKey {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.ReadingOptionKey.urlReadingFileURLsOnly`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "controlRepresentation", set)
+        rydshift_tool::apple(static_property = "urlReadingFileURLsOnly")
     )]
-    pub fn set_control_representation(&self, value: NsPickerTouchBarItemControlRepresentation) {
-        let _ = value;
-        match self.absent {}
+    pub fn url_reading_file_ur_ls_only(platform: Platform) -> NsPasteboardReadingOptionKey {
+        platform.never()
     }
 
-    /// `AppKit.NSPickerTouchBarItem.collapsedRepresentationLabel`.
+    /// `AppKit.NSPasteboard.ReadingOptionKey.urlReadingContentsConformToTypes`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "collapsedRepresentationLabel")
+        rydshift_tool::apple(static_property = "urlReadingContentsConformToTypes")
     )]
-    pub fn collapsed_representation_label(&self) -> String {
-        match self.absent {}
+    pub fn url_reading_contents_conform_to_types(
+        platform: Platform,
+    ) -> NsPasteboardReadingOptionKey {
+        platform.never()
     }
+}
 
-    /// Sets `AppKit.NSPickerTouchBarItem.collapsedRepresentationLabel`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "collapsedRepresentationLabel", set)
-    )]
-    pub fn set_collapsed_representation_label(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
+/// `AppKit.NSPasteboard.ReadingOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSPasteboard.ReadingOptions", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsPasteboardReadingOptions(pub usize);
 
-    /// `AppKit.NSPickerTouchBarItem.collapsedRepresentationImage`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "collapsedRepresentationImage")
-    )]
-    pub fn collapsed_representation_image(&self) -> Option<NsImage> {
-        match self.absent {}
-    }
+impl std::ops::BitOr for NsPasteboardReadingOptions {
+    type Output = NsPasteboardReadingOptions;
 
-    /// Sets `AppKit.NSPickerTouchBarItem.collapsedRepresentationImage`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "collapsedRepresentationImage", set)
-    )]
-    pub fn set_collapsed_representation_image(&self, value: Option<&NsImage>) {
-        let _ = value;
-        match self.absent {}
+    fn bitor(self, other: NsPasteboardReadingOptions) -> NsPasteboardReadingOptions {
+        NsPasteboardReadingOptions(self.0 | other.0)
     }
+}
 
-    /// `AppKit.NSPickerTouchBarItem.selectedIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedIndex"))]
-    pub fn selected_index(&self) -> isize {
-        match self.absent {}
-    }
+impl NsPasteboardReadingOptions {
+    /// `AppKit.NSPasteboard.ReadingOptions.asData`.
+    pub const AS_DATA: NsPasteboardReadingOptions = NsPasteboardReadingOptions(0);
 
-    /// Sets `AppKit.NSPickerTouchBarItem.selectedIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedIndex", set))]
-    pub fn set_selected_index(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `AppKit.NSPasteboard.ReadingOptions.asString`.
+    pub const AS_STRING: NsPasteboardReadingOptions = NsPasteboardReadingOptions(1);
 
-    /// `AppKit.NSPickerTouchBarItem.selectionColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionColor"))]
-    pub fn selection_color(&self) -> Option<NsColor> {
-        match self.absent {}
-    }
+    /// `AppKit.NSPasteboard.ReadingOptions.asPropertyList`.
+    pub const AS_PROPERTY_LIST: NsPasteboardReadingOptions = NsPasteboardReadingOptions(2);
 
-    /// Sets `AppKit.NSPickerTouchBarItem.selectionColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionColor", set))]
-    pub fn set_selection_color(&self, value: Option<&NsColor>) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `AppKit.NSPasteboard.ReadingOptions.asKeyedArchive`.
+    pub const AS_KEYED_ARCHIVE: NsPasteboardReadingOptions = NsPasteboardReadingOptions(4);
 }

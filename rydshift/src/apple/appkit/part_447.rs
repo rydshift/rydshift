@@ -3,213 +3,223 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextFinder {
-    /// Sets `AppKit.NSTextFinder.findIndicatorNeedsUpdate`.
+impl NsTextContentManager {
+    /// `AppKit.NSTextContentManager.hasEditingTransaction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasEditingTransaction"))]
+    pub fn has_editing_transaction(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentManager.performEditingTransaction(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "findIndicatorNeedsUpdate", set)
+        rydshift_tool::apple(method = "performEditingTransaction(_:)", callback = "during")
     )]
-    pub fn set_find_indicator_needs_update(&self, value: bool) {
+    pub fn perform_editing_transaction(&self, transaction: Box<dyn FnMut()>) {
+        let _ = transaction;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentManager.recordEditAction(in:newTextRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "recordEditAction(in:newTextRange:)")
+    )]
+    pub fn record_edit_action(
+        &self,
+        original_text_range: &NsTextRange,
+        new_text_range: &NsTextRange,
+    ) {
+        let _ = (original_text_range, new_text_range);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentManager.automaticallySynchronizesTextLayoutManagers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticallySynchronizesTextLayoutManagers")
+    )]
+    pub fn automatically_synchronizes_text_layout_managers(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextContentManager.automaticallySynchronizesTextLayoutManagers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticallySynchronizesTextLayoutManagers", set)
+    )]
+    pub fn set_automatically_synchronizes_text_layout_managers(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextFinder.isIncrementalSearchingEnabled`.
+    /// `AppKit.NSTextContentManager.automaticallySynchronizesToBackingStore`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isIncrementalSearchingEnabled")
+        rydshift_tool::apple(property = "automaticallySynchronizesToBackingStore")
     )]
-    pub fn is_incremental_searching_enabled(&self) -> bool {
+    pub fn automatically_synchronizes_to_backing_store(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextFinder.isIncrementalSearchingEnabled`.
+    /// Sets `AppKit.NSTextContentManager.automaticallySynchronizesToBackingStore`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isIncrementalSearchingEnabled", set)
+        rydshift_tool::apple(property = "automaticallySynchronizesToBackingStore", set)
     )]
-    pub fn set_is_incremental_searching_enabled(&self, value: bool) {
+    pub fn set_automatically_synchronizes_to_backing_store(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextFinder.incrementalSearchingShouldDimContentView`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "incrementalSearchingShouldDimContentView")
-    )]
-    pub fn incremental_searching_should_dim_content_view(&self) -> bool {
+    /// `AppKit.NSTextContentManager.documentRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentRange"))]
+    pub fn document_range(&self) -> NsTextRange {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextFinder.incrementalSearchingShouldDimContentView`.
+    /// `AppKit.NSTextContentManager.enumerateTextElements(from:options:using:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "incrementalSearchingShouldDimContentView", set)
+        rydshift_tool::apple(
+            method = "enumerateTextElements(from:options:using:)",
+            callback = "during"
+        )
     )]
-    pub fn set_incremental_searching_should_dim_content_view(&self, value: bool) {
-        let _ = value;
+    pub fn enumerate_text_elements(
+        &self,
+        text_location: Option<&AnyNsTextLocation>,
+        options: NsTextContentManagerEnumerationOptions,
+        block: Box<dyn FnMut(NsTextElement) -> bool>,
+    ) -> Option<AnyNsTextLocation> {
+        let _ = (text_location, options, block);
         match self.absent {}
     }
 
-    /// `AppKit.NSTextFinder.incrementalMatchRanges`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "incrementalMatchRanges"))]
-    pub fn incremental_match_ranges(&self) -> Vec<NsValue> {
+    /// `AppKit.NSTextContentManager.replaceContents(in:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "replaceContents(in:with:)"))]
+    pub fn replace_contents(&self, range: &NsTextRange, text_elements: Option<&[&NsTextElement]>) {
+        let _ = (range, text_elements);
+        match self.absent {}
+    }
+}
+
+impl NsTextContentManager {
+    /// `AppKit.NSTextContentManager.location(_:offsetBy:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "location(_:offsetBy:)"))]
+    pub fn location(
+        &self,
+        location: &AnyNsTextLocation,
+        offset: isize,
+    ) -> Option<AnyNsTextLocation> {
+        let _ = (location, offset);
         match self.absent {}
     }
 
-    /// `AppKit.NSTextFinder.drawIncrementalMatchHighlight(in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "drawIncrementalMatchHighlight(in:)")
-    )]
-    pub fn draw_incremental_match_highlight(platform: Platform, rect: CgRect) {
-        let _ = rect;
-        platform.never()
-    }
-
-    /// `AppKit.NSTextFinder.noteClientStringWillChange()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "noteClientStringWillChange()")
-    )]
-    pub fn note_client_string_will_change(&self) {
+    /// `AppKit.NSTextContentManager.offset(from:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "offset(from:to:)"))]
+    pub fn offset(&self, from: &AnyNsTextLocation, to: &AnyNsTextLocation) -> isize {
+        let _ = (from, to);
         match self.absent {}
     }
 
-    /// `AppKit.NSTextFinder.encode(with:)`.
+    /// `AppKit.NSTextContentManager.adjustedRange(from:forEditingTextSelection:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "adjustedRange(from:forEditingTextSelection:)")
+    )]
+    pub fn adjusted_range(
+        &self,
+        text_range: &NsTextRange,
+        for_editing_text_selection: bool,
+    ) -> Option<NsTextRange> {
+        let _ = (text_range, for_editing_text_selection);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentManager.encode(with:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
     pub fn encode(&self, coder: &NsCoder) {
         let _ = coder;
         match self.absent {}
     }
+
+    /// `AppKit.NSTextContentManager.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
+    }
 }
 
-/// `AppKit.NSTextFinder.Action`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSTextFinder.Action"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsTextFinderAction(pub isize);
-
-impl NsTextFinderAction {
-    /// `AppKit.NSTextFinder.Action.showFindInterface`.
-    pub const SHOW_FIND_INTERFACE: NsTextFinderAction = NsTextFinderAction(1);
-
-    /// `AppKit.NSTextFinder.Action.nextMatch`.
-    pub const NEXT_MATCH: NsTextFinderAction = NsTextFinderAction(2);
-
-    /// `AppKit.NSTextFinder.Action.previousMatch`.
-    pub const PREVIOUS_MATCH: NsTextFinderAction = NsTextFinderAction(3);
-
-    /// `AppKit.NSTextFinder.Action.replaceAll`.
-    pub const REPLACE_ALL: NsTextFinderAction = NsTextFinderAction(4);
-
-    /// `AppKit.NSTextFinder.Action.replace`.
-    pub const REPLACE: NsTextFinderAction = NsTextFinderAction(5);
-
-    /// `AppKit.NSTextFinder.Action.replaceAndFind`.
-    pub const REPLACE_AND_FIND: NsTextFinderAction = NsTextFinderAction(6);
-
-    /// `AppKit.NSTextFinder.Action.setSearchString`.
-    pub const SET_SEARCH_STRING: NsTextFinderAction = NsTextFinderAction(7);
-
-    /// `AppKit.NSTextFinder.Action.replaceAllInSelection`.
-    pub const REPLACE_ALL_IN_SELECTION: NsTextFinderAction = NsTextFinderAction(8);
-
-    /// `AppKit.NSTextFinder.Action.selectAll`.
-    pub const SELECT_ALL: NsTextFinderAction = NsTextFinderAction(9);
-
-    /// `AppKit.NSTextFinder.Action.selectAllInSelection`.
-    pub const SELECT_ALL_IN_SELECTION: NsTextFinderAction = NsTextFinderAction(10);
-
-    /// `AppKit.NSTextFinder.Action.hideFindInterface`.
-    pub const HIDE_FIND_INTERFACE: NsTextFinderAction = NsTextFinderAction(11);
-
-    /// `AppKit.NSTextFinder.Action.showReplaceInterface`.
-    pub const SHOW_REPLACE_INTERFACE: NsTextFinderAction = NsTextFinderAction(12);
-
-    /// `AppKit.NSTextFinder.Action.hideReplaceInterface`.
-    pub const HIDE_REPLACE_INTERFACE: NsTextFinderAction = NsTextFinderAction(13);
-}
-
-/// `any AppKit.NSTextFinderBarContainer`.
+/// `any AppKit.NSTextContentManagerDelegate`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(protocol = "AppKit.NSTextFinderBarContainer")
+    rydshift_tool::apple(protocol = "AppKit.NSTextContentManagerDelegate")
 )]
-pub struct AnyNsTextFinderBarContainer {
+pub struct AnyNsTextContentManagerDelegate {
     pub(crate) absent: Absent,
 }
 
-impl Clone for AnyNsTextFinderBarContainer {
+impl Clone for AnyNsTextContentManagerDelegate {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl AnyNsTextFinderBarContainer {
+impl AnyNsTextContentManagerDelegate {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsTextFinderBarContainer) -> bool {
+    pub fn identical(&self, other: &AnyNsTextContentManagerDelegate) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-/// `any AppKit.NSTextFinderClient`.
-#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSTextFinderClient"))]
-pub struct AnyNsTextFinderClient {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AnyNsTextFinderClient {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl AnyNsTextFinderClient {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsTextFinderClient) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyNsTextFinderClient {
-    /// An object that conforms to `AppKit.NSTextFinderClient` by `value`'s impl of `NsTextFinderClient`, holding `value` until
+impl AnyNsTextContentManagerDelegate {
+    /// An object that conforms to `AppKit.NSTextContentManagerDelegate` by `value`'s impl of `NsTextContentManagerDelegate`, holding `value` until
     /// the platform and Rust let go of it.
     #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: NsTextFinderClient>(main: MainThread, value: T) -> AnyNsTextFinderClient {
+    pub fn new<T: NsTextContentManagerDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyNsTextContentManagerDelegate {
         let _ = value;
         main.never()
     }
 }
 
-/// `AppKit.NSTextFinderClient`, which a type conforms to through an adapter: `AnyNsTextFinderClient::new`.
-#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "AppKit.NSTextFinderClient"))]
-pub trait NsTextFinderClient: Sized + 'static {}
-
-/// `AppKit.NSTextFinder.MatchingType`.
+/// `AppKit.NSTextContentManagerDelegate`, which a type conforms to through an adapter: `AnyNsTextContentManagerDelegate::new`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSTextFinder.MatchingType")
+    rydshift_tool::apple(adapter = "AppKit.NSTextContentManagerDelegate")
+)]
+pub trait NsTextContentManagerDelegate: Sized + 'static {}
+
+/// `AppKit.NSTextContentManager.EnumerationOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSTextContentManager.EnumerationOptions", options)
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsTextFinderMatchingType(pub isize);
+pub struct NsTextContentManagerEnumerationOptions(pub usize);
 
-impl NsTextFinderMatchingType {
-    /// `AppKit.NSTextFinder.MatchingType.contains`.
-    pub const CONTAINS: NsTextFinderMatchingType = NsTextFinderMatchingType(0);
+impl std::ops::BitOr for NsTextContentManagerEnumerationOptions {
+    type Output = NsTextContentManagerEnumerationOptions;
 
-    /// `AppKit.NSTextFinder.MatchingType.startsWith`.
-    pub const STARTS_WITH: NsTextFinderMatchingType = NsTextFinderMatchingType(1);
+    fn bitor(
+        self,
+        other: NsTextContentManagerEnumerationOptions,
+    ) -> NsTextContentManagerEnumerationOptions {
+        NsTextContentManagerEnumerationOptions(self.0 | other.0)
+    }
+}
 
-    /// `AppKit.NSTextFinder.MatchingType.fullWord`.
-    pub const FULL_WORD: NsTextFinderMatchingType = NsTextFinderMatchingType(2);
-
-    /// `AppKit.NSTextFinder.MatchingType.endsWith`.
-    pub const ENDS_WITH: NsTextFinderMatchingType = NsTextFinderMatchingType(3);
+impl NsTextContentManagerEnumerationOptions {
+    /// `AppKit.NSTextContentManager.EnumerationOptions.reverse`.
+    pub const REVERSE: NsTextContentManagerEnumerationOptions =
+        NsTextContentManagerEnumerationOptions(1);
 }

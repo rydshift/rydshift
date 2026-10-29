@@ -178,7 +178,15 @@ impl AnyNsSpeechRecognizerDelegate {
     rydshift_tool::apple(adapter = "AppKit.NSSpeechRecognizerDelegate")
 )]
 pub trait NsSpeechRecognizerDelegate: Sized + 'static {
-    optional_requirement!("speechRecognizer(_:didRecognizeCommand:)" fn speech_recognizer(&self, main: MainThread, sender: NsSpeechRecognizer, command: String));
+    /// `AppKit.NSSpeechRecognizerDelegate.speechRecognizer(_:didRecognizeCommand:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "speechRecognizer(_:didRecognizeCommand:)")
+    )]
+    fn speech_recognizer(&self, main: MainThread, sender: NsSpeechRecognizer, command: String) {
+        let _ = (sender, command);
+        main.never()
+    }
 }
 
 /// `AppKit.NSSpellChecker`.

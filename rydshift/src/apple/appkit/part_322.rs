@@ -3,215 +3,206 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPrintPanelOptions {
-    /// `AppKit.NSPrintPanel.Options.showsCopies`.
-    pub const SHOWS_COPIES: NsPrintPanelOptions = NsPrintPanelOptions(1);
+impl NsPrintInfo {
+    /// Sets `AppKit.NSPrintInfo.orientation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orientation", set))]
+    pub fn set_orientation(&self, value: NsPrintInfoPaperOrientation) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `AppKit.NSPrintPanel.Options.showsPageRange`.
-    pub const SHOWS_PAGE_RANGE: NsPrintPanelOptions = NsPrintPanelOptions(2);
+    /// `AppKit.NSPrintInfo.scalingFactor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scalingFactor"))]
+    pub fn scaling_factor(&self) -> f64 {
+        match self.absent {}
+    }
 
-    /// `AppKit.NSPrintPanel.Options.showsPaperSize`.
-    pub const SHOWS_PAPER_SIZE: NsPrintPanelOptions = NsPrintPanelOptions(4);
+    /// Sets `AppKit.NSPrintInfo.scalingFactor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scalingFactor", set))]
+    pub fn set_scaling_factor(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `AppKit.NSPrintPanel.Options.showsOrientation`.
-    pub const SHOWS_ORIENTATION: NsPrintPanelOptions = NsPrintPanelOptions(8);
+    /// `AppKit.NSPrintInfo.leftMargin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftMargin"))]
+    pub fn left_margin(&self) -> f64 {
+        match self.absent {}
+    }
 
-    /// `AppKit.NSPrintPanel.Options.showsScaling`.
-    pub const SHOWS_SCALING: NsPrintPanelOptions = NsPrintPanelOptions(16);
+    /// Sets `AppKit.NSPrintInfo.leftMargin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftMargin", set))]
+    pub fn set_left_margin(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `AppKit.NSPrintPanel.Options.showsPrintSelection`.
-    pub const SHOWS_PRINT_SELECTION: NsPrintPanelOptions = NsPrintPanelOptions(32);
+    /// `AppKit.NSPrintInfo.rightMargin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightMargin"))]
+    pub fn right_margin(&self) -> f64 {
+        match self.absent {}
+    }
 
-    /// `AppKit.NSPrintPanel.Options.showsPageSetupAccessory`.
-    pub const SHOWS_PAGE_SETUP_ACCESSORY: NsPrintPanelOptions = NsPrintPanelOptions(256);
+    /// Sets `AppKit.NSPrintInfo.rightMargin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightMargin", set))]
+    pub fn set_right_margin(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `AppKit.NSPrintPanel.Options.showsPreview`.
-    pub const SHOWS_PREVIEW: NsPrintPanelOptions = NsPrintPanelOptions(131072);
-}
+    /// `AppKit.NSPrintInfo.topMargin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topMargin"))]
+    pub fn top_margin(&self) -> f64 {
+        match self.absent {}
+    }
 
-/// `AppKit.NSPrintPanel.Result`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSPrintPanel.Result"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsPrintPanelResult(pub isize);
+    /// Sets `AppKit.NSPrintInfo.topMargin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topMargin", set))]
+    pub fn set_top_margin(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
 
-impl NsPrintPanelResult {
-    /// `AppKit.NSPrintPanel.Result.cancelled`.
-    pub const CANCELLED: NsPrintPanelResult = NsPrintPanelResult(0);
-
-    /// `AppKit.NSPrintPanel.Result.printed`.
-    pub const PRINTED: NsPrintPanelResult = NsPrintPanelResult(1);
-}
-
-/// `AppKit.NSPrinter`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSPrinter"))]
-pub struct NsPrinter {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsPrinter {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSPrintInfo.bottomMargin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomMargin"))]
+    pub fn bottom_margin(&self) -> f64 {
         match self.absent {}
     }
 }
 
-impl NsPrinter {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsPrintInfo {
+    /// Sets `AppKit.NSPrintInfo.bottomMargin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomMargin", set))]
+    pub fn set_bottom_margin(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSPrinter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsPrinter> {
-        let _ = object;
-        None
+    /// `AppKit.NSPrintInfo.isHorizontallyCentered`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHorizontallyCentered"))]
+    pub fn is_horizontally_centered(&self) -> bool {
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsPrinter) -> bool {
-        let _ = other;
+    /// Sets `AppKit.NSPrintInfo.isHorizontallyCentered`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isHorizontallyCentered", set)
+    )]
+    pub fn set_is_horizontally_centered(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPrintInfo.isVerticallyCentered`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVerticallyCentered"))]
+    pub fn is_vertically_centered(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPrintInfo.isVerticallyCentered`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVerticallyCentered", set))]
+    pub fn set_is_vertically_centered(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPrintInfo.horizontalPagination`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "horizontalPagination"))]
+    pub fn horizontal_pagination(&self) -> NsPrintInfoPaginationMode {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPrintInfo.horizontalPagination`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "horizontalPagination", set))]
+    pub fn set_horizontal_pagination(&self, value: NsPrintInfoPaginationMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPrintInfo.verticalPagination`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "verticalPagination"))]
+    pub fn vertical_pagination(&self) -> NsPrintInfoPaginationMode {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPrintInfo.verticalPagination`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "verticalPagination", set))]
+    pub fn set_vertical_pagination(&self, value: NsPrintInfoPaginationMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPrintInfo.jobDisposition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "jobDisposition"))]
+    pub fn job_disposition(&self) -> NsPrintInfoJobDisposition {
         match self.absent {}
     }
 }
 
-impl NsPrinter {
-    /// `AppKit.NSPrinter.printerNames`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "printerNames"))]
-    pub fn printer_names(platform: Platform) -> Vec<String> {
+impl NsPrintInfo {
+    /// Sets `AppKit.NSPrintInfo.jobDisposition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "jobDisposition", set))]
+    pub fn set_job_disposition(&self, value: &NsPrintInfoJobDisposition) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPrintInfo.printer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printer"))]
+    pub fn printer(&self) -> NsPrinter {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPrintInfo.printer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printer", set))]
+    pub fn set_printer(&self, value: &NsPrinter) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPrintInfo.setUpPrintOperationDefaultValues()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setUpPrintOperationDefaultValues()")
+    )]
+    pub fn set_up_print_operation_default_values(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPrintInfo.imageablePageBounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageablePageBounds"))]
+    pub fn imageable_page_bounds(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPrintInfo.localizedPaperName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedPaperName"))]
+    pub fn localized_paper_name(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPrintInfo.defaultPrinter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultPrinter"))]
+    pub fn default_printer(platform: Platform) -> Option<NsPrinter> {
         platform.never()
     }
 
-    /// `AppKit.NSPrinter.printerTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "printerTypes"))]
-    pub fn printer_types(platform: Platform) -> Vec<NsPrinterTypeName> {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrinter.init(name:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:)"))]
-    pub fn with_name(platform: Platform, name: &str) -> Option<NsPrinter> {
-        let _ = name;
-        platform.never()
-    }
-
-    /// `AppKit.NSPrinter.init(type:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(type:)"))]
-    pub fn with_type(platform: Platform, type_: &NsPrinterTypeName) -> Option<NsPrinter> {
-        let _ = type_;
-        platform.never()
-    }
-
-    /// `AppKit.NSPrinter.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
-    pub fn name(&self) -> String {
+    /// `AppKit.NSPrintInfo.printSettings`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printSettings"))]
+    pub fn print_settings(&self) -> NsMutableDictionary {
         match self.absent {}
     }
 
-    /// `AppKit.NSPrinter.type`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "type"))]
-    pub fn type_(&self) -> NsPrinterTypeName {
+    /// `AppKit.NSPrintInfo.updateFromPMPageFormat()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateFromPMPageFormat()"))]
+    pub fn update_from_pm_page_format(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSPrinter.languageLevel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "languageLevel"))]
-    pub fn language_level(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPrinter.pageSize(forPaper:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pageSize(forPaper:)"))]
-    pub fn page_size(&self, paper_name: &NsPrinterPaperName) -> CgSize {
-        let _ = paper_name;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPrinter.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsPrinter> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSPrinter.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsPrinter {
-        platform.never()
-    }
-}
-
-impl NsPrinter {
-    /// `AppKit.NSPrinter.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-}
-
-/// `AppKit.NSPrinter.PaperName`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSPrinter.PaperName")
-)]
-pub struct NsPrinterPaperName {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsPrinterPaperName {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsPrinterPaperName {
-    /// `AppKit.NSPrinter.PaperName.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> NsPrinterPaperName {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `AppKit.NSPrinter.PaperName.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsPrinterPaperName {
-        let _ = raw_value;
-        platform.never()
-    }
-}
-
-/// `AppKit.NSPrinter.TableStatus`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSPrinter.TableStatus"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsPrinterTableStatus(pub usize);
-
-impl NsPrinterTableStatus {
-    /// `AppKit.NSPrinter.TableStatus.ok`.
-    pub const OK: NsPrinterTableStatus = NsPrinterTableStatus(0);
-
-    /// `AppKit.NSPrinter.TableStatus.notFound`.
-    pub const NOT_FOUND: NsPrinterTableStatus = NsPrinterTableStatus(1);
-
-    /// `AppKit.NSPrinter.TableStatus.error`.
-    pub const ERROR: NsPrinterTableStatus = NsPrinterTableStatus(2);
-}
-
-/// `AppKit.NSPrinter.TypeName`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSPrinter.TypeName")
-)]
-pub struct NsPrinterTypeName {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsPrinterTypeName {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSPrintInfo.updateFromPMPrintSettings()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateFromPMPrintSettings()"))]
+    pub fn update_from_pm_print_settings(&self) {
         match self.absent {}
     }
 }

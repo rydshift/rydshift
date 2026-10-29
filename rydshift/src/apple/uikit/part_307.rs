@@ -3,124 +3,182 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiResponder {
-    /// `UIKit.UIResponder.findNext(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "findNext(_:)"))]
-    pub fn find_next(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.findPrevious(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "findPrevious(_:)"))]
-    pub fn find_previous(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.useSelectionForFind(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "useSelectionForFind(_:)"))]
-    pub fn use_selection_for_find(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.printContent(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "printContent(_:)"))]
-    pub fn print_content(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.rename(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rename(_:)"))]
-    pub fn rename(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.duplicate(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "duplicate(_:)"))]
-    pub fn duplicate(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.move(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "move(_:)"))]
-    pub fn move_(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.export(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "export(_:)"))]
-    pub fn export(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.toggleSidebar(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleSidebar(_:)"))]
-    pub fn toggle_sidebar(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.toggleInspector(_:)`.
+impl UiPrintPageRenderer {
+    /// `UIKit.UIPrintPageRenderer.addPrintFormatter(_:startingAtPageAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "toggleInspector(_:)",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(method = "addPrintFormatter(_:startingAtPageAt:)")
     )]
-    pub fn toggle_inspector(&self, since: SinceIos26_0Catalyst26_0, sender: Option<&NsObject>) {
-        let _ = (since, sender);
+    pub fn add_print_formatter(&self, formatter: &UiPrintFormatter, page_index: isize) {
+        let _ = (formatter, page_index);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPrintPageRenderer.currentRenderingQuality(forRequested:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "currentRenderingQuality(forRequested:)")
+    )]
+    pub fn current_rendering_quality(
+        &self,
+        requested_rendering_quality: UiPrintRenderingQuality,
+    ) -> UiPrintRenderingQuality {
+        let _ = requested_rendering_quality;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPrintPageRenderer.prepare(forDrawingPages:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepare(forDrawingPages:)"))]
+    pub fn prepare(&self, range: NsRange) {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPrintPageRenderer.drawPage(at:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawPage(at:in:)"))]
+    pub fn draw_page(&self, page_index: isize, printable_rect: CgRect) {
+        let _ = (page_index, printable_rect);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPrintPageRenderer.drawPrintFormatter(_:forPageAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "drawPrintFormatter(_:forPageAt:)")
+    )]
+    pub fn draw_print_formatter(&self, print_formatter: &UiPrintFormatter, page_index: isize) {
+        let _ = (print_formatter, page_index);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPrintPageRenderer.drawHeaderForPage(at:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawHeaderForPage(at:in:)"))]
+    pub fn draw_header_for_page(&self, page_index: isize, header_rect: CgRect) {
+        let _ = (page_index, header_rect);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPrintPageRenderer.drawContentForPage(at:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawContentForPage(at:in:)"))]
+    pub fn draw_content_for_page(&self, page_index: isize, content_rect: CgRect) {
+        let _ = (page_index, content_rect);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPrintPageRenderer.drawFooterForPage(at:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawFooterForPage(at:in:)"))]
+    pub fn draw_footer_for_page(&self, page_index: isize, footer_rect: CgRect) {
+        let _ = (page_index, footer_rect);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPrintPageRenderer.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiPrintPageRenderer {
+        platform.never()
+    }
+}
+
+/// `UIKit.UIPrintPaper`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIPrintPaper"))]
+pub struct UiPrintPaper {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiPrintPaper {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiResponder {
-    /// `UIKit.UIResponder.performClose(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "performClose(_:)",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn perform_close(&self, since: SinceIos26_0Catalyst26_0, sender: Option<&NsObject>) {
-        let _ = (since, sender);
+impl UiPrintPaper {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.showWritingTools(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "showWritingTools(_:)",
-            available = "iOS 18.2, macCatalyst 18.2"
-        )
-    )]
-    pub fn show_writing_tools(&self, since: SinceIos18_2Catalyst18_2, sender: &NsObject) {
-        let _ = (since, sender);
+    /// The value, where `object` is a `UIKit.UIPrintPaper`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiPrintPaper> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiPrintPaper) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-/// `any UIKit.UIResponderStandardEditActions`.
+impl UiPrintPaper {
+    /// `UIKit.UIPrintPaper.bestPaper(forPageSize:withPapersFrom:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "bestPaper(forPageSize:withPapersFrom:)")
+    )]
+    pub fn best_paper(
+        platform: Platform,
+        content_size: CgSize,
+        paper_list: &[&UiPrintPaper],
+    ) -> UiPrintPaper {
+        let _ = (content_size, paper_list);
+        platform.never()
+    }
+
+    /// `UIKit.UIPrintPaper.paperSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paperSize"))]
+    pub fn paper_size(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPrintPaper.printableRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printableRect"))]
+    pub fn printable_rect(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPrintPaper.printRect()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "printRect()"))]
+    pub fn print_rect(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPrintPaper.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiPrintPaper {
+        platform.never()
+    }
+}
+
+/// `UIKit.UIPrintRenderingQuality`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIPrintRenderingQuality"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiPrintRenderingQuality(pub isize);
+
+impl UiPrintRenderingQuality {
+    /// `UIKit.UIPrintRenderingQuality.best`.
+    pub const BEST: UiPrintRenderingQuality = UiPrintRenderingQuality(0);
+
+    /// `UIKit.UIPrintRenderingQuality.responsive`.
+    pub const RESPONSIVE: UiPrintRenderingQuality = UiPrintRenderingQuality(1);
+}
+
+/// `UIKit.UIPrintServiceExtension`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIResponderStandardEditActions", main_actor)
+    rydshift_tool::apple(class = "UIKit.UIPrintServiceExtension", main_actor)
 )]
-pub struct AnyUiResponderStandardEditActions {
+pub struct UiPrintServiceExtension {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for AnyUiResponderStandardEditActions {
+impl Clone for UiPrintServiceExtension {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -128,74 +186,39 @@ impl Clone for AnyUiResponderStandardEditActions {
     }
 }
 
-impl AnyUiResponderStandardEditActions {
+impl UiPrintServiceExtension {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UIPrintServiceExtension`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiPrintServiceExtension> {
+        let _ = object;
+        None
+    }
+
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiResponderStandardEditActions) -> bool {
+    pub fn identical(&self, other: &UiPrintServiceExtension) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl AnyUiResponderStandardEditActions {
-    /// An object that conforms to `UIKit.UIResponderStandardEditActions` by `value`'s impl of `UiResponderStandardEditActions`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiResponderStandardEditActions>(
-        main: MainThread,
-        value: T,
-    ) -> AnyUiResponderStandardEditActions {
-        let _ = value;
+impl UiPrintServiceExtension {
+    /// `UIKit.UIPrintServiceExtension.printerDestinations(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "printerDestinations(for:)"))]
+    pub fn printer_destinations(&self, print_info: &UiPrintInfo) -> Vec<UiPrinterDestination> {
+        let _ = print_info;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPrintServiceExtension.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiPrintServiceExtension {
         main.never()
     }
-}
-
-/// `UIKit.UIResponderStandardEditActions`, which a type conforms to through an adapter: `AnyUiResponderStandardEditActions::new`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(adapter = "UIKit.UIResponderStandardEditActions")
-)]
-pub trait UiResponderStandardEditActions: Sized + 'static {}
-
-/// `UIKit.UIReturnKeyType`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIReturnKeyType"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiReturnKeyType(pub isize);
-
-impl UiReturnKeyType {
-    /// `UIKit.UIReturnKeyType.default`.
-    pub const DEFAULT: UiReturnKeyType = UiReturnKeyType(0);
-
-    /// `UIKit.UIReturnKeyType.go`.
-    pub const GO: UiReturnKeyType = UiReturnKeyType(1);
-
-    /// `UIKit.UIReturnKeyType.google`.
-    pub const GOOGLE: UiReturnKeyType = UiReturnKeyType(2);
-
-    /// `UIKit.UIReturnKeyType.join`.
-    pub const JOIN: UiReturnKeyType = UiReturnKeyType(3);
-
-    /// `UIKit.UIReturnKeyType.next`.
-    pub const NEXT: UiReturnKeyType = UiReturnKeyType(4);
-
-    /// `UIKit.UIReturnKeyType.route`.
-    pub const ROUTE: UiReturnKeyType = UiReturnKeyType(5);
-
-    /// `UIKit.UIReturnKeyType.search`.
-    pub const SEARCH: UiReturnKeyType = UiReturnKeyType(6);
-
-    /// `UIKit.UIReturnKeyType.send`.
-    pub const SEND: UiReturnKeyType = UiReturnKeyType(7);
-
-    /// `UIKit.UIReturnKeyType.yahoo`.
-    pub const YAHOO: UiReturnKeyType = UiReturnKeyType(8);
-
-    /// `UIKit.UIReturnKeyType.done`.
-    pub const DONE: UiReturnKeyType = UiReturnKeyType(9);
-
-    /// `UIKit.UIReturnKeyType.emergencyCall`.
-    pub const EMERGENCY_CALL: UiReturnKeyType = UiReturnKeyType(10);
-
-    /// `UIKit.UIReturnKeyType.continue`.
-    pub const CONTINUE: UiReturnKeyType = UiReturnKeyType(11);
 }

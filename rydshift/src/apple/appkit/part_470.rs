@@ -3,179 +3,209 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextView {
-    /// Sets `AppKit.NSTextView.isContinuousSpellCheckingEnabled`.
+impl NsTextSelection {
+    /// `AppKit.NSTextSelection.init(_:affinity:granularity:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:affinity:granularity:)"))]
+    pub fn with_affinity_granularity(
+        platform: Platform,
+        text_ranges: &[&NsTextRange],
+        affinity: NsTextSelectionAffinity,
+        granularity: NsTextSelectionGranularity,
+    ) -> NsTextSelection {
+        let _ = (text_ranges, affinity, granularity);
+        platform.never()
+    }
+
+    /// `AppKit.NSTextSelection.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextSelection> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `AppKit.NSTextSelection.init(range:affinity:granularity:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isContinuousSpellCheckingEnabled", set)
+        rydshift_tool::apple(init = "init(range:affinity:granularity:)")
     )]
-    pub fn set_is_continuous_spell_checking_enabled(&self, value: bool) {
+    pub fn with_range_affinity_granularity(
+        platform: Platform,
+        range: &NsTextRange,
+        affinity: NsTextSelectionAffinity,
+        granularity: NsTextSelectionGranularity,
+    ) -> NsTextSelection {
+        let _ = (range, affinity, granularity);
+        platform.never()
+    }
+
+    /// `AppKit.NSTextSelection.init(_:affinity:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:affinity:)"))]
+    pub fn with_affinity(
+        platform: Platform,
+        location: &AnyNsTextLocation,
+        affinity: NsTextSelectionAffinity,
+    ) -> NsTextSelection {
+        let _ = (location, affinity);
+        platform.never()
+    }
+
+    /// `AppKit.NSTextSelection.textRanges`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textRanges"))]
+    pub fn text_ranges(&self) -> Vec<NsTextRange> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextSelection.granularity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "granularity"))]
+    pub fn granularity(&self) -> NsTextSelectionGranularity {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextSelection.affinity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "affinity"))]
+    pub fn affinity(&self) -> NsTextSelectionAffinity {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextSelection.isTransient`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTransient"))]
+    pub fn is_transient(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextSelection.anchorPositionOffset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "anchorPositionOffset"))]
+    pub fn anchor_position_offset(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextSelection.anchorPositionOffset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "anchorPositionOffset", set))]
+    pub fn set_anchor_position_offset(&self, value: f64) {
         let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.toggleContinuousSpellChecking(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "toggleContinuousSpellChecking(_:)")
-    )]
-    pub fn toggle_continuous_spell_checking(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.spellCheckerDocumentTag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellCheckerDocumentTag"))]
-    pub fn spell_checker_document_tag(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.isGrammarCheckingEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isGrammarCheckingEnabled"))]
-    pub fn is_grammar_checking_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.isGrammarCheckingEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isGrammarCheckingEnabled", set)
-    )]
-    pub fn set_is_grammar_checking_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.toggleGrammarChecking(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleGrammarChecking(_:)"))]
-    pub fn toggle_grammar_checking(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.setSpellingState(_:range:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSpellingState(_:range:)"))]
-    pub fn set_spelling_state(&self, value: isize, char_range: NsRange) {
-        let _ = (value, char_range);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.shouldChangeText(inRanges:replacementStrings:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "shouldChangeText(inRanges:replacementStrings:)")
-    )]
-    pub fn should_change_text_in_ranges_replacement_strings(
-        &self,
-        affected_ranges: &[&NsValue],
-        replacement_strings: Option<&[&str]>,
-    ) -> bool {
-        let _ = (affected_ranges, replacement_strings);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.rangesForUserTextChange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangesForUserTextChange"))]
-    pub fn ranges_for_user_text_change(&self) -> Option<Vec<NsValue>> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.rangesForUserCharacterAttributeChange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "rangesForUserCharacterAttributeChange")
-    )]
-    pub fn ranges_for_user_character_attribute_change(&self) -> Option<Vec<NsValue>> {
         match self.absent {}
     }
 }
 
-impl NsTextView {
-    /// `AppKit.NSTextView.rangesForUserParagraphAttributeChange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "rangesForUserParagraphAttributeChange")
-    )]
-    pub fn ranges_for_user_paragraph_attribute_change(&self) -> Option<Vec<NsValue>> {
+impl NsTextSelection {
+    /// `AppKit.NSTextSelection.isLogical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLogical"))]
+    pub fn is_logical(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.shouldChangeText(in:replacementString:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "shouldChangeText(in:replacementString:)")
-    )]
-    pub fn should_change_text_in_replacement_string(
-        &self,
-        affected_char_range: NsRange,
-        replacement_string: Option<&str>,
-    ) -> bool {
-        let _ = (affected_char_range, replacement_string);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.didChangeText()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didChangeText()"))]
-    pub fn did_change_text(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.rangeForUserTextChange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeForUserTextChange"))]
-    pub fn range_for_user_text_change(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.rangeForUserCharacterAttributeChange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "rangeForUserCharacterAttributeChange")
-    )]
-    pub fn range_for_user_character_attribute_change(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.rangeForUserParagraphAttributeChange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "rangeForUserParagraphAttributeChange")
-    )]
-    pub fn range_for_user_paragraph_attribute_change(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.allowsDocumentBackgroundColorChange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsDocumentBackgroundColorChange")
-    )]
-    pub fn allows_document_background_color_change(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.allowsDocumentBackgroundColorChange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsDocumentBackgroundColorChange", set)
-    )]
-    pub fn set_allows_document_background_color_change(&self, value: bool) {
+    /// Sets `AppKit.NSTextSelection.isLogical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLogical", set))]
+    pub fn set_is_logical(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.defaultParagraphStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultParagraphStyle"))]
-    pub fn default_paragraph_style(&self) -> Option<NsParagraphStyle> {
+    /// `AppKit.NSTextSelection.secondarySelectionLocation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "secondarySelectionLocation")
+    )]
+    pub fn secondary_selection_location(&self) -> Option<AnyNsTextLocation> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.defaultParagraphStyle`.
+    /// Sets `AppKit.NSTextSelection.secondarySelectionLocation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "defaultParagraphStyle", set)
+        rydshift_tool::apple(property = "secondarySelectionLocation", set)
     )]
-    pub fn set_default_paragraph_style(&self, value: Option<&NsParagraphStyle>) {
+    pub fn set_secondary_selection_location(&self, value: Option<&AnyNsTextLocation>) {
         let _ = value;
         match self.absent {}
     }
+
+    /// `AppKit.NSTextSelection.textSelection(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textSelection(_:)"))]
+    pub fn text_selection(&self, text_ranges: &[&NsTextRange]) -> NsTextSelection {
+        let _ = text_ranges;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextSelection.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextSelection.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSTextSelection.Affinity`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSTextSelection.Affinity")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTextSelectionAffinity(pub isize);
+
+impl NsTextSelectionAffinity {
+    /// `AppKit.NSTextSelection.Affinity.upstream`.
+    pub const UPSTREAM: NsTextSelectionAffinity = NsTextSelectionAffinity(0);
+
+    /// `AppKit.NSTextSelection.Affinity.downstream`.
+    pub const DOWNSTREAM: NsTextSelectionAffinity = NsTextSelectionAffinity(1);
+}
+
+/// `any AppKit.NSTextSelectionDataSource`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSTextSelectionDataSource")
+)]
+pub struct AnyNsTextSelectionDataSource {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsTextSelectionDataSource {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsTextSelectionDataSource {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsTextSelectionDataSource) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSTextSelection.Granularity`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSTextSelection.Granularity")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTextSelectionGranularity(pub isize);
+
+impl NsTextSelectionGranularity {
+    /// `AppKit.NSTextSelection.Granularity.character`.
+    pub const CHARACTER: NsTextSelectionGranularity = NsTextSelectionGranularity(0);
+
+    /// `AppKit.NSTextSelection.Granularity.word`.
+    pub const WORD: NsTextSelectionGranularity = NsTextSelectionGranularity(1);
+
+    /// `AppKit.NSTextSelection.Granularity.paragraph`.
+    pub const PARAGRAPH: NsTextSelectionGranularity = NsTextSelectionGranularity(2);
+
+    /// `AppKit.NSTextSelection.Granularity.line`.
+    pub const LINE: NsTextSelectionGranularity = NsTextSelectionGranularity(3);
+
+    /// `AppKit.NSTextSelection.Granularity.sentence`.
+    pub const SENTENCE: NsTextSelectionGranularity = NsTextSelectionGranularity(4);
 }

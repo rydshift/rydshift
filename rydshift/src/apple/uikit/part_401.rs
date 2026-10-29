@@ -3,235 +3,143 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextContentType {
-    /// `UIKit.UITextContentType.creditCardExpiration`.
+impl UiTableViewController {
+    /// `UIKit.UITableViewController.sectionIndexTitles(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sectionIndexTitles(for:)"))]
+    pub fn section_index_titles(&self, table_view: &UiTableView) -> Option<Vec<String>> {
+        let _ = table_view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:sectionForSectionIndexTitle:at:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "creditCardExpiration")
+        rydshift_tool::apple(method = "tableView(_:sectionForSectionIndexTitle:at:)")
     )]
-    pub fn credit_card_expiration(platform: Platform) -> UiTextContentType {
-        platform.never()
+    pub fn table_view_section_for_section_index_title_at(
+        &self,
+        table_view: &UiTableView,
+        title: &str,
+        index: isize,
+    ) -> isize {
+        let _ = (table_view, title, index);
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.creditCardExpirationMonth`.
+    /// `UIKit.UITableViewController.tableView(_:commit:forRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "creditCardExpirationMonth")
+        rydshift_tool::apple(method = "tableView(_:commit:forRowAt:)")
     )]
-    pub fn credit_card_expiration_month(platform: Platform) -> UiTextContentType {
-        platform.never()
+    pub fn table_view_commit_for_row_at(
+        &self,
+        table_view: &UiTableView,
+        editing_style: UiTableViewCellEditingStyle,
+        index_path: &IndexPath,
+    ) {
+        let _ = (table_view, editing_style, index_path);
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.creditCardExpirationYear`.
+    /// `UIKit.UITableViewController.tableView(_:moveRowAt:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tableView(_:moveRowAt:to:)"))]
+    pub fn table_view_move_row_at_to(
+        &self,
+        table_view: &UiTableView,
+        source_index_path: &IndexPath,
+        destination_index_path: &IndexPath,
+    ) {
+        let _ = (table_view, source_index_path, destination_index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:willDisplay:forRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "creditCardExpirationYear")
+        rydshift_tool::apple(method = "tableView(_:willDisplay:forRowAt:)")
     )]
-    pub fn credit_card_expiration_year(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
-
-    /// `UIKit.UITextContentType.creditCardType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "creditCardType"))]
-    pub fn credit_card_type(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
-
-    /// `UIKit.UITextContentType.cellularEID`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cellularEID"))]
-    pub fn cellular_eid(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
-
-    /// `UIKit.UITextContentType.cellularIMEI`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cellularIMEI"))]
-    pub fn cellular_imei(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
-}
-
-/// `UIKit.UITextCursorDropPositionAnimator`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UITextCursorDropPositionAnimator", main_actor)
-)]
-pub struct UiTextCursorDropPositionAnimator {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiTextCursorDropPositionAnimator {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiTextCursorDropPositionAnimator {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    pub fn table_view_will_display_for_row_at(
+        &self,
+        table_view: &UiTableView,
+        cell: &UiTableViewCell,
+        index_path: &IndexPath,
+    ) {
+        let _ = (table_view, cell, index_path);
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UITextCursorDropPositionAnimator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextCursorDropPositionAnimator> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextCursorDropPositionAnimator) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiTextCursorDropPositionAnimator {
-    /// `UIKit.UITextCursorDropPositionAnimator.setCursorVisible(_:animated:)`.
+    /// `UIKit.UITableViewController.tableView(_:willDisplayHeaderView:forSection:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setCursorVisible(_:animated:)")
+        rydshift_tool::apple(method = "tableView(_:willDisplayHeaderView:forSection:)")
     )]
-    pub fn set_cursor_visible(&self, visible: bool, animated: bool) {
-        let _ = (visible, animated);
+    pub fn table_view_will_display_header_view_for_section(
+        &self,
+        table_view: &UiTableView,
+        view: &UiView,
+        section: isize,
+    ) {
+        let _ = (table_view, view, section);
         match self.absent {}
     }
 
-    /// `UIKit.UITextCursorDropPositionAnimator.placeCursor(at:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "placeCursor(at:animated:)"))]
-    pub fn place_cursor(&self, position: Option<&UiTextPosition>, animated: bool) {
-        let _ = (position, animated);
+    /// `UIKit.UITableViewController.tableView(_:willDisplayFooterView:forSection:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:willDisplayFooterView:forSection:)")
+    )]
+    pub fn table_view_will_display_footer_view_for_section(
+        &self,
+        table_view: &UiTableView,
+        view: &UiView,
+        section: isize,
+    ) {
+        let _ = (table_view, view, section);
         match self.absent {}
     }
 
-    /// `UIKit.UITextCursorDropPositionAnimator.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTextCursorDropPositionAnimator {
-        main.never()
-    }
-}
-
-/// `any UIKit.UITextCursorView`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UITextCursorView", main_actor)
-)]
-pub struct AnyUiTextCursorView {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiTextCursorView {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// `UIKit.UITableViewController.tableView(_:didEndDisplaying:forRowAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:didEndDisplaying:forRowAt:)")
+    )]
+    pub fn table_view_did_end_displaying_for_row_at(
+        &self,
+        table_view: &UiTableView,
+        cell: &UiTableViewCell,
+        index_path: &IndexPath,
+    ) {
+        let _ = (table_view, cell, index_path);
         match self.absent {}
     }
-}
 
-impl AnyUiTextCursorView {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiTextCursorView) -> bool {
-        let _ = other;
+    /// `UIKit.UITableViewController.tableView(_:didEndDisplayingHeaderView:forSection:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:didEndDisplayingHeaderView:forSection:)")
+    )]
+    pub fn table_view_did_end_displaying_header_view_for_section(
+        &self,
+        table_view: &UiTableView,
+        view: &UiView,
+        section: isize,
+    ) {
+        let _ = (table_view, view, section);
         match self.absent {}
     }
-}
 
-/// `UIKit.UITextDirection`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UITextDirection"))]
-pub struct UiTextDirection {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTextDirection {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiTextDirection {
-    /// `UIKit.UITextDirection.storage(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "storage(_:)"))]
-    pub fn storage(platform: Platform, direction: UiTextStorageDirection) -> UiTextDirection {
-        let _ = direction;
-        platform.never()
-    }
-
-    /// `UIKit.UITextDirection.layout(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "layout(_:)"))]
-    pub fn layout(platform: Platform, direction: UiTextLayoutDirection) -> UiTextDirection {
-        let _ = direction;
-        platform.never()
-    }
-
-    /// `UIKit.UITextDirection.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: isize) -> UiTextDirection {
-        let _ = raw_value;
-        platform.never()
-    }
-}
-
-/// `any UIKit.UITextDocumentProxy`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UITextDocumentProxy", main_actor)
-)]
-pub struct AnyUiTextDocumentProxy {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiTextDocumentProxy {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiTextDocumentProxy {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiTextDocumentProxy) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-/// `any UIKit.UITextDragDelegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UITextDragDelegate", main_actor)
-)]
-pub struct AnyUiTextDragDelegate {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiTextDragDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiTextDragDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiTextDragDelegate) -> bool {
-        let _ = other;
+    /// `UIKit.UITableViewController.tableView(_:didEndDisplayingFooterView:forSection:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:didEndDisplayingFooterView:forSection:)")
+    )]
+    pub fn table_view_did_end_displaying_footer_view_for_section(
+        &self,
+        table_view: &UiTableView,
+        view: &UiView,
+        section: isize,
+    ) {
+        let _ = (table_view, view, section);
         match self.absent {}
     }
 }

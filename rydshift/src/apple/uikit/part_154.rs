@@ -3,207 +3,236 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiContextMenuInteraction {
-    /// `UIKit.UIContextMenuInteraction.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyUiContextMenuInteractionDelegate> {
+impl UiContentUnavailableConfiguration {
+    /// Sets `UIKit.UIContentUnavailableConfiguration.attributedText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText", set))]
+    pub fn set_attributed_text(&mut self, value: Option<&NsAttributedString>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIContextMenuInteraction.menuAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuAppearance"))]
-    pub fn menu_appearance(&self) -> UiContextMenuInteractionAppearance {
+    /// `UIKit.UIContentUnavailableConfiguration.textProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textProperties"))]
+    pub fn text_properties(&self) -> UiContentUnavailableConfigurationTextProperties {
         match self.absent {}
     }
 
-    /// `UIKit.UIContextMenuInteraction.init(delegate:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(delegate:)"))]
-    pub fn with_delegate(
-        main: MainThread,
-        delegate: &AnyUiContextMenuInteractionDelegate,
-    ) -> UiContextMenuInteraction {
-        let _ = delegate;
-        main.never()
-    }
-
-    /// `UIKit.UIContextMenuInteraction.location(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "location(in:)"))]
-    pub fn location(&self, view: Option<&UiView>) -> CgPoint {
-        let _ = view;
+    /// Sets `UIKit.UIContentUnavailableConfiguration.textProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textProperties", set))]
+    pub fn set_text_properties(&mut self, value: &UiContentUnavailableConfigurationTextProperties) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIContextMenuInteraction.updateVisibleMenu(_:)`.
+    /// `UIKit.UIContentUnavailableConfiguration.secondaryText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryText"))]
+    pub fn secondary_text(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.secondaryText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryText", set))]
+    pub fn set_secondary_text(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.secondaryAttributedText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryAttributedText"))]
+    pub fn secondary_attributed_text(&self) -> Option<NsAttributedString> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.secondaryAttributedText`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "updateVisibleMenu(_:)", callback = "during")
+        rydshift_tool::apple(property = "secondaryAttributedText", set)
     )]
-    pub fn update_visible_menu(&self, block: Box<dyn FnMut(UiMenu) -> UiMenu>) {
-        let _ = block;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContextMenuInteraction.dismissMenu()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dismissMenu()"))]
-    pub fn dismiss_menu(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContextMenuInteraction.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiContextMenuInteraction {
-        main.never()
-    }
-
-    /// `UIKit.UIContextMenuInteraction.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
-    pub fn view(&self) -> Option<UiView> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContextMenuInteraction.willMove(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(to:)"))]
-    pub fn will_move(&self, view: Option<&UiView>) {
-        let _ = view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContextMenuInteraction.didMove(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMove(to:)"))]
-    pub fn did_move(&self, view: Option<&UiView>) {
-        let _ = view;
-        match self.absent {}
-    }
-}
-
-/// `any UIKit.UIContextMenuInteractionAnimating`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIContextMenuInteractionAnimating", main_actor)
-)]
-pub struct AnyUiContextMenuInteractionAnimating {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiContextMenuInteractionAnimating {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiContextMenuInteractionAnimating {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiContextMenuInteractionAnimating) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIContextMenuInteraction.appearance`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIContextMenuInteraction.appearance")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiContextMenuInteractionAppearance(pub isize);
-
-impl UiContextMenuInteractionAppearance {
-    /// `UIKit.UIContextMenuInteraction.appearance.unknown`.
-    pub const UNKNOWN: UiContextMenuInteractionAppearance = UiContextMenuInteractionAppearance(0);
-
-    /// `UIKit.UIContextMenuInteraction.appearance.rich`.
-    pub const RICH: UiContextMenuInteractionAppearance = UiContextMenuInteractionAppearance(1);
-
-    /// `UIKit.UIContextMenuInteraction.appearance.compact`.
-    pub const COMPACT: UiContextMenuInteractionAppearance = UiContextMenuInteractionAppearance(2);
-}
-
-/// `any UIKit.UIContextMenuInteractionCommitAnimating`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIContextMenuInteractionCommitAnimating", main_actor)
-)]
-pub struct AnyUiContextMenuInteractionCommitAnimating {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiContextMenuInteractionCommitAnimating {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiContextMenuInteractionCommitAnimating {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiContextMenuInteractionCommitAnimating) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIContextMenuInteractionCommitStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIContextMenuInteractionCommitStyle")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiContextMenuInteractionCommitStyle(pub isize);
-
-impl UiContextMenuInteractionCommitStyle {
-    /// `UIKit.UIContextMenuInteractionCommitStyle.dismiss`.
-    pub const DISMISS: UiContextMenuInteractionCommitStyle = UiContextMenuInteractionCommitStyle(0);
-
-    /// `UIKit.UIContextMenuInteractionCommitStyle.pop`.
-    pub const POP: UiContextMenuInteractionCommitStyle = UiContextMenuInteractionCommitStyle(1);
-}
-
-/// `any UIKit.UIContextMenuInteractionDelegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIContextMenuInteractionDelegate", main_actor)
-)]
-pub struct AnyUiContextMenuInteractionDelegate {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiContextMenuInteractionDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiContextMenuInteractionDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiContextMenuInteractionDelegate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyUiContextMenuInteractionDelegate {
-    /// An object that conforms to `UIKit.UIContextMenuInteractionDelegate` by `value`'s impl of `UiContextMenuInteractionDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiContextMenuInteractionDelegate>(
-        main: MainThread,
-        value: T,
-    ) -> AnyUiContextMenuInteractionDelegate {
+    pub fn set_secondary_attributed_text(&mut self, value: Option<&NsAttributedString>) {
         let _ = value;
-        main.never()
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.secondaryTextProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryTextProperties"))]
+    pub fn secondary_text_properties(&self) -> UiContentUnavailableConfigurationTextProperties {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.secondaryTextProperties`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "secondaryTextProperties", set)
+    )]
+    pub fn set_secondary_text_properties(
+        &mut self,
+        value: &UiContentUnavailableConfigurationTextProperties,
+    ) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.button`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "button"))]
+    pub fn button(&self) -> UiButtonConfiguration {
+        match self.absent {}
+    }
+}
+
+impl UiContentUnavailableConfiguration {
+    /// Sets `UIKit.UIContentUnavailableConfiguration.button`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "button", set))]
+    pub fn set_button(&mut self, value: &UiButtonConfiguration) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.buttonProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonProperties"))]
+    pub fn button_properties(&self) -> UiContentUnavailableConfigurationButtonProperties {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.buttonProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonProperties", set))]
+    pub fn set_button_properties(
+        &mut self,
+        value: &UiContentUnavailableConfigurationButtonProperties,
+    ) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.secondaryButton`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryButton"))]
+    pub fn secondary_button(&self) -> UiButtonConfiguration {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.secondaryButton`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryButton", set))]
+    pub fn set_secondary_button(&mut self, value: &UiButtonConfiguration) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.secondaryButtonProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryButtonProperties"))]
+    pub fn secondary_button_properties(&self) -> UiContentUnavailableConfigurationButtonProperties {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.secondaryButtonProperties`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "secondaryButtonProperties", set)
+    )]
+    pub fn set_secondary_button_properties(
+        &mut self,
+        value: &UiContentUnavailableConfigurationButtonProperties,
+    ) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.alignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment"))]
+    pub fn alignment(&self) -> UiContentUnavailableConfigurationAlignment {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.alignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment", set))]
+    pub fn set_alignment(&mut self, value: UiContentUnavailableConfigurationAlignment) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.directionalLayoutMargins`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "directionalLayoutMargins"))]
+    pub fn directional_layout_margins(&self) -> NsDirectionalEdgeInsets {
+        match self.absent {}
+    }
+}
+
+impl UiContentUnavailableConfiguration {
+    /// Sets `UIKit.UIContentUnavailableConfiguration.directionalLayoutMargins`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "directionalLayoutMargins", set)
+    )]
+    pub fn set_directional_layout_margins(&mut self, value: NsDirectionalEdgeInsets) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.imageToTextPadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageToTextPadding"))]
+    pub fn image_to_text_padding(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.imageToTextPadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageToTextPadding", set))]
+    pub fn set_image_to_text_padding(&mut self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.textToSecondaryTextPadding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "textToSecondaryTextPadding")
+    )]
+    pub fn text_to_secondary_text_padding(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.textToSecondaryTextPadding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "textToSecondaryTextPadding", set)
+    )]
+    pub fn set_text_to_secondary_text_padding(&mut self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.textToButtonPadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textToButtonPadding"))]
+    pub fn text_to_button_padding(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.textToButtonPadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textToButtonPadding", set))]
+    pub fn set_text_to_button_padding(&mut self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.buttonToSecondaryButtonPadding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "buttonToSecondaryButtonPadding")
+    )]
+    pub fn button_to_secondary_button_padding(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.buttonToSecondaryButtonPadding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "buttonToSecondaryButtonPadding", set)
+    )]
+    pub fn set_button_to_secondary_button_padding(&mut self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.background`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "background"))]
+    pub fn background(&self) -> UiBackgroundConfiguration {
+        match self.absent {}
     }
 }

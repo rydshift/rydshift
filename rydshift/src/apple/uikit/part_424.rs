@@ -3,218 +3,214 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextInteractionMode {
-    /// `UIKit.UITextInteractionMode.editable`.
-    pub const EDITABLE: UiTextInteractionMode = UiTextInteractionMode(0);
-
-    /// `UIKit.UITextInteractionMode.nonEditable`.
-    pub const NON_EDITABLE: UiTextInteractionMode = UiTextInteractionMode(1);
-}
-
-/// `UIKit.UITextItem`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UITextItem", main_actor))]
-pub struct UiTextItem {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiTextItem {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiTextItem {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl UiTextField {
+    /// `UIKit.UITextField.borderStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "borderStyle"))]
+    pub fn border_style(&self) -> UiTextFieldBorderStyle {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UITextItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextItem> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextItem) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiTextItem {
-    /// `UIKit.UITextItem.range`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "range"))]
-    pub fn range(&self) -> NsRange {
+    /// Sets `UIKit.UITextField.borderStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "borderStyle", set))]
+    pub fn set_border_style(&self, value: UiTextFieldBorderStyle) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextItem.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTextItem {
-        main.never()
-    }
-}
-
-/// `UIKit.UITextItem.MenuConfiguration`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UITextItem.MenuConfiguration", main_actor)
-)]
-pub struct UiTextItemMenuConfiguration {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiTextItemMenuConfiguration {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiTextItemMenuConfiguration {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `UIKit.UITextField.placeholder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "placeholder"))]
+    pub fn placeholder(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UITextItem.MenuConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextItemMenuConfiguration> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextItemMenuConfiguration) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiTextItemMenuConfiguration {
-    /// `UIKit.UITextItem.MenuConfiguration.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTextItemMenuConfiguration {
-        main.never()
-    }
-}
-
-/// `UIKit.UITextLayoutDirection`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UITextLayoutDirection"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiTextLayoutDirection(pub isize);
-
-impl UiTextLayoutDirection {
-    /// `UIKit.UITextLayoutDirection.right`.
-    pub const RIGHT: UiTextLayoutDirection = UiTextLayoutDirection(2);
-
-    /// `UIKit.UITextLayoutDirection.left`.
-    pub const LEFT: UiTextLayoutDirection = UiTextLayoutDirection(3);
-
-    /// `UIKit.UITextLayoutDirection.up`.
-    pub const UP: UiTextLayoutDirection = UiTextLayoutDirection(4);
-
-    /// `UIKit.UITextLayoutDirection.down`.
-    pub const DOWN: UiTextLayoutDirection = UiTextLayoutDirection(5);
-}
-
-/// `UIKit.UITextLoupeSession`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UITextLoupeSession", main_actor)
-)]
-pub struct UiTextLoupeSession {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiTextLoupeSession {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiTextLoupeSession {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// Sets `UIKit.UITextField.placeholder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "placeholder", set))]
+    pub fn set_placeholder(&self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UITextLoupeSession`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextLoupeSession> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextLoupeSession) -> bool {
-        let _ = other;
+    /// `UIKit.UITextField.attributedPlaceholder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedPlaceholder"))]
+    pub fn attributed_placeholder(&self) -> Option<NsAttributedString> {
         match self.absent {}
     }
-}
 
-impl UiTextLoupeSession {
-    /// `UIKit.UITextLoupeSession.begin(at:fromSelectionWidgetView:in:)`.
+    /// Sets `UIKit.UITextField.attributedPlaceholder`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "begin(at:fromSelectionWidgetView:in:)")
+        rydshift_tool::apple(property = "attributedPlaceholder", set)
     )]
-    pub fn begin(
-        main: MainThread,
-        point: CgPoint,
-        selection_widget: Option<&UiView>,
-        interaction_view: &UiView,
-    ) -> Option<UiTextLoupeSession> {
-        let _ = (point, selection_widget, interaction_view);
-        main.never()
+    pub fn set_attributed_placeholder(&self, value: Option<&NsAttributedString>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITextLoupeSession.move(to:withCaretRect:trackingCaret:)`.
+    /// `UIKit.UITextField.clearsOnBeginEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearsOnBeginEditing"))]
+    pub fn clears_on_begin_editing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.clearsOnBeginEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearsOnBeginEditing", set))]
+    pub fn set_clears_on_begin_editing(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.adjustsFontSizeToFitWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "adjustsFontSizeToFitWidth"))]
+    pub fn adjusts_font_size_to_fit_width(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.adjustsFontSizeToFitWidth`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "move(to:withCaretRect:trackingCaret:)")
+        rydshift_tool::apple(property = "adjustsFontSizeToFitWidth", set)
     )]
-    pub fn move_(&self, point: CgPoint, caret_rect: CgRect, tracks_caret: bool) {
-        let _ = (point, caret_rect, tracks_caret);
+    pub fn set_adjusts_font_size_to_fit_width(&self, value: bool) {
+        let _ = value;
         match self.absent {}
-    }
-
-    /// `UIKit.UITextLoupeSession.invalidate()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidate()"))]
-    pub fn invalidate(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextLoupeSession.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTextLoupeSession {
-        main.never()
     }
 }
 
-/// `UIKit.UITextMathExpressionCompletionType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UITextMathExpressionCompletionType")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiTextMathExpressionCompletionType(pub isize);
+impl UiTextField {
+    /// `UIKit.UITextField.minimumFontSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumFontSize"))]
+    pub fn minimum_font_size(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.minimumFontSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumFontSize", set))]
+    pub fn set_minimum_font_size(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiTextFieldDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiTextFieldDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.background`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "background"))]
+    pub fn background(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.background`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "background", set))]
+    pub fn set_background(&self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.disabledBackground`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "disabledBackground"))]
+    pub fn disabled_background(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.disabledBackground`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "disabledBackground", set))]
+    pub fn set_disabled_background(&self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.isEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing"))]
+    pub fn is_editing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.allowsEditingTextAttributes`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsEditingTextAttributes")
+    )]
+    pub fn allows_editing_text_attributes(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+impl UiTextField {
+    /// Sets `UIKit.UITextField.allowsEditingTextAttributes`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsEditingTextAttributes", set)
+    )]
+    pub fn set_allows_editing_text_attributes(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.clearButtonMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearButtonMode"))]
+    pub fn clear_button_mode(&self) -> UiTextFieldViewMode {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.clearButtonMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearButtonMode", set))]
+    pub fn set_clear_button_mode(&self, value: UiTextFieldViewMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.leftView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftView"))]
+    pub fn left_view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.leftView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftView", set))]
+    pub fn set_left_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.leftViewMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftViewMode"))]
+    pub fn left_view_mode(&self) -> UiTextFieldViewMode {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.leftViewMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftViewMode", set))]
+    pub fn set_left_view_mode(&self, value: UiTextFieldViewMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.rightView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightView"))]
+    pub fn right_view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.rightView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightView", set))]
+    pub fn set_right_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.rightViewMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightViewMode"))]
+    pub fn right_view_mode(&self) -> UiTextFieldViewMode {
+        match self.absent {}
+    }
+}

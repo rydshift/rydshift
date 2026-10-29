@@ -3,195 +3,210 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPrintOperation {
-    /// `AppKit.NSPrintOperation.init(view:printInfo:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:printInfo:)"))]
-    pub fn with_view_print_info(
-        main: MainThread,
-        view: &NsView,
-        print_info: &NsPrintInfo,
-    ) -> NsPrintOperation {
-        let _ = (view, print_info);
-        main.never()
+impl NsPredicateEditor {
+    /// `AppKit.NSPredicateEditor.rowTemplates`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowTemplates"))]
+    pub fn row_templates(&self) -> Vec<NsPredicateEditorRowTemplate> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSPrintOperation.pdfOperation(with:inside:to:printInfo:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "pdfOperation(with:inside:to:printInfo:)")
-    )]
-    pub fn pdf_operation_with_inside_to_print_info(
-        main: MainThread,
-        view: &NsView,
-        rect: CgRect,
-        data: &NsMutableData,
-        print_info: &NsPrintInfo,
-    ) -> NsPrintOperation {
-        let _ = (view, rect, data, print_info);
-        main.never()
-    }
-
-    /// `AppKit.NSPrintOperation.pdfOperation(with:inside:toPath:printInfo:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "pdfOperation(with:inside:toPath:printInfo:)")
-    )]
-    pub fn pdf_operation_with_inside_to_path_print_info(
-        main: MainThread,
-        view: &NsView,
-        rect: CgRect,
-        path: &str,
-        print_info: &NsPrintInfo,
-    ) -> NsPrintOperation {
-        let _ = (view, rect, path, print_info);
-        main.never()
-    }
-
-    /// `AppKit.NSPrintOperation.epsOperation(with:inside:to:printInfo:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "epsOperation(with:inside:to:printInfo:)")
-    )]
-    pub fn eps_operation_with_inside_to_print_info(
-        main: MainThread,
-        view: &NsView,
-        rect: CgRect,
-        data: &NsMutableData,
-        print_info: &NsPrintInfo,
-    ) -> NsPrintOperation {
-        let _ = (view, rect, data, print_info);
-        main.never()
-    }
-
-    /// `AppKit.NSPrintOperation.epsOperation(with:inside:toPath:printInfo:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "epsOperation(with:inside:toPath:printInfo:)")
-    )]
-    pub fn eps_operation_with_inside_to_path_print_info(
-        main: MainThread,
-        view: &NsView,
-        rect: CgRect,
-        path: &str,
-        print_info: &NsPrintInfo,
-    ) -> NsPrintOperation {
-        let _ = (view, rect, path, print_info);
-        main.never()
-    }
-
-    /// `AppKit.NSPrintOperation.init(view:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:)"))]
-    pub fn with_view(main: MainThread, view: &NsView) -> NsPrintOperation {
-        let _ = view;
-        main.never()
-    }
-
-    /// `AppKit.NSPrintOperation.pdfOperation(with:inside:to:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "pdfOperation(with:inside:to:)")
-    )]
-    pub fn pdf_operation_with_inside_to(
-        main: MainThread,
-        view: &NsView,
-        rect: CgRect,
-        data: &NsMutableData,
-    ) -> NsPrintOperation {
-        let _ = (view, rect, data);
-        main.never()
-    }
-
-    /// `AppKit.NSPrintOperation.epsOperation(with:inside:to:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "epsOperation(with:inside:to:)")
-    )]
-    pub fn eps_operation_with_inside_to(
-        main: MainThread,
-        view: &NsView,
-        rect: CgRect,
-        data: Option<&NsMutableData>,
-    ) -> NsPrintOperation {
-        let _ = (view, rect, data);
-        main.never()
-    }
-
-    /// `AppKit.NSPrintOperation.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
-    pub fn current(main: MainThread) -> Option<NsPrintOperation> {
-        main.never()
-    }
-
-    /// Sets `AppKit.NSPrintOperation.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current", set))]
-    pub fn set_current(main: MainThread, value: Option<&NsPrintOperation>) {
+    /// Sets `AppKit.NSPredicateEditor.rowTemplates`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowTemplates", set))]
+    pub fn set_row_templates(&self, value: &[&NsPredicateEditorRowTemplate]) {
         let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPredicateEditor.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsPredicateEditor {
+        let _ = frame_rect;
+        main.never()
+    }
+
+    /// `AppKit.NSPredicateEditor.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsPredicateEditor> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSPredicateEditor.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsPredicateEditor {
         main.never()
     }
 }
 
-impl NsPrintOperation {
-    /// `AppKit.NSPrintOperation.isCopyingOperation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isCopyingOperation"))]
-    pub fn is_copying_operation(&self) -> bool {
+/// `AppKit.NSPredicateEditorRowTemplate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSPredicateEditorRowTemplate")
+)]
+pub struct NsPredicateEditorRowTemplate {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsPredicateEditorRowTemplate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsPredicateEditorRowTemplate {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSPrintOperation.preferredRenderingQuality`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredRenderingQuality"))]
-    pub fn preferred_rendering_quality(&self) -> NsPrintOperationRenderingQuality {
+    /// The value, where `object` is a `AppKit.NSPredicateEditorRowTemplate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsPredicateEditorRowTemplate> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsPredicateEditorRowTemplate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsPredicateEditorRowTemplate {
+    /// `AppKit.NSPredicateEditorRowTemplate.match(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "match(for:)"))]
+    pub fn match_(&self, predicate: &NsPredicate) -> f64 {
+        let _ = predicate;
         match self.absent {}
     }
 
-    /// `AppKit.NSPrintOperation.jobTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "jobTitle"))]
-    pub fn job_title(&self) -> Option<String> {
+    /// `AppKit.NSPredicateEditorRowTemplate.templateViews`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "templateViews"))]
+    pub fn template_views(&self) -> Vec<NsView> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPrintOperation.jobTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "jobTitle", set))]
-    pub fn set_job_title(&self, value: Option<&str>) {
-        let _ = value;
+    /// `AppKit.NSPredicateEditorRowTemplate.setPredicate(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setPredicate(_:)"))]
+    pub fn set_predicate(&self, predicate: &NsPredicate) {
+        let _ = predicate;
         match self.absent {}
     }
 
-    /// `AppKit.NSPrintOperation.showsPrintPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsPrintPanel"))]
-    pub fn shows_print_panel(&self) -> bool {
+    /// `AppKit.NSPredicateEditorRowTemplate.predicate(withSubpredicates:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "predicate(withSubpredicates:)")
+    )]
+    pub fn predicate(&self, subpredicates: Option<&[&NsPredicate]>) -> NsPredicate {
+        let _ = subpredicates;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPrintOperation.showsPrintPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsPrintPanel", set))]
-    pub fn set_shows_print_panel(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSPredicateEditorRowTemplate.displayableSubpredicates(of:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "displayableSubpredicates(of:)")
+    )]
+    pub fn displayable_subpredicates(&self, predicate: &NsPredicate) -> Option<Vec<NsPredicate>> {
+        let _ = predicate;
         match self.absent {}
     }
 
-    /// `AppKit.NSPrintOperation.showsProgressPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsProgressPanel"))]
-    pub fn shows_progress_panel(&self) -> bool {
+    /// `AppKit.NSPredicateEditorRowTemplate.init(leftExpressions:rightExpressions:modifier:operators:options:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(leftExpressions:rightExpressions:modifier:operators:options:)"
+        )
+    )]
+    pub fn with_left_expressions_right_expressions_modifier_operators_options(
+        platform: Platform,
+        left_expressions: &[&NsExpression],
+        right_expressions: &[&NsExpression],
+        modifier: NsComparisonPredicateModifier,
+        operators: &[&NsNumber],
+        options: isize,
+    ) -> NsPredicateEditorRowTemplate {
+        let _ = (
+            left_expressions,
+            right_expressions,
+            modifier,
+            operators,
+            options,
+        );
+        platform.never()
+    }
+
+    /// `AppKit.NSPredicateEditorRowTemplate.init(compoundTypes:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(compoundTypes:)"))]
+    pub fn with_compound_types(
+        platform: Platform,
+        compound_types: &[&NsNumber],
+    ) -> NsPredicateEditorRowTemplate {
+        let _ = compound_types;
+        platform.never()
+    }
+
+    /// `AppKit.NSPredicateEditorRowTemplate.leftExpressions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftExpressions"))]
+    pub fn left_expressions(&self) -> Option<Vec<NsExpression>> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPrintOperation.showsProgressPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsProgressPanel", set))]
-    pub fn set_shows_progress_panel(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSPredicateEditorRowTemplate.rightExpressions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightExpressions"))]
+    pub fn right_expressions(&self) -> Option<Vec<NsExpression>> {
         match self.absent {}
     }
 
-    /// `AppKit.NSPrintOperation.printPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printPanel"))]
-    pub fn print_panel(&self) -> NsPrintPanel {
+    /// `AppKit.NSPredicateEditorRowTemplate.modifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modifier"))]
+    pub fn modifier(&self) -> NsComparisonPredicateModifier {
+        match self.absent {}
+    }
+}
+
+impl NsPredicateEditorRowTemplate {
+    /// `AppKit.NSPredicateEditorRowTemplate.operators`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "operators"))]
+    pub fn operators(&self) -> Option<Vec<NsNumber>> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPrintOperation.printPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printPanel", set))]
-    pub fn set_print_panel(&self, value: &NsPrintPanel) {
-        let _ = value;
+    /// `AppKit.NSPredicateEditorRowTemplate.options`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "options"))]
+    pub fn options(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPredicateEditorRowTemplate.compoundTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "compoundTypes"))]
+    pub fn compound_types(&self) -> Option<Vec<NsNumber>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPredicateEditorRowTemplate.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsPredicateEditorRowTemplate> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `AppKit.NSPredicateEditorRowTemplate.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsPredicateEditorRowTemplate {
+        platform.never()
+    }
+
+    /// `AppKit.NSPredicateEditorRowTemplate.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 }

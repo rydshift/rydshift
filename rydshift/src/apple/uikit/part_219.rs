@@ -3,230 +3,176 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiImageSymbolConfiguration {
-    /// `UIKit.UIImage.SymbolConfiguration.unspecified`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unspecified"))]
-    pub fn unspecified(platform: Platform) -> UiImageSymbolConfiguration {
+impl UiImage {
+    /// `UIKit.UIImage.init(data:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(data:)"))]
+    pub fn with_data(platform: Platform, data: &[u8]) -> Option<UiImage> {
+        let _ = data;
         platform.never()
     }
 
-    /// `UIKit.UIImage.SymbolConfiguration.init(scale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(scale:)"))]
-    pub fn with_scale(platform: Platform, scale: UiImageSymbolScale) -> UiImageSymbolConfiguration {
-        let _ = scale;
+    /// `UIKit.UIImage.init(data:scale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(data:scale:)"))]
+    pub fn with_data_scale(platform: Platform, data: &[u8], scale: f64) -> Option<UiImage> {
+        let _ = (data, scale);
         platform.never()
     }
 
-    /// `UIKit.UIImage.SymbolConfiguration.init(pointSize:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(pointSize:)"))]
-    pub fn with_point_size(platform: Platform, point_size: f64) -> UiImageSymbolConfiguration {
-        let _ = point_size;
+    /// `UIKit.UIImage.init(cgImage:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgImage:)"))]
+    pub fn with_cg_image(platform: Platform, cg_image: &CgImage) -> UiImage {
+        let _ = cg_image;
         platform.never()
     }
 
-    /// `UIKit.UIImage.SymbolConfiguration.init(weight:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(weight:)"))]
-    pub fn with_weight(
+    /// `UIKit.UIImage.init(cgImage:scale:orientation:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(cgImage:scale:orientation:)")
+    )]
+    pub fn with_cg_image_scale_orientation(
         platform: Platform,
-        weight: UiImageSymbolWeight,
-    ) -> UiImageSymbolConfiguration {
-        let _ = weight;
+        cg_image: &CgImage,
+        scale: f64,
+        orientation: UiImageOrientation,
+    ) -> UiImage {
+        let _ = (cg_image, scale, orientation);
         platform.never()
     }
 
-    /// `UIKit.UIImage.SymbolConfiguration.init(pointSize:weight:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(pointSize:weight:)"))]
-    pub fn with_point_size_weight(
-        platform: Platform,
-        point_size: f64,
-        weight: UiImageSymbolWeight,
-    ) -> UiImageSymbolConfiguration {
-        let _ = (point_size, weight);
-        platform.never()
+    /// `UIKit.UIImage.size`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "size"))]
+    pub fn size(&self) -> CgSize {
+        match self.absent {}
     }
 
-    /// `UIKit.UIImage.SymbolConfiguration.init(pointSize:weight:scale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(pointSize:weight:scale:)"))]
-    pub fn with_point_size_weight_scale(
-        platform: Platform,
-        point_size: f64,
-        weight: UiImageSymbolWeight,
-        scale: UiImageSymbolScale,
-    ) -> UiImageSymbolConfiguration {
-        let _ = (point_size, weight, scale);
-        platform.never()
+    /// `UIKit.UIImage.cgImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgImage"))]
+    pub fn cg_image(&self) -> Option<CgImage> {
+        match self.absent {}
     }
 
-    /// `UIKit.UIImage.SymbolConfiguration.init(textStyle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textStyle:)"))]
-    pub fn with_text_style(
-        platform: Platform,
-        text_style: &UiFontTextStyle,
-    ) -> UiImageSymbolConfiguration {
-        let _ = text_style;
-        platform.never()
+    /// `UIKit.UIImage.imageOrientation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageOrientation"))]
+    pub fn image_orientation(&self) -> UiImageOrientation {
+        match self.absent {}
     }
 
-    /// `UIKit.UIImage.SymbolConfiguration.init(textStyle:scale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textStyle:scale:)"))]
-    pub fn with_text_style_scale(
-        platform: Platform,
-        text_style: &UiFontTextStyle,
-        scale: UiImageSymbolScale,
-    ) -> UiImageSymbolConfiguration {
-        let _ = (text_style, scale);
-        platform.never()
+    /// `UIKit.UIImage.scale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scale"))]
+    pub fn scale(&self) -> f64 {
+        match self.absent {}
     }
 
-    /// `UIKit.UIImage.SymbolConfiguration.init(font:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(font:)"))]
-    pub fn with_font(platform: Platform, font: &UiFont) -> UiImageSymbolConfiguration {
-        let _ = font;
-        platform.never()
+    /// `UIKit.UIImage.isSymbolImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSymbolImage"))]
+    pub fn is_symbol_image(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `UIKit.UIImage.SymbolConfiguration.init(font:scale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(font:scale:)"))]
-    pub fn with_font_scale(
-        platform: Platform,
-        font: &UiFont,
-        scale: UiImageSymbolScale,
-    ) -> UiImageSymbolConfiguration {
-        let _ = (font, scale);
+    /// `UIKit.UIImage.animatedImageNamed(_:duration:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "animatedImageNamed(_:duration:)")
+    )]
+    pub fn animated_image_named(platform: Platform, name: &str, duration: f64) -> Option<UiImage> {
+        let _ = (name, duration);
         platform.never()
     }
 }
 
-impl UiImageSymbolConfiguration {
-    /// `UIKit.UIImage.SymbolConfiguration.init(hierarchicalColor:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(hierarchicalColor:)"))]
-    pub fn with_hierarchical_color(
+impl UiImage {
+    /// `UIKit.UIImage.animatedResizableImageNamed(_:capInsets:duration:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "animatedResizableImageNamed(_:capInsets:duration:)")
+    )]
+    pub fn animated_resizable_image_named_cap_insets_duration(
         platform: Platform,
-        hierarchical_color: &UiColor,
-    ) -> UiImageSymbolConfiguration {
-        let _ = hierarchical_color;
+        name: &str,
+        cap_insets: UiEdgeInsets,
+        duration: f64,
+    ) -> Option<UiImage> {
+        let _ = (name, cap_insets, duration);
         platform.never()
     }
 
-    /// `UIKit.UIImage.SymbolConfiguration.init(paletteColors:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(paletteColors:)"))]
-    pub fn with_palette_colors(
+    /// `UIKit.UIImage.animatedResizableImageNamed(_:capInsets:resizingMode:duration:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "animatedResizableImageNamed(_:capInsets:resizingMode:duration:)"
+        )
+    )]
+    pub fn animated_resizable_image_named_cap_insets_resizing_mode_duration(
         platform: Platform,
-        palette_colors: &[&UiColor],
-    ) -> UiImageSymbolConfiguration {
-        let _ = palette_colors;
+        name: &str,
+        cap_insets: UiEdgeInsets,
+        resizing_mode: UiImageResizingMode,
+        duration: f64,
+    ) -> Option<UiImage> {
+        let _ = (name, cap_insets, resizing_mode, duration);
         platform.never()
     }
 
-    /// `UIKit.UIImage.SymbolConfiguration.preferringMulticolor()`.
+    /// `UIKit.UIImage.animatedImage(with:duration:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "preferringMulticolor()")
+        rydshift_tool::apple(static_method = "animatedImage(with:duration:)")
     )]
-    pub fn preferring_multicolor(platform: Platform) -> UiImageSymbolConfiguration {
-        platform.never()
-    }
-
-    /// `UIKit.UIImage.SymbolConfiguration.preferringMonochrome()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "preferringMonochrome()")
-    )]
-    pub fn preferring_monochrome(platform: Platform) -> UiImageSymbolConfiguration {
-        platform.never()
-    }
-
-    /// `UIKit.UIImage.SymbolConfiguration.configurationWithoutTextStyle()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "configurationWithoutTextStyle()")
-    )]
-    pub fn configuration_without_text_style(&self) -> UiImageSymbolConfiguration {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.SymbolConfiguration.configurationWithoutScale()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "configurationWithoutScale()"))]
-    pub fn configuration_without_scale(&self) -> UiImageSymbolConfiguration {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.SymbolConfiguration.configurationWithoutWeight()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "configurationWithoutWeight()")
-    )]
-    pub fn configuration_without_weight(&self) -> UiImageSymbolConfiguration {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.SymbolConfiguration.configurationWithoutPointSizeAndWeight()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "configurationWithoutPointSizeAndWeight()")
-    )]
-    pub fn configuration_without_point_size_and_weight(&self) -> UiImageSymbolConfiguration {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.SymbolConfiguration.isEqual(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEqual(to:)"))]
-    pub fn is_equal(&self, other_configuration: Option<&UiImageSymbolConfiguration>) -> bool {
-        let _ = other_configuration;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.SymbolConfiguration.init(traitCollection:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(traitCollection:)"))]
-    pub fn with_trait_collection(
+    pub fn animated_image(
         platform: Platform,
-        trait_collection: Option<&UiTraitCollection>,
-    ) -> UiImageSymbolConfiguration {
-        let _ = trait_collection;
-        platform.never()
-    }
-}
-
-impl UiImageSymbolConfiguration {
-    /// `UIKit.UIImage.SymbolConfiguration.init(locale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(locale:)"))]
-    pub fn with_locale(platform: Platform, locale: Option<&Locale>) -> UiImageSymbolConfiguration {
-        let _ = locale;
+        images: &[&UiImage],
+        duration: f64,
+    ) -> Option<UiImage> {
+        let _ = (images, duration);
         platform.never()
     }
 
-    /// `UIKit.UIImage.SymbolConfiguration.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UiImageSymbolConfiguration> {
-        let _ = coder;
-        platform.never()
+    /// `UIKit.UIImage.images`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "images"))]
+    pub fn images(&self) -> Option<Vec<UiImage>> {
+        match self.absent {}
     }
 
-    /// `UIKit.UIImage.SymbolConfiguration.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiImageSymbolConfiguration {
-        platform.never()
+    /// `UIKit.UIImage.duration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duration"))]
+    pub fn duration(&self) -> f64 {
+        match self.absent {}
     }
-}
 
-/// `UIKit.UIImage.SymbolScale`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIImage.SymbolScale"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiImageSymbolScale(pub isize);
+    /// `UIKit.UIImage.draw(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(at:)"))]
+    pub fn draw_at(&self, point: CgPoint) {
+        let _ = point;
+        match self.absent {}
+    }
 
-impl UiImageSymbolScale {
-    /// `UIKit.UIImage.SymbolScale.default`.
-    pub const DEFAULT: UiImageSymbolScale = UiImageSymbolScale(-1);
+    /// `UIKit.UIImage.draw(at:blendMode:alpha:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(at:blendMode:alpha:)"))]
+    pub fn draw_at_blend_mode_alpha(&self, point: CgPoint, blend_mode: CgBlendMode, alpha: f64) {
+        let _ = (point, blend_mode, alpha);
+        match self.absent {}
+    }
 
-    /// `UIKit.UIImage.SymbolScale.unspecified`.
-    pub const UNSPECIFIED: UiImageSymbolScale = UiImageSymbolScale(0);
+    /// `UIKit.UIImage.draw(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(in:)"))]
+    pub fn draw_in(&self, rect: CgRect) {
+        let _ = rect;
+        match self.absent {}
+    }
 
-    /// `UIKit.UIImage.SymbolScale.small`.
-    pub const SMALL: UiImageSymbolScale = UiImageSymbolScale(1);
+    /// `UIKit.UIImage.draw(in:blendMode:alpha:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(in:blendMode:alpha:)"))]
+    pub fn draw_in_blend_mode_alpha(&self, rect: CgRect, blend_mode: CgBlendMode, alpha: f64) {
+        let _ = (rect, blend_mode, alpha);
+        match self.absent {}
+    }
 
-    /// `UIKit.UIImage.SymbolScale.medium`.
-    pub const MEDIUM: UiImageSymbolScale = UiImageSymbolScale(2);
-
-    /// `UIKit.UIImage.SymbolScale.large`.
-    pub const LARGE: UiImageSymbolScale = UiImageSymbolScale(3);
+    /// `UIKit.UIImage.drawAsPattern(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawAsPattern(in:)"))]
+    pub fn draw_as_pattern(&self, rect: CgRect) {
+        let _ = rect;
+        match self.absent {}
+    }
 }

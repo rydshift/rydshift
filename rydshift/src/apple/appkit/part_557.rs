@@ -3,269 +3,209 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWorkspace {
-    /// `AppKit.NSWorkspace.urlForApplication(toOpen:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "urlForApplication(toOpen:)"))]
-    pub fn url_for_application_to_open(&self, url: &Url) -> Option<Url> {
-        let _ = url;
+impl NsWindow {
+    /// `AppKit.NSWindow.accessibilityVerticalUnitDescription()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityVerticalUnitDescription()")
+    )]
+    pub fn accessibility_vertical_unit_description(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.urlsForApplications(toOpen:)`.
+    /// `AppKit.NSWindow.setAccessibilityVerticalUnitDescription(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "urlsForApplications(toOpen:)")
+        rydshift_tool::apple(method = "setAccessibilityVerticalUnitDescription(_:)")
     )]
-    pub fn urls_for_applications_to_open(&self, url: &Url) -> Vec<Url> {
-        let _ = url;
+    pub fn set_accessibility_vertical_unit_description(
+        &self,
+        accessibility_vertical_unit_description: Option<&str>,
+    ) {
+        let _ = accessibility_vertical_unit_description;
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.frontmostApplication`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frontmostApplication"))]
-    pub fn frontmost_application(&self) -> Option<NsRunningApplication> {
+    /// `AppKit.NSWindow.setAccessibilityHandles(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHandles(_:)"))]
+    pub fn set_accessibility_handles(&self, accessibility_handles: Option<&[&NsObject]>) {
+        let _ = accessibility_handles;
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.menuBarOwningApplication`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuBarOwningApplication"))]
-    pub fn menu_bar_owning_application(&self) -> Option<NsRunningApplication> {
+    /// `AppKit.NSWindow.setAccessibilityWarningValue(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityWarningValue(_:)")
+    )]
+    pub fn set_accessibility_warning_value(&self, accessibility_warning_value: Option<&NsObject>) {
+        let _ = accessibility_warning_value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.desktopImageURL(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "desktopImageURL(for:)"))]
-    pub fn desktop_image_url(&self, screen: &NsScreen) -> Option<Url> {
-        let _ = screen;
+    /// `AppKit.NSWindow.setAccessibilityCriticalValue(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityCriticalValue(_:)")
+    )]
+    pub fn set_accessibility_critical_value(
+        &self,
+        accessibility_critical_value: Option<&NsObject>,
+    ) {
+        let _ = accessibility_critical_value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.applicationUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "applicationUserInfoKey")
-    )]
-    pub fn application_user_info_key(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSWindow.isAccessibilityDisclosed()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityDisclosed()"))]
+    pub fn is_accessibility_disclosed(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.willLaunchApplicationNotification`.
+    /// `AppKit.NSWindow.setAccessibilityDisclosed(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "willLaunchApplicationNotification")
+        rydshift_tool::apple(method = "setAccessibilityDisclosed(_:)")
     )]
-    pub fn will_launch_application_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    pub fn set_accessibility_disclosed(&self, accessibility_disclosed: bool) {
+        let _ = accessibility_disclosed;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.didLaunchApplicationNotification`.
+    /// `AppKit.NSWindow.setAccessibilityDisclosedByRow(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didLaunchApplicationNotification")
+        rydshift_tool::apple(method = "setAccessibilityDisclosedByRow(_:)")
     )]
-    pub fn did_launch_application_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    pub fn set_accessibility_disclosed_by_row(
+        &self,
+        accessibility_disclosed_by_row: Option<&NsObject>,
+    ) {
+        let _ = accessibility_disclosed_by_row;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.didTerminateApplicationNotification`.
+    /// `AppKit.NSWindow.setAccessibilityDisclosedRows(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didTerminateApplicationNotification")
+        rydshift_tool::apple(method = "setAccessibilityDisclosedRows(_:)")
     )]
-    pub fn did_terminate_application_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    pub fn set_accessibility_disclosed_rows(
+        &self,
+        accessibility_disclosed_rows: Option<&NsObject>,
+    ) {
+        let _ = accessibility_disclosed_rows;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.didHideApplicationNotification`.
+    /// `AppKit.NSWindow.accessibilityDisclosureLevel()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didHideApplicationNotification")
+        rydshift_tool::apple(method = "accessibilityDisclosureLevel()")
     )]
-    pub fn did_hide_application_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    pub fn accessibility_disclosure_level(&self) -> isize {
+        match self.absent {}
     }
 }
 
-impl NsWorkspace {
-    /// `AppKit.NSWorkspace.didUnhideApplicationNotification`.
+impl NsWindow {
+    /// `AppKit.NSWindow.setAccessibilityDisclosureLevel(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didUnhideApplicationNotification")
+        rydshift_tool::apple(method = "setAccessibilityDisclosureLevel(_:)")
     )]
-    pub fn did_unhide_application_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    pub fn set_accessibility_disclosure_level(&self, accessibility_disclosure_level: isize) {
+        let _ = accessibility_disclosure_level;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.didActivateApplicationNotification`.
+    /// `AppKit.NSWindow.setAccessibilityMarkerUIElements(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didActivateApplicationNotification")
+        rydshift_tool::apple(method = "setAccessibilityMarkerUIElements(_:)")
     )]
-    pub fn did_activate_application_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    pub fn set_accessibility_marker_ui_elements(
+        &self,
+        accessibility_marker_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_marker_ui_elements;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.didDeactivateApplicationNotification`.
+    /// `AppKit.NSWindow.setAccessibilityMarkerValues(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didDeactivateApplicationNotification")
+        rydshift_tool::apple(method = "setAccessibilityMarkerValues(_:)")
     )]
-    pub fn did_deactivate_application_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    pub fn set_accessibility_marker_values(&self, accessibility_marker_values: Option<&NsObject>) {
+        let _ = accessibility_marker_values;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.localizedVolumeNameUserInfoKey`.
+    /// `AppKit.NSWindow.setAccessibilityMarkerGroupUIElement(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "localizedVolumeNameUserInfoKey")
+        rydshift_tool::apple(method = "setAccessibilityMarkerGroupUIElement(_:)")
     )]
-    pub fn localized_volume_name_user_info_key(platform: Platform) -> String {
-        platform.never()
+    pub fn set_accessibility_marker_group_ui_element(
+        &self,
+        accessibility_marker_group_ui_element: Option<&NsObject>,
+    ) {
+        let _ = accessibility_marker_group_ui_element;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.volumeURLUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "volumeURLUserInfoKey")
-    )]
-    pub fn volume_url_user_info_key(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSWindow.accessibilityUnits()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityUnits()"))]
+    pub fn accessibility_units(&self) -> NsAccessibilityUnits {
+        match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.oldLocalizedVolumeNameUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "oldLocalizedVolumeNameUserInfoKey")
-    )]
-    pub fn old_localized_volume_name_user_info_key(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSWindow.setAccessibilityUnits(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityUnits(_:)"))]
+    pub fn set_accessibility_units(&self, accessibility_units: NsAccessibilityUnits) {
+        let _ = accessibility_units;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.oldVolumeURLUserInfoKey`.
+    /// `AppKit.NSWindow.accessibilityUnitDescription()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "oldVolumeURLUserInfoKey")
+        rydshift_tool::apple(method = "accessibilityUnitDescription()")
     )]
-    pub fn old_volume_url_user_info_key(platform: Platform) -> String {
-        platform.never()
+    pub fn accessibility_unit_description(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.didMountNotification`.
+    /// `AppKit.NSWindow.setAccessibilityUnitDescription(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didMountNotification")
+        rydshift_tool::apple(method = "setAccessibilityUnitDescription(_:)")
     )]
-    pub fn did_mount_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    pub fn set_accessibility_unit_description(&self, accessibility_unit_description: Option<&str>) {
+        let _ = accessibility_unit_description;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.didUnmountNotification`.
+    /// `AppKit.NSWindow.accessibilityRulerMarkerType()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didUnmountNotification")
+        rydshift_tool::apple(method = "accessibilityRulerMarkerType()")
     )]
-    pub fn did_unmount_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    pub fn accessibility_ruler_marker_type(&self) -> NsAccessibilityRulerMarkerType {
+        match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.willUnmountNotification`.
+    /// `AppKit.NSWindow.setAccessibilityRulerMarkerType(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "willUnmountNotification")
+        rydshift_tool::apple(method = "setAccessibilityRulerMarkerType(_:)")
     )]
-    pub fn will_unmount_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-}
-
-impl NsWorkspace {
-    /// `AppKit.NSWorkspace.didRenameVolumeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didRenameVolumeNotification")
-    )]
-    pub fn did_rename_volume_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.willPowerOffNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willPowerOffNotification")
-    )]
-    pub fn will_power_off_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.willSleepNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willSleepNotification")
-    )]
-    pub fn will_sleep_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.didWakeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didWakeNotification")
-    )]
-    pub fn did_wake_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.screensDidSleepNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "screensDidSleepNotification")
-    )]
-    pub fn screens_did_sleep_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.screensDidWakeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "screensDidWakeNotification")
-    )]
-    pub fn screens_did_wake_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.sessionDidBecomeActiveNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "sessionDidBecomeActiveNotification")
-    )]
-    pub fn session_did_become_active_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.sessionDidResignActiveNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "sessionDidResignActiveNotification")
-    )]
-    pub fn session_did_resign_active_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.didChangeFileLabelsNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didChangeFileLabelsNotification")
-    )]
-    pub fn did_change_file_labels_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.activeSpaceDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "activeSpaceDidChangeNotification")
-    )]
-    pub fn active_space_did_change_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    pub fn set_accessibility_ruler_marker_type(
+        &self,
+        accessibility_ruler_marker_type: NsAccessibilityRulerMarkerType,
+    ) {
+        let _ = accessibility_ruler_marker_type;
+        match self.absent {}
     }
 }

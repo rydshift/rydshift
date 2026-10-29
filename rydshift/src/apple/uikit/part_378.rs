@@ -3,240 +3,215 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTableView {
-    /// `UIKit.UITableView.register(_:forCellReuseIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "register(_:forCellReuseIdentifier:)")
-    )]
-    pub fn register_for_cell_reuse_identifier(&self, nib: Option<&UiNib>, identifier: &str) {
-        let _ = (nib, identifier);
+impl UiTabBar {
+    /// `UIKit.UITabBar.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
+    pub fn tint_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.register(_:forHeaderFooterViewReuseIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "register(_:forHeaderFooterViewReuseIdentifier:)")
-    )]
-    pub fn register_for_header_footer_view_reuse_identifier(
-        &self,
-        nib: Option<&UiNib>,
-        identifier: &str,
-    ) {
-        let _ = (nib, identifier);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.remembersLastFocusedIndexPath`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "remembersLastFocusedIndexPath")
-    )]
-    pub fn remembers_last_focused_index_path(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.remembersLastFocusedIndexPath`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "remembersLastFocusedIndexPath", set)
-    )]
-    pub fn set_remembers_last_focused_index_path(&self, value: bool) {
+    /// Sets `UIKit.UITabBar.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
+    pub fn set_tint_color(&self, value: Option<&UiColor>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.selectionFollowsFocus`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionFollowsFocus"))]
-    pub fn selection_follows_focus(&self) -> bool {
+    /// `UIKit.UITabBar.barTintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barTintColor"))]
+    pub fn bar_tint_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableView.selectionFollowsFocus`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "selectionFollowsFocus", set)
-    )]
-    pub fn set_selection_follows_focus(&self, value: bool) {
+    /// Sets `UIKit.UITabBar.barTintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barTintColor", set))]
+    pub fn set_bar_tint_color(&self, value: Option<&UiColor>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.allowsFocus`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsFocus"))]
-    pub fn allows_focus(&self) -> bool {
+    /// `UIKit.UITabBar.unselectedItemTintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unselectedItemTintColor"))]
+    pub fn unselected_item_tint_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableView.allowsFocus`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsFocus", set))]
-    pub fn set_allows_focus(&self, value: bool) {
+    /// Sets `UIKit.UITabBar.unselectedItemTintColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "unselectedItemTintColor", set)
+    )]
+    pub fn set_unselected_item_tint_color(&self, value: Option<&UiColor>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.allowsFocusDuringEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsFocusDuringEditing"))]
-    pub fn allows_focus_during_editing(&self) -> bool {
+    /// `UIKit.UITabBar.backgroundImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundImage"))]
+    pub fn background_image(&self) -> Option<UiImage> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableView.allowsFocusDuringEditing`.
+    /// Sets `UIKit.UITabBar.backgroundImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundImage", set))]
+    pub fn set_background_image(&self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBar.selectionIndicatorImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionIndicatorImage"))]
+    pub fn selection_indicator_image(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBar.selectionIndicatorImage`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsFocusDuringEditing", set)
+        rydshift_tool::apple(property = "selectionIndicatorImage", set)
     )]
-    pub fn set_allows_focus_during_editing(&self, value: bool) {
+    pub fn set_selection_indicator_image(&self, value: Option<&UiImage>) {
         let _ = value;
         match self.absent {}
     }
 }
 
-impl UiTableView {
-    /// `UIKit.UITableView.dragInteractionEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dragInteractionEnabled"))]
-    pub fn drag_interaction_enabled(&self) -> bool {
+impl UiTabBar {
+    /// `UIKit.UITabBar.shadowImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowImage"))]
+    pub fn shadow_image(&self) -> Option<UiImage> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableView.dragInteractionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "dragInteractionEnabled", set)
-    )]
-    pub fn set_drag_interaction_enabled(&self, value: bool) {
+    /// Sets `UIKit.UITabBar.shadowImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowImage", set))]
+    pub fn set_shadow_image(&self, value: Option<&UiImage>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.hasActiveDrag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasActiveDrag"))]
-    pub fn has_active_drag(&self) -> bool {
+    /// `UIKit.UITabBar.itemPositioning`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemPositioning"))]
+    pub fn item_positioning(&self) -> UiTabBarItemPositioning {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.hasActiveDrop`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasActiveDrop"))]
-    pub fn has_active_drop(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.contentHuggingElements`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentHuggingElements"))]
-    pub fn content_hugging_elements(&self) -> UiTableViewContentHuggingElements {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.contentHuggingElements`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "contentHuggingElements", set)
-    )]
-    pub fn set_content_hugging_elements(&self, value: UiTableViewContentHuggingElements) {
+    /// Sets `UIKit.UITabBar.itemPositioning`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemPositioning", set))]
+    pub fn set_item_positioning(&self, value: UiTabBarItemPositioning) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.indexSearch`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "indexSearch"))]
-    pub fn index_search(main: MainThread) -> String {
-        main.never()
+    /// `UIKit.UITabBar.itemWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemWidth"))]
+    pub fn item_width(&self) -> f64 {
+        match self.absent {}
     }
 
-    /// `UIKit.UITableView.automaticDimension`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automaticDimension"))]
-    pub fn automatic_dimension(main: MainThread) -> f64 {
-        main.never()
+    /// Sets `UIKit.UITabBar.itemWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemWidth", set))]
+    pub fn set_item_width(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITableView.selectionDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "selectionDidChangeNotification")
-    )]
-    pub fn selection_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `UIKit.UITabBar.itemSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemSpacing"))]
+    pub fn item_spacing(&self) -> f64 {
+        match self.absent {}
     }
 
-    /// `UIKit.UITableView.init(frame:)`.
+    /// Sets `UIKit.UITabBar.itemSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemSpacing", set))]
+    pub fn set_item_spacing(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBar.barStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barStyle"))]
+    pub fn bar_style(&self) -> UiBarStyle {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBar.barStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barStyle", set))]
+    pub fn set_bar_style(&self, value: UiBarStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl UiTabBar {
+    /// `UIKit.UITabBar.isTranslucent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTranslucent"))]
+    pub fn is_translucent(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBar.isTranslucent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTranslucent", set))]
+    pub fn set_is_translucent(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBar.standardAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standardAppearance"))]
+    pub fn standard_appearance(&self) -> UiTabBarAppearance {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBar.standardAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standardAppearance", set))]
+    pub fn set_standard_appearance(&self, value: &UiTabBarAppearance) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBar.scrollEdgeAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollEdgeAppearance"))]
+    pub fn scroll_edge_appearance(&self) -> Option<UiTabBarAppearance> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBar.scrollEdgeAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollEdgeAppearance", set))]
+    pub fn set_scroll_edge_appearance(&self, value: Option<&UiTabBarAppearance>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBar.init(frame:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiTableView {
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiTabBar {
         let _ = frame;
         main.never()
     }
-}
 
-impl UiTableView {
-    /// `UIKit.UITableView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTableView {
+    /// `UIKit.UITabBar.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTabBar> {
+        let _ = coder;
         main.never()
     }
 
-    /// `UIKit.UITableView.presentationSectionIndex(forDataSourceSectionIndex:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentationSectionIndex(forDataSourceSectionIndex:)")
-    )]
-    pub fn presentation_section_index(&self, data_source_section_index: isize) -> isize {
-        let _ = data_source_section_index;
-        match self.absent {}
+    /// `UIKit.UITabBar.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTabBar {
+        main.never()
     }
 
-    /// `UIKit.UITableView.dataSourceSectionIndex(forPresentationSectionIndex:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "dataSourceSectionIndex(forPresentationSectionIndex:)")
-    )]
-    pub fn data_source_section_index(&self, presentation_section_index: isize) -> isize {
-        let _ = presentation_section_index;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.presentationIndexPath(forDataSourceIndexPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentationIndexPath(forDataSourceIndexPath:)")
-    )]
-    pub fn presentation_index_path(
-        &self,
-        data_source_index_path: Option<&IndexPath>,
-    ) -> Option<IndexPath> {
-        let _ = data_source_index_path;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.dataSourceIndexPath(forPresentationIndexPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "dataSourceIndexPath(forPresentationIndexPath:)")
-    )]
-    pub fn data_source_index_path(
-        &self,
-        presentation_index_path: Option<&IndexPath>,
-    ) -> Option<IndexPath> {
-        let _ = presentation_index_path;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.performUsingPresentationValues(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "performUsingPresentationValues(_:)", callback = "during")
-    )]
-    pub fn perform_using_presentation_values(&self, actions_to_translate: Box<dyn FnMut()>) {
-        let _ = actions_to_translate;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.isSpringLoaded`.
+    /// `UIKit.UITabBar.isSpringLoaded`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded"))]
     pub fn is_spring_loaded(&self) -> bool {
         match self.absent {}
     }
+}
 
-    /// Sets `UIKit.UITableView.isSpringLoaded`.
+impl UiTabBar {
+    /// Sets `UIKit.UITabBar.isSpringLoaded`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded", set))]
     pub fn set_is_spring_loaded(&self, value: bool) {
         let _ = value;

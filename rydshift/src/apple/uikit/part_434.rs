@@ -3,187 +3,221 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextView {
-    /// `UIKit.UITextView.firstRect(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "firstRect(for:)"))]
-    pub fn first_rect(&self, range: &UiTextRange) -> CgRect {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.caretRect(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "caretRect(for:)"))]
-    pub fn caret_rect(&self, position: &UiTextPosition) -> CgRect {
-        let _ = position;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.selectionRects(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectionRects(for:)"))]
-    pub fn selection_rects(&self, range: &UiTextRange) -> Vec<UiTextSelectionRect> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.closestPosition(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "closestPosition(to:)"))]
-    pub fn closest_position_to(&self, point: CgPoint) -> Option<UiTextPosition> {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.closestPosition(to:within:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "closestPosition(to:within:)"))]
-    pub fn closest_position_to_within(
-        &self,
-        point: CgPoint,
-        range: &UiTextRange,
-    ) -> Option<UiTextPosition> {
-        let _ = (point, range);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.characterRange(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterRange(at:)"))]
-    pub fn character_range_at(&self, point: CgPoint) -> Option<UiTextRange> {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.shouldChangeText(in:replacementText:)`.
+impl UiTextFormattingViewControllerComponentGroup {
+    /// `UIKit.UITextFormattingViewController.ComponentGroup.group(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "shouldChangeText(in:replacementText:)")
+        rydshift_tool::apple(static_method = "group(_:)", available = "iOS 18.0")
     )]
-    pub fn should_change_text(&self, range: &UiTextRange, text: &str) -> bool {
-        let _ = (range, text);
-        match self.absent {}
+    pub fn group(
+        main: MainThread,
+        components: &[&UiTextFormattingViewControllerComponent],
+    ) -> UiTextFormattingViewControllerComponentGroup {
+        let _ = components;
+        main.never()
     }
 
-    /// `UIKit.UITextView.position(within:atCharacterOffset:)`.
+    /// `UIKit.UITextFormattingViewController.ComponentGroup.components`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "position(within:atCharacterOffset:)")
+        rydshift_tool::apple(property = "components", available = "iOS 18.0")
     )]
-    pub fn position_within_at_character_offset(
-        &self,
-        range: &UiTextRange,
-        offset: isize,
-    ) -> Option<UiTextPosition> {
-        let _ = (range, offset);
+    pub fn components(&self) -> Vec<UiTextFormattingViewControllerComponent> {
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.characterOffset(of:within:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterOffset(of:within:)"))]
-    pub fn character_offset(&self, position: &UiTextPosition, range: &UiTextRange) -> isize {
-        let _ = (position, range);
+    /// `UIKit.UITextFormattingViewController.ComponentGroup.init(components:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(components:)", available = "iOS 18.0")
+    )]
+    pub fn with_components(
+        main: MainThread,
+        components: &[&UiTextFormattingViewControllerComponent],
+    ) -> UiTextFormattingViewControllerComponentGroup {
+        let _ = components;
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingViewController.ComponentGroup.init(coder:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(coder:)", available = "iOS 18.0")
+    )]
+    pub fn with_coder(
+        main: MainThread,
+        coder: &NsCoder,
+    ) -> Option<UiTextFormattingViewControllerComponentGroup> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingViewController.ComponentGroup.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", available = "iOS 18.0")
+    )]
+    pub fn new(main: MainThread) -> UiTextFormattingViewControllerComponentGroup {
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingViewController.ComponentGroup.encode(with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "encode(with:)", available = "iOS 18.0")
+    )]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.textInputView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textInputView"))]
-    pub fn text_input_view(&self) -> UiView {
+    /// `UIKit.UITextFormattingViewController.ComponentGroup.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding", available = "iOS 18.0")
+    )]
+    pub fn supports_secure_coding(main: MainThread) -> bool {
+        main.never()
+    }
+}
+
+/// `UIKit.UITextFormattingViewController.ComponentKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        structure = "UIKit.UITextFormattingViewController.ComponentKey",
+        available = "iOS 18.0"
+    )
+)]
+pub struct UiTextFormattingViewControllerComponentKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiTextFormattingViewControllerComponentKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiTextView {
-    /// `UIKit.UITextView.selectionAffinity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionAffinity"))]
-    pub fn selection_affinity(&self) -> UiTextStorageDirection {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.selectionAffinity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionAffinity", set))]
-    pub fn set_selection_affinity(&self, value: UiTextStorageDirection) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.insertDictationResult(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertDictationResult(_:)"))]
-    pub fn insert_dictation_result(&self, dictation_result: &[&UiDictationPhrase]) {
-        let _ = dictation_result;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.dictationRecordingDidEnd()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dictationRecordingDidEnd()"))]
-    pub fn dictation_recording_did_end(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.dictationRecognitionFailed()`.
+impl UiTextFormattingViewControllerComponentKey {
+    /// `UIKit.UITextFormattingViewController.ComponentKey.init(rawValue:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "dictationRecognitionFailed()")
+        rydshift_tool::apple(init = "init(rawValue:)", main_actor, available = "iOS 18.0")
     )]
-    pub fn dictation_recognition_failed(&self) {
-        match self.absent {}
+    pub fn with_raw_value(
+        main: MainThread,
+        raw_value: &str,
+    ) -> UiTextFormattingViewControllerComponentKey {
+        let _ = raw_value;
+        main.never()
     }
 
-    /// `UIKit.UITextView.frame(forDictationResultPlaceholder:)`.
+    /// `UIKit.UITextFormattingViewController.ComponentKey.formattingStyles`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "frame(forDictationResultPlaceholder:)")
+        rydshift_tool::apple(
+            static_property = "formattingStyles",
+            main_actor,
+            available = "iOS 18.0"
+        )
     )]
-    pub fn frame(&self, placeholder: &NsObject) -> CgRect {
-        let _ = placeholder;
-        match self.absent {}
+    pub fn formatting_styles(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
+        main.never()
     }
 
-    /// `UIKit.UITextView.removeDictationResultPlaceholder(_:willInsertResult:)`.
+    /// `UIKit.UITextFormattingViewController.ComponentKey.fontAttributes`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "removeDictationResultPlaceholder(_:willInsertResult:)")
+        rydshift_tool::apple(
+            static_property = "fontAttributes",
+            main_actor,
+            available = "iOS 18.0"
+        )
     )]
-    pub fn remove_dictation_result_placeholder(
-        &self,
-        placeholder: &NsObject,
-        will_insert_result: bool,
-    ) {
-        let _ = (placeholder, will_insert_result);
-        match self.absent {}
+    pub fn font_attributes(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
+        main.never()
     }
 
-    /// `UIKit.UITextView.insertText(_:alternatives:style:)`.
+    /// `UIKit.UITextFormattingViewController.ComponentKey.fontPicker`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertText(_:alternatives:style:)")
+        rydshift_tool::apple(static_property = "fontPicker", main_actor, available = "iOS 18.0")
     )]
-    pub fn insert_text_alternatives_style(
-        &self,
-        text: &str,
-        alternatives: &[&str],
-        style: UiTextAlternativeStyle,
-    ) {
-        let _ = (text, alternatives, style);
-        match self.absent {}
+    pub fn font_picker(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
+        main.never()
     }
 
-    /// `UIKit.UITextView.setAttributedMarkedText(_:selectedRange:)`.
+    /// `UIKit.UITextFormattingViewController.ComponentKey.fontSize`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAttributedMarkedText(_:selectedRange:)")
+        rydshift_tool::apple(static_property = "fontSize", main_actor, available = "iOS 18.0")
     )]
-    pub fn set_attributed_marked_text(
-        &self,
-        marked_text: Option<&NsAttributedString>,
-        selected_range: NsRange,
-    ) {
-        let _ = (marked_text, selected_range);
-        match self.absent {}
+    pub fn font_size(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
+        main.never()
     }
 
-    /// `UIKit.UITextView.insertTextPlaceholder(with:)`.
+    /// `UIKit.UITextFormattingViewController.ComponentKey.fontPointSize`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertTextPlaceholder(with:)")
+        rydshift_tool::apple(
+            static_property = "fontPointSize",
+            main_actor,
+            available = "iOS 18.0"
+        )
     )]
-    pub fn insert_text_placeholder(&self, size: CgSize) -> UiTextPlaceholder {
-        let _ = size;
-        match self.absent {}
+    pub fn font_point_size(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingViewController.ComponentKey.textAlignment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "textAlignment",
+            main_actor,
+            available = "iOS 18.0"
+        )
+    )]
+    pub fn text_alignment(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingViewController.ComponentKey.textAlignmentAndJustification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "textAlignmentAndJustification",
+            main_actor,
+            available = "iOS 18.0"
+        )
+    )]
+    pub fn text_alignment_and_justification(
+        main: MainThread,
+    ) -> UiTextFormattingViewControllerComponentKey {
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingViewController.ComponentKey.textIndentation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "textIndentation",
+            main_actor,
+            available = "iOS 18.0"
+        )
+    )]
+    pub fn text_indentation(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingViewController.ComponentKey.lineHeight`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "lineHeight", main_actor, available = "iOS 18.0")
+    )]
+    pub fn line_height(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
+        main.never()
     }
 }

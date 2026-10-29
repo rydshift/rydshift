@@ -3,116 +3,266 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsItemProvider {
-    /// `Foundation.NSItemProvider.teamData`.
+impl UiViewController {
+    /// Sets `UIKit.UIViewController.restorationIdentifier`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "teamData", module = "UIKit")
+        rydshift_tool::apple(property = "restorationIdentifier", set)
     )]
-    pub fn team_data(&self) -> Option<Vec<u8>> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSItemProvider.teamData`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "teamData", set, module = "UIKit")
-    )]
-    pub fn set_team_data(&self, value: Option<&[u8]>) {
+    pub fn set_restoration_identifier(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSItemProvider.preferredPresentationSize`.
+    /// `UIKit.UIViewController.encodeRestorableState(with:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "preferredPresentationSize", set, module = "UIKit")
+        rydshift_tool::apple(method = "encodeRestorableState(with:)")
     )]
-    pub fn set_preferred_presentation_size(&self, value: CgSize) {
-        let _ = value;
+    pub fn encode_restorable_state(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// `Foundation.NSItemProvider.preferredPresentationStyle`.
+    /// `UIKit.UIViewController.decodeRestorableState(with:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "preferredPresentationStyle", module = "UIKit")
+        rydshift_tool::apple(method = "decodeRestorableState(with:)")
     )]
-    pub fn preferred_presentation_style(&self) -> NsItemProviderPreferredPresentationStyle {
+    pub fn decode_restorable_state(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSItemProvider.preferredPresentationStyle`.
+    /// `UIKit.UIViewController.applicationFinishedRestoringState()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "preferredPresentationStyle", set, module = "UIKit")
+        rydshift_tool::apple(method = "applicationFinishedRestoringState()")
     )]
-    pub fn set_preferred_presentation_style(
+    pub fn application_finished_restoring_state(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.updateViewConstraints()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateViewConstraints()"))]
+    pub fn update_view_constraints(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.transitioningDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "transitioningDelegate"))]
+    pub fn transitioning_delegate(&self) -> Option<AnyUiViewControllerTransitioningDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIViewController.transitioningDelegate`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "transitioningDelegate", set)
+    )]
+    pub fn set_transitioning_delegate(
         &self,
-        value: NsItemProviderPreferredPresentationStyle,
+        value: Option<&AnyUiViewControllerTransitioningDelegate>,
     ) {
         let _ = value;
         match self.absent {}
     }
+
+    /// `UIKit.UIViewController.additionalSafeAreaInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "additionalSafeAreaInsets"))]
+    pub fn additional_safe_area_insets(&self) -> UiEdgeInsets {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIViewController.additionalSafeAreaInsets`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "additionalSafeAreaInsets", set)
+    )]
+    pub fn set_additional_safe_area_insets(&self, value: UiEdgeInsets) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.systemMinimumLayoutMargins`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "systemMinimumLayoutMargins")
+    )]
+    pub fn system_minimum_layout_margins(&self) -> NsDirectionalEdgeInsets {
+        match self.absent {}
+    }
 }
 
-impl NsNumber {
-    /// `Foundation.NSNumber.init(cgPoint:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgPoint:)"))]
-    pub fn with_cg_point(platform: Platform, point: CgPoint) -> NsNumber {
-        let _ = point;
-        platform.never()
+impl UiViewController {
+    /// `UIKit.UIViewController.viewRespectsSystemMinimumLayoutMargins`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "viewRespectsSystemMinimumLayoutMargins")
+    )]
+    pub fn view_respects_system_minimum_layout_margins(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `Foundation.NSNumber.init(cgVector:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgVector:)"))]
-    pub fn with_cg_vector(platform: Platform, vector: CgVector) -> NsNumber {
-        let _ = vector;
-        platform.never()
+    /// Sets `UIKit.UIViewController.viewRespectsSystemMinimumLayoutMargins`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "viewRespectsSystemMinimumLayoutMargins", set)
+    )]
+    pub fn set_view_respects_system_minimum_layout_margins(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.NSNumber.init(cgSize:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgSize:)"))]
-    pub fn with_cg_size(platform: Platform, size: CgSize) -> NsNumber {
-        let _ = size;
-        platform.never()
+    /// `UIKit.UIViewController.viewLayoutMarginsDidChange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "viewLayoutMarginsDidChange()")
+    )]
+    pub fn view_layout_margins_did_change(&self) {
+        match self.absent {}
     }
 
-    /// `Foundation.NSNumber.init(cgRect:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgRect:)"))]
-    pub fn with_cg_rect(platform: Platform, rect: CgRect) -> NsNumber {
-        let _ = rect;
-        platform.never()
+    /// `UIKit.UIViewController.viewSafeAreaInsetsDidChange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "viewSafeAreaInsetsDidChange()")
+    )]
+    pub fn view_safe_area_insets_did_change(&self) {
+        match self.absent {}
     }
 
-    /// `Foundation.NSNumber.init(cgAffineTransform:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgAffineTransform:)"))]
-    pub fn with_cg_affine_transform(platform: Platform, transform: CgAffineTransform) -> NsNumber {
-        let _ = transform;
-        platform.never()
+    /// `UIKit.UIViewController.addKeyCommand(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addKeyCommand(_:)"))]
+    pub fn add_key_command(&self, key_command: &UiKeyCommand) {
+        let _ = key_command;
+        match self.absent {}
     }
 
-    /// `Foundation.NSNumber.init(uiEdgeInsets:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(uiEdgeInsets:)"))]
-    pub fn with_ui_edge_insets(platform: Platform, insets: UiEdgeInsets) -> NsNumber {
-        let _ = insets;
-        platform.never()
+    /// `UIKit.UIViewController.removeKeyCommand(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeKeyCommand(_:)"))]
+    pub fn remove_key_command(&self, key_command: &UiKeyCommand) {
+        let _ = key_command;
+        match self.absent {}
     }
 
-    /// `Foundation.NSNumber.init(directionalEdgeInsets:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(directionalEdgeInsets:)"))]
-    pub fn with_directional_edge_insets(
-        platform: Platform,
-        insets: NsDirectionalEdgeInsets,
-    ) -> NsNumber {
-        let _ = insets;
-        platform.never()
+    /// `UIKit.UIViewController.performsActionsWhilePresentingModally`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "performsActionsWhilePresentingModally")
+    )]
+    pub fn performs_actions_while_presenting_modally(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `Foundation.NSNumber.init(uiOffset:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(uiOffset:)"))]
-    pub fn with_ui_offset(platform: Platform, insets: UiOffset) -> NsNumber {
-        let _ = insets;
-        platform.never()
+    /// `UIKit.UIViewController.extensionContext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "extensionContext"))]
+    pub fn extension_context(&self) -> Option<NsExtensionContext> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.presentationController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentationController"))]
+    pub fn presentation_controller(&self) -> Option<UiPresentationController> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.sheetPresentationController`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "sheetPresentationController")
+    )]
+    pub fn sheet_presentation_controller(&self) -> Option<UiSheetPresentationController> {
+        match self.absent {}
+    }
+}
+
+impl UiViewController {
+    /// `UIKit.UIViewController.popoverPresentationController`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "popoverPresentationController")
+    )]
+    pub fn popover_presentation_controller(&self) -> Option<UiPopoverPresentationController> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.activePresentationController`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "activePresentationController")
+    )]
+    pub fn active_presentation_controller(&self) -> Option<UiPresentationController> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.isModalInPresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isModalInPresentation"))]
+    pub fn is_modal_in_presentation(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIViewController.isModalInPresentation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isModalInPresentation", set)
+    )]
+    pub fn set_is_modal_in_presentation(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.childForScreenEdgesDeferringSystemGestures`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "childForScreenEdgesDeferringSystemGestures")
+    )]
+    pub fn child_for_screen_edges_deferring_system_gestures(&self) -> Option<UiViewController> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.setNeedsUpdateOfScreenEdgesDeferringSystemGestures()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setNeedsUpdateOfScreenEdgesDeferringSystemGestures()")
+    )]
+    pub fn set_needs_update_of_screen_edges_deferring_system_gestures(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.childForHomeIndicatorAutoHidden`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "childForHomeIndicatorAutoHidden")
+    )]
+    pub fn child_for_home_indicator_auto_hidden(&self) -> Option<UiViewController> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.prefersHomeIndicatorAutoHidden`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "prefersHomeIndicatorAutoHidden")
+    )]
+    pub fn prefers_home_indicator_auto_hidden(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.setNeedsUpdateOfHomeIndicatorAutoHidden()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setNeedsUpdateOfHomeIndicatorAutoHidden()")
+    )]
+    pub fn set_needs_update_of_home_indicator_auto_hidden(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.childViewControllerForPointerLock`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "childViewControllerForPointerLock")
+    )]
+    pub fn child_view_controller_for_pointer_lock(&self) -> Option<UiViewController> {
+        match self.absent {}
     }
 }

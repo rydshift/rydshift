@@ -3,230 +3,174 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiContentUnavailableConfiguration {
-    /// Sets `UIKit.UIContentUnavailableConfiguration.directionalLayoutMargins`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "directionalLayoutMargins", set)
-    )]
-    pub fn set_directional_layout_margins(&mut self, value: NsDirectionalEdgeInsets) {
+impl UiColorWell {
+    /// `UIKit.UIColorWell.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIColorWell.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
+    pub fn set_title(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIContentUnavailableConfiguration.imageToTextPadding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageToTextPadding"))]
-    pub fn image_to_text_padding(&self) -> f64 {
+    /// `UIKit.UIColorWell.supportsAlpha`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supportsAlpha"))]
+    pub fn supports_alpha(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIContentUnavailableConfiguration.imageToTextPadding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageToTextPadding", set))]
-    pub fn set_image_to_text_padding(&mut self, value: f64) {
+    /// Sets `UIKit.UIColorWell.supportsAlpha`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supportsAlpha", set))]
+    pub fn set_supports_alpha(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIContentUnavailableConfiguration.textToSecondaryTextPadding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "textToSecondaryTextPadding")
-    )]
-    pub fn text_to_secondary_text_padding(&self) -> f64 {
+    /// `UIKit.UIColorWell.selectedColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedColor"))]
+    pub fn selected_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIContentUnavailableConfiguration.textToSecondaryTextPadding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "textToSecondaryTextPadding", set)
-    )]
-    pub fn set_text_to_secondary_text_padding(&mut self, value: f64) {
+    /// Sets `UIKit.UIColorWell.selectedColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedColor", set))]
+    pub fn set_selected_color(&self, value: Option<&UiColor>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIContentUnavailableConfiguration.textToButtonPadding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textToButtonPadding"))]
-    pub fn text_to_button_padding(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIContentUnavailableConfiguration.textToButtonPadding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textToButtonPadding", set))]
-    pub fn set_text_to_button_padding(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContentUnavailableConfiguration.buttonToSecondaryButtonPadding`.
+    /// `UIKit.UIColorWell.supportsEyedropper`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "buttonToSecondaryButtonPadding")
+        rydshift_tool::apple(
+            property = "supportsEyedropper",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn button_to_secondary_button_padding(&self) -> f64 {
+    pub fn supports_eyedropper(&self, since: SinceIos26_0Catalyst26_0) -> bool {
+        let _ = since;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIContentUnavailableConfiguration.buttonToSecondaryButtonPadding`.
+    /// Sets `UIKit.UIColorWell.supportsEyedropper`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "buttonToSecondaryButtonPadding", set)
+        rydshift_tool::apple(
+            property = "supportsEyedropper",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn set_button_to_secondary_button_padding(&mut self, value: f64) {
-        let _ = value;
+    pub fn set_supports_eyedropper(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
+        let _ = (since, value);
         match self.absent {}
     }
 
-    /// `UIKit.UIContentUnavailableConfiguration.background`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "background"))]
-    pub fn background(&self) -> UiBackgroundConfiguration {
+    /// `UIKit.UIColorWell.maximumLinearExposure`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "maximumLinearExposure",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn maximum_linear_exposure(&self, since: SinceIos26_0Catalyst26_0) -> f64 {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIColorWell.maximumLinearExposure`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "maximumLinearExposure",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_maximum_linear_exposure(&self, since: SinceIos26_0Catalyst26_0, value: f64) {
+        let _ = (since, value);
         match self.absent {}
     }
 }
 
-impl UiContentUnavailableConfiguration {
-    /// Sets `UIKit.UIContentUnavailableConfiguration.background`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "background", set))]
-    pub fn set_background(&mut self, value: &UiBackgroundConfiguration) {
-        let _ = value;
-        match self.absent {}
+impl UiColorWell {
+    /// `UIKit.UIColorWell.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiColorWell {
+        let _ = frame;
+        main.never()
     }
 
-    /// `UIKit.UIContentUnavailableConfiguration.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
+    /// `UIKit.UIColorWell.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiColorWell> {
+        let _ = coder;
+        main.never()
     }
 
-    /// `UIKit.UIContentUnavailableConfiguration.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
+    /// `UIKit.UIColorWell.init(frame:primaryAction:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
+    pub fn with_frame_primary_action(
+        main: MainThread,
+        frame: CgRect,
+        primary_action: Option<&UiAction>,
+    ) -> UiColorWell {
+        let _ = (frame, primary_action);
+        main.never()
     }
 
-    /// `UIKit.UIContentUnavailableConfiguration.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
-        match self.absent {}
+    /// `UIKit.UIColorWell.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiColorWell {
+        main.never()
     }
 }
 
-/// `UIKit.UIContentUnavailableConfiguration.Alignment`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIContentUnavailableConfiguration.Alignment")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiContentUnavailableConfigurationAlignment {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "natural"))]
-    Natural,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "center"))]
-    Center,
-}
-
-/// `UIKit.UIContentUnavailableConfiguration.ButtonProperties`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIContentUnavailableConfiguration.ButtonProperties")
-)]
-pub struct UiContentUnavailableConfigurationButtonProperties {
+/// `UIKit.UICommand`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UICommand", main_actor))]
+pub struct UiCommand {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiContentUnavailableConfigurationButtonProperties {
+impl Clone for UiCommand {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiContentUnavailableConfigurationButtonProperties {
-    /// `UIKit.UIContentUnavailableConfiguration.ButtonProperties.primaryAction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryAction"))]
-    pub fn primary_action(&self) -> Option<UiAction> {
+impl UiCommand {
+    /// The value as a `UIKit.UIMenuElement`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_menu_element(&self) -> UiMenuElement {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIContentUnavailableConfiguration.ButtonProperties.primaryAction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryAction", set))]
-    pub fn set_primary_action(&mut self, value: Option<&UiAction>) {
-        let _ = value;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UIContentUnavailableConfiguration.ButtonProperties.menu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu"))]
-    pub fn menu(&self) -> Option<UiMenu> {
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UICommand`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiCommand> {
+        let _ = object;
+        None
     }
 
-    /// Sets `UIKit.UIContentUnavailableConfiguration.ButtonProperties.menu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu", set))]
-    pub fn set_menu(&mut self, value: Option<&UiMenu>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContentUnavailableConfiguration.ButtonProperties.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
-    pub fn is_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIContentUnavailableConfiguration.ButtonProperties.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
-    pub fn set_is_enabled(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContentUnavailableConfiguration.ButtonProperties.role`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "role"))]
-    pub fn role(&self) -> UiButtonRole {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIContentUnavailableConfiguration.ButtonProperties.role`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "role", set))]
-    pub fn set_role(&mut self, value: UiButtonRole) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContentUnavailableConfiguration.ButtonProperties.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContentUnavailableConfiguration.ButtonProperties.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-}
-
-impl UiContentUnavailableConfigurationButtonProperties {
-    /// `UIKit.UIContentUnavailableConfiguration.ButtonProperties.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIContentUnavailableConfiguration.ImageProperties`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIContentUnavailableConfiguration.ImageProperties")
-)]
-pub struct UiContentUnavailableConfigurationImageProperties {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiContentUnavailableConfigurationImageProperties {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiCommand) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

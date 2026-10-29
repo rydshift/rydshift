@@ -3,231 +3,257 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiWindow {
-    /// `UIKit.UIWindow.convert(_:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:to:)"))]
-    pub fn convert_to_cg_rect(&self, rect: CgRect, window: Option<&UiWindow>) -> CgRect {
-        let _ = (rect, window);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIWindow.convert(_:from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:from:)"))]
-    pub fn convert_from_cg_rect(&self, rect: CgRect, window: Option<&UiWindow>) -> CgRect {
-        let _ = (rect, window);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIWindow.didBecomeVisibleNotification`.
+impl UiView {
+    /// `UIKit.UIView.systemLayoutSizeFitting(_:withHorizontalFittingPriority:verticalFittingPriority:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didBecomeVisibleNotification")
+        rydshift_tool::apple(
+            method = "systemLayoutSizeFitting(_:withHorizontalFittingPriority:verticalFittingPriority:)"
+        )
     )]
-    pub fn did_become_visible_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn system_layout_size_fitting_with_horizontal_fitting_priority_vertical_fitting_priority(
+        &self,
+        target_size: CgSize,
+        horizontal_fitting_priority: &UiLayoutPriority,
+        vertical_fitting_priority: &UiLayoutPriority,
+    ) -> CgSize {
+        let _ = (
+            target_size,
+            horizontal_fitting_priority,
+            vertical_fitting_priority,
+        );
+        match self.absent {}
     }
 
-    /// `UIKit.UIWindow.didBecomeHiddenNotification`.
+    /// `UIKit.UIView.layoutGuides`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutGuides"))]
+    pub fn layout_guides(&self) -> Vec<UiLayoutGuide> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.addLayoutGuide(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addLayoutGuide(_:)"))]
+    pub fn add_layout_guide(&self, layout_guide: &UiLayoutGuide) {
+        let _ = layout_guide;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.removeLayoutGuide(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeLayoutGuide(_:)"))]
+    pub fn remove_layout_guide(&self, layout_guide: &UiLayoutGuide) {
+        let _ = layout_guide;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.leadingAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leadingAnchor"))]
+    pub fn leading_anchor(&self) -> NsLayoutXAxisAnchor {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.trailingAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trailingAnchor"))]
+    pub fn trailing_anchor(&self) -> NsLayoutXAxisAnchor {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.leftAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftAnchor"))]
+    pub fn left_anchor(&self) -> NsLayoutXAxisAnchor {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.rightAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightAnchor"))]
+    pub fn right_anchor(&self) -> NsLayoutXAxisAnchor {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.topAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topAnchor"))]
+    pub fn top_anchor(&self) -> NsLayoutYAxisAnchor {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.bottomAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomAnchor"))]
+    pub fn bottom_anchor(&self) -> NsLayoutYAxisAnchor {
+        match self.absent {}
+    }
+}
+
+impl UiView {
+    /// `UIKit.UIView.widthAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "widthAnchor"))]
+    pub fn width_anchor(&self) -> NsLayoutDimension {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.heightAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "heightAnchor"))]
+    pub fn height_anchor(&self) -> NsLayoutDimension {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.centerXAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "centerXAnchor"))]
+    pub fn center_x_anchor(&self) -> NsLayoutXAxisAnchor {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.centerYAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "centerYAnchor"))]
+    pub fn center_y_anchor(&self) -> NsLayoutYAxisAnchor {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.firstBaselineAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstBaselineAnchor"))]
+    pub fn first_baseline_anchor(&self) -> NsLayoutYAxisAnchor {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.lastBaselineAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastBaselineAnchor"))]
+    pub fn last_baseline_anchor(&self) -> NsLayoutYAxisAnchor {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.constraintsAffectingLayout(for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didBecomeHiddenNotification")
+        rydshift_tool::apple(method = "constraintsAffectingLayout(for:)")
     )]
-    pub fn did_become_hidden_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn constraints_affecting_layout(
+        &self,
+        axis: NsLayoutConstraintAxis,
+    ) -> Vec<NsLayoutConstraint> {
+        let _ = axis;
+        match self.absent {}
     }
 
-    /// `UIKit.UIWindow.didBecomeKeyNotification`.
+    /// `UIKit.UIView.hasAmbiguousLayout`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasAmbiguousLayout"))]
+    pub fn has_ambiguous_layout(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.exerciseAmbiguityInLayout()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "exerciseAmbiguityInLayout()"))]
+    pub fn exercise_ambiguity_in_layout(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.restorationIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "restorationIdentifier"))]
+    pub fn restoration_identifier(&self) -> Option<String> {
+        match self.absent {}
+    }
+}
+
+impl UiView {
+    /// Sets `UIKit.UIView.restorationIdentifier`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didBecomeKeyNotification")
+        rydshift_tool::apple(property = "restorationIdentifier", set)
     )]
-    pub fn did_become_key_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIWindow.didResignKeyNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didResignKeyNotification")
-    )]
-    pub fn did_resign_key_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIWindow.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiWindow> {
-        let _ = coder;
-        main.never()
-    }
-}
-
-/// `UIKit.UIWindow.Level`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UIWindow.Level"))]
-pub struct UiWindowLevel {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiWindowLevel {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiWindowLevel {
-    /// `UIKit.UIWindow.Level.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
-    pub fn new(main: MainThread, raw_value: f64) -> UiWindowLevel {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `UIKit.UIWindow.Level.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: f64) -> UiWindowLevel {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `UIKit.UIWindow.Level.normal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "normal", main_actor))]
-    pub fn normal(main: MainThread) -> UiWindowLevel {
-        main.never()
-    }
-
-    /// `UIKit.UIWindow.Level.alert`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "alert", main_actor))]
-    pub fn alert(main: MainThread) -> UiWindowLevel {
-        main.never()
-    }
-
-    /// `UIKit.UIWindow.Level.statusBar`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "statusBar", main_actor)
-    )]
-    pub fn status_bar(main: MainThread) -> UiWindowLevel {
-        main.never()
-    }
-}
-
-/// `UIKit.UIWindowScene`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIWindowScene", main_actor)
-)]
-pub struct UiWindowScene {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiWindowScene {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiWindowScene {
-    /// The value as a `UIKit.UIScene`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_scene(&self) -> UiScene {
-        match self.absent {}
-    }
-
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIWindowScene`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiWindowScene> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiWindowScene) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiWindowScene {
-    /// `UIKit.UIWindowScene.unregisterForTraitChanges(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "unregisterForTraitChanges(_:)")
-    )]
-    pub fn unregister_for_trait_changes(&self, registration: &AnyUiTraitChangeRegistration) {
-        let _ = registration;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIWindowScene.traitOverrides`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitOverrides"))]
-    pub fn trait_overrides(&self) -> UiTraitOverrides {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIWindowScene.traitOverrides`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitOverrides", set))]
-    pub fn set_trait_overrides(&self, value: &UiTraitOverrides) {
+    pub fn set_restoration_identifier(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIWindowScene.statusBarManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "statusBarManager"))]
-    pub fn status_bar_manager(&self) -> Option<UiStatusBarManager> {
+    /// `UIKit.UIView.encodeRestorableState(with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "encodeRestorableState(with:)")
+    )]
+    pub fn encode_restorable_state(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// `UIKit.UIWindowScene.screenshotService`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "screenshotService"))]
-    pub fn screenshot_service(&self) -> Option<UiScreenshotService> {
+    /// `UIKit.UIView.decodeRestorableState(with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "decodeRestorableState(with:)")
+    )]
+    pub fn decode_restorable_state(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// `UIKit.UIWindowScene.screen`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "screen"))]
-    pub fn screen(&self) -> UiScreen {
+    /// `UIKit.UIView.snapshotView(afterScreenUpdates:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "snapshotView(afterScreenUpdates:)")
+    )]
+    pub fn snapshot_view(&self, after_updates: bool) -> Option<UiView> {
+        let _ = after_updates;
         match self.absent {}
     }
 
-    /// `UIKit.UIWindowScene.traitCollection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitCollection"))]
-    pub fn trait_collection(&self) -> UiTraitCollection {
+    /// `UIKit.UIView.resizableSnapshotView(from:afterScreenUpdates:withCapInsets:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "resizableSnapshotView(from:afterScreenUpdates:withCapInsets:)"
+        )
+    )]
+    pub fn resizable_snapshot_view(
+        &self,
+        rect: CgRect,
+        after_updates: bool,
+        cap_insets: UiEdgeInsets,
+    ) -> Option<UiView> {
+        let _ = (rect, after_updates, cap_insets);
         match self.absent {}
     }
 
-    /// `UIKit.UIWindowScene.effectiveGeometry`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "effectiveGeometry"))]
-    pub fn effective_geometry(&self) -> UiWindowSceneGeometry {
+    /// `UIKit.UIView.drawHierarchy(in:afterScreenUpdates:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "drawHierarchy(in:afterScreenUpdates:)")
+    )]
+    pub fn draw_hierarchy(&self, rect: CgRect, after_updates: bool) -> bool {
+        let _ = (rect, after_updates);
         match self.absent {}
     }
 
-    /// `UIKit.UIWindowScene.sizeRestrictions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sizeRestrictions"))]
-    pub fn size_restrictions(&self) -> Option<UiSceneSizeRestrictions> {
+    /// `UIKit.UIView.overrideUserInterfaceStyle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "overrideUserInterfaceStyle")
+    )]
+    pub fn override_user_interface_style(&self) -> UiUserInterfaceStyle {
         match self.absent {}
     }
 
-    /// `UIKit.UIWindowScene.windows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windows"))]
-    pub fn windows(&self) -> Vec<UiWindow> {
+    /// Sets `UIKit.UIView.overrideUserInterfaceStyle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "overrideUserInterfaceStyle", set)
+    )]
+    pub fn set_override_user_interface_style(&self, value: UiUserInterfaceStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.minimumContentSizeCategory`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "minimumContentSizeCategory")
+    )]
+    pub fn minimum_content_size_category(&self) -> Option<UiContentSizeCategory> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIView.minimumContentSizeCategory`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "minimumContentSizeCategory", set)
+    )]
+    pub fn set_minimum_content_size_category(&self, value: Option<&UiContentSizeCategory>) {
+        let _ = value;
         match self.absent {}
     }
 }

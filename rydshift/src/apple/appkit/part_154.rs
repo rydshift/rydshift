@@ -3,196 +3,225 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCursorFrameResizeDirectionSet {
-    /// `AppKit.NSCursor.FrameResizeDirection.Set.inward`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "inward"))]
-    pub fn inward(platform: Platform) -> NsCursorFrameResizeDirectionSet {
-        platform.never()
-    }
+impl NsControlImagePosition {
+    /// `AppKit.NSControl.ImagePosition.noImage`.
+    pub const NO_IMAGE: NsControlImagePosition = NsControlImagePosition(0);
 
-    /// `AppKit.NSCursor.FrameResizeDirection.Set.outward`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "outward"))]
-    pub fn outward(platform: Platform) -> NsCursorFrameResizeDirectionSet {
-        platform.never()
-    }
+    /// `AppKit.NSControl.ImagePosition.imageOnly`.
+    pub const IMAGE_ONLY: NsControlImagePosition = NsControlImagePosition(1);
 
-    /// `AppKit.NSCursor.FrameResizeDirection.Set.all`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "all"))]
-    pub fn all(platform: Platform) -> NsCursorFrameResizeDirectionSet {
-        platform.never()
-    }
+    /// `AppKit.NSControl.ImagePosition.imageLeft`.
+    pub const IMAGE_LEFT: NsControlImagePosition = NsControlImagePosition(2);
 
-    /// `AppKit.NSCursor.FrameResizeDirection.Set.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(
-        platform: Platform,
-        direction: NsCursorFrameResizeDirection,
-    ) -> NsCursorFrameResizeDirectionSet {
-        let _ = direction;
-        platform.never()
-    }
+    /// `AppKit.NSControl.ImagePosition.imageRight`.
+    pub const IMAGE_RIGHT: NsControlImagePosition = NsControlImagePosition(3);
 
-    /// `AppKit.NSCursor.FrameResizeDirection.Set.contains(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
-    pub fn contains(&self, member: NsCursorFrameResizeDirection) -> bool {
-        let _ = member;
-        match self.absent {}
-    }
+    /// `AppKit.NSControl.ImagePosition.imageBelow`.
+    pub const IMAGE_BELOW: NsControlImagePosition = NsControlImagePosition(4);
 
-    /// `AppKit.NSCursor.FrameResizeDirection.Set.remove(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:)"))]
-    pub fn remove(
-        &mut self,
-        member: NsCursorFrameResizeDirection,
-    ) -> Option<NsCursorFrameResizeDirection> {
-        let _ = member;
-        match self.absent {}
-    }
+    /// `AppKit.NSControl.ImagePosition.imageAbove`.
+    pub const IMAGE_ABOVE: NsControlImagePosition = NsControlImagePosition(5);
 
-    /// `AppKit.NSCursor.FrameResizeDirection.Set.update(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "update(with:)"))]
-    pub fn update(
-        &mut self,
-        new_member: NsCursorFrameResizeDirection,
-    ) -> Option<NsCursorFrameResizeDirection> {
-        let _ = new_member;
+    /// `AppKit.NSControl.ImagePosition.imageOverlaps`.
+    pub const IMAGE_OVERLAPS: NsControlImagePosition = NsControlImagePosition(6);
+
+    /// `AppKit.NSControl.ImagePosition.imageLeading`.
+    pub const IMAGE_LEADING: NsControlImagePosition = NsControlImagePosition(7);
+
+    /// `AppKit.NSControl.ImagePosition.imageTrailing`.
+    pub const IMAGE_TRAILING: NsControlImagePosition = NsControlImagePosition(8);
+}
+
+/// `AppKit.NSControl.StateValue`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSControl.StateValue")
+)]
+pub struct NsControlStateValue {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsControlStateValue {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-/// `AppKit.NSCursor.FrameResizePosition`.
+impl NsControlStateValue {
+    /// `AppKit.NSControl.StateValue.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
+    pub fn new(main: MainThread, raw_value: isize) -> NsControlStateValue {
+        let _ = raw_value;
+        main.never()
+    }
+
+    /// `AppKit.NSControl.StateValue.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
+    pub fn with_raw_value(main: MainThread, raw_value: isize) -> NsControlStateValue {
+        let _ = raw_value;
+        main.never()
+    }
+
+    /// `AppKit.NSControl.StateValue.mixed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mixed", main_actor))]
+    pub fn mixed(main: MainThread) -> NsControlStateValue {
+        main.never()
+    }
+
+    /// `AppKit.NSControl.StateValue.off`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "off", main_actor))]
+    pub fn off(main: MainThread) -> NsControlStateValue {
+        main.never()
+    }
+
+    /// `AppKit.NSControl.StateValue.on`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "on", main_actor))]
+    pub fn on(main: MainThread) -> NsControlStateValue {
+        main.never()
+    }
+}
+
+/// `any AppKit.NSControlTextEditingDelegate`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSCursor.FrameResizePosition")
+    rydshift_tool::apple(protocol = "AppKit.NSControlTextEditingDelegate")
 )]
+pub struct AnyNsControlTextEditingDelegate {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsControlTextEditingDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsControlTextEditingDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsControlTextEditingDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyNsControlTextEditingDelegate {
+    /// An object that conforms to `AppKit.NSControlTextEditingDelegate` by `value`'s impl of `NsControlTextEditingDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsControlTextEditingDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyNsControlTextEditingDelegate {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `AppKit.NSControlTextEditingDelegate`, which a type conforms to through an adapter: `AnyNsControlTextEditingDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "AppKit.NSControlTextEditingDelegate")
+)]
+pub trait NsControlTextEditingDelegate: Sized + 'static {
+    /// `AppKit.NSControlTextEditingDelegate.control(_:didFailToFormatString:errorDescription:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "control(_:didFailToFormatString:errorDescription:)")
+    )]
+    fn control_did_fail_to_format_string_error_description(
+        &self,
+        main: MainThread,
+        control: NsControl,
+        string: String,
+        error: Option<String>,
+    ) -> bool {
+        let _ = (control, string, error);
+        main.never()
+    }
+
+    /// `AppKit.NSControlTextEditingDelegate.control(_:didFailToValidatePartialString:errorDescription:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            requirement = "control(_:didFailToValidatePartialString:errorDescription:)"
+        )
+    )]
+    fn control_did_fail_to_validate_partial_string_error_description(
+        &self,
+        main: MainThread,
+        control: NsControl,
+        string: String,
+        error: Option<String>,
+    ) {
+        let _ = (control, string, error);
+        main.never()
+    }
+
+    /// `AppKit.NSControlTextEditingDelegate.controlTextDidBeginEditing(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "controlTextDidBeginEditing(_:)")
+    )]
+    fn control_text_did_begin_editing(&self, main: MainThread, obj: Notification) {
+        let _ = obj;
+        main.never()
+    }
+
+    /// `AppKit.NSControlTextEditingDelegate.controlTextDidChange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "controlTextDidChange(_:)")
+    )]
+    fn control_text_did_change(&self, main: MainThread, obj: Notification) {
+        let _ = obj;
+        main.never()
+    }
+
+    /// `AppKit.NSControlTextEditingDelegate.controlTextDidEndEditing(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "controlTextDidEndEditing(_:)")
+    )]
+    fn control_text_did_end_editing(&self, main: MainThread, obj: Notification) {
+        let _ = obj;
+        main.never()
+    }
+
+    /// `AppKit.NSControlTextEditingDelegate.control(_:textShouldBeginEditing:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "control(_:textShouldBeginEditing:)")
+    )]
+    fn control_text_should_begin_editing(
+        &self,
+        main: MainThread,
+        control: NsControl,
+        field_editor: NsText,
+    ) -> bool {
+        let _ = (control, field_editor);
+        main.never()
+    }
+
+    /// `AppKit.NSControlTextEditingDelegate.control(_:textShouldEndEditing:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "control(_:textShouldEndEditing:)")
+    )]
+    fn control_text_should_end_editing(
+        &self,
+        main: MainThread,
+        control: NsControl,
+        field_editor: NsText,
+    ) -> bool {
+        let _ = (control, field_editor);
+        main.never()
+    }
+}
+
+/// `AppKit.NSControlTint`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSControlTint"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsCursorFrameResizePosition(pub usize);
-
-impl NsCursorFrameResizePosition {
-    /// `AppKit.NSCursor.FrameResizePosition.top`.
-    pub const TOP: NsCursorFrameResizePosition = NsCursorFrameResizePosition(1);
-
-    /// `AppKit.NSCursor.FrameResizePosition.left`.
-    pub const LEFT: NsCursorFrameResizePosition = NsCursorFrameResizePosition(2);
-
-    /// `AppKit.NSCursor.FrameResizePosition.bottom`.
-    pub const BOTTOM: NsCursorFrameResizePosition = NsCursorFrameResizePosition(4);
-
-    /// `AppKit.NSCursor.FrameResizePosition.right`.
-    pub const RIGHT: NsCursorFrameResizePosition = NsCursorFrameResizePosition(8);
-
-    /// `AppKit.NSCursor.FrameResizePosition.topLeft`.
-    pub const TOP_LEFT: NsCursorFrameResizePosition = NsCursorFrameResizePosition(3);
-
-    /// `AppKit.NSCursor.FrameResizePosition.topRight`.
-    pub const TOP_RIGHT: NsCursorFrameResizePosition = NsCursorFrameResizePosition(9);
-
-    /// `AppKit.NSCursor.FrameResizePosition.bottomLeft`.
-    pub const BOTTOM_LEFT: NsCursorFrameResizePosition = NsCursorFrameResizePosition(6);
-
-    /// `AppKit.NSCursor.FrameResizePosition.bottomRight`.
-    pub const BOTTOM_RIGHT: NsCursorFrameResizePosition = NsCursorFrameResizePosition(12);
-}
-
-/// `AppKit.NSCustomImageRep`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSCustomImageRep"))]
-pub struct NsCustomImageRep {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsCustomImageRep {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsCustomImageRep {
-    /// The value as a `AppKit.NSImageRep`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_image_rep(&self) -> NsImageRep {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSCustomImageRep`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsCustomImageRep> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsCustomImageRep) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsCustomImageRep {
-    /// `AppKit.NSCustomImageRep.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsCustomImageRep {
-        platform.never()
-    }
-
-    /// `AppKit.NSCustomImageRep.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsCustomImageRep> {
-        let _ = coder;
-        platform.never()
-    }
-}
-
-/// `AppKit.NSCustomTouchBarItem`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSCustomTouchBarItem", main_actor)
-)]
-pub struct NsCustomTouchBarItem {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsCustomTouchBarItem {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsCustomTouchBarItem {
-    /// The value as a `AppKit.NSTouchBarItem`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_touch_bar_item(&self) -> NsTouchBarItem {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSCustomTouchBarItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsCustomTouchBarItem> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsCustomTouchBarItem) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
+pub struct NsControlTint(pub usize);

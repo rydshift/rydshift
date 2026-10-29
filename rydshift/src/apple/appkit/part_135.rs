@@ -3,207 +3,206 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsColorList {
-    /// `AppKit.NSColorList.availableColorLists`.
+impl NsColor {
+    /// `AppKit.NSColor.disabledControlTextColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "availableColorLists")
+        rydshift_tool::apple(static_property = "disabledControlTextColor")
     )]
-    pub fn available_color_lists(platform: Platform) -> Vec<NsColorList> {
+    pub fn disabled_control_text_color(platform: Platform) -> NsColor {
         platform.never()
     }
 
-    /// `AppKit.NSColorList.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
-    pub fn is_editable(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSColorList.write(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "write(to:)", throws))]
-    pub fn write(&self, url: Option<&Url>) -> Result<(), Error> {
-        let _ = url;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSColorList.removeFile()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeFile()"))]
-    pub fn remove_file(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSColorList.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsColorList> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSColorList.didChangeNotification`.
+    /// `AppKit.NSColor.keyboardFocusIndicatorColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didChangeNotification")
+        rydshift_tool::apple(static_property = "keyboardFocusIndicatorColor")
     )]
-    pub fn did_change_notification(platform: Platform) -> NsNotificationName {
+    pub fn keyboard_focus_indicator_color(platform: Platform) -> NsColor {
         platform.never()
     }
 
-    /// `AppKit.NSColorList.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsColorList {
-        platform.never()
-    }
-
-    /// `AppKit.NSColorList.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSColorList.supportsSecureCoding`.
+    /// `AppKit.NSColor.scrubberTexturedBackground`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
+        rydshift_tool::apple(static_property = "scrubberTexturedBackground")
     )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
+    pub fn scrubber_textured_background(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.systemRed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemRed"))]
+    pub fn system_red(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.systemGreen`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemGreen"))]
+    pub fn system_green(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.systemBlue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemBlue"))]
+    pub fn system_blue(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.systemOrange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemOrange"))]
+    pub fn system_orange(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.systemYellow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemYellow"))]
+    pub fn system_yellow(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.systemBrown`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemBrown"))]
+    pub fn system_brown(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.systemPink`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemPink"))]
+    pub fn system_pink(platform: Platform) -> NsColor {
         platform.never()
     }
 }
 
-/// `AppKit.NSColorPanel`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSColorPanel", main_actor)
-)]
-pub struct NsColorPanel {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsColorPanel {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsColorPanel {
-    /// The value as a `AppKit.NSPanel`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_panel(&self) -> NsPanel {
-        match self.absent {}
+impl NsColor {
+    /// `AppKit.NSColor.systemPurple`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemPurple"))]
+    pub fn system_purple(platform: Platform) -> NsColor {
+        platform.never()
     }
 
-    /// The value as a `AppKit.NSWindow`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_window(&self) -> NsWindow {
-        match self.absent {}
+    /// `AppKit.NSColor.systemGray`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemGray"))]
+    pub fn system_gray(platform: Platform) -> NsColor {
+        platform.never()
     }
 
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
-        match self.absent {}
+    /// `AppKit.NSColor.systemTeal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemTeal"))]
+    pub fn system_teal(platform: Platform) -> NsColor {
+        platform.never()
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+    /// `AppKit.NSColor.systemIndigo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemIndigo"))]
+    pub fn system_indigo(platform: Platform) -> NsColor {
+        platform.never()
     }
 
-    /// The value, where `object` is a `AppKit.NSColorPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsColorPanel> {
-        let _ = object;
-        None
+    /// `AppKit.NSColor.systemMint`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemMint"))]
+    pub fn system_mint(platform: Platform) -> NsColor {
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsColorPanel) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsColorPanel {
-    /// `AppKit.NSColorPanel.shared`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
-    pub fn shared(main: MainThread) -> NsColorPanel {
-        main.never()
+    /// `AppKit.NSColor.systemCyan`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemCyan"))]
+    pub fn system_cyan(platform: Platform) -> NsColor {
+        platform.never()
     }
 
-    /// `AppKit.NSColorPanel.sharedColorPanelExists`.
+    /// `AppKit.NSColor.systemFill`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemFill"))]
+    pub fn system_fill(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.secondarySystemFill`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "sharedColorPanelExists")
+        rydshift_tool::apple(static_property = "secondarySystemFill")
     )]
-    pub fn shared_color_panel_exists(main: MainThread) -> bool {
-        main.never()
+    pub fn secondary_system_fill(platform: Platform) -> NsColor {
+        platform.never()
     }
 
-    /// `AppKit.NSColorPanel.dragColor(_:with:from:)`.
+    /// `AppKit.NSColor.tertiarySystemFill`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tertiarySystemFill"))]
+    pub fn tertiary_system_fill(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.quaternarySystemFill`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "dragColor(_:with:from:)")
+        rydshift_tool::apple(static_property = "quaternarySystemFill")
     )]
-    pub fn drag_color(
-        main: MainThread,
-        color: &NsColor,
-        event: &NsEvent,
-        source_view: &NsView,
-    ) -> bool {
-        let _ = (color, event, source_view);
-        main.never()
+    pub fn quaternary_system_fill(platform: Platform) -> NsColor {
+        platform.never()
+    }
+}
+
+impl NsColor {
+    /// `AppKit.NSColor.quinarySystemFill`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "quinarySystemFill"))]
+    pub fn quinary_system_fill(platform: Platform) -> NsColor {
+        platform.never()
     }
 
-    /// `AppKit.NSColorPanel.setPickerMask(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "setPickerMask(_:)"))]
-    pub fn set_picker_mask(main: MainThread, mask: NsColorPanelOptions) {
-        let _ = mask;
-        main.never()
+    /// `AppKit.NSColor.controlAccentColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "controlAccentColor"))]
+    pub fn control_accent_color(platform: Platform) -> NsColor {
+        platform.never()
     }
 
-    /// `AppKit.NSColorPanel.setPickerMode(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "setPickerMode(_:)"))]
-    pub fn set_picker_mode(main: MainThread, mode: NsColorPanelMode) {
-        let _ = mode;
-        main.never()
+    /// `AppKit.NSColor.currentControlTint`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "currentControlTint"))]
+    pub fn current_control_tint(platform: Platform) -> NsControlTint {
+        platform.never()
     }
 
-    /// `AppKit.NSColorPanel.accessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView"))]
-    pub fn accessory_view(&self) -> Option<NsView> {
+    /// `AppKit.NSColor.highlightColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "highlightColor"))]
+    pub fn highlight_color(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.shadowColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shadowColor"))]
+    pub fn shadow_color(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.highlight(withLevel:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "highlight(withLevel:)"))]
+    pub fn highlight(&self, val: f64) -> Option<NsColor> {
+        let _ = val;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSColorPanel.accessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView", set))]
-    pub fn set_accessory_view(&self, value: Option<&NsView>) {
-        let _ = value;
+    /// `AppKit.NSColor.shadow(withLevel:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "shadow(withLevel:)"))]
+    pub fn shadow(&self, val: f64) -> Option<NsColor> {
+        let _ = val;
         match self.absent {}
     }
 
-    /// `AppKit.NSColorPanel.isContinuous`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isContinuous"))]
-    pub fn is_continuous(&self) -> bool {
+    /// `AppKit.NSColor.withSystemEffect(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withSystemEffect(_:)"))]
+    pub fn with_system_effect(&self, system_effect: NsColorSystemEffect) -> NsColor {
+        let _ = system_effect;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSColorPanel.isContinuous`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isContinuous", set))]
-    pub fn set_is_continuous(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSColor.set()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set()"))]
+    pub fn set(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSColorPanel.showsAlpha`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsAlpha"))]
-    pub fn shows_alpha(&self) -> bool {
+    /// `AppKit.NSColor.setFill()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFill()"))]
+    pub fn set_fill(&self) {
         match self.absent {}
     }
 }

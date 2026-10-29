@@ -3,234 +3,215 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTableViewCell {
-    /// Sets `UIKit.UITableViewCell.isEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing", set))]
-    pub fn set_is_editing(&self, value: bool) {
+impl UiTabBarController {
+    /// `UIKit.UITabBarController.viewControllers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewControllers"))]
+    pub fn view_controllers(&self) -> Option<Vec<UiViewController>> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBarController.viewControllers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewControllers", set))]
+    pub fn set_view_controllers(&self, value: Option<&[&UiViewController]>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewCell.setEditing(_:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setEditing(_:animated:)"))]
-    pub fn set_editing(&self, editing: bool, animated: bool) {
-        let _ = (editing, animated);
+    /// `UIKit.UITabBarController.setViewControllers(_:animated:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setViewControllers(_:animated:)")
+    )]
+    pub fn set_view_controllers_animated(
+        &self,
+        view_controllers: Option<&[&UiViewController]>,
+        animated: bool,
+    ) {
+        let _ = (view_controllers, animated);
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewCell.showingDeleteConfirmation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showingDeleteConfirmation"))]
-    pub fn showing_delete_confirmation(&self) -> bool {
+    /// `UIKit.UITabBarController.selectedViewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedViewController"))]
+    pub fn selected_view_controller(&self) -> Option<UiViewController> {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewCell.focusStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusStyle"))]
-    pub fn focus_style(&self) -> UiTableViewCellFocusStyle {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableViewCell.focusStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusStyle", set))]
-    pub fn set_focus_style(&self, value: UiTableViewCellFocusStyle) {
+    /// Sets `UIKit.UITabBarController.selectedViewController`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "selectedViewController", set)
+    )]
+    pub fn set_selected_view_controller(&self, value: Option<&UiViewController>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewCell.willTransition(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willTransition(to:)"))]
-    pub fn will_transition(&self, state: UiTableViewCellStateMask) {
-        let _ = state;
+    /// `UIKit.UITabBarController.selectedIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedIndex"))]
+    pub fn selected_index(&self) -> isize {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewCell.didTransition(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didTransition(to:)"))]
-    pub fn did_transition(&self, state: UiTableViewCellStateMask) {
-        let _ = state;
+    /// Sets `UIKit.UITabBarController.selectedIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedIndex", set))]
+    pub fn set_selected_index(&self, value: isize) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewCell.dragStateDidChange(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dragStateDidChange(_:)"))]
-    pub fn drag_state_did_change(&self, drag_state: UiTableViewCellDragState) {
-        let _ = drag_state;
+    /// `UIKit.UITabBarController.moreNavigationController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "moreNavigationController"))]
+    pub fn more_navigation_controller(&self) -> UiNavigationController {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewCell.userInteractionEnabledWhileDragging`.
+    /// `UIKit.UITabBarController.customizableViewControllers`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "userInteractionEnabledWhileDragging")
+        rydshift_tool::apple(property = "customizableViewControllers")
     )]
-    pub fn user_interaction_enabled_while_dragging(&self) -> bool {
+    pub fn customizable_view_controllers(&self) -> Option<Vec<UiViewController>> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableViewCell.userInteractionEnabledWhileDragging`.
+    /// Sets `UIKit.UITabBarController.customizableViewControllers`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "userInteractionEnabledWhileDragging", set)
+        rydshift_tool::apple(property = "customizableViewControllers", set)
     )]
-    pub fn set_user_interaction_enabled_while_dragging(&self, value: bool) {
+    pub fn set_customizable_view_controllers(&self, value: Option<&[&UiViewController]>) {
         let _ = value;
         match self.absent {}
     }
 }
 
-impl UiTableViewCell {
-    /// `UIKit.UITableViewCell.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiTableViewCell {
-        let _ = frame;
+impl UiTabBarController {
+    /// `UIKit.UITabBarController.tabBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabBar"))]
+    pub fn tab_bar(&self) -> UiTabBar {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBarController.init(nibName:bundle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
+    pub fn with_nib_name_bundle(
+        main: MainThread,
+        nib_name_or_nil: Option<&str>,
+        nib_bundle_or_nil: Option<&Bundle>,
+    ) -> UiTabBarController {
+        let _ = (nib_name_or_nil, nib_bundle_or_nil);
         main.never()
     }
 
-    /// `UIKit.UITableViewCell.init()`.
+    /// `UIKit.UITabBarController.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTabBarController> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UITabBarController.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTableViewCell {
+    pub fn new(main: MainThread) -> UiTabBarController {
         main.never()
     }
 
-    /// `UIKit.UITableViewCell.gestureRecognizer(_:shouldRecognizeSimultaneouslyWith:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "gestureRecognizer(_:shouldRecognizeSimultaneouslyWith:)")
-    )]
-    pub fn gesture_recognizer_should_recognize_simultaneously_with(
-        &self,
-        gesture_recognizer: &UiGestureRecognizer,
-        other_gesture_recognizer: &UiGestureRecognizer,
-    ) -> bool {
-        let _ = (gesture_recognizer, other_gesture_recognizer);
+    /// `UIKit.UITabBarController.tabBar(_:didSelect:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tabBar(_:didSelect:)"))]
+    pub fn tab_bar_did_select(&self, tab_bar: &UiTabBar, item: &UiTabBarItem) {
+        let _ = (tab_bar, item);
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewCell.gestureRecognizer(_:shouldRequireFailureOf:)`.
+    /// `UIKit.UITabBarController.tabBar(_:willBeginCustomizing:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "gestureRecognizer(_:shouldRequireFailureOf:)")
+        rydshift_tool::apple(method = "tabBar(_:willBeginCustomizing:)")
     )]
-    pub fn gesture_recognizer_should_require_failure_of(
-        &self,
-        gesture_recognizer: &UiGestureRecognizer,
-        other_gesture_recognizer: &UiGestureRecognizer,
-    ) -> bool {
-        let _ = (gesture_recognizer, other_gesture_recognizer);
+    pub fn tab_bar_will_begin_customizing(&self, tab_bar: &UiTabBar, items: &[&UiTabBarItem]) {
+        let _ = (tab_bar, items);
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewCell.gestureRecognizer(_:shouldBeRequiredToFailBy:)`.
+    /// `UIKit.UITabBarController.tabBar(_:didBeginCustomizing:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "gestureRecognizer(_:shouldBeRequiredToFailBy:)")
+        rydshift_tool::apple(method = "tabBar(_:didBeginCustomizing:)")
     )]
-    pub fn gesture_recognizer_should_be_required_to_fail_by(
-        &self,
-        gesture_recognizer: &UiGestureRecognizer,
-        other_gesture_recognizer: &UiGestureRecognizer,
-    ) -> bool {
-        let _ = (gesture_recognizer, other_gesture_recognizer);
+    pub fn tab_bar_did_begin_customizing(&self, tab_bar: &UiTabBar, items: &[&UiTabBarItem]) {
+        let _ = (tab_bar, items);
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewCell.gestureRecognizer(_:shouldReceive:)`.
+    /// `UIKit.UITabBarController.tabBar(_:willEndCustomizing:changed:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "gestureRecognizer(_:shouldReceive:)")
+        rydshift_tool::apple(method = "tabBar(_:willEndCustomizing:changed:)")
     )]
-    pub fn gesture_recognizer_should_receive(
+    pub fn tab_bar_will_end_customizing_changed(
         &self,
-        gesture_recognizer: &UiGestureRecognizer,
-        touch: &UiTouch,
-    ) -> bool {
-        let _ = (gesture_recognizer, touch);
+        tab_bar: &UiTabBar,
+        items: &[&UiTabBarItem],
+        changed: bool,
+    ) {
+        let _ = (tab_bar, items, changed);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBarController.tabBar(_:didEndCustomizing:changed:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tabBar(_:didEndCustomizing:changed:)")
+    )]
+    pub fn tab_bar_did_end_customizing_changed(
+        &self,
+        tab_bar: &UiTabBar,
+        items: &[&UiTabBarItem],
+        changed: bool,
+    ) {
+        let _ = (tab_bar, items, changed);
         match self.absent {}
     }
 }
 
-/// `UIKit.UITableViewCell.AccessoryType`.
+/// `any UIKit.UITabBarControllerDelegate`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "UIKit.UITableViewCell.AccessoryType")
+    rydshift_tool::apple(protocol = "UIKit.UITabBarControllerDelegate", main_actor)
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiTableViewCellAccessoryType(pub isize);
-
-impl UiTableViewCellAccessoryType {
-    /// `UIKit.UITableViewCell.AccessoryType.none`.
-    pub const NONE: UiTableViewCellAccessoryType = UiTableViewCellAccessoryType(0);
-
-    /// `UIKit.UITableViewCell.AccessoryType.disclosureIndicator`.
-    pub const DISCLOSURE_INDICATOR: UiTableViewCellAccessoryType = UiTableViewCellAccessoryType(1);
-
-    /// `UIKit.UITableViewCell.AccessoryType.detailDisclosureButton`.
-    pub const DETAIL_DISCLOSURE_BUTTON: UiTableViewCellAccessoryType =
-        UiTableViewCellAccessoryType(2);
-
-    /// `UIKit.UITableViewCell.AccessoryType.checkmark`.
-    pub const CHECKMARK: UiTableViewCellAccessoryType = UiTableViewCellAccessoryType(3);
-
-    /// `UIKit.UITableViewCell.AccessoryType.detailButton`.
-    pub const DETAIL_BUTTON: UiTableViewCellAccessoryType = UiTableViewCellAccessoryType(4);
+pub struct AnyUiTabBarControllerDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-/// `UIKit.UITableViewCell.CellStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UITableViewCell.CellStyle")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiTableViewCellCellStyle(pub isize);
-
-impl UiTableViewCellCellStyle {
-    /// `UIKit.UITableViewCell.CellStyle.default`.
-    pub const DEFAULT: UiTableViewCellCellStyle = UiTableViewCellCellStyle(0);
-
-    /// `UIKit.UITableViewCell.CellStyle.value1`.
-    pub const VALUE_1: UiTableViewCellCellStyle = UiTableViewCellCellStyle(1);
-
-    /// `UIKit.UITableViewCell.CellStyle.value2`.
-    pub const VALUE_2: UiTableViewCellCellStyle = UiTableViewCellCellStyle(2);
-
-    /// `UIKit.UITableViewCell.CellStyle.subtitle`.
-    pub const SUBTITLE: UiTableViewCellCellStyle = UiTableViewCellCellStyle(3);
+impl Clone for AnyUiTabBarControllerDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
 }
 
-/// `UIKit.UITableViewCell.DragState`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UITableViewCell.DragState")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiTableViewCellDragState(pub isize);
-
-impl UiTableViewCellDragState {
-    /// `UIKit.UITableViewCell.DragState.none`.
-    pub const NONE: UiTableViewCellDragState = UiTableViewCellDragState(0);
-
-    /// `UIKit.UITableViewCell.DragState.lifting`.
-    pub const LIFTING: UiTableViewCellDragState = UiTableViewCellDragState(1);
-
-    /// `UIKit.UITableViewCell.DragState.dragging`.
-    pub const DRAGGING: UiTableViewCellDragState = UiTableViewCellDragState(2);
+impl AnyUiTabBarControllerDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiTabBarControllerDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
 }
 
-/// `UIKit.UITableViewCell.EditingStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UITableViewCell.EditingStyle")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiTableViewCellEditingStyle(pub isize);
-
-impl UiTableViewCellEditingStyle {
-    /// `UIKit.UITableViewCell.EditingStyle.none`.
-    pub const NONE: UiTableViewCellEditingStyle = UiTableViewCellEditingStyle(0);
-
-    /// `UIKit.UITableViewCell.EditingStyle.delete`.
-    pub const DELETE: UiTableViewCellEditingStyle = UiTableViewCellEditingStyle(1);
-
-    /// `UIKit.UITableViewCell.EditingStyle.insert`.
-    pub const INSERT: UiTableViewCellEditingStyle = UiTableViewCellEditingStyle(2);
+impl AnyUiTabBarControllerDelegate {
+    /// An object that conforms to `UIKit.UITabBarControllerDelegate` by `value`'s impl of `UiTabBarControllerDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiTabBarControllerDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiTabBarControllerDelegate {
+        let _ = value;
+        main.never()
+    }
 }

@@ -6,8 +6,27 @@
 /// `AppKit.NSPathCellDelegate`, which a type conforms to through an adapter: `AnyNsPathCellDelegate::new`.
 #[cfg_attr(rydshift, rydshift_tool::apple(adapter = "AppKit.NSPathCellDelegate"))]
 pub trait NsPathCellDelegate: Sized + 'static {
-    optional_requirement!("pathCell(_:willDisplay:)" fn path_cell_will_display(&self, main: MainThread, path_cell: NsPathCell, open_panel: NsOpenPanel));
-    optional_requirement!("pathCell(_:willPopUp:)" fn path_cell_will_pop_up(&self, main: MainThread, path_cell: NsPathCell, menu: NsMenu));
+    /// `AppKit.NSPathCellDelegate.pathCell(_:willDisplay:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "pathCell(_:willDisplay:)")
+    )]
+    fn path_cell_will_display(
+        &self,
+        main: MainThread,
+        path_cell: NsPathCell,
+        open_panel: NsOpenPanel,
+    ) {
+        let _ = (path_cell, open_panel);
+        main.never()
+    }
+
+    /// `AppKit.NSPathCellDelegate.pathCell(_:willPopUp:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "pathCell(_:willPopUp:)"))]
+    fn path_cell_will_pop_up(&self, main: MainThread, path_cell: NsPathCell, menu: NsMenu) {
+        let _ = (path_cell, menu);
+        main.never()
+    }
 }
 
 /// `AppKit.NSPathComponentCell`.

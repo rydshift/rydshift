@@ -3,178 +3,190 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTableView {
-    /// Sets `UIKit.UITableView.sectionIndexBackgroundColor`.
+impl UiTab {
+    /// Sets `UIKit.UITab.isHiddenByDefault`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHiddenByDefault", set))]
+    pub fn set_is_hidden_by_default(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITab.allowsHiding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsHiding"))]
+    pub fn allows_hiding(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITab.allowsHiding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsHiding", set))]
+    pub fn set_allows_hiding(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITab.hasVisiblePlacement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasVisiblePlacement"))]
+    pub fn has_visible_placement(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITab.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTab {
+        main.never()
+    }
+
+    /// `UIKit.UITab.accessibilityIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessibilityIdentifier"))]
+    pub fn accessibility_identifier(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITab.accessibilityIdentifier`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "sectionIndexBackgroundColor", set)
+        rydshift_tool::apple(property = "accessibilityIdentifier", set)
     )]
-    pub fn set_section_index_background_color(&self, value: Option<&UiColor>) {
+    pub fn set_accessibility_identifier(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.sectionIndexTrackingBackgroundColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "sectionIndexTrackingBackgroundColor")
-    )]
-    pub fn section_index_tracking_background_color(&self) -> Option<UiColor> {
+    /// `UIKit.UITab.frame(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frame(in:)"))]
+    pub fn frame(&self, reference_view: &UiView) -> Option<CgRect> {
+        let _ = reference_view;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableView.sectionIndexTrackingBackgroundColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "sectionIndexTrackingBackgroundColor", set)
-    )]
-    pub fn set_section_index_tracking_background_color(&self, value: Option<&UiColor>) {
+    /// `UIKit.UITab.isSpringLoaded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded"))]
+    pub fn is_spring_loaded(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITab.isSpringLoaded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded", set))]
+    pub fn set_is_spring_loaded(&self, value: bool) {
         let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.separatorStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorStyle"))]
-    pub fn separator_style(&self) -> UiTableViewCellSeparatorStyle {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.separatorStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorStyle", set))]
-    pub fn set_separator_style(&self, value: UiTableViewCellSeparatorStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.separatorColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorColor"))]
-    pub fn separator_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.separatorColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorColor", set))]
-    pub fn set_separator_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.separatorEffect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorEffect"))]
-    pub fn separator_effect(&self) -> Option<UiVisualEffect> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.separatorEffect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorEffect", set))]
-    pub fn set_separator_effect(&self, value: Option<&UiVisualEffect>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.cellLayoutMarginsFollowReadableWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "cellLayoutMarginsFollowReadableWidth")
-    )]
-    pub fn cell_layout_margins_follow_readable_width(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl UiTableView {
-    /// Sets `UIKit.UITableView.cellLayoutMarginsFollowReadableWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "cellLayoutMarginsFollowReadableWidth", set)
-    )]
-    pub fn set_cell_layout_margins_follow_readable_width(&self, value: bool) {
+/// `UIKit.UITabBar`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UITabBar", main_actor))]
+pub struct UiTabBar {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTabBar {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiTabBar {
+    /// The value as a `UIKit.UIView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view(&self) -> UiView {
+        match self.absent {}
+    }
+
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UITabBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTabBar> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTabBar) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiTabBar {
+    /// `UIKit.UITabBar.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiTabBarDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBar.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiTabBarDelegate>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.insetsContentViewsToSafeArea`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "insetsContentViewsToSafeArea")
-    )]
-    pub fn insets_content_views_to_safe_area(&self) -> bool {
+    /// `UIKit.UITabBar.items`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "items"))]
+    pub fn items(&self) -> Option<Vec<UiTabBarItem>> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableView.insetsContentViewsToSafeArea`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "insetsContentViewsToSafeArea", set)
-    )]
-    pub fn set_insets_content_views_to_safe_area(&self, value: bool) {
+    /// Sets `UIKit.UITabBar.items`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "items", set))]
+    pub fn set_items(&self, value: Option<&[&UiTabBarItem]>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.tableHeaderView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableHeaderView"))]
-    pub fn table_header_view(&self) -> Option<UiView> {
+    /// `UIKit.UITabBar.selectedItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedItem"))]
+    pub fn selected_item(&self) -> Option<UiTabBarItem> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableView.tableHeaderView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableHeaderView", set))]
-    pub fn set_table_header_view(&self, value: Option<&UiView>) {
+    /// Sets `UIKit.UITabBar.selectedItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedItem", set))]
+    pub fn set_selected_item(&self, value: Option<&UiTabBarItem>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.tableFooterView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableFooterView"))]
-    pub fn table_footer_view(&self) -> Option<UiView> {
+    /// `UIKit.UITabBar.setItems(_:animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setItems(_:animated:)"))]
+    pub fn set_items_animated(&self, items: Option<&[&UiTabBarItem]>, animated: bool) {
+        let _ = (items, animated);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableView.tableFooterView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableFooterView", set))]
-    pub fn set_table_footer_view(&self, value: Option<&UiView>) {
-        let _ = value;
+    /// `UIKit.UITabBar.beginCustomizingItems(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginCustomizingItems(_:)"))]
+    pub fn begin_customizing_items(&self, items: &[&UiTabBarItem]) {
+        let _ = items;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.dequeueReusableCell(withIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "dequeueReusableCell(withIdentifier:)")
-    )]
-    pub fn dequeue_reusable_cell_with_identifier(
-        &self,
-        identifier: &str,
-    ) -> Option<UiTableViewCell> {
-        let _ = identifier;
+    /// `UIKit.UITabBar.endCustomizing(animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endCustomizing(animated:)"))]
+    pub fn end_customizing(&self, animated: bool) -> bool {
+        let _ = animated;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.dequeueReusableCell(withIdentifier:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "dequeueReusableCell(withIdentifier:for:)")
-    )]
-    pub fn dequeue_reusable_cell_with_identifier_for(
-        &self,
-        identifier: &str,
-        index_path: &IndexPath,
-    ) -> UiTableViewCell {
-        let _ = (identifier, index_path);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.dequeueReusableHeaderFooterView(withIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "dequeueReusableHeaderFooterView(withIdentifier:)")
-    )]
-    pub fn dequeue_reusable_header_footer_view(
-        &self,
-        identifier: &str,
-    ) -> Option<UiTableViewHeaderFooterView> {
-        let _ = identifier;
+    /// `UIKit.UITabBar.isCustomizing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isCustomizing"))]
+    pub fn is_customizing(&self) -> bool {
         match self.absent {}
     }
 }

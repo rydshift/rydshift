@@ -3,214 +3,222 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCloudSharingController {
-    /// `UIKit.UICloudSharingController.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyUiCloudSharingControllerDelegate> {
+impl UiCellConfigurationState {
+    /// `UIKit.UICellConfigurationState.traitCollection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitCollection"))]
+    pub fn trait_collection(&self) -> UiTraitCollection {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICloudSharingController.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyUiCloudSharingControllerDelegate>) {
+    /// Sets `UIKit.UICellConfigurationState.traitCollection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitCollection", set))]
+    pub fn set_trait_collection(&mut self, value: &UiTraitCollection) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICloudSharingController.availablePermissions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "availablePermissions"))]
-    pub fn available_permissions(&self) -> UiCloudSharingControllerPermissionOptions {
+    /// `UIKit.UICellConfigurationState.isDisabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDisabled"))]
+    pub fn is_disabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICloudSharingController.availablePermissions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "availablePermissions", set))]
-    pub fn set_available_permissions(&self, value: UiCloudSharingControllerPermissionOptions) {
+    /// Sets `UIKit.UICellConfigurationState.isDisabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDisabled", set))]
+    pub fn set_is_disabled(&mut self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICloudSharingController.activityItemSource()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "activityItemSource()"))]
-    pub fn activity_item_source(&self) -> AnyUiActivityItemSource {
+    /// `UIKit.UICellConfigurationState.isHighlighted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted"))]
+    pub fn is_highlighted(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UICloudSharingController.init(nibName:bundle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
-    pub fn with_nib_name_bundle(
-        main: MainThread,
-        nib_name_or_nil: Option<&str>,
-        nib_bundle_or_nil: Option<&Bundle>,
-    ) -> UiCloudSharingController {
-        let _ = (nib_name_or_nil, nib_bundle_or_nil);
-        main.never()
+    /// Sets `UIKit.UICellConfigurationState.isHighlighted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted", set))]
+    pub fn set_is_highlighted(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UICloudSharingController.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiCloudSharingController> {
-        let _ = coder;
-        main.never()
+    /// `UIKit.UICellConfigurationState.isSelected`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected"))]
+    pub fn is_selected(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `UIKit.UICloudSharingController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCloudSharingController {
-        main.never()
+    /// Sets `UIKit.UICellConfigurationState.isSelected`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected", set))]
+    pub fn set_is_selected(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
-}
 
-/// `any UIKit.UICloudSharingControllerDelegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UICloudSharingControllerDelegate", main_actor)
-)]
-pub struct AnyUiCloudSharingControllerDelegate {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
+    /// `UIKit.UICellConfigurationState.isFocused`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFocused"))]
+    pub fn is_focused(&self) -> bool {
+        match self.absent {}
+    }
 
-impl Clone for AnyUiCloudSharingControllerDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// Sets `UIKit.UICellConfigurationState.isFocused`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFocused", set))]
+    pub fn set_is_focused(&mut self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl AnyUiCloudSharingControllerDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiCloudSharingControllerDelegate) -> bool {
-        let _ = other;
+impl UiCellConfigurationState {
+    /// `UIKit.UICellConfigurationState.isPinned`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPinned"))]
+    pub fn is_pinned(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICellConfigurationState.isPinned`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPinned", set))]
+    pub fn set_is_pinned(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICellConfigurationState.isEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing"))]
+    pub fn is_editing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICellConfigurationState.isEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing", set))]
+    pub fn set_is_editing(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICellConfigurationState.isExpanded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExpanded"))]
+    pub fn is_expanded(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICellConfigurationState.isExpanded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExpanded", set))]
+    pub fn set_is_expanded(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICellConfigurationState.isSwiped`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSwiped"))]
+    pub fn is_swiped(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICellConfigurationState.isSwiped`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSwiped", set))]
+    pub fn set_is_swiped(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICellConfigurationState.isReordering`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isReordering"))]
+    pub fn is_reordering(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICellConfigurationState.isReordering`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isReordering", set))]
+    pub fn set_is_reordering(&mut self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-/// `UIKit.UICloudSharingController.PermissionOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UICloudSharingController.PermissionOptions", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiCloudSharingControllerPermissionOptions(pub usize);
-
-impl std::ops::BitOr for UiCloudSharingControllerPermissionOptions {
-    type Output = UiCloudSharingControllerPermissionOptions;
-
-    fn bitor(
-        self,
-        other: UiCloudSharingControllerPermissionOptions,
-    ) -> UiCloudSharingControllerPermissionOptions {
-        UiCloudSharingControllerPermissionOptions(self.0 | other.0)
-    }
-}
-
-impl UiCloudSharingControllerPermissionOptions {
-    /// `UIKit.UICloudSharingController.PermissionOptions.allowPublic`.
-    pub const ALLOW_PUBLIC: UiCloudSharingControllerPermissionOptions =
-        UiCloudSharingControllerPermissionOptions(1);
-
-    /// `UIKit.UICloudSharingController.PermissionOptions.allowPrivate`.
-    pub const ALLOW_PRIVATE: UiCloudSharingControllerPermissionOptions =
-        UiCloudSharingControllerPermissionOptions(2);
-
-    /// `UIKit.UICloudSharingController.PermissionOptions.allowReadOnly`.
-    pub const ALLOW_READ_ONLY: UiCloudSharingControllerPermissionOptions =
-        UiCloudSharingControllerPermissionOptions(4);
-
-    /// `UIKit.UICloudSharingController.PermissionOptions.allowReadWrite`.
-    pub const ALLOW_READ_WRITE: UiCloudSharingControllerPermissionOptions =
-        UiCloudSharingControllerPermissionOptions(8);
-}
-
-/// `UIKit.UICollectionLayoutListConfiguration`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UICollectionLayoutListConfiguration")
-)]
-pub struct UiCollectionLayoutListConfiguration {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiCollectionLayoutListConfiguration {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+impl UiCellConfigurationState {
+    /// `UIKit.UICellConfigurationState.cellDragState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellDragState"))]
+    pub fn cell_drag_state(&self) -> UiCellConfigurationStateDragState {
         match self.absent {}
     }
-}
 
-impl UiCollectionLayoutListConfiguration {
-    /// `UIKit.UICollectionLayoutListConfiguration.init(appearance:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(appearance:)"))]
-    pub fn with_appearance(
+    /// Sets `UIKit.UICellConfigurationState.cellDragState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellDragState", set))]
+    pub fn set_cell_drag_state(&mut self, value: UiCellConfigurationStateDragState) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICellConfigurationState.cellDropState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellDropState"))]
+    pub fn cell_drop_state(&self) -> UiCellConfigurationStateDropState {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICellConfigurationState.cellDropState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellDropState", set))]
+    pub fn set_cell_drop_state(&mut self, value: UiCellConfigurationStateDropState) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICellConfigurationState.init(traitCollection:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(traitCollection:)"))]
+    pub fn with_trait_collection(
         platform: Platform,
-        appearance: UiCollectionLayoutListConfigurationAppearance,
-    ) -> UiCollectionLayoutListConfiguration {
-        let _ = appearance;
+        trait_collection: &UiTraitCollection,
+    ) -> UiCellConfigurationState {
+        let _ = trait_collection;
         platform.never()
     }
 
-    /// `UIKit.UICollectionLayoutListConfiguration.appearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "appearance"))]
-    pub fn appearance(&self) -> UiCollectionLayoutListConfigurationAppearance {
+    /// `UIKit.UICellConfigurationState.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionLayoutListConfiguration.showsSeparators`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsSeparators"))]
-    pub fn shows_separators(&self) -> bool {
+    /// `UIKit.UICellConfigurationState.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICollectionLayoutListConfiguration.showsSeparators`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsSeparators", set))]
-    pub fn set_shows_separators(&mut self, value: bool) {
-        let _ = value;
+    /// `UIKit.UICellConfigurationState.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
         match self.absent {}
     }
+}
 
-    /// `UIKit.UICollectionLayoutListConfiguration.separatorConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorConfiguration"))]
-    pub fn separator_configuration(&self) -> UiListSeparatorConfiguration {
-        match self.absent {}
-    }
+/// `UIKit.UICellConfigurationState.DragState`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UICellConfigurationState.DragState")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiCellConfigurationStateDragState {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
+    None,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "lifting"))]
+    Lifting,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "dragging"))]
+    Dragging,
+}
 
-    /// Sets `UIKit.UICollectionLayoutListConfiguration.separatorConfiguration`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "separatorConfiguration", set)
-    )]
-    pub fn set_separator_configuration(&mut self, value: &UiListSeparatorConfiguration) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionLayoutListConfiguration.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
-    pub fn background_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionLayoutListConfiguration.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
-    pub fn set_background_color(&mut self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionLayoutListConfiguration.headerMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerMode"))]
-    pub fn header_mode(&self) -> UiCollectionLayoutListConfigurationHeaderMode {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionLayoutListConfiguration.headerMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerMode", set))]
-    pub fn set_header_mode(&mut self, value: UiCollectionLayoutListConfigurationHeaderMode) {
-        let _ = value;
-        match self.absent {}
-    }
+/// `UIKit.UICellConfigurationState.DropState`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UICellConfigurationState.DropState")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiCellConfigurationStateDropState {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
+    None,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "notTargeted"))]
+    NotTargeted,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "targeted"))]
+    Targeted,
 }

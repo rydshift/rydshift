@@ -3,185 +3,201 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsLayoutManager {
-    /// `AppKit.NSLayoutManager.typesetter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "typesetter"))]
-    pub fn typesetter(&self) -> NsTypesetter {
-        match self.absent {}
-    }
+impl NsLayoutConstraintFormatOptions {
+    /// `AppKit.NSLayoutConstraint.FormatOptions.alignAllLeft`.
+    pub const ALIGN_ALL_LEFT: NsLayoutConstraintFormatOptions = NsLayoutConstraintFormatOptions(2);
 
-    /// Sets `AppKit.NSLayoutManager.typesetter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "typesetter", set))]
-    pub fn set_typesetter(&self, value: &NsTypesetter) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `AppKit.NSLayoutConstraint.FormatOptions.alignAllRight`.
+    pub const ALIGN_ALL_RIGHT: NsLayoutConstraintFormatOptions = NsLayoutConstraintFormatOptions(4);
 
-    /// `AppKit.NSLayoutManager.typesetterBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "typesetterBehavior"))]
-    pub fn typesetter_behavior(&self) -> NsLayoutManagerTypesetterBehavior {
-        match self.absent {}
-    }
+    /// `AppKit.NSLayoutConstraint.FormatOptions.alignAllTop`.
+    pub const ALIGN_ALL_TOP: NsLayoutConstraintFormatOptions = NsLayoutConstraintFormatOptions(8);
 
-    /// Sets `AppKit.NSLayoutManager.typesetterBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "typesetterBehavior", set))]
-    pub fn set_typesetter_behavior(&self, value: NsLayoutManagerTypesetterBehavior) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `AppKit.NSLayoutConstraint.FormatOptions.alignAllBottom`.
+    pub const ALIGN_ALL_BOTTOM: NsLayoutConstraintFormatOptions =
+        NsLayoutConstraintFormatOptions(16);
 
-    /// `AppKit.NSLayoutManager.invalidateDisplay(forCharacterRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "invalidateDisplay(forCharacterRange:)")
-    )]
-    pub fn invalidate_display_for_character_range(&self, char_range: NsRange) {
-        let _ = char_range;
-        match self.absent {}
-    }
+    /// `AppKit.NSLayoutConstraint.FormatOptions.alignAllLeading`.
+    pub const ALIGN_ALL_LEADING: NsLayoutConstraintFormatOptions =
+        NsLayoutConstraintFormatOptions(32);
 
-    /// `AppKit.NSLayoutManager.invalidateDisplay(forGlyphRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "invalidateDisplay(forGlyphRange:)")
-    )]
-    pub fn invalidate_display_for_glyph_range(&self, glyph_range: NsRange) {
-        let _ = glyph_range;
-        match self.absent {}
-    }
+    /// `AppKit.NSLayoutConstraint.FormatOptions.alignAllTrailing`.
+    pub const ALIGN_ALL_TRAILING: NsLayoutConstraintFormatOptions =
+        NsLayoutConstraintFormatOptions(64);
 
-    /// `AppKit.NSLayoutManager.processEditing(for:edited:range:changeInLength:invalidatedRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "processEditing(for:edited:range:changeInLength:invalidatedRange:)"
-        )
-    )]
-    pub fn process_editing(
-        &self,
-        text_storage: &NsTextStorage,
-        edit_mask: NsTextStorageEditActions,
-        new_char_range: NsRange,
-        delta: isize,
-        invalidated_char_range: NsRange,
-    ) {
-        let _ = (
-            text_storage,
-            edit_mask,
-            new_char_range,
-            delta,
-            invalidated_char_range,
-        );
-        match self.absent {}
-    }
+    /// `AppKit.NSLayoutConstraint.FormatOptions.alignAllCenterX`.
+    pub const ALIGN_ALL_CENTER_X: NsLayoutConstraintFormatOptions =
+        NsLayoutConstraintFormatOptions(512);
 
-    /// `AppKit.NSLayoutManager.ensureGlyphs(forCharacterRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "ensureGlyphs(forCharacterRange:)")
-    )]
-    pub fn ensure_glyphs_for_character_range(&self, char_range: NsRange) {
-        let _ = char_range;
-        match self.absent {}
-    }
+    /// `AppKit.NSLayoutConstraint.FormatOptions.alignAllCenterY`.
+    pub const ALIGN_ALL_CENTER_Y: NsLayoutConstraintFormatOptions =
+        NsLayoutConstraintFormatOptions(1024);
 
-    /// `AppKit.NSLayoutManager.ensureGlyphs(forGlyphRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "ensureGlyphs(forGlyphRange:)")
-    )]
-    pub fn ensure_glyphs_for_glyph_range(&self, glyph_range: NsRange) {
-        let _ = glyph_range;
-        match self.absent {}
-    }
+    /// `AppKit.NSLayoutConstraint.FormatOptions.alignAllLastBaseline`.
+    pub const ALIGN_ALL_LAST_BASELINE: NsLayoutConstraintFormatOptions =
+        NsLayoutConstraintFormatOptions(2048);
 
-    /// `AppKit.NSLayoutManager.ensureLayout(forCharacterRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "ensureLayout(forCharacterRange:)")
-    )]
-    pub fn ensure_layout_for_character_range(&self, char_range: NsRange) {
-        let _ = char_range;
+    /// `AppKit.NSLayoutConstraint.FormatOptions.alignAllFirstBaseline`.
+    pub const ALIGN_ALL_FIRST_BASELINE: NsLayoutConstraintFormatOptions =
+        NsLayoutConstraintFormatOptions(4096);
+
+    /// `AppKit.NSLayoutConstraint.FormatOptions.alignmentMask`.
+    pub const ALIGNMENT_MASK: NsLayoutConstraintFormatOptions =
+        NsLayoutConstraintFormatOptions(65535);
+
+    /// `AppKit.NSLayoutConstraint.FormatOptions.directionLeadingToTrailing`.
+    pub const DIRECTION_LEADING_TO_TRAILING: NsLayoutConstraintFormatOptions =
+        NsLayoutConstraintFormatOptions(0);
+
+    /// `AppKit.NSLayoutConstraint.FormatOptions.directionLeftToRight`.
+    pub const DIRECTION_LEFT_TO_RIGHT: NsLayoutConstraintFormatOptions =
+        NsLayoutConstraintFormatOptions(65536);
+
+    /// `AppKit.NSLayoutConstraint.FormatOptions.directionRightToLeft`.
+    pub const DIRECTION_RIGHT_TO_LEFT: NsLayoutConstraintFormatOptions =
+        NsLayoutConstraintFormatOptions(131072);
+
+    /// `AppKit.NSLayoutConstraint.FormatOptions.directionMask`.
+    pub const DIRECTION_MASK: NsLayoutConstraintFormatOptions =
+        NsLayoutConstraintFormatOptions(196608);
+}
+
+/// `AppKit.NSLayoutConstraint.Orientation`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSLayoutConstraint.Orientation")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsLayoutConstraintOrientation(pub isize);
+
+impl NsLayoutConstraintOrientation {
+    /// `AppKit.NSLayoutConstraint.Orientation.horizontal`.
+    pub const HORIZONTAL: NsLayoutConstraintOrientation = NsLayoutConstraintOrientation(0);
+
+    /// `AppKit.NSLayoutConstraint.Orientation.vertical`.
+    pub const VERTICAL: NsLayoutConstraintOrientation = NsLayoutConstraintOrientation(1);
+}
+
+/// `AppKit.NSLayoutConstraint.Priority`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSLayoutConstraint.Priority")
+)]
+pub struct NsLayoutConstraintPriority {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsLayoutConstraintPriority {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsLayoutManager {
-    /// `AppKit.NSLayoutManager.ensureLayout(forGlyphRange:)`.
+impl NsLayoutConstraintPriority {
+    /// `AppKit.NSLayoutConstraint.Priority.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: f32) -> NsLayoutConstraintPriority {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSLayoutConstraint.Priority.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: f32) -> NsLayoutConstraintPriority {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSLayoutConstraint.Priority.required`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "required"))]
+    pub fn required(platform: Platform) -> NsLayoutConstraintPriority {
+        platform.never()
+    }
+
+    /// `AppKit.NSLayoutConstraint.Priority.defaultHigh`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultHigh"))]
+    pub fn default_high(platform: Platform) -> NsLayoutConstraintPriority {
+        platform.never()
+    }
+
+    /// `AppKit.NSLayoutConstraint.Priority.dragThatCanResizeWindow`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "ensureLayout(forGlyphRange:)")
+        rydshift_tool::apple(static_property = "dragThatCanResizeWindow")
     )]
-    pub fn ensure_layout_for_glyph_range(&self, glyph_range: NsRange) {
-        let _ = glyph_range;
-        match self.absent {}
+    pub fn drag_that_can_resize_window(platform: Platform) -> NsLayoutConstraintPriority {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.ensureLayout(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "ensureLayout(for:)"))]
-    pub fn ensure_layout_for(&self, container: &NsTextContainer) {
-        let _ = container;
-        match self.absent {}
+    /// `AppKit.NSLayoutConstraint.Priority.windowSizeStayPut`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "windowSizeStayPut"))]
+    pub fn window_size_stay_put(platform: Platform) -> NsLayoutConstraintPriority {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.ensureLayout(forBoundingRect:in:)`.
+    /// `AppKit.NSLayoutConstraint.Priority.dragThatCannotResizeWindow`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "ensureLayout(forBoundingRect:in:)")
+        rydshift_tool::apple(static_property = "dragThatCannotResizeWindow")
     )]
-    pub fn ensure_layout_for_bounding_rect_in(&self, bounds: CgRect, container: &NsTextContainer) {
-        let _ = (bounds, container);
-        match self.absent {}
+    pub fn drag_that_cannot_resize_window(platform: Platform) -> NsLayoutConstraintPriority {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.numberOfGlyphs`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfGlyphs"))]
-    pub fn number_of_glyphs(&self) -> isize {
-        match self.absent {}
+    /// `AppKit.NSLayoutConstraint.Priority.defaultLow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultLow"))]
+    pub fn default_low(platform: Platform) -> NsLayoutConstraintPriority {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.cgGlyph(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cgGlyph(at:)"))]
-    pub fn cg_glyph(&self, glyph_index: isize) -> u16 {
-        let _ = glyph_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.isValidGlyphIndex(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isValidGlyphIndex(_:)"))]
-    pub fn is_valid_glyph_index(&self, glyph_index: isize) -> bool {
-        let _ = glyph_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.propertyForGlyph(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "propertyForGlyph(at:)"))]
-    pub fn property_for_glyph(&self, glyph_index: isize) -> NsLayoutManagerGlyphProperty {
-        let _ = glyph_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.characterIndexForGlyph(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterIndexForGlyph(at:)"))]
-    pub fn character_index_for_glyph(&self, glyph_index: isize) -> isize {
-        let _ = glyph_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.glyphIndexForCharacter(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "glyphIndexForCharacter(at:)"))]
-    pub fn glyph_index_for_character(&self, char_index: isize) -> isize {
-        let _ = char_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.setTextContainer(_:forGlyphRange:)`.
+    /// `AppKit.NSLayoutConstraint.Priority.fittingSizeCompression`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setTextContainer(_:forGlyphRange:)")
+        rydshift_tool::apple(static_property = "fittingSizeCompression")
     )]
-    pub fn set_text_container(&self, container: &NsTextContainer, glyph_range: NsRange) {
-        let _ = (container, glyph_range);
+    pub fn fitting_size_compression(platform: Platform) -> NsLayoutConstraintPriority {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSLayoutConstraint.Relation`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSLayoutConstraint.Relation")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsLayoutConstraintRelation(pub isize);
+
+impl NsLayoutConstraintRelation {
+    /// `AppKit.NSLayoutConstraint.Relation.lessThanOrEqual`.
+    pub const LESS_THAN_OR_EQUAL: NsLayoutConstraintRelation = NsLayoutConstraintRelation(-1);
+
+    /// `AppKit.NSLayoutConstraint.Relation.equal`.
+    pub const EQUAL: NsLayoutConstraintRelation = NsLayoutConstraintRelation(0);
+
+    /// `AppKit.NSLayoutConstraint.Relation.greaterThanOrEqual`.
+    pub const GREATER_THAN_OR_EQUAL: NsLayoutConstraintRelation = NsLayoutConstraintRelation(1);
+}
+
+/// `AppKit.NSLayoutDimension`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSLayoutDimension"))]
+pub struct NsLayoutDimension {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsLayoutDimension {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsLayoutDimension {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsLayoutDimension) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

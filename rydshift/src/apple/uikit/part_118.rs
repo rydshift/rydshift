@@ -3,258 +3,180 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCollectionViewController {
-    /// `UIKit.UICollectionViewController.installsStandardGestureForInteractiveMovement`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "installsStandardGestureForInteractiveMovement")
-    )]
-    pub fn installs_standard_gesture_for_interactive_movement(&self) -> bool {
+impl UiCollectionViewCompositionalLayout {
+    /// `UIKit.UICollectionViewCompositionalLayout.list(using:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "list(using:)"))]
+    pub fn list(
+        main: MainThread,
+        configuration: &UiCollectionLayoutListConfiguration,
+    ) -> UiCollectionViewCompositionalLayout {
+        let _ = configuration;
+        main.never()
+    }
+
+    /// `UIKit.UICollectionViewCompositionalLayout.init(section:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(section:)"))]
+    pub fn with_section(
+        main: MainThread,
+        section: &NsCollectionLayoutSection,
+    ) -> UiCollectionViewCompositionalLayout {
+        let _ = section;
+        main.never()
+    }
+
+    /// `UIKit.UICollectionViewCompositionalLayout.init(section:configuration:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(section:configuration:)"))]
+    pub fn with_section_configuration(
+        main: MainThread,
+        section: &NsCollectionLayoutSection,
+        configuration: &UiCollectionViewCompositionalLayoutConfiguration,
+    ) -> UiCollectionViewCompositionalLayout {
+        let _ = (section, configuration);
+        main.never()
+    }
+
+    /// `UIKit.UICollectionViewCompositionalLayout.configuration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "configuration"))]
+    pub fn configuration(&self) -> UiCollectionViewCompositionalLayoutConfiguration {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICollectionViewController.installsStandardGestureForInteractiveMovement`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "installsStandardGestureForInteractiveMovement", set)
-    )]
-    pub fn set_installs_standard_gesture_for_interactive_movement(&self, value: bool) {
+    /// Sets `UIKit.UICollectionViewCompositionalLayout.configuration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "configuration", set))]
+    pub fn set_configuration(&self, value: &UiCollectionViewCompositionalLayoutConfiguration) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.init()`.
+    /// `UIKit.UICollectionViewCompositionalLayout.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCollectionViewController {
+    pub fn new(main: MainThread) -> UiCollectionViewCompositionalLayout {
         main.never()
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:numberOfItemsInSection:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:numberOfItemsInSection:)")
-    )]
-    pub fn collection_view_number_of_items_in_section(
-        &self,
-        collection_view: &UiCollectionView,
-        section: isize,
-    ) -> isize {
-        let _ = (collection_view, section);
-        match self.absent {}
+    /// `UIKit.UICollectionViewCompositionalLayout.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(
+        main: MainThread,
+        coder: &NsCoder,
+    ) -> Option<UiCollectionViewCompositionalLayout> {
+        let _ = coder;
+        main.never()
     }
+}
 
-    /// `UIKit.UICollectionViewController.collectionView(_:cellForItemAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:cellForItemAt:)")
-    )]
-    pub fn collection_view_cell_for_item_at(
-        &self,
-        collection_view: &UiCollectionView,
-        index_path: &IndexPath,
-    ) -> UiCollectionViewCell {
-        let _ = (collection_view, index_path);
-        match self.absent {}
-    }
+/// `UIKit.UICollectionViewCompositionalLayoutConfiguration`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        class = "UIKit.UICollectionViewCompositionalLayoutConfiguration",
+        main_actor
+    )
+)]
+pub struct UiCollectionViewCompositionalLayoutConfiguration {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// `UIKit.UICollectionViewController.numberOfSections(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "numberOfSections(in:)"))]
-    pub fn number_of_sections(&self, collection_view: &UiCollectionView) -> isize {
-        let _ = collection_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewController.collectionView(_:viewForSupplementaryElementOfKind:at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:viewForSupplementaryElementOfKind:at:)")
-    )]
-    pub fn collection_view_view_for_supplementary_element_of_kind_at(
-        &self,
-        collection_view: &UiCollectionView,
-        kind: &str,
-        index_path: &IndexPath,
-    ) -> UiCollectionReusableView {
-        let _ = (collection_view, kind, index_path);
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewController.collectionView(_:canMoveItemAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:canMoveItemAt:)")
-    )]
-    pub fn collection_view_can_move_item_at(
-        &self,
-        collection_view: &UiCollectionView,
-        index_path: &IndexPath,
-    ) -> bool {
-        let _ = (collection_view, index_path);
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewController.collectionView(_:moveItemAt:to:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:moveItemAt:to:)")
-    )]
-    pub fn collection_view_move_item_at_to(
-        &self,
-        collection_view: &UiCollectionView,
-        source_index_path: &IndexPath,
-        destination_index_path: &IndexPath,
-    ) {
-        let _ = (collection_view, source_index_path, destination_index_path);
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewController.indexTitles(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexTitles(for:)"))]
-    pub fn index_titles(&self, collection_view: &UiCollectionView) -> Option<Vec<String>> {
-        let _ = collection_view;
+impl Clone for UiCollectionViewCompositionalLayoutConfiguration {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiCollectionViewController {
-    /// `UIKit.UICollectionViewController.collectionView(_:indexPathForIndexTitle:at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:indexPathForIndexTitle:at:)")
-    )]
-    pub fn collection_view_index_path_for_index_title_at(
-        &self,
-        collection_view: &UiCollectionView,
-        title: &str,
-        index: isize,
-    ) -> IndexPath {
-        let _ = (collection_view, title, index);
+impl UiCollectionViewCompositionalLayoutConfiguration {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:shouldHighlightItemAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:shouldHighlightItemAt:)")
-    )]
-    pub fn collection_view_should_highlight_item_at(
-        &self,
-        collection_view: &UiCollectionView,
-        index_path: &IndexPath,
-    ) -> bool {
-        let _ = (collection_view, index_path);
+    /// The value, where `object` is a `UIKit.UICollectionViewCompositionalLayoutConfiguration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiCollectionViewCompositionalLayoutConfiguration> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiCollectionViewCompositionalLayoutConfiguration) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiCollectionViewCompositionalLayoutConfiguration {
+    /// `UIKit.UICollectionViewCompositionalLayoutConfiguration.scrollDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollDirection"))]
+    pub fn scroll_direction(&self) -> UiCollectionViewScrollDirection {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:didHighlightItemAt:)`.
+    /// Sets `UIKit.UICollectionViewCompositionalLayoutConfiguration.scrollDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollDirection", set))]
+    pub fn set_scroll_direction(&self, value: UiCollectionViewScrollDirection) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewCompositionalLayoutConfiguration.interSectionSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "interSectionSpacing"))]
+    pub fn inter_section_spacing(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICollectionViewCompositionalLayoutConfiguration.interSectionSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "interSectionSpacing", set))]
+    pub fn set_inter_section_spacing(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewCompositionalLayoutConfiguration.boundarySupplementaryItems`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "collectionView(_:didHighlightItemAt:)")
+        rydshift_tool::apple(property = "boundarySupplementaryItems")
     )]
-    pub fn collection_view_did_highlight_item_at(
+    pub fn boundary_supplementary_items(&self) -> Vec<NsCollectionLayoutBoundarySupplementaryItem> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICollectionViewCompositionalLayoutConfiguration.boundarySupplementaryItems`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "boundarySupplementaryItems", set)
+    )]
+    pub fn set_boundary_supplementary_items(
         &self,
-        collection_view: &UiCollectionView,
-        index_path: &IndexPath,
+        value: &[&NsCollectionLayoutBoundarySupplementaryItem],
     ) {
-        let _ = (collection_view, index_path);
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:didUnhighlightItemAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:didUnhighlightItemAt:)")
-    )]
-    pub fn collection_view_did_unhighlight_item_at(
-        &self,
-        collection_view: &UiCollectionView,
-        index_path: &IndexPath,
-    ) {
-        let _ = (collection_view, index_path);
+    /// `UIKit.UICollectionViewCompositionalLayoutConfiguration.contentInsetsReference`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentInsetsReference"))]
+    pub fn content_insets_reference(&self) -> UiContentInsetsReference {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:shouldSelectItemAt:)`.
+    /// Sets `UIKit.UICollectionViewCompositionalLayoutConfiguration.contentInsetsReference`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "collectionView(_:shouldSelectItemAt:)")
+        rydshift_tool::apple(property = "contentInsetsReference", set)
     )]
-    pub fn collection_view_should_select_item_at(
-        &self,
-        collection_view: &UiCollectionView,
-        index_path: &IndexPath,
-    ) -> bool {
-        let _ = (collection_view, index_path);
+    pub fn set_content_insets_reference(&self, value: UiContentInsetsReference) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:shouldDeselectItemAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:shouldDeselectItemAt:)")
-    )]
-    pub fn collection_view_should_deselect_item_at(
-        &self,
-        collection_view: &UiCollectionView,
-        index_path: &IndexPath,
-    ) -> bool {
-        let _ = (collection_view, index_path);
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewController.collectionView(_:didSelectItemAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:didSelectItemAt:)")
-    )]
-    pub fn collection_view_did_select_item_at(
-        &self,
-        collection_view: &UiCollectionView,
-        index_path: &IndexPath,
-    ) {
-        let _ = (collection_view, index_path);
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewController.collectionView(_:didDeselectItemAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:didDeselectItemAt:)")
-    )]
-    pub fn collection_view_did_deselect_item_at(
-        &self,
-        collection_view: &UiCollectionView,
-        index_path: &IndexPath,
-    ) {
-        let _ = (collection_view, index_path);
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewController.collectionView(_:canPerformPrimaryActionForItemAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:canPerformPrimaryActionForItemAt:)")
-    )]
-    pub fn collection_view_can_perform_primary_action_for_item_at(
-        &self,
-        collection_view: &UiCollectionView,
-        index_path: &IndexPath,
-    ) -> bool {
-        let _ = (collection_view, index_path);
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewController.collectionView(_:performPrimaryActionForItemAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:performPrimaryActionForItemAt:)")
-    )]
-    pub fn collection_view_perform_primary_action_for_item_at(
-        &self,
-        collection_view: &UiCollectionView,
-        index_path: &IndexPath,
-    ) {
-        let _ = (collection_view, index_path);
-        match self.absent {}
+    /// `UIKit.UICollectionViewCompositionalLayoutConfiguration.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiCollectionViewCompositionalLayoutConfiguration {
+        main.never()
     }
 }

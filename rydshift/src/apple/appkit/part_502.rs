@@ -3,212 +3,254 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsView {
-    /// `AppKit.NSView.setBoundsOrigin(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setBoundsOrigin(_:)"))]
-    pub fn set_bounds_origin(&self, new_origin: CgPoint) {
-        let _ = new_origin;
+impl NsTouchBarItem {
+    /// `AppKit.NSTouchBarItem.init(identifier:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
+    pub fn with_identifier(
+        main: MainThread,
+        identifier: &NsTouchBarItemIdentifier,
+    ) -> NsTouchBarItem {
+        let _ = identifier;
+        main.never()
+    }
+
+    /// `AppKit.NSTouchBarItem.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsTouchBarItem> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSTouchBarItem.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> NsTouchBarItemIdentifier {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setBoundsSize(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setBoundsSize(_:)"))]
-    pub fn set_bounds_size(&self, new_size: CgSize) {
-        let _ = new_size;
+    /// `AppKit.NSTouchBarItem.visibilityPriority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "visibilityPriority"))]
+    pub fn visibility_priority(&self) -> NsTouchBarItemPriority {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.boundsRotation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "boundsRotation"))]
-    pub fn bounds_rotation(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSView.boundsRotation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "boundsRotation", set))]
-    pub fn set_bounds_rotation(&self, value: f64) {
+    /// Sets `AppKit.NSTouchBarItem.visibilityPriority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "visibilityPriority", set))]
+    pub fn set_visibility_priority(&self, value: &NsTouchBarItemPriority) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.translateOrigin(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "translateOrigin(to:)"))]
-    pub fn translate_origin(&self, translation: CgPoint) {
-        let _ = translation;
+    /// `AppKit.NSTouchBarItem.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
+    pub fn view(&self) -> Option<NsView> {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.scaleUnitSquare(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scaleUnitSquare(to:)"))]
-    pub fn scale_unit_square(&self, new_unit_size: CgSize) {
-        let _ = new_unit_size;
+    /// `AppKit.NSTouchBarItem.viewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewController"))]
+    pub fn view_controller(&self) -> Option<NsViewController> {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.rotate(byDegrees:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rotate(byDegrees:)"))]
-    pub fn rotate(&self, angle: f64) {
-        let _ = angle;
+    /// `AppKit.NSTouchBarItem.customizationLabel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel"))]
+    pub fn customization_label(&self) -> String {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.bounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds"))]
-    pub fn bounds(&self) -> CgRect {
+    /// `AppKit.NSTouchBarItem.isVisible`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVisible"))]
+    pub fn is_visible(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSView.bounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds", set))]
-    pub fn set_bounds(&self, value: CgRect) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.isFlipped`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFlipped"))]
-    pub fn is_flipped(&self) -> bool {
+    /// `AppKit.NSTouchBarItem.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 }
 
-impl NsView {
-    /// `AppKit.NSView.isRotatedFromBase`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRotatedFromBase"))]
-    pub fn is_rotated_from_base(&self) -> bool {
-        match self.absent {}
-    }
+/// `AppKit.NSTouchBarItem.Identifier`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSTouchBarItem.Identifier")
+)]
+pub struct NsTouchBarItemIdentifier {
+    pub(crate) absent: Absent,
+}
 
-    /// `AppKit.NSView.isRotatedOrScaledFromBase`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRotatedOrScaledFromBase"))]
-    pub fn is_rotated_or_scaled_from_base(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.isOpaque`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOpaque"))]
-    pub fn is_opaque(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.convert(_:from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:from:)"))]
-    pub fn convert_from_cg_point(&self, point: CgPoint, view: Option<&NsView>) -> CgPoint {
-        let _ = (point, view);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.convert(_:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:to:)"))]
-    pub fn convert_to_cg_point(&self, point: CgPoint, view: Option<&NsView>) -> CgPoint {
-        let _ = (point, view);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.convert(_:from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:from:)"))]
-    pub fn convert_from_cg_size(&self, size: CgSize, view: Option<&NsView>) -> CgSize {
-        let _ = (size, view);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.convert(_:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:to:)"))]
-    pub fn convert_to_cg_size(&self, size: CgSize, view: Option<&NsView>) -> CgSize {
-        let _ = (size, view);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.convert(_:from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:from:)"))]
-    pub fn convert_from_cg_rect(&self, rect: CgRect, view: Option<&NsView>) -> CgRect {
-        let _ = (rect, view);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.convert(_:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:to:)"))]
-    pub fn convert_to_cg_rect(&self, rect: CgRect, view: Option<&NsView>) -> CgRect {
-        let _ = (rect, view);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.centerScanRect(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "centerScanRect(_:)"))]
-    pub fn center_scan_rect(&self, rect: CgRect) -> CgRect {
-        let _ = rect;
+impl Clone for NsTouchBarItemIdentifier {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsView {
-    /// `AppKit.NSView.convertToBacking(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToBacking(_:)"))]
-    pub fn convert_to_backing_cg_point(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
-        match self.absent {}
+impl NsTouchBarItemIdentifier {
+    /// `AppKit.NSTouchBarItem.Identifier.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
+    pub fn new(main: MainThread, raw_value: &str) -> NsTouchBarItemIdentifier {
+        let _ = raw_value;
+        main.never()
     }
 
-    /// `AppKit.NSView.convertFromBacking(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromBacking(_:)"))]
-    pub fn convert_from_backing_cg_point(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
-        match self.absent {}
+    /// `AppKit.NSTouchBarItem.Identifier.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
+    pub fn with_raw_value(main: MainThread, raw_value: &str) -> NsTouchBarItemIdentifier {
+        let _ = raw_value;
+        main.never()
     }
 
-    /// `AppKit.NSView.convertToBacking(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToBacking(_:)"))]
-    pub fn convert_to_backing_cg_size(&self, size: CgSize) -> CgSize {
-        let _ = size;
-        match self.absent {}
+    /// `AppKit.NSTouchBarItem.Identifier.fixedSpaceSmall`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "fixedSpaceSmall", main_actor)
+    )]
+    pub fn fixed_space_small(main: MainThread) -> NsTouchBarItemIdentifier {
+        main.never()
     }
 
-    /// `AppKit.NSView.convertFromBacking(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromBacking(_:)"))]
-    pub fn convert_from_backing_cg_size(&self, size: CgSize) -> CgSize {
-        let _ = size;
-        match self.absent {}
+    /// `AppKit.NSTouchBarItem.Identifier.fixedSpaceLarge`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "fixedSpaceLarge", main_actor)
+    )]
+    pub fn fixed_space_large(main: MainThread) -> NsTouchBarItemIdentifier {
+        main.never()
     }
 
-    /// `AppKit.NSView.convertToBacking(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToBacking(_:)"))]
-    pub fn convert_to_backing_cg_rect(&self, rect: CgRect) -> CgRect {
-        let _ = rect;
-        match self.absent {}
+    /// `AppKit.NSTouchBarItem.Identifier.flexibleSpace`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "flexibleSpace", main_actor)
+    )]
+    pub fn flexible_space(main: MainThread) -> NsTouchBarItemIdentifier {
+        main.never()
     }
 
-    /// `AppKit.NSView.convertFromBacking(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromBacking(_:)"))]
-    pub fn convert_from_backing_cg_rect(&self, rect: CgRect) -> CgRect {
-        let _ = rect;
-        match self.absent {}
+    /// `AppKit.NSTouchBarItem.Identifier.otherItemsProxy`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "otherItemsProxy", main_actor)
+    )]
+    pub fn other_items_proxy(main: MainThread) -> NsTouchBarItemIdentifier {
+        main.never()
     }
 
-    /// `AppKit.NSView.convertToLayer(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToLayer(_:)"))]
-    pub fn convert_to_layer_cg_point(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
-        match self.absent {}
+    /// `AppKit.NSTouchBarItem.Identifier.candidateList`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "candidateList", main_actor)
+    )]
+    pub fn candidate_list(main: MainThread) -> NsTouchBarItemIdentifier {
+        main.never()
     }
 
-    /// `AppKit.NSView.convertFromLayer(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromLayer(_:)"))]
-    pub fn convert_from_layer_cg_point(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
-        match self.absent {}
+    /// `AppKit.NSTouchBarItem.Identifier.characterPicker`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "characterPicker", main_actor)
+    )]
+    pub fn character_picker(main: MainThread) -> NsTouchBarItemIdentifier {
+        main.never()
     }
 
-    /// `AppKit.NSView.convertToLayer(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToLayer(_:)"))]
-    pub fn convert_to_layer_cg_size(&self, size: CgSize) -> CgSize {
-        let _ = size;
-        match self.absent {}
+    /// `AppKit.NSTouchBarItem.Identifier.textColorPicker`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textColorPicker", main_actor)
+    )]
+    pub fn text_color_picker(main: MainThread) -> NsTouchBarItemIdentifier {
+        main.never()
     }
 
-    /// `AppKit.NSView.convertFromLayer(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromLayer(_:)"))]
-    pub fn convert_from_layer_cg_size(&self, size: CgSize) -> CgSize {
-        let _ = size;
+    /// `AppKit.NSTouchBarItem.Identifier.textStyle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textStyle", main_actor)
+    )]
+    pub fn text_style(main: MainThread) -> NsTouchBarItemIdentifier {
+        main.never()
+    }
+}
+
+impl NsTouchBarItemIdentifier {
+    /// `AppKit.NSTouchBarItem.Identifier.textAlignment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textAlignment", main_actor)
+    )]
+    pub fn text_alignment(main: MainThread) -> NsTouchBarItemIdentifier {
+        main.never()
+    }
+
+    /// `AppKit.NSTouchBarItem.Identifier.textList`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textList", main_actor)
+    )]
+    pub fn text_list(main: MainThread) -> NsTouchBarItemIdentifier {
+        main.never()
+    }
+
+    /// `AppKit.NSTouchBarItem.Identifier.textFormat`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textFormat", main_actor)
+    )]
+    pub fn text_format(main: MainThread) -> NsTouchBarItemIdentifier {
+        main.never()
+    }
+}
+
+/// `AppKit.NSTouchBarItem.Priority`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSTouchBarItem.Priority")
+)]
+pub struct NsTouchBarItemPriority {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsTouchBarItemPriority {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
+    }
+}
+
+impl NsTouchBarItemPriority {
+    /// `AppKit.NSTouchBarItem.Priority.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
+    pub fn new(main: MainThread, raw_value: f32) -> NsTouchBarItemPriority {
+        let _ = raw_value;
+        main.never()
+    }
+
+    /// `AppKit.NSTouchBarItem.Priority.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
+    pub fn with_raw_value(main: MainThread, raw_value: f32) -> NsTouchBarItemPriority {
+        let _ = raw_value;
+        main.never()
+    }
+
+    /// `AppKit.NSTouchBarItem.Priority.high`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "high", main_actor))]
+    pub fn high(main: MainThread) -> NsTouchBarItemPriority {
+        main.never()
+    }
+
+    /// `AppKit.NSTouchBarItem.Priority.normal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "normal", main_actor))]
+    pub fn normal(main: MainThread) -> NsTouchBarItemPriority {
+        main.never()
+    }
+
+    /// `AppKit.NSTouchBarItem.Priority.low`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "low", main_actor))]
+    pub fn low(main: MainThread) -> NsTouchBarItemPriority {
+        main.never()
     }
 }

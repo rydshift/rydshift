@@ -9,7 +9,23 @@
     rydshift_tool::apple(adapter = "UIKit.UIContextMenuInteractionDelegate")
 )]
 pub trait UiContextMenuInteractionDelegate: Sized + 'static {
-    optional_requirement!("contextMenuInteraction(_:configuration:dismissalPreviewForItemWithIdentifier:)" fn context_menu_interaction_configuration_dismissal_preview_for_item_with_identifier(&self, main: MainThread, interaction: UiContextMenuInteraction, configuration: UiContextMenuConfiguration, identifier: AnyNsCopying) -> Option<UiTargetedPreview>);
+    /// `UIKit.UIContextMenuInteractionDelegate.contextMenuInteraction(_:configuration:dismissalPreviewForItemWithIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            requirement = "contextMenuInteraction(_:configuration:dismissalPreviewForItemWithIdentifier:)"
+        )
+    )]
+    fn context_menu_interaction_configuration_dismissal_preview_for_item_with_identifier(
+        &self,
+        main: MainThread,
+        interaction: UiContextMenuInteraction,
+        configuration: UiContextMenuConfiguration,
+        identifier: AnyNsCopying,
+    ) -> Option<UiTargetedPreview> {
+        let _ = (interaction, configuration, identifier);
+        main.never()
+    }
 
     /// `UIKit.UIContextMenuInteractionDelegate.contextMenuInteraction(_:configurationForMenuAtLocation:)`.
     #[cfg_attr(
@@ -25,10 +41,75 @@ pub trait UiContextMenuInteractionDelegate: Sized + 'static {
         location: CgPoint,
     ) -> Option<UiContextMenuConfiguration>;
 
-    optional_requirement!("contextMenuInteraction(_:configuration:highlightPreviewForItemWithIdentifier:)" fn context_menu_interaction_configuration_highlight_preview_for_item_with_identifier(&self, main: MainThread, interaction: UiContextMenuInteraction, configuration: UiContextMenuConfiguration, identifier: AnyNsCopying) -> Option<UiTargetedPreview>);
-    optional_requirement!("contextMenuInteraction(_:willDisplayMenuFor:animator:)" fn context_menu_interaction_will_display_menu_for_animator(&self, main: MainThread, interaction: UiContextMenuInteraction, configuration: UiContextMenuConfiguration, animator: Option<AnyUiContextMenuInteractionAnimating>));
-    optional_requirement!("contextMenuInteraction(_:willEndFor:animator:)" fn context_menu_interaction_will_end_for_animator(&self, main: MainThread, interaction: UiContextMenuInteraction, configuration: UiContextMenuConfiguration, animator: Option<AnyUiContextMenuInteractionAnimating>));
-    optional_requirement!("contextMenuInteraction(_:willPerformPreviewActionForMenuWith:animator:)" fn context_menu_interaction_will_perform_preview_action_for_menu_with_animator(&self, main: MainThread, interaction: UiContextMenuInteraction, configuration: UiContextMenuConfiguration, animator: AnyUiContextMenuInteractionCommitAnimating));
+    /// `UIKit.UIContextMenuInteractionDelegate.contextMenuInteraction(_:configuration:highlightPreviewForItemWithIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            requirement = "contextMenuInteraction(_:configuration:highlightPreviewForItemWithIdentifier:)"
+        )
+    )]
+    fn context_menu_interaction_configuration_highlight_preview_for_item_with_identifier(
+        &self,
+        main: MainThread,
+        interaction: UiContextMenuInteraction,
+        configuration: UiContextMenuConfiguration,
+        identifier: AnyNsCopying,
+    ) -> Option<UiTargetedPreview> {
+        let _ = (interaction, configuration, identifier);
+        main.never()
+    }
+
+    /// `UIKit.UIContextMenuInteractionDelegate.contextMenuInteraction(_:willDisplayMenuFor:animator:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            requirement = "contextMenuInteraction(_:willDisplayMenuFor:animator:)"
+        )
+    )]
+    fn context_menu_interaction_will_display_menu_for_animator(
+        &self,
+        main: MainThread,
+        interaction: UiContextMenuInteraction,
+        configuration: UiContextMenuConfiguration,
+        animator: Option<AnyUiContextMenuInteractionAnimating>,
+    ) {
+        let _ = (interaction, configuration, animator);
+        main.never()
+    }
+
+    /// `UIKit.UIContextMenuInteractionDelegate.contextMenuInteraction(_:willEndFor:animator:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "contextMenuInteraction(_:willEndFor:animator:)")
+    )]
+    fn context_menu_interaction_will_end_for_animator(
+        &self,
+        main: MainThread,
+        interaction: UiContextMenuInteraction,
+        configuration: UiContextMenuConfiguration,
+        animator: Option<AnyUiContextMenuInteractionAnimating>,
+    ) {
+        let _ = (interaction, configuration, animator);
+        main.never()
+    }
+
+    /// `UIKit.UIContextMenuInteractionDelegate.contextMenuInteraction(_:willPerformPreviewActionForMenuWith:animator:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            requirement = "contextMenuInteraction(_:willPerformPreviewActionForMenuWith:animator:)"
+        )
+    )]
+    fn context_menu_interaction_will_perform_preview_action_for_menu_with_animator(
+        &self,
+        main: MainThread,
+        interaction: UiContextMenuInteraction,
+        configuration: UiContextMenuConfiguration,
+        animator: AnyUiContextMenuInteractionCommitAnimating,
+    ) {
+        let _ = (interaction, configuration, animator);
+        main.never()
+    }
 }
 
 /// `UIKit.UIContextualAction`.
@@ -136,54 +217,4 @@ impl UiContextualActionStyle {
 
     /// `UIKit.UIContextualAction.Style.destructive`.
     pub const DESTRUCTIVE: UiContextualActionStyle = UiContextualActionStyle(1);
-}
-
-/// `UIKit.UIControl`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIControl", main_actor))]
-pub struct UiControl {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiControl {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiControl {
-    /// The value as a `UIKit.UIView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view(&self) -> UiView {
-        match self.absent {}
-    }
-
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIControl`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiControl> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiControl) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
 }

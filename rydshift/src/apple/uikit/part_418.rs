@@ -3,157 +3,172 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextFormattingViewControllerFormattingStyle {
-    /// `UIKit.UITextFormattingViewController.FormattingStyle.styleKey`.
+impl UiTextChecker {
+    /// `UIKit.UITextChecker.rangeOfMisspelledWord(in:range:startingAt:wrap:language:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "styleKey", main_actor, available = "iOS 18.0")
+        rydshift_tool::apple(method = "rangeOfMisspelledWord(in:range:startingAt:wrap:language:)")
     )]
-    pub fn style_key(&self, main: MainThread) -> String {
+    pub fn range_of_misspelled_word(
+        &self,
+        string_to_check: &str,
+        range: NsRange,
+        starting_offset: isize,
+        wrap_flag: bool,
+        language: &str,
+    ) -> NsRange {
+        let _ = (string_to_check, range, starting_offset, wrap_flag, language);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextChecker.guesses(forWordRange:in:language:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "guesses(forWordRange:in:language:)")
+    )]
+    pub fn guesses(&self, range: NsRange, string: &str, language: &str) -> Option<Vec<String>> {
+        let _ = (range, string, language);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextChecker.completions(forPartialWordRange:in:language:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "completions(forPartialWordRange:in:language:)")
+    )]
+    pub fn completions(&self, range: NsRange, string: &str, language: &str) -> Option<Vec<String>> {
+        let _ = (range, string, language);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextChecker.ignoreWord(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "ignoreWord(_:)"))]
+    pub fn ignore_word(&self, word_to_ignore: &str) {
+        let _ = word_to_ignore;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextChecker.ignoredWords`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ignoredWords"))]
+    pub fn ignored_words(&self) -> Option<Vec<String>> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextChecker.ignoredWords`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ignoredWords", set))]
+    pub fn set_ignored_words(&self, value: Option<&[&str]>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextChecker.learnWord(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "learnWord(_:)"))]
+    pub fn learn_word(main: MainThread, word: &str) {
+        let _ = word;
         main.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.FormattingStyle.title`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "title", main_actor, available = "iOS 18.0")
-    )]
-    pub fn title(&self, main: MainThread) -> LocalizedStringResource {
+    /// `UIKit.UITextChecker.hasLearnedWord(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "hasLearnedWord(_:)"))]
+    pub fn has_learned_word(main: MainThread, word: &str) -> bool {
+        let _ = word;
         main.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.FormattingStyle.attributes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "attributes", main_actor, available = "iOS 18.0")
-    )]
-    pub fn attributes(&self, main: MainThread) -> AttributeContainer {
+    /// `UIKit.UITextChecker.unlearnWord(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "unlearnWord(_:)"))]
+    pub fn unlearn_word(main: MainThread, word: &str) {
+        let _ = word;
         main.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.FormattingStyle.init(styleKey:title:attributes:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(styleKey:title:attributes:)",
-            main_actor,
-            available = "iOS 18.0"
-        )
-    )]
-    pub fn with_style_key_title_attributes(
-        main: MainThread,
-        style_key: &str,
-        title: &LocalizedStringResource,
-        attributes: &AttributeContainer,
-    ) -> UiTextFormattingViewControllerFormattingStyle {
-        let _ = (style_key, title, attributes);
+    /// `UIKit.UITextChecker.availableLanguages`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "availableLanguages"))]
+    pub fn available_languages(main: MainThread) -> Vec<String> {
         main.never()
     }
 }
 
-/// `UIKit.UITextFormattingViewController.Highlight`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        structure = "UIKit.UITextFormattingViewController.Highlight",
-        available = "iOS 18.0"
-    )
-)]
-pub struct UiTextFormattingViewControllerHighlight {
+impl UiTextChecker {
+    /// `UIKit.UITextChecker.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTextChecker {
+        main.never()
+    }
+}
+
+/// `UIKit.UITextContentType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UITextContentType"))]
+pub struct UiTextContentType {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiTextFormattingViewControllerHighlight {
+impl Clone for UiTextContentType {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiTextFormattingViewControllerHighlight {
-    /// `UIKit.UITextFormattingViewController.Highlight.init(rawValue:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(rawValue:)", main_actor, available = "iOS 18.0")
-    )]
-    pub fn with_raw_value(
-        main: MainThread,
-        raw_value: &str,
-    ) -> UiTextFormattingViewControllerHighlight {
+impl UiTextContentType {
+    /// `UIKit.UITextContentType.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UiTextContentType {
         let _ = raw_value;
-        main.never()
+        platform.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.Highlight.default`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "default", main_actor, available = "iOS 18.0")
-    )]
-    pub fn default(main: MainThread) -> UiTextFormattingViewControllerHighlight {
-        main.never()
+    /// `UIKit.UITextContentType.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
+    pub fn name(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.Highlight.purple`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "purple", main_actor, available = "iOS 18.0")
-    )]
-    pub fn purple(main: MainThread) -> UiTextFormattingViewControllerHighlight {
-        main.never()
+    /// `UIKit.UITextContentType.namePrefix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "namePrefix"))]
+    pub fn name_prefix(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.Highlight.pink`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "pink", main_actor, available = "iOS 18.0")
-    )]
-    pub fn pink(main: MainThread) -> UiTextFormattingViewControllerHighlight {
-        main.never()
+    /// `UIKit.UITextContentType.givenName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "givenName"))]
+    pub fn given_name(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.Highlight.orange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "orange", main_actor, available = "iOS 18.0")
-    )]
-    pub fn orange(main: MainThread) -> UiTextFormattingViewControllerHighlight {
-        main.never()
+    /// `UIKit.UITextContentType.middleName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "middleName"))]
+    pub fn middle_name(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.Highlight.mint`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "mint", main_actor, available = "iOS 18.0")
-    )]
-    pub fn mint(main: MainThread) -> UiTextFormattingViewControllerHighlight {
-        main.never()
+    /// `UIKit.UITextContentType.familyName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "familyName"))]
+    pub fn family_name(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.Highlight.blue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "blue", main_actor, available = "iOS 18.0")
-    )]
-    pub fn blue(main: MainThread) -> UiTextFormattingViewControllerHighlight {
-        main.never()
+    /// `UIKit.UITextContentType.nameSuffix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nameSuffix"))]
+    pub fn name_suffix(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
-}
 
-/// `UIKit.UITextFormattingViewController.TextAlignment`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        structure = "UIKit.UITextFormattingViewController.TextAlignment",
-        available = "iOS 18.0"
-    )
-)]
-pub struct UiTextFormattingViewControllerTextAlignment {
-    pub(crate) absent: Absent,
-}
+    /// `UIKit.UITextContentType.nickname`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nickname"))]
+    pub fn nickname(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
 
-impl Clone for UiTextFormattingViewControllerTextAlignment {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
+    /// `UIKit.UITextContentType.jobTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "jobTitle"))]
+    pub fn job_title(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.organizationName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "organizationName"))]
+    pub fn organization_name(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 }

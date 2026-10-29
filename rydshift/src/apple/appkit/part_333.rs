@@ -3,228 +3,164 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsRuleEditor {
-    /// Sets `AppKit.NSRuleEditor.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable", set))]
-    pub fn set_is_editable(&self, value: bool) {
-        let _ = value;
+impl NsResponder {
+    /// `AppKit.NSResponder.wantsScrollEventsForSwipeTracking(on:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "wantsScrollEventsForSwipeTracking(on:)")
+    )]
+    pub fn wants_scroll_events_for_swipe_tracking(&self, axis: NsEventGestureAxis) -> bool {
+        let _ = axis;
         match self.absent {}
     }
 
-    /// `AppKit.NSRuleEditor.canRemoveAllRows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canRemoveAllRows"))]
-    pub fn can_remove_all_rows(&self) -> bool {
+    /// `AppKit.NSResponder.wantsForwardedScrollEvents(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "wantsForwardedScrollEvents(for:)")
+    )]
+    pub fn wants_forwarded_scroll_events(&self, axis: NsEventGestureAxis) -> bool {
+        let _ = axis;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSRuleEditor.canRemoveAllRows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canRemoveAllRows", set))]
-    pub fn set_can_remove_all_rows(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSResponder.undoManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager"))]
+    pub fn undo_manager(&self) -> Option<UndoManager> {
         match self.absent {}
     }
 
-    /// `AppKit.NSRuleEditor.predicate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "predicate"))]
-    pub fn predicate(&self) -> Option<NsPredicate> {
+    /// `AppKit.NSResponder.validateProposedFirstResponder(_:for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "validateProposedFirstResponder(_:for:)")
+    )]
+    pub fn validate_proposed_first_responder(
+        &self,
+        responder: &NsResponder,
+        event: Option<&NsEvent>,
+    ) -> bool {
+        let _ = (responder, event);
         match self.absent {}
     }
 
-    /// `AppKit.NSRuleEditor.reloadPredicate()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadPredicate()"))]
-    pub fn reload_predicate(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRuleEditor.predicate(forRow:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "predicate(forRow:)"))]
-    pub fn predicate_for_row(&self, row: isize) -> Option<NsPredicate> {
-        let _ = row;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRuleEditor.numberOfRows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfRows"))]
-    pub fn number_of_rows(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRuleEditor.subrowIndexes(forRow:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "subrowIndexes(forRow:)"))]
-    pub fn subrow_indexes(&self, row_index: isize) -> IndexSet {
-        let _ = row_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRuleEditor.row(forDisplayValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "row(forDisplayValue:)"))]
-    pub fn row(&self, display_value: &NsObject) -> isize {
-        let _ = display_value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRuleEditor.rowType(forRow:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rowType(forRow:)"))]
-    pub fn row_type(&self, row_index: isize) -> NsRuleEditorRowType {
-        let _ = row_index;
-        match self.absent {}
-    }
-}
-
-impl NsRuleEditor {
-    /// `AppKit.NSRuleEditor.parentRow(forRow:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "parentRow(forRow:)"))]
-    pub fn parent_row(&self, row_index: isize) -> isize {
-        let _ = row_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRuleEditor.addRow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addRow(_:)"))]
-    pub fn add_row(&self, sender: Option<&NsObject>) {
+    /// `AppKit.NSResponder.performTextFinderAction(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performTextFinderAction(_:)"))]
+    pub fn perform_text_finder_action(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSRuleEditor.insertRow(at:with:asSubrowOfRow:animate:)`.
+    /// `AppKit.NSResponder.newWindowForTab(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "newWindowForTab(_:)"))]
+    pub fn new_window_for_tab(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.showWritingTools(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertRow(at:with:asSubrowOfRow:animate:)")
+        rydshift_tool::apple(method = "showWritingTools(_:)", available = "macOS 15.2")
     )]
-    pub fn insert_row(
-        &self,
-        row_index: isize,
-        row_type: NsRuleEditorRowType,
-        parent_row: isize,
-        should_animate: bool,
-    ) {
-        let _ = (row_index, row_type, parent_row, should_animate);
+    pub fn show_writing_tools(&self, since: SinceMacos15_2, sender: Option<&NsObject>) {
+        let _ = (since, sender);
         match self.absent {}
     }
 
-    /// `AppKit.NSRuleEditor.setCriteria(_:andDisplayValues:forRowAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setCriteria(_:andDisplayValues:forRowAt:)")
-    )]
-    pub fn set_criteria(&self, criteria: &[&NsObject], values: &[&NsObject], row_index: isize) {
-        let _ = (criteria, values, row_index);
+    /// `AppKit.NSResponder.insertText(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertText(_:)"))]
+    pub fn insert_text(&self, insert_string: &NsObject) {
+        let _ = insert_string;
         match self.absent {}
     }
 
-    /// `AppKit.NSRuleEditor.removeRow(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeRow(at:)"))]
-    pub fn remove_row(&self, row_index: isize) {
-        let _ = row_index;
+    /// `AppKit.NSResponder.moveForward(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveForward(_:)"))]
+    pub fn move_forward(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSRuleEditor.removeRows(at:includeSubrows:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "removeRows(at:includeSubrows:)")
-    )]
-    pub fn remove_rows(&self, row_indexes: &IndexSet, include_subrows: bool) {
-        let _ = (row_indexes, include_subrows);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRuleEditor.selectedRowIndexes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedRowIndexes"))]
-    pub fn selected_row_indexes(&self) -> IndexSet {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRuleEditor.selectRowIndexes(_:byExtendingSelection:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "selectRowIndexes(_:byExtendingSelection:)")
-    )]
-    pub fn select_row_indexes(&self, indexes: &IndexSet, extend: bool) {
-        let _ = (indexes, extend);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRuleEditor.rowTypeKeyPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowTypeKeyPath"))]
-    pub fn row_type_key_path(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSRuleEditor.rowTypeKeyPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowTypeKeyPath", set))]
-    pub fn set_row_type_key_path(&self, value: &str) {
-        let _ = value;
+    /// `AppKit.NSResponder.moveRight(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveRight(_:)"))]
+    pub fn move_right(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }
 
-impl NsRuleEditor {
-    /// `AppKit.NSRuleEditor.subrowsKeyPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subrowsKeyPath"))]
-    pub fn subrows_key_path(&self) -> String {
+impl NsResponder {
+    /// `AppKit.NSResponder.moveBackward(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveBackward(_:)"))]
+    pub fn move_backward(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSRuleEditor.subrowsKeyPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subrowsKeyPath", set))]
-    pub fn set_subrows_key_path(&self, value: &str) {
-        let _ = value;
+    /// `AppKit.NSResponder.moveLeft(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveLeft(_:)"))]
+    pub fn move_left(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSRuleEditor.criteriaKeyPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "criteriaKeyPath"))]
-    pub fn criteria_key_path(&self) -> String {
+    /// `AppKit.NSResponder.moveUp(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveUp(_:)"))]
+    pub fn move_up(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSRuleEditor.criteriaKeyPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "criteriaKeyPath", set))]
-    pub fn set_criteria_key_path(&self, value: &str) {
-        let _ = value;
+    /// `AppKit.NSResponder.moveDown(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveDown(_:)"))]
+    pub fn move_down(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSRuleEditor.displayValuesKeyPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayValuesKeyPath"))]
-    pub fn display_values_key_path(&self) -> String {
+    /// `AppKit.NSResponder.moveWordForward(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveWordForward(_:)"))]
+    pub fn move_word_forward(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSRuleEditor.displayValuesKeyPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayValuesKeyPath", set))]
-    pub fn set_display_values_key_path(&self, value: &str) {
-        let _ = value;
+    /// `AppKit.NSResponder.moveWordBackward(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveWordBackward(_:)"))]
+    pub fn move_word_backward(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSRuleEditor.rowsDidChangeNotification`.
+    /// `AppKit.NSResponder.moveToBeginningOfLine(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveToBeginningOfLine(_:)"))]
+    pub fn move_to_beginning_of_line(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveToEndOfLine(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveToEndOfLine(_:)"))]
+    pub fn move_to_end_of_line(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveToBeginningOfParagraph(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "rowsDidChangeNotification")
+        rydshift_tool::apple(method = "moveToBeginningOfParagraph(_:)")
     )]
-    pub fn rows_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn move_to_beginning_of_paragraph(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// `AppKit.NSRuleEditor.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsRuleEditor {
-        let _ = frame_rect;
-        main.never()
-    }
-
-    /// `AppKit.NSRuleEditor.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsRuleEditor> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSRuleEditor.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsRuleEditor {
-        main.never()
+    /// `AppKit.NSResponder.moveToEndOfParagraph(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveToEndOfParagraph(_:)"))]
+    pub fn move_to_end_of_paragraph(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 }

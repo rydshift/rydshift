@@ -3,214 +3,223 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsMediaLibraryBrowserControllerLibrary {
-    /// `AppKit.NSMediaLibraryBrowserController.Library.audio`.
-    pub const AUDIO: NsMediaLibraryBrowserControllerLibrary =
-        NsMediaLibraryBrowserControllerLibrary(1);
-
-    /// `AppKit.NSMediaLibraryBrowserController.Library.image`.
-    pub const IMAGE: NsMediaLibraryBrowserControllerLibrary =
-        NsMediaLibraryBrowserControllerLibrary(2);
-
-    /// `AppKit.NSMediaLibraryBrowserController.Library.movie`.
-    pub const MOVIE: NsMediaLibraryBrowserControllerLibrary =
-        NsMediaLibraryBrowserControllerLibrary(4);
-}
-
-/// `AppKit.NSMenu`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSMenu"))]
-pub struct NsMenu {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsMenu {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
+impl NsMatrix {
+    /// `AppKit.NSMatrix.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsMatrix {
+        let _ = frame_rect;
+        main.never()
     }
-}
 
-impl NsMenu {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `AppKit.NSMatrix.init(frame:mode:prototype:numberOfRows:numberOfColumns:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(frame:mode:prototype:numberOfRows:numberOfColumns:)")
+    )]
+    pub fn with_frame_mode_prototype_number_of_rows_number_of_columns(
+        main: MainThread,
+        frame_rect: CgRect,
+        mode: NsMatrixMode,
+        cell: &NsCell,
+        rows_high: isize,
+        cols_wide: isize,
+    ) -> NsMatrix {
+        let _ = (frame_rect, mode, cell, rows_high, cols_wide);
+        main.never()
+    }
+
+    /// `AppKit.NSMatrix.prototype`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prototype"))]
+    pub fn prototype(&self) -> Option<NsCell> {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSMenu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsMenu> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsMenu) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsMenu {
-    /// `AppKit.NSMenu.init(title:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(title:)"))]
-    pub fn with_title(platform: Platform, title: &str) -> NsMenu {
-        let _ = title;
-        platform.never()
-    }
-
-    /// `AppKit.NSMenu.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> NsMenu {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSMenu.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenu.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
-    pub fn set_title(&self, value: &str) {
+    /// Sets `AppKit.NSMatrix.prototype`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prototype", set))]
+    pub fn set_prototype(&self, value: Option<&NsCell>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.popUpContextMenu(_:with:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "popUpContextMenu(_:with:for:)")
-    )]
-    pub fn pop_up_context_menu_with_for(
-        platform: Platform,
-        menu: &NsMenu,
-        event: &NsEvent,
-        view: &NsView,
-    ) {
-        let _ = (menu, event, view);
-        platform.never()
+    /// `AppKit.NSMatrix.makeCell(atRow:column:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeCell(atRow:column:)"))]
+    pub fn make_cell(&self, row: isize, col: isize) -> NsCell {
+        let _ = (row, col);
+        match self.absent {}
     }
 
-    /// `AppKit.NSMenu.popUpContextMenu(_:with:for:with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "popUpContextMenu(_:with:for:with:)")
-    )]
-    pub fn pop_up_context_menu_with_for_with(
-        platform: Platform,
-        menu: &NsMenu,
-        event: &NsEvent,
-        view: &NsView,
-        font: Option<&NsFont>,
-    ) {
-        let _ = (menu, event, view, font);
-        platform.never()
+    /// `AppKit.NSMatrix.mode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mode"))]
+    pub fn mode(&self) -> NsMatrixMode {
+        match self.absent {}
     }
 
-    /// `AppKit.NSMenu.popUp(positioning:at:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "popUp(positioning:at:in:)"))]
-    pub fn pop_up(
+    /// Sets `AppKit.NSMatrix.mode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mode", set))]
+    pub fn set_mode(&self, value: NsMatrixMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMatrix.allowsEmptySelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsEmptySelection"))]
+    pub fn allows_empty_selection(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMatrix.allowsEmptySelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsEmptySelection", set))]
+    pub fn set_allows_empty_selection(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMatrix.cells`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cells"))]
+    pub fn cells(&self) -> Vec<NsCell> {
+        match self.absent {}
+    }
+}
+
+impl NsMatrix {
+    /// `AppKit.NSMatrix.selectedCells`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedCells"))]
+    pub fn selected_cells(&self) -> Vec<NsCell> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMatrix.selectedRow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedRow"))]
+    pub fn selected_row(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMatrix.selectedColumn`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedColumn"))]
+    pub fn selected_column(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMatrix.isSelectionByRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectionByRect"))]
+    pub fn is_selection_by_rect(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMatrix.isSelectionByRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectionByRect", set))]
+    pub fn set_is_selection_by_rect(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMatrix.setSelectionFrom(_:to:anchor:highlight:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setSelectionFrom(_:to:anchor:highlight:)")
+    )]
+    pub fn set_selection_from(
         &self,
-        item: Option<&NsMenuItem>,
-        location: CgPoint,
-        view: Option<&NsView>,
-    ) -> bool {
-        let _ = (item, location, view);
+        start_pos: isize,
+        end_pos: isize,
+        anchor_pos: isize,
+        lit: bool,
+    ) {
+        let _ = (start_pos, end_pos, anchor_pos, lit);
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setMenuBarVisible(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "setMenuBarVisible(_:)")
-    )]
-    pub fn set_menu_bar_visible(platform: Platform, visible: bool) {
-        let _ = visible;
-        platform.never()
+    /// `AppKit.NSMatrix.deselectSelectedCell()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deselectSelectedCell()"))]
+    pub fn deselect_selected_cell(&self) {
+        match self.absent {}
     }
 
-    /// `AppKit.NSMenu.menuBarVisible()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "menuBarVisible()"))]
-    pub fn menu_bar_visible(platform: Platform) -> bool {
-        platform.never()
+    /// `AppKit.NSMatrix.deselectAllCells()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deselectAllCells()"))]
+    pub fn deselect_all_cells(&self) {
+        match self.absent {}
     }
 
-    /// `AppKit.NSMenu.supermenu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supermenu"))]
-    pub fn supermenu(&self) -> Option<NsMenu> {
+    /// `AppKit.NSMatrix.selectCell(atRow:column:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectCell(atRow:column:)"))]
+    pub fn select_cell_at_row_column(&self, row: isize, col: isize) {
+        let _ = (row, col);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMatrix.selectAll(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectAll(_:)"))]
+    pub fn select_all(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }
 
-impl NsMenu {
-    /// Sets `AppKit.NSMenu.supermenu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supermenu", set))]
-    pub fn set_supermenu(&self, value: Option<&NsMenu>) {
+impl NsMatrix {
+    /// `AppKit.NSMatrix.selectCell(withTag:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectCell(withTag:)"))]
+    pub fn select_cell_with_tag(&self, tag: isize) -> bool {
+        let _ = tag;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMatrix.cellSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellSize"))]
+    pub fn cell_size(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMatrix.cellSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellSize", set))]
+    pub fn set_cell_size(&self, value: CgSize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.insertItem(_:at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertItem(_:at:)"))]
-    pub fn insert_item(&self, new_item: &NsMenuItem, index: isize) {
-        let _ = (new_item, index);
+    /// `AppKit.NSMatrix.intercellSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intercellSpacing"))]
+    pub fn intercell_spacing(&self) -> CgSize {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.addItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addItem(_:)"))]
-    pub fn add_item(&self, new_item: &NsMenuItem) {
-        let _ = new_item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.removeItem(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeItem(at:)"))]
-    pub fn remove_item_at(&self, index: isize) {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.removeItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeItem(_:)"))]
-    pub fn remove_item(&self, item: &NsMenuItem) {
-        let _ = item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setSubmenu(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSubmenu(_:for:)"))]
-    pub fn set_submenu(&self, menu: Option<&NsMenu>, item: &NsMenuItem) {
-        let _ = (menu, item);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.removeAllItems()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllItems()"))]
-    pub fn remove_all_items(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.items`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "items"))]
-    pub fn items(&self) -> Vec<NsMenuItem> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenu.items`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "items", set))]
-    pub fn set_items(&self, value: &[&NsMenuItem]) {
+    /// Sets `AppKit.NSMatrix.intercellSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intercellSpacing", set))]
+    pub fn set_intercell_spacing(&self, value: CgSize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.numberOfItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfItems"))]
-    pub fn number_of_items(&self) -> isize {
+    /// `AppKit.NSMatrix.setScrollable(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setScrollable(_:)"))]
+    pub fn set_scrollable(&self, flag: bool) {
+        let _ = flag;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMatrix.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> NsColor {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMatrix.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&self, value: &NsColor) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMatrix.cellBackgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellBackgroundColor"))]
+    pub fn cell_background_color(&self) -> Option<NsColor> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMatrix.cellBackgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellBackgroundColor", set))]
+    pub fn set_cell_background_color(&self, value: Option<&NsColor>) {
+        let _ = value;
         match self.absent {}
     }
 }

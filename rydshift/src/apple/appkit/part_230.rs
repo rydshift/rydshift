@@ -3,163 +3,186 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsLayoutManager {
-    /// `AppKit.NSLayoutManager.textContainerChangedTextView(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textContainerChangedTextView(_:)")
-    )]
-    pub fn text_container_changed_text_view(&self, container: &NsTextContainer) {
-        let _ = container;
+impl NsLayoutConstraint {
+    /// `AppKit.NSLayoutConstraint.priority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "priority"))]
+    pub fn priority(&self) -> NsLayoutConstraintPriority {
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyNsLayoutManagerDelegate> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLayoutManager.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyNsLayoutManagerDelegate>) {
+    /// Sets `AppKit.NSLayoutConstraint.priority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "priority", set))]
+    pub fn set_priority(&self, value: &NsLayoutConstraintPriority) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.showsInvisibleCharacters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsInvisibleCharacters"))]
-    pub fn shows_invisible_characters(&self) -> bool {
+    /// `AppKit.NSLayoutConstraint.shouldBeArchived`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldBeArchived"))]
+    pub fn should_be_archived(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSLayoutManager.showsInvisibleCharacters`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "showsInvisibleCharacters", set)
-    )]
-    pub fn set_shows_invisible_characters(&self, value: bool) {
+    /// Sets `AppKit.NSLayoutConstraint.shouldBeArchived`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldBeArchived", set))]
+    pub fn set_should_be_archived(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.showsControlCharacters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsControlCharacters"))]
-    pub fn shows_control_characters(&self) -> bool {
+    /// `AppKit.NSLayoutConstraint.firstAttribute`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstAttribute"))]
+    pub fn first_attribute(&self) -> NsLayoutConstraintAttribute {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSLayoutManager.showsControlCharacters`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "showsControlCharacters", set)
-    )]
-    pub fn set_shows_control_characters(&self, value: bool) {
+    /// `AppKit.NSLayoutConstraint.secondAttribute`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondAttribute"))]
+    pub fn second_attribute(&self) -> NsLayoutConstraintAttribute {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutConstraint.relation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "relation"))]
+    pub fn relation(&self) -> NsLayoutConstraintRelation {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutConstraint.multiplier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "multiplier"))]
+    pub fn multiplier(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutConstraint.constant`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "constant"))]
+    pub fn constant(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSLayoutConstraint.constant`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "constant", set))]
+    pub fn set_constant(&self, value: f64) {
         let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.usesDefaultHyphenation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesDefaultHyphenation"))]
-    pub fn uses_default_hyphenation(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLayoutManager.usesDefaultHyphenation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "usesDefaultHyphenation", set)
-    )]
-    pub fn set_uses_default_hyphenation(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.usesFontLeading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFontLeading"))]
-    pub fn uses_font_leading(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl NsLayoutManager {
-    /// Sets `AppKit.NSLayoutManager.usesFontLeading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFontLeading", set))]
-    pub fn set_uses_font_leading(&self, value: bool) {
+impl NsLayoutConstraint {
+    /// `AppKit.NSLayoutConstraint.isActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isActive"))]
+    pub fn is_active(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSLayoutConstraint.isActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isActive", set))]
+    pub fn set_is_active(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.allowsNonContiguousLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsNonContiguousLayout"))]
-    pub fn allows_non_contiguous_layout(&self) -> bool {
+    /// `AppKit.NSLayoutConstraint.activate(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "activate(_:)"))]
+    pub fn activate(platform: Platform, constraints: &[&NsLayoutConstraint]) {
+        let _ = constraints;
+        platform.never()
+    }
+
+    /// `AppKit.NSLayoutConstraint.deactivate(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "deactivate(_:)"))]
+    pub fn deactivate(platform: Platform, constraints: &[&NsLayoutConstraint]) {
+        let _ = constraints;
+        platform.never()
+    }
+
+    /// `AppKit.NSLayoutConstraint.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSLayoutManager.allowsNonContiguousLayout`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsNonContiguousLayout", set)
-    )]
-    pub fn set_allows_non_contiguous_layout(&self, value: bool) {
+    /// Sets `AppKit.NSLayoutConstraint.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
+    pub fn set_identifier(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.hasNonContiguousLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasNonContiguousLayout"))]
-    pub fn has_non_contiguous_layout(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSLayoutConstraint.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsLayoutConstraint {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.limitsLayoutForSuspiciousContents`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "limitsLayoutForSuspiciousContents")
-    )]
-    pub fn limits_layout_for_suspicious_contents(&self) -> bool {
+    /// `AppKit.NSLayoutConstraint.animator()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animator()"))]
+    pub fn animator(&self) -> NsLayoutConstraint {
         match self.absent {}
     }
+}
 
-    /// Sets `AppKit.NSLayoutManager.limitsLayoutForSuspiciousContents`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "limitsLayoutForSuspiciousContents", set)
-    )]
-    pub fn set_limits_layout_for_suspicious_contents(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+/// `AppKit.NSLayoutConstraint.Attribute`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSLayoutConstraint.Attribute")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsLayoutConstraintAttribute(pub isize);
 
-    /// `AppKit.NSLayoutManager.backgroundLayoutEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundLayoutEnabled"))]
-    pub fn background_layout_enabled(&self) -> bool {
-        match self.absent {}
-    }
+impl NsLayoutConstraintAttribute {
+    /// `AppKit.NSLayoutConstraint.Attribute.left`.
+    pub const LEFT: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(1);
 
-    /// Sets `AppKit.NSLayoutManager.backgroundLayoutEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "backgroundLayoutEnabled", set)
-    )]
-    pub fn set_background_layout_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `AppKit.NSLayoutConstraint.Attribute.right`.
+    pub const RIGHT: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(2);
 
-    /// `AppKit.NSLayoutManager.defaultAttachmentScaling`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultAttachmentScaling"))]
-    pub fn default_attachment_scaling(&self) -> NsImageScaling {
-        match self.absent {}
-    }
+    /// `AppKit.NSLayoutConstraint.Attribute.top`.
+    pub const TOP: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(3);
 
-    /// Sets `AppKit.NSLayoutManager.defaultAttachmentScaling`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "defaultAttachmentScaling", set)
-    )]
-    pub fn set_default_attachment_scaling(&self, value: NsImageScaling) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSLayoutConstraint.Attribute.bottom`.
+    pub const BOTTOM: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(4);
+
+    /// `AppKit.NSLayoutConstraint.Attribute.leading`.
+    pub const LEADING: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(5);
+
+    /// `AppKit.NSLayoutConstraint.Attribute.trailing`.
+    pub const TRAILING: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(6);
+
+    /// `AppKit.NSLayoutConstraint.Attribute.width`.
+    pub const WIDTH: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(7);
+
+    /// `AppKit.NSLayoutConstraint.Attribute.height`.
+    pub const HEIGHT: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(8);
+
+    /// `AppKit.NSLayoutConstraint.Attribute.centerX`.
+    pub const CENTER_X: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(9);
+
+    /// `AppKit.NSLayoutConstraint.Attribute.centerY`.
+    pub const CENTER_Y: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(10);
+
+    /// `AppKit.NSLayoutConstraint.Attribute.lastBaseline`.
+    pub const LAST_BASELINE: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(11);
+
+    /// `AppKit.NSLayoutConstraint.Attribute.firstBaseline`.
+    pub const FIRST_BASELINE: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(12);
+
+    /// `AppKit.NSLayoutConstraint.Attribute.notAnAttribute`.
+    pub const NOT_AN_ATTRIBUTE: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(0);
+}
+
+/// `AppKit.NSLayoutConstraint.FormatOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSLayoutConstraint.FormatOptions", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsLayoutConstraintFormatOptions(pub usize);
+
+impl std::ops::BitOr for NsLayoutConstraintFormatOptions {
+    type Output = NsLayoutConstraintFormatOptions;
+
+    fn bitor(self, other: NsLayoutConstraintFormatOptions) -> NsLayoutConstraintFormatOptions {
+        NsLayoutConstraintFormatOptions(self.0 | other.0)
     }
 }

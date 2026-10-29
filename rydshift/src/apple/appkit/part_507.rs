@@ -3,229 +3,171 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsView {
-    /// `AppKit.NSView.showDefinition(for:at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "showDefinition(for:at:)"))]
-    pub fn show_definition(
+impl NsTypesetter {
+    /// `AppKit.NSTypesetter.bidiProcessingEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bidiProcessingEnabled"))]
+    pub fn bidi_processing_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTypesetter.bidiProcessingEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "bidiProcessingEnabled", set)
+    )]
+    pub fn set_bidi_processing_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.attributedString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedString"))]
+    pub fn attributed_string(&self) -> Option<NsAttributedString> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTypesetter.attributedString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedString", set))]
+    pub fn set_attributed_string(&self, value: Option<&NsAttributedString>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.setParagraphGlyphRange(_:separatorGlyphRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setParagraphGlyphRange(_:separatorGlyphRange:)")
+    )]
+    pub fn set_paragraph_glyph_range(
         &self,
-        attr_string: Option<&NsAttributedString>,
-        text_baseline_origin: CgPoint,
+        paragraph_range: NsRange,
+        paragraph_separator_range: NsRange,
     ) {
-        let _ = (attr_string, text_baseline_origin);
+        let _ = (paragraph_range, paragraph_separator_range);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.isDrawingFindIndicator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDrawingFindIndicator"))]
-    pub fn is_drawing_find_indicator(&self) -> bool {
+    /// `AppKit.NSTypesetter.paragraphGlyphRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paragraphGlyphRange"))]
+    pub fn paragraph_glyph_range(&self) -> NsRange {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.gestureRecognizers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gestureRecognizers"))]
-    pub fn gesture_recognizers(&self) -> Vec<NsGestureRecognizer> {
+    /// `AppKit.NSTypesetter.paragraphSeparatorGlyphRange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "paragraphSeparatorGlyphRange")
+    )]
+    pub fn paragraph_separator_glyph_range(&self) -> NsRange {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSView.gestureRecognizers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gestureRecognizers", set))]
-    pub fn set_gesture_recognizers(&self, value: &[&NsGestureRecognizer]) {
-        let _ = value;
+    /// `AppKit.NSTypesetter.paragraphCharacterRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paragraphCharacterRange"))]
+    pub fn paragraph_character_range(&self) -> NsRange {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.addGestureRecognizer(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addGestureRecognizer(_:)"))]
-    pub fn add_gesture_recognizer(&self, gesture_recognizer: &NsGestureRecognizer) {
-        let _ = gesture_recognizer;
+    /// `AppKit.NSTypesetter.paragraphSeparatorCharacterRange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "paragraphSeparatorCharacterRange")
+    )]
+    pub fn paragraph_separator_character_range(&self) -> NsRange {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.removeGestureRecognizer(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeGestureRecognizer(_:)"))]
-    pub fn remove_gesture_recognizer(&self, gesture_recognizer: &NsGestureRecognizer) {
-        let _ = gesture_recognizer;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.allowedTouchTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedTouchTypes"))]
-    pub fn allowed_touch_types(&self) -> NsTouchTouchTypeMask {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSView.allowedTouchTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedTouchTypes", set))]
-    pub fn set_allowed_touch_types(&self, value: NsTouchTouchTypeMask) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.safeAreaInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "safeAreaInsets"))]
-    pub fn safe_area_insets(&self) -> NsEdgeInsets {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.additionalSafeAreaInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "additionalSafeAreaInsets"))]
-    pub fn additional_safe_area_insets(&self) -> NsEdgeInsets {
+    /// `AppKit.NSTypesetter.beginParagraph()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginParagraph()"))]
+    pub fn begin_paragraph(&self) {
         match self.absent {}
     }
 }
 
-impl NsView {
-    /// Sets `AppKit.NSView.additionalSafeAreaInsets`.
+impl NsTypesetter {
+    /// `AppKit.NSTypesetter.endParagraph()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endParagraph()"))]
+    pub fn end_paragraph(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.beginLine(withGlyphAt:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginLine(withGlyphAt:)"))]
+    pub fn begin_line(&self, glyph_index: isize) {
+        let _ = glyph_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.endLine(withGlyphRange:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endLine(withGlyphRange:)"))]
+    pub fn end_line(&self, line_glyph_range: NsRange) {
+        let _ = line_glyph_range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.lineSpacing(afterGlyphAt:withProposedLineFragmentRect:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "additionalSafeAreaInsets", set)
+        rydshift_tool::apple(method = "lineSpacing(afterGlyphAt:withProposedLineFragmentRect:)")
     )]
-    pub fn set_additional_safe_area_insets(&self, value: NsEdgeInsets) {
-        let _ = value;
+    pub fn line_spacing(&self, glyph_index: isize, rect: CgRect) -> f64 {
+        let _ = (glyph_index, rect);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.safeAreaLayoutGuide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "safeAreaLayoutGuide"))]
-    pub fn safe_area_layout_guide(&self) -> NsLayoutGuide {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.safeAreaRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "safeAreaRect"))]
-    pub fn safe_area_rect(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.layoutMarginsGuide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutMarginsGuide"))]
-    pub fn layout_margins_guide(&self) -> NsLayoutGuide {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.prefersCompactControlSizeMetrics`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "prefersCompactControlSizeMetrics",
-            available = "macOS 26.0"
-        )
-    )]
-    pub fn prefers_compact_control_size_metrics(&self, since: SinceMacos26_0) -> bool {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSView.prefersCompactControlSizeMetrics`.
+    /// `AppKit.NSTypesetter.paragraphSpacing(beforeGlyphAt:withProposedLineFragmentRect:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "prefersCompactControlSizeMetrics",
-            set,
-            available = "macOS 26.0"
+            method = "paragraphSpacing(beforeGlyphAt:withProposedLineFragmentRect:)"
         )
     )]
-    pub fn set_prefers_compact_control_size_metrics(&self, since: SinceMacos26_0, value: bool) {
-        let _ = (since, value);
+    pub fn paragraph_spacing_before_glyph_at_with_proposed_line_fragment_rect(
+        &self,
+        glyph_index: isize,
+        rect: CgRect,
+    ) -> f64 {
+        let _ = (glyph_index, rect);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.addTrackingArea(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addTrackingArea(_:)"))]
-    pub fn add_tracking_area(&self, tracking_area: &NsTrackingArea) {
-        let _ = tracking_area;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.removeTrackingArea(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeTrackingArea(_:)"))]
-    pub fn remove_tracking_area(&self, tracking_area: &NsTrackingArea) {
-        let _ = tracking_area;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.trackingAreas`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trackingAreas"))]
-    pub fn tracking_areas(&self) -> Vec<NsTrackingArea> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.updateTrackingAreas()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateTrackingAreas()"))]
-    pub fn update_tracking_areas(&self) {
-        match self.absent {}
-    }
-}
-
-impl NsView {
-    /// `AppKit.NSView.addCursorRect(_:cursor:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addCursorRect(_:cursor:)"))]
-    pub fn add_cursor_rect(&self, rect: CgRect, object: &NsCursor) {
-        let _ = (rect, object);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.removeCursorRect(_:cursor:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeCursorRect(_:cursor:)"))]
-    pub fn remove_cursor_rect(&self, rect: CgRect, object: &NsCursor) {
-        let _ = (rect, object);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.discardCursorRects()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "discardCursorRects()"))]
-    pub fn discard_cursor_rects(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.resetCursorRects()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resetCursorRects()"))]
-    pub fn reset_cursor_rects(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.frameDidChangeNotification`.
+    /// `AppKit.NSTypesetter.paragraphSpacing(afterGlyphAt:withProposedLineFragmentRect:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "frameDidChangeNotification")
+        rydshift_tool::apple(
+            method = "paragraphSpacing(afterGlyphAt:withProposedLineFragmentRect:)"
+        )
     )]
-    pub fn frame_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSView.boundsDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "boundsDidChangeNotification")
-    )]
-    pub fn bounds_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSView.didUpdateTrackingAreasNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didUpdateTrackingAreasNotification")
-    )]
-    pub fn did_update_tracking_areas_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSView.leadingAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leadingAnchor"))]
-    pub fn leading_anchor(&self) -> NsLayoutXAxisAnchor {
+    pub fn paragraph_spacing_after_glyph_at_with_proposed_line_fragment_rect(
+        &self,
+        glyph_index: isize,
+        rect: CgRect,
+    ) -> f64 {
+        let _ = (glyph_index, rect);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.trailingAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trailingAnchor"))]
-    pub fn trailing_anchor(&self) -> NsLayoutXAxisAnchor {
+    /// `AppKit.NSTypesetter.layoutManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutManager"))]
+    pub fn layout_manager(&self) -> Option<NsLayoutManager> {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.leftAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftAnchor"))]
-    pub fn left_anchor(&self) -> NsLayoutXAxisAnchor {
+    /// `AppKit.NSTypesetter.textContainers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContainers"))]
+    pub fn text_containers(&self) -> Option<NsArray> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.currentTextContainer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentTextContainer"))]
+    pub fn current_text_container(&self) -> Option<NsTextContainer> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.currentParagraphStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentParagraphStyle"))]
+    pub fn current_paragraph_style(&self) -> Option<NsParagraphStyle> {
         match self.absent {}
     }
 }

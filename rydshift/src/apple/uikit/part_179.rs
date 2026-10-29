@@ -3,160 +3,33 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiDynamicAnimator {
-    /// `UIKit.UIDynamicAnimator.init(referenceView:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(referenceView:)"))]
-    pub fn with_reference_view(platform: Platform, view: &UiView) -> UiDynamicAnimator {
-        let _ = view;
-        platform.never()
+impl UiDocumentViewController {
+    /// `UIKit.UIDocumentViewController.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiDocumentViewController> {
+        let _ = coder;
+        main.never()
     }
 
-    /// `UIKit.UIDynamicAnimator.addBehavior(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addBehavior(_:)"))]
-    pub fn add_behavior(&self, behavior: &UiDynamicBehavior) {
-        let _ = behavior;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDynamicAnimator.removeBehavior(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeBehavior(_:)"))]
-    pub fn remove_behavior(&self, behavior: &UiDynamicBehavior) {
-        let _ = behavior;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDynamicAnimator.removeAllBehaviors()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllBehaviors()"))]
-    pub fn remove_all_behaviors(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDynamicAnimator.referenceView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "referenceView"))]
-    pub fn reference_view(&self) -> Option<UiView> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDynamicAnimator.behaviors`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "behaviors"))]
-    pub fn behaviors(&self) -> Vec<UiDynamicBehavior> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDynamicAnimator.items(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "items(in:)"))]
-    pub fn items(&self, rect: CgRect) -> Vec<AnyUiDynamicItem> {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDynamicAnimator.updateItem(usingCurrentState:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "updateItem(usingCurrentState:)")
-    )]
-    pub fn update_item(&self, item: &AnyUiDynamicItem) {
-        let _ = item;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDynamicAnimator.isRunning`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRunning"))]
-    pub fn is_running(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDynamicAnimator.elapsedTime`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "elapsedTime"))]
-    pub fn elapsed_time(&self) -> f64 {
-        match self.absent {}
-    }
-}
-
-impl UiDynamicAnimator {
-    /// `UIKit.UIDynamicAnimator.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyUiDynamicAnimatorDelegate> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDynamicAnimator.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyUiDynamicAnimatorDelegate>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDynamicAnimator.init(collectionViewLayout:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(collectionViewLayout:)"))]
-    pub fn with_collection_view_layout(
-        platform: Platform,
-        layout: &UiCollectionViewLayout,
-    ) -> UiDynamicAnimator {
-        let _ = layout;
-        platform.never()
-    }
-
-    /// `UIKit.UIDynamicAnimator.layoutAttributesForCell(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "layoutAttributesForCell(at:)")
-    )]
-    pub fn layout_attributes_for_cell(
-        &self,
-        index_path: &IndexPath,
-    ) -> Option<UiCollectionViewLayoutAttributes> {
-        let _ = index_path;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDynamicAnimator.layoutAttributesForSupplementaryView(ofKind:at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "layoutAttributesForSupplementaryView(ofKind:at:)")
-    )]
-    pub fn layout_attributes_for_supplementary_view(
-        &self,
-        kind: &str,
-        index_path: &IndexPath,
-    ) -> Option<UiCollectionViewLayoutAttributes> {
-        let _ = (kind, index_path);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDynamicAnimator.layoutAttributesForDecorationView(ofKind:at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "layoutAttributesForDecorationView(ofKind:at:)")
-    )]
-    pub fn layout_attributes_for_decoration_view(
-        &self,
-        decoration_view_kind: &str,
-        index_path: &IndexPath,
-    ) -> Option<UiCollectionViewLayoutAttributes> {
-        let _ = (decoration_view_kind, index_path);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDynamicAnimator.init()`.
+    /// `UIKit.UIDocumentViewController.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiDynamicAnimator {
-        platform.never()
+    pub fn new(main: MainThread) -> UiDocumentViewController {
+        main.never()
     }
 }
 
-/// `any UIKit.UIDynamicAnimatorDelegate`.
+/// `UIKit.UIDocumentViewController.LaunchOptions`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIDynamicAnimatorDelegate", main_actor)
+    rydshift_tool::apple(class = "UIKit.UIDocumentViewController.LaunchOptions", main_actor)
 )]
-pub struct AnyUiDynamicAnimatorDelegate {
+pub struct UiDocumentViewControllerLaunchOptions {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for AnyUiDynamicAnimatorDelegate {
+impl Clone for UiDocumentViewControllerLaunchOptions {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -164,34 +37,185 @@ impl Clone for AnyUiDynamicAnimatorDelegate {
     }
 }
 
-impl AnyUiDynamicAnimatorDelegate {
+impl UiDocumentViewControllerLaunchOptions {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UIDocumentViewController.LaunchOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiDocumentViewControllerLaunchOptions> {
+        let _ = object;
+        None
+    }
+
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiDynamicAnimatorDelegate) -> bool {
+    pub fn identical(&self, other: &UiDocumentViewControllerLaunchOptions) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl AnyUiDynamicAnimatorDelegate {
-    /// An object that conforms to `UIKit.UIDynamicAnimatorDelegate` by `value`'s impl of `UiDynamicAnimatorDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiDynamicAnimatorDelegate>(
-        main: MainThread,
-        value: T,
-    ) -> AnyUiDynamicAnimatorDelegate {
+impl UiDocumentViewControllerLaunchOptions {
+    /// `UIKit.UIDocumentViewController.LaunchOptions.background`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "background"))]
+    pub fn background(&self) -> UiBackgroundConfiguration {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDocumentViewController.LaunchOptions.background`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "background", set))]
+    pub fn set_background(&self, value: &UiBackgroundConfiguration) {
         let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentViewController.LaunchOptions.browserViewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "browserViewController"))]
+    pub fn browser_view_controller(&self) -> UiDocumentBrowserViewController {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDocumentViewController.LaunchOptions.browserViewController`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "browserViewController", set)
+    )]
+    pub fn set_browser_view_controller(&self, value: &UiDocumentBrowserViewController) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentViewController.LaunchOptions.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDocumentViewController.LaunchOptions.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
+    pub fn set_title(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentViewController.LaunchOptions.primaryAction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryAction"))]
+    pub fn primary_action(&self) -> Option<UiAction> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDocumentViewController.LaunchOptions.primaryAction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryAction", set))]
+    pub fn set_primary_action(&self, value: Option<&UiAction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentViewController.LaunchOptions.secondaryAction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryAction"))]
+    pub fn secondary_action(&self) -> Option<UiAction> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDocumentViewController.LaunchOptions.secondaryAction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryAction", set))]
+    pub fn set_secondary_action(&self, value: Option<&UiAction>) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl UiDocumentViewControllerLaunchOptions {
+    /// `UIKit.UIDocumentViewController.LaunchOptions.documentTargetView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentTargetView"))]
+    pub fn document_target_view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDocumentViewController.LaunchOptions.documentTargetView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentTargetView", set))]
+    pub fn set_document_target_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentViewController.LaunchOptions.foregroundAccessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "foregroundAccessoryView"))]
+    pub fn foreground_accessory_view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDocumentViewController.LaunchOptions.foregroundAccessoryView`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "foregroundAccessoryView", set)
+    )]
+    pub fn set_foreground_accessory_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentViewController.LaunchOptions.backgroundAccessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundAccessoryView"))]
+    pub fn background_accessory_view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDocumentViewController.LaunchOptions.backgroundAccessoryView`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "backgroundAccessoryView", set)
+    )]
+    pub fn set_background_accessory_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentViewController.LaunchOptions.createDocumentAction(withIntent:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "createDocumentAction(withIntent:)")
+    )]
+    pub fn create_document_action(main: MainThread, intent: &UiDocumentCreationIntent) -> UiAction {
+        let _ = intent;
+        main.never()
+    }
+
+    /// `UIKit.UIDocumentViewController.LaunchOptions.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiDocumentViewControllerLaunchOptions {
         main.never()
     }
 }
 
-/// `UIKit.UIDynamicAnimatorDelegate`, which a type conforms to through an adapter: `AnyUiDynamicAnimatorDelegate::new`.
+/// `any UIKit.UIDragAnimating`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(adapter = "UIKit.UIDynamicAnimatorDelegate")
+    rydshift_tool::apple(protocol = "UIKit.UIDragAnimating", main_actor)
 )]
-pub trait UiDynamicAnimatorDelegate: Sized + 'static {
-    optional_requirement!("dynamicAnimatorDidPause(_:)" fn dynamic_animator_did_pause(&self, main: MainThread, animator: UiDynamicAnimator));
-    optional_requirement!("dynamicAnimatorWillResume(_:)" fn dynamic_animator_will_resume(&self, main: MainThread, animator: UiDynamicAnimator));
+pub struct AnyUiDragAnimating {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiDragAnimating {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiDragAnimating {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiDragAnimating) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
 }

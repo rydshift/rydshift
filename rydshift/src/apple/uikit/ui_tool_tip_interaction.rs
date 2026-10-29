@@ -167,5 +167,18 @@ impl AnyUiToolTipInteractionDelegate {
     rydshift_tool::apple(adapter = "UIKit.UIToolTipInteractionDelegate")
 )]
 pub trait UiToolTipInteractionDelegate: Sized + 'static {
-    optional_requirement!("toolTipInteraction(_:configurationAt:)" fn tool_tip_interaction(&self, main: MainThread, interaction: UiToolTipInteraction, point: CgPoint) -> Option<UiToolTipConfiguration>);
+    /// `UIKit.UIToolTipInteractionDelegate.toolTipInteraction(_:configurationAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "toolTipInteraction(_:configurationAt:)")
+    )]
+    fn tool_tip_interaction(
+        &self,
+        main: MainThread,
+        interaction: UiToolTipInteraction,
+        point: CgPoint,
+    ) -> Option<UiToolTipConfiguration> {
+        let _ = (interaction, point);
+        main.never()
+    }
 }

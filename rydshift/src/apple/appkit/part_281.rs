@@ -3,134 +3,159 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPageControllerTransitionStyle {
-    /// `AppKit.NSPageController.TransitionStyle.stackHistory`.
-    pub const STACK_HISTORY: NsPageControllerTransitionStyle = NsPageControllerTransitionStyle(0);
+impl NsOpenPanel {
+    /// Sets `AppKit.NSOpenPanel.canResolveUbiquitousConflicts`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "canResolveUbiquitousConflicts", set)
+    )]
+    pub fn set_can_resolve_ubiquitous_conflicts(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `AppKit.NSPageController.TransitionStyle.stackBook`.
-    pub const STACK_BOOK: NsPageControllerTransitionStyle = NsPageControllerTransitionStyle(1);
+    /// `AppKit.NSOpenPanel.canDownloadUbiquitousContents`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "canDownloadUbiquitousContents")
+    )]
+    pub fn can_download_ubiquitous_contents(&self) -> bool {
+        match self.absent {}
+    }
 
-    /// `AppKit.NSPageController.TransitionStyle.horizontalStrip`.
-    pub const HORIZONTAL_STRIP: NsPageControllerTransitionStyle =
-        NsPageControllerTransitionStyle(2);
+    /// Sets `AppKit.NSOpenPanel.canDownloadUbiquitousContents`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "canDownloadUbiquitousContents", set)
+    )]
+    pub fn set_can_download_ubiquitous_contents(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSOpenPanel.isAccessoryViewDisclosed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAccessoryViewDisclosed"))]
+    pub fn is_accessory_view_disclosed(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSOpenPanel.isAccessoryViewDisclosed`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isAccessoryViewDisclosed", set)
+    )]
+    pub fn set_is_accessory_view_disclosed(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSOpenPanel.init(contentRect:styleMask:backing:defer:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:)")
+    )]
+    pub fn with_content_rect_style_mask_backing_defer(
+        main: MainThread,
+        content_rect: CgRect,
+        style: NsWindowStyleMask,
+        backing_store_type: NsWindowBackingStoreType,
+        flag: bool,
+    ) -> NsOpenPanel {
+        let _ = (content_rect, style, backing_store_type, flag);
+        main.never()
+    }
+
+    /// `AppKit.NSOpenPanel.init(contentRect:styleMask:backing:defer:screen:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:screen:)")
+    )]
+    pub fn with_content_rect_style_mask_backing_defer_screen(
+        main: MainThread,
+        content_rect: CgRect,
+        style: NsWindowStyleMask,
+        backing_store_type: NsWindowBackingStoreType,
+        flag: bool,
+        screen: Option<&NsScreen>,
+    ) -> NsOpenPanel {
+        let _ = (content_rect, style, backing_store_type, flag, screen);
+        main.never()
+    }
+
+    /// `AppKit.NSOpenPanel.init(contentViewController:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(contentViewController:)"))]
+    pub fn with_content_view_controller(
+        main: MainThread,
+        content_view_controller: &NsViewController,
+    ) -> NsOpenPanel {
+        let _ = content_view_controller;
+        main.never()
+    }
+
+    /// `AppKit.NSOpenPanel.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsOpenPanel {
+        main.never()
+    }
 }
 
-/// `AppKit.NSPageLayout`.
+/// `any AppKit.NSOpenSavePanelDelegate`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "AppKit.NSPageLayout", main_actor)
+    rydshift_tool::apple(protocol = "AppKit.NSOpenSavePanelDelegate")
 )]
-pub struct NsPageLayout {
+pub struct AnyNsOpenSavePanelDelegate {
     pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
 }
 
-impl Clone for NsPageLayout {
+impl Clone for AnyNsOpenSavePanelDelegate {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsPageLayout {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSPageLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsPageLayout> {
-        let _ = object;
-        None
-    }
-
+impl AnyNsOpenSavePanelDelegate {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsPageLayout) -> bool {
+    pub fn identical(&self, other: &AnyNsOpenSavePanelDelegate) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NsPageLayout {
-    /// `AppKit.NSPageLayout.addAccessoryController(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addAccessoryController(_:)"))]
-    pub fn add_accessory_controller(&self, accessory_controller: &NsViewController) {
-        let _ = accessory_controller;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPageLayout.removeAccessoryController(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "removeAccessoryController(_:)")
-    )]
-    pub fn remove_accessory_controller(&self, accessory_controller: &NsViewController) {
-        let _ = accessory_controller;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPageLayout.accessoryControllers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryControllers"))]
-    pub fn accessory_controllers(&self) -> Vec<NsViewController> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPageLayout.runModal(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "runModal(with:)"))]
-    pub fn run_modal_with(&self, print_info: &NsPrintInfo) -> isize {
-        let _ = print_info;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPageLayout.runModal()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "runModal()"))]
-    pub fn run_modal(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPageLayout.printInfo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printInfo"))]
-    pub fn print_info(&self) -> Option<NsPrintInfo> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPageLayout.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsPageLayout {
+impl AnyNsOpenSavePanelDelegate {
+    /// An object that conforms to `AppKit.NSOpenSavePanelDelegate` by `value`'s impl of `NsOpenSavePanelDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsOpenSavePanelDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyNsOpenSavePanelDelegate {
+        let _ = value;
         main.never()
     }
 }
 
-/// `AppKit.NSPageLayout.Result`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSPageLayout.Result"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsPageLayoutResult(pub isize);
-
-impl NsPageLayoutResult {
-    /// `AppKit.NSPageLayout.Result.cancelled`.
-    pub const CANCELLED: NsPageLayoutResult = NsPageLayoutResult(0);
-
-    /// `AppKit.NSPageLayout.Result.changed`.
-    pub const CHANGED: NsPageLayoutResult = NsPageLayoutResult(1);
-}
-
-/// `AppKit.NSPanGestureRecognizer`.
+/// `AppKit.NSOpenSavePanelDelegate`, which a type conforms to through an adapter: `AnyNsOpenSavePanelDelegate::new`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "AppKit.NSPanGestureRecognizer", main_actor)
+    rydshift_tool::apple(adapter = "AppKit.NSOpenSavePanelDelegate")
 )]
-pub struct NsPanGestureRecognizer {
+pub trait NsOpenSavePanelDelegate: Sized + 'static {}
+
+/// `AppKit.NSOutlineView`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSOutlineView", main_actor)
+)]
+pub struct NsOutlineView {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for NsPanGestureRecognizer {
+impl Clone for NsOutlineView {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -138,10 +163,28 @@ impl Clone for NsPanGestureRecognizer {
     }
 }
 
-impl NsPanGestureRecognizer {
-    /// The value as a `AppKit.NSGestureRecognizer`, a class it descends from.
+impl NsOutlineView {
+    /// The value as a `AppKit.NSTableView`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_gesture_recognizer(&self) -> NsGestureRecognizer {
+    pub fn as_ns_table_view(&self) -> NsTableView {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSControl`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_control(&self) -> NsControl {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_view(&self) -> NsView {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_responder(&self) -> NsResponder {
         match self.absent {}
     }
 
@@ -151,16 +194,16 @@ impl NsPanGestureRecognizer {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSPanGestureRecognizer`.
+    /// The value, where `object` is a `AppKit.NSOutlineView`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsPanGestureRecognizer> {
+    pub fn downcast(object: &NsObject) -> Option<NsOutlineView> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsPanGestureRecognizer) -> bool {
+    pub fn identical(&self, other: &NsOutlineView) -> bool {
         let _ = other;
         match self.absent {}
     }

@@ -3,179 +3,198 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPrintInfo {
-    /// `AppKit.NSPrintInfo.isSelectionOnly`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectionOnly"))]
-    pub fn is_selection_only(&self) -> bool {
-        match self.absent {}
-    }
+impl NsPopoverBehavior {
+    /// `AppKit.NSPopover.Behavior.applicationDefined`.
+    pub const APPLICATION_DEFINED: NsPopoverBehavior = NsPopoverBehavior(0);
 
-    /// Sets `AppKit.NSPrintInfo.isSelectionOnly`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectionOnly", set))]
-    pub fn set_is_selection_only(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `AppKit.NSPopover.Behavior.transient`.
+    pub const TRANSIENT: NsPopoverBehavior = NsPopoverBehavior(1);
 
-    /// `AppKit.NSPrintInfo.takeSettings(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeSettings(from:)"))]
-    pub fn take_settings(&self, in_pdf_info: &NspdfInfo) {
-        let _ = in_pdf_info;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPrintInfo.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
+    /// `AppKit.NSPopover.Behavior.semitransient`.
+    pub const SEMITRANSIENT: NsPopoverBehavior = NsPopoverBehavior(2);
 }
 
-/// `AppKit.NSPrintInfo.AttributeKey`.
+/// `AppKit.NSPopover.CloseReason`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSPrintInfo.AttributeKey")
+    rydshift_tool::apple(structure = "AppKit.NSPopover.CloseReason")
 )]
-pub struct NsPrintInfoAttributeKey {
+pub struct NsPopoverCloseReason {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsPrintInfoAttributeKey {
+impl Clone for NsPopoverCloseReason {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsPrintInfoAttributeKey {
-    /// `AppKit.NSPrintInfo.AttributeKey.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> NsPrintInfoAttributeKey {
+impl NsPopoverCloseReason {
+    /// `AppKit.NSPopover.CloseReason.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
+    pub fn with_raw_value(main: MainThread, raw_value: &str) -> NsPopoverCloseReason {
         let _ = raw_value;
-        platform.never()
+        main.never()
     }
 
-    /// `AppKit.NSPrintInfo.AttributeKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsPrintInfoAttributeKey {
-        let _ = raw_value;
-        platform.never()
+    /// `AppKit.NSPopover.CloseReason.standard`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "standard", main_actor)
+    )]
+    pub fn standard(main: MainThread) -> NsPopoverCloseReason {
+        main.never()
     }
 
-    /// `AppKit.NSPrintInfo.AttributeKey.paperName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "paperName"))]
-    pub fn paper_name(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrintInfo.AttributeKey.paperSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "paperSize"))]
-    pub fn paper_size(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrintInfo.AttributeKey.orientation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "orientation"))]
-    pub fn orientation(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrintInfo.AttributeKey.scalingFactor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "scalingFactor"))]
-    pub fn scaling_factor(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrintInfo.AttributeKey.leftMargin`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "leftMargin"))]
-    pub fn left_margin(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrintInfo.AttributeKey.rightMargin`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rightMargin"))]
-    pub fn right_margin(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrintInfo.AttributeKey.topMargin`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "topMargin"))]
-    pub fn top_margin(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrintInfo.AttributeKey.bottomMargin`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bottomMargin"))]
-    pub fn bottom_margin(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
+    /// `AppKit.NSPopover.CloseReason.detachToWindow`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "detachToWindow", main_actor)
+    )]
+    pub fn detach_to_window(main: MainThread) -> NsPopoverCloseReason {
+        main.never()
     }
 }
 
-impl NsPrintInfoAttributeKey {
-    /// `AppKit.NSPrintInfo.AttributeKey.horizontallyCentered`.
+/// `any AppKit.NSPopoverDelegate`.
+#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSPopoverDelegate"))]
+pub struct AnyNsPopoverDelegate {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsPopoverDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsPopoverDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsPopoverDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyNsPopoverDelegate {
+    /// An object that conforms to `AppKit.NSPopoverDelegate` by `value`'s impl of `NsPopoverDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsPopoverDelegate>(main: MainThread, value: T) -> AnyNsPopoverDelegate {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `AppKit.NSPopoverDelegate`, which a type conforms to through an adapter: `AnyNsPopoverDelegate::new`.
+#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "AppKit.NSPopoverDelegate"))]
+pub trait NsPopoverDelegate: Sized + 'static {
+    /// `AppKit.NSPopoverDelegate.detachableWindow(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "detachableWindow(for:)"))]
+    fn detachable_window(&self, main: MainThread, popover: NsPopover) -> Option<NsWindow> {
+        let _ = popover;
+        main.never()
+    }
+
+    /// `AppKit.NSPopoverDelegate.popoverDidClose(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "popoverDidClose(_:)"))]
+    fn popover_did_close(&self, main: MainThread, notification: Notification) {
+        let _ = notification;
+        main.never()
+    }
+
+    /// `AppKit.NSPopoverDelegate.popoverDidDetach(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "popoverDidDetach(_:)"))]
+    fn popover_did_detach(&self, main: MainThread, popover: NsPopover) {
+        let _ = popover;
+        main.never()
+    }
+
+    /// `AppKit.NSPopoverDelegate.popoverDidShow(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "popoverDidShow(_:)"))]
+    fn popover_did_show(&self, main: MainThread, notification: Notification) {
+        let _ = notification;
+        main.never()
+    }
+
+    /// `AppKit.NSPopoverDelegate.popoverShouldClose(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "popoverShouldClose(_:)"))]
+    fn popover_should_close(&self, main: MainThread, popover: NsPopover) -> bool {
+        let _ = popover;
+        main.never()
+    }
+
+    /// `AppKit.NSPopoverDelegate.popoverShouldDetach(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "horizontallyCentered")
+        rydshift_tool::apple(requirement = "popoverShouldDetach(_:)")
     )]
-    pub fn horizontally_centered(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
+    fn popover_should_detach(&self, main: MainThread, popover: NsPopover) -> bool {
+        let _ = popover;
+        main.never()
     }
 
-    /// `AppKit.NSPrintInfo.AttributeKey.verticallyCentered`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "verticallyCentered"))]
-    pub fn vertically_centered(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
+    /// `AppKit.NSPopoverDelegate.popoverWillClose(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "popoverWillClose(_:)"))]
+    fn popover_will_close(&self, main: MainThread, notification: Notification) {
+        let _ = notification;
+        main.never()
     }
 
-    /// `AppKit.NSPrintInfo.AttributeKey.horizontalPagination`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "horizontalPagination")
-    )]
-    pub fn horizontal_pagination(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
+    /// `AppKit.NSPopoverDelegate.popoverWillShow(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "popoverWillShow(_:)"))]
+    fn popover_will_show(&self, main: MainThread, notification: Notification) {
+        let _ = notification;
+        main.never()
+    }
+}
+
+/// `AppKit.NSPopoverTouchBarItem`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSPopoverTouchBarItem", main_actor)
+)]
+pub struct NsPopoverTouchBarItem {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsPopoverTouchBarItem {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsPopoverTouchBarItem {
+    /// The value as a `AppKit.NSTouchBarItem`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_touch_bar_item(&self) -> NsTouchBarItem {
+        match self.absent {}
     }
 
-    /// `AppKit.NSPrintInfo.AttributeKey.verticalPagination`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "verticalPagination"))]
-    pub fn vertical_pagination(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `AppKit.NSPrintInfo.AttributeKey.printer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "printer"))]
-    pub fn printer(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
+    /// The value, where `object` is a `AppKit.NSPopoverTouchBarItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsPopoverTouchBarItem> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSPrintInfo.AttributeKey.copies`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "copies"))]
-    pub fn copies(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrintInfo.AttributeKey.allPages`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "allPages"))]
-    pub fn all_pages(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrintInfo.AttributeKey.firstPage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "firstPage"))]
-    pub fn first_page(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrintInfo.AttributeKey.lastPage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lastPage"))]
-    pub fn last_page(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrintInfo.AttributeKey.mustCollate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mustCollate"))]
-    pub fn must_collate(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsPopoverTouchBarItem) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

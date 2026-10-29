@@ -3,210 +3,242 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPanGestureRecognizer {
-    /// `AppKit.NSPanGestureRecognizer.buttonMask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonMask"))]
-    pub fn button_mask(&self) -> isize {
+impl NsOutlineView {
+    /// `AppKit.NSOutlineView.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsOutlineViewDelegate> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPanGestureRecognizer.buttonMask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonMask", set))]
-    pub fn set_button_mask(&self, value: isize) {
+    /// Sets `AppKit.NSOutlineView.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyNsOutlineViewDelegate>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPanGestureRecognizer.translation(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "translation(in:)"))]
-    pub fn translation(&self, view: Option<&NsView>) -> CgPoint {
-        let _ = view;
+    /// `AppKit.NSOutlineView.dataSource`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataSource"))]
+    pub fn data_source(&self) -> Option<AnyNsOutlineViewDataSource> {
         match self.absent {}
     }
 
-    /// `AppKit.NSPanGestureRecognizer.setTranslation(_:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setTranslation(_:in:)"))]
-    pub fn set_translation(&self, translation: CgPoint, view: Option<&NsView>) {
-        let _ = (translation, view);
+    /// Sets `AppKit.NSOutlineView.dataSource`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataSource", set))]
+    pub fn set_data_source(&self, value: Option<&AnyNsOutlineViewDataSource>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPanGestureRecognizer.velocity(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "velocity(in:)"))]
-    pub fn velocity(&self, view: Option<&NsView>) -> CgPoint {
-        let _ = view;
+    /// `AppKit.NSOutlineView.outlineTableColumn`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "outlineTableColumn"))]
+    pub fn outline_table_column(&self) -> Option<NsTableColumn> {
         match self.absent {}
     }
 
-    /// `AppKit.NSPanGestureRecognizer.numberOfTouchesRequired`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTouchesRequired"))]
-    pub fn number_of_touches_required(&self) -> isize {
+    /// Sets `AppKit.NSOutlineView.outlineTableColumn`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "outlineTableColumn", set))]
+    pub fn set_outline_table_column(&self, value: Option<&NsTableColumn>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPanGestureRecognizer.numberOfTouchesRequired`.
+    /// `AppKit.NSOutlineView.isExpandable(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isExpandable(_:)"))]
+    pub fn is_expandable(&self, item: Option<&NsObject>) -> bool {
+        let _ = item;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSOutlineView.numberOfChildren(ofItem:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "numberOfChildren(ofItem:)"))]
+    pub fn number_of_children(&self, item: Option<&NsObject>) -> isize {
+        let _ = item;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSOutlineView.expandItem(_:expandChildren:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "numberOfTouchesRequired", set)
+        rydshift_tool::apple(method = "expandItem(_:expandChildren:)")
     )]
-    pub fn set_number_of_touches_required(&self, value: isize) {
-        let _ = value;
+    pub fn expand_item_expand_children(&self, item: Option<&NsObject>, expand_children: bool) {
+        let _ = (item, expand_children);
         match self.absent {}
     }
 
-    /// `AppKit.NSPanGestureRecognizer.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsPanGestureRecognizer> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSPanGestureRecognizer.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsPanGestureRecognizer {
-        main.never()
-    }
-}
-
-/// `AppKit.NSPanel`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSPanel", main_actor))]
-pub struct NsPanel {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsPanel {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// `AppKit.NSOutlineView.expandItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "expandItem(_:)"))]
+    pub fn expand_item(&self, item: Option<&NsObject>) {
+        let _ = item;
         match self.absent {}
     }
 }
 
-impl NsPanel {
-    /// The value as a `AppKit.NSWindow`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_window(&self) -> NsWindow {
+impl NsOutlineView {
+    /// `AppKit.NSOutlineView.collapseItem(_:collapseChildren:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collapseItem(_:collapseChildren:)")
+    )]
+    pub fn collapse_item_collapse_children(
+        &self,
+        item: Option<&NsObject>,
+        collapse_children: bool,
+    ) {
+        let _ = (item, collapse_children);
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
+    /// `AppKit.NSOutlineView.collapseItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "collapseItem(_:)"))]
+    pub fn collapse_item(&self, item: Option<&NsObject>) {
+        let _ = item;
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `AppKit.NSOutlineView.reloadItem(_:reloadChildren:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "reloadItem(_:reloadChildren:)")
+    )]
+    pub fn reload_item_reload_children(&self, item: Option<&NsObject>, reload_children: bool) {
+        let _ = (item, reload_children);
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsPanel> {
-        let _ = object;
-        None
+    /// `AppKit.NSOutlineView.reloadItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadItem(_:)"))]
+    pub fn reload_item(&self, item: Option<&NsObject>) {
+        let _ = item;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsPanel) -> bool {
-        let _ = other;
+    /// `AppKit.NSOutlineView.childIndex(forItem:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "childIndex(forItem:)"))]
+    pub fn child_index(&self, item: &NsObject) -> isize {
+        let _ = item;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSOutlineView.row(forItem:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "row(forItem:)"))]
+    pub fn row(&self, item: Option<&NsObject>) -> isize {
+        let _ = item;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSOutlineView.level(forItem:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "level(forItem:)"))]
+    pub fn level_for_item(&self, item: Option<&NsObject>) -> isize {
+        let _ = item;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSOutlineView.level(forRow:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "level(forRow:)"))]
+    pub fn level_for_row(&self, row: isize) -> isize {
+        let _ = row;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSOutlineView.isItemExpanded(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isItemExpanded(_:)"))]
+    pub fn is_item_expanded(&self, item: Option<&NsObject>) -> bool {
+        let _ = item;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSOutlineView.indentationPerLevel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indentationPerLevel"))]
+    pub fn indentation_per_level(&self) -> f64 {
         match self.absent {}
     }
 }
 
-impl NsPanel {
-    /// `AppKit.NSPanel.isFloatingPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFloatingPanel"))]
-    pub fn is_floating_panel(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPanel.isFloatingPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFloatingPanel", set))]
-    pub fn set_is_floating_panel(&self, value: bool) {
+impl NsOutlineView {
+    /// Sets `AppKit.NSOutlineView.indentationPerLevel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indentationPerLevel", set))]
+    pub fn set_indentation_per_level(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPanel.becomesKeyOnlyIfNeeded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "becomesKeyOnlyIfNeeded"))]
-    pub fn becomes_key_only_if_needed(&self) -> bool {
+    /// `AppKit.NSOutlineView.indentationMarkerFollowsCell`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "indentationMarkerFollowsCell")
+    )]
+    pub fn indentation_marker_follows_cell(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPanel.becomesKeyOnlyIfNeeded`.
+    /// Sets `AppKit.NSOutlineView.indentationMarkerFollowsCell`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "becomesKeyOnlyIfNeeded", set)
+        rydshift_tool::apple(property = "indentationMarkerFollowsCell", set)
     )]
-    pub fn set_becomes_key_only_if_needed(&self, value: bool) {
+    pub fn set_indentation_marker_follows_cell(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPanel.worksWhenModal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "worksWhenModal"))]
-    pub fn works_when_modal(&self) -> bool {
+    /// `AppKit.NSOutlineView.autoresizesOutlineColumn`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autoresizesOutlineColumn"))]
+    pub fn autoresizes_outline_column(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPanel.worksWhenModal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "worksWhenModal", set))]
-    pub fn set_works_when_modal(&self, value: bool) {
+    /// Sets `AppKit.NSOutlineView.autoresizesOutlineColumn`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "autoresizesOutlineColumn", set)
+    )]
+    pub fn set_autoresizes_outline_column(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPanel.init(contentRect:styleMask:backing:defer:)`.
+    /// `AppKit.NSOutlineView.frameOfOutlineCell(atRow:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frameOfOutlineCell(atRow:)"))]
+    pub fn frame_of_outline_cell(&self, row: isize) -> CgRect {
+        let _ = row;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSOutlineView.setDropItem(_:dropChildIndex:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:)")
+        rydshift_tool::apple(method = "setDropItem(_:dropChildIndex:)")
     )]
-    pub fn with_content_rect_style_mask_backing_defer(
-        main: MainThread,
-        content_rect: CgRect,
-        style: NsWindowStyleMask,
-        backing_store_type: NsWindowBackingStoreType,
-        flag: bool,
-    ) -> NsPanel {
-        let _ = (content_rect, style, backing_store_type, flag);
-        main.never()
+    pub fn set_drop_item(&self, item: Option<&NsObject>, index: isize) {
+        let _ = (item, index);
+        match self.absent {}
     }
 
-    /// `AppKit.NSPanel.init(contentRect:styleMask:backing:defer:screen:)`.
+    /// `AppKit.NSOutlineView.shouldCollapseAutoExpandedItems(forDeposited:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:screen:)")
+        rydshift_tool::apple(method = "shouldCollapseAutoExpandedItems(forDeposited:)")
     )]
-    pub fn with_content_rect_style_mask_backing_defer_screen(
-        main: MainThread,
-        content_rect: CgRect,
-        style: NsWindowStyleMask,
-        backing_store_type: NsWindowBackingStoreType,
-        flag: bool,
-        screen: Option<&NsScreen>,
-    ) -> NsPanel {
-        let _ = (content_rect, style, backing_store_type, flag, screen);
-        main.never()
+    pub fn should_collapse_auto_expanded_items(&self, deposited: bool) -> bool {
+        let _ = deposited;
+        match self.absent {}
     }
 
-    /// `AppKit.NSPanel.init(contentViewController:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(contentViewController:)"))]
-    pub fn with_content_view_controller(
-        main: MainThread,
-        content_view_controller: &NsViewController,
-    ) -> NsPanel {
-        let _ = content_view_controller;
-        main.never()
+    /// `AppKit.NSOutlineView.autosaveExpandedItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosaveExpandedItems"))]
+    pub fn autosave_expanded_items(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSPanel.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsPanel {
-        main.never()
+    /// Sets `AppKit.NSOutlineView.autosaveExpandedItems`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "autosaveExpandedItems", set)
+    )]
+    pub fn set_autosave_expanded_items(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 }

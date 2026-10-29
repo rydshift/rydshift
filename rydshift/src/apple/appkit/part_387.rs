@@ -3,202 +3,244 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsSpellChecker {
-    /// `AppKit.NSSpellChecker.shared`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
-    pub fn shared(platform: Platform) -> NsSpellChecker {
-        platform.never()
+impl NsSliderAccessory {
+    /// `AppKit.NSSliderAccessory.accessibilitySelectedText()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilitySelectedText()"))]
+    pub fn accessibility_selected_text(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.sharedSpellCheckerExists`.
+    /// `AppKit.NSSliderAccessory.setAccessibilitySelectedText(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "sharedSpellCheckerExists")
+        rydshift_tool::apple(method = "setAccessibilitySelectedText(_:)")
     )]
-    pub fn shared_spell_checker_exists(platform: Platform) -> bool {
-        platform.never()
+    pub fn set_accessibility_selected_text(&self, accessibility_selected_text: Option<&str>) {
+        let _ = accessibility_selected_text;
+        match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.uniqueSpellDocumentTag()`.
+    /// `AppKit.NSSliderAccessory.accessibilitySelectedTextRange()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "uniqueSpellDocumentTag()")
+        rydshift_tool::apple(method = "accessibilitySelectedTextRange()")
     )]
-    pub fn unique_spell_document_tag(platform: Platform) -> isize {
-        platform.never()
+    pub fn accessibility_selected_text_range(&self) -> NsRange {
+        match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.checkSpelling(of:startingAt:)`.
+    /// `AppKit.NSSliderAccessory.setAccessibilitySelectedTextRange(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "checkSpelling(of:startingAt:)")
+        rydshift_tool::apple(method = "setAccessibilitySelectedTextRange(_:)")
     )]
-    pub fn check_spelling(&self, string_to_check: &str, starting_offset: isize) -> NsRange {
-        let _ = (string_to_check, starting_offset);
+    pub fn set_accessibility_selected_text_range(
+        &self,
+        accessibility_selected_text_range: NsRange,
+    ) {
+        let _ = accessibility_selected_text_range;
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.countWords(in:language:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "countWords(in:language:)"))]
-    pub fn count_words(&self, string_to_count: &str, language: Option<&str>) -> isize {
-        let _ = (string_to_count, language);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSpellChecker.userQuotesArray(forLanguage:)`.
+    /// `AppKit.NSSliderAccessory.accessibilitySelectedTextRanges()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "userQuotesArray(forLanguage:)")
+        rydshift_tool::apple(method = "accessibilitySelectedTextRanges()")
     )]
-    pub fn user_quotes_array(&self, language: &str) -> Vec<String> {
-        let _ = language;
+    pub fn accessibility_selected_text_ranges(&self) -> Option<Vec<NsValue>> {
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.updateSpellingPanel(withMisspelledWord:)`.
+    /// `AppKit.NSSliderAccessory.setAccessibilitySelectedTextRanges(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "updateSpellingPanel(withMisspelledWord:)")
+        rydshift_tool::apple(method = "setAccessibilitySelectedTextRanges(_:)")
     )]
-    pub fn update_spelling_panel(&self, word: &str) {
-        let _ = word;
+    pub fn set_accessibility_selected_text_ranges(
+        &self,
+        accessibility_selected_text_ranges: Option<&[&NsValue]>,
+    ) {
+        let _ = accessibility_selected_text_ranges;
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.spellingPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellingPanel"))]
-    pub fn spelling_panel(&self) -> NsPanel {
+    /// `AppKit.NSSliderAccessory.setAccessibilityToolbarButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityToolbarButton(_:)")
+    )]
+    pub fn set_accessibility_toolbar_button(
+        &self,
+        accessibility_toolbar_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_toolbar_button;
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.accessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView"))]
-    pub fn accessory_view(&self) -> Option<NsView> {
+    /// `AppKit.NSSliderAccessory.isAccessibilityModal()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityModal()"))]
+    pub fn is_accessibility_modal(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSSpellChecker.accessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView", set))]
-    pub fn set_accessory_view(&self, value: Option<&NsView>) {
-        let _ = value;
+    /// `AppKit.NSSliderAccessory.setAccessibilityModal(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityModal(_:)"))]
+    pub fn set_accessibility_modal(&self, accessibility_modal: bool) {
+        let _ = accessibility_modal;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityProxy(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityProxy(_:)"))]
+    pub fn set_accessibility_proxy(&self, accessibility_proxy: Option<&NsObject>) {
+        let _ = accessibility_proxy;
         match self.absent {}
     }
 }
 
-impl NsSpellChecker {
-    /// `AppKit.NSSpellChecker.substitutionsPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "substitutionsPanel"))]
-    pub fn substitutions_panel(&self) -> NsPanel {
+impl NsSliderAccessory {
+    /// `AppKit.NSSliderAccessory.isAccessibilityMain()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityMain()"))]
+    pub fn is_accessibility_main(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.substitutionsPanelAccessoryViewController`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "substitutionsPanelAccessoryViewController")
-    )]
-    pub fn substitutions_panel_accessory_view_controller(&self) -> Option<NsViewController> {
+    /// `AppKit.NSSliderAccessory.setAccessibilityMain(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityMain(_:)"))]
+    pub fn set_accessibility_main(&self, accessibility_main: bool) {
+        let _ = accessibility_main;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSSpellChecker.substitutionsPanelAccessoryViewController`.
+    /// `AppKit.NSSliderAccessory.setAccessibilityFullScreenButton(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "substitutionsPanelAccessoryViewController", set)
+        rydshift_tool::apple(method = "setAccessibilityFullScreenButton(_:)")
     )]
-    pub fn set_substitutions_panel_accessory_view_controller(
+    pub fn set_accessibility_full_screen_button(
         &self,
-        value: Option<&NsViewController>,
+        accessibility_full_screen_button: Option<&NsObject>,
     ) {
-        let _ = value;
+        let _ = accessibility_full_screen_button;
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.updatePanels()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updatePanels()"))]
-    pub fn update_panels(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSpellChecker.ignoreWord(_:inSpellDocumentWithTag:)`.
+    /// `AppKit.NSSliderAccessory.setAccessibilityGrowArea(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "ignoreWord(_:inSpellDocumentWithTag:)")
+        rydshift_tool::apple(method = "setAccessibilityGrowArea(_:)")
     )]
-    pub fn ignore_word(&self, word_to_ignore: &str, tag: isize) {
-        let _ = (word_to_ignore, tag);
+    pub fn set_accessibility_grow_area(&self, accessibility_grow_area: Option<&NsObject>) {
+        let _ = accessibility_grow_area;
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.ignoredWords(inSpellDocumentWithTag:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "ignoredWords(inSpellDocumentWithTag:)")
-    )]
-    pub fn ignored_words(&self, tag: isize) -> Option<Vec<String>> {
-        let _ = tag;
+    /// `AppKit.NSSliderAccessory.accessibilityDocument()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityDocument()"))]
+    pub fn accessibility_document(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.setIgnoredWords(_:inSpellDocumentWithTag:)`.
+    /// `AppKit.NSSliderAccessory.setAccessibilityDocument(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setIgnoredWords(_:inSpellDocumentWithTag:)")
+        rydshift_tool::apple(method = "setAccessibilityDocument(_:)")
     )]
-    pub fn set_ignored_words(&self, words: &[&str], tag: isize) {
-        let _ = (words, tag);
+    pub fn set_accessibility_document(&self, accessibility_document: Option<&str>) {
+        let _ = accessibility_document;
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.guesses(forWordRange:in:language:inSpellDocumentWithTag:)`.
+    /// `AppKit.NSSliderAccessory.setAccessibilityDefaultButton(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "guesses(forWordRange:in:language:inSpellDocumentWithTag:)")
+        rydshift_tool::apple(method = "setAccessibilityDefaultButton(_:)")
     )]
-    pub fn guesses(
+    pub fn set_accessibility_default_button(
         &self,
-        range: NsRange,
-        string: &str,
-        language: Option<&str>,
-        tag: isize,
-    ) -> Option<Vec<String>> {
-        let _ = (range, string, language, tag);
+        accessibility_default_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_default_button;
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.correction(forWordRange:in:language:inSpellDocumentWithTag:)`.
+    /// `AppKit.NSSliderAccessory.setAccessibilityCloseButton(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "correction(forWordRange:in:language:inSpellDocumentWithTag:)"
-        )
+        rydshift_tool::apple(method = "setAccessibilityCloseButton(_:)")
     )]
-    pub fn correction(
-        &self,
-        range: NsRange,
-        string: &str,
-        language: &str,
-        tag: isize,
-    ) -> Option<String> {
-        let _ = (range, string, language, tag);
+    pub fn set_accessibility_close_button(&self, accessibility_close_button: Option<&NsObject>) {
+        let _ = accessibility_close_button;
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.completions(forPartialWordRange:in:language:inSpellDocumentWithTag:)`.
+    /// `AppKit.NSSliderAccessory.setAccessibilityZoomButton(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "completions(forPartialWordRange:in:language:inSpellDocumentWithTag:)"
-        )
+        rydshift_tool::apple(method = "setAccessibilityZoomButton(_:)")
     )]
-    pub fn completions(
+    pub fn set_accessibility_zoom_button(&self, accessibility_zoom_button: Option<&NsObject>) {
+        let _ = accessibility_zoom_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityMinimizeButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMinimizeButton(_:)")
+    )]
+    pub fn set_accessibility_minimize_button(
         &self,
-        range: NsRange,
-        string: &str,
-        language: Option<&str>,
-        tag: isize,
-    ) -> Option<Vec<String>> {
-        let _ = (range, string, language, tag);
+        accessibility_minimize_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_minimize_button;
+        match self.absent {}
+    }
+}
+
+impl NsSliderAccessory {
+    /// `AppKit.NSSliderAccessory.isAccessibilityMinimized()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityMinimized()"))]
+    pub fn is_accessibility_minimized(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityMinimized(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMinimized(_:)")
+    )]
+    pub fn set_accessibility_minimized(&self, accessibility_minimized: bool) {
+        let _ = accessibility_minimized;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.accessibilityCustomActions()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityCustomActions()")
+    )]
+    pub fn accessibility_custom_actions(&self) -> Option<Vec<NsAccessibilityCustomAction>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityCustomActions(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityCustomActions(_:)")
+    )]
+    pub fn set_accessibility_custom_actions(
+        &self,
+        accessibility_custom_actions: Option<&[&NsAccessibilityCustomAction]>,
+    ) {
+        let _ = accessibility_custom_actions;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 }

@@ -3,212 +3,197 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsMatrix {
-    /// `AppKit.NSMatrix.drawsCellBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsCellBackground"))]
-    pub fn draws_cell_background(&self) -> bool {
+impl NsLevelIndicator {
+    /// `AppKit.NSLevelIndicator.criticalValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "criticalValue"))]
+    pub fn critical_value(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSMatrix.drawsCellBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsCellBackground", set))]
-    pub fn set_draws_cell_background(&self, value: bool) {
+    /// Sets `AppKit.NSLevelIndicator.criticalValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "criticalValue", set))]
+    pub fn set_critical_value(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.drawsBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground"))]
-    pub fn draws_background(&self) -> bool {
+    /// `AppKit.NSLevelIndicator.tickMarkPosition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tickMarkPosition"))]
+    pub fn tick_mark_position(&self) -> NsSliderTickMarkPosition {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSMatrix.drawsBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground", set))]
-    pub fn set_draws_background(&self, value: bool) {
+    /// Sets `AppKit.NSLevelIndicator.tickMarkPosition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tickMarkPosition", set))]
+    pub fn set_tick_mark_position(&self, value: NsSliderTickMarkPosition) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.setState(_:atRow:column:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setState(_:atRow:column:)"))]
-    pub fn set_state(&self, value: isize, row: isize, col: isize) {
-        let _ = (value, row, col);
+    /// `AppKit.NSLevelIndicator.numberOfTickMarks`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTickMarks"))]
+    pub fn number_of_tick_marks(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.numberOfRows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfRows"))]
-    pub fn number_of_rows(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.numberOfColumns`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfColumns"))]
-    pub fn number_of_columns(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.cell(atRow:column:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cell(atRow:column:)"))]
-    pub fn cell_at_row_column(&self, row: isize, col: isize) -> Option<NsCell> {
-        let _ = (row, col);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.cellFrame(atRow:column:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cellFrame(atRow:column:)"))]
-    pub fn cell_frame(&self, row: isize, col: isize) -> CgRect {
-        let _ = (row, col);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.renewRows(_:columns:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "renewRows(_:columns:)"))]
-    pub fn renew_rows(&self, new_rows: isize, new_cols: isize) {
-        let _ = (new_rows, new_cols);
-        match self.absent {}
-    }
-}
-
-impl NsMatrix {
-    /// `AppKit.NSMatrix.putCell(_:atRow:column:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "putCell(_:atRow:column:)"))]
-    pub fn put_cell(&self, new_cell: &NsCell, row: isize, col: isize) {
-        let _ = (new_cell, row, col);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.addRow()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addRow()"))]
-    pub fn add_row(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.addRow(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addRow(with:)"))]
-    pub fn add_row_with(&self, new_cells: &[&NsCell]) {
-        let _ = new_cells;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.insertRow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertRow(_:)"))]
-    pub fn insert_row(&self, row: isize) {
-        let _ = row;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.insertRow(_:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertRow(_:with:)"))]
-    pub fn insert_row_with(&self, row: isize, new_cells: Option<&[&NsCell]>) {
-        let _ = (row, new_cells);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.removeRow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeRow(_:)"))]
-    pub fn remove_row(&self, row: isize) {
-        let _ = row;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.addColumn()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addColumn()"))]
-    pub fn add_column(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.addColumn(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addColumn(with:)"))]
-    pub fn add_column_with(&self, new_cells: &[&NsCell]) {
-        let _ = new_cells;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.insertColumn(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertColumn(_:)"))]
-    pub fn insert_column(&self, column: isize) {
-        let _ = column;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.insertColumn(_:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertColumn(_:with:)"))]
-    pub fn insert_column_with(&self, column: isize, new_cells: Option<&[&NsCell]>) {
-        let _ = (column, new_cells);
-        match self.absent {}
-    }
-}
-
-impl NsMatrix {
-    /// `AppKit.NSMatrix.removeColumn(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeColumn(_:)"))]
-    pub fn remove_column(&self, col: isize) {
-        let _ = col;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.cell(withTag:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cell(withTag:)"))]
-    pub fn cell_with_tag(&self, tag: isize) -> Option<NsCell> {
-        let _ = tag;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.autosizesCells`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosizesCells"))]
-    pub fn autosizes_cells(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMatrix.autosizesCells`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosizesCells", set))]
-    pub fn set_autosizes_cells(&self, value: bool) {
+    /// Sets `AppKit.NSLevelIndicator.numberOfTickMarks`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTickMarks", set))]
+    pub fn set_number_of_tick_marks(&self, value: isize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.sizeToCells()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeToCells()"))]
-    pub fn size_to_cells(&self) {
+    /// `AppKit.NSLevelIndicator.numberOfMajorTickMarks`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfMajorTickMarks"))]
+    pub fn number_of_major_tick_marks(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.setValidateSize(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setValidateSize(_:)"))]
-    pub fn set_validate_size(&self, flag: bool) {
-        let _ = flag;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.drawCell(atRow:column:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawCell(atRow:column:)"))]
-    pub fn draw_cell(&self, row: isize, col: isize) {
-        let _ = (row, col);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.highlightCell(_:atRow:column:)`.
+    /// Sets `AppKit.NSLevelIndicator.numberOfMajorTickMarks`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "highlightCell(_:atRow:column:)")
+        rydshift_tool::apple(property = "numberOfMajorTickMarks", set)
     )]
-    pub fn highlight_cell(&self, flag: bool, row: isize, col: isize) {
-        let _ = (flag, row, col);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.isAutoscroll`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAutoscroll"))]
-    pub fn is_autoscroll(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMatrix.isAutoscroll`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAutoscroll", set))]
-    pub fn set_is_autoscroll(&self, value: bool) {
+    pub fn set_number_of_major_tick_marks(&self, value: isize) {
         let _ = value;
         match self.absent {}
+    }
+
+    /// `AppKit.NSLevelIndicator.tickMarkValue(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tickMarkValue(at:)"))]
+    pub fn tick_mark_value(&self, index: isize) -> f64 {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLevelIndicator.rectOfTickMark(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rectOfTickMark(at:)"))]
+    pub fn rect_of_tick_mark(&self, index: isize) -> CgRect {
+        let _ = index;
+        match self.absent {}
+    }
+}
+
+impl NsLevelIndicator {
+    /// `AppKit.NSLevelIndicator.fillColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fillColor"))]
+    pub fn fill_color(&self) -> Option<NsColor> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSLevelIndicator.fillColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fillColor", set))]
+    pub fn set_fill_color(&self, value: Option<&NsColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLevelIndicator.warningFillColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "warningFillColor"))]
+    pub fn warning_fill_color(&self) -> Option<NsColor> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSLevelIndicator.warningFillColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "warningFillColor", set))]
+    pub fn set_warning_fill_color(&self, value: Option<&NsColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLevelIndicator.criticalFillColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "criticalFillColor"))]
+    pub fn critical_fill_color(&self) -> Option<NsColor> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSLevelIndicator.criticalFillColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "criticalFillColor", set))]
+    pub fn set_critical_fill_color(&self, value: Option<&NsColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLevelIndicator.drawsTieredCapacityLevels`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsTieredCapacityLevels"))]
+    pub fn draws_tiered_capacity_levels(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSLevelIndicator.drawsTieredCapacityLevels`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "drawsTieredCapacityLevels", set)
+    )]
+    pub fn set_draws_tiered_capacity_levels(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLevelIndicator.placeholderVisibility`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "placeholderVisibility"))]
+    pub fn placeholder_visibility(&self) -> NsLevelIndicatorPlaceholderVisibility {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSLevelIndicator.placeholderVisibility`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "placeholderVisibility", set)
+    )]
+    pub fn set_placeholder_visibility(&self, value: NsLevelIndicatorPlaceholderVisibility) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsLevelIndicator {
+    /// `AppKit.NSLevelIndicator.ratingImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ratingImage"))]
+    pub fn rating_image(&self) -> Option<NsImage> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSLevelIndicator.ratingImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ratingImage", set))]
+    pub fn set_rating_image(&self, value: Option<&NsImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLevelIndicator.ratingPlaceholderImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ratingPlaceholderImage"))]
+    pub fn rating_placeholder_image(&self) -> Option<NsImage> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSLevelIndicator.ratingPlaceholderImage`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "ratingPlaceholderImage", set)
+    )]
+    pub fn set_rating_placeholder_image(&self, value: Option<&NsImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLevelIndicator.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsLevelIndicator {
+        let _ = frame_rect;
+        main.never()
+    }
+
+    /// `AppKit.NSLevelIndicator.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsLevelIndicator> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSLevelIndicator.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsLevelIndicator {
+        main.never()
     }
 }

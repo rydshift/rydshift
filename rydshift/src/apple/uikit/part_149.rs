@@ -3,222 +3,184 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiContentUnavailableConfiguration {
-    /// `UIKit.UIContentUnavailableConfiguration.empty()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "empty()"))]
-    pub fn empty(platform: Platform) -> UiContentUnavailableConfiguration {
-        platform.never()
+impl UiColorPickerViewController {
+    /// `UIKit.UIColorPickerViewController.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiColorPickerViewController {
+        main.never()
     }
 
-    /// `UIKit.UIContentUnavailableConfiguration.loading()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "loading()"))]
-    pub fn loading(platform: Platform) -> UiContentUnavailableConfiguration {
-        platform.never()
+    /// `UIKit.UIColorPickerViewController.init(nibName:bundle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
+    pub fn with_nib_name_bundle(
+        main: MainThread,
+        nib_name_or_nil: Option<&str>,
+        nib_bundle_or_nil: Option<&Bundle>,
+    ) -> UiColorPickerViewController {
+        let _ = (nib_name_or_nil, nib_bundle_or_nil);
+        main.never()
     }
 
-    /// `UIKit.UIContentUnavailableConfiguration.search()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "search()"))]
-    pub fn search(platform: Platform) -> UiContentUnavailableConfiguration {
-        platform.never()
+    /// `UIKit.UIColorPickerViewController.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiColorPickerViewController> {
+        let _ = coder;
+        main.never()
     }
+}
 
-    /// `UIKit.UIContentUnavailableConfiguration.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
+/// `any UIKit.UIColorPickerViewControllerDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIColorPickerViewControllerDelegate", main_actor)
+)]
+pub struct AnyUiColorPickerViewControllerDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// Sets `UIKit.UIContentUnavailableConfiguration.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
-    pub fn set_image(&mut self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContentUnavailableConfiguration.imageProperties`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageProperties"))]
-    pub fn image_properties(&self) -> UiContentUnavailableConfigurationImageProperties {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIContentUnavailableConfiguration.imageProperties`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageProperties", set))]
-    pub fn set_image_properties(
-        &mut self,
-        value: &UiContentUnavailableConfigurationImageProperties,
-    ) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContentUnavailableConfiguration.text`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text"))]
-    pub fn text(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIContentUnavailableConfiguration.text`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text", set))]
-    pub fn set_text(&mut self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContentUnavailableConfiguration.attributedText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText"))]
-    pub fn attributed_text(&self) -> Option<NsAttributedString> {
+impl Clone for AnyUiColorPickerViewControllerDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiContentUnavailableConfiguration {
-    /// Sets `UIKit.UIContentUnavailableConfiguration.attributedText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText", set))]
-    pub fn set_attributed_text(&mut self, value: Option<&NsAttributedString>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContentUnavailableConfiguration.textProperties`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textProperties"))]
-    pub fn text_properties(&self) -> UiContentUnavailableConfigurationTextProperties {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIContentUnavailableConfiguration.textProperties`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textProperties", set))]
-    pub fn set_text_properties(&mut self, value: &UiContentUnavailableConfigurationTextProperties) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContentUnavailableConfiguration.secondaryText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryText"))]
-    pub fn secondary_text(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIContentUnavailableConfiguration.secondaryText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryText", set))]
-    pub fn set_secondary_text(&mut self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContentUnavailableConfiguration.secondaryAttributedText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryAttributedText"))]
-    pub fn secondary_attributed_text(&self) -> Option<NsAttributedString> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIContentUnavailableConfiguration.secondaryAttributedText`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "secondaryAttributedText", set)
-    )]
-    pub fn set_secondary_attributed_text(&mut self, value: Option<&NsAttributedString>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContentUnavailableConfiguration.secondaryTextProperties`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryTextProperties"))]
-    pub fn secondary_text_properties(&self) -> UiContentUnavailableConfigurationTextProperties {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIContentUnavailableConfiguration.secondaryTextProperties`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "secondaryTextProperties", set)
-    )]
-    pub fn set_secondary_text_properties(
-        &mut self,
-        value: &UiContentUnavailableConfigurationTextProperties,
-    ) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContentUnavailableConfiguration.button`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "button"))]
-    pub fn button(&self) -> UiButtonConfiguration {
+impl AnyUiColorPickerViewControllerDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiColorPickerViewControllerDelegate) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl UiContentUnavailableConfiguration {
-    /// Sets `UIKit.UIContentUnavailableConfiguration.button`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "button", set))]
-    pub fn set_button(&mut self, value: &UiButtonConfiguration) {
+impl AnyUiColorPickerViewControllerDelegate {
+    /// An object that conforms to `UIKit.UIColorPickerViewControllerDelegate` by `value`'s impl of `UiColorPickerViewControllerDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiColorPickerViewControllerDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiColorPickerViewControllerDelegate {
         let _ = value;
-        match self.absent {}
+        main.never()
     }
+}
 
-    /// `UIKit.UIContentUnavailableConfiguration.buttonProperties`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonProperties"))]
-    pub fn button_properties(&self) -> UiContentUnavailableConfigurationButtonProperties {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIContentUnavailableConfiguration.buttonProperties`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonProperties", set))]
-    pub fn set_button_properties(
-        &mut self,
-        value: &UiContentUnavailableConfigurationButtonProperties,
-    ) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContentUnavailableConfiguration.secondaryButton`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryButton"))]
-    pub fn secondary_button(&self) -> UiButtonConfiguration {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIContentUnavailableConfiguration.secondaryButton`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryButton", set))]
-    pub fn set_secondary_button(&mut self, value: &UiButtonConfiguration) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContentUnavailableConfiguration.secondaryButtonProperties`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryButtonProperties"))]
-    pub fn secondary_button_properties(&self) -> UiContentUnavailableConfigurationButtonProperties {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIContentUnavailableConfiguration.secondaryButtonProperties`.
+/// `UIKit.UIColorPickerViewControllerDelegate`, which a type conforms to through an adapter: `AnyUiColorPickerViewControllerDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "UIKit.UIColorPickerViewControllerDelegate")
+)]
+pub trait UiColorPickerViewControllerDelegate: Sized + 'static {
+    /// `UIKit.UIColorPickerViewControllerDelegate.colorPickerViewController(_:didSelect:continuously:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "secondaryButtonProperties", set)
+        rydshift_tool::apple(requirement = "colorPickerViewController(_:didSelect:continuously:)")
     )]
-    pub fn set_secondary_button_properties(
-        &mut self,
-        value: &UiContentUnavailableConfigurationButtonProperties,
+    fn color_picker_view_controller(
+        &self,
+        main: MainThread,
+        view_controller: UiColorPickerViewController,
+        color: UiColor,
+        continuously: bool,
     ) {
-        let _ = value;
+        let _ = (view_controller, color, continuously);
+        main.never()
+    }
+
+    /// `UIKit.UIColorPickerViewControllerDelegate.colorPickerViewControllerDidFinish(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "colorPickerViewControllerDidFinish(_:)")
+    )]
+    fn color_picker_view_controller_did_finish(
+        &self,
+        main: MainThread,
+        view_controller: UiColorPickerViewController,
+    ) {
+        let _ = view_controller;
+        main.never()
+    }
+}
+
+/// `UIKit.UIColor.Prominence`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIColor.Prominence"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiColorProminence(pub isize);
+
+impl UiColorProminence {
+    /// `UIKit.UIColor.Prominence.primary`.
+    pub const PRIMARY: UiColorProminence = UiColorProminence(0);
+
+    /// `UIKit.UIColor.Prominence.secondary`.
+    pub const SECONDARY: UiColorProminence = UiColorProminence(1);
+
+    /// `UIKit.UIColor.Prominence.tertiary`.
+    pub const TERTIARY: UiColorProminence = UiColorProminence(2);
+
+    /// `UIKit.UIColor.Prominence.quaternary`.
+    pub const QUATERNARY: UiColorProminence = UiColorProminence(3);
+}
+
+/// `UIKit.UIColorWell`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIColorWell", main_actor)
+)]
+pub struct UiColorWell {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiColorWell {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiColorWell {
+    /// The value as a `UIKit.UIControl`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_control(&self) -> UiControl {
         match self.absent {}
     }
 
-    /// `UIKit.UIContentUnavailableConfiguration.alignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment"))]
-    pub fn alignment(&self) -> UiContentUnavailableConfigurationAlignment {
+    /// The value as a `UIKit.UIView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view(&self) -> UiView {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIContentUnavailableConfiguration.alignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment", set))]
-    pub fn set_alignment(&mut self, value: UiContentUnavailableConfigurationAlignment) {
-        let _ = value;
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
         match self.absent {}
     }
 
-    /// `UIKit.UIContentUnavailableConfiguration.directionalLayoutMargins`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "directionalLayoutMargins"))]
-    pub fn directional_layout_margins(&self) -> NsDirectionalEdgeInsets {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UIColorWell`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiColorWell> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiColorWell) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

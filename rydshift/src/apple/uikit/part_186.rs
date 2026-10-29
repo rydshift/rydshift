@@ -3,53 +3,160 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiFeedbackGenerator {
-    /// `UIKit.UIFeedbackGenerator.init(view:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:)"))]
-    pub fn with_view(main: MainThread, view: &UiView) -> UiFeedbackGenerator {
+impl UiDynamicAnimator {
+    /// `UIKit.UIDynamicAnimator.init(referenceView:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(referenceView:)"))]
+    pub fn with_reference_view(platform: Platform, view: &UiView) -> UiDynamicAnimator {
         let _ = view;
-        main.never()
+        platform.never()
     }
 
-    /// `UIKit.UIFeedbackGenerator.prepare()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepare()"))]
-    pub fn prepare(&self) {
+    /// `UIKit.UIDynamicAnimator.addBehavior(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addBehavior(_:)"))]
+    pub fn add_behavior(&self, behavior: &UiDynamicBehavior) {
+        let _ = behavior;
         match self.absent {}
     }
 
-    /// `UIKit.UIFeedbackGenerator.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
-    pub fn view(&self) -> Option<UiView> {
+    /// `UIKit.UIDynamicAnimator.removeBehavior(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeBehavior(_:)"))]
+    pub fn remove_behavior(&self, behavior: &UiDynamicBehavior) {
+        let _ = behavior;
         match self.absent {}
     }
 
-    /// `UIKit.UIFeedbackGenerator.willMove(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(to:)"))]
-    pub fn will_move(&self, view: Option<&UiView>) {
-        let _ = view;
+    /// `UIKit.UIDynamicAnimator.removeAllBehaviors()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllBehaviors()"))]
+    pub fn remove_all_behaviors(&self) {
         match self.absent {}
     }
 
-    /// `UIKit.UIFeedbackGenerator.didMove(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMove(to:)"))]
-    pub fn did_move(&self, view: Option<&UiView>) {
-        let _ = view;
+    /// `UIKit.UIDynamicAnimator.referenceView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "referenceView"))]
+    pub fn reference_view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDynamicAnimator.behaviors`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "behaviors"))]
+    pub fn behaviors(&self) -> Vec<UiDynamicBehavior> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDynamicAnimator.items(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "items(in:)"))]
+    pub fn items(&self, rect: CgRect) -> Vec<AnyUiDynamicItem> {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDynamicAnimator.updateItem(usingCurrentState:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "updateItem(usingCurrentState:)")
+    )]
+    pub fn update_item(&self, item: &AnyUiDynamicItem) {
+        let _ = item;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDynamicAnimator.isRunning`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRunning"))]
+    pub fn is_running(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDynamicAnimator.elapsedTime`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "elapsedTime"))]
+    pub fn elapsed_time(&self) -> f64 {
         match self.absent {}
     }
 }
 
-/// `UIKit.UIFieldBehavior`.
+impl UiDynamicAnimator {
+    /// `UIKit.UIDynamicAnimator.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiDynamicAnimatorDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDynamicAnimator.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiDynamicAnimatorDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDynamicAnimator.init(collectionViewLayout:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(collectionViewLayout:)"))]
+    pub fn with_collection_view_layout(
+        platform: Platform,
+        layout: &UiCollectionViewLayout,
+    ) -> UiDynamicAnimator {
+        let _ = layout;
+        platform.never()
+    }
+
+    /// `UIKit.UIDynamicAnimator.layoutAttributesForCell(at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "layoutAttributesForCell(at:)")
+    )]
+    pub fn layout_attributes_for_cell(
+        &self,
+        index_path: &IndexPath,
+    ) -> Option<UiCollectionViewLayoutAttributes> {
+        let _ = index_path;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDynamicAnimator.layoutAttributesForSupplementaryView(ofKind:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "layoutAttributesForSupplementaryView(ofKind:at:)")
+    )]
+    pub fn layout_attributes_for_supplementary_view(
+        &self,
+        kind: &str,
+        index_path: &IndexPath,
+    ) -> Option<UiCollectionViewLayoutAttributes> {
+        let _ = (kind, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDynamicAnimator.layoutAttributesForDecorationView(ofKind:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "layoutAttributesForDecorationView(ofKind:at:)")
+    )]
+    pub fn layout_attributes_for_decoration_view(
+        &self,
+        decoration_view_kind: &str,
+        index_path: &IndexPath,
+    ) -> Option<UiCollectionViewLayoutAttributes> {
+        let _ = (decoration_view_kind, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDynamicAnimator.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiDynamicAnimator {
+        platform.never()
+    }
+}
+
+/// `any UIKit.UIDynamicAnimatorDelegate`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIFieldBehavior", main_actor)
+    rydshift_tool::apple(protocol = "UIKit.UIDynamicAnimatorDelegate", main_actor)
 )]
-pub struct UiFieldBehavior {
+pub struct AnyUiDynamicAnimatorDelegate {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiFieldBehavior {
+impl Clone for AnyUiDynamicAnimatorDelegate {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -57,101 +164,51 @@ impl Clone for UiFieldBehavior {
     }
 }
 
-impl UiFieldBehavior {
-    /// The value as a `UIKit.UIDynamicBehavior`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_dynamic_behavior(&self) -> UiDynamicBehavior {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIFieldBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiFieldBehavior> {
-        let _ = object;
-        None
-    }
-
+impl AnyUiDynamicAnimatorDelegate {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiFieldBehavior) -> bool {
+    pub fn identical(&self, other: &AnyUiDynamicAnimatorDelegate) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-/// What `UIKit.UIFieldBehavior.field(evaluationBlock:)` calls.
-pub type UiFieldBehaviorFieldBlock =
-    Box<dyn FnMut(UiFieldBehavior, CgPoint, CgVector, f64, f64, f64) -> CgVector>;
-
-impl UiFieldBehavior {
-    /// `UIKit.UIFieldBehavior.addItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addItem(_:)"))]
-    pub fn add_item(&self, item: &AnyUiDynamicItem) {
-        let _ = item;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFieldBehavior.removeItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeItem(_:)"))]
-    pub fn remove_item(&self, item: &AnyUiDynamicItem) {
-        let _ = item;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFieldBehavior.items`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "items"))]
-    pub fn items(&self) -> Vec<AnyUiDynamicItem> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFieldBehavior.position`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "position"))]
-    pub fn position(&self) -> CgPoint {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIFieldBehavior.position`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "position", set))]
-    pub fn set_position(&self, value: CgPoint) {
+impl AnyUiDynamicAnimatorDelegate {
+    /// An object that conforms to `UIKit.UIDynamicAnimatorDelegate` by `value`'s impl of `UiDynamicAnimatorDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiDynamicAnimatorDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiDynamicAnimatorDelegate {
         let _ = value;
-        match self.absent {}
+        main.never()
+    }
+}
+
+/// `UIKit.UIDynamicAnimatorDelegate`, which a type conforms to through an adapter: `AnyUiDynamicAnimatorDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "UIKit.UIDynamicAnimatorDelegate")
+)]
+pub trait UiDynamicAnimatorDelegate: Sized + 'static {
+    /// `UIKit.UIDynamicAnimatorDelegate.dynamicAnimatorDidPause(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "dynamicAnimatorDidPause(_:)")
+    )]
+    fn dynamic_animator_did_pause(&self, main: MainThread, animator: UiDynamicAnimator) {
+        let _ = animator;
+        main.never()
     }
 
-    /// `UIKit.UIFieldBehavior.region`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "region"))]
-    pub fn region(&self) -> UiRegion {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIFieldBehavior.region`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "region", set))]
-    pub fn set_region(&self, value: &UiRegion) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFieldBehavior.strength`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strength"))]
-    pub fn strength(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIFieldBehavior.strength`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strength", set))]
-    pub fn set_strength(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFieldBehavior.falloff`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "falloff"))]
-    pub fn falloff(&self) -> f64 {
-        match self.absent {}
+    /// `UIKit.UIDynamicAnimatorDelegate.dynamicAnimatorWillResume(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "dynamicAnimatorWillResume(_:)")
+    )]
+    fn dynamic_animator_will_resume(&self, main: MainThread, animator: UiDynamicAnimator) {
+        let _ = animator;
+        main.never()
     }
 }

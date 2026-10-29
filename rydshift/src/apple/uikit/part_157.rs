@@ -3,245 +3,177 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiControl {
-    /// `UIKit.UIControl.isContextMenuInteractionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isContextMenuInteractionEnabled")
-    )]
-    pub fn is_context_menu_interaction_enabled(&self) -> bool {
+impl UiContentUnavailableConfigurationTextProperties {
+    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
+    pub fn font(&self) -> UiFont {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIControl.isContextMenuInteractionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isContextMenuInteractionEnabled", set)
-    )]
-    pub fn set_is_context_menu_interaction_enabled(&self, value: bool) {
+    /// Sets `UIKit.UIContentUnavailableConfiguration.TextProperties.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
+    pub fn set_font(&mut self, value: &UiFont) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.showsMenuAsPrimaryAction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsMenuAsPrimaryAction"))]
-    pub fn shows_menu_as_primary_action(&self) -> bool {
+    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.color`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color"))]
+    pub fn color(&self) -> UiColor {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIControl.showsMenuAsPrimaryAction`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "showsMenuAsPrimaryAction", set)
-    )]
-    pub fn set_shows_menu_as_primary_action(&self, value: bool) {
+    /// Sets `UIKit.UIContentUnavailableConfiguration.TextProperties.color`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color", set))]
+    pub fn set_color(&mut self, value: &UiColor) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.menuAttachmentPoint(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "menuAttachmentPoint(for:)"))]
-    pub fn menu_attachment_point(&self, configuration: &UiContextMenuConfiguration) -> CgPoint {
-        let _ = configuration;
+    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.lineBreakMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode"))]
+    pub fn line_break_mode(&self) -> NsLineBreakMode {
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.toolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTip"))]
-    pub fn tool_tip(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIControl.toolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTip", set))]
-    pub fn set_tool_tip(&self, value: Option<&str>) {
+    /// Sets `UIKit.UIContentUnavailableConfiguration.TextProperties.lineBreakMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode", set))]
+    pub fn set_line_break_mode(&mut self, value: NsLineBreakMode) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.toolTipInteraction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTipInteraction"))]
-    pub fn tool_tip_interaction(&self) -> Option<UiToolTipInteraction> {
+    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.numberOfLines`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfLines"))]
+    pub fn number_of_lines(&self) -> isize {
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.isSymbolAnimationEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSymbolAnimationEnabled"))]
-    pub fn is_symbol_animation_enabled(&self) -> bool {
+    /// Sets `UIKit.UIContentUnavailableConfiguration.TextProperties.numberOfLines`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfLines", set))]
+    pub fn set_number_of_lines(&mut self, value: isize) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIControl.isSymbolAnimationEnabled`.
+    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.adjustsFontSizeToFitWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "adjustsFontSizeToFitWidth"))]
+    pub fn adjusts_font_size_to_fit_width(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.TextProperties.adjustsFontSizeToFitWidth`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isSymbolAnimationEnabled", set)
+        rydshift_tool::apple(property = "adjustsFontSizeToFitWidth", set)
     )]
-    pub fn set_is_symbol_animation_enabled(&self, value: bool) {
+    pub fn set_adjusts_font_size_to_fit_width(&mut self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 }
 
-impl UiControl {
-    /// `UIKit.UIControl.contextMenuInteraction(_:configurationForMenuAtLocation:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "contextMenuInteraction(_:configurationForMenuAtLocation:)")
-    )]
-    pub fn context_menu_interaction_configuration_for_menu_at_location(
-        &self,
-        interaction: &UiContextMenuInteraction,
-        location: CgPoint,
-    ) -> Option<UiContextMenuConfiguration> {
-        let _ = (interaction, location);
+impl UiContentUnavailableConfigurationTextProperties {
+    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.minimumScaleFactor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumScaleFactor"))]
+    pub fn minimum_scale_factor(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.contextMenuInteraction(_:previewForHighlightingMenuWithConfiguration:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "contextMenuInteraction(_:previewForHighlightingMenuWithConfiguration:)"
-        )
-    )]
-    pub fn context_menu_interaction_preview_for_highlighting_menu_with_configuration(
-        &self,
-        interaction: &UiContextMenuInteraction,
-        configuration: &UiContextMenuConfiguration,
-    ) -> Option<UiTargetedPreview> {
-        let _ = (interaction, configuration);
+    /// Sets `UIKit.UIContentUnavailableConfiguration.TextProperties.minimumScaleFactor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumScaleFactor", set))]
+    pub fn set_minimum_scale_factor(&mut self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.contextMenuInteraction(_:previewForDismissingMenuWithConfiguration:)`.
+    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.allowsDefaultTighteningForTruncation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "contextMenuInteraction(_:previewForDismissingMenuWithConfiguration:)"
-        )
+        rydshift_tool::apple(property = "allowsDefaultTighteningForTruncation")
     )]
-    pub fn context_menu_interaction_preview_for_dismissing_menu_with_configuration(
-        &self,
-        interaction: &UiContextMenuInteraction,
-        configuration: &UiContextMenuConfiguration,
-    ) -> Option<UiTargetedPreview> {
-        let _ = (interaction, configuration);
+    pub fn allows_default_tightening_for_truncation(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.contextMenuInteraction(_:willDisplayMenuFor:animator:)`.
+    /// Sets `UIKit.UIContentUnavailableConfiguration.TextProperties.allowsDefaultTighteningForTruncation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "contextMenuInteraction(_:willDisplayMenuFor:animator:)")
+        rydshift_tool::apple(property = "allowsDefaultTighteningForTruncation", set)
     )]
-    pub fn context_menu_interaction_will_display_menu_for_animator(
-        &self,
-        interaction: &UiContextMenuInteraction,
-        configuration: &UiContextMenuConfiguration,
-        animator: Option<&AnyUiContextMenuInteractionAnimating>,
-    ) {
-        let _ = (interaction, configuration, animator);
+    pub fn set_allows_default_tightening_for_truncation(&mut self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.contextMenuInteraction(_:willEndFor:animator:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "contextMenuInteraction(_:willEndFor:animator:)")
-    )]
-    pub fn context_menu_interaction_will_end_for_animator(
-        &self,
-        interaction: &UiContextMenuInteraction,
-        configuration: &UiContextMenuConfiguration,
-        animator: Option<&AnyUiContextMenuInteractionAnimating>,
-    ) {
-        let _ = (interaction, configuration, animator);
+    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiControl {
-        main.never()
-    }
-
-    /// `UIKit.UIControl.contextMenuInteraction(_:configuration:highlightPreviewForItemWithIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "contextMenuInteraction(_:configuration:highlightPreviewForItemWithIdentifier:)"
-        )
-    )]
-    pub fn context_menu_interaction_configuration_highlight_preview_for_item_with_identifier(
-        &self,
-        interaction: &UiContextMenuInteraction,
-        configuration: &UiContextMenuConfiguration,
-        identifier: &AnyNsCopying,
-    ) -> Option<UiTargetedPreview> {
-        let _ = (interaction, configuration, identifier);
+    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.contextMenuInteraction(_:configuration:dismissalPreviewForItemWithIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "contextMenuInteraction(_:configuration:dismissalPreviewForItemWithIdentifier:)"
-        )
-    )]
-    pub fn context_menu_interaction_configuration_dismissal_preview_for_item_with_identifier(
-        &self,
-        interaction: &UiContextMenuInteraction,
-        configuration: &UiContextMenuConfiguration,
-        identifier: &AnyNsCopying,
-    ) -> Option<UiTargetedPreview> {
-        let _ = (interaction, configuration, identifier);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.contextMenuInteraction(_:willPerformPreviewActionForMenuWith:animator:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "contextMenuInteraction(_:willPerformPreviewActionForMenuWith:animator:)"
-        )
-    )]
-    pub fn context_menu_interaction_will_perform_preview_action_for_menu_with_animator(
-        &self,
-        interaction: &UiContextMenuInteraction,
-        configuration: &UiContextMenuConfiguration,
-        animator: &AnyUiContextMenuInteractionCommitAnimating,
-    ) {
-        let _ = (interaction, configuration, animator);
+    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
         match self.absent {}
     }
 }
 
-/// `UIKit.UIControl.ContentHorizontalAlignment`.
+/// `UIKit.UIContentUnavailableView`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIControl.ContentHorizontalAlignment")
+    rydshift_tool::apple(class = "UIKit.UIContentUnavailableView", main_actor)
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiControlContentHorizontalAlignment(pub isize);
+pub struct UiContentUnavailableView {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-impl UiControlContentHorizontalAlignment {
-    /// `UIKit.UIControl.ContentHorizontalAlignment.center`.
-    pub const CENTER: UiControlContentHorizontalAlignment = UiControlContentHorizontalAlignment(0);
+impl Clone for UiContentUnavailableView {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
 
-    /// `UIKit.UIControl.ContentHorizontalAlignment.left`.
-    pub const LEFT: UiControlContentHorizontalAlignment = UiControlContentHorizontalAlignment(1);
+impl UiContentUnavailableView {
+    /// The value as a `UIKit.UIView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view(&self) -> UiView {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIControl.ContentHorizontalAlignment.right`.
-    pub const RIGHT: UiControlContentHorizontalAlignment = UiControlContentHorizontalAlignment(2);
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIControl.ContentHorizontalAlignment.fill`.
-    pub const FILL: UiControlContentHorizontalAlignment = UiControlContentHorizontalAlignment(3);
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIControl.ContentHorizontalAlignment.leading`.
-    pub const LEADING: UiControlContentHorizontalAlignment = UiControlContentHorizontalAlignment(4);
+    /// The value, where `object` is a `UIKit.UIContentUnavailableView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiContentUnavailableView> {
+        let _ = object;
+        None
+    }
 
-    /// `UIKit.UIControl.ContentHorizontalAlignment.trailing`.
-    pub const TRAILING: UiControlContentHorizontalAlignment =
-        UiControlContentHorizontalAlignment(5);
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiContentUnavailableView) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
 }

@@ -4,194 +4,211 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsView {
-    /// `AppKit.NSView.isAccessibilityProtectedContent()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "isAccessibilityProtectedContent()")
-    )]
-    pub fn is_accessibility_protected_content(&self) -> bool {
+    /// `AppKit.NSView.setBoundsOrigin(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setBoundsOrigin(_:)"))]
+    pub fn set_bounds_origin(&self, new_origin: CgPoint) {
+        let _ = new_origin;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityProtectedContent(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityProtectedContent(_:)")
-    )]
-    pub fn set_accessibility_protected_content(&self, accessibility_protected_content: bool) {
-        let _ = accessibility_protected_content;
+    /// `AppKit.NSView.setBoundsSize(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setBoundsSize(_:)"))]
+    pub fn set_bounds_size(&self, new_size: CgSize) {
+        let _ = new_size;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityContents(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityContents(_:)")
-    )]
-    pub fn set_accessibility_contents(&self, accessibility_contents: Option<&[&NsObject]>) {
-        let _ = accessibility_contents;
+    /// `AppKit.NSView.boundsRotation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "boundsRotation"))]
+    pub fn bounds_rotation(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilityLabel()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLabel()"))]
-    pub fn accessibility_label(&self) -> Option<String> {
+    /// Sets `AppKit.NSView.boundsRotation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "boundsRotation", set))]
+    pub fn set_bounds_rotation(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityLabel(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityLabel(_:)"))]
-    pub fn set_accessibility_label(&self, accessibility_label: Option<&str>) {
-        let _ = accessibility_label;
+    /// `AppKit.NSView.translateOrigin(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "translateOrigin(to:)"))]
+    pub fn translate_origin(&self, translation: CgPoint) {
+        let _ = translation;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.isAccessibilityAlternateUIVisible()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "isAccessibilityAlternateUIVisible()")
-    )]
-    pub fn is_accessibility_alternate_ui_visible(&self) -> bool {
+    /// `AppKit.NSView.scaleUnitSquare(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scaleUnitSquare(to:)"))]
+    pub fn scale_unit_square(&self, new_unit_size: CgSize) {
+        let _ = new_unit_size;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityAlternateUIVisible(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityAlternateUIVisible(_:)")
-    )]
-    pub fn set_accessibility_alternate_ui_visible(&self, accessibility_alternate_ui_visible: bool) {
-        let _ = accessibility_alternate_ui_visible;
+    /// `AppKit.NSView.rotate(byDegrees:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rotate(byDegrees:)"))]
+    pub fn rotate(&self, angle: f64) {
+        let _ = angle;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilitySharedFocusElements(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySharedFocusElements(_:)")
-    )]
-    pub fn set_accessibility_shared_focus_elements(
-        &self,
-        accessibility_shared_focus_elements: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_shared_focus_elements;
+    /// `AppKit.NSView.bounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds"))]
+    pub fn bounds(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.isAccessibilityRequired()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityRequired()"))]
-    pub fn is_accessibility_required(&self) -> bool {
+    /// Sets `AppKit.NSView.bounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds", set))]
+    pub fn set_bounds(&self, value: CgRect) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityRequired(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityRequired(_:)")
-    )]
-    pub fn set_accessibility_required(&self, accessibility_required: bool) {
-        let _ = accessibility_required;
+    /// `AppKit.NSView.isFlipped`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFlipped"))]
+    pub fn is_flipped(&self) -> bool {
         match self.absent {}
     }
 }
 
 impl NsView {
-    /// `AppKit.NSView.accessibilityCustomRotors()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityCustomRotors()"))]
-    pub fn accessibility_custom_rotors(&self) -> Vec<NsAccessibilityCustomRotor> {
+    /// `AppKit.NSView.isRotatedFromBase`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRotatedFromBase"))]
+    pub fn is_rotated_from_base(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityCustomRotors(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityCustomRotors(_:)")
-    )]
-    pub fn set_accessibility_custom_rotors(
-        &self,
-        accessibility_custom_rotors: &[&NsAccessibilityCustomRotor],
-    ) {
-        let _ = accessibility_custom_rotors;
+    /// `AppKit.NSView.isRotatedOrScaledFromBase`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRotatedOrScaledFromBase"))]
+    pub fn is_rotated_or_scaled_from_base(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilityUserInputLabels()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityUserInputLabels()")
-    )]
-    pub fn accessibility_user_input_labels(&self) -> Option<Vec<String>> {
+    /// `AppKit.NSView.isOpaque`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOpaque"))]
+    pub fn is_opaque(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityUserInputLabels(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityUserInputLabels(_:)")
-    )]
-    pub fn set_accessibility_user_input_labels(
-        &self,
-        accessibility_user_input_labels: Option<&[&str]>,
-    ) {
-        let _ = accessibility_user_input_labels;
+    /// `AppKit.NSView.convert(_:from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:from:)"))]
+    pub fn convert_from_cg_point(&self, point: CgPoint, view: Option<&NsView>) -> CgPoint {
+        let _ = (point, view);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilityAttributedUserInputLabels()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityAttributedUserInputLabels()")
-    )]
-    pub fn accessibility_attributed_user_input_labels(&self) -> Option<Vec<NsAttributedString>> {
+    /// `AppKit.NSView.convert(_:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:to:)"))]
+    pub fn convert_to_cg_point(&self, point: CgPoint, view: Option<&NsView>) -> CgPoint {
+        let _ = (point, view);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityAttributedUserInputLabels(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityAttributedUserInputLabels(_:)")
-    )]
-    pub fn set_accessibility_attributed_user_input_labels(
-        &self,
-        accessibility_attributed_user_input_labels: Option<&[&NsAttributedString]>,
-    ) {
-        let _ = accessibility_attributed_user_input_labels;
+    /// `AppKit.NSView.convert(_:from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:from:)"))]
+    pub fn convert_from_cg_size(&self, size: CgSize, view: Option<&NsView>) -> CgSize {
+        let _ = (size, view);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityApplicationFocusedUIElement(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityApplicationFocusedUIElement(_:)")
-    )]
-    pub fn set_accessibility_application_focused_ui_element(
-        &self,
-        accessibility_application_focused_ui_element: Option<&NsObject>,
-    ) {
-        let _ = accessibility_application_focused_ui_element;
+    /// `AppKit.NSView.convert(_:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:to:)"))]
+    pub fn convert_to_cg_size(&self, size: CgSize, view: Option<&NsView>) -> CgSize {
+        let _ = (size, view);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityMainWindow(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMainWindow(_:)")
-    )]
-    pub fn set_accessibility_main_window(&self, accessibility_main_window: Option<&NsObject>) {
-        let _ = accessibility_main_window;
+    /// `AppKit.NSView.convert(_:from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:from:)"))]
+    pub fn convert_from_cg_rect(&self, rect: CgRect, view: Option<&NsView>) -> CgRect {
+        let _ = (rect, view);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.isAccessibilityHidden()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityHidden()"))]
-    pub fn is_accessibility_hidden(&self) -> bool {
+    /// `AppKit.NSView.convert(_:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:to:)"))]
+    pub fn convert_to_cg_rect(&self, rect: CgRect, view: Option<&NsView>) -> CgRect {
+        let _ = (rect, view);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityHidden(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHidden(_:)"))]
-    pub fn set_accessibility_hidden(&self, accessibility_hidden: bool) {
-        let _ = accessibility_hidden;
+    /// `AppKit.NSView.centerScanRect(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "centerScanRect(_:)"))]
+    pub fn center_scan_rect(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
+        match self.absent {}
+    }
+}
+
+impl NsView {
+    /// `AppKit.NSView.convertToBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToBacking(_:)"))]
+    pub fn convert_to_backing_cg_point(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.convertFromBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromBacking(_:)"))]
+    pub fn convert_from_backing_cg_point(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.convertToBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToBacking(_:)"))]
+    pub fn convert_to_backing_cg_size(&self, size: CgSize) -> CgSize {
+        let _ = size;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.convertFromBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromBacking(_:)"))]
+    pub fn convert_from_backing_cg_size(&self, size: CgSize) -> CgSize {
+        let _ = size;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.convertToBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToBacking(_:)"))]
+    pub fn convert_to_backing_cg_rect(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.convertFromBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromBacking(_:)"))]
+    pub fn convert_from_backing_cg_rect(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.convertToLayer(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToLayer(_:)"))]
+    pub fn convert_to_layer_cg_point(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.convertFromLayer(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromLayer(_:)"))]
+    pub fn convert_from_layer_cg_point(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.convertToLayer(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToLayer(_:)"))]
+    pub fn convert_to_layer_cg_size(&self, size: CgSize) -> CgSize {
+        let _ = size;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.convertFromLayer(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromLayer(_:)"))]
+    pub fn convert_from_layer_cg_size(&self, size: CgSize) -> CgSize {
+        let _ = size;
         match self.absent {}
     }
 }

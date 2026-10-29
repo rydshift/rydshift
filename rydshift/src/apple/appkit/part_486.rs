@@ -3,242 +3,189 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsToolbarItemGroup {
-    /// `AppKit.NSToolbarItemGroup.subitems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subitems"))]
-    pub fn subitems(&self) -> Vec<NsToolbarItem> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSToolbarItemGroup.subitems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subitems", set))]
-    pub fn set_subitems(&self, value: &[&NsToolbarItem]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSToolbarItemGroup.controlRepresentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlRepresentation"))]
-    pub fn control_representation(&self) -> NsToolbarItemGroupControlRepresentation {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSToolbarItemGroup.controlRepresentation`.
+impl NsTextView {
+    /// `AppKit.NSTextView.scrollablePlainDocumentContentTextView()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "controlRepresentation", set)
+        rydshift_tool::apple(static_method = "scrollablePlainDocumentContentTextView()")
     )]
-    pub fn set_control_representation(&self, value: NsToolbarItemGroupControlRepresentation) {
-        let _ = value;
+    pub fn scrollable_plain_document_content_text_view(main: MainThread) -> NsScrollView {
+        main.never()
+    }
+
+    /// `AppKit.NSTextView.drawTextHighlightBackground(for:origin:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "drawTextHighlightBackground(for:origin:)")
+    )]
+    pub fn draw_text_highlight_background(&self, text_range: &NsTextRange, origin: CgPoint) {
+        let _ = (text_range, origin);
         match self.absent {}
     }
 
-    /// `AppKit.NSToolbarItemGroup.selectionMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionMode"))]
-    pub fn selection_mode(&self) -> NsToolbarItemGroupSelectionMode {
+    /// `AppKit.NSTextView.highlight(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "highlight(_:)"))]
+    pub fn highlight(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSToolbarItemGroup.selectionMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionMode", set))]
-    pub fn set_selection_mode(&self, value: NsToolbarItemGroupSelectionMode) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSTextView.willChangeNotifyingTextViewNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willChangeNotifyingTextViewNotification")
+    )]
+    pub fn will_change_notifying_text_view_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSToolbarItemGroup.selectedIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedIndex"))]
-    pub fn selected_index(&self) -> isize {
-        match self.absent {}
+    /// `AppKit.NSTextView.didChangeSelectionNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didChangeSelectionNotification")
+    )]
+    pub fn did_change_selection_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// Sets `AppKit.NSToolbarItemGroup.selectedIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedIndex", set))]
-    pub fn set_selected_index(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSTextView.didChangeTypingAttributesNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didChangeTypingAttributesNotification")
+    )]
+    pub fn did_change_typing_attributes_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSToolbarItemGroup.setSelected(_:at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSelected(_:at:)"))]
-    pub fn set_selected(&self, selected: bool, index: isize) {
-        let _ = (selected, index);
-        match self.absent {}
+    /// `AppKit.NSTextView.willSwitchToNSLayoutManagerNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willSwitchToNSLayoutManagerNotification")
+    )]
+    pub fn will_switch_to_ns_layout_manager_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSToolbarItemGroup.isSelected(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isSelected(at:)"))]
-    pub fn is_selected(&self, index: isize) -> bool {
+    /// `AppKit.NSTextView.didSwitchToNSLayoutManagerNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didSwitchToNSLayoutManagerNotification")
+    )]
+    pub fn did_switch_to_ns_layout_manager_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSTextView.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsTextView {
+        main.never()
+    }
+
+    /// `AppKit.NSTextView.accessibilityString(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityString(for:)"))]
+    pub fn accessibility_string(&self, range: NsRange) -> Option<String> {
+        let _ = range;
+        match self.absent {}
+    }
+}
+
+impl NsTextView {
+    /// `AppKit.NSTextView.accessibilityLine(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLine(for:)"))]
+    pub fn accessibility_line(&self, index: isize) -> isize {
         let _ = index;
         match self.absent {}
     }
-}
 
-impl NsToolbarItemGroup {
-    /// `AppKit.NSToolbarItemGroup.init(itemIdentifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(itemIdentifier:)"))]
-    pub fn with_item_identifier(
-        main: MainThread,
-        item_identifier: &NsToolbarItemIdentifier,
-    ) -> NsToolbarItemGroup {
-        let _ = item_identifier;
-        main.never()
-    }
-
-    /// `AppKit.NSToolbarItemGroup.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsToolbarItemGroup {
-        main.never()
-    }
-}
-
-/// `AppKit.NSToolbarItemGroup.ControlRepresentation`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSToolbarItemGroup.ControlRepresentation")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsToolbarItemGroupControlRepresentation(pub isize);
-
-impl NsToolbarItemGroupControlRepresentation {
-    /// `AppKit.NSToolbarItemGroup.ControlRepresentation.automatic`.
-    pub const AUTOMATIC: NsToolbarItemGroupControlRepresentation =
-        NsToolbarItemGroupControlRepresentation(0);
-
-    /// `AppKit.NSToolbarItemGroup.ControlRepresentation.expanded`.
-    pub const EXPANDED: NsToolbarItemGroupControlRepresentation =
-        NsToolbarItemGroupControlRepresentation(1);
-
-    /// `AppKit.NSToolbarItemGroup.ControlRepresentation.collapsed`.
-    pub const COLLAPSED: NsToolbarItemGroupControlRepresentation =
-        NsToolbarItemGroupControlRepresentation(2);
-}
-
-/// `AppKit.NSToolbarItemGroup.SelectionMode`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSToolbarItemGroup.SelectionMode")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsToolbarItemGroupSelectionMode(pub isize);
-
-impl NsToolbarItemGroupSelectionMode {
-    /// `AppKit.NSToolbarItemGroup.SelectionMode.selectOne`.
-    pub const SELECT_ONE: NsToolbarItemGroupSelectionMode = NsToolbarItemGroupSelectionMode(0);
-
-    /// `AppKit.NSToolbarItemGroup.SelectionMode.selectAny`.
-    pub const SELECT_ANY: NsToolbarItemGroupSelectionMode = NsToolbarItemGroupSelectionMode(1);
-
-    /// `AppKit.NSToolbarItemGroup.SelectionMode.momentary`.
-    pub const MOMENTARY: NsToolbarItemGroupSelectionMode = NsToolbarItemGroupSelectionMode(2);
-}
-
-/// `AppKit.NSToolbarItem.Identifier`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSToolbarItem.Identifier")
-)]
-pub struct NsToolbarItemIdentifier {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsToolbarItemIdentifier {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSTextView.accessibilityRange(forLine:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityRange(forLine:)")
+    )]
+    pub fn accessibility_range(&self, line_number: isize) -> NsRange {
+        let _ = line_number;
         match self.absent {}
     }
-}
 
-impl NsToolbarItemIdentifier {
-    /// `AppKit.NSToolbarItem.Identifier.space`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "space", main_actor))]
-    pub fn space(main: MainThread) -> NsToolbarItemIdentifier {
-        main.never()
+    /// `AppKit.NSTextView.accessibilityFrame(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFrame(for:)"))]
+    pub fn accessibility_frame(&self, range: NsRange) -> CgRect {
+        let _ = range;
+        match self.absent {}
     }
 
-    /// `AppKit.NSToolbarItem.Identifier.flexibleSpace`.
+    /// `AppKit.NSTextView.accessibilityValue()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityValue()"))]
+    pub fn accessibility_value(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.accessibilityAttributedString(for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "flexibleSpace", main_actor)
+        rydshift_tool::apple(method = "accessibilityAttributedString(for:)")
     )]
-    pub fn flexible_space(main: MainThread) -> NsToolbarItemIdentifier {
-        main.never()
+    pub fn accessibility_attributed_string(&self, range: NsRange) -> Option<NsAttributedString> {
+        let _ = range;
+        match self.absent {}
     }
 
-    /// `AppKit.NSToolbarItem.Identifier.showColors`.
+    /// `AppKit.NSTextView.accessibilityVisibleCharacterRange()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "showColors", main_actor)
+        rydshift_tool::apple(method = "accessibilityVisibleCharacterRange()")
     )]
-    pub fn show_colors(main: MainThread) -> NsToolbarItemIdentifier {
-        main.never()
+    pub fn accessibility_visible_character_range(&self) -> NsRange {
+        match self.absent {}
     }
 
-    /// `AppKit.NSToolbarItem.Identifier.showFonts`.
+    /// `AppKit.NSTextView.draggingSession(_:sourceOperationMaskFor:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "showFonts", main_actor)
+        rydshift_tool::apple(method = "draggingSession(_:sourceOperationMaskFor:)")
     )]
-    pub fn show_fonts(main: MainThread) -> NsToolbarItemIdentifier {
-        main.never()
+    pub fn dragging_session_source_operation_mask_for(
+        &self,
+        session: &NsDraggingSession,
+        context: NsDraggingContext,
+    ) -> NsDragOperation {
+        let _ = (session, context);
+        match self.absent {}
     }
 
-    /// `AppKit.NSToolbarItem.Identifier.print`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "print", main_actor))]
-    pub fn print(main: MainThread) -> NsToolbarItemIdentifier {
-        main.never()
-    }
-
-    /// `AppKit.NSToolbarItem.Identifier.toggleSidebar`.
+    /// `AppKit.NSTextView.draggingSession(_:willBeginAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "toggleSidebar", main_actor)
+        rydshift_tool::apple(method = "draggingSession(_:willBeginAt:)")
     )]
-    pub fn toggle_sidebar(main: MainThread) -> NsToolbarItemIdentifier {
-        main.never()
+    pub fn dragging_session_will_begin_at(
+        &self,
+        session: &NsDraggingSession,
+        screen_point: CgPoint,
+    ) {
+        let _ = (session, screen_point);
+        match self.absent {}
     }
 
-    /// `AppKit.NSToolbarItem.Identifier.toggleInspector`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "toggleInspector", main_actor)
-    )]
-    pub fn toggle_inspector(main: MainThread) -> NsToolbarItemIdentifier {
-        main.never()
+    /// `AppKit.NSTextView.draggingSession(_:movedTo:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draggingSession(_:movedTo:)"))]
+    pub fn dragging_session_moved_to(&self, session: &NsDraggingSession, screen_point: CgPoint) {
+        let _ = (session, screen_point);
+        match self.absent {}
     }
 
-    /// `AppKit.NSToolbarItem.Identifier.cloudSharing`.
+    /// `AppKit.NSTextView.draggingSession(_:endedAt:operation:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "cloudSharing", main_actor)
+        rydshift_tool::apple(method = "draggingSession(_:endedAt:operation:)")
     )]
-    pub fn cloud_sharing(main: MainThread) -> NsToolbarItemIdentifier {
-        main.never()
-    }
-
-    /// `AppKit.NSToolbarItem.Identifier.writingToolsItemIdentifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "writingToolsItemIdentifier",
-            main_actor,
-            available = "macOS 15.2"
-        )
-    )]
-    pub fn writing_tools_item_identifier(
-        main: MainThread,
-        since: SinceMacos15_2,
-    ) -> NsToolbarItemIdentifier {
-        let _ = since;
-        main.never()
-    }
-
-    /// `AppKit.NSToolbarItem.Identifier.sidebarTrackingSeparator`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "sidebarTrackingSeparator", main_actor)
-    )]
-    pub fn sidebar_tracking_separator(main: MainThread) -> NsToolbarItemIdentifier {
-        main.never()
+    pub fn dragging_session_ended_at_operation(
+        &self,
+        session: &NsDraggingSession,
+        screen_point: CgPoint,
+        operation: NsDragOperation,
+    ) {
+        let _ = (session, screen_point, operation);
+        match self.absent {}
     }
 }

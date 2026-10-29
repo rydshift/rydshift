@@ -3,144 +3,214 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindow {
-    /// `AppKit.NSWindow.hasCloseBox`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasCloseBox"))]
-    pub fn has_close_box(&self) -> bool {
+impl NsView {
+    /// `AppKit.NSView.isAccessibilityDisclosed()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityDisclosed()"))]
+    pub fn is_accessibility_disclosed(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.hasTitleBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasTitleBar"))]
-    pub fn has_title_bar(&self) -> bool {
+    /// `AppKit.NSView.setAccessibilityDisclosed(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDisclosed(_:)")
+    )]
+    pub fn set_accessibility_disclosed(&self, accessibility_disclosed: bool) {
+        let _ = accessibility_disclosed;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isFloatingPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFloatingPanel"))]
-    pub fn is_floating_panel(&self) -> bool {
+    /// `AppKit.NSView.setAccessibilityDisclosedByRow(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDisclosedByRow(_:)")
+    )]
+    pub fn set_accessibility_disclosed_by_row(
+        &self,
+        accessibility_disclosed_by_row: Option<&NsObject>,
+    ) {
+        let _ = accessibility_disclosed_by_row;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isMiniaturizable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMiniaturizable"))]
-    pub fn is_miniaturizable(&self) -> bool {
+    /// `AppKit.NSView.setAccessibilityDisclosedRows(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDisclosedRows(_:)")
+    )]
+    pub fn set_accessibility_disclosed_rows(
+        &self,
+        accessibility_disclosed_rows: Option<&NsObject>,
+    ) {
+        let _ = accessibility_disclosed_rows;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isModalPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isModalPanel"))]
-    pub fn is_modal_panel(&self) -> bool {
+    /// `AppKit.NSView.accessibilityDisclosureLevel()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityDisclosureLevel()")
+    )]
+    pub fn accessibility_disclosure_level(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isResizable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isResizable"))]
-    pub fn is_resizable(&self) -> bool {
+    /// `AppKit.NSView.setAccessibilityDisclosureLevel(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDisclosureLevel(_:)")
+    )]
+    pub fn set_accessibility_disclosure_level(&self, accessibility_disclosure_level: isize) {
+        let _ = accessibility_disclosure_level;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isZoomable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isZoomable"))]
-    pub fn is_zoomable(&self) -> bool {
+    /// `AppKit.NSView.setAccessibilityMarkerUIElements(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMarkerUIElements(_:)")
+    )]
+    pub fn set_accessibility_marker_ui_elements(
+        &self,
+        accessibility_marker_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_marker_ui_elements;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.orderedIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orderedIndex"))]
-    pub fn ordered_index(&self) -> isize {
+    /// `AppKit.NSView.setAccessibilityMarkerValues(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMarkerValues(_:)")
+    )]
+    pub fn set_accessibility_marker_values(&self, accessibility_marker_values: Option<&NsObject>) {
+        let _ = accessibility_marker_values;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.orderedIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orderedIndex", set))]
-    pub fn set_ordered_index(&self, value: isize) {
-        let _ = value;
+    /// `AppKit.NSView.setAccessibilityMarkerGroupUIElement(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMarkerGroupUIElement(_:)")
+    )]
+    pub fn set_accessibility_marker_group_ui_element(
+        &self,
+        accessibility_marker_group_ui_element: Option<&NsObject>,
+    ) {
+        let _ = accessibility_marker_group_ui_element;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setIsMiniaturized(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setIsMiniaturized(_:)"))]
-    pub fn set_is_miniaturized(&self, flag: bool) {
-        let _ = flag;
+    /// `AppKit.NSView.accessibilityUnits()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityUnits()"))]
+    pub fn accessibility_units(&self) -> NsAccessibilityUnits {
         match self.absent {}
     }
 }
 
-impl NsWindow {
-    /// `AppKit.NSWindow.setIsVisible(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setIsVisible(_:)"))]
-    pub fn set_is_visible(&self, flag: bool) {
-        let _ = flag;
+impl NsView {
+    /// `AppKit.NSView.setAccessibilityUnits(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityUnits(_:)"))]
+    pub fn set_accessibility_units(&self, accessibility_units: NsAccessibilityUnits) {
+        let _ = accessibility_units;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setIsZoomed(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setIsZoomed(_:)"))]
-    pub fn set_is_zoomed(&self, flag: bool) {
-        let _ = flag;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.updateConstraintsIfNeeded()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateConstraintsIfNeeded()"))]
-    pub fn update_constraints_if_needed(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.layoutIfNeeded()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layoutIfNeeded()"))]
-    pub fn layout_if_needed(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.anchorAttribute(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "anchorAttribute(for:)"))]
-    pub fn anchor_attribute(
-        &self,
-        orientation: NsLayoutConstraintOrientation,
-    ) -> NsLayoutConstraintAttribute {
-        let _ = orientation;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAnchorAttribute(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAnchorAttribute(_:for:)"))]
-    pub fn set_anchor_attribute(
-        &self,
-        attr: NsLayoutConstraintAttribute,
-        orientation: NsLayoutConstraintOrientation,
-    ) {
-        let _ = (attr, orientation);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.visualizeConstraints(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "visualizeConstraints(_:)"))]
-    pub fn visualize_constraints(&self, constraints: Option<&[&NsLayoutConstraint]>) {
-        let _ = constraints;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.isRestorable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRestorable"))]
-    pub fn is_restorable(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.isRestorable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRestorable", set))]
-    pub fn set_is_restorable(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.disableSnapshotRestoration()`.
+    /// `AppKit.NSView.accessibilityUnitDescription()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "disableSnapshotRestoration()")
+        rydshift_tool::apple(method = "accessibilityUnitDescription()")
     )]
-    pub fn disable_snapshot_restoration(&self) {
+    pub fn accessibility_unit_description(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityUnitDescription(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityUnitDescription(_:)")
+    )]
+    pub fn set_accessibility_unit_description(&self, accessibility_unit_description: Option<&str>) {
+        let _ = accessibility_unit_description;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.accessibilityRulerMarkerType()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityRulerMarkerType()")
+    )]
+    pub fn accessibility_ruler_marker_type(&self) -> NsAccessibilityRulerMarkerType {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityRulerMarkerType(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityRulerMarkerType(_:)")
+    )]
+    pub fn set_accessibility_ruler_marker_type(
+        &self,
+        accessibility_ruler_marker_type: NsAccessibilityRulerMarkerType,
+    ) {
+        let _ = accessibility_ruler_marker_type;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.accessibilityMarkerTypeDescription()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityMarkerTypeDescription()")
+    )]
+    pub fn accessibility_marker_type_description(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityMarkerTypeDescription(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMarkerTypeDescription(_:)")
+    )]
+    pub fn set_accessibility_marker_type_description(
+        &self,
+        accessibility_marker_type_description: Option<&str>,
+    ) {
+        let _ = accessibility_marker_type_description;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityHorizontalScrollBar(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityHorizontalScrollBar(_:)")
+    )]
+    pub fn set_accessibility_horizontal_scroll_bar(
+        &self,
+        accessibility_horizontal_scroll_bar: Option<&NsObject>,
+    ) {
+        let _ = accessibility_horizontal_scroll_bar;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityVerticalScrollBar(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVerticalScrollBar(_:)")
+    )]
+    pub fn set_accessibility_vertical_scroll_bar(
+        &self,
+        accessibility_vertical_scroll_bar: Option<&NsObject>,
+    ) {
+        let _ = accessibility_vertical_scroll_bar;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.accessibilityAllowedValues()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityAllowedValues()")
+    )]
+    pub fn accessibility_allowed_values(&self) -> Option<Vec<NsNumber>> {
         match self.absent {}
     }
 }

@@ -3,222 +3,202 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiDocumentBrowserViewController {
-    /// Sets `UIKit.UIDocumentBrowserViewController.additionalLeadingNavigationBarButtonItems`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "additionalLeadingNavigationBarButtonItems", set)
-    )]
-    pub fn set_additional_leading_navigation_bar_button_items(&self, value: &[&UiBarButtonItem]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentBrowserViewController.additionalTrailingNavigationBarButtonItems`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "additionalTrailingNavigationBarButtonItems")
-    )]
-    pub fn additional_trailing_navigation_bar_button_items(&self) -> Vec<UiBarButtonItem> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocumentBrowserViewController.additionalTrailingNavigationBarButtonItems`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "additionalTrailingNavigationBarButtonItems", set)
-    )]
-    pub fn set_additional_trailing_navigation_bar_button_items(&self, value: &[&UiBarButtonItem]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentBrowserViewController.transitionController(forDocumentAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "transitionController(forDocumentAt:)")
-    )]
-    pub fn transition_controller(
-        &self,
-        document_url: &Url,
-    ) -> UiDocumentBrowserTransitionController {
-        let _ = document_url;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentBrowserViewController.customActions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customActions"))]
-    pub fn custom_actions(&self) -> Vec<UiDocumentBrowserAction> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocumentBrowserViewController.customActions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customActions", set))]
-    pub fn set_custom_actions(&self, value: &[&UiDocumentBrowserAction]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentBrowserViewController.browserUserInterfaceStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "browserUserInterfaceStyle"))]
-    pub fn browser_user_interface_style(
-        &self,
-    ) -> UiDocumentBrowserViewControllerBrowserUserInterfaceStyle {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocumentBrowserViewController.browserUserInterfaceStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "browserUserInterfaceStyle", set)
-    )]
-    pub fn set_browser_user_interface_style(
-        &self,
-        value: UiDocumentBrowserViewControllerBrowserUserInterfaceStyle,
-    ) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentBrowserViewController.localizedCreateDocumentActionTitle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "localizedCreateDocumentActionTitle")
-    )]
-    pub fn localized_create_document_action_title(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocumentBrowserViewController.localizedCreateDocumentActionTitle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "localizedCreateDocumentActionTitle", set)
-    )]
-    pub fn set_localized_create_document_action_title(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl UiDocumentBrowserViewController {
-    /// `UIKit.UIDocumentBrowserViewController.defaultDocumentAspectRatio`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "defaultDocumentAspectRatio")
-    )]
-    pub fn default_document_aspect_ratio(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocumentBrowserViewController.defaultDocumentAspectRatio`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "defaultDocumentAspectRatio", set)
-    )]
-    pub fn set_default_document_aspect_ratio(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentBrowserViewController.init(nibName:bundle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
-    pub fn with_nib_name_bundle(
-        main: MainThread,
-        nib_name_or_nil: Option<&str>,
-        nib_bundle_or_nil: Option<&Bundle>,
-    ) -> UiDocumentBrowserViewController {
-        let _ = (nib_name_or_nil, nib_bundle_or_nil);
-        main.never()
-    }
-
-    /// `UIKit.UIDocumentBrowserViewController.init(coder:)`.
+impl UiDeferredMenuElement {
+    /// `UIKit.UIDeferredMenuElement.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(
-        main: MainThread,
-        coder: &NsCoder,
-    ) -> Option<UiDocumentBrowserViewController> {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiDeferredMenuElement> {
         let _ = coder;
         main.never()
     }
 
-    /// `UIKit.UIDocumentBrowserViewController.init()`.
+    /// `UIKit.UIDeferredMenuElement.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiDocumentBrowserViewController {
+    pub fn new(main: MainThread) -> UiDeferredMenuElement {
         main.never()
     }
 }
 
-/// `UIKit.UIDocumentBrowserViewController.BrowserUserInterfaceStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIDocumentBrowserViewController.BrowserUserInterfaceStyle")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiDocumentBrowserViewControllerBrowserUserInterfaceStyle(pub usize);
-
-impl UiDocumentBrowserViewControllerBrowserUserInterfaceStyle {
-    /// `UIKit.UIDocumentBrowserViewController.BrowserUserInterfaceStyle.white`.
-    pub const WHITE: UiDocumentBrowserViewControllerBrowserUserInterfaceStyle =
-        UiDocumentBrowserViewControllerBrowserUserInterfaceStyle(0);
-
-    /// `UIKit.UIDocumentBrowserViewController.BrowserUserInterfaceStyle.light`.
-    pub const LIGHT: UiDocumentBrowserViewControllerBrowserUserInterfaceStyle =
-        UiDocumentBrowserViewControllerBrowserUserInterfaceStyle(1);
-
-    /// `UIKit.UIDocumentBrowserViewController.BrowserUserInterfaceStyle.dark`.
-    pub const DARK: UiDocumentBrowserViewControllerBrowserUserInterfaceStyle =
-        UiDocumentBrowserViewControllerBrowserUserInterfaceStyle(2);
-}
-
-/// `any UIKit.UIDocumentBrowserViewControllerDelegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIDocumentBrowserViewControllerDelegate")
-)]
-pub struct AnyUiDocumentBrowserViewControllerDelegate {
+/// `UIKit.UIDevice`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIDevice", main_actor))]
+pub struct UiDevice {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for AnyUiDocumentBrowserViewControllerDelegate {
+impl Clone for UiDevice {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl AnyUiDocumentBrowserViewControllerDelegate {
+impl UiDevice {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UIDevice`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiDevice> {
+        let _ = object;
+        None
+    }
+
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiDocumentBrowserViewControllerDelegate) -> bool {
+    pub fn identical(&self, other: &UiDevice) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl AnyUiDocumentBrowserViewControllerDelegate {
-    /// An object that conforms to `UIKit.UIDocumentBrowserViewControllerDelegate` by `value`'s impl of `UiDocumentBrowserViewControllerDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiDocumentBrowserViewControllerDelegate>(
-        main: MainThread,
-        value: T,
-    ) -> AnyUiDocumentBrowserViewControllerDelegate {
-        let _ = value;
+impl UiDevice {
+    /// `UIKit.UIDevice.current`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
+    pub fn current(main: MainThread) -> UiDevice {
         main.never()
+    }
+
+    /// `UIKit.UIDevice.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
+    pub fn name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDevice.model`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "model"))]
+    pub fn model(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDevice.localizedModel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedModel"))]
+    pub fn localized_model(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDevice.systemName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "systemName"))]
+    pub fn system_name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDevice.systemVersion`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "systemVersion"))]
+    pub fn system_version(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDevice.orientation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orientation"))]
+    pub fn orientation(&self) -> UiDeviceOrientation {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDevice.identifierForVendor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifierForVendor"))]
+    pub fn identifier_for_vendor(&self) -> Option<Uuid> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDevice.isGeneratingDeviceOrientationNotifications`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isGeneratingDeviceOrientationNotifications")
+    )]
+    pub fn is_generating_device_orientation_notifications(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDevice.beginGeneratingDeviceOrientationNotifications()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "beginGeneratingDeviceOrientationNotifications()")
+    )]
+    pub fn begin_generating_device_orientation_notifications(&self) {
+        match self.absent {}
     }
 }
 
-/// `UIKit.UIDocumentBrowserViewControllerDelegate`, which a type conforms to through an adapter: `AnyUiDocumentBrowserViewControllerDelegate::new`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(adapter = "UIKit.UIDocumentBrowserViewControllerDelegate")
-)]
-pub trait UiDocumentBrowserViewControllerDelegate: Sized + 'static {}
+impl UiDevice {
+    /// `UIKit.UIDevice.endGeneratingDeviceOrientationNotifications()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "endGeneratingDeviceOrientationNotifications()")
+    )]
+    pub fn end_generating_device_orientation_notifications(&self) {
+        match self.absent {}
+    }
 
-/// `UIKit.UIDocumentBrowserViewController.ImportMode`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIDocumentBrowserViewController.ImportMode")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiDocumentBrowserViewControllerImportMode(pub usize);
+    /// `UIKit.UIDevice.isBatteryMonitoringEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isBatteryMonitoringEnabled")
+    )]
+    pub fn is_battery_monitoring_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDevice.isBatteryMonitoringEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isBatteryMonitoringEnabled", set)
+    )]
+    pub fn set_is_battery_monitoring_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDevice.batteryState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "batteryState"))]
+    pub fn battery_state(&self) -> UiDeviceBatteryState {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDevice.batteryLevel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "batteryLevel"))]
+    pub fn battery_level(&self) -> f32 {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDevice.isProximityMonitoringEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isProximityMonitoringEnabled")
+    )]
+    pub fn is_proximity_monitoring_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDevice.isProximityMonitoringEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isProximityMonitoringEnabled", set)
+    )]
+    pub fn set_is_proximity_monitoring_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDevice.proximityState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "proximityState"))]
+    pub fn proximity_state(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDevice.isMultitaskingSupported`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMultitaskingSupported"))]
+    pub fn is_multitasking_supported(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDevice.userInterfaceIdiom`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userInterfaceIdiom"))]
+    pub fn user_interface_idiom(&self) -> UiUserInterfaceIdiom {
+        match self.absent {}
+    }
+}

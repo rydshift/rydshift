@@ -3,150 +3,91 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCubicTimingParameters {
-    /// `UIKit.UICubicTimingParameters.animationCurve`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationCurve"))]
-    pub fn animation_curve(&self) -> UiViewAnimationCurve {
+impl UiContextMenuInteraction {
+    /// `UIKit.UIContextMenuInteraction.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiContextMenuInteractionDelegate> {
         match self.absent {}
     }
 
-    /// `UIKit.UICubicTimingParameters.controlPoint1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlPoint1"))]
-    pub fn control_point1(&self) -> CgPoint {
+    /// `UIKit.UIContextMenuInteraction.menuAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuAppearance"))]
+    pub fn menu_appearance(&self) -> UiContextMenuInteractionAppearance {
         match self.absent {}
     }
 
-    /// `UIKit.UICubicTimingParameters.controlPoint2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlPoint2"))]
-    pub fn control_point2(&self) -> CgPoint {
-        match self.absent {}
-    }
-
-    /// `UIKit.UICubicTimingParameters.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCubicTimingParameters {
-        main.never()
-    }
-
-    /// `UIKit.UICubicTimingParameters.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiCubicTimingParameters> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UICubicTimingParameters.init(animationCurve:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(animationCurve:)"))]
-    pub fn with_animation_curve(
+    /// `UIKit.UIContextMenuInteraction.init(delegate:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(delegate:)"))]
+    pub fn with_delegate(
         main: MainThread,
-        curve: UiViewAnimationCurve,
-    ) -> UiCubicTimingParameters {
-        let _ = curve;
+        delegate: &AnyUiContextMenuInteractionDelegate,
+    ) -> UiContextMenuInteraction {
+        let _ = delegate;
         main.never()
     }
 
-    /// `UIKit.UICubicTimingParameters.init(controlPoint1:controlPoint2:)`.
+    /// `UIKit.UIContextMenuInteraction.location(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "location(in:)"))]
+    pub fn location(&self, view: Option<&UiView>) -> CgPoint {
+        let _ = view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContextMenuInteraction.updateVisibleMenu(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(controlPoint1:controlPoint2:)")
+        rydshift_tool::apple(method = "updateVisibleMenu(_:)", callback = "during")
     )]
-    pub fn with_control_point1_control_point2(
-        main: MainThread,
-        point_1: CgPoint,
-        point_2: CgPoint,
-    ) -> UiCubicTimingParameters {
-        let _ = (point_1, point_2);
+    pub fn update_visible_menu(&self, block: Box<dyn FnMut(UiMenu) -> UiMenu>) {
+        let _ = block;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContextMenuInteraction.dismissMenu()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dismissMenu()"))]
+    pub fn dismiss_menu(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContextMenuInteraction.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiContextMenuInteraction {
         main.never()
     }
 
-    /// `UIKit.UICubicTimingParameters.timingCurveType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timingCurveType"))]
-    pub fn timing_curve_type(&self) -> UiTimingCurveType {
+    /// `UIKit.UIContextMenuInteraction.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
+    pub fn view(&self) -> Option<UiView> {
         match self.absent {}
     }
 
-    /// `UIKit.UICubicTimingParameters.cubicTimingParameters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cubicTimingParameters"))]
-    pub fn cubic_timing_parameters(&self) -> Option<UiCubicTimingParameters> {
+    /// `UIKit.UIContextMenuInteraction.willMove(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(to:)"))]
+    pub fn will_move(&self, view: Option<&UiView>) {
+        let _ = view;
         match self.absent {}
     }
 
-    /// `UIKit.UICubicTimingParameters.springTimingParameters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "springTimingParameters"))]
-    pub fn spring_timing_parameters(&self) -> Option<UiSpringTimingParameters> {
-        match self.absent {}
-    }
-}
-
-impl UiCubicTimingParameters {
-    /// `UIKit.UICubicTimingParameters.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
+    /// `UIKit.UIContextMenuInteraction.didMove(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMove(to:)"))]
+    pub fn did_move(&self, view: Option<&UiView>) {
+        let _ = view;
         match self.absent {}
     }
 }
 
-/// `UIKit.UIDataDetectorTypes`.
+/// `any UIKit.UIContextMenuInteractionAnimating`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIDataDetectorTypes", options)
+    rydshift_tool::apple(protocol = "UIKit.UIContextMenuInteractionAnimating", main_actor)
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiDataDetectorTypes(pub usize);
-
-impl std::ops::BitOr for UiDataDetectorTypes {
-    type Output = UiDataDetectorTypes;
-
-    fn bitor(self, other: UiDataDetectorTypes) -> UiDataDetectorTypes {
-        UiDataDetectorTypes(self.0 | other.0)
-    }
-}
-
-impl UiDataDetectorTypes {
-    /// `UIKit.UIDataDetectorTypes.phoneNumber`.
-    pub const PHONE_NUMBER: UiDataDetectorTypes = UiDataDetectorTypes(1);
-
-    /// `UIKit.UIDataDetectorTypes.link`.
-    pub const LINK: UiDataDetectorTypes = UiDataDetectorTypes(2);
-
-    /// `UIKit.UIDataDetectorTypes.address`.
-    pub const ADDRESS: UiDataDetectorTypes = UiDataDetectorTypes(4);
-
-    /// `UIKit.UIDataDetectorTypes.calendarEvent`.
-    pub const CALENDAR_EVENT: UiDataDetectorTypes = UiDataDetectorTypes(8);
-
-    /// `UIKit.UIDataDetectorTypes.shipmentTrackingNumber`.
-    pub const SHIPMENT_TRACKING_NUMBER: UiDataDetectorTypes = UiDataDetectorTypes(16);
-
-    /// `UIKit.UIDataDetectorTypes.flightNumber`.
-    pub const FLIGHT_NUMBER: UiDataDetectorTypes = UiDataDetectorTypes(32);
-
-    /// `UIKit.UIDataDetectorTypes.lookupSuggestion`.
-    pub const LOOKUP_SUGGESTION: UiDataDetectorTypes = UiDataDetectorTypes(64);
-
-    /// `UIKit.UIDataDetectorTypes.money`.
-    pub const MONEY: UiDataDetectorTypes = UiDataDetectorTypes(128);
-
-    /// `UIKit.UIDataDetectorTypes.physicalValue`.
-    pub const PHYSICAL_VALUE: UiDataDetectorTypes = UiDataDetectorTypes(256);
-
-    /// `UIKit.UIDataDetectorTypes.all`.
-    pub const ALL: UiDataDetectorTypes = UiDataDetectorTypes(18446744073709551615);
-}
-
-/// `any UIKit.UIDataSourceModelAssociation`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIDataSourceModelAssociation", main_actor)
-)]
-pub struct AnyUiDataSourceModelAssociation {
+pub struct AnyUiContextMenuInteractionAnimating {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for AnyUiDataSourceModelAssociation {
+impl Clone for AnyUiContextMenuInteractionAnimating {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -154,55 +95,115 @@ impl Clone for AnyUiDataSourceModelAssociation {
     }
 }
 
-impl AnyUiDataSourceModelAssociation {
+impl AnyUiContextMenuInteractionAnimating {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiDataSourceModelAssociation) -> bool {
+    pub fn identical(&self, other: &AnyUiContextMenuInteractionAnimating) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl AnyUiDataSourceModelAssociation {
-    /// An object that conforms to `UIKit.UIDataSourceModelAssociation` by `value`'s impl of `UiDataSourceModelAssociation`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiDataSourceModelAssociation>(
-        main: MainThread,
-        value: T,
-    ) -> AnyUiDataSourceModelAssociation {
-        let _ = value;
-        main.never()
+/// `UIKit.UIContextMenuInteraction.appearance`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UIContextMenuInteraction.appearance")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiContextMenuInteractionAppearance(pub isize);
+
+impl UiContextMenuInteractionAppearance {
+    /// `UIKit.UIContextMenuInteraction.appearance.unknown`.
+    pub const UNKNOWN: UiContextMenuInteractionAppearance = UiContextMenuInteractionAppearance(0);
+
+    /// `UIKit.UIContextMenuInteraction.appearance.rich`.
+    pub const RICH: UiContextMenuInteractionAppearance = UiContextMenuInteractionAppearance(1);
+
+    /// `UIKit.UIContextMenuInteraction.appearance.compact`.
+    pub const COMPACT: UiContextMenuInteractionAppearance = UiContextMenuInteractionAppearance(2);
+}
+
+/// `any UIKit.UIContextMenuInteractionCommitAnimating`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIContextMenuInteractionCommitAnimating", main_actor)
+)]
+pub struct AnyUiContextMenuInteractionCommitAnimating {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiContextMenuInteractionCommitAnimating {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
     }
 }
 
-/// `UIKit.UIDataSourceModelAssociation`, which a type conforms to through an adapter: `AnyUiDataSourceModelAssociation::new`.
+impl AnyUiContextMenuInteractionCommitAnimating {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiContextMenuInteractionCommitAnimating) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UIContextMenuInteractionCommitStyle`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(adapter = "UIKit.UIDataSourceModelAssociation")
+    rydshift_tool::apple(raw = "UIKit.UIContextMenuInteractionCommitStyle")
 )]
-pub trait UiDataSourceModelAssociation: Sized + 'static {
-    /// `UIKit.UIDataSourceModelAssociation.indexPathForElement(withModelIdentifier:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(requirement = "indexPathForElement(withModelIdentifier:in:)")
-    )]
-    fn index_path_for_element(
-        &self,
-        main: MainThread,
-        identifier: String,
-        view: UiView,
-    ) -> Option<IndexPath>;
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiContextMenuInteractionCommitStyle(pub isize);
 
-    /// `UIKit.UIDataSourceModelAssociation.modelIdentifierForElement(at:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(requirement = "modelIdentifierForElement(at:in:)")
-    )]
-    fn model_identifier_for_element(
-        &self,
+impl UiContextMenuInteractionCommitStyle {
+    /// `UIKit.UIContextMenuInteractionCommitStyle.dismiss`.
+    pub const DISMISS: UiContextMenuInteractionCommitStyle = UiContextMenuInteractionCommitStyle(0);
+
+    /// `UIKit.UIContextMenuInteractionCommitStyle.pop`.
+    pub const POP: UiContextMenuInteractionCommitStyle = UiContextMenuInteractionCommitStyle(1);
+}
+
+/// `any UIKit.UIContextMenuInteractionDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIContextMenuInteractionDelegate", main_actor)
+)]
+pub struct AnyUiContextMenuInteractionDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiContextMenuInteractionDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiContextMenuInteractionDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiContextMenuInteractionDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUiContextMenuInteractionDelegate {
+    /// An object that conforms to `UIKit.UIContextMenuInteractionDelegate` by `value`'s impl of `UiContextMenuInteractionDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiContextMenuInteractionDelegate>(
         main: MainThread,
-        idx: IndexPath,
-        view: UiView,
-    ) -> Option<String>;
+        value: T,
+    ) -> AnyUiContextMenuInteractionDelegate {
+        let _ = value;
+        main.never()
+    }
 }

@@ -195,21 +195,3 @@ impl AnyNsPageControllerDelegate {
         main.never()
     }
 }
-
-/// `AppKit.NSPageControllerDelegate`, which a type conforms to through an adapter: `AnyNsPageControllerDelegate::new`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(adapter = "AppKit.NSPageControllerDelegate")
-)]
-pub trait NsPageControllerDelegate: Sized + 'static {
-    optional_requirement!("pageControllerDidEndLiveTransition(_:)" fn page_controller_did_end_live_transition(&self, main: MainThread, page_controller: NsPageController));
-    optional_requirement!("pageControllerWillStartLiveTransition(_:)" fn page_controller_will_start_live_transition(&self, main: MainThread, page_controller: NsPageController));
-}
-
-/// `AppKit.NSPageController.TransitionStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSPageController.TransitionStyle")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsPageControllerTransitionStyle(pub isize);

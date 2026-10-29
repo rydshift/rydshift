@@ -3,209 +3,161 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiWindowSceneGeometryPreferencesIOs {
-    /// `UIKit.UIWindowScene.GeometryPreferences.iOS.interfaceOrientations`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "interfaceOrientations"))]
-    pub fn interface_orientations(&self) -> Option<UiInterfaceOrientationMask> {
+impl UiViewController {
+    /// `UIKit.UIViewController.hidesBottomBarWhenPushed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesBottomBarWhenPushed"))]
+    pub fn hides_bottom_bar_when_pushed(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIWindowScene.GeometryPreferences.iOS.interfaceOrientations`.
+    /// Sets `UIKit.UIViewController.hidesBottomBarWhenPushed`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "interfaceOrientations", set)
+        rydshift_tool::apple(property = "hidesBottomBarWhenPushed", set)
     )]
-    pub fn set_interface_orientations(&self, value: Option<UiInterfaceOrientationMask>) {
+    pub fn set_hides_bottom_bar_when_pushed(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIWindowScene.GeometryPreferences.iOS.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiWindowSceneGeometryPreferencesIOs {
-        main.never()
-    }
-
-    /// `UIKit.UIWindowScene.GeometryPreferences.iOS.init(interfaceOrientations:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(interfaceOrientations:)"))]
-    pub fn with_interface_orientations(
-        main: MainThread,
-        interface_orientations: UiInterfaceOrientationMask,
-    ) -> UiWindowSceneGeometryPreferencesIOs {
-        let _ = interface_orientations;
-        main.never()
-    }
-}
-
-/// `UIKit.UIWindowScene.GeometryPreferences.Mac`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIWindowScene.GeometryPreferences.Mac", main_actor)
-)]
-pub struct UiWindowSceneGeometryPreferencesMac {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiWindowSceneGeometryPreferencesMac {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiWindowSceneGeometryPreferencesMac {
-    /// The value as a `UIKit.UIWindowScene.GeometryPreferences`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_window_scene_geometry_preferences(&self) -> UiWindowSceneGeometryPreferences {
+    /// `UIKit.UIViewController.navigationController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "navigationController"))]
+    pub fn navigation_controller(&self) -> Option<UiNavigationController> {
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `UIKit.UIViewController.toolbarItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolbarItems"))]
+    pub fn toolbar_items(&self) -> Option<Vec<UiBarButtonItem>> {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIWindowScene.GeometryPreferences.Mac`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiWindowSceneGeometryPreferencesMac> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiWindowSceneGeometryPreferencesMac) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiWindowSceneGeometryPreferencesMac {
-    /// `UIKit.UIWindowScene.GeometryPreferences.Mac.systemFrame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "systemFrame"))]
-    pub fn system_frame(&self) -> Option<CgRect> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIWindowScene.GeometryPreferences.Mac.systemFrame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "systemFrame", set))]
-    pub fn set_system_frame(&self, value: Option<CgRect>) {
+    /// Sets `UIKit.UIViewController.toolbarItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolbarItems", set))]
+    pub fn set_toolbar_items(&self, value: Option<&[&UiBarButtonItem]>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIWindowScene.GeometryPreferences.Mac.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiWindowSceneGeometryPreferencesMac {
-        main.never()
+    /// `UIKit.UIViewController.setToolbarItems(_:animated:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setToolbarItems(_:animated:)")
+    )]
+    pub fn set_toolbar_items_animated(
+        &self,
+        toolbar_items: Option<&[&UiBarButtonItem]>,
+        animated: bool,
+    ) {
+        let _ = (toolbar_items, animated);
+        match self.absent {}
     }
 
-    /// `UIKit.UIWindowScene.GeometryPreferences.Mac.init(systemFrame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(systemFrame:)"))]
-    pub fn with_system_frame(
+    /// `UIKit.UIViewController.splitViewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "splitViewController"))]
+    pub fn split_view_controller(&self) -> Option<UiSplitViewController> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.collapseSecondaryViewController(_:for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collapseSecondaryViewController(_:for:)")
+    )]
+    pub fn collapse_secondary_view_controller(
+        &self,
+        secondary_view_controller: &UiViewController,
+        split_view_controller: &UiSplitViewController,
+    ) {
+        let _ = (secondary_view_controller, split_view_controller);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.separateSecondaryViewController(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "separateSecondaryViewController(for:)")
+    )]
+    pub fn separate_secondary_view_controller(
+        &self,
+        split_view_controller: &UiSplitViewController,
+    ) -> Option<UiViewController> {
+        let _ = split_view_controller;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.transitionCoordinator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "transitionCoordinator"))]
+    pub fn transition_coordinator(&self) -> Option<AnyUiViewControllerTransitionCoordinator> {
+        match self.absent {}
+    }
+}
+
+impl UiViewController {
+    /// `UIKit.UIViewController.tab`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tab"))]
+    pub fn tab(&self) -> Option<UiTab> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.init(nibName:bundle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
+    pub fn with_nib_name_bundle(
         main: MainThread,
-        system_frame: CgRect,
-    ) -> UiWindowSceneGeometryPreferencesMac {
-        let _ = system_frame;
+        nib_name_or_nil: Option<&str>,
+        nib_bundle_or_nil: Option<&Bundle>,
+    ) -> UiViewController {
+        let _ = (nib_name_or_nil, nib_bundle_or_nil);
         main.never()
     }
-}
 
-/// `UIKit.UIWindowSceneProminentPlacement`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIWindowSceneProminentPlacement")
-)]
-pub struct UiWindowSceneProminentPlacement {
-    pub(crate) absent: Absent,
-}
+    /// `UIKit.UIViewController.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiViewController> {
+        let _ = coder;
+        main.never()
+    }
 
-impl Clone for UiWindowSceneProminentPlacement {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `UIKit.UIViewController.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
+    pub fn view(&self) -> Option<UiView> {
         match self.absent {}
     }
-}
 
-impl UiWindowSceneProminentPlacement {
-    /// `UIKit.UIWindowSceneProminentPlacement.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiWindowSceneProminentPlacement {
-        platform.never()
-    }
-
-    /// `UIKit.UIWindowSceneProminentPlacement.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
+    /// Sets `UIKit.UIViewController.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view", set))]
+    pub fn set_view(&self, value: Option<&UiView>) {
+        let _ = value;
         match self.absent {}
     }
-}
 
-/// `UIKit.UIWindowSceneStandardPlacement`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIWindowSceneStandardPlacement")
-)]
-pub struct UiWindowSceneStandardPlacement {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiWindowSceneStandardPlacement {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `UIKit.UIViewController.loadView()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "loadView()"))]
+    pub fn load_view(&self) {
         match self.absent {}
     }
-}
 
-impl UiWindowSceneStandardPlacement {
-    /// `UIKit.UIWindowSceneStandardPlacement.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiWindowSceneStandardPlacement {
-        platform.never()
-    }
-
-    /// `UIKit.UIWindowSceneStandardPlacement.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
+    /// `UIKit.UIViewController.loadViewIfNeeded()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "loadViewIfNeeded()"))]
+    pub fn load_view_if_needed(&self) {
         match self.absent {}
     }
-}
 
-/// `UIKit.UIWritingToolsBehavior`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIWritingToolsBehavior"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiWritingToolsBehavior(pub isize);
+    /// `UIKit.UIViewController.viewIfLoaded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewIfLoaded"))]
+    pub fn view_if_loaded(&self) -> Option<UiView> {
+        match self.absent {}
+    }
 
-impl UiWritingToolsBehavior {
-    /// `UIKit.UIWritingToolsBehavior.none`.
-    pub const NONE: UiWritingToolsBehavior = UiWritingToolsBehavior(-1);
+    /// `UIKit.UIViewController.viewDidLoad()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidLoad()"))]
+    pub fn view_did_load(&self) {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIWritingToolsBehavior.default`.
-    pub const DEFAULT: UiWritingToolsBehavior = UiWritingToolsBehavior(0);
-
-    /// `UIKit.UIWritingToolsBehavior.complete`.
-    pub const COMPLETE: UiWritingToolsBehavior = UiWritingToolsBehavior(1);
-
-    /// `UIKit.UIWritingToolsBehavior.limited`.
-    pub const LIMITED: UiWritingToolsBehavior = UiWritingToolsBehavior(2);
-}
-
-/// `UIKit.UIWritingToolsResultOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIWritingToolsResultOptions", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiWritingToolsResultOptions(pub usize);
-
-impl std::ops::BitOr for UiWritingToolsResultOptions {
-    type Output = UiWritingToolsResultOptions;
-
-    fn bitor(self, other: UiWritingToolsResultOptions) -> UiWritingToolsResultOptions {
-        UiWritingToolsResultOptions(self.0 | other.0)
+    /// `UIKit.UIViewController.isViewLoaded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isViewLoaded"))]
+    pub fn is_view_loaded(&self) -> bool {
+        match self.absent {}
     }
 }

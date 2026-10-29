@@ -6,16 +6,120 @@
 /// `UIKit.UITextFieldDelegate`, which a type conforms to through an adapter: `AnyUiTextFieldDelegate::new`.
 #[cfg_attr(rydshift, rydshift_tool::apple(adapter = "UIKit.UITextFieldDelegate"))]
 pub trait UiTextFieldDelegate: Sized + 'static {
-    optional_requirement!("textFieldDidBeginEditing(_:)" fn text_field_did_begin_editing(&self, main: MainThread, text_field: UiTextField));
-    optional_requirement!("textFieldDidChangeSelection(_:)" fn text_field_did_change_selection(&self, main: MainThread, text_field: UiTextField));
-    optional_requirement!("textFieldDidEndEditing(_:)" fn text_field_did_end_editing(&self, main: MainThread, text_field: UiTextField));
-    optional_requirement!("textFieldDidEndEditing(_:reason:)" fn text_field_did_end_editing_reason(&self, main: MainThread, text_field: UiTextField, reason: UiTextFieldDidEndEditingReason));
-    optional_requirement!("textFieldShouldBeginEditing(_:)" fn text_field_should_begin_editing(&self, main: MainThread, text_field: UiTextField) -> bool);
-    optional_requirement!("textFieldShouldClear(_:)" fn text_field_should_clear(&self, main: MainThread, text_field: UiTextField) -> bool);
-    optional_requirement!("textFieldShouldEndEditing(_:)" fn text_field_should_end_editing(&self, main: MainThread, text_field: UiTextField) -> bool);
-    optional_requirement!("textFieldShouldReturn(_:)" fn text_field_should_return(&self, main: MainThread, text_field: UiTextField) -> bool);
-    optional_requirement!("textField(_:willDismissEditMenuWith:)" fn text_field_will_dismiss_edit_menu_with(&self, main: MainThread, text_field: UiTextField, animator: AnyUiEditMenuInteractionAnimating));
-    optional_requirement!("textField(_:willPresentEditMenuWith:)" fn text_field_will_present_edit_menu_with(&self, main: MainThread, text_field: UiTextField, animator: AnyUiEditMenuInteractionAnimating));
+    /// `UIKit.UITextFieldDelegate.textFieldDidBeginEditing(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "textFieldDidBeginEditing(_:)")
+    )]
+    fn text_field_did_begin_editing(&self, main: MainThread, text_field: UiTextField) {
+        let _ = text_field;
+        main.never()
+    }
+
+    /// `UIKit.UITextFieldDelegate.textFieldDidChangeSelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "textFieldDidChangeSelection(_:)")
+    )]
+    fn text_field_did_change_selection(&self, main: MainThread, text_field: UiTextField) {
+        let _ = text_field;
+        main.never()
+    }
+
+    /// `UIKit.UITextFieldDelegate.textFieldDidEndEditing(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "textFieldDidEndEditing(_:)")
+    )]
+    fn text_field_did_end_editing(&self, main: MainThread, text_field: UiTextField) {
+        let _ = text_field;
+        main.never()
+    }
+
+    /// `UIKit.UITextFieldDelegate.textFieldDidEndEditing(_:reason:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "textFieldDidEndEditing(_:reason:)")
+    )]
+    fn text_field_did_end_editing_reason(
+        &self,
+        main: MainThread,
+        text_field: UiTextField,
+        reason: UiTextFieldDidEndEditingReason,
+    ) {
+        let _ = (text_field, reason);
+        main.never()
+    }
+
+    /// `UIKit.UITextFieldDelegate.textFieldShouldBeginEditing(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "textFieldShouldBeginEditing(_:)")
+    )]
+    fn text_field_should_begin_editing(&self, main: MainThread, text_field: UiTextField) -> bool {
+        let _ = text_field;
+        main.never()
+    }
+
+    /// `UIKit.UITextFieldDelegate.textFieldShouldClear(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "textFieldShouldClear(_:)")
+    )]
+    fn text_field_should_clear(&self, main: MainThread, text_field: UiTextField) -> bool {
+        let _ = text_field;
+        main.never()
+    }
+
+    /// `UIKit.UITextFieldDelegate.textFieldShouldEndEditing(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "textFieldShouldEndEditing(_:)")
+    )]
+    fn text_field_should_end_editing(&self, main: MainThread, text_field: UiTextField) -> bool {
+        let _ = text_field;
+        main.never()
+    }
+
+    /// `UIKit.UITextFieldDelegate.textFieldShouldReturn(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "textFieldShouldReturn(_:)")
+    )]
+    fn text_field_should_return(&self, main: MainThread, text_field: UiTextField) -> bool {
+        let _ = text_field;
+        main.never()
+    }
+
+    /// `UIKit.UITextFieldDelegate.textField(_:willDismissEditMenuWith:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "textField(_:willDismissEditMenuWith:)")
+    )]
+    fn text_field_will_dismiss_edit_menu_with(
+        &self,
+        main: MainThread,
+        text_field: UiTextField,
+        animator: AnyUiEditMenuInteractionAnimating,
+    ) {
+        let _ = (text_field, animator);
+        main.never()
+    }
+
+    /// `UIKit.UITextFieldDelegate.textField(_:willPresentEditMenuWith:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "textField(_:willPresentEditMenuWith:)")
+    )]
+    fn text_field_will_present_edit_menu_with(
+        &self,
+        main: MainThread,
+        text_field: UiTextField,
+        animator: AnyUiEditMenuInteractionAnimating,
+    ) {
+        let _ = (text_field, animator);
+        main.never()
+    }
 }
 
 /// `UIKit.UITextField.DidEndEditingReason`.
@@ -87,83 +191,6 @@ impl UiTextFormattingCoordinator {
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
     pub fn identical(&self, other: &UiTextFormattingCoordinator) -> bool {
         let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiTextFormattingCoordinator {
-    /// `UIKit.UITextFormattingCoordinator.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyUiTextFormattingCoordinatorDelegate> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextFormattingCoordinator.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyUiTextFormattingCoordinatorDelegate>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextFormattingCoordinator.isFontPanelVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isFontPanelVisible"))]
-    pub fn is_font_panel_visible(main: MainThread) -> bool {
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingCoordinator.init(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(for:)"))]
-    pub fn with_for(main: MainThread, window_scene: &UiWindowScene) -> UiTextFormattingCoordinator {
-        let _ = window_scene;
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingCoordinator.init(windowScene:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(windowScene:)"))]
-    pub fn with_window_scene(
-        main: MainThread,
-        window_scene: &UiWindowScene,
-    ) -> UiTextFormattingCoordinator {
-        let _ = window_scene;
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingCoordinator.toggleFontPanel(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "toggleFontPanel(_:)"))]
-    pub fn toggle_font_panel(main: MainThread, sender: &NsObject) {
-        let _ = sender;
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingCoordinator.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTextFormattingCoordinator {
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingCoordinator.fontPickerViewControllerDidCancel(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "fontPickerViewControllerDidCancel(_:)")
-    )]
-    pub fn font_picker_view_controller_did_cancel(
-        &self,
-        view_controller: &UiFontPickerViewController,
-    ) {
-        let _ = view_controller;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextFormattingCoordinator.fontPickerViewControllerDidPickFont(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "fontPickerViewControllerDidPickFont(_:)")
-    )]
-    pub fn font_picker_view_controller_did_pick_font(
-        &self,
-        view_controller: &UiFontPickerViewController,
-    ) {
-        let _ = view_controller;
         match self.absent {}
     }
 }

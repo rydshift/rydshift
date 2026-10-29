@@ -3,157 +3,164 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextView {
-    /// Sets `UIKit.UITextView.adjustsFontForContentSizeCategory`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "adjustsFontForContentSizeCategory", set)
-    )]
-    pub fn set_adjusts_font_for_content_size_category(&self, value: bool) {
+impl UiTextFormattingCoordinator {
+    /// `UIKit.UITextFormattingCoordinator.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiTextFormattingCoordinatorDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextFormattingCoordinator.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiTextFormattingCoordinatorDelegate>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.findInteraction(_:sessionFor:)`.
+    /// `UIKit.UITextFormattingCoordinator.isFontPanelVisible`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isFontPanelVisible"))]
+    pub fn is_font_panel_visible(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingCoordinator.init(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(for:)"))]
+    pub fn with_for(main: MainThread, window_scene: &UiWindowScene) -> UiTextFormattingCoordinator {
+        let _ = window_scene;
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingCoordinator.init(windowScene:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(windowScene:)"))]
+    pub fn with_window_scene(
+        main: MainThread,
+        window_scene: &UiWindowScene,
+    ) -> UiTextFormattingCoordinator {
+        let _ = window_scene;
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingCoordinator.toggleFontPanel(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "toggleFontPanel(_:)"))]
+    pub fn toggle_font_panel(main: MainThread, sender: &NsObject) {
+        let _ = sender;
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingCoordinator.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTextFormattingCoordinator {
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingCoordinator.fontPickerViewControllerDidCancel(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "findInteraction(_:sessionFor:)")
+        rydshift_tool::apple(method = "fontPickerViewControllerDidCancel(_:)")
     )]
-    pub fn find_interaction_session_for(
+    pub fn font_picker_view_controller_did_cancel(
         &self,
-        interaction: &UiFindInteraction,
-        view: &UiView,
-    ) -> Option<UiFindSession> {
-        let _ = (interaction, view);
+        view_controller: &UiFontPickerViewController,
+    ) {
+        let _ = view_controller;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.findInteraction(_:didBegin:)`.
+    /// `UIKit.UITextFormattingCoordinator.fontPickerViewControllerDidPickFont(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "findInteraction(_:didBegin:)")
+        rydshift_tool::apple(method = "fontPickerViewControllerDidPickFont(_:)")
     )]
-    pub fn find_interaction_did_begin(
+    pub fn font_picker_view_controller_did_pick_font(
         &self,
-        interaction: &UiFindInteraction,
-        session: &UiFindSession,
+        view_controller: &UiFontPickerViewController,
     ) {
-        let _ = (interaction, session);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.findInteraction(_:didEnd:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "findInteraction(_:didEnd:)"))]
-    pub fn find_interaction_did_end(
-        &self,
-        interaction: &UiFindInteraction,
-        session: &UiFindSession,
-    ) {
-        let _ = (interaction, session);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.hasText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasText"))]
-    pub fn has_text(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.insertText(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertText(_:)"))]
-    pub fn insert_text(&self, text: &str) {
-        let _ = text;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.deleteBackward()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteBackward()"))]
-    pub fn delete_backward(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.sizingRule`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sizingRule"))]
-    pub fn sizing_rule(&self) -> UiLetterformAwareSizingRule {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.sizingRule`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sizingRule", set))]
-    pub fn set_sizing_rule(&self, value: UiLetterformAwareSizingRule) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.textDragDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragDelegate"))]
-    pub fn text_drag_delegate(&self) -> Option<AnyUiTextDragDelegate> {
+        let _ = view_controller;
         match self.absent {}
     }
 }
 
-impl UiTextView {
-    /// Sets `UIKit.UITextView.textDragDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragDelegate", set))]
-    pub fn set_text_drag_delegate(&self, value: Option<&AnyUiTextDragDelegate>) {
-        let _ = value;
+/// `any UIKit.UITextFormattingCoordinatorDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UITextFormattingCoordinatorDelegate", main_actor)
+)]
+pub struct AnyUiTextFormattingCoordinatorDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiTextFormattingCoordinatorDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiTextFormattingCoordinatorDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiTextFormattingCoordinatorDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UITextFormattingViewController`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        class = "UIKit.UITextFormattingViewController",
+        main_actor,
+        available = "iOS 18.0"
+    )
+)]
+pub struct UiTextFormattingViewController {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTextFormattingViewController {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiTextFormattingViewController {
+    /// The value as a `UIKit.UIViewController`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view_controller(&self) -> UiViewController {
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.textDragInteraction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragInteraction"))]
-    pub fn text_drag_interaction(&self) -> Option<UiDragInteraction> {
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.isTextDragActive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTextDragActive"))]
-    pub fn is_text_drag_active(&self) -> bool {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.textDragOptions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragOptions"))]
-    pub fn text_drag_options(&self) -> UiTextDragOptions {
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UITextFormattingViewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTextFormattingViewController> {
+        let _ = object;
+        None
     }
 
-    /// Sets `UIKit.UITextView.textDragOptions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragOptions", set))]
-    pub fn set_text_drag_options(&self, value: UiTextDragOptions) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.textDropDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDropDelegate"))]
-    pub fn text_drop_delegate(&self) -> Option<AnyUiTextDropDelegate> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.textDropDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDropDelegate", set))]
-    pub fn set_text_drop_delegate(&self, value: Option<&AnyUiTextDropDelegate>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.textDropInteraction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDropInteraction"))]
-    pub fn text_drop_interaction(&self) -> Option<UiDropInteraction> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.isTextDropActive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTextDropActive"))]
-    pub fn is_text_drop_active(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.text(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "text(in:)"))]
-    pub fn text_in(&self, range: &UiTextRange) -> Option<String> {
-        let _ = range;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTextFormattingViewController) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

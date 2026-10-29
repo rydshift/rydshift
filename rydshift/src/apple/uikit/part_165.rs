@@ -3,241 +3,206 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiDocument {
-    /// `UIKit.UIDocument.userActivity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity"))]
-    pub fn user_activity(&self) -> Option<NsUserActivity> {
+impl UiCubicTimingParameters {
+    /// `UIKit.UICubicTimingParameters.animationCurve`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationCurve"))]
+    pub fn animation_curve(&self) -> UiViewAnimationCurve {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIDocument.userActivity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity", set))]
-    pub fn set_user_activity(&self, value: Option<&NsUserActivity>) {
-        let _ = value;
+    /// `UIKit.UICubicTimingParameters.controlPoint1`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlPoint1"))]
+    pub fn control_point1(&self) -> CgPoint {
         match self.absent {}
     }
 
-    /// `UIKit.UIDocument.updateUserActivityState(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateUserActivityState(_:)"))]
-    pub fn update_user_activity_state(&self, user_activity: &NsUserActivity) {
-        let _ = user_activity;
+    /// `UIKit.UICubicTimingParameters.controlPoint2`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlPoint2"))]
+    pub fn control_point2(&self) -> CgPoint {
         match self.absent {}
     }
 
-    /// `UIKit.UIDocument.restoreUserActivityState(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "restoreUserActivityState(_:)")
-    )]
-    pub fn restore_user_activity_state(&self, user_activity: &NsUserActivity) {
-        let _ = user_activity;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.userActivityURLKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "userActivityURLKey"))]
-    pub fn user_activity_url_key(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UIDocument.stateChangedNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "stateChangedNotification")
-    )]
-    pub fn state_changed_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `UIKit.UIDocument.didMoveToWritableLocationNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "didMoveToWritableLocationNotification",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn did_move_to_writable_location_notification(
-        platform: Platform,
-        since: SinceIos26_0Catalyst26_0,
-    ) -> NsNotificationName {
-        let _ = since;
-        platform.never()
-    }
-
-    /// `UIKit.UIDocument.didMoveToWritableLocationOldURLKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "didMoveToWritableLocationOldURLKey",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn did_move_to_writable_location_old_url_key(
-        platform: Platform,
-        since: SinceIos26_0Catalyst26_0,
-    ) -> String {
-        let _ = since;
-        platform.never()
-    }
-
-    /// `UIKit.UIDocument.init()`.
+    /// `UIKit.UICubicTimingParameters.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiDocument {
-        platform.never()
+    pub fn new(main: MainThread) -> UiCubicTimingParameters {
+        main.never()
     }
 
-    /// `UIKit.UIDocument.presentedItemURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentedItemURL"))]
-    pub fn presented_item_url(&self) -> Option<Url> {
+    /// `UIKit.UICubicTimingParameters.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiCubicTimingParameters> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UICubicTimingParameters.init(animationCurve:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(animationCurve:)"))]
+    pub fn with_animation_curve(
+        main: MainThread,
+        curve: UiViewAnimationCurve,
+    ) -> UiCubicTimingParameters {
+        let _ = curve;
+        main.never()
+    }
+
+    /// `UIKit.UICubicTimingParameters.init(controlPoint1:controlPoint2:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(controlPoint1:controlPoint2:)")
+    )]
+    pub fn with_control_point1_control_point2(
+        main: MainThread,
+        point_1: CgPoint,
+        point_2: CgPoint,
+    ) -> UiCubicTimingParameters {
+        let _ = (point_1, point_2);
+        main.never()
+    }
+
+    /// `UIKit.UICubicTimingParameters.timingCurveType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timingCurveType"))]
+    pub fn timing_curve_type(&self) -> UiTimingCurveType {
+        match self.absent {}
+    }
+
+    /// `UIKit.UICubicTimingParameters.cubicTimingParameters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cubicTimingParameters"))]
+    pub fn cubic_timing_parameters(&self) -> Option<UiCubicTimingParameters> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UICubicTimingParameters.springTimingParameters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "springTimingParameters"))]
+    pub fn spring_timing_parameters(&self) -> Option<UiSpringTimingParameters> {
         match self.absent {}
     }
 }
 
-impl UiDocument {
-    /// `UIKit.UIDocument.presentedItemOperationQueue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "presentedItemOperationQueue")
-    )]
-    pub fn presented_item_operation_queue(&self) -> OperationQueue {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.presentedItemDidMove(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidMove(to:)"))]
-    pub fn presented_item_did_move(&self, new_url: &Url) {
-        let _ = new_url;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.presentedItemDidChange()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidChange()"))]
-    pub fn presented_item_did_change(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.presentedItemDidGain(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidGain(_:)"))]
-    pub fn presented_item_did_gain(&self, version: &NsFileVersion) {
-        let _ = version;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.presentedItemDidLose(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidLose(_:)"))]
-    pub fn presented_item_did_lose(&self, version: &NsFileVersion) {
-        let _ = version;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.presentedItemDidResolveConflict(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentedItemDidResolveConflict(_:)")
-    )]
-    pub fn presented_item_did_resolve_conflict(&self, version: &NsFileVersion) {
-        let _ = version;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.presentedSubitemDidAppear(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentedSubitemDidAppear(at:)")
-    )]
-    pub fn presented_subitem_did_appear(&self, url: &Url) {
-        let _ = url;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.presentedSubitem(at:didMoveTo:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentedSubitem(at:didMoveTo:)")
-    )]
-    pub fn presented_subitem_at_did_move_to(&self, old_url: &Url, new_url: &Url) {
-        let _ = (old_url, new_url);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.presentedSubitemDidChange(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentedSubitemDidChange(at:)")
-    )]
-    pub fn presented_subitem_did_change(&self, url: &Url) {
-        let _ = url;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.presentedSubitem(at:didGain:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentedSubitem(at:didGain:)")
-    )]
-    pub fn presented_subitem_at_did_gain(&self, url: &Url, version: &NsFileVersion) {
-        let _ = (url, version);
+impl UiCubicTimingParameters {
+    /// `UIKit.UICubicTimingParameters.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 }
 
-impl UiDocument {
-    /// `UIKit.UIDocument.presentedSubitem(at:didLose:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentedSubitem(at:didLose:)")
-    )]
-    pub fn presented_subitem_at_did_lose(&self, url: &Url, version: &NsFileVersion) {
-        let _ = (url, version);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.presentedSubitem(at:didResolve:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentedSubitem(at:didResolve:)")
-    )]
-    pub fn presented_subitem_at_did_resolve(&self, url: &Url, version: &NsFileVersion) {
-        let _ = (url, version);
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIDocumentBrowserAction`.
+/// `UIKit.UIDataDetectorTypes`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIDocumentBrowserAction")
+    rydshift_tool::apple(raw = "UIKit.UIDataDetectorTypes", options)
 )]
-pub struct UiDocumentBrowserAction {
-    pub(crate) absent: Absent,
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiDataDetectorTypes(pub usize);
+
+impl std::ops::BitOr for UiDataDetectorTypes {
+    type Output = UiDataDetectorTypes;
+
+    fn bitor(self, other: UiDataDetectorTypes) -> UiDataDetectorTypes {
+        UiDataDetectorTypes(self.0 | other.0)
+    }
 }
 
-impl Clone for UiDocumentBrowserAction {
+impl UiDataDetectorTypes {
+    /// `UIKit.UIDataDetectorTypes.phoneNumber`.
+    pub const PHONE_NUMBER: UiDataDetectorTypes = UiDataDetectorTypes(1);
+
+    /// `UIKit.UIDataDetectorTypes.link`.
+    pub const LINK: UiDataDetectorTypes = UiDataDetectorTypes(2);
+
+    /// `UIKit.UIDataDetectorTypes.address`.
+    pub const ADDRESS: UiDataDetectorTypes = UiDataDetectorTypes(4);
+
+    /// `UIKit.UIDataDetectorTypes.calendarEvent`.
+    pub const CALENDAR_EVENT: UiDataDetectorTypes = UiDataDetectorTypes(8);
+
+    /// `UIKit.UIDataDetectorTypes.shipmentTrackingNumber`.
+    pub const SHIPMENT_TRACKING_NUMBER: UiDataDetectorTypes = UiDataDetectorTypes(16);
+
+    /// `UIKit.UIDataDetectorTypes.flightNumber`.
+    pub const FLIGHT_NUMBER: UiDataDetectorTypes = UiDataDetectorTypes(32);
+
+    /// `UIKit.UIDataDetectorTypes.lookupSuggestion`.
+    pub const LOOKUP_SUGGESTION: UiDataDetectorTypes = UiDataDetectorTypes(64);
+
+    /// `UIKit.UIDataDetectorTypes.money`.
+    pub const MONEY: UiDataDetectorTypes = UiDataDetectorTypes(128);
+
+    /// `UIKit.UIDataDetectorTypes.physicalValue`.
+    pub const PHYSICAL_VALUE: UiDataDetectorTypes = UiDataDetectorTypes(256);
+
+    /// `UIKit.UIDataDetectorTypes.all`.
+    pub const ALL: UiDataDetectorTypes = UiDataDetectorTypes(18446744073709551615);
+}
+
+/// `any UIKit.UIDataSourceModelAssociation`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIDataSourceModelAssociation", main_actor)
+)]
+pub struct AnyUiDataSourceModelAssociation {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiDataSourceModelAssociation {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiDocumentBrowserAction {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIDocumentBrowserAction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiDocumentBrowserAction> {
-        let _ = object;
-        None
-    }
-
+impl AnyUiDataSourceModelAssociation {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiDocumentBrowserAction) -> bool {
+    pub fn identical(&self, other: &AnyUiDataSourceModelAssociation) -> bool {
         let _ = other;
         match self.absent {}
     }
+}
+
+impl AnyUiDataSourceModelAssociation {
+    /// An object that conforms to `UIKit.UIDataSourceModelAssociation` by `value`'s impl of `UiDataSourceModelAssociation`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiDataSourceModelAssociation>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiDataSourceModelAssociation {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `UIKit.UIDataSourceModelAssociation`, which a type conforms to through an adapter: `AnyUiDataSourceModelAssociation::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "UIKit.UIDataSourceModelAssociation")
+)]
+pub trait UiDataSourceModelAssociation: Sized + 'static {
+    /// `UIKit.UIDataSourceModelAssociation.indexPathForElement(withModelIdentifier:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "indexPathForElement(withModelIdentifier:in:)")
+    )]
+    fn index_path_for_element(
+        &self,
+        main: MainThread,
+        identifier: String,
+        view: UiView,
+    ) -> Option<IndexPath>;
+
+    /// `UIKit.UIDataSourceModelAssociation.modelIdentifierForElement(at:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "modelIdentifierForElement(at:in:)")
+    )]
+    fn model_identifier_for_element(
+        &self,
+        main: MainThread,
+        idx: IndexPath,
+        view: UiView,
+    ) -> Option<String>;
 }

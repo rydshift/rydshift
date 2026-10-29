@@ -4,178 +4,168 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsWindow {
-    /// `AppKit.NSWindow.setAccessibilitySelected(_:)`.
+    /// `AppKit.NSWindow.titlebarAccessoryViewControllers`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySelected(_:)")
+        rydshift_tool::apple(property = "titlebarAccessoryViewControllers")
     )]
-    pub fn set_accessibility_selected(&self, accessibility_selected: bool) {
-        let _ = accessibility_selected;
+    pub fn titlebar_accessory_view_controllers(&self) -> Vec<NsTitlebarAccessoryViewController> {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilitySelectedChildren(_:)`.
+    /// Sets `AppKit.NSWindow.titlebarAccessoryViewControllers`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySelectedChildren(_:)")
+        rydshift_tool::apple(property = "titlebarAccessoryViewControllers", set)
     )]
-    pub fn set_accessibility_selected_children(
+    pub fn set_titlebar_accessory_view_controllers(
         &self,
-        accessibility_selected_children: Option<&[&NsObject]>,
+        value: &[&NsTitlebarAccessoryViewController],
     ) {
-        let _ = accessibility_selected_children;
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityServesAsTitleForUIElements(_:)`.
+    /// `AppKit.NSWindow.addTitlebarAccessoryViewController(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityServesAsTitleForUIElements(_:)")
+        rydshift_tool::apple(method = "addTitlebarAccessoryViewController(_:)")
     )]
-    pub fn set_accessibility_serves_as_title_for_ui_elements(
+    pub fn add_titlebar_accessory_view_controller(
         &self,
-        accessibility_serves_as_title_for_ui_elements: Option<&[&NsObject]>,
+        child_view_controller: &NsTitlebarAccessoryViewController,
     ) {
-        let _ = accessibility_serves_as_title_for_ui_elements;
+        let _ = child_view_controller;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityShownMenu(_:)`.
+    /// `AppKit.NSWindow.insertTitlebarAccessoryViewController(_:at:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityShownMenu(_:)")
+        rydshift_tool::apple(method = "insertTitlebarAccessoryViewController(_:at:)")
     )]
-    pub fn set_accessibility_shown_menu(&self, accessibility_shown_menu: Option<&NsObject>) {
-        let _ = accessibility_shown_menu;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityMinValue(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMinValue(_:)")
-    )]
-    pub fn set_accessibility_min_value(&self, accessibility_min_value: Option<&NsObject>) {
-        let _ = accessibility_min_value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityMaxValue(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMaxValue(_:)")
-    )]
-    pub fn set_accessibility_max_value(&self, accessibility_max_value: Option<&NsObject>) {
-        let _ = accessibility_max_value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityLinkedUIElements(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityLinkedUIElements(_:)")
-    )]
-    pub fn set_accessibility_linked_ui_elements(
+    pub fn insert_titlebar_accessory_view_controller(
         &self,
-        accessibility_linked_ui_elements: Option<&[&NsObject]>,
+        child_view_controller: &NsTitlebarAccessoryViewController,
+        index: isize,
     ) {
-        let _ = accessibility_linked_ui_elements;
+        let _ = (child_view_controller, index);
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityWindow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityWindow(_:)"))]
-    pub fn set_accessibility_window(&self, accessibility_window: Option<&NsObject>) {
-        let _ = accessibility_window;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.accessibilityIdentifier()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityIdentifier()"))]
-    pub fn accessibility_identifier(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityIdentifier(_:)`.
+    /// `AppKit.NSWindow.removeTitlebarAccessoryViewController(at:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityIdentifier(_:)")
+        rydshift_tool::apple(method = "removeTitlebarAccessoryViewController(at:)")
     )]
-    pub fn set_accessibility_identifier(&self, accessibility_identifier: Option<&str>) {
-        let _ = accessibility_identifier;
+    pub fn remove_titlebar_accessory_view_controller(&self, index: isize) {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.representedURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representedURL"))]
+    pub fn represented_url(&self) -> Option<Url> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.representedURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representedURL", set))]
+    pub fn set_represented_url(&self, value: Option<&Url>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.representedFilename`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representedFilename"))]
+    pub fn represented_filename(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.representedFilename`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representedFilename", set))]
+    pub fn set_represented_filename(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.setTitleWithRepresentedFilename(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setTitleWithRepresentedFilename(_:)")
+    )]
+    pub fn set_title_with_represented_filename(&self, filename: &str) {
+        let _ = filename;
         match self.absent {}
     }
 }
 
 impl NsWindow {
-    /// `AppKit.NSWindow.accessibilityHelp()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityHelp()"))]
-    pub fn accessibility_help(&self) -> Option<String> {
+    /// `AppKit.NSWindow.isExcludedFromWindowsMenu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExcludedFromWindowsMenu"))]
+    pub fn is_excluded_from_windows_menu(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityHelp(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHelp(_:)"))]
-    pub fn set_accessibility_help(&self, accessibility_help: Option<&str>) {
-        let _ = accessibility_help;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.accessibilityFilename()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFilename()"))]
-    pub fn accessibility_filename(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityFilename(_:)`.
+    /// Sets `AppKit.NSWindow.isExcludedFromWindowsMenu`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityFilename(_:)")
+        rydshift_tool::apple(property = "isExcludedFromWindowsMenu", set)
     )]
-    pub fn set_accessibility_filename(&self, accessibility_filename: Option<&str>) {
-        let _ = accessibility_filename;
+    pub fn set_is_excluded_from_windows_menu(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isAccessibilityExpanded()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityExpanded()"))]
-    pub fn is_accessibility_expanded(&self) -> bool {
+    /// `AppKit.NSWindow.contentView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentView"))]
+    pub fn content_view(&self) -> Option<NsView> {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityExpanded(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityExpanded(_:)")
-    )]
-    pub fn set_accessibility_expanded(&self, accessibility_expanded: bool) {
-        let _ = accessibility_expanded;
+    /// Sets `AppKit.NSWindow.contentView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentView", set))]
+    pub fn set_content_view(&self, value: Option<&NsView>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isAccessibilityEdited()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityEdited()"))]
-    pub fn is_accessibility_edited(&self) -> bool {
+    /// `AppKit.NSWindow.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsWindowDelegate> {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityEdited(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityEdited(_:)"))]
-    pub fn set_accessibility_edited(&self, accessibility_edited: bool) {
-        let _ = accessibility_edited;
+    /// Sets `AppKit.NSWindow.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyNsWindowDelegate>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isAccessibilityEnabled()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityEnabled()"))]
-    pub fn is_accessibility_enabled(&self) -> bool {
+    /// `AppKit.NSWindow.windowNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windowNumber"))]
+    pub fn window_number(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityEnabled(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityEnabled(_:)"))]
-    pub fn set_accessibility_enabled(&self, accessibility_enabled: bool) {
-        let _ = accessibility_enabled;
+    /// `AppKit.NSWindow.styleMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "styleMask"))]
+    pub fn style_mask(&self) -> NsWindowStyleMask {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.styleMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "styleMask", set))]
+    pub fn set_style_mask(&self, value: NsWindowStyleMask) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.fieldEditor(_:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fieldEditor(_:for:)"))]
+    pub fn field_editor(&self, create_flag: bool, object: Option<&NsObject>) -> Option<NsText> {
+        let _ = (create_flag, object);
         match self.absent {}
     }
 }

@@ -3,203 +3,226 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsDatePicker {
-    /// `AppKit.NSDatePicker.datePickerStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "datePickerStyle"))]
-    pub fn date_picker_style(&self) -> NsDatePickerStyle {
+impl NsCursor {
+    /// `AppKit.NSCursor.columnResize(directions:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "columnResize(directions:)")
+    )]
+    pub fn column_resize_directions(
+        platform: Platform,
+        directions: &NsHorizontalDirectionSet,
+    ) -> NsCursor {
+        let _ = directions;
+        platform.never()
+    }
+
+    /// `AppKit.NSCursor.rowResize(directions:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "rowResize(directions:)")
+    )]
+    pub fn row_resize_directions(
+        platform: Platform,
+        directions: &NsVerticalDirectionSet,
+    ) -> NsCursor {
+        let _ = directions;
+        platform.never()
+    }
+
+    /// `AppKit.NSCursor.frameResize(position:directions:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "frameResize(position:directions:)")
+    )]
+    pub fn frame_resize(
+        platform: Platform,
+        position: NsCursorFrameResizePosition,
+        directions: &NsCursorFrameResizeDirectionSet,
+    ) -> NsCursor {
+        let _ = (position, directions);
+        platform.never()
+    }
+
+    /// `AppKit.NSCursor.init(image:hotSpot:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(image:hotSpot:)"))]
+    pub fn with_image_hot_spot(
+        platform: Platform,
+        new_image: &NsImage,
+        point: CgPoint,
+    ) -> NsCursor {
+        let _ = (new_image, point);
+        platform.never()
+    }
+
+    /// `AppKit.NSCursor.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> NsCursor {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `AppKit.NSCursor.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
+    pub fn image(&self) -> NsImage {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSDatePicker.datePickerStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "datePickerStyle", set))]
-    pub fn set_date_picker_style(&self, value: NsDatePickerStyle) {
-        let _ = value;
+    /// `AppKit.NSCursor.hotSpot`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hotSpot"))]
+    pub fn hot_spot(&self) -> CgPoint {
         match self.absent {}
     }
 
-    /// `AppKit.NSDatePicker.isBezeled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBezeled"))]
-    pub fn is_bezeled(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSCursor.hide()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "hide()"))]
+    pub fn hide(platform: Platform) {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSDatePicker.isBezeled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBezeled", set))]
-    pub fn set_is_bezeled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSCursor.unhide()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "unhide()"))]
+    pub fn unhide(platform: Platform) {
+        platform.never()
     }
 
-    /// `AppKit.NSDatePicker.isBordered`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBordered"))]
-    pub fn is_bordered(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDatePicker.isBordered`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBordered", set))]
-    pub fn set_is_bordered(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDatePicker.drawsBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground"))]
-    pub fn draws_background(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDatePicker.drawsBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground", set))]
-    pub fn set_draws_background(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDatePicker.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
-    pub fn background_color(&self) -> NsColor {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDatePicker.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
-    pub fn set_background_color(&self, value: &NsColor) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsDatePicker {
-    /// `AppKit.NSDatePicker.textColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor"))]
-    pub fn text_color(&self) -> NsColor {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDatePicker.textColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor", set))]
-    pub fn set_text_color(&self, value: &NsColor) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDatePicker.datePickerMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "datePickerMode"))]
-    pub fn date_picker_mode(&self) -> NsDatePickerMode {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDatePicker.datePickerMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "datePickerMode", set))]
-    pub fn set_date_picker_mode(&self, value: NsDatePickerMode) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDatePicker.datePickerElements`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "datePickerElements"))]
-    pub fn date_picker_elements(&self) -> NsDatePickerElementFlags {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDatePicker.datePickerElements`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "datePickerElements", set))]
-    pub fn set_date_picker_elements(&self, value: NsDatePickerElementFlags) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDatePicker.calendar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar"))]
-    pub fn calendar(&self) -> Option<Calendar> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDatePicker.calendar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar", set))]
-    pub fn set_calendar(&self, value: Option<&Calendar>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDatePicker.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
-    pub fn locale(&self) -> Option<Locale> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDatePicker.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
-    pub fn set_locale(&self, value: Option<&Locale>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSCursor.setHiddenUntilMouseMoves(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "setHiddenUntilMouseMoves(_:)")
+    )]
+    pub fn set_hidden_until_mouse_moves(platform: Platform, flag: bool) {
+        let _ = flag;
+        platform.never()
     }
 }
 
-impl NsDatePicker {
-    /// `AppKit.NSDatePicker.timeZone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone"))]
-    pub fn time_zone(&self) -> Option<TimeZone> {
+impl NsCursor {
+    /// `AppKit.NSCursor.push()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "push()"))]
+    pub fn push(&self) {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSDatePicker.timeZone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone", set))]
-    pub fn set_time_zone(&self, value: Option<&TimeZone>) {
-        let _ = value;
+    /// `AppKit.NSCursor.set()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set()"))]
+    pub fn set(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSDatePicker.dateValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateValue"))]
-    pub fn date_value(&self) -> Date {
-        match self.absent {}
+    /// `AppKit.NSCursor.current`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
+    pub fn current(platform: Platform) -> NsCursor {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSDatePicker.dateValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateValue", set))]
-    pub fn set_date_value(&self, value: &Date) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSCursor.arrow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "arrow"))]
+    pub fn arrow(platform: Platform) -> NsCursor {
+        platform.never()
     }
 
-    /// `AppKit.NSDatePicker.timeInterval`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeInterval"))]
-    pub fn time_interval(&self) -> f64 {
-        match self.absent {}
+    /// `AppKit.NSCursor.crosshair`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "crosshair"))]
+    pub fn crosshair(platform: Platform) -> NsCursor {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSDatePicker.timeInterval`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeInterval", set))]
-    pub fn set_time_interval(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSCursor.disappearingItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "disappearingItem"))]
+    pub fn disappearing_item(platform: Platform) -> NsCursor {
+        platform.never()
     }
 
-    /// `AppKit.NSDatePicker.minDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minDate"))]
-    pub fn min_date(&self) -> Option<Date> {
-        match self.absent {}
+    /// `AppKit.NSCursor.operationNotAllowed`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "operationNotAllowed")
+    )]
+    pub fn operation_not_allowed(platform: Platform) -> NsCursor {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSDatePicker.minDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minDate", set))]
-    pub fn set_min_date(&self, value: Option<&Date>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSCursor.dragLink`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "dragLink"))]
+    pub fn drag_link(platform: Platform) -> NsCursor {
+        platform.never()
     }
 
-    /// `AppKit.NSDatePicker.maxDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxDate"))]
-    pub fn max_date(&self) -> Option<Date> {
-        match self.absent {}
+    /// `AppKit.NSCursor.dragCopy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "dragCopy"))]
+    pub fn drag_copy(platform: Platform) -> NsCursor {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSDatePicker.maxDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxDate", set))]
-    pub fn set_max_date(&self, value: Option<&Date>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSCursor.contextualMenu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "contextualMenu"))]
+    pub fn contextual_menu(platform: Platform) -> NsCursor {
+        platform.never()
+    }
+}
+
+impl NsCursor {
+    /// `AppKit.NSCursor.pointingHand`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pointingHand"))]
+    pub fn pointing_hand(platform: Platform) -> NsCursor {
+        platform.never()
+    }
+
+    /// `AppKit.NSCursor.closedHand`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "closedHand"))]
+    pub fn closed_hand(platform: Platform) -> NsCursor {
+        platform.never()
+    }
+
+    /// `AppKit.NSCursor.openHand`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "openHand"))]
+    pub fn open_hand(platform: Platform) -> NsCursor {
+        platform.never()
+    }
+
+    /// `AppKit.NSCursor.iBeam`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "iBeam"))]
+    pub fn i_beam(platform: Platform) -> NsCursor {
+        platform.never()
+    }
+
+    /// `AppKit.NSCursor.iBeamCursorForVerticalLayout`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "iBeamCursorForVerticalLayout")
+    )]
+    pub fn i_beam_cursor_for_vertical_layout(platform: Platform) -> NsCursor {
+        platform.never()
+    }
+
+    /// `AppKit.NSCursor.zoomIn`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zoomIn"))]
+    pub fn zoom_in(platform: Platform) -> NsCursor {
+        platform.never()
+    }
+
+    /// `AppKit.NSCursor.zoomOut`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zoomOut"))]
+    pub fn zoom_out(platform: Platform) -> NsCursor {
+        platform.never()
+    }
+
+    /// `AppKit.NSCursor.columnResize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "columnResize"))]
+    pub fn column_resize(platform: Platform) -> NsCursor {
+        platform.never()
+    }
+
+    /// `AppKit.NSCursor.rowResize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rowResize"))]
+    pub fn row_resize(platform: Platform) -> NsCursor {
+        platform.never()
+    }
+
+    /// `AppKit.NSCursor.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsCursor {
+        platform.never()
     }
 }

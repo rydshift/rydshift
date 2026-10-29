@@ -3,183 +3,192 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiFindInteraction {
-    /// `UIKit.UIFindInteraction.isFindNavigatorVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFindNavigatorVisible"))]
-    pub fn is_find_navigator_visible(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFindInteraction.activeFindSession`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "activeFindSession"))]
-    pub fn active_find_session(&self) -> Option<UiFindSession> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFindInteraction.searchText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchText"))]
-    pub fn search_text(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIFindInteraction.searchText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchText", set))]
-    pub fn set_search_text(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFindInteraction.replacementText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "replacementText"))]
-    pub fn replacement_text(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIFindInteraction.replacementText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "replacementText", set))]
-    pub fn set_replacement_text(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFindInteraction.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyUiFindInteractionDelegate> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFindInteraction.init(sessionDelegate:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(sessionDelegate:)"))]
-    pub fn with_session_delegate(
-        main: MainThread,
-        session_delegate: &AnyUiFindInteractionDelegate,
-    ) -> UiFindInteraction {
-        let _ = session_delegate;
+impl UiDynamicItemBehavior {
+    /// `UIKit.UIDynamicItemBehavior.init(items:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(items:)"))]
+    pub fn with_items(main: MainThread, items: &[&AnyUiDynamicItem]) -> UiDynamicItemBehavior {
+        let _ = items;
         main.never()
     }
 
-    /// `UIKit.UIFindInteraction.presentFindNavigator(showingReplace:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentFindNavigator(showingReplace:)")
-    )]
-    pub fn present_find_navigator(&self, showing_replace: bool) {
-        let _ = showing_replace;
+    /// `UIKit.UIDynamicItemBehavior.addItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addItem(_:)"))]
+    pub fn add_item(&self, item: &AnyUiDynamicItem) {
+        let _ = item;
         match self.absent {}
     }
 
-    /// `UIKit.UIFindInteraction.dismissFindNavigator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dismissFindNavigator()"))]
-    pub fn dismiss_find_navigator(&self) {
+    /// `UIKit.UIDynamicItemBehavior.removeItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeItem(_:)"))]
+    pub fn remove_item(&self, item: &AnyUiDynamicItem) {
+        let _ = item;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDynamicItemBehavior.items`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "items"))]
+    pub fn items(&self) -> Vec<AnyUiDynamicItem> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDynamicItemBehavior.elasticity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "elasticity"))]
+    pub fn elasticity(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDynamicItemBehavior.elasticity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "elasticity", set))]
+    pub fn set_elasticity(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDynamicItemBehavior.friction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "friction"))]
+    pub fn friction(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDynamicItemBehavior.friction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "friction", set))]
+    pub fn set_friction(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDynamicItemBehavior.density`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "density"))]
+    pub fn density(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDynamicItemBehavior.density`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "density", set))]
+    pub fn set_density(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl UiFindInteraction {
-    /// `UIKit.UIFindInteraction.findNext()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "findNext()"))]
-    pub fn find_next(&self) {
+impl UiDynamicItemBehavior {
+    /// `UIKit.UIDynamicItemBehavior.resistance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resistance"))]
+    pub fn resistance(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `UIKit.UIFindInteraction.findPrevious()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "findPrevious()"))]
-    pub fn find_previous(&self) {
+    /// Sets `UIKit.UIDynamicItemBehavior.resistance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resistance", set))]
+    pub fn set_resistance(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIFindInteraction.updateResultCount()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateResultCount()"))]
-    pub fn update_result_count(&self) {
+    /// `UIKit.UIDynamicItemBehavior.angularResistance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "angularResistance"))]
+    pub fn angular_resistance(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `UIKit.UIFindInteraction.init()`.
+    /// Sets `UIKit.UIDynamicItemBehavior.angularResistance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "angularResistance", set))]
+    pub fn set_angular_resistance(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDynamicItemBehavior.charge`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "charge"))]
+    pub fn charge(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDynamicItemBehavior.charge`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "charge", set))]
+    pub fn set_charge(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDynamicItemBehavior.isAnchored`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAnchored"))]
+    pub fn is_anchored(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDynamicItemBehavior.isAnchored`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAnchored", set))]
+    pub fn set_is_anchored(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDynamicItemBehavior.allowsRotation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsRotation"))]
+    pub fn allows_rotation(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDynamicItemBehavior.allowsRotation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsRotation", set))]
+    pub fn set_allows_rotation(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl UiDynamicItemBehavior {
+    /// `UIKit.UIDynamicItemBehavior.addLinearVelocity(_:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addLinearVelocity(_:for:)"))]
+    pub fn add_linear_velocity(&self, velocity: CgPoint, item: &AnyUiDynamicItem) {
+        let _ = (velocity, item);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDynamicItemBehavior.linearVelocity(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "linearVelocity(for:)"))]
+    pub fn linear_velocity(&self, item: &AnyUiDynamicItem) -> CgPoint {
+        let _ = item;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDynamicItemBehavior.addAngularVelocity(_:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addAngularVelocity(_:for:)"))]
+    pub fn add_angular_velocity(&self, velocity: f64, item: &AnyUiDynamicItem) {
+        let _ = (velocity, item);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDynamicItemBehavior.angularVelocity(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "angularVelocity(for:)"))]
+    pub fn angular_velocity(&self, item: &AnyUiDynamicItem) -> f64 {
+        let _ = item;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDynamicItemBehavior.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiFindInteraction {
-        main.never()
-    }
-
-    /// `UIKit.UIFindInteraction.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
-    pub fn view(&self) -> Option<UiView> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFindInteraction.willMove(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(to:)"))]
-    pub fn will_move(&self, view: Option<&UiView>) {
-        let _ = view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFindInteraction.didMove(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMove(to:)"))]
-    pub fn did_move(&self, view: Option<&UiView>) {
-        let _ = view;
-        match self.absent {}
-    }
-}
-
-/// `any UIKit.UIFindInteractionDelegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIFindInteractionDelegate", main_actor)
-)]
-pub struct AnyUiFindInteractionDelegate {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiFindInteractionDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiFindInteractionDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiFindInteractionDelegate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyUiFindInteractionDelegate {
-    /// An object that conforms to `UIKit.UIFindInteractionDelegate` by `value`'s impl of `UiFindInteractionDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiFindInteractionDelegate>(
-        main: MainThread,
-        value: T,
-    ) -> AnyUiFindInteractionDelegate {
-        let _ = value;
+    pub fn new(main: MainThread) -> UiDynamicItemBehavior {
         main.never()
     }
 }
 
-/// `UIKit.UIFindInteractionDelegate`, which a type conforms to through an adapter: `AnyUiFindInteractionDelegate::new`.
+/// `UIKit.UIDynamicItemCollisionBoundsType`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(adapter = "UIKit.UIFindInteractionDelegate")
+    rydshift_tool::apple(raw = "UIKit.UIDynamicItemCollisionBoundsType")
 )]
-pub trait UiFindInteractionDelegate: Sized + 'static {
-    optional_requirement!("findInteraction(_:didBegin:)" fn find_interaction_did_begin(&self, main: MainThread, interaction: UiFindInteraction, session: UiFindSession));
-    optional_requirement!("findInteraction(_:didEnd:)" fn find_interaction_did_end(&self, main: MainThread, interaction: UiFindInteraction, session: UiFindSession));
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiDynamicItemCollisionBoundsType(pub usize);
 
-    /// `UIKit.UIFindInteractionDelegate.findInteraction(_:sessionFor:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(requirement = "findInteraction(_:sessionFor:)")
-    )]
-    fn find_interaction_session_for(
-        &self,
-        main: MainThread,
-        interaction: UiFindInteraction,
-        view: UiView,
-    ) -> Option<UiFindSession>;
+impl UiDynamicItemCollisionBoundsType {
+    /// `UIKit.UIDynamicItemCollisionBoundsType.rectangle`.
+    pub const RECTANGLE: UiDynamicItemCollisionBoundsType = UiDynamicItemCollisionBoundsType(0);
+
+    /// `UIKit.UIDynamicItemCollisionBoundsType.ellipse`.
+    pub const ELLIPSE: UiDynamicItemCollisionBoundsType = UiDynamicItemCollisionBoundsType(1);
+
+    /// `UIKit.UIDynamicItemCollisionBoundsType.path`.
+    pub const PATH: UiDynamicItemCollisionBoundsType = UiDynamicItemCollisionBoundsType(2);
 }

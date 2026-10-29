@@ -3,179 +3,217 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextView {
-    /// `UIKit.UITextView.remove(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:)"))]
-    pub fn remove(&self, text_placeholder: &UiTextPlaceholder) {
-        let _ = text_placeholder;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.beginFloatingCursor(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginFloatingCursor(at:)"))]
-    pub fn begin_floating_cursor(&self, point: CgPoint) {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.updateFloatingCursor(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateFloatingCursor(at:)"))]
-    pub fn update_floating_cursor(&self, point: CgPoint) {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.endFloatingCursor()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endFloatingCursor()"))]
-    pub fn end_floating_cursor(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.caretTransform(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "caretTransform(for:)"))]
-    pub fn caret_transform(&self, position: &UiTextPosition) -> CgAffineTransform {
-        let _ = position;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.editMenu(for:suggestedActions:)`.
+impl UiTextFormattingViewControllerComponentKey {
+    /// `UIKit.UITextFormattingViewController.ComponentKey.listStyles`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "editMenu(for:suggestedActions:)")
+        rydshift_tool::apple(static_property = "listStyles", main_actor, available = "iOS 18.0")
     )]
-    pub fn edit_menu(
-        &self,
-        text_range: &UiTextRange,
-        suggested_actions: &[&UiMenuElement],
-    ) -> Option<UiMenu> {
-        let _ = (text_range, suggested_actions);
-        match self.absent {}
+    pub fn list_styles(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
+        main.never()
     }
 
-    /// `UIKit.UITextView.willPresentEditMenu(animator:)`.
+    /// `UIKit.UITextFormattingViewController.ComponentKey.textColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "willPresentEditMenu(animator:)")
+        rydshift_tool::apple(static_property = "textColor", main_actor, available = "iOS 18.0")
     )]
-    pub fn will_present_edit_menu(&self, animator: &AnyUiEditMenuInteractionAnimating) {
-        let _ = animator;
-        match self.absent {}
+    pub fn text_color(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
+        main.never()
     }
 
-    /// `UIKit.UITextView.willDismissEditMenu(animator:)`.
+    /// `UIKit.UITextFormattingViewController.ComponentKey.highlight`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "willDismissEditMenu(animator:)")
+        rydshift_tool::apple(static_property = "highlight", main_actor, available = "iOS 18.0")
     )]
-    pub fn will_dismiss_edit_menu(&self, animator: &AnyUiEditMenuInteractionAnimating) {
-        let _ = animator;
-        match self.absent {}
+    pub fn highlight(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
+        main.never()
     }
 
-    /// `UIKit.UITextView.supportsAdaptiveImageGlyph`.
+    /// `UIKit.UITextFormattingViewController.ComponentKey.highlightPicker`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "supportsAdaptiveImageGlyph")
+        rydshift_tool::apple(
+            static_property = "highlightPicker",
+            main_actor,
+            available = "iOS 18.0"
+        )
     )]
-    pub fn supports_adaptive_image_glyph(&self) -> bool {
-        match self.absent {}
+    pub fn highlight_picker(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
+        main.never()
     }
+}
 
-    /// Sets `UIKit.UITextView.supportsAdaptiveImageGlyph`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "supportsAdaptiveImageGlyph", set)
-    )]
-    pub fn set_supports_adaptive_image_glyph(&self, value: bool) {
-        let _ = value;
+/// `UIKit.UITextFormattingViewController.Configuration`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        class = "UIKit.UITextFormattingViewController.Configuration",
+        main_actor,
+        available = "iOS 18.0"
+    )
+)]
+pub struct UiTextFormattingViewControllerConfiguration {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTextFormattingViewControllerConfiguration {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiTextView {
-    /// `UIKit.UITextView.insert(_:replacementRange:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insert(_:replacementRange:)"))]
-    pub fn insert(
+impl UiTextFormattingViewControllerConfiguration {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UITextFormattingViewController.Configuration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTextFormattingViewControllerConfiguration> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTextFormattingViewControllerConfiguration) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiTextFormattingViewControllerConfiguration {
+    /// `UIKit.UITextFormattingViewController.Configuration.formattingStyles`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "formattingStyles", available = "iOS 18.0")
+    )]
+    pub fn formatting_styles(&self) -> Option<Vec<UiTextFormattingViewControllerFormattingStyle>> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextFormattingViewController.Configuration.formattingStyles`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "formattingStyles", set, available = "iOS 18.0")
+    )]
+    pub fn set_formatting_styles(
         &self,
-        adaptive_image_glyph: &NsAdaptiveImageGlyph,
-        replacement_range: &UiTextRange,
+        value: Option<&[&UiTextFormattingViewControllerFormattingStyle]>,
     ) {
-        let _ = (adaptive_image_glyph, replacement_range);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.insertAttributedText(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertAttributedText(_:)"))]
-    pub fn insert_attributed_text(&self, string: &NsAttributedString) {
-        let _ = string;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.attributedText(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attributedText(in:)"))]
-    pub fn attributed_text_in(&self, range: &UiTextRange) -> NsAttributedString {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.replace(_:withAttributedText:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "replace(_:withAttributedText:)")
-    )]
-    pub fn replace_with_attributed_text(
-        &self,
-        range: &UiTextRange,
-        attributed_text: &NsAttributedString,
-    ) {
-        let _ = (range, attributed_text);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.willPresentWritingTools()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willPresentWritingTools()"))]
-    pub fn will_present_writing_tools(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.didDismissWritingTools()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didDismissWritingTools()"))]
-    pub fn did_dismiss_writing_tools(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.unobscuredContentRect`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "unobscuredContentRect",
-            available = "iOS 26.4, macCatalyst 26.4"
-        )
-    )]
-    pub fn unobscured_content_rect(&self, since: SinceIos26_4Catalyst26_4) -> CgRect {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.autocapitalizationType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocapitalizationType"))]
-    pub fn autocapitalization_type(&self) -> UiTextAutocapitalizationType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.autocapitalizationType`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "autocapitalizationType", set)
-    )]
-    pub fn set_autocapitalization_type(&self, value: UiTextAutocapitalizationType) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.autocorrectionType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocorrectionType"))]
-    pub fn autocorrection_type(&self) -> UiTextAutocorrectionType {
+    /// `UIKit.UITextFormattingViewController.Configuration.groups`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "groups", available = "iOS 18.0")
+    )]
+    pub fn groups(&self) -> Vec<UiTextFormattingViewControllerComponentGroup> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextFormattingViewController.Configuration.fontPickerConfiguration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "fontPickerConfiguration", available = "iOS 18.0")
+    )]
+    pub fn font_picker_configuration(&self) -> Option<UiFontPickerViewControllerConfiguration> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextFormattingViewController.Configuration.fontPickerConfiguration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "fontPickerConfiguration", set, available = "iOS 18.0")
+    )]
+    pub fn set_font_picker_configuration(
+        &self,
+        value: Option<&UiFontPickerViewControllerConfiguration>,
+    ) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextFormattingViewController.Configuration.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", available = "iOS 18.0")
+    )]
+    pub fn new(main: MainThread) -> UiTextFormattingViewControllerConfiguration {
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingViewController.Configuration.init(groups:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(groups:)", available = "iOS 18.0")
+    )]
+    pub fn with_groups(
+        main: MainThread,
+        groups: &[&UiTextFormattingViewControllerComponentGroup],
+    ) -> UiTextFormattingViewControllerConfiguration {
+        let _ = groups;
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingViewController.Configuration.init(coder:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(coder:)", available = "iOS 18.0")
+    )]
+    pub fn with_coder(
+        main: MainThread,
+        coder: &NsCoder,
+    ) -> Option<UiTextFormattingViewControllerConfiguration> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingViewController.Configuration.encode(with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "encode(with:)", available = "iOS 18.0")
+    )]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextFormattingViewController.Configuration.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding", available = "iOS 18.0")
+    )]
+    pub fn supports_secure_coding(main: MainThread) -> bool {
+        main.never()
+    }
+}
+
+/// `UIKit.UITextFormattingViewController.FormattingDescriptor`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        structure = "UIKit.UITextFormattingViewController.FormattingDescriptor",
+        available = "iOS 18.0"
+    )
+)]
+pub struct UiTextFormattingViewControllerFormattingDescriptor {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiTextFormattingViewControllerFormattingDescriptor {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

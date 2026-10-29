@@ -3,121 +3,156 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTabBarControllerSidebar {
-    /// `UIKit.UITabBarController.Sidebar.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyUiTabBarControllerSidebarDelegate> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITabBarController.Sidebar.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyUiTabBarControllerSidebarDelegate>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITabBarController.Sidebar.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
-    pub fn is_hidden(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITabBarController.Sidebar.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
-    pub fn set_is_hidden(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITabBarController.Sidebar.preferredLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredLayout"))]
-    pub fn preferred_layout(&self) -> UiTabBarControllerSidebarLayout {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITabBarController.Sidebar.preferredLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredLayout", set))]
-    pub fn set_preferred_layout(&self, value: UiTabBarControllerSidebarLayout) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITabBarController.Sidebar.navigationOverflowItems`.
+impl UiSpringLoadedInteraction {
+    /// `UIKit.UISpringLoadedInteraction.init(interactionBehavior:interactionEffect:activationHandler:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "navigationOverflowItems",
-            available = "iOS 18.2, macCatalyst 18.2"
+            init = "init(interactionBehavior:interactionEffect:activationHandler:)",
+            callback = "main"
         )
     )]
-    pub fn navigation_overflow_items(
-        &self,
-        since: SinceIos18_2Catalyst18_2,
-    ) -> Option<UiDeferredMenuElement> {
-        let _ = since;
-        match self.absent {}
+    pub fn with_interaction_behavior_interaction_effect_activation_handler(
+        main: MainThread,
+        interaction_behavior: Option<&AnyUiSpringLoadedInteractionBehavior>,
+        interaction_effect: Option<&AnyUiSpringLoadedInteractionEffect>,
+        handler: Box<dyn FnMut(UiSpringLoadedInteraction, AnyUiSpringLoadedInteractionContext)>,
+    ) -> UiSpringLoadedInteraction {
+        let _ = (interaction_behavior, interaction_effect, handler);
+        main.never()
     }
 
-    /// Sets `UIKit.UITabBarController.Sidebar.navigationOverflowItems`.
+    /// `UIKit.UISpringLoadedInteraction.init(activationHandler:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "navigationOverflowItems",
-            set,
-            available = "iOS 18.2, macCatalyst 18.2"
-        )
+        rydshift_tool::apple(init = "init(activationHandler:)", callback = "main")
     )]
-    pub fn set_navigation_overflow_items(
-        &self,
-        since: SinceIos18_2Catalyst18_2,
-        value: Option<&UiDeferredMenuElement>,
-    ) {
-        let _ = (since, value);
+    pub fn with_activation_handler(
+        main: MainThread,
+        handler: Box<dyn FnMut(UiSpringLoadedInteraction, AnyUiSpringLoadedInteractionContext)>,
+    ) -> UiSpringLoadedInteraction {
+        let _ = handler;
+        main.never()
+    }
+
+    /// `UIKit.UISpringLoadedInteraction.interactionBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "interactionBehavior"))]
+    pub fn interaction_behavior(&self) -> AnyUiSpringLoadedInteractionBehavior {
         match self.absent {}
     }
 
-    /// `UIKit.UITabBarController.Sidebar.bottomBarView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomBarView"))]
-    pub fn bottom_bar_view(&self) -> Option<UiView> {
+    /// `UIKit.UISpringLoadedInteraction.interactionEffect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "interactionEffect"))]
+    pub fn interaction_effect(&self) -> AnyUiSpringLoadedInteractionEffect {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITabBarController.Sidebar.bottomBarView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomBarView", set))]
-    pub fn set_bottom_bar_view(&self, value: Option<&UiView>) {
-        let _ = value;
+    /// `UIKit.UISpringLoadedInteraction.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiSpringLoadedInteraction {
+        main.never()
+    }
+
+    /// `UIKit.UISpringLoadedInteraction.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
+    pub fn view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UISpringLoadedInteraction.willMove(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(to:)"))]
+    pub fn will_move(&self, view: Option<&UiView>) {
+        let _ = view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISpringLoadedInteraction.didMove(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMove(to:)"))]
+    pub fn did_move(&self, view: Option<&UiView>) {
+        let _ = view;
         match self.absent {}
     }
 }
 
-impl UiTabBarControllerSidebar {
-    /// `UIKit.UITabBarController.Sidebar.reconfigureItem(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reconfigureItem(for:)"))]
-    pub fn reconfigure_item(&self, tab: &UiTab) {
-        let _ = tab;
+/// `any UIKit.UISpringLoadedInteractionBehavior`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UISpringLoadedInteractionBehavior", main_actor)
+)]
+pub struct AnyUiSpringLoadedInteractionBehavior {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiSpringLoadedInteractionBehavior {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
+}
 
-    /// `UIKit.UITabBarController.Sidebar.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTabBarControllerSidebar {
+impl AnyUiSpringLoadedInteractionBehavior {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiSpringLoadedInteractionBehavior) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUiSpringLoadedInteractionBehavior {
+    /// An object that conforms to `UIKit.UISpringLoadedInteractionBehavior` by `value`'s impl of `UiSpringLoadedInteractionBehavior`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiSpringLoadedInteractionBehavior>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiSpringLoadedInteractionBehavior {
+        let _ = value;
         main.never()
     }
 }
 
-/// `any UIKit.UITabBarController.Sidebar.Animating`.
+/// `UIKit.UISpringLoadedInteractionBehavior`, which a type conforms to through an adapter: `AnyUiSpringLoadedInteractionBehavior::new`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UITabBarController.Sidebar.Animating", main_actor)
+    rydshift_tool::apple(adapter = "UIKit.UISpringLoadedInteractionBehavior")
 )]
-pub struct AnyUiTabBarControllerSidebarAnimating {
+pub trait UiSpringLoadedInteractionBehavior: Sized + 'static {
+    /// `UIKit.UISpringLoadedInteractionBehavior.interactionDidFinish(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "interactionDidFinish(_:)")
+    )]
+    fn interaction_did_finish(&self, main: MainThread, interaction: UiSpringLoadedInteraction) {
+        let _ = interaction;
+        main.never()
+    }
+
+    /// `UIKit.UISpringLoadedInteractionBehavior.shouldAllow(_:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "shouldAllow(_:with:)"))]
+    fn should_allow(
+        &self,
+        main: MainThread,
+        interaction: UiSpringLoadedInteraction,
+        context: AnyUiSpringLoadedInteractionContext,
+    ) -> bool;
+}
+
+/// `any UIKit.UISpringLoadedInteractionContext`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UISpringLoadedInteractionContext", main_actor)
+)]
+pub struct AnyUiSpringLoadedInteractionContext {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for AnyUiTabBarControllerSidebarAnimating {
+impl Clone for AnyUiSpringLoadedInteractionContext {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -125,27 +160,27 @@ impl Clone for AnyUiTabBarControllerSidebarAnimating {
     }
 }
 
-impl AnyUiTabBarControllerSidebarAnimating {
+impl AnyUiSpringLoadedInteractionContext {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiTabBarControllerSidebarAnimating) -> bool {
+    pub fn identical(&self, other: &AnyUiSpringLoadedInteractionContext) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-/// `any UIKit.UITabBarController.Sidebar.Delegate`.
+/// `any UIKit.UISpringLoadedInteractionEffect`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UITabBarController.Sidebar.Delegate", main_actor)
+    rydshift_tool::apple(protocol = "UIKit.UISpringLoadedInteractionEffect", main_actor)
 )]
-pub struct AnyUiTabBarControllerSidebarDelegate {
+pub struct AnyUiSpringLoadedInteractionEffect {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for AnyUiTabBarControllerSidebarDelegate {
+impl Clone for AnyUiSpringLoadedInteractionEffect {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -153,23 +188,23 @@ impl Clone for AnyUiTabBarControllerSidebarDelegate {
     }
 }
 
-impl AnyUiTabBarControllerSidebarDelegate {
+impl AnyUiSpringLoadedInteractionEffect {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiTabBarControllerSidebarDelegate) -> bool {
+    pub fn identical(&self, other: &AnyUiSpringLoadedInteractionEffect) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl AnyUiTabBarControllerSidebarDelegate {
-    /// An object that conforms to `UIKit.UITabBarController.Sidebar.Delegate` by `value`'s impl of `UiTabBarControllerSidebarDelegate`, holding `value` until
+impl AnyUiSpringLoadedInteractionEffect {
+    /// An object that conforms to `UIKit.UISpringLoadedInteractionEffect` by `value`'s impl of `UiSpringLoadedInteractionEffect`, holding `value` until
     /// the platform and Rust let go of it.
     #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiTabBarControllerSidebarDelegate>(
+    pub fn new<T: UiSpringLoadedInteractionEffect>(
         main: MainThread,
         value: T,
-    ) -> AnyUiTabBarControllerSidebarDelegate {
+    ) -> AnyUiSpringLoadedInteractionEffect {
         let _ = value;
         main.never()
     }

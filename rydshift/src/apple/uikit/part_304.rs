@@ -3,233 +3,183 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiResponder {
-    /// `UIKit.UIResponder.keyboardWillShowNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "keyboardWillShowNotification")
-    )]
-    pub fn keyboard_will_show_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIResponder.keyboardDidShowNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "keyboardDidShowNotification")
-    )]
-    pub fn keyboard_did_show_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIResponder.keyboardWillHideNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "keyboardWillHideNotification")
-    )]
-    pub fn keyboard_will_hide_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIResponder.keyboardDidHideNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "keyboardDidHideNotification")
-    )]
-    pub fn keyboard_did_hide_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIResponder.keyboardFrameBeginUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "keyboardFrameBeginUserInfoKey")
-    )]
-    pub fn keyboard_frame_begin_user_info_key(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `UIKit.UIResponder.keyboardFrameEndUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "keyboardFrameEndUserInfoKey")
-    )]
-    pub fn keyboard_frame_end_user_info_key(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `UIKit.UIResponder.keyboardAnimationDurationUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "keyboardAnimationDurationUserInfoKey")
-    )]
-    pub fn keyboard_animation_duration_user_info_key(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `UIKit.UIResponder.keyboardAnimationCurveUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "keyboardAnimationCurveUserInfoKey")
-    )]
-    pub fn keyboard_animation_curve_user_info_key(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `UIKit.UIResponder.keyboardIsLocalUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "keyboardIsLocalUserInfoKey")
-    )]
-    pub fn keyboard_is_local_user_info_key(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `UIKit.UIResponder.keyboardWillChangeFrameNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "keyboardWillChangeFrameNotification")
-    )]
-    pub fn keyboard_will_change_frame_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-}
-
-impl UiResponder {
-    /// `UIKit.UIResponder.keyboardDidChangeFrameNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "keyboardDidChangeFrameNotification")
-    )]
-    pub fn keyboard_did_change_frame_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIResponder.next`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "next"))]
-    pub fn next_(&self) -> Option<UiResponder> {
+impl UiPrintInfo {
+    /// `UIKit.UIPrintInfo.duplex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duplex"))]
+    pub fn duplex(&self) -> UiPrintInfoDuplex {
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.canBecomeFirstResponder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canBecomeFirstResponder"))]
-    pub fn can_become_first_responder(&self) -> bool {
+    /// Sets `UIKit.UIPrintInfo.duplex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duplex", set))]
+    pub fn set_duplex(&self, value: UiPrintInfoDuplex) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.becomeFirstResponder()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "becomeFirstResponder()"))]
-    pub fn become_first_responder(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.canResignFirstResponder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canResignFirstResponder"))]
-    pub fn can_resign_first_responder(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.resignFirstResponder()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resignFirstResponder()"))]
-    pub fn resign_first_responder(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.isFirstResponder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFirstResponder"))]
-    pub fn is_first_responder(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.motionBegan(_:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "motionBegan(_:with:)"))]
-    pub fn motion_began(&self, motion: UiEventEventSubtype, event: Option<&UiEvent>) {
-        let _ = (motion, event);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.motionEnded(_:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "motionEnded(_:with:)"))]
-    pub fn motion_ended(&self, motion: UiEventEventSubtype, event: Option<&UiEvent>) {
-        let _ = (motion, event);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.motionCancelled(_:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "motionCancelled(_:with:)"))]
-    pub fn motion_cancelled(&self, motion: UiEventEventSubtype, event: Option<&UiEvent>) {
-        let _ = (motion, event);
+    /// `UIKit.UIPrintInfo.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 }
 
-impl UiResponder {
-    /// `UIKit.UIResponder.remoteControlReceived(with:)`.
+/// `UIKit.UIPrintInfo.Duplex`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIPrintInfo.Duplex"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiPrintInfoDuplex(pub isize);
+
+impl UiPrintInfoDuplex {
+    /// `UIKit.UIPrintInfo.Duplex.none`.
+    pub const NONE: UiPrintInfoDuplex = UiPrintInfoDuplex(0);
+
+    /// `UIKit.UIPrintInfo.Duplex.longEdge`.
+    pub const LONG_EDGE: UiPrintInfoDuplex = UiPrintInfoDuplex(1);
+
+    /// `UIKit.UIPrintInfo.Duplex.shortEdge`.
+    pub const SHORT_EDGE: UiPrintInfoDuplex = UiPrintInfoDuplex(2);
+}
+
+/// `UIKit.UIPrintInfo.Orientation`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIPrintInfo.Orientation"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiPrintInfoOrientation(pub isize);
+
+impl UiPrintInfoOrientation {
+    /// `UIKit.UIPrintInfo.Orientation.portrait`.
+    pub const PORTRAIT: UiPrintInfoOrientation = UiPrintInfoOrientation(0);
+
+    /// `UIKit.UIPrintInfo.Orientation.landscape`.
+    pub const LANDSCAPE: UiPrintInfoOrientation = UiPrintInfoOrientation(1);
+}
+
+/// `UIKit.UIPrintInfo.OutputType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIPrintInfo.OutputType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiPrintInfoOutputType(pub isize);
+
+impl UiPrintInfoOutputType {
+    /// `UIKit.UIPrintInfo.OutputType.general`.
+    pub const GENERAL: UiPrintInfoOutputType = UiPrintInfoOutputType(0);
+
+    /// `UIKit.UIPrintInfo.OutputType.photo`.
+    pub const PHOTO: UiPrintInfoOutputType = UiPrintInfoOutputType(1);
+
+    /// `UIKit.UIPrintInfo.OutputType.grayscale`.
+    pub const GRAYSCALE: UiPrintInfoOutputType = UiPrintInfoOutputType(2);
+
+    /// `UIKit.UIPrintInfo.OutputType.photoGrayscale`.
+    pub const PHOTO_GRAYSCALE: UiPrintInfoOutputType = UiPrintInfoOutputType(3);
+}
+
+/// `UIKit.UIPrintInteractionController`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIPrintInteractionController", main_actor)
+)]
+pub struct UiPrintInteractionController {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiPrintInteractionController {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiPrintInteractionController {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UIPrintInteractionController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiPrintInteractionController> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiPrintInteractionController) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiPrintInteractionController {
+    /// `UIKit.UIPrintInteractionController.isPrintingAvailable`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "remoteControlReceived(with:)")
+        rydshift_tool::apple(static_property = "isPrintingAvailable")
     )]
-    pub fn remote_control_received(&self, event: Option<&UiEvent>) {
-        let _ = event;
+    pub fn is_printing_available(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `UIKit.UIPrintInteractionController.canPrint(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "canPrint(_:)"))]
+    pub fn can_print_url(main: MainThread, url: &Url) -> bool {
+        let _ = url;
+        main.never()
+    }
+
+    /// `UIKit.UIPrintInteractionController.canPrint(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "canPrint(_:)"))]
+    pub fn can_print_u8(main: MainThread, data: &[u8]) -> bool {
+        let _ = data;
+        main.never()
+    }
+
+    /// `UIKit.UIPrintInteractionController.shared`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
+    pub fn shared(main: MainThread) -> UiPrintInteractionController {
+        main.never()
+    }
+
+    /// `UIKit.UIPrintInteractionController.printInfo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printInfo"))]
+    pub fn print_info(&self) -> Option<UiPrintInfo> {
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.buildMenu(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "buildMenu(with:)"))]
-    pub fn build_menu(&self, builder: &AnyUiMenuBuilder) {
-        let _ = builder;
+    /// Sets `UIKit.UIPrintInteractionController.printInfo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printInfo", set))]
+    pub fn set_print_info(&self, value: Option<&UiPrintInfo>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.validate(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validate(_:)"))]
-    pub fn validate(&self, command: &UiCommand) {
-        let _ = command;
+    /// `UIKit.UIPrintInteractionController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiPrintInteractionControllerDelegate> {
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.undoManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager"))]
-    pub fn undo_manager(&self) -> Option<UndoManager> {
+    /// Sets `UIKit.UIPrintInteractionController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiPrintInteractionControllerDelegate>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.editingInteractionConfiguration`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "editingInteractionConfiguration")
-    )]
-    pub fn editing_interaction_configuration(&self) -> UiEditingInteractionConfiguration {
+    /// `UIKit.UIPrintInteractionController.showsNumberOfCopies`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsNumberOfCopies"))]
+    pub fn shows_number_of_copies(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.keyCommands`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyCommands"))]
-    pub fn key_commands(&self) -> Option<Vec<UiKeyCommand>> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.inputView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputView"))]
-    pub fn input_view(&self) -> Option<UiView> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.inputAccessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputAccessoryView"))]
-    pub fn input_accessory_view(&self) -> Option<UiView> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.inputAssistantItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputAssistantItem"))]
-    pub fn input_assistant_item(&self) -> UiTextInputAssistantItem {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.inputViewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputViewController"))]
-    pub fn input_view_controller(&self) -> Option<UiInputViewController> {
+    /// Sets `UIKit.UIPrintInteractionController.showsNumberOfCopies`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsNumberOfCopies", set))]
+    pub fn set_shows_number_of_copies(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }

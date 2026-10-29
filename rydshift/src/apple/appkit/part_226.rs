@@ -3,186 +3,190 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsLayoutConstraint {
-    /// `AppKit.NSLayoutConstraint.priority`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "priority"))]
-    pub fn priority(&self) -> NsLayoutConstraintPriority {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLayoutConstraint.priority`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "priority", set))]
-    pub fn set_priority(&self, value: &NsLayoutConstraintPriority) {
+impl NsImageRep {
+    /// Sets `AppKit.NSImageRep.layoutDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutDirection", set))]
+    pub fn set_layout_direction(&self, value: NsImageLayoutDirection) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutConstraint.shouldBeArchived`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldBeArchived"))]
-    pub fn should_be_archived(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSImageRep.canInit(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "canInit(with:)"))]
+    pub fn can_init_with_u8(platform: Platform, data: &[u8]) -> bool {
+        let _ = data;
+        platform.never()
     }
 
-    /// Sets `AppKit.NSLayoutConstraint.shouldBeArchived`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldBeArchived", set))]
-    pub fn set_should_be_archived(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSImageRep.imageUnfilteredTypes`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "imageUnfilteredTypes")
+    )]
+    pub fn image_unfiltered_types(platform: Platform) -> Vec<String> {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutConstraint.firstAttribute`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstAttribute"))]
-    pub fn first_attribute(&self) -> NsLayoutConstraintAttribute {
-        match self.absent {}
+    /// `AppKit.NSImageRep.imageTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imageTypes"))]
+    pub fn image_types(platform: Platform) -> Vec<String> {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutConstraint.secondAttribute`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondAttribute"))]
-    pub fn second_attribute(&self) -> NsLayoutConstraintAttribute {
-        match self.absent {}
+    /// `AppKit.NSImageRep.canInit(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "canInit(with:)"))]
+    pub fn can_init_with_ns_pasteboard(platform: Platform, pasteboard: &NsPasteboard) -> bool {
+        let _ = pasteboard;
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutConstraint.relation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "relation"))]
-    pub fn relation(&self) -> NsLayoutConstraintRelation {
-        match self.absent {}
+    /// `AppKit.NSImageRep.imageReps(withContentsOfFile:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "imageReps(withContentsOfFile:)")
+    )]
+    pub fn image_reps_with_contents_of_file(
+        platform: Platform,
+        filename: &str,
+    ) -> Option<Vec<NsImageRep>> {
+        let _ = filename;
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutConstraint.multiplier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "multiplier"))]
-    pub fn multiplier(&self) -> f64 {
-        match self.absent {}
+    /// `AppKit.NSImageRep.init(contentsOfFile:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(contentsOfFile:)"))]
+    pub fn with_contents_of_file(platform: Platform, filename: &str) -> Option<NsImageRep> {
+        let _ = filename;
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutConstraint.constant`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "constant"))]
-    pub fn constant(&self) -> f64 {
-        match self.absent {}
+    /// `AppKit.NSImageRep.imageReps(withContentsOf:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "imageReps(withContentsOf:)")
+    )]
+    pub fn image_reps_with_contents_of(platform: Platform, url: &Url) -> Option<Vec<NsImageRep>> {
+        let _ = url;
+        platform.never()
     }
 
-    /// Sets `AppKit.NSLayoutConstraint.constant`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "constant", set))]
-    pub fn set_constant(&self, value: f64) {
-        let _ = value;
+    /// `AppKit.NSImageRep.init(contentsOf:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(contentsOf:)"))]
+    pub fn with_contents_of(platform: Platform, url: &Url) -> Option<NsImageRep> {
+        let _ = url;
+        platform.never()
+    }
+
+    /// `AppKit.NSImageRep.imageReps(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "imageReps(with:)"))]
+    pub fn image_reps_with(
+        platform: Platform,
+        pasteboard: &NsPasteboard,
+    ) -> Option<Vec<NsImageRep>> {
+        let _ = pasteboard;
+        platform.never()
+    }
+}
+
+impl NsImageRep {
+    /// `AppKit.NSImageRep.init(pasteboard:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(pasteboard:)"))]
+    pub fn with_pasteboard(platform: Platform, pasteboard: &NsPasteboard) -> Option<NsImageRep> {
+        let _ = pasteboard;
+        platform.never()
+    }
+
+    /// `AppKit.NSImageRep.registryDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "registryDidChangeNotification")
+    )]
+    pub fn registry_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `AppKit.NSImageRep.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 }
 
-impl NsLayoutConstraint {
-    /// `AppKit.NSLayoutConstraint.isActive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isActive"))]
-    pub fn is_active(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLayoutConstraint.isActive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isActive", set))]
-    pub fn set_is_active(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutConstraint.activate(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "activate(_:)"))]
-    pub fn activate(platform: Platform, constraints: &[&NsLayoutConstraint]) {
-        let _ = constraints;
-        platform.never()
-    }
-
-    /// `AppKit.NSLayoutConstraint.deactivate(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "deactivate(_:)"))]
-    pub fn deactivate(platform: Platform, constraints: &[&NsLayoutConstraint]) {
-        let _ = constraints;
-        platform.never()
-    }
-
-    /// `AppKit.NSLayoutConstraint.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
-    pub fn identifier(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLayoutConstraint.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
-    pub fn set_identifier(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutConstraint.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsLayoutConstraint {
-        platform.never()
-    }
-
-    /// `AppKit.NSLayoutConstraint.animator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animator()"))]
-    pub fn animator(&self) -> NsLayoutConstraint {
-        match self.absent {}
-    }
-}
-
-/// `AppKit.NSLayoutConstraint.Attribute`.
+/// `AppKit.NSImageRep.HintKey`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSLayoutConstraint.Attribute")
+    rydshift_tool::apple(structure = "AppKit.NSImageRep.HintKey")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsLayoutConstraintAttribute(pub isize);
-
-impl NsLayoutConstraintAttribute {
-    /// `AppKit.NSLayoutConstraint.Attribute.left`.
-    pub const LEFT: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(1);
-
-    /// `AppKit.NSLayoutConstraint.Attribute.right`.
-    pub const RIGHT: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(2);
-
-    /// `AppKit.NSLayoutConstraint.Attribute.top`.
-    pub const TOP: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(3);
-
-    /// `AppKit.NSLayoutConstraint.Attribute.bottom`.
-    pub const BOTTOM: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(4);
-
-    /// `AppKit.NSLayoutConstraint.Attribute.leading`.
-    pub const LEADING: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(5);
-
-    /// `AppKit.NSLayoutConstraint.Attribute.trailing`.
-    pub const TRAILING: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(6);
-
-    /// `AppKit.NSLayoutConstraint.Attribute.width`.
-    pub const WIDTH: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(7);
-
-    /// `AppKit.NSLayoutConstraint.Attribute.height`.
-    pub const HEIGHT: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(8);
-
-    /// `AppKit.NSLayoutConstraint.Attribute.centerX`.
-    pub const CENTER_X: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(9);
-
-    /// `AppKit.NSLayoutConstraint.Attribute.centerY`.
-    pub const CENTER_Y: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(10);
-
-    /// `AppKit.NSLayoutConstraint.Attribute.lastBaseline`.
-    pub const LAST_BASELINE: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(11);
-
-    /// `AppKit.NSLayoutConstraint.Attribute.firstBaseline`.
-    pub const FIRST_BASELINE: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(12);
-
-    /// `AppKit.NSLayoutConstraint.Attribute.notAnAttribute`.
-    pub const NOT_AN_ATTRIBUTE: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(0);
+pub struct NsImageRepHintKey {
+    pub(crate) absent: Absent,
 }
 
-/// `AppKit.NSLayoutConstraint.FormatOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSLayoutConstraint.FormatOptions", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsLayoutConstraintFormatOptions(pub usize);
-
-impl std::ops::BitOr for NsLayoutConstraintFormatOptions {
-    type Output = NsLayoutConstraintFormatOptions;
-
-    fn bitor(self, other: NsLayoutConstraintFormatOptions) -> NsLayoutConstraintFormatOptions {
-        NsLayoutConstraintFormatOptions(self.0 | other.0)
+impl Clone for NsImageRepHintKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
+}
+
+impl NsImageRepHintKey {
+    /// `AppKit.NSImageRep.HintKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsImageRepHintKey {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSImageRep.HintKey.ctm`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ctm"))]
+    pub fn ctm(platform: Platform) -> NsImageRepHintKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSImageRep.HintKey.interpolation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "interpolation"))]
+    pub fn interpolation(platform: Platform) -> NsImageRepHintKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSImageRep.HintKey.userInterfaceLayoutDirection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "userInterfaceLayoutDirection")
+    )]
+    pub fn user_interface_layout_direction(platform: Platform) -> NsImageRepHintKey {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSImage.ResizingMode`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSImage.ResizingMode"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsImageResizingMode(pub isize);
+
+impl NsImageResizingMode {
+    /// `AppKit.NSImage.ResizingMode.tile`.
+    pub const TILE: NsImageResizingMode = NsImageResizingMode(1);
+
+    /// `AppKit.NSImage.ResizingMode.stretch`.
+    pub const STRETCH: NsImageResizingMode = NsImageResizingMode(0);
+}
+
+/// `AppKit.NSImageScaling`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSImageScaling"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsImageScaling(pub usize);
+
+impl NsImageScaling {
+    /// `AppKit.NSImageScaling.scaleProportionallyDown`.
+    pub const SCALE_PROPORTIONALLY_DOWN: NsImageScaling = NsImageScaling(0);
+
+    /// `AppKit.NSImageScaling.scaleAxesIndependently`.
+    pub const SCALE_AXES_INDEPENDENTLY: NsImageScaling = NsImageScaling(1);
+
+    /// `AppKit.NSImageScaling.scaleNone`.
+    pub const SCALE_NONE: NsImageScaling = NsImageScaling(2);
+
+    /// `AppKit.NSImageScaling.scaleProportionallyUpOrDown`.
+    pub const SCALE_PROPORTIONALLY_UP_OR_DOWN: NsImageScaling = NsImageScaling(3);
 }

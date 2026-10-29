@@ -3,223 +3,221 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsScrollView {
-    /// Sets `AppKit.NSScrollView.verticalScrollElasticity`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "verticalScrollElasticity", set)
-    )]
-    pub fn set_vertical_scroll_elasticity(&self, value: NsScrollViewElasticity) {
-        let _ = value;
+impl NsRunningApplication {
+    /// `AppKit.NSRunningApplication.isTerminated`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTerminated"))]
+    pub fn is_terminated(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSScrollView.usesPredominantAxisScrolling`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "usesPredominantAxisScrolling")
-    )]
-    pub fn uses_predominant_axis_scrolling(&self) -> bool {
+    /// `AppKit.NSRunningApplication.isFinishedLaunching`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFinishedLaunching"))]
+    pub fn is_finished_launching(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrollView.usesPredominantAxisScrolling`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "usesPredominantAxisScrolling", set)
-    )]
-    pub fn set_uses_predominant_axis_scrolling(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSRunningApplication.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSScrollView.allowsMagnification`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsMagnification"))]
-    pub fn allows_magnification(&self) -> bool {
+    /// `AppKit.NSRunningApplication.isActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isActive"))]
+    pub fn is_active(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrollView.allowsMagnification`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsMagnification", set))]
-    pub fn set_allows_magnification(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSRunningApplication.ownsMenuBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ownsMenuBar"))]
+    pub fn owns_menu_bar(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSScrollView.magnification`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "magnification"))]
-    pub fn magnification(&self) -> f64 {
+    /// `AppKit.NSRunningApplication.activationPolicy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "activationPolicy"))]
+    pub fn activation_policy(&self) -> NsApplicationActivationPolicy {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrollView.magnification`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "magnification", set))]
-    pub fn set_magnification(&self, value: f64) {
-        let _ = value;
+    /// `AppKit.NSRunningApplication.localizedName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedName"))]
+    pub fn localized_name(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSScrollView.maxMagnification`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxMagnification"))]
-    pub fn max_magnification(&self) -> f64 {
+    /// `AppKit.NSRunningApplication.bundleIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bundleIdentifier"))]
+    pub fn bundle_identifier(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrollView.maxMagnification`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxMagnification", set))]
-    pub fn set_max_magnification(&self, value: f64) {
-        let _ = value;
+    /// `AppKit.NSRunningApplication.bundleURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bundleURL"))]
+    pub fn bundle_url(&self) -> Option<Url> {
         match self.absent {}
     }
 
-    /// `AppKit.NSScrollView.minMagnification`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minMagnification"))]
-    pub fn min_magnification(&self) -> f64 {
+    /// `AppKit.NSRunningApplication.executableURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "executableURL"))]
+    pub fn executable_url(&self) -> Option<Url> {
         match self.absent {}
     }
 }
 
-impl NsScrollView {
-    /// Sets `AppKit.NSScrollView.minMagnification`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minMagnification", set))]
-    pub fn set_min_magnification(&self, value: f64) {
-        let _ = value;
+impl NsRunningApplication {
+    /// `AppKit.NSRunningApplication.launchDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "launchDate"))]
+    pub fn launch_date(&self) -> Option<Date> {
         match self.absent {}
     }
 
-    /// `AppKit.NSScrollView.magnify(toFit:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "magnify(toFit:)"))]
-    pub fn magnify(&self, rect: CgRect) {
-        let _ = rect;
+    /// `AppKit.NSRunningApplication.icon`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "icon"))]
+    pub fn icon(&self) -> Option<NsImage> {
         match self.absent {}
     }
 
-    /// `AppKit.NSScrollView.setMagnification(_:centeredAt:)`.
+    /// `AppKit.NSRunningApplication.executableArchitecture`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "executableArchitecture"))]
+    pub fn executable_architecture(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRunningApplication.hide()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hide()"))]
+    pub fn hide(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRunningApplication.unhide()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unhide()"))]
+    pub fn unhide(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRunningApplication.activate(from:options:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "activate(from:options:)"))]
+    pub fn activate_from_options(
+        &self,
+        application: &NsRunningApplication,
+        options: NsApplicationActivationOptions,
+    ) -> bool {
+        let _ = (application, options);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRunningApplication.activate(options:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "activate(options:)"))]
+    pub fn activate_options(&self, options: NsApplicationActivationOptions) -> bool {
+        let _ = options;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRunningApplication.terminate()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "terminate()"))]
+    pub fn terminate(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRunningApplication.forceTerminate()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "forceTerminate()"))]
+    pub fn force_terminate(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRunningApplication.runningApplications(withBundleIdentifier:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setMagnification(_:centeredAt:)")
+        rydshift_tool::apple(static_method = "runningApplications(withBundleIdentifier:)")
     )]
-    pub fn set_magnification_centered_at(&self, magnification: f64, point: CgPoint) {
-        let _ = (magnification, point);
-        match self.absent {}
+    pub fn running_applications(
+        platform: Platform,
+        bundle_identifier: &str,
+    ) -> Vec<NsRunningApplication> {
+        let _ = bundle_identifier;
+        platform.never()
+    }
+}
+
+impl NsRunningApplication {
+    /// `AppKit.NSRunningApplication.current`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
+    pub fn current(platform: Platform) -> NsRunningApplication {
+        platform.never()
     }
 
-    /// `AppKit.NSScrollView.addFloatingSubview(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addFloatingSubview(_:for:)"))]
-    pub fn add_floating_subview(&self, view: &NsView, axis: NsEventGestureAxis) {
-        let _ = (view, axis);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrollView.automaticallyAdjustsContentInsets`.
+    /// `AppKit.NSRunningApplication.terminateAutomaticallyTerminableApplications()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "automaticallyAdjustsContentInsets")
+        rydshift_tool::apple(static_method = "terminateAutomaticallyTerminableApplications()")
     )]
-    pub fn automatically_adjusts_content_insets(&self) -> bool {
-        match self.absent {}
+    pub fn terminate_automatically_terminable_applications(platform: Platform) {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSScrollView.automaticallyAdjustsContentInsets`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticallyAdjustsContentInsets", set)
-    )]
-    pub fn set_automatically_adjusts_content_insets(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSRunningApplication.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsRunningApplication {
+        platform.never()
     }
+}
 
-    /// `AppKit.NSScrollView.contentInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentInsets"))]
-    pub fn content_insets(&self) -> NsEdgeInsets {
-        match self.absent {}
-    }
+/// `AppKit.NSSavePanel`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSSavePanel", main_actor)
+)]
+pub struct NsSavePanel {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// Sets `AppKit.NSScrollView.contentInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentInsets", set))]
-    pub fn set_content_insets(&self, value: NsEdgeInsets) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrollView.scrollerInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollerInsets"))]
-    pub fn scroller_insets(&self) -> NsEdgeInsets {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrollView.scrollerInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollerInsets", set))]
-    pub fn set_scroller_insets(&self, value: NsEdgeInsets) {
-        let _ = value;
+impl Clone for NsSavePanel {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsScrollView {
-    /// `AppKit.NSScrollView.rulersVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rulersVisible"))]
-    pub fn rulers_visible(&self) -> bool {
+impl NsSavePanel {
+    /// The value as a `AppKit.NSPanel`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_panel(&self) -> NsPanel {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrollView.rulersVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rulersVisible", set))]
-    pub fn set_rulers_visible(&self, value: bool) {
-        let _ = value;
+    /// The value as a `AppKit.NSWindow`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_window(&self) -> NsWindow {
         match self.absent {}
     }
 
-    /// `AppKit.NSScrollView.hasHorizontalRuler`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasHorizontalRuler"))]
-    pub fn has_horizontal_ruler(&self) -> bool {
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_responder(&self) -> NsResponder {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrollView.hasHorizontalRuler`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasHorizontalRuler", set))]
-    pub fn set_has_horizontal_ruler(&self, value: bool) {
-        let _ = value;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSScrollView.hasVerticalRuler`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasVerticalRuler"))]
-    pub fn has_vertical_ruler(&self) -> bool {
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSSavePanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsSavePanel> {
+        let _ = object;
+        None
     }
 
-    /// Sets `AppKit.NSScrollView.hasVerticalRuler`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasVerticalRuler", set))]
-    pub fn set_has_vertical_ruler(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrollView.horizontalRulerView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "horizontalRulerView"))]
-    pub fn horizontal_ruler_view(&self) -> Option<NsRulerView> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrollView.horizontalRulerView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "horizontalRulerView", set))]
-    pub fn set_horizontal_ruler_view(&self, value: Option<&NsRulerView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrollView.verticalRulerView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "verticalRulerView"))]
-    pub fn vertical_ruler_view(&self) -> Option<NsRulerView> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrollView.verticalRulerView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "verticalRulerView", set))]
-    pub fn set_vertical_ruler_view(&self, value: Option<&NsRulerView>) {
-        let _ = value;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsSavePanel) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

@@ -6,7 +6,12 @@
 /// `UIKit.UIToolbarDelegate`, which a type conforms to through an adapter: `AnyUiToolbarDelegate::new`.
 #[cfg_attr(rydshift, rydshift_tool::apple(adapter = "UIKit.UIToolbarDelegate"))]
 pub trait UiToolbarDelegate: Sized + 'static {
-    optional_requirement!("position(for:)" fn position(&self, main: MainThread, bar: AnyUiBarPositioning) -> UiBarPosition);
+    /// `UIKit.UIToolbarDelegate.position(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "position(for:)"))]
+    fn position(&self, main: MainThread, bar: AnyUiBarPositioning) -> UiBarPosition {
+        let _ = bar;
+        main.never()
+    }
 }
 
 /// `UIKit.UITouch`.

@@ -212,10 +212,10 @@ export function renderTrait(type: BoundType, requirements: readonly { readonly r
 		const names = parameterNames(requirement);
 		const parameters = ["&self", "main: MainThread", ...requirement.parameters.map((parameter, index) => `${names[index]}: ${parameter.type.rust}`)];
 		const output = requirement.output === null ? "" : ` -> ${requirement.output.rust}`;
-		// One a type may leave out is a line of `optional_requirement!`, so a trait of many fits a file.
-		if (requirement.optional) return `    optional_requirement!(${quoted(requirement.spelled)} fn ${name}(${parameters.join(", ")})${output});\n`;
-		return `\n    ${documented(requirement.what).trimEnd()}\n    ${attribute([`requirement = ${quoted(requirement.spelled)}`]).trimEnd()}\n    fn ${name}(${parameters.join(", ")})${output};\n\n`;
+		const ignored = names.length === 0 ? "" : `        let _ = ${names.length === 1 ? names[0] : `(${names.join(", ")})`};\n`;
+		const body = requirement.optional ? ` {\n${ignored}        main.never()\n    }` : ";";
+		return `    ${documented(requirement.what).trimEnd()}\n    ${attribute([`requirement = ${quoted(requirement.spelled)}`]).trimEnd()}\n    fn ${name}(${parameters.join(", ")})${output}${body}\n`;
 	});
 	const doc = `/// \`${type.swift}\`, which a type conforms to through an adapter: \`${existentialName(type.rust)}::new\`.\n`;
-	return `${doc}${attribute([`adapter = ${quoted(type.swift)}`])}pub trait ${type.rust}: Sized + 'static {\n${methods.join("")}}\n\n`;
+	return `${doc}${attribute([`adapter = ${quoted(type.swift)}`])}pub trait ${type.rust}: Sized + 'static {\n${methods.join("\n")}}\n\n`;
 }

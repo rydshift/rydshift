@@ -78,7 +78,12 @@ impl AnyUiBarPositioningDelegate {
     rydshift_tool::apple(adapter = "UIKit.UIBarPositioningDelegate")
 )]
 pub trait UiBarPositioningDelegate: Sized + 'static {
-    optional_requirement!("position(for:)" fn position(&self, main: MainThread, bar: AnyUiBarPositioning) -> UiBarPosition);
+    /// `UIKit.UIBarPositioningDelegate.position(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "position(for:)"))]
+    fn position(&self, main: MainThread, bar: AnyUiBarPositioning) -> UiBarPosition {
+        let _ = bar;
+        main.never()
+    }
 }
 
 /// `UIKit.UIBarStyle`.

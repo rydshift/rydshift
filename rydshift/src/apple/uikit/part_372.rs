@@ -3,217 +3,197 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTabGroup {
-    /// `UIKit.UITabGroup.selectedChild`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedChild"))]
-    pub fn selected_child(&self) -> Option<UiTab> {
+impl UiStepper {
+    /// `UIKit.UIStepper.isContinuous`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isContinuous"))]
+    pub fn is_continuous(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITabGroup.selectedChild`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedChild", set))]
-    pub fn set_selected_child(&self, value: Option<&UiTab>) {
+    /// Sets `UIKit.UIStepper.isContinuous`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isContinuous", set))]
+    pub fn set_is_continuous(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITabGroup.defaultChildIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultChildIdentifier"))]
-    pub fn default_child_identifier(&self) -> Option<String> {
+    /// `UIKit.UIStepper.autorepeat`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autorepeat"))]
+    pub fn autorepeat(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITabGroup.defaultChildIdentifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "defaultChildIdentifier", set)
-    )]
-    pub fn set_default_child_identifier(&self, value: Option<&str>) {
+    /// Sets `UIKit.UIStepper.autorepeat`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autorepeat", set))]
+    pub fn set_autorepeat(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITabGroup.children`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "children"))]
-    pub fn children(&self) -> Vec<UiTab> {
+    /// `UIKit.UIStepper.wraps`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wraps"))]
+    pub fn wraps(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITabGroup.children`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "children", set))]
-    pub fn set_children(&self, value: &[&UiTab]) {
+    /// Sets `UIKit.UIStepper.wraps`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wraps", set))]
+    pub fn set_wraps(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITabGroup.displayOrderIdentifiers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayOrderIdentifiers"))]
-    pub fn display_order_identifiers(&self) -> Vec<String> {
+    /// `UIKit.UIStepper.value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "value"))]
+    pub fn value(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITabGroup.displayOrderIdentifiers`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "displayOrderIdentifiers", set)
-    )]
-    pub fn set_display_order_identifiers(&self, value: &[&str]) {
+    /// Sets `UIKit.UIStepper.value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "value", set))]
+    pub fn set_value(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITabGroup.allowsReordering`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsReordering"))]
-    pub fn allows_reordering(&self) -> bool {
+    /// `UIKit.UIStepper.minimumValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumValue"))]
+    pub fn minimum_value(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITabGroup.allowsReordering`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsReordering", set))]
-    pub fn set_allows_reordering(&self, value: bool) {
+    /// Sets `UIKit.UIStepper.minimumValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumValue", set))]
+    pub fn set_minimum_value(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 }
 
-impl UiTabGroup {
-    /// `UIKit.UITabGroup.displayOrder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayOrder"))]
-    pub fn display_order(&self) -> Vec<UiTab> {
+impl UiStepper {
+    /// `UIKit.UIStepper.maximumValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumValue"))]
+    pub fn maximum_value(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `UIKit.UITabGroup.tab(forIdentifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tab(forIdentifier:)"))]
-    pub fn tab(&self, identifier: &str) -> Option<UiTab> {
-        let _ = identifier;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITabGroup.managingNavigationController`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "managingNavigationController")
-    )]
-    pub fn managing_navigation_controller(&self) -> Option<UiNavigationController> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITabGroup.managingNavigationController`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "managingNavigationController", set)
-    )]
-    pub fn set_managing_navigation_controller(&self, value: Option<&UiNavigationController>) {
+    /// Sets `UIKit.UIStepper.maximumValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumValue", set))]
+    pub fn set_maximum_value(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITabGroup.sidebarActions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sidebarActions"))]
-    pub fn sidebar_actions(&self) -> Vec<UiAction> {
+    /// `UIKit.UIStepper.stepValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stepValue"))]
+    pub fn step_value(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITabGroup.sidebarActions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sidebarActions", set))]
-    pub fn set_sidebar_actions(&self, value: &[&UiAction]) {
+    /// Sets `UIKit.UIStepper.stepValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stepValue", set))]
+    pub fn set_step_value(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITabGroup.sidebarAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sidebarAppearance"))]
-    pub fn sidebar_appearance(&self) -> UiTabGroupSidebarAppearance {
+    /// `UIKit.UIStepper.setBackgroundImage(_:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setBackgroundImage(_:for:)"))]
+    pub fn set_background_image(&self, image: Option<&UiImage>, state: UiControlState) {
+        let _ = (image, state);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITabGroup.sidebarAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sidebarAppearance", set))]
-    pub fn set_sidebar_appearance(&self, value: UiTabGroupSidebarAppearance) {
-        let _ = value;
+    /// `UIKit.UIStepper.backgroundImage(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "backgroundImage(for:)"))]
+    pub fn background_image(&self, state: UiControlState) -> Option<UiImage> {
+        let _ = state;
         match self.absent {}
     }
 
-    /// `UIKit.UITabGroup.isSidebarDestination`.
+    /// `UIKit.UIStepper.setDividerImage(_:forLeftSegmentState:rightSegmentState:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "isSidebarDestination",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(method = "setDividerImage(_:forLeftSegmentState:rightSegmentState:)")
     )]
-    pub fn is_sidebar_destination(&self, since: SinceIos26_0Catalyst26_0) -> bool {
-        let _ = since;
+    pub fn set_divider_image(
+        &self,
+        image: Option<&UiImage>,
+        left_state: UiControlState,
+        right_state: UiControlState,
+    ) {
+        let _ = (image, left_state, right_state);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITabGroup.isSidebarDestination`.
+    /// `UIKit.UIStepper.dividerImage(forLeftSegmentState:rightSegmentState:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "isSidebarDestination",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(method = "dividerImage(forLeftSegmentState:rightSegmentState:)")
     )]
-    pub fn set_is_sidebar_destination(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
-        let _ = (since, value);
+    pub fn divider_image(&self, state: UiControlState, state_: UiControlState) -> Option<UiImage> {
+        let _ = (state, state_);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIStepper.setIncrementImage(_:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setIncrementImage(_:for:)"))]
+    pub fn set_increment_image(&self, image: Option<&UiImage>, state: UiControlState) {
+        let _ = (image, state);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIStepper.incrementImage(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "incrementImage(for:)"))]
+    pub fn increment_image(&self, state: UiControlState) -> Option<UiImage> {
+        let _ = state;
         match self.absent {}
     }
 }
 
-impl UiTabGroup {
-    /// `UIKit.UITabGroup.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTabGroup {
+impl UiStepper {
+    /// `UIKit.UIStepper.setDecrementImage(_:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setDecrementImage(_:for:)"))]
+    pub fn set_decrement_image(&self, image: Option<&UiImage>, state: UiControlState) {
+        let _ = (image, state);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIStepper.decrementImage(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "decrementImage(for:)"))]
+    pub fn decrement_image(&self, state: UiControlState) -> Option<UiImage> {
+        let _ = state;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIStepper.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiStepper {
+        let _ = frame;
         main.never()
     }
-}
 
-/// `UIKit.UITabGroup.SidebarAppearance`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UITabGroup.SidebarAppearance")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiTabGroupSidebarAppearance(pub usize);
+    /// `UIKit.UIStepper.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiStepper> {
+        let _ = coder;
+        main.never()
+    }
 
-impl UiTabGroupSidebarAppearance {
-    /// `UIKit.UITabGroup.SidebarAppearance.automatic`.
-    pub const AUTOMATIC: UiTabGroupSidebarAppearance = UiTabGroupSidebarAppearance(0);
+    /// `UIKit.UIStepper.init(frame:primaryAction:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
+    pub fn with_frame_primary_action(
+        main: MainThread,
+        frame: CgRect,
+        primary_action: Option<&UiAction>,
+    ) -> UiStepper {
+        let _ = (frame, primary_action);
+        main.never()
+    }
 
-    /// `UIKit.UITabGroup.SidebarAppearance.inline`.
-    pub const INLINE: UiTabGroupSidebarAppearance = UiTabGroupSidebarAppearance(1);
-
-    /// `UIKit.UITabGroup.SidebarAppearance.rootSection`.
-    pub const ROOT_SECTION: UiTabGroupSidebarAppearance = UiTabGroupSidebarAppearance(2);
-}
-
-/// `UIKit.UITab.Placement`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UITab.Placement"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiTabPlacement(pub isize);
-
-impl UiTabPlacement {
-    /// `UIKit.UITab.Placement.automatic`.
-    pub const AUTOMATIC: UiTabPlacement = UiTabPlacement(0);
-
-    /// `UIKit.UITab.Placement.default`.
-    pub const DEFAULT: UiTabPlacement = UiTabPlacement(1);
-
-    /// `UIKit.UITab.Placement.optional`.
-    pub const OPTIONAL: UiTabPlacement = UiTabPlacement(2);
-
-    /// `UIKit.UITab.Placement.movable`.
-    pub const MOVABLE: UiTabPlacement = UiTabPlacement(3);
-
-    /// `UIKit.UITab.Placement.pinned`.
-    pub const PINNED: UiTabPlacement = UiTabPlacement(4);
-
-    /// `UIKit.UITab.Placement.fixed`.
-    pub const FIXED: UiTabPlacement = UiTabPlacement(5);
-
-    /// `UIKit.UITab.Placement.sidebarOnly`.
-    pub const SIDEBAR_ONLY: UiTabPlacement = UiTabPlacement(6);
+    /// `UIKit.UIStepper.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiStepper {
+        main.never()
+    }
 }

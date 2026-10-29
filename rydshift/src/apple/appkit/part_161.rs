@@ -3,243 +3,205 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsDiffableDataSourceSnapshotReference {
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.numberOfItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfItems"))]
-    pub fn number_of_items(&self) -> isize {
+impl NsDatePickerCell {
+    /// `AppKit.NSDatePickerCell.datePickerMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "datePickerMode"))]
+    pub fn date_picker_mode(&self) -> NsDatePickerMode {
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.numberOfSections`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfSections"))]
-    pub fn number_of_sections(&self) -> isize {
+    /// Sets `AppKit.NSDatePickerCell.datePickerMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "datePickerMode", set))]
+    pub fn set_date_picker_mode(&self, value: NsDatePickerMode) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.numberOfItems(inSection:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "numberOfItems(inSection:)"))]
-    pub fn number_of_items_in_section(&self, section_identifier: &NsObject) -> isize {
-        let _ = section_identifier;
+    /// `AppKit.NSDatePickerCell.datePickerElements`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "datePickerElements"))]
+    pub fn date_picker_elements(&self) -> NsDatePickerElementFlags {
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.index(ofItemIdentifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(ofItemIdentifier:)"))]
-    pub fn index_of_item_identifier(&self, item_identifier: &NsObject) -> isize {
-        let _ = item_identifier;
+    /// Sets `AppKit.NSDatePickerCell.datePickerElements`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "datePickerElements", set))]
+    pub fn set_date_picker_elements(&self, value: NsDatePickerElementFlags) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.index(ofSectionIdentifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(ofSectionIdentifier:)"))]
-    pub fn index_of_section_identifier(&self, section_identifier: &NsObject) -> isize {
-        let _ = section_identifier;
+    /// `AppKit.NSDatePickerCell.calendar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar"))]
+    pub fn calendar(&self) -> Option<Calendar> {
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.appendItems(withIdentifiers:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "appendItems(withIdentifiers:)")
-    )]
-    pub fn append_items_with_identifiers(&self, identifiers: &[&NsObject]) {
-        let _ = identifiers;
+    /// Sets `AppKit.NSDatePickerCell.calendar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar", set))]
+    pub fn set_calendar(&self, value: Option<&Calendar>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.appendItems(withIdentifiers:intoSectionWithIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "appendItems(withIdentifiers:intoSectionWithIdentifier:)")
-    )]
-    pub fn append_items_with_identifiers_into_section_with_identifier(
-        &self,
-        identifiers: &[&NsObject],
-        section_identifier: &NsObject,
-    ) {
-        let _ = (identifiers, section_identifier);
+    /// `AppKit.NSDatePickerCell.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
+    pub fn locale(&self) -> Option<Locale> {
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.insertItems(withIdentifiers:beforeItemWithIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "insertItems(withIdentifiers:beforeItemWithIdentifier:)")
-    )]
-    pub fn insert_items_with_identifiers_before_item_with_identifier(
-        &self,
-        identifiers: &[&NsObject],
-        item_identifier: &NsObject,
-    ) {
-        let _ = (identifiers, item_identifier);
+    /// Sets `AppKit.NSDatePickerCell.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
+    pub fn set_locale(&self, value: Option<&Locale>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.insertItems(withIdentifiers:afterItemWithIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "insertItems(withIdentifiers:afterItemWithIdentifier:)")
-    )]
-    pub fn insert_items_with_identifiers_after_item_with_identifier(
-        &self,
-        identifiers: &[&NsObject],
-        item_identifier: &NsObject,
-    ) {
-        let _ = (identifiers, item_identifier);
+    /// `AppKit.NSDatePickerCell.timeZone`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone"))]
+    pub fn time_zone(&self) -> Option<TimeZone> {
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.deleteItems(withIdentifiers:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "deleteItems(withIdentifiers:)")
-    )]
-    pub fn delete_items(&self, identifiers: &[&NsObject]) {
-        let _ = identifiers;
+    /// Sets `AppKit.NSDatePickerCell.timeZone`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone", set))]
+    pub fn set_time_zone(&self, value: Option<&TimeZone>) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsDiffableDataSourceSnapshotReference {
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.deleteAllItems()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteAllItems()"))]
-    pub fn delete_all_items(&self) {
+impl NsDatePickerCell {
+    /// `AppKit.NSDatePickerCell.dateValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateValue"))]
+    pub fn date_value(&self) -> Date {
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.moveItem(withIdentifier:beforeItemWithIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "moveItem(withIdentifier:beforeItemWithIdentifier:)")
-    )]
-    pub fn move_item_with_identifier_before_item_with_identifier(
-        &self,
-        from_identifier: &NsObject,
-        to_identifier: &NsObject,
-    ) {
-        let _ = (from_identifier, to_identifier);
+    /// Sets `AppKit.NSDatePickerCell.dateValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateValue", set))]
+    pub fn set_date_value(&self, value: &Date) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.moveItem(withIdentifier:afterItemWithIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "moveItem(withIdentifier:afterItemWithIdentifier:)")
-    )]
-    pub fn move_item_with_identifier_after_item_with_identifier(
-        &self,
-        from_identifier: &NsObject,
-        to_identifier: &NsObject,
-    ) {
-        let _ = (from_identifier, to_identifier);
+    /// `AppKit.NSDatePickerCell.timeInterval`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeInterval"))]
+    pub fn time_interval(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.reloadItems(withIdentifiers:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "reloadItems(withIdentifiers:)")
-    )]
-    pub fn reload_items(&self, identifiers: &[&NsObject]) {
-        let _ = identifiers;
+    /// Sets `AppKit.NSDatePickerCell.timeInterval`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeInterval", set))]
+    pub fn set_time_interval(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.appendSections(withIdentifiers:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "appendSections(withIdentifiers:)")
-    )]
-    pub fn append_sections(&self, section_identifiers: &[&NsObject]) {
-        let _ = section_identifiers;
+    /// `AppKit.NSDatePickerCell.minDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minDate"))]
+    pub fn min_date(&self) -> Option<Date> {
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.insertSections(withIdentifiers:beforeSectionWithIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "insertSections(withIdentifiers:beforeSectionWithIdentifier:)"
-        )
-    )]
-    pub fn insert_sections_with_identifiers_before_section_with_identifier(
-        &self,
-        section_identifiers: &[&NsObject],
-        to_section_identifier: &NsObject,
-    ) {
-        let _ = (section_identifiers, to_section_identifier);
+    /// Sets `AppKit.NSDatePickerCell.minDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minDate", set))]
+    pub fn set_min_date(&self, value: Option<&Date>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.insertSections(withIdentifiers:afterSectionWithIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "insertSections(withIdentifiers:afterSectionWithIdentifier:)"
-        )
-    )]
-    pub fn insert_sections_with_identifiers_after_section_with_identifier(
-        &self,
-        section_identifiers: &[&NsObject],
-        to_section_identifier: &NsObject,
-    ) {
-        let _ = (section_identifiers, to_section_identifier);
+    /// `AppKit.NSDatePickerCell.maxDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxDate"))]
+    pub fn max_date(&self) -> Option<Date> {
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.deleteSections(withIdentifiers:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "deleteSections(withIdentifiers:)")
-    )]
-    pub fn delete_sections(&self, section_identifiers: &[&NsObject]) {
-        let _ = section_identifiers;
+    /// Sets `AppKit.NSDatePickerCell.maxDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxDate", set))]
+    pub fn set_max_date(&self, value: Option<&Date>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.moveSection(withIdentifier:beforeSectionWithIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "moveSection(withIdentifier:beforeSectionWithIdentifier:)")
-    )]
-    pub fn move_section_with_identifier_before_section_with_identifier(
-        &self,
-        from_section_identifier: &NsObject,
-        to_section_identifier: &NsObject,
-    ) {
-        let _ = (from_section_identifier, to_section_identifier);
+    /// `AppKit.NSDatePickerCell.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsDatePickerCellDelegate> {
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.moveSection(withIdentifier:afterSectionWithIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "moveSection(withIdentifier:afterSectionWithIdentifier:)")
-    )]
-    pub fn move_section_with_identifier_after_section_with_identifier(
-        &self,
-        from_section_identifier: &NsObject,
-        to_section_identifier: &NsObject,
-    ) {
-        let _ = (from_section_identifier, to_section_identifier);
+    /// Sets `AppKit.NSDatePickerCell.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyNsDatePickerCellDelegate>) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsDiffableDataSourceSnapshotReference {
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.reloadSections(withIdentifiers:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "reloadSections(withIdentifiers:)")
-    )]
-    pub fn reload_sections(&self, section_identifiers: &[&NsObject]) {
-        let _ = section_identifiers;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.init()`.
+impl NsDatePickerCell {
+    /// `AppKit.NSDatePickerCell.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsDiffableDataSourceSnapshotReference {
-        platform.never()
+    pub fn new(main: MainThread) -> NsDatePickerCell {
+        main.never()
+    }
+}
+
+/// `any AppKit.NSDatePickerCellDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSDatePickerCellDelegate")
+)]
+pub struct AnyNsDatePickerCellDelegate {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsDatePickerCellDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsDatePickerCellDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsDatePickerCellDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyNsDatePickerCellDelegate {
+    /// An object that conforms to `AppKit.NSDatePickerCellDelegate` by `value`'s impl of `NsDatePickerCellDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsDatePickerCellDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyNsDatePickerCellDelegate {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `AppKit.NSDatePickerCellDelegate`, which a type conforms to through an adapter: `AnyNsDatePickerCellDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "AppKit.NSDatePickerCellDelegate")
+)]
+pub trait NsDatePickerCellDelegate: Sized + 'static {}
+
+/// `AppKit.NSDatePicker.ElementFlags`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSDatePicker.ElementFlags", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsDatePickerElementFlags(pub usize);
+
+impl std::ops::BitOr for NsDatePickerElementFlags {
+    type Output = NsDatePickerElementFlags;
+
+    fn bitor(self, other: NsDatePickerElementFlags) -> NsDatePickerElementFlags {
+        NsDatePickerElementFlags(self.0 | other.0)
     }
 }

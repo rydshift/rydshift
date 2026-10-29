@@ -3,216 +3,241 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCoder {
-    /// `Foundation.NSCoder.encode(_:forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "encode(_:forKey:)", module = "UIKit")
-    )]
-    pub fn encode_for_key_cg_vector(&self, vector: CgVector, key: &str) {
-        let _ = (vector, key);
+impl UiViewController {
+    /// Sets `UIKit.UIViewController.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
+    pub fn set_title(&self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSCoder.encode(_:forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "encode(_:forKey:)", module = "UIKit")
-    )]
-    pub fn encode_for_key_cg_affine_transform(&self, transform: CgAffineTransform, key: &str) {
-        let _ = (transform, key);
+    /// `UIKit.UIViewController.didReceiveMemoryWarning()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didReceiveMemoryWarning()"))]
+    pub fn did_receive_memory_warning(&self) {
         match self.absent {}
     }
 
-    /// `Foundation.NSCoder.encode(_:forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "encode(_:forKey:)", module = "UIKit")
-    )]
-    pub fn encode_for_key_ui_edge_insets(&self, insets: UiEdgeInsets, key: &str) {
-        let _ = (insets, key);
+    /// `UIKit.UIViewController.parent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parent"))]
+    pub fn parent(&self) -> Option<UiViewController> {
         match self.absent {}
     }
 
-    /// `Foundation.NSCoder.encode(_:forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "encode(_:forKey:)", module = "UIKit")
-    )]
-    pub fn encode_for_key_ns_directional_edge_insets(
-        &self,
-        insets: NsDirectionalEdgeInsets,
-        key: &str,
-    ) {
-        let _ = (insets, key);
+    /// `UIKit.UIViewController.presentedViewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentedViewController"))]
+    pub fn presented_view_controller(&self) -> Option<UiViewController> {
         match self.absent {}
     }
 
-    /// `Foundation.NSCoder.encode(_:forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "encode(_:forKey:)", module = "UIKit")
-    )]
-    pub fn encode_for_key_ui_offset(&self, offset: UiOffset, key: &str) {
-        let _ = (offset, key);
+    /// `UIKit.UIViewController.presentingViewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentingViewController"))]
+    pub fn presenting_view_controller(&self) -> Option<UiViewController> {
         match self.absent {}
     }
 
-    /// `Foundation.NSCoder.decodeCGPoint(forKey:)`.
+    /// `UIKit.UIViewController.definesPresentationContext`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "decodeCGPoint(forKey:)", module = "UIKit")
+        rydshift_tool::apple(property = "definesPresentationContext")
     )]
-    pub fn decode_cg_point(&self, key: &str) -> CgPoint {
-        let _ = key;
+    pub fn defines_presentation_context(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.NSCoder.decodeCGVector(forKey:)`.
+    /// Sets `UIKit.UIViewController.definesPresentationContext`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "decodeCGVector(forKey:)", module = "UIKit")
+        rydshift_tool::apple(property = "definesPresentationContext", set)
     )]
-    pub fn decode_cg_vector(&self, key: &str) -> CgVector {
-        let _ = key;
+    pub fn set_defines_presentation_context(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSCoder.decodeCGSize(forKey:)`.
+    /// `UIKit.UIViewController.providesPresentationContextTransitionStyle`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "decodeCGSize(forKey:)", module = "UIKit")
+        rydshift_tool::apple(property = "providesPresentationContextTransitionStyle")
     )]
-    pub fn decode_cg_size(&self, key: &str) -> CgSize {
-        let _ = key;
+    pub fn provides_presentation_context_transition_style(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.NSCoder.decodeCGRect(forKey:)`.
+    /// Sets `UIKit.UIViewController.providesPresentationContextTransitionStyle`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "decodeCGRect(forKey:)", module = "UIKit")
+        rydshift_tool::apple(property = "providesPresentationContextTransitionStyle", set)
     )]
-    pub fn decode_cg_rect(&self, key: &str) -> CgRect {
-        let _ = key;
+    pub fn set_provides_presentation_context_transition_style(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSCoder.decodeCGAffineTransform(forKey:)`.
+    /// `UIKit.UIViewController.restoresFocusAfterTransition`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "decodeCGAffineTransform(forKey:)", module = "UIKit")
+        rydshift_tool::apple(property = "restoresFocusAfterTransition")
     )]
-    pub fn decode_cg_affine_transform(&self, key: &str) -> CgAffineTransform {
-        let _ = key;
+    pub fn restores_focus_after_transition(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl NsCoder {
-    /// `Foundation.NSCoder.decodeUIEdgeInsets(forKey:)`.
+impl UiViewController {
+    /// Sets `UIKit.UIViewController.restoresFocusAfterTransition`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "decodeUIEdgeInsets(forKey:)", module = "UIKit")
+        rydshift_tool::apple(property = "restoresFocusAfterTransition", set)
     )]
-    pub fn decode_ui_edge_insets(&self, key: &str) -> UiEdgeInsets {
-        let _ = key;
+    pub fn set_restores_focus_after_transition(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSCoder.decodeDirectionalEdgeInsets(forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "decodeDirectionalEdgeInsets(forKey:)", module = "UIKit")
-    )]
-    pub fn decode_directional_edge_insets(&self, key: &str) -> NsDirectionalEdgeInsets {
-        let _ = key;
+    /// `UIKit.UIViewController.focusGroupIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusGroupIdentifier"))]
+    pub fn focus_group_identifier(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.NSCoder.decodeUIOffset(forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "decodeUIOffset(forKey:)", module = "UIKit")
-    )]
-    pub fn decode_ui_offset(&self, key: &str) -> UiOffset {
-        let _ = key;
+    /// Sets `UIKit.UIViewController.focusGroupIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusGroupIdentifier", set))]
+    pub fn set_focus_group_identifier(&self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSCoder.string(for:)`.
+    /// `UIKit.UIViewController.interactionActivityTrackingBaseName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "string(for:)", module = "UIKit")
+        rydshift_tool::apple(property = "interactionActivityTrackingBaseName")
     )]
-    pub fn string_for_cg_point(platform: Platform, point: CgPoint) -> String {
-        let _ = point;
-        platform.never()
+    pub fn interaction_activity_tracking_base_name(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `Foundation.NSCoder.string(for:)`.
+    /// Sets `UIKit.UIViewController.interactionActivityTrackingBaseName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "string(for:)", module = "UIKit")
+        rydshift_tool::apple(property = "interactionActivityTrackingBaseName", set)
     )]
-    pub fn string_for_cg_vector(platform: Platform, vector: CgVector) -> String {
-        let _ = vector;
-        platform.never()
+    pub fn set_interaction_activity_tracking_base_name(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.NSCoder.string(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "string(for:)", module = "UIKit")
-    )]
-    pub fn string_for_cg_size(platform: Platform, size: CgSize) -> String {
-        let _ = size;
-        platform.never()
+    /// `UIKit.UIViewController.isBeingPresented`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBeingPresented"))]
+    pub fn is_being_presented(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `Foundation.NSCoder.string(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "string(for:)", module = "UIKit")
-    )]
-    pub fn string_for_cg_rect(platform: Platform, rect: CgRect) -> String {
-        let _ = rect;
-        platform.never()
+    /// `UIKit.UIViewController.isBeingDismissed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBeingDismissed"))]
+    pub fn is_being_dismissed(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `Foundation.NSCoder.string(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "string(for:)", module = "UIKit")
-    )]
-    pub fn string_for_cg_affine_transform(
-        platform: Platform,
-        transform: CgAffineTransform,
-    ) -> String {
-        let _ = transform;
-        platform.never()
+    /// `UIKit.UIViewController.isMovingToParent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMovingToParent"))]
+    pub fn is_moving_to_parent(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `Foundation.NSCoder.string(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "string(for:)", module = "UIKit")
-    )]
-    pub fn string_for_ui_edge_insets(platform: Platform, insets: UiEdgeInsets) -> String {
-        let _ = insets;
-        platform.never()
+    /// `UIKit.UIViewController.isMovingFromParent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMovingFromParent"))]
+    pub fn is_moving_from_parent(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `Foundation.NSCoder.string(for:)`.
+    /// `UIKit.UIViewController.modalTransitionStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modalTransitionStyle"))]
+    pub fn modal_transition_style(&self) -> UiModalTransitionStyle {
+        match self.absent {}
+    }
+}
+
+impl UiViewController {
+    /// Sets `UIKit.UIViewController.modalTransitionStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modalTransitionStyle", set))]
+    pub fn set_modal_transition_style(&self, value: UiModalTransitionStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.preferredTransition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredTransition"))]
+    pub fn preferred_transition(&self) -> Option<UiViewControllerTransition> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIViewController.preferredTransition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredTransition", set))]
+    pub fn set_preferred_transition(&self, value: Option<&UiViewControllerTransition>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.modalPresentationStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modalPresentationStyle"))]
+    pub fn modal_presentation_style(&self) -> UiModalPresentationStyle {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIViewController.modalPresentationStyle`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "string(for:)", module = "UIKit")
+        rydshift_tool::apple(property = "modalPresentationStyle", set)
     )]
-    pub fn string_for_ns_directional_edge_insets(
-        platform: Platform,
-        insets: NsDirectionalEdgeInsets,
-    ) -> String {
-        let _ = insets;
-        platform.never()
+    pub fn set_modal_presentation_style(&self, value: UiModalPresentationStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.modalPresentationCapturesStatusBarAppearance`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "modalPresentationCapturesStatusBarAppearance")
+    )]
+    pub fn modal_presentation_captures_status_bar_appearance(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIViewController.modalPresentationCapturesStatusBarAppearance`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "modalPresentationCapturesStatusBarAppearance", set)
+    )]
+    pub fn set_modal_presentation_captures_status_bar_appearance(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.disablesAutomaticKeyboardDismissal`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "disablesAutomaticKeyboardDismissal")
+    )]
+    pub fn disables_automatic_keyboard_dismissal(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.extendedLayoutIncludesOpaqueBars`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "extendedLayoutIncludesOpaqueBars")
+    )]
+    pub fn extended_layout_includes_opaque_bars(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIViewController.extendedLayoutIncludesOpaqueBars`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "extendedLayoutIncludesOpaqueBars", set)
+    )]
+    pub fn set_extended_layout_includes_opaque_bars(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 }

@@ -3,230 +3,152 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsArrayController {
-    /// `AppKit.NSArrayController.rearrangeObjects()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rearrangeObjects()"))]
-    pub fn rearrange_objects(&self) {
-        match self.absent {}
-    }
+impl NsApplicationPrintReply {
+    /// `AppKit.NSApplication.PrintReply.printingCancelled`.
+    pub const PRINTING_CANCELLED: NsApplicationPrintReply = NsApplicationPrintReply(0);
 
-    /// `AppKit.NSArrayController.automaticallyRearrangesObjects`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticallyRearrangesObjects")
-    )]
-    pub fn automatically_rearranges_objects(&self) -> bool {
-        match self.absent {}
-    }
+    /// `AppKit.NSApplication.PrintReply.printingSuccess`.
+    pub const PRINTING_SUCCESS: NsApplicationPrintReply = NsApplicationPrintReply(1);
 
-    /// Sets `AppKit.NSArrayController.automaticallyRearrangesObjects`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticallyRearrangesObjects", set)
-    )]
-    pub fn set_automatically_rearranges_objects(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `AppKit.NSApplication.PrintReply.printingReplyLater`.
+    pub const PRINTING_REPLY_LATER: NsApplicationPrintReply = NsApplicationPrintReply(2);
 
-    /// `AppKit.NSArrayController.automaticRearrangementKeyPaths`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticRearrangementKeyPaths")
-    )]
-    pub fn automatic_rearrangement_key_paths(&self) -> Option<Vec<String>> {
-        match self.absent {}
-    }
+    /// `AppKit.NSApplication.PrintReply.printingFailure`.
+    pub const PRINTING_FAILURE: NsApplicationPrintReply = NsApplicationPrintReply(3);
+}
 
-    /// `AppKit.NSArrayController.didChangeArrangementCriteria()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "didChangeArrangementCriteria()")
-    )]
-    pub fn did_change_arrangement_criteria(&self) {
-        match self.absent {}
-    }
+/// `AppKit.NSApplication.RemoteNotificationType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSApplication.RemoteNotificationType", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsApplicationRemoteNotificationType(pub usize);
 
-    /// `AppKit.NSArrayController.sortDescriptors`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sortDescriptors"))]
-    pub fn sort_descriptors(&self) -> Vec<NsSortDescriptor> {
-        match self.absent {}
-    }
+impl std::ops::BitOr for NsApplicationRemoteNotificationType {
+    type Output = NsApplicationRemoteNotificationType;
 
-    /// Sets `AppKit.NSArrayController.sortDescriptors`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sortDescriptors", set))]
-    pub fn set_sort_descriptors(&self, value: &[&NsSortDescriptor]) {
-        let _ = value;
-        match self.absent {}
+    fn bitor(
+        self,
+        other: NsApplicationRemoteNotificationType,
+    ) -> NsApplicationRemoteNotificationType {
+        NsApplicationRemoteNotificationType(self.0 | other.0)
     }
+}
 
-    /// `AppKit.NSArrayController.filterPredicate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "filterPredicate"))]
-    pub fn filter_predicate(&self) -> Option<NsPredicate> {
-        match self.absent {}
+impl NsApplicationRemoteNotificationType {
+    /// `AppKit.NSApplication.RemoteNotificationType.badge`.
+    pub const BADGE: NsApplicationRemoteNotificationType = NsApplicationRemoteNotificationType(1);
+
+    /// `AppKit.NSApplication.RemoteNotificationType.sound`.
+    pub const SOUND: NsApplicationRemoteNotificationType = NsApplicationRemoteNotificationType(2);
+
+    /// `AppKit.NSApplication.RemoteNotificationType.alert`.
+    pub const ALERT: NsApplicationRemoteNotificationType = NsApplicationRemoteNotificationType(4);
+}
+
+/// `AppKit.NSApplication.RequestUserAttentionType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSApplication.RequestUserAttentionType")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsApplicationRequestUserAttentionType(pub usize);
+
+impl NsApplicationRequestUserAttentionType {
+    /// `AppKit.NSApplication.RequestUserAttentionType.criticalRequest`.
+    pub const CRITICAL_REQUEST: NsApplicationRequestUserAttentionType =
+        NsApplicationRequestUserAttentionType(0);
+
+    /// `AppKit.NSApplication.RequestUserAttentionType.informationalRequest`.
+    pub const INFORMATIONAL_REQUEST: NsApplicationRequestUserAttentionType =
+        NsApplicationRequestUserAttentionType(10);
+}
+
+/// `AppKit.NSApplication.TerminateReply`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSApplication.TerminateReply")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsApplicationTerminateReply(pub usize);
+
+impl NsApplicationTerminateReply {
+    /// `AppKit.NSApplication.TerminateReply.terminateCancel`.
+    pub const TERMINATE_CANCEL: NsApplicationTerminateReply = NsApplicationTerminateReply(0);
+
+    /// `AppKit.NSApplication.TerminateReply.terminateNow`.
+    pub const TERMINATE_NOW: NsApplicationTerminateReply = NsApplicationTerminateReply(1);
+
+    /// `AppKit.NSApplication.TerminateReply.terminateLater`.
+    pub const TERMINATE_LATER: NsApplicationTerminateReply = NsApplicationTerminateReply(2);
+}
+
+/// `AppKit.NSApplication.WindowListOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSApplication.WindowListOptions", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsApplicationWindowListOptions(pub isize);
+
+impl std::ops::BitOr for NsApplicationWindowListOptions {
+    type Output = NsApplicationWindowListOptions;
+
+    fn bitor(self, other: NsApplicationWindowListOptions) -> NsApplicationWindowListOptions {
+        NsApplicationWindowListOptions(self.0 | other.0)
     }
+}
 
-    /// Sets `AppKit.NSArrayController.filterPredicate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "filterPredicate", set))]
-    pub fn set_filter_predicate(&self, value: Option<&NsPredicate>) {
-        let _ = value;
-        match self.absent {}
-    }
+impl NsApplicationWindowListOptions {
+    /// `AppKit.NSApplication.WindowListOptions.orderedFrontToBack`.
+    pub const ORDERED_FRONT_TO_BACK: NsApplicationWindowListOptions =
+        NsApplicationWindowListOptions(1);
+}
 
-    /// `AppKit.NSArrayController.clearsFilterPredicateOnInsertion`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "clearsFilterPredicateOnInsertion")
-    )]
-    pub fn clears_filter_predicate_on_insertion(&self) -> bool {
+/// `AppKit.NSArrayController`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSArrayController"))]
+pub struct NsArrayController {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsArrayController {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl NsArrayController {
-    /// Sets `AppKit.NSArrayController.clearsFilterPredicateOnInsertion`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "clearsFilterPredicateOnInsertion", set)
-    )]
-    pub fn set_clears_filter_predicate_on_insertion(&self, value: bool) {
-        let _ = value;
+    /// The value as a `AppKit.NSObjectController`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object_controller(&self) -> NsObjectController {
         match self.absent {}
     }
 
-    /// `AppKit.NSArrayController.avoidsEmptySelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "avoidsEmptySelection"))]
-    pub fn avoids_empty_selection(&self) -> bool {
+    /// The value as a `AppKit.NSController`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_controller(&self) -> NsController {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSArrayController.avoidsEmptySelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "avoidsEmptySelection", set))]
-    pub fn set_avoids_empty_selection(&self, value: bool) {
-        let _ = value;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSArrayController.preservesSelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preservesSelection"))]
-    pub fn preserves_selection(&self) -> bool {
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSArrayController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsArrayController> {
+        let _ = object;
+        None
     }
 
-    /// Sets `AppKit.NSArrayController.preservesSelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preservesSelection", set))]
-    pub fn set_preserves_selection(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.selectsInsertedObjects`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectsInsertedObjects"))]
-    pub fn selects_inserted_objects(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSArrayController.selectsInsertedObjects`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "selectsInsertedObjects", set)
-    )]
-    pub fn set_selects_inserted_objects(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.alwaysUsesMultipleValuesMarker`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "alwaysUsesMultipleValuesMarker")
-    )]
-    pub fn always_uses_multiple_values_marker(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSArrayController.alwaysUsesMultipleValuesMarker`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "alwaysUsesMultipleValuesMarker", set)
-    )]
-    pub fn set_always_uses_multiple_values_marker(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.setSelectionIndexes(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSelectionIndexes(_:)"))]
-    pub fn set_selection_indexes(&self, indexes: &IndexSet) -> bool {
-        let _ = indexes;
-        match self.absent {}
-    }
-}
-
-impl NsArrayController {
-    /// `AppKit.NSArrayController.selectionIndexes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionIndexes"))]
-    pub fn selection_indexes(&self) -> IndexSet {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.setSelectionIndex(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSelectionIndex(_:)"))]
-    pub fn set_selection_index(&self, index: isize) -> bool {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.selectionIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionIndex"))]
-    pub fn selection_index(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.addSelectionIndexes(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addSelectionIndexes(_:)"))]
-    pub fn add_selection_indexes(&self, indexes: &IndexSet) -> bool {
-        let _ = indexes;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.removeSelectionIndexes(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeSelectionIndexes(_:)"))]
-    pub fn remove_selection_indexes(&self, indexes: &IndexSet) -> bool {
-        let _ = indexes;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.setSelectedObjects(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSelectedObjects(_:)"))]
-    pub fn set_selected_objects(&self, objects: &[&NsObject]) -> bool {
-        let _ = objects;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.addSelectedObjects(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addSelectedObjects(_:)"))]
-    pub fn add_selected_objects(&self, objects: &[&NsObject]) -> bool {
-        let _ = objects;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.removeSelectedObjects(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeSelectedObjects(_:)"))]
-    pub fn remove_selected_objects(&self, objects: &[&NsObject]) -> bool {
-        let _ = objects;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.canInsert`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canInsert"))]
-    pub fn can_insert(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.canSelectNext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canSelectNext"))]
-    pub fn can_select_next(&self) -> bool {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsArrayController) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

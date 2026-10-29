@@ -3,216 +3,164 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextLineFragment {
-    /// `AppKit.NSTextLineFragment.init(attributedString:range:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(attributedString:range:)"))]
-    pub fn with_attributed_string_range(
-        platform: Platform,
-        attributed_string: &NsAttributedString,
-        range: NsRange,
-    ) -> NsTextLineFragment {
-        let _ = (attributed_string, range);
-        platform.never()
-    }
-
-    /// `AppKit.NSTextLineFragment.init(coder:)`.
+impl NsTextField {
+    /// `AppKit.NSTextField.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, a_decoder: &NsCoder) -> Option<NsTextLineFragment> {
-        let _ = a_decoder;
-        platform.never()
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsTextField> {
+        let _ = coder;
+        main.never()
     }
 
-    /// `AppKit.NSTextLineFragment.attributedString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedString"))]
-    pub fn attributed_string(&self) -> NsAttributedString {
+    /// `AppKit.NSTextField.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsTextField {
+        main.never()
+    }
+
+    /// `AppKit.NSTextField.accessibilityString(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityString(for:)"))]
+    pub fn accessibility_string(&self, range: NsRange) -> Option<String> {
+        let _ = range;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextLineFragment.characterRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "characterRange"))]
-    pub fn character_range(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLineFragment.typographicBounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "typographicBounds"))]
-    pub fn typographic_bounds(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLineFragment.glyphOrigin`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "glyphOrigin"))]
-    pub fn glyph_origin(&self) -> CgPoint {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLineFragment.draw(at:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(at:in:)"))]
-    pub fn draw(&self, point: CgPoint, context: &CgContext) {
-        let _ = (point, context);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLineFragment.locationForCharacter(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "locationForCharacter(at:)"))]
-    pub fn location_for_character(&self, index: isize) -> CgPoint {
+    /// `AppKit.NSTextField.accessibilityLine(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLine(for:)"))]
+    pub fn accessibility_line(&self, index: isize) -> isize {
         let _ = index;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextLineFragment.characterIndex(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterIndex(for:)"))]
-    pub fn character_index(&self, point: CgPoint) -> isize {
-        let _ = point;
+    /// `AppKit.NSTextField.accessibilityRange(forLine:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityRange(forLine:)")
+    )]
+    pub fn accessibility_range(&self, line_number: isize) -> NsRange {
+        let _ = line_number;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextLineFragment.fractionOfDistanceThroughGlyph(for:)`.
+    /// `AppKit.NSTextField.accessibilityFrame(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFrame(for:)"))]
+    pub fn accessibility_frame(&self, range: NsRange) -> CgRect {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.accessibilityValue()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityValue()"))]
+    pub fn accessibility_value(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.accessibilityAttributedString(for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "fractionOfDistanceThroughGlyph(for:)")
+        rydshift_tool::apple(method = "accessibilityAttributedString(for:)")
     )]
-    pub fn fraction_of_distance_through_glyph(&self, point: CgPoint) -> f64 {
-        let _ = point;
+    pub fn accessibility_attributed_string(&self, range: NsRange) -> Option<NsAttributedString> {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.accessibilityVisibleCharacterRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityVisibleCharacterRange()")
+    )]
+    pub fn accessibility_visible_character_range(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.contentType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentType"))]
+    pub fn content_type(&self) -> Option<NsTextContentType> {
         match self.absent {}
     }
 }
 
-impl NsTextLineFragment {
-    /// `AppKit.NSTextLineFragment.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
+impl NsTextField {
+    /// Sets `AppKit.NSTextField.contentType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentType", set))]
+    pub fn set_content_type(&self, value: Option<&NsTextContentType>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextLineFragment.supportsSecureCoding`.
+    /// `AppKit.NSTextField.validateUserInterfaceItem(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
+        rydshift_tool::apple(method = "validateUserInterfaceItem(_:)")
     )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
+    pub fn validate_user_interface_item(&self, item: &AnyNsValidatedUserInterfaceItem) -> bool {
+        let _ = item;
+        match self.absent {}
     }
 }
 
-/// `AppKit.NSTextList`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTextList"))]
-pub struct NsTextList {
+/// `AppKit.NSTextField.BezelStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSTextField.BezelStyle"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTextFieldBezelStyle(pub usize);
+
+impl NsTextFieldBezelStyle {
+    /// `AppKit.NSTextField.BezelStyle.squareBezel`.
+    pub const SQUARE_BEZEL: NsTextFieldBezelStyle = NsTextFieldBezelStyle(0);
+
+    /// `AppKit.NSTextField.BezelStyle.roundedBezel`.
+    pub const ROUNDED_BEZEL: NsTextFieldBezelStyle = NsTextFieldBezelStyle(1);
+}
+
+/// `AppKit.NSTextFieldCell`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSTextFieldCell", main_actor)
+)]
+pub struct NsTextFieldCell {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for NsTextList {
+impl Clone for NsTextFieldCell {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsTextList {
+impl NsTextFieldCell {
+    /// The value as a `AppKit.NSActionCell`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_action_cell(&self) -> NsActionCell {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSCell`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_cell(&self) -> NsCell {
+        match self.absent {}
+    }
+
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSTextList`.
+    /// The value, where `object` is a `AppKit.NSTextFieldCell`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTextList> {
+    pub fn downcast(object: &NsObject) -> Option<NsTextFieldCell> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTextList) -> bool {
+    pub fn identical(&self, other: &NsTextFieldCell) -> bool {
         let _ = other;
         match self.absent {}
-    }
-}
-
-impl NsTextList {
-    /// `AppKit.NSTextList.init(markerFormat:options:startingItemNumber:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(markerFormat:options:startingItemNumber:)")
-    )]
-    pub fn with_marker_format_options_starting_item_number(
-        platform: Platform,
-        marker_format: &NsTextListMarkerFormat,
-        options: NsTextListOptions,
-        starting_item_number: isize,
-    ) -> NsTextList {
-        let _ = (marker_format, options, starting_item_number);
-        platform.never()
-    }
-
-    /// `AppKit.NSTextList.init(markerFormat:options:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(markerFormat:options:)"))]
-    pub fn with_marker_format_options(
-        platform: Platform,
-        marker_format: &NsTextListMarkerFormat,
-        options: isize,
-    ) -> NsTextList {
-        let _ = (marker_format, options);
-        platform.never()
-    }
-
-    /// `AppKit.NSTextList.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextList> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSTextList.markerFormat`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "markerFormat"))]
-    pub fn marker_format(&self) -> NsTextListMarkerFormat {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextList.listOptions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "listOptions"))]
-    pub fn list_options(&self) -> NsTextListOptions {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextList.startingItemNumber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startingItemNumber"))]
-    pub fn starting_item_number(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextList.startingItemNumber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startingItemNumber", set))]
-    pub fn set_starting_item_number(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextList.isOrdered`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOrdered"))]
-    pub fn is_ordered(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextList.marker(forItemNumber:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "marker(forItemNumber:)"))]
-    pub fn marker(&self, item_number: isize) -> String {
-        let _ = item_number;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextList.includesTextListMarkers`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "includesTextListMarkers",
-            available = "macOS 26.0"
-        )
-    )]
-    pub fn includes_text_list_markers(platform: Platform, since: SinceMacos26_0) -> bool {
-        let _ = since;
-        platform.never()
     }
 }

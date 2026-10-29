@@ -3,189 +3,230 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiKeyCommand {
-    /// `UIKit.UIKeyCommand.input`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "input"))]
-    pub fn input(&self) -> Option<String> {
-        match self.absent {}
+impl UiImageSymbolConfiguration {
+    /// `UIKit.UIImage.SymbolConfiguration.unspecified`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unspecified"))]
+    pub fn unspecified(platform: Platform) -> UiImageSymbolConfiguration {
+        platform.never()
     }
 
-    /// `UIKit.UIKeyCommand.modifierFlags`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modifierFlags"))]
-    pub fn modifier_flags(&self) -> UiKeyModifierFlags {
-        match self.absent {}
+    /// `UIKit.UIImage.SymbolConfiguration.init(scale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(scale:)"))]
+    pub fn with_scale(platform: Platform, scale: UiImageSymbolScale) -> UiImageSymbolConfiguration {
+        let _ = scale;
+        platform.never()
     }
 
-    /// `UIKit.UIKeyCommand.attributes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributes"))]
-    pub fn attributes(&self) -> UiMenuElementAttributes {
-        match self.absent {}
+    /// `UIKit.UIImage.SymbolConfiguration.init(pointSize:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(pointSize:)"))]
+    pub fn with_point_size(platform: Platform, point_size: f64) -> UiImageSymbolConfiguration {
+        let _ = point_size;
+        platform.never()
     }
 
-    /// Sets `UIKit.UIKeyCommand.attributes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributes", set))]
-    pub fn set_attributes(&self, value: UiMenuElementAttributes) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UIImage.SymbolConfiguration.init(weight:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(weight:)"))]
+    pub fn with_weight(
+        platform: Platform,
+        weight: UiImageSymbolWeight,
+    ) -> UiImageSymbolConfiguration {
+        let _ = weight;
+        platform.never()
     }
 
-    /// `UIKit.UIKeyCommand.state`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
-    pub fn state(&self) -> UiMenuElementState {
-        match self.absent {}
+    /// `UIKit.UIImage.SymbolConfiguration.init(pointSize:weight:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(pointSize:weight:)"))]
+    pub fn with_point_size_weight(
+        platform: Platform,
+        point_size: f64,
+        weight: UiImageSymbolWeight,
+    ) -> UiImageSymbolConfiguration {
+        let _ = (point_size, weight);
+        platform.never()
     }
 
-    /// Sets `UIKit.UIKeyCommand.state`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state", set))]
-    pub fn set_state(&self, value: UiMenuElementState) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UIImage.SymbolConfiguration.init(pointSize:weight:scale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(pointSize:weight:scale:)"))]
+    pub fn with_point_size_weight_scale(
+        platform: Platform,
+        point_size: f64,
+        weight: UiImageSymbolWeight,
+        scale: UiImageSymbolScale,
+    ) -> UiImageSymbolConfiguration {
+        let _ = (point_size, weight, scale);
+        platform.never()
     }
 
-    /// `UIKit.UIKeyCommand.alternates`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alternates"))]
-    pub fn alternates(&self) -> Vec<UiCommandAlternate> {
-        match self.absent {}
+    /// `UIKit.UIImage.SymbolConfiguration.init(textStyle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textStyle:)"))]
+    pub fn with_text_style(
+        platform: Platform,
+        text_style: &UiFontTextStyle,
+    ) -> UiImageSymbolConfiguration {
+        let _ = text_style;
+        platform.never()
     }
 
-    /// `UIKit.UIKeyCommand.wantsPriorityOverSystemBehavior`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "wantsPriorityOverSystemBehavior")
-    )]
-    pub fn wants_priority_over_system_behavior(&self) -> bool {
-        match self.absent {}
+    /// `UIKit.UIImage.SymbolConfiguration.init(textStyle:scale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textStyle:scale:)"))]
+    pub fn with_text_style_scale(
+        platform: Platform,
+        text_style: &UiFontTextStyle,
+        scale: UiImageSymbolScale,
+    ) -> UiImageSymbolConfiguration {
+        let _ = (text_style, scale);
+        platform.never()
     }
 
-    /// Sets `UIKit.UIKeyCommand.wantsPriorityOverSystemBehavior`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "wantsPriorityOverSystemBehavior", set)
-    )]
-    pub fn set_wants_priority_over_system_behavior(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UIImage.SymbolConfiguration.init(font:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(font:)"))]
+    pub fn with_font(platform: Platform, font: &UiFont) -> UiImageSymbolConfiguration {
+        let _ = font;
+        platform.never()
     }
 
-    /// `UIKit.UIKeyCommand.allowsAutomaticLocalization`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsAutomaticLocalization")
-    )]
-    pub fn allows_automatic_localization(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl UiKeyCommand {
-    /// Sets `UIKit.UIKeyCommand.allowsAutomaticLocalization`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsAutomaticLocalization", set)
-    )]
-    pub fn set_allows_automatic_localization(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIKeyCommand.allowsAutomaticMirroring`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsAutomaticMirroring"))]
-    pub fn allows_automatic_mirroring(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIKeyCommand.allowsAutomaticMirroring`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsAutomaticMirroring", set)
-    )]
-    pub fn set_allows_automatic_mirroring(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UIImage.SymbolConfiguration.init(font:scale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(font:scale:)"))]
+    pub fn with_font_scale(
+        platform: Platform,
+        font: &UiFont,
+        scale: UiImageSymbolScale,
+    ) -> UiImageSymbolConfiguration {
+        let _ = (font, scale);
+        platform.never()
     }
 }
 
-/// `any UIKit.UIKeyInput`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIKeyInput", main_actor)
-)]
-pub struct AnyUiKeyInput {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
+impl UiImageSymbolConfiguration {
+    /// `UIKit.UIImage.SymbolConfiguration.init(hierarchicalColor:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(hierarchicalColor:)"))]
+    pub fn with_hierarchical_color(
+        platform: Platform,
+        hierarchical_color: &UiColor,
+    ) -> UiImageSymbolConfiguration {
+        let _ = hierarchical_color;
+        platform.never()
+    }
 
-impl Clone for AnyUiKeyInput {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// `UIKit.UIImage.SymbolConfiguration.init(paletteColors:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(paletteColors:)"))]
+    pub fn with_palette_colors(
+        platform: Platform,
+        palette_colors: &[&UiColor],
+    ) -> UiImageSymbolConfiguration {
+        let _ = palette_colors;
+        platform.never()
+    }
+
+    /// `UIKit.UIImage.SymbolConfiguration.preferringMulticolor()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "preferringMulticolor()")
+    )]
+    pub fn preferring_multicolor(platform: Platform) -> UiImageSymbolConfiguration {
+        platform.never()
+    }
+
+    /// `UIKit.UIImage.SymbolConfiguration.preferringMonochrome()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "preferringMonochrome()")
+    )]
+    pub fn preferring_monochrome(platform: Platform) -> UiImageSymbolConfiguration {
+        platform.never()
+    }
+
+    /// `UIKit.UIImage.SymbolConfiguration.configurationWithoutTextStyle()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "configurationWithoutTextStyle()")
+    )]
+    pub fn configuration_without_text_style(&self) -> UiImageSymbolConfiguration {
         match self.absent {}
+    }
+
+    /// `UIKit.UIImage.SymbolConfiguration.configurationWithoutScale()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "configurationWithoutScale()"))]
+    pub fn configuration_without_scale(&self) -> UiImageSymbolConfiguration {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImage.SymbolConfiguration.configurationWithoutWeight()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "configurationWithoutWeight()")
+    )]
+    pub fn configuration_without_weight(&self) -> UiImageSymbolConfiguration {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImage.SymbolConfiguration.configurationWithoutPointSizeAndWeight()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "configurationWithoutPointSizeAndWeight()")
+    )]
+    pub fn configuration_without_point_size_and_weight(&self) -> UiImageSymbolConfiguration {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImage.SymbolConfiguration.isEqual(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEqual(to:)"))]
+    pub fn is_equal(&self, other_configuration: Option<&UiImageSymbolConfiguration>) -> bool {
+        let _ = other_configuration;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImage.SymbolConfiguration.init(traitCollection:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(traitCollection:)"))]
+    pub fn with_trait_collection(
+        platform: Platform,
+        trait_collection: Option<&UiTraitCollection>,
+    ) -> UiImageSymbolConfiguration {
+        let _ = trait_collection;
+        platform.never()
     }
 }
 
-impl AnyUiKeyInput {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiKeyInput) -> bool {
-        let _ = other;
-        match self.absent {}
+impl UiImageSymbolConfiguration {
+    /// `UIKit.UIImage.SymbolConfiguration.init(locale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(locale:)"))]
+    pub fn with_locale(platform: Platform, locale: Option<&Locale>) -> UiImageSymbolConfiguration {
+        let _ = locale;
+        platform.never()
+    }
+
+    /// `UIKit.UIImage.SymbolConfiguration.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UiImageSymbolConfiguration> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `UIKit.UIImage.SymbolConfiguration.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiImageSymbolConfiguration {
+        platform.never()
     }
 }
 
-/// `UIKit.UIKeyModifierFlags`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIKeyModifierFlags", options)
-)]
+/// `UIKit.UIImage.SymbolScale`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIImage.SymbolScale"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiKeyModifierFlags(pub isize);
+pub struct UiImageSymbolScale(pub isize);
 
-impl std::ops::BitOr for UiKeyModifierFlags {
-    type Output = UiKeyModifierFlags;
+impl UiImageSymbolScale {
+    /// `UIKit.UIImage.SymbolScale.default`.
+    pub const DEFAULT: UiImageSymbolScale = UiImageSymbolScale(-1);
 
-    fn bitor(self, other: UiKeyModifierFlags) -> UiKeyModifierFlags {
-        UiKeyModifierFlags(self.0 | other.0)
-    }
+    /// `UIKit.UIImage.SymbolScale.unspecified`.
+    pub const UNSPECIFIED: UiImageSymbolScale = UiImageSymbolScale(0);
+
+    /// `UIKit.UIImage.SymbolScale.small`.
+    pub const SMALL: UiImageSymbolScale = UiImageSymbolScale(1);
+
+    /// `UIKit.UIImage.SymbolScale.medium`.
+    pub const MEDIUM: UiImageSymbolScale = UiImageSymbolScale(2);
+
+    /// `UIKit.UIImage.SymbolScale.large`.
+    pub const LARGE: UiImageSymbolScale = UiImageSymbolScale(3);
 }
-
-impl UiKeyModifierFlags {
-    /// `UIKit.UIKeyModifierFlags.alphaShift`.
-    pub const ALPHA_SHIFT: UiKeyModifierFlags = UiKeyModifierFlags(65536);
-
-    /// `UIKit.UIKeyModifierFlags.shift`.
-    pub const SHIFT: UiKeyModifierFlags = UiKeyModifierFlags(131072);
-
-    /// `UIKit.UIKeyModifierFlags.control`.
-    pub const CONTROL: UiKeyModifierFlags = UiKeyModifierFlags(262144);
-
-    /// `UIKit.UIKeyModifierFlags.alternate`.
-    pub const ALTERNATE: UiKeyModifierFlags = UiKeyModifierFlags(524288);
-
-    /// `UIKit.UIKeyModifierFlags.command`.
-    pub const COMMAND: UiKeyModifierFlags = UiKeyModifierFlags(1048576);
-
-    /// `UIKit.UIKeyModifierFlags.numericPad`.
-    pub const NUMERIC_PAD: UiKeyModifierFlags = UiKeyModifierFlags(2097152);
-}
-
-/// `UIKit.UIKeyboardAppearance`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIKeyboardAppearance"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiKeyboardAppearance(pub isize);
-
-impl UiKeyboardAppearance {
-    /// `UIKit.UIKeyboardAppearance.default`.
-    pub const DEFAULT: UiKeyboardAppearance = UiKeyboardAppearance(0);
-
-    /// `UIKit.UIKeyboardAppearance.dark`.
-    pub const DARK: UiKeyboardAppearance = UiKeyboardAppearance(1);
-
-    /// `UIKit.UIKeyboardAppearance.light`.
-    pub const LIGHT: UiKeyboardAppearance = UiKeyboardAppearance(2);
-}
-
-/// `UIKit.UIKeyboardHIDUsage`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIKeyboardHIDUsage"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiKeyboardHidUsage(pub isize);

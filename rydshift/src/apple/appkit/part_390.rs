@@ -3,98 +3,70 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsSpellCheckerOptionKey {
-    /// `AppKit.NSSpellChecker.OptionKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsSpellCheckerOptionKey {
-        let _ = raw_value;
-        platform.never()
+impl NsSliderCell {
+    /// `AppKit.NSSliderCell.init(textCell:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textCell:)"))]
+    pub fn with_text_cell(main: MainThread, string: &str) -> NsSliderCell {
+        let _ = string;
+        main.never()
     }
 
-    /// `AppKit.NSSpellChecker.OptionKey.orthography`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "orthography"))]
-    pub fn orthography(platform: Platform) -> NsSpellCheckerOptionKey {
-        platform.never()
+    /// `AppKit.NSSliderCell.init(imageCell:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(imageCell:)"))]
+    pub fn with_image_cell(main: MainThread, image: Option<&NsImage>) -> NsSliderCell {
+        let _ = image;
+        main.never()
     }
 
-    /// `AppKit.NSSpellChecker.OptionKey.quotes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "quotes"))]
-    pub fn quotes(platform: Platform) -> NsSpellCheckerOptionKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSSpellChecker.OptionKey.replacements`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "replacements"))]
-    pub fn replacements(platform: Platform) -> NsSpellCheckerOptionKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSSpellChecker.OptionKey.referenceDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "referenceDate"))]
-    pub fn reference_date(platform: Platform) -> NsSpellCheckerOptionKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSSpellChecker.OptionKey.referenceTimeZone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "referenceTimeZone"))]
-    pub fn reference_time_zone(platform: Platform) -> NsSpellCheckerOptionKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSSpellChecker.OptionKey.documentURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "documentURL"))]
-    pub fn document_url(platform: Platform) -> NsSpellCheckerOptionKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSSpellChecker.OptionKey.documentTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "documentTitle"))]
-    pub fn document_title(platform: Platform) -> NsSpellCheckerOptionKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSSpellChecker.OptionKey.documentAuthor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "documentAuthor"))]
-    pub fn document_author(platform: Platform) -> NsSpellCheckerOptionKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSSpellChecker.OptionKey.regularExpressions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "regularExpressions"))]
-    pub fn regular_expressions(platform: Platform) -> NsSpellCheckerOptionKey {
-        platform.never()
+    /// `AppKit.NSSliderCell.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsSliderCell {
+        let _ = coder;
+        main.never()
     }
 }
 
-impl NsSpellCheckerOptionKey {
-    /// `AppKit.NSSpellChecker.OptionKey.selectedRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedRange"))]
-    pub fn selected_range(platform: Platform) -> NsSpellCheckerOptionKey {
-        platform.never()
-    }
+/// `AppKit.NSSlider.SliderType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSSlider.SliderType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsSliderSliderType(pub usize);
 
-    /// `AppKit.NSSpellChecker.OptionKey.generateInlinePredictionsKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "generateInlinePredictionsKey")
-    )]
-    pub fn generate_inline_predictions_key(platform: Platform) -> NsSpellCheckerOptionKey {
-        platform.never()
-    }
+impl NsSliderSliderType {
+    /// `AppKit.NSSlider.SliderType.linear`.
+    pub const LINEAR: NsSliderSliderType = NsSliderSliderType(0);
+
+    /// `AppKit.NSSlider.SliderType.circular`.
+    pub const CIRCULAR: NsSliderSliderType = NsSliderSliderType(1);
 }
 
-/// `AppKit.NSSplitView`.
+/// `AppKit.NSSlider.TickMarkPosition`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "AppKit.NSSplitView", main_actor)
+    rydshift_tool::apple(raw = "AppKit.NSSlider.TickMarkPosition")
 )]
-pub struct NsSplitView {
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsSliderTickMarkPosition(pub usize);
+
+impl NsSliderTickMarkPosition {
+    /// `AppKit.NSSlider.TickMarkPosition.below`.
+    pub const BELOW: NsSliderTickMarkPosition = NsSliderTickMarkPosition(0);
+
+    /// `AppKit.NSSlider.TickMarkPosition.above`.
+    pub const ABOVE: NsSliderTickMarkPosition = NsSliderTickMarkPosition(1);
+}
+
+/// `AppKit.NSSliderTouchBarItem`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSSliderTouchBarItem", main_actor)
+)]
+pub struct NsSliderTouchBarItem {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for NsSplitView {
+impl Clone for NsSliderTouchBarItem {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -102,16 +74,10 @@ impl Clone for NsSplitView {
     }
 }
 
-impl NsSplitView {
-    /// The value as a `AppKit.NSView`, a class it descends from.
+impl NsSliderTouchBarItem {
+    /// The value as a `AppKit.NSTouchBarItem`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_view(&self) -> NsView {
-        match self.absent {}
-    }
-
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
+    pub fn as_ns_touch_bar_item(&self) -> NsTouchBarItem {
         match self.absent {}
     }
 
@@ -121,83 +87,84 @@ impl NsSplitView {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSSplitView`.
+    /// The value, where `object` is a `AppKit.NSSliderTouchBarItem`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsSplitView> {
+    pub fn downcast(object: &NsObject) -> Option<NsSliderTouchBarItem> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsSplitView) -> bool {
+    pub fn identical(&self, other: &NsSliderTouchBarItem) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NsSplitView {
-    /// `AppKit.NSSplitView.isVertical`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVertical"))]
-    pub fn is_vertical(&self) -> bool {
+impl NsSliderTouchBarItem {
+    /// `AppKit.NSSliderTouchBarItem.slider`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "slider"))]
+    pub fn slider(&self) -> NsSlider {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSSplitView.isVertical`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVertical", set))]
-    pub fn set_is_vertical(&self, value: bool) {
+    /// Sets `AppKit.NSSliderTouchBarItem.slider`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "slider", set))]
+    pub fn set_slider(&self, value: &NsSlider) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSplitView.dividerStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dividerStyle"))]
-    pub fn divider_style(&self) -> NsSplitViewDividerStyle {
+    /// `AppKit.NSSliderTouchBarItem.doubleValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue"))]
+    pub fn double_value(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSSplitView.dividerStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dividerStyle", set))]
-    pub fn set_divider_style(&self, value: NsSplitViewDividerStyle) {
+    /// Sets `AppKit.NSSliderTouchBarItem.doubleValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue", set))]
+    pub fn set_double_value(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSplitView.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyNsSplitViewDelegate> {
+    /// `AppKit.NSSliderTouchBarItem.minimumSliderWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumSliderWidth"))]
+    pub fn minimum_slider_width(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSSplitView.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyNsSplitViewDelegate>) {
+    /// Sets `AppKit.NSSliderTouchBarItem.minimumSliderWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumSliderWidth", set))]
+    pub fn set_minimum_slider_width(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSplitView.drawDivider(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawDivider(in:)"))]
-    pub fn draw_divider(&self, rect: CgRect) {
-        let _ = rect;
+    /// `AppKit.NSSliderTouchBarItem.maximumSliderWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumSliderWidth"))]
+    pub fn maximum_slider_width(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `AppKit.NSSplitView.dividerColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dividerColor"))]
-    pub fn divider_color(&self) -> NsColor {
+    /// Sets `AppKit.NSSliderTouchBarItem.maximumSliderWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumSliderWidth", set))]
+    pub fn set_maximum_slider_width(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSplitView.dividerThickness`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dividerThickness"))]
-    pub fn divider_thickness(&self) -> f64 {
+    /// `AppKit.NSSliderTouchBarItem.label`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "label"))]
+    pub fn label(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSSplitView.adjustSubviews()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "adjustSubviews()"))]
-    pub fn adjust_subviews(&self) {
+    /// Sets `AppKit.NSSliderTouchBarItem.label`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "label", set))]
+    pub fn set_label(&self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 }

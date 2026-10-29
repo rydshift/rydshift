@@ -107,7 +107,6 @@ function protocolItems(type: BoundType, requirements: readonly Requirement[], ad
 		.map((requirement) => ({ requirement, name: names.get(bindingKey(requirement)) ?? "" }))
 		.sort((first, second) => codeUnitOrder(first.name, second.name));
 	for (const { requirement } of own) bindingUses(requirement, types, uses);
-	if (own.some(({ requirement }) => requirement.optional)) uses.host.add("optional_requirement");
 	items.push({ text: renderAdapting(type), defines: [] });
 	items.push({ text: renderTrait(type, own), defines: [type.rust] });
 	return items;

@@ -3,200 +3,218 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsEvent {
-    /// `AppKit.NSEvent.isEnteringProximity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnteringProximity"))]
-    pub fn is_entering_proximity(&self) -> bool {
+impl NsDraggingSession {
+    /// `AppKit.NSDraggingSession.draggingFormation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingFormation"))]
+    pub fn dragging_formation(&self) -> NsDraggingFormation {
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.coalescedTouches(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "coalescedTouches(for:)"))]
-    pub fn coalesced_touches(&self, touch: &NsTouch) -> Vec<NsTouch> {
-        let _ = touch;
+    /// Sets `AppKit.NSDraggingSession.draggingFormation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingFormation", set))]
+    pub fn set_dragging_formation(&self, value: NsDraggingFormation) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.phase`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "phase"))]
-    pub fn phase(&self) -> NsEventPhase {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.stage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stage"))]
-    pub fn stage(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.stageTransition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stageTransition"))]
-    pub fn stage_transition(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.associatedEventsMask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "associatedEventsMask"))]
-    pub fn associated_events_mask(&self) -> NsEventEventTypeMask {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.pressureBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pressureBehavior"))]
-    pub fn pressure_behavior(&self) -> NsEventPressureBehavior {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.isSwipeTrackingFromScrollEventsEnabled`.
+    /// `AppKit.NSDraggingSession.animatesToStartingPositionsOnCancelOrFail`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "isSwipeTrackingFromScrollEventsEnabled")
+        rydshift_tool::apple(property = "animatesToStartingPositionsOnCancelOrFail")
     )]
-    pub fn is_swipe_tracking_from_scroll_events_enabled(platform: Platform) -> bool {
-        platform.never()
+    pub fn animates_to_starting_positions_on_cancel_or_fail(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.startPeriodicEvents(afterDelay:withPeriod:)`.
+    /// Sets `AppKit.NSDraggingSession.animatesToStartingPositionsOnCancelOrFail`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "startPeriodicEvents(afterDelay:withPeriod:)")
+        rydshift_tool::apple(property = "animatesToStartingPositionsOnCancelOrFail", set)
     )]
-    pub fn start_periodic_events(platform: Platform, delay: f64, period: f64) {
-        let _ = (delay, period);
-        platform.never()
+    pub fn set_animates_to_starting_positions_on_cancel_or_fail(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.stopPeriodicEvents()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "stopPeriodicEvents()"))]
-    pub fn stop_periodic_events(platform: Platform) {
-        platform.never()
-    }
-}
-
-impl NsEvent {
-    /// `AppKit.NSEvent.mouseLocation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mouseLocation"))]
-    pub fn mouse_location(platform: Platform) -> CgPoint {
-        platform.never()
+    /// `AppKit.NSDraggingSession.draggingLeaderIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingLeaderIndex"))]
+    pub fn dragging_leader_index(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.pressedMouseButtons`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "pressedMouseButtons")
-    )]
-    pub fn pressed_mouse_buttons(platform: Platform) -> isize {
-        platform.never()
+    /// Sets `AppKit.NSDraggingSession.draggingLeaderIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingLeaderIndex", set))]
+    pub fn set_dragging_leader_index(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.doubleClickInterval`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "doubleClickInterval")
-    )]
-    pub fn double_click_interval(platform: Platform) -> f64 {
-        platform.never()
+    /// `AppKit.NSDraggingSession.draggingPasteboard`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingPasteboard"))]
+    pub fn dragging_pasteboard(&self) -> NsPasteboard {
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.keyRepeatDelay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "keyRepeatDelay"))]
-    pub fn key_repeat_delay(platform: Platform) -> f64 {
-        platform.never()
+    /// `AppKit.NSDraggingSession.draggingSequenceNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingSequenceNumber"))]
+    pub fn dragging_sequence_number(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.keyRepeatInterval`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "keyRepeatInterval"))]
-    pub fn key_repeat_interval(platform: Platform) -> f64 {
-        platform.never()
+    /// `AppKit.NSDraggingSession.draggingLocation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingLocation"))]
+    pub fn dragging_location(&self) -> CgPoint {
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.removeMonitor(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "removeMonitor(_:)"))]
-    pub fn remove_monitor(platform: Platform, event_monitor: &NsObject) {
-        let _ = event_monitor;
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsEvent> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.foreverDuration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "foreverDuration"))]
-    pub fn forever_duration(platform: Platform) -> f64 {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.init()`.
+    /// `AppKit.NSDraggingSession.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsEvent {
+    pub fn new(platform: Platform) -> NsDraggingSession {
         platform.never()
     }
+}
 
-    /// `AppKit.NSEvent.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
+/// `any AppKit.NSDraggingSource`.
+#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSDraggingSource"))]
+pub struct AnyNsDraggingSource {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsDraggingSource {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-/// `AppKit.NSEvent.ButtonMask`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSEvent.ButtonMask", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsEventButtonMask(pub usize);
-
-impl std::ops::BitOr for NsEventButtonMask {
-    type Output = NsEventButtonMask;
-
-    fn bitor(self, other: NsEventButtonMask) -> NsEventButtonMask {
-        NsEventButtonMask(self.0 | other.0)
+impl AnyNsDraggingSource {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsDraggingSource) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }
 
-impl NsEventButtonMask {
-    /// `AppKit.NSEvent.ButtonMask.penTip`.
-    pub const PEN_TIP: NsEventButtonMask = NsEventButtonMask(1);
-
-    /// `AppKit.NSEvent.ButtonMask.penLowerSide`.
-    pub const PEN_LOWER_SIDE: NsEventButtonMask = NsEventButtonMask(2);
-
-    /// `AppKit.NSEvent.ButtonMask.penUpperSide`.
-    pub const PEN_UPPER_SIDE: NsEventButtonMask = NsEventButtonMask(4);
+impl AnyNsDraggingSource {
+    /// An object that conforms to `AppKit.NSDraggingSource` by `value`'s impl of `NsDraggingSource`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsDraggingSource>(main: MainThread, value: T) -> AnyNsDraggingSource {
+        let _ = value;
+        main.never()
+    }
 }
 
-/// `AppKit.NSEvent.EventSubtype`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSEvent.EventSubtype"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsEventEventSubtype(pub i16);
+/// `AppKit.NSDraggingSource`, which a type conforms to through an adapter: `AnyNsDraggingSource::new`.
+#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "AppKit.NSDraggingSource"))]
+pub trait NsDraggingSource: Sized + 'static {
+    /// `AppKit.NSDraggingSource.draggingSession(_:endedAt:operation:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "draggingSession(_:endedAt:operation:)")
+    )]
+    fn dragging_session_ended_at_operation(
+        &self,
+        main: MainThread,
+        session: NsDraggingSession,
+        screen_point: CgPoint,
+        operation: NsDragOperation,
+    ) {
+        let _ = (session, screen_point, operation);
+        main.never()
+    }
 
-impl NsEventEventSubtype {
-    /// `AppKit.NSEvent.EventSubtype.windowExposed`.
-    pub const WINDOW_EXPOSED: NsEventEventSubtype = NsEventEventSubtype(0);
+    /// `AppKit.NSDraggingSource.draggingSession(_:movedTo:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "draggingSession(_:movedTo:)")
+    )]
+    fn dragging_session_moved_to(
+        &self,
+        main: MainThread,
+        session: NsDraggingSession,
+        screen_point: CgPoint,
+    ) {
+        let _ = (session, screen_point);
+        main.never()
+    }
 
-    /// `AppKit.NSEvent.EventSubtype.applicationActivated`.
-    pub const APPLICATION_ACTIVATED: NsEventEventSubtype = NsEventEventSubtype(1);
+    /// `AppKit.NSDraggingSource.draggingSession(_:sourceOperationMaskFor:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "draggingSession(_:sourceOperationMaskFor:)")
+    )]
+    fn dragging_session_source_operation_mask_for(
+        &self,
+        main: MainThread,
+        session: NsDraggingSession,
+        context: NsDraggingContext,
+    ) -> NsDragOperation;
 
-    /// `AppKit.NSEvent.EventSubtype.applicationDeactivated`.
-    pub const APPLICATION_DEACTIVATED: NsEventEventSubtype = NsEventEventSubtype(2);
+    /// `AppKit.NSDraggingSource.draggingSession(_:willBeginAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "draggingSession(_:willBeginAt:)")
+    )]
+    fn dragging_session_will_begin_at(
+        &self,
+        main: MainThread,
+        session: NsDraggingSession,
+        screen_point: CgPoint,
+    ) {
+        let _ = (session, screen_point);
+        main.never()
+    }
 
-    /// `AppKit.NSEvent.EventSubtype.windowMoved`.
-    pub const WINDOW_MOVED: NsEventEventSubtype = NsEventEventSubtype(4);
-
-    /// `AppKit.NSEvent.EventSubtype.screenChanged`.
-    pub const SCREEN_CHANGED: NsEventEventSubtype = NsEventEventSubtype(8);
-
-    /// `AppKit.NSEvent.EventSubtype.touch`.
-    pub const TOUCH: NsEventEventSubtype = NsEventEventSubtype(3);
+    /// `AppKit.NSDraggingSource.ignoreModifierKeys(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "ignoreModifierKeys(for:)")
+    )]
+    fn ignore_modifier_keys(&self, main: MainThread, session: NsDraggingSession) -> bool {
+        let _ = session;
+        main.never()
+    }
 }
 
-/// `AppKit.NSEvent.EventType`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSEvent.EventType"))]
+/// `any AppKit.NSDrawerDelegate`.
+#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSDrawerDelegate"))]
+pub struct AnyNsDrawerDelegate {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsDrawerDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsDrawerDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsDrawerDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyNsDrawerDelegate {
+    /// An object that conforms to `AppKit.NSDrawerDelegate` by `value`'s impl of `NsDrawerDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsDrawerDelegate>(main: MainThread, value: T) -> AnyNsDrawerDelegate {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `AppKit.NSDrawerDelegate`, which a type conforms to through an adapter: `AnyNsDrawerDelegate::new`.
+#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "AppKit.NSDrawerDelegate"))]
+pub trait NsDrawerDelegate: Sized + 'static {}
+
+/// `AppKit.NSDrawer.State`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSDrawer.State"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsEventEventType(pub usize);
+pub struct NsDrawerState(pub usize);

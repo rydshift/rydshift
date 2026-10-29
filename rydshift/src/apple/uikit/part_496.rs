@@ -3,158 +3,210 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsObject {
-    /// `ObjectiveC.NSObject.shouldGroupAccessibilityChildren`.
+impl UiViewControllerTransition {
+    /// `UIKit.UIViewController.Transition.zoom(options:sourceViewProvider:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "shouldGroupAccessibilityChildren",
-            main_actor,
-            module = "UIKit"
+            static_method = "zoom(options:sourceViewProvider:)",
+            callback = "main"
         )
     )]
-    pub fn should_group_accessibility_children(&self, main: MainThread) -> bool {
-        main.never()
-    }
-
-    /// Sets `ObjectiveC.NSObject.shouldGroupAccessibilityChildren`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "shouldGroupAccessibilityChildren",
-            set,
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn set_should_group_accessibility_children(&self, main: MainThread, value: bool) {
-        let _ = value;
-        main.never()
-    }
-
-    /// `ObjectiveC.NSObject.accessibilityNavigationStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityNavigationStyle",
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn accessibility_navigation_style(
-        &self,
+    pub fn zoom_options_source_view_provider(
         main: MainThread,
-    ) -> UiAccessibilityNavigationStyle {
+        options: Option<&UiViewControllerTransitionZoomOptions>,
+        source_view_provider: Box<
+            dyn FnMut(UiViewControllerTransitionZoomSourceViewProviderContext) -> Option<UiView>,
+        >,
+    ) -> UiViewControllerTransition {
+        let _ = (options, source_view_provider);
         main.never()
     }
 
-    /// Sets `ObjectiveC.NSObject.accessibilityNavigationStyle`.
+    /// `UIKit.UIViewController.Transition.zoom(options:sourceBarButtonItemProvider:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "accessibilityNavigationStyle",
-            set,
-            main_actor,
-            module = "UIKit"
+            static_method = "zoom(options:sourceBarButtonItemProvider:)",
+            available = "iOS 26.0, macCatalyst 26.0",
+            callback = "main"
         )
     )]
-    pub fn set_accessibility_navigation_style(
-        &self,
+    pub fn zoom_options_source_bar_button_item_provider(
         main: MainThread,
-        value: UiAccessibilityNavigationStyle,
-    ) {
+        since: SinceIos26_0Catalyst26_0,
+        options: Option<&UiViewControllerTransitionZoomOptions>,
+        source_bar_button_item_provider: Box<
+            dyn FnMut(
+                UiViewControllerTransitionZoomSourceViewProviderContext,
+            ) -> Option<UiBarButtonItem>,
+        >,
+    ) -> UiViewControllerTransition {
+        let _ = (since, options, source_bar_button_item_provider);
+        main.never()
+    }
+
+    /// `UIKit.UIViewController.Transition.coverVertical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "coverVertical"))]
+    pub fn cover_vertical(main: MainThread) -> UiViewControllerTransition {
+        main.never()
+    }
+
+    /// `UIKit.UIViewController.Transition.flipHorizontal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "flipHorizontal"))]
+    pub fn flip_horizontal(main: MainThread) -> UiViewControllerTransition {
+        main.never()
+    }
+
+    /// `UIKit.UIViewController.Transition.crossDissolve`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "crossDissolve"))]
+    pub fn cross_dissolve(main: MainThread) -> UiViewControllerTransition {
+        main.never()
+    }
+
+    /// `UIKit.UIViewController.Transition.partialCurl`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "partialCurl"))]
+    pub fn partial_curl(main: MainThread) -> UiViewControllerTransition {
+        main.never()
+    }
+
+    /// `UIKit.UIViewController.Transition.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiViewControllerTransition {
+        main.never()
+    }
+}
+
+/// `any UIKit.UIViewControllerTransitionCoordinator`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIViewControllerTransitionCoordinator", main_actor)
+)]
+pub struct AnyUiViewControllerTransitionCoordinator {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiViewControllerTransitionCoordinator {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiViewControllerTransitionCoordinator {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiViewControllerTransitionCoordinator) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `any UIKit.UIViewControllerTransitionCoordinatorContext`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        protocol = "UIKit.UIViewControllerTransitionCoordinatorContext",
+        main_actor
+    )
+)]
+pub struct AnyUiViewControllerTransitionCoordinatorContext {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiViewControllerTransitionCoordinatorContext {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiViewControllerTransitionCoordinatorContext {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiViewControllerTransitionCoordinatorContext) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UIViewController.Transition.ZoomOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIViewController.Transition.ZoomOptions", main_actor)
+)]
+pub struct UiViewControllerTransitionZoomOptions {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiViewControllerTransitionZoomOptions {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiViewControllerTransitionZoomOptions {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UIViewController.Transition.ZoomOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiViewControllerTransitionZoomOptions> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiViewControllerTransitionZoomOptions) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiViewControllerTransitionZoomOptions {
+    /// `UIKit.UIViewController.Transition.ZoomOptions.dimmingColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dimmingColor"))]
+    pub fn dimming_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIViewController.Transition.ZoomOptions.dimmingColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dimmingColor", set))]
+    pub fn set_dimming_color(&self, value: Option<&UiColor>) {
         let _ = value;
-        main.never()
+        match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.accessibilityRespondsToUserInteraction`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityRespondsToUserInteraction",
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn accessibility_responds_to_user_interaction(&self, main: MainThread) -> bool {
-        main.never()
+    /// `UIKit.UIViewController.Transition.ZoomOptions.dimmingVisualEffect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dimmingVisualEffect"))]
+    pub fn dimming_visual_effect(&self) -> Option<UiBlurEffect> {
+        match self.absent {}
     }
 
-    /// Sets `ObjectiveC.NSObject.accessibilityRespondsToUserInteraction`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityRespondsToUserInteraction",
-            set,
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn set_accessibility_responds_to_user_interaction(&self, main: MainThread, value: bool) {
+    /// Sets `UIKit.UIViewController.Transition.ZoomOptions.dimmingVisualEffect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dimmingVisualEffect", set))]
+    pub fn set_dimming_visual_effect(&self, value: Option<&UiBlurEffect>) {
         let _ = value;
-        main.never()
+        match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.accessibilityUserInputLabels`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityUserInputLabels",
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn accessibility_user_input_labels(&self, main: MainThread) -> Option<Vec<String>> {
-        main.never()
-    }
-
-    /// Sets `ObjectiveC.NSObject.accessibilityUserInputLabels`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityUserInputLabels",
-            set,
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn set_accessibility_user_input_labels(&self, main: MainThread, value: Option<&[&str]>) {
-        let _ = value;
-        main.never()
-    }
-
-    /// `ObjectiveC.NSObject.accessibilityAttributedUserInputLabels`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityAttributedUserInputLabels",
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn accessibility_attributed_user_input_labels(
-        &self,
-        main: MainThread,
-    ) -> Option<Vec<NsAttributedString>> {
-        main.never()
-    }
-
-    /// Sets `ObjectiveC.NSObject.accessibilityAttributedUserInputLabels`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityAttributedUserInputLabels",
-            set,
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn set_accessibility_attributed_user_input_labels(
-        &self,
-        main: MainThread,
-        value: Option<&[&NsAttributedString]>,
-    ) {
-        let _ = value;
+    /// `UIKit.UIViewController.Transition.ZoomOptions.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiViewControllerTransitionZoomOptions {
         main.never()
     }
 }

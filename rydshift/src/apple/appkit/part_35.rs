@@ -194,7 +194,12 @@ impl AnyNsAlertDelegate {
 /// `AppKit.NSAlertDelegate`, which a type conforms to through an adapter: `AnyNsAlertDelegate::new`.
 #[cfg_attr(rydshift, rydshift_tool::apple(adapter = "AppKit.NSAlertDelegate"))]
 pub trait NsAlertDelegate: Sized + 'static {
-    optional_requirement!("alertShowHelp(_:)" fn alert_show_help(&self, main: MainThread, alert: NsAlert) -> bool);
+    /// `AppKit.NSAlertDelegate.alertShowHelp(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "alertShowHelp(_:)"))]
+    fn alert_show_help(&self, main: MainThread, alert: NsAlert) -> bool {
+        let _ = alert;
+        main.never()
+    }
 }
 
 /// `AppKit.NSAlert.Style`.

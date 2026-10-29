@@ -3,146 +3,83 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiColor {
-    /// `UIKit.UIColor.object(withItemProviderData:typeIdentifier:)`.
+impl UiCollisionBehavior {
+    /// `UIKit.UICollisionBehavior.addBoundary(withIdentifier:from:to:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_method = "object(withItemProviderData:typeIdentifier:)",
-            throws
-        )
+        rydshift_tool::apple(method = "addBoundary(withIdentifier:from:to:)")
     )]
-    pub fn object(
-        platform: Platform,
-        data: &[u8],
-        type_identifier: &str,
-    ) -> Result<UiColor, Error> {
-        let _ = (data, type_identifier);
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.writableTypeIdentifiersForItemProvider`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "writableTypeIdentifiersForItemProvider")
-    )]
-    pub fn writable_type_identifiers_for_item_provider(platform: Platform) -> Vec<String> {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.itemProviderVisibilityForRepresentation(withTypeIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "itemProviderVisibilityForRepresentation(withTypeIdentifier:)"
-        )
-    )]
-    pub fn item_provider_visibility_for_representation(
-        platform: Platform,
-        type_identifier: &str,
-    ) -> NsItemProviderRepresentationVisibility {
-        let _ = type_identifier;
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `UIKit.UIColorEffect`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIColorEffect", main_actor)
-)]
-pub struct UiColorEffect {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiColorEffect {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiColorEffect {
-    /// The value as a `UIKit.UIVisualEffect`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_visual_effect(&self) -> UiVisualEffect {
+    pub fn add_boundary_with_identifier_from_to(
+        &self,
+        identifier: &AnyNsCopying,
+        p_1: CgPoint,
+        p_2: CgPoint,
+    ) {
+        let _ = (identifier, p_1, p_2);
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `UIKit.UICollisionBehavior.boundary(withIdentifier:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "boundary(withIdentifier:)"))]
+    pub fn boundary(&self, identifier: &AnyNsCopying) -> Option<UiBezierPath> {
+        let _ = identifier;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIColorEffect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiColorEffect> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiColorEffect) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiColorEffect {
-    /// `UIKit.UIColorEffect.init(color:)`.
+    /// `UIKit.UICollisionBehavior.removeBoundary(withIdentifier:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(color:)", available = "iOS 26.1, macCatalyst 26.1")
+        rydshift_tool::apple(method = "removeBoundary(withIdentifier:)")
     )]
-    pub fn with_color(
-        main: MainThread,
-        since: SinceIos26_1Catalyst26_1,
-        color: Option<&UiColor>,
-    ) -> UiColorEffect {
-        let _ = (since, color);
-        main.never()
+    pub fn remove_boundary(&self, identifier: &AnyNsCopying) {
+        let _ = identifier;
+        match self.absent {}
     }
 
-    /// `UIKit.UIColorEffect.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiColorEffect> {
-        let _ = coder;
-        main.never()
+    /// `UIKit.UICollisionBehavior.boundaryIdentifiers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "boundaryIdentifiers"))]
+    pub fn boundary_identifiers(&self) -> Option<Vec<AnyNsCopying>> {
+        match self.absent {}
     }
 
-    /// `UIKit.UIColorEffect.init()`.
+    /// `UIKit.UICollisionBehavior.removeAllBoundaries()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllBoundaries()"))]
+    pub fn remove_all_boundaries(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollisionBehavior.collisionDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collisionDelegate"))]
+    pub fn collision_delegate(&self) -> Option<AnyUiCollisionBehaviorDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICollisionBehavior.collisionDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collisionDelegate", set))]
+    pub fn set_collision_delegate(&self, value: Option<&AnyUiCollisionBehaviorDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollisionBehavior.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiColorEffect {
+    pub fn new(main: MainThread) -> UiCollisionBehavior {
         main.never()
     }
 }
 
-/// `UIKit.UIColorPickerViewController`.
+/// `any UIKit.UICollisionBehaviorDelegate`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIColorPickerViewController", main_actor)
+    rydshift_tool::apple(protocol = "UIKit.UICollisionBehaviorDelegate", main_actor)
 )]
-pub struct UiColorPickerViewController {
+pub struct AnyUiCollisionBehaviorDelegate {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiColorPickerViewController {
+impl Clone for AnyUiCollisionBehaviorDelegate {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -150,36 +87,128 @@ impl Clone for UiColorPickerViewController {
     }
 }
 
-impl UiColorPickerViewController {
-    /// The value as a `UIKit.UIViewController`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view_controller(&self) -> UiViewController {
-        match self.absent {}
-    }
-
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIColorPickerViewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiColorPickerViewController> {
-        let _ = object;
-        None
-    }
-
+impl AnyUiCollisionBehaviorDelegate {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiColorPickerViewController) -> bool {
+    pub fn identical(&self, other: &AnyUiCollisionBehaviorDelegate) -> bool {
         let _ = other;
         match self.absent {}
     }
+}
+
+impl AnyUiCollisionBehaviorDelegate {
+    /// An object that conforms to `UIKit.UICollisionBehaviorDelegate` by `value`'s impl of `UiCollisionBehaviorDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiCollisionBehaviorDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiCollisionBehaviorDelegate {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `UIKit.UICollisionBehaviorDelegate`, which a type conforms to through an adapter: `AnyUiCollisionBehaviorDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "UIKit.UICollisionBehaviorDelegate")
+)]
+pub trait UiCollisionBehaviorDelegate: Sized + 'static {
+    /// `UIKit.UICollisionBehaviorDelegate.collisionBehavior(_:beganContactFor:with:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "collisionBehavior(_:beganContactFor:with:at:)")
+    )]
+    fn collision_behavior_began_contact_for_with_at(
+        &self,
+        main: MainThread,
+        behavior: UiCollisionBehavior,
+        item_1: AnyUiDynamicItem,
+        item_2: AnyUiDynamicItem,
+        p: CgPoint,
+    ) {
+        let _ = (behavior, item_1, item_2, p);
+        main.never()
+    }
+
+    /// `UIKit.UICollisionBehaviorDelegate.collisionBehavior(_:beganContactFor:withBoundaryIdentifier:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            requirement = "collisionBehavior(_:beganContactFor:withBoundaryIdentifier:at:)"
+        )
+    )]
+    fn collision_behavior_began_contact_for_with_boundary_identifier_at(
+        &self,
+        main: MainThread,
+        behavior: UiCollisionBehavior,
+        item: AnyUiDynamicItem,
+        identifier: Option<AnyNsCopying>,
+        p: CgPoint,
+    ) {
+        let _ = (behavior, item, identifier, p);
+        main.never()
+    }
+
+    /// `UIKit.UICollisionBehaviorDelegate.collisionBehavior(_:endedContactFor:with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "collisionBehavior(_:endedContactFor:with:)")
+    )]
+    fn collision_behavior_ended_contact_for_with(
+        &self,
+        main: MainThread,
+        behavior: UiCollisionBehavior,
+        item_1: AnyUiDynamicItem,
+        item_2: AnyUiDynamicItem,
+    ) {
+        let _ = (behavior, item_1, item_2);
+        main.never()
+    }
+
+    /// `UIKit.UICollisionBehaviorDelegate.collisionBehavior(_:endedContactFor:withBoundaryIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            requirement = "collisionBehavior(_:endedContactFor:withBoundaryIdentifier:)"
+        )
+    )]
+    fn collision_behavior_ended_contact_for_with_boundary_identifier(
+        &self,
+        main: MainThread,
+        behavior: UiCollisionBehavior,
+        item: AnyUiDynamicItem,
+        identifier: Option<AnyNsCopying>,
+    ) {
+        let _ = (behavior, item, identifier);
+        main.never()
+    }
+}
+
+/// `UIKit.UICollisionBehavior.Mode`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UICollisionBehavior.Mode", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiCollisionBehaviorMode(pub usize);
+
+impl std::ops::BitOr for UiCollisionBehaviorMode {
+    type Output = UiCollisionBehaviorMode;
+
+    fn bitor(self, other: UiCollisionBehaviorMode) -> UiCollisionBehaviorMode {
+        UiCollisionBehaviorMode(self.0 | other.0)
+    }
+}
+
+impl UiCollisionBehaviorMode {
+    /// `UIKit.UICollisionBehavior.Mode.items`.
+    pub const ITEMS: UiCollisionBehaviorMode = UiCollisionBehaviorMode(1);
+
+    /// `UIKit.UICollisionBehavior.Mode.boundaries`.
+    pub const BOUNDARIES: UiCollisionBehaviorMode = UiCollisionBehaviorMode(2);
+
+    /// `UIKit.UICollisionBehavior.Mode.everything`.
+    pub const EVERYTHING: UiCollisionBehaviorMode = UiCollisionBehaviorMode(18446744073709551615);
 }

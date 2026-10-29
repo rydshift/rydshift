@@ -4,155 +4,202 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsCell {
-    /// `AppKit.NSCell.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> Option<NsImage> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
-    pub fn set_image(&self, value: Option<&NsImage>) {
+    /// Sets `AppKit.NSCell.isContinuous`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isContinuous", set))]
+    pub fn set_is_continuous(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.controlSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlSize"))]
-    pub fn control_size(&self) -> NsControlControlSize {
+    /// `AppKit.NSCell.isEditable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
+    pub fn is_editable(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSCell.controlSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlSize", set))]
-    pub fn set_control_size(&self, value: NsControlControlSize) {
+    /// Sets `AppKit.NSCell.isEditable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable", set))]
+    pub fn set_is_editable(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.cellAttribute(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cellAttribute(_:)"))]
-    pub fn cell_attribute(&self, parameter: NsCellAttribute) -> isize {
-        let _ = parameter;
+    /// `AppKit.NSCell.isSelectable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectable"))]
+    pub fn is_selectable(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.setCellAttribute(_:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setCellAttribute(_:to:)"))]
-    pub fn set_cell_attribute(&self, parameter: NsCellAttribute, value: isize) {
-        let _ = (parameter, value);
+    /// Sets `AppKit.NSCell.isSelectable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectable", set))]
+    pub fn set_is_selectable(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.imageRect(forBounds:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "imageRect(forBounds:)"))]
-    pub fn image_rect(&self, rect: CgRect) -> CgRect {
-        let _ = rect;
+    /// `AppKit.NSCell.isBordered`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBordered"))]
+    pub fn is_bordered(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.titleRect(forBounds:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "titleRect(forBounds:)"))]
-    pub fn title_rect(&self, rect: CgRect) -> CgRect {
-        let _ = rect;
+    /// Sets `AppKit.NSCell.isBordered`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBordered", set))]
+    pub fn set_is_bordered(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.drawingRect(forBounds:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawingRect(forBounds:)"))]
-    pub fn drawing_rect(&self, rect: CgRect) -> CgRect {
-        let _ = rect;
+    /// `AppKit.NSCell.isBezeled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBezeled"))]
+    pub fn is_bezeled(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.cellSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellSize"))]
-    pub fn cell_size(&self) -> CgSize {
+    /// Sets `AppKit.NSCell.isBezeled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBezeled", set))]
+    pub fn set_is_bezeled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.isScrollable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isScrollable"))]
+    pub fn is_scrollable(&self) -> bool {
         match self.absent {}
     }
 }
 
 impl NsCell {
-    /// `AppKit.NSCell.cellSize(forBounds:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cellSize(forBounds:)"))]
-    pub fn cell_size_for_bounds(&self, rect: CgRect) -> CgSize {
-        let _ = rect;
+    /// Sets `AppKit.NSCell.isScrollable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isScrollable", set))]
+    pub fn set_is_scrollable(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.highlightColor(withFrame:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "highlightColor(withFrame:in:)")
-    )]
-    pub fn highlight_color(&self, cell_frame: CgRect, control_view: &NsView) -> Option<NsColor> {
-        let _ = (cell_frame, control_view);
+    /// `AppKit.NSCell.isHighlighted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted"))]
+    pub fn is_highlighted(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.calcDrawInfo(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "calcDrawInfo(_:)"))]
-    pub fn calc_draw_info(&self, rect: CgRect) {
-        let _ = rect;
+    /// Sets `AppKit.NSCell.isHighlighted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted", set))]
+    pub fn set_is_highlighted(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.setUpFieldEditorAttributes(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setUpFieldEditorAttributes(_:)")
-    )]
-    pub fn set_up_field_editor_attributes(&self, text_obj: &NsText) -> NsText {
-        let _ = text_obj;
+    /// `AppKit.NSCell.alignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment"))]
+    pub fn alignment(&self) -> NsTextAlignment {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.drawInterior(withFrame:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawInterior(withFrame:in:)"))]
-    pub fn draw_interior(&self, cell_frame: CgRect, control_view: &NsView) {
-        let _ = (cell_frame, control_view);
+    /// Sets `AppKit.NSCell.alignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment", set))]
+    pub fn set_alignment(&self, value: NsTextAlignment) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.draw(withFrame:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(withFrame:in:)"))]
-    pub fn draw_with_frame_in(&self, cell_frame: CgRect, control_view: &NsView) {
-        let _ = (cell_frame, control_view);
+    /// `AppKit.NSCell.wraps`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wraps"))]
+    pub fn wraps(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.highlight(_:withFrame:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "highlight(_:withFrame:in:)"))]
-    pub fn highlight(&self, flag: bool, cell_frame: CgRect, control_view: &NsView) {
-        let _ = (flag, cell_frame, control_view);
+    /// Sets `AppKit.NSCell.wraps`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wraps", set))]
+    pub fn set_wraps(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.mouseDownFlags`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mouseDownFlags"))]
-    pub fn mouse_down_flags(&self) -> isize {
+    /// `AppKit.NSCell.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
+    pub fn font(&self) -> Option<NsFont> {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.startTracking(at:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startTracking(at:in:)"))]
-    pub fn start_tracking(&self, start_point: CgPoint, control_view: &NsView) -> bool {
-        let _ = (start_point, control_view);
+    /// Sets `AppKit.NSCell.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
+    pub fn set_font(&self, value: Option<&NsFont>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.continueTracking(last:current:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "continueTracking(last:current:in:)")
-    )]
-    pub fn continue_tracking(
-        &self,
-        last_point: CgPoint,
-        current_point: CgPoint,
-        control_view: &NsView,
-    ) -> bool {
-        let _ = (last_point, current_point, control_view);
+    /// `AppKit.NSCell.keyEquivalent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyEquivalent"))]
+    pub fn key_equivalent(&self) -> String {
+        match self.absent {}
+    }
+}
+
+impl NsCell {
+    /// `AppKit.NSCell.formatter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatter"))]
+    pub fn formatter(&self) -> Option<Formatter> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.formatter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatter", set))]
+    pub fn set_formatter(&self, value: Option<&Formatter>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.hasValidObjectValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasValidObjectValue"))]
+    pub fn has_valid_object_value(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.stringValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stringValue"))]
+    pub fn string_value(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.stringValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stringValue", set))]
+    pub fn set_string_value(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.compare(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:)"))]
+    pub fn compare(&self, other_cell: &NsObject) -> ComparisonResult {
+        let _ = other_cell;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.intValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intValue"))]
+    pub fn int_value(&self) -> i32 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.intValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intValue", set))]
+    pub fn set_int_value(&self, value: i32) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.floatValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatValue"))]
+    pub fn float_value(&self) -> f32 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.floatValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatValue", set))]
+    pub fn set_float_value(&self, value: f32) {
+        let _ = value;
         match self.absent {}
     }
 }

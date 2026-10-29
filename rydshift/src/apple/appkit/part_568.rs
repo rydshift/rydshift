@@ -3,242 +3,172 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAttributedStringKey {
-    /// `Foundation.NSAttributedString.Key.accessibilityLanguage`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityLanguage", module = "AppKit")
-    )]
-    pub fn accessibility_language(platform: Platform) -> NsAttributedStringKey {
+impl NsWorkspace {
+    /// `AppKit.NSWorkspace.runningApplications`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "runningApplications"))]
+    pub fn running_applications(&self) -> Vec<NsRunningApplication> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWorkspace.shared`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
+    pub fn shared(platform: Platform) -> NsWorkspace {
         platform.never()
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityCustomText`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityCustomText", module = "AppKit")
-    )]
-    pub fn accessibility_custom_text(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `AppKit.NSWorkspace.notificationCenter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "notificationCenter"))]
+    pub fn notification_center(&self) -> NotificationCenter {
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityAnnotationTextAttribute`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "accessibilityAnnotationTextAttribute",
-            module = "AppKit"
-        )
-    )]
-    pub fn accessibility_annotation_text_attribute(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `AppKit.NSWorkspace.open(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "open(_:)"))]
+    pub fn open(&self, url: &Url) -> bool {
+        let _ = url;
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.writingToolsExclusion`.
+    /// `AppKit.NSWorkspace.selectFile(_:inFileViewerRootedAtPath:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "writingToolsExclusion",
-            available = "macOS 15.2",
-            module = "AppKit"
-        )
+        rydshift_tool::apple(method = "selectFile(_:inFileViewerRootedAtPath:)")
     )]
-    pub fn writing_tools_exclusion(
-        platform: Platform,
-        since: SinceMacos15_2,
-    ) -> NsAttributedStringKey {
-        let _ = since;
-        platform.never()
+    pub fn select_file(&self, full_path: Option<&str>, root_full_path: &str) -> bool {
+        let _ = (full_path, root_full_path);
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.cursor`.
+    /// `AppKit.NSWorkspace.activateFileViewerSelecting(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "cursor", module = "AppKit")
+        rydshift_tool::apple(method = "activateFileViewerSelecting(_:)")
     )]
-    pub fn cursor(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    pub fn activate_file_viewer_selecting(&self, file_ur_ls: &[&Url]) {
+        let _ = file_ur_ls;
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.toolTip`.
+    /// `AppKit.NSWorkspace.showSearchResults(forQueryString:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "toolTip", module = "AppKit")
+        rydshift_tool::apple(method = "showSearchResults(forQueryString:)")
     )]
-    pub fn tool_tip(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    pub fn show_search_results(&self, query_string: &str) -> bool {
+        let _ = query_string;
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.markedClauseSegment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "markedClauseSegment", module = "AppKit")
-    )]
-    pub fn marked_clause_segment(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `AppKit.NSWorkspace.noteFileSystemChanged(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "noteFileSystemChanged(_:)"))]
+    pub fn note_file_system_changed(&self, path: &str) {
+        let _ = path;
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.textAlternatives`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textAlternatives", module = "AppKit")
-    )]
-    pub fn text_alternatives(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `AppKit.NSWorkspace.isFilePackage(atPath:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isFilePackage(atPath:)"))]
+    pub fn is_file_package(&self, full_path: &str) -> bool {
+        let _ = full_path;
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.spellingState`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "spellingState", module = "AppKit")
-    )]
-    pub fn spelling_state(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.superscript`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "superscript", module = "AppKit")
-    )]
-    pub fn superscript(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `AppKit.NSWorkspace.icon(forFile:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "icon(forFile:)"))]
+    pub fn icon_for_file(&self, full_path: &str) -> NsImage {
+        let _ = full_path;
+        match self.absent {}
     }
 }
 
-impl NsAttributedStringKey {
-    /// `Foundation.NSAttributedString.Key.glyphInfo`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "glyphInfo", module = "AppKit")
-    )]
-    pub fn glyph_info(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-}
-
-impl NsCountedSet {
-    /// `Foundation.NSCountedSet.init(collectionViewIndexPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(collectionViewIndexPath:)")
-    )]
-    pub fn with_collection_view_index_path(
-        platform: Platform,
-        index_path: &IndexPath,
-    ) -> NsCountedSet {
-        let _ = index_path;
-        platform.never()
+impl NsWorkspace {
+    /// `AppKit.NSWorkspace.icon(forFiles:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "icon(forFiles:)"))]
+    pub fn icon_for_files(&self, full_paths: &[&str]) -> Option<NsImage> {
+        let _ = full_paths;
+        match self.absent {}
     }
 
-    /// `Foundation.NSCountedSet.init(collectionViewIndexPaths:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(collectionViewIndexPaths:)")
-    )]
-    pub fn with_collection_view_index_paths(
-        platform: Platform,
-        index_paths: &[&IndexPath],
-    ) -> NsCountedSet {
-        let _ = index_paths;
-        platform.never()
-    }
-}
-
-impl NsExceptionName {
-    /// `Foundation.NSExceptionName.printOperationExistsException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "printOperationExistsException", module = "AppKit")
-    )]
-    pub fn print_operation_exists_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
+    /// `AppKit.NSWorkspace.setIcon(_:forFile:options:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setIcon(_:forFile:options:)"))]
+    pub fn set_icon(
+        &self,
+        image: Option<&NsImage>,
+        full_path: &str,
+        options: NsWorkspaceIconCreationOptions,
+    ) -> bool {
+        let _ = (image, full_path, options);
+        match self.absent {}
     }
 
-    /// `Foundation.NSExceptionName.textLineTooLongException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textLineTooLongException", module = "AppKit")
-    )]
-    pub fn text_line_too_long_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
+    /// `AppKit.NSWorkspace.fileLabels`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileLabels"))]
+    pub fn file_labels(&self) -> Vec<String> {
+        match self.absent {}
     }
 
-    /// `Foundation.NSExceptionName.textNoSelectionException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textNoSelectionException", module = "AppKit")
-    )]
-    pub fn text_no_selection_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
+    /// `AppKit.NSWorkspace.fileLabelColors`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileLabelColors"))]
+    pub fn file_label_colors(&self) -> Vec<NsColor> {
+        match self.absent {}
     }
 
-    /// `Foundation.NSExceptionName.wordTablesWriteException`.
+    /// `AppKit.NSWorkspace.unmountAndEjectDevice(atPath:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "wordTablesWriteException", module = "AppKit")
+        rydshift_tool::apple(method = "unmountAndEjectDevice(atPath:)")
     )]
-    pub fn word_tables_write_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
+    pub fn unmount_and_eject_device_at_path(&self, path: &str) -> bool {
+        let _ = path;
+        match self.absent {}
     }
 
-    /// `Foundation.NSExceptionName.wordTablesReadException`.
+    /// `AppKit.NSWorkspace.unmountAndEjectDevice(at:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "wordTablesReadException", module = "AppKit")
+        rydshift_tool::apple(method = "unmountAndEjectDevice(at:)", throws)
     )]
-    pub fn word_tables_read_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
+    pub fn unmount_and_eject_device_at(&self, url: &Url) -> Result<(), Error> {
+        let _ = url;
+        match self.absent {}
     }
 
-    /// `Foundation.NSExceptionName.textReadException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textReadException", module = "AppKit")
-    )]
-    pub fn text_read_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
+    /// `AppKit.NSWorkspace.extendPowerOff(by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "extendPowerOff(by:)"))]
+    pub fn extend_power_off(&self, requested: isize) -> isize {
+        let _ = requested;
+        match self.absent {}
     }
 
-    /// `Foundation.NSExceptionName.textWriteException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textWriteException", module = "AppKit")
-    )]
-    pub fn text_write_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
+    /// `AppKit.NSWorkspace.hideOtherApplications()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hideOtherApplications()"))]
+    pub fn hide_other_applications(&self) {
+        match self.absent {}
     }
 
-    /// `Foundation.NSExceptionName.pasteboardCommunicationException`.
+    /// `AppKit.NSWorkspace.urlForApplication(withBundleIdentifier:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "pasteboardCommunicationException",
-            module = "AppKit"
-        )
+        rydshift_tool::apple(method = "urlForApplication(withBundleIdentifier:)")
     )]
-    pub fn pasteboard_communication_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
+    pub fn url_for_application_with_bundle_identifier(
+        &self,
+        bundle_identifier: &str,
+    ) -> Option<Url> {
+        let _ = bundle_identifier;
+        match self.absent {}
     }
 
-    /// `Foundation.NSExceptionName.printingCommunicationException`.
+    /// `AppKit.NSWorkspace.urlsForApplications(withBundleIdentifier:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "printingCommunicationException",
-            module = "AppKit"
-        )
+        rydshift_tool::apple(method = "urlsForApplications(withBundleIdentifier:)")
     )]
-    pub fn printing_communication_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.abortModalException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "abortModalException", module = "AppKit")
-    )]
-    pub fn abort_modal_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
+    pub fn urls_for_applications_with_bundle_identifier(
+        &self,
+        bundle_identifier: &str,
+    ) -> Vec<Url> {
+        let _ = bundle_identifier;
+        match self.absent {}
     }
 }

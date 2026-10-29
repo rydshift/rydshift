@@ -3,211 +3,194 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsStepperTouchBarItem {
-    /// `AppKit.NSStepperTouchBarItem.init(identifier:formatter:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:formatter:)"))]
-    pub fn with_identifier_formatter(
-        main: MainThread,
-        identifier: &NsTouchBarItemIdentifier,
-        formatter: &Formatter,
-    ) -> NsStepperTouchBarItem {
-        let _ = (identifier, formatter);
-        main.never()
-    }
-
-    /// `AppKit.NSStepperTouchBarItem.init(identifier:drawingHandler:)`.
+impl NsSplitViewItem {
+    /// Sets `AppKit.NSSplitViewItem.titlebarSeparatorStyle`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(identifier:drawingHandler:)", callback = "main")
+        rydshift_tool::apple(property = "titlebarSeparatorStyle", set)
     )]
-    pub fn with_identifier_drawing_handler(
-        main: MainThread,
-        identifier: &NsTouchBarItemIdentifier,
-        drawing_handler: Box<dyn FnMut(CgRect, f64)>,
-    ) -> NsStepperTouchBarItem {
-        let _ = (identifier, drawing_handler);
-        main.never()
-    }
-
-    /// `AppKit.NSStepperTouchBarItem.maxValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxValue"))]
-    pub fn max_value(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSStepperTouchBarItem.maxValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxValue", set))]
-    pub fn set_max_value(&self, value: f64) {
+    pub fn set_titlebar_separator_style(&self, value: NsTitlebarSeparatorStyle) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSStepperTouchBarItem.minValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minValue"))]
-    pub fn min_value(&self) -> f64 {
+    /// `AppKit.NSSplitViewItem.automaticallyAdjustsSafeAreaInsets`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "automaticallyAdjustsSafeAreaInsets",
+            available = "macOS 26.0"
+        )
+    )]
+    pub fn automatically_adjusts_safe_area_insets(&self, since: SinceMacos26_0) -> bool {
+        let _ = since;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSStepperTouchBarItem.minValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minValue", set))]
-    pub fn set_min_value(&self, value: f64) {
-        let _ = value;
+    /// Sets `AppKit.NSSplitViewItem.automaticallyAdjustsSafeAreaInsets`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "automaticallyAdjustsSafeAreaInsets",
+            set,
+            available = "macOS 26.0"
+        )
+    )]
+    pub fn set_automatically_adjusts_safe_area_insets(&self, since: SinceMacos26_0, value: bool) {
+        let _ = (since, value);
         match self.absent {}
     }
 
-    /// `AppKit.NSStepperTouchBarItem.increment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "increment"))]
-    pub fn increment(&self) -> f64 {
+    /// `AppKit.NSSplitViewItem.removeTopAlignedAccessoryViewController(at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "removeTopAlignedAccessoryViewController(at:)",
+            available = "macOS 26.0"
+        )
+    )]
+    pub fn remove_top_aligned_accessory_view_controller(
+        &self,
+        since: SinceMacos26_0,
+        index: isize,
+    ) {
+        let _ = (since, index);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSStepperTouchBarItem.increment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "increment", set))]
-    pub fn set_increment(&self, value: f64) {
-        let _ = value;
+    /// `AppKit.NSSplitViewItem.removeBottomAlignedAccessoryViewController(at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "removeBottomAlignedAccessoryViewController(at:)",
+            available = "macOS 26.0"
+        )
+    )]
+    pub fn remove_bottom_aligned_accessory_view_controller(
+        &self,
+        since: SinceMacos26_0,
+        index: isize,
+    ) {
+        let _ = (since, index);
         match self.absent {}
     }
 
-    /// `AppKit.NSStepperTouchBarItem.value`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "value"))]
-    pub fn value(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSStepperTouchBarItem.value`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "value", set))]
-    pub fn set_value(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsStepperTouchBarItem {
-    /// `AppKit.NSStepperTouchBarItem.customizationLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel"))]
-    pub fn customization_label(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSStepperTouchBarItem.customizationLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel", set))]
-    pub fn set_customization_label(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSStepperTouchBarItem.init(identifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
-    pub fn with_identifier(
-        main: MainThread,
-        identifier: &NsTouchBarItemIdentifier,
-    ) -> NsStepperTouchBarItem {
-        let _ = identifier;
-        main.never()
-    }
-
-    /// `AppKit.NSStepperTouchBarItem.init(coder:)`.
+    /// `AppKit.NSSplitViewItem.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsStepperTouchBarItem> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsSplitViewItem> {
         let _ = coder;
+        platform.never()
+    }
+
+    /// `AppKit.NSSplitViewItem.unspecifiedDimension`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "unspecifiedDimension")
+    )]
+    pub fn unspecified_dimension(platform: Platform) -> f64 {
+        platform.never()
+    }
+
+    /// `AppKit.NSSplitViewItem.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsSplitViewItem {
+        platform.never()
+    }
+
+    /// `AppKit.NSSplitViewItem.animator()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animator()"))]
+    pub fn animator(&self) -> NsSplitViewItem {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitViewItem.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSSplitViewItem.Behavior`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSSplitViewItem.Behavior")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsSplitViewItemBehavior(pub isize);
+
+impl NsSplitViewItemBehavior {
+    /// `AppKit.NSSplitViewItem.Behavior.default`.
+    pub const DEFAULT: NsSplitViewItemBehavior = NsSplitViewItemBehavior(0);
+
+    /// `AppKit.NSSplitViewItem.Behavior.sidebar`.
+    pub const SIDEBAR: NsSplitViewItemBehavior = NsSplitViewItemBehavior(1);
+
+    /// `AppKit.NSSplitViewItem.Behavior.contentList`.
+    pub const CONTENT_LIST: NsSplitViewItemBehavior = NsSplitViewItemBehavior(2);
+
+    /// `AppKit.NSSplitViewItem.Behavior.inspector`.
+    pub const INSPECTOR: NsSplitViewItemBehavior = NsSplitViewItemBehavior(3);
+}
+
+/// `AppKit.NSSplitViewItem.CollapseBehavior`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSSplitViewItem.CollapseBehavior")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsSplitViewItemCollapseBehavior(pub isize);
+
+impl NsSplitViewItemCollapseBehavior {
+    /// `AppKit.NSSplitViewItem.CollapseBehavior.default`.
+    pub const DEFAULT: NsSplitViewItemCollapseBehavior = NsSplitViewItemCollapseBehavior(0);
+
+    /// `AppKit.NSSplitViewItem.CollapseBehavior.preferResizingSplitViewWithFixedSiblings`.
+    pub const PREFER_RESIZING_SPLIT_VIEW_WITH_FIXED_SIBLINGS: NsSplitViewItemCollapseBehavior =
+        NsSplitViewItemCollapseBehavior(1);
+
+    /// `AppKit.NSSplitViewItem.CollapseBehavior.preferResizingSiblingsWithFixedSplitView`.
+    pub const PREFER_RESIZING_SIBLINGS_WITH_FIXED_SPLIT_VIEW: NsSplitViewItemCollapseBehavior =
+        NsSplitViewItemCollapseBehavior(2);
+
+    /// `AppKit.NSSplitViewItem.CollapseBehavior.useConstraints`.
+    pub const USE_CONSTRAINTS: NsSplitViewItemCollapseBehavior = NsSplitViewItemCollapseBehavior(3);
+}
+
+/// `any AppKit.NSSpringLoadingDestination`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSSpringLoadingDestination")
+)]
+pub struct AnyNsSpringLoadingDestination {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsSpringLoadingDestination {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsSpringLoadingDestination {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsSpringLoadingDestination) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyNsSpringLoadingDestination {
+    /// An object that conforms to `AppKit.NSSpringLoadingDestination` by `value`'s impl of `NsSpringLoadingDestination`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsSpringLoadingDestination>(
+        main: MainThread,
+        value: T,
+    ) -> AnyNsSpringLoadingDestination {
+        let _ = value;
         main.never()
-    }
-}
-
-/// `AppKit.NSStoryboard`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSStoryboard"))]
-pub struct NsStoryboard {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsStoryboard {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsStoryboard {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSStoryboard`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsStoryboard> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsStoryboard) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsStoryboard {
-    /// `AppKit.NSStoryboard.main`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "main"))]
-    pub fn main(platform: Platform) -> Option<NsStoryboard> {
-        platform.never()
-    }
-
-    /// `AppKit.NSStoryboard.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsStoryboard {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSStoryboardSegue`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSStoryboardSegue"))]
-pub struct NsStoryboardSegue {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsStoryboardSegue {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsStoryboardSegue {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSStoryboardSegue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsStoryboardSegue> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsStoryboardSegue) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsStoryboardSegue {
-    /// `AppKit.NSStoryboardSegue.perform()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "perform()"))]
-    pub fn perform(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSStoryboardSegue.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsStoryboardSegue {
-        platform.never()
     }
 }

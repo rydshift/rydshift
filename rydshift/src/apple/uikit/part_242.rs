@@ -3,174 +3,215 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiListContentView {
-    /// `UIKit.UIListContentView.init(configuration:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(configuration:)"))]
-    pub fn with_configuration(
-        main: MainThread,
-        configuration: &UiListContentConfiguration,
-    ) -> UiListContentView {
-        let _ = configuration;
-        main.never()
-    }
-
-    /// `UIKit.UIListContentView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiListContentView> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UIListContentView.textLayoutGuide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textLayoutGuide"))]
-    pub fn text_layout_guide(&self) -> Option<UiLayoutGuide> {
+impl UiLabel {
+    /// `UIKit.UILabel.preferredMaxLayoutWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredMaxLayoutWidth"))]
+    pub fn preferred_max_layout_width(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `UIKit.UIListContentView.secondaryTextLayoutGuide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryTextLayoutGuide"))]
-    pub fn secondary_text_layout_guide(&self) -> Option<UiLayoutGuide> {
+    /// Sets `UIKit.UILabel.preferredMaxLayoutWidth`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredMaxLayoutWidth", set)
+    )]
+    pub fn set_preferred_max_layout_width(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIListContentView.imageLayoutGuide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageLayoutGuide"))]
-    pub fn image_layout_guide(&self) -> Option<UiLayoutGuide> {
+    /// `UIKit.UILabel.showsExpansionTextWhenTruncated`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "showsExpansionTextWhenTruncated")
+    )]
+    pub fn shows_expansion_text_when_truncated(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIListContentView.init(frame:)`.
+    /// Sets `UIKit.UILabel.showsExpansionTextWhenTruncated`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "showsExpansionTextWhenTruncated", set)
+    )]
+    pub fn set_shows_expansion_text_when_truncated(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UILabel.init(frame:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiListContentView {
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiLabel {
         let _ = frame;
         main.never()
     }
 
-    /// `UIKit.UIListContentView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiListContentView {
+    /// `UIKit.UILabel.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiLabel> {
+        let _ = coder;
         main.never()
     }
+
+    /// `UIKit.UILabel.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiLabel {
+        main.never()
+    }
+
+    /// `UIKit.UILabel.adjustsFontForContentSizeCategory`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "adjustsFontForContentSizeCategory")
+    )]
+    pub fn adjusts_font_for_content_size_category(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UILabel.adjustsFontForContentSizeCategory`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "adjustsFontForContentSizeCategory", set)
+    )]
+    pub fn set_adjusts_font_for_content_size_category(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UILabel.sizingRule`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sizingRule"))]
+    pub fn sizing_rule(&self) -> UiLetterformAwareSizingRule {
+        match self.absent {}
+    }
 }
 
-/// `UIKit.UIListEnvironment`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIListEnvironment"))]
+impl UiLabel {
+    /// Sets `UIKit.UILabel.sizingRule`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sizingRule", set))]
+    pub fn set_sizing_rule(&self, value: UiLetterformAwareSizingRule) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UILabelVibrancy`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UILabelVibrancy"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiListEnvironment(pub isize);
+pub struct UiLabelVibrancy(pub isize);
 
-impl UiListEnvironment {
-    /// `UIKit.UIListEnvironment.unspecified`.
-    pub const UNSPECIFIED: UiListEnvironment = UiListEnvironment(0);
+impl UiLabelVibrancy {
+    /// `UIKit.UILabelVibrancy.none`.
+    pub const NONE: UiLabelVibrancy = UiLabelVibrancy(0);
 
-    /// `UIKit.UIListEnvironment.none`.
-    pub const NONE: UiListEnvironment = UiListEnvironment(1);
-
-    /// `UIKit.UIListEnvironment.plain`.
-    pub const PLAIN: UiListEnvironment = UiListEnvironment(2);
-
-    /// `UIKit.UIListEnvironment.grouped`.
-    pub const GROUPED: UiListEnvironment = UiListEnvironment(3);
-
-    /// `UIKit.UIListEnvironment.insetGrouped`.
-    pub const INSET_GROUPED: UiListEnvironment = UiListEnvironment(4);
-
-    /// `UIKit.UIListEnvironment.sidebar`.
-    pub const SIDEBAR: UiListEnvironment = UiListEnvironment(5);
-
-    /// `UIKit.UIListEnvironment.sidebarPlain`.
-    pub const SIDEBAR_PLAIN: UiListEnvironment = UiListEnvironment(6);
+    /// `UIKit.UILabelVibrancy.automatic`.
+    pub const AUTOMATIC: UiLabelVibrancy = UiLabelVibrancy(1);
 }
 
-/// `UIKit.UIListSeparatorConfiguration`.
+/// `UIKit.UILargeContentViewerInteraction`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIListSeparatorConfiguration")
+    rydshift_tool::apple(class = "UIKit.UILargeContentViewerInteraction", main_actor)
 )]
-pub struct UiListSeparatorConfiguration {
+pub struct UiLargeContentViewerInteraction {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiListSeparatorConfiguration {
+impl Clone for UiLargeContentViewerInteraction {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiListSeparatorConfiguration {
-    /// `UIKit.UIListSeparatorConfiguration.topSeparatorVisibility`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topSeparatorVisibility"))]
-    pub fn top_separator_visibility(&self) -> UiListSeparatorConfigurationVisibility {
+impl UiLargeContentViewerInteraction {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIListSeparatorConfiguration.topSeparatorVisibility`.
+    /// The value, where `object` is a `UIKit.UILargeContentViewerInteraction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiLargeContentViewerInteraction> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiLargeContentViewerInteraction) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiLargeContentViewerInteraction {
+    /// `UIKit.UILargeContentViewerInteraction.init(delegate:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(delegate:)"))]
+    pub fn with_delegate(
+        main: MainThread,
+        delegate: Option<&AnyUiLargeContentViewerInteractionDelegate>,
+    ) -> UiLargeContentViewerInteraction {
+        let _ = delegate;
+        main.never()
+    }
+
+    /// `UIKit.UILargeContentViewerInteraction.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiLargeContentViewerInteractionDelegate> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UILargeContentViewerInteraction.gestureRecognizerForExclusionRelationship`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "topSeparatorVisibility", set)
+        rydshift_tool::apple(property = "gestureRecognizerForExclusionRelationship")
     )]
-    pub fn set_top_separator_visibility(&mut self, value: UiListSeparatorConfigurationVisibility) {
-        let _ = value;
+    pub fn gesture_recognizer_for_exclusion_relationship(&self) -> UiGestureRecognizer {
         match self.absent {}
     }
 
-    /// `UIKit.UIListSeparatorConfiguration.bottomSeparatorVisibility`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomSeparatorVisibility"))]
-    pub fn bottom_separator_visibility(&self) -> UiListSeparatorConfigurationVisibility {
-        match self.absent {}
+    /// `UIKit.UILargeContentViewerInteraction.isEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isEnabled"))]
+    pub fn is_enabled(main: MainThread) -> bool {
+        main.never()
     }
 
-    /// Sets `UIKit.UIListSeparatorConfiguration.bottomSeparatorVisibility`.
+    /// `UIKit.UILargeContentViewerInteraction.enabledStatusDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "bottomSeparatorVisibility", set)
+        rydshift_tool::apple(static_property = "enabledStatusDidChangeNotification")
     )]
-    pub fn set_bottom_separator_visibility(
-        &mut self,
-        value: UiListSeparatorConfigurationVisibility,
-    ) {
-        let _ = value;
+    pub fn enabled_status_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UILargeContentViewerInteraction.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiLargeContentViewerInteraction {
+        main.never()
+    }
+
+    /// `UIKit.UILargeContentViewerInteraction.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
+    pub fn view(&self) -> Option<UiView> {
         match self.absent {}
     }
 
-    /// `UIKit.UIListSeparatorConfiguration.automaticInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automaticInsets"))]
-    pub fn automatic_insets(platform: Platform) -> NsDirectionalEdgeInsets {
-        platform.never()
-    }
-
-    /// `UIKit.UIListSeparatorConfiguration.topSeparatorInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topSeparatorInsets"))]
-    pub fn top_separator_insets(&self) -> NsDirectionalEdgeInsets {
+    /// `UIKit.UILargeContentViewerInteraction.willMove(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(to:)"))]
+    pub fn will_move(&self, view: Option<&UiView>) {
+        let _ = view;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIListSeparatorConfiguration.topSeparatorInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topSeparatorInsets", set))]
-    pub fn set_top_separator_insets(&mut self, value: NsDirectionalEdgeInsets) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListSeparatorConfiguration.bottomSeparatorInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomSeparatorInsets"))]
-    pub fn bottom_separator_insets(&self) -> NsDirectionalEdgeInsets {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIListSeparatorConfiguration.bottomSeparatorInsets`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "bottomSeparatorInsets", set)
-    )]
-    pub fn set_bottom_separator_insets(&mut self, value: NsDirectionalEdgeInsets) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListSeparatorConfiguration.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color"))]
-    pub fn color(&self) -> UiColor {
+    /// `UIKit.UILargeContentViewerInteraction.didMove(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMove(to:)"))]
+    pub fn did_move(&self, view: Option<&UiView>) {
+        let _ = view;
         match self.absent {}
     }
 }

@@ -3,187 +3,198 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiShape {
-    /// `UIKit.UIShape.rect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rect"))]
-    pub fn rect(platform: Platform) -> UiShape {
-        platform.never()
-    }
-
-    /// `UIKit.UIShape.capsule`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "capsule"))]
-    pub fn capsule(platform: Platform) -> UiShape {
-        platform.never()
-    }
-
-    /// `UIKit.UIShape.circle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "circle"))]
-    pub fn circle(platform: Platform) -> UiShape {
-        platform.never()
-    }
-
-    /// `UIKit.UIShape.rect(cornerRadius:cornerCurve:maskedCorners:)`.
+impl UiSearchBar {
+    /// `UIKit.UISearchBar.searchFieldBackgroundImage(for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "rect(cornerRadius:cornerCurve:maskedCorners:)")
+        rydshift_tool::apple(method = "searchFieldBackgroundImage(for:)")
     )]
-    pub fn rect_corner_radius_corner_curve_masked_corners(
-        platform: Platform,
-        corner_radius: f64,
-        corner_curve: UiCornerCurve,
-        masked_corners: UiRectCorner,
-    ) -> UiShape {
-        let _ = (corner_radius, corner_curve, masked_corners);
-        platform.never()
+    pub fn search_field_background_image(&self, state: UiControlState) -> Option<UiImage> {
+        let _ = state;
+        match self.absent {}
     }
 
-    /// `UIKit.UIShape.fixedRect(_:cornerRadius:cornerCurve:maskedCorners:)`.
+    /// `UIKit.UISearchBar.setImage(_:for:state:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setImage(_:for:state:)"))]
+    pub fn set_image(
+        &self,
+        icon_image: Option<&UiImage>,
+        icon: UiSearchBarIcon,
+        state: UiControlState,
+    ) {
+        let _ = (icon_image, icon, state);
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchBar.image(for:state:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "image(for:state:)"))]
+    pub fn image(&self, icon: UiSearchBarIcon, state: UiControlState) -> Option<UiImage> {
+        let _ = (icon, state);
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchBar.setScopeBarButtonBackgroundImage(_:for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setScopeBarButtonBackgroundImage(_:for:)")
+    )]
+    pub fn set_scope_bar_button_background_image(
+        &self,
+        background_image: Option<&UiImage>,
+        state: UiControlState,
+    ) {
+        let _ = (background_image, state);
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchBar.scopeBarButtonBackgroundImage(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "scopeBarButtonBackgroundImage(for:)")
+    )]
+    pub fn scope_bar_button_background_image(&self, state: UiControlState) -> Option<UiImage> {
+        let _ = state;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchBar.setScopeBarButtonDividerImage(_:forLeftSegmentState:rightSegmentState:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            static_method = "fixedRect(_:cornerRadius:cornerCurve:maskedCorners:)"
+            method = "setScopeBarButtonDividerImage(_:forLeftSegmentState:rightSegmentState:)"
         )
     )]
-    pub fn fixed_rect(
-        platform: Platform,
-        rect: CgRect,
-        corner_radius: f64,
-        corner_curve: UiCornerCurve,
-        masked_corners: UiRectCorner,
-    ) -> UiShape {
-        let _ = (rect, corner_radius, corner_curve, masked_corners);
-        platform.never()
-    }
-
-    /// `UIKit.UIShape.path(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "path(_:)"))]
-    pub fn path(platform: Platform, path: &UiBezierPath) -> UiShape {
-        let _ = path;
-        platform.never()
-    }
-
-    /// `UIKit.UIShape.inset(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "inset(by:)"))]
-    pub fn inset_by_ui_edge_insets(&self, insets: UiEdgeInsets) -> UiShape {
-        let _ = insets;
+    pub fn set_scope_bar_button_divider_image(
+        &self,
+        divider_image: Option<&UiImage>,
+        left_state: UiControlState,
+        right_state: UiControlState,
+    ) {
+        let _ = (divider_image, left_state, right_state);
         match self.absent {}
     }
 
-    /// `UIKit.UIShape.inset(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "inset(by:)"))]
-    pub fn inset_by_f64(&self, amount: f64) -> UiShape {
-        let _ = amount;
+    /// `UIKit.UISearchBar.scopeBarButtonDividerImage(forLeftSegmentState:rightSegmentState:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "scopeBarButtonDividerImage(forLeftSegmentState:rightSegmentState:)"
+        )
+    )]
+    pub fn scope_bar_button_divider_image(
+        &self,
+        left_state: UiControlState,
+        right_state: UiControlState,
+    ) -> Option<UiImage> {
+        let _ = (left_state, right_state);
         match self.absent {}
     }
 
-    /// `UIKit.UIShape.resolve(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resolve(in:)"))]
-    pub fn resolve(&self, context: &UiShapeResolutionContext) -> UiShapeResolved {
-        let _ = context;
+    /// `UIKit.UISearchBar.searchFieldBackgroundPositionAdjustment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "searchFieldBackgroundPositionAdjustment")
+    )]
+    pub fn search_field_background_position_adjustment(&self) -> UiOffset {
         match self.absent {}
     }
 
-    /// `UIKit.UIShape.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-}
-
-impl UiShape {
-    /// `UIKit.UIShape.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIShape.ResolutionContext`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIShape.ResolutionContext")
-)]
-pub struct UiShapeResolutionContext {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiShapeResolutionContext {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiShapeResolutionContext {
-    /// `UIKit.UIShape.ResolutionContext.contentShape`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentShape"))]
-    pub fn content_shape(&self) -> UiShapeResolved {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIShape.ResolutionContext.contentShape`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentShape", set))]
-    pub fn set_content_shape(&mut self, value: &UiShapeResolved) {
+    /// Sets `UIKit.UISearchBar.searchFieldBackgroundPositionAdjustment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "searchFieldBackgroundPositionAdjustment", set)
+    )]
+    pub fn set_search_field_background_position_adjustment(&self, value: UiOffset) {
         let _ = value;
         match self.absent {}
     }
-}
 
-/// `UIKit.UIShape.Resolved`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UIShape.Resolved"))]
-pub struct UiShapeResolved {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiShapeResolved {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `UIKit.UISearchBar.searchTextPositionAdjustment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "searchTextPositionAdjustment")
+    )]
+    pub fn search_text_position_adjustment(&self) -> UiOffset {
         match self.absent {}
     }
 }
 
-impl UiShapeResolved {
-    /// `UIKit.UIShape.Resolved.shape`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shape"))]
-    pub fn shape(&self) -> UiShape {
+impl UiSearchBar {
+    /// Sets `UIKit.UISearchBar.searchTextPositionAdjustment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "searchTextPositionAdjustment", set)
+    )]
+    pub fn set_search_text_position_adjustment(&self, value: UiOffset) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIShape.Resolved.boundingRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "boundingRect"))]
-    pub fn bounding_rect(&self) -> CgRect {
+    /// `UIKit.UISearchBar.setPositionAdjustment(_:for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setPositionAdjustment(_:for:)")
+    )]
+    pub fn set_position_adjustment(&self, adjustment: UiOffset, icon: UiSearchBarIcon) {
+        let _ = (adjustment, icon);
         match self.absent {}
     }
 
-    /// `UIKit.UIShape.Resolved.path`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "path"))]
-    pub fn path(&self) -> UiBezierPath {
+    /// `UIKit.UISearchBar.positionAdjustment(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "positionAdjustment(for:)"))]
+    pub fn position_adjustment(&self, icon: UiSearchBarIcon) -> UiOffset {
+        let _ = icon;
         match self.absent {}
     }
 
-    /// `UIKit.UIShape.Resolved.inset(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "inset(by:)"))]
-    pub fn inset_by_ui_edge_insets(&self, insets: UiEdgeInsets) -> UiShapeResolved {
-        let _ = insets;
+    /// `UIKit.UISearchBar.isLookToDictateEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLookToDictateEnabled"))]
+    pub fn is_look_to_dictate_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIShape.Resolved.inset(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "inset(by:)"))]
-    pub fn inset_by_f64(&self, amount: f64) -> UiShapeResolved {
-        let _ = amount;
+    /// Sets `UIKit.UISearchBar.isLookToDictateEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isLookToDictateEnabled", set)
+    )]
+    pub fn set_is_look_to_dictate_enabled(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIShape.Resolved.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
+    /// `UIKit.UISearchBar.barPosition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barPosition"))]
+    pub fn bar_position(&self) -> UiBarPosition {
         match self.absent {}
     }
 
-    /// `UIKit.UIShape.Resolved.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
+    /// `UIKit.UISearchBar.autocapitalizationType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocapitalizationType"))]
+    pub fn autocapitalization_type(&self) -> UiTextAutocapitalizationType {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISearchBar.autocapitalizationType`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "autocapitalizationType", set)
+    )]
+    pub fn set_autocapitalization_type(&self, value: UiTextAutocapitalizationType) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchBar.autocorrectionType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocorrectionType"))]
+    pub fn autocorrection_type(&self) -> UiTextAutocorrectionType {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISearchBar.autocorrectionType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocorrectionType", set))]
+    pub fn set_autocorrection_type(&self, value: UiTextAutocorrectionType) {
+        let _ = value;
         match self.absent {}
     }
 }

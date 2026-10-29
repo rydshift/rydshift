@@ -3,262 +3,212 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindow {
-    /// `AppKit.NSWindow.mouseLocationOutsideOfEventStream`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "mouseLocationOutsideOfEventStream")
-    )]
-    pub fn mouse_location_outside_of_event_stream(&self) -> CgPoint {
-        match self.absent {}
-    }
+impl NsViewLayerContentsPlacement {
+    /// `AppKit.NSView.LayerContentsPlacement.scaleAxesIndependently`.
+    pub const SCALE_AXES_INDEPENDENTLY: NsViewLayerContentsPlacement =
+        NsViewLayerContentsPlacement(0);
 
-    /// `AppKit.NSWindow.disableCursorRects()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "disableCursorRects()"))]
-    pub fn disable_cursor_rects(&self) {
-        match self.absent {}
-    }
+    /// `AppKit.NSView.LayerContentsPlacement.scaleProportionallyToFit`.
+    pub const SCALE_PROPORTIONALLY_TO_FIT: NsViewLayerContentsPlacement =
+        NsViewLayerContentsPlacement(1);
 
-    /// `AppKit.NSWindow.enableCursorRects()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "enableCursorRects()"))]
-    pub fn enable_cursor_rects(&self) {
-        match self.absent {}
-    }
+    /// `AppKit.NSView.LayerContentsPlacement.scaleProportionallyToFill`.
+    pub const SCALE_PROPORTIONALLY_TO_FILL: NsViewLayerContentsPlacement =
+        NsViewLayerContentsPlacement(2);
 
-    /// `AppKit.NSWindow.discardCursorRects()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "discardCursorRects()"))]
-    pub fn discard_cursor_rects(&self) {
-        match self.absent {}
-    }
+    /// `AppKit.NSView.LayerContentsPlacement.center`.
+    pub const CENTER: NsViewLayerContentsPlacement = NsViewLayerContentsPlacement(3);
 
-    /// `AppKit.NSWindow.areCursorRectsEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "areCursorRectsEnabled"))]
-    pub fn are_cursor_rects_enabled(&self) -> bool {
-        match self.absent {}
-    }
+    /// `AppKit.NSView.LayerContentsPlacement.top`.
+    pub const TOP: NsViewLayerContentsPlacement = NsViewLayerContentsPlacement(4);
 
-    /// `AppKit.NSWindow.invalidateCursorRects(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateCursorRects(for:)"))]
-    pub fn invalidate_cursor_rects(&self, view: &NsView) {
-        let _ = view;
-        match self.absent {}
-    }
+    /// `AppKit.NSView.LayerContentsPlacement.topRight`.
+    pub const TOP_RIGHT: NsViewLayerContentsPlacement = NsViewLayerContentsPlacement(5);
 
-    /// `AppKit.NSWindow.resetCursorRects()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resetCursorRects()"))]
-    pub fn reset_cursor_rects(&self) {
-        match self.absent {}
-    }
+    /// `AppKit.NSView.LayerContentsPlacement.right`.
+    pub const RIGHT: NsViewLayerContentsPlacement = NsViewLayerContentsPlacement(6);
 
-    /// `AppKit.NSWindow.beginDraggingSession(items:event:source:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "beginDraggingSession(items:event:source:)")
-    )]
-    pub fn begin_dragging_session(
-        &self,
-        items: &[&NsDraggingItem],
-        event: &NsEvent,
-        source: &AnyNsDraggingSource,
-    ) -> NsDraggingSession {
-        let _ = (items, event, source);
-        match self.absent {}
-    }
+    /// `AppKit.NSView.LayerContentsPlacement.bottomRight`.
+    pub const BOTTOM_RIGHT: NsViewLayerContentsPlacement = NsViewLayerContentsPlacement(7);
 
-    /// `AppKit.NSWindow.registerForDraggedTypes(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "registerForDraggedTypes(_:)"))]
-    pub fn register_for_dragged_types(&self, new_types: &[&NsPasteboardPasteboardType]) {
-        let _ = new_types;
-        match self.absent {}
-    }
+    /// `AppKit.NSView.LayerContentsPlacement.bottom`.
+    pub const BOTTOM: NsViewLayerContentsPlacement = NsViewLayerContentsPlacement(8);
 
-    /// `AppKit.NSWindow.unregisterDraggedTypes()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unregisterDraggedTypes()"))]
-    pub fn unregister_dragged_types(&self) {
+    /// `AppKit.NSView.LayerContentsPlacement.bottomLeft`.
+    pub const BOTTOM_LEFT: NsViewLayerContentsPlacement = NsViewLayerContentsPlacement(9);
+
+    /// `AppKit.NSView.LayerContentsPlacement.left`.
+    pub const LEFT: NsViewLayerContentsPlacement = NsViewLayerContentsPlacement(10);
+
+    /// `AppKit.NSView.LayerContentsPlacement.topLeft`.
+    pub const TOP_LEFT: NsViewLayerContentsPlacement = NsViewLayerContentsPlacement(11);
+}
+
+/// `AppKit.NSView.LayerContentsRedrawPolicy`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSView.LayerContentsRedrawPolicy")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsViewLayerContentsRedrawPolicy(pub isize);
+
+impl NsViewLayerContentsRedrawPolicy {
+    /// `AppKit.NSView.LayerContentsRedrawPolicy.never`.
+    pub const NEVER: NsViewLayerContentsRedrawPolicy = NsViewLayerContentsRedrawPolicy(0);
+
+    /// `AppKit.NSView.LayerContentsRedrawPolicy.onSetNeedsDisplay`.
+    pub const ON_SET_NEEDS_DISPLAY: NsViewLayerContentsRedrawPolicy =
+        NsViewLayerContentsRedrawPolicy(1);
+
+    /// `AppKit.NSView.LayerContentsRedrawPolicy.duringViewResize`.
+    pub const DURING_VIEW_RESIZE: NsViewLayerContentsRedrawPolicy =
+        NsViewLayerContentsRedrawPolicy(2);
+
+    /// `AppKit.NSView.LayerContentsRedrawPolicy.beforeViewResize`.
+    pub const BEFORE_VIEW_RESIZE: NsViewLayerContentsRedrawPolicy =
+        NsViewLayerContentsRedrawPolicy(3);
+
+    /// `AppKit.NSView.LayerContentsRedrawPolicy.crossfade`.
+    pub const CROSSFADE: NsViewLayerContentsRedrawPolicy = NsViewLayerContentsRedrawPolicy(4);
+}
+
+/// `any AppKit.NSViewToolTipOwner`.
+#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSViewToolTipOwner"))]
+pub struct AnyNsViewToolTipOwner {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsViewToolTipOwner {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsWindow {
-    /// `AppKit.NSWindow.didBecomeKeyNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didBecomeKeyNotification")
-    )]
-    pub fn did_become_key_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.didBecomeMainNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didBecomeMainNotification")
-    )]
-    pub fn did_become_main_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.didChangeScreenNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didChangeScreenNotification")
-    )]
-    pub fn did_change_screen_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.didDeminiaturizeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didDeminiaturizeNotification")
-    )]
-    pub fn did_deminiaturize_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.didExposeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didExposeNotification")
-    )]
-    pub fn did_expose_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.didMiniaturizeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didMiniaturizeNotification")
-    )]
-    pub fn did_miniaturize_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.didMoveNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didMoveNotification")
-    )]
-    pub fn did_move_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.didResignKeyNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didResignKeyNotification")
-    )]
-    pub fn did_resign_key_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.didResignMainNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didResignMainNotification")
-    )]
-    pub fn did_resign_main_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.didResizeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didResizeNotification")
-    )]
-    pub fn did_resize_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+impl AnyNsViewToolTipOwner {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsViewToolTipOwner) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }
 
-impl NsWindow {
-    /// `AppKit.NSWindow.didUpdateNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didUpdateNotification")
-    )]
-    pub fn did_update_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+/// `AppKit.NSVisualEffectView`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSVisualEffectView", main_actor)
+)]
+pub struct NsVisualEffectView {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsVisualEffectView {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsVisualEffectView {
+    /// The value as a `AppKit.NSView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_view(&self) -> NsView {
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.willCloseNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willCloseNotification")
-    )]
-    pub fn will_close_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_responder(&self) -> NsResponder {
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.willMiniaturizeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willMiniaturizeNotification")
-    )]
-    pub fn will_miniaturize_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.willMoveNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willMoveNotification")
-    )]
-    pub fn will_move_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// The value, where `object` is a `AppKit.NSVisualEffectView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsVisualEffectView> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSWindow.willBeginSheetNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willBeginSheetNotification")
-    )]
-    pub fn will_begin_sheet_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsVisualEffectView) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsVisualEffectView {
+    /// `AppKit.NSVisualEffectView.material`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "material"))]
+    pub fn material(&self) -> NsVisualEffectViewMaterial {
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.didEndSheetNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didEndSheetNotification")
-    )]
-    pub fn did_end_sheet_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// Sets `AppKit.NSVisualEffectView.material`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "material", set))]
+    pub fn set_material(&self, value: NsVisualEffectViewMaterial) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.didChangeBackingPropertiesNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didChangeBackingPropertiesNotification")
-    )]
-    pub fn did_change_backing_properties_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSVisualEffectView.interiorBackgroundStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "interiorBackgroundStyle"))]
+    pub fn interior_background_style(&self) -> NsViewBackgroundStyle {
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.oldScaleFactorUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "oldScaleFactorUserInfoKey")
-    )]
-    pub fn old_scale_factor_user_info_key(main: MainThread) -> String {
-        main.never()
+    /// `AppKit.NSVisualEffectView.blendingMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "blendingMode"))]
+    pub fn blending_mode(&self) -> NsVisualEffectViewBlendingMode {
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.oldColorSpaceUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "oldColorSpaceUserInfoKey")
-    )]
-    pub fn old_color_space_user_info_key(main: MainThread) -> String {
-        main.never()
+    /// Sets `AppKit.NSVisualEffectView.blendingMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "blendingMode", set))]
+    pub fn set_blending_mode(&self, value: NsVisualEffectViewBlendingMode) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.didChangeScreenProfileNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didChangeScreenProfileNotification")
-    )]
-    pub fn did_change_screen_profile_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSVisualEffectView.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
+    pub fn state(&self) -> NsVisualEffectViewState {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSVisualEffectView.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state", set))]
+    pub fn set_state(&self, value: NsVisualEffectViewState) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSVisualEffectView.maskImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maskImage"))]
+    pub fn mask_image(&self) -> Option<NsImage> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSVisualEffectView.maskImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maskImage", set))]
+    pub fn set_mask_image(&self, value: Option<&NsImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSVisualEffectView.isEmphasized`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEmphasized"))]
+    pub fn is_emphasized(&self) -> bool {
+        match self.absent {}
     }
 }

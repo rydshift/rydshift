@@ -3,240 +3,209 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindow {
-    /// Sets `AppKit.NSWindow.toolbar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolbar", set))]
-    pub fn set_toolbar(&self, value: Option<&NsToolbar>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.toggleToolbarShown(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleToolbarShown(_:)"))]
-    pub fn toggle_toolbar_shown(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.runToolbarCustomizationPalette(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "runToolbarCustomizationPalette(_:)")
-    )]
-    pub fn run_toolbar_customization_palette(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.allowsAutomaticWindowTabbing`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "allowsAutomaticWindowTabbing")
-    )]
-    pub fn allows_automatic_window_tabbing(main: MainThread) -> bool {
+impl NsViewInvalidationsConstraints {
+    /// `AppKit.NSView.Invalidations.Constraints.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()", main_actor))]
+    pub fn new(main: MainThread) -> NsViewInvalidationsConstraints {
         main.never()
     }
 
-    /// Sets `AppKit.NSWindow.allowsAutomaticWindowTabbing`.
+    /// `AppKit.NSView.Invalidations.Constraints.invalidate(view:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "allowsAutomaticWindowTabbing", set)
+        rydshift_tool::apple(method = "invalidate(view:)", main_actor)
     )]
-    pub fn set_allows_automatic_window_tabbing(main: MainThread, value: bool) {
-        let _ = value;
+    pub fn invalidate(&self, main: MainThread, view: &NsView) {
+        let _ = view;
         main.never()
     }
+}
 
-    /// `AppKit.NSWindow.userTabbingPreference`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "userTabbingPreference")
-    )]
-    pub fn user_tabbing_preference(main: MainThread) -> NsWindowUserTabbingPreference {
-        main.never()
-    }
+/// `AppKit.NSView.Invalidations.Display`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSView.Invalidations.Display")
+)]
+pub struct NsViewInvalidationsDisplay {
+    pub(crate) absent: Absent,
+}
 
-    /// `AppKit.NSWindow.tabbingMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabbingMode"))]
-    pub fn tabbing_mode(&self) -> NsWindowTabbingMode {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.tabbingMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabbingMode", set))]
-    pub fn set_tabbing_mode(&self, value: NsWindowTabbingMode) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.selectNextTab(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectNextTab(_:)"))]
-    pub fn select_next_tab(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.selectPreviousTab(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectPreviousTab(_:)"))]
-    pub fn select_previous_tab(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+impl Clone for NsViewInvalidationsDisplay {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsWindow {
-    /// `AppKit.NSWindow.moveTabToNewWindow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveTabToNewWindow(_:)"))]
-    pub fn move_tab_to_new_window(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+impl NsViewInvalidationsDisplay {
+    /// `AppKit.NSView.Invalidations.Display.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()", main_actor))]
+    pub fn new(main: MainThread) -> NsViewInvalidationsDisplay {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.mergeAllWindows(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mergeAllWindows(_:)"))]
-    pub fn merge_all_windows(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.toggleTabBar(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleTabBar(_:)"))]
-    pub fn toggle_tab_bar(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.toggleTabOverview(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleTabOverview(_:)"))]
-    pub fn toggle_tab_overview(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.tabbedWindows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabbedWindows"))]
-    pub fn tabbed_windows(&self) -> Option<Vec<NsWindow>> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.addTabbedWindow(_:ordered:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addTabbedWindow(_:ordered:)"))]
-    pub fn add_tabbed_window(&self, window: &NsWindow, ordered: NsWindowOrderingMode) {
-        let _ = (window, ordered);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.tab`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tab"))]
-    pub fn tab(&self) -> NsWindowTab {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.tabGroup`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabGroup"))]
-    pub fn tab_group(&self) -> Option<NsWindowTabGroup> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.hasActiveWindowSharingSession`.
+    /// `AppKit.NSView.Invalidations.Display.invalidate(view:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "hasActiveWindowSharingSession")
+        rydshift_tool::apple(method = "invalidate(view:)", main_actor)
     )]
-    pub fn has_active_window_sharing_session(&self) -> bool {
-        match self.absent {}
+    pub fn invalidate(&self, main: MainThread, view: &NsView) {
+        let _ = view;
+        main.never()
     }
+}
 
-    /// `AppKit.NSWindow.windowTitlebarLayoutDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "windowTitlebarLayoutDirection")
-    )]
-    pub fn window_titlebar_layout_direction(&self) -> NsUserInterfaceLayoutDirection {
+/// `AppKit.NSView.Invalidations.IntrinsicContentSize`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSView.Invalidations.IntrinsicContentSize")
+)]
+pub struct NsViewInvalidationsIntrinsicContentSize {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsViewInvalidationsIntrinsicContentSize {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsWindow {
-    /// `AppKit.NSWindow.nextEvent(matching:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "nextEvent(matching:)"))]
-    pub fn next_event_matching(&self, mask: NsEventEventTypeMask) -> Option<NsEvent> {
-        let _ = mask;
-        match self.absent {}
+impl NsViewInvalidationsIntrinsicContentSize {
+    /// `AppKit.NSView.Invalidations.IntrinsicContentSize.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()", main_actor))]
+    pub fn new(main: MainThread) -> NsViewInvalidationsIntrinsicContentSize {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.nextEvent(matching:until:inMode:dequeue:)`.
+    /// `AppKit.NSView.Invalidations.IntrinsicContentSize.invalidate(view:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "nextEvent(matching:until:inMode:dequeue:)")
+        rydshift_tool::apple(method = "invalidate(view:)", main_actor)
     )]
-    pub fn next_event_matching_until_in_mode_dequeue(
-        &self,
-        mask: NsEventEventTypeMask,
-        expiration: Option<&Date>,
-        mode: &RunLoopMode,
-        deq_flag: bool,
-    ) -> Option<NsEvent> {
-        let _ = (mask, expiration, mode, deq_flag);
-        match self.absent {}
+    pub fn invalidate(&self, main: MainThread, view: &NsView) {
+        let _ = view;
+        main.never()
     }
+}
 
-    /// `AppKit.NSWindow.discardEvents(matching:before:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "discardEvents(matching:before:)")
-    )]
-    pub fn discard_events(&self, mask: NsEventEventTypeMask, last_event: Option<&NsEvent>) {
-        let _ = (mask, last_event);
-        match self.absent {}
-    }
+/// `AppKit.NSView.Invalidations.Layout`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSView.Invalidations.Layout")
+)]
+pub struct NsViewInvalidationsLayout {
+    pub(crate) absent: Absent,
+}
 
-    /// `AppKit.NSWindow.postEvent(_:atStart:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "postEvent(_:atStart:)"))]
-    pub fn post_event(&self, event: &NsEvent, flag: bool) {
-        let _ = (event, flag);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.sendEvent(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendEvent(_:)"))]
-    pub fn send_event(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.currentEvent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentEvent"))]
-    pub fn current_event(&self) -> Option<NsEvent> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.acceptsMouseMovedEvents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "acceptsMouseMovedEvents"))]
-    pub fn accepts_mouse_moved_events(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.acceptsMouseMovedEvents`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "acceptsMouseMovedEvents", set)
-    )]
-    pub fn set_accepts_mouse_moved_events(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.ignoresMouseEvents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ignoresMouseEvents"))]
-    pub fn ignores_mouse_events(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.ignoresMouseEvents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ignoresMouseEvents", set))]
-    pub fn set_ignores_mouse_events(&self, value: bool) {
-        let _ = value;
+impl Clone for NsViewInvalidationsLayout {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
+
+impl NsViewInvalidationsLayout {
+    /// `AppKit.NSView.Invalidations.Layout.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()", main_actor))]
+    pub fn new(main: MainThread) -> NsViewInvalidationsLayout {
+        main.never()
+    }
+
+    /// `AppKit.NSView.Invalidations.Layout.invalidate(view:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "invalidate(view:)", main_actor)
+    )]
+    pub fn invalidate(&self, main: MainThread, view: &NsView) {
+        let _ = view;
+        main.never()
+    }
+}
+
+/// `AppKit.NSView.Invalidations.RestorableState`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSView.Invalidations.RestorableState")
+)]
+pub struct NsViewInvalidationsRestorableState {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsViewInvalidationsRestorableState {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsViewInvalidationsRestorableState {
+    /// `AppKit.NSView.Invalidations.RestorableState.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()", main_actor))]
+    pub fn new(main: MainThread) -> NsViewInvalidationsRestorableState {
+        main.never()
+    }
+
+    /// `AppKit.NSView.Invalidations.RestorableState.invalidate(view:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "invalidate(view:)", main_actor)
+    )]
+    pub fn invalidate(&self, main: MainThread, view: &NsView) {
+        let _ = view;
+        main.never()
+    }
+}
+
+/// `any AppKit.NSViewLayerContentScaleDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSViewLayerContentScaleDelegate")
+)]
+pub struct AnyNsViewLayerContentScaleDelegate {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsViewLayerContentScaleDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsViewLayerContentScaleDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsViewLayerContentScaleDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyNsViewLayerContentScaleDelegate {
+    /// An object that conforms to `AppKit.NSViewLayerContentScaleDelegate` by `value`'s impl of `NsViewLayerContentScaleDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsViewLayerContentScaleDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyNsViewLayerContentScaleDelegate {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `AppKit.NSViewLayerContentScaleDelegate`, which a type conforms to through an adapter: `AnyNsViewLayerContentScaleDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "AppKit.NSViewLayerContentScaleDelegate")
+)]
+pub trait NsViewLayerContentScaleDelegate: Sized + 'static {}
+
+/// `AppKit.NSView.LayerContentsPlacement`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSView.LayerContentsPlacement")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsViewLayerContentsPlacement(pub isize);

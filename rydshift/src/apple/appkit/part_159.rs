@@ -3,175 +3,203 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsDatePickerElementFlags {
-    /// `AppKit.NSDatePicker.ElementFlags.hourMinute`.
-    pub const HOUR_MINUTE: NsDatePickerElementFlags = NsDatePickerElementFlags(12);
+impl NsDatePicker {
+    /// `AppKit.NSDatePicker.datePickerStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "datePickerStyle"))]
+    pub fn date_picker_style(&self) -> NsDatePickerStyle {
+        match self.absent {}
+    }
 
-    /// `AppKit.NSDatePicker.ElementFlags.hourMinuteSecond`.
-    pub const HOUR_MINUTE_SECOND: NsDatePickerElementFlags = NsDatePickerElementFlags(14);
+    /// Sets `AppKit.NSDatePicker.datePickerStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "datePickerStyle", set))]
+    pub fn set_date_picker_style(&self, value: NsDatePickerStyle) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `AppKit.NSDatePicker.ElementFlags.timeZone`.
-    pub const TIME_ZONE: NsDatePickerElementFlags = NsDatePickerElementFlags(16);
+    /// `AppKit.NSDatePicker.isBezeled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBezeled"))]
+    pub fn is_bezeled(&self) -> bool {
+        match self.absent {}
+    }
 
-    /// `AppKit.NSDatePicker.ElementFlags.yearMonth`.
-    pub const YEAR_MONTH: NsDatePickerElementFlags = NsDatePickerElementFlags(192);
+    /// Sets `AppKit.NSDatePicker.isBezeled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBezeled", set))]
+    pub fn set_is_bezeled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `AppKit.NSDatePicker.ElementFlags.yearMonthDay`.
-    pub const YEAR_MONTH_DAY: NsDatePickerElementFlags = NsDatePickerElementFlags(224);
+    /// `AppKit.NSDatePicker.isBordered`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBordered"))]
+    pub fn is_bordered(&self) -> bool {
+        match self.absent {}
+    }
 
-    /// `AppKit.NSDatePicker.ElementFlags.era`.
-    pub const ERA: NsDatePickerElementFlags = NsDatePickerElementFlags(256);
-}
+    /// Sets `AppKit.NSDatePicker.isBordered`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBordered", set))]
+    pub fn set_is_bordered(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
 
-/// `AppKit.NSDatePicker.Mode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSDatePicker.Mode"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsDatePickerMode(pub usize);
+    /// `AppKit.NSDatePicker.drawsBackground`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground"))]
+    pub fn draws_background(&self) -> bool {
+        match self.absent {}
+    }
 
-impl NsDatePickerMode {
-    /// `AppKit.NSDatePicker.Mode.single`.
-    pub const SINGLE: NsDatePickerMode = NsDatePickerMode(0);
+    /// Sets `AppKit.NSDatePicker.drawsBackground`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground", set))]
+    pub fn set_draws_background(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `AppKit.NSDatePicker.Mode.range`.
-    pub const RANGE: NsDatePickerMode = NsDatePickerMode(1);
-}
+    /// `AppKit.NSDatePicker.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> NsColor {
+        match self.absent {}
+    }
 
-/// `AppKit.NSDatePicker.Style`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSDatePicker.Style"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsDatePickerStyle(pub usize);
-
-impl NsDatePickerStyle {
-    /// `AppKit.NSDatePicker.Style.textFieldAndStepper`.
-    pub const TEXT_FIELD_AND_STEPPER: NsDatePickerStyle = NsDatePickerStyle(0);
-
-    /// `AppKit.NSDatePicker.Style.clockAndCalendar`.
-    pub const CLOCK_AND_CALENDAR: NsDatePickerStyle = NsDatePickerStyle(1);
-
-    /// `AppKit.NSDatePicker.Style.textField`.
-    pub const TEXT_FIELD: NsDatePickerStyle = NsDatePickerStyle(2);
-}
-
-/// `AppKit.NSDeviceDescriptionKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSDeviceDescriptionKey")
-)]
-pub struct NsDeviceDescriptionKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsDeviceDescriptionKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// Sets `AppKit.NSDatePicker.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&self, value: &NsColor) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsDeviceDescriptionKey {
-    /// `AppKit.NSDeviceDescriptionKey.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> NsDeviceDescriptionKey {
-        let _ = raw_value;
-        platform.never()
+impl NsDatePicker {
+    /// `AppKit.NSDatePicker.textColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor"))]
+    pub fn text_color(&self) -> NsColor {
+        match self.absent {}
     }
 
-    /// `AppKit.NSDeviceDescriptionKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsDeviceDescriptionKey {
-        let _ = raw_value;
-        platform.never()
+    /// Sets `AppKit.NSDatePicker.textColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor", set))]
+    pub fn set_text_color(&self, value: &NsColor) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSDeviceDescriptionKey.resolution`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "resolution"))]
-    pub fn resolution(platform: Platform) -> NsDeviceDescriptionKey {
-        platform.never()
+    /// `AppKit.NSDatePicker.datePickerMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "datePickerMode"))]
+    pub fn date_picker_mode(&self) -> NsDatePickerMode {
+        match self.absent {}
     }
 
-    /// `AppKit.NSDeviceDescriptionKey.colorSpaceName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "colorSpaceName"))]
-    pub fn color_space_name(platform: Platform) -> NsDeviceDescriptionKey {
-        platform.never()
+    /// Sets `AppKit.NSDatePicker.datePickerMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "datePickerMode", set))]
+    pub fn set_date_picker_mode(&self, value: NsDatePickerMode) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSDeviceDescriptionKey.bitsPerSample`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bitsPerSample"))]
-    pub fn bits_per_sample(platform: Platform) -> NsDeviceDescriptionKey {
-        platform.never()
+    /// `AppKit.NSDatePicker.datePickerElements`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "datePickerElements"))]
+    pub fn date_picker_elements(&self) -> NsDatePickerElementFlags {
+        match self.absent {}
     }
 
-    /// `AppKit.NSDeviceDescriptionKey.isScreen`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isScreen"))]
-    pub fn is_screen(platform: Platform) -> NsDeviceDescriptionKey {
-        platform.never()
+    /// Sets `AppKit.NSDatePicker.datePickerElements`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "datePickerElements", set))]
+    pub fn set_date_picker_elements(&self, value: NsDatePickerElementFlags) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSDeviceDescriptionKey.isPrinter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isPrinter"))]
-    pub fn is_printer(platform: Platform) -> NsDeviceDescriptionKey {
-        platform.never()
+    /// `AppKit.NSDatePicker.calendar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar"))]
+    pub fn calendar(&self) -> Option<Calendar> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSDeviceDescriptionKey.size`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "size"))]
-    pub fn size(platform: Platform) -> NsDeviceDescriptionKey {
-        platform.never()
+    /// Sets `AppKit.NSDatePicker.calendar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar", set))]
+    pub fn set_calendar(&self, value: Option<&Calendar>) {
+        let _ = value;
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSDictionaryController`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSDictionaryController")
-)]
-pub struct NsDictionaryController {
-    pub(crate) absent: Absent,
-}
+    /// `AppKit.NSDatePicker.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
+    pub fn locale(&self) -> Option<Locale> {
+        match self.absent {}
+    }
 
-impl Clone for NsDictionaryController {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// Sets `AppKit.NSDatePicker.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
+    pub fn set_locale(&self, value: Option<&Locale>) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsDictionaryController {
-    /// The value as a `AppKit.NSArrayController`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_array_controller(&self) -> NsArrayController {
+impl NsDatePicker {
+    /// `AppKit.NSDatePicker.timeZone`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone"))]
+    pub fn time_zone(&self) -> Option<TimeZone> {
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSObjectController`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object_controller(&self) -> NsObjectController {
+    /// Sets `AppKit.NSDatePicker.timeZone`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone", set))]
+    pub fn set_time_zone(&self, value: Option<&TimeZone>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSController`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_controller(&self) -> NsController {
+    /// `AppKit.NSDatePicker.dateValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateValue"))]
+    pub fn date_value(&self) -> Date {
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// Sets `AppKit.NSDatePicker.dateValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateValue", set))]
+    pub fn set_date_value(&self, value: &Date) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSDictionaryController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsDictionaryController> {
-        let _ = object;
-        None
+    /// `AppKit.NSDatePicker.timeInterval`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeInterval"))]
+    pub fn time_interval(&self) -> f64 {
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsDictionaryController) -> bool {
-        let _ = other;
+    /// Sets `AppKit.NSDatePicker.timeInterval`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeInterval", set))]
+    pub fn set_time_interval(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDatePicker.minDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minDate"))]
+    pub fn min_date(&self) -> Option<Date> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSDatePicker.minDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minDate", set))]
+    pub fn set_min_date(&self, value: Option<&Date>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDatePicker.maxDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxDate"))]
+    pub fn max_date(&self) -> Option<Date> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSDatePicker.maxDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxDate", set))]
+    pub fn set_max_date(&self, value: Option<&Date>) {
+        let _ = value;
         match self.absent {}
     }
 }

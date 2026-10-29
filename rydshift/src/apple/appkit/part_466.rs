@@ -3,226 +3,216 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextView {
-    /// `AppKit.NSTextView.invalidateTextContainerOrigin()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "invalidateTextContainerOrigin()")
-    )]
-    pub fn invalidate_text_container_origin(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.layoutManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutManager"))]
-    pub fn layout_manager(&self) -> Option<NsLayoutManager> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.textStorage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textStorage"))]
-    pub fn text_storage(&self) -> Option<NsTextStorage> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.textLayoutManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textLayoutManager"))]
-    pub fn text_layout_manager(&self) -> Option<NsTextLayoutManager> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.textContentStorage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContentStorage"))]
-    pub fn text_content_storage(&self) -> Option<NsTextContentStorage> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.setConstrainedFrameSize(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setConstrainedFrameSize(_:)"))]
-    pub fn set_constrained_frame_size(&self, desired_size: CgSize) {
-        let _ = desired_size;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.setAlignment(_:range:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAlignment(_:range:)"))]
-    pub fn set_alignment(&self, alignment: NsTextAlignment, range: NsRange) {
-        let _ = (alignment, range);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.setBaseWritingDirection(_:range:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setBaseWritingDirection(_:range:)")
-    )]
-    pub fn set_base_writing_direction(
-        &self,
-        writing_direction: NsWritingDirection,
+impl NsTextLineFragment {
+    /// `AppKit.NSTextLineFragment.init(attributedString:range:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(attributedString:range:)"))]
+    pub fn with_attributed_string_range(
+        platform: Platform,
+        attributed_string: &NsAttributedString,
         range: NsRange,
-    ) {
-        let _ = (writing_direction, range);
+    ) -> NsTextLineFragment {
+        let _ = (attributed_string, range);
+        platform.never()
+    }
+
+    /// `AppKit.NSTextLineFragment.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, a_decoder: &NsCoder) -> Option<NsTextLineFragment> {
+        let _ = a_decoder;
+        platform.never()
+    }
+
+    /// `AppKit.NSTextLineFragment.attributedString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedString"))]
+    pub fn attributed_string(&self) -> NsAttributedString {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.turnOffKerning(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "turnOffKerning(_:)"))]
-    pub fn turn_off_kerning(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSTextLineFragment.characterRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "characterRange"))]
+    pub fn character_range(&self) -> NsRange {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.tightenKerning(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tightenKerning(_:)"))]
-    pub fn tighten_kerning(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-}
-
-impl NsTextView {
-    /// `AppKit.NSTextView.loosenKerning(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "loosenKerning(_:)"))]
-    pub fn loosen_kerning(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSTextLineFragment.typographicBounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "typographicBounds"))]
+    pub fn typographic_bounds(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.useStandardKerning(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "useStandardKerning(_:)"))]
-    pub fn use_standard_kerning(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSTextLineFragment.glyphOrigin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "glyphOrigin"))]
+    pub fn glyph_origin(&self) -> CgPoint {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.turnOffLigatures(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "turnOffLigatures(_:)"))]
-    pub fn turn_off_ligatures(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSTextLineFragment.draw(at:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(at:in:)"))]
+    pub fn draw(&self, point: CgPoint, context: &CgContext) {
+        let _ = (point, context);
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.useStandardLigatures(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "useStandardLigatures(_:)"))]
-    pub fn use_standard_ligatures(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSTextLineFragment.locationForCharacter(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "locationForCharacter(at:)"))]
+    pub fn location_for_character(&self, index: isize) -> CgPoint {
+        let _ = index;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.useAllLigatures(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "useAllLigatures(_:)"))]
-    pub fn use_all_ligatures(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSTextLineFragment.characterIndex(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterIndex(for:)"))]
+    pub fn character_index(&self, point: CgPoint) -> isize {
+        let _ = point;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.raiseBaseline(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "raiseBaseline(_:)"))]
-    pub fn raise_baseline(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.lowerBaseline(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "lowerBaseline(_:)"))]
-    pub fn lower_baseline(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.outline(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "outline(_:)"))]
-    pub fn outline(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.performFindPanelAction(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performFindPanelAction(_:)"))]
-    pub fn perform_find_panel_action(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.alignJustified(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "alignJustified(_:)"))]
-    pub fn align_justified(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-}
-
-impl NsTextView {
-    /// `AppKit.NSTextView.changeColor(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "changeColor(_:)"))]
-    pub fn change_color(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.changeAttributes(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "changeAttributes(_:)"))]
-    pub fn change_attributes(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.changeDocumentBackgroundColor(_:)`.
+    /// `AppKit.NSTextLineFragment.fractionOfDistanceThroughGlyph(for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "changeDocumentBackgroundColor(_:)")
+        rydshift_tool::apple(method = "fractionOfDistanceThroughGlyph(for:)")
     )]
-    pub fn change_document_background_color(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn fraction_of_distance_through_glyph(&self, point: CgPoint) -> f64 {
+        let _ = point;
+        match self.absent {}
+    }
+}
+
+impl NsTextLineFragment {
+    /// `AppKit.NSTextLineFragment.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.orderFrontSpacingPanel(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFrontSpacingPanel(_:)"))]
-    pub fn order_front_spacing_panel(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSTextLineFragment.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSTextList`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTextList"))]
+pub struct NsTextList {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsTextList {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsTextList {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.orderFrontLinkPanel(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFrontLinkPanel(_:)"))]
-    pub fn order_front_link_panel(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// The value, where `object` is a `AppKit.NSTextList`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsTextList> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsTextList) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsTextList {
+    /// `AppKit.NSTextList.init(markerFormat:options:startingItemNumber:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(markerFormat:options:startingItemNumber:)")
+    )]
+    pub fn with_marker_format_options_starting_item_number(
+        platform: Platform,
+        marker_format: &NsTextListMarkerFormat,
+        options: NsTextListOptions,
+        starting_item_number: isize,
+    ) -> NsTextList {
+        let _ = (marker_format, options, starting_item_number);
+        platform.never()
+    }
+
+    /// `AppKit.NSTextList.init(markerFormat:options:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(markerFormat:options:)"))]
+    pub fn with_marker_format_options(
+        platform: Platform,
+        marker_format: &NsTextListMarkerFormat,
+        options: isize,
+    ) -> NsTextList {
+        let _ = (marker_format, options);
+        platform.never()
+    }
+
+    /// `AppKit.NSTextList.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextList> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `AppKit.NSTextList.markerFormat`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "markerFormat"))]
+    pub fn marker_format(&self) -> NsTextListMarkerFormat {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.orderFrontListPanel(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFrontListPanel(_:)"))]
-    pub fn order_front_list_panel(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSTextList.listOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "listOptions"))]
+    pub fn list_options(&self) -> NsTextListOptions {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.orderFrontTablePanel(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFrontTablePanel(_:)"))]
-    pub fn order_front_table_panel(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSTextList.startingItemNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startingItemNumber"))]
+    pub fn starting_item_number(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.rulerView(_:didMove:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:didMove:)"))]
-    pub fn ruler_view_did_move(&self, ruler: &NsRulerView, marker: &NsRulerMarker) {
-        let _ = (ruler, marker);
+    /// Sets `AppKit.NSTextList.startingItemNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startingItemNumber", set))]
+    pub fn set_starting_item_number(&self, value: isize) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.rulerView(_:didRemove:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:didRemove:)"))]
-    pub fn ruler_view_did_remove(&self, ruler: &NsRulerView, marker: &NsRulerMarker) {
-        let _ = (ruler, marker);
+    /// `AppKit.NSTextList.isOrdered`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOrdered"))]
+    pub fn is_ordered(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.rulerView(_:didAdd:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:didAdd:)"))]
-    pub fn ruler_view_did_add(&self, ruler: &NsRulerView, marker: &NsRulerMarker) {
-        let _ = (ruler, marker);
+    /// `AppKit.NSTextList.marker(forItemNumber:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "marker(forItemNumber:)"))]
+    pub fn marker(&self, item_number: isize) -> String {
+        let _ = item_number;
         match self.absent {}
+    }
+
+    /// `AppKit.NSTextList.includesTextListMarkers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "includesTextListMarkers",
+            available = "macOS 26.0"
+        )
+    )]
+    pub fn includes_text_list_markers(platform: Platform, since: SinceMacos26_0) -> bool {
+        let _ = since;
+        platform.never()
     }
 }

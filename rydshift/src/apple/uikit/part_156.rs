@@ -3,236 +3,192 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiControl {
-    /// `UIKit.UIControl.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiControl {
-        let _ = frame;
-        main.never()
-    }
-
-    /// `UIKit.UIControl.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiControl> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UIControl.init(frame:primaryAction:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
-    pub fn with_frame_primary_action(
-        main: MainThread,
-        frame: CgRect,
-        primary_action: Option<&UiAction>,
-    ) -> UiControl {
-        let _ = (frame, primary_action);
-        main.never()
-    }
-
-    /// `UIKit.UIControl.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
-    pub fn is_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIControl.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
-    pub fn set_is_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.isSelected`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected"))]
-    pub fn is_selected(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIControl.isSelected`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected", set))]
-    pub fn set_is_selected(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.isHighlighted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted"))]
-    pub fn is_highlighted(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIControl.isHighlighted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted", set))]
-    pub fn set_is_highlighted(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.contentVerticalAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentVerticalAlignment"))]
-    pub fn content_vertical_alignment(&self) -> UiControlContentVerticalAlignment {
-        match self.absent {}
-    }
-}
-
-impl UiControl {
-    /// Sets `UIKit.UIControl.contentVerticalAlignment`.
+impl UiContentUnavailableConfigurationImageProperties {
+    /// `UIKit.UIContentUnavailableConfiguration.ImageProperties.preferredSymbolConfiguration`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "contentVerticalAlignment", set)
+        rydshift_tool::apple(property = "preferredSymbolConfiguration")
     )]
-    pub fn set_content_vertical_alignment(&self, value: UiControlContentVerticalAlignment) {
-        let _ = value;
+    pub fn preferred_symbol_configuration(&self) -> Option<UiImageSymbolConfiguration> {
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.contentHorizontalAlignment`.
+    /// Sets `UIKit.UIContentUnavailableConfiguration.ImageProperties.preferredSymbolConfiguration`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "contentHorizontalAlignment")
+        rydshift_tool::apple(property = "preferredSymbolConfiguration", set)
     )]
-    pub fn content_horizontal_alignment(&self) -> UiControlContentHorizontalAlignment {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIControl.contentHorizontalAlignment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "contentHorizontalAlignment", set)
-    )]
-    pub fn set_content_horizontal_alignment(&self, value: UiControlContentHorizontalAlignment) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.effectiveContentHorizontalAlignment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "effectiveContentHorizontalAlignment")
-    )]
-    pub fn effective_content_horizontal_alignment(&self) -> UiControlContentHorizontalAlignment {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.state`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
-    pub fn state(&self) -> UiControlState {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.isTracking`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTracking"))]
-    pub fn is_tracking(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.isTouchInside`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTouchInside"))]
-    pub fn is_touch_inside(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.beginTracking(_:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginTracking(_:with:)"))]
-    pub fn begin_tracking(&self, touch: &UiTouch, event: Option<&UiEvent>) -> bool {
-        let _ = (touch, event);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.continueTracking(_:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "continueTracking(_:with:)"))]
-    pub fn continue_tracking(&self, touch: &UiTouch, event: Option<&UiEvent>) -> bool {
-        let _ = (touch, event);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.endTracking(_:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endTracking(_:with:)"))]
-    pub fn end_tracking(&self, touch: Option<&UiTouch>, event: Option<&UiEvent>) {
-        let _ = (touch, event);
-        match self.absent {}
-    }
-}
-
-impl UiControl {
-    /// `UIKit.UIControl.cancelTracking(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancelTracking(with:)"))]
-    pub fn cancel_tracking(&self, event: Option<&UiEvent>) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.addAction(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addAction(_:for:)"))]
-    pub fn add_action(&self, action: &UiAction, control_events: UiControlEvent) {
-        let _ = (action, control_events);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.removeAction(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAction(_:for:)"))]
-    pub fn remove_action_for(&self, action: &UiAction, control_events: UiControlEvent) {
-        let _ = (action, control_events);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.removeAction(identifiedBy:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "removeAction(identifiedBy:for:)")
-    )]
-    pub fn remove_action_identified_by_for(
-        &self,
-        action_identifier: &UiActionIdentifier,
-        control_events: UiControlEvent,
+    pub fn set_preferred_symbol_configuration(
+        &mut self,
+        value: Option<&UiImageSymbolConfiguration>,
     ) {
-        let _ = (action_identifier, control_events);
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.performPrimaryAction()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performPrimaryAction()"))]
-    pub fn perform_primary_action(&self) {
+    /// `UIKit.UIContentUnavailableConfiguration.ImageProperties.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
+    pub fn tint_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.allControlEvents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allControlEvents"))]
-    pub fn all_control_events(&self) -> UiControlEvent {
+    /// Sets `UIKit.UIContentUnavailableConfiguration.ImageProperties.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
+    pub fn set_tint_color(&mut self, value: Option<&UiColor>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.actions(forTarget:forControlEvent:)`.
+    /// `UIKit.UIContentUnavailableConfiguration.ImageProperties.cornerRadius`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cornerRadius"))]
+    pub fn corner_radius(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.ImageProperties.cornerRadius`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cornerRadius", set))]
+    pub fn set_corner_radius(&mut self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.ImageProperties.maximumSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumSize"))]
+    pub fn maximum_size(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.ImageProperties.maximumSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumSize", set))]
+    pub fn set_maximum_size(&mut self, value: CgSize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.ImageProperties.accessibilityIgnoresInvertColors`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "actions(forTarget:forControlEvent:)")
+        rydshift_tool::apple(property = "accessibilityIgnoresInvertColors")
     )]
-    pub fn actions(
-        &self,
-        target: Option<&NsObject>,
-        control_event: UiControlEvent,
-    ) -> Option<Vec<String>> {
-        let _ = (target, control_event);
+    pub fn accessibility_ignores_invert_colors(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.sendAction(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendAction(_:)"))]
-    pub fn send_action(&self, action: &UiAction) {
-        let _ = action;
+    /// Sets `UIKit.UIContentUnavailableConfiguration.ImageProperties.accessibilityIgnoresInvertColors`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "accessibilityIgnoresInvertColors", set)
+    )]
+    pub fn set_accessibility_ignores_invert_colors(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl UiContentUnavailableConfigurationImageProperties {
+    /// `UIKit.UIContentUnavailableConfiguration.ImageProperties.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.sendActions(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendActions(for:)"))]
-    pub fn send_actions(&self, control_events: UiControlEvent) {
-        let _ = control_events;
+    /// `UIKit.UIContentUnavailableConfiguration.ImageProperties.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.contextMenuInteraction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contextMenuInteraction"))]
-    pub fn context_menu_interaction(&self) -> Option<UiContextMenuInteraction> {
+    /// `UIKit.UIContentUnavailableConfiguration.ImageProperties.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UIContentUnavailableConfigurationState`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIContentUnavailableConfigurationState")
+)]
+pub struct UiContentUnavailableConfigurationState {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiContentUnavailableConfigurationState {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiContentUnavailableConfigurationState {
+    /// `UIKit.UIContentUnavailableConfigurationState.traitCollection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitCollection"))]
+    pub fn trait_collection(&self) -> UiTraitCollection {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfigurationState.traitCollection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitCollection", set))]
+    pub fn set_trait_collection(&mut self, value: &UiTraitCollection) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfigurationState.searchText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchText"))]
+    pub fn search_text(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfigurationState.searchText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchText", set))]
+    pub fn set_search_text(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfigurationState.init(traitCollection:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(traitCollection:)"))]
+    pub fn with_trait_collection(
+        platform: Platform,
+        trait_collection: &UiTraitCollection,
+    ) -> UiContentUnavailableConfigurationState {
+        let _ = trait_collection;
+        platform.never()
+    }
+
+    /// `UIKit.UIContentUnavailableConfigurationState.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfigurationState.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfigurationState.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UIContentUnavailableConfiguration.TextProperties`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIContentUnavailableConfiguration.TextProperties")
+)]
+pub struct UiContentUnavailableConfigurationTextProperties {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiContentUnavailableConfigurationTextProperties {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

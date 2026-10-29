@@ -4,76 +4,47 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiButtonConfiguration {
-    /// Sets `UIKit.UIButton.Configuration.attributedSubtitle`.
+    /// Sets `UIKit.UIButton.Configuration.baseBackgroundColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "attributedSubtitle", set, main_actor)
+        rydshift_tool::apple(property = "baseBackgroundColor", set, main_actor)
     )]
-    pub fn set_attributed_subtitle(&mut self, main: MainThread, value: Option<&AttributedString>) {
+    pub fn set_base_background_color(&mut self, main: MainThread, value: Option<&UiColor>) {
         let _ = value;
         main.never()
     }
 
-    /// `UIKit.UIButton.Configuration.subtitleTextAttributesTransformer`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "subtitleTextAttributesTransformer", main_actor)
-    )]
-    pub fn subtitle_text_attributes_transformer(
-        &self,
-        main: MainThread,
-    ) -> Option<UiConfigurationTextAttributesTransformer> {
+    /// `UIKit.UIButton.Configuration.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", main_actor))]
+    pub fn image(&self, main: MainThread) -> Option<UiImage> {
         main.never()
     }
 
-    /// Sets `UIKit.UIButton.Configuration.subtitleTextAttributesTransformer`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "subtitleTextAttributesTransformer", set, main_actor)
-    )]
-    pub fn set_subtitle_text_attributes_transformer(
-        &mut self,
-        main: MainThread,
-        value: Option<&UiConfigurationTextAttributesTransformer>,
-    ) {
+    /// Sets `UIKit.UIButton.Configuration.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set, main_actor))]
+    pub fn set_image(&mut self, main: MainThread, value: Option<&UiImage>) {
         let _ = value;
         main.never()
     }
 
-    /// `UIKit.UIButton.Configuration.indicator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indicator", main_actor))]
-    pub fn indicator(&self, main: MainThread) -> UiButtonConfigurationIndicator {
-        main.never()
-    }
-
-    /// Sets `UIKit.UIButton.Configuration.indicator`.
+    /// `UIKit.UIButton.Configuration.imageColorTransformer`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "indicator", set, main_actor)
+        rydshift_tool::apple(property = "imageColorTransformer", main_actor)
     )]
-    pub fn set_indicator(&mut self, main: MainThread, value: UiButtonConfigurationIndicator) {
-        let _ = value;
-        main.never()
-    }
-
-    /// `UIKit.UIButton.Configuration.indicatorColorTransformer`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "indicatorColorTransformer", main_actor)
-    )]
-    pub fn indicator_color_transformer(
+    pub fn image_color_transformer(
         &self,
         main: MainThread,
     ) -> Option<UiConfigurationColorTransformer> {
         main.never()
     }
 
-    /// Sets `UIKit.UIButton.Configuration.indicatorColorTransformer`.
+    /// Sets `UIKit.UIButton.Configuration.imageColorTransformer`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "indicatorColorTransformer", set, main_actor)
+        rydshift_tool::apple(property = "imageColorTransformer", set, main_actor)
     )]
-    pub fn set_indicator_color_transformer(
+    pub fn set_image_color_transformer(
         &mut self,
         main: MainThread,
         value: Option<&UiConfigurationColorTransformer>,
@@ -82,123 +53,156 @@ impl UiButtonConfiguration {
         main.never()
     }
 
-    /// `UIKit.UIButton.Configuration.contentInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentInsets", main_actor))]
-    pub fn content_insets(&self, main: MainThread) -> NsDirectionalEdgeInsets {
-        main.never()
-    }
-
-    /// Sets `UIKit.UIButton.Configuration.contentInsets`.
+    /// `UIKit.UIButton.Configuration.preferredSymbolConfigurationForImage`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "contentInsets", set, main_actor)
+        rydshift_tool::apple(property = "preferredSymbolConfigurationForImage", main_actor)
     )]
-    pub fn set_content_insets(&mut self, main: MainThread, value: NsDirectionalEdgeInsets) {
-        let _ = value;
+    pub fn preferred_symbol_configuration_for_image(
+        &self,
+        main: MainThread,
+    ) -> Option<UiImageSymbolConfiguration> {
         main.never()
     }
 
-    /// `UIKit.UIButton.Configuration.setDefaultContentInsets()`.
+    /// Sets `UIKit.UIButton.Configuration.preferredSymbolConfigurationForImage`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setDefaultContentInsets()", main_actor)
+        rydshift_tool::apple(property = "preferredSymbolConfigurationForImage", set, main_actor)
     )]
-    pub fn set_default_content_insets(&mut self, main: MainThread) {
-        main.never()
-    }
-}
-
-impl UiButtonConfiguration {
-    /// `UIKit.UIButton.Configuration.imagePlacement`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "imagePlacement", main_actor)
-    )]
-    pub fn image_placement(&self, main: MainThread) -> NsDirectionalRectEdge {
-        main.never()
-    }
-
-    /// Sets `UIKit.UIButton.Configuration.imagePlacement`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "imagePlacement", set, main_actor)
-    )]
-    pub fn set_image_placement(&mut self, main: MainThread, value: NsDirectionalRectEdge) {
-        let _ = value;
-        main.never()
-    }
-
-    /// `UIKit.UIButton.Configuration.imagePadding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imagePadding", main_actor))]
-    pub fn image_padding(&self, main: MainThread) -> f64 {
-        main.never()
-    }
-
-    /// Sets `UIKit.UIButton.Configuration.imagePadding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "imagePadding", set, main_actor)
-    )]
-    pub fn set_image_padding(&mut self, main: MainThread, value: f64) {
-        let _ = value;
-        main.never()
-    }
-
-    /// `UIKit.UIButton.Configuration.titlePadding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titlePadding", main_actor))]
-    pub fn title_padding(&self, main: MainThread) -> f64 {
-        main.never()
-    }
-
-    /// Sets `UIKit.UIButton.Configuration.titlePadding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "titlePadding", set, main_actor)
-    )]
-    pub fn set_title_padding(&mut self, main: MainThread, value: f64) {
-        let _ = value;
-        main.never()
-    }
-
-    /// `UIKit.UIButton.Configuration.titleAlignment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "titleAlignment", main_actor)
-    )]
-    pub fn title_alignment(&self, main: MainThread) -> UiButtonConfigurationTitleAlignment {
-        main.never()
-    }
-
-    /// Sets `UIKit.UIButton.Configuration.titleAlignment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "titleAlignment", set, main_actor)
-    )]
-    pub fn set_title_alignment(
+    pub fn set_preferred_symbol_configuration_for_image(
         &mut self,
         main: MainThread,
-        value: UiButtonConfigurationTitleAlignment,
+        value: Option<&UiImageSymbolConfiguration>,
     ) {
         let _ = value;
         main.never()
     }
 
-    /// `UIKit.UIButton.Configuration.automaticallyUpdateForSelection`.
+    /// `UIKit.UIButton.Configuration.showsActivityIndicator`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "automaticallyUpdateForSelection", main_actor)
+        rydshift_tool::apple(property = "showsActivityIndicator", main_actor)
     )]
-    pub fn automatically_update_for_selection(&self, main: MainThread) -> bool {
+    pub fn shows_activity_indicator(&self, main: MainThread) -> bool {
         main.never()
     }
 
-    /// Sets `UIKit.UIButton.Configuration.automaticallyUpdateForSelection`.
+    /// Sets `UIKit.UIButton.Configuration.showsActivityIndicator`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "automaticallyUpdateForSelection", set, main_actor)
+        rydshift_tool::apple(property = "showsActivityIndicator", set, main_actor)
     )]
-    pub fn set_automatically_update_for_selection(&mut self, main: MainThread, value: bool) {
+    pub fn set_shows_activity_indicator(&mut self, main: MainThread, value: bool) {
         let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.activityIndicatorColorTransformer`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "activityIndicatorColorTransformer", main_actor)
+    )]
+    pub fn activity_indicator_color_transformer(
+        &self,
+        main: MainThread,
+    ) -> Option<UiConfigurationColorTransformer> {
+        main.never()
+    }
+}
+
+impl UiButtonConfiguration {
+    /// Sets `UIKit.UIButton.Configuration.activityIndicatorColorTransformer`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "activityIndicatorColorTransformer", set, main_actor)
+    )]
+    pub fn set_activity_indicator_color_transformer(
+        &mut self,
+        main: MainThread,
+        value: Option<&UiConfigurationColorTransformer>,
+    ) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", main_actor))]
+    pub fn title(&self, main: MainThread) -> Option<String> {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set, main_actor))]
+    pub fn set_title(&mut self, main: MainThread, value: Option<&str>) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.attributedTitle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "attributedTitle", main_actor)
+    )]
+    pub fn attributed_title(&self, main: MainThread) -> Option<AttributedString> {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.attributedTitle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "attributedTitle", set, main_actor)
+    )]
+    pub fn set_attributed_title(&mut self, main: MainThread, value: Option<&AttributedString>) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.titleTextAttributesTransformer`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "titleTextAttributesTransformer", main_actor)
+    )]
+    pub fn title_text_attributes_transformer(
+        &self,
+        main: MainThread,
+    ) -> Option<UiConfigurationTextAttributesTransformer> {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.titleTextAttributesTransformer`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "titleTextAttributesTransformer", set, main_actor)
+    )]
+    pub fn set_title_text_attributes_transformer(
+        &mut self,
+        main: MainThread,
+        value: Option<&UiConfigurationTextAttributesTransformer>,
+    ) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.subtitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle", main_actor))]
+    pub fn subtitle(&self, main: MainThread) -> Option<String> {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.subtitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle", set, main_actor))]
+    pub fn set_subtitle(&mut self, main: MainThread, value: Option<&str>) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.attributedSubtitle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "attributedSubtitle", main_actor)
+    )]
+    pub fn attributed_subtitle(&self, main: MainThread) -> Option<AttributedString> {
         main.never()
     }
 }

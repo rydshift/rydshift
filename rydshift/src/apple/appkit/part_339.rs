@@ -3,211 +3,228 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsSavePanel {
-    /// `AppKit.NSSavePanel.url`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
-    pub fn url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSavePanel.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
-    pub fn identifier(&self) -> Option<NsUserInterfaceItemIdentifier> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSavePanel.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
-    pub fn set_identifier(&self, value: Option<&NsUserInterfaceItemIdentifier>) {
+impl NsRuleEditor {
+    /// Sets `AppKit.NSRuleEditor.isEditable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable", set))]
+    pub fn set_is_editable(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSavePanel.directoryURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "directoryURL"))]
-    pub fn directory_url(&self) -> Option<Url> {
+    /// `AppKit.NSRuleEditor.canRemoveAllRows`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canRemoveAllRows"))]
+    pub fn can_remove_all_rows(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSSavePanel.directoryURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "directoryURL", set))]
-    pub fn set_directory_url(&self, value: Option<&Url>) {
+    /// Sets `AppKit.NSRuleEditor.canRemoveAllRows`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canRemoveAllRows", set))]
+    pub fn set_can_remove_all_rows(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSavePanel.allowsOtherFileTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsOtherFileTypes"))]
-    pub fn allows_other_file_types(&self) -> bool {
+    /// `AppKit.NSRuleEditor.predicate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "predicate"))]
+    pub fn predicate(&self) -> Option<NsPredicate> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSSavePanel.allowsOtherFileTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsOtherFileTypes", set))]
-    pub fn set_allows_other_file_types(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSRuleEditor.reloadPredicate()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadPredicate()"))]
+    pub fn reload_predicate(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSSavePanel.accessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView"))]
-    pub fn accessory_view(&self) -> Option<NsView> {
+    /// `AppKit.NSRuleEditor.predicate(forRow:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "predicate(forRow:)"))]
+    pub fn predicate_for_row(&self, row: isize) -> Option<NsPredicate> {
+        let _ = row;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSSavePanel.accessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView", set))]
-    pub fn set_accessory_view(&self, value: Option<&NsView>) {
-        let _ = value;
+    /// `AppKit.NSRuleEditor.numberOfRows`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfRows"))]
+    pub fn number_of_rows(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSSavePanel.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyNsOpenSavePanelDelegate> {
+    /// `AppKit.NSRuleEditor.subrowIndexes(forRow:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "subrowIndexes(forRow:)"))]
+    pub fn subrow_indexes(&self, row_index: isize) -> IndexSet {
+        let _ = row_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRuleEditor.row(forDisplayValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "row(forDisplayValue:)"))]
+    pub fn row(&self, display_value: &NsObject) -> isize {
+        let _ = display_value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRuleEditor.rowType(forRow:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rowType(forRow:)"))]
+    pub fn row_type(&self, row_index: isize) -> NsRuleEditorRowType {
+        let _ = row_index;
         match self.absent {}
     }
 }
 
-impl NsSavePanel {
-    /// Sets `AppKit.NSSavePanel.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyNsOpenSavePanelDelegate>) {
-        let _ = value;
+impl NsRuleEditor {
+    /// `AppKit.NSRuleEditor.parentRow(forRow:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "parentRow(forRow:)"))]
+    pub fn parent_row(&self, row_index: isize) -> isize {
+        let _ = row_index;
         match self.absent {}
     }
 
-    /// `AppKit.NSSavePanel.isExpanded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExpanded"))]
-    pub fn is_expanded(&self) -> bool {
+    /// `AppKit.NSRuleEditor.addRow(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addRow(_:)"))]
+    pub fn add_row(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSSavePanel.canCreateDirectories`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canCreateDirectories"))]
-    pub fn can_create_directories(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSavePanel.canCreateDirectories`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canCreateDirectories", set))]
-    pub fn set_can_create_directories(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSavePanel.canSelectHiddenExtension`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canSelectHiddenExtension"))]
-    pub fn can_select_hidden_extension(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSavePanel.canSelectHiddenExtension`.
+    /// `AppKit.NSRuleEditor.insertRow(at:with:asSubrowOfRow:animate:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "canSelectHiddenExtension", set)
+        rydshift_tool::apple(method = "insertRow(at:with:asSubrowOfRow:animate:)")
     )]
-    pub fn set_can_select_hidden_extension(&self, value: bool) {
-        let _ = value;
+    pub fn insert_row(
+        &self,
+        row_index: isize,
+        row_type: NsRuleEditorRowType,
+        parent_row: isize,
+        should_animate: bool,
+    ) {
+        let _ = (row_index, row_type, parent_row, should_animate);
         match self.absent {}
     }
 
-    /// `AppKit.NSSavePanel.isExtensionHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExtensionHidden"))]
-    pub fn is_extension_hidden(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSavePanel.isExtensionHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExtensionHidden", set))]
-    pub fn set_is_extension_hidden(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSavePanel.treatsFilePackagesAsDirectories`.
+    /// `AppKit.NSRuleEditor.setCriteria(_:andDisplayValues:forRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "treatsFilePackagesAsDirectories")
+        rydshift_tool::apple(method = "setCriteria(_:andDisplayValues:forRowAt:)")
     )]
-    pub fn treats_file_packages_as_directories(&self) -> bool {
+    pub fn set_criteria(&self, criteria: &[&NsObject], values: &[&NsObject], row_index: isize) {
+        let _ = (criteria, values, row_index);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSSavePanel.treatsFilePackagesAsDirectories`.
+    /// `AppKit.NSRuleEditor.removeRow(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeRow(at:)"))]
+    pub fn remove_row(&self, row_index: isize) {
+        let _ = row_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRuleEditor.removeRows(at:includeSubrows:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "treatsFilePackagesAsDirectories", set)
+        rydshift_tool::apple(method = "removeRows(at:includeSubrows:)")
     )]
-    pub fn set_treats_file_packages_as_directories(&self, value: bool) {
+    pub fn remove_rows(&self, row_indexes: &IndexSet, include_subrows: bool) {
+        let _ = (row_indexes, include_subrows);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRuleEditor.selectedRowIndexes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedRowIndexes"))]
+    pub fn selected_row_indexes(&self) -> IndexSet {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRuleEditor.selectRowIndexes(_:byExtendingSelection:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "selectRowIndexes(_:byExtendingSelection:)")
+    )]
+    pub fn select_row_indexes(&self, indexes: &IndexSet, extend: bool) {
+        let _ = (indexes, extend);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRuleEditor.rowTypeKeyPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowTypeKeyPath"))]
+    pub fn row_type_key_path(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSRuleEditor.rowTypeKeyPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowTypeKeyPath", set))]
+    pub fn set_row_type_key_path(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 }
 
-impl NsSavePanel {
-    /// `AppKit.NSSavePanel.prompt`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prompt"))]
-    pub fn prompt(&self) -> Option<String> {
+impl NsRuleEditor {
+    /// `AppKit.NSRuleEditor.subrowsKeyPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subrowsKeyPath"))]
+    pub fn subrows_key_path(&self) -> String {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSSavePanel.prompt`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prompt", set))]
-    pub fn set_prompt(&self, value: Option<&str>) {
+    /// Sets `AppKit.NSRuleEditor.subrowsKeyPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subrowsKeyPath", set))]
+    pub fn set_subrows_key_path(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSavePanel.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> Option<String> {
+    /// `AppKit.NSRuleEditor.criteriaKeyPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "criteriaKeyPath"))]
+    pub fn criteria_key_path(&self) -> String {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSSavePanel.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
-    pub fn set_title(&self, value: Option<&str>) {
+    /// Sets `AppKit.NSRuleEditor.criteriaKeyPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "criteriaKeyPath", set))]
+    pub fn set_criteria_key_path(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSavePanel.nameFieldLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nameFieldLabel"))]
-    pub fn name_field_label(&self) -> Option<String> {
+    /// `AppKit.NSRuleEditor.displayValuesKeyPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayValuesKeyPath"))]
+    pub fn display_values_key_path(&self) -> String {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSSavePanel.nameFieldLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nameFieldLabel", set))]
-    pub fn set_name_field_label(&self, value: Option<&str>) {
+    /// Sets `AppKit.NSRuleEditor.displayValuesKeyPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayValuesKeyPath", set))]
+    pub fn set_display_values_key_path(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSavePanel.nameFieldStringValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nameFieldStringValue"))]
-    pub fn name_field_string_value(&self) -> String {
-        match self.absent {}
+    /// `AppKit.NSRuleEditor.rowsDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "rowsDidChangeNotification")
+    )]
+    pub fn rows_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// Sets `AppKit.NSSavePanel.nameFieldStringValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nameFieldStringValue", set))]
-    pub fn set_name_field_string_value(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSRuleEditor.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsRuleEditor {
+        let _ = frame_rect;
+        main.never()
     }
 
-    /// `AppKit.NSSavePanel.message`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "message"))]
-    pub fn message(&self) -> Option<String> {
-        match self.absent {}
+    /// `AppKit.NSRuleEditor.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsRuleEditor> {
+        let _ = coder;
+        main.never()
     }
 
-    /// Sets `AppKit.NSSavePanel.message`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "message", set))]
-    pub fn set_message(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSRuleEditor.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsRuleEditor {
+        main.never()
     }
 }

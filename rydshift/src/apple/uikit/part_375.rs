@@ -3,232 +3,216 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTableView {
-    /// Sets `UIKit.UITableView.sectionHeaderTopPadding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "sectionHeaderTopPadding", set)
-    )]
-    pub fn set_section_header_top_padding(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
+impl UiSwipeGestureRecognizerDirection {
+    /// `UIKit.UISwipeGestureRecognizer.Direction.right`.
+    pub const RIGHT: UiSwipeGestureRecognizerDirection = UiSwipeGestureRecognizerDirection(1);
 
-    /// `UIKit.UITableView.separatorInset`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorInset"))]
-    pub fn separator_inset(&self) -> UiEdgeInsets {
-        match self.absent {}
-    }
+    /// `UIKit.UISwipeGestureRecognizer.Direction.left`.
+    pub const LEFT: UiSwipeGestureRecognizerDirection = UiSwipeGestureRecognizerDirection(2);
 
-    /// Sets `UIKit.UITableView.separatorInset`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorInset", set))]
-    pub fn set_separator_inset(&self, value: UiEdgeInsets) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UISwipeGestureRecognizer.Direction.up`.
+    pub const UP: UiSwipeGestureRecognizerDirection = UiSwipeGestureRecognizerDirection(4);
 
-    /// `UIKit.UITableView.separatorInsetReference`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorInsetReference"))]
-    pub fn separator_inset_reference(&self) -> UiTableViewSeparatorInsetReference {
-        match self.absent {}
-    }
+    /// `UIKit.UISwipeGestureRecognizer.Direction.down`.
+    pub const DOWN: UiSwipeGestureRecognizerDirection = UiSwipeGestureRecognizerDirection(8);
+}
 
-    /// Sets `UIKit.UITableView.separatorInsetReference`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "separatorInsetReference", set)
-    )]
-    pub fn set_separator_inset_reference(&self, value: UiTableViewSeparatorInsetReference) {
-        let _ = value;
-        match self.absent {}
-    }
+/// `UIKit.UISwitch`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UISwitch", main_actor))]
+pub struct UiSwitch {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// `UIKit.UITableView.selfSizingInvalidation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selfSizingInvalidation"))]
-    pub fn self_sizing_invalidation(&self) -> UiTableViewSelfSizingInvalidation {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.selfSizingInvalidation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "selfSizingInvalidation", set)
-    )]
-    pub fn set_self_sizing_invalidation(&self, value: UiTableViewSelfSizingInvalidation) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.backgroundView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundView"))]
-    pub fn background_view(&self) -> Option<UiView> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.backgroundView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundView", set))]
-    pub fn set_background_view(&self, value: Option<&UiView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.contextMenuInteraction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contextMenuInteraction"))]
-    pub fn context_menu_interaction(&self) -> Option<UiContextMenuInteraction> {
+impl Clone for UiSwitch {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiTableView {
-    /// `UIKit.UITableView.numberOfSections`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfSections"))]
-    pub fn number_of_sections(&self) -> isize {
+impl UiSwitch {
+    /// The value as a `UIKit.UIControl`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_control(&self) -> UiControl {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.numberOfRows(inSection:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "numberOfRows(inSection:)"))]
-    pub fn number_of_rows(&self, section: isize) -> isize {
-        let _ = section;
+    /// The value as a `UIKit.UIView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view(&self) -> UiView {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.rect(forSection:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rect(forSection:)"))]
-    pub fn rect(&self, section: isize) -> CgRect {
-        let _ = section;
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.rectForHeader(inSection:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rectForHeader(inSection:)"))]
-    pub fn rect_for_header(&self, section: isize) -> CgRect {
-        let _ = section;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.rectForFooter(inSection:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rectForFooter(inSection:)"))]
-    pub fn rect_for_footer(&self, section: isize) -> CgRect {
-        let _ = section;
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UISwitch`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiSwitch> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UITableView.rectForRow(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rectForRow(at:)"))]
-    pub fn rect_for_row(&self, index_path: &IndexPath) -> CgRect {
-        let _ = index_path;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.indexPathForRow(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexPathForRow(at:)"))]
-    pub fn index_path_for_row(&self, point: CgPoint) -> Option<IndexPath> {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.indexPath(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexPath(for:)"))]
-    pub fn index_path(&self, cell: &UiTableViewCell) -> Option<IndexPath> {
-        let _ = cell;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.indexPathsForRows(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexPathsForRows(in:)"))]
-    pub fn index_paths_for_rows(&self, rect: CgRect) -> Option<Vec<IndexPath>> {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.cellForRow(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cellForRow(at:)"))]
-    pub fn cell_for_row(&self, index_path: &IndexPath) -> Option<UiTableViewCell> {
-        let _ = index_path;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiSwitch) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl UiTableView {
-    /// `UIKit.UITableView.visibleCells`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "visibleCells"))]
-    pub fn visible_cells(&self) -> Vec<UiTableViewCell> {
+impl UiSwitch {
+    /// `UIKit.UISwitch.onTintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "onTintColor"))]
+    pub fn on_tint_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.indexPathsForVisibleRows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexPathsForVisibleRows"))]
-    pub fn index_paths_for_visible_rows(&self) -> Option<Vec<IndexPath>> {
+    /// Sets `UIKit.UISwitch.onTintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "onTintColor", set))]
+    pub fn set_on_tint_color(&self, value: Option<&UiColor>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.headerView(forSection:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "headerView(forSection:)"))]
-    pub fn header_view(&self, section: isize) -> Option<UiTableViewHeaderFooterView> {
-        let _ = section;
+    /// `UIKit.UISwitch.thumbTintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "thumbTintColor"))]
+    pub fn thumb_tint_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.footerView(forSection:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "footerView(forSection:)"))]
-    pub fn footer_view(&self, section: isize) -> Option<UiTableViewHeaderFooterView> {
-        let _ = section;
+    /// Sets `UIKit.UISwitch.thumbTintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "thumbTintColor", set))]
+    pub fn set_thumb_tint_color(&self, value: Option<&UiColor>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.scrollToRow(at:at:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollToRow(at:at:animated:)")
-    )]
-    pub fn scroll_to_row(
-        &self,
-        index_path: &IndexPath,
-        scroll_position: UiTableViewScrollPosition,
-        animated: bool,
-    ) {
-        let _ = (index_path, scroll_position, animated);
+    /// `UIKit.UISwitch.onImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "onImage"))]
+    pub fn on_image(&self) -> Option<UiImage> {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.scrollToNearestSelectedRow(at:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollToNearestSelectedRow(at:animated:)")
-    )]
-    pub fn scroll_to_nearest_selected_row(
-        &self,
-        scroll_position: UiTableViewScrollPosition,
-        animated: bool,
-    ) {
-        let _ = (scroll_position, animated);
+    /// Sets `UIKit.UISwitch.onImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "onImage", set))]
+    pub fn set_on_image(&self, value: Option<&UiImage>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.beginUpdates()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginUpdates()"))]
-    pub fn begin_updates(&self) {
+    /// `UIKit.UISwitch.offImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "offImage"))]
+    pub fn off_image(&self) -> Option<UiImage> {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.endUpdates()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endUpdates()"))]
-    pub fn end_updates(&self) {
+    /// Sets `UIKit.UISwitch.offImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "offImage", set))]
+    pub fn set_off_image(&self, value: Option<&UiImage>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.insertSections(_:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertSections(_:with:)"))]
-    pub fn insert_sections(&self, sections: &IndexSet, animation: UiTableViewRowAnimation) {
-        let _ = (sections, animation);
+    /// `UIKit.UISwitch.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.deleteSections(_:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteSections(_:with:)"))]
-    pub fn delete_sections(&self, sections: &IndexSet, animation: UiTableViewRowAnimation) {
-        let _ = (sections, animation);
+    /// Sets `UIKit.UISwitch.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
+    pub fn set_title(&self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 }
+
+impl UiSwitch {
+    /// `UIKit.UISwitch.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
+    pub fn style(&self) -> UiSwitchStyle {
+        match self.absent {}
+    }
+
+    /// `UIKit.UISwitch.preferredStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredStyle"))]
+    pub fn preferred_style(&self) -> UiSwitchStyle {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISwitch.preferredStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredStyle", set))]
+    pub fn set_preferred_style(&self, value: UiSwitchStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISwitch.isOn`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOn"))]
+    pub fn is_on(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISwitch.isOn`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOn", set))]
+    pub fn set_is_on(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISwitch.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiSwitch {
+        let _ = frame;
+        main.never()
+    }
+
+    /// `UIKit.UISwitch.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiSwitch> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UISwitch.setOn(_:animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setOn(_:animated:)"))]
+    pub fn set_on(&self, on: bool, animated: bool) {
+        let _ = (on, animated);
+        match self.absent {}
+    }
+
+    /// `UIKit.UISwitch.init(frame:primaryAction:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
+    pub fn with_frame_primary_action(
+        main: MainThread,
+        frame: CgRect,
+        primary_action: Option<&UiAction>,
+    ) -> UiSwitch {
+        let _ = (frame, primary_action);
+        main.never()
+    }
+
+    /// `UIKit.UISwitch.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiSwitch {
+        main.never()
+    }
+}
+
+/// `UIKit.UISwitch.Style`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UISwitch.Style"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiSwitchStyle(pub isize);

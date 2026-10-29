@@ -4,175 +4,221 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsMenuItem {
-    /// `AppKit.NSMenuItem.setAccessibilityHelp(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHelp(_:)"))]
-    pub fn set_accessibility_help(&self, accessibility_help: Option<&str>) {
-        let _ = accessibility_help;
+    /// Sets `AppKit.NSMenuItem.submenu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "submenu", set))]
+    pub fn set_submenu(&self, value: Option<&NsMenu>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.accessibilityFilename()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFilename()"))]
-    pub fn accessibility_filename(&self) -> Option<String> {
+    /// `AppKit.NSMenuItem.parent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parent"))]
+    pub fn parent(&self) -> Option<NsMenuItem> {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.setAccessibilityFilename(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityFilename(_:)")
-    )]
-    pub fn set_accessibility_filename(&self, accessibility_filename: Option<&str>) {
-        let _ = accessibility_filename;
+    /// `AppKit.NSMenuItem.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> String {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.isAccessibilityExpanded()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityExpanded()"))]
-    pub fn is_accessibility_expanded(&self) -> bool {
+    /// Sets `AppKit.NSMenuItem.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
+    pub fn set_title(&self, value: &str) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.setAccessibilityExpanded(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityExpanded(_:)")
-    )]
-    pub fn set_accessibility_expanded(&self, accessibility_expanded: bool) {
-        let _ = accessibility_expanded;
+    /// `AppKit.NSMenuItem.attributedTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedTitle"))]
+    pub fn attributed_title(&self) -> Option<NsAttributedString> {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.isAccessibilityEdited()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityEdited()"))]
-    pub fn is_accessibility_edited(&self) -> bool {
+    /// Sets `AppKit.NSMenuItem.attributedTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedTitle", set))]
+    pub fn set_attributed_title(&self, value: Option<&NsAttributedString>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.setAccessibilityEdited(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityEdited(_:)"))]
-    pub fn set_accessibility_edited(&self, accessibility_edited: bool) {
-        let _ = accessibility_edited;
+    /// `AppKit.NSMenuItem.subtitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle"))]
+    pub fn subtitle(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.isAccessibilityEnabled()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityEnabled()"))]
-    pub fn is_accessibility_enabled(&self) -> bool {
+    /// Sets `AppKit.NSMenuItem.subtitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle", set))]
+    pub fn set_subtitle(&self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.setAccessibilityEnabled(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityEnabled(_:)"))]
-    pub fn set_accessibility_enabled(&self, accessibility_enabled: bool) {
-        let _ = accessibility_enabled;
+    /// `AppKit.NSMenuItem.isSeparatorItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSeparatorItem"))]
+    pub fn is_separator_item(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.setAccessibilityChildren(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityChildren(_:)")
-    )]
-    pub fn set_accessibility_children(&self, accessibility_children: Option<&[&NsObject]>) {
-        let _ = accessibility_children;
+    /// `AppKit.NSMenuItem.isSectionHeader`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSectionHeader"))]
+    pub fn is_section_header(&self) -> bool {
         match self.absent {}
     }
 }
 
 impl NsMenuItem {
-    /// `AppKit.NSMenuItem.accessibilityChildrenInNavigationOrder()`.
+    /// `AppKit.NSMenuItem.keyEquivalent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyEquivalent"))]
+    pub fn key_equivalent(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMenuItem.keyEquivalent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyEquivalent", set))]
+    pub fn set_key_equivalent(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.keyEquivalentModifierMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyEquivalentModifierMask"))]
+    pub fn key_equivalent_modifier_mask(&self) -> NsEventModifierFlags {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMenuItem.keyEquivalentModifierMask`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityChildrenInNavigationOrder()")
+        rydshift_tool::apple(property = "keyEquivalentModifierMask", set)
     )]
-    pub fn accessibility_children_in_navigation_order(
-        &self,
-    ) -> Option<Vec<AnyNsAccessibilityElementProtocol>> {
+    pub fn set_key_equivalent_modifier_mask(&self, value: NsEventModifierFlags) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.setAccessibilityChildrenInNavigationOrder(_:)`.
+    /// `AppKit.NSMenuItem.userKeyEquivalent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userKeyEquivalent"))]
+    pub fn user_key_equivalent(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.allowsKeyEquivalentWhenHidden`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityChildrenInNavigationOrder(_:)")
+        rydshift_tool::apple(property = "allowsKeyEquivalentWhenHidden")
     )]
-    pub fn set_accessibility_children_in_navigation_order(
-        &self,
-        accessibility_children_in_navigation_order: Option<&[&AnyNsAccessibilityElementProtocol]>,
-    ) {
-        let _ = accessibility_children_in_navigation_order;
+    pub fn allows_key_equivalent_when_hidden(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.setAccessibilityClearButton(_:)`.
+    /// Sets `AppKit.NSMenuItem.allowsKeyEquivalentWhenHidden`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityClearButton(_:)")
+        rydshift_tool::apple(property = "allowsKeyEquivalentWhenHidden", set)
     )]
-    pub fn set_accessibility_clear_button(&self, accessibility_clear_button: Option<&NsObject>) {
-        let _ = accessibility_clear_button;
+    pub fn set_allows_key_equivalent_when_hidden(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.setAccessibilityCancelButton(_:)`.
+    /// `AppKit.NSMenuItem.allowsAutomaticKeyEquivalentLocalization`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityCancelButton(_:)")
+        rydshift_tool::apple(property = "allowsAutomaticKeyEquivalentLocalization")
     )]
-    pub fn set_accessibility_cancel_button(&self, accessibility_cancel_button: Option<&NsObject>) {
-        let _ = accessibility_cancel_button;
+    pub fn allows_automatic_key_equivalent_localization(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.isAccessibilityProtectedContent()`.
+    /// Sets `AppKit.NSMenuItem.allowsAutomaticKeyEquivalentLocalization`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "isAccessibilityProtectedContent()")
+        rydshift_tool::apple(property = "allowsAutomaticKeyEquivalentLocalization", set)
     )]
-    pub fn is_accessibility_protected_content(&self) -> bool {
+    pub fn set_allows_automatic_key_equivalent_localization(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.setAccessibilityProtectedContent(_:)`.
+    /// `AppKit.NSMenuItem.allowsAutomaticKeyEquivalentMirroring`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityProtectedContent(_:)")
+        rydshift_tool::apple(property = "allowsAutomaticKeyEquivalentMirroring")
     )]
-    pub fn set_accessibility_protected_content(&self, accessibility_protected_content: bool) {
-        let _ = accessibility_protected_content;
+    pub fn allows_automatic_key_equivalent_mirroring(&self) -> bool {
         match self.absent {}
     }
+}
 
-    /// `AppKit.NSMenuItem.setAccessibilityContents(_:)`.
+impl NsMenuItem {
+    /// Sets `AppKit.NSMenuItem.allowsAutomaticKeyEquivalentMirroring`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityContents(_:)")
+        rydshift_tool::apple(property = "allowsAutomaticKeyEquivalentMirroring", set)
     )]
-    pub fn set_accessibility_contents(&self, accessibility_contents: Option<&[&NsObject]>) {
-        let _ = accessibility_contents;
+    pub fn set_allows_automatic_key_equivalent_mirroring(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.accessibilityLabel()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLabel()"))]
-    pub fn accessibility_label(&self) -> Option<String> {
+    /// `AppKit.NSMenuItem.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
+    pub fn image(&self) -> Option<NsImage> {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.setAccessibilityLabel(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityLabel(_:)"))]
-    pub fn set_accessibility_label(&self, accessibility_label: Option<&str>) {
-        let _ = accessibility_label;
+    /// Sets `AppKit.NSMenuItem.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
+    pub fn set_image(&self, value: Option<&NsImage>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.isAccessibilityAlternateUIVisible()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "isAccessibilityAlternateUIVisible()")
-    )]
-    pub fn is_accessibility_alternate_ui_visible(&self) -> bool {
+    /// `AppKit.NSMenuItem.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
+    pub fn state(&self) -> NsControlStateValue {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMenuItem.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state", set))]
+    pub fn set_state(&self, value: &NsControlStateValue) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.onStateImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "onStateImage"))]
+    pub fn on_state_image(&self) -> Option<NsImage> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMenuItem.onStateImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "onStateImage", set))]
+    pub fn set_on_state_image(&self, value: Option<&NsImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.offStateImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "offStateImage"))]
+    pub fn off_state_image(&self) -> Option<NsImage> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMenuItem.offStateImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "offStateImage", set))]
+    pub fn set_off_state_image(&self, value: Option<&NsImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.mixedStateImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mixedStateImage"))]
+    pub fn mixed_state_image(&self) -> Option<NsImage> {
         match self.absent {}
     }
 }

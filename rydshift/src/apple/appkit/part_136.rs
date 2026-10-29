@@ -3,223 +3,219 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsColorPanel {
-    /// Sets `AppKit.NSColorPanel.showsAlpha`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsAlpha", set))]
-    pub fn set_shows_alpha(&self, value: bool) {
-        let _ = value;
+impl NsColor {
+    /// `AppKit.NSColor.setStroke()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setStroke()"))]
+    pub fn set_stroke(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSColorPanel.mode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mode"))]
-    pub fn mode(&self) -> NsColorPanelMode {
+    /// `AppKit.NSColor.blended(withFraction:of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "blended(withFraction:of:)"))]
+    pub fn blended(&self, fraction: f64, color: &NsColor) -> Option<NsColor> {
+        let _ = (fraction, color);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSColorPanel.mode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mode", set))]
-    pub fn set_mode(&self, value: NsColorPanelMode) {
-        let _ = value;
+    /// `AppKit.NSColor.withAlphaComponent(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withAlphaComponent(_:)"))]
+    pub fn with_alpha_component(&self, alpha: f64) -> NsColor {
+        let _ = alpha;
         match self.absent {}
     }
 
-    /// `AppKit.NSColorPanel.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color"))]
-    pub fn color(&self) -> NsColor {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSColorPanel.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color", set))]
-    pub fn set_color(&self, value: &NsColor) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSColorPanel.alpha`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alpha"))]
-    pub fn alpha(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSColorPanel.setTarget(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setTarget(_:)"))]
-    pub fn set_target(&self, target: Option<&NsObject>) {
-        let _ = target;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSColorPanel.attachColorList(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attachColorList(_:)"))]
-    pub fn attach_color_list(&self, color_list: &NsColorList) {
-        let _ = color_list;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSColorPanel.detachColorList(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "detachColorList(_:)"))]
-    pub fn detach_color_list(&self, color_list: &NsColorList) {
-        let _ = color_list;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSColorPanel.maximumLinearExposure`.
+    /// `AppKit.NSColor.localizedCatalogNameComponent`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "maximumLinearExposure", available = "macOS 26.0")
+        rydshift_tool::apple(property = "localizedCatalogNameComponent")
     )]
-    pub fn maximum_linear_exposure(&self, since: SinceMacos26_0) -> f64 {
+    pub fn localized_catalog_name_component(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColor.localizedColorNameComponent`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "localizedColorNameComponent")
+    )]
+    pub fn localized_color_name_component(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColor.redComponent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "redComponent"))]
+    pub fn red_component(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColor.greenComponent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "greenComponent"))]
+    pub fn green_component(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColor.blueComponent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "blueComponent"))]
+    pub fn blue_component(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColor.hueComponent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hueComponent"))]
+    pub fn hue_component(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColor.saturationComponent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "saturationComponent"))]
+    pub fn saturation_component(&self) -> f64 {
+        match self.absent {}
+    }
+}
+
+impl NsColor {
+    /// `AppKit.NSColor.brightnessComponent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "brightnessComponent"))]
+    pub fn brightness_component(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColor.whiteComponent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "whiteComponent"))]
+    pub fn white_component(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColor.cyanComponent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cyanComponent"))]
+    pub fn cyan_component(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColor.magentaComponent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "magentaComponent"))]
+    pub fn magenta_component(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColor.yellowComponent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "yellowComponent"))]
+    pub fn yellow_component(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColor.blackComponent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "blackComponent"))]
+    pub fn black_component(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColor.colorSpace`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colorSpace"))]
+    pub fn color_space(&self) -> NsColorSpace {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColor.numberOfComponents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfComponents"))]
+    pub fn number_of_components(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColor.patternImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "patternImage"))]
+    pub fn pattern_image(&self) -> NsImage {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColor.alphaComponent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alphaComponent"))]
+    pub fn alpha_component(&self) -> f64 {
+        match self.absent {}
+    }
+}
+
+impl NsColor {
+    /// `AppKit.NSColor.linearExposure`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "linearExposure", available = "macOS 26.0")
+    )]
+    pub fn linear_exposure(&self, since: SinceMacos26_0) -> f64 {
         let _ = since;
         match self.absent {}
     }
-}
 
-impl NsColorPanel {
-    /// Sets `AppKit.NSColorPanel.maximumLinearExposure`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "maximumLinearExposure", set, available = "macOS 26.0")
-    )]
-    pub fn set_maximum_linear_exposure(&self, since: SinceMacos26_0, value: f64) {
-        let _ = (since, value);
+    /// `AppKit.NSColor.init(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(from:)"))]
+    pub fn with_from(platform: Platform, paste_board: &NsPasteboard) -> Option<NsColor> {
+        let _ = paste_board;
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.write(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "write(to:)"))]
+    pub fn write(&self, paste_board: &NsPasteboard) {
+        let _ = paste_board;
         match self.absent {}
     }
 
-    /// `AppKit.NSColorPanel.colorDidChangeNotification`.
+    /// `AppKit.NSColor.drawSwatch(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawSwatch(in:)"))]
+    pub fn draw_swatch(&self, rect: CgRect) {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColor.init(cgColor:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgColor:)"))]
+    pub fn with_cg_color(platform: Platform, cg_color: &CgColor) -> Option<NsColor> {
+        let _ = cg_color;
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.cgColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgColor"))]
+    pub fn cg_color(&self) -> CgColor {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColor.init(pasteboardPropertyList:ofType:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "colorDidChangeNotification")
+        rydshift_tool::apple(init = "init(pasteboardPropertyList:ofType:)")
     )]
-    pub fn color_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn with_pasteboard_property_list_of_type(
+        platform: Platform,
+        property_list: &NsObject,
+        type_: &NsPasteboardPasteboardType,
+    ) -> Option<NsColor> {
+        let _ = (property_list, type_);
+        platform.never()
     }
 
-    /// `AppKit.NSColorPanel.init(contentRect:styleMask:backing:defer:)`.
+    /// `AppKit.NSColor.systemColorsDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:)")
+        rydshift_tool::apple(static_property = "systemColorsDidChangeNotification")
     )]
-    pub fn with_content_rect_style_mask_backing_defer(
-        main: MainThread,
-        content_rect: CgRect,
-        style: NsWindowStyleMask,
-        backing_store_type: NsWindowBackingStoreType,
-        flag: bool,
-    ) -> NsColorPanel {
-        let _ = (content_rect, style, backing_store_type, flag);
-        main.never()
+    pub fn system_colors_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `AppKit.NSColorPanel.init(contentRect:styleMask:backing:defer:screen:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:screen:)")
-    )]
-    pub fn with_content_rect_style_mask_backing_defer_screen(
-        main: MainThread,
-        content_rect: CgRect,
-        style: NsWindowStyleMask,
-        backing_store_type: NsWindowBackingStoreType,
-        flag: bool,
-        screen: Option<&NsScreen>,
-    ) -> NsColorPanel {
-        let _ = (content_rect, style, backing_store_type, flag, screen);
-        main.never()
+    /// `AppKit.NSColor.accessibilityName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessibilityName"))]
+    pub fn accessibility_name(&self) -> String {
+        match self.absent {}
     }
 
-    /// `AppKit.NSColorPanel.init(contentViewController:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(contentViewController:)"))]
-    pub fn with_content_view_controller(
-        main: MainThread,
-        content_view_controller: &NsViewController,
-    ) -> NsColorPanel {
-        let _ = content_view_controller;
-        main.never()
+    /// `AppKit.NSColor.readableTypes(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "readableTypes(for:)"))]
+    pub fn readable_types(
+        platform: Platform,
+        pasteboard: &NsPasteboard,
+    ) -> Vec<NsPasteboardPasteboardType> {
+        let _ = pasteboard;
+        platform.never()
     }
-
-    /// `AppKit.NSColorPanel.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsColorPanel {
-        main.never()
-    }
-}
-
-/// `AppKit.NSColorPanel.Mode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSColorPanel.Mode"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsColorPanelMode(pub isize);
-
-impl NsColorPanelMode {
-    /// `AppKit.NSColorPanel.Mode.none`.
-    pub const NONE: NsColorPanelMode = NsColorPanelMode(-1);
-
-    /// `AppKit.NSColorPanel.Mode.gray`.
-    pub const GRAY: NsColorPanelMode = NsColorPanelMode(0);
-
-    /// `AppKit.NSColorPanel.Mode.RGB`.
-    pub const RGB: NsColorPanelMode = NsColorPanelMode(1);
-
-    /// `AppKit.NSColorPanel.Mode.CMYK`.
-    pub const CMYK: NsColorPanelMode = NsColorPanelMode(2);
-
-    /// `AppKit.NSColorPanel.Mode.HSB`.
-    pub const HSB: NsColorPanelMode = NsColorPanelMode(3);
-
-    /// `AppKit.NSColorPanel.Mode.customPalette`.
-    pub const CUSTOM_PALETTE: NsColorPanelMode = NsColorPanelMode(4);
-
-    /// `AppKit.NSColorPanel.Mode.colorList`.
-    pub const COLOR_LIST: NsColorPanelMode = NsColorPanelMode(5);
-
-    /// `AppKit.NSColorPanel.Mode.wheel`.
-    pub const WHEEL: NsColorPanelMode = NsColorPanelMode(6);
-
-    /// `AppKit.NSColorPanel.Mode.crayon`.
-    pub const CRAYON: NsColorPanelMode = NsColorPanelMode(7);
-}
-
-/// `AppKit.NSColorPanel.Options`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSColorPanel.Options", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsColorPanelOptions(pub usize);
-
-impl std::ops::BitOr for NsColorPanelOptions {
-    type Output = NsColorPanelOptions;
-
-    fn bitor(self, other: NsColorPanelOptions) -> NsColorPanelOptions {
-        NsColorPanelOptions(self.0 | other.0)
-    }
-}
-
-impl NsColorPanelOptions {
-    /// `AppKit.NSColorPanel.Options.grayModeMask`.
-    pub const GRAY_MODE_MASK: NsColorPanelOptions = NsColorPanelOptions(1);
-
-    /// `AppKit.NSColorPanel.Options.rgbModeMask`.
-    pub const RGB_MODE_MASK: NsColorPanelOptions = NsColorPanelOptions(2);
-
-    /// `AppKit.NSColorPanel.Options.cmykModeMask`.
-    pub const CMYK_MODE_MASK: NsColorPanelOptions = NsColorPanelOptions(4);
-
-    /// `AppKit.NSColorPanel.Options.hsbModeMask`.
-    pub const HSB_MODE_MASK: NsColorPanelOptions = NsColorPanelOptions(8);
-
-    /// `AppKit.NSColorPanel.Options.customPaletteModeMask`.
-    pub const CUSTOM_PALETTE_MODE_MASK: NsColorPanelOptions = NsColorPanelOptions(16);
-
-    /// `AppKit.NSColorPanel.Options.colorListModeMask`.
-    pub const COLOR_LIST_MODE_MASK: NsColorPanelOptions = NsColorPanelOptions(32);
-
-    /// `AppKit.NSColorPanel.Options.wheelModeMask`.
-    pub const WHEEL_MODE_MASK: NsColorPanelOptions = NsColorPanelOptions(64);
-
-    /// `AppKit.NSColorPanel.Options.crayonModeMask`.
-    pub const CRAYON_MODE_MASK: NsColorPanelOptions = NsColorPanelOptions(128);
-
-    /// `AppKit.NSColorPanel.Options.allModesMask`.
-    pub const ALL_MODES_MASK: NsColorPanelOptions = NsColorPanelOptions(65535);
 }

@@ -3,6 +3,70 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
+impl UiAlertActionStyle {
+    /// `UIKit.UIAlertAction.Style.default`.
+    pub const DEFAULT: UiAlertActionStyle = UiAlertActionStyle(0);
+
+    /// `UIKit.UIAlertAction.Style.cancel`.
+    pub const CANCEL: UiAlertActionStyle = UiAlertActionStyle(1);
+
+    /// `UIKit.UIAlertAction.Style.destructive`.
+    pub const DESTRUCTIVE: UiAlertActionStyle = UiAlertActionStyle(2);
+}
+
+/// `UIKit.UIAlertController`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIAlertController", main_actor)
+)]
+pub struct UiAlertController {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiAlertController {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiAlertController {
+    /// The value as a `UIKit.UIViewController`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view_controller(&self) -> UiViewController {
+        match self.absent {}
+    }
+
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UIAlertController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiAlertController> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiAlertController) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
 impl UiAlertController {
     /// `UIKit.UIAlertController.init(title:message:preferredStyle:)`.
     #[cfg_attr(
@@ -156,58 +220,3 @@ impl UiAlertControllerSeverity {
 #[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIAlertController.Style"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct UiAlertControllerStyle(pub isize);
-
-impl UiAlertControllerStyle {
-    /// `UIKit.UIAlertController.Style.actionSheet`.
-    pub const ACTION_SHEET: UiAlertControllerStyle = UiAlertControllerStyle(0);
-
-    /// `UIKit.UIAlertController.Style.alert`.
-    pub const ALERT: UiAlertControllerStyle = UiAlertControllerStyle(1);
-}
-
-/// `any UIKit.UIAlertViewDelegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIAlertViewDelegate", main_actor)
-)]
-pub struct AnyUiAlertViewDelegate {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiAlertViewDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiAlertViewDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiAlertViewDelegate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyUiAlertViewDelegate {
-    /// An object that conforms to `UIKit.UIAlertViewDelegate` by `value`'s impl of `UiAlertViewDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiAlertViewDelegate>(main: MainThread, value: T) -> AnyUiAlertViewDelegate {
-        let _ = value;
-        main.never()
-    }
-}
-
-/// `UIKit.UIAlertViewDelegate`, which a type conforms to through an adapter: `AnyUiAlertViewDelegate::new`.
-#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "UIKit.UIAlertViewDelegate"))]
-pub trait UiAlertViewDelegate: Sized + 'static {}
-
-/// `UIKit.UIAlertViewStyle`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIAlertViewStyle"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiAlertViewStyle(pub isize);

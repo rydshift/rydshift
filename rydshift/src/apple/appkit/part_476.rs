@@ -3,244 +3,216 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextView {
-    /// `AppKit.NSTextView.ignoreModifierKeys(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "ignoreModifierKeys(for:)"))]
-    pub fn ignore_modifier_keys(&self, session: &NsDraggingSession) -> bool {
-        let _ = session;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.validateMenuItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateMenuItem(_:)"))]
-    pub fn validate_menu_item(&self, menu_item: &NsMenuItem) -> bool {
-        let _ = menu_item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.contentType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentType"))]
-    pub fn content_type(&self) -> Option<NsTextContentType> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.contentType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentType", set))]
-    pub fn set_content_type(&self, value: Option<&NsTextContentType>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.insertText(_:replacementRange:)`.
+impl NsTextTableBlock {
+    /// `AppKit.NSTextTableBlock.init(table:startingRow:rowSpan:startingColumn:columnSpan:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertText(_:replacementRange:)")
+        rydshift_tool::apple(init = "init(table:startingRow:rowSpan:startingColumn:columnSpan:)")
     )]
-    pub fn insert_text(&self, string: &NsObject, replacement_range: NsRange) {
-        let _ = (string, replacement_range);
+    pub fn with_table_starting_row_row_span_starting_column_column_span(
+        platform: Platform,
+        table: &NsTextTable,
+        row: isize,
+        row_span: isize,
+        col: isize,
+        col_span: isize,
+    ) -> NsTextTableBlock {
+        let _ = (table, row, row_span, col, col_span);
+        platform.never()
+    }
+
+    /// `AppKit.NSTextTableBlock.table`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "table"))]
+    pub fn table(&self) -> NsTextTable {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.setMarkedText(_:selectedRange:replacementRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setMarkedText(_:selectedRange:replacementRange:)")
-    )]
-    pub fn set_marked_text(
-        &self,
-        string: &NsObject,
-        selected_range: NsRange,
-        replacement_range: NsRange,
-    ) {
-        let _ = (string, selected_range, replacement_range);
+    /// `AppKit.NSTextTableBlock.startingRow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startingRow"))]
+    pub fn starting_row(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.unmarkText()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unmarkText()"))]
-    pub fn unmark_text(&self) {
+    /// `AppKit.NSTextTableBlock.rowSpan`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowSpan"))]
+    pub fn row_span(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.selectedRange()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectedRange()"))]
-    pub fn selected_range(&self) -> NsRange {
+    /// `AppKit.NSTextTableBlock.startingColumn`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startingColumn"))]
+    pub fn starting_column(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.markedRange()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "markedRange()"))]
-    pub fn marked_range(&self) -> NsRange {
+    /// `AppKit.NSTextTableBlock.columnSpan`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "columnSpan"))]
+    pub fn column_span(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.hasMarkedText()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hasMarkedText()"))]
-    pub fn has_marked_text(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSTextTableBlock.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsTextTableBlock {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextTableBlock.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextTableBlock> {
+        let _ = coder;
+        platform.never()
     }
 }
 
-impl NsTextView {
-    /// `AppKit.NSTextView.validAttributesForMarkedText()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "validAttributesForMarkedText()")
-    )]
-    pub fn valid_attributes_for_marked_text(&self) -> Vec<NsAttributedStringKey> {
-        match self.absent {}
-    }
+/// `AppKit.NSTextTable.LayoutAlgorithm`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSTextTable.LayoutAlgorithm")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTextTableLayoutAlgorithm(pub usize);
 
-    /// `AppKit.NSTextView.characterIndex(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterIndex(for:)"))]
-    pub fn character_index(&self, point: CgPoint) -> isize {
-        let _ = point;
-        match self.absent {}
-    }
+impl NsTextTableLayoutAlgorithm {
+    /// `AppKit.NSTextTable.LayoutAlgorithm.automaticLayoutAlgorithm`.
+    pub const AUTOMATIC_LAYOUT_ALGORITHM: NsTextTableLayoutAlgorithm =
+        NsTextTableLayoutAlgorithm(0);
 
-    /// `AppKit.NSTextView.attributedString()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attributedString()"))]
-    pub fn attributed_string(&self) -> NsAttributedString {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.fractionOfDistanceThroughGlyph(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "fractionOfDistanceThroughGlyph(for:)")
-    )]
-    pub fn fraction_of_distance_through_glyph(&self, point: CgPoint) -> f64 {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.baselineDeltaForCharacter(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "baselineDeltaForCharacter(at:)")
-    )]
-    pub fn baseline_delta_for_character(&self, an_index: isize) -> f64 {
-        let _ = an_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.windowLevel()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "windowLevel()"))]
-    pub fn window_level(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.drawsVerticallyForCharacter(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "drawsVerticallyForCharacter(at:)")
-    )]
-    pub fn draws_vertically_for_character(&self, char_index: isize) -> bool {
-        let _ = char_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.preferredTextAccessoryPlacement()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "preferredTextAccessoryPlacement()")
-    )]
-    pub fn preferred_text_accessory_placement(&self) -> NsTextCursorAccessoryPlacement {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.unionRectInVisibleSelectedRange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "unionRectInVisibleSelectedRange")
-    )]
-    pub fn union_rect_in_visible_selected_range(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.documentVisibleRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentVisibleRect"))]
-    pub fn document_visible_rect(&self) -> CgRect {
-        match self.absent {}
-    }
+    /// `AppKit.NSTextTable.LayoutAlgorithm.fixedLayoutAlgorithm`.
+    pub const FIXED_LAYOUT_ALGORITHM: NsTextTableLayoutAlgorithm = NsTextTableLayoutAlgorithm(1);
 }
 
-impl NsTextView {
-    /// `AppKit.NSTextView.supportsAdaptiveImageGlyph`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "supportsAdaptiveImageGlyph")
-    )]
-    pub fn supports_adaptive_image_glyph(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.insert(_:replacementRange:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insert(_:replacementRange:)"))]
-    pub fn insert(&self, adaptive_image_glyph: &NsAdaptiveImageGlyph, replacement_range: NsRange) {
-        let _ = (adaptive_image_glyph, replacement_range);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.layoutOrientation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutOrientation"))]
-    pub fn layout_orientation(&self) -> NsLayoutManagerTextLayoutOrientation {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.touchBar(_:makeItemForIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "touchBar(_:makeItemForIdentifier:)")
-    )]
-    pub fn touch_bar(
-        &self,
-        touch_bar: &NsTouchBar,
-        identifier: &NsTouchBarItemIdentifier,
-    ) -> Option<NsTouchBarItem> {
-        let _ = (touch_bar, identifier);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.validateUserInterfaceItem(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "validateUserInterfaceItem(_:)")
-    )]
-    pub fn validate_user_interface_item(&self, item: &AnyNsValidatedUserInterfaceItem) -> bool {
-        let _ = item;
-        match self.absent {}
-    }
-}
-
-/// `any AppKit.NSTextViewDelegate`.
-#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSTextViewDelegate"))]
-pub struct AnyNsTextViewDelegate {
+/// `AppKit.NSTextView`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSTextView", main_actor)
+)]
+pub struct NsTextView {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for AnyNsTextViewDelegate {
+impl Clone for NsTextView {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl AnyNsTextViewDelegate {
+impl NsTextView {
+    /// The value as a `AppKit.NSText`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_text(&self) -> NsText {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_view(&self) -> NsView {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_responder(&self) -> NsResponder {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSTextView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsTextView> {
+        let _ = object;
+        None
+    }
+
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsTextViewDelegate) -> bool {
+    pub fn identical(&self, other: &NsTextView) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl AnyNsTextViewDelegate {
-    /// An object that conforms to `AppKit.NSTextViewDelegate` by `value`'s impl of `NsTextViewDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: NsTextViewDelegate>(main: MainThread, value: T) -> AnyNsTextViewDelegate {
-        let _ = value;
+impl NsTextView {
+    /// `AppKit.NSTextView.init(frame:textContainer:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:textContainer:)"))]
+    pub fn with_frame_text_container(
+        main: MainThread,
+        frame_rect: CgRect,
+        container: Option<&NsTextContainer>,
+    ) -> NsTextView {
+        let _ = (frame_rect, container);
         main.never()
+    }
+
+    /// `AppKit.NSTextView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsTextView> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSTextView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsTextView {
+        let _ = frame_rect;
+        main.never()
+    }
+
+    /// `AppKit.NSTextView.init(usingTextLayoutManager:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(usingTextLayoutManager:)"))]
+    pub fn with_using_text_layout_manager(
+        main: MainThread,
+        using_text_layout_manager: bool,
+    ) -> NsTextView {
+        let _ = using_text_layout_manager;
+        main.never()
+    }
+
+    /// `AppKit.NSTextView.textContainer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContainer"))]
+    pub fn text_container(&self) -> Option<NsTextContainer> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.textContainer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContainer", set))]
+    pub fn set_text_container(&self, value: Option<&NsTextContainer>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.replaceTextContainer(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "replaceTextContainer(_:)"))]
+    pub fn replace_text_container(&self, new_container: &NsTextContainer) {
+        let _ = new_container;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.textContainerInset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContainerInset"))]
+    pub fn text_container_inset(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.textContainerInset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContainerInset", set))]
+    pub fn set_text_container_inset(&self, value: CgSize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.textContainerOrigin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContainerOrigin"))]
+    pub fn text_container_origin(&self) -> CgPoint {
+        match self.absent {}
     }
 }

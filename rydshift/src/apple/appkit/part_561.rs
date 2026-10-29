@@ -3,245 +3,234 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsatsTypesetter {
-    /// `AppKit.NSATSTypesetter.textTab(forGlyphLocation:writingDirection:maxLocation:)`.
+impl NsWindow {
+    /// `AppKit.NSWindow.setAccessibilityDocument(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "textTab(forGlyphLocation:writingDirection:maxLocation:)")
+        rydshift_tool::apple(method = "setAccessibilityDocument(_:)")
     )]
-    pub fn text_tab(
+    pub fn set_accessibility_document(&self, accessibility_document: Option<&str>) {
+        let _ = accessibility_document;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.setAccessibilityDefaultButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDefaultButton(_:)")
+    )]
+    pub fn set_accessibility_default_button(
         &self,
-        glyph_location: f64,
-        direction: NsWritingDirection,
-        max_location: f64,
-    ) -> Option<NsTextTab> {
-        let _ = (glyph_location, direction, max_location);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSATSTypesetter.bidiProcessingEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bidiProcessingEnabled"))]
-    pub fn bidi_processing_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSATSTypesetter.bidiProcessingEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "bidiProcessingEnabled", set)
-    )]
-    pub fn set_bidi_processing_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSATSTypesetter.attributedString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedString"))]
-    pub fn attributed_string(&self) -> Option<NsAttributedString> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSATSTypesetter.attributedString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedString", set))]
-    pub fn set_attributed_string(&self, value: Option<&NsAttributedString>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSATSTypesetter.setParagraphGlyphRange(_:separatorGlyphRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setParagraphGlyphRange(_:separatorGlyphRange:)")
-    )]
-    pub fn set_paragraph_glyph_range(
-        &self,
-        paragraph_range: NsRange,
-        paragraph_separator_range: NsRange,
+        accessibility_default_button: Option<&NsObject>,
     ) {
-        let _ = (paragraph_range, paragraph_separator_range);
+        let _ = accessibility_default_button;
         match self.absent {}
     }
 
-    /// `AppKit.NSATSTypesetter.paragraphGlyphRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paragraphGlyphRange"))]
-    pub fn paragraph_glyph_range(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSATSTypesetter.paragraphSeparatorGlyphRange`.
+    /// `AppKit.NSWindow.setAccessibilityCloseButton(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "paragraphSeparatorGlyphRange")
+        rydshift_tool::apple(method = "setAccessibilityCloseButton(_:)")
     )]
-    pub fn paragraph_separator_glyph_range(&self) -> NsRange {
+    pub fn set_accessibility_close_button(&self, accessibility_close_button: Option<&NsObject>) {
+        let _ = accessibility_close_button;
         match self.absent {}
     }
 
-    /// `AppKit.NSATSTypesetter.lineSpacing(afterGlyphAt:withProposedLineFragmentRect:)`.
+    /// `AppKit.NSWindow.setAccessibilityZoomButton(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "lineSpacing(afterGlyphAt:withProposedLineFragmentRect:)")
+        rydshift_tool::apple(method = "setAccessibilityZoomButton(_:)")
     )]
-    pub fn line_spacing(&self, glyph_index: isize, rect: CgRect) -> f64 {
-        let _ = (glyph_index, rect);
+    pub fn set_accessibility_zoom_button(&self, accessibility_zoom_button: Option<&NsObject>) {
+        let _ = accessibility_zoom_button;
         match self.absent {}
     }
 
-    /// `AppKit.NSATSTypesetter.paragraphSpacing(beforeGlyphAt:withProposedLineFragmentRect:)`.
+    /// `AppKit.NSWindow.setAccessibilityMinimizeButton(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "paragraphSpacing(beforeGlyphAt:withProposedLineFragmentRect:)"
-        )
+        rydshift_tool::apple(method = "setAccessibilityMinimizeButton(_:)")
     )]
-    pub fn paragraph_spacing_before_glyph_at_with_proposed_line_fragment_rect(
+    pub fn set_accessibility_minimize_button(
         &self,
-        glyph_index: isize,
-        rect: CgRect,
-    ) -> f64 {
-        let _ = (glyph_index, rect);
+        accessibility_minimize_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_minimize_button;
         match self.absent {}
     }
-}
 
-impl NsatsTypesetter {
-    /// `AppKit.NSATSTypesetter.paragraphSpacing(afterGlyphAt:withProposedLineFragmentRect:)`.
+    /// `AppKit.NSWindow.isAccessibilityMinimized()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityMinimized()"))]
+    pub fn is_accessibility_minimized(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.setAccessibilityMinimized(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "paragraphSpacing(afterGlyphAt:withProposedLineFragmentRect:)"
-        )
+        rydshift_tool::apple(method = "setAccessibilityMinimized(_:)")
     )]
-    pub fn paragraph_spacing_after_glyph_at_with_proposed_line_fragment_rect(
+    pub fn set_accessibility_minimized(&self, accessibility_minimized: bool) {
+        let _ = accessibility_minimized;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.accessibilityCustomActions()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityCustomActions()")
+    )]
+    pub fn accessibility_custom_actions(&self) -> Option<Vec<NsAccessibilityCustomAction>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.setAccessibilityCustomActions(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityCustomActions(_:)")
+    )]
+    pub fn set_accessibility_custom_actions(
         &self,
-        glyph_index: isize,
-        rect: CgRect,
-    ) -> f64 {
-        let _ = (glyph_index, rect);
+        accessibility_custom_actions: Option<&[&NsAccessibilityCustomAction]>,
+    ) {
+        let _ = accessibility_custom_actions;
         match self.absent {}
     }
 
-    /// `AppKit.NSATSTypesetter.layoutManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutManager"))]
-    pub fn layout_manager(&self) -> Option<NsLayoutManager> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSATSTypesetter.currentTextContainer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentTextContainer"))]
-    pub fn current_text_container(&self) -> Option<NsTextContainer> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSATSTypesetter.setHardInvalidation(_:forGlyphRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setHardInvalidation(_:forGlyphRange:)")
-    )]
-    pub fn set_hard_invalidation(&self, flag: bool, glyph_range: NsRange) {
-        let _ = (flag, glyph_range);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSATSTypesetter.shouldBreakLine(byWordBeforeCharacterAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "shouldBreakLine(byWordBeforeCharacterAt:)")
-    )]
-    pub fn should_break_line_by_word_before_character_at(&self, char_index: isize) -> bool {
-        let _ = char_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSATSTypesetter.shouldBreakLine(byHyphenatingBeforeCharacterAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "shouldBreakLine(byHyphenatingBeforeCharacterAt:)")
-    )]
-    pub fn should_break_line_by_hyphenating_before_character_at(&self, char_index: isize) -> bool {
-        let _ = char_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSATSTypesetter.hyphenationFactor(forGlyphAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "hyphenationFactor(forGlyphAt:)")
-    )]
-    pub fn hyphenation_factor_for_glyph_at(&self, glyph_index: isize) -> f32 {
-        let _ = glyph_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSATSTypesetter.boundingBox(forControlGlyphAt:for:proposedLineFragment:glyphPosition:characterIndex:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "boundingBox(forControlGlyphAt:for:proposedLineFragment:glyphPosition:characterIndex:)"
-        )
-    )]
-    pub fn bounding_box(
-        &self,
-        glyph_index: isize,
-        text_container: &NsTextContainer,
-        proposed_rect: CgRect,
-        glyph_position: CgPoint,
-        char_index: isize,
-    ) -> CgRect {
-        let _ = (
-            glyph_index,
-            text_container,
-            proposed_rect,
-            glyph_position,
-            char_index,
-        );
-        match self.absent {}
-    }
-
-    /// `AppKit.NSATSTypesetter.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsatsTypesetter {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSCIImageRep`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSCIImageRep"))]
-pub struct NsciImageRep {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsciImageRep {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSWindow.animator()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animator()"))]
+    pub fn animator(&self) -> NsWindow {
         match self.absent {}
     }
 }
 
-impl NsciImageRep {
-    /// The value as a `AppKit.NSImageRep`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_image_rep(&self) -> NsImageRep {
+impl NsWindow {
+    /// `AppKit.NSWindow.appearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "appearance"))]
+    pub fn appearance(&self) -> Option<NsAppearance> {
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// Sets `AppKit.NSWindow.appearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "appearance", set))]
+    pub fn set_appearance(&self, value: Option<&NsAppearance>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSCIImageRep`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsciImageRep> {
-        let _ = object;
-        None
+    /// `AppKit.NSWindow.effectiveAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "effectiveAppearance"))]
+    pub fn effective_appearance(&self) -> NsAppearance {
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsciImageRep) -> bool {
-        let _ = other;
+    /// `AppKit.NSWindow.validateMenuItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateMenuItem(_:)"))]
+    pub fn validate_menu_item(&self, menu_item: &NsMenuItem) -> bool {
+        let _ = menu_item;
         match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> Option<NsUserInterfaceItemIdentifier> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
+    pub fn set_identifier(&self, value: Option<&NsUserInterfaceItemIdentifier>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.validateUserInterfaceItem(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "validateUserInterfaceItem(_:)")
+    )]
+    pub fn validate_user_interface_item(&self, item: &AnyNsValidatedUserInterfaceItem) -> bool {
+        let _ = item;
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSWindow.AnimationBehavior`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSWindow.AnimationBehavior")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWindowAnimationBehavior(pub isize);
+
+impl NsWindowAnimationBehavior {
+    /// `AppKit.NSWindow.AnimationBehavior.default`.
+    pub const DEFAULT: NsWindowAnimationBehavior = NsWindowAnimationBehavior(0);
+
+    /// `AppKit.NSWindow.AnimationBehavior.none`.
+    pub const NONE: NsWindowAnimationBehavior = NsWindowAnimationBehavior(2);
+
+    /// `AppKit.NSWindow.AnimationBehavior.documentWindow`.
+    pub const DOCUMENT_WINDOW: NsWindowAnimationBehavior = NsWindowAnimationBehavior(3);
+
+    /// `AppKit.NSWindow.AnimationBehavior.utilityWindow`.
+    pub const UTILITY_WINDOW: NsWindowAnimationBehavior = NsWindowAnimationBehavior(4);
+
+    /// `AppKit.NSWindow.AnimationBehavior.alertPanel`.
+    pub const ALERT_PANEL: NsWindowAnimationBehavior = NsWindowAnimationBehavior(5);
+}
+
+/// `AppKit.NSWindow.BackingStoreType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSWindow.BackingStoreType")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWindowBackingStoreType(pub usize);
+
+impl NsWindowBackingStoreType {
+    /// `AppKit.NSWindow.BackingStoreType.buffered`.
+    pub const BUFFERED: NsWindowBackingStoreType = NsWindowBackingStoreType(2);
+}
+
+/// `AppKit.NSWindow.ButtonType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSWindow.ButtonType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWindowButtonType(pub usize);
+
+impl NsWindowButtonType {
+    /// `AppKit.NSWindow.ButtonType.closeButton`.
+    pub const CLOSE_BUTTON: NsWindowButtonType = NsWindowButtonType(0);
+
+    /// `AppKit.NSWindow.ButtonType.miniaturizeButton`.
+    pub const MINIATURIZE_BUTTON: NsWindowButtonType = NsWindowButtonType(1);
+
+    /// `AppKit.NSWindow.ButtonType.zoomButton`.
+    pub const ZOOM_BUTTON: NsWindowButtonType = NsWindowButtonType(2);
+
+    /// `AppKit.NSWindow.ButtonType.toolbarButton`.
+    pub const TOOLBAR_BUTTON: NsWindowButtonType = NsWindowButtonType(3);
+
+    /// `AppKit.NSWindow.ButtonType.documentIconButton`.
+    pub const DOCUMENT_ICON_BUTTON: NsWindowButtonType = NsWindowButtonType(4);
+
+    /// `AppKit.NSWindow.ButtonType.documentVersionsButton`.
+    pub const DOCUMENT_VERSIONS_BUTTON: NsWindowButtonType = NsWindowButtonType(6);
+}
+
+/// `AppKit.NSWindow.CollectionBehavior`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSWindow.CollectionBehavior", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWindowCollectionBehavior(pub usize);
+
+impl std::ops::BitOr for NsWindowCollectionBehavior {
+    type Output = NsWindowCollectionBehavior;
+
+    fn bitor(self, other: NsWindowCollectionBehavior) -> NsWindowCollectionBehavior {
+        NsWindowCollectionBehavior(self.0 | other.0)
     }
 }

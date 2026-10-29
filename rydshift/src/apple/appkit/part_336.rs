@@ -3,170 +3,161 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsRulerView {
-    /// `AppKit.NSRulerView.registerUnit(withName:abbreviation:unitToPointsConversionFactor:stepUpCycle:stepDownCycle:)`.
+impl NsResponder {
+    /// `AppKit.NSResponder.selectParagraph(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectParagraph(_:)"))]
+    pub fn select_paragraph(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.selectLine(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectLine(_:)"))]
+    pub fn select_line(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.selectWord(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectWord(_:)"))]
+    pub fn select_word(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.indent(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indent(_:)"))]
+    pub fn indent(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.insertTab(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertTab(_:)"))]
+    pub fn insert_tab(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.insertBacktab(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertBacktab(_:)"))]
+    pub fn insert_backtab(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.insertNewline(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertNewline(_:)"))]
+    pub fn insert_newline(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.insertParagraphSeparator(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_method = "registerUnit(withName:abbreviation:unitToPointsConversionFactor:stepUpCycle:stepDownCycle:)"
-        )
+        rydshift_tool::apple(method = "insertParagraphSeparator(_:)")
     )]
-    pub fn register_unit(
-        main: MainThread,
-        unit_name: &NsRulerViewUnitName,
-        abbreviation: &str,
-        conversion_factor: f64,
-        step_up_cycle: &[&NsNumber],
-        step_down_cycle: &[&NsNumber],
-    ) {
-        let _ = (
-            unit_name,
-            abbreviation,
-            conversion_factor,
-            step_up_cycle,
-            step_down_cycle,
-        );
-        main.never()
-    }
-
-    /// `AppKit.NSRulerView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsRulerView {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSRulerView.init(scrollView:orientation:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(scrollView:orientation:)"))]
-    pub fn with_scroll_view_orientation(
-        main: MainThread,
-        scroll_view: Option<&NsScrollView>,
-        orientation: NsRulerViewOrientation,
-    ) -> NsRulerView {
-        let _ = (scroll_view, orientation);
-        main.never()
-    }
-
-    /// `AppKit.NSRulerView.scrollView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollView"))]
-    pub fn scroll_view(&self) -> Option<NsScrollView> {
+    pub fn insert_paragraph_separator(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSRulerView.scrollView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollView", set))]
-    pub fn set_scroll_view(&self, value: Option<&NsScrollView>) {
-        let _ = value;
+    /// `AppKit.NSResponder.insertNewlineIgnoringFieldEditor(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insertNewlineIgnoringFieldEditor(_:)")
+    )]
+    pub fn insert_newline_ignoring_field_editor(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.orientation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orientation"))]
-    pub fn orientation(&self) -> NsRulerViewOrientation {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSRulerView.orientation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orientation", set))]
-    pub fn set_orientation(&self, value: NsRulerViewOrientation) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerView.baselineLocation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baselineLocation"))]
-    pub fn baseline_location(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerView.requiredThickness`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requiredThickness"))]
-    pub fn required_thickness(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerView.ruleThickness`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ruleThickness"))]
-    pub fn rule_thickness(&self) -> f64 {
+    /// `AppKit.NSResponder.insertTabIgnoringFieldEditor(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insertTabIgnoringFieldEditor(_:)")
+    )]
+    pub fn insert_tab_ignoring_field_editor(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }
 
-impl NsRulerView {
-    /// Sets `AppKit.NSRulerView.ruleThickness`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ruleThickness", set))]
-    pub fn set_rule_thickness(&self, value: f64) {
-        let _ = value;
+impl NsResponder {
+    /// `AppKit.NSResponder.insertLineBreak(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertLineBreak(_:)"))]
+    pub fn insert_line_break(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.reservedThicknessForMarkers`.
+    /// `AppKit.NSResponder.insertContainerBreak(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertContainerBreak(_:)"))]
+    pub fn insert_container_break(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.insertSingleQuoteIgnoringSubstitution(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "reservedThicknessForMarkers")
+        rydshift_tool::apple(method = "insertSingleQuoteIgnoringSubstitution(_:)")
     )]
-    pub fn reserved_thickness_for_markers(&self) -> f64 {
+    pub fn insert_single_quote_ignoring_substitution(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSRulerView.reservedThicknessForMarkers`.
+    /// `AppKit.NSResponder.insertDoubleQuoteIgnoringSubstitution(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "reservedThicknessForMarkers", set)
+        rydshift_tool::apple(method = "insertDoubleQuoteIgnoringSubstitution(_:)")
     )]
-    pub fn set_reserved_thickness_for_markers(&self, value: f64) {
-        let _ = value;
+    pub fn insert_double_quote_ignoring_substitution(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.reservedThicknessForAccessoryView`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "reservedThicknessForAccessoryView")
-    )]
-    pub fn reserved_thickness_for_accessory_view(&self) -> f64 {
+    /// `AppKit.NSResponder.changeCaseOfLetter(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "changeCaseOfLetter(_:)"))]
+    pub fn change_case_of_letter(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSRulerView.reservedThicknessForAccessoryView`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "reservedThicknessForAccessoryView", set)
-    )]
-    pub fn set_reserved_thickness_for_accessory_view(&self, value: f64) {
-        let _ = value;
+    /// `AppKit.NSResponder.uppercaseWord(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "uppercaseWord(_:)"))]
+    pub fn uppercase_word(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.measurementUnits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "measurementUnits"))]
-    pub fn measurement_units(&self) -> NsRulerViewUnitName {
+    /// `AppKit.NSResponder.lowercaseWord(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "lowercaseWord(_:)"))]
+    pub fn lowercase_word(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSRulerView.measurementUnits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "measurementUnits", set))]
-    pub fn set_measurement_units(&self, value: &NsRulerViewUnitName) {
-        let _ = value;
+    /// `AppKit.NSResponder.capitalizeWord(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "capitalizeWord(_:)"))]
+    pub fn capitalize_word(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.originOffset`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "originOffset"))]
-    pub fn origin_offset(&self) -> f64 {
+    /// `AppKit.NSResponder.deleteForward(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteForward(_:)"))]
+    pub fn delete_forward(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSRulerView.originOffset`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "originOffset", set))]
-    pub fn set_origin_offset(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerView.clientView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clientView"))]
-    pub fn client_view(&self) -> Option<NsView> {
+    /// `AppKit.NSResponder.deleteBackward(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteBackward(_:)"))]
+    pub fn delete_backward(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }

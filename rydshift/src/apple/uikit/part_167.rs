@@ -3,89 +3,191 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiDocumentBrowserTransitionController {
-    /// `UIKit.UIDocumentBrowserTransitionController.loadingProgress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "loadingProgress"))]
-    pub fn loading_progress(&self) -> Option<Progress> {
+impl UiDatePicker {
+    /// `UIKit.UIDatePicker.minimumDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumDate"))]
+    pub fn minimum_date(&self) -> Option<Date> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIDocumentBrowserTransitionController.loadingProgress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "loadingProgress", set))]
-    pub fn set_loading_progress(&self, value: Option<&Progress>) {
+    /// Sets `UIKit.UIDatePicker.minimumDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumDate", set))]
+    pub fn set_minimum_date(&self, value: Option<&Date>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIDocumentBrowserTransitionController.targetView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "targetView"))]
-    pub fn target_view(&self) -> Option<UiView> {
+    /// `UIKit.UIDatePicker.maximumDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumDate"))]
+    pub fn maximum_date(&self) -> Option<Date> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIDocumentBrowserTransitionController.targetView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "targetView", set))]
-    pub fn set_target_view(&self, value: Option<&UiView>) {
+    /// Sets `UIKit.UIDatePicker.maximumDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumDate", set))]
+    pub fn set_maximum_date(&self, value: Option<&Date>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIDocumentBrowserTransitionController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiDocumentBrowserTransitionController {
-        main.never()
-    }
-
-    /// `UIKit.UIDocumentBrowserTransitionController.transitionDuration(using:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "transitionDuration(using:)"))]
-    pub fn transition_duration(
-        &self,
-        transition_context: Option<&AnyUiViewControllerContextTransitioning>,
-    ) -> f64 {
-        let _ = transition_context;
+    /// `UIKit.UIDatePicker.countDownDuration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "countDownDuration"))]
+    pub fn count_down_duration(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `UIKit.UIDocumentBrowserTransitionController.animateTransition(using:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animateTransition(using:)"))]
-    pub fn animate_transition(&self, transition_context: &AnyUiViewControllerContextTransitioning) {
-        let _ = transition_context;
+    /// Sets `UIKit.UIDatePicker.countDownDuration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "countDownDuration", set))]
+    pub fn set_count_down_duration(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIDocumentBrowserTransitionController.interruptibleAnimator(using:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "interruptibleAnimator(using:)")
-    )]
-    pub fn interruptible_animator(
-        &self,
-        transition_context: &AnyUiViewControllerContextTransitioning,
-    ) -> AnyUiViewImplicitlyAnimating {
-        let _ = transition_context;
+    /// `UIKit.UIDatePicker.minuteInterval`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minuteInterval"))]
+    pub fn minute_interval(&self) -> isize {
         match self.absent {}
     }
 
-    /// `UIKit.UIDocumentBrowserTransitionController.animationEnded(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animationEnded(_:)"))]
-    pub fn animation_ended(&self, transition_completed: bool) {
-        let _ = transition_completed;
+    /// Sets `UIKit.UIDatePicker.minuteInterval`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minuteInterval", set))]
+    pub fn set_minute_interval(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDatePicker.setDate(_:animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setDate(_:animated:)"))]
+    pub fn set_date_animated(&self, date: &Date, animated: bool) {
+        let _ = (date, animated);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDatePicker.preferredDatePickerStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredDatePickerStyle"))]
+    pub fn preferred_date_picker_style(&self) -> UiDatePickerStyle {
         match self.absent {}
     }
 }
 
-/// `UIKit.UIDocumentBrowserViewController`.
+impl UiDatePicker {
+    /// Sets `UIKit.UIDatePicker.preferredDatePickerStyle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredDatePickerStyle", set)
+    )]
+    pub fn set_preferred_date_picker_style(&self, value: UiDatePickerStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDatePicker.datePickerStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "datePickerStyle"))]
+    pub fn date_picker_style(&self) -> UiDatePickerStyle {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDatePicker.roundsToMinuteInterval`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "roundsToMinuteInterval"))]
+    pub fn rounds_to_minute_interval(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDatePicker.roundsToMinuteInterval`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "roundsToMinuteInterval", set)
+    )]
+    pub fn set_rounds_to_minute_interval(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDatePicker.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiDatePicker {
+        let _ = frame;
+        main.never()
+    }
+
+    /// `UIKit.UIDatePicker.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiDatePicker> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UIDatePicker.init(frame:primaryAction:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
+    pub fn with_frame_primary_action(
+        main: MainThread,
+        frame: CgRect,
+        primary_action: Option<&UiAction>,
+    ) -> UiDatePicker {
+        let _ = (frame, primary_action);
+        main.never()
+    }
+
+    /// `UIKit.UIDatePicker.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiDatePicker {
+        main.never()
+    }
+}
+
+/// `UIKit.UIDatePicker.Mode`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIDatePicker.Mode"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiDatePickerMode(pub isize);
+
+impl UiDatePickerMode {
+    /// `UIKit.UIDatePicker.Mode.time`.
+    pub const TIME: UiDatePickerMode = UiDatePickerMode(0);
+
+    /// `UIKit.UIDatePicker.Mode.date`.
+    pub const DATE: UiDatePickerMode = UiDatePickerMode(1);
+
+    /// `UIKit.UIDatePicker.Mode.dateAndTime`.
+    pub const DATE_AND_TIME: UiDatePickerMode = UiDatePickerMode(2);
+
+    /// `UIKit.UIDatePicker.Mode.countDownTimer`.
+    pub const COUNT_DOWN_TIMER: UiDatePickerMode = UiDatePickerMode(3);
+
+    /// `UIKit.UIDatePicker.Mode.yearAndMonth`.
+    pub const YEAR_AND_MONTH: UiDatePickerMode = UiDatePickerMode(4);
+}
+
+/// `UIKit.UIDatePickerStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIDatePickerStyle"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiDatePickerStyle(pub isize);
+
+impl UiDatePickerStyle {
+    /// `UIKit.UIDatePickerStyle.automatic`.
+    pub const AUTOMATIC: UiDatePickerStyle = UiDatePickerStyle(0);
+
+    /// `UIKit.UIDatePickerStyle.wheels`.
+    pub const WHEELS: UiDatePickerStyle = UiDatePickerStyle(1);
+
+    /// `UIKit.UIDatePickerStyle.compact`.
+    pub const COMPACT: UiDatePickerStyle = UiDatePickerStyle(2);
+
+    /// `UIKit.UIDatePickerStyle.inline`.
+    pub const INLINE: UiDatePickerStyle = UiDatePickerStyle(3);
+}
+
+/// `UIKit.UIDeferredMenuElement`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIDocumentBrowserViewController", main_actor)
+    rydshift_tool::apple(class = "UIKit.UIDeferredMenuElement", main_actor)
 )]
-pub struct UiDocumentBrowserViewController {
+pub struct UiDeferredMenuElement {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiDocumentBrowserViewController {
+impl Clone for UiDeferredMenuElement {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -93,16 +195,10 @@ impl Clone for UiDocumentBrowserViewController {
     }
 }
 
-impl UiDocumentBrowserViewController {
-    /// The value as a `UIKit.UIViewController`, a class it descends from.
+impl UiDeferredMenuElement {
+    /// The value as a `UIKit.UIMenuElement`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view_controller(&self) -> UiViewController {
-        match self.absent {}
-    }
-
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
+    pub fn as_ui_menu_element(&self) -> UiMenuElement {
         match self.absent {}
     }
 
@@ -112,101 +208,17 @@ impl UiDocumentBrowserViewController {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIDocumentBrowserViewController`.
+    /// The value, where `object` is a `UIKit.UIDeferredMenuElement`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiDocumentBrowserViewController> {
+    pub fn downcast(object: &NsObject) -> Option<UiDeferredMenuElement> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiDocumentBrowserViewController) -> bool {
+    pub fn identical(&self, other: &UiDeferredMenuElement) -> bool {
         let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiDocumentBrowserViewController {
-    /// `UIKit.UIDocumentBrowserViewController.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyUiDocumentBrowserViewControllerDelegate> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocumentBrowserViewController.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyUiDocumentBrowserViewControllerDelegate>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentBrowserViewController.allowsDocumentCreation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsDocumentCreation"))]
-    pub fn allows_document_creation(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocumentBrowserViewController.allowsDocumentCreation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsDocumentCreation", set)
-    )]
-    pub fn set_allows_document_creation(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentBrowserViewController.activeDocumentCreationIntent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "activeDocumentCreationIntent")
-    )]
-    pub fn active_document_creation_intent(&self) -> Option<UiDocumentCreationIntent> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentBrowserViewController.allowsPickingMultipleItems`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsPickingMultipleItems")
-    )]
-    pub fn allows_picking_multiple_items(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocumentBrowserViewController.allowsPickingMultipleItems`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsPickingMultipleItems", set)
-    )]
-    pub fn set_allows_picking_multiple_items(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentBrowserViewController.shouldShowFileExtensions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldShowFileExtensions"))]
-    pub fn should_show_file_extensions(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocumentBrowserViewController.shouldShowFileExtensions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "shouldShowFileExtensions", set)
-    )]
-    pub fn set_should_show_file_extensions(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentBrowserViewController.additionalLeadingNavigationBarButtonItems`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "additionalLeadingNavigationBarButtonItems")
-    )]
-    pub fn additional_leading_navigation_bar_button_items(&self) -> Vec<UiBarButtonItem> {
         match self.absent {}
     }
 }

@@ -3,193 +3,177 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiPasteboard {
-    /// `UIKit.UIPasteboard.typeListImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "typeListImage"))]
-    pub fn type_list_image(platform: Platform) -> NsArray {
-        platform.never()
+impl UiPageControlInteractionState {
+    /// `UIKit.UIPageControl.InteractionState.none`.
+    pub const NONE: UiPageControlInteractionState = UiPageControlInteractionState(0);
+
+    /// `UIKit.UIPageControl.InteractionState.discrete`.
+    pub const DISCRETE: UiPageControlInteractionState = UiPageControlInteractionState(1);
+
+    /// `UIKit.UIPageControl.InteractionState.continuous`.
+    pub const CONTINUOUS: UiPageControlInteractionState = UiPageControlInteractionState(2);
+}
+
+/// `UIKit.UIPageControlProgress`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIPageControlProgress"))]
+pub struct UiPageControlProgress {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiPageControlProgress {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiPageControlProgress {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// Sets `UIKit.UIPasteboard.typeListImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "typeListImage", set))]
-    pub fn set_type_list_image(platform: Platform, value: &NsArray) {
+    /// The value, where `object` is a `UIKit.UIPageControlProgress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiPageControlProgress> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiPageControlProgress) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiPageControlProgress {
+    /// `UIKit.UIPageControlProgress.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiPageControlProgressDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPageControlProgress.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiPageControlProgressDelegate>) {
         let _ = value;
-        platform.never()
+        match self.absent {}
     }
 
-    /// `UIKit.UIPasteboard.typeListColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "typeListColor"))]
-    pub fn type_list_color(platform: Platform) -> NsArray {
-        platform.never()
+    /// `UIKit.UIPageControlProgress.currentProgress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentProgress"))]
+    pub fn current_progress(&self) -> f32 {
+        match self.absent {}
     }
 
-    /// Sets `UIKit.UIPasteboard.typeListColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "typeListColor", set))]
-    pub fn set_type_list_color(platform: Platform, value: &NsArray) {
+    /// Sets `UIKit.UIPageControlProgress.currentProgress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentProgress", set))]
+    pub fn set_current_progress(&self, value: f32) {
         let _ = value;
-        platform.never()
+        match self.absent {}
     }
 
-    /// `UIKit.UIPasteboard.typeAutomatic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "typeAutomatic"))]
-    pub fn type_automatic(platform: Platform) -> String {
-        platform.never()
+    /// `UIKit.UIPageControlProgress.isProgressVisible`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isProgressVisible"))]
+    pub fn is_progress_visible(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `UIKit.UIPasteboard.init()`.
+    /// `UIKit.UIPageControlProgress.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiPasteboard {
+    pub fn new(platform: Platform) -> UiPageControlProgress {
         platform.never()
     }
 }
 
-/// `UIKit.UIPasteboard.DetectedValues`.
+/// `any UIKit.UIPageControlProgressDelegate`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIPasteboard.DetectedValues")
+    rydshift_tool::apple(protocol = "UIKit.UIPageControlProgressDelegate")
 )]
-pub struct UiPasteboardDetectedValues {
+pub struct AnyUiPageControlProgressDelegate {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiPasteboardDetectedValues {
+impl Clone for AnyUiPageControlProgressDelegate {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiPasteboardDetectedValues {
-    /// `UIKit.UIPasteboard.DetectedValues.probableWebURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "probableWebURL"))]
-    pub fn probable_web_url(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.DetectedValues.probableWebSearch`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "probableWebSearch"))]
-    pub fn probable_web_search(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.DetectedValues.number`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "number"))]
-    pub fn number(&self) -> Option<f64> {
+impl AnyUiPageControlProgressDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiPageControlProgressDelegate) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-/// `UIKit.UIPasteboard.DetectionPattern`.
+impl AnyUiPageControlProgressDelegate {
+    /// An object that conforms to `UIKit.UIPageControlProgressDelegate` by `value`'s impl of `UiPageControlProgressDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiPageControlProgressDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiPageControlProgressDelegate {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `UIKit.UIPageControlProgressDelegate`, which a type conforms to through an adapter: `AnyUiPageControlProgressDelegate::new`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIPasteboard.DetectionPattern")
+    rydshift_tool::apple(adapter = "UIKit.UIPageControlProgressDelegate")
 )]
-pub struct UiPasteboardDetectionPattern {
-    pub(crate) absent: Absent,
-}
+pub trait UiPageControlProgressDelegate: Sized + 'static {}
 
-impl Clone for UiPasteboardDetectionPattern {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiPasteboardDetectionPattern {
-    /// `UIKit.UIPasteboard.DetectionPattern.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UiPasteboardDetectionPattern {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `UIKit.UIPasteboard.DetectionPattern.probableWebURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "probableWebURL"))]
-    pub fn probable_web_url(platform: Platform) -> UiPasteboardDetectionPattern {
-        platform.never()
-    }
-
-    /// `UIKit.UIPasteboard.DetectionPattern.probableWebSearch`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "probableWebSearch"))]
-    pub fn probable_web_search(platform: Platform) -> UiPasteboardDetectionPattern {
-        platform.never()
-    }
-
-    /// `UIKit.UIPasteboard.DetectionPattern.number`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "number"))]
-    pub fn number(platform: Platform) -> UiPasteboardDetectionPattern {
-        platform.never()
-    }
-}
-
-/// `UIKit.UIPasteboard.Name`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UIPasteboard.Name"))]
-pub struct UiPasteboardName {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiPasteboardName {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiPasteboardName {
-    /// `UIKit.UIPasteboard.Name.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> UiPasteboardName {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `UIKit.UIPasteboard.Name.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UiPasteboardName {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `UIKit.UIPasteboard.Name.general`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "general"))]
-    pub fn general(platform: Platform) -> UiPasteboardName {
-        platform.never()
-    }
-}
-
-/// `UIKit.UIPasteboard.OptionsKey`.
+/// `UIKit.UIPageControlTimerProgress`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIPasteboard.OptionsKey")
+    rydshift_tool::apple(class = "UIKit.UIPageControlTimerProgress")
 )]
-pub struct UiPasteboardOptionsKey {
+pub struct UiPageControlTimerProgress {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiPasteboardOptionsKey {
+impl Clone for UiPageControlTimerProgress {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiPasteboardOptionsKey {
-    /// `UIKit.UIPasteboard.OptionsKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UiPasteboardOptionsKey {
-        let _ = raw_value;
-        platform.never()
+impl UiPageControlTimerProgress {
+    /// The value as a `UIKit.UIPageControlProgress`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_page_control_progress(&self) -> UiPageControlProgress {
+        match self.absent {}
     }
 
-    /// `UIKit.UIPasteboard.OptionsKey.expirationDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "expirationDate"))]
-    pub fn expiration_date(platform: Platform) -> UiPasteboardOptionsKey {
-        platform.never()
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `UIKit.UIPasteboard.OptionsKey.localOnly`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "localOnly"))]
-    pub fn local_only(platform: Platform) -> UiPasteboardOptionsKey {
-        platform.never()
+    /// The value, where `object` is a `UIKit.UIPageControlTimerProgress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiPageControlTimerProgress> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiPageControlTimerProgress) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

@@ -4,185 +4,243 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsImage {
-    /// `AppKit.NSImage.touchBarDeleteTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarDeleteTemplateName")
-    )]
-    pub fn touch_bar_delete_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSImage.prefersColorMatch`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersColorMatch"))]
+    pub fn prefers_color_match(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarDownloadTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarDownloadTemplateName")
-    )]
-    pub fn touch_bar_download_template_name(platform: Platform) -> String {
-        platform.never()
+    /// Sets `AppKit.NSImage.prefersColorMatch`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersColorMatch", set))]
+    pub fn set_prefers_color_match(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarEnterFullScreenTemplateName`.
+    /// `AppKit.NSImage.matchesOnMultipleResolution`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarEnterFullScreenTemplateName")
+        rydshift_tool::apple(property = "matchesOnMultipleResolution")
     )]
-    pub fn touch_bar_enter_full_screen_template_name(platform: Platform) -> String {
-        platform.never()
+    pub fn matches_on_multiple_resolution(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarExitFullScreenTemplateName`.
+    /// Sets `AppKit.NSImage.matchesOnMultipleResolution`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarExitFullScreenTemplateName")
+        rydshift_tool::apple(property = "matchesOnMultipleResolution", set)
     )]
-    pub fn touch_bar_exit_full_screen_template_name(platform: Platform) -> String {
-        platform.never()
+    pub fn set_matches_on_multiple_resolution(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarFastForwardTemplateName`.
+    /// `AppKit.NSImage.matchesOnlyOnBestFittingAxis`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarFastForwardTemplateName")
+        rydshift_tool::apple(property = "matchesOnlyOnBestFittingAxis")
     )]
-    pub fn touch_bar_fast_forward_template_name(platform: Platform) -> String {
-        platform.never()
+    pub fn matches_only_on_best_fitting_axis(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarFolderCopyToTemplateName`.
+    /// Sets `AppKit.NSImage.matchesOnlyOnBestFittingAxis`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarFolderCopyToTemplateName")
+        rydshift_tool::apple(property = "matchesOnlyOnBestFittingAxis", set)
     )]
-    pub fn touch_bar_folder_copy_to_template_name(platform: Platform) -> String {
-        platform.never()
+    pub fn set_matches_only_on_best_fitting_axis(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarFolderMoveToTemplateName`.
+    /// `AppKit.NSImage.draw(at:from:operation:fraction:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarFolderMoveToTemplateName")
+        rydshift_tool::apple(method = "draw(at:from:operation:fraction:)")
     )]
-    pub fn touch_bar_folder_move_to_template_name(platform: Platform) -> String {
-        platform.never()
+    pub fn draw_at_from_operation_fraction(
+        &self,
+        point: CgPoint,
+        from_rect: CgRect,
+        op: NsCompositingOperation,
+        delta: f64,
+    ) {
+        let _ = (point, from_rect, op, delta);
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarFolderTemplateName`.
+    /// `AppKit.NSImage.draw(in:from:operation:fraction:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarFolderTemplateName")
+        rydshift_tool::apple(method = "draw(in:from:operation:fraction:)")
     )]
-    pub fn touch_bar_folder_template_name(platform: Platform) -> String {
-        platform.never()
+    pub fn draw_in_from_operation_fraction(
+        &self,
+        rect: CgRect,
+        from_rect: CgRect,
+        op: NsCompositingOperation,
+        delta: f64,
+    ) {
+        let _ = (rect, from_rect, op, delta);
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarGetInfoTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarGetInfoTemplateName")
-    )]
-    pub fn touch_bar_get_info_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSImage.drawRepresentation(_:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawRepresentation(_:in:)"))]
+    pub fn draw_representation(&self, image_rep: &NsImageRep, rect: CgRect) -> bool {
+        let _ = (image_rep, rect);
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarGoBackTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarGoBackTemplateName")
-    )]
-    pub fn touch_bar_go_back_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSImage.draw(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(in:)"))]
+    pub fn draw_in(&self, rect: CgRect) {
+        let _ = rect;
+        match self.absent {}
     }
 }
 
 impl NsImage {
-    /// `AppKit.NSImage.touchBarGoDownTemplateName`.
+    /// `AppKit.NSImage.recache()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "recache()"))]
+    pub fn recache(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.tiffRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tiffRepresentation"))]
+    pub fn tiff_representation(&self) -> Option<Vec<u8>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.tiffRepresentation(using:factor:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarGoDownTemplateName")
+        rydshift_tool::apple(method = "tiffRepresentation(using:factor:)")
     )]
-    pub fn touch_bar_go_down_template_name(platform: Platform) -> String {
+    pub fn tiff_representation_using_factor(
+        &self,
+        comp: NsBitmapImageRepTiffCompression,
+        factor: f32,
+    ) -> Option<Vec<u8>> {
+        let _ = (comp, factor);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.representations`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representations"))]
+    pub fn representations(&self) -> Vec<NsImageRep> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.addRepresentations(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addRepresentations(_:)"))]
+    pub fn add_representations(&self, image_reps: &[&NsImageRep]) {
+        let _ = image_reps;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.addRepresentation(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addRepresentation(_:)"))]
+    pub fn add_representation(&self, image_rep: &NsImageRep) {
+        let _ = image_rep;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.removeRepresentation(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeRepresentation(_:)"))]
+    pub fn remove_representation(&self, image_rep: &NsImageRep) {
+        let _ = image_rep;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.isValid`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isValid"))]
+    pub fn is_valid(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsImageDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSImage.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyNsImageDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsImage {
+    /// `AppKit.NSImage.imageTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imageTypes"))]
+    pub fn image_types(platform: Platform) -> Vec<String> {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarGoForwardTemplateName`.
+    /// `AppKit.NSImage.imageUnfilteredTypes`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarGoForwardTemplateName")
+        rydshift_tool::apple(static_property = "imageUnfilteredTypes")
     )]
-    pub fn touch_bar_go_forward_template_name(platform: Platform) -> String {
+    pub fn image_unfiltered_types(platform: Platform) -> Vec<String> {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarGoUpTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarGoUpTemplateName")
-    )]
-    pub fn touch_bar_go_up_template_name(platform: Platform) -> String {
+    /// `AppKit.NSImage.canInit(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "canInit(with:)"))]
+    pub fn can_init(platform: Platform, pasteboard: &NsPasteboard) -> bool {
+        let _ = pasteboard;
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarHistoryTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarHistoryTemplateName")
-    )]
-    pub fn touch_bar_history_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSImage.cacheMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cacheMode"))]
+    pub fn cache_mode(&self) -> NsImageCacheMode {
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarIconViewTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarIconViewTemplateName")
-    )]
-    pub fn touch_bar_icon_view_template_name(platform: Platform) -> String {
-        platform.never()
+    /// Sets `AppKit.NSImage.cacheMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cacheMode", set))]
+    pub fn set_cache_mode(&self, value: NsImageCacheMode) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarListViewTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarListViewTemplateName")
-    )]
-    pub fn touch_bar_list_view_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSImage.alignmentRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignmentRect"))]
+    pub fn alignment_rect(&self) -> CgRect {
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarMailTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarMailTemplateName")
-    )]
-    pub fn touch_bar_mail_template_name(platform: Platform) -> String {
-        platform.never()
+    /// Sets `AppKit.NSImage.alignmentRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignmentRect", set))]
+    pub fn set_alignment_rect(&self, value: CgRect) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarNewFolderTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarNewFolderTemplateName")
-    )]
-    pub fn touch_bar_new_folder_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSImage.isTemplate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTemplate"))]
+    pub fn is_template(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarNewMessageTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarNewMessageTemplateName")
-    )]
-    pub fn touch_bar_new_message_template_name(platform: Platform) -> String {
-        platform.never()
+    /// Sets `AppKit.NSImage.isTemplate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTemplate", set))]
+    pub fn set_is_template(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarOpenInBrowserTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarOpenInBrowserTemplateName")
-    )]
-    pub fn touch_bar_open_in_browser_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSImage.accessibilityDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessibilityDescription"))]
+    pub fn accessibility_description(&self) -> Option<String> {
+        match self.absent {}
     }
 }

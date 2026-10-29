@@ -3,170 +3,209 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsResponder {
-    /// `AppKit.NSResponder.moveParagraphBackwardAndModifySelection(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "moveParagraphBackwardAndModifySelection(_:)")
-    )]
-    pub fn move_paragraph_backward_and_modify_selection(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+impl NsPrinterTypeName {
+    /// `AppKit.NSPrinter.TypeName.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> NsPrinterTypeName {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `AppKit.NSResponder.moveWordRight(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveWordRight(_:)"))]
-    pub fn move_word_right(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+    /// `AppKit.NSPrinter.TypeName.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsPrinterTypeName {
+        let _ = raw_value;
+        platform.never()
     }
+}
 
-    /// `AppKit.NSResponder.moveWordLeft(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveWordLeft(_:)"))]
-    pub fn move_word_left(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
+/// `AppKit.NSProgressIndicator`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSProgressIndicator", main_actor)
+)]
+pub struct NsProgressIndicator {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// `AppKit.NSResponder.moveRightAndModifySelection(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "moveRightAndModifySelection(_:)")
-    )]
-    pub fn move_right_and_modify_selection(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.moveLeftAndModifySelection(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "moveLeftAndModifySelection(_:)")
-    )]
-    pub fn move_left_and_modify_selection(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.moveWordRightAndModifySelection(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "moveWordRightAndModifySelection(_:)")
-    )]
-    pub fn move_word_right_and_modify_selection(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.moveWordLeftAndModifySelection(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "moveWordLeftAndModifySelection(_:)")
-    )]
-    pub fn move_word_left_and_modify_selection(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.moveToLeftEndOfLine(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveToLeftEndOfLine(_:)"))]
-    pub fn move_to_left_end_of_line(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.moveToRightEndOfLine(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveToRightEndOfLine(_:)"))]
-    pub fn move_to_right_end_of_line(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.moveToLeftEndOfLineAndModifySelection(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "moveToLeftEndOfLineAndModifySelection(_:)")
-    )]
-    pub fn move_to_left_end_of_line_and_modify_selection(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+impl Clone for NsProgressIndicator {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsResponder {
-    /// `AppKit.NSResponder.moveToRightEndOfLineAndModifySelection(_:)`.
+impl NsProgressIndicator {
+    /// The value as a `AppKit.NSView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_view(&self) -> NsView {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_responder(&self) -> NsResponder {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSProgressIndicator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsProgressIndicator> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsProgressIndicator) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsProgressIndicator {
+    /// `AppKit.NSProgressIndicator.isIndeterminate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isIndeterminate"))]
+    pub fn is_indeterminate(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSProgressIndicator.isIndeterminate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isIndeterminate", set))]
+    pub fn set_is_indeterminate(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSProgressIndicator.controlSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlSize"))]
+    pub fn control_size(&self) -> NsControlControlSize {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSProgressIndicator.controlSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlSize", set))]
+    pub fn set_control_size(&self, value: NsControlControlSize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSProgressIndicator.doubleValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue"))]
+    pub fn double_value(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSProgressIndicator.doubleValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue", set))]
+    pub fn set_double_value(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSProgressIndicator.increment(by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "increment(by:)"))]
+    pub fn increment(&self, delta: f64) {
+        let _ = delta;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSProgressIndicator.minValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minValue"))]
+    pub fn min_value(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSProgressIndicator.minValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minValue", set))]
+    pub fn set_min_value(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSProgressIndicator.maxValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxValue"))]
+    pub fn max_value(&self) -> f64 {
+        match self.absent {}
+    }
+}
+
+impl NsProgressIndicator {
+    /// Sets `AppKit.NSProgressIndicator.maxValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxValue", set))]
+    pub fn set_max_value(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSProgressIndicator.observedProgress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "observedProgress"))]
+    pub fn observed_progress(&self) -> Option<Progress> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSProgressIndicator.observedProgress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "observedProgress", set))]
+    pub fn set_observed_progress(&self, value: Option<&Progress>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSProgressIndicator.usesThreadedAnimation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesThreadedAnimation"))]
+    pub fn uses_threaded_animation(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSProgressIndicator.usesThreadedAnimation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "moveToRightEndOfLineAndModifySelection(_:)")
+        rydshift_tool::apple(property = "usesThreadedAnimation", set)
     )]
-    pub fn move_to_right_end_of_line_and_modify_selection(&self, sender: Option<&NsObject>) {
+    pub fn set_uses_threaded_animation(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSProgressIndicator.startAnimation(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startAnimation(_:)"))]
+    pub fn start_animation(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.scrollPageUp(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollPageUp(_:)"))]
-    pub fn scroll_page_up(&self, sender: Option<&NsObject>) {
+    /// `AppKit.NSProgressIndicator.stopAnimation(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stopAnimation(_:)"))]
+    pub fn stop_animation(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.scrollPageDown(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollPageDown(_:)"))]
-    pub fn scroll_page_down(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSProgressIndicator.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
+    pub fn style(&self) -> NsProgressIndicatorStyle {
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.scrollLineUp(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollLineUp(_:)"))]
-    pub fn scroll_line_up(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// Sets `AppKit.NSProgressIndicator.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
+    pub fn set_style(&self, value: NsProgressIndicatorStyle) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.scrollLineDown(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollLineDown(_:)"))]
-    pub fn scroll_line_down(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.scrollToBeginningOfDocument(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollToBeginningOfDocument(_:)")
-    )]
-    pub fn scroll_to_beginning_of_document(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.scrollToEndOfDocument(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollToEndOfDocument(_:)"))]
-    pub fn scroll_to_end_of_document(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.transpose(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "transpose(_:)"))]
-    pub fn transpose(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.transposeWords(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "transposeWords(_:)"))]
-    pub fn transpose_words(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.selectAll(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectAll(_:)"))]
-    pub fn select_all(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSProgressIndicator.sizeToFit()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeToFit()"))]
+    pub fn size_to_fit(&self) {
         match self.absent {}
     }
 }

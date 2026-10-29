@@ -4,236 +4,196 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsBindingName {
-    /// `AppKit.NSBindingName.selectedIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedIndex"))]
-    pub fn selected_index(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSBindingName.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "font"))]
+    pub fn font(platform: Platform) -> NsBindingName {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.selectedLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedLabel"))]
-    pub fn selected_label(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSBindingName.fontBold`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fontBold"))]
+    pub fn font_bold(platform: Platform) -> NsBindingName {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.selectedObject`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedObject"))]
-    pub fn selected_object(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSBindingName.fontFamilyName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fontFamilyName"))]
+    pub fn font_family_name(platform: Platform) -> NsBindingName {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.selectedObjects`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedObjects"))]
-    pub fn selected_objects(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSBindingName.fontItalic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fontItalic"))]
+    pub fn font_italic(platform: Platform) -> NsBindingName {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.selectedTag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedTag"))]
-    pub fn selected_tag(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSBindingName.fontName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fontName"))]
+    pub fn font_name(platform: Platform) -> NsBindingName {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.selectedValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedValue"))]
-    pub fn selected_value(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSBindingName.fontSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fontSize"))]
+    pub fn font_size(platform: Platform) -> NsBindingName {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.selectedValues`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedValues"))]
-    pub fn selected_values(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSBindingName.headerTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "headerTitle"))]
+    pub fn header_title(platform: Platform) -> NsBindingName {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.selectionIndexes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectionIndexes"))]
-    pub fn selection_indexes(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSBindingName.hidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hidden"))]
+    pub fn hidden(platform: Platform) -> NsBindingName {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.selectionIndexPaths`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "selectionIndexPaths")
-    )]
-    pub fn selection_index_paths(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSBindingName.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "image"))]
+    pub fn image(platform: Platform) -> NsBindingName {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.sortDescriptors`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sortDescriptors"))]
-    pub fn sort_descriptors(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSBindingName.includedKeys`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "includedKeys"))]
+    pub fn included_keys(platform: Platform) -> NsBindingName {
         platform.never()
     }
 }
 
 impl NsBindingName {
-    /// `AppKit.NSBindingName.target`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "target"))]
-    pub fn target(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSBindingName.initialKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "initialKey"))]
+    pub fn initial_key(platform: Platform) -> NsBindingName {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.textColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "textColor"))]
-    pub fn text_color(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSBindingName.initialValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "initialValue"))]
+    pub fn initial_value(platform: Platform) -> NsBindingName {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "title"))]
-    pub fn title(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSBindingName.isIndeterminate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isIndeterminate"))]
+    pub fn is_indeterminate(platform: Platform) -> NsBindingName {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.toolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "toolTip"))]
-    pub fn tool_tip(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSBindingName.label`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "label"))]
+    pub fn label(platform: Platform) -> NsBindingName {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.transparent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "transparent"))]
-    pub fn transparent(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSBindingName.localizedKeyDictionary`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "localizedKeyDictionary")
+    )]
+    pub fn localized_key_dictionary(platform: Platform) -> NsBindingName {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.value`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "value"))]
-    pub fn value(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSBindingName.managedObjectContext`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "managedObjectContext")
+    )]
+    pub fn managed_object_context(platform: Platform) -> NsBindingName {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.valuePath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "valuePath"))]
-    pub fn value_path(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSBindingName.maximumRecents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "maximumRecents"))]
+    pub fn maximum_recents(platform: Platform) -> NsBindingName {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.valueURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "valueURL"))]
-    pub fn value_url(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSBindingName.maxValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "maxValue"))]
+    pub fn max_value(platform: Platform) -> NsBindingName {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.visible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "visible"))]
-    pub fn visible(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSBindingName.maxWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "maxWidth"))]
+    pub fn max_width(platform: Platform) -> NsBindingName {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.warningValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "warningValue"))]
-    pub fn warning_value(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSBindingName.minValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "minValue"))]
+    pub fn min_value(platform: Platform) -> NsBindingName {
         platform.never()
     }
 }
 
 impl NsBindingName {
-    /// `AppKit.NSBindingName.width`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "width"))]
-    pub fn width(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSBindingOption`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "AppKit.NSBindingOption"))]
-pub struct NsBindingOption {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsBindingOption {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsBindingOption {
-    /// `AppKit.NSBindingOption.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsBindingOption {
-        let _ = raw_value;
+    /// `AppKit.NSBindingName.minWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "minWidth"))]
+    pub fn min_width(platform: Platform) -> NsBindingName {
         platform.never()
     }
 
-    /// `AppKit.NSBindingOption.allowsEditingMultipleValuesSelection`.
+    /// `AppKit.NSBindingName.mixedStateImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mixedStateImage"))]
+    pub fn mixed_state_image(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.offStateImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "offStateImage"))]
+    pub fn off_state_image(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.onStateImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "onStateImage"))]
+    pub fn on_state_image(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.positioningRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "positioningRect"))]
+    pub fn positioning_rect(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.predicate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "predicate"))]
+    pub fn predicate(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.recentSearches`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "recentSearches"))]
+    pub fn recent_searches(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.representedFilename`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "allowsEditingMultipleValuesSelection")
+        rydshift_tool::apple(static_property = "representedFilename")
     )]
-    pub fn allows_editing_multiple_values_selection(platform: Platform) -> NsBindingOption {
+    pub fn represented_filename(platform: Platform) -> NsBindingName {
         platform.never()
     }
 
-    /// `AppKit.NSBindingOption.allowsNullArgument`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "allowsNullArgument"))]
-    pub fn allows_null_argument(platform: Platform) -> NsBindingOption {
+    /// `AppKit.NSBindingName.rowHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rowHeight"))]
+    pub fn row_height(platform: Platform) -> NsBindingName {
         platform.never()
     }
 
-    /// `AppKit.NSBindingOption.alwaysPresentsApplicationModalAlerts`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "alwaysPresentsApplicationModalAlerts")
-    )]
-    pub fn always_presents_application_modal_alerts(platform: Platform) -> NsBindingOption {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingOption.conditionallySetsEditable`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "conditionallySetsEditable")
-    )]
-    pub fn conditionally_sets_editable(platform: Platform) -> NsBindingOption {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingOption.conditionallySetsEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "conditionallySetsEnabled")
-    )]
-    pub fn conditionally_sets_enabled(platform: Platform) -> NsBindingOption {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingOption.conditionallySetsHidden`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "conditionallySetsHidden")
-    )]
-    pub fn conditionally_sets_hidden(platform: Platform) -> NsBindingOption {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingOption.continuouslyUpdatesValue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "continuouslyUpdatesValue")
-    )]
-    pub fn continuously_updates_value(platform: Platform) -> NsBindingOption {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingOption.createsSortDescriptor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "createsSortDescriptor")
-    )]
-    pub fn creates_sort_descriptor(platform: Platform) -> NsBindingOption {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingOption.deletesObjectsOnRemove`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "deletesObjectsOnRemove")
-    )]
-    pub fn deletes_objects_on_remove(platform: Platform) -> NsBindingOption {
+    /// `AppKit.NSBindingName.selectedIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedIdentifier"))]
+    pub fn selected_identifier(platform: Platform) -> NsBindingName {
         platform.never()
     }
 }

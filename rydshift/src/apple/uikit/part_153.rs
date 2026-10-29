@@ -3,169 +3,80 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiContentUnavailableView {
-    /// `UIKit.UIContentUnavailableView.init(configuration:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(configuration:)"))]
-    pub fn with_configuration(
-        main: MainThread,
-        configuration: &UiContentUnavailableConfiguration,
-    ) -> UiContentUnavailableView {
-        let _ = configuration;
-        main.never()
-    }
-
-    /// `UIKit.UIContentUnavailableView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> UiContentUnavailableView {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UIContentUnavailableView.isScrollEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isScrollEnabled"))]
-    pub fn is_scroll_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIContentUnavailableView.isScrollEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isScrollEnabled", set))]
-    pub fn set_is_scroll_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContentUnavailableView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiContentUnavailableView {
-        let _ = frame;
-        main.never()
-    }
-
-    /// `UIKit.UIContentUnavailableView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiContentUnavailableView {
-        main.never()
-    }
-}
-
-/// `UIKit.UIContextMenuConfiguration`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIContextMenuConfiguration", main_actor)
-)]
-pub struct UiContextMenuConfiguration {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiContextMenuConfiguration {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiContextMenuConfiguration {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIContextMenuConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiContextMenuConfiguration> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiContextMenuConfiguration) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiContextMenuConfiguration {
-    /// `UIKit.UIContextMenuConfiguration.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
-    pub fn identifier(&self) -> AnyNsCopying {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContextMenuConfiguration.badgeCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "badgeCount"))]
-    pub fn badge_count(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIContextMenuConfiguration.badgeCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "badgeCount", set))]
-    pub fn set_badge_count(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContextMenuConfiguration.preferredMenuElementOrder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredMenuElementOrder"))]
-    pub fn preferred_menu_element_order(&self) -> UiContextMenuConfigurationElementOrder {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIContextMenuConfiguration.preferredMenuElementOrder`.
+impl UiContentSizeCategory {
+    /// `UIKit.UIContentSizeCategory.accessibilityMedium`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "preferredMenuElementOrder", set)
+        rydshift_tool::apple(static_property = "accessibilityMedium")
     )]
-    pub fn set_preferred_menu_element_order(&self, value: UiContextMenuConfigurationElementOrder) {
-        let _ = value;
-        match self.absent {}
+    pub fn accessibility_medium(platform: Platform) -> UiContentSizeCategory {
+        platform.never()
     }
 
-    /// `UIKit.UIContextMenuConfiguration.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiContextMenuConfiguration {
-        main.never()
+    /// `UIKit.UIContentSizeCategory.accessibilityLarge`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "accessibilityLarge"))]
+    pub fn accessibility_large(platform: Platform) -> UiContentSizeCategory {
+        platform.never()
+    }
+
+    /// `UIKit.UIContentSizeCategory.accessibilityExtraLarge`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "accessibilityExtraLarge")
+    )]
+    pub fn accessibility_extra_large(platform: Platform) -> UiContentSizeCategory {
+        platform.never()
+    }
+
+    /// `UIKit.UIContentSizeCategory.accessibilityExtraExtraLarge`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "accessibilityExtraExtraLarge")
+    )]
+    pub fn accessibility_extra_extra_large(platform: Platform) -> UiContentSizeCategory {
+        platform.never()
+    }
+
+    /// `UIKit.UIContentSizeCategory.accessibilityExtraExtraExtraLarge`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "accessibilityExtraExtraExtraLarge")
+    )]
+    pub fn accessibility_extra_extra_extra_large(platform: Platform) -> UiContentSizeCategory {
+        platform.never()
+    }
+
+    /// `UIKit.UIContentSizeCategory.didChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didChangeNotification")
+    )]
+    pub fn did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `UIKit.UIContentSizeCategory.newValueUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "newValueUserInfoKey")
+    )]
+    pub fn new_value_user_info_key(platform: Platform) -> String {
+        platform.never()
     }
 }
 
-/// `UIKit.UIContextMenuConfiguration.ElementOrder`.
+/// `any UIKit.UIContentSizeCategoryAdjusting`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIContextMenuConfiguration.ElementOrder")
+    rydshift_tool::apple(protocol = "UIKit.UIContentSizeCategoryAdjusting", main_actor)
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiContextMenuConfigurationElementOrder(pub isize);
-
-impl UiContextMenuConfigurationElementOrder {
-    /// `UIKit.UIContextMenuConfiguration.ElementOrder.automatic`.
-    pub const AUTOMATIC: UiContextMenuConfigurationElementOrder =
-        UiContextMenuConfigurationElementOrder(0);
-
-    /// `UIKit.UIContextMenuConfiguration.ElementOrder.priority`.
-    pub const PRIORITY: UiContextMenuConfigurationElementOrder =
-        UiContextMenuConfigurationElementOrder(1);
-
-    /// `UIKit.UIContextMenuConfiguration.ElementOrder.fixed`.
-    pub const FIXED: UiContextMenuConfigurationElementOrder =
-        UiContextMenuConfigurationElementOrder(2);
-}
-
-/// `UIKit.UIContextMenuInteraction`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIContextMenuInteraction", main_actor)
-)]
-pub struct UiContextMenuInteraction {
+pub struct AnyUiContentSizeCategoryAdjusting {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiContextMenuInteraction {
+impl Clone for AnyUiContentSizeCategoryAdjusting {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -173,24 +84,95 @@ impl Clone for UiContextMenuInteraction {
     }
 }
 
-impl UiContextMenuInteraction {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl AnyUiContentSizeCategoryAdjusting {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiContentSizeCategoryAdjusting) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UIContentUnavailableConfiguration`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIContentUnavailableConfiguration")
+)]
+pub struct UiContentUnavailableConfiguration {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiContentUnavailableConfiguration {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiContentUnavailableConfiguration {
+    /// `UIKit.UIContentUnavailableConfiguration.empty()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "empty()"))]
+    pub fn empty(platform: Platform) -> UiContentUnavailableConfiguration {
+        platform.never()
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.loading()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "loading()"))]
+    pub fn loading(platform: Platform) -> UiContentUnavailableConfiguration {
+        platform.never()
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.search()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "search()"))]
+    pub fn search(platform: Platform) -> UiContentUnavailableConfiguration {
+        platform.never()
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
+    pub fn image(&self) -> Option<UiImage> {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIContextMenuInteraction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiContextMenuInteraction> {
-        let _ = object;
-        None
+    /// Sets `UIKit.UIContentUnavailableConfiguration.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
+    pub fn set_image(&mut self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiContextMenuInteraction) -> bool {
-        let _ = other;
+    /// `UIKit.UIContentUnavailableConfiguration.imageProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageProperties"))]
+    pub fn image_properties(&self) -> UiContentUnavailableConfigurationImageProperties {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.imageProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageProperties", set))]
+    pub fn set_image_properties(
+        &mut self,
+        value: &UiContentUnavailableConfigurationImageProperties,
+    ) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.text`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text"))]
+    pub fn text(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.text`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text", set))]
+    pub fn set_text(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.attributedText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText"))]
+    pub fn attributed_text(&self) -> Option<NsAttributedString> {
         match self.absent {}
     }
 }

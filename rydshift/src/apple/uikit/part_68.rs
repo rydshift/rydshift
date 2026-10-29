@@ -3,6 +3,61 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
+impl UiAlertControllerStyle {
+    /// `UIKit.UIAlertController.Style.actionSheet`.
+    pub const ACTION_SHEET: UiAlertControllerStyle = UiAlertControllerStyle(0);
+
+    /// `UIKit.UIAlertController.Style.alert`.
+    pub const ALERT: UiAlertControllerStyle = UiAlertControllerStyle(1);
+}
+
+/// `any UIKit.UIAlertViewDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIAlertViewDelegate", main_actor)
+)]
+pub struct AnyUiAlertViewDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiAlertViewDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiAlertViewDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiAlertViewDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUiAlertViewDelegate {
+    /// An object that conforms to `UIKit.UIAlertViewDelegate` by `value`'s impl of `UiAlertViewDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiAlertViewDelegate>(main: MainThread, value: T) -> AnyUiAlertViewDelegate {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `UIKit.UIAlertViewDelegate`, which a type conforms to through an adapter: `AnyUiAlertViewDelegate::new`.
+#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "UIKit.UIAlertViewDelegate"))]
+pub trait UiAlertViewDelegate: Sized + 'static {}
+
+/// `UIKit.UIAlertViewStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIAlertViewStyle"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiAlertViewStyle(pub isize);
+
 impl UiAlertViewStyle {
     /// `UIKit.UIAlertViewStyle.default`.
     pub const DEFAULT: UiAlertViewStyle = UiAlertViewStyle(0);
@@ -133,85 +188,6 @@ impl UiApplication {
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
     pub fn identical(&self, other: &UiApplication) -> bool {
         let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiApplication {
-    /// `UIKit.UIApplication.openNotificationSettingsURLString`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "openNotificationSettingsURLString")
-    )]
-    pub fn open_notification_settings_url_string(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.shared`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
-    pub fn shared(main: MainThread) -> UiApplication {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyUiApplicationDelegate> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIApplication.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyUiApplicationDelegate>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.isIdleTimerDisabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isIdleTimerDisabled"))]
-    pub fn is_idle_timer_disabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIApplication.isIdleTimerDisabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isIdleTimerDisabled", set))]
-    pub fn set_is_idle_timer_disabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.canOpenURL(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canOpenURL(_:)"))]
-    pub fn can_open_url(&self, url: &Url) -> bool {
-        let _ = url;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.sendEvent(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendEvent(_:)"))]
-    pub fn send_event(&self, event: &UiEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.supportedInterfaceOrientations(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "supportedInterfaceOrientations(for:)")
-    )]
-    pub fn supported_interface_orientations(
-        &self,
-        window: Option<&UiWindow>,
-    ) -> UiInterfaceOrientationMask {
-        let _ = window;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.applicationSupportsShakeToEdit`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "applicationSupportsShakeToEdit")
-    )]
-    pub fn application_supports_shake_to_edit(&self) -> bool {
         match self.absent {}
     }
 }

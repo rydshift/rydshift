@@ -3,147 +3,121 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiRefreshControl {
-    /// `UIKit.UIRefreshControl.init(frame:primaryAction:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
-    pub fn with_frame_primary_action(
-        main: MainThread,
-        frame: CgRect,
-        primary_action: Option<&UiAction>,
-    ) -> UiRefreshControl {
-        let _ = (frame, primary_action);
-        main.never()
+impl UiPrintFormatter {
+    /// `UIKit.UIPrintFormatter.printPageRenderer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printPageRenderer"))]
+    pub fn print_page_renderer(&self) -> Option<UiPrintPageRenderer> {
+        match self.absent {}
     }
-}
 
-/// `UIKit.UIRegion`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIRegion", main_actor))]
-pub struct UiRegion {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
+    /// `UIKit.UIPrintFormatter.removeFromPrintPageRenderer()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeFromPrintPageRenderer()")
+    )]
+    pub fn remove_from_print_page_renderer(&self) {
+        match self.absent {}
+    }
 
-impl Clone for UiRegion {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// `UIKit.UIPrintFormatter.maximumContentHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumContentHeight"))]
+    pub fn maximum_content_height(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPrintFormatter.maximumContentHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumContentHeight", set))]
+    pub fn set_maximum_content_height(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPrintFormatter.maximumContentWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumContentWidth"))]
+    pub fn maximum_content_width(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPrintFormatter.maximumContentWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumContentWidth", set))]
+    pub fn set_maximum_content_width(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPrintFormatter.perPageContentInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "perPageContentInsets"))]
+    pub fn per_page_content_insets(&self) -> UiEdgeInsets {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPrintFormatter.perPageContentInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "perPageContentInsets", set))]
+    pub fn set_per_page_content_insets(&self, value: UiEdgeInsets) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPrintFormatter.startPage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startPage"))]
+    pub fn start_page(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPrintFormatter.startPage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startPage", set))]
+    pub fn set_start_page(&self, value: isize) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl UiRegion {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl UiPrintFormatter {
+    /// `UIKit.UIPrintFormatter.pageCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pageCount"))]
+    pub fn page_count(&self) -> isize {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIRegion`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiRegion> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiRegion) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiRegion {
-    /// `UIKit.UIRegion.infinite`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "infinite"))]
-    pub fn infinite(main: MainThread) -> UiRegion {
-        main.never()
-    }
-
-    /// `UIKit.UIRegion.init(radius:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(radius:)"))]
-    pub fn with_radius(main: MainThread, radius: f64) -> UiRegion {
-        let _ = radius;
-        main.never()
-    }
-
-    /// `UIKit.UIRegion.init(size:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(size:)"))]
-    pub fn with_size(main: MainThread, size: CgSize) -> UiRegion {
-        let _ = size;
-        main.never()
-    }
-
-    /// `UIKit.UIRegion.inverse()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "inverse()"))]
-    pub fn inverse(&self) -> UiRegion {
+    /// `UIKit.UIPrintFormatter.requiresMainThread`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requiresMainThread"))]
+    pub fn requires_main_thread(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIRegion.byUnion(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "byUnion(with:)"))]
-    pub fn by_union(&self, region: &UiRegion) -> UiRegion {
-        let _ = region;
+    /// `UIKit.UIPrintFormatter.rectForPage(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rectForPage(at:)"))]
+    pub fn rect_for_page(&self, page_index: isize) -> CgRect {
+        let _ = page_index;
         match self.absent {}
     }
 
-    /// `UIKit.UIRegion.byDifference(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "byDifference(from:)"))]
-    pub fn by_difference(&self, region: &UiRegion) -> UiRegion {
-        let _ = region;
+    /// `UIKit.UIPrintFormatter.draw(in:forPageAt:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(in:forPageAt:)"))]
+    pub fn draw(&self, rect: CgRect, page_index: isize) {
+        let _ = (rect, page_index);
         match self.absent {}
     }
 
-    /// `UIKit.UIRegion.byIntersection(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "byIntersection(with:)"))]
-    pub fn by_intersection(&self, region: &UiRegion) -> UiRegion {
-        let _ = region;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIRegion.contains(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
-    pub fn contains(&self, point: CgPoint) -> bool {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIRegion.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiRegion> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UIRegion.init()`.
+    /// `UIKit.UIPrintFormatter.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiRegion {
-        main.never()
+    pub fn new(platform: Platform) -> UiPrintFormatter {
+        platform.never()
     }
 }
 
-impl UiRegion {
-    /// `UIKit.UIRegion.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIResponder`.
+/// `UIKit.UIPrintInfo`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIResponder", main_actor)
+    rydshift_tool::apple(class = "UIKit.UIPrintInfo", main_actor)
 )]
-pub struct UiResponder {
+pub struct UiPrintInfo {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiResponder {
+impl Clone for UiPrintInfo {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -151,24 +125,91 @@ impl Clone for UiResponder {
     }
 }
 
-impl UiResponder {
+impl UiPrintInfo {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIResponder`.
+    /// The value, where `object` is a `UIKit.UIPrintInfo`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiResponder> {
+    pub fn downcast(object: &NsObject) -> Option<UiPrintInfo> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiResponder) -> bool {
+    pub fn identical(&self, other: &UiPrintInfo) -> bool {
         let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiPrintInfo {
+    /// `UIKit.UIPrintInfo.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiPrintInfo> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UIPrintInfo.printInfo()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "printInfo()"))]
+    pub fn print_info(main: MainThread) -> UiPrintInfo {
+        main.never()
+    }
+
+    /// `UIKit.UIPrintInfo.printerID`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printerID"))]
+    pub fn printer_id(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPrintInfo.printerID`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printerID", set))]
+    pub fn set_printer_id(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPrintInfo.jobName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "jobName"))]
+    pub fn job_name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPrintInfo.jobName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "jobName", set))]
+    pub fn set_job_name(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPrintInfo.outputType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "outputType"))]
+    pub fn output_type(&self) -> UiPrintInfoOutputType {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPrintInfo.outputType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "outputType", set))]
+    pub fn set_output_type(&self, value: UiPrintInfoOutputType) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPrintInfo.orientation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orientation"))]
+    pub fn orientation(&self) -> UiPrintInfoOrientation {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPrintInfo.orientation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orientation", set))]
+    pub fn set_orientation(&self, value: UiPrintInfoOrientation) {
+        let _ = value;
         match self.absent {}
     }
 }

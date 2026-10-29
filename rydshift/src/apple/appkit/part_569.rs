@@ -3,195 +3,269 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsExceptionName {
-    /// `Foundation.NSExceptionName.abortPrintingException`.
+impl NsWorkspace {
+    /// `AppKit.NSWorkspace.urlForApplication(toOpen:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "urlForApplication(toOpen:)"))]
+    pub fn url_for_application_to_open(&self, url: &Url) -> Option<Url> {
+        let _ = url;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWorkspace.urlsForApplications(toOpen:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "abortPrintingException", module = "AppKit")
+        rydshift_tool::apple(method = "urlsForApplications(toOpen:)")
     )]
-    pub fn abort_printing_exception(platform: Platform) -> NsExceptionName {
+    pub fn urls_for_applications_to_open(&self, url: &Url) -> Vec<Url> {
+        let _ = url;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWorkspace.frontmostApplication`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frontmostApplication"))]
+    pub fn frontmost_application(&self) -> Option<NsRunningApplication> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWorkspace.menuBarOwningApplication`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuBarOwningApplication"))]
+    pub fn menu_bar_owning_application(&self) -> Option<NsRunningApplication> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWorkspace.desktopImageURL(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "desktopImageURL(for:)"))]
+    pub fn desktop_image_url(&self, screen: &NsScreen) -> Option<Url> {
+        let _ = screen;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWorkspace.applicationUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "applicationUserInfoKey")
+    )]
+    pub fn application_user_info_key(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `Foundation.NSExceptionName.illegalSelectorException`.
+    /// `AppKit.NSWorkspace.willLaunchApplicationNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "illegalSelectorException", module = "AppKit")
+        rydshift_tool::apple(static_property = "willLaunchApplicationNotification")
     )]
-    pub fn illegal_selector_exception(platform: Platform) -> NsExceptionName {
+    pub fn will_launch_application_notification(platform: Platform) -> NsNotificationName {
         platform.never()
     }
 
-    /// `Foundation.NSExceptionName.appKitVirtualMemoryException`.
+    /// `AppKit.NSWorkspace.didLaunchApplicationNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "appKitVirtualMemoryException", module = "AppKit")
+        rydshift_tool::apple(static_property = "didLaunchApplicationNotification")
     )]
-    pub fn app_kit_virtual_memory_exception(platform: Platform) -> NsExceptionName {
+    pub fn did_launch_application_notification(platform: Platform) -> NsNotificationName {
         platform.never()
     }
 
-    /// `Foundation.NSExceptionName.badRTFDirectiveException`.
+    /// `AppKit.NSWorkspace.didTerminateApplicationNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "badRTFDirectiveException", module = "AppKit")
+        rydshift_tool::apple(static_property = "didTerminateApplicationNotification")
     )]
-    pub fn bad_rtf_directive_exception(platform: Platform) -> NsExceptionName {
+    pub fn did_terminate_application_notification(platform: Platform) -> NsNotificationName {
         platform.never()
     }
 
-    /// `Foundation.NSExceptionName.badRTFFontTableException`.
+    /// `AppKit.NSWorkspace.didHideApplicationNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "badRTFFontTableException", module = "AppKit")
+        rydshift_tool::apple(static_property = "didHideApplicationNotification")
     )]
-    pub fn bad_rtf_font_table_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.badRTFStyleSheetException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "badRTFStyleSheetException", module = "AppKit")
-    )]
-    pub fn bad_rtf_style_sheet_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.typedStreamVersionException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "typedStreamVersionException", module = "AppKit")
-    )]
-    pub fn typed_stream_version_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.NSTIFFException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "NSTIFFException", module = "AppKit")
-    )]
-    pub fn nstiff_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.printPackageException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "printPackageException", module = "AppKit")
-    )]
-    pub fn print_package_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.badRTFColorTableException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "badRTFColorTableException", module = "AppKit")
-    )]
-    pub fn bad_rtf_color_table_exception(platform: Platform) -> NsExceptionName {
+    pub fn did_hide_application_notification(platform: Platform) -> NsNotificationName {
         platform.never()
     }
 }
 
-impl NsExceptionName {
-    /// `Foundation.NSExceptionName.draggingException`.
+impl NsWorkspace {
+    /// `AppKit.NSWorkspace.didUnhideApplicationNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "draggingException", module = "AppKit")
+        rydshift_tool::apple(static_property = "didUnhideApplicationNotification")
     )]
-    pub fn dragging_exception(platform: Platform) -> NsExceptionName {
+    pub fn did_unhide_application_notification(platform: Platform) -> NsNotificationName {
         platform.never()
     }
 
-    /// `Foundation.NSExceptionName.colorListIOException`.
+    /// `AppKit.NSWorkspace.didActivateApplicationNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "colorListIOException", module = "AppKit")
+        rydshift_tool::apple(static_property = "didActivateApplicationNotification")
     )]
-    pub fn color_list_io_exception(platform: Platform) -> NsExceptionName {
+    pub fn did_activate_application_notification(platform: Platform) -> NsNotificationName {
         platform.never()
     }
 
-    /// `Foundation.NSExceptionName.colorListNotEditableException`.
+    /// `AppKit.NSWorkspace.didDeactivateApplicationNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "colorListNotEditableException", module = "AppKit")
+        rydshift_tool::apple(static_property = "didDeactivateApplicationNotification")
     )]
-    pub fn color_list_not_editable_exception(platform: Platform) -> NsExceptionName {
+    pub fn did_deactivate_application_notification(platform: Platform) -> NsNotificationName {
         platform.never()
     }
 
-    /// `Foundation.NSExceptionName.badBitmapParametersException`.
+    /// `AppKit.NSWorkspace.localizedVolumeNameUserInfoKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "badBitmapParametersException", module = "AppKit")
+        rydshift_tool::apple(static_property = "localizedVolumeNameUserInfoKey")
     )]
-    pub fn bad_bitmap_parameters_exception(platform: Platform) -> NsExceptionName {
+    pub fn localized_volume_name_user_info_key(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `Foundation.NSExceptionName.windowServerCommunicationException`.
+    /// `AppKit.NSWorkspace.volumeURLUserInfoKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "windowServerCommunicationException",
-            module = "AppKit"
-        )
+        rydshift_tool::apple(static_property = "volumeURLUserInfoKey")
     )]
-    pub fn window_server_communication_exception(platform: Platform) -> NsExceptionName {
+    pub fn volume_url_user_info_key(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `Foundation.NSExceptionName.fontUnavailableException`.
+    /// `AppKit.NSWorkspace.oldLocalizedVolumeNameUserInfoKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "fontUnavailableException", module = "AppKit")
+        rydshift_tool::apple(static_property = "oldLocalizedVolumeNameUserInfoKey")
     )]
-    pub fn font_unavailable_exception(platform: Platform) -> NsExceptionName {
+    pub fn old_localized_volume_name_user_info_key(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `Foundation.NSExceptionName.NSPPDIncludeNotFoundException`.
+    /// `AppKit.NSWorkspace.oldVolumeURLUserInfoKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "NSPPDIncludeNotFoundException", module = "AppKit")
+        rydshift_tool::apple(static_property = "oldVolumeURLUserInfoKey")
     )]
-    pub fn nsppd_include_not_found_exception(platform: Platform) -> NsExceptionName {
+    pub fn old_volume_url_user_info_key(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `Foundation.NSExceptionName.NSPPDParseException`.
+    /// `AppKit.NSWorkspace.didMountNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "NSPPDParseException", module = "AppKit")
+        rydshift_tool::apple(static_property = "didMountNotification")
     )]
-    pub fn nsppd_parse_exception(platform: Platform) -> NsExceptionName {
+    pub fn did_mount_notification(platform: Platform) -> NsNotificationName {
         platform.never()
     }
 
-    /// `Foundation.NSExceptionName.NSPPDIncludeStackOverflowException`.
+    /// `AppKit.NSWorkspace.didUnmountNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "NSPPDIncludeStackOverflowException",
-            module = "AppKit"
-        )
+        rydshift_tool::apple(static_property = "didUnmountNotification")
     )]
-    pub fn nsppd_include_stack_overflow_exception(platform: Platform) -> NsExceptionName {
+    pub fn did_unmount_notification(platform: Platform) -> NsNotificationName {
         platform.never()
     }
 
-    /// `Foundation.NSExceptionName.NSPPDIncludeStackUnderflowException`.
+    /// `AppKit.NSWorkspace.willUnmountNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "NSPPDIncludeStackUnderflowException",
-            module = "AppKit"
-        )
+        rydshift_tool::apple(static_property = "willUnmountNotification")
     )]
-    pub fn nsppd_include_stack_underflow_exception(platform: Platform) -> NsExceptionName {
+    pub fn will_unmount_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+}
+
+impl NsWorkspace {
+    /// `AppKit.NSWorkspace.didRenameVolumeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didRenameVolumeNotification")
+    )]
+    pub fn did_rename_volume_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `AppKit.NSWorkspace.willPowerOffNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willPowerOffNotification")
+    )]
+    pub fn will_power_off_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `AppKit.NSWorkspace.willSleepNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willSleepNotification")
+    )]
+    pub fn will_sleep_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `AppKit.NSWorkspace.didWakeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didWakeNotification")
+    )]
+    pub fn did_wake_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `AppKit.NSWorkspace.screensDidSleepNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "screensDidSleepNotification")
+    )]
+    pub fn screens_did_sleep_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `AppKit.NSWorkspace.screensDidWakeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "screensDidWakeNotification")
+    )]
+    pub fn screens_did_wake_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `AppKit.NSWorkspace.sessionDidBecomeActiveNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "sessionDidBecomeActiveNotification")
+    )]
+    pub fn session_did_become_active_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `AppKit.NSWorkspace.sessionDidResignActiveNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "sessionDidResignActiveNotification")
+    )]
+    pub fn session_did_resign_active_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `AppKit.NSWorkspace.didChangeFileLabelsNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didChangeFileLabelsNotification")
+    )]
+    pub fn did_change_file_labels_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `AppKit.NSWorkspace.activeSpaceDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "activeSpaceDidChangeNotification")
+    )]
+    pub fn active_space_did_change_notification(platform: Platform) -> NsNotificationName {
         platform.never()
     }
 }

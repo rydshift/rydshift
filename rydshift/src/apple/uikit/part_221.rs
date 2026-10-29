@@ -3,223 +3,196 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiImageView {
-    /// `UIKit.UIImageView.isHighlighted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted"))]
-    pub fn is_highlighted(&self) -> bool {
-        match self.absent {}
+impl UiImage {
+    /// `UIKit.UIImage.checkmark`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "checkmark"))]
+    pub fn checkmark(platform: Platform) -> UiImage {
+        platform.never()
     }
 
-    /// Sets `UIKit.UIImageView.isHighlighted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted", set))]
-    pub fn set_is_highlighted(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UIImage.strokedCheckmark`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "strokedCheckmark"))]
+    pub fn stroked_checkmark(platform: Platform) -> UiImage {
+        platform.never()
     }
 
-    /// `UIKit.UIImageView.animationImages`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationImages"))]
-    pub fn animation_images(&self) -> Option<Vec<UiImage>> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIImageView.animationImages`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationImages", set))]
-    pub fn set_animation_images(&self, value: Option<&[&UiImage]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImageView.highlightedAnimationImages`.
+    /// `UIKit.UIImage.stretchableImage(withLeftCapWidth:topCapHeight:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "highlightedAnimationImages")
+        rydshift_tool::apple(method = "stretchableImage(withLeftCapWidth:topCapHeight:)")
     )]
-    pub fn highlighted_animation_images(&self) -> Option<Vec<UiImage>> {
+    pub fn stretchable_image(&self, left_cap_width: isize, top_cap_height: isize) -> UiImage {
+        let _ = (left_cap_width, top_cap_height);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIImageView.highlightedAnimationImages`.
+    /// `UIKit.UIImage.leftCapWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftCapWidth"))]
+    pub fn left_cap_width(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImage.topCapHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topCapHeight"))]
+    pub fn top_cap_height(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImage.pngData()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pngData()"))]
+    pub fn png_data(&self) -> Option<Vec<u8>> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImage.jpegData(compressionQuality:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "highlightedAnimationImages", set)
+        rydshift_tool::apple(method = "jpegData(compressionQuality:)")
     )]
-    pub fn set_highlighted_animation_images(&self, value: Option<&[&UiImage]>) {
-        let _ = value;
+    pub fn jpeg_data(&self, compression_quality: f64) -> Option<Vec<u8>> {
+        let _ = compression_quality;
         match self.absent {}
     }
 
-    /// `UIKit.UIImageView.animationDuration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationDuration"))]
-    pub fn animation_duration(&self) -> f64 {
+    /// `UIKit.UIImage.heicData()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "heicData()"))]
+    pub fn heic_data(&self) -> Option<Vec<u8>> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIImageView.animationDuration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationDuration", set))]
-    pub fn set_animation_duration(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImageView.animationRepeatCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationRepeatCount"))]
-    pub fn animation_repeat_count(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIImageView.animationRepeatCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationRepeatCount", set))]
-    pub fn set_animation_repeat_count(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl UiImageView {
-    /// `UIKit.UIImageView.tintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
-    pub fn tint_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIImageView.tintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
-    pub fn set_tint_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImageView.startAnimating()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startAnimating()"))]
-    pub fn start_animating(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImageView.stopAnimating()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stopAnimating()"))]
-    pub fn stop_animating(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImageView.isAnimating`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAnimating"))]
-    pub fn is_animating(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImageView.preferredImageDynamicRange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredImageDynamicRange")
-    )]
-    pub fn preferred_image_dynamic_range(&self) -> UiImageDynamicRange {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIImageView.preferredImageDynamicRange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredImageDynamicRange", set)
-    )]
-    pub fn set_preferred_image_dynamic_range(&self, value: UiImageDynamicRange) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImageView.imageDynamicRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageDynamicRange"))]
-    pub fn image_dynamic_range(&self) -> UiImageDynamicRange {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImageView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiImageView {
-        let _ = frame;
-        main.never()
-    }
-
-    /// `UIKit.UIImageView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiImageView> {
-        let _ = coder;
-        main.never()
-    }
-}
-
-impl UiImageView {
-    /// `UIKit.UIImageView.init()`.
+    /// `UIKit.UIImage.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiImageView {
+    pub fn new(platform: Platform) -> UiImage {
+        platform.never()
+    }
+
+    /// `UIKit.UIImage.accessibilityIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "accessibilityIdentifier", main_actor)
+    )]
+    pub fn accessibility_identifier(&self, main: MainThread) -> Option<String> {
+        main.never()
+    }
+}
+
+impl UiImage {
+    /// Sets `UIKit.UIImage.accessibilityIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "accessibilityIdentifier", set, main_actor)
+    )]
+    pub fn set_accessibility_identifier(&self, main: MainThread, value: Option<&str>) {
+        let _ = value;
         main.never()
     }
 
-    /// `UIKit.UIImageView.adjustsImageSizeForAccessibilityContentSizeCategory`.
+    /// `UIKit.UIImage.preferredPresentationSizeForItemProvider`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "adjustsImageSizeForAccessibilityContentSizeCategory")
+        rydshift_tool::apple(property = "preferredPresentationSizeForItemProvider", main_actor)
     )]
-    pub fn adjusts_image_size_for_accessibility_content_size_category(&self) -> bool {
+    pub fn preferred_presentation_size_for_item_provider(&self, main: MainThread) -> CgSize {
+        main.never()
+    }
+
+    /// `UIKit.UIImage.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIImageView.adjustsImageSizeForAccessibilityContentSizeCategory`.
+    /// `UIKit.UIImage.readableTypeIdentifiersForItemProvider`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "readableTypeIdentifiersForItemProvider")
+    )]
+    pub fn readable_type_identifiers_for_item_provider(platform: Platform) -> Vec<String> {
+        platform.never()
+    }
+
+    /// `UIKit.UIImage.object(withItemProviderData:typeIdentifier:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "adjustsImageSizeForAccessibilityContentSizeCategory",
-            set
+            static_method = "object(withItemProviderData:typeIdentifier:)",
+            throws
         )
     )]
-    pub fn set_adjusts_image_size_for_accessibility_content_size_category(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    pub fn object(
+        platform: Platform,
+        data: &[u8],
+        type_identifier: &str,
+    ) -> Result<UiImage, Error> {
+        let _ = (data, type_identifier);
+        platform.never()
+    }
+
+    /// `UIKit.UIImage.writableTypeIdentifiersForItemProvider`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "writableTypeIdentifiersForItemProvider")
+    )]
+    pub fn writable_type_identifiers_for_item_provider(platform: Platform) -> Vec<String> {
+        platform.never()
+    }
+
+    /// `UIKit.UIImage.itemProviderVisibilityForRepresentation(withTypeIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "itemProviderVisibilityForRepresentation(withTypeIdentifier:)"
+        )
+    )]
+    pub fn item_provider_visibility_for_representation(
+        platform: Platform,
+        type_identifier: &str,
+    ) -> NsItemProviderRepresentationVisibility {
+        let _ = type_identifier;
+        platform.never()
+    }
+
+    /// `UIKit.UIImage.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
     }
 }
 
-/// `UIKit.UIImpactFeedbackGenerator`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIImpactFeedbackGenerator", main_actor)
-)]
-pub struct UiImpactFeedbackGenerator {
+/// `UIKit.UIImageAsset`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIImageAsset"))]
+pub struct UiImageAsset {
     pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiImpactFeedbackGenerator {
+impl Clone for UiImageAsset {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiImpactFeedbackGenerator {
-    /// The value as a `UIKit.UIFeedbackGenerator`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_feedback_generator(&self) -> UiFeedbackGenerator {
-        match self.absent {}
-    }
-
+impl UiImageAsset {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIImpactFeedbackGenerator`.
+    /// The value, where `object` is a `UIKit.UIImageAsset`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiImpactFeedbackGenerator> {
+    pub fn downcast(object: &NsObject) -> Option<UiImageAsset> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiImpactFeedbackGenerator) -> bool {
+    pub fn identical(&self, other: &UiImageAsset) -> bool {
         let _ = other;
         match self.absent {}
     }

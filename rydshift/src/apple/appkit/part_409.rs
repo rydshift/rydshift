@@ -3,208 +3,215 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTabViewItem {
-    /// `AppKit.NSTabViewItem.init(viewController:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(viewController:)"))]
-    pub fn with_view_controller(
-        platform: Platform,
-        view_controller: &NsViewController,
-    ) -> NsTabViewItem {
-        let _ = view_controller;
+impl NsStatusItem {
+    /// `AppKit.NSStatusItem.variableLength`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "variableLength"))]
+    pub fn variable_length(platform: Platform) -> f64 {
         platform.never()
     }
 
-    /// `AppKit.NSTabViewItem.init(identifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
-    pub fn with_identifier(platform: Platform, identifier: Option<&NsObject>) -> NsTabViewItem {
-        let _ = identifier;
+    /// `AppKit.NSStatusItem.squareLength`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareLength"))]
+    pub fn square_length(platform: Platform) -> f64 {
         platform.never()
     }
 
-    /// `AppKit.NSTabViewItem.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color"))]
-    pub fn color(&self) -> NsColor {
+    /// `AppKit.NSStatusItem.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsStatusItem {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSStatusItem.Behavior`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSStatusItem.Behavior", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsStatusItemBehavior(pub usize);
+
+impl std::ops::BitOr for NsStatusItemBehavior {
+    type Output = NsStatusItemBehavior;
+
+    fn bitor(self, other: NsStatusItemBehavior) -> NsStatusItemBehavior {
+        NsStatusItemBehavior(self.0 | other.0)
+    }
+}
+
+impl NsStatusItemBehavior {
+    /// `AppKit.NSStatusItem.Behavior.removalAllowed`.
+    pub const REMOVAL_ALLOWED: NsStatusItemBehavior = NsStatusItemBehavior(2);
+
+    /// `AppKit.NSStatusItem.Behavior.terminationOnRemoval`.
+    pub const TERMINATION_ON_REMOVAL: NsStatusItemBehavior = NsStatusItemBehavior(4);
+}
+
+/// `AppKit.NSStepper`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSStepper", main_actor))]
+pub struct NsStepper {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsStepper {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsStepper {
+    /// The value as a `AppKit.NSControl`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_control(&self) -> NsControl {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTabViewItem.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color", set))]
-    pub fn set_color(&self, value: &NsColor) {
+    /// The value as a `AppKit.NSView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_view(&self) -> NsView {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_responder(&self) -> NsResponder {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSStepper`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsStepper> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsStepper) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsStepper {
+    /// `AppKit.NSStepper.minValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minValue"))]
+    pub fn min_value(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSStepper.minValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minValue", set))]
+    pub fn set_min_value(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTabViewItem.label`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "label"))]
-    pub fn label(&self) -> String {
+    /// `AppKit.NSStepper.maxValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxValue"))]
+    pub fn max_value(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTabViewItem.label`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "label", set))]
-    pub fn set_label(&self, value: &str) {
+    /// Sets `AppKit.NSStepper.maxValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxValue", set))]
+    pub fn set_max_value(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTabViewItem.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> Option<NsImage> {
+    /// `AppKit.NSStepper.increment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "increment"))]
+    pub fn increment(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTabViewItem.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
-    pub fn set_image(&self, value: Option<&NsImage>) {
+    /// Sets `AppKit.NSStepper.increment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "increment", set))]
+    pub fn set_increment(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTabViewItem.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
-    pub fn view(&self) -> Option<NsView> {
+    /// `AppKit.NSStepper.valueWraps`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "valueWraps"))]
+    pub fn value_wraps(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTabViewItem.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view", set))]
-    pub fn set_view(&self, value: Option<&NsView>) {
+    /// Sets `AppKit.NSStepper.valueWraps`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "valueWraps", set))]
+    pub fn set_value_wraps(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStepper.autorepeat`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autorepeat"))]
+    pub fn autorepeat(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSStepper.autorepeat`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autorepeat", set))]
+    pub fn set_autorepeat(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 }
 
-impl NsTabViewItem {
-    /// `AppKit.NSTabViewItem.viewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewController"))]
-    pub fn view_controller(&self) -> Option<NsViewController> {
+impl NsStepper {
+    /// `AppKit.NSStepper.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsStepper {
+        let _ = frame_rect;
+        main.never()
+    }
+
+    /// `AppKit.NSStepper.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsStepper> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSStepper.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsStepper {
+        main.never()
+    }
+
+    /// `AppKit.NSStepper.accessibilityLabel()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLabel()"))]
+    pub fn accessibility_label(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTabViewItem.viewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewController", set))]
-    pub fn set_view_controller(&self, value: Option<&NsViewController>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabViewItem.tabState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabState"))]
-    pub fn tab_state(&self) -> NsTabViewItemState {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabViewItem.tabView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabView"))]
-    pub fn tab_view(&self) -> Option<NsTabView> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabViewItem.initialFirstResponder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "initialFirstResponder"))]
-    pub fn initial_first_responder(&self) -> Option<NsView> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTabViewItem.initialFirstResponder`.
+    /// `AppKit.NSStepper.accessibilityPerformIncrement()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "initialFirstResponder", set)
+        rydshift_tool::apple(method = "accessibilityPerformIncrement()")
     )]
-    pub fn set_initial_first_responder(&self, value: Option<&NsView>) {
-        let _ = value;
+    pub fn accessibility_perform_increment(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTabViewItem.toolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTip"))]
-    pub fn tool_tip(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTabViewItem.toolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTip", set))]
-    pub fn set_tool_tip(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabViewItem.drawLabel(_:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawLabel(_:in:)"))]
-    pub fn draw_label(&self, should_truncate_label: bool, label_rect: CgRect) {
-        let _ = (should_truncate_label, label_rect);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabViewItem.sizeOfLabel(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeOfLabel(_:)"))]
-    pub fn size_of_label(&self, compute_min: bool) -> CgSize {
-        let _ = compute_min;
+    /// `AppKit.NSStepper.accessibilityPerformDecrement()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityPerformDecrement()")
+    )]
+    pub fn accessibility_perform_decrement(&self) -> bool {
         match self.absent {}
     }
 }
-
-impl NsTabViewItem {
-    /// `AppKit.NSTabViewItem.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTabViewItem> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSTabViewItem.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsTabViewItem {
-        platform.never()
-    }
-
-    /// `AppKit.NSTabViewItem.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-}
-
-/// `AppKit.NSTabViewItem.State`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSTabViewItem.State"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsTabViewItemState(pub usize);
-
-impl NsTabViewItemState {
-    /// `AppKit.NSTabViewItem.State.selectedTab`.
-    pub const SELECTED_TAB: NsTabViewItemState = NsTabViewItemState(0);
-
-    /// `AppKit.NSTabViewItem.State.backgroundTab`.
-    pub const BACKGROUND_TAB: NsTabViewItemState = NsTabViewItemState(1);
-
-    /// `AppKit.NSTabViewItem.State.pressedTab`.
-    pub const PRESSED_TAB: NsTabViewItemState = NsTabViewItemState(2);
-}
-
-/// `AppKit.NSTabView.TabPosition`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSTabView.TabPosition"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsTabViewTabPosition(pub usize);
-
-impl NsTabViewTabPosition {
-    /// `AppKit.NSTabView.TabPosition.none`.
-    pub const NONE: NsTabViewTabPosition = NsTabViewTabPosition(0);
-
-    /// `AppKit.NSTabView.TabPosition.top`.
-    pub const TOP: NsTabViewTabPosition = NsTabViewTabPosition(1);
-
-    /// `AppKit.NSTabView.TabPosition.left`.
-    pub const LEFT: NsTabViewTabPosition = NsTabViewTabPosition(2);
-
-    /// `AppKit.NSTabView.TabPosition.bottom`.
-    pub const BOTTOM: NsTabViewTabPosition = NsTabViewTabPosition(3);
-
-    /// `AppKit.NSTabView.TabPosition.right`.
-    pub const RIGHT: NsTabViewTabPosition = NsTabViewTabPosition(4);
-}
-
-/// `AppKit.NSTabView.TabType`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSTabView.TabType"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsTabViewTabType(pub usize);

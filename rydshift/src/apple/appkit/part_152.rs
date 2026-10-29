@@ -3,203 +3,210 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsController {
-    /// `AppKit.NSController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsController {
-        platform.never()
-    }
-
-    /// `AppKit.NSController.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsController> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSController.objectDidBeginEditing(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "objectDidBeginEditing(_:)", main_actor)
-    )]
-    pub fn object_did_begin_editing(&self, main: MainThread, editor: &AnyNsEditor) {
-        let _ = editor;
-        main.never()
-    }
-
-    /// `AppKit.NSController.objectDidEndEditing(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "objectDidEndEditing(_:)", main_actor)
-    )]
-    pub fn object_did_end_editing(&self, main: MainThread, editor: &AnyNsEditor) {
-        let _ = editor;
-        main.never()
-    }
-
-    /// `AppKit.NSController.discardEditing()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "discardEditing()", main_actor)
-    )]
-    pub fn discard_editing(&self, main: MainThread) {
-        main.never()
-    }
-
-    /// `AppKit.NSController.commitEditing()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "commitEditing()", main_actor))]
-    pub fn commit_editing(&self, main: MainThread) -> bool {
-        main.never()
-    }
-
-    /// `AppKit.NSController.isEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing"))]
-    pub fn is_editing(&self) -> bool {
+impl NsControl {
+    /// Sets `AppKit.NSControl.stringValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stringValue", set))]
+    pub fn set_string_value(&self, value: &str) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSController.commitEditingWithoutPresentingError()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "commitEditingWithoutPresentingError()", throws, main_actor)
-    )]
-    pub fn commit_editing_without_presenting_error(&self, main: MainThread) -> Result<(), Error> {
-        main.never()
-    }
-
-    /// `AppKit.NSController.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
+    /// `AppKit.NSControl.attributedStringValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedStringValue"))]
+    pub fn attributed_string_value(&self) -> NsAttributedString {
         match self.absent {}
     }
-}
 
-/// `AppKit.NSCursor`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSCursor"))]
-pub struct NsCursor {
-    pub(crate) absent: Absent,
-}
+    /// Sets `AppKit.NSControl.attributedStringValue`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "attributedStringValue", set)
+    )]
+    pub fn set_attributed_string_value(&self, value: &NsAttributedString) {
+        let _ = value;
+        match self.absent {}
+    }
 
-impl Clone for NsCursor {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSControl.intValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intValue"))]
+    pub fn int_value(&self) -> i32 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSControl.intValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intValue", set))]
+    pub fn set_int_value(&self, value: i32) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.integerValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "integerValue"))]
+    pub fn integer_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSControl.integerValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "integerValue", set))]
+    pub fn set_integer_value(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.floatValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatValue"))]
+    pub fn float_value(&self) -> f32 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSControl.floatValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatValue", set))]
+    pub fn set_float_value(&self, value: f32) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.doubleValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue"))]
+    pub fn double_value(&self) -> f64 {
         match self.absent {}
     }
 }
 
-impl NsCursor {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsControl {
+    /// Sets `AppKit.NSControl.doubleValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue", set))]
+    pub fn set_double_value(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSCursor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsCursor> {
-        let _ = object;
-        None
+    /// `AppKit.NSControl.sizeThatFits(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeThatFits(_:)"))]
+    pub fn size_that_fits(&self, size: CgSize) -> CgSize {
+        let _ = size;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsCursor) -> bool {
-        let _ = other;
+    /// `AppKit.NSControl.sizeToFit()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeToFit()"))]
+    pub fn size_to_fit(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.sendAction(on:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendAction(on:)"))]
+    pub fn send_action(&self, mask: NsEventEventTypeMask) -> isize {
+        let _ = mask;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.takeIntValueFrom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeIntValueFrom(_:)"))]
+    pub fn take_int_value_from(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.takeFloatValueFrom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeFloatValueFrom(_:)"))]
+    pub fn take_float_value_from(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.takeDoubleValueFrom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeDoubleValueFrom(_:)"))]
+    pub fn take_double_value_from(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.takeStringValueFrom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeStringValueFrom(_:)"))]
+    pub fn take_string_value_from(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.takeObjectValueFrom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeObjectValueFrom(_:)"))]
+    pub fn take_object_value_from(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.takeIntegerValueFrom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeIntegerValueFrom(_:)"))]
+    pub fn take_integer_value_from(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }
 
-impl NsCursor {
-    /// `AppKit.NSCursor.columnResize(directions:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "columnResize(directions:)")
-    )]
-    pub fn column_resize_directions(
-        platform: Platform,
-        directions: &NsHorizontalDirectionSet,
-    ) -> NsCursor {
-        let _ = directions;
-        platform.never()
-    }
-
-    /// `AppKit.NSCursor.rowResize(directions:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "rowResize(directions:)")
-    )]
-    pub fn row_resize_directions(
-        platform: Platform,
-        directions: &NsVerticalDirectionSet,
-    ) -> NsCursor {
-        let _ = directions;
-        platform.never()
-    }
-
-    /// `AppKit.NSCursor.frameResize(position:directions:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "frameResize(position:directions:)")
-    )]
-    pub fn frame_resize(
-        platform: Platform,
-        position: NsCursorFrameResizePosition,
-        directions: &NsCursorFrameResizeDirectionSet,
-    ) -> NsCursor {
-        let _ = (position, directions);
-        platform.never()
-    }
-
-    /// `AppKit.NSCursor.init(image:hotSpot:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(image:hotSpot:)"))]
-    pub fn with_image_hot_spot(
-        platform: Platform,
-        new_image: &NsImage,
-        point: CgPoint,
-    ) -> NsCursor {
-        let _ = (new_image, point);
-        platform.never()
-    }
-
-    /// `AppKit.NSCursor.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> NsCursor {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSCursor.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> NsImage {
+impl NsControl {
+    /// `AppKit.NSControl.performClick(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performClick(_:)"))]
+    pub fn perform_click(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSCursor.hotSpot`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hotSpot"))]
-    pub fn hot_spot(&self) -> CgPoint {
+    /// `AppKit.NSControl.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
+    pub fn font(&self) -> Option<NsFont> {
         match self.absent {}
     }
 
-    /// `AppKit.NSCursor.hide()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "hide()"))]
-    pub fn hide(platform: Platform) {
-        platform.never()
+    /// Sets `AppKit.NSControl.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
+    pub fn set_font(&self, value: Option<&NsFont>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSCursor.unhide()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "unhide()"))]
-    pub fn unhide(platform: Platform) {
-        platform.never()
+    /// `AppKit.NSControl.usesSingleLineMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesSingleLineMode"))]
+    pub fn uses_single_line_mode(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSCursor.setHiddenUntilMouseMoves(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "setHiddenUntilMouseMoves(_:)")
-    )]
-    pub fn set_hidden_until_mouse_moves(platform: Platform, flag: bool) {
-        let _ = flag;
-        platform.never()
+    /// Sets `AppKit.NSControl.usesSingleLineMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesSingleLineMode", set))]
+    pub fn set_uses_single_line_mode(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.lineBreakMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode"))]
+    pub fn line_break_mode(&self) -> NsLineBreakMode {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSControl.lineBreakMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode", set))]
+    pub fn set_line_break_mode(&self, value: NsLineBreakMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.alignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment"))]
+    pub fn alignment(&self) -> NsTextAlignment {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSControl.alignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment", set))]
+    pub fn set_alignment(&self, value: NsTextAlignment) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.baseWritingDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection"))]
+    pub fn base_writing_direction(&self) -> NsWritingDirection {
+        match self.absent {}
     }
 }

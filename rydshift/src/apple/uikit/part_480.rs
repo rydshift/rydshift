@@ -3,216 +3,142 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiViewPropertyAnimator {
-    /// Sets `UIKit.UIViewPropertyAnimator.scrubsLinearly`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrubsLinearly", set))]
-    pub fn set_scrubs_linearly(&self, value: bool) {
+impl UiView {
+    /// Sets `UIKit.UIView.clipsToBounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clipsToBounds", set))]
+    pub fn set_clips_to_bounds(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewPropertyAnimator.pausesOnCompletion`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pausesOnCompletion"))]
-    pub fn pauses_on_completion(&self) -> bool {
+    /// `UIKit.UIView.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIViewPropertyAnimator.pausesOnCompletion`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pausesOnCompletion", set))]
-    pub fn set_pauses_on_completion(&self, value: bool) {
+    /// Sets `UIKit.UIView.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&self, value: Option<&UiColor>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewPropertyAnimator.flushUpdates`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "flushUpdates", available = "iOS 26.0, macCatalyst 26.0")
-    )]
-    pub fn flush_updates(&self, since: SinceIos26_0Catalyst26_0) -> bool {
-        let _ = since;
+    /// `UIKit.UIView.alpha`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alpha"))]
+    pub fn alpha(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIViewPropertyAnimator.flushUpdates`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "flushUpdates",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_flush_updates(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
-        let _ = (since, value);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.init(duration:timingParameters:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(duration:timingParameters:)")
-    )]
-    pub fn with_duration_timing_parameters(
-        main: MainThread,
-        duration: f64,
-        parameters: &AnyUiTimingCurveProvider,
-    ) -> UiViewPropertyAnimator {
-        let _ = (duration, parameters);
-        main.never()
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.addAnimations(_:delayFactor:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "addAnimations(_:delayFactor:)", callback = "main")
-    )]
-    pub fn add_animations_delay_factor(&self, animation: Box<dyn FnMut()>, delay_factor: f64) {
-        let _ = (animation, delay_factor);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.addAnimations(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "addAnimations(_:)", callback = "main")
-    )]
-    pub fn add_animations(&self, animation: Box<dyn FnMut()>) {
-        let _ = animation;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.addCompletion(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "addCompletion(_:)", callback = "main")
-    )]
-    pub fn add_completion(&self, completion: Box<dyn FnMut(UiViewAnimatingPosition)>) {
-        let _ = completion;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.continueAnimation(withTimingParameters:durationFactor:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "continueAnimation(withTimingParameters:durationFactor:)")
-    )]
-    pub fn continue_animation(
-        &self,
-        parameters: Option<&AnyUiTimingCurveProvider>,
-        duration_factor: f64,
-    ) {
-        let _ = (parameters, duration_factor);
-        match self.absent {}
-    }
-}
-
-impl UiViewPropertyAnimator {
-    /// `UIKit.UIViewPropertyAnimator.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiViewPropertyAnimator {
-        main.never()
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.state`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
-    pub fn state(&self) -> UiViewAnimatingState {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.isRunning`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRunning"))]
-    pub fn is_running(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.isReversed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isReversed"))]
-    pub fn is_reversed(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewPropertyAnimator.isReversed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isReversed", set))]
-    pub fn set_is_reversed(&self, value: bool) {
+    /// Sets `UIKit.UIView.alpha`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alpha", set))]
+    pub fn set_alpha(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewPropertyAnimator.fractionComplete`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fractionComplete"))]
-    pub fn fraction_complete(&self) -> f64 {
+    /// `UIKit.UIView.isOpaque`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOpaque"))]
+    pub fn is_opaque(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIViewPropertyAnimator.fractionComplete`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fractionComplete", set))]
-    pub fn set_fraction_complete(&self, value: f64) {
+    /// Sets `UIKit.UIView.isOpaque`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOpaque", set))]
+    pub fn set_is_opaque(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewPropertyAnimator.startAnimation()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startAnimation()"))]
-    pub fn start_animation(&self) {
+    /// `UIKit.UIView.clearsContextBeforeDrawing`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "clearsContextBeforeDrawing")
+    )]
+    pub fn clears_context_before_drawing(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewPropertyAnimator.startAnimation(afterDelay:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startAnimation(afterDelay:)"))]
-    pub fn start_animation_after_delay(&self, delay: f64) {
-        let _ = delay;
+    /// Sets `UIKit.UIView.clearsContextBeforeDrawing`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "clearsContextBeforeDrawing", set)
+    )]
+    pub fn set_clears_context_before_drawing(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewPropertyAnimator.pauseAnimation()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pauseAnimation()"))]
-    pub fn pause_animation(&self) {
-        match self.absent {}
-    }
-}
-
-impl UiViewPropertyAnimator {
-    /// `UIKit.UIViewPropertyAnimator.stopAnimation(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stopAnimation(_:)"))]
-    pub fn stop_animation(&self, without_finishing: bool) {
-        let _ = without_finishing;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.finishAnimation(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "finishAnimation(at:)"))]
-    pub fn finish_animation(&self, final_position: UiViewAnimatingPosition) {
-        let _ = final_position;
+    /// `UIKit.UIView.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
         match self.absent {}
     }
 }
 
-/// `UIKit.UIView.SystemAnimation`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIView.SystemAnimation"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiViewSystemAnimation(pub usize);
+impl UiView {
+    /// Sets `UIKit.UIView.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
 
-impl UiViewSystemAnimation {
-    /// `UIKit.UIView.SystemAnimation.delete`.
-    pub const DELETE: UiViewSystemAnimation = UiViewSystemAnimation(0);
-}
+    /// `UIKit.UIView.contentMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentMode"))]
+    pub fn content_mode(&self) -> UiViewContentMode {
+        match self.absent {}
+    }
 
-/// `UIKit.UIView.TintAdjustmentMode`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIView.TintAdjustmentMode")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiViewTintAdjustmentMode(pub isize);
+    /// Sets `UIKit.UIView.contentMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentMode", set))]
+    pub fn set_content_mode(&self, value: UiViewContentMode) {
+        let _ = value;
+        match self.absent {}
+    }
 
-impl UiViewTintAdjustmentMode {
-    /// `UIKit.UIView.TintAdjustmentMode.automatic`.
-    pub const AUTOMATIC: UiViewTintAdjustmentMode = UiViewTintAdjustmentMode(0);
+    /// `UIKit.UIView.mask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mask"))]
+    pub fn mask(&self) -> Option<UiView> {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIView.TintAdjustmentMode.normal`.
-    pub const NORMAL: UiViewTintAdjustmentMode = UiViewTintAdjustmentMode(1);
+    /// Sets `UIKit.UIView.mask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mask", set))]
+    pub fn set_mask(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `UIKit.UIView.TintAdjustmentMode.dimmed`.
-    pub const DIMMED: UiViewTintAdjustmentMode = UiViewTintAdjustmentMode(2);
+    /// `UIKit.UIView.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
+    pub fn tint_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIView.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
+    pub fn set_tint_color(&self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.tintAdjustmentMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintAdjustmentMode"))]
+    pub fn tint_adjustment_mode(&self) -> UiViewTintAdjustmentMode {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIView.tintAdjustmentMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintAdjustmentMode", set))]
+    pub fn set_tint_adjustment_mode(&self, value: UiViewTintAdjustmentMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.tintColorDidChange()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tintColorDidChange()"))]
+    pub fn tint_color_did_change(&self) {
+        match self.absent {}
+    }
 }

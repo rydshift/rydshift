@@ -3,156 +3,185 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindowController {
-    /// Sets `AppKit.NSWindowController.shouldCloseDocument`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldCloseDocument", set))]
-    pub fn set_should_close_document(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.synchronizeWindowTitleWithDocumentName()`.
+impl NsWindow {
+    /// `AppKit.NSWindow.willStartLiveResizeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "synchronizeWindowTitleWithDocumentName()")
+        rydshift_tool::apple(static_property = "willStartLiveResizeNotification")
     )]
-    pub fn synchronize_window_title_with_document_name(&self) {
-        match self.absent {}
+    pub fn will_start_live_resize_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSWindowController.windowTitle(forDocumentDisplayName:)`.
+    /// `AppKit.NSWindow.didEndLiveResizeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "windowTitle(forDocumentDisplayName:)")
+        rydshift_tool::apple(static_property = "didEndLiveResizeNotification")
     )]
-    pub fn window_title(&self, display_name: &str) -> String {
-        let _ = display_name;
-        match self.absent {}
+    pub fn did_end_live_resize_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSWindowController.contentViewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentViewController"))]
-    pub fn content_view_controller(&self) -> Option<NsViewController> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindowController.contentViewController`.
+    /// `AppKit.NSWindow.willEnterFullScreenNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "contentViewController", set)
+        rydshift_tool::apple(static_property = "willEnterFullScreenNotification")
     )]
-    pub fn set_content_view_controller(&self, value: Option<&NsViewController>) {
-        let _ = value;
-        match self.absent {}
+    pub fn will_enter_full_screen_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSWindowController.window`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "window"))]
-    pub fn window(&self) -> Option<NsWindow> {
-        match self.absent {}
+    /// `AppKit.NSWindow.didEnterFullScreenNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didEnterFullScreenNotification")
+    )]
+    pub fn did_enter_full_screen_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// Sets `AppKit.NSWindowController.window`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "window", set))]
-    pub fn set_window(&self, value: Option<&NsWindow>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSWindow.willExitFullScreenNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willExitFullScreenNotification")
+    )]
+    pub fn will_exit_full_screen_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSWindowController.isWindowLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isWindowLoaded"))]
-    pub fn is_window_loaded(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSWindow.didExitFullScreenNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didExitFullScreenNotification")
+    )]
+    pub fn did_exit_full_screen_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSWindowController.windowWillLoad()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "windowWillLoad()"))]
-    pub fn window_will_load(&self) {
-        match self.absent {}
+    /// `AppKit.NSWindow.willEnterVersionBrowserNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willEnterVersionBrowserNotification")
+    )]
+    pub fn will_enter_version_browser_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSWindowController.windowDidLoad()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "windowDidLoad()"))]
-    pub fn window_did_load(&self) {
-        match self.absent {}
+    /// `AppKit.NSWindow.didEnterVersionBrowserNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didEnterVersionBrowserNotification")
+    )]
+    pub fn did_enter_version_browser_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.willExitVersionBrowserNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willExitVersionBrowserNotification")
+    )]
+    pub fn will_exit_version_browser_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.didExitVersionBrowserNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didExitVersionBrowserNotification")
+    )]
+    pub fn did_exit_version_browser_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 }
 
-impl NsWindowController {
-    /// `AppKit.NSWindowController.loadWindow()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "loadWindow()"))]
-    pub fn load_window(&self) {
-        match self.absent {}
+impl NsWindow {
+    /// `AppKit.NSWindow.didChangeOcclusionStateNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didChangeOcclusionStateNotification")
+    )]
+    pub fn did_change_occlusion_state_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSWindowController.close()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
-    pub fn close(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.showWindow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "showWindow(_:)"))]
-    pub fn show_window(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.storyboard`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "storyboard"))]
-    pub fn storyboard(&self) -> Option<NsStoryboard> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.dismissController(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dismissController(_:)"))]
-    pub fn dismiss_controller(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.init()`.
+    /// `AppKit.NSWindow.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsWindowController {
+    pub fn new(main: MainThread) -> NsWindow {
         main.never()
     }
 
-    /// `AppKit.NSWindowController.prepare(for:sender:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepare(for:sender:)"))]
-    pub fn prepare(&self, segue: &NsStoryboardSegue, sender: Option<&NsObject>) {
-        let _ = (segue, sender);
+    /// `AppKit.NSWindow.accessibilityLayoutPoint(forScreenPoint:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityLayoutPoint(forScreenPoint:)")
+    )]
+    pub fn accessibility_layout_point(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
         match self.absent {}
     }
-}
 
-/// `any AppKit.NSWindowDelegate`.
-#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSWindowDelegate"))]
-pub struct AnyNsWindowDelegate {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AnyNsWindowDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSWindow.accessibilityLayoutSize(forScreenSize:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityLayoutSize(forScreenSize:)")
+    )]
+    pub fn accessibility_layout_size(&self, size: CgSize) -> CgSize {
+        let _ = size;
         match self.absent {}
     }
-}
 
-impl AnyNsWindowDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsWindowDelegate) -> bool {
-        let _ = other;
+    /// `AppKit.NSWindow.accessibilityScreenPoint(forLayoutPoint:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityScreenPoint(forLayoutPoint:)")
+    )]
+    pub fn accessibility_screen_point(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
         match self.absent {}
     }
-}
 
-impl AnyNsWindowDelegate {
-    /// An object that conforms to `AppKit.NSWindowDelegate` by `value`'s impl of `NsWindowDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: NsWindowDelegate>(main: MainThread, value: T) -> AnyNsWindowDelegate {
-        let _ = value;
-        main.never()
+    /// `AppKit.NSWindow.accessibilityScreenSize(forLayoutSize:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityScreenSize(forLayoutSize:)")
+    )]
+    pub fn accessibility_screen_size(&self, size: CgSize) -> CgSize {
+        let _ = size;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.accessibilityAttributedString(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityAttributedString(for:)")
+    )]
+    pub fn accessibility_attributed_string(&self, range: NsRange) -> Option<NsAttributedString> {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.accessibilityRange(forLine:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityRange(forLine:)")
+    )]
+    pub fn accessibility_range_for_line(&self, line: isize) -> NsRange {
+        let _ = line;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.accessibilityString(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityString(for:)"))]
+    pub fn accessibility_string(&self, range: NsRange) -> Option<String> {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.accessibilityRange(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRange(for:)"))]
+    pub fn accessibility_range_for(&self, point: CgPoint) -> NsRange {
+        let _ = point;
+        match self.absent {}
     }
 }

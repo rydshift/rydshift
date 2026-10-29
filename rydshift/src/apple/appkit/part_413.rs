@@ -3,85 +3,86 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTableHeaderView {
-    /// `AppKit.NSTableHeaderView.tableView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableView"))]
-    pub fn table_view(&self) -> Option<NsTableView> {
+impl NsSwitch {
+    /// `AppKit.NSSwitch.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
+    pub fn state(&self) -> NsControlStateValue {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTableHeaderView.tableView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableView", set))]
-    pub fn set_table_view(&self, value: Option<&NsTableView>) {
+    /// Sets `AppKit.NSSwitch.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state", set))]
+    pub fn set_state(&self, value: &NsControlStateValue) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableHeaderView.draggedColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggedColumn"))]
-    pub fn dragged_column(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableHeaderView.draggedDistance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggedDistance"))]
-    pub fn dragged_distance(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableHeaderView.resizedColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizedColumn"))]
-    pub fn resized_column(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableHeaderView.headerRect(ofColumn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "headerRect(ofColumn:)"))]
-    pub fn header_rect(&self, column: isize) -> CgRect {
-        let _ = column;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableHeaderView.column(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "column(at:)"))]
-    pub fn column(&self, point: CgPoint) -> isize {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableHeaderView.init(frame:)`.
+    /// `AppKit.NSSwitch.init(frame:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsTableHeaderView {
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsSwitch {
         let _ = frame_rect;
         main.never()
     }
 
-    /// `AppKit.NSTableHeaderView.init(coder:)`.
+    /// `AppKit.NSSwitch.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsTableHeaderView> {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsSwitch> {
         let _ = coder;
         main.never()
     }
 
-    /// `AppKit.NSTableHeaderView.init()`.
+    /// `AppKit.NSSwitch.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsTableHeaderView {
+    pub fn new(main: MainThread) -> NsSwitch {
         main.never()
+    }
+
+    /// `AppKit.NSSwitch.accessibilityLabel()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLabel()"))]
+    pub fn accessibility_label(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSwitch.accessibilityPerformPress()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityPerformPress()"))]
+    pub fn accessibility_perform_press(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSwitch.accessibilityValue()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityValue()"))]
+    pub fn accessibility_value(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSwitch.accessibilityPerformIncrement()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityPerformIncrement()")
+    )]
+    pub fn accessibility_perform_increment(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSwitch.accessibilityPerformDecrement()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityPerformDecrement()")
+    )]
+    pub fn accessibility_perform_decrement(&self) -> bool {
+        match self.absent {}
     }
 }
 
-/// `AppKit.NSTableRowView`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSTableRowView", main_actor)
-)]
-pub struct NsTableRowView {
+/// `AppKit.NSTabView`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTabView", main_actor))]
+pub struct NsTabView {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for NsTableRowView {
+impl Clone for NsTabView {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -89,7 +90,7 @@ impl Clone for NsTableRowView {
     }
 }
 
-impl NsTableRowView {
+impl NsTabView {
     /// The value as a `AppKit.NSView`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_view(&self) -> NsView {
@@ -108,90 +109,96 @@ impl NsTableRowView {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSTableRowView`.
+    /// The value, where `object` is a `AppKit.NSTabView`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTableRowView> {
+    pub fn downcast(object: &NsObject) -> Option<NsTabView> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTableRowView) -> bool {
+    pub fn identical(&self, other: &NsTabView) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NsTableRowView {
-    /// `AppKit.NSTableRowView.selectionHighlightStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionHighlightStyle"))]
-    pub fn selection_highlight_style(&self) -> NsTableViewSelectionHighlightStyle {
+impl NsTabView {
+    /// `AppKit.NSTabView.selectTabViewItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectTabViewItem(_:)"))]
+    pub fn select_tab_view_item(&self, tab_view_item: Option<&NsTabViewItem>) {
+        let _ = tab_view_item;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTableRowView.selectionHighlightStyle`.
+    /// `AppKit.NSTabView.selectTabViewItem(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectTabViewItem(at:)"))]
+    pub fn select_tab_view_item_at(&self, index: isize) {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTabView.selectTabViewItem(withIdentifier:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "selectionHighlightStyle", set)
+        rydshift_tool::apple(method = "selectTabViewItem(withIdentifier:)")
     )]
-    pub fn set_selection_highlight_style(&self, value: NsTableViewSelectionHighlightStyle) {
-        let _ = value;
+    pub fn select_tab_view_item_with_identifier(&self, identifier: &NsObject) {
+        let _ = identifier;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableRowView.isEmphasized`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEmphasized"))]
-    pub fn is_emphasized(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableRowView.isEmphasized`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEmphasized", set))]
-    pub fn set_is_emphasized(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableRowView.isGroupRowStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isGroupRowStyle"))]
-    pub fn is_group_row_style(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableRowView.isGroupRowStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isGroupRowStyle", set))]
-    pub fn set_is_group_row_style(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableRowView.isSelected`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected"))]
-    pub fn is_selected(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableRowView.isSelected`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected", set))]
-    pub fn set_is_selected(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableRowView.isPreviousRowSelected`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPreviousRowSelected"))]
-    pub fn is_previous_row_selected(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableRowView.isPreviousRowSelected`.
+    /// `AppKit.NSTabView.takeSelectedTabViewItemFromSender(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isPreviousRowSelected", set)
+        rydshift_tool::apple(method = "takeSelectedTabViewItemFromSender(_:)")
     )]
-    pub fn set_is_previous_row_selected(&self, value: bool) {
-        let _ = value;
+    pub fn take_selected_tab_view_item_from_sender(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTabView.selectFirstTabViewItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectFirstTabViewItem(_:)"))]
+    pub fn select_first_tab_view_item(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTabView.selectLastTabViewItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectLastTabViewItem(_:)"))]
+    pub fn select_last_tab_view_item(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTabView.selectNextTabViewItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectNextTabViewItem(_:)"))]
+    pub fn select_next_tab_view_item(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTabView.selectPreviousTabViewItem(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "selectPreviousTabViewItem(_:)")
+    )]
+    pub fn select_previous_tab_view_item(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTabView.selectedTabViewItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedTabViewItem"))]
+    pub fn selected_tab_view_item(&self) -> Option<NsTabViewItem> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTabView.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
+    pub fn font(&self) -> NsFont {
         match self.absent {}
     }
 }

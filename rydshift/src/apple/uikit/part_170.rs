@@ -3,193 +3,161 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiDocumentInteractionController {
-    /// `UIKit.UIDocumentInteractionController.presentOptionsMenu(from:in:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentOptionsMenu(from:in:animated:)")
-    )]
-    pub fn present_options_menu_from_in_animated(
-        &self,
-        rect: CgRect,
-        view: &UiView,
-        animated: bool,
-    ) -> bool {
-        let _ = (rect, view, animated);
+impl UiDocument {
+    /// `UIKit.UIDocument.init(fileURL:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(fileURL:)"))]
+    pub fn with_file_url(platform: Platform, url: &Url) -> UiDocument {
+        let _ = url;
+        platform.never()
+    }
+
+    /// `UIKit.UIDocument.fileURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileURL"))]
+    pub fn file_url(&self) -> Url {
         match self.absent {}
     }
 
-    /// `UIKit.UIDocumentInteractionController.presentOptionsMenu(from:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentOptionsMenu(from:animated:)")
-    )]
-    pub fn present_options_menu_from_animated(
-        &self,
-        item: &UiBarButtonItem,
-        animated: bool,
-    ) -> bool {
-        let _ = (item, animated);
+    /// `UIKit.UIDocument.localizedName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedName"))]
+    pub fn localized_name(&self) -> String {
         match self.absent {}
     }
 
-    /// `UIKit.UIDocumentInteractionController.presentPreview(animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentPreview(animated:)"))]
-    pub fn present_preview(&self, animated: bool) -> bool {
-        let _ = animated;
+    /// `UIKit.UIDocument.fileType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileType"))]
+    pub fn file_type(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `UIKit.UIDocumentInteractionController.presentOpenInMenu(from:in:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentOpenInMenu(from:in:animated:)")
-    )]
-    pub fn present_open_in_menu_from_in_animated(
-        &self,
-        rect: CgRect,
-        view: &UiView,
-        animated: bool,
-    ) -> bool {
-        let _ = (rect, view, animated);
+    /// `UIKit.UIDocument.fileModificationDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileModificationDate"))]
+    pub fn file_modification_date(&self) -> Option<Date> {
         match self.absent {}
     }
 
-    /// `UIKit.UIDocumentInteractionController.presentOpenInMenu(from:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentOpenInMenu(from:animated:)")
-    )]
-    pub fn present_open_in_menu_from_animated(
-        &self,
-        item: &UiBarButtonItem,
-        animated: bool,
-    ) -> bool {
-        let _ = (item, animated);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentInteractionController.dismissPreview(animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dismissPreview(animated:)"))]
-    pub fn dismiss_preview(&self, animated: bool) {
-        let _ = animated;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentInteractionController.dismissMenu(animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dismissMenu(animated:)"))]
-    pub fn dismiss_menu(&self, animated: bool) {
-        let _ = animated;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentInteractionController.gestureRecognizers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gestureRecognizers"))]
-    pub fn gesture_recognizers(&self) -> Vec<UiGestureRecognizer> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentInteractionController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiDocumentInteractionController {
-        main.never()
-    }
-}
-
-/// `any UIKit.UIDocumentInteractionControllerDelegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIDocumentInteractionControllerDelegate")
-)]
-pub struct AnyUiDocumentInteractionControllerDelegate {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AnyUiDocumentInteractionControllerDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl AnyUiDocumentInteractionControllerDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiDocumentInteractionControllerDelegate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyUiDocumentInteractionControllerDelegate {
-    /// An object that conforms to `UIKit.UIDocumentInteractionControllerDelegate` by `value`'s impl of `UiDocumentInteractionControllerDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiDocumentInteractionControllerDelegate>(
-        main: MainThread,
-        value: T,
-    ) -> AnyUiDocumentInteractionControllerDelegate {
+    /// Sets `UIKit.UIDocument.fileModificationDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileModificationDate", set))]
+    pub fn set_file_modification_date(&self, value: Option<&Date>) {
         let _ = value;
-        main.never()
+        match self.absent {}
     }
-}
 
-/// `UIKit.UIDocumentInteractionControllerDelegate`, which a type conforms to through an adapter: `AnyUiDocumentInteractionControllerDelegate::new`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(adapter = "UIKit.UIDocumentInteractionControllerDelegate")
-)]
-pub trait UiDocumentInteractionControllerDelegate: Sized + 'static {
-    optional_requirement!("documentInteractionControllerViewControllerForPreview(_:)" fn document_interaction_controller_view_controller_for_preview(&self, main: MainThread, controller: UiDocumentInteractionController) -> UiViewController);
-}
+    /// `UIKit.UIDocument.documentState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentState"))]
+    pub fn document_state(&self) -> UiDocumentState {
+        match self.absent {}
+    }
 
-/// `any UIKit.UIDocumentPickerDelegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIDocumentPickerDelegate", main_actor)
-)]
-pub struct AnyUiDocumentPickerDelegate {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
+    /// `UIKit.UIDocument.progress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "progress"))]
+    pub fn progress(&self) -> Option<Progress> {
+        match self.absent {}
+    }
 
-impl Clone for AnyUiDocumentPickerDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// `UIKit.UIDocument.load(fromContents:ofType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "load(fromContents:ofType:)", throws)
+    )]
+    pub fn load(&self, contents: &NsObject, type_name: Option<&str>) -> Result<(), Error> {
+        let _ = (contents, type_name);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocument.disableEditing()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "disableEditing()"))]
+    pub fn disable_editing(&self) {
         match self.absent {}
     }
 }
 
-impl AnyUiDocumentPickerDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiDocumentPickerDelegate) -> bool {
-        let _ = other;
+impl UiDocument {
+    /// `UIKit.UIDocument.enableEditing()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "enableEditing()"))]
+    pub fn enable_editing(&self) {
         match self.absent {}
     }
-}
 
-impl AnyUiDocumentPickerDelegate {
-    /// An object that conforms to `UIKit.UIDocumentPickerDelegate` by `value`'s impl of `UiDocumentPickerDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiDocumentPickerDelegate>(
-        main: MainThread,
-        value: T,
-    ) -> AnyUiDocumentPickerDelegate {
+    /// `UIKit.UIDocument.undoManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager"))]
+    pub fn undo_manager(&self) -> Option<UndoManager> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDocument.undoManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager", set))]
+    pub fn set_undo_manager(&self, value: Option<&UndoManager>) {
         let _ = value;
-        main.never()
+        match self.absent {}
     }
-}
 
-/// `UIKit.UIDocumentPickerDelegate`, which a type conforms to through an adapter: `AnyUiDocumentPickerDelegate::new`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(adapter = "UIKit.UIDocumentPickerDelegate")
-)]
-pub trait UiDocumentPickerDelegate: Sized + 'static {
-    optional_requirement!("documentPicker(_:didPickDocumentsAt:)" fn document_picker(&self, main: MainThread, controller: UiDocumentPickerViewController, urls: Vec<Url>));
-    optional_requirement!("documentPickerWasCancelled(_:)" fn document_picker_was_cancelled(&self, main: MainThread, controller: UiDocumentPickerViewController));
+    /// `UIKit.UIDocument.hasUnsavedChanges`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasUnsavedChanges"))]
+    pub fn has_unsaved_changes(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocument.updateChangeCount(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateChangeCount(_:)"))]
+    pub fn update_change_count(&self, change: UiDocumentChangeKind) {
+        let _ = change;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocument.updateChangeCount(withToken:for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "updateChangeCount(withToken:for:)")
+    )]
+    pub fn update_change_count_with_token_for(
+        &self,
+        change_count_token: &NsObject,
+        save_operation: UiDocumentSaveOperation,
+    ) {
+        let _ = (change_count_token, save_operation);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocument.savingFileType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "savingFileType"))]
+    pub fn saving_file_type(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocument.fileNameExtension(forType:saveOperation:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "fileNameExtension(forType:saveOperation:)")
+    )]
+    pub fn file_name_extension(
+        &self,
+        type_name: Option<&str>,
+        save_operation: UiDocumentSaveOperation,
+    ) -> String {
+        let _ = (type_name, save_operation);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocument.writeContents(_:to:for:originalContentsURL:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "writeContents(_:to:for:originalContentsURL:)", throws)
+    )]
+    pub fn write_contents(
+        &self,
+        contents: &NsObject,
+        url: &Url,
+        save_operation: UiDocumentSaveOperation,
+        original_contents_url: Option<&Url>,
+    ) -> Result<(), Error> {
+        let _ = (contents, url, save_operation, original_contents_url);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocument.read(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "read(from:)", throws))]
+    pub fn read(&self, url: &Url) -> Result<(), Error> {
+        let _ = url;
+        match self.absent {}
+    }
 }

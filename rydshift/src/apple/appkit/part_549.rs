@@ -4,233 +4,239 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsWindow {
-    /// `AppKit.NSWindow.setAccessibilityDocument(_:)`.
+    /// Sets `AppKit.NSWindow.toolbar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolbar", set))]
+    pub fn set_toolbar(&self, value: Option<&NsToolbar>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.toggleToolbarShown(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleToolbarShown(_:)"))]
+    pub fn toggle_toolbar_shown(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.runToolbarCustomizationPalette(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDocument(_:)")
+        rydshift_tool::apple(method = "runToolbarCustomizationPalette(_:)")
     )]
-    pub fn set_accessibility_document(&self, accessibility_document: Option<&str>) {
-        let _ = accessibility_document;
+    pub fn run_toolbar_customization_palette(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityDefaultButton(_:)`.
+    /// `AppKit.NSWindow.allowsAutomaticWindowTabbing`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDefaultButton(_:)")
+        rydshift_tool::apple(static_property = "allowsAutomaticWindowTabbing")
     )]
-    pub fn set_accessibility_default_button(
-        &self,
-        accessibility_default_button: Option<&NsObject>,
-    ) {
-        let _ = accessibility_default_button;
-        match self.absent {}
+    pub fn allows_automatic_window_tabbing(main: MainThread) -> bool {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.setAccessibilityCloseButton(_:)`.
+    /// Sets `AppKit.NSWindow.allowsAutomaticWindowTabbing`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityCloseButton(_:)")
+        rydshift_tool::apple(static_property = "allowsAutomaticWindowTabbing", set)
     )]
-    pub fn set_accessibility_close_button(&self, accessibility_close_button: Option<&NsObject>) {
-        let _ = accessibility_close_button;
-        match self.absent {}
+    pub fn set_allows_automatic_window_tabbing(main: MainThread, value: bool) {
+        let _ = value;
+        main.never()
     }
 
-    /// `AppKit.NSWindow.setAccessibilityZoomButton(_:)`.
+    /// `AppKit.NSWindow.userTabbingPreference`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityZoomButton(_:)")
+        rydshift_tool::apple(static_property = "userTabbingPreference")
     )]
-    pub fn set_accessibility_zoom_button(&self, accessibility_zoom_button: Option<&NsObject>) {
-        let _ = accessibility_zoom_button;
+    pub fn user_tabbing_preference(main: MainThread) -> NsWindowUserTabbingPreference {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.tabbingMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabbingMode"))]
+    pub fn tabbing_mode(&self) -> NsWindowTabbingMode {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityMinimizeButton(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMinimizeButton(_:)")
-    )]
-    pub fn set_accessibility_minimize_button(
-        &self,
-        accessibility_minimize_button: Option<&NsObject>,
-    ) {
-        let _ = accessibility_minimize_button;
+    /// Sets `AppKit.NSWindow.tabbingMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabbingMode", set))]
+    pub fn set_tabbing_mode(&self, value: NsWindowTabbingMode) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isAccessibilityMinimized()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityMinimized()"))]
-    pub fn is_accessibility_minimized(&self) -> bool {
+    /// `AppKit.NSWindow.selectNextTab(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectNextTab(_:)"))]
+    pub fn select_next_tab(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityMinimized(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMinimized(_:)")
-    )]
-    pub fn set_accessibility_minimized(&self, accessibility_minimized: bool) {
-        let _ = accessibility_minimized;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.accessibilityCustomActions()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityCustomActions()")
-    )]
-    pub fn accessibility_custom_actions(&self) -> Option<Vec<NsAccessibilityCustomAction>> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityCustomActions(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityCustomActions(_:)")
-    )]
-    pub fn set_accessibility_custom_actions(
-        &self,
-        accessibility_custom_actions: Option<&[&NsAccessibilityCustomAction]>,
-    ) {
-        let _ = accessibility_custom_actions;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.animator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animator()"))]
-    pub fn animator(&self) -> NsWindow {
+    /// `AppKit.NSWindow.selectPreviousTab(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectPreviousTab(_:)"))]
+    pub fn select_previous_tab(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }
 
 impl NsWindow {
-    /// `AppKit.NSWindow.appearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "appearance"))]
-    pub fn appearance(&self) -> Option<NsAppearance> {
+    /// `AppKit.NSWindow.moveTabToNewWindow(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveTabToNewWindow(_:)"))]
+    pub fn move_tab_to_new_window(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.appearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "appearance", set))]
-    pub fn set_appearance(&self, value: Option<&NsAppearance>) {
-        let _ = value;
+    /// `AppKit.NSWindow.mergeAllWindows(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mergeAllWindows(_:)"))]
+    pub fn merge_all_windows(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.effectiveAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "effectiveAppearance"))]
-    pub fn effective_appearance(&self) -> NsAppearance {
+    /// `AppKit.NSWindow.toggleTabBar(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleTabBar(_:)"))]
+    pub fn toggle_tab_bar(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.validateMenuItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateMenuItem(_:)"))]
-    pub fn validate_menu_item(&self, menu_item: &NsMenuItem) -> bool {
-        let _ = menu_item;
+    /// `AppKit.NSWindow.toggleTabOverview(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleTabOverview(_:)"))]
+    pub fn toggle_tab_overview(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
-    pub fn identifier(&self) -> Option<NsUserInterfaceItemIdentifier> {
+    /// `AppKit.NSWindow.tabbedWindows`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabbedWindows"))]
+    pub fn tabbed_windows(&self) -> Option<Vec<NsWindow>> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
-    pub fn set_identifier(&self, value: Option<&NsUserInterfaceItemIdentifier>) {
-        let _ = value;
+    /// `AppKit.NSWindow.addTabbedWindow(_:ordered:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addTabbedWindow(_:ordered:)"))]
+    pub fn add_tabbed_window(&self, window: &NsWindow, ordered: NsWindowOrderingMode) {
+        let _ = (window, ordered);
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.validateUserInterfaceItem(_:)`.
+    /// `AppKit.NSWindow.tab`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tab"))]
+    pub fn tab(&self) -> NsWindowTab {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.tabGroup`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabGroup"))]
+    pub fn tab_group(&self) -> Option<NsWindowTabGroup> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.hasActiveWindowSharingSession`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "validateUserInterfaceItem(_:)")
+        rydshift_tool::apple(property = "hasActiveWindowSharingSession")
     )]
-    pub fn validate_user_interface_item(&self, item: &AnyNsValidatedUserInterfaceItem) -> bool {
-        let _ = item;
+    pub fn has_active_window_sharing_session(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.windowTitlebarLayoutDirection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "windowTitlebarLayoutDirection")
+    )]
+    pub fn window_titlebar_layout_direction(&self) -> NsUserInterfaceLayoutDirection {
         match self.absent {}
     }
 }
 
-/// `AppKit.NSWindow.AnimationBehavior`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSWindow.AnimationBehavior")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsWindowAnimationBehavior(pub isize);
+impl NsWindow {
+    /// `AppKit.NSWindow.nextEvent(matching:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "nextEvent(matching:)"))]
+    pub fn next_event_matching(&self, mask: NsEventEventTypeMask) -> Option<NsEvent> {
+        let _ = mask;
+        match self.absent {}
+    }
 
-impl NsWindowAnimationBehavior {
-    /// `AppKit.NSWindow.AnimationBehavior.default`.
-    pub const DEFAULT: NsWindowAnimationBehavior = NsWindowAnimationBehavior(0);
+    /// `AppKit.NSWindow.nextEvent(matching:until:inMode:dequeue:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "nextEvent(matching:until:inMode:dequeue:)")
+    )]
+    pub fn next_event_matching_until_in_mode_dequeue(
+        &self,
+        mask: NsEventEventTypeMask,
+        expiration: Option<&Date>,
+        mode: &RunLoopMode,
+        deq_flag: bool,
+    ) -> Option<NsEvent> {
+        let _ = (mask, expiration, mode, deq_flag);
+        match self.absent {}
+    }
 
-    /// `AppKit.NSWindow.AnimationBehavior.none`.
-    pub const NONE: NsWindowAnimationBehavior = NsWindowAnimationBehavior(2);
+    /// `AppKit.NSWindow.discardEvents(matching:before:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "discardEvents(matching:before:)")
+    )]
+    pub fn discard_events(&self, mask: NsEventEventTypeMask, last_event: Option<&NsEvent>) {
+        let _ = (mask, last_event);
+        match self.absent {}
+    }
 
-    /// `AppKit.NSWindow.AnimationBehavior.documentWindow`.
-    pub const DOCUMENT_WINDOW: NsWindowAnimationBehavior = NsWindowAnimationBehavior(3);
+    /// `AppKit.NSWindow.postEvent(_:atStart:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "postEvent(_:atStart:)"))]
+    pub fn post_event(&self, event: &NsEvent, flag: bool) {
+        let _ = (event, flag);
+        match self.absent {}
+    }
 
-    /// `AppKit.NSWindow.AnimationBehavior.utilityWindow`.
-    pub const UTILITY_WINDOW: NsWindowAnimationBehavior = NsWindowAnimationBehavior(4);
+    /// `AppKit.NSWindow.sendEvent(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendEvent(_:)"))]
+    pub fn send_event(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
 
-    /// `AppKit.NSWindow.AnimationBehavior.alertPanel`.
-    pub const ALERT_PANEL: NsWindowAnimationBehavior = NsWindowAnimationBehavior(5);
-}
+    /// `AppKit.NSWindow.currentEvent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentEvent"))]
+    pub fn current_event(&self) -> Option<NsEvent> {
+        match self.absent {}
+    }
 
-/// `AppKit.NSWindow.BackingStoreType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSWindow.BackingStoreType")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsWindowBackingStoreType(pub usize);
+    /// `AppKit.NSWindow.acceptsMouseMovedEvents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "acceptsMouseMovedEvents"))]
+    pub fn accepts_mouse_moved_events(&self) -> bool {
+        match self.absent {}
+    }
 
-impl NsWindowBackingStoreType {
-    /// `AppKit.NSWindow.BackingStoreType.buffered`.
-    pub const BUFFERED: NsWindowBackingStoreType = NsWindowBackingStoreType(2);
-}
+    /// Sets `AppKit.NSWindow.acceptsMouseMovedEvents`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "acceptsMouseMovedEvents", set)
+    )]
+    pub fn set_accepts_mouse_moved_events(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
 
-/// `AppKit.NSWindow.ButtonType`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSWindow.ButtonType"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsWindowButtonType(pub usize);
+    /// `AppKit.NSWindow.ignoresMouseEvents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ignoresMouseEvents"))]
+    pub fn ignores_mouse_events(&self) -> bool {
+        match self.absent {}
+    }
 
-impl NsWindowButtonType {
-    /// `AppKit.NSWindow.ButtonType.closeButton`.
-    pub const CLOSE_BUTTON: NsWindowButtonType = NsWindowButtonType(0);
-
-    /// `AppKit.NSWindow.ButtonType.miniaturizeButton`.
-    pub const MINIATURIZE_BUTTON: NsWindowButtonType = NsWindowButtonType(1);
-
-    /// `AppKit.NSWindow.ButtonType.zoomButton`.
-    pub const ZOOM_BUTTON: NsWindowButtonType = NsWindowButtonType(2);
-
-    /// `AppKit.NSWindow.ButtonType.toolbarButton`.
-    pub const TOOLBAR_BUTTON: NsWindowButtonType = NsWindowButtonType(3);
-
-    /// `AppKit.NSWindow.ButtonType.documentIconButton`.
-    pub const DOCUMENT_ICON_BUTTON: NsWindowButtonType = NsWindowButtonType(4);
-
-    /// `AppKit.NSWindow.ButtonType.documentVersionsButton`.
-    pub const DOCUMENT_VERSIONS_BUTTON: NsWindowButtonType = NsWindowButtonType(6);
-}
-
-/// `AppKit.NSWindow.CollectionBehavior`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSWindow.CollectionBehavior", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsWindowCollectionBehavior(pub usize);
-
-impl std::ops::BitOr for NsWindowCollectionBehavior {
-    type Output = NsWindowCollectionBehavior;
-
-    fn bitor(self, other: NsWindowCollectionBehavior) -> NsWindowCollectionBehavior {
-        NsWindowCollectionBehavior(self.0 | other.0)
+    /// Sets `AppKit.NSWindow.ignoresMouseEvents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ignoresMouseEvents", set))]
+    pub fn set_ignores_mouse_events(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 }

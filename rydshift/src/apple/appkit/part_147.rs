@@ -3,195 +3,234 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsComboButton {
-    /// `AppKit.NSComboButton.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> String {
+impl NsComboBoxCell {
+    /// `AppKit.NSComboBoxCell.reloadData()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadData()"))]
+    pub fn reload_data(&self) {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSComboButton.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
-    pub fn set_title(&self, value: &str) {
+    /// `AppKit.NSComboBoxCell.noteNumberOfItemsChanged()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "noteNumberOfItemsChanged()"))]
+    pub fn note_number_of_items_changed(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBoxCell.usesDataSource`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesDataSource"))]
+    pub fn uses_data_source(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSComboBoxCell.usesDataSource`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesDataSource", set))]
+    pub fn set_uses_data_source(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSComboButton.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> Option<NsImage> {
+    /// `AppKit.NSComboBoxCell.scrollItemAtIndexToTop(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollItemAtIndexToTop(_:)"))]
+    pub fn scroll_item_at_index_to_top(&self, index: isize) {
+        let _ = index;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSComboButton.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
-    pub fn set_image(&self, value: Option<&NsImage>) {
-        let _ = value;
+    /// `AppKit.NSComboBoxCell.scrollItemAtIndexToVisible(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "scrollItemAtIndexToVisible(_:)")
+    )]
+    pub fn scroll_item_at_index_to_visible(&self, index: isize) {
+        let _ = index;
         match self.absent {}
     }
 
-    /// `AppKit.NSComboButton.imageScaling`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageScaling"))]
-    pub fn image_scaling(&self) -> NsImageScaling {
+    /// `AppKit.NSComboBoxCell.selectItem(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectItem(at:)"))]
+    pub fn select_item_at(&self, index: isize) {
+        let _ = index;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSComboButton.imageScaling`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageScaling", set))]
-    pub fn set_image_scaling(&self, value: NsImageScaling) {
-        let _ = value;
+    /// `AppKit.NSComboBoxCell.deselectItem(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deselectItem(at:)"))]
+    pub fn deselect_item(&self, index: isize) {
+        let _ = index;
         match self.absent {}
     }
 
-    /// `AppKit.NSComboButton.menu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu"))]
-    pub fn menu(&self) -> NsMenu {
+    /// `AppKit.NSComboBoxCell.indexOfSelectedItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexOfSelectedItem"))]
+    pub fn index_of_selected_item(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSComboButton.menu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu", set))]
-    pub fn set_menu(&self, value: &NsMenu) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSComboButton.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
-    pub fn style(&self) -> NsComboButtonStyle {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSComboButton.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
-    pub fn set_style(&self, value: NsComboButtonStyle) {
-        let _ = value;
+    /// `AppKit.NSComboBoxCell.numberOfItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfItems"))]
+    pub fn number_of_items(&self) -> isize {
         match self.absent {}
     }
 }
 
-impl NsComboButton {
-    /// `AppKit.NSComboButton.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsComboButton {
-        let _ = frame_rect;
+impl NsComboBoxCell {
+    /// `AppKit.NSComboBoxCell.completes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "completes"))]
+    pub fn completes(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSComboBoxCell.completes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "completes", set))]
+    pub fn set_completes(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBoxCell.completedString(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "completedString(_:)"))]
+    pub fn completed_string(&self, string: &str) -> Option<String> {
+        let _ = string;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBoxCell.dataSource`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataSource"))]
+    pub fn data_source(&self) -> Option<AnyNsComboBoxCellDataSource> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSComboBoxCell.dataSource`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataSource", set))]
+    pub fn set_data_source(&self, value: Option<&AnyNsComboBoxCellDataSource>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBoxCell.addItem(withObjectValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addItem(withObjectValue:)"))]
+    pub fn add_item(&self, object: &NsObject) {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBoxCell.addItems(withObjectValues:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addItems(withObjectValues:)"))]
+    pub fn add_items(&self, objects: &[&NsObject]) {
+        let _ = objects;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBoxCell.insertItem(withObjectValue:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insertItem(withObjectValue:at:)")
+    )]
+    pub fn insert_item(&self, object: &NsObject, index: isize) {
+        let _ = (object, index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBoxCell.removeItem(withObjectValue:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeItem(withObjectValue:)")
+    )]
+    pub fn remove_item_with_object_value(&self, object: &NsObject) {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBoxCell.removeItem(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeItem(at:)"))]
+    pub fn remove_item_at(&self, index: isize) {
+        let _ = index;
+        match self.absent {}
+    }
+}
+
+impl NsComboBoxCell {
+    /// `AppKit.NSComboBoxCell.removeAllItems()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllItems()"))]
+    pub fn remove_all_items(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBoxCell.selectItem(withObjectValue:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "selectItem(withObjectValue:)")
+    )]
+    pub fn select_item_with_object_value(&self, object: Option<&NsObject>) {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBoxCell.indexOfItem(withObjectValue:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "indexOfItem(withObjectValue:)")
+    )]
+    pub fn index_of_item(&self, object: &NsObject) -> isize {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBoxCell.init(textCell:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textCell:)"))]
+    pub fn with_text_cell(main: MainThread, string: &str) -> NsComboBoxCell {
+        let _ = string;
         main.never()
     }
 
-    /// `AppKit.NSComboButton.init(coder:)`.
+    /// `AppKit.NSComboBoxCell.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsComboButton> {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsComboBoxCell {
         let _ = coder;
         main.never()
     }
 
-    /// `AppKit.NSComboButton.init()`.
+    /// `AppKit.NSComboBoxCell.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsComboButton {
+    pub fn new(main: MainThread) -> NsComboBoxCell {
         main.never()
     }
 }
 
-/// `AppKit.NSComboButton.Style`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSComboButton.Style"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsComboButtonStyle(pub isize);
-
-impl NsComboButtonStyle {
-    /// `AppKit.NSComboButton.Style.split`.
-    pub const SPLIT: NsComboButtonStyle = NsComboButtonStyle(0);
-
-    /// `AppKit.NSComboButton.Style.unified`.
-    pub const UNIFIED: NsComboButtonStyle = NsComboButtonStyle(1);
+/// `any AppKit.NSComboBoxCellDataSource`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSComboBoxCellDataSource")
+)]
+pub struct AnyNsComboBoxCellDataSource {
+    pub(crate) absent: Absent,
 }
 
-/// `AppKit.NSCompositingOperation`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSCompositingOperation"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsCompositingOperation(pub usize);
+impl Clone for AnyNsComboBoxCellDataSource {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
 
-impl NsCompositingOperation {
-    /// `AppKit.NSCompositingOperation.clear`.
-    pub const CLEAR: NsCompositingOperation = NsCompositingOperation(0);
+impl AnyNsComboBoxCellDataSource {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsComboBoxCellDataSource) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
 
-    /// `AppKit.NSCompositingOperation.copy`.
-    pub const COPY: NsCompositingOperation = NsCompositingOperation(1);
-
-    /// `AppKit.NSCompositingOperation.sourceOver`.
-    pub const SOURCE_OVER: NsCompositingOperation = NsCompositingOperation(2);
-
-    /// `AppKit.NSCompositingOperation.sourceIn`.
-    pub const SOURCE_IN: NsCompositingOperation = NsCompositingOperation(3);
-
-    /// `AppKit.NSCompositingOperation.sourceOut`.
-    pub const SOURCE_OUT: NsCompositingOperation = NsCompositingOperation(4);
-
-    /// `AppKit.NSCompositingOperation.sourceAtop`.
-    pub const SOURCE_ATOP: NsCompositingOperation = NsCompositingOperation(5);
-
-    /// `AppKit.NSCompositingOperation.destinationOver`.
-    pub const DESTINATION_OVER: NsCompositingOperation = NsCompositingOperation(6);
-
-    /// `AppKit.NSCompositingOperation.destinationIn`.
-    pub const DESTINATION_IN: NsCompositingOperation = NsCompositingOperation(7);
-
-    /// `AppKit.NSCompositingOperation.destinationOut`.
-    pub const DESTINATION_OUT: NsCompositingOperation = NsCompositingOperation(8);
-
-    /// `AppKit.NSCompositingOperation.destinationAtop`.
-    pub const DESTINATION_ATOP: NsCompositingOperation = NsCompositingOperation(9);
-
-    /// `AppKit.NSCompositingOperation.xor`.
-    pub const XOR: NsCompositingOperation = NsCompositingOperation(10);
-
-    /// `AppKit.NSCompositingOperation.plusDarker`.
-    pub const PLUS_DARKER: NsCompositingOperation = NsCompositingOperation(11);
-
-    /// `AppKit.NSCompositingOperation.plusLighter`.
-    pub const PLUS_LIGHTER: NsCompositingOperation = NsCompositingOperation(13);
-
-    /// `AppKit.NSCompositingOperation.multiply`.
-    pub const MULTIPLY: NsCompositingOperation = NsCompositingOperation(14);
-
-    /// `AppKit.NSCompositingOperation.screen`.
-    pub const SCREEN: NsCompositingOperation = NsCompositingOperation(15);
-
-    /// `AppKit.NSCompositingOperation.overlay`.
-    pub const OVERLAY: NsCompositingOperation = NsCompositingOperation(16);
-
-    /// `AppKit.NSCompositingOperation.darken`.
-    pub const DARKEN: NsCompositingOperation = NsCompositingOperation(17);
-
-    /// `AppKit.NSCompositingOperation.lighten`.
-    pub const LIGHTEN: NsCompositingOperation = NsCompositingOperation(18);
-
-    /// `AppKit.NSCompositingOperation.colorDodge`.
-    pub const COLOR_DODGE: NsCompositingOperation = NsCompositingOperation(19);
-
-    /// `AppKit.NSCompositingOperation.colorBurn`.
-    pub const COLOR_BURN: NsCompositingOperation = NsCompositingOperation(20);
-
-    /// `AppKit.NSCompositingOperation.softLight`.
-    pub const SOFT_LIGHT: NsCompositingOperation = NsCompositingOperation(21);
-
-    /// `AppKit.NSCompositingOperation.hardLight`.
-    pub const HARD_LIGHT: NsCompositingOperation = NsCompositingOperation(22);
-
-    /// `AppKit.NSCompositingOperation.difference`.
-    pub const DIFFERENCE: NsCompositingOperation = NsCompositingOperation(23);
-
-    /// `AppKit.NSCompositingOperation.exclusion`.
-    pub const EXCLUSION: NsCompositingOperation = NsCompositingOperation(24);
-
-    /// `AppKit.NSCompositingOperation.hue`.
-    pub const HUE: NsCompositingOperation = NsCompositingOperation(25);
-
-    /// `AppKit.NSCompositingOperation.saturation`.
-    pub const SATURATION: NsCompositingOperation = NsCompositingOperation(26);
-
-    /// `AppKit.NSCompositingOperation.color`.
-    pub const COLOR: NsCompositingOperation = NsCompositingOperation(27);
-
-    /// `AppKit.NSCompositingOperation.luminosity`.
-    pub const LUMINOSITY: NsCompositingOperation = NsCompositingOperation(28);
+impl AnyNsComboBoxCellDataSource {
+    /// An object that conforms to `AppKit.NSComboBoxCellDataSource` by `value`'s impl of `NsComboBoxCellDataSource`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsComboBoxCellDataSource>(
+        main: MainThread,
+        value: T,
+    ) -> AnyNsComboBoxCellDataSource {
+        let _ = value;
+        main.never()
+    }
 }

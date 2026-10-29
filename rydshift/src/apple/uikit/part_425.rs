@@ -3,171 +3,228 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextMathExpressionCompletionType {
-    /// `UIKit.UITextMathExpressionCompletionType.default`.
-    pub const DEFAULT: UiTextMathExpressionCompletionType = UiTextMathExpressionCompletionType(0);
-
-    /// `UIKit.UITextMathExpressionCompletionType.no`.
-    pub const NO: UiTextMathExpressionCompletionType = UiTextMathExpressionCompletionType(1);
-
-    /// `UIKit.UITextMathExpressionCompletionType.yes`.
-    pub const YES: UiTextMathExpressionCompletionType = UiTextMathExpressionCompletionType(2);
-}
-
-/// `any UIKit.UITextPasteConfigurationSupporting`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UITextPasteConfigurationSupporting", main_actor)
-)]
-pub struct AnyUiTextPasteConfigurationSupporting {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiTextPasteConfigurationSupporting {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiTextPasteConfigurationSupporting {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiTextPasteConfigurationSupporting) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-/// `any UIKit.UITextPasteDelegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UITextPasteDelegate", main_actor)
-)]
-pub struct AnyUiTextPasteDelegate {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiTextPasteDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiTextPasteDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiTextPasteDelegate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyUiTextPasteDelegate {
-    /// An object that conforms to `UIKit.UITextPasteDelegate` by `value`'s impl of `UiTextPasteDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiTextPasteDelegate>(main: MainThread, value: T) -> AnyUiTextPasteDelegate {
+impl UiTextField {
+    /// Sets `UIKit.UITextField.rightViewMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightViewMode", set))]
+    pub fn set_right_view_mode(&self, value: UiTextFieldViewMode) {
         let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.borderRect(forBounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "borderRect(forBounds:)"))]
+    pub fn border_rect(&self, bounds: CgRect) -> CgRect {
+        let _ = bounds;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.textRect(forBounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textRect(forBounds:)"))]
+    pub fn text_rect(&self, bounds: CgRect) -> CgRect {
+        let _ = bounds;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.placeholderRect(forBounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "placeholderRect(forBounds:)"))]
+    pub fn placeholder_rect(&self, bounds: CgRect) -> CgRect {
+        let _ = bounds;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.editingRect(forBounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "editingRect(forBounds:)"))]
+    pub fn editing_rect(&self, bounds: CgRect) -> CgRect {
+        let _ = bounds;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.clearButtonRect(forBounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "clearButtonRect(forBounds:)"))]
+    pub fn clear_button_rect(&self, bounds: CgRect) -> CgRect {
+        let _ = bounds;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.leftViewRect(forBounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "leftViewRect(forBounds:)"))]
+    pub fn left_view_rect(&self, bounds: CgRect) -> CgRect {
+        let _ = bounds;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.rightViewRect(forBounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightViewRect(forBounds:)"))]
+    pub fn right_view_rect(&self, bounds: CgRect) -> CgRect {
+        let _ = bounds;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.drawPlaceholder(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawPlaceholder(in:)"))]
+    pub fn draw_placeholder(&self, rect: CgRect) {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.inputView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputView"))]
+    pub fn input_view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+}
+
+impl UiTextField {
+    /// Sets `UIKit.UITextField.inputView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputView", set))]
+    pub fn set_input_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.inputAccessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputAccessoryView"))]
+    pub fn input_accessory_view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.inputAccessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputAccessoryView", set))]
+    pub fn set_input_accessory_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.clearsOnInsertion`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearsOnInsertion"))]
+    pub fn clears_on_insertion(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.clearsOnInsertion`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearsOnInsertion", set))]
+    pub fn set_clears_on_insertion(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.textDidBeginEditingNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textDidBeginEditingNotification")
+    )]
+    pub fn text_did_begin_editing_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UITextField.textDidEndEditingNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textDidEndEditingNotification")
+    )]
+    pub fn text_did_end_editing_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UITextField.textDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textDidChangeNotification")
+    )]
+    pub fn text_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UITextField.didEndEditingReasonUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didEndEditingReasonUserInfoKey")
+    )]
+    pub fn did_end_editing_reason_user_info_key(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `UIKit.UITextField.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiTextField {
+        let _ = frame;
         main.never()
     }
 }
 
-/// `UIKit.UITextPasteDelegate`, which a type conforms to through an adapter: `AnyUiTextPasteDelegate::new`.
-#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "UIKit.UITextPasteDelegate"))]
-pub trait UiTextPasteDelegate: Sized + 'static {
-    optional_requirement!("textPasteConfigurationSupporting(_:combineItemAttributedStrings:for:)" fn text_paste_configuration_supporting_combine_item_attributed_strings_for(&self, main: MainThread, text_paste_configuration_supporting: AnyUiTextPasteConfigurationSupporting, item_strings: Vec<NsAttributedString>, text_range: UiTextRange) -> NsAttributedString);
-    optional_requirement!("textPasteConfigurationSupporting(_:performPasteOf:to:)" fn text_paste_configuration_supporting_perform_paste_of_to(&self, main: MainThread, text_paste_configuration_supporting: AnyUiTextPasteConfigurationSupporting, attributed_string: NsAttributedString, text_range: UiTextRange) -> UiTextRange);
-    optional_requirement!("textPasteConfigurationSupporting(_:shouldAnimatePasteOf:to:)" fn text_paste_configuration_supporting_should_animate_paste_of_to(&self, main: MainThread, text_paste_configuration_supporting: AnyUiTextPasteConfigurationSupporting, attributed_string: NsAttributedString, text_range: UiTextRange) -> bool);
-    optional_requirement!("textPasteConfigurationSupporting(_:transform:)" fn text_paste_configuration_supporting_transform(&self, main: MainThread, text_paste_configuration_supporting: AnyUiTextPasteConfigurationSupporting, item: AnyUiTextPasteItem));
-}
-
-/// `any UIKit.UITextPasteItem`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UITextPasteItem", main_actor)
-)]
-pub struct AnyUiTextPasteItem {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiTextPasteItem {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiTextPasteItem {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiTextPasteItem) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UITextPlaceholder`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UITextPlaceholder", main_actor)
-)]
-pub struct UiTextPlaceholder {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiTextPlaceholder {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiTextPlaceholder {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+impl UiTextField {
+    /// `UIKit.UITextField.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTextField> {
+        let _ = coder;
+        main.never()
     }
 
-    /// The value, where `object` is a `UIKit.UITextPlaceholder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextPlaceholder> {
-        let _ = object;
-        None
+    /// `UIKit.UITextField.init(frame:primaryAction:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
+    pub fn with_frame_primary_action(
+        main: MainThread,
+        frame: CgRect,
+        primary_action: Option<&UiAction>,
+    ) -> UiTextField {
+        let _ = (frame, primary_action);
+        main.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextPlaceholder) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiTextPlaceholder {
-    /// `UIKit.UITextPlaceholder.rects`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rects"))]
-    pub fn rects(&self) -> Vec<UiTextSelectionRect> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextPlaceholder.init()`.
+    /// `UIKit.UITextField.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTextPlaceholder {
+    pub fn new(main: MainThread) -> UiTextField {
         main.never()
+    }
+
+    /// `UIKit.UITextField.adjustsFontForContentSizeCategory`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "adjustsFontForContentSizeCategory")
+    )]
+    pub fn adjusts_font_for_content_size_category(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.adjustsFontForContentSizeCategory`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "adjustsFontForContentSizeCategory", set)
+    )]
+    pub fn set_adjusts_font_for_content_size_category(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.hasText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasText"))]
+    pub fn has_text(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.insertText(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertText(_:)"))]
+    pub fn insert_text(&self, text: &str) {
+        let _ = text;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.deleteBackward()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteBackward()"))]
+    pub fn delete_backward(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.sizingRule`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sizingRule"))]
+    pub fn sizing_rule(&self) -> UiLetterformAwareSizingRule {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.sizingRule`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sizingRule", set))]
+    pub fn set_sizing_rule(&self, value: UiLetterformAwareSizingRule) {
+        let _ = value;
+        match self.absent {}
     }
 }

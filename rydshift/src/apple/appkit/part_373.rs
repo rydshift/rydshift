@@ -3,207 +3,184 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsSliderAccessory {
-    /// `AppKit.NSSliderAccessory.setAccessibilityNextContents(_:)`.
+impl NsSharingServiceName {
+    /// `AppKit.NSSharingService.Name.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> NsSharingServiceName {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSSharingService.Name.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsSharingServiceName {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSSharingService.Name.composeEmail`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "composeEmail"))]
+    pub fn compose_email(platform: Platform) -> NsSharingServiceName {
+        platform.never()
+    }
+
+    /// `AppKit.NSSharingService.Name.composeMessage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "composeMessage"))]
+    pub fn compose_message(platform: Platform) -> NsSharingServiceName {
+        platform.never()
+    }
+
+    /// `AppKit.NSSharingService.Name.sendViaAirDrop`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sendViaAirDrop"))]
+    pub fn send_via_air_drop(platform: Platform) -> NsSharingServiceName {
+        platform.never()
+    }
+
+    /// `AppKit.NSSharingService.Name.addToSafariReadingList`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityNextContents(_:)")
+        rydshift_tool::apple(static_property = "addToSafariReadingList")
     )]
-    pub fn set_accessibility_next_contents(
-        &self,
-        accessibility_next_contents: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_next_contents;
-        match self.absent {}
+    pub fn add_to_safari_reading_list(platform: Platform) -> NsSharingServiceName {
+        platform.never()
     }
 
-    /// `AppKit.NSSliderAccessory.accessibilityOrientation()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityOrientation()"))]
-    pub fn accessibility_orientation(&self) -> NsAccessibilityOrientation {
-        match self.absent {}
+    /// `AppKit.NSSharingService.Name.addToIPhoto`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "addToIPhoto"))]
+    pub fn add_to_i_photo(platform: Platform) -> NsSharingServiceName {
+        platform.never()
     }
 
-    /// `AppKit.NSSliderAccessory.setAccessibilityOrientation(_:)`.
+    /// `AppKit.NSSharingService.Name.addToAperture`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "addToAperture"))]
+    pub fn add_to_aperture(platform: Platform) -> NsSharingServiceName {
+        platform.never()
+    }
+
+    /// `AppKit.NSSharingService.Name.useAsDesktopPicture`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityOrientation(_:)")
+        rydshift_tool::apple(static_property = "useAsDesktopPicture")
     )]
-    pub fn set_accessibility_orientation(
-        &self,
-        accessibility_orientation: NsAccessibilityOrientation,
-    ) {
-        let _ = accessibility_orientation;
-        match self.absent {}
+    pub fn use_as_desktop_picture(platform: Platform) -> NsSharingServiceName {
+        platform.never()
     }
 
-    /// `AppKit.NSSliderAccessory.setAccessibilityOverflowButton(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityOverflowButton(_:)")
-    )]
-    pub fn set_accessibility_overflow_button(
-        &self,
-        accessibility_overflow_button: Option<&NsObject>,
-    ) {
-        let _ = accessibility_overflow_button;
-        match self.absent {}
+    /// `AppKit.NSSharingService.Name.cloudSharing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cloudSharing"))]
+    pub fn cloud_sharing(platform: Platform) -> NsSharingServiceName {
+        platform.never()
     }
+}
 
-    /// `AppKit.NSSliderAccessory.setAccessibilityParent(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityParent(_:)"))]
-    pub fn set_accessibility_parent(&self, accessibility_parent: Option<&NsObject>) {
-        let _ = accessibility_parent;
-        match self.absent {}
-    }
+/// `AppKit.NSSharingServicePicker`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSSharingServicePicker")
+)]
+pub struct NsSharingServicePicker {
+    pub(crate) absent: Absent,
+}
 
-    /// `AppKit.NSSliderAccessory.accessibilityPlaceholderValue()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPlaceholderValue()")
-    )]
-    pub fn accessibility_placeholder_value(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.setAccessibilityPlaceholderValue(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityPlaceholderValue(_:)")
-    )]
-    pub fn set_accessibility_placeholder_value(
-        &self,
-        accessibility_placeholder_value: Option<&str>,
-    ) {
-        let _ = accessibility_placeholder_value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.setAccessibilityPreviousContents(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityPreviousContents(_:)")
-    )]
-    pub fn set_accessibility_previous_contents(
-        &self,
-        accessibility_previous_contents: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_previous_contents;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.accessibilityRole()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRole()"))]
-    pub fn accessibility_role(&self) -> Option<NsAccessibilityRole> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.setAccessibilityRole(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityRole(_:)"))]
-    pub fn set_accessibility_role(&self, accessibility_role: Option<&NsAccessibilityRole>) {
-        let _ = accessibility_role;
+impl Clone for NsSharingServicePicker {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsSliderAccessory {
-    /// `AppKit.NSSliderAccessory.accessibilityRoleDescription()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityRoleDescription()")
-    )]
-    pub fn accessibility_role_description(&self) -> Option<String> {
+impl NsSharingServicePicker {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.setAccessibilityRoleDescription(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityRoleDescription(_:)")
-    )]
-    pub fn set_accessibility_role_description(&self, accessibility_role_description: Option<&str>) {
-        let _ = accessibility_role_description;
+    /// The value, where `object` is a `AppKit.NSSharingServicePicker`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsSharingServicePicker> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsSharingServicePicker) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsSharingServicePicker {
+    /// `AppKit.NSSharingServicePicker.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsSharingServicePickerDelegate> {
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.setAccessibilitySearchButton(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySearchButton(_:)")
-    )]
-    pub fn set_accessibility_search_button(&self, accessibility_search_button: Option<&NsObject>) {
-        let _ = accessibility_search_button;
+    /// Sets `AppKit.NSSharingServicePicker.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyNsSharingServicePickerDelegate>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.setAccessibilitySearchMenu(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySearchMenu(_:)")
-    )]
-    pub fn set_accessibility_search_menu(&self, accessibility_search_menu: Option<&NsObject>) {
-        let _ = accessibility_search_menu;
+    /// `AppKit.NSSharingServicePicker.init(items:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(items:)"))]
+    pub fn with_items(platform: Platform, items: &[&NsObject]) -> NsSharingServicePicker {
+        let _ = items;
+        platform.never()
+    }
+
+    /// `AppKit.NSSharingServicePicker.close()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
+    pub fn close(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.isAccessibilitySelected()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilitySelected()"))]
-    pub fn is_accessibility_selected(&self) -> bool {
+    /// `AppKit.NSSharingServicePicker.standardShareMenuItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standardShareMenuItem"))]
+    pub fn standard_share_menu_item(&self) -> NsMenuItem {
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSSharingServicePicker.CollaborationModeRestriction`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSSharingServicePicker.CollaborationModeRestriction")
+)]
+pub struct NsSharingServicePickerCollaborationModeRestriction {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsSharingServicePickerCollaborationModeRestriction {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsSharingServicePickerCollaborationModeRestriction {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.setAccessibilitySelected(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySelected(_:)")
-    )]
-    pub fn set_accessibility_selected(&self, accessibility_selected: bool) {
-        let _ = accessibility_selected;
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSSharingServicePicker.CollaborationModeRestriction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(
+        object: &NsObject,
+    ) -> Option<NsSharingServicePickerCollaborationModeRestriction> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSSliderAccessory.setAccessibilitySelectedChildren(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySelectedChildren(_:)")
-    )]
-    pub fn set_accessibility_selected_children(
-        &self,
-        accessibility_selected_children: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_selected_children;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.setAccessibilityServesAsTitleForUIElements(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityServesAsTitleForUIElements(_:)")
-    )]
-    pub fn set_accessibility_serves_as_title_for_ui_elements(
-        &self,
-        accessibility_serves_as_title_for_ui_elements: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_serves_as_title_for_ui_elements;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.setAccessibilityShownMenu(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityShownMenu(_:)")
-    )]
-    pub fn set_accessibility_shown_menu(&self, accessibility_shown_menu: Option<&NsObject>) {
-        let _ = accessibility_shown_menu;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.setAccessibilityMinValue(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMinValue(_:)")
-    )]
-    pub fn set_accessibility_min_value(&self, accessibility_min_value: Option<&NsObject>) {
-        let _ = accessibility_min_value;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsSharingServicePickerCollaborationModeRestriction) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

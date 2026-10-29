@@ -4,236 +4,201 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiButtonConfiguration {
-    /// `UIKit.UIButton.Configuration.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue", main_actor))]
-    pub fn hash_value(&self, main: MainThread) -> isize {
-        main.never()
-    }
-
-    /// `UIKit.UIButton.Configuration.titleLineBreakMode`.
+    /// Sets `UIKit.UIButton.Configuration.attributedSubtitle`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "titleLineBreakMode", main_actor)
+        rydshift_tool::apple(property = "attributedSubtitle", set, main_actor)
     )]
-    pub fn title_line_break_mode(&self, main: MainThread) -> NsLineBreakMode {
-        main.never()
-    }
-
-    /// Sets `UIKit.UIButton.Configuration.titleLineBreakMode`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "titleLineBreakMode", set, main_actor)
-    )]
-    pub fn set_title_line_break_mode(&mut self, main: MainThread, value: NsLineBreakMode) {
+    pub fn set_attributed_subtitle(&mut self, main: MainThread, value: Option<&AttributedString>) {
         let _ = value;
         main.never()
     }
 
-    /// `UIKit.UIButton.Configuration.subtitleLineBreakMode`.
+    /// `UIKit.UIButton.Configuration.subtitleTextAttributesTransformer`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "subtitleLineBreakMode", main_actor)
+        rydshift_tool::apple(property = "subtitleTextAttributesTransformer", main_actor)
     )]
-    pub fn subtitle_line_break_mode(&self, main: MainThread) -> NsLineBreakMode {
-        main.never()
-    }
-
-    /// Sets `UIKit.UIButton.Configuration.subtitleLineBreakMode`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "subtitleLineBreakMode", set, main_actor)
-    )]
-    pub fn set_subtitle_line_break_mode(&mut self, main: MainThread, value: NsLineBreakMode) {
-        let _ = value;
-        main.never()
-    }
-
-    /// `UIKit.UIButton.Configuration.imageReservation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "imageReservation", main_actor)
-    )]
-    pub fn image_reservation(&self, main: MainThread) -> f64 {
-        main.never()
-    }
-
-    /// Sets `UIKit.UIButton.Configuration.imageReservation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "imageReservation", set, main_actor)
-    )]
-    pub fn set_image_reservation(&mut self, main: MainThread, value: f64) {
-        let _ = value;
-        main.never()
-    }
-
-    /// `UIKit.UIButton.Configuration.glass()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "glass()",
-            main_actor,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn glass(main: MainThread, since: SinceIos26_0Catalyst26_0) -> UiButtonConfiguration {
-        let _ = since;
-        main.never()
-    }
-
-    /// `UIKit.UIButton.Configuration.prominentGlass()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "prominentGlass()",
-            main_actor,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn prominent_glass(
+    pub fn subtitle_text_attributes_transformer(
+        &self,
         main: MainThread,
-        since: SinceIos26_0Catalyst26_0,
-    ) -> UiButtonConfiguration {
-        let _ = since;
+    ) -> Option<UiConfigurationTextAttributesTransformer> {
         main.never()
     }
 
-    /// `UIKit.UIButton.Configuration.clearGlass()`.
+    /// Sets `UIKit.UIButton.Configuration.subtitleTextAttributesTransformer`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_method = "clearGlass()",
-            main_actor,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(property = "subtitleTextAttributesTransformer", set, main_actor)
     )]
-    pub fn clear_glass(main: MainThread, since: SinceIos26_0Catalyst26_0) -> UiButtonConfiguration {
-        let _ = since;
+    pub fn set_subtitle_text_attributes_transformer(
+        &mut self,
+        main: MainThread,
+        value: Option<&UiConfigurationTextAttributesTransformer>,
+    ) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.indicator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indicator", main_actor))]
+    pub fn indicator(&self, main: MainThread) -> UiButtonConfigurationIndicator {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.indicator`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "indicator", set, main_actor)
+    )]
+    pub fn set_indicator(&mut self, main: MainThread, value: UiButtonConfigurationIndicator) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.indicatorColorTransformer`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "indicatorColorTransformer", main_actor)
+    )]
+    pub fn indicator_color_transformer(
+        &self,
+        main: MainThread,
+    ) -> Option<UiConfigurationColorTransformer> {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.indicatorColorTransformer`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "indicatorColorTransformer", set, main_actor)
+    )]
+    pub fn set_indicator_color_transformer(
+        &mut self,
+        main: MainThread,
+        value: Option<&UiConfigurationColorTransformer>,
+    ) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.contentInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentInsets", main_actor))]
+    pub fn content_insets(&self, main: MainThread) -> NsDirectionalEdgeInsets {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.contentInsets`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "contentInsets", set, main_actor)
+    )]
+    pub fn set_content_insets(&mut self, main: MainThread, value: NsDirectionalEdgeInsets) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.setDefaultContentInsets()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setDefaultContentInsets()", main_actor)
+    )]
+    pub fn set_default_content_insets(&mut self, main: MainThread) {
         main.never()
     }
 }
 
 impl UiButtonConfiguration {
-    /// `UIKit.UIButton.Configuration.prominentClearGlass()`.
+    /// `UIKit.UIButton.Configuration.imagePlacement`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_method = "prominentClearGlass()",
-            main_actor,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(property = "imagePlacement", main_actor)
     )]
-    pub fn prominent_clear_glass(
-        main: MainThread,
-        since: SinceIos26_0Catalyst26_0,
-    ) -> UiButtonConfiguration {
-        let _ = since;
+    pub fn image_placement(&self, main: MainThread) -> NsDirectionalRectEdge {
         main.never()
     }
-}
 
-/// `UIKit.UIButton.Configuration.CornerStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIButton.Configuration.CornerStyle")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiButtonConfigurationCornerStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fixed"))]
-    Fixed,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "dynamic"))]
-    Dynamic,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "small"))]
-    Small,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "medium"))]
-    Medium,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "large"))]
-    Large,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "capsule"))]
-    Capsule,
-}
+    /// Sets `UIKit.UIButton.Configuration.imagePlacement`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "imagePlacement", set, main_actor)
+    )]
+    pub fn set_image_placement(&mut self, main: MainThread, value: NsDirectionalRectEdge) {
+        let _ = value;
+        main.never()
+    }
 
-/// `UIKit.UIButton.Configuration.Indicator`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIButton.Configuration.Indicator")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiButtonConfigurationIndicator {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
-    Automatic,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "popup"))]
-    Popup,
-}
+    /// `UIKit.UIButton.Configuration.imagePadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imagePadding", main_actor))]
+    pub fn image_padding(&self, main: MainThread) -> f64 {
+        main.never()
+    }
 
-/// `UIKit.UIButton.Configuration.MacIdiomStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIButton.Configuration.MacIdiomStyle")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiButtonConfigurationMacIdiomStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
-    Automatic,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bordered"))]
-    Bordered,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "borderless"))]
-    Borderless,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "borderlessTinted"))]
-    BorderlessTinted,
-}
+    /// Sets `UIKit.UIButton.Configuration.imagePadding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "imagePadding", set, main_actor)
+    )]
+    pub fn set_image_padding(&mut self, main: MainThread, value: f64) {
+        let _ = value;
+        main.never()
+    }
 
-/// `UIKit.UIButton.Configuration.Size`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIButton.Configuration.Size")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiButtonConfigurationSize {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "mini"))]
-    Mini,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "small"))]
-    Small,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "medium"))]
-    Medium,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "large"))]
-    Large,
-}
+    /// `UIKit.UIButton.Configuration.titlePadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titlePadding", main_actor))]
+    pub fn title_padding(&self, main: MainThread) -> f64 {
+        main.never()
+    }
 
-/// `UIKit.UIButton.Configuration.TitleAlignment`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIButton.Configuration.TitleAlignment")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiButtonConfigurationTitleAlignment {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
-    Automatic,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "leading"))]
-    Leading,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "center"))]
-    Center,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "trailing"))]
-    Trailing,
-}
+    /// Sets `UIKit.UIButton.Configuration.titlePadding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "titlePadding", set, main_actor)
+    )]
+    pub fn set_title_padding(&mut self, main: MainThread, value: f64) {
+        let _ = value;
+        main.never()
+    }
 
-/// `UIKit.UIButton.Role`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIButton.Role"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiButtonRole(pub isize);
+    /// `UIKit.UIButton.Configuration.titleAlignment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "titleAlignment", main_actor)
+    )]
+    pub fn title_alignment(&self, main: MainThread) -> UiButtonConfigurationTitleAlignment {
+        main.never()
+    }
 
-impl UiButtonRole {
-    /// `UIKit.UIButton.Role.normal`.
-    pub const NORMAL: UiButtonRole = UiButtonRole(0);
+    /// Sets `UIKit.UIButton.Configuration.titleAlignment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "titleAlignment", set, main_actor)
+    )]
+    pub fn set_title_alignment(
+        &mut self,
+        main: MainThread,
+        value: UiButtonConfigurationTitleAlignment,
+    ) {
+        let _ = value;
+        main.never()
+    }
 
-    /// `UIKit.UIButton.Role.primary`.
-    pub const PRIMARY: UiButtonRole = UiButtonRole(1);
+    /// `UIKit.UIButton.Configuration.automaticallyUpdateForSelection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticallyUpdateForSelection", main_actor)
+    )]
+    pub fn automatically_update_for_selection(&self, main: MainThread) -> bool {
+        main.never()
+    }
 
-    /// `UIKit.UIButton.Role.cancel`.
-    pub const CANCEL: UiButtonRole = UiButtonRole(2);
-
-    /// `UIKit.UIButton.Role.destructive`.
-    pub const DESTRUCTIVE: UiButtonRole = UiButtonRole(3);
+    /// Sets `UIKit.UIButton.Configuration.automaticallyUpdateForSelection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticallyUpdateForSelection", set, main_actor)
+    )]
+    pub fn set_automatically_update_for_selection(&mut self, main: MainThread, value: bool) {
+        let _ = value;
+        main.never()
+    }
 }

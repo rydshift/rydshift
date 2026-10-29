@@ -864,7 +864,8 @@ pixi run npm run test:e2e   # build, then the browser spec
 - **No source file over 500 lines.** A file that would pass it becomes a directory
   module with one concern per file. A class is not split: one runtime file is over the limit
   for that reason, `mirror/typescript/src/iter/iter.ts`, the iterator and the adapters that
-  extend it. A fixture is one program and stays one file.
+  extend it. A fixture is one program and stays one file. What a generator writes, as its first
+  lines say, is not held to it: the limit is a rule of code written by hand.
 - **Names are enums, not strings.** A std path, a runtime namespace or a member name
   is parsed into an enum variant once, at the boundary, and matched as a variant
   after that. No raw string comparisons after the boundary.

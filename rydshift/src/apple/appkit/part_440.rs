@@ -3,238 +3,202 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextContentType {
-    /// `AppKit.NSTextContentType.addressCityAndState`.
+impl NsTextAttachment {
+    /// `AppKit.NSTextAttachment.character`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "character"))]
+    pub fn character(platform: Platform) -> isize {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextAttachment.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsTextAttachment {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextAttachment.image(forBounds:textContainer:characterIndex:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "addressCityAndState")
+        rydshift_tool::apple(method = "image(forBounds:textContainer:characterIndex:)")
     )]
-    pub fn address_city_and_state(platform: Platform) -> NsTextContentType {
-        platform.never()
+    pub fn image_for_bounds_text_container_character_index(
+        &self,
+        image_bounds: CgRect,
+        text_container: Option<&NsTextContainer>,
+        char_index: isize,
+    ) -> Option<NsImage> {
+        let _ = (image_bounds, text_container, char_index);
+        match self.absent {}
     }
 
-    /// `AppKit.NSTextContentType.sublocality`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sublocality"))]
-    pub fn sublocality(platform: Platform) -> NsTextContentType {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextContentType.countryName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "countryName"))]
-    pub fn country_name(platform: Platform) -> NsTextContentType {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextContentType.postalCode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "postalCode"))]
-    pub fn postal_code(platform: Platform) -> NsTextContentType {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextContentType.telephoneNumber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "telephoneNumber"))]
-    pub fn telephone_number(platform: Platform) -> NsTextContentType {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextContentType.emailAddress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "emailAddress"))]
-    pub fn email_address(platform: Platform) -> NsTextContentType {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextContentType.URL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "URL"))]
-    pub fn url(platform: Platform) -> NsTextContentType {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextContentType.creditCardNumber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "creditCardNumber"))]
-    pub fn credit_card_number(platform: Platform) -> NsTextContentType {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextContentType.creditCardName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "creditCardName"))]
-    pub fn credit_card_name(platform: Platform) -> NsTextContentType {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextContentType.creditCardGivenName`.
+    /// `AppKit.NSTextAttachment.attachmentBounds(for:proposedLineFragment:glyphPosition:characterIndex:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "creditCardGivenName")
+        rydshift_tool::apple(
+            method = "attachmentBounds(for:proposedLineFragment:glyphPosition:characterIndex:)"
+        )
     )]
-    pub fn credit_card_given_name(platform: Platform) -> NsTextContentType {
+    pub fn attachment_bounds(
+        &self,
+        text_container: Option<&NsTextContainer>,
+        line_frag: CgRect,
+        position: CgPoint,
+        char_index: isize,
+    ) -> CgRect {
+        let _ = (text_container, line_frag, position, char_index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextAttachment.viewProvider(for:location:textContainer:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "viewProvider(for:location:textContainer:)")
+    )]
+    pub fn view_provider(
+        &self,
+        parent_view: Option<&NsView>,
+        location: &AnyNsTextLocation,
+        text_container: Option<&NsTextContainer>,
+    ) -> Option<NsTextAttachmentViewProvider> {
+        let _ = (parent_view, location, text_container);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextAttachment.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextAttachment.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
         platform.never()
     }
 }
 
-impl NsTextContentType {
-    /// `AppKit.NSTextContentType.creditCardMiddleName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "creditCardMiddleName")
-    )]
-    pub fn credit_card_middle_name(platform: Platform) -> NsTextContentType {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextContentType.creditCardFamilyName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "creditCardFamilyName")
-    )]
-    pub fn credit_card_family_name(platform: Platform) -> NsTextContentType {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextContentType.creditCardSecurityCode`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "creditCardSecurityCode")
-    )]
-    pub fn credit_card_security_code(platform: Platform) -> NsTextContentType {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextContentType.creditCardExpiration`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "creditCardExpiration")
-    )]
-    pub fn credit_card_expiration(platform: Platform) -> NsTextContentType {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextContentType.creditCardExpirationMonth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "creditCardExpirationMonth")
-    )]
-    pub fn credit_card_expiration_month(platform: Platform) -> NsTextContentType {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextContentType.creditCardExpirationYear`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "creditCardExpirationYear")
-    )]
-    pub fn credit_card_expiration_year(platform: Platform) -> NsTextContentType {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextContentType.creditCardType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "creditCardType"))]
-    pub fn credit_card_type(platform: Platform) -> NsTextContentType {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextContentType.shipmentTrackingNumber`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "shipmentTrackingNumber")
-    )]
-    pub fn shipment_tracking_number(platform: Platform) -> NsTextContentType {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextContentType.flightNumber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "flightNumber"))]
-    pub fn flight_number(platform: Platform) -> NsTextContentType {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextContentType.dateTime`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "dateTime"))]
-    pub fn date_time(platform: Platform) -> NsTextContentType {
-        platform.never()
-    }
-}
-
-impl NsTextContentType {
-    /// `AppKit.NSTextContentType.birthdate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdate"))]
-    pub fn birthdate(platform: Platform) -> NsTextContentType {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextContentType.birthdateDay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdateDay"))]
-    pub fn birthdate_day(platform: Platform) -> NsTextContentType {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextContentType.birthdateMonth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdateMonth"))]
-    pub fn birthdate_month(platform: Platform) -> NsTextContentType {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextContentType.birthdateYear`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdateYear"))]
-    pub fn birthdate_year(platform: Platform) -> NsTextContentType {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSTextCursorAccessoryPlacement`.
+/// `AppKit.NSTextAttachmentCell`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSTextCursorAccessoryPlacement")
+    rydshift_tool::apple(class = "AppKit.NSTextAttachmentCell", main_actor)
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsTextCursorAccessoryPlacement(pub isize);
-
-impl NsTextCursorAccessoryPlacement {
-    /// `AppKit.NSTextCursorAccessoryPlacement.unspecified`.
-    pub const UNSPECIFIED: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(0);
-
-    /// `AppKit.NSTextCursorAccessoryPlacement.backward`.
-    pub const BACKWARD: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(1);
-
-    /// `AppKit.NSTextCursorAccessoryPlacement.forward`.
-    pub const FORWARD: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(2);
-
-    /// `AppKit.NSTextCursorAccessoryPlacement.invisible`.
-    pub const INVISIBLE: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(3);
-
-    /// `AppKit.NSTextCursorAccessoryPlacement.center`.
-    pub const CENTER: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(4);
-
-    /// `AppKit.NSTextCursorAccessoryPlacement.offscreenLeft`.
-    pub const OFFSCREEN_LEFT: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(5);
-
-    /// `AppKit.NSTextCursorAccessoryPlacement.offscreenTop`.
-    pub const OFFSCREEN_TOP: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(6);
-
-    /// `AppKit.NSTextCursorAccessoryPlacement.offscreenRight`.
-    pub const OFFSCREEN_RIGHT: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(7);
-
-    /// `AppKit.NSTextCursorAccessoryPlacement.offscreenBottom`.
-    pub const OFFSCREEN_BOTTOM: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(8);
-}
-
-/// `any AppKit.NSTextDelegate`.
-#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSTextDelegate"))]
-pub struct AnyNsTextDelegate {
+pub struct NsTextAttachmentCell {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for AnyNsTextDelegate {
+impl Clone for NsTextAttachmentCell {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl AnyNsTextDelegate {
+impl NsTextAttachmentCell {
+    /// The value as a `AppKit.NSCell`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_cell(&self) -> NsCell {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSTextAttachmentCell`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsTextAttachmentCell> {
+        let _ = object;
+        None
+    }
+
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsTextDelegate) -> bool {
+    pub fn identical(&self, other: &NsTextAttachmentCell) -> bool {
         let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsTextAttachmentCell {
+    /// `AppKit.NSTextAttachmentCell.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsTextAttachmentCell {
+        main.never()
+    }
+
+    /// `AppKit.NSTextAttachmentCell.init(textCell:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textCell:)"))]
+    pub fn with_text_cell(main: MainThread, string: &str) -> NsTextAttachmentCell {
+        let _ = string;
+        main.never()
+    }
+
+    /// `AppKit.NSTextAttachmentCell.init(imageCell:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(imageCell:)"))]
+    pub fn with_image_cell(main: MainThread, image: Option<&NsImage>) -> NsTextAttachmentCell {
+        let _ = image;
+        main.never()
+    }
+
+    /// `AppKit.NSTextAttachmentCell.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsTextAttachmentCell {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSTextAttachmentCell.wantsToTrackMouse()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "wantsToTrackMouse()"))]
+    pub fn wants_to_track_mouse(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextAttachmentCell.cellSize()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cellSize()"))]
+    pub fn cell_size(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextAttachmentCell.cellBaselineOffset()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cellBaselineOffset()"))]
+    pub fn cell_baseline_offset(&self) -> CgPoint {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextAttachmentCell.attachment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attachment"))]
+    pub fn attachment(&self) -> Option<NsTextAttachment> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextAttachmentCell.attachment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attachment", set))]
+    pub fn set_attachment(&self, value: Option<&NsTextAttachment>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextAttachmentCell.draw(withFrame:in:characterIndex:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "draw(withFrame:in:characterIndex:)")
+    )]
+    pub fn draw_with_frame_in_character_index(
+        &self,
+        cell_frame: CgRect,
+        control_view: Option<&NsView>,
+        char_index: isize,
+    ) {
+        let _ = (cell_frame, control_view, char_index);
         match self.absent {}
     }
 }

@@ -9,11 +9,81 @@
     rydshift_tool::apple(adapter = "AppKit.NSPathControlDelegate")
 )]
 pub trait NsPathControlDelegate: Sized + 'static {
-    optional_requirement!("pathControl(_:acceptDrop:)" fn path_control_accept_drop(&self, main: MainThread, path_control: NsPathControl, info: AnyNsDraggingInfo) -> bool);
-    optional_requirement!("pathControl(_:shouldDrag:with:)" fn path_control_should_drag_with(&self, main: MainThread, path_control: NsPathControl, path_item: NsPathControlItem, pasteboard: NsPasteboard) -> bool);
-    optional_requirement!("pathControl(_:validateDrop:)" fn path_control_validate_drop(&self, main: MainThread, path_control: NsPathControl, info: AnyNsDraggingInfo) -> NsDragOperation);
-    optional_requirement!("pathControl(_:willDisplay:)" fn path_control_will_display(&self, main: MainThread, path_control: NsPathControl, open_panel: NsOpenPanel));
-    optional_requirement!("pathControl(_:willPopUp:)" fn path_control_will_pop_up(&self, main: MainThread, path_control: NsPathControl, menu: NsMenu));
+    /// `AppKit.NSPathControlDelegate.pathControl(_:acceptDrop:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "pathControl(_:acceptDrop:)")
+    )]
+    fn path_control_accept_drop(
+        &self,
+        main: MainThread,
+        path_control: NsPathControl,
+        info: AnyNsDraggingInfo,
+    ) -> bool {
+        let _ = (path_control, info);
+        main.never()
+    }
+
+    /// `AppKit.NSPathControlDelegate.pathControl(_:shouldDrag:with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "pathControl(_:shouldDrag:with:)")
+    )]
+    fn path_control_should_drag_with(
+        &self,
+        main: MainThread,
+        path_control: NsPathControl,
+        path_item: NsPathControlItem,
+        pasteboard: NsPasteboard,
+    ) -> bool {
+        let _ = (path_control, path_item, pasteboard);
+        main.never()
+    }
+
+    /// `AppKit.NSPathControlDelegate.pathControl(_:validateDrop:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "pathControl(_:validateDrop:)")
+    )]
+    fn path_control_validate_drop(
+        &self,
+        main: MainThread,
+        path_control: NsPathControl,
+        info: AnyNsDraggingInfo,
+    ) -> NsDragOperation {
+        let _ = (path_control, info);
+        main.never()
+    }
+
+    /// `AppKit.NSPathControlDelegate.pathControl(_:willDisplay:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "pathControl(_:willDisplay:)")
+    )]
+    fn path_control_will_display(
+        &self,
+        main: MainThread,
+        path_control: NsPathControl,
+        open_panel: NsOpenPanel,
+    ) {
+        let _ = (path_control, open_panel);
+        main.never()
+    }
+
+    /// `AppKit.NSPathControlDelegate.pathControl(_:willPopUp:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "pathControl(_:willPopUp:)")
+    )]
+    fn path_control_will_pop_up(
+        &self,
+        main: MainThread,
+        path_control: NsPathControl,
+        menu: NsMenu,
+    ) {
+        let _ = (path_control, menu);
+        main.never()
+    }
 }
 
 /// `AppKit.NSPathControlItem`.

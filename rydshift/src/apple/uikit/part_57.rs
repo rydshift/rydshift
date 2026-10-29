@@ -3,6 +3,80 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
+impl UiAccessibilityTextualContext {
+    /// `UIKit.UIAccessibilityTextualContext.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> UiAccessibilityTextualContext {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibilityTextualContext.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UiAccessibilityTextualContext {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibilityTextualContext.wordProcessing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "wordProcessing"))]
+    pub fn word_processing(platform: Platform) -> UiAccessibilityTextualContext {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibilityTextualContext.narrative`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "narrative"))]
+    pub fn narrative(platform: Platform) -> UiAccessibilityTextualContext {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibilityTextualContext.messaging`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "messaging"))]
+    pub fn messaging(platform: Platform) -> UiAccessibilityTextualContext {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibilityTextualContext.spreadsheet`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "spreadsheet"))]
+    pub fn spreadsheet(platform: Platform) -> UiAccessibilityTextualContext {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibilityTextualContext.fileSystem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileSystem"))]
+    pub fn file_system(platform: Platform) -> UiAccessibilityTextualContext {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibilityTextualContext.sourceCode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sourceCode"))]
+    pub fn source_code(platform: Platform) -> UiAccessibilityTextualContext {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibilityTextualContext.console`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "console"))]
+    pub fn console(platform: Platform) -> UiAccessibilityTextualContext {
+        platform.never()
+    }
+}
+
+/// `UIKit.UIAccessibilityTraits`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIAccessibilityTraits")
+)]
+pub struct UiAccessibilityTraits {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiAccessibilityTraits {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
 impl UiAccessibilityTraits {
     /// `UIKit.UIAccessibilityTraits.init(rawValue:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
@@ -143,52 +217,3 @@ impl UiAccessibilityTraits {
 #[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIAccessibility.ZoomType"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct UiAccessibilityZoomType(pub isize);
-
-impl UiAccessibilityZoomType {
-    /// `UIKit.UIAccessibility.ZoomType.insertionPoint`.
-    pub const INSERTION_POINT: UiAccessibilityZoomType = UiAccessibilityZoomType(0);
-}
-
-/// `UIKit.UIAction`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIAction", main_actor))]
-pub struct UiAction {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiAction {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiAction {
-    /// The value as a `UIKit.UIMenuElement`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_menu_element(&self) -> UiMenuElement {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIAction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiAction> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiAction) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}

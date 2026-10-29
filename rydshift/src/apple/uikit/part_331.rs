@@ -3,182 +3,156 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiSearchController {
-    /// `UIKit.UISearchController.animateTransition(using:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animateTransition(using:)"))]
-    pub fn animate_transition(&self, transition_context: &AnyUiViewControllerContextTransitioning) {
-        let _ = transition_context;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchController.interruptibleAnimator(using:)`.
+impl UiScrollView {
+    /// `UIKit.UIScrollView.contentInsetAdjustmentBehavior`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "interruptibleAnimator(using:)")
+        rydshift_tool::apple(property = "contentInsetAdjustmentBehavior")
     )]
-    pub fn interruptible_animator(
-        &self,
-        transition_context: &AnyUiViewControllerContextTransitioning,
-    ) -> AnyUiViewImplicitlyAnimating {
-        let _ = transition_context;
+    pub fn content_inset_adjustment_behavior(&self) -> UiScrollViewContentInsetAdjustmentBehavior {
         match self.absent {}
     }
 
-    /// `UIKit.UISearchController.animationEnded(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animationEnded(_:)"))]
-    pub fn animation_ended(&self, transition_completed: bool) {
-        let _ = transition_completed;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchController.animationController(forPresented:presenting:source:)`.
+    /// Sets `UIKit.UIScrollView.contentInsetAdjustmentBehavior`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "animationController(forPresented:presenting:source:)")
+        rydshift_tool::apple(property = "contentInsetAdjustmentBehavior", set)
     )]
-    pub fn animation_controller_for_presented_presenting_source(
+    pub fn set_content_inset_adjustment_behavior(
         &self,
-        presented: &UiViewController,
-        presenting: &UiViewController,
-        source: &UiViewController,
-    ) -> Option<AnyUiViewControllerAnimatedTransitioning> {
-        let _ = (presented, presenting, source);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchController.animationController(forDismissed:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "animationController(forDismissed:)")
-    )]
-    pub fn animation_controller_for_dismissed(
-        &self,
-        dismissed: &UiViewController,
-    ) -> Option<AnyUiViewControllerAnimatedTransitioning> {
-        let _ = dismissed;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchController.interactionControllerForPresentation(using:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "interactionControllerForPresentation(using:)")
-    )]
-    pub fn interaction_controller_for_presentation(
-        &self,
-        animator: &AnyUiViewControllerAnimatedTransitioning,
-    ) -> Option<AnyUiViewControllerInteractiveTransitioning> {
-        let _ = animator;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchController.interactionControllerForDismissal(using:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "interactionControllerForDismissal(using:)")
-    )]
-    pub fn interaction_controller_for_dismissal(
-        &self,
-        animator: &AnyUiViewControllerAnimatedTransitioning,
-    ) -> Option<AnyUiViewControllerInteractiveTransitioning> {
-        let _ = animator;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchController.presentationController(forPresented:presenting:source:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentationController(forPresented:presenting:source:)")
-    )]
-    pub fn presentation_controller(
-        &self,
-        presented: &UiViewController,
-        presenting: Option<&UiViewController>,
-        source: &UiViewController,
-    ) -> Option<UiPresentationController> {
-        let _ = (presented, presenting, source);
-        match self.absent {}
-    }
-}
-
-/// `any UIKit.UISearchControllerDelegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UISearchControllerDelegate", main_actor)
-)]
-pub struct AnyUiSearchControllerDelegate {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiSearchControllerDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiSearchControllerDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiSearchControllerDelegate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyUiSearchControllerDelegate {
-    /// An object that conforms to `UIKit.UISearchControllerDelegate` by `value`'s impl of `UiSearchControllerDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiSearchControllerDelegate>(
-        main: MainThread,
-        value: T,
-    ) -> AnyUiSearchControllerDelegate {
+        value: UiScrollViewContentInsetAdjustmentBehavior,
+    ) {
         let _ = value;
-        main.never()
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.automaticallyAdjustsScrollIndicatorInsets`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticallyAdjustsScrollIndicatorInsets")
+    )]
+    pub fn automatically_adjusts_scroll_indicator_insets(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.automaticallyAdjustsScrollIndicatorInsets`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticallyAdjustsScrollIndicatorInsets", set)
+    )]
+    pub fn set_automatically_adjusts_scroll_indicator_insets(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.contentLayoutGuide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentLayoutGuide"))]
+    pub fn content_layout_guide(&self) -> UiLayoutGuide {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.frameLayoutGuide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frameLayoutGuide"))]
+    pub fn frame_layout_guide(&self) -> UiLayoutGuide {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiScrollViewDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiScrollViewDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.isDirectionalLockEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDirectionalLockEnabled"))]
+    pub fn is_directional_lock_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.isDirectionalLockEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isDirectionalLockEnabled", set)
+    )]
+    pub fn set_is_directional_lock_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 }
 
-/// `UIKit.UISearchControllerDelegate`, which a type conforms to through an adapter: `AnyUiSearchControllerDelegate::new`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(adapter = "UIKit.UISearchControllerDelegate")
-)]
-pub trait UiSearchControllerDelegate: Sized + 'static {
-    optional_requirement!("didDismissSearchController(_:)" fn did_dismiss_search_controller(&self, main: MainThread, search_controller: UiSearchController));
-    optional_requirement!("didPresentSearchController(_:)" fn did_present_search_controller(&self, main: MainThread, search_controller: UiSearchController));
-    optional_requirement!("presentSearchController(_:)" fn present_search_controller(&self, main: MainThread, search_controller: UiSearchController));
-    optional_requirement!("searchController(_:didChangeFrom:)" fn search_controller_did_change_from(&self, main: MainThread, search_controller: UiSearchController, previous_placement: UiNavigationItemSearchBarPlacement));
-    optional_requirement!("searchController(_:willChangeTo:)" fn search_controller_will_change_to(&self, main: MainThread, search_controller: UiSearchController, new_placement: UiNavigationItemSearchBarPlacement));
-    optional_requirement!("willDismissSearchController(_:)" fn will_dismiss_search_controller(&self, main: MainThread, search_controller: UiSearchController));
-    optional_requirement!("willPresentSearchController(_:)" fn will_present_search_controller(&self, main: MainThread, search_controller: UiSearchController));
-}
+impl UiScrollView {
+    /// `UIKit.UIScrollView.bounces`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounces"))]
+    pub fn bounces(&self) -> bool {
+        match self.absent {}
+    }
 
-/// `UIKit.UISearchController.ScopeBarActivation`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UISearchController.ScopeBarActivation")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiSearchControllerScopeBarActivation(pub isize);
+    /// Sets `UIKit.UIScrollView.bounces`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounces", set))]
+    pub fn set_bounces(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
 
-impl UiSearchControllerScopeBarActivation {
-    /// `UIKit.UISearchController.ScopeBarActivation.automatic`.
-    pub const AUTOMATIC: UiSearchControllerScopeBarActivation =
-        UiSearchControllerScopeBarActivation(0);
+    /// `UIKit.UIScrollView.bouncesHorizontally`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bouncesHorizontally"))]
+    pub fn bounces_horizontally(&self) -> bool {
+        match self.absent {}
+    }
 
-    /// `UIKit.UISearchController.ScopeBarActivation.manual`.
-    pub const MANUAL: UiSearchControllerScopeBarActivation =
-        UiSearchControllerScopeBarActivation(1);
+    /// Sets `UIKit.UIScrollView.bouncesHorizontally`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bouncesHorizontally", set))]
+    pub fn set_bounces_horizontally(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `UIKit.UISearchController.ScopeBarActivation.onTextEntry`.
-    pub const ON_TEXT_ENTRY: UiSearchControllerScopeBarActivation =
-        UiSearchControllerScopeBarActivation(2);
+    /// `UIKit.UIScrollView.bouncesVertically`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bouncesVertically"))]
+    pub fn bounces_vertically(&self) -> bool {
+        match self.absent {}
+    }
 
-    /// `UIKit.UISearchController.ScopeBarActivation.onSearchActivation`.
-    pub const ON_SEARCH_ACTIVATION: UiSearchControllerScopeBarActivation =
-        UiSearchControllerScopeBarActivation(3);
+    /// Sets `UIKit.UIScrollView.bouncesVertically`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bouncesVertically", set))]
+    pub fn set_bounces_vertically(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.alwaysBounceVertical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alwaysBounceVertical"))]
+    pub fn always_bounce_vertical(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.alwaysBounceVertical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alwaysBounceVertical", set))]
+    pub fn set_always_bounce_vertical(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.alwaysBounceHorizontal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alwaysBounceHorizontal"))]
+    pub fn always_bounce_horizontal(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.alwaysBounceHorizontal`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "alwaysBounceHorizontal", set)
+    )]
+    pub fn set_always_bounce_horizontal(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
 }
