@@ -2,14 +2,27 @@
 /// fails, throws. Its message is the text the panic was given, as UTF-8.
 public struct Panic: Error {
     public let message: [UInt8]
+    /// Whether it is what a future dropped while suspended unwinds its body with, which no
+    /// program sees.
+    public let dropped: Swift.Bool
 
     public init(_ message: Swift.String) {
         self.message = Array(message.utf8)
+        self.dropped = false
     }
 
     public init(bytes: [UInt8]) {
         self.message = bytes
+        self.dropped = false
     }
+
+    private init(droppedFuture: ()) {
+        self.message = []
+        self.dropped = true
+    }
+
+    /// What a future dropped while suspended unwinds its body with from where it stopped.
+    public static let droppedFuture = Panic(droppedFuture: ())
 }
 
 /// What a panic does, as the program's `panic` strategy says.
@@ -83,6 +96,22 @@ public enum Panics {
         } catch let second {
             abortInCleanup(thrown, second)
         }
+    }
+
+    /// Runs `cleanup`, the destructors a scope of an async body runs while `thrown` unwinds
+    /// through it, and gives what goes on unwinding. Where `thrown` is the drop of the body's
+    /// future, a destructor's panic is a panic of that drop, which goes on unwinding in its place;
+    /// a panic out of a destructor while a panic unwinds ends the process, as `unwinding` does.
+    public static func unwound(_ thrown: Panic, _ cleanup: () throws(Panic) -> Void) -> Panic {
+        do {
+            try cleanup()
+        } catch let second {
+            if !thrown.dropped {
+                abortInCleanup(thrown, second)
+            }
+            return second
+        }
+        return thrown
     }
 
     static func abortInCleanup(_ first: Panic, _ second: Panic) -> Never {
