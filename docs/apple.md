@@ -225,7 +225,10 @@ content is, since Swift sees no tuple of views as a view.
 SwiftUI tells views apart by their identity, which keeps what it holds of each, its state, as
 views are put before it or taken away. `rydshift::apple::keyed::Keyed` is a `ForEach` of views,
 each told apart by an `i64` id Rust gives it, which Swift hashes as Rust compares it: its `new`
-gives `None` where two views share an id, which SwiftUI could not tell apart.
+gives `None` where two views share an id, which SwiftUI could not tell apart. A body that
+chooses between two views gives `rydshift::apple::either::Either` of them, whose body is a `switch`
+SwiftUI's builder makes its conditional content of, so SwiftUI tells the two apart as it tells
+apart the branches of an `if` of Swift's.
 
 What a binding gives as `impl View` is a type only SwiftUI knows: a struct with `opaque =
 "SwiftUI.View"` (`SomeView`), which the binding gives natively and which every opaque type of the

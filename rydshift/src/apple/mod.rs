@@ -15,6 +15,8 @@ pub mod application;
 pub mod available;
 #[cfg(feature = "core_graphics")]
 pub mod core_graphics;
+#[cfg(feature = "swiftui")]
+pub mod either;
 #[cfg(feature = "foundation")]
 pub mod foundation;
 pub mod host;

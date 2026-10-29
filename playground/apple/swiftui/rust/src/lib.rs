@@ -6,6 +6,7 @@
 //! `main.swift` calls `launch` on the main thread, and its UI tests find the controls by their
 //! identifiers.
 
+use rydshift::apple::either::Either;
 use rydshift::apple::foundation::SwiftString;
 use rydshift::apple::host::{MainThread, Platform};
 use rydshift::apple::keyed::Keyed;
@@ -147,15 +148,13 @@ impl View for Playground {
             Text::with_verbatim(platform, "Enabled"),
         )
         .accessibility_identifier(platform, "enabled");
-        let state = label(
-            platform,
-            if self.enabled.wrapped_value() {
-                "On"
-            } else {
-                "Off"
-            },
-            "state",
-        );
+        // One of two views SwiftUI tells apart, as the toggle chooses.
+        let state = if self.enabled.wrapped_value() {
+            Either::first(platform, Text::with_verbatim(platform, "On"))
+        } else {
+            Either::second(platform, Text::with_verbatim(platform, "Off"))
+        }
+        .accessibility_identifier(platform, "state");
         let field = TextField::with_text_prompt_label(
             platform,
             &self.name.projected_value(),

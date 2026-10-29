@@ -3,6 +3,7 @@
 //! bounded by the protocol, a generic view conforms where what it holds does, and an app is made
 //! by the platform of its scenes.
 
+use rydshift::apple::either::Either;
 use rydshift::apple::foundation::SwiftString;
 use rydshift::apple::host::{MainThread, Platform};
 use rydshift::apple::keyed::Keyed;
@@ -161,6 +162,33 @@ impl View for Listed {
     }
 }
 
+/// A text alone, or a stack of two, as Rust chooses: one of two views SwiftUI tells apart.
+pub struct Chosen {
+    platform: Platform,
+    stacked: bool,
+}
+
+impl View for Chosen {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = main;
+        let platform = self.platform;
+        if self.stacked {
+            Either::second(
+                platform,
+                stacked(
+                    platform,
+                    (
+                        Text::with_verbatim(platform, "top"),
+                        Text::with_verbatim(platform, "bottom"),
+                    ),
+                ),
+            )
+        } else {
+            Either::first(platform, Text::with_verbatim(platform, "alone"))
+        }
+    }
+}
+
 /// An app of one window, which the platform makes as it launches.
 pub struct Launched {
     platform: Platform,
@@ -239,6 +267,11 @@ pub fn main() {
     ];
     let shared = Keyed::new(platform, &[1, 1], rows);
     println!("rows sharing an id are listed: {}", shared.is_some());
+    for stacked in [false, true] {
+        let chosen = Chosen { platform, stacked };
+        let _chosen = chosen.body(main);
+    }
+    println!("made both views of the choice");
     let launched = Launched::new(main);
     let _scene = launched.body(main);
     println!("made the app's scene");

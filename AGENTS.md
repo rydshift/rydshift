@@ -230,7 +230,8 @@ code in the parity suite and the vanilla playground.
   action target in AppKit and UIKit (`Actions.swift`: `ActionTarget`) and a timer's
   (`Timers.swift`: `TimerTarget`) and a notification center's observer (`Notifications.swift`:
   `NotificationTarget`), a UIKit app's delegates (`Application.swift`: `runApplication`), and
-  views told apart by ids (`Keyed.swift`: `Keyed`, nil where two share one). A SwiftPM package
+  views told apart by ids (`Keyed.swift`: `Keyed`, nil where two share one) and one of two
+  (`Either.swift`). A SwiftPM package
   tested with Swift Testing (`pixi run test:mirror-swift`), one directory per `std` family as
   `mirror/typescript` has them. Its text is UTF-8 bytes (`Str`); `String`, `Vec` and `Box` are
   final classes (`RustString`, `Vec`, `Box`) that hold what they own alone, so a move shares the
@@ -346,8 +347,9 @@ code in the parity suite and the vanilla playground.
   `ActionTarget`, `src/apple/timers.rs`, a timer on the main run loop (`TimerTarget`),
   `src/apple/notifications.rs`, a notification center's observer (`NotificationTarget`),
   `src/apple/application.rs`, a UIKit app whose scenes a closure makes the windows of, through
-  `RydshiftApple`'s `runApplication`, and `src/apple/keyed.rs`, views SwiftUI tells apart by ids
-  Rust gives them, `RydshiftApple`'s `Keyed`, a `ForEach` of them. An Objective-C protocol is a handle of `any` of it
+  `RydshiftApple`'s `runApplication`, `src/apple/keyed.rs`, views SwiftUI tells apart by ids
+  Rust gives them, `RydshiftApple`'s `Keyed`, a `ForEach` of them, and `src/apple/either.rs`, one
+  of two views (`Either`, a `switch` of SwiftUI's builder). An Objective-C protocol is a handle of `any` of it
   (`AnyNsWindowDelegate`) and a trait (`NsWindowDelegate`) a type implements to conform to it
   through an adapter, which the handle's `new` makes; only the platform calls a requirement an
   impl leaves out (`resolve/host/apple/protocol.rs`). Its attributes are the `rydshift_tool` tool's, not `rydshift`'s, since a crate of
