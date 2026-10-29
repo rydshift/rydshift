@@ -88,17 +88,47 @@ fn suspends(statement: &Statement) -> bool {
     }
 }
 
-/// Whether `statements` never end normally: their last leaves them.
+/// Whether `statements` never end normally: their last leaves them, or is an `if` each of whose
+/// branches does, or a `do` that no `break` ends whose body does.
 fn leaves(statements: &[Statement]) -> bool {
-    matches!(
-        statements.last(),
+    match statements.last() {
         Some(
             Statement::Return(_)
-                | Statement::Throw(_)
-                | Statement::Break(_)
-                | Statement::Continue(_)
+            | Statement::Throw(_)
+            | Statement::Break(_)
+            | Statement::Continue(_),
+        ) => true,
+        Some(Statement::If {
+            then,
+            otherwise: Some(otherwise),
+            ..
+        })
+        | Some(Statement::IfAvailable {
+            then, otherwise, ..
+        }) => leaves(then) && leaves(otherwise),
+        Some(Statement::Do {
+            label: None,
+            body,
+            catch,
+        }) => leaves(body) && catch.as_ref().is_none_or(|catch| leaves(&catch.body)),
+        Some(
+            Statement::If {
+                otherwise: None, ..
+            }
+            | Statement::Do { label: Some(_), .. }
+            | Statement::Let { .. }
+            | Statement::Var { .. }
+            | Statement::Expression(_)
+            | Statement::Assign { .. }
+            | Statement::Loop { .. }
+            | Statement::ForIn { .. }
+            | Statement::WhileLet { .. }
+            | Statement::IfCase { .. }
+            | Statement::Local(_)
+            | Statement::Suspend { .. },
         )
-    )
+        | None => false,
+    }
 }
 
 /// A local function of no parameters that gives what a step ends as.
