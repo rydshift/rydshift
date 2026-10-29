@@ -3,6 +3,26 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
+impl OpenWindowActionSharingBehavior {
+    /// `SwiftUI.OpenWindowAction.SharingBehavior.requested`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "requested", main_actor, available = "macOS 15.0")
+    )]
+    pub fn requested(main: MainThread) -> OpenWindowActionSharingBehavior {
+        main.never()
+    }
+
+    /// `SwiftUI.OpenWindowAction.SharingBehavior.required`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "required", main_actor, available = "macOS 15.0")
+    )]
+    pub fn required(main: MainThread) -> OpenWindowActionSharingBehavior {
+        main.never()
+    }
+}
+
 /// `SwiftUI.OutlineSubgroupChildren`.
 #[cfg_attr(
     rydshift,

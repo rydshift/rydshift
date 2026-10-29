@@ -10,6 +10,7 @@ use crate::apple::available::{
 };
 use crate::apple::core_graphics::{CgPoint, CgRect, CgSize};
 use crate::apple::host::{Absent, Error, MainThread, Platform};
+use crate::apple::task::Pending;
 
 include!("affine_transform.rs");
 include!("part_1.rs");

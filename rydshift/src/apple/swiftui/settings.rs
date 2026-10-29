@@ -146,6 +146,13 @@ impl Shader {
         let _ = (function, arguments);
         platform.never()
     }
+
+    /// `SwiftUI.Shader.compile(as:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compile(as:)", throws, async))]
+    pub fn compile(&self, type_: &ShaderUsageType) -> Pending<Result<(), Error>> {
+        let _ = type_;
+        match self.absent {}
+    }
 }
 
 /// `SwiftUI.Shader.Argument`.

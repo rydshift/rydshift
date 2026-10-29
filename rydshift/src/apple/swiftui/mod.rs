@@ -19,7 +19,8 @@ use crate::apple::foundation::{
     Date, DateInterval, FileWrapper, Locale, LocaleLanguage, LocaleNumberingSystem,
     LocalizedStringResource, Predicate, SwiftString, TimeZone, UndoManager, Url, UserDefaults,
 };
-use crate::apple::host::{Absent, MainThread, Platform};
+use crate::apple::host::{Absent, Error, MainThread, Platform};
+use crate::apple::task::Pending;
 
 include!("accessibility_action_category.rs");
 include!("part_1.rs");
@@ -106,8 +107,8 @@ include!("named_coordinate_space.rs");
 include!("part_82.rs");
 include!("navigation_split_view_style_configuration.rs");
 include!("part_84.rs");
-include!("part_85.rs");
-include!("outline_subgroup_children.rs");
+include!("open_settings_action.rs");
+include!("part_86.rs");
 include!("part_87.rs");
 include!("part_88.rs");
 include!("part_89.rs");

@@ -238,6 +238,7 @@ function entries(binding: Binding): string[] {
 		`${key} = ${quoted(binding.spelled)}`,
 		...(binding.set ? ["set"] : []),
 		...(binding.throws ? ["throws"] : []),
+		...(binding.awaited ? ["async"] : []),
 		...(binding.isolation === null ? [] : [binding.isolation]),
 		...(everywhere(binding.availability, modulePlatforms(binding.module)) ? [] : [`available = ${quoted(availableText(binding.availability))}`]),
 		...(binding.declaredIn === null ? [] : [`module = ${quoted(binding.declaredIn)}`]),
@@ -309,7 +310,8 @@ export function renderBinding(binding: Binding, name: string, place: Place, alia
 	const unused = [...(binding.token === null ? [] : ["since"]), ...names];
 	const ignored = unused.length === 0 ? "" : `${indent}    let _ = ${unused.length === 1 ? unused[0] : `(${unused.join(", ")})`};\n`;
 	const given = binding.output?.rust ?? "()";
-	const output = binding.throws ? ` -> Result<${given}, Error>` : binding.output === null ? "" : ` -> ${given}`;
+	const settled = binding.throws ? `Result<${given}, Error>` : given;
+	const output = binding.awaited ? ` -> Pending<${settled}>` : binding.throws || binding.output !== null ? ` -> ${settled}` : "";
 	const doc = binding.set ? `/// Sets \`${binding.what.replace(/ \(set\)$/, "")}\`.` : documented(binding.what).trimEnd();
 	// What Swift copies of a value of a type's generic parameter is a copy of Rust's.
 	const copied = binding.copied.length === 0 ? "" : ` where ${binding.copied.map((parameter) => `${parameter}: Copy`).join(", ")}`;

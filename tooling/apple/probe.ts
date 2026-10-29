@@ -63,9 +63,11 @@ function probeFunction(binding: Binding, types: ReadonlyMap<string, BoundType>, 
 	}
 	const attributes = [
 		...(binding.token === null ? [] : [`@available(${swiftAvailable(binding.availability)})`]),
-		...(binding.mainActor ? ["@MainActor"] : []),
+		// What Swift awaits a translation awaits in a task of the main actor's.
+		...(binding.mainActor || binding.awaited ? ["@MainActor"] : []),
 	];
-	const tried = binding.throws ? `try ${call}` : call;
+	const awaited = binding.awaited ? `await ${call}` : call;
+	const tried = binding.throws ? `try ${awaited}` : awaited;
 	// A structure's mutating member is called on a variable, as a translation calls it on the
 	// place a `&mut` reaches.
 	const held = binding.receiver === "exclusive" ? ["    var receiver = receiver"] : [];
@@ -80,7 +82,7 @@ function probeFunction(binding: Binding, types: ReadonlyMap<string, BoundType>, 
 				: [`    return ${tried}`];
 	const output = binding.set || binding.output === null ? "()" : binding.output.swift;
 	return {
-		text: [...attributes, `func ${name}${generics}(${parameters.join(", ")}) ${binding.throws ? "throws " : ""}-> ${output} {`, ...body, "}", ""].join("\n"),
+		text: [...attributes, `func ${name}${generics}(${parameters.join(", ")}) ${binding.awaited ? "async " : ""}${binding.throws ? "throws " : ""}-> ${output} {`, ...body, "}", ""].join("\n"),
 		imports,
 	};
 }

@@ -50,6 +50,8 @@ export function ancestors(type: BoundType, types: ReadonlyMap<string, BoundType>
 /** What a module's files name and the module does not define. */
 class Uses {
 	readonly host = new Set<string>();
+	/** What it names of Rust's futures on the main thread. */
+	readonly task = new Set<string>();
 	readonly tokens = new Set<string>();
 	readonly others = new Map<RustModule, Set<string>>();
 	phantom = false;
@@ -79,6 +81,7 @@ class Uses {
 			lines.push(`use ${APPLE}::${module}::{${[...names].sort(codeUnitOrder).join(", ")}};`);
 		}
 		if (this.host.size > 0) lines.push(`use ${APPLE}::host::{${[...this.host].sort(codeUnitOrder).join(", ")}};`);
+		if (this.task.size > 0) lines.push(`use ${APPLE}::task::{${[...this.task].sort(codeUnitOrder).join(", ")}};`);
 		return lines.length === 0 ? "" : `${lines.join("\n")}\n\n`;
 	}
 }
@@ -124,6 +127,7 @@ function bindingUses(binding: Binding, types: ReadonlyMap<string, BoundType>, us
 	if (binding.proof === "platform") uses.host.add("Platform");
 	if (binding.proof === "main_thread") uses.host.add("MainThread");
 	if (binding.throws) uses.host.add("Error");
+	if (binding.awaited) uses.task.add("Pending");
 	if (binding.token !== null) uses.tokens.add(binding.token);
 	for (const precise of binding.references) {
 		const type = types.get(precise);

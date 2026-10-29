@@ -212,18 +212,20 @@ impl Clone for OpenDocumentAction {
     }
 }
 
-/// `SwiftUI.OpenSettingsAction`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.OpenSettingsAction", available = "macOS 15.0")
-)]
-pub struct OpenSettingsAction {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for OpenSettingsAction {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
+impl OpenDocumentAction {
+    /// `SwiftUI.OpenDocumentAction.callAsFunction(at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "callAsFunction(at:)",
+            throws,
+            async,
+            main_actor,
+            available = "macOS 15.0"
+        )
+    )]
+    pub fn call_as_function(&self, main: MainThread, url: &Url) -> Pending<Result<(), Error>> {
+        let _ = url;
+        main.never()
     }
 }

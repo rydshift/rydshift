@@ -1573,15 +1573,15 @@ AppKit.NSPasteboard.PasteboardType.vCard: deprecated
 AppKit.NSPasteboard.accessBehavior: it gives `AccessBehavior`, which is not bound
 AppKit.NSPasteboard.accessBehavior: it gives `AccessBehavior`, which is not bound
 AppKit.NSPasteboard.canReadObject(forClasses:options:): it takes `AnyClass`, which is not bound
-AppKit.NSPasteboard.detectedMetadata(for:): async
-AppKit.NSPasteboard.detectedPatterns(for:): async
-AppKit.NSPasteboard.detectedValues(for:): async
+AppKit.NSPasteboard.detectedMetadata(for:): it takes `Set`, which is not bound
+AppKit.NSPasteboard.detectedPatterns(for:): it takes `Set`, which is not bound
+AppKit.NSPasteboard.detectedValues(for:): it takes `Set`, which is not bound
 AppKit.NSPasteboard.init(byFilteringTypesInPasteboard:): deprecated
 AppKit.NSPasteboard.propertyList(forType:): it gives `Any`
 AppKit.NSPasteboard.readObjects(forClasses:options:): it takes `AnyClass`, which is not bound
-AppKit.NSPasteboardItem.detectedMetadata(for:): async
-AppKit.NSPasteboardItem.detectedPatterns(for:): async
-AppKit.NSPasteboardItem.detectedValues(for:): async
+AppKit.NSPasteboardItem.detectedMetadata(for:): it takes `Set`, which is not bound
+AppKit.NSPasteboardItem.detectedPatterns(for:): it takes `Set`, which is not bound
+AppKit.NSPasteboardItem.detectedValues(for:): it takes `Set`, which is not bound
 AppKit.NSPasteboardItem.pasteboardPropertyList(forType:): it gives `Any`
 AppKit.NSPasteboardItem.propertyList(forType:): it gives `Any`
 AppKit.NSPasteboardItemDataProvider (adapter): its required `AppKit.NSPasteboardItemDataProvider.pasteboard(_:item:provideDataForType:)` is left out: a requirement not of the main actor, which the platform may call on another thread
@@ -4368,7 +4368,7 @@ Foundation.Expression.init(_:): it takes `repeat`
 Foundation.Expression.init(from:): it takes `Decoder`, which is not bound
 Foundation.Expression.init(from:configuration:): it takes `Decoder`, which is not bound
 Foundation.Expression.variable: it gives a tuple
-Foundation.FileHandle.AsyncBytes.Iterator.next(): async
+Foundation.FileHandle.AsyncBytes.Iterator.next(): a member Swift awaits that writes through the value
 Foundation.FileHandle.ConnectionAcceptedMessage: newer than the baseline, which a type is bound only where it is
 Foundation.FileHandle.DataAvailableMessage: newer than the baseline, which a type is bound only where it is
 Foundation.FileHandle.ReadCompletionMessage: newer than the baseline, which a type is bound only where it is
@@ -6249,7 +6249,6 @@ Foundation.NotificationCenter.AsyncMessage: newer than the baseline, which a typ
 Foundation.NotificationCenter.BaseMessageIdentifier: newer than the baseline, which a type is bound only where it is
 Foundation.NotificationCenter.MainActorMessage: newer than the baseline, which a type is bound only where it is
 Foundation.NotificationCenter.MessageIdentifier: newer than the baseline, which a type is bound only where it is
-Foundation.NotificationCenter.Notifications.Iterator.next(): async
 Foundation.NotificationCenter.ObservationToken: newer than the baseline, which a type is bound only where it is
 Foundation.NotificationCenter.Publisher.==(_:_:): an operator
 Foundation.NotificationCenter.Publisher.init(center:name:object:): it takes `AnyObject`, which is not bound
@@ -6821,7 +6820,7 @@ Foundation.UISceneError.errorUserInfo: it gives a dictionary
 Foundation.UISceneError.init(_:userInfo:): it takes `Code`, which is not bound
 Foundation.UISceneError.userInfo: it gives a dictionary
 Foundation.URL.==(_:_:): an operator
-Foundation.URL.AsyncBytes.AsyncIterator.next(): async
+Foundation.URL.AsyncBytes.AsyncIterator.next(): a member Swift awaits that writes through the value
 Foundation.URL.DirectoryHint.==(_:_:): an operator
 Foundation.URL.DirectoryHint.hash(into:): a member of a raw value or of cases
 Foundation.URL.DirectoryHint.hashValue: a member of a raw value or of cases
@@ -6986,19 +6985,19 @@ Foundation.URLResourceValues.ubiquitousItemSupportedSyncControls: it gives `NSFi
 Foundation.URLResourceValues.volumeIdentifier: it gives a tuple
 Foundation.URLResponse.copy(with:): it takes `NSZone`, which is not bound
 Foundation.URLResponse.init(URL:MIMEType:expectedContentLength:textEncodingName:): deprecated
-Foundation.URLSession.AsyncBytes.Iterator.next(): async
+Foundation.URLSession.AsyncBytes.Iterator.next(): a member Swift awaits that writes through the value
 Foundation.URLSession.DataTaskPublisher.receive(subscriber:): generic
-Foundation.URLSession.bytes(for:delegate:): async
-Foundation.URLSession.bytes(from:delegate:): async
-Foundation.URLSession.data(for:): async
-Foundation.URLSession.data(for:delegate:): async
-Foundation.URLSession.data(from:): async
-Foundation.URLSession.data(from:delegate:): async
+Foundation.URLSession.bytes(for:delegate:): it gives a tuple
+Foundation.URLSession.bytes(from:delegate:): it gives a tuple
+Foundation.URLSession.data(for:): it gives a tuple
+Foundation.URLSession.data(for:delegate:): it gives a tuple
+Foundation.URLSession.data(from:): it gives a tuple
+Foundation.URLSession.data(from:delegate:): it gives a tuple
 Foundation.URLSession.dataTask(with:completionHandler:): it takes a closure that takes `Error`, which is not bound
 Foundation.URLSession.dataTask(with:completionHandler:): it takes a closure that takes `Error`, which is not bound
-Foundation.URLSession.download(for:delegate:): async
-Foundation.URLSession.download(from:delegate:): async
-Foundation.URLSession.download(resumeFrom:delegate:): async
+Foundation.URLSession.download(for:delegate:): it gives a tuple
+Foundation.URLSession.download(from:delegate:): it gives a tuple
+Foundation.URLSession.download(resumeFrom:delegate:): it gives a tuple
 Foundation.URLSession.downloadTask(with:completionHandler:): it takes a closure that takes `Error`, which is not bound
 Foundation.URLSession.downloadTask(with:completionHandler:): it takes a closure that takes `Error`, which is not bound
 Foundation.URLSession.downloadTask(withResumeData:completionHandler:): it takes a closure that takes `Error`, which is not bound
@@ -7007,10 +7006,10 @@ Foundation.URLSession.getTasksWithCompletionHandler(_:): it takes a closure call
 Foundation.URLSession.init(): deprecated
 Foundation.URLSession.new(): deprecated
 Foundation.URLSession.streamTask(with:): deprecated
-Foundation.URLSession.upload(for:from:): async
-Foundation.URLSession.upload(for:from:delegate:): async
-Foundation.URLSession.upload(for:fromFile:): async
-Foundation.URLSession.upload(for:fromFile:delegate:): async
+Foundation.URLSession.upload(for:from:): it gives a tuple
+Foundation.URLSession.upload(for:from:delegate:): it gives a tuple
+Foundation.URLSession.upload(for:fromFile:): it gives a tuple
+Foundation.URLSession.upload(for:fromFile:delegate:): it gives a tuple
 Foundation.URLSession.uploadTask(with:from:completionHandler:): it takes a closure that takes `Error`, which is not bound
 Foundation.URLSession.uploadTask(with:fromFile:completionHandler:): it takes a closure that takes `Error`, which is not bound
 Foundation.URLSession.uploadTask(withResumeData:completionHandler:): it takes a closure that takes `Error`, which is not bound
@@ -7148,9 +7147,9 @@ Foundation.URLSessionWebSocketDelegate.urlSession(_:webSocketTask:didOpenWithPro
 Foundation.URLSessionWebSocketDelegate.urlSessionDidFinishEvents(forBackgroundURLSession:): a requirement not of the main actor, which the platform may call on another thread
 Foundation.URLSessionWebSocketTask.Message: an enum whose cases hold values
 Foundation.URLSessionWebSocketTask.init(): deprecated
-Foundation.URLSessionWebSocketTask.receive(): async
+Foundation.URLSessionWebSocketTask.receive(): it gives `Message`, which is not bound
 Foundation.URLSessionWebSocketTask.receive(completionHandler:): it takes a closure that takes `Result`, which is not bound
-Foundation.URLSessionWebSocketTask.send(_:): async
+Foundation.URLSessionWebSocketTask.send(_:): it takes `Message`, which is not bound
 Foundation.URLSessionWebSocketTask.send(_:completionHandler:): it takes `Message`, which is not bound
 Foundation.URLSessionWebSocketTask.sendPing(pongReceiveHandler:): it takes a closure that takes `Error`, which is not bound
 Foundation.URLThumbnailDictionaryItem.NSThumbnail1024x1024SizeKey: deprecated
@@ -9055,10 +9054,8 @@ SwiftUI.ObservedObject.Wrapper: generic over `ObjectType`, held to a protocol no
 SwiftUI.ObservedObject: generic over `ObjectType`, held to a protocol no trait stands for
 SwiftUI.OffsetShape: generic over `Content`, held to a protocol no trait stands for
 SwiftUI.OnInsertTableRowModifier.body: it gives `some _TableRowContentModifier`, of a protocol no trait stands for
-SwiftUI.OpenDocumentAction.callAsFunction(at:): async
 SwiftUI.OpenImmersiveSpaceAction.Result: newer than the baseline, which a type is bound only where it is
 SwiftUI.OpenImmersiveSpaceAction: newer than the baseline, which a type is bound only where it is
-SwiftUI.OpenWindowAction.callAsFunction(id:sharingBehavior:): async
 SwiftUI.OpenWindowAction.callAsFunction(id:value:): generic
 SwiftUI.OpenWindowAction.callAsFunction(id:value:sharingBehavior:): generic
 SwiftUI.OpenWindowAction.callAsFunction(value:): generic
@@ -9150,7 +9147,6 @@ SwiftUI.RectangleCornerRadii.animatableData: it gives `AnimatablePair`, which is
 SwiftUI.RectangleCornerRadii.subscript(_:): it takes `Corner`, which is not bound
 SwiftUI.ReferenceFileDocument: a protocol of Swift's that inherits `s:7Combine16ObservableObjectP`
 SwiftUI.ReferenceFileDocumentConfiguration: generic over `Document`, held to a protocol no trait stands for
-SwiftUI.RefreshAction.callAsFunction(): async
 SwiftUI.RemoteDeviceIdentifier: newer than the baseline, which a type is bound only where it is
 SwiftUI.RemoteImmersiveSpace: newer than the baseline, which a type is bound only where it is
 SwiftUI.RenameButton.init(): generic
@@ -9324,7 +9320,6 @@ SwiftUI.Shader.Argument.float3(_:_:_:): generic
 SwiftUI.Shader.Argument.float4(_:_:_:_:): generic
 SwiftUI.Shader.UsageType.==(_:_:): an operator
 SwiftUI.Shader.UsageType.hash(into:): it takes a parameter Swift writes back to (`inout`)
-SwiftUI.Shader.compile(as:): async
 SwiftUI.ShaderFunction.==(_:_:): an operator
 SwiftUI.ShaderLibrary.==(_:_:): an operator
 SwiftUI.ShadowStyle.==(_:_:): an operator
@@ -10250,7 +10245,7 @@ SwiftUI.View.presentedWindowToolbarStyle(_:): generic
 SwiftUI.View.previewContext(_:): generic
 SwiftUI.View.previewLayout(_:): it takes `PreviewLayout`, which is not bound
 SwiftUI.View.progressViewStyle(_:): generic
-SwiftUI.View.refreshable(action:): async
+SwiftUI.View.refreshable(action:): it takes an async closure
 SwiftUI.View.renameAction(_:): a closure Swift calls later where it was handed from, of a binding not of the main actor
 SwiftUI.View.renameAction(_:): it takes `Binding`, which is not bound
 SwiftUI.View.rotation3DEffect(_:axis:anchor:anchorZ:perspective:): it takes a tuple
@@ -10330,8 +10325,8 @@ SwiftUI.View.tableStyle(_:): generic
 SwiftUI.View.tag(_:includeOptional:): generic
 SwiftUI.View.task(id:name:executorPreference:priority:file:line:_:): generic
 SwiftUI.View.task(id:name:priority:file:line:_:): generic
-SwiftUI.View.task(name:executorPreference:priority:file:line:action:): async
-SwiftUI.View.task(name:priority:file:line:_:): async
+SwiftUI.View.task(name:executorPreference:priority:file:line:action:): it takes `TaskExecutor`, which is not bound
+SwiftUI.View.task(name:priority:file:line:_:): it takes `TaskPriority`, which is not bound
 SwiftUI.View.textContentType(_:): it takes `NSTextContentType`, which is not bound
 SwiftUI.View.textContentType(_:): it takes `UITextContentType`, which is not bound
 SwiftUI.View.textEditorStyle(_:): generic
@@ -11601,8 +11596,8 @@ UIKit.UIImagePickerController.videoExportPreset (set): deprecated
 UIKit.UIImagePickerController.videoExportPreset: deprecated
 UIKit.UIImagePickerControllerDelegate.imagePickerController(_:didFinishPickingMediaWithInfo:): it takes a dictionary
 UIKit.UIImageReader.Configuration.==(_:_:): an operator
-UIKit.UIImageReader.image(contentsOf:): async
-UIKit.UIImageReader.image(data:): async
+UIKit.UIImageReader.image(contentsOf:): Swift gives it at once too, which is bound
+UIKit.UIImageReader.image(data:): Swift gives it at once too, which is bound
 UIKit.UIImageView.addSymbolEffect(_:options:animated:completion:): generic
 UIKit.UIImageView.addSymbolEffect(_:options:animated:completion:): generic
 UIKit.UIImageView.addSymbolEffect(_:options:animated:completion:): generic
@@ -11818,10 +11813,10 @@ UIKit.UIPasteboard.detectValues(for:completionHandler:): deprecated
 UIKit.UIPasteboard.detectValues(for:completionHandler:): it takes `Set`, which is not bound
 UIKit.UIPasteboard.detectValues(for:inItemSet:completionHandler:): deprecated
 UIKit.UIPasteboard.detectValues(for:inItemSet:completionHandler:): it takes `Set`, which is not bound
-UIKit.UIPasteboard.detectedPatterns(for:): async
-UIKit.UIPasteboard.detectedPatterns(for:inItemSet:): async
-UIKit.UIPasteboard.detectedValues(for:): async
-UIKit.UIPasteboard.detectedValues(for:inItemSet:): async
+UIKit.UIPasteboard.detectedPatterns(for:): it takes `Set`, which is not bound
+UIKit.UIPasteboard.detectedPatterns(for:inItemSet:): it takes `Set`, which is not bound
+UIKit.UIPasteboard.detectedValues(for:): it takes `Set`, which is not bound
+UIKit.UIPasteboard.detectedValues(for:inItemSet:): it takes `Set`, which is not bound
 UIKit.UIPasteboard.items (set): it gives a dictionary
 UIKit.UIPasteboard.items: it gives a dictionary
 UIKit.UIPasteboard.setItems(_:options:): it takes a dictionary

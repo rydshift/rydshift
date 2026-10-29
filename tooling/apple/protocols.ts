@@ -159,6 +159,7 @@ function requirement(model: Model, types: ReadonlyMap<string, BoundType>, protoc
 		labels: spelled.labels,
 		set: false,
 		throws: false,
+		awaited: false,
 		mainActor: true,
 		isolation: null,
 		availability,

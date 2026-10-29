@@ -3,6 +3,22 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
+/// `SwiftUI.OpenSettingsAction`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.OpenSettingsAction", available = "macOS 15.0")
+)]
+pub struct OpenSettingsAction {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for OpenSettingsAction {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
 impl OpenSettingsAction {
     /// `SwiftUI.OpenSettingsAction.callAsFunction()`.
     #[cfg_attr(
@@ -184,8 +200,29 @@ impl OpenWindowAction {
         rydshift,
         rydshift_tool::apple(method = "callAsFunction(id:)", main_actor)
     )]
-    pub fn call_as_function(&self, main: MainThread, id: &str) {
+    pub fn call_as_function_id(&self, main: MainThread, id: &str) {
         let _ = id;
+        main.never()
+    }
+
+    /// `SwiftUI.OpenWindowAction.callAsFunction(id:sharingBehavior:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "callAsFunction(id:sharingBehavior:)",
+            throws,
+            async,
+            main_actor,
+            available = "macOS 15.0"
+        )
+    )]
+    pub fn call_as_function_id_sharing_behavior(
+        &self,
+        main: MainThread,
+        id: &str,
+        sharing_behavior: &OpenWindowActionSharingBehavior,
+    ) -> Pending<Result<(), Error>> {
+        let _ = (id, sharing_behavior);
         main.never()
     }
 }
@@ -206,25 +243,5 @@ impl Clone for OpenWindowActionSharingBehavior {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
-    }
-}
-
-impl OpenWindowActionSharingBehavior {
-    /// `SwiftUI.OpenWindowAction.SharingBehavior.requested`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "requested", main_actor, available = "macOS 15.0")
-    )]
-    pub fn requested(main: MainThread) -> OpenWindowActionSharingBehavior {
-        main.never()
-    }
-
-    /// `SwiftUI.OpenWindowAction.SharingBehavior.required`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "required", main_actor, available = "macOS 15.0")
-    )]
-    pub fn required(main: MainThread) -> OpenWindowActionSharingBehavior {
-        main.never()
     }
 }

@@ -132,6 +132,14 @@ impl Clone for RefreshAction {
     }
 }
 
+impl RefreshAction {
+    /// `SwiftUI.RefreshAction.callAsFunction()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "callAsFunction()", async))]
+    pub fn call_as_function(&self) -> Pending<()> {
+        match self.absent {}
+    }
+}
+
 /// `SwiftUI.RenameAction`.
 #[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.RenameAction"))]
 pub struct RenameAction {

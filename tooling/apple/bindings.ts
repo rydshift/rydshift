@@ -29,6 +29,8 @@ export type Binding = {
 	readonly labels: readonly (string | null)[];
 	readonly set: boolean;
 	readonly throws: boolean;
+	/** Whether Swift awaits it: the binding gives a `Pending` of what it gives. */
+	readonly awaited: boolean;
 	readonly mainActor: boolean;
 	/** What its attribute says of where it runs, where that is not its type's. */
 	readonly isolation: "main_actor" | "nonisolated" | null;
@@ -123,7 +125,13 @@ export function chooseBindings(model: Model, types: ReadonlyMap<string, BoundTyp
 		if (module === null) continue;
 		add(binding(model, types, null, declaration, module, "function", false));
 	}
-	return { bindings, skipped };
+	// Where Swift gives a member at once and awaited alike, of the same parameters, Rust has one
+	// name for the two, which is the one given at once.
+	const signature = (binding: Binding) => [binding.owner, binding.what, ...binding.parameters.map((parameter) => parameter.type.rust)].join("|");
+	const returned = new Set(bindings.filter((binding) => !binding.awaited).map(signature));
+	const awaitedAlso = (binding: Binding) => binding.awaited && returned.has(signature(binding));
+	for (const binding of bindings.filter(awaitedAlso)) skipped.push({ what: binding.what, reason: "Swift gives it at once too, which is bound" });
+	return { bindings: bindings.filter((binding) => !awaitedAlso(binding)), skipped };
 }
 
 /** The module a member of `type` that `declaration` declares is written in: the later of its
@@ -258,7 +266,8 @@ function binding(model: Model, types: ReadonlyMap<string, BoundType>, type: Boun
 	const skip = (reason: string): Skip => ({ what: set ? `${what} (set)` : what, reason });
 	if (declaration.deprecated) return skip("deprecated");
 	if (declaration.generic) return skip("generic");
-	if (keyword(declaration.fragments, "async")) return skip("async");
+	const awaited = keyword(declaration.fragments, "async");
+	if (awaited && set) return skip("a write Swift awaits");
 	if (keyword(declaration.fragments, "rethrows")) return skip("rethrows what a closure throws");
 	if (keyword(declaration.fragments, "inout")) return skip("it takes a parameter Swift writes back to (`inout`)");
 	const availability = type === null ? declaration.availability : within(declaration.availability, type.presence);
@@ -346,6 +355,8 @@ function binding(model: Model, types: ReadonlyMap<string, BoundType>, type: Boun
 	const writes = (set && !keyword(declaration.fragments, "nonmutating")) || mutating;
 	const receiver = !instance ? "none" : conformer ? "owned" : type?.kind.kind === "structure" && writes ? "exclusive" : "shared";
 	if (conformer && (set || mutating)) return skip("a member of a protocol a type conforms to itself that changes the value");
+	// The future of what Swift awaits holds no borrow, and the write would come after it ended.
+	if (awaited && receiver === "exclusive") return skip("a member Swift awaits that writes through the value");
 	// A static method of one is of the conformer, which a call names: `App.main()`.
 	if (conformer && operation !== "static_method" && !instance) return skip("a static member of a protocol a type conforms to itself that is no method");
 	// A binding that hands the platform a closure of the main actor's runs there, where the
@@ -362,6 +373,8 @@ function binding(model: Model, types: ReadonlyMap<string, BoundType>, type: Boun
 	const [delivery = null] = deliveries;
 	// A closure called later where it was handed from runs on the main thread where the binding does.
 	if (delivery === "main" && !mainActor) return skip("a closure Swift calls later where it was handed from, of a binding not of the main actor");
+	// What Swift awaits runs once Rust has the future of it, after the call that handed a closure.
+	if (awaited && delivery === "during") return skip("a closure Swift calls during a call it awaits");
 	const declarer = clientModule(declaration.module);
 	const declaredIn = type === null || IMPORTED.has(declarer) || type.swift.startsWith(`${declarer}.`) ? null : declarer;
 	const throws = keyword(declaration.fragments, "throws");
@@ -378,6 +391,7 @@ function binding(model: Model, types: ReadonlyMap<string, BoundType>, type: Boun
 		labels: spelled.labels,
 		set,
 		throws,
+		awaited,
 		mainActor,
 		isolation,
 		availability,

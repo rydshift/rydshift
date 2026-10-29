@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { chooseBindings } from "./bindings.ts";
+import { renderBinding } from "./render.ts";
 import type { Fragment, Graph, Symbol } from "./graph.ts";
 import { buildModel } from "./model.ts";
 import { chooseTypes } from "./plan.ts";
@@ -14,6 +15,7 @@ function symbol(kind: string, precise: string, path: string[], fragments: Fragme
 
 const identify = "c:objc(pl)NSIdentifiable(im)setIdentifier:";
 const encode = "c:objc(pl)NSCodingish(im)encodeName:";
+const fetch = "c:objc(cs)NSViewish(im)fetch";
 
 const graph: Graph = {
 	module: "AppKit",
@@ -22,6 +24,7 @@ const graph: Graph = {
 		symbol("swift.class", "c:objc(cs)NSButtonish", ["NSButtonish"]),
 		symbol("swift.protocol", "c:objc(pl)NSIdentifiable", ["NSIdentifiable"]),
 		symbol("swift.method", identify, ["NSIdentifiable", "setIdentifier(_:)"], [keyword("func"), text(" setIdentifier(_ identifier: "), string, text(")")], [{ name: "identifier", fragments: [{ kind: "internalParam", spelling: "identifier", precise: null }, text(": "), string] }]),
+		{ ...symbol("swift.method", fetch, ["NSViewish", "fetch()"], [keyword("func"), text(" fetch() "), keyword("async"), text(" "), keyword("throws"), text(" -> "), string], []), returns: [string] },
 	],
 	relationships: [
 		{ kind: "inheritsFrom", source: "c:objc(cs)NSButtonish", target: "c:objc(cs)NSViewish", constraints: [] },
@@ -29,6 +32,7 @@ const graph: Graph = {
 		{ kind: "conformsTo", source: "c:objc(cs)NSButtonish", target: "c:objc(pl)NSIdentifiable", constraints: [] },
 		{ kind: "requirementOf", source: identify, target: "c:objc(pl)NSIdentifiable", constraints: [] },
 		{ kind: "conformsTo", source: "c:objc(cs)NSViewish", target: "c:objc(pl)NSCodingish", constraints: [] },
+		{ kind: "memberOf", source: fetch, target: "c:objc(cs)NSViewish", constraints: [] },
 	],
 };
 
@@ -62,5 +66,16 @@ describe("bindings", () => {
 		const { bindings } = chooseBindings(model, types);
 		const required = bindings.filter((binding) => binding.precise.startsWith(encode));
 		expect(required.map((binding) => [binding.what, binding.module])).toEqual([["AppKit.NSViewish.encodeName(_:)", "appkit"]]);
+	});
+
+	it("binds what Swift awaits as a binding that gives a `Pending` of what it gives", () => {
+		const { types } = chooseTypes(model, { values: new Map(), rawTypes: new Map() });
+		const { bindings } = chooseBindings(model, types);
+		const awaited = bindings.find((binding) => binding.precise.startsWith(`AppKit:${fetch}`));
+		expect(awaited === undefined ? null : [awaited.awaited, awaited.throws]).toEqual([true, true]);
+		if (awaited === undefined) return;
+		const rendered = renderBinding(awaited, "fetch", "impl");
+		expect(rendered).toContain("async");
+		expect(rendered).toContain("-> Pending<Result<String, Error>>");
 	});
 });

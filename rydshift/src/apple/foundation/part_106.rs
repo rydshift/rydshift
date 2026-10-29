@@ -194,6 +194,14 @@ impl Clone for NotificationCenterNotificationsIterator {
     }
 }
 
+impl NotificationCenterNotificationsIterator {
+    /// `Foundation.NotificationCenter.Notifications.Iterator.next()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "next()", async))]
+    pub fn next_(&self) -> Pending<Option<Notification>> {
+        match self.absent {}
+    }
+}
+
 /// `Foundation.NotificationCenter.Publisher`.
 #[cfg_attr(
     rydshift,
