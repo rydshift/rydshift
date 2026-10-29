@@ -15,6 +15,7 @@ use crate::body::Lowering;
 use crate::body::references::mut_ref;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
+use crate::types::changed_in_place;
 
 /// What an index is lowered for: a value read, or a place written. An array is a Swift value,
 /// so a write indexes its place where a read may index a copy.
@@ -273,6 +274,10 @@ impl<'ir> Lowering<'ir, '_> {
                 .module
                 .unsupported(Some(span), "a mutable index of this type");
         };
+        // A `&mut` of an object of the runtime's is the object.
+        if changed_in_place(element) {
+            return Some(place);
+        }
         let element_type = self.ty(element, span)?;
         let written = self.fresh("written");
         Some(mut_ref(place, element_type, written))
