@@ -152,6 +152,23 @@ impl<'tcx> Resolver<'tcx> {
             .find_map(|clause| self.builder_of(clause.def_id()))
     }
 
+    /// Whether the binding `def_id` declares the parameter at `index`, or with `None` what it
+    /// gives, of a type parameter: a value Swift's generic code holds as Rust's representation of
+    /// it, which crosses as itself whatever the type is.
+    pub(in crate::resolve) fn declared_generic(&self, def_id: DefId, index: Option<usize>) -> bool {
+        let tcx = self.tcx;
+        let signature = tcx.instantiate_bound_regions_with_erased(
+            tcx.fn_sig(def_id)
+                .instantiate_identity()
+                .skip_normalization(),
+        );
+        let declared = match index {
+            Some(index) => signature.inputs().get(index).copied(),
+            None => Some(signature.output()),
+        };
+        declared.is_some_and(|declared| matches!(declared.peel_refs().kind(), TyKind::Param(_)))
+    }
+
     /// What a builder makes of the parameter at `index` of the binding `def_id`, where it is
     /// declared of a type parameter a protocol with builders bounds.
     pub(in crate::resolve) fn declared_builder(

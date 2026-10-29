@@ -32,11 +32,19 @@ impl Platform {
 /// The proof that the code holding it runs on the main thread, which a binding of the main actor
 /// takes. It stays on the thread that made it.
 #[cfg_attr(rydshift, rydshift_tool::apple(main_thread))]
-#[derive(Clone, Copy, Debug)]
+#[derive(Copy, Debug)]
 pub struct MainThread {
     absent: Absent,
     /// Keeps the proof on the thread that made it.
     local: PhantomData<*const ()>,
+}
+
+/// A copy of the proof is the proof.
+impl Clone for MainThread {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        *self
+    }
 }
 
 impl MainThread {

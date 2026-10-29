@@ -124,6 +124,27 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | AppleOperation::Identical
                 | AppleOperation::Identity
         );
+        // The clone of a proof is the proof, which an identity is on.
+        if let AppleOperation::Identity = binding.operation
+            && let [input] = inputs
+            && matches!(
+                self.apple_type(*input),
+                Some(
+                    SwiftHostType::Platform
+                        | SwiftHostType::MainThread
+                        | SwiftHostType::Available(_)
+                )
+            )
+        {
+            return Some(SwiftCall {
+                operation: SwiftOperation::Identity,
+                operands: vec![Operand::Receiver(Conversion::Same)],
+                output: Conversion::Same,
+                isolation: Isolation::Nonisolated,
+                availability: binding.availability,
+                module: binding.module,
+            });
+        }
         let mut operands = Vec::new();
         let mut handed = Vec::new();
         let mut on_main_thread = false;
@@ -139,7 +160,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     on_main_thread = true;
                     operands.push(Operand::Token);
                 }
-                Some(_) | None => {
+                Some(
+                    SwiftHostType::Class { .. }
+                    | SwiftHostType::Existential { .. }
+                    | SwiftHostType::Structure { .. }
+                    | SwiftHostType::Error
+                    | SwiftHostType::Opaque { .. },
+                )
+                | None => {
                     handed.push(operands.len());
                     operands.push(Operand::Token);
                 }
@@ -259,6 +287,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     delivered = binding.delivery;
                     callback
                 }
+                None if resolver.declared_generic(def_id, Some(*index)) => Conversion::Same,
                 None => resolver.swift_conversion(input, span)?,
             };
             if let Some(slot) = operands.get_mut(*index) {
@@ -355,6 +384,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 };
                 Conversion::Throws(Box::new(resolver.swift_conversion(value, span)?))
             }
+            _ if resolver.declared_generic(def_id, None) => Conversion::Same,
             _ => resolver.swift_conversion(output, span)?,
         };
         let isolation = match (&operation, binding.isolation) {

@@ -4,7 +4,7 @@
 
 use rydshift::apple::host::{MainThread, Platform};
 
-use crate::ui::{Text, VStack, View, padded};
+use crate::ui::{Button, State, Text, VStack, View, padded};
 
 /// `view` with room around it, of any view.
 fn framed<V: View>(platform: Platform, view: V) -> impl View {
@@ -67,6 +67,26 @@ impl View for Pair {
     }
 }
 
+/// A count SwiftUI keeps, shown above a button that adds one to it.
+pub struct Counter {
+    platform: Platform,
+    count: State<i32>,
+}
+
+impl View for Counter {
+    fn body(&self, main: MainThread) -> impl View {
+        let shown = Text::verbatim(self.platform, &format!("Count: {}", self.count.get(main)));
+        let count = self.count.clone();
+        let label = Text::verbatim(self.platform, "Add");
+        let add = Button::new(
+            main,
+            Box::new(move || count.set(main, count.get(main) + 1)),
+            label,
+        );
+        VStack::new(self.platform, (shown, add))
+    }
+}
+
 pub fn main() {
     let (Some(platform), Some(main)) = (Platform::detect(), MainThread::detect()) else {
         return;
@@ -92,4 +112,10 @@ pub fn main() {
     let pair = Pair { platform };
     let _pair = pair.body(main);
     println!("made the pair");
+    let counter = Counter {
+        platform,
+        count: State::new(platform, 0),
+    };
+    let _counter = counter.body(main);
+    println!("made the counter");
 }

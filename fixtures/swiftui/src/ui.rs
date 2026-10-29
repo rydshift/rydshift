@@ -100,3 +100,76 @@ impl<Content: View> View for VStack<Content> {
         main.never::<SomeView>()
     }
 }
+
+/// `SwiftUI.State`: a value SwiftUI keeps for a view across its bodies, read and written on the
+/// main thread.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.State"))]
+pub struct State<Value> {
+    absent: Absent,
+    value: PhantomData<Value>,
+}
+
+impl<Value: Copy> State<Value> {
+    /// `SwiftUI.State.init(initialValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(initialValue:)"))]
+    pub fn new(platform: Platform, initial: Value) -> State<Value> {
+        let _ = initial;
+        platform.never()
+    }
+
+    /// `SwiftUI.State.wrappedValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wrappedValue", main_actor))]
+    pub fn get(&self, main: MainThread) -> Value {
+        let _ = (self.absent, self.value);
+        main.never()
+    }
+
+    /// Sets `SwiftUI.State.wrappedValue`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "wrappedValue", set, main_actor)
+    )]
+    pub fn set(&self, main: MainThread, value: Value) {
+        let _ = value;
+        main.never()
+    }
+}
+
+impl<Value> Clone for State<Value> {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+/// `SwiftUI.Button`: a control that runs its action when pressed.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.Button"))]
+pub struct Button<Label: View> {
+    absent: Absent,
+    label: PhantomData<Label>,
+}
+
+impl<Label: View> Button<Label> {
+    /// `SwiftUI.Button.init(action:label:)`: `label`, which runs `action` when pressed.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(action:label:)",
+            main_actor,
+            callback = "main",
+            builder = "label"
+        )
+    )]
+    pub fn new(main: MainThread, action: Box<dyn FnMut()>, label: Label) -> Button<Label> {
+        let _ = (action, label);
+        main.never()
+    }
+}
+
+/// The platform's own conformance, which native code needs to type-check.
+impl<Label: View> View for Button<Label> {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = (self.absent, self.label);
+        main.never::<SomeView>()
+    }
+}
