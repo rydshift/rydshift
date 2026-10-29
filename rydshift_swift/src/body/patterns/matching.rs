@@ -3,7 +3,7 @@
 use rydshift_ir::body::Block;
 use rydshift_ir::expression::{Expression, ExpressionKind, MatchArm};
 use rydshift_ir::operator::LogicalOp;
-use rydshift_ir::pattern::Pattern;
+use rydshift_ir::pattern::{BindingRead, Pattern};
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
@@ -91,6 +91,17 @@ impl<'ir> Lowering<'ir, '_> {
         dest: &Dest,
         out: &mut Vec<Statement>,
     ) -> Option<()> {
+        // `match value { name => body }`, which an `.await` is made of: a `let` of the value in a
+        // scope of its own, which owns it.
+        if let [arm] = arms
+            && arm.guard.is_none()
+            && let Pattern::Binding {
+                local,
+                read: BindingRead::Move,
+            } = &arm.pattern
+        {
+            return self.bound_whole(*local, scrutinee, &arm.body, dest, out);
+        }
         let patterns = arms.iter().map(|arm| &arm.pattern);
         let place = self.matched(scrutinee, patterns, scrutinee.span, out)?;
         let matched_label = self.label();
@@ -159,6 +170,39 @@ impl<'ir> Lowering<'ir, '_> {
             catch: None,
         });
         flows.then_some(())
+    }
+
+    /// `body` with `local` bound to the whole of `value`, moved into it, which the scope of
+    /// `body` owns: dropped where it ends unless it moved on.
+    fn bound_whole(
+        &mut self,
+        local: LocalId,
+        value: &'ir Expression,
+        body: &'ir Expression,
+        dest: &Dest,
+        out: &mut Vec<Statement>,
+    ) -> Option<()> {
+        let span = value.span;
+        let held = self.value(value, out)?;
+        let ty = self.ty(&value.ty, span)?;
+        let mutable = self.variable(local);
+        let name = self.declare(local, span);
+        out.push(if mutable {
+            Statement::Var {
+                name: name.clone(),
+                ty: Some(ty),
+                value: Some(held),
+            }
+        } else {
+            Statement::Let {
+                name: name.clone(),
+                ty: Some(ty),
+                value: Some(held),
+            }
+        });
+        self.owning(vec![(local, name)], span, out, |lowering, inner| {
+            lowering.lower_into(body, dest, inner)
+        })
     }
 
     /// An `if` whose condition binds: each part of it tested in a block that a part that fails

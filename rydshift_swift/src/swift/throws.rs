@@ -18,12 +18,16 @@ pub fn may_leave(statements: &[Statement]) -> bool {
 
 fn statement_leaves(statement: &Statement) -> bool {
     match statement {
-        Statement::Return(_) | Statement::Break(_) | Statement::Continue(_) => true,
+        Statement::Return(_)
+        | Statement::Break(_)
+        | Statement::Continue(_)
+        | Statement::Suspend { .. } => true,
         Statement::Let { .. }
         | Statement::Var { .. }
         | Statement::Expression(_)
         | Statement::Assign { .. }
-        | Statement::Throw(_) => false,
+        | Statement::Throw(_)
+        | Statement::Local(_) => false,
         Statement::If {
             then, otherwise, ..
         } => may_leave(then) || otherwise.as_deref().is_some_and(may_leave),
@@ -50,7 +54,12 @@ fn statement_throws(statement: &Statement) -> bool {
             expression_throws(target) || expression_throws(value)
         }
         Statement::Throw(_) => true,
-        Statement::Return(None) | Statement::Break(_) | Statement::Continue(_) => false,
+        // A local function throws only when it is called, which is a `try` of its own.
+        Statement::Return(None)
+        | Statement::Break(_)
+        | Statement::Continue(_)
+        | Statement::Local(_)
+        | Statement::Suspend { .. } => false,
         Statement::If {
             condition,
             then,

@@ -94,6 +94,19 @@ impl<'ir> SwiftCodegen<'ir> {
                 ty: self.swift_type(&item.ty, span)?,
             });
         }
+        // A future's witness names what it gives.
+        if trait_id == TraitId::Std(StdTrait::Future) {
+            let Some(output) = implementation.associated_types.iter().find(|associated| {
+                associated.id == AssociatedTypeId::Std(StdAssociatedType::Output)
+            }) else {
+                self.error(place, "rydshift: an impl of `Future` without its `Output`");
+                return None;
+            };
+            members.push(Declaration::TypeAlias {
+                name: "Output".to_owned(),
+                ty: self.swift_type(&output.ty, span)?,
+            });
+        }
         // An `Ord` impl's defaults compare by the crate's `PartialOrd` of the same type.
         if trait_id == TraitId::Std(StdTrait::Ord) {
             members.push(Declaration::TypeAlias {

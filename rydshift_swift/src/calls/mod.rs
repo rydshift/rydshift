@@ -6,6 +6,7 @@ mod collections;
 mod deques;
 pub(crate) mod fmt;
 mod functions;
+mod futures;
 mod hash_entries;
 mod hash_maps;
 pub(crate) mod indexing;
@@ -128,7 +129,10 @@ impl<'ir> Lowering<'ir, '_> {
             StdItem::Collection(function) => {
                 self.collection_function(function, call, arguments, &expression.ty, span, out)
             }
-            StdItem::Any(_) | StdItem::Cell(_) | StdItem::Duration(_) | StdItem::Future(_) => self
+            StdItem::Future(function) => {
+                self.future_call(function, call, arguments, &expression.ty, span, out)
+            }
+            StdItem::Any(_) | StdItem::Cell(_) | StdItem::Duration(_) => self
                 .module
                 .unsupported(Some(span), &format!("the standard library's `{item:?}`")),
         }

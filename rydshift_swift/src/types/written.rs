@@ -1,238 +1,16 @@
-//! Rust's types as Swift writes them.
-
-use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParam, GenericParamId};
-use rydshift_ir::host::HostType;
-use rydshift_ir::std_item::fmt::FmtTrait;
-use rydshift_ir::std_item::{EntryVariant, StdTrait, StdType};
-use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{FloatType, IntType, Type};
+//! The Swift type each of Rust's types is written as.
 
 use crate::SwiftCodegen;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::Type as SwiftType;
+use rydshift_ir::call::TraitId;
+use rydshift_ir::host::HostType;
+use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::std_item::{EntryVariant, StdTrait, StdType};
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
 
-/// The Swift type of an integer type.
-pub(crate) fn integer(ty: IntType) -> SwiftType {
-    let name = match ty {
-        IntType::I8 => "Int8",
-        IntType::I16 => "Int16",
-        IntType::I32 => "Int32",
-        IntType::I64 => "Int64",
-        IntType::I128 => "Int128",
-        IntType::Isize => "Int",
-        IntType::U8 => "UInt8",
-        IntType::U16 => "UInt16",
-        IntType::U32 => "UInt32",
-        IntType::U64 => "UInt64",
-        IntType::U128 => "UInt128",
-        IntType::Usize => "UInt",
-    };
-    SwiftType::named("Swift", &[name])
-}
-
-pub(crate) fn float(ty: FloatType) -> SwiftType {
-    match ty {
-        FloatType::F32 => SwiftType::named("Swift", &["Float"]),
-        FloatType::F64 => SwiftType::named("Swift", &["Double"]),
-    }
-}
-
-/// The Swift name of a type parameter: the one Rust gives it where Swift reads it as a name, and
-/// one by its position otherwise. A trait's `Self` is the `Value` of its protocol.
-pub(crate) fn parameter(id: &GenericParamId) -> String {
-    if id.is_self {
-        return "Value".to_owned();
-    }
-    let mut characters = id.name.chars();
-    let identifier = characters
-        .next()
-        .is_some_and(|first| first.is_alphabetic() || first == '_')
-        && characters.all(|character| character.is_alphanumeric() || character == '_');
-    if identifier {
-        id.name.clone()
-    } else {
-        format!("T{}", id.index)
-    }
-}
-
-/// `ty`, a type written with the parameters `params`, at `arguments`.
-pub(crate) fn substituted(ty: &Type, params: &[GenericParam], arguments: &[Type]) -> Type {
-    let each = |types: &[Type]| -> Vec<Type> {
-        types
-            .iter()
-            .map(|part| substituted(part, params, arguments))
-            .collect()
-    };
-    match ty {
-        Type::Parameter(id) => params
-            .iter()
-            .position(|param| param.id == *id)
-            .and_then(|position| arguments.get(position))
-            .cloned()
-            .unwrap_or_else(|| ty.clone()),
-        Type::Reference { mutable, pointee } => Type::Reference {
-            mutable: *mutable,
-            pointee: Box::new(substituted(pointee, params, arguments)),
-        },
-        Type::Tuple(parts) => Type::Tuple(each(parts)),
-        Type::Array { element, length } => Type::Array {
-            element: Box::new(substituted(element, params, arguments)),
-            length: length.clone(),
-        },
-        Type::Slice(element) => Type::Slice(Box::new(substituted(element, params, arguments))),
-        Type::Adt(symbol, parts) => Type::Adt(*symbol, each(parts)),
-        Type::Std(std_type, parts) => Type::Std(*std_type, each(parts)),
-        Type::Unit
-        | Type::Never
-        | Type::Bool
-        | Type::Char
-        | Type::Str
-        | Type::Int(_)
-        | Type::Float(_)
-        | Type::Projection { .. }
-        | Type::Function { .. }
-        | Type::TraitObject(_)
-        | Type::Host(_) => ty.clone(),
-    }
-}
-
-/// Whether a value of `ty` is an object of the runtime's that the program changes in place, so
-/// that a mutable reference to one is the object itself.
-pub(crate) fn changed_in_place(ty: &Type) -> bool {
-    matches!(
-        ty,
-        Type::Std(
-            StdType::Box
-                | StdType::Formatter
-                | StdType::String
-                | StdType::Vec
-                | StdType::HashMap
-                | StdType::HashSet
-                | StdType::VecDeque
-                | StdType::BTreeMap
-                | StdType::BTreeSet
-                | StdType::BinaryHeap,
-            _
-        )
-    ) || yielded(ty).is_some()
-}
-
-/// Whether a range of `ty` is the runtime's, which steps through its values: an integer or a
-/// `char`, which the runtime's `RustStep` is.
-fn stepped(ty: &Type) -> bool {
-    matches!(ty, Type::Int(_) | Type::Char)
-}
-
-/// What `ty` yields, where it is an iterator of the standard library's: an adapter, a source, a
-/// slice's or a string's, or a range of integers, which is its own.
-pub(crate) fn yielded(ty: &Type) -> Option<Type> {
-    let Type::Std(std_type, arguments) = ty else {
-        return None;
-    };
-    let first = arguments.first();
-    match std_type {
-        StdType::Iterated(_) | StdType::Iterator | StdType::Peekable => first.cloned(),
-        StdType::SliceIter => first.map(|element| Type::Reference {
-            mutable: false,
-            pointee: Box::new(element.clone()),
-        }),
-        StdType::SliceIterMut => first.map(|element| Type::Reference {
-            mutable: true,
-            pointee: Box::new(element.clone()),
-        }),
-        StdType::Chars | StdType::CharToLowercase | StdType::CharToUppercase => Some(Type::Char),
-        StdType::Range | StdType::RangeInclusive => first.filter(|bound| stepped(bound)).cloned(),
-        // A map's iterators borrow or give up its keys and values, which a borrow of is the
-        // value it borrows.
-        StdType::HashMapIter | StdType::HashMapIntoIter | StdType::BTreeMapRange => {
-            Some(Type::Tuple(arguments.iter().take(2).cloned().collect()))
-        }
-        StdType::MapKeys => first.cloned(),
-        StdType::MapValues => arguments.get(1).cloned(),
-        StdType::Option
-        | StdType::Result
-        | StdType::String
-        | StdType::Vec
-        | StdType::OptionIter
-        | StdType::RangeFrom
-        | StdType::Box
-        | StdType::Rc
-        | StdType::Weak
-        | StdType::Mutex
-        | StdType::MutexGuard
-        | StdType::RwLock
-        | StdType::RwLockReadGuard
-        | StdType::RwLockWriteGuard
-        | StdType::PoisonError
-        | StdType::TryLockError
-        | StdType::Instant
-        | StdType::SystemTime
-        | StdType::SystemTimeError
-        | StdType::DefaultHasher
-        | StdType::RandomState
-        | StdType::BuildHasherDefault
-        | StdType::Cell
-        | StdType::RefCell
-        | StdType::Ref
-        | StdType::RefMut
-        | StdType::MaybeUninit
-        | StdType::ManuallyDrop
-        | StdType::ExitCode
-        | StdType::FmtArguments
-        | StdType::FmtArgument
-        | StdType::ParseIntError
-        | StdType::Utf8Error
-        | StdType::FromUtf8Error
-        | StdType::TryFromIntError
-        | StdType::CharTryFromError
-        | StdType::Duration
-        | StdType::ParseFloatError
-        | StdType::ParseBoolError
-        | StdType::ParseCharError
-        | StdType::Ordering
-        | StdType::Alignment
-        | StdType::AssertKind
-        | StdType::RangeFull
-        | StdType::PhantomData
-        | StdType::Future
-        | StdType::Context
-        | StdType::Waker
-        | StdType::Poll
-        | StdType::Bound
-        | StdType::Cow
-        | StdType::RangeView
-        | StdType::Pin
-        | StdType::VecSplice
-        | StdType::Windows
-        | StdType::Chunks
-        | StdType::CharIndices
-        | StdType::Bytes
-        | StdType::StrSplit
-        | StdType::SplitWhitespace
-        | StdType::Lines
-        | StdType::FmtError
-        | StdType::Formatter
-        | StdType::DebugStruct
-        | StdType::DebugTuple
-        | StdType::DebugList
-        | StdType::DebugSet
-        | StdType::DebugMap
-        | StdType::HashMap
-        | StdType::HashSet
-        | StdType::BTreeMap
-        | StdType::BTreeSet
-        | StdType::VecDeque
-        | StdType::BinaryHeap
-        | StdType::Reverse
-        | StdType::HashEntry(_)
-        | StdType::BTreeEntry(_)
-        | StdType::RangeTo
-        | StdType::RangeToInclusive
-        | StdType::TypeId
-        | StdType::Discriminant => None,
-    }
-}
+use super::{changed_in_place, float, integer, parameter, stepped, yielded};
 
 impl SwiftCodegen<'_> {
     /// Whether `ty` is `Copy`, as far as the standard library tells what its iterators may
@@ -345,6 +123,20 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Result, arguments) => {
                 Runtime::RustResult.ty(self.swift_types(arguments, span)?)
             }
+            // A future is the runtime's, of what it gives; a pin is what it pins, which Swift
+            // never moves.
+            Type::Std(StdType::Future, arguments) => {
+                Runtime::Future.ty(self.swift_types(arguments.get(..1).unwrap_or_default(), span)?)
+            }
+            Type::Std(StdType::Poll, arguments) => {
+                Runtime::Poll.ty(self.swift_types(arguments.get(..1).unwrap_or_default(), span)?)
+            }
+            Type::Std(StdType::Context, _) => Runtime::Context.ty(Vec::new()),
+            Type::Std(StdType::Waker, _) => Runtime::Waker.ty(Vec::new()),
+            Type::Std(StdType::Pin, arguments) => match arguments.first() {
+                Some(pinned) => self.swift_type(pinned, span)?,
+                None => return self.unsupported(span, "a pin of nothing"),
+            },
             Type::Std(StdType::Formatter, _) => Runtime::Formatter.ty(Vec::new()),
             Type::Std(StdType::String, _) => Runtime::RustString.ty(Vec::new()),
             Type::Std(StdType::Vec, arguments) => Runtime::Vec.ty(arguments

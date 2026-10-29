@@ -242,13 +242,17 @@ impl Printer {
     }
 
     fn function(&mut self, function: &Function) {
-        let params: Vec<String> = function.params.iter().map(param_text).collect();
-        let modifiers = if function.is_static { "static " } else { "" };
         let access = if function.body.is_some() {
             "public "
         } else {
             ""
         };
+        self.function_of(function, access);
+    }
+
+    fn function_of(&mut self, function: &Function, access: &str) {
+        let params: Vec<String> = function.params.iter().map(param_text).collect();
+        let modifiers = if function.is_static { "static " } else { "" };
         let signature = format!(
             "{access}{modifiers}func {}{}({}){} -> {}{}",
             identifier(&function.name),
@@ -408,6 +412,15 @@ impl Printer {
                 self.line(&text);
                 self.block(then);
                 self.line("}");
+            }
+            // A local function runs where what declares it does, which Swift infers of a closure
+            // and not of a function.
+            Statement::Local(function) => self.function_of(function, self.isolated()),
+            // The lowering of an async body splits it at each suspension, so none is left.
+            Statement::Suspend { .. } => {
+                self.line(
+                    "Swift.fatalError(\"an async body that was not split where it suspends\")",
+                );
             }
             Statement::Do { label, body, catch } => {
                 let thrown = catch.as_ref().map_or_else(String::new, |catch| {

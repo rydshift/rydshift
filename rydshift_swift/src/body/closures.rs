@@ -18,6 +18,22 @@ use crate::swift::{
 };
 use crate::types::changed_in_place;
 
+/// What a closure or an async block takes by value: each capture's local and the variable its
+/// copy is, and those with glue it owns.
+pub(super) struct Taken<'ir> {
+    copies: Vec<(LocalId, String)>,
+    owned: Vec<Owned<'ir>>,
+}
+
+/// A value with glue a closure took: its local, its variable, the flag that says the closure still
+/// holds it, and its type.
+struct Owned<'ir> {
+    local: LocalId,
+    name: String,
+    flag: String,
+    ty: &'ir Type,
+}
+
 impl<'ir> Lowering<'ir, '_> {
     /// A closure of `ty` with `params` and `body`, which takes `captures` by value. One that owns
     /// a value with glue is the runtime's `Owning`, whose drop drops each of them it still holds,
@@ -41,8 +57,35 @@ impl<'ir> Lowering<'ir, '_> {
                 .error(span, "rydshift: a closure of a type that is no function's");
             return None;
         };
-        // The body reads its copy of what it takes through the local, which goes on being the
-        // local's own outside it.
+        let taken = self.take(captures, span, out)?;
+        let lowered = self.inside(&taken, false, |lowering| {
+            lowering.closure_body(params, body, output, span)
+        });
+        let function = lowered?;
+        if !self.module.owns(owned_types) {
+            return Some(function);
+        }
+        Some(Runtime::Owning.value().call_with(vec![
+            Argument {
+                label: None,
+                value: function,
+            },
+            Argument {
+                label: Some("drop".to_owned()),
+                value: self.owned_drop(&taken, span)?,
+            },
+        ]))
+    }
+
+    /// What a closure or an async block takes by value of `captures`, each copied into a variable
+    /// of its own where it is made, which its body reads through the local, with a flag of each
+    /// that has glue that says the closure still holds it.
+    pub(super) fn take(
+        &mut self,
+        captures: &'ir [Capture],
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<Taken<'ir>> {
         let mut copies = Vec::new();
         let mut owned = Vec::new();
         for capture in captures {
@@ -74,47 +117,68 @@ impl<'ir> Lowering<'ir, '_> {
                     ty: Some(SwiftType::named("Swift", &["Bool"])),
                     value: Some(SwiftExpression::Literal(Literal::Bool(true))),
                 });
-                owned.push((capture.local, name, flag, &capture.value.ty));
+                owned.push(Owned {
+                    local: capture.local,
+                    name,
+                    flag,
+                    ty: &capture.value.ty,
+                });
             }
         }
-        let previous: Vec<(LocalId, Option<String>)> = copies
-            .into_iter()
-            .map(|(local, name)| (local, self.rename(local, name)))
+        Some(Taken { copies, owned })
+    }
+
+    /// Runs `lower` on the body of a closure or async block that took `taken`: its body reads
+    /// each capture through its local and leaves none of the scopes or the loops of the code
+    /// around it, owning nothing a closure around it took; `suspending` where it is async.
+    pub(super) fn inside<T>(
+        &mut self,
+        taken: &Taken<'ir>,
+        suspending: bool,
+        lower: impl FnOnce(&mut Self) -> T,
+    ) -> T {
+        let previous: Vec<(LocalId, Option<String>)> = taken
+            .copies
+            .iter()
+            .map(|(local, name)| (*local, self.rename(*local, name.clone())))
             .collect();
-        // Its body leaves none of the scopes or the loops of the code around it, and owns
-        // nothing a closure around it took.
         let drops = std::mem::take(&mut self.drops);
         let targets = std::mem::take(&mut self.targets);
         let captured = std::mem::replace(
             &mut self.captured,
-            owned
+            taken
+                .owned
                 .iter()
-                .map(|(local, _, flag, _)| (*local, flag.clone()))
+                .map(|owned| (owned.local, owned.flag.clone()))
                 .collect(),
         );
-        let lowered = self.closure_body(params, body, output, span);
+        let outer = std::mem::replace(&mut self.suspending, suspending);
+        let lowered = lower(self);
         self.drops = drops;
         self.targets = targets;
         self.captured = captured;
+        self.suspending = outer;
         for (local, name) in previous.into_iter().rev() {
             self.restore(local, name);
         }
-        let function = lowered?;
-        if !self.module.owns(owned_types) {
-            return Some(function);
-        }
+        lowered
+    }
+
+    /// What drops what a closure or an async block still holds of `taken`, in the order it took
+    /// them.
+    pub(super) fn owned_drop(&self, taken: &Taken<'ir>, span: SpanId) -> Option<SwiftExpression> {
         let mut dropped = Vec::new();
-        for (_, name, flag, ty) in &owned {
-            let glue = self
-                .module
-                .drop_value(ty, SwiftExpression::name(name), span)?;
+        for owned in &taken.owned {
+            let glue =
+                self.module
+                    .drop_value(owned.ty, SwiftExpression::name(&owned.name), span)?;
             dropped.push(vec![Statement::If {
                 condition: Runtime::Live
                     .value()
                     .member("holds")
-                    .call(vec![SwiftExpression::name(flag)]),
+                    .call(vec![SwiftExpression::name(&owned.flag)]),
                 then: std::iter::once(Statement::Assign {
-                    target: SwiftExpression::name(flag),
+                    target: SwiftExpression::name(&owned.flag),
                     value: SwiftExpression::Literal(Literal::Bool(false)),
                 })
                 .chain(glue)
@@ -122,21 +186,12 @@ impl<'ir> Lowering<'ir, '_> {
                 otherwise: None,
             }]);
         }
-        Some(Runtime::Owning.value().call_with(vec![
-            Argument {
-                label: None,
-                value: function,
-            },
-            Argument {
-                label: Some("drop".to_owned()),
-                value: SwiftExpression::Closure {
-                    params: Vec::new(),
-                    throws: Some(panic_type()),
-                    output: SwiftType::unit(),
-                    body: drop_each(dropped),
-                },
-            },
-        ]))
+        Some(SwiftExpression::Closure {
+            params: Vec::new(),
+            throws: Some(panic_type()),
+            output: SwiftType::unit(),
+            body: drop_each(dropped),
+        })
     }
 
     fn closure_body(

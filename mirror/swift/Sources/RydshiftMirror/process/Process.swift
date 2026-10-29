@@ -28,6 +28,14 @@ public enum Process {
     /// Where the entry the conformance runner runs writes the message of a panic that ends it.
     nonisolated(unsafe) static var entryPanicFile: Swift.String?
 
+    /// What a host makes of what an entry gave: a value is itself, and a future is polled with a
+    /// waker that does nothing until it is ready, as a program that blocks on it would.
+    public static func awaited<T>(_ value: T) throws(Panic) {}
+
+    public static func awaited<T>(_ future: Future<T>) throws(Panic) {
+        _ = try future.drive()
+    }
+
     /// Runs `entry` as the conformance runner calls a fixture's entry: the message of a panic
     /// that ends it goes to `panicFile`, so it is read exactly and never mistaken for the
     /// program's own standard error.

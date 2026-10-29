@@ -113,20 +113,7 @@ impl<'ir> Lowering<'ir, '_> {
                 catch: Some(Catch {
                     name: panic.clone(),
                     thrown: panic_type(),
-                    body: vec![
-                        Statement::Expression(Runtime::Panics.value().member("unwinding").call(
-                            vec![
-                                SwiftExpression::Name(panic.clone()),
-                                SwiftExpression::Closure {
-                                    params: Vec::new(),
-                                    throws: Some(panic_type()),
-                                    output: SwiftType::unit(),
-                                    body: unwound,
-                                },
-                            ],
-                        )),
-                        Statement::Throw(SwiftExpression::Name(panic)),
-                    ],
+                    body: self.unwinding_catch(&panic, unwound),
                 }),
             });
         } else {

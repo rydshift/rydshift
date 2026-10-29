@@ -13,6 +13,7 @@ use crate::body::Lowering;
 use crate::items::method_name;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::types::changed_in_place;
 
 /// Whether `ty`, a type behind any references, is text: a `str` or a `String`.
 fn text(ty: &Type) -> bool {
@@ -123,6 +124,28 @@ impl<'ir> Lowering<'ir, '_> {
                         .call(vec![value, SwiftExpression::Metatype(witness)])
                         .tried(),
                 )
+            }
+            // A pin of a `&mut` is the reference: what it pins is read through it, and a `&mut` of
+            // the pin is a reference to the reference, whose value is the one the pin is.
+            StdTraitMethodName::Deref
+                if let Some(Type::Std(StdType::Pin, pinned)) = self_type
+                    && let Some(Type::Reference {
+                        mutable: true,
+                        pointee,
+                    }) = pinned.first() =>
+            {
+                let pin = self.one(arguments, span, out)?;
+                Some(if changed_in_place(pointee) {
+                    pin
+                } else {
+                    pin.member("value")
+                })
+            }
+            StdTraitMethodName::DerefMut
+                if let Some(Type::Std(StdType::Pin, pinned)) = self_type
+                    && let Some(Type::Reference { mutable: true, .. }) = pinned.first() =>
+            {
+                Some(self.one(arguments, span, out)?.member("value"))
             }
             StdTraitMethodName::Deref | StdTraitMethodName::DerefMut
                 if matches!(self_type, Some(Type::Std(StdType::String, _))) =>

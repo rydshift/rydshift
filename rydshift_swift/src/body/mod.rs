@@ -19,6 +19,8 @@ mod operators;
 mod owned;
 pub(crate) mod patterns;
 pub(crate) mod references;
+mod resume;
+mod suspend;
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -27,6 +29,7 @@ use rydshift_ir::symbol::{LocalId, SpanId, SymbolId, TargetId};
 use rydshift_ir::types::Type;
 
 use crate::SwiftCodegen;
+use crate::runtime::{Runtime, panic_type};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::changed_in_place;
 
@@ -69,6 +72,8 @@ pub(crate) struct Lowering<'ir, 'module> {
     /// What the closure being lowered owns of what it took, by the flag that says it still holds
     /// it: a move clears it, and the closure's drop drops what it still holds.
     captured: BTreeMap<LocalId, String>,
+    /// Whether the body being lowered is an async one's, which suspends where it yields.
+    suspending: bool,
 }
 
 impl<'ir, 'module> Lowering<'ir, 'module> {
@@ -83,7 +88,32 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             targets: BTreeMap::new(),
             drops: Vec::new(),
             captured: BTreeMap::new(),
+            suspending: false,
         }
+    }
+
+    /// What a scope's `catch` runs, `cleanup` the destructors it runs while `panic` unwinds
+    /// through it, then the panic goes on. In an async body the drop of its future unwinds it
+    /// too, where a destructor's panic goes on in its place (`Panics.unwound`).
+    pub(crate) fn unwinding_catch(&self, panic: &str, cleanup: Vec<Statement>) -> Vec<Statement> {
+        let arguments = vec![
+            SwiftExpression::Name(panic.to_owned()),
+            SwiftExpression::Closure {
+                params: Vec::new(),
+                throws: Some(panic_type()),
+                output: SwiftType::unit(),
+                body: cleanup,
+            },
+        ];
+        if self.suspending {
+            return vec![Statement::Throw(
+                Runtime::Panics.value().member("unwound").call(arguments),
+            )];
+        }
+        vec![
+            Statement::Expression(Runtime::Panics.value().member("unwinding").call(arguments)),
+            Statement::Throw(SwiftExpression::Name(panic.to_owned())),
+        ]
     }
 
     /// A name for `wanted` that nothing in the function declares yet.

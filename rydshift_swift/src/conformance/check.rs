@@ -94,7 +94,7 @@ fn entries_source(krate: &str, cases: &[(String, String)]) -> String {
     for (module, entry) in cases {
         source.push_str(&format!(
             "        case ({module:?}, {entry:?}):\n            \
-             Process.runEntry({{ () throws(Panic) in _ = try {}.{}.{}.{}() }}, panicFile: arguments[3])\n",
+             Process.runEntry({{ () throws(Panic) in try Process.awaited(try {}.{}.{}.{}()) }}, panicFile: arguments[3])\n",
             quoted(krate),
             ROOT,
             quoted(module),

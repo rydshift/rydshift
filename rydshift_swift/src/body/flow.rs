@@ -262,9 +262,11 @@ impl<'ir> Lowering<'ir, '_> {
         dest: &Dest,
         out: &mut Vec<Statement>,
     ) -> Option<()> {
+        // A variable read only to be discarded is read all the same, which Swift otherwise warns
+        // was never used: what an `.await` is ready with, which a statement discards.
         let effectful = matches!(
             value,
-            SwiftExpression::Try(_) | SwiftExpression::Call { .. }
+            SwiftExpression::Try(_) | SwiftExpression::Call { .. } | SwiftExpression::Name(_)
         );
         match dest {
             Dest::Discard => {

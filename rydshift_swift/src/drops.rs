@@ -107,6 +107,12 @@ impl SwiftCodegen<'_> {
             ) => parts(arguments, visiting),
             // Neither drops what it holds.
             Type::Std(StdType::MaybeUninit | StdType::ManuallyDrop, _) => Glue::Nothing,
+            // A future holds what its body holds across a suspension, which its type names after
+            // what it gives; a pin drops what it pins.
+            Type::Std(StdType::Future, arguments) => {
+                parts(arguments.get(1..).unwrap_or_default(), visiting)
+            }
+            Type::Std(StdType::Pin, arguments) => parts(arguments, visiting),
             Type::Std(std_type, arguments) => match parts(arguments, visiting) {
                 Glue::Nothing => Glue::Nothing,
                 Glue::Runs | Glue::Untranslated(_) | Glue::UntranslatedStd(_) => {
@@ -220,6 +226,14 @@ impl SwiftCodegen<'_> {
                 Some(held) => self.drop_value(held, value.member("value"), span)?,
                 None => Vec::new(),
             },
+            Type::Std(StdType::Pin, arguments) => match arguments.first() {
+                Some(pinned) => self.drop_value(pinned, value, span)?,
+                None => Vec::new(),
+            },
+            // A future suspended unwinds its body from where it stopped.
+            Type::Std(StdType::Future, _) => vec![Statement::Expression(
+                value.member("drop").call(Vec::new()).tried(),
+            )],
             Type::Function { .. } => vec![Statement::Expression(
                 value.member("drop").call(Vec::new()).tried(),
             )],

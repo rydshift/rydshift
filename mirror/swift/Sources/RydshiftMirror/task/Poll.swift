@@ -11,6 +11,14 @@ public enum Poll<T> {
 
     public var isPending: Swift.Bool { !isReady }
 
+    /// What a `Ready` holds, which a pattern reads once it matched one.
+    public var readyValue: T {
+        guard case .ready(let value) = self else {
+            fatalError("rydshift: the value of a `Ready` read from a `Pending`")
+        }
+        return value
+    }
+
     public func map<U>(_ mapper: (T) throws(Panic) -> U) throws(Panic) -> Poll<U> {
         switch self {
         case .ready(let value): return .ready(try mapper(value))

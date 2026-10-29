@@ -212,6 +212,7 @@ pub mod operator_traits;
 // that drop what they consume, trait objects behind pointers
 pub mod async_captures;
 pub mod async_parameter_drops;
+pub mod async_steps;
 pub mod closure_captures;
 pub mod closure_clones;
 pub mod closure_copies;

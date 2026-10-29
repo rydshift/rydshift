@@ -109,12 +109,14 @@ pub enum Declaration {
 }
 
 /// A generic parameter, with the protocol it conforms to.
+#[derive(Clone, Debug)]
 pub struct Generic {
     pub name: String,
     pub conforms: Option<Type>,
 }
 
 /// `left == right` or `left: right`, of a `where` clause.
+#[derive(Clone, Debug)]
 pub struct Requirement {
     pub left: Type,
     pub relation: Relation,
@@ -122,6 +124,7 @@ pub struct Requirement {
 }
 
 /// What a `where` clause requires of its left type.
+#[derive(Clone, Debug)]
 pub enum Relation {
     /// That it is the right one: `==`.
     Same,
@@ -135,6 +138,7 @@ pub struct Case {
     pub fields: Vec<(Option<String>, Type)>,
 }
 
+#[derive(Clone, Debug)]
 pub struct Function {
     pub name: String,
     pub is_static: bool,
@@ -148,6 +152,7 @@ pub struct Function {
     pub body: Option<Vec<Statement>>,
 }
 
+#[derive(Clone, Debug)]
 pub struct Param {
     /// The name a call gives the argument, `None` for one it gives no name: `_`.
     pub label: Option<String>,
@@ -258,6 +263,13 @@ pub enum Statement {
         body: Vec<Statement>,
         catch: Option<Catch>,
     },
+    /// A function of the scope it is declared in, which reads and writes what the scope has.
+    Local(Function),
+    /// Where an async body suspends, until the poll after: `into` is set to that poll's context.
+    /// The lowering of the body splits it here into steps, so none is printed.
+    Suspend {
+        into: String,
+    },
 }
 
 impl Statement {
@@ -277,7 +289,9 @@ impl Statement {
             | Statement::Continue(_)
             | Statement::IfCase { .. }
             | Statement::IfAvailable { .. }
-            | Statement::Do { .. } => false,
+            | Statement::Do { .. }
+            | Statement::Suspend { .. } => false,
+            Statement::Local(_) => true,
         }
     }
 }

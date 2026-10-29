@@ -187,6 +187,7 @@ impl SwiftCodegen<'_> {
             TraitId::Std(StdTrait::Ord) => Runtime::OrdWitness,
             TraitId::Std(StdTrait::Default) => Runtime::DefaultWitness,
             TraitId::Std(StdTrait::Iterator) => Runtime::IteratorWitness,
+            TraitId::Std(StdTrait::Future) => Runtime::FutureWitness,
             TraitId::Std(StdTrait::Hash) => Runtime::HashWitness,
             TraitId::Std(StdTrait::Hasher) => Runtime::HasherWitness,
             TraitId::Std(StdTrait::BuildHasher) => Runtime::BuildHasherWitness,

@@ -13,9 +13,7 @@ use crate::calls::indexing::Access;
 use crate::drops::drop_each;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::throws::{expression_throws, may_leave, may_throw};
-use crate::swift::{
-    Catch, Expression as SwiftExpression, Literal as SwiftLiteral, Statement, Type as SwiftType,
-};
+use crate::swift::{Catch, Expression as SwiftExpression, Literal as SwiftLiteral, Statement};
 use crate::types::yielded;
 
 /// Whether an expression of `ty` has a value to hold, which `()` and `!` do not.
@@ -154,9 +152,12 @@ impl<'ir> Lowering<'ir, '_> {
             } => self.closure(params, body, captures, &expression.ty, span, out),
             ExpressionKind::Closure {
                 kind: ClosureKind::Coroutine,
+                params,
+                body,
+                captures,
                 ..
-            } => self.module.unsupported(Some(span), "a coroutine"),
-            ExpressionKind::Yield(_) => self.module.unsupported(Some(span), "a `yield`"),
+            } => self.coroutine(params, body, captures, &expression.ty, span, out),
+            ExpressionKind::Yield(value) => self.suspended(value, &expression.ty, span, out),
             ExpressionKind::Try {
                 operand,
                 returns,
@@ -338,18 +339,7 @@ impl<'ir> Lowering<'ir, '_> {
             catch: Some(Catch {
                 name: panic.clone(),
                 thrown: panic_type(),
-                body: vec![
-                    Statement::Expression(Runtime::Panics.value().member("unwinding").call(vec![
-                        SwiftExpression::Name(panic.clone()),
-                        SwiftExpression::Closure {
-                            params: Vec::new(),
-                            throws: Some(panic_type()),
-                            output: SwiftType::unit(),
-                            body: drop_each(dropped),
-                        },
-                    ])),
-                    Statement::Throw(SwiftExpression::Name(panic)),
-                ],
+                body: self.unwinding_catch(&panic, drop_each(dropped)),
             }),
         });
         Some(SwiftExpression::Name(name))

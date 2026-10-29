@@ -2,7 +2,7 @@
 //! reading their fields, and the patterns that take them apart.
 
 use rydshift_ir::adt::AdtKind;
-use rydshift_ir::constructor::StdConstructor;
+use rydshift_ir::constructor::{StdConstructor, TaggedVariant};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::pattern::Pattern;
 use rydshift_ir::symbol::{SpanId, SymbolId};
@@ -157,6 +157,8 @@ impl<'ir> Lowering<'ir, '_> {
             StdConstructor::OptionNone => case("none", values, self),
             StdConstructor::ResultOk => case("ok", values, self),
             StdConstructor::ResultErr => case("err", values, self),
+            StdConstructor::Tagged(TaggedVariant::PollReady) => case("ready", values, self),
+            StdConstructor::Tagged(TaggedVariant::PollPending) => case("pending", values, self),
             StdConstructor::FmtError => Some(Runtime::FmtError.value().call(Vec::new())),
             StdConstructor::OrderingLess
             | StdConstructor::OrderingEqual
@@ -290,6 +292,14 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(place.member("errValue")),
                 arguments.get(1).cloned(),
             ),
+            StdConstructor::Tagged(TaggedVariant::PollReady) => (
+                place.clone().member("isReady"),
+                Some(place.member("readyValue")),
+                arguments.first().cloned(),
+            ),
+            StdConstructor::Tagged(TaggedVariant::PollPending) => {
+                (place.member("isPending"), None, None)
+            }
             StdConstructor::OrderingLess
             | StdConstructor::OrderingEqual
             | StdConstructor::OrderingGreater => (

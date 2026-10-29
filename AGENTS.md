@@ -180,6 +180,17 @@ code in the parity suite and the vanilla playground.
   clears, and a call that consumes it drops what it still holds once the call ends
   (`body/closures.rs`); a box of, or a reference to, a function coerced to a `dyn Fn…` wraps it in
   one with nothing to drop (`body/coercions.rs`). Every function and closure throws a `Panic`, and integer arithmetic that Rust checks is the runtime's `Integer<T>`.
+  An async block or `async fn` is the runtime's `Future.stepping` of its body (`body/suspend.rs`),
+  which drops what the block took once the body ends; the body lowers as any does, with a
+  `Suspend` where it yields, and is split there into steps (`body/resume/`): each suspension
+  stores the closure the next poll runs, what follows a construct that holds one is a local
+  function, a loop that holds one runs its iterations without recursing, and a `do` that holds one
+  runs its body and its catch as functions every step inside it enters again, so the drop of a
+  suspended future (`Panic.droppedFuture`) unwinds through the scopes it stopped in, their
+  `catch` handing on a destructor's panic (`Panics.unwound`). The body's locals are the closures'
+  captures, and one declared before it is given a value an optional every read unwraps
+  (`resume/deferred.rs`), as Swift refuses to capture one not yet given a value. A future of the
+  crate's is polled through its `FutureWitness` (`calls/futures.rs`).
   A numeric type's method is the member of the runtime's `Integer<T>` or `Floating<T>` that Rust's
   name is in camel case (`calls/numbers.rs`), and a float's math that Rust asks the C library for
   is asked of the platform's, through the runtime's `RustFloat` (`num/float/Libm.swift`).
@@ -251,7 +262,9 @@ code in the parity suite and the vanilla playground.
   `RandomState` hashes with SipHash-1-3 keyed as Rust's is; a `VecDeque` is a ring, and its
   sorts, selection, `BinaryHeap` and B-tree (`slice/sort/`, `collections/`) are ports of Rust's,
   held to the same oracles as `mirror/typescript`'s, the B-tree's drops made with the glue a
-  collection is made with (`EntryDrops`); its `Formatter` writes to a sink as Rust's does, and a float
+  collection is made with (`EntryDrops`); its `Future` (`future/`) steps its body once per poll,
+  and its `Poll`, `Waker` and `Context` are Rust's (`task/`); its `Formatter` writes to a sink as
+  Rust's does, and a float
   as Rust's does (`num/float/`): the shortest digits from Swift's own, of two as near the one
   further from zero, and every rounding on the float's exact decimal expansion
   (`Decimal.swift`); its `char/UnicodeTables.swift` is generated beside

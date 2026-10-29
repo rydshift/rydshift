@@ -6,6 +6,15 @@
 public enum Resumption {
     case polled(Context)
     case dropped
+
+    /// The poll's context, or, where the future is dropped, the unwinding of the body from where
+    /// it stopped.
+    public func polled() throws(Panic) -> Context {
+        switch self {
+        case .polled(let context): return context
+        case .dropped: throw Panic.droppedFuture
+        }
+    }
 }
 
 public final class Future<Output> {
@@ -115,4 +124,12 @@ public final class Future<Output> {
             }
         }
     }
+}
+
+/// The impl of `Future` of a type of the program's: its `poll`, on the pinned value, which a pin
+/// of a `&mut` is.
+public protocol FutureWitness {
+    associatedtype Value
+    associatedtype Output
+    static func poll(_ future: MutRef<Value>, _ context: Context) throws(Panic) -> Poll<Output>
 }
