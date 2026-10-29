@@ -1,4 +1,5 @@
-//! Whether code can throw: a `do` whose body cannot has a `catch` Swift warns of.
+//! Whether code can throw, where a `do` whose body cannot has a `catch` Swift warns of, and
+//! whether it can leave what it is in.
 
 use super::{Expression, Statement};
 
@@ -6,6 +7,37 @@ use super::{Expression, Statement};
 /// called, which is a `try` of its own.
 pub fn may_throw(statements: &[Statement]) -> bool {
     statements.iter().any(statement_throws)
+}
+
+/// Whether running `statements` can leave them other than at their end or by throwing: by a
+/// `return`, or a `break` or `continue`, which a loop of their own may hold. A closure's body
+/// leaves only itself.
+pub fn may_leave(statements: &[Statement]) -> bool {
+    statements.iter().any(statement_leaves)
+}
+
+fn statement_leaves(statement: &Statement) -> bool {
+    match statement {
+        Statement::Return(_) | Statement::Break(_) | Statement::Continue(_) => true,
+        Statement::Let { .. }
+        | Statement::Var { .. }
+        | Statement::Expression(_)
+        | Statement::Assign { .. }
+        | Statement::Throw(_) => false,
+        Statement::If {
+            then, otherwise, ..
+        } => may_leave(then) || otherwise.as_deref().is_some_and(may_leave),
+        Statement::Loop { body, .. }
+        | Statement::ForIn { body, .. }
+        | Statement::WhileLet { body, .. } => may_leave(body),
+        Statement::IfCase { then, .. } => may_leave(then),
+        Statement::IfAvailable {
+            then, otherwise, ..
+        } => may_leave(then) || may_leave(otherwise),
+        Statement::Do { body, catch, .. } => {
+            may_leave(body) || catch.as_ref().is_some_and(|catch| may_leave(&catch.body))
+        }
+    }
 }
 
 fn statement_throws(statement: &Statement) -> bool {

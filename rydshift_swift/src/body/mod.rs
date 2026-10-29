@@ -258,7 +258,8 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             SwiftExpression::Literal(_)
                 | SwiftExpression::Typed { .. }
                 | SwiftExpression::Implicit(_)
-        ) || matches!(value, SwiftExpression::Name(name) if self.held.contains(name))
+        ) || matches!(value, SwiftExpression::Tuple(parts) if parts.is_empty())
+            || matches!(value, SwiftExpression::Name(name) if self.held.contains(name))
     }
 
     /// The static member a constant or a static of the crate is.

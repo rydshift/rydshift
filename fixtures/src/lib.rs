@@ -163,6 +163,7 @@ pub mod drop_scopes;
 pub mod drop_moves;
 
 // Drops of values held as operands, and of the value an assignment replaces
+pub mod drop_operand_panics;
 pub mod drop_operands;
 
 // Operands keep the value they had when they were evaluated
