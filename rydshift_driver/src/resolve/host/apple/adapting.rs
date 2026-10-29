@@ -7,7 +7,7 @@ use rustc_span::Span;
 use rydshift_ir::call::{Call, CallItem};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::host::swift::{
-    Conversion, Isolation, Operand, SwiftCall, SwiftHostType, SwiftOperation,
+    Completion, Conversion, Isolation, Operand, SwiftCall, SwiftHostType, SwiftOperation,
 };
 use rydshift_ir::host::{HostCall, HostPlatform};
 use rydshift_ir::item::Param;
@@ -187,6 +187,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             isolation: Isolation::MainActor,
             availability: adapting.availability,
             module: adapting.module,
+            completion: Completion::Returned,
         })
     }
 

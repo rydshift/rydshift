@@ -2,8 +2,9 @@ import XCTest
 
 /// The SwiftUI app, driven through its interface on the Mac, iOS and Mac Catalyst: each press of
 /// the button counts into a label, the toggle's state is shown beside it, what is typed into the
-/// field is greeted by another label, and each row of the list keeps its toggle's state as rows
-/// are put before it and taken away.
+/// field is greeted by another label, each row of the list keeps its toggle's state as rows are put
+/// before it and taken away, and Rust's futures run: one while the window is shown, and one a
+/// button spawns.
 final class PlaygroundTests: XCTestCase {
     @MainActor
     private func launched() -> XCUIApplication {
@@ -91,5 +92,14 @@ final class PlaygroundTests: XCTestCase {
         press(name)
         name.typeText("Ada")
         shows(app.staticTexts["greeting"], "Hello, Ada")
+    }
+
+    @MainActor
+    func testFuturesRun() {
+        let app = launched()
+        shows(app.staticTexts["waited"], "Waited: 1")
+        shows(app.staticTexts["spawned"], "Spawned: waiting")
+        press(app.buttons["spawn"])
+        shows(app.staticTexts["spawned"], "Spawned: done")
     }
 }

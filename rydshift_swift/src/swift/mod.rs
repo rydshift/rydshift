@@ -315,6 +315,8 @@ pub enum Expression {
     },
     /// `try value`.
     Try(Box<Expression>),
+    /// `await value`.
+    Await(Box<Expression>),
     Literal(Literal),
     Binary {
         operator: &'static str,
@@ -366,6 +368,12 @@ pub enum Expression {
     },
     Closure {
         params: Vec<(String, Type)>,
+        throws: Option<Type>,
+        output: Type,
+        body: Vec<Statement>,
+    },
+    /// A closure of no parameters that awaits what it calls: `{ () async throws(T) -> O in .. }`.
+    Asynchronous {
         throws: Option<Type>,
         output: Type,
         body: Vec<Statement>,

@@ -1,7 +1,6 @@
 //! What a call of a binding newer than the oldest version the build runs on gives, made where
 //! Swift knows the platform has it, and the token that proves the platform does.
 
-use rydshift_ir::expression::Expression;
 use rydshift_ir::host::swift::{Availability, Since, SwiftCall};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -18,28 +17,28 @@ impl Lowering<'_, '_> {
         &mut self,
         lowered: Lowered,
         call: &SwiftCall,
-        expression: &Expression,
+        ty: &Type,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let platform = self.module.context.program.platform;
         let Some(version) = self.module.newer(call.availability) else {
-            return self.finished(lowered, &call.output, &expression.ty, span, out);
+            return self.finished(lowered, call, ty, span, out);
         };
         let mut then = Vec::new();
         // A call that gives `()` is run for what it does, and nothing carries its value out.
-        let given = if expression.ty == Type::Unit {
-            self.finished(lowered, &call.output, &expression.ty, span, &mut then)?;
+        let given = if *ty == Type::Unit {
+            self.finished(lowered, call, ty, span, &mut then)?;
             SwiftExpression::Tuple(Vec::new())
         } else {
-            let swift_type = self.named_ty(&expression.ty, span)?;
+            let swift_type = self.named_ty(ty, span)?;
             let name = self.fresh("available");
             out.push(Statement::Let {
                 name: name.clone(),
                 ty: Some(swift_type),
                 value: None,
             });
-            let value = self.finished(lowered, &call.output, &expression.ty, span, &mut then)?;
+            let value = self.finished(lowered, call, ty, span, &mut then)?;
             then.push(Statement::Assign {
                 target: SwiftExpression::name(&name),
                 value,

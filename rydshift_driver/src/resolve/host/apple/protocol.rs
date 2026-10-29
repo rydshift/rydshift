@@ -328,7 +328,8 @@ impl<'tcx> Resolver<'tcx> {
                     | SwiftHostType::Existential { .. }
                     | SwiftHostType::Structure { .. }
                     | SwiftHostType::Error
-                    | SwiftHostType::Opaque { .. },
+                    | SwiftHostType::Opaque { .. }
+                    | SwiftHostType::Pending { .. },
                 )
                 | None => {
                     let Some(label) = labels.next() else {

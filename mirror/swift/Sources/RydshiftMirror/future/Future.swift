@@ -73,6 +73,40 @@ public final class Future<Output> {
         Future(ready: value)
     }
 
+    /// A future of `value`, of the program's, whose `Future` is `witness`'s: each poll polls the
+    /// value, which `dropping` drops once it is ready, as an executor drops what it ran, or with
+    /// the future.
+    public static func polling<W: FutureWitness>(
+        _ witness: W.Type,
+        _ value: W.Value,
+        dropping: @escaping (W.Value) throws(Panic) -> Void
+    ) -> Future<Output> where W.Output == Output {
+        var held = value
+        var live = true
+        let drop = { () throws(Panic) in
+            if live {
+                live = false
+                try dropping(held)
+            }
+        }
+        return Future({ (resumed: Resumption) throws(Panic) -> Poll<Output> in
+            guard case .polled(let context) = resumed else {
+                try drop()
+                return .pending
+            }
+            let polled: Poll<Output>
+            do throws(Panic) {
+                polled = try W.poll(MutRef(get: { held }, set: { written in held = written }), context)
+            } catch let panic {
+                throw Panics.unwound(panic, drop)
+            }
+            if polled.isReady {
+                try drop()
+            }
+            return polled
+        }, dropUnstarted: drop)
+    }
+
     /// `Future::poll`: the body stepped to where it next suspends, or to its end.
     public func poll(_ context: Context) throws(Panic) -> Poll<Output> {
         if finished {
@@ -110,17 +144,6 @@ public final class Future<Output> {
         } catch let panic {
             if !panic.dropped {
                 throw panic
-            }
-        }
-    }
-
-    /// What a program that blocks on the future gives: it polled with a waker that does nothing
-    /// until it is ready.
-    public func drive() throws(Panic) -> Output {
-        let context = Context(fromWaker: Waker.noop)
-        while true {
-            if case .ready(let value) = try poll(context) {
-                return value
             }
         }
     }

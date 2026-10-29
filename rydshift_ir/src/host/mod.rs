@@ -74,6 +74,7 @@ impl HostType {
         match self {
             Self::Web(web::WebType::Runtime { arguments, .. })
             | Self::Swift(swift::SwiftHostType::Structure { arguments, .. }) => arguments,
+            Self::Swift(swift::SwiftHostType::Pending { output }) => std::slice::from_ref(output),
             Self::Web(
                 web::WebType::Interface(_) | web::WebType::Value | web::WebType::Function,
             )
@@ -82,12 +83,17 @@ impl HostType {
     }
 
     /// The same platform type over what `map` makes of each of its arguments.
-    pub fn map_arguments(&self, map: impl FnMut(&Type) -> Type) -> Self {
+    pub fn map_arguments(&self, mut map: impl FnMut(&Type) -> Type) -> Self {
         match self {
+            Self::Swift(swift::SwiftHostType::Pending { output }) => {
+                Self::Swift(swift::SwiftHostType::Pending {
+                    output: map(output),
+                })
+            }
             Self::Web(web::WebType::Runtime { class, arguments }) => {
                 Self::Web(web::WebType::Runtime {
                     class: *class,
-                    arguments: arguments.iter().map(map).collect(),
+                    arguments: arguments.iter().map(&mut map).collect(),
                 })
             }
             Self::Swift(swift::SwiftHostType::Structure {
@@ -98,7 +104,7 @@ impl HostType {
             }) => Self::Swift(swift::SwiftHostType::Structure {
                 path: path.clone(),
                 availability: *availability,
-                arguments: arguments.iter().map(map).collect(),
+                arguments: arguments.iter().map(&mut map).collect(),
                 built: built.clone(),
             }),
             Self::Web(

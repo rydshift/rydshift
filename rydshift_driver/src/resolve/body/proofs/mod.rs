@@ -84,6 +84,9 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
         let mut supertraits = Vec::new();
         let mut layouts = None;
         let source = match select_impl(tcx, self.typing_env, selected) {
+            Some(SelectedImpl::Impl { impl_id, .. }) if self.resolver.is_pending_impl(impl_id) => {
+                ProofSource::Builtin
+            }
             Some(SelectedImpl::Impl { impl_id, arguments }) if self.resolver.is_user(impl_id) => {
                 type_arguments.extend(arguments.types().map(|ty| self.ty(ty, span)));
                 layouts = Some(self.resolver.layout_site(

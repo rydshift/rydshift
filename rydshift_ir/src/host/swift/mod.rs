@@ -258,6 +258,10 @@ pub enum SwiftHostType {
     /// A value of a type only the platform knows, which is each protocol here: `some View` of
     /// what SwiftUI gives, and of what Rust gives back as `impl View`.
     Opaque { protocols: Vec<SwiftPath> },
+    /// What an operation Swift awaits gives, as a Rust future: the runtime's `Future` of it, which
+    /// starts the operation as a task of the main actor's on its first poll and cancels it where it
+    /// is dropped first.
+    Pending { output: Type },
 }
 
 impl SwiftHostType {
@@ -272,7 +276,8 @@ impl SwiftHostType {
             | Self::Platform
             | Self::MainThread
             | Self::Available(_)
-            | Self::Opaque { .. } => None,
+            | Self::Opaque { .. }
+            | Self::Pending { .. } => None,
         }
     }
 }
@@ -291,6 +296,16 @@ pub struct SwiftCall {
     /// The module that declares the operation, where it is not the module of its type: Swift
     /// finds a member only where its file imports the module that declares it.
     pub module: Option<String>,
+    pub completion: Completion,
+}
+
+/// How an operation gives what it gives.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum Completion {
+    /// The call gives it.
+    Returned,
+    /// Swift awaits it: the binding gives a `Pending` of it, whose first poll starts the call.
+    Awaited,
 }
 
 /// What a parameter of a binding is to its operation.
@@ -418,6 +433,9 @@ pub enum Conversion {
     /// Content a result builder takes, of a type a protocol with builders bounds: handed as a
     /// closure that gives it as the builder makes it of Rust's tuples and `()`, once Rust made it.
     Built(conformance::BuilderTypes),
+    /// A Rust future, of a type parameter `Future` bounds: handed as the runtime's future of what
+    /// it gives, which drops it once it is ready.
+    Future,
     /// A closure the platform calls, `Box<dyn FnMut(A) -> R>`: how each argument comes to Rust
     /// and what it gives goes back, and when the platform calls it.
     Callback {

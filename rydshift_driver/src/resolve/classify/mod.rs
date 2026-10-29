@@ -264,8 +264,14 @@ pub fn classify(
     }
     let mut platform = BTreeMap::new();
     for def in tcx.hir_body_owners() {
-        // A binding's body is the platform's operation, and nothing of it is translated.
-        if resolver.is_binding(tcx.typeck_root_def_id(def.to_def_id())) {
+        // A binding's body is the platform's operation, and the poll and the drop of a future of
+        // what Swift awaits are the runtime's: nothing of them is translated.
+        let root = tcx.typeck_root_def_id(def.to_def_id());
+        if resolver.is_binding(root)
+            || tcx
+                .opt_parent(root)
+                .is_some_and(|parent| resolver.is_pending_impl(parent))
+        {
             continue;
         }
         let scanned = scan_body(tcx, def);

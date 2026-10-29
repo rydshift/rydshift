@@ -223,6 +223,7 @@ fn read_of(expression: Expression, names: &BTreeSet<String>) -> Expression {
             arguments: arguments(given),
         },
         Expression::Try(value) => Expression::Try(boxed(value)),
+        Expression::Await(value) => Expression::Await(boxed(value)),
         Expression::Binary { operator, lhs, rhs } => Expression::Binary {
             operator,
             lhs: boxed(lhs),
@@ -259,6 +260,15 @@ fn read_of(expression: Expression, names: &BTreeSet<String>) -> Expression {
             body,
         } => Expression::Closure {
             params,
+            throws,
+            output,
+            body: statements_of(body, names),
+        },
+        Expression::Asynchronous {
+            throws,
+            output,
+            body,
+        } => Expression::Asynchronous {
             throws,
             output,
             body: statements_of(body, names),

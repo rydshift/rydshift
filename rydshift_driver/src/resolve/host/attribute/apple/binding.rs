@@ -3,7 +3,7 @@
 
 use rustc_span::Span;
 use rydshift_ir::host::swift::{
-    Access, Availability, Delivery, Detection, Isolation, is_identifier,
+    Access, Availability, Completion, Delivery, Detection, Isolation, is_identifier,
 };
 
 use super::AppleItem;
@@ -29,6 +29,8 @@ pub(in crate::resolve) struct AppleBinding {
     /// The labels of the arguments whose floats are CoreGraphics' `CGFloat` inside an optional
     /// or an array, where Swift converts none of them itself.
     pub measured: Vec<String>,
+    /// Whether Swift awaits it, which the binding gives a `Pending` of.
+    pub completion: Completion,
 }
 
 /// A name as Swift writes it with its labels, `components(separatedBy:)`: each `None` a `_`.
@@ -96,10 +98,15 @@ impl Resolver<'_> {
         let mut adapt = None;
         let mut builders = Vec::new();
         let mut measured = Vec::new();
+        let mut completion = Completion::Returned;
         for entry in entries {
             let read = match (entry.key.as_str(), &entry.value) {
                 ("throws", Value::Word) => {
                     throws = true;
+                    continue;
+                }
+                ("async", Value::Word) => {
+                    completion = Completion::Awaited;
                     continue;
                 }
                 ("available", Value::Text(text)) => {
@@ -286,6 +293,29 @@ impl Resolver<'_> {
                 return None;
             }
         };
+        // Swift awaits a call or a read, and nothing that is the value itself.
+        let awaitable = match &operation {
+            AppleOperation::Initializer(_)
+            | AppleOperation::Method(_)
+            | AppleOperation::StaticMethod(_)
+            | AppleOperation::Function { .. } => true,
+            AppleOperation::Property { access, .. }
+            | AppleOperation::StaticProperty { access, .. }
+            | AppleOperation::Subscript { access, .. } => *access == Access::Get,
+            AppleOperation::Upcast
+            | AppleOperation::Downcast
+            | AppleOperation::Identical
+            | AppleOperation::Identity
+            | AppleOperation::Detect(_)
+            | AppleOperation::DetectAvailable => false,
+        };
+        if completion == Completion::Awaited && !awaitable {
+            self.error(
+                span,
+                "rydshift: `async` is said of what Swift awaits: a call, or a property or a subscript read",
+            );
+            return None;
+        }
         Some(AppleItem::Binding(AppleBinding {
             operation,
             throws,
@@ -295,6 +325,7 @@ impl Resolver<'_> {
             delivery,
             builders,
             measured,
+            completion,
         }))
     }
 

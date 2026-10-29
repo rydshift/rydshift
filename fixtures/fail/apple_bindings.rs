@@ -239,4 +239,24 @@ impl Looping {
         let _ = block;
         match self.absent {}
     }
+
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "load()", async))]
+    pub fn load(&self) -> String {
+    //~^ ERROR rydshift: a binding Swift awaits gives `Pending` of what the operation gives
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "perform(_:)", async, callback = "during"))]
+    pub fn awaited_during(&self, block: Box<dyn FnMut()>) -> Pending<()> {
+    //~^ ERROR rydshift: a binding Swift awaits calls its closure later, on the main thread: `callback = "main"`
+        let _ = block;
+        match self.absent {}
+    }
+}
+
+/// What an operation Swift awaits gives.
+#[cfg_attr(rydshift, rydshift_tool::apple(pending))]
+pub struct Pending<T> {
+    pub absent: Absent,
+    pub gives: PhantomData<T>,
 }

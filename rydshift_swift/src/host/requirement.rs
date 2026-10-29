@@ -187,7 +187,8 @@ impl<'ir> Lowering<'ir, '_> {
                     | SwiftHostType::Structure { .. }
                     | SwiftHostType::Error
                     | SwiftHostType::Available(_)
-                    | SwiftHostType::Opaque { .. },
+                    | SwiftHostType::Opaque { .. }
+                    | SwiftHostType::Pending { .. },
                 )
                 | HostType::Web(_) => return self.no_token(span),
             },

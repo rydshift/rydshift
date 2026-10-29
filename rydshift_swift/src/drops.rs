@@ -4,6 +4,8 @@
 //! Once one panics, the rest run as the panic unwinds (`drop_each`, and the runtime's `dropAll`).
 
 use rydshift_ir::adt::{Adt, AdtKind};
+use rydshift_ir::host::HostType;
+use rydshift_ir::host::swift::SwiftHostType;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Captures, Type};
@@ -130,8 +132,23 @@ impl SwiftCodegen<'_> {
             | Type::Slice(_)
             | Type::Parameter(_)
             | Type::Projection { .. }
-            | Type::TraitObject(_)
-            | Type::Host(_) => Glue::Nothing,
+            | Type::TraitObject(_) => Glue::Nothing,
+            // A future of what Swift awaits cancels its task; any other value of the platform's
+            // is Swift's to release.
+            Type::Host(host) => match host.as_ref() {
+                HostType::Swift(SwiftHostType::Pending { .. }) => Glue::Runs,
+                HostType::Swift(
+                    SwiftHostType::Class { .. }
+                    | SwiftHostType::Existential { .. }
+                    | SwiftHostType::Structure { .. }
+                    | SwiftHostType::Error
+                    | SwiftHostType::Platform
+                    | SwiftHostType::MainThread
+                    | SwiftHostType::Available(_)
+                    | SwiftHostType::Opaque { .. },
+                )
+                | HostType::Web(_) => Glue::Nothing,
+            },
             // A closure that owns a value with glue, and a `dyn Fn…`, is the runtime's `Owning`,
             // which drops what it owns.
             Type::Function { captures, .. } => match captures {
@@ -230,10 +247,21 @@ impl SwiftCodegen<'_> {
                 Some(pinned) => self.drop_value(pinned, value, span)?,
                 None => Vec::new(),
             },
-            // A future suspended unwinds its body from where it stopped.
+            // A future suspended unwinds its body from where it stopped, and one of what Swift
+            // awaits cancels its task.
             Type::Std(StdType::Future, _) => vec![Statement::Expression(
                 value.member("drop").call(Vec::new()).tried(),
             )],
+            Type::Host(host)
+                if matches!(
+                    host.as_ref(),
+                    HostType::Swift(SwiftHostType::Pending { .. })
+                ) =>
+            {
+                vec![Statement::Expression(
+                    value.member("drop").call(Vec::new()).tried(),
+                )]
+            }
             Type::Function { .. } => vec![Statement::Expression(
                 value.member("drop").call(Vec::new()).tried(),
             )],

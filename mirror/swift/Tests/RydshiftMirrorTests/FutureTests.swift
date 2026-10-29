@@ -74,7 +74,7 @@ final class Stepped {
 
 @Test func aReadyFutureGivesItsValueOnce() throws {
     let ready = Future.ready(Int32(3))
-    #expect(try ready.drive() == 3)
+    #expect(try ready.poll(Context(fromWaker: Waker.noop)).readyValue == 3)
     #expect(throws: Panic.self) { try ready.poll(Context(fromWaker: Waker.noop)) }
 }
 
@@ -134,4 +134,38 @@ final class Owning {
     #expect(try panicking.poll(context).isPending)
     #expect(throws: Panic.self) { try panicking.poll(context) }
     #expect(panicked.events == ["started", "owned dropped"])
+}
+
+/// A future of the program's that is ready on its second poll, counting its polls in its value.
+enum Counting: FutureWitness {
+    typealias Value = Int32
+    typealias Output = Int32
+
+    static func poll(_ future: MutRef<Int32>, _ context: Context) throws(Panic) -> Poll<Int32> {
+        future.value += 1
+        return future.value >= 2 ? .ready(future.value) : .pending
+    }
+}
+
+@Test func aPolledValueIsDroppedOnceItIsReady() throws {
+    var dropped: [Int32] = []
+    let future = Future.polling(Counting.self, 0, dropping: { (value: Int32) throws(Panic) in dropped.append(value) })
+    let context = Context(fromWaker: Waker.noop)
+    #expect(try future.poll(context).isPending)
+    #expect(dropped.isEmpty)
+    #expect(try future.poll(context).readyValue == 2)
+    #expect(dropped == [2])
+    try future.drop()
+    #expect(dropped == [2])
+}
+
+@Test func aPolledValueIsDroppedWithItsFuture() throws {
+    var dropped: [Int32] = []
+    let started = Future.polling(Counting.self, 0, dropping: { (value: Int32) throws(Panic) in dropped.append(value) })
+    #expect(try started.poll(Context(fromWaker: Waker.noop)).isPending)
+    try started.drop()
+    #expect(dropped == [1])
+    let unstarted = Future.polling(Counting.self, 5, dropping: { (value: Int32) throws(Panic) in dropped.append(value) })
+    try unstarted.drop()
+    #expect(dropped == [1, 5])
 }

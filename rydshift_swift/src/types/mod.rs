@@ -3,6 +3,8 @@
 mod written;
 
 use rydshift_ir::generics::{GenericParam, GenericParamId};
+use rydshift_ir::host::HostType;
+use rydshift_ir::host::swift::SwiftHostType;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::{FloatType, IntType, Type};
 
@@ -117,6 +119,8 @@ pub(crate) fn changed_in_place(ty: &Type) -> bool {
     ) || yielded(ty).is_some()
         // A pin is what it pins, which an object of the runtime's is in place.
         || matches!(ty, Type::Std(StdType::Pin, pinned) if pinned.first().is_some_and(changed_in_place))
+        // What Swift awaits is the runtime's future.
+        || matches!(ty, Type::Host(host) if matches!(host.as_ref(), HostType::Swift(SwiftHostType::Pending { .. })))
 }
 
 /// Whether a range of `ty` is the runtime's, which steps through its values: an integer or a

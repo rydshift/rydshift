@@ -26,6 +26,9 @@ pub mod keyed;
 pub mod notifications;
 #[cfg(feature = "swiftui")]
 pub mod swiftui;
+pub mod task;
+#[cfg(feature = "swiftui")]
+pub mod tasked;
 #[cfg(feature = "foundation")]
 pub mod timers;
 #[cfg(feature = "uikit")]

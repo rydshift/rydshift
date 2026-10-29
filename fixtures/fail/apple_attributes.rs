@@ -117,4 +117,21 @@ impl Text {
     pub fn unnamed(&self) {
         match self.absent {}
     }
+
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "length", set, async))]
+    //~^ ERROR rydshift: `async` is said of what Swift awaits: a call, or a property or a subscript read
+    pub fn awaited_write(&self, length: i64) {
+        let _ = length;
+        match self.absent {}
+    }
+}
+
+/// What Swift awaits gives what its one type parameter is.
+#[cfg_attr(rydshift, rydshift_tool::apple(pending))]
+pub struct Unparameterized {
+    pub absent: Absent,
+}
+
+pub fn unparameterized(pending: Unparameterized) { //~ ERROR rydshift: a `pending` struct gives what its one type parameter is
+    let _ = pending; //~ ERROR rydshift: a `pending` struct gives what its one type parameter is
 }

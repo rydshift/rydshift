@@ -140,6 +140,7 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 return None;
             }
+            Conversion::Future => return self.future_elsewhere(span),
         })
     }
 
@@ -245,7 +246,16 @@ impl<'ir> Lowering<'ir, '_> {
                     .error(span, "rydshift: the platform gives a binding no closure");
                 return None;
             }
+            Conversion::Future => return self.future_elsewhere(span),
         })
+    }
+
+    fn future_elsewhere<T>(&self, span: SpanId) -> Option<T> {
+        self.module.error(
+            span,
+            "rydshift: a Rust future crosses to the platform only as a binding's argument",
+        );
+        None
     }
 
     /// The Swift type of what `conversion` makes of a value of the Rust type `ty` for Swift.
@@ -282,6 +292,7 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 self.platform_type(inner, value, span)?
             }
+            Conversion::Future => return self.future_elsewhere(span),
             Conversion::Built(builder) => SwiftType::Function {
                 params: Vec::new(),
                 throws: None,

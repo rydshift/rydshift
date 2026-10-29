@@ -6,11 +6,12 @@ use rustc_middle::ty::{FloatTy, Ty, TyKind, Unnormalized};
 use rustc_span::Span;
 use rydshift_ir::host::swift::conformance::ConformanceKind;
 use rydshift_ir::host::swift::{Conversion, Isolation, SwiftHostType, SwiftPath};
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::{StdTrait, StdType};
 
 use crate::resolve::body::BodyResolver;
 use crate::resolve::host::attribute::{AppleItem, HostItem};
 use crate::resolve::paths::std_path;
+use crate::resolve::selection::std_trait_def;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     /// The Apple type `ty` is, where it is one.
@@ -86,7 +87,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     | SwiftHostType::Platform
                     | SwiftHostType::MainThread
                     | SwiftHostType::Available(_)
-                    | SwiftHostType::Opaque { .. },
+                    | SwiftHostType::Opaque { .. }
+                    | SwiftHostType::Pending { .. },
                 )
                 | None => None,
             }
@@ -131,6 +133,69 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         match ty.kind() {
             TyKind::Adt(adt, args)
                 if StdType::parse(&std_path(tcx, adt.did())) == Some(StdType::Option) =>
+            {
+                args.types().next()
+            }
+            _ => None,
+        }
+    }
+
+    /// Whether the binding `def_id` declares the parameter at `index` of a type parameter
+    /// `Future` bounds: a Rust future, handed as the runtime's future of what it gives.
+    pub(super) fn declares_future(&self, def_id: DefId, index: usize) -> bool {
+        self.resolver
+            .declared_generic(def_id, Some(index))
+            .is_some_and(|declared| self.bounded_by_future(def_id, declared))
+    }
+
+    /// Whether the closure the binding `def_id` takes at `index`, `Box<dyn FnMut(..) -> F>`, is
+    /// declared to give `F`, a type parameter `Future` bounds.
+    pub(super) fn declares_future_output(&self, def_id: DefId, index: usize) -> bool {
+        let tcx = self.resolver.tcx;
+        let Some(TyKind::Adt(_, args)) = self
+            .resolver
+            .declared_generic(def_id, Some(index))
+            .map(|declared| *declared.kind())
+        else {
+            return false;
+        };
+        let Some(TyKind::Dynamic(predicates, ..)) = args.types().next().map(|held| *held.kind())
+        else {
+            return false;
+        };
+        predicates
+            .projection_bounds()
+            .filter_map(|projection| {
+                tcx.instantiate_bound_regions_with_erased(projection)
+                    .term
+                    .as_type()
+            })
+            .any(|output| self.bounded_by_future(def_id, output))
+    }
+
+    /// Whether `declared`, a type of the binding `def_id`'s signature, is a type parameter
+    /// `Future` bounds.
+    fn bounded_by_future(&self, def_id: DefId, declared: Ty<'tcx>) -> bool {
+        let tcx = self.resolver.tcx;
+        let TyKind::Param(param) = declared.kind() else {
+            return false;
+        };
+        let future = std_trait_def(tcx, StdTrait::Future);
+        tcx.param_env(def_id)
+            .caller_bounds()
+            .filter_map(|clause| clause.as_trait_clause())
+            .map(|clause| tcx.instantiate_bound_regions_with_erased(clause))
+            .any(|clause| {
+                Some(clause.def_id()) == future
+                    && matches!(clause.self_ty().kind(), TyKind::Param(bounded) if bounded == param)
+            })
+    }
+
+    /// `T` of `Pending<T>`, what an operation Swift awaits gives.
+    pub(super) fn awaited_of(&self, ty: Ty<'tcx>) -> Option<Ty<'tcx>> {
+        match ty.kind() {
+            TyKind::Adt(_, args)
+                if matches!(self.apple_type(ty), Some(SwiftHostType::Pending { .. })) =>
             {
                 args.types().next()
             }

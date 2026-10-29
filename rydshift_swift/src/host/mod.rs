@@ -9,6 +9,7 @@ mod call;
 mod callback;
 mod conversion;
 mod direct;
+mod future;
 mod requirement;
 
 pub(crate) use adapter::ADAPT;
@@ -72,6 +73,10 @@ impl SwiftCodegen<'_> {
             SwiftHostType::Platform => SwiftType::named(APPLE, &["Platform"]),
             SwiftHostType::MainThread => SwiftType::named(APPLE, &["MainThread"]),
             SwiftHostType::Available(_) => SwiftType::named(APPLE, &["Available"]),
+            // What Swift awaits is the runtime's future of it.
+            SwiftHostType::Pending { output } => {
+                crate::runtime::Runtime::Future.ty(vec![self.swift_type(output, span)?])
+            }
         })
     }
 

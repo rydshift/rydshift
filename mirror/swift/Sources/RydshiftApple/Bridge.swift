@@ -106,6 +106,21 @@ public enum Bridge {
         fatalError("an availability token was made where what it proves is not")
     }
 
+    /// What a call Swift awaits that throws gives, as `Result<T, Error>` of what `convert` makes
+    /// of it, on the main actor its future's task runs on.
+    @MainActor
+    public static func result<T, U>(
+        _ call: () async throws -> T, _ convert: (T) throws(Panic) -> U
+    ) async throws(Panic) -> RustResult<U, any Error> {
+        let given: T
+        do {
+            given = try await call()
+        } catch {
+            return .err(error)
+        }
+        return .ok(try convert(given))
+    }
+
     /// What a call that throws gives, as `Result<T, Error>` of what `convert` makes of it.
     public static func result<T, U>(
         _ call: () throws -> T, _ convert: (T) throws(Panic) -> U

@@ -1,6 +1,6 @@
 //! Expressions as Swift writes them.
 
-use super::super::{Argument, Cast, Expression};
+use super::super::{Argument, Cast, Expression, Statement, Type};
 use super::Printer;
 use super::text::{argument_label, identifier, literal_text, throws_text, type_text};
 
@@ -43,6 +43,10 @@ impl Printer {
             }
             Expression::Try(value) => parenthesized(
                 format!("try {}", self.expression(value, Position::Alone)),
+                position,
+            ),
+            Expression::Await(value) => parenthesized(
+                format!("await {}", self.expression(value, Position::Alone)),
                 position,
             ),
             Expression::Literal(literal) => literal_text(literal),
@@ -119,32 +123,45 @@ impl Printer {
                     .iter()
                     .map(|(name, ty)| format!("{}: {}", identifier(name), type_text(ty)))
                     .collect();
-                let mut nested = Printer {
-                    output: String::new(),
-                    depth: self.depth.saturating_add(1),
-                    isolation: self.isolation,
-                };
-                for statement in body {
-                    nested.statement(statement);
-                }
-                let mut closing = String::new();
-                for _ in 0..self.depth {
-                    closing.push_str("    ");
-                }
-                // A closure cannot give an opaque type by name: Swift infers what it gives.
-                let given = if output.holds_opaque() {
-                    String::new()
-                } else {
-                    format!(" -> {}", type_text(output))
-                };
-                format!(
-                    "{{ ({}){}{given} in\n{}{closing}}}",
-                    params.join(", "),
-                    throws_text(throws.as_ref()),
-                    nested.output
+                self.closure(
+                    &format!("({}){}", params.join(", "), throws_text(throws.as_ref())),
+                    output,
+                    body,
                 )
             }
+            Expression::Asynchronous {
+                throws,
+                output,
+                body,
+            } => self.closure(
+                &format!("() async{}", throws_text(throws.as_ref())),
+                output,
+                body,
+            ),
         }
+    }
+
+    /// A closure of `signature`, its parameters and effects, that gives `output` and runs `body`.
+    fn closure(&self, signature: &str, output: &Type, body: &[Statement]) -> String {
+        let mut nested = Printer {
+            output: String::new(),
+            depth: self.depth.saturating_add(1),
+            isolation: self.isolation,
+        };
+        for statement in body {
+            nested.statement(statement);
+        }
+        let mut closing = String::new();
+        for _ in 0..self.depth {
+            closing.push_str("    ");
+        }
+        // A closure cannot give an opaque type by name: Swift infers what it gives.
+        let given = if output.holds_opaque() {
+            String::new()
+        } else {
+            format!(" -> {}", type_text(output))
+        };
+        format!("{{ {signature}{given} in\n{}{closing}}}", nested.output)
     }
 
     fn argument(&self, argument: &Argument) -> String {

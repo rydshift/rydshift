@@ -3,10 +3,12 @@
 mod adapting;
 mod call;
 mod conversion;
+mod given;
 mod lookup;
 mod opaque;
 mod protocol;
 
+use rustc_hir::def::DefKind;
 use rustc_hir::def_id::DefId;
 use rustc_infer::infer::TyCtxtInferExt;
 use rustc_middle::ty::{GenericArgs, GenericArgsRef, TyKind, TypingEnv};
@@ -18,6 +20,7 @@ use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::types::Type;
 
 use crate::resolve::Resolver;
+use crate::resolve::host::attribute::{AppleItem, HostItem};
 use crate::resolve::selection::std_trait_def;
 
 impl<'tcx> Resolver<'tcx> {
@@ -74,6 +77,18 @@ impl<'tcx> Resolver<'tcx> {
                     built,
                 }
             }
+            SwiftHostType::Pending { .. } => {
+                let Some(output) = args.types().next() else {
+                    self.error(
+                        span,
+                        "rydshift: a `pending` struct gives what its one type parameter is",
+                    );
+                    return Type::Never;
+                };
+                SwiftHostType::Pending {
+                    output: self.resolve_type(output, span),
+                }
+            }
             SwiftHostType::Class { .. }
             | SwiftHostType::Existential { .. }
             | SwiftHostType::Error
@@ -83,6 +98,33 @@ impl<'tcx> Resolver<'tcx> {
             | SwiftHostType::Opaque { .. } => kind,
         };
         Type::Host(Box::new(HostType::Swift(kind)))
+    }
+
+    /// Whether the impl `impl_id` is the `Future` or the `Drop` of a future of what Swift awaits,
+    /// which are the runtime's future's own: nothing of either is translated, and a proof of its
+    /// `Future` is the runtime's.
+    pub(in crate::resolve) fn is_pending_impl(&self, impl_id: DefId) -> bool {
+        let tcx = self.tcx;
+        if !matches!(tcx.def_kind(impl_id), DefKind::Impl { of_trait: true }) {
+            return false;
+        }
+        let Some(trait_ref) = tcx.impl_opt_trait_ref(impl_id) else {
+            return false;
+        };
+        let implemented = Some(trait_ref.skip_binder().def_id);
+        let self_ty = tcx
+            .type_of(impl_id)
+            .instantiate_identity()
+            .skip_normalization();
+        (std_trait_def(tcx, StdTrait::Future) == implemented
+            || std_trait_def(tcx, StdTrait::Drop) == implemented)
+            && matches!(
+                self_ty.kind(),
+                TyKind::Adt(adt, _) if matches!(
+                    self.host_item(adt.did()),
+                    Some(HostItem::Apple(AppleItem::Type(SwiftHostType::Pending { .. })))
+                )
+            )
     }
 
     /// Whether the struct `def_id` is `Send`.

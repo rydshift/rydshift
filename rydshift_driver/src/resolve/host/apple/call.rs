@@ -7,12 +7,13 @@ use rustc_span::Span;
 use rydshift_ir::call::{Call, CallItem};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::host::swift::{
-    Access, Conversion, Delivery, Detection, Isolation, Operand, SwiftCall, SwiftHostType,
-    SwiftOperation,
+    Access, Completion, Conversion, Delivery, Detection, Isolation, Operand, SwiftCall,
+    SwiftHostType, SwiftOperation,
 };
 use rydshift_ir::host::{HostCall, HostPlatform};
 use rydshift_ir::item::Param;
 
+use super::conversion::Gives;
 use crate::resolve::body::BodyResolver;
 use crate::resolve::calls::{CallOperands, CallSite};
 use crate::resolve::host::attribute::{AppleBinding, AppleOperation};
@@ -143,6 +144,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 isolation: Isolation::Nonisolated,
                 availability: binding.availability,
                 module: binding.module,
+                completion: Completion::Returned,
             });
         }
         let mut operands = Vec::new();
@@ -165,7 +167,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     | SwiftHostType::Existential { .. }
                     | SwiftHostType::Structure { .. }
                     | SwiftHostType::Error
-                    | SwiftHostType::Opaque { .. },
+                    | SwiftHostType::Opaque { .. }
+                    | SwiftHostType::Pending { .. },
                 )
                 | None => {
                     handed.push(operands.len());
@@ -296,7 +299,23 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 }
                 continue;
             }
-            let conversion = match resolver.swift_callback(input, binding.delivery, span)? {
+            // A future is handed as the runtime's future of it.
+            if self.declares_future(def_id, *index) {
+                if let Some(slot) = operands.get_mut(*index) {
+                    *slot = Operand::Argument {
+                        label,
+                        conversion: Conversion::Future,
+                    };
+                }
+                continue;
+            }
+            // A future the closure gives goes to the platform as the runtime's future of it.
+            let gives = if self.declares_future_output(def_id, *index) {
+                Gives::Future
+            } else {
+                Gives::Converted
+            };
+            let conversion = match resolver.swift_callback(input, binding.delivery, gives, span)? {
                 Some(callback) => {
                     delivered = binding.delivery;
                     callback
@@ -312,6 +331,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 *slot = Operand::Argument { label, conversion };
             }
         }
+        // What Swift awaits runs once the call has given its future, so no closure of it is
+        // called only during the call.
+        if binding.completion == Completion::Awaited && delivered == Some(Delivery::During) {
+            resolver.error(
+                span,
+                "rydshift: a binding Swift awaits calls its closure later, on the main thread: `callback = \"main\"`",
+            );
+            return None;
+        }
         if binding.delivery.is_some() && delivered.is_none() {
             resolver.error(
                 span,
@@ -320,7 +348,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             return None;
         }
         let owner = || self.owner(def_id, span);
-        let operation = match binding.operation {
+        let operation = match binding.operation.clone() {
             AppleOperation::Initializer(_) => SwiftOperation::Initializer(owner()?.0),
             AppleOperation::Method(spelled) => SwiftOperation::Method(spelled.name),
             // A static method of a protocol a type conforms to itself is of the conformer.
@@ -386,31 +414,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             );
             return None;
         }
-        // What Swift gives is copied into Rust's representation, and borrows nothing.
-        if output.is_ref() {
-            resolver.error(
-                span,
-                format!("rydshift: an Apple binding gives `{output}`, a borrow: what Swift gives is copied, and given as a value"),
-            );
-            return None;
-        }
-        let output = match &operation {
-            SwiftOperation::Detect(_) => Conversion::Same,
-            _ if binding.throws => {
-                let Some(value) = self.thrown(output) else {
-                    resolver.error(
-                        span,
-                        "rydshift: an Apple binding that throws gives `Result<T, Error>`, `Error` what it throws",
-                    );
-                    return None;
-                };
-                Conversion::Throws(Box::new(resolver.swift_conversion(value, span)?))
-            }
-            _ => resolver.swift_conversion(
-                resolver.declared_generic(def_id, None).unwrap_or(output),
-                span,
-            )?,
-        };
+        let given = self.given(&binding, def_id, output, span)?;
         let isolation = match (&operation, binding.isolation) {
             (SwiftOperation::Detect(_), _) => Isolation::Nonisolated,
             (_, Some(isolation)) => isolation,
@@ -457,10 +461,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         Some(SwiftCall {
             operation,
             operands,
-            output,
+            output: given,
             isolation,
             availability: binding.availability,
             module: binding.module,
+            completion: binding.completion,
         })
     }
 

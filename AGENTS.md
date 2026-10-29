@@ -201,7 +201,11 @@ code in the parity suite and the vanilla playground.
   before it is converted, and each value crosses through `RydshiftApple`'s `Bridge`
   (`host/conversion.rs`); a closure a binding hands the platform is a closure literal of the
   platform's type over the runtime's `Callback`, each call entered through `Boundary`, one called
-  only during the call dropped once it ends (`host/callback.rs`). A trait that stands for a protocol
+  only during the call dropped once it ends (`host/callback.rs`). What Swift awaits is the
+  runtime's future of it, `RydshiftApple`'s `awaiting` over an async closure that awaits the call
+  and converts what it gives, and a Rust future a binding is handed, or a closure it is handed
+  gives, is the runtime's future of it, one of the crate's polled through its witness
+  (`host/future.rs`). A trait that stands for a protocol
   of Swift's (`adapter = ..`) is a protocol of only what makes an adapter (`_adapt`), and each impl's
   witness has its adapter, an `NSObject` subclass of the main actor's that holds the impl's value,
   drops it in its `isolated deinit`, and has a method for each requirement the impl writes and
@@ -242,7 +246,11 @@ code in the parity suite and the vanilla playground.
   (`Timers.swift`: `TimerTarget`) and a notification center's observer (`Notifications.swift`:
   `NotificationTarget`), a UIKit app's delegates (`Application.swift`: `runApplication`), and
   views told apart by ids (`Keyed.swift`: `Keyed`, nil where two share one) and one of two
-  (`Either.swift`). A SwiftPM package
+  (`Either.swift`), and Rust's futures on the main actor (`Tasks.swift`: `awaiting`, the future of
+  what Swift awaits, which its first poll starts as a task; `spawnLocal`, which polls one on the
+  main run loop; `completed`, which a task polls one in; and `Entries`, which the conformance
+  runner drives an async entry with, turning the main run loop between polls) and a view that runs
+  one while it is shown (`Tasked.swift`). A SwiftPM package
   tested with Swift Testing (`pixi run test:mirror-swift`), one directory per `std` family as
   `mirror/typescript` has them. Its text is UTF-8 bytes (`Str`); `String`, `Vec` and `Box` are
   final classes (`RustString`, `Vec`, `Box`) that hold what they own alone, so a move shares the
@@ -361,8 +369,10 @@ code in the parity suite and the vanilla playground.
   `src/apple/notifications.rs`, a notification center's observer (`NotificationTarget`),
   `src/apple/application.rs`, a UIKit app whose scenes a closure makes the windows of, through
   `RydshiftApple`'s `runApplication`, `src/apple/keyed.rs`, views SwiftUI tells apart by ids
-  Rust gives them, `RydshiftApple`'s `Keyed`, a `ForEach` of them, and `src/apple/either.rs`, one
-  of two views (`Either`, a `switch` of SwiftUI's builder). An Objective-C protocol is a handle of `any` of it
+  Rust gives them, `RydshiftApple`'s `Keyed`, a `ForEach` of them, `src/apple/either.rs`, one
+  of two views (`Either`, a `switch` of SwiftUI's builder), `src/apple/task.rs`, `Pending`, what
+  Swift awaits as a Rust future, whose `Future` is the platform's own, `spawn_local` and `sleep`,
+  and `src/apple/tasked.rs`, SwiftUI's `task` over a closure that makes a Rust future. An Objective-C protocol is a handle of `any` of it
   (`AnyNsWindowDelegate`) and a trait (`NsWindowDelegate`) a type implements to conform to it
   through an adapter, which the handle's `new` makes; only the platform calls a requirement an
   impl leaves out (`resolve/host/apple/protocol.rs`). Its attributes are the `rydshift_tool` tool's, not `rydshift`'s, since a crate of

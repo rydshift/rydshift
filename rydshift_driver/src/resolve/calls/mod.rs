@@ -339,6 +339,16 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         {
             return None;
         }
+        // The poll of a future of what Swift awaits is the runtime's own, called as the standard
+        // library's.
+        if self
+            .resolver
+            .tcx
+            .impl_of_assoc(target)
+            .is_some_and(|impl_id| self.resolver.is_pending_impl(impl_id))
+        {
+            return None;
+        }
         self.resolver
             .symbol_of(target)
             .map(|symbol| (symbol, target, instance.args))

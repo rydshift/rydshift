@@ -85,7 +85,7 @@ fn quoted(name: &str) -> String {
 /// The source of the program that runs one of `cases` of the crate `krate` by name.
 fn entries_source(krate: &str, cases: &[(String, String)]) -> String {
     let mut source = format!(
-        "import RydshiftMirror\nimport {krate}\n\n@main\nenum ConformanceEntries {{\n    \
+        "import RydshiftApple\nimport RydshiftMirror\nimport {krate}\n\n@main\nenum ConformanceEntries {{\n    \
          static func main() {{\n        let arguments = CommandLine.arguments\n        \
          guard arguments.count == 4 else {{\n            \
          Io.writeStderr(Array(\"usage: entries <module> <entry> <panic file>\\n\".utf8))\n            \
@@ -94,7 +94,7 @@ fn entries_source(krate: &str, cases: &[(String, String)]) -> String {
     for (module, entry) in cases {
         source.push_str(&format!(
             "        case ({module:?}, {entry:?}):\n            \
-             Process.runEntry({{ () throws(Panic) in try Process.awaited(try {}.{}.{}.{}()) }}, panicFile: arguments[3])\n",
+             Process.runEntry({{ () throws(Panic) in try Entries.awaited(try {}.{}.{}.{}()) }}, panicFile: arguments[3])\n",
             quoted(krate),
             ROOT,
             quoted(module),

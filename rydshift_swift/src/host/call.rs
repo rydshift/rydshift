@@ -4,7 +4,7 @@
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::host::swift::{
-    Access, Conversion, Detection, Isolation, Operand, Since, SwiftCall, SwiftOperation,
+    Access, Completion, Conversion, Detection, Isolation, Operand, Since, SwiftCall, SwiftOperation,
 };
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -25,7 +25,8 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let span = expression.span;
-        if call.isolation == Isolation::MainActor
+        // What Swift awaits is awaited by a task of the main actor's.
+        if (call.isolation == Isolation::MainActor || call.completion == Completion::Awaited)
             && self.module.context.program.isolation == decisions::Isolation::Nonisolated
         {
             self.module.error(
@@ -101,7 +102,7 @@ impl<'ir> Lowering<'ir, '_> {
                     conversion: callback @ Conversion::Callback { .. },
                 } => {
                     let (value, dropped) =
-                        self.callback_argument(callback, value, &argument.ty, span, out)?;
+                        self.callback_argument(callback, value, &argument.ty, proofs, span, out)?;
                     during.extend(dropped);
                     handed.push(Argument {
                         label: label.clone(),
@@ -127,6 +128,17 @@ impl<'ir> Lowering<'ir, '_> {
                             output: self.module.built_type(&argument.ty, builder, Some(span))?,
                             body: vec![Statement::Return(Some(made))],
                         },
+                    });
+                }
+                // A future is handed as the runtime's future of it.
+                Operand::Argument {
+                    label,
+                    conversion: Conversion::Future,
+                } => {
+                    let value = self.future_argument(value, &argument.ty, proofs, span)?;
+                    handed.push(Argument {
+                        label: label.clone(),
+                        value,
                     });
                 }
                 Operand::Argument { label, conversion } => {
@@ -269,7 +281,12 @@ impl<'ir> Lowering<'ir, '_> {
                     .call(Vec::new()),
             ),
         };
-        let given = self.given_where_available(lowered, call, expression, span, out)?;
+        let given = match call.completion {
+            Completion::Returned => {
+                self.given_where_available(lowered, call, &expression.ty, span, out)?
+            }
+            Completion::Awaited => self.awaiting(lowered, call, &expression.ty, span)?,
+        };
         self.dropped_after(given, during, &expression.ty, span, out)
     }
 
@@ -304,13 +321,13 @@ impl<'ir> Lowering<'ir, '_> {
     pub(super) fn finished(
         &mut self,
         lowered: Lowered,
-        output: &Conversion,
+        call: &SwiftCall,
         ty: &Type,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         match lowered {
-            Lowered::Value(called) => self.given(output, called, ty, span, out),
+            Lowered::Value(called) => self.given(call, called, ty, span, out),
             Lowered::Written { place, value } => {
                 out.push(Statement::Assign {
                     target: place,
@@ -322,15 +339,21 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// What `called` gives, as the Rust type `ty`: `()` once it is called for what it does,
-    /// and a `Result` of what a call that throws gives or throws.
+    /// and a `Result` of what a call that throws gives or throws. A call Swift awaits is awaited
+    /// where it is made.
     fn given(
         &mut self,
-        output: &Conversion,
+        call: &SwiftCall,
         called: SwiftExpression,
         ty: &Type,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        let output = &call.output;
+        let called = match call.completion {
+            Completion::Returned => called,
+            Completion::Awaited => SwiftExpression::Await(Box::new(called)),
+        };
         match output {
             Conversion::Unit => {
                 out.push(Statement::Expression(called));
@@ -345,14 +368,23 @@ impl<'ir> Lowering<'ir, '_> {
                 let value_type = parts.first()?;
                 let platform = self.platform_type(value, value_type, span)?;
                 let rust = self.ty(value_type, span)?;
-                let attempt = SwiftExpression::Closure {
-                    params: Vec::new(),
-                    throws: Some(SwiftType::Existential(Box::new(SwiftType::named(
-                        "Swift",
-                        &["Error"],
-                    )))),
-                    output: platform.clone(),
-                    body: vec![Statement::Return(Some(called.tried()))],
+                let thrown = Some(SwiftType::Existential(Box::new(SwiftType::named(
+                    "Swift",
+                    &["Error"],
+                ))));
+                let body = vec![Statement::Return(Some(called.tried()))];
+                let attempt = match call.completion {
+                    Completion::Returned => SwiftExpression::Closure {
+                        params: Vec::new(),
+                        throws: thrown,
+                        output: platform.clone(),
+                        body,
+                    },
+                    Completion::Awaited => SwiftExpression::Asynchronous {
+                        throws: thrown,
+                        output: platform.clone(),
+                        body,
+                    },
                 };
                 let name = self.fresh("given");
                 let converted =
@@ -363,12 +395,13 @@ impl<'ir> Lowering<'ir, '_> {
                     output: rust,
                     body: vec![Statement::Return(Some(converted))],
                 };
-                Some(
-                    SwiftExpression::TypeName(SwiftType::named(APPLE, &["Bridge"]))
-                        .member("result")
-                        .call(vec![attempt, convert])
-                        .tried(),
-                )
+                let result = SwiftExpression::TypeName(SwiftType::named(APPLE, &["Bridge"]))
+                    .member("result")
+                    .call(vec![attempt, convert]);
+                Some(match call.completion {
+                    Completion::Returned => result.tried(),
+                    Completion::Awaited => SwiftExpression::Await(Box::new(result)).tried(),
+                })
             }
             Conversion::Same
             | Conversion::Count
@@ -381,7 +414,8 @@ impl<'ir> Lowering<'ir, '_> {
             | Conversion::Cases { .. }
             | Conversion::Record { .. }
             | Conversion::Callback { .. }
-            | Conversion::Built(_) => self.rust_value(output, called, ty, span),
+            | Conversion::Built(_)
+            | Conversion::Future => self.rust_value(output, called, ty, span),
         }
     }
 }

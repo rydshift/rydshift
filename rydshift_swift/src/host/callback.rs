@@ -4,6 +4,7 @@
 //! `Callback`, which refuses a call Rust would refuse. One the platform calls only during the call
 //! is dropped once the call ends; one it keeps, when it lets go of it.
 
+use rydshift_ir::call::Proof;
 use rydshift_ir::host::CallbackKind;
 use rydshift_ir::host::swift::{Conversion, Delivery};
 use rydshift_ir::symbol::SpanId;
@@ -29,6 +30,7 @@ impl<'ir> Lowering<'ir, '_> {
         conversion: &Conversion,
         value: Expression,
         ty: &Type,
+        proofs: &[Proof],
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<(Expression, Option<String>)> {
@@ -77,12 +79,34 @@ impl<'ir> Lowering<'ir, '_> {
             handed.push((name.clone(), self.platform_type(conversion, param, span)?));
             rust.push(self.rust_value(conversion, Expression::Name(name), param, span)?);
         }
-        let platform_output = self.platform_type(output, given, span)?;
+        let given_name = self.fresh("given");
+        let given_rust = Expression::Name(given_name.clone());
+        // A future the closure gives is the runtime's future of it.
+        let (platform_output, given_value) = match output.as_ref() {
+            Conversion::Future => (
+                self.future_type(given, proofs, span)?,
+                self.future_argument(given_rust, given, proofs, span)?,
+            ),
+            conversion @ (Conversion::Same
+            | Conversion::Unit
+            | Conversion::Count
+            | Conversion::Text
+            | Conversion::Measure
+            | Conversion::Optional(_)
+            | Conversion::Sequence(_)
+            | Conversion::Data
+            | Conversion::Raw { .. }
+            | Conversion::Cases { .. }
+            | Conversion::Record { .. }
+            | Conversion::Throws(_)
+            | Conversion::Built(_)
+            | Conversion::Callback { .. }) => (
+                self.platform_type(conversion, given, span)?,
+                self.platform_value(conversion, given_rust, given, span)?,
+            ),
+        };
         let closure = match delivery {
             Delivery::During | Delivery::Main => {
-                let given_name = self.fresh("given");
-                let given_value =
-                    self.platform_value(output, Expression::Name(given_name.clone()), given, span)?;
                 let body = vec![
                     Statement::Let {
                         name: given_name,

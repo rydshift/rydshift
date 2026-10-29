@@ -116,7 +116,7 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
         return None;
     }
     resolver.check_conformance(impl_id);
-    if resolver.is_platform_conformance(impl_id) {
+    if resolver.is_platform_conformance(impl_id) || resolver.is_pending_impl(impl_id.to_def_id()) {
         return None;
     }
     let rust_self_ty = tcx

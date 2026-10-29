@@ -1,7 +1,7 @@
 //! Views of the crate's, each conforming to SwiftUI's `View` itself: a body built of the
 //! platform's views and modifiers is an opaque type, `some View`, generic code over views is
-//! bounded by the protocol, a generic view conforms where what it holds does, and an app is made
-//! by the platform of its scenes.
+//! bounded by the protocol, a generic view conforms where what it holds does, a view runs a Rust
+//! future while it is shown, and an app is made by the platform of its scenes.
 
 use rydshift::apple::either::Either;
 use rydshift::apple::foundation::SwiftString;
@@ -11,6 +11,8 @@ use rydshift::apple::swiftui::{
     App, Button, HorizontalAlignment, Scene, State, Text, TextField, Toggle, VStack, View,
     WindowGroup,
 };
+use rydshift::apple::task::sleep;
+use rydshift::apple::tasked::Tasked;
 
 /// `view` with room around it, of any view.
 fn framed<V: View>(platform: Platform, view: V) -> impl View {
@@ -189,6 +191,35 @@ impl View for Chosen {
     }
 }
 
+/// A count SwiftUI keeps, which a future adds one to once it has waited, each time the view
+/// appears.
+pub struct Waiting {
+    platform: Platform,
+    waited: State<i32>,
+}
+
+impl View for Waiting {
+    fn body(&self, main: MainThread) -> impl View {
+        let text = Text::with_verbatim(
+            self.platform,
+            &format!("Waited: {}", self.waited.wrapped_value()),
+        );
+        let waited = self.waited.clone();
+        Tasked::new(
+            main,
+            text,
+            Box::new(move || {
+                let waited = waited.clone();
+                async move {
+                    if sleep(main, 0.01).await.is_ok() {
+                        waited.set_wrapped_value(waited.wrapped_value() + 1);
+                    }
+                }
+            }),
+        )
+    }
+}
+
 /// An app of one window, which the platform makes as it launches.
 pub struct Launched {
     platform: Platform,
@@ -272,6 +303,12 @@ pub fn main() {
         let _chosen = chosen.body(main);
     }
     println!("made both views of the choice");
+    let waiting = Waiting {
+        platform,
+        waited: State::with_initial_value(platform, 0),
+    };
+    let _waiting = waiting.body(main);
+    println!("made the waiting view");
     let launched = Launched::new(main);
     let _scene = launched.body(main);
     println!("made the app's scene");

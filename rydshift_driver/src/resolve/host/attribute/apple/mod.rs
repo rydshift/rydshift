@@ -8,6 +8,7 @@ use rydshift_ir::host::swift::conformance::{BuilderTypes, ConformanceKind, Requi
 use rydshift_ir::host::swift::{
     ApplePlatform, Availability, Isolation, RawKind, Since, SwiftHostType, SwiftPath, is_identifier,
 };
+use rydshift_ir::types::Type;
 
 use super::{Entry, Place, Value};
 use crate::resolve::Resolver;
@@ -229,6 +230,7 @@ impl Resolver<'_> {
                 ("platform", Value::Word) => StructKind::Platform,
                 ("main_thread", Value::Word) => StructKind::MainThread,
                 ("token", Value::Word) => StructKind::Token,
+                ("pending", Value::Word) => StructKind::Pending,
                 _ => return self.unknown(entry, "a struct"),
             };
             if kind.replace(read).is_some() {
@@ -275,7 +277,8 @@ impl Resolver<'_> {
                 | StructKind::Opaque(_)
                 | StructKind::Error
                 | StructKind::Platform
-                | StructKind::MainThread,
+                | StructKind::MainThread
+                | StructKind::Pending,
                 None,
             ) => Availability::ALWAYS,
             (
@@ -284,7 +287,8 @@ impl Resolver<'_> {
                 | StructKind::Opaque(_)
                 | StructKind::Error
                 | StructKind::Platform
-                | StructKind::MainThread,
+                | StructKind::MainThread
+                | StructKind::Pending,
                 Some((entry, _)),
             ) => return self.misplaced(entry),
         };
@@ -317,6 +321,8 @@ impl Resolver<'_> {
             StructKind::Error => AppleItem::Type(SwiftHostType::Error),
             StructKind::Platform => AppleItem::Type(SwiftHostType::Platform),
             StructKind::MainThread => AppleItem::Type(SwiftHostType::MainThread),
+            // What it gives is its argument, read where the type is named, as a structure's are.
+            StructKind::Pending => AppleItem::Type(SwiftHostType::Pending { output: Type::Unit }),
         })
     }
 
@@ -404,4 +410,6 @@ enum StructKind {
     Platform,
     MainThread,
     Token,
+    /// What an operation Swift awaits gives: the runtime's future of it.
+    Pending,
 }

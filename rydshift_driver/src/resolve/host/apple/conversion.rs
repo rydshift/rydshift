@@ -93,9 +93,13 @@ impl<'tcx> Resolver<'tcx> {
                 | SwiftHostType::Error
                 | SwiftHostType::Opaque { .. },
             ) => Some(Conversion::Same),
-            // A proof is handed to nothing but where a binding takes it.
+            // A proof is handed to nothing but where a binding takes it, and a future of what
+            // Swift awaits is Rust's alone.
             AppleItem::Type(
-                SwiftHostType::Platform | SwiftHostType::MainThread | SwiftHostType::Available(_),
+                SwiftHostType::Platform
+                | SwiftHostType::MainThread
+                | SwiftHostType::Available(_)
+                | SwiftHostType::Pending { .. },
             ) => self.crosses_not(ty, span),
             AppleItem::Raw { platform, kind } => {
                 let field = adt.all_fields().next();
@@ -189,12 +193,14 @@ impl<'tcx> Resolver<'tcx> {
 }
 
 impl<'tcx> Resolver<'tcx> {
-    /// `Box<dyn FnMut(A) -> R>`, a closure the platform calls, which `delivery` says when:
-    /// `Some(None)` where `ty` is no closure, and `None` once what does not fit is reported.
+    /// `Box<dyn FnMut(A) -> R>`, a closure the platform calls, which `delivery` says when and
+    /// `gives` what its value is to the platform: `Some(None)` where `ty` is no closure, and
+    /// `None` once what does not fit is reported.
     pub(super) fn swift_callback(
         &self,
         ty: Ty<'tcx>,
         delivery: Option<Delivery>,
+        gives: Gives,
         span: Span,
     ) -> Option<Option<Conversion>> {
         let ty = self.normalized(ty);
@@ -265,11 +271,15 @@ impl<'tcx> Resolver<'tcx> {
             );
             return None;
         }
+        let output = match gives {
+            Gives::Converted => self.swift_conversion(output, span)?,
+            Gives::Future => Conversion::Future,
+        };
         Some(Some(Conversion::Callback {
             kind,
             delivery,
             arguments,
-            output: Box::new(self.swift_conversion(output, span)?),
+            output: Box::new(output),
         }))
     }
 
@@ -283,4 +293,13 @@ impl<'tcx> Resolver<'tcx> {
             )
         )
     }
+}
+
+/// What the value a closure the platform calls gives is to the platform.
+#[derive(Clone, Copy)]
+pub(super) enum Gives {
+    /// Converted as a binding's own value is.
+    Converted,
+    /// A Rust future, the runtime's future of it.
+    Future,
 }

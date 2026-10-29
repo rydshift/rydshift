@@ -76,7 +76,9 @@ graph says, and Catalyst has what iOS has where it says nothing of its own.
   generic type of the platform's is of where Swift's is of text (`Binding<SwiftString>`).
 - **Members.** Each is a binding named by Swift's name in snake case; overloads are told apart by
   their labels, then by what they take, and those still alike are left out. A member that is
-  deprecated anywhere, generic, async, or takes or gives what does not cross is left out too.
+  deprecated anywhere, generic, or takes or gives what does not cross is left out too. One Swift
+  awaits gives a `Pending` of what it gives, unless it writes through the value it is on, which
+  the future would do after the borrow ended.
   `CGFloat` crosses as `f64` where Swift converts one to the other, which is where a value of
   one is written; inside an optional or an array of an argument Swift converts none, and the
   binding names the argument (`measured = "spacing"`), whose floats the translation converts
@@ -129,7 +131,8 @@ A binding says what it is in Swift with `#[cfg_attr(rydshift, rydshift_tool::app
   `init = "init(string:)"`, `method = "components(separatedBy:)"`, `static_method`,
   `function = "Foundation.NSTemporaryDirectory()"`, `property` and `static_property` (with
   `set` to write one), `subscript = "subscript(_:)"`, and `upcast`, `downcast`, `identical`,
-  `identity`. `throws` gives `Result<T, Error>`; `main_actor` or `nonisolated` says where it
+  `identity`. `throws` gives `Result<T, Error>`, and `async`, of what Swift awaits, a
+  `Pending` of what it gives (`Pending<Result<T, Error>>` with both); `main_actor` or `nonisolated` says where it
   runs when its type does not; `module = "CoreGraphics"` names the module that declares the
   member where its type's does not, since Swift finds a member only where the file that calls it
   imports its module (`CGRect` is CoreFoundation's, and `insetBy(dx:dy:)` CoreGraphics'). A
@@ -254,6 +257,27 @@ during the post where it is posted on the main thread, and after a hop to it oth
 A UIKit app is started by `rydshift::apple::application::run(main, connect)`: UIKit makes an
 app's delegates itself, of classes it is named, so they are `RydshiftApple`'s, and `connect` makes
 the window of each scene that connects, which the scene's delegate keeps.
+
+### Futures
+
+What Swift awaits is a Rust future, `rydshift::apple::task::Pending<T>`, a struct with `pending`:
+the runtime's future of what the operation gives, which `RydshiftApple`'s `awaiting` makes. Its
+first poll starts the call as a task of the main actor's, which converts what the call gives and
+wakes the waker of the latest poll; a drop before then cancels the task, and a future never polled
+never starts it. Its `Future` is the platform's own, so nothing of the impl is translated. A build
+with one is `isolation = "main-actor"`, and its closures are called later, on the main thread.
+
+`spawn_local(main, future)` polls a future on the main run loop once the loop comes to it, again
+each time its waker wakes, and drops it once it is ready, as an executor drops what it ran. A
+future of the crate's is polled through the witness of its `Future` and dropped by its glue
+(`Future.polling`). `rydshift::apple::tasked::Tasked` is SwiftUI's `task`: each time the view
+appears, its closure makes a future, which a task of the view polls until it is ready, and drops
+where SwiftUI cancels the task as the view goes. A panic in any of these polls ends the process,
+as one that leaves `main` does.
+
+The conformance runner drives an async entry as a program that blocks on it would, with a waker
+that does nothing, and turns the main run loop between polls (`RydshiftApple`'s `Entries`), so
+what a future waits on there runs.
 
 Natively, what reaches the platform through no value of it takes a proof that no native code
 has: `Platform`, which `Platform::detect()` gives in every translation, or `MainThread`. Its

@@ -91,7 +91,7 @@ pub fn expression_throws(expression: &Expression) -> bool {
         Expression::Member(base, _) | Expression::Forced(base) | Expression::Whole(base) => {
             expression_throws(base)
         }
-        Expression::Cast { value, .. } => expression_throws(value),
+        Expression::Cast { value, .. } | Expression::Await(value) => expression_throws(value),
         Expression::Indexed { base, arguments } => {
             expression_throws(base)
                 || arguments
@@ -118,6 +118,7 @@ pub fn expression_throws(expression: &Expression) -> bool {
         | Expression::SuperInit
         | Expression::Metatype(_)
         | Expression::Typed { .. }
-        | Expression::Closure { .. } => false,
+        | Expression::Closure { .. }
+        | Expression::Asynchronous { .. } => false,
     }
 }

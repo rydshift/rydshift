@@ -2,7 +2,8 @@
 //! Mac, iOS and Mac Catalyst: its window counts the presses of a button into a label, shows a
 //! toggle's state beside it, greets what is typed into a field, and lists rows that buttons put
 //! before the first or take away, each with a toggle of its own that keeps its state as rows move.
-//! The state is SwiftUI's, which keeps it across the bodies it asks Rust for. The app's
+//! A future it runs while it is shown counts that it waited, and a button spawns a future that
+//! waits, then says so. The state is SwiftUI's, which keeps it across the bodies it asks Rust for. The app's
 //! `main.swift` calls `launch` on the main thread, and its UI tests find the controls by their
 //! identifiers.
 
@@ -14,6 +15,8 @@ use rydshift::apple::swiftui::{
     App, Button, HStack, HorizontalAlignment, Scene, SomeView, State, Text, TextField, Toggle,
     VStack, VerticalAlignment, View, WindowGroup,
 };
+use rydshift::apple::task::{sleep, spawn_local};
+use rydshift::apple::tasked::Tasked;
 
 /// Text, found by `identifier`.
 fn label(platform: Platform, text: &str, identifier: &str) -> SomeView {
@@ -119,6 +122,65 @@ impl View for Rows {
     }
 }
 
+/// A count of the waits of a future the view runs while it is shown, and a button that spawns a
+/// future on the main run loop, which waits, then says so.
+#[derive(Clone)]
+struct Waits {
+    platform: Platform,
+    waited: State<i32>,
+    spawned: State<bool>,
+}
+
+impl View for Waits {
+    fn body(&self, main: MainThread) -> impl View {
+        let platform = self.platform;
+        let counted = format!("Waited: {}", self.waited.wrapped_value());
+        let waited = self.waited.clone();
+        let shown = Tasked::new(
+            main,
+            label(platform, &counted, "waited"),
+            Box::new(move || {
+                let waited = waited.clone();
+                async move {
+                    if sleep(main, 0.2).await.is_ok() {
+                        waited.set_wrapped_value(waited.wrapped_value() + 1);
+                    }
+                }
+            }),
+        );
+        let spawned = self.spawned.clone();
+        let spawn = button(
+            main,
+            platform,
+            "Spawn",
+            "spawn",
+            Box::new(move || {
+                let spawned = spawned.clone();
+                spawn_local(main, async move {
+                    if sleep(main, 0.1).await.is_ok() {
+                        spawned.set_wrapped_value(true);
+                    }
+                });
+            }),
+        );
+        let state = label(
+            platform,
+            if self.spawned.wrapped_value() {
+                "Spawned: done"
+            } else {
+                "Spawned: waiting"
+            },
+            "spawned",
+        );
+        VStack::with_alignment_spacing_content(
+            platform,
+            &HorizontalAlignment::center(platform),
+            Some(8.0),
+            (shown, spawn, state),
+        )
+    }
+}
+
 /// The window's content: what SwiftUI keeps for it, and the platform it runs on.
 #[derive(Clone)]
 struct Playground {
@@ -127,6 +189,7 @@ struct Playground {
     enabled: State<bool>,
     name: State<SwiftString>,
     rows: Rows,
+    waits: Waits,
 }
 
 impl View for Playground {
@@ -176,6 +239,7 @@ impl View for Playground {
                 field,
                 greeting,
                 self.rows.clone(),
+                self.waits.clone(),
             ),
         )
         .padding_f64(platform, 20.0)
@@ -203,6 +267,11 @@ impl App for PlaygroundApp {
                     platform,
                     first: State::with_initial_value(platform, 0),
                     last: State::with_initial_value(platform, 3),
+                },
+                waits: Waits {
+                    platform,
+                    waited: State::with_initial_value(platform, 0),
+                    spawned: State::with_initial_value(platform, false),
                 },
             },
         }
