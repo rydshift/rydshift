@@ -3,235 +3,211 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextContentType {
-    /// `UIKit.UITextContentType.creditCardExpiration`.
+impl UiTextField {
+    /// `UIKit.UITextField.text`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text"))]
+    pub fn text(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.text`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text", set))]
+    pub fn set_text(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.attributedText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText"))]
+    pub fn attributed_text(&self) -> Option<NsAttributedString> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.attributedText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText", set))]
+    pub fn set_attributed_text(&self, value: Option<&NsAttributedString>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.textColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor"))]
+    pub fn text_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.textColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor", set))]
+    pub fn set_text_color(&self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
+    pub fn font(&self) -> Option<UiFont> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
+    pub fn set_font(&self, value: Option<&UiFont>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.textAlignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAlignment"))]
+    pub fn text_alignment(&self) -> NsTextAlignment {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.textAlignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAlignment", set))]
+    pub fn set_text_alignment(&self, value: NsTextAlignment) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl UiTextField {
+    /// `UIKit.UITextField.borderStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "borderStyle"))]
+    pub fn border_style(&self) -> UiTextFieldBorderStyle {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.borderStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "borderStyle", set))]
+    pub fn set_border_style(&self, value: UiTextFieldBorderStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.placeholder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "placeholder"))]
+    pub fn placeholder(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.placeholder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "placeholder", set))]
+    pub fn set_placeholder(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.attributedPlaceholder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedPlaceholder"))]
+    pub fn attributed_placeholder(&self) -> Option<NsAttributedString> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.attributedPlaceholder`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "creditCardExpiration")
+        rydshift_tool::apple(property = "attributedPlaceholder", set)
     )]
-    pub fn credit_card_expiration(platform: Platform) -> UiTextContentType {
-        platform.never()
+    pub fn set_attributed_placeholder(&self, value: Option<&NsAttributedString>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.creditCardExpirationMonth`.
+    /// `UIKit.UITextField.clearsOnBeginEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearsOnBeginEditing"))]
+    pub fn clears_on_begin_editing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.clearsOnBeginEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearsOnBeginEditing", set))]
+    pub fn set_clears_on_begin_editing(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.adjustsFontSizeToFitWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "adjustsFontSizeToFitWidth"))]
+    pub fn adjusts_font_size_to_fit_width(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.adjustsFontSizeToFitWidth`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "creditCardExpirationMonth")
+        rydshift_tool::apple(property = "adjustsFontSizeToFitWidth", set)
     )]
-    pub fn credit_card_expiration_month(platform: Platform) -> UiTextContentType {
-        platform.never()
+    pub fn set_adjusts_font_size_to_fit_width(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl UiTextField {
+    /// `UIKit.UITextField.minimumFontSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumFontSize"))]
+    pub fn minimum_font_size(&self) -> f64 {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.creditCardExpirationYear`.
+    /// Sets `UIKit.UITextField.minimumFontSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumFontSize", set))]
+    pub fn set_minimum_font_size(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiTextFieldDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiTextFieldDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.background`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "background"))]
+    pub fn background(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.background`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "background", set))]
+    pub fn set_background(&self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.disabledBackground`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "disabledBackground"))]
+    pub fn disabled_background(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.disabledBackground`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "disabledBackground", set))]
+    pub fn set_disabled_background(&self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.isEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing"))]
+    pub fn is_editing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.allowsEditingTextAttributes`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "creditCardExpirationYear")
+        rydshift_tool::apple(property = "allowsEditingTextAttributes")
     )]
-    pub fn credit_card_expiration_year(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
-
-    /// `UIKit.UITextContentType.creditCardType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "creditCardType"))]
-    pub fn credit_card_type(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
-
-    /// `UIKit.UITextContentType.cellularEID`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cellularEID"))]
-    pub fn cellular_eid(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
-
-    /// `UIKit.UITextContentType.cellularIMEI`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cellularIMEI"))]
-    pub fn cellular_imei(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
-}
-
-/// `UIKit.UITextCursorDropPositionAnimator`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UITextCursorDropPositionAnimator", main_actor)
-)]
-pub struct UiTextCursorDropPositionAnimator {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiTextCursorDropPositionAnimator {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiTextCursorDropPositionAnimator {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UITextCursorDropPositionAnimator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextCursorDropPositionAnimator> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextCursorDropPositionAnimator) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiTextCursorDropPositionAnimator {
-    /// `UIKit.UITextCursorDropPositionAnimator.setCursorVisible(_:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setCursorVisible(_:animated:)")
-    )]
-    pub fn set_cursor_visible(&self, visible: bool, animated: bool) {
-        let _ = (visible, animated);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextCursorDropPositionAnimator.placeCursor(at:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "placeCursor(at:animated:)"))]
-    pub fn place_cursor(&self, position: Option<&UiTextPosition>, animated: bool) {
-        let _ = (position, animated);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextCursorDropPositionAnimator.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTextCursorDropPositionAnimator {
-        main.never()
-    }
-}
-
-/// `any UIKit.UITextCursorView`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UITextCursorView", main_actor)
-)]
-pub struct AnyUiTextCursorView {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiTextCursorView {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiTextCursorView {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiTextCursorView) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UITextDirection`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UITextDirection"))]
-pub struct UiTextDirection {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTextDirection {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiTextDirection {
-    /// `UIKit.UITextDirection.storage(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "storage(_:)"))]
-    pub fn storage(platform: Platform, direction: UiTextStorageDirection) -> UiTextDirection {
-        let _ = direction;
-        platform.never()
-    }
-
-    /// `UIKit.UITextDirection.layout(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "layout(_:)"))]
-    pub fn layout(platform: Platform, direction: UiTextLayoutDirection) -> UiTextDirection {
-        let _ = direction;
-        platform.never()
-    }
-
-    /// `UIKit.UITextDirection.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: isize) -> UiTextDirection {
-        let _ = raw_value;
-        platform.never()
-    }
-}
-
-/// `any UIKit.UITextDocumentProxy`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UITextDocumentProxy", main_actor)
-)]
-pub struct AnyUiTextDocumentProxy {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiTextDocumentProxy {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiTextDocumentProxy {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiTextDocumentProxy) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-/// `any UIKit.UITextDragDelegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UITextDragDelegate", main_actor)
-)]
-pub struct AnyUiTextDragDelegate {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiTextDragDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiTextDragDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiTextDragDelegate) -> bool {
-        let _ = other;
+    pub fn allows_editing_text_attributes(&self) -> bool {
         match self.absent {}
     }
 }

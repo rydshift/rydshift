@@ -26,6 +26,9 @@ pub(in crate::resolve) struct AppleBinding {
     pub delivery: Option<Delivery>,
     /// The labels of the arguments a result builder takes, each handed as a closure of it.
     pub builders: Vec<String>,
+    /// The labels of the arguments whose floats are CoreGraphics' `CGFloat` inside an optional
+    /// or an array, where Swift converts none of them itself.
+    pub measured: Vec<String>,
 }
 
 /// A name as Swift writes it with its labels, `components(separatedBy:)`: each `None` a `_`.
@@ -92,6 +95,7 @@ impl Resolver<'_> {
         let mut delivery = None;
         let mut adapt = None;
         let mut builders = Vec::new();
+        let mut measured = Vec::new();
         for entry in entries {
             let read = match (entry.key.as_str(), &entry.value) {
                 ("throws", Value::Word) => {
@@ -215,6 +219,10 @@ impl Resolver<'_> {
                     builders.push(self.swift_name(label, entry.span)?);
                     continue;
                 }
+                ("measured", Value::Text(label)) => {
+                    measured.push(self.swift_name(label, entry.span)?);
+                    continue;
+                }
                 _ => return self.unknown(entry, "a function"),
             };
             if operation.replace(read).is_some() {
@@ -286,6 +294,7 @@ impl Resolver<'_> {
             module,
             delivery,
             builders,
+            measured,
         }))
     }
 

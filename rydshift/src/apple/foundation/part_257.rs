@@ -3,209 +3,185 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl PersonNameComponentsAttributedStyle {
-    /// `Foundation.PersonNameComponents.AttributedStyle.style`.
+impl PersonNameComponentsFormatter {
+    /// `Foundation.PersonNameComponentsFormatter.style`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
-    pub fn style(&self) -> PersonNameComponentsFormatStyleStyle {
+    pub fn style(&self) -> PersonNameComponentsFormatterStyle {
         match self.absent {}
     }
 
-    /// Sets `Foundation.PersonNameComponents.AttributedStyle.style`.
+    /// Sets `Foundation.PersonNameComponentsFormatter.style`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
-    pub fn set_style(&mut self, value: PersonNameComponentsFormatStyleStyle) {
+    pub fn set_style(&self, value: PersonNameComponentsFormatterStyle) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.PersonNameComponents.AttributedStyle.locale`.
+    /// `Foundation.PersonNameComponentsFormatter.isPhonetic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPhonetic"))]
+    pub fn is_phonetic(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.PersonNameComponentsFormatter.isPhonetic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPhonetic", set))]
+    pub fn set_is_phonetic(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponentsFormatter.locale`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
-    pub fn locale(&self) -> Locale {
+    pub fn locale(&self) -> Option<Locale> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.PersonNameComponents.AttributedStyle.locale`.
+    /// Sets `Foundation.PersonNameComponentsFormatter.locale`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
-    pub fn set_locale(&mut self, value: &Locale) {
+    pub fn set_locale(&self, value: Option<&Locale>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.PersonNameComponents.AttributedStyle.init(style:locale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(style:locale:)"))]
-    pub fn with_style_locale(
+    /// `Foundation.PersonNameComponentsFormatter.localizedString(from:style:options:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "localizedString(from:style:options:)")
+    )]
+    pub fn localized_string(
         platform: Platform,
-        style: PersonNameComponentsFormatStyleStyle,
-        locale: &Locale,
-    ) -> PersonNameComponentsAttributedStyle {
-        let _ = (style, locale);
+        components: &PersonNameComponents,
+        name_format_style: PersonNameComponentsFormatterStyle,
+        name_options: PersonNameComponentsFormatterOptions,
+    ) -> String {
+        let _ = (components, name_format_style, name_options);
         platform.never()
     }
 
-    /// `Foundation.PersonNameComponents.AttributedStyle.format(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "format(_:)"))]
-    pub fn format(&self, value: &PersonNameComponents) -> AttributedString {
-        let _ = value;
+    /// `Foundation.PersonNameComponentsFormatter.string(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(from:)"))]
+    pub fn string(&self, components: &PersonNameComponents) -> String {
+        let _ = components;
         match self.absent {}
     }
 
-    /// `Foundation.PersonNameComponents.AttributedStyle.locale(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "locale(_:)"))]
-    pub fn locale_locale(&self, locale: &Locale) -> PersonNameComponentsAttributedStyle {
-        let _ = locale;
+    /// `Foundation.PersonNameComponentsFormatter.annotatedString(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "annotatedString(from:)"))]
+    pub fn annotated_string(&self, components: &PersonNameComponents) -> NsAttributedString {
+        let _ = components;
         match self.absent {}
     }
 
-    /// `Foundation.PersonNameComponents.AttributedStyle.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.PersonNameComponents.FormatStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.PersonNameComponents.FormatStyle")
-)]
-pub struct PersonNameComponentsFormatStyle {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for PersonNameComponentsFormatStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PersonNameComponentsFormatStyle {
-    /// `Foundation.PersonNameComponents.FormatStyle.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
-    pub fn style(&self) -> PersonNameComponentsFormatStyleStyle {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.PersonNameComponents.FormatStyle.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
-    pub fn set_style(&mut self, value: PersonNameComponentsFormatStyleStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.FormatStyle.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
-    pub fn locale(&self) -> Locale {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.PersonNameComponents.FormatStyle.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
-    pub fn set_locale(&mut self, value: &Locale) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.FormatStyle.attributed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributed"))]
-    pub fn attributed(&self) -> PersonNameComponentsAttributedStyle {
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.FormatStyle.init(style:locale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(style:locale:)"))]
-    pub fn with_style_locale(
-        platform: Platform,
-        style: PersonNameComponentsFormatStyleStyle,
-        locale: &Locale,
-    ) -> PersonNameComponentsFormatStyle {
-        let _ = (style, locale);
-        platform.never()
-    }
-
-    /// `Foundation.PersonNameComponents.FormatStyle.locale(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "locale(_:)"))]
-    pub fn locale_locale(&self, locale: &Locale) -> PersonNameComponentsFormatStyle {
-        let _ = locale;
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.FormatStyle.format(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "format(_:)"))]
-    pub fn format(&self, value: &PersonNameComponents) -> String {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.FormatStyle.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.FormatStyle.parseStrategy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parseStrategy"))]
-    pub fn parse_strategy(&self) -> PersonNameComponentsParseStrategy {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.PersonNameComponents.FormatStyle.Style`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "Foundation.PersonNameComponents.FormatStyle.Style")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum PersonNameComponentsFormatStyleStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "short"))]
-    Short,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "medium"))]
-    Medium,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "long"))]
-    Long,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "abbreviated"))]
-    Abbreviated,
-}
-
-/// `Foundation.PersonNameComponentsFormatter`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "Foundation.PersonNameComponentsFormatter")
-)]
-pub struct PersonNameComponentsFormatter {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for PersonNameComponentsFormatter {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `Foundation.PersonNameComponentsFormatter.personNameComponents(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "personNameComponents(from:)"))]
+    pub fn person_name_components(&self, string: &str) -> Option<PersonNameComponents> {
+        let _ = string;
         match self.absent {}
     }
 }
 
 impl PersonNameComponentsFormatter {
-    /// The value as a `Foundation.Formatter`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_formatter(&self) -> Formatter {
+    /// `Foundation.PersonNameComponentsFormatter.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(
+        platform: Platform,
+        coder: &NsCoder,
+    ) -> Option<PersonNameComponentsFormatter> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.PersonNameComponentsFormatter.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> PersonNameComponentsFormatter {
+        platform.never()
+    }
+}
+
+/// `Foundation.PersonNameComponentsFormatter.Options`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.PersonNameComponentsFormatter.Options", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct PersonNameComponentsFormatterOptions(pub usize);
+
+impl std::ops::BitOr for PersonNameComponentsFormatterOptions {
+    type Output = PersonNameComponentsFormatterOptions;
+
+    fn bitor(
+        self,
+        other: PersonNameComponentsFormatterOptions,
+    ) -> PersonNameComponentsFormatterOptions {
+        PersonNameComponentsFormatterOptions(self.0 | other.0)
+    }
+}
+
+impl PersonNameComponentsFormatterOptions {
+    /// `Foundation.PersonNameComponentsFormatter.Options.phonetic`.
+    pub const PHONETIC: PersonNameComponentsFormatterOptions =
+        PersonNameComponentsFormatterOptions(2);
+}
+
+/// `Foundation.PersonNameComponentsFormatter.Style`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.PersonNameComponentsFormatter.Style")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct PersonNameComponentsFormatterStyle(pub isize);
+
+impl PersonNameComponentsFormatterStyle {
+    /// `Foundation.PersonNameComponentsFormatter.Style.default`.
+    pub const DEFAULT: PersonNameComponentsFormatterStyle = PersonNameComponentsFormatterStyle(0);
+
+    /// `Foundation.PersonNameComponentsFormatter.Style.short`.
+    pub const SHORT: PersonNameComponentsFormatterStyle = PersonNameComponentsFormatterStyle(1);
+
+    /// `Foundation.PersonNameComponentsFormatter.Style.medium`.
+    pub const MEDIUM: PersonNameComponentsFormatterStyle = PersonNameComponentsFormatterStyle(2);
+
+    /// `Foundation.PersonNameComponentsFormatter.Style.long`.
+    pub const LONG: PersonNameComponentsFormatterStyle = PersonNameComponentsFormatterStyle(3);
+
+    /// `Foundation.PersonNameComponentsFormatter.Style.abbreviated`.
+    pub const ABBREVIATED: PersonNameComponentsFormatterStyle =
+        PersonNameComponentsFormatterStyle(4);
+}
+
+/// `Foundation.PersonNameComponents.ParseStrategy`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.PersonNameComponents.ParseStrategy")
+)]
+pub struct PersonNameComponentsParseStrategy {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for PersonNameComponentsParseStrategy {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PersonNameComponentsParseStrategy {
+    /// `Foundation.PersonNameComponents.ParseStrategy.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> PersonNameComponentsParseStrategy {
+        platform.never()
+    }
+
+    /// `Foundation.PersonNameComponents.ParseStrategy.parse(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "parse(_:)", throws))]
+    pub fn parse(&self, value: &str) -> Result<PersonNameComponents, Error> {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.PersonNameComponentsFormatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<PersonNameComponentsFormatter> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &PersonNameComponentsFormatter) -> bool {
-        let _ = other;
+    /// `Foundation.PersonNameComponents.ParseStrategy.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 }

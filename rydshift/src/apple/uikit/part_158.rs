@@ -4,6 +4,26 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiContentUnavailableView {
+    /// `UIKit.UIContentUnavailableView.supports(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "supports(_:)"))]
+    pub fn supports(&self, configuration: &AnyUiContentConfiguration) -> bool {
+        let _ = configuration;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableView.configuration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "configuration"))]
+    pub fn configuration(&self) -> AnyUiContentConfiguration {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableView.configuration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "configuration", set))]
+    pub fn set_configuration(&self, value: &AnyUiContentConfiguration) {
+        let _ = value;
+        match self.absent {}
+    }
+
     /// `UIKit.UIContentUnavailableView.init(configuration:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(configuration:)"))]
     pub fn with_configuration(
@@ -33,18 +53,33 @@ impl UiContentUnavailableView {
         let _ = value;
         match self.absent {}
     }
+}
 
-    /// `UIKit.UIContentUnavailableView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiContentUnavailableView {
-        let _ = frame;
-        main.never()
+/// `any UIKit.UIContentView`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIContentView", main_actor)
+)]
+pub struct AnyUiContentView {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiContentView {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
     }
+}
 
-    /// `UIKit.UIContentUnavailableView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiContentUnavailableView {
-        main.never()
+impl AnyUiContentView {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiContentView) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }
 
@@ -152,45 +187,4 @@ impl UiContextMenuConfigurationElementOrder {
     /// `UIKit.UIContextMenuConfiguration.ElementOrder.fixed`.
     pub const FIXED: UiContextMenuConfigurationElementOrder =
         UiContextMenuConfigurationElementOrder(2);
-}
-
-/// `UIKit.UIContextMenuInteraction`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIContextMenuInteraction", main_actor)
-)]
-pub struct UiContextMenuInteraction {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiContextMenuInteraction {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiContextMenuInteraction {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIContextMenuInteraction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiContextMenuInteraction> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiContextMenuInteraction) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
 }

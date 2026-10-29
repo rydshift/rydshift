@@ -12,7 +12,7 @@ const window: Fragment = { kind: "typeIdentifier", spelling: "NSWindowish", prec
 const bool: Fragment = { kind: "typeIdentifier", spelling: "Bool", precise: "s:Sb" };
 
 function symbol(kind: string, precise: string, path: string[], fragments: Fragment[] = [], parameters: Symbol["parameters"] = null, returns: Fragment[] | null = null): Symbol {
-	return { kind, precise, path, fragments, parameters, returns, availability: [], access: "public", extended: null, generic: false, generics: { parameters: [], constraints: [] } };
+	return { kind, precise, path, fragments, parameters, returns, availability: [], access: "public", extended: null, generics: { parameters: [], constraints: [] } };
 }
 
 /** A method of `NSWindowDelegatish` taking the window, `sender`. */
@@ -37,11 +37,11 @@ const graph: Graph = {
 		symbol("swift.type.method", helper, ["NSWindowDelegatish", "main()"], [...mainActor, keyword("static"), text(" "), keyword("func"), text(" main()")], [], [text("()")]),
 	],
 	relationships: [
-		{ kind: "optionalRequirementOf", source: shouldClose, target: "c:objc(pl)NSWindowDelegatish" },
-		{ kind: "requirementOf", source: didResize, target: "c:objc(pl)NSWindowDelegatish" },
-		{ kind: "optionalRequirementOf", source: elsewhere, target: "c:objc(pl)NSWindowDelegatish" },
+		{ kind: "optionalRequirementOf", source: shouldClose, target: "c:objc(pl)NSWindowDelegatish", constraints: [] },
+		{ kind: "requirementOf", source: didResize, target: "c:objc(pl)NSWindowDelegatish", constraints: [] },
+		{ kind: "optionalRequirementOf", source: elsewhere, target: "c:objc(pl)NSWindowDelegatish", constraints: [] },
 		// What an extension of the protocol adds, which no conforming type has to have.
-		{ kind: "memberOf", source: helper, target: "c:objc(pl)NSWindowDelegatish" },
+		{ kind: "memberOf", source: helper, target: "c:objc(pl)NSWindowDelegatish", constraints: [] },
 	],
 };
 
@@ -68,7 +68,7 @@ describe("protocols", () => {
 	});
 
 	it("holds no type able to conform to a protocol one of whose required requirements is left out", () => {
-		const isolated = buildModel(new Map([["macos", [{ ...graph, relationships: [...graph.relationships, { kind: "requirementOf", source: elsewhere, target: "c:objc(pl)NSWindowDelegatish" }].filter((relation) => !(relation.source === elsewhere && relation.kind === "optionalRequirementOf")) }]], ["ios", []], ["catalyst", []]]));
+		const isolated = buildModel(new Map([["macos", [{ ...graph, relationships: [...graph.relationships, { kind: "requirementOf", source: elsewhere, target: "c:objc(pl)NSWindowDelegatish", constraints: [] }].filter((relation) => !(relation.source === elsewhere && relation.kind === "optionalRequirementOf")) }]], ["ios", []], ["catalyst", []]]));
 		const chosen = chooseTypes(isolated, { values: new Map(), rawTypes: new Map() });
 		const { requirements, unadoptable } = chooseRequirements(isolated, chosen.types);
 		expect([...unadoptable.values()]).toEqual(["its required `AppKit.NSWindowDelegatish.windowDidMove(_:)` is left out: a requirement not of the main actor, which the platform may call on another thread"]);

@@ -63,6 +63,19 @@ impl NsTextField {
 }
 
 impl NsTextField {
+    /// `AppKit.NSTextField.suggestionsDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "suggestionsDelegate"))]
+    pub fn suggestions_delegate(&self) -> Option<AnyNsTextSuggestionsDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextField.suggestionsDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "suggestionsDelegate", set))]
+    pub fn set_suggestions_delegate(&self, value: Option<&AnyNsTextSuggestionsDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
     /// `AppKit.NSTextField.placeholderString`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "placeholderString"))]
     pub fn placeholder_string(&self) -> Option<String> {
@@ -120,7 +133,9 @@ impl NsTextField {
         let _ = value;
         match self.absent {}
     }
+}
 
+impl NsTextField {
     /// `AppKit.NSTextField.textColor`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor"))]
     pub fn text_color(&self) -> Option<NsColor> {
@@ -133,9 +148,7 @@ impl NsTextField {
         let _ = value;
         match self.absent {}
     }
-}
 
-impl NsTextField {
     /// `AppKit.NSTextField.isBordered`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBordered"))]
     pub fn is_bordered(&self) -> bool {
@@ -185,19 +198,6 @@ impl NsTextField {
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectable", set))]
     pub fn set_is_selectable(&self, value: bool) {
         let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextField.selectText(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectText(_:)"))]
-    pub fn select_text(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextField.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyNsTextFieldDelegate> {
         match self.absent {}
     }
 }

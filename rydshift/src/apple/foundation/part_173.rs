@@ -4,19 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsMiddleSpecifier {
-    /// `Foundation.NSMiddleSpecifier.init(descriptor:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(descriptor:)", available = "macOS 15.0")
-    )]
-    pub fn with_descriptor(
-        platform: Platform,
-        descriptor: &NsAppleEventDescriptor,
-    ) -> Option<NsMiddleSpecifier> {
-        let _ = descriptor;
-        platform.never()
-    }
-
     /// `Foundation.NSMiddleSpecifier.init(containerSpecifier:key:)`.
     #[cfg_attr(
         rydshift,

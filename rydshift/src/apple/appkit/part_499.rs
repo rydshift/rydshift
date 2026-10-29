@@ -3,209 +3,169 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsToolbarItemIdentifier {
-    /// `AppKit.NSToolbarItem.Identifier.inspectorTrackingSeparator`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "inspectorTrackingSeparator", main_actor)
-    )]
-    pub fn inspector_tracking_separator(main: MainThread) -> NsToolbarItemIdentifier {
-        main.never()
-    }
-
-    /// `AppKit.NSToolbarItem.Identifier.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
-    pub fn new(main: MainThread, raw_value: &str) -> NsToolbarItemIdentifier {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `AppKit.NSToolbarItem.Identifier.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: &str) -> NsToolbarItemIdentifier {
-        let _ = raw_value;
-        main.never()
-    }
-}
-
-/// `any AppKit.NSToolbarItemValidation`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "AppKit.NSToolbarItemValidation")
-)]
-pub struct AnyNsToolbarItemValidation {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AnyNsToolbarItemValidation {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl AnyNsToolbarItemValidation {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsToolbarItemValidation) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyNsToolbarItemValidation {
-    /// An object that conforms to `AppKit.NSToolbarItemValidation` by `value`'s impl of `NsToolbarItemValidation`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: NsToolbarItemValidation>(
-        main: MainThread,
-        value: T,
-    ) -> AnyNsToolbarItemValidation {
+impl NsToolbarItem {
+    /// Sets `AppKit.NSToolbarItem.isBordered`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBordered", set))]
+    pub fn set_is_bordered(&self, value: bool) {
         let _ = value;
-        main.never()
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSToolbarItemValidation`, which a type conforms to through an adapter: `AnyNsToolbarItemValidation::new`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(adapter = "AppKit.NSToolbarItemValidation")
-)]
-pub trait NsToolbarItemValidation: Sized + 'static {
-    /// `AppKit.NSToolbarItemValidation.validateToolbarItem(_:)`.
+    /// `AppKit.NSToolbarItem.backgroundTintColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(requirement = "validateToolbarItem(_:)")
+        rydshift_tool::apple(property = "backgroundTintColor", available = "macOS 26.0")
     )]
-    fn validate_toolbar_item(&self, main: MainThread, item: NsToolbarItem) -> bool;
-}
-
-/// `AppKit.NSToolbarItem.VisibilityPriority`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSToolbarItem.VisibilityPriority")
-)]
-pub struct NsToolbarItemVisibilityPriority {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsToolbarItemVisibilityPriority {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    pub fn background_tint_color(&self, since: SinceMacos26_0) -> Option<NsColor> {
+        let _ = since;
         match self.absent {}
     }
-}
 
-impl NsToolbarItemVisibilityPriority {
-    /// `AppKit.NSToolbarItem.VisibilityPriority.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
-    pub fn new(main: MainThread, raw_value: isize) -> NsToolbarItemVisibilityPriority {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `AppKit.NSToolbarItem.VisibilityPriority.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: isize) -> NsToolbarItemVisibilityPriority {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `AppKit.NSToolbarItem.VisibilityPriority.standard`.
+    /// Sets `AppKit.NSToolbarItem.backgroundTintColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "standard", main_actor)
+        rydshift_tool::apple(property = "backgroundTintColor", set, available = "macOS 26.0")
     )]
-    pub fn standard(main: MainThread) -> NsToolbarItemVisibilityPriority {
-        main.never()
+    pub fn set_background_tint_color(&self, since: SinceMacos26_0, value: Option<&NsColor>) {
+        let _ = (since, value);
+        match self.absent {}
     }
 
-    /// `AppKit.NSToolbarItem.VisibilityPriority.low`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "low", main_actor))]
-    pub fn low(main: MainThread) -> NsToolbarItemVisibilityPriority {
-        main.never()
+    /// `AppKit.NSToolbarItem.isNavigational`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isNavigational"))]
+    pub fn is_navigational(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSToolbarItem.VisibilityPriority.high`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "high", main_actor))]
-    pub fn high(main: MainThread) -> NsToolbarItemVisibilityPriority {
-        main.never()
+    /// Sets `AppKit.NSToolbarItem.isNavigational`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isNavigational", set))]
+    pub fn set_is_navigational(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSToolbarItem.VisibilityPriority.user`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "user", main_actor))]
-    pub fn user(main: MainThread) -> NsToolbarItemVisibilityPriority {
-        main.never()
+    /// `AppKit.NSToolbarItem.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
+    pub fn view(&self) -> Option<NsView> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSToolbarItem.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view", set))]
+    pub fn set_view(&self, value: Option<&NsView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSToolbarItem.isVisible`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVisible"))]
+    pub fn is_visible(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSToolbarItem.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSToolbarItem.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 }
 
-/// `AppKit.NSToolbarUserInfoKey`.
+impl NsToolbarItem {
+    /// `AppKit.NSToolbarItem.visibilityPriority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "visibilityPriority"))]
+    pub fn visibility_priority(&self) -> NsToolbarItemVisibilityPriority {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSToolbarItem.visibilityPriority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "visibilityPriority", set))]
+    pub fn set_visibility_priority(&self, value: &NsToolbarItemVisibilityPriority) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSToolbarItem.validate()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validate()"))]
+    pub fn validate(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSToolbarItem.autovalidates`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autovalidates"))]
+    pub fn autovalidates(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSToolbarItem.autovalidates`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autovalidates", set))]
+    pub fn set_autovalidates(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSToolbarItem.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsToolbarItem {
+        main.never()
+    }
+
+    /// `AppKit.NSToolbarItem.validateMenuItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateMenuItem(_:)"))]
+    pub fn validate_menu_item(&self, menu_item: &NsMenuItem) -> bool {
+        let _ = menu_item;
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSToolbarItemGroup`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSToolbarUserInfoKey")
+    rydshift_tool::apple(class = "AppKit.NSToolbarItemGroup", main_actor)
 )]
-pub struct NsToolbarUserInfoKey {
+pub struct NsToolbarItemGroup {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for NsToolbarUserInfoKey {
+impl Clone for NsToolbarItemGroup {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsToolbarUserInfoKey {
-    /// `AppKit.NSToolbarUserInfoKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsToolbarUserInfoKey {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `AppKit.NSToolbarUserInfoKey.itemKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "itemKey"))]
-    pub fn item_key(platform: Platform) -> NsToolbarUserInfoKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSToolbarUserInfoKey.newIndexKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "newIndexKey"))]
-    pub fn new_index_key(platform: Platform) -> NsToolbarUserInfoKey {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSTouch`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTouch"))]
-pub struct NsTouch {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsTouch {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+impl NsToolbarItemGroup {
+    /// The value as a `AppKit.NSToolbarItem`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_toolbar_item(&self) -> NsToolbarItem {
         match self.absent {}
     }
-}
 
-impl NsTouch {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSTouch`.
+    /// The value, where `object` is a `AppKit.NSToolbarItemGroup`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTouch> {
+    pub fn downcast(object: &NsObject) -> Option<NsToolbarItemGroup> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTouch) -> bool {
+    pub fn identical(&self, other: &NsToolbarItemGroup) -> bool {
         let _ = other;
         match self.absent {}
     }

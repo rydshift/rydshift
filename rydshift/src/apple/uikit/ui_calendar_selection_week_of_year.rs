@@ -86,12 +86,6 @@ impl UiCalendarSelectionWeekOfYear {
         let _ = delegate;
         main.never()
     }
-
-    /// `UIKit.UICalendarSelectionWeekOfYear.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCalendarSelectionWeekOfYear {
-        main.never()
-    }
 }
 
 /// `any UIKit.UICalendarSelectionWeekOfYearDelegate`.
@@ -167,4 +161,57 @@ pub trait UiCalendarSelectionWeekOfYearDelegate: Sized + 'static {
         selection: UiCalendarSelectionWeekOfYear,
         week_of_year_components: Option<DateComponents>,
     );
+}
+
+/// `UIKit.UICalendarView`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UICalendarView", main_actor)
+)]
+pub struct UiCalendarView {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiCalendarView {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiCalendarView {
+    /// The value as a `UIKit.UIView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view(&self) -> UiView {
+        match self.absent {}
+    }
+
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UICalendarView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiCalendarView> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiCalendarView) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
 }

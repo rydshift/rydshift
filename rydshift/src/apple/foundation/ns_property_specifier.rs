@@ -51,19 +51,6 @@ impl NsPropertySpecifier {
 }
 
 impl NsPropertySpecifier {
-    /// `Foundation.NSPropertySpecifier.init(descriptor:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(descriptor:)", available = "macOS 15.0")
-    )]
-    pub fn with_descriptor(
-        platform: Platform,
-        descriptor: &NsAppleEventDescriptor,
-    ) -> Option<NsPropertySpecifier> {
-        let _ = descriptor;
-        platform.never()
-    }
-
     /// `Foundation.NSPropertySpecifier.init(containerSpecifier:key:)`.
     #[cfg_attr(
         rydshift,

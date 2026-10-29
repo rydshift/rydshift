@@ -17,7 +17,11 @@ impl NsPersistentDocument {
     /// `AppKit.NSPersistentDocument.write(to:ofType:for:originalContentsURL:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "write(to:ofType:for:originalContentsURL:)", throws)
+        rydshift_tool::apple(
+            method = "write(to:ofType:for:originalContentsURL:)",
+            throws,
+            nonisolated
+        )
     )]
     pub fn write(
         &self,
@@ -36,7 +40,10 @@ impl NsPersistentDocument {
     }
 
     /// `AppKit.NSPersistentDocument.read(from:ofType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "read(from:ofType:)", throws))]
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "read(from:ofType:)", throws, nonisolated)
+    )]
     pub fn read(&self, absolute_url: &Url, type_name: &str) -> Result<(), Error> {
         let _ = (absolute_url, type_name);
         match self.absent {}

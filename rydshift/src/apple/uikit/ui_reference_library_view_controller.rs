@@ -80,23 +80,6 @@ impl UiReferenceLibraryViewController {
         let _ = coder;
         main.never()
     }
-
-    /// `UIKit.UIReferenceLibraryViewController.init(nibName:bundle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
-    pub fn with_nib_name_bundle(
-        main: MainThread,
-        nib_name_or_nil: Option<&str>,
-        nib_bundle_or_nil: Option<&Bundle>,
-    ) -> UiReferenceLibraryViewController {
-        let _ = (nib_name_or_nil, nib_bundle_or_nil);
-        main.never()
-    }
-
-    /// `UIKit.UIReferenceLibraryViewController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiReferenceLibraryViewController {
-        main.never()
-    }
 }
 
 /// `UIKit.UIRefreshControl`.
@@ -220,6 +203,19 @@ impl UiRefreshControl {
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
     pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiRefreshControl> {
         let _ = coder;
+        main.never()
+    }
+}
+
+impl UiRefreshControl {
+    /// `UIKit.UIRefreshControl.init(frame:primaryAction:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
+    pub fn with_frame_primary_action(
+        main: MainThread,
+        frame: CgRect,
+        primary_action: Option<&UiAction>,
+    ) -> UiRefreshControl {
+        let _ = (frame, primary_action);
         main.never()
     }
 }

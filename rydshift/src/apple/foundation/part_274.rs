@@ -152,6 +152,55 @@ impl SocketPort {
     }
 }
 
+/// `Foundation.SortDescriptor`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.SortDescriptor")
+)]
+pub struct SortDescriptor<Compared> {
+    pub(crate) absent: Absent,
+    compared: PhantomData<Compared>,
+}
+
+impl<Compared> Clone for SortDescriptor<Compared> {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.compared;
+        match self.absent {}
+    }
+}
+
+impl<Compared> SortDescriptor<Compared> {
+    /// `Foundation.SortDescriptor.order`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "order"))]
+    pub fn order(&self) -> SortOrder {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.SortDescriptor.order`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "order", set))]
+    pub fn set_order(&mut self, value: SortOrder) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.SortDescriptor.compare(_:_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:_:)"))]
+    pub fn compare(&self, lhs: Compared, rhs: Compared) -> ComparisonResult
+    where
+        Compared: Copy,
+    {
+        let _ = (lhs, rhs);
+        match self.absent {}
+    }
+
+    /// `Foundation.SortDescriptor.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+}
+
 /// `Foundation.SortOrder`.
 #[cfg_attr(rydshift, rydshift_tool::apple(cases = "Foundation.SortOrder"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]

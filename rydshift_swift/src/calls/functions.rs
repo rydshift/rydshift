@@ -4,6 +4,9 @@
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
+use rydshift_ir::generics::TraitRef;
+use rydshift_ir::host::swift::conformance::BuilderTypes;
+use rydshift_ir::item::{Code, Function};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 
 use crate::body::Lowering;
@@ -133,8 +136,50 @@ impl<'ir> Lowering<'ir, '_> {
             }
         };
         let mut values = self.operands(arguments.iter(), out)?;
+        let bounds: Vec<&TraitRef> = parent
+            .into_iter()
+            .flat_map(|generics| &generics.bounds)
+            .chain(&function.generics.bounds)
+            .collect();
+        self.built_arguments(&mut values, arguments, function, &bounds, span, out)?;
         values.extend(witnesses);
         Some(callee.call(values).tried())
+    }
+
+    /// `values`, the arguments of a call of `function`, each made as a protocol's builder makes
+    /// content where the parameter it is handed as is of a type parameter that protocol holds:
+    /// Swift sees no tuple of views as a view, and its builder's tuple view is one. Every argument
+    /// is held first, so each is evaluated in Rust's order.
+    fn built_arguments(
+        &mut self,
+        values: &mut [SwiftExpression],
+        arguments: &'ir [Expression],
+        function: &'ir Function,
+        bounds: &[&TraitRef],
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<()> {
+        let Code::Body { params, .. } = &function.code else {
+            return Some(());
+        };
+        let builders: Vec<Option<&BuilderTypes>> = params
+            .iter()
+            .map(|param| self.module.builder_holding(bounds, &param.ty))
+            .collect();
+        if builders.iter().all(Option::is_none) {
+            return Some(());
+        }
+        for value in values.iter_mut() {
+            if !self.settled(value) {
+                *value = self.spill(value.clone(), out);
+            }
+        }
+        for ((value, argument), builder) in values.iter_mut().zip(arguments).zip(builders) {
+            if let Some(builder) = builder {
+                *value = self.built_value(value.clone(), &argument.ty, builder, span, out)?;
+            }
+        }
+        Some(())
     }
 
     /// A call of the method `method` of a trait of the crate's, on the witness of the impl the

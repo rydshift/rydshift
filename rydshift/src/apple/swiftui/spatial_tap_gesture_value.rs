@@ -34,8 +34,8 @@ impl SpatialTapGestureValue {
     }
 }
 
-/// `SwiftUICore.Spring`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUICore.Spring"))]
+/// `SwiftUI.Spring`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.Spring"))]
 pub struct Spring {
     pub(crate) absent: Absent,
 }
@@ -48,32 +48,32 @@ impl Clone for Spring {
 }
 
 impl Spring {
-    /// `SwiftUICore.Spring.hashValue`.
+    /// `SwiftUI.Spring.hashValue`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
     pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 
-    /// `SwiftUICore.Spring.init(duration:bounce:)`.
+    /// `SwiftUI.Spring.init(duration:bounce:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(duration:bounce:)"))]
     pub fn with_duration_bounce(platform: Platform, duration: f64, bounce: f64) -> Spring {
         let _ = (duration, bounce);
         platform.never()
     }
 
-    /// `SwiftUICore.Spring.duration`.
+    /// `SwiftUI.Spring.duration`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "duration"))]
     pub fn duration(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `SwiftUICore.Spring.bounce`.
+    /// `SwiftUI.Spring.bounce`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounce"))]
     pub fn bounce(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `SwiftUICore.Spring.init(response:dampingRatio:)`.
+    /// `SwiftUI.Spring.init(response:dampingRatio:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(response:dampingRatio:)"))]
     pub fn with_response_damping_ratio(
         platform: Platform,
@@ -84,19 +84,19 @@ impl Spring {
         platform.never()
     }
 
-    /// `SwiftUICore.Spring.response`.
+    /// `SwiftUI.Spring.response`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "response"))]
     pub fn response(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `SwiftUICore.Spring.dampingRatio`.
+    /// `SwiftUI.Spring.dampingRatio`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "dampingRatio"))]
     pub fn damping_ratio(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `SwiftUICore.Spring.init(mass:stiffness:damping:allowOverDamping:)`.
+    /// `SwiftUI.Spring.init(mass:stiffness:damping:allowOverDamping:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(init = "init(mass:stiffness:damping:allowOverDamping:)")
@@ -112,13 +112,13 @@ impl Spring {
         platform.never()
     }
 
-    /// `SwiftUICore.Spring.mass`.
+    /// `SwiftUI.Spring.mass`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "mass"))]
     pub fn mass(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `SwiftUICore.Spring.stiffness`.
+    /// `SwiftUI.Spring.stiffness`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "stiffness"))]
     pub fn stiffness(&self) -> f64 {
         match self.absent {}
@@ -126,13 +126,13 @@ impl Spring {
 }
 
 impl Spring {
-    /// `SwiftUICore.Spring.damping`.
+    /// `SwiftUI.Spring.damping`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "damping"))]
     pub fn damping(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `SwiftUICore.Spring.init(settlingDuration:dampingRatio:epsilon:)`.
+    /// `SwiftUI.Spring.init(settlingDuration:dampingRatio:epsilon:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(init = "init(settlingDuration:dampingRatio:epsilon:)")
@@ -147,19 +147,19 @@ impl Spring {
         platform.never()
     }
 
-    /// `SwiftUICore.Spring.settlingDuration`.
+    /// `SwiftUI.Spring.settlingDuration`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "settlingDuration"))]
     pub fn settling_duration(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `SwiftUICore.Spring.smooth`.
+    /// `SwiftUI.Spring.smooth`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "smooth"))]
     pub fn smooth(platform: Platform) -> Spring {
         platform.never()
     }
 
-    /// `SwiftUICore.Spring.smooth(duration:extraBounce:)`.
+    /// `SwiftUI.Spring.smooth(duration:extraBounce:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(static_method = "smooth(duration:extraBounce:)")
@@ -173,13 +173,13 @@ impl Spring {
         platform.never()
     }
 
-    /// `SwiftUICore.Spring.snappy`.
+    /// `SwiftUI.Spring.snappy`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "snappy"))]
     pub fn snappy(platform: Platform) -> Spring {
         platform.never()
     }
 
-    /// `SwiftUICore.Spring.snappy(duration:extraBounce:)`.
+    /// `SwiftUI.Spring.snappy(duration:extraBounce:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(static_method = "snappy(duration:extraBounce:)")
@@ -193,13 +193,13 @@ impl Spring {
         platform.never()
     }
 
-    /// `SwiftUICore.Spring.bouncy`.
+    /// `SwiftUI.Spring.bouncy`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bouncy"))]
     pub fn bouncy(platform: Platform) -> Spring {
         platform.never()
     }
 
-    /// `SwiftUICore.Spring.bouncy(duration:extraBounce:)`.
+    /// `SwiftUI.Spring.bouncy(duration:extraBounce:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(static_method = "bouncy(duration:extraBounce:)")

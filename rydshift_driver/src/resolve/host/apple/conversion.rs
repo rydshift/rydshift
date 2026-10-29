@@ -32,6 +32,9 @@ impl<'tcx> Resolver<'tcx> {
                 self.swift_conversion(*pointee, span)?
             }
             TyKind::Slice(element) => self.swift_sequence(*element, span)?,
+            // A value Swift's generic code holds as Rust's representation of it crosses as
+            // itself, in a sequence or an optional too.
+            TyKind::Param(_) => Conversion::Same,
             TyKind::Adt(adt, args) => return self.swift_adt(adt.did(), args, ty, span),
             _ => return self.crosses_not(ty, span),
         })

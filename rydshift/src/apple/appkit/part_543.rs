@@ -4,220 +4,179 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsWindow {
-    /// `AppKit.NSWindow.endEditing(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endEditing(for:)"))]
-    pub fn end_editing(&self, object: Option<&NsObject>) {
-        let _ = object;
+    /// `AppKit.NSWindow.enableSnapshotRestoration()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "enableSnapshotRestoration()"))]
+    pub fn enable_snapshot_restoration(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.constrainFrameRect(_:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "constrainFrameRect(_:to:)"))]
-    pub fn constrain_frame_rect(&self, frame_rect: CgRect, screen: Option<&NsScreen>) -> CgRect {
-        let _ = (frame_rect, screen);
+    /// `AppKit.NSWindow.frameRect(forContentRect:styleMask:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "frameRect(forContentRect:styleMask:)")
+    )]
+    pub fn frame_rect_for_content_rect_style_mask(
+        main: MainThread,
+        c_rect: CgRect,
+        style: NsWindowStyleMask,
+    ) -> CgRect {
+        let _ = (c_rect, style);
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.contentRect(forFrameRect:styleMask:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "contentRect(forFrameRect:styleMask:)")
+    )]
+    pub fn content_rect_for_frame_rect_style_mask(
+        main: MainThread,
+        f_rect: CgRect,
+        style: NsWindowStyleMask,
+    ) -> CgRect {
+        let _ = (f_rect, style);
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.minFrameWidth(withTitle:styleMask:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "minFrameWidth(withTitle:styleMask:)")
+    )]
+    pub fn min_frame_width(main: MainThread, title: &str, style: NsWindowStyleMask) -> f64 {
+        let _ = (title, style);
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.defaultDepthLimit`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultDepthLimit"))]
+    pub fn default_depth_limit(main: MainThread) -> NsWindowDepth {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.frameRect(forContentRect:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frameRect(forContentRect:)"))]
+    pub fn frame_rect_for_content_rect(&self, content_rect: CgRect) -> CgRect {
+        let _ = content_rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setFrame(_:display:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFrame(_:display:)"))]
-    pub fn set_frame_display(&self, frame_rect: CgRect, flag: bool) {
-        let _ = (frame_rect, flag);
+    /// `AppKit.NSWindow.contentRect(forFrameRect:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contentRect(forFrameRect:)"))]
+    pub fn content_rect_for_frame_rect(&self, frame_rect: CgRect) -> CgRect {
+        let _ = frame_rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setContentSize(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setContentSize(_:)"))]
-    pub fn set_content_size(&self, size: CgSize) {
-        let _ = size;
-        match self.absent {}
+    /// `AppKit.NSWindow.init(contentRect:styleMask:backing:defer:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:)")
+    )]
+    pub fn with_content_rect_style_mask_backing_defer(
+        main: MainThread,
+        content_rect: CgRect,
+        style: NsWindowStyleMask,
+        backing_store_type: NsWindowBackingStoreType,
+        flag: bool,
+    ) -> NsWindow {
+        let _ = (content_rect, style, backing_store_type, flag);
+        main.never()
     }
 
-    /// `AppKit.NSWindow.setFrameOrigin(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFrameOrigin(_:)"))]
-    pub fn set_frame_origin(&self, point: CgPoint) {
-        let _ = point;
-        match self.absent {}
+    /// `AppKit.NSWindow.init(contentRect:styleMask:backing:defer:screen:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:screen:)")
+    )]
+    pub fn with_content_rect_style_mask_backing_defer_screen(
+        main: MainThread,
+        content_rect: CgRect,
+        style: NsWindowStyleMask,
+        backing_store_type: NsWindowBackingStoreType,
+        flag: bool,
+        screen: Option<&NsScreen>,
+    ) -> NsWindow {
+        let _ = (content_rect, style, backing_store_type, flag, screen);
+        main.never()
     }
 
-    /// `AppKit.NSWindow.setFrameTopLeftPoint(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFrameTopLeftPoint(_:)"))]
-    pub fn set_frame_top_left_point(&self, point: CgPoint) {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.cascadeTopLeft(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cascadeTopLeft(from:)"))]
-    pub fn cascade_top_left(&self, top_left_point: CgPoint) -> CgPoint {
-        let _ = top_left_point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.cascadingReferenceFrame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cascadingReferenceFrame"))]
-    pub fn cascading_reference_frame(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.frame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame"))]
-    pub fn frame(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.animationResizeTime(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animationResizeTime(_:)"))]
-    pub fn animation_resize_time(&self, new_frame: CgRect) -> f64 {
-        let _ = new_frame;
+    /// `AppKit.NSWindow.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> String {
         match self.absent {}
     }
 }
 
 impl NsWindow {
-    /// `AppKit.NSWindow.setFrame(_:display:animate:)`.
+    /// Sets `AppKit.NSWindow.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
+    pub fn set_title(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.subtitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle"))]
+    pub fn subtitle(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.subtitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle", set))]
+    pub fn set_subtitle(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.titleVisibility`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleVisibility"))]
+    pub fn title_visibility(&self) -> NsWindowTitleVisibility {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.titleVisibility`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleVisibility", set))]
+    pub fn set_title_visibility(&self, value: NsWindowTitleVisibility) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.titlebarAppearsTransparent`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setFrame(_:display:animate:)")
+        rydshift_tool::apple(property = "titlebarAppearsTransparent")
     )]
-    pub fn set_frame_display_animate(
-        &self,
-        frame_rect: CgRect,
-        display_flag: bool,
-        animate_flag: bool,
-    ) {
-        let _ = (frame_rect, display_flag, animate_flag);
+    pub fn titlebar_appears_transparent(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.inLiveResize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inLiveResize"))]
-    pub fn in_live_resize(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.resizeIncrements`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizeIncrements"))]
-    pub fn resize_increments(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.resizeIncrements`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizeIncrements", set))]
-    pub fn set_resize_increments(&self, value: CgSize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.aspectRatio`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "aspectRatio"))]
-    pub fn aspect_ratio(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.aspectRatio`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "aspectRatio", set))]
-    pub fn set_aspect_ratio(&self, value: CgSize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.contentResizeIncrements`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentResizeIncrements"))]
-    pub fn content_resize_increments(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.contentResizeIncrements`.
+    /// Sets `AppKit.NSWindow.titlebarAppearsTransparent`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "contentResizeIncrements", set)
+        rydshift_tool::apple(property = "titlebarAppearsTransparent", set)
     )]
-    pub fn set_content_resize_increments(&self, value: CgSize) {
+    pub fn set_titlebar_appears_transparent(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.contentAspectRatio`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentAspectRatio"))]
-    pub fn content_aspect_ratio(&self) -> CgSize {
+    /// `AppKit.NSWindow.toolbarStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolbarStyle"))]
+    pub fn toolbar_style(&self) -> NsWindowToolbarStyle {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.contentAspectRatio`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentAspectRatio", set))]
-    pub fn set_content_aspect_ratio(&self, value: CgSize) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsWindow {
-    /// `AppKit.NSWindow.viewsNeedDisplay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewsNeedDisplay"))]
-    pub fn views_need_display(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.viewsNeedDisplay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewsNeedDisplay", set))]
-    pub fn set_views_need_display(&self, value: bool) {
+    /// Sets `AppKit.NSWindow.toolbarStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolbarStyle", set))]
+    pub fn set_toolbar_style(&self, value: NsWindowToolbarStyle) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.displayIfNeeded()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "displayIfNeeded()"))]
-    pub fn display_if_needed(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.display()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "display()"))]
-    pub fn display(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.preservesContentDuringLiveResize`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preservesContentDuringLiveResize")
-    )]
-    pub fn preserves_content_during_live_resize(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.preservesContentDuringLiveResize`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preservesContentDuringLiveResize", set)
-    )]
-    pub fn set_preserves_content_during_live_resize(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.update()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "update()"))]
-    pub fn update(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.makeFirstResponder(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeFirstResponder(_:)"))]
-    pub fn make_first_responder(&self, responder: Option<&NsResponder>) -> bool {
-        let _ = responder;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.firstResponder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstResponder"))]
-    pub fn first_responder(&self) -> Option<NsResponder> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.resizeFlags`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizeFlags"))]
-    pub fn resize_flags(&self) -> NsEventModifierFlags {
+    /// `AppKit.NSWindow.contentLayoutRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentLayoutRect"))]
+    pub fn content_layout_rect(&self) -> CgRect {
         match self.absent {}
     }
 }

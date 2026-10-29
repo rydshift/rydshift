@@ -154,12 +154,6 @@ impl UiWindowSceneGeometry {
         let _ = since;
         match self.absent {}
     }
-
-    /// `UIKit.UIWindowScene.Geometry.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiWindowSceneGeometry {
-        main.never()
-    }
 }
 
 /// `UIKit.UIWindowScene.GeometryPreferences`.
@@ -200,13 +194,5 @@ impl UiWindowSceneGeometryPreferences {
     pub fn identical(&self, other: &UiWindowSceneGeometryPreferences) -> bool {
         let _ = other;
         match self.absent {}
-    }
-}
-
-impl UiWindowSceneGeometryPreferences {
-    /// `UIKit.UIWindowScene.GeometryPreferences.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiWindowSceneGeometryPreferences {
-        main.never()
     }
 }

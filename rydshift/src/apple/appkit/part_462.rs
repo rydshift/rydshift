@@ -3,223 +3,147 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextLayoutFragment {
-    /// `AppKit.NSTextLayoutFragment.init(textElement:range:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textElement:range:)"))]
-    pub fn with_text_element_range(
-        platform: Platform,
-        text_element: &NsTextElement,
-        range_in_element: Option<&NsTextRange>,
-    ) -> NsTextLayoutFragment {
-        let _ = (text_element, range_in_element);
-        platform.never()
-    }
-
-    /// `AppKit.NSTextLayoutFragment.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextLayoutFragment> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSTextLayoutFragment.textLayoutManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textLayoutManager"))]
-    pub fn text_layout_manager(&self) -> Option<NsTextLayoutManager> {
+impl NsTextInsertionIndicator {
+    /// `AppKit.NSTextInsertionIndicator.displayMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayMode"))]
+    pub fn display_mode(&self) -> NsTextInsertionIndicatorDisplayMode {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextLayoutFragment.textElement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textElement"))]
-    pub fn text_element(&self) -> Option<NsTextElement> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLayoutFragment.rangeInElement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeInElement"))]
-    pub fn range_in_element(&self) -> NsTextRange {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLayoutFragment.textLineFragments`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textLineFragments"))]
-    pub fn text_line_fragments(&self) -> Vec<NsTextLineFragment> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLayoutFragment.textLineFragment(forVerticalOffset:requiresExactMatch:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textLineFragment(forVerticalOffset:requiresExactMatch:)")
-    )]
-    pub fn text_line_fragment_for_vertical_offset_requires_exact_match(
-        &self,
-        vertical_offset: f64,
-        requires_exact_match: bool,
-    ) -> Option<NsTextLineFragment> {
-        let _ = (vertical_offset, requires_exact_match);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLayoutFragment.textLineFragment(for:isUpstreamAffinity:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textLineFragment(for:isUpstreamAffinity:)")
-    )]
-    pub fn text_line_fragment_for_is_upstream_affinity(
-        &self,
-        text_location: &AnyNsTextLocation,
-        is_upstream_affinity: bool,
-    ) -> Option<NsTextLineFragment> {
-        let _ = (text_location, is_upstream_affinity);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLayoutFragment.layoutQueue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutQueue"))]
-    pub fn layout_queue(&self) -> Option<OperationQueue> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextLayoutFragment.layoutQueue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutQueue", set))]
-    pub fn set_layout_queue(&self, value: Option<&OperationQueue>) {
+    /// Sets `AppKit.NSTextInsertionIndicator.displayMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayMode", set))]
+    pub fn set_display_mode(&self, value: NsTextInsertionIndicatorDisplayMode) {
         let _ = value;
         match self.absent {}
     }
-}
 
-impl NsTextLayoutFragment {
-    /// `AppKit.NSTextLayoutFragment.state`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
-    pub fn state(&self) -> NsTextLayoutFragmentState {
+    /// `AppKit.NSTextInsertionIndicator.color`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color"))]
+    pub fn color(&self) -> Option<NsColor> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextLayoutFragment.invalidateLayout()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateLayout()"))]
-    pub fn invalidate_layout(&self) {
+    /// Sets `AppKit.NSTextInsertionIndicator.color`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color", set))]
+    pub fn set_color(&self, value: Option<&NsColor>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextLayoutFragment.layoutFragmentFrame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutFragmentFrame"))]
-    pub fn layout_fragment_frame(&self) -> CgRect {
+    /// `AppKit.NSTextInsertionIndicator.automaticModeOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "automaticModeOptions"))]
+    pub fn automatic_mode_options(&self) -> NsTextInsertionIndicatorAutomaticModeOptions {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextLayoutFragment.renderingSurfaceBounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "renderingSurfaceBounds"))]
-    pub fn rendering_surface_bounds(&self) -> CgRect {
+    /// Sets `AppKit.NSTextInsertionIndicator.automaticModeOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "automaticModeOptions", set))]
+    pub fn set_automatic_mode_options(&self, value: NsTextInsertionIndicatorAutomaticModeOptions) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextLayoutFragment.leadingPadding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leadingPadding"))]
-    pub fn leading_padding(&self) -> f64 {
-        match self.absent {}
+    /// `AppKit.NSTextInsertionIndicator.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsTextInsertionIndicator {
+        let _ = frame_rect;
+        main.never()
     }
 
-    /// `AppKit.NSTextLayoutFragment.trailingPadding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trailingPadding"))]
-    pub fn trailing_padding(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLayoutFragment.topMargin`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topMargin"))]
-    pub fn top_margin(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLayoutFragment.bottomMargin`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomMargin"))]
-    pub fn bottom_margin(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLayoutFragment.draw(at:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(at:in:)"))]
-    pub fn draw(&self, point: CgPoint, context: &CgContext) {
-        let _ = (point, context);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLayoutFragment.textAttachmentViewProviders`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "textAttachmentViewProviders")
-    )]
-    pub fn text_attachment_view_providers(&self) -> Vec<NsTextAttachmentViewProvider> {
-        match self.absent {}
-    }
-}
-
-impl NsTextLayoutFragment {
-    /// `AppKit.NSTextLayoutFragment.frameForTextAttachment(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frameForTextAttachment(at:)"))]
-    pub fn frame_for_text_attachment(&self, location: &AnyNsTextLocation) -> CgRect {
-        let _ = location;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLayoutFragment.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
+    /// `AppKit.NSTextInsertionIndicator.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsTextInsertionIndicator> {
         let _ = coder;
-        match self.absent {}
+        main.never()
     }
 
-    /// `AppKit.NSTextLayoutFragment.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
+    /// `AppKit.NSTextInsertionIndicator.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsTextInsertionIndicator {
+        main.never()
     }
 }
 
-/// `AppKit.NSTextLayoutFragment.EnumerationOptions`.
+/// `AppKit.NSTextInsertionIndicator.AutomaticModeOptions`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSTextLayoutFragment.EnumerationOptions", options)
+    rydshift_tool::apple(raw = "AppKit.NSTextInsertionIndicator.AutomaticModeOptions", options)
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsTextLayoutFragmentEnumerationOptions(pub usize);
+pub struct NsTextInsertionIndicatorAutomaticModeOptions(pub isize);
 
-impl std::ops::BitOr for NsTextLayoutFragmentEnumerationOptions {
-    type Output = NsTextLayoutFragmentEnumerationOptions;
+impl std::ops::BitOr for NsTextInsertionIndicatorAutomaticModeOptions {
+    type Output = NsTextInsertionIndicatorAutomaticModeOptions;
 
     fn bitor(
         self,
-        other: NsTextLayoutFragmentEnumerationOptions,
-    ) -> NsTextLayoutFragmentEnumerationOptions {
-        NsTextLayoutFragmentEnumerationOptions(self.0 | other.0)
+        other: NsTextInsertionIndicatorAutomaticModeOptions,
+    ) -> NsTextInsertionIndicatorAutomaticModeOptions {
+        NsTextInsertionIndicatorAutomaticModeOptions(self.0 | other.0)
     }
 }
 
-impl NsTextLayoutFragmentEnumerationOptions {
-    /// `AppKit.NSTextLayoutFragment.EnumerationOptions.reverse`.
-    pub const REVERSE: NsTextLayoutFragmentEnumerationOptions =
-        NsTextLayoutFragmentEnumerationOptions(1);
+impl NsTextInsertionIndicatorAutomaticModeOptions {
+    /// `AppKit.NSTextInsertionIndicator.AutomaticModeOptions.showEffectsView`.
+    pub const SHOW_EFFECTS_VIEW: NsTextInsertionIndicatorAutomaticModeOptions =
+        NsTextInsertionIndicatorAutomaticModeOptions(1);
 
-    /// `AppKit.NSTextLayoutFragment.EnumerationOptions.estimatesSize`.
-    pub const ESTIMATES_SIZE: NsTextLayoutFragmentEnumerationOptions =
-        NsTextLayoutFragmentEnumerationOptions(2);
-
-    /// `AppKit.NSTextLayoutFragment.EnumerationOptions.ensuresLayout`.
-    pub const ENSURES_LAYOUT: NsTextLayoutFragmentEnumerationOptions =
-        NsTextLayoutFragmentEnumerationOptions(4);
-
-    /// `AppKit.NSTextLayoutFragment.EnumerationOptions.ensuresExtraLineFragment`.
-    pub const ENSURES_EXTRA_LINE_FRAGMENT: NsTextLayoutFragmentEnumerationOptions =
-        NsTextLayoutFragmentEnumerationOptions(8);
+    /// `AppKit.NSTextInsertionIndicator.AutomaticModeOptions.showWhileTracking`.
+    pub const SHOW_WHILE_TRACKING: NsTextInsertionIndicatorAutomaticModeOptions =
+        NsTextInsertionIndicatorAutomaticModeOptions(2);
 }
 
-/// `AppKit.NSTextLayoutFragment.State`.
+/// `AppKit.NSTextInsertionIndicator.DisplayMode`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSTextLayoutFragment.State")
+    rydshift_tool::apple(raw = "AppKit.NSTextInsertionIndicator.DisplayMode")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsTextLayoutFragmentState(pub usize);
+pub struct NsTextInsertionIndicatorDisplayMode(pub isize);
+
+impl NsTextInsertionIndicatorDisplayMode {
+    /// `AppKit.NSTextInsertionIndicator.DisplayMode.automatic`.
+    pub const AUTOMATIC: NsTextInsertionIndicatorDisplayMode =
+        NsTextInsertionIndicatorDisplayMode(0);
+
+    /// `AppKit.NSTextInsertionIndicator.DisplayMode.hidden`.
+    pub const HIDDEN: NsTextInsertionIndicatorDisplayMode = NsTextInsertionIndicatorDisplayMode(1);
+
+    /// `AppKit.NSTextInsertionIndicator.DisplayMode.visible`.
+    pub const VISIBLE: NsTextInsertionIndicatorDisplayMode = NsTextInsertionIndicatorDisplayMode(2);
+}
+
+/// `AppKit.NSTextLayoutFragment`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTextLayoutFragment"))]
+pub struct NsTextLayoutFragment {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsTextLayoutFragment {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsTextLayoutFragment {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSTextLayoutFragment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsTextLayoutFragment> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsTextLayoutFragment) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}

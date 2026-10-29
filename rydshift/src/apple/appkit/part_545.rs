@@ -4,208 +4,220 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsWindow {
-    /// `AppKit.NSWindow.isDocumentEdited`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDocumentEdited"))]
-    pub fn is_document_edited(&self) -> bool {
+    /// `AppKit.NSWindow.endEditing(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endEditing(for:)"))]
+    pub fn end_editing(&self, object: Option<&NsObject>) {
+        let _ = object;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.isDocumentEdited`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDocumentEdited", set))]
-    pub fn set_is_document_edited(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSWindow.constrainFrameRect(_:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "constrainFrameRect(_:to:)"))]
+    pub fn constrain_frame_rect(&self, frame_rect: CgRect, screen: Option<&NsScreen>) -> CgRect {
+        let _ = (frame_rect, screen);
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVisible"))]
-    pub fn is_visible(&self) -> bool {
+    /// `AppKit.NSWindow.setFrame(_:display:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFrame(_:display:)"))]
+    pub fn set_frame_display(&self, frame_rect: CgRect, flag: bool) {
+        let _ = (frame_rect, flag);
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isKeyWindow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isKeyWindow"))]
-    pub fn is_key_window(&self) -> bool {
+    /// `AppKit.NSWindow.setContentSize(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setContentSize(_:)"))]
+    pub fn set_content_size(&self, size: CgSize) {
+        let _ = size;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isMainWindow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMainWindow"))]
-    pub fn is_main_window(&self) -> bool {
+    /// `AppKit.NSWindow.setFrameOrigin(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFrameOrigin(_:)"))]
+    pub fn set_frame_origin(&self, point: CgPoint) {
+        let _ = point;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.canBecomeKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canBecomeKey"))]
-    pub fn can_become_key(&self) -> bool {
+    /// `AppKit.NSWindow.setFrameTopLeftPoint(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFrameTopLeftPoint(_:)"))]
+    pub fn set_frame_top_left_point(&self, point: CgPoint) {
+        let _ = point;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.canBecomeMain`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canBecomeMain"))]
-    pub fn can_become_main(&self) -> bool {
+    /// `AppKit.NSWindow.cascadeTopLeft(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cascadeTopLeft(from:)"))]
+    pub fn cascade_top_left(&self, top_left_point: CgPoint) -> CgPoint {
+        let _ = top_left_point;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.makeKey()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeKey()"))]
-    pub fn make_key(&self) {
+    /// `AppKit.NSWindow.cascadingReferenceFrame`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cascadingReferenceFrame"))]
+    pub fn cascading_reference_frame(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.makeMain()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeMain()"))]
-    pub fn make_main(&self) {
+    /// `AppKit.NSWindow.frame`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame"))]
+    pub fn frame(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.becomeKey()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "becomeKey()"))]
-    pub fn become_key(&self) {
+    /// `AppKit.NSWindow.animationResizeTime(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animationResizeTime(_:)"))]
+    pub fn animation_resize_time(&self, new_frame: CgRect) -> f64 {
+        let _ = new_frame;
         match self.absent {}
     }
 }
 
 impl NsWindow {
-    /// `AppKit.NSWindow.resignKey()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resignKey()"))]
-    pub fn resign_key(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.becomeMain()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "becomeMain()"))]
-    pub fn become_main(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.resignMain()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resignMain()"))]
-    pub fn resign_main(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.worksWhenModal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "worksWhenModal"))]
-    pub fn works_when_modal(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.preventsApplicationTerminationWhenModal`.
+    /// `AppKit.NSWindow.setFrame(_:display:animate:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "preventsApplicationTerminationWhenModal")
+        rydshift_tool::apple(method = "setFrame(_:display:animate:)")
     )]
-    pub fn prevents_application_termination_when_modal(&self) -> bool {
+    pub fn set_frame_display_animate(
+        &self,
+        frame_rect: CgRect,
+        display_flag: bool,
+        animate_flag: bool,
+    ) {
+        let _ = (frame_rect, display_flag, animate_flag);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.preventsApplicationTerminationWhenModal`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preventsApplicationTerminationWhenModal", set)
-    )]
-    pub fn set_prevents_application_termination_when_modal(&self, value: bool) {
+    /// `AppKit.NSWindow.inLiveResize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inLiveResize"))]
+    pub fn in_live_resize(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.resizeIncrements`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizeIncrements"))]
+    pub fn resize_increments(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.resizeIncrements`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizeIncrements", set))]
+    pub fn set_resize_increments(&self, value: CgSize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.convertToScreen(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToScreen(_:)"))]
-    pub fn convert_to_screen(&self, rect: CgRect) -> CgRect {
-        let _ = rect;
+    /// `AppKit.NSWindow.aspectRatio`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "aspectRatio"))]
+    pub fn aspect_ratio(&self) -> CgSize {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.convertFromScreen(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromScreen(_:)"))]
-    pub fn convert_from_screen(&self, rect: CgRect) -> CgRect {
-        let _ = rect;
+    /// Sets `AppKit.NSWindow.aspectRatio`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "aspectRatio", set))]
+    pub fn set_aspect_ratio(&self, value: CgSize) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.convertPoint(toScreen:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertPoint(toScreen:)"))]
-    pub fn convert_point_to_screen(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
+    /// `AppKit.NSWindow.contentResizeIncrements`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentResizeIncrements"))]
+    pub fn content_resize_increments(&self) -> CgSize {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.convertPoint(fromScreen:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertPoint(fromScreen:)"))]
-    pub fn convert_point_from_screen(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
+    /// Sets `AppKit.NSWindow.contentResizeIncrements`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "contentResizeIncrements", set)
+    )]
+    pub fn set_content_resize_increments(&self, value: CgSize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.contentAspectRatio`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentAspectRatio"))]
+    pub fn content_aspect_ratio(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.contentAspectRatio`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentAspectRatio", set))]
+    pub fn set_content_aspect_ratio(&self, value: CgSize) {
+        let _ = value;
         match self.absent {}
     }
 }
 
 impl NsWindow {
-    /// `AppKit.NSWindow.convertToBacking(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToBacking(_:)"))]
-    pub fn convert_to_backing(&self, rect: CgRect) -> CgRect {
-        let _ = rect;
+    /// `AppKit.NSWindow.viewsNeedDisplay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewsNeedDisplay"))]
+    pub fn views_need_display(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.convertFromBacking(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromBacking(_:)"))]
-    pub fn convert_from_backing(&self, rect: CgRect) -> CgRect {
-        let _ = rect;
+    /// Sets `AppKit.NSWindow.viewsNeedDisplay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewsNeedDisplay", set))]
+    pub fn set_views_need_display(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.convertPointToBacking(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertPointToBacking(_:)"))]
-    pub fn convert_point_to_backing(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
+    /// `AppKit.NSWindow.displayIfNeeded()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "displayIfNeeded()"))]
+    pub fn display_if_needed(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.convertPointFromBacking(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertPointFromBacking(_:)"))]
-    pub fn convert_point_from_backing(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
+    /// `AppKit.NSWindow.display()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "display()"))]
+    pub fn display(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.backingScaleFactor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backingScaleFactor"))]
-    pub fn backing_scale_factor(&self) -> f64 {
+    /// `AppKit.NSWindow.preservesContentDuringLiveResize`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preservesContentDuringLiveResize")
+    )]
+    pub fn preserves_content_during_live_resize(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.performClose(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performClose(_:)"))]
-    pub fn perform_close(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// Sets `AppKit.NSWindow.preservesContentDuringLiveResize`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preservesContentDuringLiveResize", set)
+    )]
+    pub fn set_preserves_content_during_live_resize(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.performMiniaturize(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performMiniaturize(_:)"))]
-    pub fn perform_miniaturize(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSWindow.update()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "update()"))]
+    pub fn update(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.performZoom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performZoom(_:)"))]
-    pub fn perform_zoom(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSWindow.makeFirstResponder(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeFirstResponder(_:)"))]
+    pub fn make_first_responder(&self, responder: Option<&NsResponder>) -> bool {
+        let _ = responder;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.dataWithEPS(inside:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataWithEPS(inside:)"))]
-    pub fn data_with_eps(&self, rect: CgRect) -> Vec<u8> {
-        let _ = rect;
+    /// `AppKit.NSWindow.firstResponder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstResponder"))]
+    pub fn first_responder(&self) -> Option<NsResponder> {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.dataWithPDF(inside:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataWithPDF(inside:)"))]
-    pub fn data_with_pdf(&self, rect: CgRect) -> Vec<u8> {
-        let _ = rect;
+    /// `AppKit.NSWindow.resizeFlags`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizeFlags"))]
+    pub fn resize_flags(&self) -> NsEventModifierFlags {
         match self.absent {}
     }
 }

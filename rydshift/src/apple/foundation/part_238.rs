@@ -4,74 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsurlComponents {
-    /// Sets `Foundation.NSURLComponents.percentEncodedQuery`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedQuery", set))]
-    pub fn set_percent_encoded_query(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLComponents.percentEncodedFragment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedFragment"))]
-    pub fn percent_encoded_fragment(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSURLComponents.percentEncodedFragment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "percentEncodedFragment", set)
-    )]
-    pub fn set_percent_encoded_fragment(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLComponents.encodedHost`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "encodedHost"))]
-    pub fn encoded_host(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSURLComponents.encodedHost`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "encodedHost", set))]
-    pub fn set_encoded_host(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLComponents.rangeOfScheme`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfScheme"))]
-    pub fn range_of_scheme(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLComponents.rangeOfUser`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfUser"))]
-    pub fn range_of_user(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLComponents.rangeOfPassword`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfPassword"))]
-    pub fn range_of_password(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLComponents.rangeOfHost`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfHost"))]
-    pub fn range_of_host(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLComponents.rangeOfPort`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfPort"))]
-    pub fn range_of_port(&self) -> NsRange {
-        match self.absent {}
-    }
-}
-
-impl NsurlComponents {
     /// `Foundation.NSURLComponents.rangeOfPath`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfPath"))]
     pub fn range_of_path(&self) -> NsRange {
@@ -212,5 +144,75 @@ impl NsurlConnection {
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
     pub fn new(platform: Platform) -> NsurlConnection {
         platform.never()
+    }
+}
+
+/// `any Foundation.NSURLConnectionDataDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "Foundation.NSURLConnectionDataDelegate")
+)]
+pub struct AnyNsurlConnectionDataDelegate {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsurlConnectionDataDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsurlConnectionDataDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsurlConnectionDataDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyNsurlConnectionDataDelegate {
+    /// An object that conforms to `Foundation.NSURLConnectionDataDelegate` by `value`'s impl of `NsurlConnectionDataDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsurlConnectionDataDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyNsurlConnectionDataDelegate {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `Foundation.NSURLConnectionDataDelegate`, which a type conforms to through an adapter: `AnyNsurlConnectionDataDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "Foundation.NSURLConnectionDataDelegate")
+)]
+pub trait NsurlConnectionDataDelegate: Sized + 'static {}
+
+/// `any Foundation.NSURLConnectionDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "Foundation.NSURLConnectionDelegate")
+)]
+pub struct AnyNsurlConnectionDelegate {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsurlConnectionDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsurlConnectionDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsurlConnectionDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

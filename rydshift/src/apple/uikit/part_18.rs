@@ -4,6 +4,118 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsLayoutManager {
+    /// `UIKit.NSLayoutManager.limitsLayoutForSuspiciousContents`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "limitsLayoutForSuspiciousContents")
+    )]
+    pub fn limits_layout_for_suspicious_contents(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.NSLayoutManager.limitsLayoutForSuspiciousContents`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "limitsLayoutForSuspiciousContents", set)
+    )]
+    pub fn set_limits_layout_for_suspicious_contents(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.usesDefaultHyphenation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesDefaultHyphenation"))]
+    pub fn uses_default_hyphenation(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.NSLayoutManager.usesDefaultHyphenation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "usesDefaultHyphenation", set)
+    )]
+    pub fn set_uses_default_hyphenation(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.invalidateDisplay(forCharacterRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "invalidateDisplay(forCharacterRange:)")
+    )]
+    pub fn invalidate_display_for_character_range(&self, char_range: NsRange) {
+        let _ = char_range;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.invalidateDisplay(forGlyphRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "invalidateDisplay(forGlyphRange:)")
+    )]
+    pub fn invalidate_display_for_glyph_range(&self, glyph_range: NsRange) {
+        let _ = glyph_range;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.processEditing(for:edited:range:changeInLength:invalidatedRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "processEditing(for:edited:range:changeInLength:invalidatedRange:)"
+        )
+    )]
+    pub fn process_editing(
+        &self,
+        text_storage: &NsTextStorage,
+        edit_mask: NsTextStorageEditActions,
+        new_char_range: NsRange,
+        delta: isize,
+        invalidated_char_range: NsRange,
+    ) {
+        let _ = (
+            text_storage,
+            edit_mask,
+            new_char_range,
+            delta,
+            invalidated_char_range,
+        );
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.ensureGlyphs(forCharacterRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "ensureGlyphs(forCharacterRange:)")
+    )]
+    pub fn ensure_glyphs_for_character_range(&self, char_range: NsRange) {
+        let _ = char_range;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.ensureGlyphs(forGlyphRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "ensureGlyphs(forGlyphRange:)")
+    )]
+    pub fn ensure_glyphs_for_glyph_range(&self, glyph_range: NsRange) {
+        let _ = glyph_range;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.ensureLayout(forCharacterRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "ensureLayout(forCharacterRange:)")
+    )]
+    pub fn ensure_layout_for_character_range(&self, char_range: NsRange) {
+        let _ = char_range;
+        match self.absent {}
+    }
+}
+
+impl NsLayoutManager {
     /// `UIKit.NSLayoutManager.ensureLayout(forGlyphRange:)`.
     #[cfg_attr(
         rydshift,
@@ -79,103 +191,6 @@ impl NsLayoutManager {
     )]
     pub fn set_text_container(&self, container: &NsTextContainer, glyph_range: NsRange) {
         let _ = (container, glyph_range);
-        match self.absent {}
-    }
-}
-
-impl NsLayoutManager {
-    /// `UIKit.NSLayoutManager.setLineFragmentRect(_:forGlyphRange:usedRect:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setLineFragmentRect(_:forGlyphRange:usedRect:)")
-    )]
-    pub fn set_line_fragment_rect(
-        &self,
-        fragment_rect: CgRect,
-        glyph_range: NsRange,
-        used_rect: CgRect,
-    ) {
-        let _ = (fragment_rect, glyph_range, used_rect);
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.setExtraLineFragmentRect(_:usedRect:textContainer:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setExtraLineFragmentRect(_:usedRect:textContainer:)")
-    )]
-    pub fn set_extra_line_fragment_rect(
-        &self,
-        fragment_rect: CgRect,
-        used_rect: CgRect,
-        container: &NsTextContainer,
-    ) {
-        let _ = (fragment_rect, used_rect, container);
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.setLocation(_:forStartOfGlyphRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setLocation(_:forStartOfGlyphRange:)")
-    )]
-    pub fn set_location(&self, location: CgPoint, glyph_range: NsRange) {
-        let _ = (location, glyph_range);
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.setNotShownAttribute(_:forGlyphAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setNotShownAttribute(_:forGlyphAt:)")
-    )]
-    pub fn set_not_shown_attribute(&self, flag: bool, glyph_index: isize) {
-        let _ = (flag, glyph_index);
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.setDrawsOutsideLineFragment(_:forGlyphAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setDrawsOutsideLineFragment(_:forGlyphAt:)")
-    )]
-    pub fn set_draws_outside_line_fragment(&self, flag: bool, glyph_index: isize) {
-        let _ = (flag, glyph_index);
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.setAttachmentSize(_:forGlyphRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAttachmentSize(_:forGlyphRange:)")
-    )]
-    pub fn set_attachment_size(&self, attachment_size: CgSize, glyph_range: NsRange) {
-        let _ = (attachment_size, glyph_range);
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.firstUnlaidCharacterIndex()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "firstUnlaidCharacterIndex()"))]
-    pub fn first_unlaid_character_index(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.firstUnlaidGlyphIndex()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "firstUnlaidGlyphIndex()"))]
-    pub fn first_unlaid_glyph_index(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.usedRect(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "usedRect(for:)"))]
-    pub fn used_rect(&self, container: &NsTextContainer) -> CgRect {
-        let _ = container;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.extraLineFragmentRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "extraLineFragmentRect"))]
-    pub fn extra_line_fragment_rect(&self) -> CgRect {
         match self.absent {}
     }
 }

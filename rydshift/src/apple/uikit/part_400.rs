@@ -4,212 +4,138 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiTableViewController {
-    /// `UIKit.UITableViewController.scrollViewDidScroll(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollViewDidScroll(_:)"))]
-    pub fn scroll_view_did_scroll(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.scrollViewDidZoom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollViewDidZoom(_:)"))]
-    pub fn scroll_view_did_zoom(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.scrollViewWillBeginDragging(_:)`.
+    /// `UIKit.UITableViewController.tableView(_:heightForRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "scrollViewWillBeginDragging(_:)")
+        rydshift_tool::apple(method = "tableView(_:heightForRowAt:)")
     )]
-    pub fn scroll_view_will_begin_dragging(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.scrollViewDidEndDragging(_:willDecelerate:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewDidEndDragging(_:willDecelerate:)")
-    )]
-    pub fn scroll_view_did_end_dragging(&self, scroll_view: &UiScrollView, decelerate: bool) {
-        let _ = (scroll_view, decelerate);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.scrollViewWillBeginDecelerating(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewWillBeginDecelerating(_:)")
-    )]
-    pub fn scroll_view_will_begin_decelerating(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.scrollViewDidEndDecelerating(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewDidEndDecelerating(_:)")
-    )]
-    pub fn scroll_view_did_end_decelerating(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.scrollViewDidEndScrollingAnimation(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewDidEndScrollingAnimation(_:)")
-    )]
-    pub fn scroll_view_did_end_scrolling_animation(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.viewForZooming(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewForZooming(in:)"))]
-    pub fn view_for_zooming(&self, scroll_view: &UiScrollView) -> Option<UiView> {
-        let _ = scroll_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.scrollViewWillBeginZooming(_:with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewWillBeginZooming(_:with:)")
-    )]
-    pub fn scroll_view_will_begin_zooming(
-        &self,
-        scroll_view: &UiScrollView,
-        view: Option<&UiView>,
-    ) {
-        let _ = (scroll_view, view);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.scrollViewDidEndZooming(_:with:atScale:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewDidEndZooming(_:with:atScale:)")
-    )]
-    pub fn scroll_view_did_end_zooming(
-        &self,
-        scroll_view: &UiScrollView,
-        view: Option<&UiView>,
-        scale: f64,
-    ) {
-        let _ = (scroll_view, view, scale);
-        match self.absent {}
-    }
-}
-
-impl UiTableViewController {
-    /// `UIKit.UITableViewController.scrollViewShouldScrollToTop(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewShouldScrollToTop(_:)")
-    )]
-    pub fn scroll_view_should_scroll_to_top(&self, scroll_view: &UiScrollView) -> bool {
-        let _ = scroll_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.scrollViewDidScrollToTop(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewDidScrollToTop(_:)")
-    )]
-    pub fn scroll_view_did_scroll_to_top(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.scrollViewDidChangeAdjustedContentInset(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewDidChangeAdjustedContentInset(_:)")
-    )]
-    pub fn scroll_view_did_change_adjusted_content_inset(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.tableView(_:numberOfRowsInSection:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:numberOfRowsInSection:)")
-    )]
-    pub fn table_view_number_of_rows_in_section(
-        &self,
-        table_view: &UiTableView,
-        section: isize,
-    ) -> isize {
-        let _ = (table_view, section);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.tableView(_:cellForRowAt:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tableView(_:cellForRowAt:)"))]
-    pub fn table_view_cell_for_row_at(
+    pub fn table_view_height_for_row_at(
         &self,
         table_view: &UiTableView,
         index_path: &IndexPath,
-    ) -> UiTableViewCell {
+    ) -> f64 {
         let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.numberOfSections(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "numberOfSections(in:)"))]
-    pub fn number_of_sections(&self, table_view: &UiTableView) -> isize {
-        let _ = table_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.tableView(_:titleForHeaderInSection:)`.
+    /// `UIKit.UITableViewController.tableView(_:heightForHeaderInSection:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:titleForHeaderInSection:)")
+        rydshift_tool::apple(method = "tableView(_:heightForHeaderInSection:)")
     )]
-    pub fn table_view_title_for_header_in_section(
+    pub fn table_view_height_for_header_in_section(
         &self,
         table_view: &UiTableView,
         section: isize,
-    ) -> Option<String> {
+    ) -> f64 {
         let _ = (table_view, section);
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:titleForFooterInSection:)`.
+    /// `UIKit.UITableViewController.tableView(_:heightForFooterInSection:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:titleForFooterInSection:)")
+        rydshift_tool::apple(method = "tableView(_:heightForFooterInSection:)")
     )]
-    pub fn table_view_title_for_footer_in_section(
+    pub fn table_view_height_for_footer_in_section(
         &self,
         table_view: &UiTableView,
         section: isize,
-    ) -> Option<String> {
+    ) -> f64 {
         let _ = (table_view, section);
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:canEditRowAt:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tableView(_:canEditRowAt:)"))]
-    pub fn table_view_can_edit_row_at(
+    /// `UIKit.UITableViewController.tableView(_:estimatedHeightForRowAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:estimatedHeightForRowAt:)")
+    )]
+    pub fn table_view_estimated_height_for_row_at(
         &self,
         table_view: &UiTableView,
         index_path: &IndexPath,
-    ) -> bool {
+    ) -> f64 {
         let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:canMoveRowAt:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tableView(_:canMoveRowAt:)"))]
-    pub fn table_view_can_move_row_at(
+    /// `UIKit.UITableViewController.tableView(_:estimatedHeightForHeaderInSection:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:estimatedHeightForHeaderInSection:)")
+    )]
+    pub fn table_view_estimated_height_for_header_in_section(
+        &self,
+        table_view: &UiTableView,
+        section: isize,
+    ) -> f64 {
+        let _ = (table_view, section);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:estimatedHeightForFooterInSection:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:estimatedHeightForFooterInSection:)")
+    )]
+    pub fn table_view_estimated_height_for_footer_in_section(
+        &self,
+        table_view: &UiTableView,
+        section: isize,
+    ) -> f64 {
+        let _ = (table_view, section);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:viewForHeaderInSection:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:viewForHeaderInSection:)")
+    )]
+    pub fn table_view_view_for_header_in_section(
+        &self,
+        table_view: &UiTableView,
+        section: isize,
+    ) -> Option<UiView> {
+        let _ = (table_view, section);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:viewForFooterInSection:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:viewForFooterInSection:)")
+    )]
+    pub fn table_view_view_for_footer_in_section(
+        &self,
+        table_view: &UiTableView,
+        section: isize,
+    ) -> Option<UiView> {
+        let _ = (table_view, section);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:accessoryButtonTappedForRowWith:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:accessoryButtonTappedForRowWith:)")
+    )]
+    pub fn table_view_accessory_button_tapped_for_row_with(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) {
+        let _ = (table_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:shouldHighlightRowAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:shouldHighlightRowAt:)")
+    )]
+    pub fn table_view_should_highlight_row_at(
         &self,
         table_view: &UiTableView,
         index_path: &IndexPath,

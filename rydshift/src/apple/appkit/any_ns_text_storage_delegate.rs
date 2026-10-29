@@ -94,6 +94,34 @@ impl AnyNsTextStorageObserving {
     }
 }
 
+/// `any AppKit.NSTextSuggestionsDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSTextSuggestionsDelegate", main_actor)
+)]
+pub struct AnyNsTextSuggestionsDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyNsTextSuggestionsDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyNsTextSuggestionsDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsTextSuggestionsDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
 /// `AppKit.NSTextTab`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTextTab"))]
 pub struct NsTextTab {
@@ -125,92 +153,6 @@ impl NsTextTab {
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
     pub fn identical(&self, other: &NsTextTab) -> bool {
         let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsTextTab {
-    /// `AppKit.NSTextTab.columnTerminators(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "columnTerminators(for:)")
-    )]
-    pub fn column_terminators(platform: Platform, a_locale: Option<&Locale>) -> CharacterSet {
-        let _ = a_locale;
-        platform.never()
-    }
-
-    /// `AppKit.NSTextTab.location`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "location"))]
-    pub fn location(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextTab.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextTab> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSTextTab.alignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment"))]
-    pub fn alignment(&self) -> NsTextAlignment {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextTab.init(type:location:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(type:location:)"))]
-    pub fn with_type_location(
-        platform: Platform,
-        type_: NsParagraphStyleTextTabType,
-        loc: f64,
-    ) -> NsTextTab {
-        let _ = (type_, loc);
-        platform.never()
-    }
-
-    /// `AppKit.NSTextTab.tabStopType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabStopType"))]
-    pub fn tab_stop_type(&self) -> NsParagraphStyleTextTabType {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextTab.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsTextTab {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextTab.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextTab.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSTextTab.OptionKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSTextTab.OptionKey")
-)]
-pub struct NsTextTabOptionKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsTextTabOptionKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

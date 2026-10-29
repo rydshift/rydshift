@@ -3,12 +3,12 @@
 
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId};
-use rustc_middle::ty::{GenericArgs, Ty, TyKind, TypingEnv};
+use rustc_middle::ty::{GenericArgs, Ty, TyKind, TypeVisitableExt, TypingEnv};
 use rustc_span::Span;
 use rydshift_ir::host::swift::conformance::{
-    BuilderTypes, ConformanceKind, SwiftConformance, SwiftRequirement,
+    BuilderTypes, ConformanceKind, RequirementAccess, SwiftConformance, SwiftRequirement,
 };
-use rydshift_ir::host::swift::{Operand, SwiftHostType, SwiftPath};
+use rydshift_ir::host::swift::{Conversion, Operand, SwiftHostType, SwiftPath};
 use rydshift_ir::host::{HostPlatform, HostProtocol};
 use rydshift_ir::std_item::StdType;
 
@@ -152,10 +152,15 @@ impl<'tcx> Resolver<'tcx> {
             .find_map(|clause| self.builder_of(clause.def_id()))
     }
 
-    /// Whether the binding `def_id` declares the parameter at `index`, or with `None` what it
-    /// gives, of a type parameter: a value Swift's generic code holds as Rust's representation of
-    /// it, which crosses as itself whatever the type is.
-    pub(in crate::resolve) fn declared_generic(&self, def_id: DefId, index: Option<usize>) -> bool {
+    /// The type the binding `def_id` declares the parameter at `index` of, or with `None` what it
+    /// gives, where it is of a type parameter: a value Swift's generic code holds as Rust's
+    /// representation of it, which crosses as itself whatever the type is, in a sequence or an
+    /// optional too.
+    pub(in crate::resolve) fn declared_generic(
+        &self,
+        def_id: DefId,
+        index: Option<usize>,
+    ) -> Option<Ty<'tcx>> {
         let tcx = self.tcx;
         let signature = tcx.instantiate_bound_regions_with_erased(
             tcx.fn_sig(def_id)
@@ -165,8 +170,8 @@ impl<'tcx> Resolver<'tcx> {
         let declared = match index {
             Some(index) => signature.inputs().get(index).copied(),
             None => Some(signature.output()),
-        };
-        declared.is_some_and(|declared| matches!(declared.peel_refs().kind(), TyKind::Param(_)))
+        }?;
+        declared.has_param().then_some(declared)
     }
 
     /// What a builder makes of the parameter at `index` of the binding `def_id`, where it is
@@ -219,6 +224,16 @@ impl<'tcx> Resolver<'tcx> {
                 continue;
             }
             let method = associated.def_id;
+            // A binding of a protocol a type conforms to itself is an operation every conformer
+            // has (a modifier of SwiftUI's), which a call names, and no requirement it writes.
+            if kind == ConformanceKind::Direct
+                && matches!(
+                    self.host_item(method),
+                    Some(HostItem::Apple(AppleItem::Binding(_)))
+                )
+            {
+                continue;
+            }
             if self.tcx.def_kind(method) != DefKind::AssocFn {
                 self.error(
                     self.tcx.def_span(method),
@@ -226,7 +241,7 @@ impl<'tcx> Resolver<'tcx> {
                 );
                 return Some(None);
             }
-            let Some(requirement) = self.requirement(method) else {
+            let Some(requirement) = self.requirement(method, kind) else {
                 return Some(None);
             };
             requirements.push(requirement);
@@ -239,9 +254,10 @@ impl<'tcx> Resolver<'tcx> {
         })))
     }
 
-    /// How the platform calls `method`, a requirement: on the conformer, handing it the proof
-    /// that it runs on the main thread and each argument as Rust's, and taking back what it gives.
-    fn requirement(&self, method: DefId) -> Option<SwiftRequirement> {
+    /// How the platform calls `method`, a requirement: on the conformer, or to make one where it
+    /// is an initializer, handing it the proof that it runs on the main thread and each argument
+    /// as Rust's, and taking back what it gives.
+    fn requirement(&self, method: DefId, kind: ConformanceKind) -> Option<SwiftRequirement> {
         let tcx = self.tcx;
         let span = tcx.def_span(method);
         let item = self.host_item(method);
@@ -261,22 +277,39 @@ impl<'tcx> Resolver<'tcx> {
                 .instantiate_identity()
                 .skip_normalization(),
         );
+        let is_self = |ty: Ty<'tcx>| matches!(ty.kind(), TyKind::Param(param) if param.index == 0);
         let mut inputs = signature.inputs().iter();
-        let receiver = inputs.next();
-        let shared_self = receiver.is_some_and(|receiver| match receiver.kind() {
-            TyKind::Ref(_, pointee, rustc_middle::ty::Mutability::Not) => {
-                matches!(pointee.kind(), TyKind::Param(param) if param.index == 0)
+        let mut operands = Vec::new();
+        // An initializer makes the conformer of the proofs it takes alone.
+        if access == RequirementAccess::Initializer {
+            if kind == ConformanceKind::Adapter {
+                self.error(
+                    span,
+                    "rydshift: an adapter is made by `new`, and meets no initializer of its protocol",
+                );
+                return None;
             }
-            _ => false,
-        });
-        if !shared_self {
-            self.error(
-                span,
-                "rydshift: a requirement is a method of `&self`: the platform may call the adapter again while it runs",
-            );
-            return None;
+            if !is_self(signature.output()) || !spelled.labels.is_empty() {
+                self.error(
+                    span,
+                    "rydshift: a requirement that is an initializer takes its proofs alone and gives `Self`",
+                );
+                return None;
+            }
+        } else {
+            let shared_self = inputs.next().is_some_and(|receiver| match receiver.kind() {
+                TyKind::Ref(_, pointee, rustc_middle::ty::Mutability::Not) => is_self(*pointee),
+                _ => false,
+            });
+            if !shared_self {
+                self.error(
+                    span,
+                    "rydshift: a requirement is a method of `&self`: the platform may call the adapter again while it runs",
+                );
+                return None;
+            }
+            operands.push(Operand::Conformer);
         }
-        let mut operands = vec![Operand::Conformer];
         let mut labels = spelled.labels.into_iter();
         for input in inputs {
             match self.apple_type_of(*input) {
@@ -313,6 +346,11 @@ impl<'tcx> Resolver<'tcx> {
         }
         self.check_platform_opaque(method, span);
         let output = signature.output();
+        let conversion = if access == RequirementAccess::Initializer {
+            Conversion::Same
+        } else {
+            self.swift_conversion(output, span)?
+        };
         if output.is_ref() {
             self.error(
                 span,
@@ -325,7 +363,7 @@ impl<'tcx> Resolver<'tcx> {
             name: spelled.name,
             access,
             operands,
-            output: self.swift_conversion(output, span)?,
+            output: conversion,
         })
     }
 

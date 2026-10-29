@@ -61,6 +61,44 @@ impl UiTabBarControllerSidebar {
 }
 
 impl UiTabBarControllerSidebar {
+    /// `UIKit.UITabBarController.Sidebar.headerContentConfiguration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "headerContentConfiguration")
+    )]
+    pub fn header_content_configuration(&self) -> Option<AnyUiContentConfiguration> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBarController.Sidebar.headerContentConfiguration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "headerContentConfiguration", set)
+    )]
+    pub fn set_header_content_configuration(&self, value: Option<&AnyUiContentConfiguration>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBarController.Sidebar.footerContentConfiguration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "footerContentConfiguration")
+    )]
+    pub fn footer_content_configuration(&self) -> Option<AnyUiContentConfiguration> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBarController.Sidebar.footerContentConfiguration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "footerContentConfiguration", set)
+    )]
+    pub fn set_footer_content_configuration(&self, value: Option<&AnyUiContentConfiguration>) {
+        let _ = value;
+        match self.absent {}
+    }
+
     /// `UIKit.UITabBarController.Sidebar.delegate`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
     pub fn delegate(&self) -> Option<AnyUiTabBarControllerSidebarDelegate> {
@@ -99,7 +137,9 @@ impl UiTabBarControllerSidebar {
         let _ = value;
         match self.absent {}
     }
+}
 
+impl UiTabBarControllerSidebar {
     /// `UIKit.UITabBarController.Sidebar.navigationOverflowItems`.
     #[cfg_attr(
         rydshift,
@@ -146,20 +186,12 @@ impl UiTabBarControllerSidebar {
         let _ = value;
         match self.absent {}
     }
-}
 
-impl UiTabBarControllerSidebar {
     /// `UIKit.UITabBarController.Sidebar.reconfigureItem(for:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "reconfigureItem(for:)"))]
     pub fn reconfigure_item(&self, tab: &UiTab) {
         let _ = tab;
         match self.absent {}
-    }
-
-    /// `UIKit.UITabBarController.Sidebar.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTabBarControllerSidebar {
-        main.never()
     }
 }
 
@@ -186,34 +218,6 @@ impl AnyUiTabBarControllerSidebarAnimating {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
     pub fn identical(&self, other: &AnyUiTabBarControllerSidebarAnimating) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-/// `any UIKit.UITabBarController.Sidebar.Delegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UITabBarController.Sidebar.Delegate", main_actor)
-)]
-pub struct AnyUiTabBarControllerSidebarDelegate {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiTabBarControllerSidebarDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiTabBarControllerSidebarDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiTabBarControllerSidebarDelegate) -> bool {
         let _ = other;
         match self.absent {}
     }

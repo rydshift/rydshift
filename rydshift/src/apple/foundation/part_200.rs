@@ -53,15 +53,6 @@ impl NsProxy {
         match self.absent {}
     }
 
-    /// `Foundation.NSProxy.self()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "self()", module = "ObjectiveC")
-    )]
-    pub fn self_(&self) -> NsProxy {
-        match self.absent {}
-    }
-
     /// `Foundation.NSProxy.isProxy()`.
     #[cfg_attr(
         rydshift,

@@ -3,195 +3,171 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsUnderlineStyle {
-    /// `AppKit.NSUnderlineStyle.single`.
-    pub const SINGLE: NsUnderlineStyle = NsUnderlineStyle(1);
-
-    /// `AppKit.NSUnderlineStyle.thick`.
-    pub const THICK: NsUnderlineStyle = NsUnderlineStyle(2);
-
-    /// `AppKit.NSUnderlineStyle.double`.
-    pub const DOUBLE: NsUnderlineStyle = NsUnderlineStyle(9);
-
-    /// `AppKit.NSUnderlineStyle.patternDot`.
-    pub const PATTERN_DOT: NsUnderlineStyle = NsUnderlineStyle(256);
-
-    /// `AppKit.NSUnderlineStyle.patternDash`.
-    pub const PATTERN_DASH: NsUnderlineStyle = NsUnderlineStyle(512);
-
-    /// `AppKit.NSUnderlineStyle.patternDashDot`.
-    pub const PATTERN_DASH_DOT: NsUnderlineStyle = NsUnderlineStyle(768);
-
-    /// `AppKit.NSUnderlineStyle.patternDashDotDot`.
-    pub const PATTERN_DASH_DOT_DOT: NsUnderlineStyle = NsUnderlineStyle(1024);
-
-    /// `AppKit.NSUnderlineStyle.byWord`.
-    pub const BY_WORD: NsUnderlineStyle = NsUnderlineStyle(32768);
-}
-
-/// `any AppKit.NSUserActivityRestoring`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "AppKit.NSUserActivityRestoring")
-)]
-pub struct AnyNsUserActivityRestoring {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AnyNsUserActivityRestoring {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+impl NsTypesetter {
+    /// `AppKit.NSTypesetter.bidiProcessingEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bidiProcessingEnabled"))]
+    pub fn bidi_processing_enabled(&self) -> bool {
         match self.absent {}
     }
-}
 
-impl AnyNsUserActivityRestoring {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsUserActivityRestoring) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyNsUserActivityRestoring {
-    /// An object that conforms to `AppKit.NSUserActivityRestoring` by `value`'s impl of `NsUserActivityRestoring`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: NsUserActivityRestoring>(
-        main: MainThread,
-        value: T,
-    ) -> AnyNsUserActivityRestoring {
-        let _ = value;
-        main.never()
-    }
-}
-
-/// `AppKit.NSUserActivityRestoring`, which a type conforms to through an adapter: `AnyNsUserActivityRestoring::new`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(adapter = "AppKit.NSUserActivityRestoring")
-)]
-pub trait NsUserActivityRestoring: Sized + 'static {
-    /// `AppKit.NSUserActivityRestoring.restoreUserActivityState(_:)`.
+    /// Sets `AppKit.NSTypesetter.bidiProcessingEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(requirement = "restoreUserActivityState(_:)")
+        rydshift_tool::apple(property = "bidiProcessingEnabled", set)
     )]
-    fn restore_user_activity_state(&self, main: MainThread, user_activity: NsUserActivity);
-}
-
-/// `AppKit.NSUserDefaultsController`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSUserDefaultsController")
-)]
-pub struct NsUserDefaultsController {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsUserDefaultsController {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsUserDefaultsController {
-    /// The value as a `AppKit.NSController`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_controller(&self) -> NsController {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSUserDefaultsController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsUserDefaultsController> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsUserDefaultsController) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsUserDefaultsController {
-    /// `AppKit.NSUserDefaultsController.shared`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
-    pub fn shared(platform: Platform) -> NsUserDefaultsController {
-        platform.never()
-    }
-
-    /// `AppKit.NSUserDefaultsController.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsUserDefaultsController> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSUserDefaultsController.defaults`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaults"))]
-    pub fn defaults(&self) -> UserDefaults {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSUserDefaultsController.appliesImmediately`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "appliesImmediately"))]
-    pub fn applies_immediately(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSUserDefaultsController.appliesImmediately`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "appliesImmediately", set))]
-    pub fn set_applies_immediately(&self, value: bool) {
+    pub fn set_bidi_processing_enabled(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSUserDefaultsController.hasUnappliedChanges`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasUnappliedChanges"))]
-    pub fn has_unapplied_changes(&self) -> bool {
+    /// `AppKit.NSTypesetter.attributedString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedString"))]
+    pub fn attributed_string(&self) -> Option<NsAttributedString> {
         match self.absent {}
     }
 
-    /// `AppKit.NSUserDefaultsController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsUserDefaultsController {
-        platform.never()
+    /// Sets `AppKit.NSTypesetter.attributedString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedString", set))]
+    pub fn set_attributed_string(&self, value: Option<&NsAttributedString>) {
+        let _ = value;
+        match self.absent {}
     }
-}
 
-/// `any AppKit.NSUserInterfaceCompression`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "AppKit.NSUserInterfaceCompression")
-)]
-pub struct AnyNsUserInterfaceCompression {
-    pub(crate) absent: Absent,
-}
+    /// `AppKit.NSTypesetter.setParagraphGlyphRange(_:separatorGlyphRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setParagraphGlyphRange(_:separatorGlyphRange:)")
+    )]
+    pub fn set_paragraph_glyph_range(
+        &self,
+        paragraph_range: NsRange,
+        paragraph_separator_range: NsRange,
+    ) {
+        let _ = (paragraph_range, paragraph_separator_range);
+        match self.absent {}
+    }
 
-impl Clone for AnyNsUserInterfaceCompression {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSTypesetter.paragraphGlyphRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paragraphGlyphRange"))]
+    pub fn paragraph_glyph_range(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.paragraphSeparatorGlyphRange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "paragraphSeparatorGlyphRange")
+    )]
+    pub fn paragraph_separator_glyph_range(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.paragraphCharacterRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paragraphCharacterRange"))]
+    pub fn paragraph_character_range(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.paragraphSeparatorCharacterRange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "paragraphSeparatorCharacterRange")
+    )]
+    pub fn paragraph_separator_character_range(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.beginParagraph()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginParagraph()"))]
+    pub fn begin_paragraph(&self) {
         match self.absent {}
     }
 }
 
-impl AnyNsUserInterfaceCompression {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsUserInterfaceCompression) -> bool {
-        let _ = other;
+impl NsTypesetter {
+    /// `AppKit.NSTypesetter.endParagraph()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endParagraph()"))]
+    pub fn end_paragraph(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.beginLine(withGlyphAt:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginLine(withGlyphAt:)"))]
+    pub fn begin_line(&self, glyph_index: isize) {
+        let _ = glyph_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.endLine(withGlyphRange:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endLine(withGlyphRange:)"))]
+    pub fn end_line(&self, line_glyph_range: NsRange) {
+        let _ = line_glyph_range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.lineSpacing(afterGlyphAt:withProposedLineFragmentRect:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "lineSpacing(afterGlyphAt:withProposedLineFragmentRect:)")
+    )]
+    pub fn line_spacing(&self, glyph_index: isize, rect: CgRect) -> f64 {
+        let _ = (glyph_index, rect);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.paragraphSpacing(beforeGlyphAt:withProposedLineFragmentRect:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "paragraphSpacing(beforeGlyphAt:withProposedLineFragmentRect:)"
+        )
+    )]
+    pub fn paragraph_spacing_before_glyph_at_with_proposed_line_fragment_rect(
+        &self,
+        glyph_index: isize,
+        rect: CgRect,
+    ) -> f64 {
+        let _ = (glyph_index, rect);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.paragraphSpacing(afterGlyphAt:withProposedLineFragmentRect:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "paragraphSpacing(afterGlyphAt:withProposedLineFragmentRect:)"
+        )
+    )]
+    pub fn paragraph_spacing_after_glyph_at_with_proposed_line_fragment_rect(
+        &self,
+        glyph_index: isize,
+        rect: CgRect,
+    ) -> f64 {
+        let _ = (glyph_index, rect);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.layoutManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutManager"))]
+    pub fn layout_manager(&self) -> Option<NsLayoutManager> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.textContainers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContainers"))]
+    pub fn text_containers(&self) -> Option<NsArray> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.currentTextContainer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentTextContainer"))]
+    pub fn current_text_container(&self) -> Option<NsTextContainer> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.currentParagraphStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentParagraphStyle"))]
+    pub fn current_paragraph_style(&self) -> Option<NsParagraphStyle> {
         match self.absent {}
     }
 }

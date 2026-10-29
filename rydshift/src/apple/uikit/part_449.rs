@@ -4,215 +4,186 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiTextView {
-    /// Sets `UIKit.UITextView.textColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor", set))]
-    pub fn set_text_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.textAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAlignment"))]
-    pub fn text_alignment(&self) -> NsTextAlignment {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.textAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAlignment", set))]
-    pub fn set_text_alignment(&self, value: NsTextAlignment) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
-    pub fn is_editable(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable", set))]
-    pub fn set_is_editable(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.isSelectable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectable"))]
-    pub fn is_selectable(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.isSelectable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectable", set))]
-    pub fn set_is_selectable(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.dataDetectorTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataDetectorTypes"))]
-    pub fn data_detector_types(&self) -> UiDataDetectorTypes {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.dataDetectorTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataDetectorTypes", set))]
-    pub fn set_data_detector_types(&self, value: UiDataDetectorTypes) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.allowsEditingTextAttributes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsEditingTextAttributes")
-    )]
-    pub fn allows_editing_text_attributes(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl UiTextView {
-    /// Sets `UIKit.UITextView.allowsEditingTextAttributes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsEditingTextAttributes", set)
-    )]
-    pub fn set_allows_editing_text_attributes(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.attributedText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText"))]
-    pub fn attributed_text(&self) -> Option<NsAttributedString> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.attributedText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText", set))]
-    pub fn set_attributed_text(&self, value: Option<&NsAttributedString>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.scrollRangeToVisible(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollRangeToVisible(_:)"))]
-    pub fn scroll_range_to_visible(&self, range: NsRange) {
+    /// `UIKit.UITextView.firstRect(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "firstRect(for:)"))]
+    pub fn first_rect(&self, range: &UiTextRange) -> CgRect {
         let _ = range;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.inputView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputView"))]
-    pub fn input_view(&self) -> Option<UiView> {
+    /// `UIKit.UITextView.caretRect(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "caretRect(for:)"))]
+    pub fn caret_rect(&self, position: &UiTextPosition) -> CgRect {
+        let _ = position;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextView.inputView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputView", set))]
-    pub fn set_input_view(&self, value: Option<&UiView>) {
-        let _ = value;
+    /// `UIKit.UITextView.selectionRects(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectionRects(for:)"))]
+    pub fn selection_rects(&self, range: &UiTextRange) -> Vec<UiTextSelectionRect> {
+        let _ = range;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.inputAccessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputAccessoryView"))]
-    pub fn input_accessory_view(&self) -> Option<UiView> {
+    /// `UIKit.UITextView.closestPosition(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "closestPosition(to:)"))]
+    pub fn closest_position_to(&self, point: CgPoint) -> Option<UiTextPosition> {
+        let _ = point;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextView.inputAccessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputAccessoryView", set))]
-    pub fn set_input_accessory_view(&self, value: Option<&UiView>) {
-        let _ = value;
+    /// `UIKit.UITextView.closestPosition(to:within:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "closestPosition(to:within:)"))]
+    pub fn closest_position_to_within(
+        &self,
+        point: CgPoint,
+        range: &UiTextRange,
+    ) -> Option<UiTextPosition> {
+        let _ = (point, range);
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.clearsOnInsertion`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearsOnInsertion"))]
-    pub fn clears_on_insertion(&self) -> bool {
+    /// `UIKit.UITextView.characterRange(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterRange(at:)"))]
+    pub fn character_range_at(&self, point: CgPoint) -> Option<UiTextRange> {
+        let _ = point;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextView.clearsOnInsertion`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearsOnInsertion", set))]
-    pub fn set_clears_on_insertion(&self, value: bool) {
-        let _ = value;
+    /// `UIKit.UITextView.shouldChangeText(in:replacementText:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "shouldChangeText(in:replacementText:)")
+    )]
+    pub fn should_change_text(&self, range: &UiTextRange, text: &str) -> bool {
+        let _ = (range, text);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.position(within:atCharacterOffset:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "position(within:atCharacterOffset:)")
+    )]
+    pub fn position_within_at_character_offset(
+        &self,
+        range: &UiTextRange,
+        offset: isize,
+    ) -> Option<UiTextPosition> {
+        let _ = (range, offset);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.characterOffset(of:within:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterOffset(of:within:)"))]
+    pub fn character_offset(&self, position: &UiTextPosition, range: &UiTextRange) -> isize {
+        let _ = (position, range);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.textInputView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textInputView"))]
+    pub fn text_input_view(&self) -> UiView {
         match self.absent {}
     }
 }
 
 impl UiTextView {
-    /// `UIKit.UITextView.init(frame:textContainer:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:textContainer:)"))]
-    pub fn with_frame_text_container(
-        main: MainThread,
-        frame: CgRect,
-        text_container: Option<&NsTextContainer>,
-    ) -> UiTextView {
-        let _ = (frame, text_container);
-        main.never()
-    }
-
-    /// `UIKit.UITextView.init(usingTextLayoutManager:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(usingTextLayoutManager:)"))]
-    pub fn with_using_text_layout_manager(
-        main: MainThread,
-        using_text_layout_manager: bool,
-    ) -> UiTextView {
-        let _ = using_text_layout_manager;
-        main.never()
-    }
-
-    /// `UIKit.UITextView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTextView> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UITextView.textContainer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContainer"))]
-    pub fn text_container(&self) -> NsTextContainer {
+    /// `UIKit.UITextView.selectionAffinity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionAffinity"))]
+    pub fn selection_affinity(&self) -> UiTextStorageDirection {
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.textContainerInset`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContainerInset"))]
-    pub fn text_container_inset(&self) -> UiEdgeInsets {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.textContainerInset`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContainerInset", set))]
-    pub fn set_text_container_inset(&self, value: UiEdgeInsets) {
+    /// Sets `UIKit.UITextView.selectionAffinity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionAffinity", set))]
+    pub fn set_selection_affinity(&self, value: UiTextStorageDirection) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.textLayoutManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textLayoutManager"))]
-    pub fn text_layout_manager(&self) -> Option<NsTextLayoutManager> {
+    /// `UIKit.UITextView.insertDictationResult(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertDictationResult(_:)"))]
+    pub fn insert_dictation_result(&self, dictation_result: &[&UiDictationPhrase]) {
+        let _ = dictation_result;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.layoutManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutManager"))]
-    pub fn layout_manager(&self) -> NsLayoutManager {
+    /// `UIKit.UITextView.dictationRecordingDidEnd()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dictationRecordingDidEnd()"))]
+    pub fn dictation_recording_did_end(&self) {
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.textStorage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textStorage"))]
-    pub fn text_storage(&self) -> NsTextStorage {
+    /// `UIKit.UITextView.dictationRecognitionFailed()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "dictationRecognitionFailed()")
+    )]
+    pub fn dictation_recognition_failed(&self) {
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.usesStandardTextScaling`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesStandardTextScaling"))]
-    pub fn uses_standard_text_scaling(&self) -> bool {
+    /// `UIKit.UITextView.frame(forDictationResultPlaceholder:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "frame(forDictationResultPlaceholder:)")
+    )]
+    pub fn frame(&self, placeholder: &NsObject) -> CgRect {
+        let _ = placeholder;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.removeDictationResultPlaceholder(_:willInsertResult:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeDictationResultPlaceholder(_:willInsertResult:)")
+    )]
+    pub fn remove_dictation_result_placeholder(
+        &self,
+        placeholder: &NsObject,
+        will_insert_result: bool,
+    ) {
+        let _ = (placeholder, will_insert_result);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.insertText(_:alternatives:style:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insertText(_:alternatives:style:)")
+    )]
+    pub fn insert_text_alternatives_style(
+        &self,
+        text: &str,
+        alternatives: &[&str],
+        style: UiTextAlternativeStyle,
+    ) {
+        let _ = (text, alternatives, style);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.setAttributedMarkedText(_:selectedRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAttributedMarkedText(_:selectedRange:)")
+    )]
+    pub fn set_attributed_marked_text(
+        &self,
+        marked_text: Option<&NsAttributedString>,
+        selected_range: NsRange,
+    ) {
+        let _ = (marked_text, selected_range);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.insertTextPlaceholder(with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insertTextPlaceholder(with:)")
+    )]
+    pub fn insert_text_placeholder(&self, size: CgSize) -> UiTextPlaceholder {
+        let _ = size;
         match self.absent {}
     }
 }

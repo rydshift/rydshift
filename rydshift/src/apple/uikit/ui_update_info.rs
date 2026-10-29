@@ -124,15 +124,6 @@ impl UiUpdateInfo {
     pub fn is_performing_low_latency_phases(&self) -> bool {
         match self.absent {}
     }
-
-    /// `UIKit.UIUpdateInfo.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "iOS 18.0")
-    )]
-    pub fn new(main: MainThread) -> UiUpdateInfo {
-        main.never()
-    }
 }
 
 /// `UIKit.UIUpdateLink`.

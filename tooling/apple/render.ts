@@ -2,7 +2,8 @@
 // a struct with an attribute that says what it is in Swift, and each member a function whose body
 // runs nothing natively, since no value of the platform's exists there.
 import type { Binding } from "./bindings.ts";
-import { type BoundType, existentialName, type Field, modulePlatforms } from "./plan.ts";
+import { type BoundType, existentialName, type Field, modulePlatforms, type TypeParameter } from "./plan.ts";
+import { type Conformance, opaqueName } from "./direct.ts";
 import type { Requirement } from "./protocols.ts";
 import { availableText, everywhere } from "./tokens.ts";
 import type { Availability } from "./model.ts";
@@ -40,17 +41,25 @@ export function renderType(type: BoundType, types: ReadonlyMap<string, BoundType
 			// A module that adds members to another's type reads its absence: the crate sees the
 			// field, and a crate that depends on it does not, so it never takes the type for empty.
 			const fields = main ? "    pub(crate) absent: Absent,\n    /// Keeps the value on the main thread, which made it.\n    local: PhantomData<*const ()>,\n" : "    pub(crate) absent: Absent,\n";
-			return `${documented(type.swift)}${attribute([`class = ${quoted(type.swift)}`, ...(main ? ["main_actor"] : []), ...where])}pub struct ${type.rust} {\n${fields}}\n\n${renderClone(type, main)}`;
+			return `${documented(type.swift)}${attribute([`class = ${quoted(type.swift)}`, ...(main ? ["main_actor"] : []), ...where])}pub struct ${type.rust} {\n${fields}}\n\n${renderClone(type, main, types)}`;
 		}
 		case "protocol": {
 			const handle = existentialName(type.rust);
 			const main = type.kind.mainActor;
 			const fields = main ? "    pub(crate) absent: Absent,\n    /// Keeps the value on the main thread, which made it.\n    local: PhantomData<*const ()>,\n" : "    pub(crate) absent: Absent,\n";
 			const identical = `    /// Whether \`other\` is the same object.\n    ${attribute(["identical"])}    pub fn identical(&self, other: &${handle}) -> bool {\n        let _ = other;\n        match self.absent {}\n    }\n`;
-			return `${documented(`any ${type.swift}`)}${attribute([`protocol = ${quoted(type.swift)}`, ...(main ? ["main_actor"] : []), ...where])}pub struct ${handle} {\n${fields}}\n\n${renderClone({ ...type, rust: handle }, main)}impl ${handle} {\n${identical}}\n\n`;
+			return `${documented(`any ${type.swift}`)}${attribute([`protocol = ${quoted(type.swift)}`, ...(main ? ["main_actor"] : []), ...where])}pub struct ${handle} {\n${fields}}\n\n${renderClone({ ...type, rust: handle }, main, types)}impl ${handle} {\n${identical}}\n\n`;
 		}
-		case "structure":
-			return `${documented(type.swift)}${attribute([`structure = ${quoted(type.swift)}`, ...where])}pub struct ${type.rust} {\n    pub(crate) absent: Absent,\n}\n\n${renderClone(type, false)}`;
+		case "structure": {
+			const parameters = type.kind.parameters;
+			const phantoms = parameters.map((parameter) => `    ${phantomField(parameter)}: PhantomData<${parameter.name}>,\n`).join("");
+			const declared = `${type.rust}${declaredParameters(parameters, types)}`;
+			return `${documented(type.swift)}${attribute([`structure = ${quoted(type.swift)}`, ...where])}pub struct ${declared} {\n    pub(crate) absent: Absent,\n${phantoms}}\n\n${renderClone(type, false, types)}`;
+		}
+		case "direct":
+			return renderDirect(type, types);
+		case "text":
+			return renderText(type);
 		case "raw": {
 			const options = type.kind.options;
 			const ors = options
@@ -73,6 +82,14 @@ export function renderType(type: BoundType, types: ReadonlyMap<string, BoundType
 /** What an impl block of a raw value's constants holds at most, so that no one item outgrows a file. */
 const CONSTANTS = 40;
 
+/** Swift's text as a value of its own, made of Rust's and read back as Rust's: a value of Swift's
+ * that holds nothing of Rust's, which a copy of Rust's copies as Swift does. */
+function renderText(type: BoundType): string {
+	const made = `    /// \`${type.swift}(_:)\`: \`text\` as Swift's.\n    ${attribute([`init = "init(_:)"`])}    pub fn new(platform: Platform, text: &str) -> ${type.rust} {\n        let _ = text;\n        platform.never()\n    }\n`;
+	const read = `    /// \`${type.swift}.description\`: the text as Rust's.\n    ${attribute([`property = "description"`])}    pub fn text(&self) -> String {\n        match self.absent {}\n    }\n`;
+	return `${documented(type.swift)}${attribute([`structure = ${quoted(type.swift)}`])}#[derive(Clone, Copy)]\npub struct ${type.rust} {\n    absent: Absent,\n}\n\nimpl ${type.rust} {\n${made}\n${read}}\n\n`;
+}
+
 /** A raw value's constants, in impl blocks the files they are packed into can hold. */
 export function renderConstants(type: BoundType, values: ReadonlyMap<string, bigint>): string[] {
 	if (type.kind.kind !== "raw") return [];
@@ -86,9 +103,106 @@ export function renderConstants(type: BoundType, values: ReadonlyMap<string, big
 }
 
 /** A handle's clone: the same object, or a copy of the same value. */
-function renderClone(type: BoundType, main: boolean): string {
-	const local = main ? "        let _ = self.local;\n" : "";
-	return `impl Clone for ${type.rust} {\n    ${attribute(["identity"])}    fn clone(&self) -> Self {\n${local}        match self.absent {}\n    }\n}\n\n`;
+function renderClone(type: BoundType, main: boolean, types: ReadonlyMap<string, BoundType>): string {
+	const parameters = type.kind.kind === "structure" ? type.kind.parameters : [];
+	const read = [...(main ? ["self.local"] : []), ...parameters.map((parameter) => `self.${phantomField(parameter)}`)];
+	const local = read.length === 0 ? "" : `        let _ = ${read.length === 1 ? read[0] : `(${read.join(", ")})`};\n`;
+	return `impl${declaredParameters(parameters, types)} Clone for ${implFor(type)} {\n    ${attribute(["identity"])}    fn clone(&self) -> Self {\n${local}        match self.absent {}\n    }\n}\n\n`;
+}
+
+/** The field of a structure's that holds its generic parameter, which no value has. */
+function phantomField(parameter: TypeParameter): string {
+	return memberName(parameter.name);
+}
+
+/** A type's generic parameters as an item declares them, each with what holds it. */
+export function declaredParameters(parameters: readonly TypeParameter[], types: ReadonlyMap<string, BoundType>, held: ReadonlyMap<string, readonly string[]> = new Map()): string {
+	if (parameters.length === 0) return "";
+	const declared = parameters.map((parameter) => {
+		const bounds = held.get(parameter.name) ?? (parameter.bound === null ? [] : [parameter.bound]);
+		const traits = bounds.map((bound) => types.get(bound)?.rust ?? bound);
+		return traits.length === 0 ? parameter.name : `${parameter.name}: ${traits.join(" + ")}`;
+	});
+	return `<${declared.join(", ")}>`;
+}
+
+/** The type an impl of `type` is for: of its generic parameters. */
+export function implFor(type: BoundType): string {
+	const parameters = type.kind.kind === "structure" ? type.kind.parameters : [];
+	return parameters.length === 0 ? type.rust : `${type.rust}<${parameters.map((parameter) => parameter.name).join(", ")}>`;
+}
+
+/** The proof a requirement of `protocol`'s takes, by its parameter's name and its type. */
+function requirementProof(mainActor: boolean): { name: string; type: string } {
+	return mainActor ? { name: "main", type: "MainThread" } : { name: "platform", type: "Platform" };
+}
+
+/** The trait of `type`, a protocol of Swift's a type conforms to itself, with `methods`, what an
+ * extension of it adds; and its opaque type, which conforms to it as the platform's types do. */
+export function renderDirect(type: BoundType, types: ReadonlyMap<string, BoundType>, methods: readonly string[] = []): string {
+	if (type.kind.kind !== "direct") return "";
+	const builder = type.kind.builder;
+	const builds = builder === null ? [] : [`tuple = ${quoted(types.get(builder.tuple)?.swift ?? "")}`, `empty = ${quoted(types.get(builder.empty)?.swift ?? "")}`];
+	const said = builder === null ? "" : `, whose builder makes a tuple of them a \`${types.get(builder.tuple)?.swift ?? ""}\` and \`()\` a \`${types.get(builder.empty)?.swift ?? ""}\``;
+	const requirements = type.kind.requirements.map((requirement) => {
+		const proof = requirementProof(requirement.mainActor);
+		const doc = `    ${documented(`${type.swift}.${requirement.swift}`).trimEnd()}\n`;
+		if (requirement.access === "initializer") return `${doc}    ${attribute([`requirement = ${quoted(requirement.swift)}`]).trimEnd()}\n    fn ${requirement.rust}(${proof.name}: ${proof.type}) -> Self;\n`;
+		const gives = types.get(requirement.gives)?.rust ?? type.rust;
+		return `${doc}    ${attribute([`requirement = ${quoted(requirement.swift)}`, "property"]).trimEnd()}\n    fn ${requirement.rust}(&self, ${proof.name}: ${proof.type}) -> impl ${gives};\n`;
+	});
+	const trait = `/// \`${type.swift}\`, which a type conforms to itself${said}.\n${attribute([`protocol = ${quoted(type.swift)}`, ...builds])}pub trait ${type.rust}: Sized {\n${[...requirements, ...methods].join("\n")}}\n\n`;
+	const opaque = opaqueName(type.rust);
+	const struct = `/// \`some ${type.swift}\`: a value only Swift knows the type of.\n${attribute([`opaque = ${quoted(type.swift)}`])}pub struct ${opaque} {\n    absent: Absent,\n}\n\n`;
+	return `${trait}${struct}${renderConformance(type, { rust: opaque, generics: "", reads: ["self.absent"], swift: `some ${type.swift}` }, types)}`;
+}
+
+/** What makes a conformance's impl: the type it is of, as Rust writes it, its generic parameters
+ * as declared, the fields its requirements read, and what Swift calls it. */
+type Conformer = { readonly rust: string; readonly generics: string; readonly reads: readonly string[]; readonly swift: string };
+
+/** The platform's own conformance of `conformer` to `protocol`, which native code needs to
+ * type-check, and which nothing translated has a body of. */
+function renderConformance(protocol: BoundType, conformer: Conformer, types: ReadonlyMap<string, BoundType>): string {
+	if (protocol.kind.kind !== "direct") return "";
+	const methods = protocol.kind.requirements.map((requirement) => {
+		const proof = requirementProof(requirement.mainActor);
+		if (requirement.access === "initializer") return `    fn ${requirement.rust}(${proof.name}: ${proof.type}) -> Self {\n        ${proof.name}.never()\n    }\n`;
+		const gives = types.get(requirement.gives)?.rust ?? protocol.rust;
+		const read = conformer.reads.length === 0 ? "" : `        let _ = ${conformer.reads.length === 1 ? conformer.reads[0] : `(${conformer.reads.join(", ")})`};\n`;
+		return `    fn ${requirement.rust}(&self, ${proof.name}: ${proof.type}) -> impl ${gives} {\n${read}        ${proof.name}.never::<${opaqueName(gives)}>()\n    }\n`;
+	});
+	return `/// The platform's own conformance of \`${conformer.swift}\` to \`${protocol.swift}\`.\nimpl${conformer.generics} ${protocol.rust} for ${conformer.rust} {\n${methods.join("\n")}}\n\n`;
+}
+
+/** What the platform conforms of `type`, a structure, to the protocols traits stand for. */
+export function renderConformances(type: BoundType, types: ReadonlyMap<string, BoundType>): string {
+	if (type.kind.kind !== "structure") return "";
+	const parameters = type.kind.parameters;
+	return type.kind.conformances
+		.map((conformance: Conformance) => {
+			const protocol = types.get(conformance.protocol);
+			if (protocol === undefined) return "";
+			const reads = ["self.absent", ...parameters.map((parameter) => `self.${phantomField(parameter)}`)];
+			return renderConformance(protocol, { rust: implFor(type), generics: declaredParameters(parameters, types, conformance.bounds), reads, swift: type.swift }, types);
+		})
+		.join("");
+}
+
+/** What a protocol's builder makes conform as it makes it: `()`, a tuple of up to `TUPLE` of its
+ * conformers, and an optional one. */
+const TUPLE = 10;
+
+export function renderBuilt(type: BoundType, types: ReadonlyMap<string, BoundType>): string {
+	if (type.kind.kind !== "direct" || type.kind.builder === null) return "";
+	const tuple = types.get(type.kind.builder.tuple)?.swift ?? "";
+	const conformers: Conformer[] = [{ rust: "()", generics: "", reads: [], swift: types.get(type.kind.builder.empty)?.swift ?? "" }];
+	for (let size = 2; size <= TUPLE; size += 1) {
+		const names = Array.from({ length: size }, (_, index) => `Part${index}`);
+		conformers.push({ rust: `(${names.join(", ")})`, generics: `<${names.map((name) => `${name}: ${type.rust}`).join(", ")}>`, reads: [], swift: `${tuple} of ${size}` });
+	}
+	conformers.push({ rust: "Option<Wrapped>", generics: `<Wrapped: ${type.rust}>`, reads: [], swift: "Swift.Optional" });
+	return conformers.map((conformer) => renderConformance(type, conformer, types)).join("");
 }
 
 /** What a class has of the classes it descends from: a cast to each, and from the first. */
@@ -128,6 +242,8 @@ function entries(binding: Binding): string[] {
 		...(everywhere(binding.availability, modulePlatforms(binding.module)) ? [] : [`available = ${quoted(availableText(binding.availability))}`]),
 		...(binding.declaredIn === null ? [] : [`module = ${quoted(binding.declaredIn)}`]),
 		...(binding.delivery === null ? [] : [`callback = ${quoted(binding.delivery)}`]),
+		...binding.parameters.flatMap((parameter) => (parameter.built && parameter.label !== null ? [`builder = ${quoted(parameter.label)}`] : [])),
+		...binding.parameters.flatMap((parameter) => (parameter.type.measured === true && parameter.label !== null ? [`measured = ${quoted(parameter.label)}`] : [])),
 	];
 }
 
@@ -171,12 +287,19 @@ export function renderClosureAlias(binding: Binding, alias: string, rust: string
 	return `/// What \`${binding.what}\` calls.\npub type ${alias} = ${rust};\n\n`;
 }
 
-/** A binding as a function, `indent` deep: of an impl, or of a module. */
-export function renderBinding(binding: Binding, name: string, indent: string, aliases: ReadonlyMap<number, { readonly alias: string }> = new Map()): string {
+/** Where a binding is written: a function of a module, of an impl, or a method of a trait every
+ * conformer has. */
+export type Place = "module" | "impl" | "trait";
+
+/** A binding as a function of `place`. */
+export function renderBinding(binding: Binding, name: string, place: Place, aliases: ReadonlyMap<number, { readonly alias: string }> = new Map()): string {
+	const indent = place === "module" ? "" : "    ";
+	const visibility = place === "trait" ? "" : "pub ";
 	const names = parameterNames(binding);
 	const parameters: string[] = [];
 	if (binding.receiver === "shared") parameters.push("&self");
 	if (binding.receiver === "exclusive") parameters.push("&mut self");
+	if (binding.receiver === "owned") parameters.push("self");
 	if (binding.proof !== null) parameters.push(`${PROOF_PARAMETER[binding.proof]}: ${PROOF_TYPE[binding.proof]}`);
 	if (binding.token !== null) parameters.push(`since: ${binding.token}`);
 	binding.parameters.forEach((parameter, index) => parameters.push(`${names[index]}: ${aliases.get(index)?.alias ?? parameter.type.rust}`));
@@ -188,7 +311,9 @@ export function renderBinding(binding: Binding, name: string, indent: string, al
 	const given = binding.output?.rust ?? "()";
 	const output = binding.throws ? ` -> Result<${given}, Error>` : binding.output === null ? "" : ` -> ${given}`;
 	const doc = binding.set ? `/// Sets \`${binding.what.replace(/ \(set\)$/, "")}\`.` : documented(binding.what).trimEnd();
-	return `${indent}${doc}\n${indent}${attribute(entries(binding)).trimEnd()}\n${indent}pub fn ${name}(${parameters.join(", ")})${output} {\n${ignored}${indent}    ${ends}\n${indent}}\n`;
+	// What Swift copies of a value of a type's generic parameter is a copy of Rust's.
+	const copied = binding.copied.length === 0 ? "" : ` where ${binding.copied.map((parameter) => `${parameter}: Copy`).join(", ")}`;
+	return `${indent}${doc}\n${indent}${attribute(entries(binding)).trimEnd()}\n${indent}${visibility}fn ${name}(${parameters.join(", ")})${output}${copied} {\n${ignored}${indent}    ${ends}\n${indent}}\n`;
 }
 
 /** A token's declaration: its detection, and `never`, which a binding's body has of it. */

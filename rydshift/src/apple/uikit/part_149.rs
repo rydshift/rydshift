@@ -10,17 +10,6 @@ impl UiColorPickerViewController {
         main.never()
     }
 
-    /// `UIKit.UIColorPickerViewController.init(nibName:bundle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
-    pub fn with_nib_name_bundle(
-        main: MainThread,
-        nib_name_or_nil: Option<&str>,
-        nib_bundle_or_nil: Option<&Bundle>,
-    ) -> UiColorPickerViewController {
-        let _ = (nib_name_or_nil, nib_bundle_or_nil);
-        main.never()
-    }
-
     /// `UIKit.UIColorPickerViewController.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
     pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiColorPickerViewController> {

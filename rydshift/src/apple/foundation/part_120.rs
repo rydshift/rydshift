@@ -140,12 +140,6 @@ impl NsCalendar {
 }
 
 impl NsCalendar {
-    /// `Foundation.NSCalendar.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsCalendar {
-        platform.never()
-    }
-
     /// `Foundation.NSCalendar.encode(with:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
     pub fn encode(&self, coder: &NsCoder) {

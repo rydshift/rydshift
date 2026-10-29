@@ -5,26 +5,32 @@
 
 impl NsDocument {
     /// `AppKit.NSDocument.fileModificationDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileModificationDate"))]
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "fileModificationDate", nonisolated)
+    )]
     pub fn file_modification_date(&self) -> Option<Date> {
         match self.absent {}
     }
 
     /// Sets `AppKit.NSDocument.fileModificationDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileModificationDate", set))]
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "fileModificationDate", set, nonisolated)
+    )]
     pub fn set_file_modification_date(&self, value: Option<&Date>) {
         let _ = value;
         match self.absent {}
     }
 
     /// `AppKit.NSDocument.isDraft`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDraft"))]
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDraft", nonisolated))]
     pub fn is_draft(&self) -> bool {
         match self.absent {}
     }
 
     /// Sets `AppKit.NSDocument.isDraft`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDraft", set))]
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDraft", set, nonisolated))]
     pub fn set_is_draft(&self, value: bool) {
         let _ = value;
         match self.absent {}
@@ -40,23 +46,14 @@ impl NsDocument {
         match self.absent {}
     }
 
-    /// `AppKit.NSDocument.continueAsynchronousWorkOnMainThread(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "continueAsynchronousWorkOnMainThread(_:)",
-            callback = "main"
-        )
-    )]
-    pub fn continue_asynchronous_work_on_main_thread(&self, block: Box<dyn FnMut()>) {
-        let _ = block;
-        match self.absent {}
-    }
-
     /// `AppKit.NSDocument.performSynchronousFileAccess(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "performSynchronousFileAccess(_:)", callback = "during")
+        rydshift_tool::apple(
+            method = "performSynchronousFileAccess(_:)",
+            nonisolated,
+            callback = "during"
+        )
     )]
     pub fn perform_synchronous_file_access(&self, block: Box<dyn FnMut()>) {
         let _ = block;
@@ -81,16 +78,20 @@ impl NsDocument {
     }
 
     /// `AppKit.NSDocument.read(from:ofType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "read(from:ofType:)", throws))]
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "read(from:ofType:)", throws, nonisolated)
+    )]
     pub fn read_from_of_type_url(&self, url: &Url, type_name: &str) -> Result<(), Error> {
         let _ = (url, type_name);
         match self.absent {}
     }
-}
 
-impl NsDocument {
     /// `AppKit.NSDocument.read(from:ofType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "read(from:ofType:)", throws))]
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "read(from:ofType:)", throws, nonisolated)
+    )]
     pub fn read_from_of_type_file_wrapper(
         &self,
         file_wrapper: &FileWrapper,
@@ -99,22 +100,33 @@ impl NsDocument {
         let _ = (file_wrapper, type_name);
         match self.absent {}
     }
+}
 
+impl NsDocument {
     /// `AppKit.NSDocument.read(from:ofType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "read(from:ofType:)", throws))]
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "read(from:ofType:)", throws, nonisolated)
+    )]
     pub fn read_from_of_type_u8(&self, data: &[u8], type_name: &str) -> Result<(), Error> {
         let _ = (data, type_name);
         match self.absent {}
     }
 
     /// `AppKit.NSDocument.isEntireFileLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEntireFileLoaded"))]
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isEntireFileLoaded", nonisolated)
+    )]
     pub fn is_entire_file_loaded(&self) -> bool {
         match self.absent {}
     }
 
     /// `AppKit.NSDocument.write(to:ofType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "write(to:ofType:)", throws))]
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "write(to:ofType:)", throws, nonisolated)
+    )]
     pub fn write_to_of_type(&self, url: &Url, type_name: &str) -> Result<(), Error> {
         let _ = (url, type_name);
         match self.absent {}
@@ -138,7 +150,10 @@ impl NsDocument {
     }
 
     /// `AppKit.NSDocument.unblockUserInteraction()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unblockUserInteraction()"))]
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "unblockUserInteraction()", nonisolated)
+    )]
     pub fn unblock_user_interaction(&self) {
         match self.absent {}
     }
@@ -155,7 +170,7 @@ impl NsDocument {
     /// `AppKit.NSDocument.writeSafely(to:ofType:for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "writeSafely(to:ofType:for:)", throws)
+        rydshift_tool::apple(method = "writeSafely(to:ofType:for:)", throws, nonisolated)
     )]
     pub fn write_safely(
         &self,
@@ -170,7 +185,11 @@ impl NsDocument {
     /// `AppKit.NSDocument.write(to:ofType:for:originalContentsURL:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "write(to:ofType:for:originalContentsURL:)", throws)
+        rydshift_tool::apple(
+            method = "write(to:ofType:for:originalContentsURL:)",
+            throws,
+            nonisolated
+        )
     )]
     pub fn write_to_of_type_for_original_contents_url(
         &self,
@@ -185,6 +204,15 @@ impl NsDocument {
             save_operation,
             absolute_original_contents_url,
         );
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.keepBackupFile`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "keepBackupFile", nonisolated)
+    )]
+    pub fn keep_backup_file(&self) -> bool {
         match self.absent {}
     }
 }

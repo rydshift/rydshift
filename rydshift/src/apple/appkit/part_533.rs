@@ -3,222 +3,197 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsViewAnimationEffectName {
-    /// `AppKit.NSViewAnimation.EffectName.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsViewAnimationEffectName {
-        let _ = raw_value;
-        platform.never()
+impl NsView {
+    /// `AppKit.NSView.accessibilitySelectedText()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilitySelectedText()"))]
+    pub fn accessibility_selected_text(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSViewAnimation.EffectName.fadeIn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fadeIn"))]
-    pub fn fade_in(platform: Platform) -> NsViewAnimationEffectName {
-        platform.never()
+    /// `AppKit.NSView.setAccessibilitySelectedText(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedText(_:)")
+    )]
+    pub fn set_accessibility_selected_text(&self, accessibility_selected_text: Option<&str>) {
+        let _ = accessibility_selected_text;
+        match self.absent {}
     }
 
-    /// `AppKit.NSViewAnimation.EffectName.fadeOut`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fadeOut"))]
-    pub fn fade_out(platform: Platform) -> NsViewAnimationEffectName {
-        platform.never()
+    /// `AppKit.NSView.accessibilitySelectedTextRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilitySelectedTextRange()")
+    )]
+    pub fn accessibility_selected_text_range(&self) -> NsRange {
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSViewAnimation.Key`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSViewAnimation.Key")
-)]
-pub struct NsViewAnimationKey {
-    pub(crate) absent: Absent,
-}
+    /// `AppKit.NSView.setAccessibilitySelectedTextRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedTextRange(_:)")
+    )]
+    pub fn set_accessibility_selected_text_range(
+        &self,
+        accessibility_selected_text_range: NsRange,
+    ) {
+        let _ = accessibility_selected_text_range;
+        match self.absent {}
+    }
 
-impl Clone for NsViewAnimationKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSView.accessibilitySelectedTextRanges()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilitySelectedTextRanges()")
+    )]
+    pub fn accessibility_selected_text_ranges(&self) -> Option<Vec<NsValue>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilitySelectedTextRanges(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedTextRanges(_:)")
+    )]
+    pub fn set_accessibility_selected_text_ranges(
+        &self,
+        accessibility_selected_text_ranges: Option<&[&NsValue]>,
+    ) {
+        let _ = accessibility_selected_text_ranges;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityToolbarButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityToolbarButton(_:)")
+    )]
+    pub fn set_accessibility_toolbar_button(
+        &self,
+        accessibility_toolbar_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_toolbar_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.isAccessibilityModal()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityModal()"))]
+    pub fn is_accessibility_modal(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityModal(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityModal(_:)"))]
+    pub fn set_accessibility_modal(&self, accessibility_modal: bool) {
+        let _ = accessibility_modal;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityProxy(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityProxy(_:)"))]
+    pub fn set_accessibility_proxy(&self, accessibility_proxy: Option<&NsObject>) {
+        let _ = accessibility_proxy;
         match self.absent {}
     }
 }
 
-impl NsViewAnimationKey {
-    /// `AppKit.NSViewAnimation.Key.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsViewAnimationKey {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `AppKit.NSViewAnimation.Key.target`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "target"))]
-    pub fn target(platform: Platform) -> NsViewAnimationKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSViewAnimation.Key.startFrame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "startFrame"))]
-    pub fn start_frame(platform: Platform) -> NsViewAnimationKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSViewAnimation.Key.endFrame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "endFrame"))]
-    pub fn end_frame(platform: Platform) -> NsViewAnimationKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSViewAnimation.Key.effect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "effect"))]
-    pub fn effect(platform: Platform) -> NsViewAnimationKey {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSView.AutoresizingMask`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSView.AutoresizingMask", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsViewAutoresizingMask(pub usize);
-
-impl std::ops::BitOr for NsViewAutoresizingMask {
-    type Output = NsViewAutoresizingMask;
-
-    fn bitor(self, other: NsViewAutoresizingMask) -> NsViewAutoresizingMask {
-        NsViewAutoresizingMask(self.0 | other.0)
-    }
-}
-
-impl NsViewAutoresizingMask {
-    /// `AppKit.NSView.AutoresizingMask.none`.
-    pub const NONE: NsViewAutoresizingMask = NsViewAutoresizingMask(0);
-
-    /// `AppKit.NSView.AutoresizingMask.minXMargin`.
-    pub const MIN_X_MARGIN: NsViewAutoresizingMask = NsViewAutoresizingMask(1);
-
-    /// `AppKit.NSView.AutoresizingMask.width`.
-    pub const WIDTH: NsViewAutoresizingMask = NsViewAutoresizingMask(2);
-
-    /// `AppKit.NSView.AutoresizingMask.maxXMargin`.
-    pub const MAX_X_MARGIN: NsViewAutoresizingMask = NsViewAutoresizingMask(4);
-
-    /// `AppKit.NSView.AutoresizingMask.minYMargin`.
-    pub const MIN_Y_MARGIN: NsViewAutoresizingMask = NsViewAutoresizingMask(8);
-
-    /// `AppKit.NSView.AutoresizingMask.height`.
-    pub const HEIGHT: NsViewAutoresizingMask = NsViewAutoresizingMask(16);
-
-    /// `AppKit.NSView.AutoresizingMask.maxYMargin`.
-    pub const MAX_Y_MARGIN: NsViewAutoresizingMask = NsViewAutoresizingMask(32);
-}
-
-/// `AppKit.NSView.BackgroundStyle`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSView.BackgroundStyle"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsViewBackgroundStyle(pub isize);
-
-impl NsViewBackgroundStyle {
-    /// `AppKit.NSView.BackgroundStyle.normal`.
-    pub const NORMAL: NsViewBackgroundStyle = NsViewBackgroundStyle(0);
-
-    /// `AppKit.NSView.BackgroundStyle.emphasized`.
-    pub const EMPHASIZED: NsViewBackgroundStyle = NsViewBackgroundStyle(1);
-
-    /// `AppKit.NSView.BackgroundStyle.raised`.
-    pub const RAISED: NsViewBackgroundStyle = NsViewBackgroundStyle(2);
-
-    /// `AppKit.NSView.BackgroundStyle.lowered`.
-    pub const LOWERED: NsViewBackgroundStyle = NsViewBackgroundStyle(3);
-}
-
-/// `any AppKit.NSViewContentSelectionInfo`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "AppKit.NSViewContentSelectionInfo")
-)]
-pub struct AnyNsViewContentSelectionInfo {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AnyNsViewContentSelectionInfo {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl AnyNsViewContentSelectionInfo {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsViewContentSelectionInfo) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyNsViewContentSelectionInfo {
-    /// An object that conforms to `AppKit.NSViewContentSelectionInfo` by `value`'s impl of `NsViewContentSelectionInfo`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: NsViewContentSelectionInfo>(
-        main: MainThread,
-        value: T,
-    ) -> AnyNsViewContentSelectionInfo {
-        let _ = value;
-        main.never()
-    }
-}
-
-/// `AppKit.NSViewContentSelectionInfo`, which a type conforms to through an adapter: `AnyNsViewContentSelectionInfo::new`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(adapter = "AppKit.NSViewContentSelectionInfo")
-)]
-pub trait NsViewContentSelectionInfo: Sized + 'static {}
-
-/// `AppKit.NSViewController`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSViewController", main_actor)
-)]
-pub struct NsViewController {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsViewController {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsViewController {
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
+impl NsView {
+    /// `AppKit.NSView.isAccessibilityMain()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityMain()"))]
+    pub fn is_accessibility_main(&self) -> bool {
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `AppKit.NSView.setAccessibilityMain(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityMain(_:)"))]
+    pub fn set_accessibility_main(&self, accessibility_main: bool) {
+        let _ = accessibility_main;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSViewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsViewController> {
-        let _ = object;
-        None
+    /// `AppKit.NSView.setAccessibilityFullScreenButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityFullScreenButton(_:)")
+    )]
+    pub fn set_accessibility_full_screen_button(
+        &self,
+        accessibility_full_screen_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_full_screen_button;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsViewController) -> bool {
-        let _ = other;
+    /// `AppKit.NSView.setAccessibilityGrowArea(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityGrowArea(_:)")
+    )]
+    pub fn set_accessibility_grow_area(&self, accessibility_grow_area: Option<&NsObject>) {
+        let _ = accessibility_grow_area;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.accessibilityDocument()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityDocument()"))]
+    pub fn accessibility_document(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityDocument(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDocument(_:)")
+    )]
+    pub fn set_accessibility_document(&self, accessibility_document: Option<&str>) {
+        let _ = accessibility_document;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityDefaultButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDefaultButton(_:)")
+    )]
+    pub fn set_accessibility_default_button(
+        &self,
+        accessibility_default_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_default_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityCloseButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityCloseButton(_:)")
+    )]
+    pub fn set_accessibility_close_button(&self, accessibility_close_button: Option<&NsObject>) {
+        let _ = accessibility_close_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityZoomButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityZoomButton(_:)")
+    )]
+    pub fn set_accessibility_zoom_button(&self, accessibility_zoom_button: Option<&NsObject>) {
+        let _ = accessibility_zoom_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityMinimizeButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMinimizeButton(_:)")
+    )]
+    pub fn set_accessibility_minimize_button(
+        &self,
+        accessibility_minimize_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_minimize_button;
         match self.absent {}
     }
 }

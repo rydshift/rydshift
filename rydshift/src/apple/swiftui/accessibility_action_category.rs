@@ -198,10 +198,10 @@ impl AccessibilityChildBehavior {
     }
 }
 
-/// `SwiftUICore.AccessibilityCustomContentKey`.
+/// `SwiftUI.AccessibilityCustomContentKey`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.AccessibilityCustomContentKey")
+    rydshift_tool::apple(structure = "SwiftUI.AccessibilityCustomContentKey")
 )]
 pub struct AccessibilityCustomContentKey {
     pub(crate) absent: Absent,

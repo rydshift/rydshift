@@ -4,12 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UrlResourceValues {
-    /// `Foundation.URLResourceValues.volumeMountFromLocation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeMountFromLocation"))]
-    pub fn volume_mount_from_location(&self) -> Option<String> {
-        match self.absent {}
-    }
-
     /// `Foundation.URLResourceValues.isUbiquitousItem`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "isUbiquitousItem"))]
     pub fn is_ubiquitous_item(&self) -> Option<bool> {
@@ -81,9 +75,7 @@ impl UrlResourceValues {
     pub fn ubiquitous_item_download_requested(&self) -> Option<bool> {
         match self.absent {}
     }
-}
 
-impl UrlResourceValues {
     /// `Foundation.URLResourceValues.ubiquitousItemContainerDisplayName`.
     #[cfg_attr(
         rydshift,
@@ -92,7 +84,9 @@ impl UrlResourceValues {
     pub fn ubiquitous_item_container_display_name(&self) -> Option<String> {
         match self.absent {}
     }
+}
 
+impl UrlResourceValues {
     /// `Foundation.URLResourceValues.ubiquitousItemIsExcludedFromSync`.
     #[cfg_attr(
         rydshift,
@@ -169,15 +163,15 @@ impl UrlResourceValues {
     pub fn file_size(&self) -> Option<isize> {
         match self.absent {}
     }
-}
 
-impl UrlResourceValues {
     /// `Foundation.URLResourceValues.fileAllocatedSize`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileAllocatedSize"))]
     pub fn file_allocated_size(&self) -> Option<isize> {
         match self.absent {}
     }
+}
 
+impl UrlResourceValues {
     /// `Foundation.URLResourceValues.totalFileSize`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "totalFileSize"))]
     pub fn total_file_size(&self) -> Option<isize> {

@@ -89,6 +89,26 @@ impl UiListContentView {
 }
 
 impl UiListContentView {
+    /// `UIKit.UIListContentView.supports(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "supports(_:)"))]
+    pub fn supports(&self, configuration: &AnyUiContentConfiguration) -> bool {
+        let _ = configuration;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIListContentView.configuration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "configuration"))]
+    pub fn configuration(&self) -> AnyUiContentConfiguration {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIListContentView.configuration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "configuration", set))]
+    pub fn set_configuration(&self, value: &AnyUiContentConfiguration) {
+        let _ = value;
+        match self.absent {}
+    }
+
     /// `UIKit.UIListContentView.init(configuration:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(configuration:)"))]
     pub fn with_configuration(
@@ -122,19 +142,6 @@ impl UiListContentView {
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageLayoutGuide"))]
     pub fn image_layout_guide(&self) -> Option<UiLayoutGuide> {
         match self.absent {}
-    }
-
-    /// `UIKit.UIListContentView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiListContentView {
-        let _ = frame;
-        main.never()
-    }
-
-    /// `UIKit.UIListContentView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiListContentView {
-        main.never()
     }
 }
 

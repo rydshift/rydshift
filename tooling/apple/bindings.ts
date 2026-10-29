@@ -2,14 +2,17 @@
 // Swift calls, what it takes and gives in Rust, where it runs and since when each platform has it.
 import type { Fragment } from "./graph.ts";
 import { PLATFORMS } from "./inputs.ts";
-import { type Availability, type Declaration, isMainActor, type Model, NEVER, qualifiedIn } from "./model.ts";
-import { boundOf, type BoundType, isPublic, propertyFragments, RUST_MODULES, type RustModule, rustModule, type Skip, swiftPath } from "./plan.ts";
+import { type Availability, type Declaration, isMainActor, isNonisolated, type Model, NEVER, qualifiedIn } from "./model.ts";
+import { builtContent, generic, heldBy, meetsRequirement, names, parametersIn, resolved, scopeOf } from "./generics.ts";
+import { boundOf, type BoundType, clientModule, isPublic, propertyFragments, RUST_MODULES, type RustModule, rustModule, type Skip, swiftPath } from "./plan.ts";
 import { type Delivery, delivered, type Mapped, mapType, type Mapping, parameterType, parseType, type Position, type SwiftType } from "./types.ts";
 import { needsToken, nowhere, tokenName } from "./tokens.ts";
 
 export type Operation = "init" | "method" | "static_method" | "function" | "property" | "static_property" | "subscript";
 
-export type Parameter = { readonly name: string; readonly label: string | null; readonly type: Mapped };
+/** A parameter, and whether it is content a builder makes, which Swift takes as a closure that
+ * gives it. */
+export type Parameter = { readonly name: string; readonly label: string | null; readonly type: Mapped; readonly built: boolean };
 
 export type Binding = {
 	/** The symbol it binds, and what the report and the probe call it. */
@@ -32,12 +35,17 @@ export type Binding = {
 	readonly availability: Availability;
 	/** The module that declares it, where a call must import one its type's path does not. */
 	readonly declaredIn: string | null;
-	readonly receiver: "none" | "shared" | "exclusive";
+	/** What it is called on: nothing, a borrow of a value of the platform's, a borrow it writes
+ * through, or a value of Rust's a protocol's trait stands for, which Swift copies. */
+	readonly receiver: "none" | "shared" | "exclusive" | "owned";
 	readonly proof: "platform" | "main_thread" | null;
 	readonly token: string | null;
 	/** When the platform calls the closure it takes, where it takes one. */
 	readonly delivery: Delivery | null;
 	readonly parameters: readonly Parameter[];
+	/** The generic parameters of its type it takes or gives a value of that no protocol a trait
+	 * stands for holds: each `Copy`, since Swift copies what it holds of one. */
+	readonly copied: readonly string[];
 	/** What it gives where it does not throw; `null` for `()`. */
 	readonly output: Mapped | null;
 	/** The bound types it names. */
@@ -61,33 +69,6 @@ export function spelling(title: string): { base: string; labels: (string | null)
 	const inside = title.slice(open + 1, -1);
 	const labels = inside === "" ? [] : inside.replace(/:$/, "").split(":").map((label) => (label === "_" ? null : label));
 	return { base: title.slice(0, open), labels };
-}
-
-/** `type` with `Self` as the type it is in, and each type alias as what it names. */
-export function resolved(model: Model, type: SwiftType, owner: string | null, depth = 0): SwiftType {
-	switch (type.kind) {
-		case "optional":
-			return { kind: "optional", inner: resolved(model, type.inner, owner, depth) };
-		case "array":
-			return { kind: "array", element: resolved(model, type.element, owner, depth) };
-		case "tuple":
-			return { kind: "tuple", parts: type.parts.map((part) => resolved(model, part, owner, depth)) };
-		case "function":
-			return { ...type, params: type.params.map((param) => resolved(model, param, owner, depth)), output: resolved(model, type.output, owner, depth) };
-		case "unsupported":
-		case "any":
-			return type;
-		case "named": {
-			if (type.spelling === "Self" && owner !== null) return { ...type, precise: owner };
-			if (type.precise === "s:s4Voida") return { kind: "tuple", parts: [] };
-			const alias = type.precise === null ? undefined : model.declarations.get(type.precise);
-			if (alias === undefined || alias.kind !== "swift.typealias" || depth > 8 || alias.generic) return type;
-			const equals = alias.fragments.findIndex((fragment) => fragment.kind === "text" && fragment.spelling.includes("="));
-			if (equals === -1) return type;
-			const after = alias.fragments[equals]?.spelling.split("=").slice(1).join("=") ?? "";
-			return resolved(model, parseType([{ kind: "text", spelling: after, precise: null }, ...alias.fragments.slice(equals + 1)]), owner, depth + 1);
-		}
-	}
 }
 
 /** Whether the declaration's parameter `name` is a closure that escapes: what is written between
@@ -121,11 +102,16 @@ export function chooseBindings(model: Model, types: ReadonlyMap<string, BoundTyp
 		else bindings.push(built);
 	};
 	for (const type of types.values()) {
-		// A protocol's requirements are its trait's, which the platform calls.
+		// A protocol's requirements are its trait's, which the platform calls; what an extension of
+		// one a type conforms to itself adds is a method of its trait every conformer has.
 		if (type.kind.kind === "protocol") continue;
 		for (const member of model.members.get(type.precise) ?? []) {
 			const declaration = model.declarations.get(member);
 			if (declaration === undefined || !isPublic(declaration)) continue;
+			if (type.kind.kind === "direct" && model.requirements.has(member)) continue;
+			// A type's own `body` meets the requirement of the protocol it conforms to, whose
+			// trait's impl is the platform's.
+			if (meetsRequirement(types, type, declaration)) continue;
 			for (const built of memberBindings(model, types, type, declaration)) add(built);
 		}
 		for (const built of inheritedInitializers(model, types, type)) add(built);
@@ -250,7 +236,7 @@ function conformedRequirements(model: Model, types: ReadonlyMap<string, BoundTyp
 			declared.add(title);
 			const what = `${type.swift}.${title}`;
 			// A class's witness of a requirement runs where the class does, unless it says otherwise.
-			const mainActor = type.kind.mainActor && !keyword(declaration.fragments, "nonisolated");
+			const mainActor = type.kind.mainActor && !isNonisolated(declaration.fragments);
 			for (const made of memberBindings(model, types, type, declaration)) {
 				if (made === null) continue;
 				if ("reason" in made) {
@@ -293,34 +279,53 @@ function binding(model: Model, types: ReadonlyMap<string, BoundType>, type: Boun
 		if (found !== null) references.add(own);
 		return found;
 	};
-	const map = (swift: SwiftType, position: Position): Mapping => mapType(resolved(model, swift, owner), position, bound);
+	const scope = scopeOf(model, declaration, owner);
+	const map = (swift: SwiftType, position: Position): Mapping => mapType(resolved(model, swift, scope), position, bound);
 	const parameters: Parameter[] = [];
 	const deliveries = new Set<Delivery>();
+	// The generic parameters it names, and whether a closure it takes is the main actor's.
+	const named: string[] = [];
+	let isolatedClosure = false;
 	const signature = declaration.parameters ?? [];
 	const isProperty = operation === "property" || operation === "static_property";
 	if (!isProperty) {
 		if (signature.length !== spelled.labels.length) return skip("parameters its name does not label");
 		for (const [index, parameter] of signature.entries()) {
-			const read = resolved(model, parameterType(parameter.fragments), owner);
+			const read = resolved(model, parameterType(parameter.fragments), scope);
+			named.push(...parametersIn(read));
+			const label = spelled.labels[index] ?? null;
+			const content = builtContent(model, types, declaration, parameter.fragments, read);
+			if (content !== null) {
+				if (label === null) return skip("content a builder makes that its name does not label");
+				parameters.push({ name: parameter.name, label, type: { rust: content, swift: content }, built: true });
+				continue;
+			}
 			// A parameter's own fragments leave out `@escaping`, which its declaration says.
 			const swift = read.kind === "function" && escapes(declaration.fragments, parameter.name) ? { ...read, delivery: delivered(true, read.sendable) } : read;
 			if (swift.kind === "function") deliveries.add(swift.delivery);
+			if (swift.kind === "function" && swift.isolated) isolatedClosure = true;
 			const mapped = map(swift, "parameter");
 			if ("skipped" in mapped) return skip(`it takes ${mapped.skipped}`);
-			parameters.push({ name: parameter.name, label: spelled.labels[index] ?? null, type: mapped });
+			if (mapped.measured === true && label === null) return skip("it takes a `CGFloat` inside an optional or an array its name does not label");
+			parameters.push({ name: parameter.name, label, type: mapped, built: false });
 		}
 	}
 	let output: Mapped | null;
 	if (operation === "init") {
 		if (type === null) return skip("an initializer of no type");
 		const failable = declaration.fragments.some((fragment) => fragment.kind === "text" && /^[?!]\(/.test(fragment.spelling));
-		output = { rust: failable ? `Option<${type.rust}>` : type.rust, swift: failable ? `Swift.Optional<${type.swift}>` : type.swift };
+		const made = generic(type);
+		output = { rust: failable ? `Option<${made.rust}>` : made.rust, swift: failable ? `Swift.Optional<${made.swift}>` : made.swift };
 		references.add(type.precise);
 	} else {
 		const given = isProperty ? propertyFragments(declaration.fragments) : declaration.returns;
 		const swift = given === null ? UNIT : parseType(given);
-		const mapped = map(swift, "output");
-		const unit = resolved(model, swift, owner);
+		const unit = resolved(model, swift, scope);
+		// What a member of a protocol a type conforms to itself makes of the conformer, a type
+		// generic over it (`ModifiedContent<Self, ..>`), is a value of the protocol's to Rust.
+		const ofConformer = type?.kind.kind === "direct" && unit.kind === "named" && names(unit, type.precise);
+		const mapped = ofConformer ? map({ kind: "opaque", protocol: { kind: "named", precise: type.precise, spelling: type.swift, arguments: [] } }, "output") : map(swift, "output");
+		named.push(...parametersIn(unit));
 		if (unit.kind === "tuple" && unit.parts.length === 0) output = null;
 		else if ("skipped" in mapped) return skip(`it gives ${mapped.skipped}`);
 		else output = mapped;
@@ -328,26 +333,37 @@ function binding(model: Model, types: ReadonlyMap<string, BoundType>, type: Boun
 			if (output === null) return skip("a write of nothing");
 			const written = map(swift, "parameter");
 			if ("skipped" in written) return skip(`it takes ${written.skipped}`);
-			parameters.push({ name: "value", label: null, type: written });
+			if (written.measured === true) return skip("a write of a `CGFloat` inside an optional or an array, which no label names");
+			parameters.push({ name: "value", label: null, type: written, built: false });
 			output = null;
 		}
 	}
 	const instance = operation === "method" || operation === "property" || operation === "subscript";
 	const mutating = keyword(declaration.fragments, "mutating");
 	if (instance && type !== null && type.kind.kind === "record" && mutating) return skip("a mutating member of a record");
-	const receiver = !instance ? "none" : type?.kind.kind === "structure" && (set || mutating) ? "exclusive" : "shared";
-	const mainActor = isMainActor(model, declaration);
+	const conformer = type?.kind.kind === "direct";
+	// A setter Swift declares `nonmutating` writes through the value, as `State`'s does.
+	const writes = (set && !keyword(declaration.fragments, "nonmutating")) || mutating;
+	const receiver = !instance ? "none" : conformer ? "owned" : type?.kind.kind === "structure" && writes ? "exclusive" : "shared";
+	if (conformer && (set || mutating)) return skip("a member of a protocol a type conforms to itself that changes the value");
+	// A static method of one is of the conformer, which a call names: `App.main()`.
+	if (conformer && operation !== "static_method" && !instance) return skip("a static member of a protocol a type conforms to itself that is no method");
+	// A binding that hands the platform a closure of the main actor's runs there, where the
+	// closure is made.
+	const mainActor = isMainActor(model, declaration) || isolatedClosure;
 	const typeMain = type?.kind.kind === "class" && type.kind.mainActor;
 	const isolation = mainActor === typeMain ? null : mainActor ? "main_actor" : "nonisolated";
-	// A record's value exists natively, so a member of one takes a proof as a static does.
-	const valued = type?.kind.kind === "record";
+	// A record's value exists natively, and a conformer is Rust's, so a member of either takes a
+	// proof as a static does.
+	const valued = type?.kind.kind === "record" || conformer;
 	const proof = receiver !== "none" && !valued && (!mainActor || typeMain) ? null : mainActor ? "main_thread" : "platform";
 	const token = needsToken(availability) ? tokenName(availability) : null;
 	if (deliveries.size > 1) return skip("closures the platform calls at different times");
 	const [delivery = null] = deliveries;
 	// A closure called later where it was handed from runs on the main thread where the binding does.
 	if (delivery === "main" && !mainActor) return skip("a closure Swift calls later where it was handed from, of a binding not of the main actor");
-	const declaredIn = type === null || IMPORTED.has(declaration.module) || type.swift.startsWith(`${declaration.module}.`) ? null : declaration.module;
+	const declarer = clientModule(declaration.module);
+	const declaredIn = type === null || IMPORTED.has(declarer) || type.swift.startsWith(`${declarer}.`) ? null : declarer;
 	const throws = keyword(declaration.fragments, "throws");
 	const handed = parameters.length + (receiver === "none" ? 0 : 1) + (proof === null ? 0 : 1) + (token === null ? 0 : 1);
 	if (handed > 7) return skip("more than seven parameters");
@@ -357,7 +373,7 @@ function binding(model: Model, types: ReadonlyMap<string, BoundType>, type: Boun
 		owner,
 		module,
 		operation,
-		spelled: operation === "function" ? `${declaration.module}.${title}` : title,
+		spelled: operation === "function" ? `${declarer}.${title}` : title,
 		base: spelled.base,
 		labels: spelled.labels,
 		set,
@@ -371,6 +387,7 @@ function binding(model: Model, types: ReadonlyMap<string, BoundType>, type: Boun
 		token,
 		delivery,
 		parameters,
+		copied: [...new Set(named)].filter((name) => heldBy(model, types, declaration, name) === null).sort(),
 		output,
 		references,
 	};

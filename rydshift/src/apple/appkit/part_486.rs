@@ -4,188 +4,178 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsTextView {
-    /// `AppKit.NSTextView.scrollablePlainDocumentContentTextView()`.
+    /// Sets `AppKit.NSTextView.isAutomaticDataDetectionEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "scrollablePlainDocumentContentTextView()")
+        rydshift_tool::apple(property = "isAutomaticDataDetectionEnabled", set)
     )]
-    pub fn scrollable_plain_document_content_text_view(main: MainThread) -> NsScrollView {
-        main.never()
-    }
-
-    /// `AppKit.NSTextView.drawTextHighlightBackground(for:origin:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "drawTextHighlightBackground(for:origin:)")
-    )]
-    pub fn draw_text_highlight_background(&self, text_range: &NsTextRange, origin: CgPoint) {
-        let _ = (text_range, origin);
+    pub fn set_is_automatic_data_detection_enabled(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.highlight(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "highlight(_:)"))]
-    pub fn highlight(&self, sender: Option<&NsObject>) {
+    /// `AppKit.NSTextView.toggleAutomaticDataDetection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "toggleAutomaticDataDetection(_:)")
+    )]
+    pub fn toggle_automatic_data_detection(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.willChangeNotifyingTextViewNotification`.
+    /// `AppKit.NSTextView.isAutomaticDashSubstitutionEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "willChangeNotifyingTextViewNotification")
+        rydshift_tool::apple(property = "isAutomaticDashSubstitutionEnabled")
     )]
-    pub fn will_change_notifying_text_view_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn is_automatic_dash_substitution_enabled(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSTextView.didChangeSelectionNotification`.
+    /// Sets `AppKit.NSTextView.isAutomaticDashSubstitutionEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didChangeSelectionNotification")
+        rydshift_tool::apple(property = "isAutomaticDashSubstitutionEnabled", set)
     )]
-    pub fn did_change_selection_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn set_is_automatic_dash_substitution_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSTextView.didChangeTypingAttributesNotification`.
+    /// `AppKit.NSTextView.toggleAutomaticDashSubstitution(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didChangeTypingAttributesNotification")
+        rydshift_tool::apple(method = "toggleAutomaticDashSubstitution(_:)")
     )]
-    pub fn did_change_typing_attributes_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn toggle_automatic_dash_substitution(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// `AppKit.NSTextView.willSwitchToNSLayoutManagerNotification`.
+    /// `AppKit.NSTextView.isAutomaticTextReplacementEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "willSwitchToNSLayoutManagerNotification")
+        rydshift_tool::apple(property = "isAutomaticTextReplacementEnabled")
     )]
-    pub fn will_switch_to_ns_layout_manager_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn is_automatic_text_replacement_enabled(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSTextView.didSwitchToNSLayoutManagerNotification`.
+    /// Sets `AppKit.NSTextView.isAutomaticTextReplacementEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didSwitchToNSLayoutManagerNotification")
+        rydshift_tool::apple(property = "isAutomaticTextReplacementEnabled", set)
     )]
-    pub fn did_switch_to_ns_layout_manager_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn set_is_automatic_text_replacement_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSTextView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsTextView {
-        main.never()
+    /// `AppKit.NSTextView.toggleAutomaticTextReplacement(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "toggleAutomaticTextReplacement(_:)")
+    )]
+    pub fn toggle_automatic_text_replacement(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// `AppKit.NSTextView.accessibilityString(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityString(for:)"))]
-    pub fn accessibility_string(&self, range: NsRange) -> Option<String> {
-        let _ = range;
+    /// `AppKit.NSTextView.isAutomaticSpellingCorrectionEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isAutomaticSpellingCorrectionEnabled")
+    )]
+    pub fn is_automatic_spelling_correction_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.isAutomaticSpellingCorrectionEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isAutomaticSpellingCorrectionEnabled", set)
+    )]
+    pub fn set_is_automatic_spelling_correction_enabled(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
 impl NsTextView {
-    /// `AppKit.NSTextView.accessibilityLine(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLine(for:)"))]
-    pub fn accessibility_line(&self, index: isize) -> isize {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.accessibilityRange(forLine:)`.
+    /// `AppKit.NSTextView.toggleAutomaticSpellingCorrection(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityRange(forLine:)")
+        rydshift_tool::apple(method = "toggleAutomaticSpellingCorrection(_:)")
     )]
-    pub fn accessibility_range(&self, line_number: isize) -> NsRange {
-        let _ = line_number;
+    pub fn toggle_automatic_spelling_correction(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.accessibilityFrame(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFrame(for:)"))]
-    pub fn accessibility_frame(&self, range: NsRange) -> CgRect {
-        let _ = range;
+    /// `AppKit.NSTextView.enabledTextCheckingTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "enabledTextCheckingTypes"))]
+    pub fn enabled_text_checking_types(&self) -> u64 {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.accessibilityValue()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityValue()"))]
-    pub fn accessibility_value(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.accessibilityAttributedString(for:)`.
+    /// Sets `AppKit.NSTextView.enabledTextCheckingTypes`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityAttributedString(for:)")
+        rydshift_tool::apple(property = "enabledTextCheckingTypes", set)
     )]
-    pub fn accessibility_attributed_string(&self, range: NsRange) -> Option<NsAttributedString> {
-        let _ = range;
+    pub fn set_enabled_text_checking_types(&self, value: u64) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.accessibilityVisibleCharacterRange()`.
+    /// `AppKit.NSTextView.orderFrontSubstitutionsPanel(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityVisibleCharacterRange()")
+        rydshift_tool::apple(method = "orderFrontSubstitutionsPanel(_:)")
     )]
-    pub fn accessibility_visible_character_range(&self) -> NsRange {
+    pub fn order_front_substitutions_panel(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.draggingSession(_:sourceOperationMaskFor:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "draggingSession(_:sourceOperationMaskFor:)")
-    )]
-    pub fn dragging_session_source_operation_mask_for(
-        &self,
-        session: &NsDraggingSession,
-        context: NsDraggingContext,
-    ) -> NsDragOperation {
-        let _ = (session, context);
+    /// `AppKit.NSTextView.checkTextInSelection(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "checkTextInSelection(_:)"))]
+    pub fn check_text_in_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.draggingSession(_:willBeginAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "draggingSession(_:willBeginAt:)")
-    )]
-    pub fn dragging_session_will_begin_at(
-        &self,
-        session: &NsDraggingSession,
-        screen_point: CgPoint,
-    ) {
-        let _ = (session, screen_point);
+    /// `AppKit.NSTextView.checkTextInDocument(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "checkTextInDocument(_:)"))]
+    pub fn check_text_in_document(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.draggingSession(_:movedTo:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draggingSession(_:movedTo:)"))]
-    pub fn dragging_session_moved_to(&self, session: &NsDraggingSession, screen_point: CgPoint) {
-        let _ = (session, screen_point);
+    /// `AppKit.NSTextView.usesFindPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFindPanel"))]
+    pub fn uses_find_panel(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.draggingSession(_:endedAt:operation:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "draggingSession(_:endedAt:operation:)")
-    )]
-    pub fn dragging_session_ended_at_operation(
-        &self,
-        session: &NsDraggingSession,
-        screen_point: CgPoint,
-        operation: NsDragOperation,
-    ) {
-        let _ = (session, screen_point, operation);
+    /// Sets `AppKit.NSTextView.usesFindPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFindPanel", set))]
+    pub fn set_uses_find_panel(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.usesFindBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFindBar"))]
+    pub fn uses_find_bar(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.usesFindBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFindBar", set))]
+    pub fn set_uses_find_bar(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }

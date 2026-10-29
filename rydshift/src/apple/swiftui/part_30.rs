@@ -3,225 +3,212 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Ellipse {
-    /// `SwiftUICore.Ellipse.path(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "path(in:)"))]
-    pub fn path(&self, rect: CgRect) -> Path {
-        let _ = rect;
-        match self.absent {}
+impl DefaultFocusEvaluationPriority {
+    /// `SwiftUI.DefaultFocusEvaluationPriority.automatic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automatic"))]
+    pub fn automatic(platform: Platform) -> DefaultFocusEvaluationPriority {
+        platform.never()
     }
 
-    /// `SwiftUICore.Ellipse.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> Ellipse {
+    /// `SwiftUI.DefaultFocusEvaluationPriority.userInitiated`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "userInitiated"))]
+    pub fn user_initiated(platform: Platform) -> DefaultFocusEvaluationPriority {
         platform.never()
     }
 }
 
-/// `SwiftUICore.EllipticalGradient`.
+/// `SwiftUI.DefaultGaugeStyle`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.EllipticalGradient")
+    rydshift_tool::apple(structure = "SwiftUI.DefaultGaugeStyle")
 )]
-pub struct EllipticalGradient {
+pub struct DefaultGaugeStyle {
     pub(crate) absent: Absent,
 }
 
-impl Clone for EllipticalGradient {
+impl Clone for DefaultGaugeStyle {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl EllipticalGradient {
-    /// `SwiftUICore.EllipticalGradient.init(gradient:center:startRadiusFraction:endRadiusFraction:)`.
+impl DefaultGaugeStyle {
+    /// `SwiftUI.DefaultGaugeStyle.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()", main_actor))]
+    pub fn new(main: MainThread) -> DefaultGaugeStyle {
+        main.never()
+    }
+
+    /// `SwiftUI.DefaultGaugeStyle.makeBody(configuration:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            init = "init(gradient:center:startRadiusFraction:endRadiusFraction:)"
-        )
+        rydshift_tool::apple(method = "makeBody(configuration:)", main_actor)
     )]
-    pub fn with_gradient_center_start_radius_fraction_end_radius_fraction(
-        platform: Platform,
-        gradient: &Gradient,
-        center: &UnitPoint,
-        start_radius_fraction: f64,
-        end_radius_fraction: f64,
-    ) -> EllipticalGradient {
-        let _ = (gradient, center, start_radius_fraction, end_radius_fraction);
+    pub fn make_body(&self, main: MainThread, configuration: &GaugeStyleConfiguration) -> SomeView {
+        let _ = configuration;
+        main.never()
+    }
+}
+
+/// `SwiftUI.DefaultGroupBoxStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.DefaultGroupBoxStyle")
+)]
+pub struct DefaultGroupBoxStyle {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for DefaultGroupBoxStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl DefaultGroupBoxStyle {
+    /// `SwiftUI.DefaultGroupBoxStyle.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> DefaultGroupBoxStyle {
         platform.never()
     }
 
-    /// `SwiftUICore.EllipticalGradient.init(colors:center:startRadiusFraction:endRadiusFraction:)`.
+    /// `SwiftUI.DefaultGroupBoxStyle.makeBody(configuration:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(colors:center:startRadiusFraction:endRadiusFraction:)")
+        rydshift_tool::apple(method = "makeBody(configuration:)", main_actor)
     )]
-    pub fn with_colors_center_start_radius_fraction_end_radius_fraction(
-        platform: Platform,
-        colors: &[&Color],
-        center: &UnitPoint,
-        start_radius_fraction: f64,
-        end_radius_fraction: f64,
-    ) -> EllipticalGradient {
-        let _ = (colors, center, start_radius_fraction, end_radius_fraction);
+    pub fn make_body(
+        &self,
+        main: MainThread,
+        configuration: &GroupBoxStyleConfiguration,
+    ) -> SomeView {
+        let _ = configuration;
+        main.never()
+    }
+}
+
+/// `SwiftUI.DefaultLabelStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.DefaultLabelStyle")
+)]
+pub struct DefaultLabelStyle {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for DefaultLabelStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl DefaultLabelStyle {
+    /// `SwiftUI.DefaultLabelStyle.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> DefaultLabelStyle {
         platform.never()
     }
 
-    /// `SwiftUICore.EllipticalGradient.init(stops:center:startRadiusFraction:endRadiusFraction:)`.
+    /// `SwiftUI.DefaultLabelStyle.makeBody(configuration:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(stops:center:startRadiusFraction:endRadiusFraction:)")
+        rydshift_tool::apple(method = "makeBody(configuration:)", main_actor)
     )]
-    pub fn with_stops_center_start_radius_fraction_end_radius_fraction(
-        platform: Platform,
-        stops: &[&GradientStop],
-        center: &UnitPoint,
-        start_radius_fraction: f64,
-        end_radius_fraction: f64,
-    ) -> EllipticalGradient {
-        let _ = (stops, center, start_radius_fraction, end_radius_fraction);
-        platform.never()
+    pub fn make_body(&self, main: MainThread, configuration: &LabelStyleConfiguration) -> SomeView {
+        let _ = configuration;
+        main.never()
     }
 }
 
-/// `SwiftUICore.EmptyAnimatableData`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.EmptyAnimatableData")
-)]
-pub struct EmptyAnimatableData {
+/// `SwiftUI.DefaultListStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.DefaultListStyle"))]
+pub struct DefaultListStyle {
     pub(crate) absent: Absent,
 }
 
-impl Clone for EmptyAnimatableData {
+impl Clone for DefaultListStyle {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl EmptyAnimatableData {
-    /// `SwiftUICore.EmptyAnimatableData.init()`.
+impl DefaultListStyle {
+    /// `SwiftUI.DefaultListStyle.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> EmptyAnimatableData {
+    pub fn new(platform: Platform) -> DefaultListStyle {
         platform.never()
-    }
-
-    /// `SwiftUICore.EmptyAnimatableData.zero`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zero"))]
-    pub fn zero(platform: Platform) -> EmptyAnimatableData {
-        platform.never()
-    }
-
-    /// `SwiftUICore.EmptyAnimatableData.scale(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scale(by:)"))]
-    pub fn scale(&mut self, rhs: f64) {
-        let _ = rhs;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.EmptyAnimatableData.magnitudeSquared`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "magnitudeSquared"))]
-    pub fn magnitude_squared(&self) -> f64 {
-        match self.absent {}
     }
 }
 
-/// `SwiftUI.EmptyCommands`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.EmptyCommands"))]
-pub struct EmptyCommands {
+/// `SwiftUI.DefaultMenuStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.DefaultMenuStyle"))]
+pub struct DefaultMenuStyle {
     pub(crate) absent: Absent,
 }
 
-impl Clone for EmptyCommands {
+impl Clone for DefaultMenuStyle {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl EmptyCommands {
-    /// `SwiftUI.EmptyCommands.init()`.
+impl DefaultMenuStyle {
+    /// `SwiftUI.DefaultMenuStyle.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> EmptyCommands {
-        platform.never()
-    }
-}
-
-/// `SwiftUICore.EmptyHoverEffect`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        structure = "SwiftUICore.EmptyHoverEffect",
-        available = "iOS 18.0, macCatalyst 18.0"
-    )
-)]
-pub struct EmptyHoverEffect {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for EmptyHoverEffect {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-/// `SwiftUI.EmptyMatchedTransitionSourceConfiguration`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.EmptyMatchedTransitionSourceConfiguration")
-)]
-pub struct EmptyMatchedTransitionSourceConfiguration {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for EmptyMatchedTransitionSourceConfiguration {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-/// `SwiftUICore.EmptyModifier`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.EmptyModifier")
-)]
-pub struct EmptyModifier {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for EmptyModifier {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl EmptyModifier {
-    /// `SwiftUICore.EmptyModifier.identity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identity"))]
-    pub fn identity(platform: Platform) -> EmptyModifier {
+    pub fn new(platform: Platform) -> DefaultMenuStyle {
         platform.never()
     }
 
-    /// `SwiftUICore.EmptyModifier.init()`.
+    /// `SwiftUI.DefaultMenuStyle.makeBody(configuration:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeBody(configuration:)", main_actor)
+    )]
+    pub fn make_body(&self, main: MainThread, configuration: &MenuStyleConfiguration) -> SomeView {
+        let _ = configuration;
+        main.never()
+    }
+}
+
+/// `SwiftUI.DefaultPickerStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.DefaultPickerStyle")
+)]
+pub struct DefaultPickerStyle {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for DefaultPickerStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl DefaultPickerStyle {
+    /// `SwiftUI.DefaultPickerStyle.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> EmptyModifier {
+    pub fn new(platform: Platform) -> DefaultPickerStyle {
         platform.never()
     }
 }
 
-/// `SwiftUICore.EmptyView`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUICore.EmptyView"))]
-pub struct EmptyView {
+/// `SwiftUI.DefaultProgressViewStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.DefaultProgressViewStyle")
+)]
+pub struct DefaultProgressViewStyle {
     pub(crate) absent: Absent,
 }
 
-impl Clone for EmptyView {
+impl Clone for DefaultProgressViewStyle {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}

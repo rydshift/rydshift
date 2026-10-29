@@ -121,6 +121,15 @@ impl NsLayoutDimension {
         match self.absent {}
     }
 
+    /// `AppKit.NSLayoutDimension.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsLayoutDimension> {
+        let _ = coder;
+        platform.never()
+    }
+}
+
+impl NsLayoutDimension {
     /// `AppKit.NSLayoutDimension.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
     pub fn new(platform: Platform) -> NsLayoutDimension {

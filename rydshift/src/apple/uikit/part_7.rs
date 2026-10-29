@@ -125,12 +125,6 @@ impl NsCollectionLayoutGroup {
         let _ = (layout_size, supplementary_items);
         main.never()
     }
-
-    /// `UIKit.NSCollectionLayoutGroup.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsCollectionLayoutGroup {
-        main.never()
-    }
 }
 
 /// `UIKit.NSCollectionLayoutGroupCustomItem`.
@@ -203,11 +197,5 @@ impl NsCollectionLayoutGroupCustomItem {
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "zIndex"))]
     pub fn z_index(&self) -> isize {
         match self.absent {}
-    }
-
-    /// `UIKit.NSCollectionLayoutGroupCustomItem.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsCollectionLayoutGroupCustomItem {
-        main.never()
     }
 }

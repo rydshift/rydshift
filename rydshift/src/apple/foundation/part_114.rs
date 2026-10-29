@@ -130,56 +130,6 @@ impl NsAttributedString {
         match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.readableTypeIdentifiersForItemProvider`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "readableTypeIdentifiersForItemProvider")
-    )]
-    pub fn readable_type_identifiers_for_item_provider(platform: Platform) -> Vec<String> {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.object(withItemProviderData:typeIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "object(withItemProviderData:typeIdentifier:)",
-            throws
-        )
-    )]
-    pub fn object(
-        platform: Platform,
-        data: &[u8],
-        type_identifier: &str,
-    ) -> Result<NsAttributedString, Error> {
-        let _ = (data, type_identifier);
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.writableTypeIdentifiersForItemProvider`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "writableTypeIdentifiersForItemProvider")
-    )]
-    pub fn writable_type_identifiers_for_item_provider(platform: Platform) -> Vec<String> {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.itemProviderVisibilityForRepresentation(withTypeIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "itemProviderVisibilityForRepresentation(withTypeIdentifier:)"
-        )
-    )]
-    pub fn item_provider_visibility_for_representation(
-        platform: Platform,
-        type_identifier: &str,
-    ) -> NsItemProviderRepresentationVisibility {
-        let _ = type_identifier;
-        platform.never()
-    }
-
     /// `Foundation.NSAttributedString.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
@@ -217,4 +167,64 @@ impl NsAttributedStringEnumerationOptions {
     /// `Foundation.NSAttributedString.EnumerationOptions.longestEffectiveRangeNotRequired`.
     pub const LONGEST_EFFECTIVE_RANGE_NOT_REQUIRED: NsAttributedStringEnumerationOptions =
         NsAttributedStringEnumerationOptions(1048576);
+}
+
+/// `Foundation.NSAttributedStringFormattingContextKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.NSAttributedStringFormattingContextKey")
+)]
+pub struct NsAttributedStringFormattingContextKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsAttributedStringFormattingContextKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsAttributedStringFormattingContextKey {
+    /// `Foundation.NSAttributedStringFormattingContextKey.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> NsAttributedStringFormattingContextKey {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `Foundation.NSAttributedStringFormattingContextKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(
+        platform: Platform,
+        raw_value: &str,
+    ) -> NsAttributedStringFormattingContextKey {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `Foundation.NSAttributedStringFormattingContextKey.inflectionConceptsKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "inflectionConceptsKey")
+    )]
+    pub fn inflection_concepts_key(platform: Platform) -> NsAttributedStringFormattingContextKey {
+        platform.never()
+    }
+}
+
+/// `Foundation.NSAttributedString.Key`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.NSAttributedString.Key")
+)]
+pub struct NsAttributedStringKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsAttributedStringKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
 }

@@ -196,32 +196,31 @@ impl UiPasteboard {
         platform.never()
     }
 
-    /// `UIKit.UIPasteboard.typeListString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "typeListString"))]
-    pub fn type_list_string(platform: Platform) -> NsArray {
+    /// `UIKit.UIPasteboard.typeAutomatic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "typeAutomatic"))]
+    pub fn type_automatic(platform: Platform) -> String {
         platform.never()
     }
 
-    /// Sets `UIKit.UIPasteboard.typeListString`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "typeListString", set)
-    )]
-    pub fn set_type_list_string(platform: Platform, value: &NsArray) {
-        let _ = value;
+    /// `UIKit.UIPasteboard.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiPasteboard {
         platform.never()
     }
+}
 
-    /// `UIKit.UIPasteboard.typeListURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "typeListURL"))]
-    pub fn type_list_url(platform: Platform) -> NsArray {
-        platform.never()
-    }
+/// `UIKit.UIPasteboard.DetectedValues`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIPasteboard.DetectedValues")
+)]
+pub struct UiPasteboardDetectedValues {
+    pub(crate) absent: Absent,
+}
 
-    /// Sets `UIKit.UIPasteboard.typeListURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "typeListURL", set))]
-    pub fn set_type_list_url(platform: Platform, value: &NsArray) {
-        let _ = value;
-        platform.never()
+impl Clone for UiPasteboardDetectedValues {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
 }

@@ -98,9 +98,12 @@ impl UiAccessibilityCustomAction {
     }
 
     /// `UIKit.UIAccessibilityCustomAction.editCategory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "editCategory"))]
-    pub fn edit_category(main: MainThread) -> String {
-        main.never()
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "editCategory", nonisolated)
+    )]
+    pub fn edit_category(platform: Platform) -> String {
+        platform.never()
     }
 
     /// `UIKit.UIAccessibilityCustomAction.init()`.

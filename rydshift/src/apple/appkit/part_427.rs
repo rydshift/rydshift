@@ -4,169 +4,151 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsTableView {
-    /// Sets `AppKit.NSTableView.autosaveTableColumns`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosaveTableColumns", set))]
-    pub fn set_autosave_table_columns(&self, value: bool) {
+    /// `AppKit.NSTableView.isRowSelected(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isRowSelected(_:)"))]
+    pub fn is_row_selected(&self, row: isize) -> bool {
+        let _ = row;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.numberOfSelectedColumns`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfSelectedColumns"))]
+    pub fn number_of_selected_columns(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.numberOfSelectedRows`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfSelectedRows"))]
+    pub fn number_of_selected_rows(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.allowsTypeSelect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsTypeSelect"))]
+    pub fn allows_type_select(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTableView.allowsTypeSelect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsTypeSelect", set))]
+    pub fn set_allows_type_select(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.editColumn(_:row:with:select:)`.
+    /// `AppKit.NSTableView.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
+    pub fn style(&self) -> NsTableViewStyle {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTableView.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
+    pub fn set_style(&self, value: NsTableViewStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.effectiveStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "effectiveStyle"))]
+    pub fn effective_style(&self) -> NsTableViewStyle {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.selectionHighlightStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionHighlightStyle"))]
+    pub fn selection_highlight_style(&self) -> NsTableViewSelectionHighlightStyle {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTableView.selectionHighlightStyle`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "editColumn(_:row:with:select:)")
+        rydshift_tool::apple(property = "selectionHighlightStyle", set)
     )]
-    pub fn edit_column(&self, column: isize, row: isize, event: Option<&NsEvent>, select: bool) {
-        let _ = (column, row, event, select);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.drawRow(_:clipRect:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawRow(_:clipRect:)"))]
-    pub fn draw_row(&self, row: isize, clip_rect: CgRect) {
-        let _ = (row, clip_rect);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.highlightSelection(inClipRect:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "highlightSelection(inClipRect:)")
-    )]
-    pub fn highlight_selection(&self, clip_rect: CgRect) {
-        let _ = clip_rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.drawGrid(inClipRect:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawGrid(inClipRect:)"))]
-    pub fn draw_grid(&self, clip_rect: CgRect) {
-        let _ = clip_rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.drawBackground(inClipRect:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawBackground(inClipRect:)"))]
-    pub fn draw_background(&self, clip_rect: CgRect) {
-        let _ = clip_rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.view(atColumn:row:makeIfNecessary:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "view(atColumn:row:makeIfNecessary:)")
-    )]
-    pub fn view(&self, column: isize, row: isize, make_if_necessary: bool) -> Option<NsView> {
-        let _ = (column, row, make_if_necessary);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.rowView(atRow:makeIfNecessary:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "rowView(atRow:makeIfNecessary:)")
-    )]
-    pub fn row_view(&self, row: isize, make_if_necessary: bool) -> Option<NsTableRowView> {
-        let _ = (row, make_if_necessary);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.row(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "row(for:)"))]
-    pub fn row_for(&self, view: &NsView) -> isize {
-        let _ = view;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.column(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "column(for:)"))]
-    pub fn column_for(&self, view: &NsView) -> isize {
-        let _ = view;
+    pub fn set_selection_highlight_style(&self, value: NsTableViewSelectionHighlightStyle) {
+        let _ = value;
         match self.absent {}
     }
 }
 
 impl NsTableView {
-    /// `AppKit.NSTableView.makeView(withIdentifier:owner:)`.
+    /// `AppKit.NSTableView.draggingDestinationFeedbackStyle`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "makeView(withIdentifier:owner:)")
+        rydshift_tool::apple(property = "draggingDestinationFeedbackStyle")
     )]
-    pub fn make_view(
+    pub fn dragging_destination_feedback_style(
         &self,
-        identifier: &NsUserInterfaceItemIdentifier,
-        owner: Option<&NsObject>,
-    ) -> Option<NsView> {
-        let _ = (identifier, owner);
+    ) -> NsTableViewDraggingDestinationFeedbackStyle {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.enumerateAvailableRowViews(_:)`.
+    /// Sets `AppKit.NSTableView.draggingDestinationFeedbackStyle`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "enumerateAvailableRowViews(_:)", callback = "during")
+        rydshift_tool::apple(property = "draggingDestinationFeedbackStyle", set)
     )]
-    pub fn enumerate_available_row_views(&self, handler: Box<dyn FnMut(NsTableRowView, isize)>) {
-        let _ = handler;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.floatsGroupRows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatsGroupRows"))]
-    pub fn floats_group_rows(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableView.floatsGroupRows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatsGroupRows", set))]
-    pub fn set_floats_group_rows(&self, value: bool) {
+    pub fn set_dragging_destination_feedback_style(
+        &self,
+        value: NsTableViewDraggingDestinationFeedbackStyle,
+    ) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.rowActionsVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowActionsVisible"))]
-    pub fn row_actions_visible(&self) -> bool {
+    /// `AppKit.NSTableView.rect(ofColumn:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rect(ofColumn:)"))]
+    pub fn rect_of_column(&self, column: isize) -> CgRect {
+        let _ = column;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTableView.rowActionsVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowActionsVisible", set))]
-    pub fn set_row_actions_visible(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSTableView.rect(ofRow:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rect(ofRow:)"))]
+    pub fn rect_of_row(&self, row: isize) -> CgRect {
+        let _ = row;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.beginUpdates()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginUpdates()"))]
-    pub fn begin_updates(&self) {
+    /// `AppKit.NSTableView.columnIndexes(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "columnIndexes(in:)"))]
+    pub fn column_indexes(&self, rect: CgRect) -> IndexSet {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.endUpdates()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endUpdates()"))]
-    pub fn end_updates(&self) {
+    /// `AppKit.NSTableView.rows(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rows(in:)"))]
+    pub fn rows(&self, rect: CgRect) -> NsRange {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.insertRows(at:withAnimation:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "insertRows(at:withAnimation:)")
-    )]
-    pub fn insert_rows(&self, indexes: &IndexSet, animation_options: NsTableViewAnimationOptions) {
-        let _ = (indexes, animation_options);
+    /// `AppKit.NSTableView.column(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "column(at:)"))]
+    pub fn column_at(&self, point: CgPoint) -> isize {
+        let _ = point;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.removeRows(at:withAnimation:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "removeRows(at:withAnimation:)")
-    )]
-    pub fn remove_rows(&self, indexes: &IndexSet, animation_options: NsTableViewAnimationOptions) {
-        let _ = (indexes, animation_options);
+    /// `AppKit.NSTableView.row(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "row(at:)"))]
+    pub fn row_at(&self, point: CgPoint) -> isize {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.frameOfCell(atColumn:row:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frameOfCell(atColumn:row:)"))]
+    pub fn frame_of_cell(&self, column: isize, row: isize) -> CgRect {
+        let _ = (column, row);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.autosaveTableColumns`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosaveTableColumns"))]
+    pub fn autosave_table_columns(&self) -> bool {
         match self.absent {}
     }
 }

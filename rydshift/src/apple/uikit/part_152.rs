@@ -30,6 +30,31 @@ impl UiConfigurationColorTransformer {
     }
 }
 
+/// `any UIKit.UIConfigurationState`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIConfigurationState")
+)]
+pub struct AnyUiConfigurationState {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyUiConfigurationState {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyUiConfigurationState {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiConfigurationState) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
 /// `UIKit.UIConfigurationStateCustomKey`.
 #[cfg_attr(
     rydshift,
@@ -83,6 +108,31 @@ impl UiConfigurationTextAttributesTransformer {
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "callAsFunction(_:)"))]
     pub fn call_as_function(&self, input: &AttributeContainer) -> AttributeContainer {
         let _ = input;
+        match self.absent {}
+    }
+}
+
+/// `any UIKit.UIContentConfiguration`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIContentConfiguration")
+)]
+pub struct AnyUiContentConfiguration {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyUiContentConfiguration {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyUiContentConfiguration {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiContentConfiguration) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
@@ -150,71 +200,5 @@ impl Clone for UiContentSizeCategory {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
-    }
-}
-
-impl UiContentSizeCategory {
-    /// `UIKit.UIContentSizeCategory.isAccessibilityCategory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAccessibilityCategory"))]
-    pub fn is_accessibility_category(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContentSizeCategory.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UiContentSizeCategory {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `UIKit.UIContentSizeCategory.unspecified`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unspecified"))]
-    pub fn unspecified(platform: Platform) -> UiContentSizeCategory {
-        platform.never()
-    }
-
-    /// `UIKit.UIContentSizeCategory.extraSmall`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "extraSmall"))]
-    pub fn extra_small(platform: Platform) -> UiContentSizeCategory {
-        platform.never()
-    }
-
-    /// `UIKit.UIContentSizeCategory.small`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "small"))]
-    pub fn small(platform: Platform) -> UiContentSizeCategory {
-        platform.never()
-    }
-
-    /// `UIKit.UIContentSizeCategory.medium`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "medium"))]
-    pub fn medium(platform: Platform) -> UiContentSizeCategory {
-        platform.never()
-    }
-
-    /// `UIKit.UIContentSizeCategory.large`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "large"))]
-    pub fn large(platform: Platform) -> UiContentSizeCategory {
-        platform.never()
-    }
-
-    /// `UIKit.UIContentSizeCategory.extraLarge`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "extraLarge"))]
-    pub fn extra_large(platform: Platform) -> UiContentSizeCategory {
-        platform.never()
-    }
-
-    /// `UIKit.UIContentSizeCategory.extraExtraLarge`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "extraExtraLarge"))]
-    pub fn extra_extra_large(platform: Platform) -> UiContentSizeCategory {
-        platform.never()
-    }
-
-    /// `UIKit.UIContentSizeCategory.extraExtraExtraLarge`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "extraExtraExtraLarge")
-    )]
-    pub fn extra_extra_extra_large(platform: Platform) -> UiContentSizeCategory {
-        platform.never()
     }
 }

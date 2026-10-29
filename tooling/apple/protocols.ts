@@ -3,7 +3,8 @@
 // platform calls on the main thread, handing Rust's values and taking back what Rust gives. Swift
 // is asked whether it takes each adapter as a translation writes it.
 import type { Binding, Parameter } from "./bindings.ts";
-import { keyword, protocolsOf, resolved, spelling, within } from "./bindings.ts";
+import { keyword, protocolsOf, spelling, within } from "./bindings.ts";
+import { resolved, scopeOf } from "./generics.ts";
 import { PLATFORMS, type Platform, type Sdk } from "./inputs.ts";
 import { type Declaration, isMainActor, type Model, qualifiedIn } from "./model.ts";
 import { boundOf, type BoundType, isPublic, RUST_MODULES, type RustModule, type Skip } from "./plan.ts";
@@ -35,6 +36,9 @@ function unspellable(type: SwiftType): string | null {
 			return unspellable(type.element);
 		case "tuple":
 			return type.parts.map(unspellable).find((reason) => reason !== null) ?? null;
+		case "opaque":
+			return "an opaque type (`some`)";
+		case "parameter":
 		case "any":
 		case "unsupported":
 			return null;
@@ -122,7 +126,7 @@ function requirement(model: Model, types: ReadonlyMap<string, BoundType>, protoc
 	};
 	// What the platform hands is Rust's to own, and what Rust gives back is a value.
 	const map = (swift: SwiftType): Mapped | string => {
-		const read = resolved(model, swift, null);
+		const read = resolved(model, swift, scopeOf(model, declaration, null));
 		const unspelled = unspellable(read);
 		if (unspelled !== null) return unspelled;
 		const mapped = mapType(read, "output", bound);
@@ -135,9 +139,9 @@ function requirement(model: Model, types: ReadonlyMap<string, BoundType>, protoc
 	for (const [index, parameter] of signature.entries()) {
 		const mapped = map(parameterType(parameter.fragments));
 		if (typeof mapped === "string") return skip(`it takes ${mapped}`);
-		parameters.push({ name: parameter.name, label: spelled.labels[index] ?? null, type: mapped });
+		parameters.push({ name: parameter.name, label: spelled.labels[index] ?? null, type: mapped, built: false });
 	}
-	const given = declaration.returns === null ? null : resolved(model, parseType(declaration.returns), null);
+	const given = declaration.returns === null ? null : resolved(model, parseType(declaration.returns), scopeOf(model, declaration, null));
 	let output: Mapped | null = null;
 	if (given !== null && !(given.kind === "tuple" && given.parts.length === 0)) {
 		const mapped = map(given);
@@ -164,6 +168,7 @@ function requirement(model: Model, types: ReadonlyMap<string, BoundType>, protoc
 		token: null,
 		delivery: null,
 		parameters,
+		copied: [],
 		output,
 		references,
 		optional: model.optional.has(declaration.precise),

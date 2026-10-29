@@ -18,6 +18,8 @@ pub mod core_graphics;
 #[cfg(feature = "foundation")]
 pub mod foundation;
 pub mod host;
+#[cfg(feature = "swiftui")]
+pub mod keyed;
 #[cfg(feature = "foundation")]
 pub mod notifications;
 #[cfg(feature = "swiftui")]

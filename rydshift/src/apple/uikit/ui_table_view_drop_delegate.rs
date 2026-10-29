@@ -205,12 +205,6 @@ impl UiTableViewDropPlaceholder {
         let _ = (insertion_index_path, reuse_identifier, row_height);
         main.never()
     }
-
-    /// `UIKit.UITableViewDropPlaceholder.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTableViewDropPlaceholder {
-        main.never()
-    }
 }
 
 /// `any UIKit.UITableViewDropPlaceholderContext`.

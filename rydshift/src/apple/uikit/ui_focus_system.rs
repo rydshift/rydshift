@@ -58,19 +58,19 @@ impl UiFocusSystem {
     /// `UIKit.UIFocusSystem.didUpdateNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didUpdateNotification")
+        rydshift_tool::apple(static_property = "didUpdateNotification", nonisolated)
     )]
-    pub fn did_update_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn did_update_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
     /// `UIKit.UIFocusSystem.movementDidFailNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "movementDidFailNotification")
+        rydshift_tool::apple(static_property = "movementDidFailNotification", nonisolated)
     )]
-    pub fn movement_did_fail_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn movement_did_fail_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
     /// `UIKit.UIFocusSystem.focusUpdateContextUserInfoKey`.
@@ -108,12 +108,6 @@ impl UiFocusSystem {
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateFocusIfNeeded()"))]
     pub fn update_focus_if_needed(&self) {
         match self.absent {}
-    }
-
-    /// `UIKit.UIFocusSystem.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiFocusSystem {
-        main.never()
     }
 }
 

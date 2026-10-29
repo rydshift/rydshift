@@ -3,198 +3,213 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextFormattingViewControllerTextAlignment {
-    /// `UIKit.UITextFormattingViewController.TextAlignment.init(nsTextAlignment:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(nsTextAlignment:)", main_actor, available = "iOS 18.0")
-    )]
-    pub fn with_ns_text_alignment(
-        main: MainThread,
-        ns_text_alignment: NsTextAlignment,
-    ) -> UiTextFormattingViewControllerTextAlignment {
-        let _ = ns_text_alignment;
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingViewController.TextAlignment.nsTextAlignment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "nsTextAlignment", main_actor, available = "iOS 18.0")
-    )]
-    pub fn ns_text_alignment(&self, main: MainThread) -> NsTextAlignment {
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingViewController.TextAlignment.init(rawValue:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(rawValue:)", main_actor, available = "iOS 18.0")
-    )]
-    pub fn with_raw_value(
-        main: MainThread,
-        raw_value: &str,
-    ) -> UiTextFormattingViewControllerTextAlignment {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingViewController.TextAlignment.left`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "left", main_actor, available = "iOS 18.0")
-    )]
-    pub fn left(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingViewController.TextAlignment.center`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "center", main_actor, available = "iOS 18.0")
-    )]
-    pub fn center(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingViewController.TextAlignment.right`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "right", main_actor, available = "iOS 18.0")
-    )]
-    pub fn right(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingViewController.TextAlignment.justified`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "justified", main_actor, available = "iOS 18.0")
-    )]
-    pub fn justified(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingViewController.TextAlignment.natural`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "natural", main_actor, available = "iOS 18.0")
-    )]
-    pub fn natural(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
+impl AnyUiTextInputTraits {
+    /// An object that conforms to `UIKit.UITextInputTraits` by `value`'s impl of `UiTextInputTraits`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiTextInputTraits>(main: MainThread, value: T) -> AnyUiTextInputTraits {
+        let _ = value;
         main.never()
     }
 }
 
-/// `UIKit.UITextFormattingViewController.TextList`.
+/// `UIKit.UITextInputTraits`, which a type conforms to through an adapter: `AnyUiTextInputTraits::new`.
+#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "UIKit.UITextInputTraits"))]
+pub trait UiTextInputTraits: Sized + 'static {}
+
+/// `UIKit.UITextInteraction`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(
-        structure = "UIKit.UITextFormattingViewController.TextList",
-        available = "iOS 18.0"
-    )
+    rydshift_tool::apple(class = "UIKit.UITextInteraction", main_actor)
 )]
-pub struct UiTextFormattingViewControllerTextList {
+pub struct UiTextInteraction {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiTextFormattingViewControllerTextList {
+impl Clone for UiTextInteraction {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiTextFormattingViewControllerTextList {
-    /// `UIKit.UITextFormattingViewController.TextList.init(rawValue:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(rawValue:)", main_actor, available = "iOS 18.0")
-    )]
-    pub fn with_raw_value(
-        main: MainThread,
-        raw_value: &str,
-    ) -> UiTextFormattingViewControllerTextList {
-        let _ = raw_value;
-        main.never()
+impl UiTextInteraction {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.TextList.disc`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "disc", main_actor, available = "iOS 18.0")
-    )]
-    pub fn disc(main: MainThread) -> UiTextFormattingViewControllerTextList {
-        main.never()
+    /// The value, where `object` is a `UIKit.UITextInteraction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTextInteraction> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UITextFormattingViewController.TextList.hyphen`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "hyphen", main_actor, available = "iOS 18.0")
-    )]
-    pub fn hyphen(main: MainThread) -> UiTextFormattingViewControllerTextList {
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingViewController.TextList.decimal`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "decimal", main_actor, available = "iOS 18.0")
-    )]
-    pub fn decimal(main: MainThread) -> UiTextFormattingViewControllerTextList {
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingViewController.TextList.other`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "other", main_actor, available = "iOS 18.0")
-    )]
-    pub fn other(main: MainThread) -> UiTextFormattingViewControllerTextList {
-        main.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTextInteraction) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }
 
-/// `UIKit.UITextGranularity`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UITextGranularity"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiTextGranularity(pub isize);
+impl UiTextInteraction {
+    /// `UIKit.UITextInteraction.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiTextInteractionDelegate> {
+        match self.absent {}
+    }
 
-impl UiTextGranularity {
-    /// `UIKit.UITextGranularity.character`.
-    pub const CHARACTER: UiTextGranularity = UiTextGranularity(0);
+    /// Sets `UIKit.UITextInteraction.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiTextInteractionDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `UIKit.UITextGranularity.word`.
-    pub const WORD: UiTextGranularity = UiTextGranularity(1);
+    /// `UIKit.UITextInteraction.textInteractionMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textInteractionMode"))]
+    pub fn text_interaction_mode(&self) -> UiTextInteractionMode {
+        match self.absent {}
+    }
 
-    /// `UIKit.UITextGranularity.sentence`.
-    pub const SENTENCE: UiTextGranularity = UiTextGranularity(2);
+    /// `UIKit.UITextInteraction.gesturesForFailureRequirements`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "gesturesForFailureRequirements")
+    )]
+    pub fn gestures_for_failure_requirements(&self) -> Vec<UiGestureRecognizer> {
+        match self.absent {}
+    }
 
-    /// `UIKit.UITextGranularity.paragraph`.
-    pub const PARAGRAPH: UiTextGranularity = UiTextGranularity(3);
+    /// `UIKit.UITextInteraction.init(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(for:)"))]
+    pub fn with_for(main: MainThread, mode: UiTextInteractionMode) -> UiTextInteraction {
+        let _ = mode;
+        main.never()
+    }
 
-    /// `UIKit.UITextGranularity.line`.
-    pub const LINE: UiTextGranularity = UiTextGranularity(4);
+    /// `UIKit.UITextInteraction.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTextInteraction {
+        main.never()
+    }
 
-    /// `UIKit.UITextGranularity.document`.
-    pub const DOCUMENT: UiTextGranularity = UiTextGranularity(5);
+    /// `UIKit.UITextInteraction.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
+    pub fn view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextInteraction.willMove(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(to:)"))]
+    pub fn will_move(&self, view: Option<&UiView>) {
+        let _ = view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextInteraction.didMove(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMove(to:)"))]
+    pub fn did_move(&self, view: Option<&UiView>) {
+        let _ = view;
+        match self.absent {}
+    }
 }
 
-/// `UIKit.UITextInlinePredictionType`.
+/// `any UIKit.UITextInteractionDelegate`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "UIKit.UITextInlinePredictionType")
+    rydshift_tool::apple(protocol = "UIKit.UITextInteractionDelegate", main_actor)
 )]
+pub struct AnyUiTextInteractionDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiTextInteractionDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiTextInteractionDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiTextInteractionDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUiTextInteractionDelegate {
+    /// An object that conforms to `UIKit.UITextInteractionDelegate` by `value`'s impl of `UiTextInteractionDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiTextInteractionDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiTextInteractionDelegate {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `UIKit.UITextInteractionDelegate`, which a type conforms to through an adapter: `AnyUiTextInteractionDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "UIKit.UITextInteractionDelegate")
+)]
+pub trait UiTextInteractionDelegate: Sized + 'static {
+    /// `UIKit.UITextInteractionDelegate.interactionDidEnd(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "interactionDidEnd(_:)"))]
+    fn interaction_did_end(&self, main: MainThread, interaction: UiTextInteraction) {
+        let _ = interaction;
+        main.never()
+    }
+
+    /// `UIKit.UITextInteractionDelegate.interactionShouldBegin(_:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "interactionShouldBegin(_:at:)")
+    )]
+    fn interaction_should_begin(
+        &self,
+        main: MainThread,
+        interaction: UiTextInteraction,
+        point: CgPoint,
+    ) -> bool {
+        let _ = (interaction, point);
+        main.never()
+    }
+
+    /// `UIKit.UITextInteractionDelegate.interactionWillBegin(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "interactionWillBegin(_:)")
+    )]
+    fn interaction_will_begin(&self, main: MainThread, interaction: UiTextInteraction) {
+        let _ = interaction;
+        main.never()
+    }
+}
+
+/// `UIKit.UITextInteractionMode`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UITextInteractionMode"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiTextInlinePredictionType(pub isize);
+pub struct UiTextInteractionMode(pub isize);
 
-impl UiTextInlinePredictionType {
-    /// `UIKit.UITextInlinePredictionType.default`.
-    pub const DEFAULT: UiTextInlinePredictionType = UiTextInlinePredictionType(0);
+impl UiTextInteractionMode {
+    /// `UIKit.UITextInteractionMode.editable`.
+    pub const EDITABLE: UiTextInteractionMode = UiTextInteractionMode(0);
 
-    /// `UIKit.UITextInlinePredictionType.no`.
-    pub const NO: UiTextInlinePredictionType = UiTextInlinePredictionType(1);
-
-    /// `UIKit.UITextInlinePredictionType.yes`.
-    pub const YES: UiTextInlinePredictionType = UiTextInlinePredictionType(2);
+    /// `UIKit.UITextInteractionMode.nonEditable`.
+    pub const NON_EDITABLE: UiTextInteractionMode = UiTextInteractionMode(1);
 }

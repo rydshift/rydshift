@@ -2,6 +2,7 @@
 // a translation holds each value and importing what a translation imports, on each platform; and
 // the raw value of each constant, which no graph has, from a program run on the Mac.
 import type { Binding } from "./bindings.ts";
+import { generic } from "./generics.ts";
 import { cachePath, PLATFORMS, type Platform, type Sdk } from "./inputs.ts";
 import type { BoundType, RawCandidate, RawRead, Skip } from "./plan.ts";
 import { newerThanBaseline, swiftAvailable } from "./tokens.ts";
@@ -21,15 +22,24 @@ function probeFunction(binding: Binding, types: ReadonlyMap<string, BoundType>, 
 	const owner = binding.owner === null ? null : (types.get(binding.owner) ?? null);
 	const imports = new Set<string>(["Foundation"]);
 	const parameters: string[] = [];
-	if (binding.receiver !== "none" && owner !== null) parameters.push(`_ receiver: ${owner.swift}`);
+	// A conformer is a value of any type that conforms, and a generic type's member is probed over
+	// its parameters, held as the type holds them.
+	const receiverType = owner?.kind.kind === "direct" ? `some ${owner.swift}` : owner === null ? "" : generic(owner).swift;
+	if (binding.receiver !== "none" && owner !== null) parameters.push(`_ receiver: ${receiverType}`);
+	// A static method of a protocol a type conforms to itself is probed of any conformer.
+	const typeParameters = owner?.kind.kind === "structure" ? owner.kind.parameters : owner?.kind.kind === "direct" && binding.receiver === "none" ? [{ name: "Conformer", bound: owner.precise }] : [];
+	const generics = typeParameters.length === 0 ? "" : `<${typeParameters.map((parameter) => (parameter.bound === null ? parameter.name : `${parameter.name}: ${types.get(parameter.bound)?.swift ?? ""}`)).join(", ")}>`;
 	binding.parameters.forEach((parameter, index) => parameters.push(`_ a${index}: ${parameter.type.swift}`));
 	for (const named of [owner?.swift ?? "", ...binding.parameters.map((parameter) => parameter.type.swift), binding.output?.swift ?? ""]) for (const module of moduleOf(named)) imports.add(module);
 	if (binding.declaredIn !== null) imports.add(binding.declaredIn);
 	if (binding.operation === "function") imports.add(binding.spelled.split(".")[0] ?? "Foundation");
-	const handed = (parameters: readonly Binding["parameters"][number][]) => parameters.map((parameter, index) => (parameter.label === null ? `a${index}` : `${parameter.label}: a${index}`)).join(", ");
+	// Content a builder makes is handed as a closure that gives it, as a translation hands it.
+	const argument = (parameter: Binding["parameters"][number], index: number) => (parameter.built ? `{ () -> ${parameter.type.swift} in return a${index} }` : `a${index}`);
+	const handed = (parameters: readonly Binding["parameters"][number][]) => parameters.map((parameter, index) => (parameter.label === null ? argument(parameter, index) : `${parameter.label}: ${argument(parameter, index)}`)).join(", ");
 	const written = binding.set ? binding.parameters.slice(0, -1) : binding.parameters;
 	const value = `a${binding.parameters.length - 1}`;
-	const typePath = owner?.swift ?? "";
+	const typePath = owner?.kind.kind === "direct" ? "Conformer" : (owner?.swift ?? "");
+	for (const named of [receiverType, ...typeParameters.flatMap((parameter) => (parameter.bound === null ? [] : [types.get(parameter.bound)?.swift ?? ""]))]) for (const module of moduleOf(named)) imports.add(module);
 	const target = binding.receiver === "none" ? typePath : "receiver";
 	let call: string;
 	switch (binding.operation) {
@@ -60,14 +70,17 @@ function probeFunction(binding: Binding, types: ReadonlyMap<string, BoundType>, 
 	// place a `&mut` reaches.
 	const held = binding.receiver === "exclusive" ? ["    var receiver = receiver"] : [];
 	const read = binding.receiver === "exclusive" ? ["    _ = receiver"] : [];
+	// What a call gives is typed by where it goes, as a translation types it.
 	const body = binding.set
 		? [...held, `    ${call} = ${value}`, ...read]
 		: binding.output === null
 			? [...held, `    ${tried}`, ...read]
-			: [...held, `    let given = ${tried}`, ...read, "    return given"];
+			: binding.receiver === "exclusive"
+				? [...held, `    let given: ${binding.output.swift} = ${tried}`, ...read, "    return given"]
+				: [`    return ${tried}`];
 	const output = binding.set || binding.output === null ? "()" : binding.output.swift;
 	return {
-		text: [...attributes, `func ${name}(${parameters.join(", ")}) ${binding.throws ? "throws " : ""}-> ${output} {`, ...body, "}", ""].join("\n"),
+		text: [...attributes, `func ${name}${generics}(${parameters.join(", ")}) ${binding.throws ? "throws " : ""}-> ${output} {`, ...body, "}", ""].join("\n"),
 		imports,
 	};
 }

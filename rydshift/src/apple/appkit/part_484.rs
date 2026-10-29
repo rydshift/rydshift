@@ -4,178 +4,208 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsTextView {
-    /// Sets `AppKit.NSTextView.isAutomaticDataDetectionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticDataDetectionEnabled", set)
-    )]
-    pub fn set_is_automatic_data_detection_enabled(&self, value: bool) {
+    /// `AppKit.NSTextView.allowsUndo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsUndo"))]
+    pub fn allows_undo(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.allowsUndo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsUndo", set))]
+    pub fn set_allows_undo(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.toggleAutomaticDataDetection(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "toggleAutomaticDataDetection(_:)")
-    )]
-    pub fn toggle_automatic_data_detection(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSTextView.breakUndoCoalescing()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "breakUndoCoalescing()"))]
+    pub fn break_undo_coalescing(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.isAutomaticDashSubstitutionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticDashSubstitutionEnabled")
-    )]
-    pub fn is_automatic_dash_substitution_enabled(&self) -> bool {
+    /// `AppKit.NSTextView.isCoalescingUndo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isCoalescingUndo"))]
+    pub fn is_coalescing_undo(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.isAutomaticDashSubstitutionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticDashSubstitutionEnabled", set)
-    )]
-    pub fn set_is_automatic_dash_substitution_enabled(&self, value: bool) {
+    /// `AppKit.NSTextView.allowsImageEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsImageEditing"))]
+    pub fn allows_image_editing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.allowsImageEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsImageEditing", set))]
+    pub fn set_allows_image_editing(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.toggleAutomaticDashSubstitution(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "toggleAutomaticDashSubstitution(_:)")
-    )]
-    pub fn toggle_automatic_dash_substitution(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSTextView.showFindIndicator(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "showFindIndicator(for:)"))]
+    pub fn show_find_indicator(&self, char_range: NsRange) {
+        let _ = char_range;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.isAutomaticTextReplacementEnabled`.
+    /// `AppKit.NSTextView.usesRolloverButtonForSelection`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isAutomaticTextReplacementEnabled")
+        rydshift_tool::apple(property = "usesRolloverButtonForSelection")
     )]
-    pub fn is_automatic_text_replacement_enabled(&self) -> bool {
+    pub fn uses_rollover_button_for_selection(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.isAutomaticTextReplacementEnabled`.
+    /// Sets `AppKit.NSTextView.usesRolloverButtonForSelection`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isAutomaticTextReplacementEnabled", set)
+        rydshift_tool::apple(property = "usesRolloverButtonForSelection", set)
     )]
-    pub fn set_is_automatic_text_replacement_enabled(&self, value: bool) {
+    pub fn set_uses_rollover_button_for_selection(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.toggleAutomaticTextReplacement(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "toggleAutomaticTextReplacement(_:)")
-    )]
-    pub fn toggle_automatic_text_replacement(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.isAutomaticSpellingCorrectionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticSpellingCorrectionEnabled")
-    )]
-    pub fn is_automatic_spelling_correction_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.isAutomaticSpellingCorrectionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticSpellingCorrectionEnabled", set)
-    )]
-    pub fn set_is_automatic_spelling_correction_enabled(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSTextView.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsTextViewDelegate> {
         match self.absent {}
     }
 }
 
 impl NsTextView {
-    /// `AppKit.NSTextView.toggleAutomaticSpellingCorrection(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "toggleAutomaticSpellingCorrection(_:)")
-    )]
-    pub fn toggle_automatic_spelling_correction(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.enabledTextCheckingTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "enabledTextCheckingTypes"))]
-    pub fn enabled_text_checking_types(&self) -> u64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.enabledTextCheckingTypes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "enabledTextCheckingTypes", set)
-    )]
-    pub fn set_enabled_text_checking_types(&self, value: u64) {
+    /// Sets `AppKit.NSTextView.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyNsTextViewDelegate>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.orderFrontSubstitutionsPanel(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "orderFrontSubstitutionsPanel(_:)")
-    )]
-    pub fn order_front_substitutions_panel(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSTextView.isEditable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
+    pub fn is_editable(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.checkTextInSelection(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "checkTextInSelection(_:)"))]
-    pub fn check_text_in_selection(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.checkTextInDocument(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "checkTextInDocument(_:)"))]
-    pub fn check_text_in_document(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.usesFindPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFindPanel"))]
-    pub fn uses_find_panel(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.usesFindPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFindPanel", set))]
-    pub fn set_uses_find_panel(&self, value: bool) {
+    /// Sets `AppKit.NSTextView.isEditable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable", set))]
+    pub fn set_is_editable(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.usesFindBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFindBar"))]
-    pub fn uses_find_bar(&self) -> bool {
+    /// `AppKit.NSTextView.isSelectable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectable"))]
+    pub fn is_selectable(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.usesFindBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFindBar", set))]
-    pub fn set_uses_find_bar(&self, value: bool) {
+    /// Sets `AppKit.NSTextView.isSelectable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectable", set))]
+    pub fn set_is_selectable(&self, value: bool) {
         let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.isRichText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRichText"))]
+    pub fn is_rich_text(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.isRichText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRichText", set))]
+    pub fn set_is_rich_text(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.importsGraphics`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "importsGraphics"))]
+    pub fn imports_graphics(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.importsGraphics`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "importsGraphics", set))]
+    pub fn set_imports_graphics(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.drawsBackground`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground"))]
+    pub fn draws_background(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+impl NsTextView {
+    /// Sets `AppKit.NSTextView.drawsBackground`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground", set))]
+    pub fn set_draws_background(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> NsColor {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&self, value: &NsColor) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.isFieldEditor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFieldEditor"))]
+    pub fn is_field_editor(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.isFieldEditor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFieldEditor", set))]
+    pub fn set_is_field_editor(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.usesFontPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFontPanel"))]
+    pub fn uses_font_panel(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.usesFontPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFontPanel", set))]
+    pub fn set_uses_font_panel(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.isRulerVisible`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRulerVisible"))]
+    pub fn is_ruler_visible(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.isRulerVisible`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRulerVisible", set))]
+    pub fn set_is_ruler_visible(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.setSelectedRange(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSelectedRange(_:)"))]
+    pub fn set_selected_range(&self, char_range: NsRange) {
+        let _ = char_range;
         match self.absent {}
     }
 }

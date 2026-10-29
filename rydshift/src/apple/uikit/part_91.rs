@@ -3,163 +3,147 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiButton {
-    /// `UIKit.UIButton.init(configuration:primaryAction:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(configuration:primaryAction:)")
-    )]
-    pub fn with_configuration_primary_action(
-        main: MainThread,
-        configuration: &UiButtonConfiguration,
-        primary_action: Option<&UiAction>,
-    ) -> UiButton {
-        let _ = (configuration, primary_action);
+impl UiBlurEffect {
+    /// `UIKit.UIBlurEffect.init(style:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(style:)"))]
+    pub fn with_style(main: MainThread, style: UiBlurEffectStyle) -> UiBlurEffect {
+        let _ = style;
         main.never()
     }
 
-    /// `UIKit.UIButton.configuration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "configuration"))]
-    pub fn configuration(&self) -> Option<UiButtonConfiguration> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIButton.configuration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "configuration", set))]
-    pub fn set_configuration(&self, value: Option<&UiButtonConfiguration>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.init(type:primaryAction:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(type:primaryAction:)"))]
-    pub fn with_type_primary_action(
-        main: MainThread,
-        button_type: UiButtonButtonType,
-        primary_action: Option<&UiAction>,
-    ) -> UiButton {
-        let _ = (button_type, primary_action);
-        main.never()
-    }
-
-    /// `UIKit.UIButton.behavioralStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "behavioralStyle"))]
-    pub fn behavioral_style(&self) -> UiBehavioralStyle {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.preferredBehavioralStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredBehavioralStyle"))]
-    pub fn preferred_behavioral_style(&self) -> UiBehavioralStyle {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIButton.preferredBehavioralStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredBehavioralStyle", set)
-    )]
-    pub fn set_preferred_behavioral_style(&self, value: UiBehavioralStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiButton {
-        let _ = frame;
-        main.never()
-    }
-
-    /// `UIKit.UIButton.init(coder:)`.
+    /// `UIKit.UIBlurEffect.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiButton> {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiBlurEffect> {
         let _ = coder;
         main.never()
     }
 
-    /// `UIKit.UIButton.init(frame:primaryAction:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
-    pub fn with_frame_primary_action(
-        main: MainThread,
-        frame: CgRect,
-        primary_action: Option<&UiAction>,
-    ) -> UiButton {
-        let _ = (frame, primary_action);
+    /// `UIKit.UIBlurEffect.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiBlurEffect {
         main.never()
     }
 }
 
+/// `UIKit.UIBlurEffect.Style`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIBlurEffect.Style"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiBlurEffectStyle(pub isize);
+
+impl UiBlurEffectStyle {
+    /// `UIKit.UIBlurEffect.Style.extraLight`.
+    pub const EXTRA_LIGHT: UiBlurEffectStyle = UiBlurEffectStyle(0);
+
+    /// `UIKit.UIBlurEffect.Style.light`.
+    pub const LIGHT: UiBlurEffectStyle = UiBlurEffectStyle(1);
+
+    /// `UIKit.UIBlurEffect.Style.dark`.
+    pub const DARK: UiBlurEffectStyle = UiBlurEffectStyle(2);
+
+    /// `UIKit.UIBlurEffect.Style.regular`.
+    pub const REGULAR: UiBlurEffectStyle = UiBlurEffectStyle(4);
+
+    /// `UIKit.UIBlurEffect.Style.prominent`.
+    pub const PROMINENT: UiBlurEffectStyle = UiBlurEffectStyle(5);
+
+    /// `UIKit.UIBlurEffect.Style.systemUltraThinMaterial`.
+    pub const SYSTEM_ULTRA_THIN_MATERIAL: UiBlurEffectStyle = UiBlurEffectStyle(6);
+
+    /// `UIKit.UIBlurEffect.Style.systemThinMaterial`.
+    pub const SYSTEM_THIN_MATERIAL: UiBlurEffectStyle = UiBlurEffectStyle(7);
+
+    /// `UIKit.UIBlurEffect.Style.systemMaterial`.
+    pub const SYSTEM_MATERIAL: UiBlurEffectStyle = UiBlurEffectStyle(8);
+
+    /// `UIKit.UIBlurEffect.Style.systemThickMaterial`.
+    pub const SYSTEM_THICK_MATERIAL: UiBlurEffectStyle = UiBlurEffectStyle(9);
+
+    /// `UIKit.UIBlurEffect.Style.systemChromeMaterial`.
+    pub const SYSTEM_CHROME_MATERIAL: UiBlurEffectStyle = UiBlurEffectStyle(10);
+
+    /// `UIKit.UIBlurEffect.Style.systemUltraThinMaterialLight`.
+    pub const SYSTEM_ULTRA_THIN_MATERIAL_LIGHT: UiBlurEffectStyle = UiBlurEffectStyle(11);
+
+    /// `UIKit.UIBlurEffect.Style.systemThinMaterialLight`.
+    pub const SYSTEM_THIN_MATERIAL_LIGHT: UiBlurEffectStyle = UiBlurEffectStyle(12);
+
+    /// `UIKit.UIBlurEffect.Style.systemMaterialLight`.
+    pub const SYSTEM_MATERIAL_LIGHT: UiBlurEffectStyle = UiBlurEffectStyle(13);
+
+    /// `UIKit.UIBlurEffect.Style.systemThickMaterialLight`.
+    pub const SYSTEM_THICK_MATERIAL_LIGHT: UiBlurEffectStyle = UiBlurEffectStyle(14);
+
+    /// `UIKit.UIBlurEffect.Style.systemChromeMaterialLight`.
+    pub const SYSTEM_CHROME_MATERIAL_LIGHT: UiBlurEffectStyle = UiBlurEffectStyle(15);
+
+    /// `UIKit.UIBlurEffect.Style.systemUltraThinMaterialDark`.
+    pub const SYSTEM_ULTRA_THIN_MATERIAL_DARK: UiBlurEffectStyle = UiBlurEffectStyle(16);
+
+    /// `UIKit.UIBlurEffect.Style.systemThinMaterialDark`.
+    pub const SYSTEM_THIN_MATERIAL_DARK: UiBlurEffectStyle = UiBlurEffectStyle(17);
+
+    /// `UIKit.UIBlurEffect.Style.systemMaterialDark`.
+    pub const SYSTEM_MATERIAL_DARK: UiBlurEffectStyle = UiBlurEffectStyle(18);
+
+    /// `UIKit.UIBlurEffect.Style.systemThickMaterialDark`.
+    pub const SYSTEM_THICK_MATERIAL_DARK: UiBlurEffectStyle = UiBlurEffectStyle(19);
+
+    /// `UIKit.UIBlurEffect.Style.systemChromeMaterialDark`.
+    pub const SYSTEM_CHROME_MATERIAL_DARK: UiBlurEffectStyle = UiBlurEffectStyle(20);
+}
+
+/// `UIKit.UIButton`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIButton", main_actor))]
+pub struct UiButton {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiButton {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
 impl UiButton {
-    /// `UIKit.UIButton.init(type:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(type:)"))]
-    pub fn with_type(main: MainThread, button_type: UiButtonButtonType) -> UiButton {
-        let _ = button_type;
-        main.never()
-    }
-
-    /// `UIKit.UIButton.setNeedsUpdateConfiguration()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setNeedsUpdateConfiguration()")
-    )]
-    pub fn set_needs_update_configuration(&self) {
+    /// The value as a `UIKit.UIControl`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_control(&self) -> UiControl {
         match self.absent {}
     }
 
-    /// `UIKit.UIButton.updateConfiguration()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateConfiguration()"))]
-    pub fn update_configuration(&self) {
+    /// The value as a `UIKit.UIView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view(&self) -> UiView {
         match self.absent {}
     }
 
-    /// `UIKit.UIButton.automaticallyUpdatesConfiguration`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticallyUpdatesConfiguration")
-    )]
-    pub fn automatically_updates_configuration(&self) -> bool {
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIButton.automaticallyUpdatesConfiguration`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticallyUpdatesConfiguration", set)
-    )]
-    pub fn set_automatically_updates_configuration(&self, value: bool) {
-        let _ = value;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UIButton.tintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
-    pub fn tint_color(&self) -> Option<UiColor> {
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UIButton`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiButton> {
+        let _ = object;
+        None
     }
 
-    /// Sets `UIKit.UIButton.tintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
-    pub fn set_tint_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.buttonType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonType"))]
-    pub fn button_type(&self) -> UiButtonButtonType {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.isHovered`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHovered"))]
-    pub fn is_hovered(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.isHeld`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHeld"))]
-    pub fn is_held(&self) -> bool {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiButton) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

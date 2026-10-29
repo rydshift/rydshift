@@ -4,254 +4,261 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsWindow {
-    /// `AppKit.NSWindow.accessibilityFrame(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFrame(for:)"))]
-    pub fn accessibility_frame_for(&self, range: NsRange) -> CgRect {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.accessibilityRTF(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRTF(for:)"))]
-    pub fn accessibility_rtf(&self, range: NsRange) -> Option<Vec<u8>> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.accessibilityStyleRange(for:)`.
+    /// `AppKit.NSWindow.mouseLocationOutsideOfEventStream`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityStyleRange(for:)")
+        rydshift_tool::apple(property = "mouseLocationOutsideOfEventStream")
     )]
-    pub fn accessibility_style_range(&self, index: isize) -> NsRange {
-        let _ = index;
+    pub fn mouse_location_outside_of_event_stream(&self) -> CgPoint {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilityLine(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLine(for:)"))]
-    pub fn accessibility_line(&self, index: isize) -> isize {
-        let _ = index;
+    /// `AppKit.NSWindow.disableCursorRects()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "disableCursorRects()"))]
+    pub fn disable_cursor_rects(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilityPerformCancel()`.
+    /// `AppKit.NSWindow.enableCursorRects()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "enableCursorRects()"))]
+    pub fn enable_cursor_rects(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.discardCursorRects()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "discardCursorRects()"))]
+    pub fn discard_cursor_rects(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.areCursorRectsEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "areCursorRectsEnabled"))]
+    pub fn are_cursor_rects_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.invalidateCursorRects(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateCursorRects(for:)"))]
+    pub fn invalidate_cursor_rects(&self, view: &NsView) {
+        let _ = view;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.resetCursorRects()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resetCursorRects()"))]
+    pub fn reset_cursor_rects(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.beginDraggingSession(items:event:source:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformCancel()")
+        rydshift_tool::apple(method = "beginDraggingSession(items:event:source:)")
     )]
-    pub fn accessibility_perform_cancel(&self) -> bool {
+    pub fn begin_dragging_session(
+        &self,
+        items: &[&NsDraggingItem],
+        event: &NsEvent,
+        source: &AnyNsDraggingSource,
+    ) -> NsDraggingSession {
+        let _ = (items, event, source);
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilityPerformConfirm()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformConfirm()")
-    )]
-    pub fn accessibility_perform_confirm(&self) -> bool {
+    /// `AppKit.NSWindow.registerForDraggedTypes(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "registerForDraggedTypes(_:)"))]
+    pub fn register_for_dragged_types(&self, new_types: &[&NsPasteboardPasteboardType]) {
+        let _ = new_types;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilityPerformDecrement()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformDecrement()")
-    )]
-    pub fn accessibility_perform_decrement(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.accessibilityPerformDelete()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformDelete()")
-    )]
-    pub fn accessibility_perform_delete(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.accessibilityPerformIncrement()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformIncrement()")
-    )]
-    pub fn accessibility_perform_increment(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.accessibilityPerformPick()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityPerformPick()"))]
-    pub fn accessibility_perform_pick(&self) -> bool {
+    /// `AppKit.NSWindow.unregisterDraggedTypes()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unregisterDraggedTypes()"))]
+    pub fn unregister_dragged_types(&self) {
         match self.absent {}
     }
 }
 
 impl NsWindow {
-    /// `AppKit.NSWindow.accessibilityPerformPress()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityPerformPress()"))]
-    pub fn accessibility_perform_press(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.accessibilityPerformRaise()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityPerformRaise()"))]
-    pub fn accessibility_perform_raise(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.accessibilityPerformShowAlternateUI()`.
+    /// `AppKit.NSWindow.didBecomeKeyNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformShowAlternateUI()")
+        rydshift_tool::apple(static_property = "didBecomeKeyNotification")
     )]
-    pub fn accessibility_perform_show_alternate_ui(&self) -> bool {
-        match self.absent {}
+    pub fn did_become_key_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.accessibilityPerformShowDefaultUI()`.
+    /// `AppKit.NSWindow.didBecomeMainNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformShowDefaultUI()")
+        rydshift_tool::apple(static_property = "didBecomeMainNotification")
     )]
-    pub fn accessibility_perform_show_default_ui(&self) -> bool {
-        match self.absent {}
+    pub fn did_become_main_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.accessibilityPerformShowMenu()`.
+    /// `AppKit.NSWindow.didChangeScreenNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformShowMenu()")
+        rydshift_tool::apple(static_property = "didChangeScreenNotification")
     )]
-    pub fn accessibility_perform_show_menu(&self) -> bool {
-        match self.absent {}
+    pub fn did_change_screen_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.isAccessibilityElement()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityElement()"))]
-    pub fn is_accessibility_element(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSWindow.didDeminiaturizeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didDeminiaturizeNotification")
+    )]
+    pub fn did_deminiaturize_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.setAccessibilityElement(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityElement(_:)"))]
-    pub fn set_accessibility_element(&self, accessibility_element: bool) {
-        let _ = accessibility_element;
-        match self.absent {}
+    /// `AppKit.NSWindow.didExposeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didExposeNotification")
+    )]
+    pub fn did_expose_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.accessibilityFrame()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFrame()"))]
-    pub fn accessibility_frame(&self) -> CgRect {
-        match self.absent {}
+    /// `AppKit.NSWindow.didMiniaturizeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didMiniaturizeNotification")
+    )]
+    pub fn did_miniaturize_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.setAccessibilityFrame(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityFrame(_:)"))]
-    pub fn set_accessibility_frame(&self, accessibility_frame: CgRect) {
-        let _ = accessibility_frame;
-        match self.absent {}
+    /// `AppKit.NSWindow.didMoveNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didMoveNotification")
+    )]
+    pub fn did_move_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.isAccessibilityFocused()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityFocused()"))]
-    pub fn is_accessibility_focused(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSWindow.didResignKeyNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didResignKeyNotification")
+    )]
+    pub fn did_resign_key_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.didResignMainNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didResignMainNotification")
+    )]
+    pub fn did_resign_main_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.didResizeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didResizeNotification")
+    )]
+    pub fn did_resize_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 }
 
 impl NsWindow {
-    /// `AppKit.NSWindow.setAccessibilityFocused(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityFocused(_:)"))]
-    pub fn set_accessibility_focused(&self, accessibility_focused: bool) {
-        let _ = accessibility_focused;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.accessibilityActivationPoint()`.
+    /// `AppKit.NSWindow.didUpdateNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityActivationPoint()")
+        rydshift_tool::apple(static_property = "didUpdateNotification")
     )]
-    pub fn accessibility_activation_point(&self) -> CgPoint {
-        match self.absent {}
+    pub fn did_update_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.setAccessibilityActivationPoint(_:)`.
+    /// `AppKit.NSWindow.willCloseNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityActivationPoint(_:)")
+        rydshift_tool::apple(static_property = "willCloseNotification")
     )]
-    pub fn set_accessibility_activation_point(&self, accessibility_activation_point: CgPoint) {
-        let _ = accessibility_activation_point;
-        match self.absent {}
+    pub fn will_close_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.setAccessibilityTopLevelUIElement(_:)`.
+    /// `AppKit.NSWindow.willMiniaturizeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityTopLevelUIElement(_:)")
+        rydshift_tool::apple(static_property = "willMiniaturizeNotification")
     )]
-    pub fn set_accessibility_top_level_ui_element(
-        &self,
-        accessibility_top_level_ui_element: Option<&NsObject>,
-    ) {
-        let _ = accessibility_top_level_ui_element;
-        match self.absent {}
+    pub fn will_miniaturize_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.accessibilityURL()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityURL()"))]
-    pub fn accessibility_url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityURL(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityURL(_:)"))]
-    pub fn set_accessibility_url(&self, accessibility_url: Option<&Url>) {
-        let _ = accessibility_url;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityValue(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityValue(_:)"))]
-    pub fn set_accessibility_value(&self, accessibility_value: Option<&NsObject>) {
-        let _ = accessibility_value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.accessibilityValueDescription()`.
+    /// `AppKit.NSWindow.willMoveNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityValueDescription()")
+        rydshift_tool::apple(static_property = "willMoveNotification")
     )]
-    pub fn accessibility_value_description(&self) -> Option<String> {
-        match self.absent {}
+    pub fn will_move_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.setAccessibilityValueDescription(_:)`.
+    /// `AppKit.NSWindow.willBeginSheetNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityValueDescription(_:)")
+        rydshift_tool::apple(static_property = "willBeginSheetNotification")
     )]
-    pub fn set_accessibility_value_description(
-        &self,
-        accessibility_value_description: Option<&str>,
-    ) {
-        let _ = accessibility_value_description;
-        match self.absent {}
+    pub fn will_begin_sheet_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.setAccessibilityVisibleChildren(_:)`.
+    /// `AppKit.NSWindow.didEndSheetNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityVisibleChildren(_:)")
+        rydshift_tool::apple(static_property = "didEndSheetNotification")
     )]
-    pub fn set_accessibility_visible_children(
-        &self,
-        accessibility_visible_children: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_visible_children;
-        match self.absent {}
+    pub fn did_end_sheet_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.didChangeBackingPropertiesNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didChangeBackingPropertiesNotification")
+    )]
+    pub fn did_change_backing_properties_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.oldScaleFactorUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "oldScaleFactorUserInfoKey")
+    )]
+    pub fn old_scale_factor_user_info_key(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.oldColorSpaceUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "oldColorSpaceUserInfoKey")
+    )]
+    pub fn old_color_space_user_info_key(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.didChangeScreenProfileNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didChangeScreenProfileNotification")
+    )]
+    pub fn did_change_screen_profile_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 }

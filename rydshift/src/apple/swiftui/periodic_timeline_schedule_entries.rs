@@ -3,10 +3,10 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-/// `SwiftUICore.PeriodicTimelineSchedule.Entries`.
+/// `SwiftUI.PeriodicTimelineSchedule.Entries`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.PeriodicTimelineSchedule.Entries")
+    rydshift_tool::apple(structure = "SwiftUI.PeriodicTimelineSchedule.Entries")
 )]
 pub struct PeriodicTimelineScheduleEntries {
     pub(crate) absent: Absent,
@@ -20,17 +20,17 @@ impl Clone for PeriodicTimelineScheduleEntries {
 }
 
 impl PeriodicTimelineScheduleEntries {
-    /// `SwiftUICore.PeriodicTimelineSchedule.Entries.next()`.
+    /// `SwiftUI.PeriodicTimelineSchedule.Entries.next()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "next()"))]
     pub fn next_(&mut self) -> Option<Date> {
         match self.absent {}
     }
 }
 
-/// `SwiftUICore.PinnedScrollableViews`.
+/// `SwiftUI.PinnedScrollableViews`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.PinnedScrollableViews")
+    rydshift_tool::apple(structure = "SwiftUI.PinnedScrollableViews")
 )]
 pub struct PinnedScrollableViews {
     pub(crate) absent: Absent,
@@ -44,29 +44,55 @@ impl Clone for PinnedScrollableViews {
 }
 
 impl PinnedScrollableViews {
-    /// `SwiftUICore.PinnedScrollableViews.rawValue`.
+    /// `SwiftUI.PinnedScrollableViews.rawValue`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "rawValue"))]
     pub fn raw_value(&self) -> u32 {
         match self.absent {}
     }
 
-    /// `SwiftUICore.PinnedScrollableViews.init(rawValue:)`.
+    /// `SwiftUI.PinnedScrollableViews.init(rawValue:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
     pub fn with_raw_value(platform: Platform, raw_value: u32) -> PinnedScrollableViews {
         let _ = raw_value;
         platform.never()
     }
 
-    /// `SwiftUICore.PinnedScrollableViews.sectionHeaders`.
+    /// `SwiftUI.PinnedScrollableViews.sectionHeaders`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sectionHeaders"))]
     pub fn section_headers(platform: Platform) -> PinnedScrollableViews {
         platform.never()
     }
 
-    /// `SwiftUICore.PinnedScrollableViews.sectionFooters`.
+    /// `SwiftUI.PinnedScrollableViews.sectionFooters`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sectionFooters"))]
     pub fn section_footers(platform: Platform) -> PinnedScrollableViews {
         platform.never()
+    }
+}
+
+/// `SwiftUI.PlaceholderContentView`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.PlaceholderContentView")
+)]
+pub struct PlaceholderContentView<Value> {
+    pub(crate) absent: Absent,
+    value: PhantomData<Value>,
+}
+
+impl<Value> Clone for PlaceholderContentView<Value> {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.value;
+        match self.absent {}
+    }
+}
+
+/// The platform's own conformance of `SwiftUI.PlaceholderContentView` to `SwiftUI.View`.
+impl<Value> View for PlaceholderContentView<Value> {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = (self.absent, self.value);
+        main.never::<SomeView>()
     }
 }
 
@@ -113,6 +139,20 @@ impl PlainButtonStyle {
     pub fn new(platform: Platform) -> PlainButtonStyle {
         platform.never()
     }
+
+    /// `SwiftUI.PlainButtonStyle.makeBody(configuration:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeBody(configuration:)", main_actor)
+    )]
+    pub fn make_body(
+        &self,
+        main: MainThread,
+        configuration: &PrimitiveButtonStyleConfiguration,
+    ) -> SomeView {
+        let _ = configuration;
+        main.never()
+    }
 }
 
 /// `SwiftUI.PlainListStyle`.
@@ -153,6 +193,20 @@ impl Clone for PlainTextEditorStyle {
 }
 
 impl PlainTextEditorStyle {
+    /// `SwiftUI.PlainTextEditorStyle.makeBody(configuration:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeBody(configuration:)", main_actor)
+    )]
+    pub fn make_body(
+        &self,
+        main: MainThread,
+        configuration: &TextEditorStyleConfiguration,
+    ) -> SomeView {
+        let _ = configuration;
+        main.never()
+    }
+
     /// `SwiftUI.PlainTextEditorStyle.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
     pub fn new(platform: Platform) -> PlainTextEditorStyle {
@@ -173,40 +227,5 @@ impl Clone for PlainTextFieldStyle {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
-    }
-}
-
-impl PlainTextFieldStyle {
-    /// `SwiftUI.PlainTextFieldStyle.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> PlainTextFieldStyle {
-        platform.never()
-    }
-}
-
-/// `SwiftUI.PlainWindowStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.PlainWindowStyle", available = "macOS 15.0")
-)]
-pub struct PlainWindowStyle {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for PlainWindowStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PlainWindowStyle {
-    /// `SwiftUI.PlainWindowStyle.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
-    )]
-    pub fn new(platform: Platform) -> PlainWindowStyle {
-        platform.never()
     }
 }

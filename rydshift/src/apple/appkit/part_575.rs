@@ -3,181 +3,222 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NspdfInfo {
-    /// `AppKit.NSPDFInfo.attributes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributes"))]
-    pub fn attributes(&self) -> NsMutableDictionary {
+impl NsatsTypesetter {
+    /// `AppKit.NSATSTypesetter.textTab(forGlyphLocation:writingDirection:maxLocation:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "textTab(forGlyphLocation:writingDirection:maxLocation:)")
+    )]
+    pub fn text_tab(
+        &self,
+        glyph_location: f64,
+        direction: NsWritingDirection,
+        max_location: f64,
+    ) -> Option<NsTextTab> {
+        let _ = (glyph_location, direction, max_location);
         match self.absent {}
     }
 
-    /// `AppKit.NSPDFInfo.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NspdfInfo> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSPDFInfo.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NspdfInfo {
-        platform.never()
-    }
-
-    /// `AppKit.NSPDFInfo.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-}
-
-/// `AppKit.NSPDFPanel`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSPDFPanel", main_actor)
-)]
-pub struct NspdfPanel {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NspdfPanel {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NspdfPanel {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `AppKit.NSATSTypesetter.bidiProcessingEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bidiProcessingEnabled"))]
+    pub fn bidi_processing_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSPDFPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NspdfPanel> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NspdfPanel) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NspdfPanel {
-    /// `AppKit.NSPDFPanel.accessoryController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryController"))]
-    pub fn accessory_controller(&self) -> Option<NsViewController> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPDFPanel.accessoryController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryController", set))]
-    pub fn set_accessory_controller(&self, value: Option<&NsViewController>) {
+    /// Sets `AppKit.NSATSTypesetter.bidiProcessingEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "bidiProcessingEnabled", set)
+    )]
+    pub fn set_bidi_processing_enabled(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPDFPanel.options`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "options"))]
-    pub fn options(&self) -> NspdfPanelOptions {
+    /// `AppKit.NSATSTypesetter.attributedString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedString"))]
+    pub fn attributed_string(&self) -> Option<NsAttributedString> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPDFPanel.options`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "options", set))]
-    pub fn set_options(&self, value: NspdfPanelOptions) {
+    /// Sets `AppKit.NSATSTypesetter.attributedString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedString", set))]
+    pub fn set_attributed_string(&self, value: Option<&NsAttributedString>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPDFPanel.defaultFileName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultFileName"))]
-    pub fn default_file_name(&self) -> String {
+    /// `AppKit.NSATSTypesetter.setParagraphGlyphRange(_:separatorGlyphRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setParagraphGlyphRange(_:separatorGlyphRange:)")
+    )]
+    pub fn set_paragraph_glyph_range(
+        &self,
+        paragraph_range: NsRange,
+        paragraph_separator_range: NsRange,
+    ) {
+        let _ = (paragraph_range, paragraph_separator_range);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPDFPanel.defaultFileName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultFileName", set))]
-    pub fn set_default_file_name(&self, value: &str) {
-        let _ = value;
+    /// `AppKit.NSATSTypesetter.paragraphGlyphRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paragraphGlyphRange"))]
+    pub fn paragraph_glyph_range(&self) -> NsRange {
         match self.absent {}
     }
 
-    /// `AppKit.NSPDFPanel.beginSheet(with:modalFor:completionHandler:)`.
+    /// `AppKit.NSATSTypesetter.paragraphSeparatorGlyphRange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "paragraphSeparatorGlyphRange")
+    )]
+    pub fn paragraph_separator_glyph_range(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSATSTypesetter.lineSpacing(afterGlyphAt:withProposedLineFragmentRect:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "lineSpacing(afterGlyphAt:withProposedLineFragmentRect:)")
+    )]
+    pub fn line_spacing(&self, glyph_index: isize, rect: CgRect) -> f64 {
+        let _ = (glyph_index, rect);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSATSTypesetter.paragraphSpacing(beforeGlyphAt:withProposedLineFragmentRect:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            method = "beginSheet(with:modalFor:completionHandler:)",
-            callback = "main"
+            method = "paragraphSpacing(beforeGlyphAt:withProposedLineFragmentRect:)"
         )
     )]
-    pub fn begin_sheet(
+    pub fn paragraph_spacing_before_glyph_at_with_proposed_line_fragment_rect(
         &self,
-        pdf_info: &NspdfInfo,
-        doc_window: Option<&NsWindow>,
-        completion_handler: Box<dyn FnMut(isize)>,
-    ) {
-        let _ = (pdf_info, doc_window, completion_handler);
+        glyph_index: isize,
+        rect: CgRect,
+    ) -> f64 {
+        let _ = (glyph_index, rect);
+        match self.absent {}
+    }
+}
+
+impl NsatsTypesetter {
+    /// `AppKit.NSATSTypesetter.paragraphSpacing(afterGlyphAt:withProposedLineFragmentRect:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "paragraphSpacing(afterGlyphAt:withProposedLineFragmentRect:)"
+        )
+    )]
+    pub fn paragraph_spacing_after_glyph_at_with_proposed_line_fragment_rect(
+        &self,
+        glyph_index: isize,
+        rect: CgRect,
+    ) -> f64 {
+        let _ = (glyph_index, rect);
         match self.absent {}
     }
 
-    /// `AppKit.NSPDFPanel.init()`.
+    /// `AppKit.NSATSTypesetter.layoutManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutManager"))]
+    pub fn layout_manager(&self) -> Option<NsLayoutManager> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSATSTypesetter.currentTextContainer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentTextContainer"))]
+    pub fn current_text_container(&self) -> Option<NsTextContainer> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSATSTypesetter.setHardInvalidation(_:forGlyphRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setHardInvalidation(_:forGlyphRange:)")
+    )]
+    pub fn set_hard_invalidation(&self, flag: bool, glyph_range: NsRange) {
+        let _ = (flag, glyph_range);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSATSTypesetter.shouldBreakLine(byWordBeforeCharacterAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "shouldBreakLine(byWordBeforeCharacterAt:)")
+    )]
+    pub fn should_break_line_by_word_before_character_at(&self, char_index: isize) -> bool {
+        let _ = char_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSATSTypesetter.shouldBreakLine(byHyphenatingBeforeCharacterAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "shouldBreakLine(byHyphenatingBeforeCharacterAt:)")
+    )]
+    pub fn should_break_line_by_hyphenating_before_character_at(&self, char_index: isize) -> bool {
+        let _ = char_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSATSTypesetter.hyphenationFactor(forGlyphAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "hyphenationFactor(forGlyphAt:)")
+    )]
+    pub fn hyphenation_factor_for_glyph_at(&self, glyph_index: isize) -> f32 {
+        let _ = glyph_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSATSTypesetter.boundingBox(forControlGlyphAt:for:proposedLineFragment:glyphPosition:characterIndex:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "boundingBox(forControlGlyphAt:for:proposedLineFragment:glyphPosition:characterIndex:)"
+        )
+    )]
+    pub fn bounding_box(
+        &self,
+        glyph_index: isize,
+        text_container: &NsTextContainer,
+        proposed_rect: CgRect,
+        glyph_position: CgPoint,
+        char_index: isize,
+    ) -> CgRect {
+        let _ = (
+            glyph_index,
+            text_container,
+            proposed_rect,
+            glyph_position,
+            char_index,
+        );
+        match self.absent {}
+    }
+
+    /// `AppKit.NSATSTypesetter.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NspdfPanel {
-        main.never()
+    pub fn new(platform: Platform) -> NsatsTypesetter {
+        platform.never()
     }
 }
 
-/// `AppKit.NSPDFPanel.Options`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSPDFPanel.Options", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NspdfPanelOptions(pub isize);
-
-impl std::ops::BitOr for NspdfPanelOptions {
-    type Output = NspdfPanelOptions;
-
-    fn bitor(self, other: NspdfPanelOptions) -> NspdfPanelOptions {
-        NspdfPanelOptions(self.0 | other.0)
-    }
-}
-
-impl NspdfPanelOptions {
-    /// `AppKit.NSPDFPanel.Options.showsPaperSize`.
-    pub const SHOWS_PAPER_SIZE: NspdfPanelOptions = NspdfPanelOptions(4);
-
-    /// `AppKit.NSPDFPanel.Options.showsOrientation`.
-    pub const SHOWS_ORIENTATION: NspdfPanelOptions = NspdfPanelOptions(8);
-
-    /// `AppKit.NSPDFPanel.Options.requestsParentDirectory`.
-    pub const REQUESTS_PARENT_DIRECTORY: NspdfPanelOptions = NspdfPanelOptions(16777216);
-}
-
-/// `AppKit.NSPICTImageRep`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSPICTImageRep"))]
-pub struct NspictImageRep {
+/// `AppKit.NSCIImageRep`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSCIImageRep"))]
+pub struct NsciImageRep {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NspictImageRep {
+impl Clone for NsciImageRep {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NspictImageRep {
+impl NsciImageRep {
     /// The value as a `AppKit.NSImageRep`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_image_rep(&self) -> NsImageRep {
@@ -190,16 +231,16 @@ impl NspictImageRep {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSPICTImageRep`.
+    /// The value, where `object` is a `AppKit.NSCIImageRep`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NspictImageRep> {
+    pub fn downcast(object: &NsObject) -> Option<NsciImageRep> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NspictImageRep) -> bool {
+    pub fn identical(&self, other: &NsciImageRep) -> bool {
         let _ = other;
         match self.absent {}
     }

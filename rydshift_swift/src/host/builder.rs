@@ -86,7 +86,7 @@ fn reshaped(ty: &Type) -> bool {
 
 impl Lowering<'_, '_> {
     /// `value`, content of the Rust type `ty`, as `builder` makes it.
-    pub(super) fn built_value(
+    pub(crate) fn built_value(
         &mut self,
         value: Expression,
         ty: &Type,

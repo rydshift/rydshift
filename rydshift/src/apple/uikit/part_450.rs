@@ -4,175 +4,178 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiTextView {
-    /// Sets `UIKit.UITextView.usesStandardTextScaling`.
+    /// `UIKit.UITextView.remove(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:)"))]
+    pub fn remove(&self, text_placeholder: &UiTextPlaceholder) {
+        let _ = text_placeholder;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.beginFloatingCursor(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginFloatingCursor(at:)"))]
+    pub fn begin_floating_cursor(&self, point: CgPoint) {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.updateFloatingCursor(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateFloatingCursor(at:)"))]
+    pub fn update_floating_cursor(&self, point: CgPoint) {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.endFloatingCursor()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endFloatingCursor()"))]
+    pub fn end_floating_cursor(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.caretTransform(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "caretTransform(for:)"))]
+    pub fn caret_transform(&self, position: &UiTextPosition) -> CgAffineTransform {
+        let _ = position;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.editMenu(for:suggestedActions:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "usesStandardTextScaling", set)
+        rydshift_tool::apple(method = "editMenu(for:suggestedActions:)")
     )]
-    pub fn set_uses_standard_text_scaling(&self, value: bool) {
-        let _ = value;
+    pub fn edit_menu(
+        &self,
+        text_range: &UiTextRange,
+        suggested_actions: &[&UiMenuElement],
+    ) -> Option<UiMenu> {
+        let _ = (text_range, suggested_actions);
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.findInteraction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "findInteraction"))]
-    pub fn find_interaction(&self) -> Option<UiFindInteraction> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.isFindInteractionEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFindInteractionEnabled"))]
-    pub fn is_find_interaction_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.isFindInteractionEnabled`.
+    /// `UIKit.UITextView.willPresentEditMenu(animator:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isFindInteractionEnabled", set)
+        rydshift_tool::apple(method = "willPresentEditMenu(animator:)")
     )]
-    pub fn set_is_find_interaction_enabled(&self, value: bool) {
-        let _ = value;
+    pub fn will_present_edit_menu(&self, animator: &AnyUiEditMenuInteractionAnimating) {
+        let _ = animator;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.borderStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "borderStyle"))]
-    pub fn border_style(&self) -> UiTextViewBorderStyle {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.borderStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "borderStyle", set))]
-    pub fn set_border_style(&self, value: UiTextViewBorderStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.drawTextHighlightBackground(for:origin:)`.
+    /// `UIKit.UITextView.willDismissEditMenu(animator:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "drawTextHighlightBackground(for:origin:)")
+        rydshift_tool::apple(method = "willDismissEditMenu(animator:)")
     )]
-    pub fn draw_text_highlight_background(&self, text_range: &NsTextRange, origin: CgPoint) {
-        let _ = (text_range, origin);
+    pub fn will_dismiss_edit_menu(&self, animator: &AnyUiEditMenuInteractionAnimating) {
+        let _ = animator;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.isWritingToolsActive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isWritingToolsActive"))]
-    pub fn is_writing_tools_active(&self) -> bool {
+    /// `UIKit.UITextView.supportsAdaptiveImageGlyph`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "supportsAdaptiveImageGlyph")
+    )]
+    pub fn supports_adaptive_image_glyph(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.writingToolsBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior"))]
-    pub fn writing_tools_behavior(&self) -> UiWritingToolsBehavior {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.writingToolsBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior", set))]
-    pub fn set_writing_tools_behavior(&self, value: UiWritingToolsBehavior) {
+    /// Sets `UIKit.UITextView.supportsAdaptiveImageGlyph`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "supportsAdaptiveImageGlyph", set)
+    )]
+    pub fn set_supports_adaptive_image_glyph(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 }
 
 impl UiTextView {
-    /// `UIKit.UITextView.allowedWritingToolsResultOptions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowedWritingToolsResultOptions")
-    )]
-    pub fn allowed_writing_tools_result_options(&self) -> UiWritingToolsResultOptions {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.allowedWritingToolsResultOptions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowedWritingToolsResultOptions", set)
-    )]
-    pub fn set_allowed_writing_tools_result_options(&self, value: UiWritingToolsResultOptions) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.textFormattingConfiguration`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "textFormattingConfiguration", available = "iOS 18.0")
-    )]
-    pub fn text_formatting_configuration(
+    /// `UIKit.UITextView.insert(_:replacementRange:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insert(_:replacementRange:)"))]
+    pub fn insert(
         &self,
-    ) -> Option<UiTextFormattingViewControllerConfiguration> {
+        adaptive_image_glyph: &NsAdaptiveImageGlyph,
+        replacement_range: &UiTextRange,
+    ) {
+        let _ = (adaptive_image_glyph, replacement_range);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextView.textFormattingConfiguration`.
+    /// `UIKit.UITextView.insertAttributedText(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertAttributedText(_:)"))]
+    pub fn insert_attributed_text(&self, string: &NsAttributedString) {
+        let _ = string;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.attributedText(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attributedText(in:)"))]
+    pub fn attributed_text_in(&self, range: &UiTextRange) -> NsAttributedString {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.replace(_:withAttributedText:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "replace(_:withAttributedText:)")
+    )]
+    pub fn replace_with_attributed_text(
+        &self,
+        range: &UiTextRange,
+        attributed_text: &NsAttributedString,
+    ) {
+        let _ = (range, attributed_text);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.willPresentWritingTools()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willPresentWritingTools()"))]
+    pub fn will_present_writing_tools(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.didDismissWritingTools()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didDismissWritingTools()"))]
+    pub fn did_dismiss_writing_tools(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.unobscuredContentRect`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "textFormattingConfiguration",
-            set,
-            available = "iOS 18.0"
+            property = "unobscuredContentRect",
+            available = "iOS 26.4, macCatalyst 26.4"
         )
     )]
-    pub fn set_text_formatting_configuration(
-        &self,
-        value: Option<&UiTextFormattingViewControllerConfiguration>,
-    ) {
+    pub fn unobscured_content_rect(&self, since: SinceIos26_4Catalyst26_4) -> CgRect {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.autocapitalizationType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocapitalizationType"))]
+    pub fn autocapitalization_type(&self) -> UiTextAutocapitalizationType {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.autocapitalizationType`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "autocapitalizationType", set)
+    )]
+    pub fn set_autocapitalization_type(&self, value: UiTextAutocapitalizationType) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.textDidBeginEditingNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textDidBeginEditingNotification")
-    )]
-    pub fn text_did_begin_editing_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UITextView.textDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textDidChangeNotification")
-    )]
-    pub fn text_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UITextView.textDidEndEditingNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textDidEndEditingNotification")
-    )]
-    pub fn text_did_end_editing_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UITextView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiTextView {
-        let _ = frame;
-        main.never()
-    }
-
-    /// `UIKit.UITextView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTextView {
-        main.never()
-    }
-
-    /// `UIKit.UITextView.adjustsFontForContentSizeCategory`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "adjustsFontForContentSizeCategory")
-    )]
-    pub fn adjusts_font_for_content_size_category(&self) -> bool {
+    /// `UIKit.UITextView.autocorrectionType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocorrectionType"))]
+    pub fn autocorrection_type(&self) -> UiTextAutocorrectionType {
         match self.absent {}
     }
 }

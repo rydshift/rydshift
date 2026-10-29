@@ -2,10 +2,9 @@
 //! order and held, then converted, then the call, then what it gives converted back.
 
 use rydshift_ir::call::Proof;
-use rydshift_ir::expression::Expression;
+use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::host::swift::{
-    Access, Availability, Conversion, Detection, Isolation, Operand, Since, SwiftCall,
-    SwiftOperation,
+    Access, Conversion, Detection, Isolation, Operand, Since, SwiftCall, SwiftOperation,
 };
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -159,6 +158,25 @@ impl<'ir> Lowering<'ir, '_> {
                     .member(name)
                     .call_with(handed),
             ),
+            SwiftOperation::ConformerStatic(name) => {
+                let ExpressionKind::Call { call: invoked, .. } = &expression.kind else {
+                    self.module
+                        .error(span, "rydshift: a binding's operation outside its call");
+                    return None;
+                };
+                let Some(conformer) = invoked.type_arguments.first() else {
+                    self.module.error(
+                        span,
+                        "rydshift: a static method of a protocol called of no conformer",
+                    );
+                    return None;
+                };
+                Lowered::Value(
+                    SwiftExpression::TypeName(self.ty(conformer, span)?)
+                        .member(name)
+                        .call_with(handed),
+                )
+            }
             SwiftOperation::Function { module, name } => {
                 self.module.framework(module, Some(span))?;
                 Lowered::Value(SwiftExpression::name(module).member(name).call_with(handed))
@@ -255,92 +273,6 @@ impl<'ir> Lowering<'ir, '_> {
         self.dropped_after(given, during, &expression.ty, span, out)
     }
 
-    /// What `lowered` gives once made: where it is newer than the oldest version the build runs
-    /// on, it is made where Swift knows the platform has it, which the binding's token proves.
-    fn given_where_available(
-        &mut self,
-        lowered: Lowered,
-        call: &SwiftCall,
-        expression: &Expression,
-        span: SpanId,
-        out: &mut Vec<Statement>,
-    ) -> Option<SwiftExpression> {
-        let platform = self.module.context.program.platform;
-        let Some(version) = self.module.newer(call.availability) else {
-            return self.finished(lowered, &call.output, &expression.ty, span, out);
-        };
-        let mut then = Vec::new();
-        // A call that gives `()` is run for what it does, and nothing carries its value out.
-        let given = if expression.ty == Type::Unit {
-            self.finished(lowered, &call.output, &expression.ty, span, &mut then)?;
-            SwiftExpression::Tuple(Vec::new())
-        } else {
-            let swift_type = self.named_ty(&expression.ty, span)?;
-            let name = self.fresh("available");
-            out.push(Statement::Let {
-                name: name.clone(),
-                ty: Some(swift_type),
-                value: None,
-            });
-            let value = self.finished(lowered, &call.output, &expression.ty, span, &mut then)?;
-            then.push(Statement::Assign {
-                target: SwiftExpression::name(&name),
-                value,
-            });
-            SwiftExpression::Name(name)
-        };
-        out.push(Statement::IfAvailable {
-            platform: platform.swift_name(),
-            version: version.to_string(),
-            then,
-            otherwise: vec![Statement::Expression(
-                SwiftExpression::TypeName(SwiftType::named(APPLE, &["Bridge"]))
-                    .member("unavailable")
-                    .call(Vec::new()),
-            )],
-        });
-        Some(given)
-    }
-
-    /// The token proving what has `proved`, where the platform the program runs on has it.
-    fn detected(&mut self, proved: Availability, out: &mut Vec<Statement>) -> SwiftExpression {
-        let token = SwiftType::named(APPLE, &["Available"]);
-        let optional = SwiftType::Named {
-            path: vec!["Swift".to_owned(), "Optional".to_owned()],
-            arguments: vec![token.clone()],
-        };
-        let some = SwiftExpression::TypeName(optional.clone())
-            .member("some")
-            .call(vec![SwiftExpression::TypeName(token).call(Vec::new())]);
-        let none = SwiftExpression::TypeName(optional.clone()).member("none");
-        let platform = self.module.context.program.platform;
-        if proved.on(platform) == Since::Never {
-            return none;
-        }
-        let Some(version) = self.module.newer(proved) else {
-            return some;
-        };
-        let name = self.fresh("detected");
-        out.push(Statement::Let {
-            name: name.clone(),
-            ty: Some(optional),
-            value: None,
-        });
-        out.push(Statement::IfAvailable {
-            platform: platform.swift_name(),
-            version: version.to_string(),
-            then: vec![Statement::Assign {
-                target: SwiftExpression::name(&name),
-                value: some,
-            }],
-            otherwise: vec![Statement::Assign {
-                target: SwiftExpression::name(&name),
-                value: none,
-            }],
-        });
-        SwiftExpression::Name(name)
-    }
-
     /// The value an operation is on, which the resolver hands every operation on one.
     fn received(&self, receiver: Option<SwiftExpression>, span: SpanId) -> Option<SwiftExpression> {
         if receiver.is_none() {
@@ -369,7 +301,7 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// What `lowered` gives, as the Rust type `ty`: a write gives `()`.
-    fn finished(
+    pub(super) fn finished(
         &mut self,
         lowered: Lowered,
         output: &Conversion,
@@ -441,6 +373,7 @@ impl<'ir> Lowering<'ir, '_> {
             Conversion::Same
             | Conversion::Count
             | Conversion::Text
+            | Conversion::Measure
             | Conversion::Optional(_)
             | Conversion::Sequence(_)
             | Conversion::Data
@@ -454,7 +387,7 @@ impl<'ir> Lowering<'ir, '_> {
 }
 
 /// What an operation is, before what it gives is converted: a value of Swift's, or a write.
-enum Lowered {
+pub(super) enum Lowered {
     Value(SwiftExpression),
     Written {
         place: SwiftExpression,

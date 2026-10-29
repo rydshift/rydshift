@@ -3,237 +3,202 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiAccessibilityNotification {
-    /// `UIKit.UIAccessibility.Notification.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: u32) -> UiAccessibilityNotification {
-        let _ = raw_value;
-        platform.never()
-    }
+impl UiAccessibilityGuidedAccessRestrictionState {
+    /// `UIKit.UIAccessibility.GuidedAccessRestrictionState.allow`.
+    pub const ALLOW: UiAccessibilityGuidedAccessRestrictionState =
+        UiAccessibilityGuidedAccessRestrictionState(0);
 
-    /// `UIKit.UIAccessibility.Notification.screenChanged`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "screenChanged"))]
-    pub fn screen_changed(platform: Platform) -> UiAccessibilityNotification {
-        platform.never()
-    }
+    /// `UIKit.UIAccessibility.GuidedAccessRestrictionState.deny`.
+    pub const DENY: UiAccessibilityGuidedAccessRestrictionState =
+        UiAccessibilityGuidedAccessRestrictionState(1);
+}
 
-    /// `UIKit.UIAccessibility.Notification.layoutChanged`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "layoutChanged"))]
-    pub fn layout_changed(platform: Platform) -> UiAccessibilityNotification {
-        platform.never()
-    }
+/// `UIKit.UIAccessibility.HearingDeviceEar`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UIAccessibility.HearingDeviceEar", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiAccessibilityHearingDeviceEar(pub usize);
 
-    /// `UIKit.UIAccessibility.Notification.announcement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "announcement"))]
-    pub fn announcement(platform: Platform) -> UiAccessibilityNotification {
-        platform.never()
-    }
+impl std::ops::BitOr for UiAccessibilityHearingDeviceEar {
+    type Output = UiAccessibilityHearingDeviceEar;
 
-    /// `UIKit.UIAccessibility.Notification.pageScrolled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pageScrolled"))]
-    pub fn page_scrolled(platform: Platform) -> UiAccessibilityNotification {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibility.Notification.pauseAssistiveTechnology`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "pauseAssistiveTechnology")
-    )]
-    pub fn pause_assistive_technology(platform: Platform) -> UiAccessibilityNotification {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibility.Notification.resumeAssistiveTechnology`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "resumeAssistiveTechnology")
-    )]
-    pub fn resume_assistive_technology(platform: Platform) -> UiAccessibilityNotification {
-        platform.never()
+    fn bitor(self, other: UiAccessibilityHearingDeviceEar) -> UiAccessibilityHearingDeviceEar {
+        UiAccessibilityHearingDeviceEar(self.0 | other.0)
     }
 }
 
-/// `UIKit.UIAccessibilityPriority`.
+impl UiAccessibilityHearingDeviceEar {
+    /// `UIKit.UIAccessibility.HearingDeviceEar.left`.
+    pub const LEFT: UiAccessibilityHearingDeviceEar = UiAccessibilityHearingDeviceEar(2);
+
+    /// `UIKit.UIAccessibility.HearingDeviceEar.right`.
+    pub const RIGHT: UiAccessibilityHearingDeviceEar = UiAccessibilityHearingDeviceEar(4);
+
+    /// `UIKit.UIAccessibility.HearingDeviceEar.both`.
+    pub const BOTH: UiAccessibilityHearingDeviceEar = UiAccessibilityHearingDeviceEar(6);
+}
+
+/// `any UIKit.UIAccessibilityIdentification`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIAccessibilityPriority")
+    rydshift_tool::apple(protocol = "UIKit.UIAccessibilityIdentification")
 )]
-pub struct UiAccessibilityPriority {
+pub struct AnyUiAccessibilityIdentification {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiAccessibilityPriority {
+impl Clone for AnyUiAccessibilityIdentification {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiAccessibilityPriority {
-    /// `UIKit.UIAccessibilityPriority.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UiAccessibilityPriority {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibilityPriority.high`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "high"))]
-    pub fn high(platform: Platform) -> UiAccessibilityPriority {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibilityPriority.default`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
-    pub fn default(platform: Platform) -> UiAccessibilityPriority {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibilityPriority.low`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "low"))]
-    pub fn low(platform: Platform) -> UiAccessibilityPriority {
-        platform.never()
-    }
-}
-
-/// `any UIKit.UIAccessibilityReadingContent`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIAccessibilityReadingContent")
-)]
-pub struct AnyUiAccessibilityReadingContent {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AnyUiAccessibilityReadingContent {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl AnyUiAccessibilityReadingContent {
+impl AnyUiAccessibilityIdentification {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiAccessibilityReadingContent) -> bool {
+    pub fn identical(&self, other: &AnyUiAccessibilityIdentification) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl AnyUiAccessibilityReadingContent {
-    /// An object that conforms to `UIKit.UIAccessibilityReadingContent` by `value`'s impl of `UiAccessibilityReadingContent`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiAccessibilityReadingContent>(
-        main: MainThread,
-        value: T,
-    ) -> AnyUiAccessibilityReadingContent {
-        let _ = value;
-        main.never()
-    }
-}
-
-/// `UIKit.UIAccessibilityReadingContent`, which a type conforms to through an adapter: `AnyUiAccessibilityReadingContent::new`.
+/// `UIKit.UIAccessibilityLocationDescriptor`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(adapter = "UIKit.UIAccessibilityReadingContent")
+    rydshift_tool::apple(class = "UIKit.UIAccessibilityLocationDescriptor", main_actor)
 )]
-pub trait UiAccessibilityReadingContent: Sized + 'static {
-    /// `UIKit.UIAccessibilityReadingContent.accessibilityAttributedContent(forLineNumber:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(requirement = "accessibilityAttributedContent(forLineNumber:)")
-    )]
-    fn accessibility_attributed_content(
-        &self,
-        main: MainThread,
-        line_number: isize,
-    ) -> Option<NsAttributedString> {
-        let _ = line_number;
-        main.never()
-    }
-
-    /// `UIKit.UIAccessibilityReadingContent.accessibilityAttributedPageContent()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(requirement = "accessibilityAttributedPageContent()")
-    )]
-    fn accessibility_attributed_page_content(
-        &self,
-        main: MainThread,
-    ) -> Option<NsAttributedString> {
-        main.never()
-    }
-
-    /// `UIKit.UIAccessibilityReadingContent.accessibilityContent(forLineNumber:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(requirement = "accessibilityContent(forLineNumber:)")
-    )]
-    fn accessibility_content(&self, main: MainThread, line_number: isize) -> Option<String>;
-
-    /// `UIKit.UIAccessibilityReadingContent.accessibilityFrame(forLineNumber:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(requirement = "accessibilityFrame(forLineNumber:)")
-    )]
-    fn accessibility_frame(&self, main: MainThread, line_number: isize) -> CgRect;
-
-    /// `UIKit.UIAccessibilityReadingContent.accessibilityLineNumber(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(requirement = "accessibilityLineNumber(for:)")
-    )]
-    fn accessibility_line_number(&self, main: MainThread, point: CgPoint) -> isize;
-
-    /// `UIKit.UIAccessibilityReadingContent.accessibilityPageContent()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(requirement = "accessibilityPageContent()")
-    )]
-    fn accessibility_page_content(&self, main: MainThread) -> Option<String>;
+pub struct UiAccessibilityLocationDescriptor {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-/// `UIKit.UIAccessibilityScrollDirection`.
+impl Clone for UiAccessibilityLocationDescriptor {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiAccessibilityLocationDescriptor {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UIAccessibilityLocationDescriptor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiAccessibilityLocationDescriptor> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiAccessibilityLocationDescriptor) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiAccessibilityLocationDescriptor {
+    /// `UIKit.UIAccessibilityLocationDescriptor.init(name:view:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:view:)"))]
+    pub fn with_name_view(
+        main: MainThread,
+        name: &str,
+        view: &UiView,
+    ) -> UiAccessibilityLocationDescriptor {
+        let _ = (name, view);
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibilityLocationDescriptor.init(name:point:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:point:in:)"))]
+    pub fn with_name_point_in(
+        main: MainThread,
+        name: &str,
+        point: CgPoint,
+        view: &UiView,
+    ) -> UiAccessibilityLocationDescriptor {
+        let _ = (name, point, view);
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibilityLocationDescriptor.init(attributedName:point:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(attributedName:point:in:)")
+    )]
+    pub fn with_attributed_name_point_in(
+        main: MainThread,
+        attributed_name: &NsAttributedString,
+        point: CgPoint,
+        view: &UiView,
+    ) -> UiAccessibilityLocationDescriptor {
+        let _ = (attributed_name, point, view);
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibilityLocationDescriptor.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
+    pub fn view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIAccessibilityLocationDescriptor.point`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "point"))]
+    pub fn point(&self) -> CgPoint {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIAccessibilityLocationDescriptor.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
+    pub fn name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIAccessibilityLocationDescriptor.attributedName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedName"))]
+    pub fn attributed_name(&self) -> NsAttributedString {
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UIAccessibilityNavigationStyle`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIAccessibilityScrollDirection")
+    rydshift_tool::apple(raw = "UIKit.UIAccessibilityNavigationStyle")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiAccessibilityScrollDirection(pub isize);
+pub struct UiAccessibilityNavigationStyle(pub isize);
 
-impl UiAccessibilityScrollDirection {
-    /// `UIKit.UIAccessibilityScrollDirection.right`.
-    pub const RIGHT: UiAccessibilityScrollDirection = UiAccessibilityScrollDirection(1);
+impl UiAccessibilityNavigationStyle {
+    /// `UIKit.UIAccessibilityNavigationStyle.automatic`.
+    pub const AUTOMATIC: UiAccessibilityNavigationStyle = UiAccessibilityNavigationStyle(0);
 
-    /// `UIKit.UIAccessibilityScrollDirection.left`.
-    pub const LEFT: UiAccessibilityScrollDirection = UiAccessibilityScrollDirection(2);
+    /// `UIKit.UIAccessibilityNavigationStyle.separate`.
+    pub const SEPARATE: UiAccessibilityNavigationStyle = UiAccessibilityNavigationStyle(1);
 
-    /// `UIKit.UIAccessibilityScrollDirection.up`.
-    pub const UP: UiAccessibilityScrollDirection = UiAccessibilityScrollDirection(3);
-
-    /// `UIKit.UIAccessibilityScrollDirection.down`.
-    pub const DOWN: UiAccessibilityScrollDirection = UiAccessibilityScrollDirection(4);
-
-    /// `UIKit.UIAccessibilityScrollDirection.next`.
-    pub const NEXT: UiAccessibilityScrollDirection = UiAccessibilityScrollDirection(5);
-
-    /// `UIKit.UIAccessibilityScrollDirection.previous`.
-    pub const PREVIOUS: UiAccessibilityScrollDirection = UiAccessibilityScrollDirection(6);
+    /// `UIKit.UIAccessibilityNavigationStyle.combined`.
+    pub const COMBINED: UiAccessibilityNavigationStyle = UiAccessibilityNavigationStyle(2);
 }
 
-/// `UIKit.UIAccessibilityTextualContext`.
+/// `UIKit.UIAccessibility.Notification`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIAccessibilityTextualContext")
+    rydshift_tool::apple(structure = "UIKit.UIAccessibility.Notification")
 )]
-pub struct UiAccessibilityTextualContext {
+pub struct UiAccessibilityNotification {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiAccessibilityTextualContext {
+impl Clone for UiAccessibilityNotification {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}

@@ -3,163 +3,217 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl GraphicsContext {
-    /// `SwiftUICore.GraphicsContext.opacity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "opacity"))]
-    pub fn opacity(&self) -> f64 {
+impl FileDialogBrowserOptions {
+    /// `SwiftUI.FileDialogBrowserOptions.rawValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rawValue"))]
+    pub fn raw_value(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `SwiftUICore.GraphicsContext.opacity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "opacity", set))]
-    pub fn set_opacity(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
+    /// `SwiftUI.FileDialogBrowserOptions.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: isize) -> FileDialogBrowserOptions {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `SwiftUICore.GraphicsContext.blendMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "blendMode"))]
-    pub fn blend_mode(&self) -> GraphicsContextBlendMode {
-        match self.absent {}
+    /// `SwiftUI.FileDialogBrowserOptions.enumeratePackages`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "enumeratePackages"))]
+    pub fn enumerate_packages(platform: Platform) -> FileDialogBrowserOptions {
+        platform.never()
     }
 
-    /// Sets `SwiftUICore.GraphicsContext.blendMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "blendMode", set))]
-    pub fn set_blend_mode(&mut self, value: &GraphicsContextBlendMode) {
-        let _ = value;
-        match self.absent {}
+    /// `SwiftUI.FileDialogBrowserOptions.includeHiddenFiles`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "includeHiddenFiles"))]
+    pub fn include_hidden_files(platform: Platform) -> FileDialogBrowserOptions {
+        platform.never()
     }
 
-    /// `SwiftUICore.GraphicsContext.environment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "environment"))]
-    pub fn environment(&self) -> EnvironmentValues {
-        match self.absent {}
+    /// `SwiftUI.FileDialogBrowserOptions.displayFileExtensions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "displayFileExtensions")
+    )]
+    pub fn display_file_extensions(platform: Platform) -> FileDialogBrowserOptions {
+        platform.never()
     }
+}
 
-    /// `SwiftUICore.GraphicsContext.transform`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "transform"))]
-    pub fn transform(&self) -> CgAffineTransform {
-        match self.absent {}
-    }
+/// `SwiftUI.FileDocumentReadConfiguration`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.FileDocumentReadConfiguration")
+)]
+pub struct FileDocumentReadConfiguration {
+    pub(crate) absent: Absent,
+}
 
-    /// Sets `SwiftUICore.GraphicsContext.transform`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "transform", set))]
-    pub fn set_transform(&mut self, value: CgAffineTransform) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.GraphicsContext.scaleBy(x:y:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scaleBy(x:y:)"))]
-    pub fn scale_by(&mut self, x: f64, y: f64) {
-        let _ = (x, y);
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.GraphicsContext.translateBy(x:y:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "translateBy(x:y:)"))]
-    pub fn translate_by(&mut self, x: f64, y: f64) {
-        let _ = (x, y);
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.GraphicsContext.rotate(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rotate(by:)"))]
-    pub fn rotate(&mut self, angle: &Angle) {
-        let _ = angle;
+impl Clone for FileDocumentReadConfiguration {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl GraphicsContext {
-    /// `SwiftUICore.GraphicsContext.concatenate(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "concatenate(_:)"))]
-    pub fn concatenate(&mut self, matrix: CgAffineTransform) {
-        let _ = matrix;
+impl FileDocumentReadConfiguration {
+    /// `SwiftUI.FileDocumentReadConfiguration.file`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "file"))]
+    pub fn file(&self) -> FileWrapper {
+        match self.absent {}
+    }
+}
+
+/// `SwiftUI.FileDocumentWriteConfiguration`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.FileDocumentWriteConfiguration")
+)]
+pub struct FileDocumentWriteConfiguration {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for FileDocumentWriteConfiguration {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl FileDocumentWriteConfiguration {
+    /// `SwiftUI.FileDocumentWriteConfiguration.existingFile`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "existingFile"))]
+    pub fn existing_file(&self) -> Option<FileWrapper> {
+        match self.absent {}
+    }
+}
+
+/// `SwiftUI.FillShapeStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.FillShapeStyle"))]
+pub struct FillShapeStyle {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for FillShapeStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl FillShapeStyle {
+    /// `SwiftUI.FillShapeStyle.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> FillShapeStyle {
+        platform.never()
+    }
+}
+
+/// `SwiftUI.FillStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.FillStyle"))]
+pub struct FillStyle {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for FillStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl FillStyle {
+    /// `SwiftUI.FillStyle.isEOFilled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEOFilled"))]
+    pub fn is_eo_filled(&self) -> bool {
         match self.absent {}
     }
 
-    /// `SwiftUICore.GraphicsContext.clipBoundingRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clipBoundingRect"))]
-    pub fn clip_bounding_rect(&self) -> CgRect {
+    /// Sets `SwiftUI.FillStyle.isEOFilled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEOFilled", set))]
+    pub fn set_is_eo_filled(&mut self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `SwiftUICore.GraphicsContext.clip(to:style:options:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "clip(to:style:options:)"))]
-    pub fn clip(&mut self, path: &Path, style: &FillStyle, options: &GraphicsContextClipOptions) {
-        let _ = (path, style, options);
+    /// `SwiftUI.FillStyle.isAntialiased`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAntialiased"))]
+    pub fn is_antialiased(&self) -> bool {
         match self.absent {}
     }
 
-    /// `SwiftUICore.GraphicsContext.addFilter(_:options:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addFilter(_:options:)"))]
-    pub fn add_filter(
-        &mut self,
-        filter: &GraphicsContextFilter,
-        options: &GraphicsContextFilterOptions,
-    ) {
-        let _ = (filter, options);
+    /// Sets `SwiftUI.FillStyle.isAntialiased`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAntialiased", set))]
+    pub fn set_is_antialiased(&mut self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `SwiftUICore.GraphicsContext.resolve(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resolve(_:)"))]
-    pub fn resolve_graphics_context_shading(
+    /// `SwiftUI.FillStyle.init(eoFill:antialiased:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(eoFill:antialiased:)"))]
+    pub fn with_eo_fill_antialiased(
+        platform: Platform,
+        eo_fill: bool,
+        antialiased: bool,
+    ) -> FillStyle {
+        let _ = (eo_fill, antialiased);
+        platform.never()
+    }
+}
+
+/// `SwiftUI.FittedPresentationSizing`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.FittedPresentationSizing")
+)]
+pub struct FittedPresentationSizing {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for FittedPresentationSizing {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl FittedPresentationSizing {
+    /// `SwiftUI.FittedPresentationSizing.proposedSize(for:context:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "proposedSize(for:context:)"))]
+    pub fn proposed_size(
         &self,
-        shading: &GraphicsContextShading,
-    ) -> GraphicsContextShading {
-        let _ = shading;
+        root: &PresentationSizingRoot,
+        context: &PresentationSizingContext,
+    ) -> ProposedViewSize {
+        let _ = (root, context);
         match self.absent {}
     }
+}
 
-    /// `SwiftUICore.GraphicsContext.fill(_:with:style:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fill(_:with:style:)"))]
-    pub fn fill(&self, path: &Path, shading: &GraphicsContextShading, style: &FillStyle) {
-        let _ = (path, shading, style);
+/// `SwiftUI.FixedTextVariant`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.FixedTextVariant"))]
+pub struct FixedTextVariant {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for FixedTextVariant {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `SwiftUICore.GraphicsContext.stroke(_:with:style:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stroke(_:with:style:)"))]
-    pub fn stroke_with_style(
-        &self,
-        path: &Path,
-        shading: &GraphicsContextShading,
-        style: &StrokeStyle,
-    ) {
-        let _ = (path, shading, style);
-        match self.absent {}
-    }
+/// `SwiftUI.FocusInteractions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.FocusInteractions")
+)]
+pub struct FocusInteractions {
+    pub(crate) absent: Absent,
+}
 
-    /// `SwiftUICore.GraphicsContext.stroke(_:with:lineWidth:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stroke(_:with:lineWidth:)"))]
-    pub fn stroke_with_line_width(
-        &self,
-        path: &Path,
-        shading: &GraphicsContextShading,
-        line_width: f64,
-    ) {
-        let _ = (path, shading, line_width);
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.GraphicsContext.resolve(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resolve(_:)"))]
-    pub fn resolve_image(&self, image: &Image) -> GraphicsContextResolvedImage {
-        let _ = image;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.GraphicsContext.draw(_:in:style:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(_:in:style:)"))]
-    pub fn draw_in_style_graphics_context_resolved_image(
-        &self,
-        image: &GraphicsContextResolvedImage,
-        rect: CgRect,
-        style: &FillStyle,
-    ) {
-        let _ = (image, rect, style);
+impl Clone for FocusInteractions {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

@@ -4,13 +4,75 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsDocument {
+    /// `AppKit.NSDocument.close()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
+    pub fn close(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.duplicate(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "duplicate(_:)"))]
+    pub fn duplicate_option_ns_object(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.duplicate()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "duplicate()", throws))]
+    pub fn duplicate(&self) -> Result<NsDocument, Error> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.rename(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rename(_:)"))]
+    pub fn rename(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.moveToUbiquityContainer(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveToUbiquityContainer(_:)"))]
+    pub fn move_to_ubiquity_container(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.move(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "move(_:)"))]
+    pub fn move_(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.lock(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "lock(_:)"))]
+    pub fn lock(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.unlock(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unlock(_:)"))]
+    pub fn unlock(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.isLocked`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLocked"))]
+    pub fn is_locked(&self) -> bool {
+        match self.absent {}
+    }
+
     /// `AppKit.NSDocument.runPageLayout(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "runPageLayout(_:)"))]
     pub fn run_page_layout(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }
+}
 
+impl NsDocument {
     /// `AppKit.NSDocument.preparePageLayout(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "preparePageLayout(_:)"))]
     pub fn prepare_page_layout(&self, page_layout: &NsPageLayout) -> bool {
@@ -70,9 +132,7 @@ impl NsDocument {
         let _ = sharing_service_picker;
         match self.absent {}
     }
-}
 
-impl NsDocument {
     /// `AppKit.NSDocument.previewRepresentableActivityItems`.
     #[cfg_attr(
         rydshift,
@@ -83,7 +143,9 @@ impl NsDocument {
     ) -> Option<Vec<AnyNsPreviewRepresentableActivityItem>> {
         match self.absent {}
     }
+}
 
+impl NsDocument {
     /// Sets `AppKit.NSDocument.previewRepresentableActivityItems`.
     #[cfg_attr(
         rydshift,
@@ -155,78 +217,10 @@ impl NsDocument {
         let _ = value;
         match self.absent {}
     }
-}
 
-impl NsDocument {
     /// `AppKit.NSDocument.makeWindowControllers()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeWindowControllers()"))]
     pub fn make_window_controllers(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.windowControllerWillLoadNib(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "windowControllerWillLoadNib(_:)")
-    )]
-    pub fn window_controller_will_load_nib(&self, window_controller: &NsWindowController) {
-        let _ = window_controller;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.windowControllerDidLoadNib(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "windowControllerDidLoadNib(_:)")
-    )]
-    pub fn window_controller_did_load_nib(&self, window_controller: &NsWindowController) {
-        let _ = window_controller;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.setWindow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setWindow(_:)"))]
-    pub fn set_window(&self, window: Option<&NsWindow>) {
-        let _ = window;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.addWindowController(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addWindowController(_:)"))]
-    pub fn add_window_controller(&self, window_controller: &NsWindowController) {
-        let _ = window_controller;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.removeWindowController(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeWindowController(_:)"))]
-    pub fn remove_window_controller(&self, window_controller: &NsWindowController) {
-        let _ = window_controller;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.showWindows()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "showWindows()"))]
-    pub fn show_windows(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.windowControllers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windowControllers"))]
-    pub fn window_controllers(&self) -> Vec<NsWindowController> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.displayName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayName"))]
-    pub fn display_name(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDocument.displayName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayName", set))]
-    pub fn set_display_name(&self, value: Option<&str>) {
-        let _ = value;
         match self.absent {}
     }
 }

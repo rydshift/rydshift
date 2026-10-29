@@ -9,7 +9,7 @@ const keyword = (spelling: string): Fragment => ({ kind: "keyword", spelling, pr
 const string: Fragment = { kind: "typeIdentifier", spelling: "String", precise: "s:SS" };
 
 function symbol(kind: string, precise: string, path: string[], fragments: Fragment[] = [], parameters: Symbol["parameters"] = null): Symbol {
-	return { kind, precise, path, fragments, parameters, returns: parameters === null ? null : [text("()")], availability: [], access: "public", extended: null, generic: false, generics: { parameters: [], constraints: [] } };
+	return { kind, precise, path, fragments, parameters, returns: parameters === null ? null : [text("()")], availability: [], access: "public", extended: null, generics: { parameters: [], constraints: [] } };
 }
 
 const identify = "c:objc(pl)NSIdentifiable(im)setIdentifier:";
@@ -24,11 +24,11 @@ const graph: Graph = {
 		symbol("swift.method", identify, ["NSIdentifiable", "setIdentifier(_:)"], [keyword("func"), text(" setIdentifier(_ identifier: "), string, text(")")], [{ name: "identifier", fragments: [{ kind: "internalParam", spelling: "identifier", precise: null }, text(": "), string] }]),
 	],
 	relationships: [
-		{ kind: "inheritsFrom", source: "c:objc(cs)NSButtonish", target: "c:objc(cs)NSViewish" },
-		{ kind: "conformsTo", source: "c:objc(cs)NSViewish", target: "c:objc(pl)NSIdentifiable" },
-		{ kind: "conformsTo", source: "c:objc(cs)NSButtonish", target: "c:objc(pl)NSIdentifiable" },
-		{ kind: "requirementOf", source: identify, target: "c:objc(pl)NSIdentifiable" },
-		{ kind: "conformsTo", source: "c:objc(cs)NSViewish", target: "c:objc(pl)NSCodingish" },
+		{ kind: "inheritsFrom", source: "c:objc(cs)NSButtonish", target: "c:objc(cs)NSViewish", constraints: [] },
+		{ kind: "conformsTo", source: "c:objc(cs)NSViewish", target: "c:objc(pl)NSIdentifiable", constraints: [] },
+		{ kind: "conformsTo", source: "c:objc(cs)NSButtonish", target: "c:objc(pl)NSIdentifiable", constraints: [] },
+		{ kind: "requirementOf", source: identify, target: "c:objc(pl)NSIdentifiable", constraints: [] },
+		{ kind: "conformsTo", source: "c:objc(cs)NSViewish", target: "c:objc(pl)NSCodingish", constraints: [] },
 	],
 };
 
@@ -39,7 +39,7 @@ const foundation: Graph = {
 		symbol("swift.protocol", "c:objc(pl)NSCodingish", ["NSCodingish"]),
 		symbol("swift.method", encode, ["NSCodingish", "encodeName(_:)"], [keyword("func"), text(" encodeName(_ name: "), string, text(")")], [{ name: "name", fragments: [{ kind: "internalParam", spelling: "name", precise: null }, text(": "), string] }]),
 	],
-	relationships: [{ kind: "requirementOf", source: encode, target: "c:objc(pl)NSCodingish" }],
+	relationships: [{ kind: "requirementOf", source: encode, target: "c:objc(pl)NSCodingish", constraints: [] }],
 };
 
 const model = buildModel(new Map([["macos", [foundation, graph]], ["ios", []], ["catalyst", []]]));

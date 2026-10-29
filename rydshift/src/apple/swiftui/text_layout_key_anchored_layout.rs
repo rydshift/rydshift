@@ -3,10 +3,10 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-/// `SwiftUICore.Text.LayoutKey.AnchoredLayout`.
+/// `SwiftUI.Text.LayoutKey.AnchoredLayout`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.Text.LayoutKey.AnchoredLayout")
+    rydshift_tool::apple(structure = "SwiftUI.Text.LayoutKey.AnchoredLayout")
 )]
 pub struct TextLayoutKeyAnchoredLayout {
     pub(crate) absent: Absent,
@@ -20,13 +20,26 @@ impl Clone for TextLayoutKeyAnchoredLayout {
 }
 
 impl TextLayoutKeyAnchoredLayout {
-    /// `SwiftUICore.Text.LayoutKey.AnchoredLayout.layout`.
+    /// `SwiftUI.Text.LayoutKey.AnchoredLayout.origin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "origin"))]
+    pub fn origin(&self) -> Anchor<CgPoint> {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.Text.LayoutKey.AnchoredLayout.origin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "origin", set))]
+    pub fn set_origin(&mut self, value: &Anchor<CgPoint>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.Text.LayoutKey.AnchoredLayout.layout`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "layout"))]
     pub fn layout(&self) -> TextLayout {
         match self.absent {}
     }
 
-    /// Sets `SwiftUICore.Text.LayoutKey.AnchoredLayout.layout`.
+    /// Sets `SwiftUI.Text.LayoutKey.AnchoredLayout.layout`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "layout", set))]
     pub fn set_layout(&mut self, value: &TextLayout) {
         let _ = value;
@@ -34,11 +47,8 @@ impl TextLayoutKeyAnchoredLayout {
     }
 }
 
-/// `SwiftUICore.Text.Layout.Line`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.Text.Layout.Line")
-)]
+/// `SwiftUI.Text.Layout.Line`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.Text.Layout.Line"))]
 pub struct TextLayoutLine {
     pub(crate) absent: Absent,
 }
@@ -51,50 +61,47 @@ impl Clone for TextLayoutLine {
 }
 
 impl TextLayoutLine {
-    /// `SwiftUICore.Text.Layout.Line.origin`.
+    /// `SwiftUI.Text.Layout.Line.origin`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "origin"))]
     pub fn origin(&self) -> CgPoint {
         match self.absent {}
     }
 
-    /// Sets `SwiftUICore.Text.Layout.Line.origin`.
+    /// Sets `SwiftUI.Text.Layout.Line.origin`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "origin", set))]
     pub fn set_origin(&mut self, value: CgPoint) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `SwiftUICore.Text.Layout.Line.startIndex`.
+    /// `SwiftUI.Text.Layout.Line.startIndex`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "startIndex"))]
     pub fn start_index(&self) -> isize {
         match self.absent {}
     }
 
-    /// `SwiftUICore.Text.Layout.Line.endIndex`.
+    /// `SwiftUI.Text.Layout.Line.endIndex`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "endIndex"))]
     pub fn end_index(&self) -> isize {
         match self.absent {}
     }
 
-    /// `SwiftUICore.Text.Layout.Line.subscript(_:)`.
+    /// `SwiftUI.Text.Layout.Line.subscript(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(subscript = "subscript(_:)"))]
     pub fn get(&self, index: isize) -> TextLayoutRun {
         let _ = index;
         match self.absent {}
     }
 
-    /// `SwiftUICore.Text.Layout.Line.typographicBounds`.
+    /// `SwiftUI.Text.Layout.Line.typographicBounds`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "typographicBounds"))]
     pub fn typographic_bounds(&self) -> TextLayoutTypographicBounds {
         match self.absent {}
     }
 }
 
-/// `SwiftUICore.Text.Layout.Run`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.Text.Layout.Run")
-)]
+/// `SwiftUI.Text.Layout.Run`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.Text.Layout.Run"))]
 pub struct TextLayoutRun {
     pub(crate) absent: Absent,
 }
@@ -107,48 +114,48 @@ impl Clone for TextLayoutRun {
 }
 
 impl TextLayoutRun {
-    /// `SwiftUICore.Text.Layout.Run.startIndex`.
+    /// `SwiftUI.Text.Layout.Run.startIndex`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "startIndex"))]
     pub fn start_index(&self) -> isize {
         match self.absent {}
     }
 
-    /// `SwiftUICore.Text.Layout.Run.endIndex`.
+    /// `SwiftUI.Text.Layout.Run.endIndex`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "endIndex"))]
     pub fn end_index(&self) -> isize {
         match self.absent {}
     }
 
-    /// `SwiftUICore.Text.Layout.Run.subscript(_:)`.
+    /// `SwiftUI.Text.Layout.Run.subscript(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(subscript = "subscript(_:)"))]
     pub fn get(&self, index: isize) -> TextLayoutRunSlice {
         let _ = index;
         match self.absent {}
     }
 
-    /// `SwiftUICore.Text.Layout.Run.layoutDirection`.
+    /// `SwiftUI.Text.Layout.Run.layoutDirection`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutDirection"))]
     pub fn layout_direction(&self) -> LayoutDirection {
         match self.absent {}
     }
 
-    /// `SwiftUICore.Text.Layout.Run.typographicBounds`.
+    /// `SwiftUI.Text.Layout.Run.typographicBounds`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "typographicBounds"))]
     pub fn typographic_bounds(&self) -> TextLayoutTypographicBounds {
         match self.absent {}
     }
 
-    /// `SwiftUICore.Text.Layout.Run.characterIndices`.
+    /// `SwiftUI.Text.Layout.Run.characterIndices`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "characterIndices"))]
     pub fn character_indices(&self) -> Vec<TextLayoutCharacterIndex> {
         match self.absent {}
     }
 }
 
-/// `SwiftUICore.Text.Layout.RunSlice`.
+/// `SwiftUI.Text.Layout.RunSlice`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.Text.Layout.RunSlice")
+    rydshift_tool::apple(structure = "SwiftUI.Text.Layout.RunSlice")
 )]
 pub struct TextLayoutRunSlice {
     pub(crate) absent: Absent,
@@ -162,63 +169,47 @@ impl Clone for TextLayoutRunSlice {
 }
 
 impl TextLayoutRunSlice {
-    /// `SwiftUICore.Text.Layout.RunSlice.run`.
+    /// `SwiftUI.Text.Layout.RunSlice.run`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "run"))]
     pub fn run(&self) -> TextLayoutRun {
         match self.absent {}
     }
 
-    /// Sets `SwiftUICore.Text.Layout.RunSlice.run`.
+    /// Sets `SwiftUI.Text.Layout.RunSlice.run`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "run", set))]
     pub fn set_run(&mut self, value: &TextLayoutRun) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `SwiftUICore.Text.Layout.RunSlice.startIndex`.
+    /// `SwiftUI.Text.Layout.RunSlice.startIndex`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "startIndex"))]
     pub fn start_index(&self) -> isize {
         match self.absent {}
     }
 
-    /// `SwiftUICore.Text.Layout.RunSlice.endIndex`.
+    /// `SwiftUI.Text.Layout.RunSlice.endIndex`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "endIndex"))]
     pub fn end_index(&self) -> isize {
         match self.absent {}
     }
 
-    /// `SwiftUICore.Text.Layout.RunSlice.subscript(_:)`.
+    /// `SwiftUI.Text.Layout.RunSlice.subscript(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(subscript = "subscript(_:)"))]
     pub fn get(&self, index: isize) -> TextLayoutRunSlice {
         let _ = index;
         match self.absent {}
     }
 
-    /// `SwiftUICore.Text.Layout.RunSlice.typographicBounds`.
+    /// `SwiftUI.Text.Layout.RunSlice.typographicBounds`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "typographicBounds"))]
     pub fn typographic_bounds(&self) -> TextLayoutTypographicBounds {
         match self.absent {}
     }
 
-    /// `SwiftUICore.Text.Layout.RunSlice.characterIndices`.
+    /// `SwiftUI.Text.Layout.RunSlice.characterIndices`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "characterIndices"))]
     pub fn character_indices(&self) -> Vec<TextLayoutCharacterIndex> {
-        match self.absent {}
-    }
-}
-
-/// `SwiftUICore.Text.Layout.TypographicBounds`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.Text.Layout.TypographicBounds")
-)]
-pub struct TextLayoutTypographicBounds {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for TextLayoutTypographicBounds {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

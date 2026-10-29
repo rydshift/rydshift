@@ -159,12 +159,6 @@ impl UiPopoverPresentationController {
         let _ = (presented_view_controller, presenting_view_controller);
         main.never()
     }
-
-    /// `UIKit.UIPopoverPresentationController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiPopoverPresentationController {
-        main.never()
-    }
 }
 
 /// `any UIKit.UIPopoverPresentationControllerDelegate`.

@@ -4,6 +4,87 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsDocumentController {
+    /// `AppKit.NSDocumentController.autosavingDelay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosavingDelay"))]
+    pub fn autosaving_delay(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSDocumentController.autosavingDelay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosavingDelay", set))]
+    pub fn set_autosaving_delay(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.saveAllDocuments(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "saveAllDocuments(_:)"))]
+    pub fn save_all_documents(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.hasEditedDocuments`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasEditedDocuments"))]
+    pub fn has_edited_documents(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.duplicateDocument(withContentsOf:copying:displayName:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "duplicateDocument(withContentsOf:copying:displayName:)",
+            throws
+        )
+    )]
+    pub fn duplicate_document(
+        &self,
+        url: &Url,
+        duplicate_by_copying: bool,
+        display_name_or_nil: Option<&str>,
+    ) -> Result<NsDocument, Error> {
+        let _ = (url, duplicate_by_copying, display_name_or_nil);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.allowsAutomaticShareMenu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsAutomaticShareMenu"))]
+    pub fn allows_automatic_share_menu(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.standardShareMenuItem()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "standardShareMenuItem()"))]
+    pub fn standard_share_menu_item(&self) -> NsMenuItem {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.maximumRecentDocumentCount`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "maximumRecentDocumentCount")
+    )]
+    pub fn maximum_recent_document_count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.clearRecentDocuments(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "clearRecentDocuments(_:)"))]
+    pub fn clear_recent_documents(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.noteNewRecentDocument(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "noteNewRecentDocument(_:)"))]
+    pub fn note_new_recent_document(&self, document: &NsDocument) {
+        let _ = document;
+        match self.absent {}
+    }
+}
+
+impl NsDocumentController {
     /// `AppKit.NSDocumentController.noteNewRecentDocumentURL(_:)`.
     #[cfg_attr(
         rydshift,
@@ -147,46 +228,3 @@ impl NsDragOperation {
 #[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSDraggingContext"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct NsDraggingContext(pub isize);
-
-impl NsDraggingContext {
-    /// `AppKit.NSDraggingContext.outsideApplication`.
-    pub const OUTSIDE_APPLICATION: NsDraggingContext = NsDraggingContext(0);
-
-    /// `AppKit.NSDraggingContext.withinApplication`.
-    pub const WITHIN_APPLICATION: NsDraggingContext = NsDraggingContext(1);
-}
-
-/// `any AppKit.NSDraggingDestination`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "AppKit.NSDraggingDestination")
-)]
-pub struct AnyNsDraggingDestination {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AnyNsDraggingDestination {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl AnyNsDraggingDestination {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsDraggingDestination) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyNsDraggingDestination {
-    /// An object that conforms to `AppKit.NSDraggingDestination` by `value`'s impl of `NsDraggingDestination`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: NsDraggingDestination>(main: MainThread, value: T) -> AnyNsDraggingDestination {
-        let _ = value;
-        main.never()
-    }
-}

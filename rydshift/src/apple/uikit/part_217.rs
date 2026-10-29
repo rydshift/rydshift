@@ -3,190 +3,210 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiHoverAutomaticEffect {
-    /// `UIKit.UIHoverAutomaticEffect.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiHoverAutomaticEffect {
-        platform.never()
-    }
-}
-
-/// `UIKit.UIHoverGestureRecognizer`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIHoverGestureRecognizer", main_actor)
-)]
-pub struct UiHoverGestureRecognizer {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiHoverGestureRecognizer {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiHoverGestureRecognizer {
-    /// The value as a `UIKit.UIGestureRecognizer`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_gesture_recognizer(&self) -> UiGestureRecognizer {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIHoverGestureRecognizer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiHoverGestureRecognizer> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiHoverGestureRecognizer) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiHoverGestureRecognizer {
-    /// `UIKit.UIHoverGestureRecognizer.zOffset`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zOffset"))]
-    pub fn z_offset(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIHoverGestureRecognizer.azimuthAngle(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "azimuthAngle(in:)"))]
-    pub fn azimuth_angle(&self, view: Option<&UiView>) -> f64 {
-        let _ = view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIHoverGestureRecognizer.azimuthUnitVector(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "azimuthUnitVector(in:)"))]
-    pub fn azimuth_unit_vector(&self, view: Option<&UiView>) -> CgVector {
-        let _ = view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIHoverGestureRecognizer.altitudeAngle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "altitudeAngle"))]
-    pub fn altitude_angle(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIHoverGestureRecognizer.rollAngle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rollAngle"))]
-    pub fn roll_angle(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIHoverGestureRecognizer.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiHoverGestureRecognizer {
-        main.never()
-    }
-
-    /// `UIKit.UIHoverGestureRecognizer.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiHoverGestureRecognizer> {
-        let _ = coder;
-        main.never()
-    }
-}
-
-/// `UIKit.UIHoverHighlightEffect`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIHoverHighlightEffect")
-)]
-pub struct UiHoverHighlightEffect {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiHoverHighlightEffect {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiHoverHighlightEffect {
-    /// `UIKit.UIHoverHighlightEffect.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiHoverHighlightEffect {
-        platform.never()
-    }
-}
-
-/// `UIKit.UIHoverLiftEffect`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UIHoverLiftEffect"))]
-pub struct UiHoverLiftEffect {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiHoverLiftEffect {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiHoverLiftEffect {
-    /// `UIKit.UIHoverLiftEffect.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiHoverLiftEffect {
-        platform.never()
-    }
-}
-
-/// `UIKit.UIHoverStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIHoverStyle", main_actor)
-)]
-pub struct UiHoverStyle {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiHoverStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
 impl UiHoverStyle {
+    /// `UIKit.UIHoverStyle.effect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "effect"))]
+    pub fn effect(&self) -> AnyUiHoverEffect {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIHoverStyle.effect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "effect", set))]
+    pub fn set_effect(&self, value: &AnyUiHoverEffect) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIHoverStyle.shape`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shape"))]
+    pub fn shape(&self) -> Option<UiShape> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIHoverStyle.shape`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shape", set))]
+    pub fn set_shape(&self, value: Option<&UiShape>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIHoverStyle.init(shape:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(shape:)"))]
+    pub fn with_shape(main: MainThread, shape: Option<&UiShape>) -> UiHoverStyle {
+        let _ = shape;
+        main.never()
+    }
+
+    /// `UIKit.UIHoverStyle.isEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
+    pub fn is_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIHoverStyle.isEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
+    pub fn set_is_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIHoverStyle.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiHoverStyle {
+        main.never()
+    }
+}
+
+/// `UIKit.UIImage`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIImage"))]
+pub struct UiImage {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiImage {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiImage {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIHoverStyle`.
+    /// The value, where `object` is a `UIKit.UIImage`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiHoverStyle> {
+    pub fn downcast(object: &NsObject) -> Option<UiImage> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiHoverStyle) -> bool {
+    pub fn identical(&self, other: &UiImage) -> bool {
         let _ = other;
         match self.absent {}
+    }
+}
+
+impl UiImage {
+    /// `UIKit.UIImage.init(imageLiteralResourceName:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(imageLiteralResourceName:)")
+    )]
+    pub fn with_image_literal_resource_name(platform: Platform, name: &str) -> UiImage {
+        let _ = name;
+        platform.never()
+    }
+
+    /// `UIKit.UIImage.init(systemName:variableValue:configuration:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(systemName:variableValue:configuration:)")
+    )]
+    pub fn with_system_name_variable_value_configuration(
+        platform: Platform,
+        name: &str,
+        variable_value: f64,
+        configuration: Option<&UiImageConfiguration>,
+    ) -> Option<UiImage> {
+        let _ = (name, variable_value, configuration);
+        platform.never()
+    }
+
+    /// `UIKit.UIImage.init(named:in:variableValue:configuration:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(named:in:variableValue:configuration:)")
+    )]
+    pub fn with_named_in_variable_value_configuration(
+        platform: Platform,
+        name: &str,
+        bundle: Option<&Bundle>,
+        variable_value: f64,
+        configuration: Option<&UiImageConfiguration>,
+    ) -> Option<UiImage> {
+        let _ = (name, bundle, variable_value, configuration);
+        platform.never()
+    }
+
+    /// `UIKit.UIImage.init(systemName:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(systemName:)"))]
+    pub fn with_system_name(platform: Platform, name: &str) -> Option<UiImage> {
+        let _ = name;
+        platform.never()
+    }
+
+    /// `UIKit.UIImage.init(systemName:withConfiguration:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(systemName:withConfiguration:)")
+    )]
+    pub fn with_system_name_with_configuration(
+        platform: Platform,
+        name: &str,
+        configuration: Option<&UiImageConfiguration>,
+    ) -> Option<UiImage> {
+        let _ = (name, configuration);
+        platform.never()
+    }
+
+    /// `UIKit.UIImage.init(systemName:compatibleWith:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(systemName:compatibleWith:)")
+    )]
+    pub fn with_system_name_compatible_with(
+        platform: Platform,
+        name: &str,
+        trait_collection: Option<&UiTraitCollection>,
+    ) -> Option<UiImage> {
+        let _ = (name, trait_collection);
+        platform.never()
+    }
+
+    /// `UIKit.UIImage.init(named:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(named:)"))]
+    pub fn with_named(platform: Platform, name: &str) -> Option<UiImage> {
+        let _ = name;
+        platform.never()
+    }
+
+    /// `UIKit.UIImage.init(named:in:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(named:in:with:)"))]
+    pub fn with_named_in_with(
+        platform: Platform,
+        name: &str,
+        bundle: Option<&Bundle>,
+        configuration: Option<&UiImageConfiguration>,
+    ) -> Option<UiImage> {
+        let _ = (name, bundle, configuration);
+        platform.never()
+    }
+
+    /// `UIKit.UIImage.init(named:in:compatibleWith:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(named:in:compatibleWith:)")
+    )]
+    pub fn with_named_in_compatible_with(
+        platform: Platform,
+        name: &str,
+        bundle: Option<&Bundle>,
+        trait_collection: Option<&UiTraitCollection>,
+    ) -> Option<UiImage> {
+        let _ = (name, bundle, trait_collection);
+        platform.never()
+    }
+
+    /// `UIKit.UIImage.init(contentsOfFile:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(contentsOfFile:)"))]
+    pub fn with_contents_of_file(platform: Platform, path: &str) -> Option<UiImage> {
+        let _ = path;
+        platform.never()
     }
 }

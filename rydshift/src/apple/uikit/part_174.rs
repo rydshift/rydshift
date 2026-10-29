@@ -120,17 +120,6 @@ impl UiDocumentBrowserViewController {
         match self.absent {}
     }
 
-    /// `UIKit.UIDocumentBrowserViewController.init(nibName:bundle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
-    pub fn with_nib_name_bundle(
-        main: MainThread,
-        nib_name_or_nil: Option<&str>,
-        nib_bundle_or_nil: Option<&Bundle>,
-    ) -> UiDocumentBrowserViewController {
-        let _ = (nib_name_or_nil, nib_bundle_or_nil);
-        main.never()
-    }
-
     /// `UIKit.UIDocumentBrowserViewController.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
     pub fn with_coder(
@@ -222,3 +211,17 @@ pub trait UiDocumentBrowserViewControllerDelegate: Sized + 'static {}
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct UiDocumentBrowserViewControllerImportMode(pub usize);
+
+impl UiDocumentBrowserViewControllerImportMode {
+    /// `UIKit.UIDocumentBrowserViewController.ImportMode.none`.
+    pub const NONE: UiDocumentBrowserViewControllerImportMode =
+        UiDocumentBrowserViewControllerImportMode(0);
+
+    /// `UIKit.UIDocumentBrowserViewController.ImportMode.copy`.
+    pub const COPY: UiDocumentBrowserViewControllerImportMode =
+        UiDocumentBrowserViewControllerImportMode(1);
+
+    /// `UIKit.UIDocumentBrowserViewController.ImportMode.move`.
+    pub const MOVE: UiDocumentBrowserViewControllerImportMode =
+        UiDocumentBrowserViewControllerImportMode(2);
+}

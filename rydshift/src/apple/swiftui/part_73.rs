@@ -3,232 +3,228 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Path {
-    /// `SwiftUICore.Path.addCurve(to:control1:control2:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "addCurve(to:control1:control2:)")
-    )]
-    pub fn add_curve(&mut self, end: CgPoint, control_1: CgPoint, control_2: CgPoint) {
-        let _ = (end, control_1, control_2);
+impl LayoutSubviews {
+    /// `SwiftUI.LayoutSubviews.layoutDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutDirection"))]
+    pub fn layout_direction(&self) -> LayoutDirection {
         match self.absent {}
     }
 
-    /// `SwiftUICore.Path.closeSubpath()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "closeSubpath()"))]
-    pub fn close_subpath(&mut self) {
+    /// Sets `SwiftUI.LayoutSubviews.layoutDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutDirection", set))]
+    pub fn set_layout_direction(&mut self, value: LayoutDirection) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `SwiftUICore.Path.addRect(_:transform:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addRect(_:transform:)"))]
-    pub fn add_rect(&mut self, rect: CgRect, transform: CgAffineTransform) {
-        let _ = (rect, transform);
+    /// `SwiftUI.LayoutSubviews.startIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startIndex"))]
+    pub fn start_index(&self) -> isize {
         match self.absent {}
     }
 
-    /// `SwiftUICore.Path.addRoundedRect(in:cornerSize:style:transform:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "addRoundedRect(in:cornerSize:style:transform:)")
-    )]
-    pub fn add_rounded_rect_in_corner_size_style_transform(
-        &mut self,
-        rect: CgRect,
-        corner_size: CgSize,
-        style: RoundedCornerStyle,
-        transform: CgAffineTransform,
-    ) {
-        let _ = (rect, corner_size, style, transform);
+    /// `SwiftUI.LayoutSubviews.endIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endIndex"))]
+    pub fn end_index(&self) -> isize {
         match self.absent {}
     }
 
-    /// `SwiftUICore.Path.addRoundedRect(in:cornerRadii:style:transform:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "addRoundedRect(in:cornerRadii:style:transform:)")
-    )]
-    pub fn add_rounded_rect_in_corner_radii_style_transform(
-        &mut self,
-        rect: CgRect,
-        corner_radii: &RectangleCornerRadii,
-        style: RoundedCornerStyle,
-        transform: CgAffineTransform,
-    ) {
-        let _ = (rect, corner_radii, style, transform);
+    /// `SwiftUI.LayoutSubviews.subscript(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(subscript = "subscript(_:)"))]
+    pub fn get(&self, index: isize) -> LayoutSubview {
+        let _ = index;
         match self.absent {}
     }
+}
 
-    /// `SwiftUICore.Path.addEllipse(in:transform:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addEllipse(in:transform:)"))]
-    pub fn add_ellipse(&mut self, rect: CgRect, transform: CgAffineTransform) {
-        let _ = (rect, transform);
+/// `SwiftUI.LazyHGrid`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.LazyHGrid"))]
+pub struct LazyHGrid<Content: View> {
+    pub(crate) absent: Absent,
+    content: PhantomData<Content>,
+}
+
+impl<Content: View> Clone for LazyHGrid<Content> {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.content;
         match self.absent {}
     }
+}
 
-    /// `SwiftUICore.Path.addRects(_:transform:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addRects(_:transform:)"))]
-    pub fn add_rects(&mut self, rects: &[CgRect], transform: CgAffineTransform) {
-        let _ = (rects, transform);
-        match self.absent {}
+/// The platform's own conformance of `SwiftUI.LazyHGrid` to `SwiftUI.View`.
+impl<Content: View> View for LazyHGrid<Content> {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = (self.absent, self.content);
+        main.never::<SomeView>()
     }
+}
 
-    /// `SwiftUICore.Path.addLines(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addLines(_:)"))]
-    pub fn add_lines(&mut self, lines: &[CgPoint]) {
-        let _ = lines;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.Path.addRelativeArc(center:radius:startAngle:delta:transform:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "addRelativeArc(center:radius:startAngle:delta:transform:)")
-    )]
-    pub fn add_relative_arc(
-        &mut self,
-        center: CgPoint,
-        radius: f64,
-        start_angle: &Angle,
-        delta: &Angle,
-        transform: CgAffineTransform,
-    ) {
-        let _ = (center, radius, start_angle, delta, transform);
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.Path.addArc(center:radius:startAngle:endAngle:clockwise:transform:)`.
+impl<Content: View> LazyHGrid<Content> {
+    /// `SwiftUI.LazyHGrid.init(rows:alignment:spacing:pinnedViews:content:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            method = "addArc(center:radius:startAngle:endAngle:clockwise:transform:)"
+            init = "init(rows:alignment:spacing:pinnedViews:content:)",
+            builder = "content",
+            measured = "spacing"
         )
     )]
-    pub fn add_arc_center_radius_start_angle_end_angle_clockwise_transform(
-        &mut self,
-        center: CgPoint,
-        radius: f64,
-        start_angle: &Angle,
-        end_angle: &Angle,
-        clockwise: bool,
-        transform: CgAffineTransform,
-    ) {
-        let _ = (center, radius, start_angle, end_angle, clockwise, transform);
-        match self.absent {}
+    pub fn with_rows_alignment_spacing_pinned_views_content(
+        platform: Platform,
+        rows: &[&GridItem],
+        alignment: &VerticalAlignment,
+        spacing: Option<f64>,
+        pinned_views: &PinnedScrollableViews,
+        content: Content,
+    ) -> LazyHGrid<Content> {
+        let _ = (rows, alignment, spacing, pinned_views, content);
+        platform.never()
     }
 }
 
-impl Path {
-    /// `SwiftUICore.Path.addArc(tangent1End:tangent2End:radius:transform:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "addArc(tangent1End:tangent2End:radius:transform:)")
-    )]
-    pub fn add_arc_tangent1_end_tangent2_end_radius_transform(
-        &mut self,
-        tangent_1_end: CgPoint,
-        tangent_2_end: CgPoint,
-        radius: f64,
-        transform: CgAffineTransform,
-    ) {
-        let _ = (tangent_1_end, tangent_2_end, radius, transform);
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.Path.addPath(_:transform:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addPath(_:transform:)"))]
-    pub fn add_path(&mut self, path: &Path, transform: CgAffineTransform) {
-        let _ = (path, transform);
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.Path.currentPoint`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentPoint"))]
-    pub fn current_point(&self) -> Option<CgPoint> {
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.Path.normalized(eoFill:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "normalized(eoFill:)"))]
-    pub fn normalized(&self, eo_fill: bool) -> Path {
-        let _ = eo_fill;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.Path.intersection(_:eoFill:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "intersection(_:eoFill:)"))]
-    pub fn intersection(&self, other: &Path, eo_fill: bool) -> Path {
-        let _ = (other, eo_fill);
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.Path.union(_:eoFill:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "union(_:eoFill:)"))]
-    pub fn union_(&self, other: &Path, eo_fill: bool) -> Path {
-        let _ = (other, eo_fill);
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.Path.subtracting(_:eoFill:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "subtracting(_:eoFill:)"))]
-    pub fn subtracting(&self, other: &Path, eo_fill: bool) -> Path {
-        let _ = (other, eo_fill);
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.Path.symmetricDifference(_:eoFill:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "symmetricDifference(_:eoFill:)")
-    )]
-    pub fn symmetric_difference(&self, other: &Path, eo_fill: bool) -> Path {
-        let _ = (other, eo_fill);
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.Path.lineIntersection(_:eoFill:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "lineIntersection(_:eoFill:)"))]
-    pub fn line_intersection(&self, other: &Path, eo_fill: bool) -> Path {
-        let _ = (other, eo_fill);
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.Path.lineSubtraction(_:eoFill:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "lineSubtraction(_:eoFill:)"))]
-    pub fn line_subtraction(&self, other: &Path, eo_fill: bool) -> Path {
-        let _ = (other, eo_fill);
-        match self.absent {}
-    }
-}
-
-impl Path {
-    /// `SwiftUICore.Path.applying(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "applying(_:)"))]
-    pub fn applying(&self, transform: CgAffineTransform) -> Path {
-        let _ = transform;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.Path.offsetBy(dx:dy:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "offsetBy(dx:dy:)"))]
-    pub fn offset_by(&self, dx: f64, dy: f64) -> Path {
-        let _ = (dx, dy);
-        match self.absent {}
-    }
-}
-
-/// `SwiftUI.PencilDoubleTapGestureValue`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.PencilDoubleTapGestureValue")
-)]
-pub struct PencilDoubleTapGestureValue {
+/// `SwiftUI.LazyHStack`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.LazyHStack"))]
+pub struct LazyHStack<Content: View> {
     pub(crate) absent: Absent,
+    content: PhantomData<Content>,
 }
 
-impl Clone for PencilDoubleTapGestureValue {
+impl<Content: View> Clone for LazyHStack<Content> {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.content;
         match self.absent {}
     }
+}
+
+/// The platform's own conformance of `SwiftUI.LazyHStack` to `SwiftUI.View`.
+impl<Content: View> View for LazyHStack<Content> {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = (self.absent, self.content);
+        main.never::<SomeView>()
+    }
+}
+
+impl<Content: View> LazyHStack<Content> {
+    /// `SwiftUI.LazyHStack.init(alignment:spacing:pinnedViews:content:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(alignment:spacing:pinnedViews:content:)",
+            builder = "content",
+            measured = "spacing"
+        )
+    )]
+    pub fn with_alignment_spacing_pinned_views_content(
+        platform: Platform,
+        alignment: &VerticalAlignment,
+        spacing: Option<f64>,
+        pinned_views: &PinnedScrollableViews,
+        content: Content,
+    ) -> LazyHStack<Content> {
+        let _ = (alignment, spacing, pinned_views, content);
+        platform.never()
+    }
+}
+
+/// `SwiftUI.LazyVGrid`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.LazyVGrid"))]
+pub struct LazyVGrid<Content: View> {
+    pub(crate) absent: Absent,
+    content: PhantomData<Content>,
+}
+
+impl<Content: View> Clone for LazyVGrid<Content> {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.content;
+        match self.absent {}
+    }
+}
+
+/// The platform's own conformance of `SwiftUI.LazyVGrid` to `SwiftUI.View`.
+impl<Content: View> View for LazyVGrid<Content> {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = (self.absent, self.content);
+        main.never::<SomeView>()
+    }
+}
+
+impl<Content: View> LazyVGrid<Content> {
+    /// `SwiftUI.LazyVGrid.init(columns:alignment:spacing:pinnedViews:content:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(columns:alignment:spacing:pinnedViews:content:)",
+            builder = "content",
+            measured = "spacing"
+        )
+    )]
+    pub fn with_columns_alignment_spacing_pinned_views_content(
+        platform: Platform,
+        columns: &[&GridItem],
+        alignment: &HorizontalAlignment,
+        spacing: Option<f64>,
+        pinned_views: &PinnedScrollableViews,
+        content: Content,
+    ) -> LazyVGrid<Content> {
+        let _ = (columns, alignment, spacing, pinned_views, content);
+        platform.never()
+    }
+}
+
+/// `SwiftUI.LazyVStack`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.LazyVStack"))]
+pub struct LazyVStack<Content: View> {
+    pub(crate) absent: Absent,
+    content: PhantomData<Content>,
+}
+
+impl<Content: View> Clone for LazyVStack<Content> {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.content;
+        match self.absent {}
+    }
+}
+
+/// The platform's own conformance of `SwiftUI.LazyVStack` to `SwiftUI.View`.
+impl<Content: View> View for LazyVStack<Content> {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = (self.absent, self.content);
+        main.never::<SomeView>()
+    }
+}
+
+impl<Content: View> LazyVStack<Content> {
+    /// `SwiftUI.LazyVStack.init(alignment:spacing:pinnedViews:content:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(alignment:spacing:pinnedViews:content:)",
+            builder = "content",
+            measured = "spacing"
+        )
+    )]
+    pub fn with_alignment_spacing_pinned_views_content(
+        platform: Platform,
+        alignment: &HorizontalAlignment,
+        spacing: Option<f64>,
+        pinned_views: &PinnedScrollableViews,
+        content: Content,
+    ) -> LazyVStack<Content> {
+        let _ = (alignment, spacing, pinned_views, content);
+        platform.never()
+    }
+}
+
+/// `SwiftUI.LegibilityWeight`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "SwiftUI.LegibilityWeight"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum LegibilityWeight {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "regular"))]
+    Regular,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bold"))]
+    Bold,
 }

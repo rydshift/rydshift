@@ -6,7 +6,7 @@ import { chooseTypes, rawCandidates } from "./plan.ts";
 const text = (spelling: string): Fragment => ({ kind: "text", spelling, precise: null });
 
 function symbol(kind: string, precise: string, path: string[], fragments: Fragment[] = []): Symbol {
-	return { kind, precise, path, fragments, parameters: null, returns: null, availability: [], access: "public", extended: null, generic: false, generics: { parameters: [], constraints: [] } };
+	return { kind, precise, path, fragments, parameters: null, returns: null, availability: [], access: "public", extended: null, generics: { parameters: [], constraints: [] } };
 }
 
 const field = (precise: string, path: string[], type: Fragment): Symbol =>
@@ -31,14 +31,14 @@ const graph: Graph = {
 		symbol("swift.struct", "c:@T@CGPDFArrayRef", ["CGPDFArrayRef"]),
 	],
 	relationships: [
-		{ kind: "inheritsFrom", source: "c:objc(cs)NSButtonish", target: "c:objc(cs)NSResponderish" },
-		{ kind: "memberOf", source: "c:@E@NSOrder@NSOrderedSame", target: "c:@E@NSOrder" },
-		{ kind: "memberOf", source: "c:@E@NSOptions@NSOptionsLoud", target: "c:@E@NSOptions" },
-		{ kind: "conformsTo", source: "c:@E@NSOptions", target: "s:s9OptionSetP" },
-		{ kind: "memberOf", source: "c:@S@_NSRange@FI@location", target: "c:@S@_NSRange" },
-		{ kind: "memberOf", source: "c:@S@_NSRange@FI@length", target: "c:@S@_NSRange" },
-		{ kind: "memberOf", source: "s:10Foundation5StyleO5plainyA2CmF", target: "s:10Foundation5StyleO" },
-		{ kind: "conformsTo", source: "c:@T@NSNotificationName", target: "s:SY" },
+		{ kind: "inheritsFrom", source: "c:objc(cs)NSButtonish", target: "c:objc(cs)NSResponderish", constraints: [] },
+		{ kind: "memberOf", source: "c:@E@NSOrder@NSOrderedSame", target: "c:@E@NSOrder", constraints: [] },
+		{ kind: "memberOf", source: "c:@E@NSOptions@NSOptionsLoud", target: "c:@E@NSOptions", constraints: [] },
+		{ kind: "conformsTo", source: "c:@E@NSOptions", target: "s:s9OptionSetP", constraints: [] },
+		{ kind: "memberOf", source: "c:@S@_NSRange@FI@location", target: "c:@S@_NSRange", constraints: [] },
+		{ kind: "memberOf", source: "c:@S@_NSRange@FI@length", target: "c:@S@_NSRange", constraints: [] },
+		{ kind: "memberOf", source: "s:10Foundation5StyleO5plainyA2CmF", target: "s:10Foundation5StyleO", constraints: [] },
+		{ kind: "conformsTo", source: "c:@T@NSNotificationName", target: "s:SY", constraints: [] },
 	],
 };
 
@@ -63,12 +63,12 @@ describe("plan", () => {
 		expect(kinds.Options).toMatchObject({ kind: "raw", options: true, rawType: "usize", constants: [{ rust: "LOUD" }] });
 		expect(kinds.NsRange).toMatchObject({ kind: "record", fields: [{ rust: "location", type: { rust: "isize" } }, { rust: "length", type: { rust: "isize" } }] });
 		expect(kinds.Style).toEqual({ kind: "cases", cases: [{ swift: "plain", rust: "Plain" }] });
-		expect(kinds.Url).toEqual({ kind: "structure" });
+		expect(kinds.Url).toEqual({ kind: "structure", parameters: [], conformances: [] });
 	});
 
 	it("binds a typed enumeration as a structure, and no other typedef of C's", () => {
 		const { types, skipped } = chooseTypes(model, { values: new Map(), rawTypes: new Map() });
-		expect(types.get("c:@T@NSNotificationName")?.kind).toEqual({ kind: "structure" });
+		expect(types.get("c:@T@NSNotificationName")?.kind).toEqual({ kind: "structure", parameters: [], conformances: [] });
 		expect(types.has("c:@T@CGPDFArrayRef")).toBe(false);
 		expect(skipped).toContainEqual({ what: "Foundation.CGPDFArrayRef", reason: "a typedef of C's that is no typed enumeration" });
 	});

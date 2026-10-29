@@ -162,6 +162,48 @@ impl UiWindowSceneGeometryPreferencesMac {
     }
 }
 
+/// `any UIKit.UIWindowScenePlacement`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIWindowScenePlacement")
+)]
+pub struct AnyUiWindowScenePlacement {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyUiWindowScenePlacement {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyUiWindowScenePlacement {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiWindowScenePlacement) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUiWindowScenePlacement {
+    /// An object that conforms to `UIKit.UIWindowScenePlacement` by `value`'s impl of `UiWindowScenePlacement`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiWindowScenePlacement>(main: MainThread, value: T) -> AnyUiWindowScenePlacement {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `UIKit.UIWindowScenePlacement`, which a type conforms to through an adapter: `AnyUiWindowScenePlacement::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "UIKit.UIWindowScenePlacement")
+)]
+pub trait UiWindowScenePlacement: Sized + 'static {}
+
 /// `UIKit.UIWindowSceneProminentPlacement`.
 #[cfg_attr(
     rydshift,
@@ -174,50 +216,6 @@ pub struct UiWindowSceneProminentPlacement {
 impl Clone for UiWindowSceneProminentPlacement {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiWindowSceneProminentPlacement {
-    /// `UIKit.UIWindowSceneProminentPlacement.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiWindowSceneProminentPlacement {
-        platform.never()
-    }
-
-    /// `UIKit.UIWindowSceneProminentPlacement.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIWindowSceneStandardPlacement`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIWindowSceneStandardPlacement")
-)]
-pub struct UiWindowSceneStandardPlacement {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiWindowSceneStandardPlacement {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiWindowSceneStandardPlacement {
-    /// `UIKit.UIWindowSceneStandardPlacement.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiWindowSceneStandardPlacement {
-        platform.never()
-    }
-
-    /// `UIKit.UIWindowSceneStandardPlacement.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 }

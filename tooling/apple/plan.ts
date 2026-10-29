@@ -7,6 +7,7 @@ import { mapType, type Bound, type Mapped, parseType } from "./types.ts";
 import { newerThanBaseline } from "./tokens.ts";
 import { typeName, memberName } from "../bindings/names.ts";
 import { KNOWN } from "./known.ts";
+import { type Builder, builderTypes, type Conformance, conformancesOf, type DirectRequirement, directOf, opaqueName } from "./direct.ts";
 
 export type RustModule = "core_graphics" | "foundation" | "swiftui" | "appkit" | "uikit";
 
@@ -37,16 +38,25 @@ export const RUST_MODULES: readonly ModuleConfig[] = [
 export type Field = { readonly swift: string; readonly rust: string; readonly type: Mapped; readonly holds: string | null };
 export type Constant = { readonly precise: string; readonly swift: string; readonly rust: string; readonly availability: Availability };
 export type Case = { readonly swift: string; readonly rust: string };
+/** A type's generic parameter, by its name in both languages, and the protocol a trait stands for
+ * that holds it, where one does. */
+export type TypeParameter = { readonly name: string; readonly bound: string | null };
 
 export type Kind =
 	| { readonly kind: "class"; readonly mainActor: boolean; readonly superclass: string | null }
 	/** A protocol of Objective-C's: `any` of it is a handle, and a trait stands for it, which a type
 	 * of Rust's conforms to through an adapter, an object of the main actor's. */
 	| { readonly kind: "protocol"; readonly mainActor: boolean }
-	| { readonly kind: "structure" }
+	/** A protocol of Swift's that a type conforms to itself: a trait whose requirements are the
+	 * protocol's, with an opaque type, `some` of it, which only Swift knows the type of. */
+	| { readonly kind: "direct"; readonly mainActor: boolean; readonly requirements: readonly DirectRequirement[]; readonly builder: Builder | null }
+	/** A structure, generic over `parameters`, and the traits of the protocols it conforms to. */
+	| { readonly kind: "structure"; readonly parameters: readonly TypeParameter[]; readonly conformances: readonly Conformance[] }
 	| { readonly kind: "raw"; readonly options: boolean; readonly constants: readonly Constant[]; readonly rawType: string }
 	| { readonly kind: "cases"; readonly cases: readonly Case[] }
-	| { readonly kind: "record"; readonly fields: readonly Field[] };
+	| { readonly kind: "record"; readonly fields: readonly Field[] }
+	/** Swift's own text as a value of Swift's, which converts to Rust's and back. */
+	| { readonly kind: "text" };
 
 export type BoundType = {
 	readonly precise: string;
@@ -79,9 +89,18 @@ export function rustModule(module: string, path: readonly string[]): RustModule 
 	return null;
 }
 
+/** The modules that are an implementation detail of another, which a client imports and names
+ * what they declare by: SwiftUICore's types are SwiftUI's. */
+const IMPLEMENTED_BY: Readonly<Record<string, string>> = { SwiftUICore: "SwiftUI" };
+
+/** The module a client names what `module` declares by. */
+export function clientModule(module: string): string {
+	return IMPLEMENTED_BY[module] ?? module;
+}
+
 /** A declaration's path as Swift writes it. */
 export function swiftPath(declaration: Declaration): string {
-	return [declaration.home, ...declaration.path].join(".");
+	return [clientModule(declaration.home), ...declaration.path].join(".");
 }
 
 const OPTION_SET = "s:s9OptionSetP";
@@ -175,8 +194,13 @@ function kindOf(model: Model, declaration: Declaration, raw: RawRead): Kind | st
 	switch (declaration.kind) {
 		case "swift.class":
 			return { kind: "class", mainActor: isMainActor(model, declaration), superclass: model.superclasses.get(declaration.precise) ?? null };
-		case "swift.protocol":
-			return { kind: "protocol", mainActor: isMainActor(model, declaration) };
+		case "swift.protocol": {
+			const direct = directOf(model, declaration);
+			if (direct === null) return { kind: "protocol", mainActor: isMainActor(model, declaration) };
+			if (typeof direct === "string") return direct;
+			// The builder is read once the types its blocks give are chosen.
+			return { kind: "direct", mainActor: isMainActor(model, declaration), requirements: direct.requirements, builder: null };
+		}
 		case "swift.enum": {
 			const cases = members(model, declaration.precise, "swift.enum.case").filter((member) => !member.deprecated);
 			if (cases.some((member) => member.fragments.some((fragment) => fragment.kind === "text" && fragment.spelling.includes("(")))) return "an enum whose cases hold values";
@@ -191,11 +215,29 @@ function kindOf(model: Model, declaration: Declaration, raw: RawRead): Kind | st
 			// A typed enumeration (`NSNotification.Name`) is a structure over its raw value, which
 			// its constants and `init(rawValue:)` make; a typedef that is not one may be a borrow.
 			if (bare(declaration.precise).startsWith("c:@T@") && !(model.conformances.get(declaration.precise)?.has(RAW_REPRESENTABLE) ?? false)) return "a typedef of C's that is no typed enumeration";
-			return { kind: "structure" };
+			const parameters = typeParameters(declaration);
+			if (typeof parameters === "string") return parameters;
+			return { kind: "structure", parameters, conformances: [] };
 		}
 		default:
 			return `a ${declaration.kind}`;
 	}
+}
+
+/** A structure's generic parameters, each held to nothing or to one protocol of Swift's, which
+ * its trait stands for once it is chosen. */
+function typeParameters(declaration: Declaration): TypeParameter[] | string {
+	const parameters: TypeParameter[] = [];
+	for (const parameter of declaration.generics.parameters) {
+		const held = declaration.generics.constraints.filter((constraint) => constraint.lhs === parameter.name);
+		const [bound] = held;
+		if (held.length > 1 || (bound !== undefined && (bound.kind !== "conformance" || bound.rhsPrecise === null || !bound.rhsPrecise.startsWith("s:")))) {
+			return `generic over \`${parameter.name}\`, held to ${held.map((constraint) => `\`${constraint.rhs}\``).join(" and ")}`;
+		}
+		parameters.push({ name: parameter.name, bound: bound?.rhsPrecise ?? null });
+	}
+	if (declaration.generics.constraints.some((constraint) => !parameters.some((parameter) => parameter.name === constraint.lhs))) return "generic, with a constraint of no parameter of its own";
+	return parameters;
 }
 
 function constantOf(member: Declaration): Constant {
@@ -218,8 +260,7 @@ export function chooseTypes(model: Model, raw: RawRead): { types: Map<string, Bo
 		names.set(`${known.module}::${known.rust}`, known.swift);
 	}
 	for (const declaration of model.declarations.values()) {
-		const objectiveProtocol = declaration.kind === "swift.protocol" && declaration.precise.includes("c:objc(pl)");
-		if (declaration.kind !== "swift.class" && declaration.kind !== "swift.struct" && declaration.kind !== "swift.enum" && !objectiveProtocol) continue;
+		if (declaration.kind !== "swift.class" && declaration.kind !== "swift.struct" && declaration.kind !== "swift.enum" && declaration.kind !== "swift.protocol") continue;
 		const module = rustModule(declaration.module, declaration.path);
 		if (module === null || !isPublic(declaration)) continue;
 		const what = swiftPath(declaration);
@@ -228,7 +269,8 @@ export function chooseTypes(model: Model, raw: RawRead): { types: Map<string, Bo
 			skip("deprecated");
 			continue;
 		}
-		if (declaration.generic) {
+		// A structure generic over views is bound with its parameters.
+		if (declaration.generic && declaration.kind !== "swift.struct") {
 			skip("generic");
 			continue;
 		}
@@ -245,13 +287,13 @@ export function chooseTypes(model: Model, raw: RawRead): { types: Map<string, Bo
 		}
 		// A value is converted where it crosses, which names its type: it is wherever its module is.
 		const modulePlatforms = EXTRACTED.find((extracted) => extracted.module === declaration.module)?.on ?? PLATFORMS;
-		if (kind.kind !== "class" && kind.kind !== "structure" && kind.kind !== "protocol" && modulePlatforms.some((platform) => present[platform].kind === "never")) {
+		if (kind.kind !== "class" && kind.kind !== "structure" && kind.kind !== "protocol" && kind.kind !== "direct" && modulePlatforms.some((platform) => present[platform].kind === "never")) {
 			skip("a value of a type not wherever its module is");
 			continue;
 		}
 		const rust = declaration.path.map(typeName).join("");
-		// A protocol is named twice: its trait, and the handle of `any` of it.
-		const named = kind.kind === "protocol" ? [rust, existentialName(rust)] : [rust];
+		// A protocol is named twice: its trait, and the handle of `any` of it, or its opaque type.
+		const named = kind.kind === "protocol" ? [rust, existentialName(rust)] : kind.kind === "direct" ? [rust, opaqueName(rust)] : [rust];
 		const clash = named.flatMap((name) => names.get(`${module}::${name}`) ?? []).at(0);
 		if (clash !== undefined) {
 			skip(`named \`${rust}\` in Rust, as \`${clash}\` is`);
@@ -261,7 +303,33 @@ export function chooseTypes(model: Model, raw: RawRead): { types: Map<string, Bo
 		types.set(declaration.precise, { precise: declaration.precise, rust, module, swift: what, presence: present, kind });
 	}
 	recordFields(model, types, skipped);
+	conformed(model, types, skipped);
 	return { types, skipped };
+}
+
+/** What each protocol a trait stands for has of its parameters' and builder's types, which are
+ * chosen with it: a structure generic over a protocol no trait stands for is no type a binding
+ * names, a builder whose blocks give types not bound makes nothing of Rust's, and each structure
+ * conforms to the protocols traits stand for that the graphs say it does. */
+function conformed(model: Model, types: Map<string, BoundType>, skipped: Skip[]): void {
+	for (const type of types.values()) {
+		if (type.kind.kind !== "structure") continue;
+		const unbound = type.kind.parameters.find((parameter) => parameter.bound !== null && types.get(parameter.bound)?.kind.kind !== "direct");
+		if (unbound === undefined) continue;
+		types.delete(type.precise);
+		skipped.push({ what: type.swift, reason: `generic over \`${unbound.name}\`, held to a protocol no trait stands for` });
+	}
+	for (const type of types.values()) {
+		if (type.kind.kind !== "direct") continue;
+		const declaration = model.declarations.get(type.precise);
+		const named = declaration === undefined ? null : directOf(model, declaration);
+		const made = named === null || typeof named === "string" || named.builder === null ? null : builderTypes(model, named.builder, types);
+		types.set(type.precise, { ...type, kind: { ...type.kind, builder: made } });
+	}
+	for (const type of types.values()) {
+		if (type.kind.kind !== "structure") continue;
+		types.set(type.precise, { ...type, kind: { ...type.kind, conformances: conformancesOf(model, type, types, skipped) } });
+	}
 }
 
 /** The handle of `any` of the protocol whose trait is `rust`. */
@@ -273,8 +341,10 @@ export function existentialName(rust: string): string {
 export function boundOf(types: ReadonlyMap<string, BoundType>, precise: string): Bound | null {
 	const type = types.get(precise);
 	if (type === undefined) return null;
-	if (type.kind.kind === "protocol") return { rust: existentialName(type.rust), swift: `any ${type.swift}`, handle: true, class: true };
-	return { rust: type.rust, swift: type.swift, handle: type.kind.kind === "class" || type.kind.kind === "structure", class: type.kind.kind === "class" };
+	if (type.kind.kind === "protocol") return { rust: existentialName(type.rust), swift: `any ${type.swift}`, handle: true, class: true, opaque: false, parameters: 0 };
+	if (type.kind.kind === "direct") return { rust: opaqueName(type.rust), swift: `some ${type.swift}`, handle: false, class: false, opaque: true, parameters: 0 };
+	const parameters = type.kind.kind === "structure" ? type.kind.parameters.length : 0;
+	return { rust: type.rust, swift: type.swift, handle: type.kind.kind === "class" || type.kind.kind === "structure", class: type.kind.kind === "class", opaque: false, parameters };
 }
 
 /** A structure of C's is a record where each of its fields crosses as a value, and otherwise a
@@ -314,7 +384,7 @@ function recordFields(model: Model, types: Map<string, BoundType>, skipped: Skip
 			if (type.kind.kind !== "record") continue;
 			const held = type.kind.fields.find((field) => field.holds !== null && types.get(field.holds)?.kind.kind === "structure");
 			if (held === undefined) continue;
-			types.set(type.precise, { ...type, kind: { kind: "structure" } });
+			types.set(type.precise, { ...type, kind: { kind: "structure", parameters: [], conformances: [] } });
 			skipped.push({ what: type.swift, reason: `a handle, not a record: its field \`${held.swift}\` is a handle` });
 			changed = true;
 		}

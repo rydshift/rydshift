@@ -4,6 +4,73 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsDocumentController {
+    /// `AppKit.NSDocumentController.shared`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
+    pub fn shared(main: MainThread) -> NsDocumentController {
+        main.never()
+    }
+
+    /// `AppKit.NSDocumentController.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsDocumentController {
+        main.never()
+    }
+
+    /// `AppKit.NSDocumentController.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsDocumentController> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSDocumentController.documents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documents"))]
+    pub fn documents(&self) -> Vec<NsDocument> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.currentDocument`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentDocument"))]
+    pub fn current_document(&self) -> Option<NsDocument> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.currentDirectory`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentDirectory"))]
+    pub fn current_directory(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.document(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "document(for:)"))]
+    pub fn document_for_url(&self, url: &Url) -> Option<NsDocument> {
+        let _ = url;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.document(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "document(for:)"))]
+    pub fn document_for_ns_window(&self, window: &NsWindow) -> Option<NsDocument> {
+        let _ = window;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.addDocument(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addDocument(_:)"))]
+    pub fn add_document(&self, document: &NsDocument) {
+        let _ = document;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.removeDocument(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeDocument(_:)"))]
+    pub fn remove_document(&self, document: &NsDocument) {
+        let _ = document;
+        match self.absent {}
+    }
+}
+
+impl NsDocumentController {
     /// `AppKit.NSDocumentController.newDocument(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "newDocument(_:)"))]
     pub fn new_document(&self, sender: Option<&NsObject>) {
@@ -114,87 +181,6 @@ impl NsDocumentController {
         type_name: &str,
     ) -> Result<NsDocument, Error> {
         let _ = (url_or_nil, contents_url, type_name);
-        match self.absent {}
-    }
-}
-
-impl NsDocumentController {
-    /// `AppKit.NSDocumentController.autosavingDelay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosavingDelay"))]
-    pub fn autosaving_delay(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDocumentController.autosavingDelay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosavingDelay", set))]
-    pub fn set_autosaving_delay(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.saveAllDocuments(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "saveAllDocuments(_:)"))]
-    pub fn save_all_documents(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.hasEditedDocuments`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasEditedDocuments"))]
-    pub fn has_edited_documents(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.duplicateDocument(withContentsOf:copying:displayName:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "duplicateDocument(withContentsOf:copying:displayName:)",
-            throws
-        )
-    )]
-    pub fn duplicate_document(
-        &self,
-        url: &Url,
-        duplicate_by_copying: bool,
-        display_name_or_nil: Option<&str>,
-    ) -> Result<NsDocument, Error> {
-        let _ = (url, duplicate_by_copying, display_name_or_nil);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.allowsAutomaticShareMenu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsAutomaticShareMenu"))]
-    pub fn allows_automatic_share_menu(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.standardShareMenuItem()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "standardShareMenuItem()"))]
-    pub fn standard_share_menu_item(&self) -> NsMenuItem {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.maximumRecentDocumentCount`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "maximumRecentDocumentCount")
-    )]
-    pub fn maximum_recent_document_count(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.clearRecentDocuments(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "clearRecentDocuments(_:)"))]
-    pub fn clear_recent_documents(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.noteNewRecentDocument(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "noteNewRecentDocument(_:)"))]
-    pub fn note_new_recent_document(&self, document: &NsDocument) {
-        let _ = document;
         match self.absent {}
     }
 }

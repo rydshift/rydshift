@@ -39,20 +39,24 @@ export type Symbol = {
 	readonly access: string;
 	/** The module of the type an extension declares it in. */
 	readonly extended: string | null;
-	/** Whether it has generic parameters or constraints of its own or of what it is in. */
-	readonly generic: boolean;
-	/** Its generic parameters and constraints, and those of the extension that declares it. */
+	/** Its generic parameters and constraints and those of what it is in, and those of the
+	 * extension that declares it. */
 	readonly generics: Generics;
 };
 
 /** A constraint of a generic declaration: `Content : View`, or `Value == Int`. */
 export type Constraint = { readonly kind: string; readonly lhs: string; readonly rhs: string; readonly rhsPrecise: string | null };
 
-/** What a declaration is generic over: its own parameters, and what its parameters and those of
- * what it is in are held to. */
-export type Generics = { readonly parameters: readonly string[]; readonly constraints: readonly Constraint[] };
+/** A generic parameter, and how deep the declaration that declares it is: a type's are 0, and
+ * its members' own 1. */
+export type GenericParameter = { readonly name: string; readonly depth: number };
 
-export type Relationship = { readonly kind: string; readonly source: string; readonly target: string };
+/** What a declaration is generic over: its parameters and those of what it is in, and what they
+ * are held to. */
+export type Generics = { readonly parameters: readonly GenericParameter[]; readonly constraints: readonly Constraint[] };
+
+/** How two symbols relate, and what a conditional conformance holds its type's parameters to. */
+export type Relationship = { readonly kind: string; readonly source: string; readonly target: string; readonly constraints: readonly Constraint[] };
 
 export type Graph = {
 	/** The module that declares what the graph has. */
@@ -110,6 +114,19 @@ function availability(value: unknown, what: string): Availability[] {
 	});
 }
 
+function constraints(value: unknown, what: string): Constraint[] {
+	return list(value ?? [], what).map((entry, index) => {
+		const constraint = record(entry, `${what}[${index}]`);
+		const rhsPrecise = constraint.rhsPrecise;
+		return {
+			kind: text(constraint.kind, `${what}[${index}].kind`),
+			lhs: text(constraint.lhs, `${what}[${index}].lhs`),
+			rhs: text(constraint.rhs, `${what}[${index}].rhs`),
+			rhsPrecise: typeof rhsPrecise === "string" ? rhsPrecise : null,
+		};
+	});
+}
+
 function symbol(value: unknown, what: string): Symbol {
 	const fields = record(value, what);
 	const identifier = record(fields.identifier, `${what}.identifier`);
@@ -133,19 +150,14 @@ function symbol(value: unknown, what: string): Symbol {
 		availability: availability(fields.availability, `${precise}.availability`),
 		access: text(fields.accessLevel, `${precise}.accessLevel`),
 		extended: typeof extension?.extendedModule === "string" ? extension.extendedModule : null,
-		generic: generics !== null || extensionConstraints.length > 0,
 		generics: {
-			parameters: generics === null ? [] : list(generics.parameters ?? [], `${precise}.swiftGenerics.parameters`).map((entry, index) => text(record(entry, `${precise}.swiftGenerics.parameters[${index}]`).name, `${precise}.swiftGenerics.parameters[${index}].name`)),
-			constraints: [...(generics === null ? [] : list(generics.constraints ?? [], `${precise}.swiftGenerics.constraints`)), ...extensionConstraints].map((entry, index) => {
-				const constraint = record(entry, `${precise}.constraints[${index}]`);
-				const rhsPrecise = constraint.rhsPrecise;
-				return {
-					kind: text(constraint.kind, `${precise}.constraints[${index}].kind`),
-					lhs: text(constraint.lhs, `${precise}.constraints[${index}].lhs`),
-					rhs: text(constraint.rhs, `${precise}.constraints[${index}].rhs`),
-					rhsPrecise: typeof rhsPrecise === "string" ? rhsPrecise : null,
-				};
+			parameters: generics === null ? [] : list(generics.parameters ?? [], `${precise}.swiftGenerics.parameters`).map((entry, index) => {
+				const parameter = record(entry, `${precise}.swiftGenerics.parameters[${index}]`);
+				const depth = parameter.depth;
+				if (typeof depth !== "number") throw new Error(`${precise}.swiftGenerics.parameters[${index}].depth is not a number`);
+				return { name: text(parameter.name, `${precise}.swiftGenerics.parameters[${index}].name`), depth };
 			}),
+			constraints: constraints([...(generics === null ? [] : list(generics.constraints ?? [], `${precise}.swiftGenerics.constraints`)), ...extensionConstraints], `${precise}.constraints`),
 		},
 	};
 }
@@ -163,6 +175,7 @@ export function parseGraph(json: string, file: string): Graph {
 				kind: text(relation.kind, `${file}.relationships[${index}].kind`),
 				source: text(relation.source, `${file}.relationships[${index}].source`),
 				target: text(relation.target, `${file}.relationships[${index}].target`),
+				constraints: constraints(relation.swiftConstraints, `${file}.relationships[${index}].swiftConstraints`),
 			};
 		}),
 	};

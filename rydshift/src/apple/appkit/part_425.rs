@@ -4,232 +4,223 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsTableView {
-    /// `AppKit.NSTableView.clickedColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clickedColumn"))]
-    pub fn clicked_column(&self) -> isize {
+    /// `AppKit.NSTableView.usesAlternatingRowBackgroundColors`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "usesAlternatingRowBackgroundColors")
+    )]
+    pub fn uses_alternating_row_background_colors(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.clickedRow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clickedRow"))]
-    pub fn clicked_row(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.sortDescriptors`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sortDescriptors"))]
-    pub fn sort_descriptors(&self) -> Vec<NsSortDescriptor> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableView.sortDescriptors`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sortDescriptors", set))]
-    pub fn set_sort_descriptors(&self, value: &[&NsSortDescriptor]) {
+    /// Sets `AppKit.NSTableView.usesAlternatingRowBackgroundColors`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "usesAlternatingRowBackgroundColors", set)
+    )]
+    pub fn set_uses_alternating_row_background_colors(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.setIndicatorImage(_:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setIndicatorImage(_:in:)"))]
-    pub fn set_indicator_image(&self, image: Option<&NsImage>, table_column: &NsTableColumn) {
-        let _ = (image, table_column);
+    /// `AppKit.NSTableView.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> NsColor {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.indicatorImage(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indicatorImage(in:)"))]
-    pub fn indicator_image(&self, table_column: &NsTableColumn) -> Option<NsImage> {
+    /// Sets `AppKit.NSTableView.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&self, value: &NsColor) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.gridColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gridColor"))]
+    pub fn grid_color(&self) -> NsColor {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTableView.gridColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gridColor", set))]
+    pub fn set_grid_color(&self, value: &NsColor) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.rowSizeStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowSizeStyle"))]
+    pub fn row_size_style(&self) -> NsTableViewRowSizeStyle {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTableView.rowSizeStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowSizeStyle", set))]
+    pub fn set_row_size_style(&self, value: NsTableViewRowSizeStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.effectiveRowSizeStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "effectiveRowSizeStyle"))]
+    pub fn effective_row_size_style(&self) -> NsTableViewRowSizeStyle {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.rowHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowHeight"))]
+    pub fn row_height(&self) -> f64 {
+        match self.absent {}
+    }
+}
+
+impl NsTableView {
+    /// Sets `AppKit.NSTableView.rowHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowHeight", set))]
+    pub fn set_row_height(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.noteHeightOfRows(withIndexesChanged:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "noteHeightOfRows(withIndexesChanged:)")
+    )]
+    pub fn note_height_of_rows(&self, index_set: &IndexSet) {
+        let _ = index_set;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.tableColumns`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableColumns"))]
+    pub fn table_columns(&self) -> Vec<NsTableColumn> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.numberOfColumns`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfColumns"))]
+    pub fn number_of_columns(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.numberOfRows`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfRows"))]
+    pub fn number_of_rows(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.addTableColumn(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addTableColumn(_:)"))]
+    pub fn add_table_column(&self, table_column: &NsTableColumn) {
         let _ = table_column;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.highlightedTableColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "highlightedTableColumn"))]
-    pub fn highlighted_table_column(&self) -> Option<NsTableColumn> {
+    /// `AppKit.NSTableView.removeTableColumn(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeTableColumn(_:)"))]
+    pub fn remove_table_column(&self, table_column: &NsTableColumn) {
+        let _ = table_column;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTableView.highlightedTableColumn`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "highlightedTableColumn", set)
-    )]
-    pub fn set_highlighted_table_column(&self, value: Option<&NsTableColumn>) {
-        let _ = value;
+    /// `AppKit.NSTableView.moveColumn(_:toColumn:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveColumn(_:toColumn:)"))]
+    pub fn move_column(&self, old_index: isize, new_index: isize) {
+        let _ = (old_index, new_index);
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.verticalMotionCanBeginDrag`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "verticalMotionCanBeginDrag")
-    )]
-    pub fn vertical_motion_can_begin_drag(&self) -> bool {
+    /// `AppKit.NSTableView.column(withIdentifier:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "column(withIdentifier:)"))]
+    pub fn column_with_identifier(&self, identifier: &NsUserInterfaceItemIdentifier) -> isize {
+        let _ = identifier;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTableView.verticalMotionCanBeginDrag`.
+    /// `AppKit.NSTableView.tableColumn(withIdentifier:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "verticalMotionCanBeginDrag", set)
+        rydshift_tool::apple(method = "tableColumn(withIdentifier:)")
     )]
-    pub fn set_vertical_motion_can_begin_drag(&self, value: bool) {
-        let _ = value;
+    pub fn table_column(
+        &self,
+        identifier: &NsUserInterfaceItemIdentifier,
+    ) -> Option<NsTableColumn> {
+        let _ = identifier;
         match self.absent {}
     }
 }
 
 impl NsTableView {
-    /// `AppKit.NSTableView.canDragRows(with:at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canDragRows(with:at:)"))]
-    pub fn can_drag_rows(&self, row_indexes: &IndexSet, mouse_down_point: CgPoint) -> bool {
-        let _ = (row_indexes, mouse_down_point);
+    /// `AppKit.NSTableView.tile()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tile()"))]
+    pub fn tile(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.setDraggingSourceOperationMask(_:forLocal:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setDraggingSourceOperationMask(_:forLocal:)")
-    )]
-    pub fn set_dragging_source_operation_mask(&self, mask: NsDragOperation, is_local: bool) {
-        let _ = (mask, is_local);
+    /// `AppKit.NSTableView.sizeToFit()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeToFit()"))]
+    pub fn size_to_fit(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.setDropRow(_:dropOperation:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setDropRow(_:dropOperation:)")
-    )]
-    pub fn set_drop_row(&self, row: isize, drop_operation: NsTableViewDropOperation) {
-        let _ = (row, drop_operation);
+    /// `AppKit.NSTableView.sizeLastColumnToFit()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeLastColumnToFit()"))]
+    pub fn size_last_column_to_fit(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.allowsMultipleSelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsMultipleSelection"))]
-    pub fn allows_multiple_selection(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableView.allowsMultipleSelection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsMultipleSelection", set)
-    )]
-    pub fn set_allows_multiple_selection(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.allowsEmptySelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsEmptySelection"))]
-    pub fn allows_empty_selection(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableView.allowsEmptySelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsEmptySelection", set))]
-    pub fn set_allows_empty_selection(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.allowsColumnSelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsColumnSelection"))]
-    pub fn allows_column_selection(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableView.allowsColumnSelection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsColumnSelection", set)
-    )]
-    pub fn set_allows_column_selection(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.selectAll(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectAll(_:)"))]
-    pub fn select_all(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-}
-
-impl NsTableView {
-    /// `AppKit.NSTableView.deselectAll(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deselectAll(_:)"))]
-    pub fn deselect_all(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.selectColumnIndexes(_:byExtendingSelection:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "selectColumnIndexes(_:byExtendingSelection:)")
-    )]
-    pub fn select_column_indexes(&self, indexes: &IndexSet, extend: bool) {
-        let _ = (indexes, extend);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.selectRowIndexes(_:byExtendingSelection:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "selectRowIndexes(_:byExtendingSelection:)")
-    )]
-    pub fn select_row_indexes(&self, indexes: &IndexSet, extend: bool) {
-        let _ = (indexes, extend);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.selectedColumnIndexes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedColumnIndexes"))]
-    pub fn selected_column_indexes(&self) -> IndexSet {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.selectedRowIndexes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedRowIndexes"))]
-    pub fn selected_row_indexes(&self) -> IndexSet {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.deselectColumn(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deselectColumn(_:)"))]
-    pub fn deselect_column(&self, column: isize) {
-        let _ = column;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.deselectRow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deselectRow(_:)"))]
-    pub fn deselect_row(&self, row: isize) {
+    /// `AppKit.NSTableView.scrollRowToVisible(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollRowToVisible(_:)"))]
+    pub fn scroll_row_to_visible(&self, row: isize) {
         let _ = row;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.selectedColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedColumn"))]
-    pub fn selected_column(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.selectedRow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedRow"))]
-    pub fn selected_row(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.isColumnSelected(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isColumnSelected(_:)"))]
-    pub fn is_column_selected(&self, column: isize) -> bool {
+    /// `AppKit.NSTableView.scrollColumnToVisible(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollColumnToVisible(_:)"))]
+    pub fn scroll_column_to_visible(&self, column: isize) {
         let _ = column;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.reloadData()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadData()"))]
+    pub fn reload_data(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.noteNumberOfRowsChanged()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "noteNumberOfRowsChanged()"))]
+    pub fn note_number_of_rows_changed(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.reloadData(forRowIndexes:columnIndexes:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "reloadData(forRowIndexes:columnIndexes:)")
+    )]
+    pub fn reload_data_for_row_indexes_column_indexes(
+        &self,
+        row_indexes: &IndexSet,
+        column_indexes: &IndexSet,
+    ) {
+        let _ = (row_indexes, column_indexes);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.editedColumn`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editedColumn"))]
+    pub fn edited_column(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.editedRow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editedRow"))]
+    pub fn edited_row(&self) -> isize {
         match self.absent {}
     }
 }

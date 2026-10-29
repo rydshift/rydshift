@@ -147,14 +147,21 @@ impl UiListContentConfiguration {
         platform.never()
     }
 
-    /// `UIKit.UIListContentConfiguration.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> Option<UiImage> {
+    /// `UIKit.UIListContentConfiguration.updated(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updated(for:)"))]
+    pub fn updated(&self, state: &AnyUiConfigurationState) -> UiListContentConfiguration {
+        let _ = state;
         match self.absent {}
     }
 }
 
 impl UiListContentConfiguration {
+    /// `UIKit.UIListContentConfiguration.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
+    pub fn image(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+
     /// Sets `UIKit.UIListContentConfiguration.image`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
     pub fn set_image(&mut self, value: Option<&UiImage>) {
@@ -211,12 +218,6 @@ impl UiListContentConfiguration {
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "textProperties", set))]
     pub fn set_text_properties(&mut self, value: &UiListContentConfigurationTextProperties) {
         let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListContentConfiguration.secondaryText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryText"))]
-    pub fn secondary_text(&self) -> Option<String> {
         match self.absent {}
     }
 }

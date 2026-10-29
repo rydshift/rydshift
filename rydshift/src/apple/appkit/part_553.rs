@@ -4,192 +4,184 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsWindow {
-    /// `AppKit.NSWindow.accessibilitySubrole()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilitySubrole()"))]
-    pub fn accessibility_subrole(&self) -> Option<NsAccessibilitySubrole> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilitySubrole(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilitySubrole(_:)"))]
-    pub fn set_accessibility_subrole(
-        &self,
-        accessibility_subrole: Option<&NsAccessibilitySubrole>,
-    ) {
-        let _ = accessibility_subrole;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.accessibilityTitle()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityTitle()"))]
-    pub fn accessibility_title(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityTitle(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityTitle(_:)"))]
-    pub fn set_accessibility_title(&self, accessibility_title: Option<&str>) {
-        let _ = accessibility_title;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityTitleUIElement(_:)`.
+    /// `AppKit.NSWindow.willStartLiveResizeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityTitleUIElement(_:)")
+        rydshift_tool::apple(static_property = "willStartLiveResizeNotification")
     )]
-    pub fn set_accessibility_title_ui_element(
-        &self,
-        accessibility_title_ui_element: Option<&NsObject>,
-    ) {
-        let _ = accessibility_title_ui_element;
-        match self.absent {}
+    pub fn will_start_live_resize_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.setAccessibilityNextContents(_:)`.
+    /// `AppKit.NSWindow.didEndLiveResizeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityNextContents(_:)")
+        rydshift_tool::apple(static_property = "didEndLiveResizeNotification")
     )]
-    pub fn set_accessibility_next_contents(
-        &self,
-        accessibility_next_contents: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_next_contents;
-        match self.absent {}
+    pub fn did_end_live_resize_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.accessibilityOrientation()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityOrientation()"))]
-    pub fn accessibility_orientation(&self) -> NsAccessibilityOrientation {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityOrientation(_:)`.
+    /// `AppKit.NSWindow.willEnterFullScreenNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityOrientation(_:)")
+        rydshift_tool::apple(static_property = "willEnterFullScreenNotification")
     )]
-    pub fn set_accessibility_orientation(
-        &self,
-        accessibility_orientation: NsAccessibilityOrientation,
-    ) {
-        let _ = accessibility_orientation;
-        match self.absent {}
+    pub fn will_enter_full_screen_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.setAccessibilityOverflowButton(_:)`.
+    /// `AppKit.NSWindow.didEnterFullScreenNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityOverflowButton(_:)")
+        rydshift_tool::apple(static_property = "didEnterFullScreenNotification")
     )]
-    pub fn set_accessibility_overflow_button(
-        &self,
-        accessibility_overflow_button: Option<&NsObject>,
-    ) {
-        let _ = accessibility_overflow_button;
-        match self.absent {}
+    pub fn did_enter_full_screen_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.setAccessibilityParent(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityParent(_:)"))]
-    pub fn set_accessibility_parent(&self, accessibility_parent: Option<&NsObject>) {
-        let _ = accessibility_parent;
-        match self.absent {}
+    /// `AppKit.NSWindow.willExitFullScreenNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willExitFullScreenNotification")
+    )]
+    pub fn will_exit_full_screen_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.didExitFullScreenNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didExitFullScreenNotification")
+    )]
+    pub fn did_exit_full_screen_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.willEnterVersionBrowserNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willEnterVersionBrowserNotification")
+    )]
+    pub fn will_enter_version_browser_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.didEnterVersionBrowserNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didEnterVersionBrowserNotification")
+    )]
+    pub fn did_enter_version_browser_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.willExitVersionBrowserNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willExitVersionBrowserNotification")
+    )]
+    pub fn will_exit_version_browser_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.didExitVersionBrowserNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didExitVersionBrowserNotification")
+    )]
+    pub fn did_exit_version_browser_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 }
 
 impl NsWindow {
-    /// `AppKit.NSWindow.accessibilityPlaceholderValue()`.
+    /// `AppKit.NSWindow.didChangeOcclusionStateNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityPlaceholderValue()")
+        rydshift_tool::apple(static_property = "didChangeOcclusionStateNotification")
     )]
-    pub fn accessibility_placeholder_value(&self) -> Option<String> {
-        match self.absent {}
+    pub fn did_change_occlusion_state_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.setAccessibilityPlaceholderValue(_:)`.
+    /// `AppKit.NSWindow.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsWindow {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.accessibilityLayoutPoint(forScreenPoint:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityPlaceholderValue(_:)")
+        rydshift_tool::apple(method = "accessibilityLayoutPoint(forScreenPoint:)")
     )]
-    pub fn set_accessibility_placeholder_value(
-        &self,
-        accessibility_placeholder_value: Option<&str>,
-    ) {
-        let _ = accessibility_placeholder_value;
+    pub fn accessibility_layout_point(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityPreviousContents(_:)`.
+    /// `AppKit.NSWindow.accessibilityLayoutSize(forScreenSize:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityPreviousContents(_:)")
+        rydshift_tool::apple(method = "accessibilityLayoutSize(forScreenSize:)")
     )]
-    pub fn set_accessibility_previous_contents(
-        &self,
-        accessibility_previous_contents: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_previous_contents;
+    pub fn accessibility_layout_size(&self, size: CgSize) -> CgSize {
+        let _ = size;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilityRole()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRole()"))]
-    pub fn accessibility_role(&self) -> Option<NsAccessibilityRole> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityRole(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityRole(_:)"))]
-    pub fn set_accessibility_role(&self, accessibility_role: Option<&NsAccessibilityRole>) {
-        let _ = accessibility_role;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.accessibilityRoleDescription()`.
+    /// `AppKit.NSWindow.accessibilityScreenPoint(forLayoutPoint:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityRoleDescription()")
+        rydshift_tool::apple(method = "accessibilityScreenPoint(forLayoutPoint:)")
     )]
-    pub fn accessibility_role_description(&self) -> Option<String> {
+    pub fn accessibility_screen_point(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityRoleDescription(_:)`.
+    /// `AppKit.NSWindow.accessibilityScreenSize(forLayoutSize:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityRoleDescription(_:)")
+        rydshift_tool::apple(method = "accessibilityScreenSize(forLayoutSize:)")
     )]
-    pub fn set_accessibility_role_description(&self, accessibility_role_description: Option<&str>) {
-        let _ = accessibility_role_description;
+    pub fn accessibility_screen_size(&self, size: CgSize) -> CgSize {
+        let _ = size;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilitySearchButton(_:)`.
+    /// `AppKit.NSWindow.accessibilityAttributedString(for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySearchButton(_:)")
+        rydshift_tool::apple(method = "accessibilityAttributedString(for:)")
     )]
-    pub fn set_accessibility_search_button(&self, accessibility_search_button: Option<&NsObject>) {
-        let _ = accessibility_search_button;
+    pub fn accessibility_attributed_string(&self, range: NsRange) -> Option<NsAttributedString> {
+        let _ = range;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilitySearchMenu(_:)`.
+    /// `AppKit.NSWindow.accessibilityRange(forLine:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySearchMenu(_:)")
+        rydshift_tool::apple(method = "accessibilityRange(forLine:)")
     )]
-    pub fn set_accessibility_search_menu(&self, accessibility_search_menu: Option<&NsObject>) {
-        let _ = accessibility_search_menu;
+    pub fn accessibility_range_for_line(&self, line: isize) -> NsRange {
+        let _ = line;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isAccessibilitySelected()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilitySelected()"))]
-    pub fn is_accessibility_selected(&self) -> bool {
+    /// `AppKit.NSWindow.accessibilityString(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityString(for:)"))]
+    pub fn accessibility_string(&self, range: NsRange) -> Option<String> {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.accessibilityRange(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRange(for:)"))]
+    pub fn accessibility_range_for(&self, point: CgPoint) -> NsRange {
+        let _ = point;
         match self.absent {}
     }
 }

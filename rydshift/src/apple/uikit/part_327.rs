@@ -157,39 +157,42 @@ impl UiScreen {
     /// `UIKit.UIScreen.modeDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "modeDidChangeNotification")
+        rydshift_tool::apple(static_property = "modeDidChangeNotification", nonisolated)
     )]
-    pub fn mode_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn mode_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
     /// `UIKit.UIScreen.brightnessDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "brightnessDidChangeNotification")
+        rydshift_tool::apple(static_property = "brightnessDidChangeNotification", nonisolated)
     )]
-    pub fn brightness_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn brightness_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
     /// `UIKit.UIScreen.capturedDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "capturedDidChangeNotification")
+        rydshift_tool::apple(static_property = "capturedDidChangeNotification", nonisolated)
     )]
-    pub fn captured_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn captured_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
     /// `UIKit.UIScreen.referenceDisplayModeStatusDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "referenceDisplayModeStatusDidChangeNotification")
+        rydshift_tool::apple(
+            static_property = "referenceDisplayModeStatusDidChangeNotification",
+            nonisolated
+        )
     )]
     pub fn reference_display_mode_status_did_change_notification(
-        main: MainThread,
+        platform: Platform,
     ) -> NsNotificationName {
-        main.never()
+        platform.never()
     }
 
     /// `UIKit.UIScreen.init()`.

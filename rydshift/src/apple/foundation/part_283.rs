@@ -145,12 +145,6 @@ impl Unit {
         platform.never()
     }
 
-    /// `Foundation.Unit.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> Unit {
-        platform.never()
-    }
-
     /// `Foundation.Unit.encode(with:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
     pub fn encode(&self, coder: &NsCoder) {

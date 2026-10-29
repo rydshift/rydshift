@@ -4,96 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsKeyValueOperator {
-    /// `Foundation.NSKeyValueOperator.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsKeyValueOperator {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `Foundation.NSKeyValueOperator.averageKeyValueOperator`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "averageKeyValueOperator")
-    )]
-    pub fn average_key_value_operator(platform: Platform) -> NsKeyValueOperator {
-        platform.never()
-    }
-
-    /// `Foundation.NSKeyValueOperator.countKeyValueOperator`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "countKeyValueOperator")
-    )]
-    pub fn count_key_value_operator(platform: Platform) -> NsKeyValueOperator {
-        platform.never()
-    }
-
-    /// `Foundation.NSKeyValueOperator.distinctUnionOfArraysKeyValueOperator`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "distinctUnionOfArraysKeyValueOperator")
-    )]
-    pub fn distinct_union_of_arrays_key_value_operator(platform: Platform) -> NsKeyValueOperator {
-        platform.never()
-    }
-
-    /// `Foundation.NSKeyValueOperator.distinctUnionOfObjectsKeyValueOperator`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "distinctUnionOfObjectsKeyValueOperator")
-    )]
-    pub fn distinct_union_of_objects_key_value_operator(platform: Platform) -> NsKeyValueOperator {
-        platform.never()
-    }
-
-    /// `Foundation.NSKeyValueOperator.distinctUnionOfSetsKeyValueOperator`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "distinctUnionOfSetsKeyValueOperator")
-    )]
-    pub fn distinct_union_of_sets_key_value_operator(platform: Platform) -> NsKeyValueOperator {
-        platform.never()
-    }
-
-    /// `Foundation.NSKeyValueOperator.maximumKeyValueOperator`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "maximumKeyValueOperator")
-    )]
-    pub fn maximum_key_value_operator(platform: Platform) -> NsKeyValueOperator {
-        platform.never()
-    }
-
-    /// `Foundation.NSKeyValueOperator.minimumKeyValueOperator`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "minimumKeyValueOperator")
-    )]
-    pub fn minimum_key_value_operator(platform: Platform) -> NsKeyValueOperator {
-        platform.never()
-    }
-
-    /// `Foundation.NSKeyValueOperator.sumKeyValueOperator`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "sumKeyValueOperator")
-    )]
-    pub fn sum_key_value_operator(platform: Platform) -> NsKeyValueOperator {
-        platform.never()
-    }
-
-    /// `Foundation.NSKeyValueOperator.unionOfArraysKeyValueOperator`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "unionOfArraysKeyValueOperator")
-    )]
-    pub fn union_of_arrays_key_value_operator(platform: Platform) -> NsKeyValueOperator {
-        platform.never()
-    }
-}
-
-impl NsKeyValueOperator {
     /// `Foundation.NSKeyValueOperator.unionOfObjectsKeyValueOperator`.
     #[cfg_attr(
         rydshift,
@@ -179,12 +89,6 @@ impl NsKeyValueSharedObservers {
     pub fn snapshot(&self) -> NsKeyValueSharedObserversSnapshot {
         match self.absent {}
     }
-
-    /// `Foundation.NSKeyValueSharedObservers.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsKeyValueSharedObservers {
-        platform.never()
-    }
 }
 
 /// `Foundation.NSKeyValueSharedObserversSnapshot`.
@@ -225,10 +129,43 @@ impl NsKeyValueSharedObserversSnapshot {
     }
 }
 
-impl NsKeyValueSharedObserversSnapshot {
-    /// `Foundation.NSKeyValueSharedObserversSnapshot.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsKeyValueSharedObserversSnapshot {
-        platform.never()
+/// `Foundation.NSKeyedArchiver`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSKeyedArchiver"))]
+pub struct NsKeyedArchiver {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsKeyedArchiver {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsKeyedArchiver {
+    /// The value as a `Foundation.NSCoder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_coder(&self) -> NsCoder {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.NSKeyedArchiver`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsKeyedArchiver> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsKeyedArchiver) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

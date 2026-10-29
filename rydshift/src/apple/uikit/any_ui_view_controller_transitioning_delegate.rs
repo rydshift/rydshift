@@ -127,6 +127,48 @@ pub trait UiViewControllerTransitioningDelegate: Sized + 'static {
     }
 }
 
+/// `UIKit.UIViewController.ViewLoading`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIViewController.ViewLoading")
+)]
+pub struct UiViewControllerViewLoading<Value> {
+    pub(crate) absent: Absent,
+    value: PhantomData<Value>,
+}
+
+impl<Value> Clone for UiViewControllerViewLoading<Value> {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.value;
+        match self.absent {}
+    }
+}
+
+impl<Value> UiViewControllerViewLoading<Value> {
+    /// `UIKit.UIViewController.ViewLoading.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()", main_actor))]
+    pub fn new(main: MainThread) -> UiViewControllerViewLoading<Value> {
+        main.never()
+    }
+
+    /// `UIKit.UIViewController.ViewLoading.init(wrappedValue:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(wrappedValue:)", main_actor)
+    )]
+    pub fn with_wrapped_value(
+        main: MainThread,
+        wrapped_value: Value,
+    ) -> UiViewControllerViewLoading<Value>
+    where
+        Value: Copy,
+    {
+        let _ = wrapped_value;
+        main.never()
+    }
+}
+
 /// `any UIKit.UIViewImplicitlyAnimating`.
 #[cfg_attr(
     rydshift,
@@ -155,70 +197,24 @@ impl AnyUiViewImplicitlyAnimating {
     }
 }
 
-/// `UIKit.UIView.Invalidations.Configuration`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIView.Invalidations.Configuration")
-)]
-pub struct UiViewInvalidationsConfiguration {
+/// `any UIKit.UIViewInvalidating`.
+#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "UIKit.UIViewInvalidating"))]
+pub struct AnyUiViewInvalidating {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiViewInvalidationsConfiguration {
+impl Clone for AnyUiViewInvalidating {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiViewInvalidationsConfiguration {
-    /// `UIKit.UIView.Invalidations.Configuration.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()", main_actor))]
-    pub fn new(main: MainThread) -> UiViewInvalidationsConfiguration {
-        main.never()
-    }
-
-    /// `UIKit.UIView.Invalidations.Configuration.invalidate(view:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "invalidate(view:)", main_actor)
-    )]
-    pub fn invalidate(&self, main: MainThread, view: &UiView) {
-        let _ = view;
-        main.never()
-    }
-}
-
-/// `UIKit.UIView.Invalidations.Constraints`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIView.Invalidations.Constraints")
-)]
-pub struct UiViewInvalidationsConstraints {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiViewInvalidationsConstraints {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+impl AnyUiViewInvalidating {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiViewInvalidating) -> bool {
+        let _ = other;
         match self.absent {}
-    }
-}
-
-impl UiViewInvalidationsConstraints {
-    /// `UIKit.UIView.Invalidations.Constraints.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()", main_actor))]
-    pub fn new(main: MainThread) -> UiViewInvalidationsConstraints {
-        main.never()
-    }
-
-    /// `UIKit.UIView.Invalidations.Constraints.invalidate(view:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "invalidate(view:)", main_actor)
-    )]
-    pub fn invalidate(&self, main: MainThread, view: &UiView) {
-        let _ = view;
-        main.never()
     }
 }

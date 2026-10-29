@@ -3,222 +3,219 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl TypesettingLanguage {
-    /// `SwiftUICore.TypesettingLanguage.automatic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automatic"))]
-    pub fn automatic(platform: Platform) -> TypesettingLanguage {
+impl ShaderUsageType {
+    /// `SwiftUI.Shader.UsageType.shapeStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shapeStyle"))]
+    pub fn shape_style(platform: Platform) -> ShaderUsageType {
         platform.never()
     }
 
-    /// `SwiftUICore.TypesettingLanguage.explicit(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "explicit(_:)"))]
-    pub fn explicit(platform: Platform, language: &LocaleLanguage) -> TypesettingLanguage {
-        let _ = language;
+    /// `SwiftUI.Shader.UsageType.colorEffect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "colorEffect"))]
+    pub fn color_effect(platform: Platform) -> ShaderUsageType {
         platform.never()
+    }
+
+    /// `SwiftUI.Shader.UsageType.distortionEffect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "distortionEffect"))]
+    pub fn distortion_effect(platform: Platform) -> ShaderUsageType {
+        platform.never()
+    }
+
+    /// `SwiftUI.Shader.UsageType.layerEffect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "layerEffect"))]
+    pub fn layer_effect(platform: Platform) -> ShaderUsageType {
+        platform.never()
+    }
+
+    /// `SwiftUI.Shader.UsageType.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
     }
 }
 
-/// `SwiftUI.UIGestureRecognizerRepresentableCoordinateSpaceConverter`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        structure = "SwiftUI.UIGestureRecognizerRepresentableCoordinateSpaceConverter",
-        available = "iOS 18.0, macCatalyst 18.0"
-    )
-)]
-pub struct UiGestureRecognizerRepresentableCoordinateSpaceConverter {
+/// `SwiftUI.ShadowStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.ShadowStyle"))]
+pub struct ShadowStyle {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiGestureRecognizerRepresentableCoordinateSpaceConverter {
+impl Clone for ShadowStyle {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiGestureRecognizerRepresentableCoordinateSpaceConverter {
-    /// `SwiftUI.UIGestureRecognizerRepresentableCoordinateSpaceConverter.localLocation`.
+impl ShadowStyle {
+    /// `SwiftUI.ShadowStyle.drop(color:radius:x:y:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "localLocation", available = "iOS 18.0, macCatalyst 18.0")
+        rydshift_tool::apple(static_method = "drop(color:radius:x:y:)")
     )]
-    pub fn local_location(&self) -> CgPoint {
-        match self.absent {}
+    pub fn drop(platform: Platform, color: &Color, radius: f64, x: f64, y: f64) -> ShadowStyle {
+        let _ = (color, radius, x, y);
+        platform.never()
     }
 
-    /// `SwiftUI.UIGestureRecognizerRepresentableCoordinateSpaceConverter.localVelocity`.
+    /// `SwiftUI.ShadowStyle.inner(color:radius:x:y:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "localVelocity", available = "iOS 18.0, macCatalyst 18.0")
+        rydshift_tool::apple(static_method = "inner(color:radius:x:y:)")
     )]
-    pub fn local_velocity(&self) -> Option<CgPoint> {
-        match self.absent {}
-    }
-
-    /// `SwiftUI.UIGestureRecognizerRepresentableCoordinateSpaceConverter.localTranslation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "localTranslation",
-            available = "iOS 18.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn local_translation(&self) -> Option<CgPoint> {
-        match self.absent {}
+    pub fn inner(platform: Platform, color: &Color, radius: f64, x: f64, y: f64) -> ShadowStyle {
+        let _ = (color, radius, x, y);
+        platform.never()
     }
 }
 
-/// `SwiftUI.UIHostingControllerSizingOptions`.
+/// `SwiftUI.ShapeRole`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "SwiftUI.ShapeRole"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum ShapeRole {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fill"))]
+    Fill,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "stroke"))]
+    Stroke,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "separator"))]
+    Separator,
+}
+
+/// `SwiftUI.SidebarAdaptableTabViewStyle`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(
-        structure = "SwiftUI.UIHostingControllerSizingOptions",
-        available = "iOS 18.0, macCatalyst 18.0"
-    )
+    rydshift_tool::apple(structure = "SwiftUI.SidebarAdaptableTabViewStyle")
 )]
-pub struct UiHostingControllerSizingOptions {
+pub struct SidebarAdaptableTabViewStyle {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiHostingControllerSizingOptions {
+impl Clone for SidebarAdaptableTabViewStyle {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiHostingControllerSizingOptions {
-    /// `SwiftUI.UIHostingControllerSizingOptions.rawValue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "rawValue", available = "iOS 18.0, macCatalyst 18.0")
-    )]
-    pub fn raw_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `SwiftUI.UIHostingControllerSizingOptions.init(rawValue:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(rawValue:)", available = "iOS 18.0, macCatalyst 18.0")
-    )]
-    pub fn with_raw_value(
-        platform: Platform,
-        raw_value: isize,
-    ) -> UiHostingControllerSizingOptions {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `SwiftUI.UIHostingControllerSizingOptions.preferredContentSize`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "preferredContentSize",
-            available = "iOS 18.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn preferred_content_size(platform: Platform) -> UiHostingControllerSizingOptions {
-        platform.never()
-    }
-
-    /// `SwiftUI.UIHostingControllerSizingOptions.intrinsicContentSize`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "intrinsicContentSize",
-            available = "iOS 18.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn intrinsic_content_size(platform: Platform) -> UiHostingControllerSizingOptions {
+impl SidebarAdaptableTabViewStyle {
+    /// `SwiftUI.SidebarAdaptableTabViewStyle.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> SidebarAdaptableTabViewStyle {
         platform.never()
     }
 }
 
-/// `SwiftUICore.UnevenRoundedRectangle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.UnevenRoundedRectangle")
-)]
-pub struct UnevenRoundedRectangle {
+/// `SwiftUI.SidebarCommands`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.SidebarCommands"))]
+pub struct SidebarCommands {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UnevenRoundedRectangle {
+impl Clone for SidebarCommands {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UnevenRoundedRectangle {
-    /// `SwiftUICore.UnevenRoundedRectangle.cornerRadii`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cornerRadii"))]
-    pub fn corner_radii(&self) -> RectangleCornerRadii {
+/// The platform's own conformance of `SwiftUI.SidebarCommands` to `SwiftUI.Commands`.
+impl Commands for SidebarCommands {
+    fn body(&self, main: MainThread) -> impl Commands {
+        let _ = self.absent;
+        main.never::<SomeCommands>()
+    }
+}
+
+impl SidebarCommands {
+    /// `SwiftUI.SidebarCommands.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> SidebarCommands {
+        platform.never()
+    }
+}
+
+/// `SwiftUI.SidebarListStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.SidebarListStyle"))]
+pub struct SidebarListStyle {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for SidebarListStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// Sets `SwiftUICore.UnevenRoundedRectangle.cornerRadii`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cornerRadii", set))]
-    pub fn set_corner_radii(&mut self, value: &RectangleCornerRadii) {
-        let _ = value;
+impl SidebarListStyle {
+    /// `SwiftUI.SidebarListStyle.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> SidebarListStyle {
+        platform.never()
+    }
+}
+
+/// `SwiftUI.SidebarRowSize`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "SwiftUI.SidebarRowSize"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum SidebarRowSize {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "small"))]
+    Small,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "medium"))]
+    Medium,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "large"))]
+    Large,
+}
+
+/// `SwiftUI.SizeDependentTextVariant`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.SizeDependentTextVariant")
+)]
+pub struct SizeDependentTextVariant {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for SizeDependentTextVariant {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `SwiftUICore.UnevenRoundedRectangle.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
-    pub fn style(&self) -> RoundedCornerStyle {
+/// `SwiftUI.SlideTransition`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.SlideTransition"))]
+pub struct SlideTransition {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for SlideTransition {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// Sets `SwiftUICore.UnevenRoundedRectangle.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
-    pub fn set_style(&mut self, value: RoundedCornerStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.UnevenRoundedRectangle.init(cornerRadii:style:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cornerRadii:style:)"))]
-    pub fn with_corner_radii_style(
-        platform: Platform,
-        corner_radii: &RectangleCornerRadii,
-        style: RoundedCornerStyle,
-    ) -> UnevenRoundedRectangle {
-        let _ = (corner_radii, style);
+impl SlideTransition {
+    /// `SwiftUI.SlideTransition.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> SlideTransition {
         platform.never()
     }
 
-    /// `SwiftUICore.UnevenRoundedRectangle.init(topLeadingRadius:bottomLeadingRadius:bottomTrailingRadius:topTrailingRadius:style:)`.
+    /// `SwiftUI.SlideTransition.body(content:phase:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            init = "init(topLeadingRadius:bottomLeadingRadius:bottomTrailingRadius:topTrailingRadius:style:)"
-        )
+        rydshift_tool::apple(method = "body(content:phase:)", main_actor)
     )]
-    pub fn with_top_leading_radius_bottom_leading_radius_bottom_trailing_radius_top_trailing_radius_style(
-        platform: Platform,
-        top_leading_radius: f64,
-        bottom_leading_radius: f64,
-        bottom_trailing_radius: f64,
-        top_trailing_radius: f64,
-        style: RoundedCornerStyle,
-    ) -> UnevenRoundedRectangle {
-        let _ = (
-            top_leading_radius,
-            bottom_leading_radius,
-            bottom_trailing_radius,
-            top_trailing_radius,
-            style,
-        );
-        platform.never()
-    }
-
-    /// `SwiftUICore.UnevenRoundedRectangle.path(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "path(in:)"))]
-    pub fn path(&self, rect: CgRect) -> Path {
-        let _ = rect;
-        match self.absent {}
+    pub fn body(
+        &self,
+        main: MainThread,
+        content: &PlaceholderContentView<SlideTransition>,
+        phase: TransitionPhase,
+    ) -> SomeView {
+        let _ = (content, phase);
+        main.never()
     }
 }

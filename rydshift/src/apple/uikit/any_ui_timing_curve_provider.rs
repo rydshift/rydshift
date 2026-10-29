@@ -218,10 +218,4 @@ impl UiToolTipConfiguration {
         let _ = (tool_tip, source_rect);
         main.never()
     }
-
-    /// `UIKit.UIToolTipConfiguration.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiToolTipConfiguration {
-        main.never()
-    }
 }

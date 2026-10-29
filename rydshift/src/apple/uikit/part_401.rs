@@ -4,142 +4,135 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiTableViewController {
-    /// `UIKit.UITableViewController.sectionIndexTitles(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sectionIndexTitles(for:)"))]
-    pub fn section_index_titles(&self, table_view: &UiTableView) -> Option<Vec<String>> {
-        let _ = table_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.tableView(_:sectionForSectionIndexTitle:at:)`.
+    /// `UIKit.UITableViewController.tableView(_:didHighlightRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:sectionForSectionIndexTitle:at:)")
+        rydshift_tool::apple(method = "tableView(_:didHighlightRowAt:)")
     )]
-    pub fn table_view_section_for_section_index_title_at(
+    pub fn table_view_did_highlight_row_at(
         &self,
         table_view: &UiTableView,
-        title: &str,
-        index: isize,
-    ) -> isize {
-        let _ = (table_view, title, index);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.tableView(_:commit:forRowAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:commit:forRowAt:)")
-    )]
-    pub fn table_view_commit_for_row_at(
-        &self,
-        table_view: &UiTableView,
-        editing_style: UiTableViewCellEditingStyle,
         index_path: &IndexPath,
     ) {
-        let _ = (table_view, editing_style, index_path);
+        let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:moveRowAt:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tableView(_:moveRowAt:to:)"))]
-    pub fn table_view_move_row_at_to(
-        &self,
-        table_view: &UiTableView,
-        source_index_path: &IndexPath,
-        destination_index_path: &IndexPath,
-    ) {
-        let _ = (table_view, source_index_path, destination_index_path);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.tableView(_:willDisplay:forRowAt:)`.
+    /// `UIKit.UITableViewController.tableView(_:didUnhighlightRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:willDisplay:forRowAt:)")
+        rydshift_tool::apple(method = "tableView(_:didUnhighlightRowAt:)")
     )]
-    pub fn table_view_will_display_for_row_at(
+    pub fn table_view_did_unhighlight_row_at(
         &self,
         table_view: &UiTableView,
-        cell: &UiTableViewCell,
         index_path: &IndexPath,
     ) {
-        let _ = (table_view, cell, index_path);
+        let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:willDisplayHeaderView:forSection:)`.
+    /// `UIKit.UITableViewController.tableView(_:willSelectRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:willDisplayHeaderView:forSection:)")
+        rydshift_tool::apple(method = "tableView(_:willSelectRowAt:)")
     )]
-    pub fn table_view_will_display_header_view_for_section(
+    pub fn table_view_will_select_row_at(
         &self,
         table_view: &UiTableView,
-        view: &UiView,
-        section: isize,
-    ) {
-        let _ = (table_view, view, section);
+        index_path: &IndexPath,
+    ) -> Option<IndexPath> {
+        let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:willDisplayFooterView:forSection:)`.
+    /// `UIKit.UITableViewController.tableView(_:willDeselectRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:willDisplayFooterView:forSection:)")
+        rydshift_tool::apple(method = "tableView(_:willDeselectRowAt:)")
     )]
-    pub fn table_view_will_display_footer_view_for_section(
+    pub fn table_view_will_deselect_row_at(
         &self,
         table_view: &UiTableView,
-        view: &UiView,
-        section: isize,
-    ) {
-        let _ = (table_view, view, section);
+        index_path: &IndexPath,
+    ) -> Option<IndexPath> {
+        let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:didEndDisplaying:forRowAt:)`.
+    /// `UIKit.UITableViewController.tableView(_:didSelectRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:didEndDisplaying:forRowAt:)")
+        rydshift_tool::apple(method = "tableView(_:didSelectRowAt:)")
     )]
-    pub fn table_view_did_end_displaying_for_row_at(
+    pub fn table_view_did_select_row_at(&self, table_view: &UiTableView, index_path: &IndexPath) {
+        let _ = (table_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:didDeselectRowAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:didDeselectRowAt:)")
+    )]
+    pub fn table_view_did_deselect_row_at(&self, table_view: &UiTableView, index_path: &IndexPath) {
+        let _ = (table_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:canPerformPrimaryActionForRowAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:canPerformPrimaryActionForRowAt:)")
+    )]
+    pub fn table_view_can_perform_primary_action_for_row_at(
         &self,
         table_view: &UiTableView,
-        cell: &UiTableViewCell,
+        index_path: &IndexPath,
+    ) -> bool {
+        let _ = (table_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:performPrimaryActionForRowAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:performPrimaryActionForRowAt:)")
+    )]
+    pub fn table_view_perform_primary_action_for_row_at(
+        &self,
+        table_view: &UiTableView,
         index_path: &IndexPath,
     ) {
-        let _ = (table_view, cell, index_path);
+        let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:didEndDisplayingHeaderView:forSection:)`.
+    /// `UIKit.UITableViewController.tableView(_:editingStyleForRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:didEndDisplayingHeaderView:forSection:)")
+        rydshift_tool::apple(method = "tableView(_:editingStyleForRowAt:)")
     )]
-    pub fn table_view_did_end_displaying_header_view_for_section(
+    pub fn table_view_editing_style_for_row_at(
         &self,
         table_view: &UiTableView,
-        view: &UiView,
-        section: isize,
-    ) {
-        let _ = (table_view, view, section);
+        index_path: &IndexPath,
+    ) -> UiTableViewCellEditingStyle {
+        let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:didEndDisplayingFooterView:forSection:)`.
+    /// `UIKit.UITableViewController.tableView(_:titleForDeleteConfirmationButtonForRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:didEndDisplayingFooterView:forSection:)")
+        rydshift_tool::apple(method = "tableView(_:titleForDeleteConfirmationButtonForRowAt:)")
     )]
-    pub fn table_view_did_end_displaying_footer_view_for_section(
+    pub fn table_view_title_for_delete_confirmation_button_for_row_at(
         &self,
         table_view: &UiTableView,
-        view: &UiView,
-        section: isize,
-    ) {
-        let _ = (table_view, view, section);
+        index_path: &IndexPath,
+    ) -> Option<String> {
+        let _ = (table_view, index_path);
         match self.absent {}
     }
 }

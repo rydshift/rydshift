@@ -4,12 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiScrollView {
-    /// `UIKit.UIScrollView.decelerationRate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decelerationRate"))]
-    pub fn deceleration_rate(&self) -> UiScrollViewDecelerationRate {
-        match self.absent {}
-    }
-
     /// Sets `UIKit.UIScrollView.decelerationRate`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "decelerationRate", set))]
     pub fn set_deceleration_rate(&self, value: &UiScrollViewDecelerationRate) {
@@ -80,15 +74,15 @@ impl UiScrollView {
     pub fn is_dragging(&self) -> bool {
         match self.absent {}
     }
-}
 
-impl UiScrollView {
     /// `UIKit.UIScrollView.isDecelerating`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDecelerating"))]
     pub fn is_decelerating(&self) -> bool {
         match self.absent {}
     }
+}
 
+impl UiScrollView {
     /// `UIKit.UIScrollView.isScrollAnimating`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "isScrollAnimating"))]
     pub fn is_scroll_animating(&self) -> bool {
@@ -149,16 +143,16 @@ impl UiScrollView {
     pub fn maximum_zoom_scale(&self) -> f64 {
         match self.absent {}
     }
-}
 
-impl UiScrollView {
     /// Sets `UIKit.UIScrollView.maximumZoomScale`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumZoomScale", set))]
     pub fn set_maximum_zoom_scale(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
+}
 
+impl UiScrollView {
     /// `UIKit.UIScrollView.zoomScale`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "zoomScale"))]
     pub fn zoom_scale(&self) -> f64 {
@@ -214,6 +208,12 @@ impl UiScrollView {
     /// `UIKit.UIScrollView.isZoomAnimating`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "isZoomAnimating"))]
     pub fn is_zoom_animating(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.scrollsToTop`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollsToTop"))]
+    pub fn scrolls_to_top(&self) -> bool {
         match self.absent {}
     }
 }

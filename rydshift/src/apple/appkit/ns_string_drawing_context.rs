@@ -108,58 +108,93 @@ impl NsStringDrawingOptions {
         NsStringDrawingOptions = NsStringDrawingOptions(512);
 }
 
-/// `AppKit.NSSwitch`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSSwitch", main_actor))]
-pub struct NsSwitch {
+/// `AppKit.NSSuggestionItem`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "AppKit.NSSuggestionItem"))]
+pub struct NsSuggestionItem<SuggestionItemType> {
     pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
+    suggestion_item_type: PhantomData<SuggestionItemType>,
 }
 
-impl Clone for NsSwitch {
+impl<SuggestionItemType> Clone for NsSuggestionItem<SuggestionItemType> {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        let _ = self.local;
+        let _ = self.suggestion_item_type;
         match self.absent {}
     }
 }
 
-impl NsSwitch {
-    /// The value as a `AppKit.NSControl`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_control(&self) -> NsControl {
+impl<SuggestionItemType> NsSuggestionItem<SuggestionItemType> {
+    /// `AppKit.NSSuggestionItem.representedValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representedValue"))]
+    pub fn represented_value(&self) -> SuggestionItemType
+    where
+        SuggestionItemType: Copy,
+    {
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_view(&self) -> NsView {
+    /// Sets `AppKit.NSSuggestionItem.representedValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representedValue", set))]
+    pub fn set_represented_value(&mut self, value: SuggestionItemType)
+    where
+        SuggestionItemType: Copy,
+    {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
+    /// `AppKit.NSSuggestionItem.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> String {
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// Sets `AppKit.NSSuggestionItem.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
+    pub fn set_title(&mut self, value: &str) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSSwitch`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsSwitch> {
-        let _ = object;
-        None
+    /// `AppKit.NSSuggestionItem.attributedTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedTitle"))]
+    pub fn attributed_title(&self) -> AttributedString {
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsSwitch) -> bool {
-        let _ = other;
+    /// Sets `AppKit.NSSuggestionItem.attributedTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedTitle", set))]
+    pub fn set_attributed_title(&mut self, value: &AttributedString) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSuggestionItem.secondaryTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryTitle"))]
+    pub fn secondary_title(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSuggestionItem.secondaryTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryTitle", set))]
+    pub fn set_secondary_title(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSuggestionItem.attributedSecondaryTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedSecondaryTitle"))]
+    pub fn attributed_secondary_title(&self) -> Option<AttributedString> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSuggestionItem.attributedSecondaryTitle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "attributedSecondaryTitle", set)
+    )]
+    pub fn set_attributed_secondary_title(&mut self, value: Option<&AttributedString>) {
+        let _ = value;
         match self.absent {}
     }
 }

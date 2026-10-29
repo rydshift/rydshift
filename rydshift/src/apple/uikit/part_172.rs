@@ -66,12 +66,6 @@ impl UiDocumentBrowserAction {
         let _ = value;
         match self.absent {}
     }
-
-    /// `UIKit.UIDocumentBrowserAction.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiDocumentBrowserAction {
-        platform.never()
-    }
 }
 
 /// `UIKit.UIDocumentBrowserAction.Availability`.

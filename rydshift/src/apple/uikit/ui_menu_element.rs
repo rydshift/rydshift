@@ -77,12 +77,6 @@ impl UiMenuElement {
         main.never()
     }
 
-    /// `UIKit.UIMenuElement.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiMenuElement {
-        main.never()
-    }
-
     /// `UIKit.UIMenuElement.accessibilityIdentifier`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessibilityIdentifier"))]
     pub fn accessibility_identifier(&self) -> Option<String> {

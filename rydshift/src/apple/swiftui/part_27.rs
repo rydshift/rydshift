@@ -3,192 +3,213 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl DisplayProxy {
-    /// `SwiftUI.DisplayProxy.bounds`.
+impl ContentShapeKinds {
+    /// `SwiftUI.ContentShapeKinds.rawValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rawValue"))]
+    pub fn raw_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.ContentShapeKinds.rawValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rawValue", set))]
+    pub fn set_raw_value(&mut self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ContentShapeKinds.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: isize) -> ContentShapeKinds {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `SwiftUI.ContentShapeKinds.interaction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "interaction"))]
+    pub fn interaction(platform: Platform) -> ContentShapeKinds {
+        platform.never()
+    }
+
+    /// `SwiftUI.ContentShapeKinds.dragPreview`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "dragPreview"))]
+    pub fn drag_preview(platform: Platform) -> ContentShapeKinds {
+        platform.never()
+    }
+
+    /// `SwiftUI.ContentShapeKinds.focusEffect`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "bounds", available = "macOS 15.0")
+        rydshift_tool::apple(static_property = "focusEffect", available = "macOS 15.0")
     )]
-    pub fn bounds(&self) -> CgRect {
-        match self.absent {}
+    pub fn focus_effect(platform: Platform) -> ContentShapeKinds {
+        platform.never()
     }
 
-    /// `SwiftUI.DisplayProxy.safeAreaInsets`.
+    /// `SwiftUI.ContentShapeKinds.accessibility`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "accessibility"))]
+    pub fn accessibility(platform: Platform) -> ContentShapeKinds {
+        platform.never()
+    }
+
+    /// `SwiftUI.ContentShapeKinds.contextMenuPreview`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "safeAreaInsets", available = "macOS 15.0")
+        rydshift_tool::apple(
+            static_property = "contextMenuPreview",
+            available = "iOS 18.0, macCatalyst 18.0"
+        )
     )]
-    pub fn safe_area_insets(&self) -> EdgeInsets {
-        match self.absent {}
+    pub fn context_menu_preview(platform: Platform) -> ContentShapeKinds {
+        platform.never()
     }
 
-    /// `SwiftUI.DisplayProxy.visibleRect`.
+    /// `SwiftUI.ContentShapeKinds.hoverEffect`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "visibleRect", available = "macOS 15.0")
+        rydshift_tool::apple(
+            static_property = "hoverEffect",
+            available = "iOS 18.0, macCatalyst 18.0"
+        )
     )]
-    pub fn visible_rect(&self) -> CgRect {
-        match self.absent {}
-    }
-}
-
-/// `SwiftUI.Divider`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.Divider"))]
-pub struct Divider {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for Divider {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl Divider {
-    /// `SwiftUI.Divider.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> Divider {
+    pub fn hover_effect(platform: Platform) -> ContentShapeKinds {
         platform.never()
     }
 }
 
-/// `SwiftUI.DocumentConfiguration`.
+/// `SwiftUI.ContentTransition`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.DocumentConfiguration")
+    rydshift_tool::apple(structure = "SwiftUI.ContentTransition")
 )]
-pub struct DocumentConfiguration {
+pub struct ContentTransition {
     pub(crate) absent: Absent,
 }
 
-impl Clone for DocumentConfiguration {
+impl Clone for ContentTransition {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl DocumentConfiguration {
-    /// `SwiftUI.DocumentConfiguration.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
-    pub fn is_editable(&self) -> bool {
-        match self.absent {}
+impl ContentTransition {
+    /// `SwiftUI.ContentTransition.symbolEffect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "symbolEffect"))]
+    pub fn symbol_effect(platform: Platform) -> ContentTransition {
+        platform.never()
     }
 
-    /// `SwiftUI.DocumentConfiguration.fileURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileURL"))]
-    pub fn file_url(&self) -> Option<Url> {
-        match self.absent {}
+    /// `SwiftUI.ContentTransition.identity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identity"))]
+    pub fn identity(platform: Platform) -> ContentTransition {
+        platform.never()
     }
-}
 
-/// `SwiftUI.DocumentLaunchGeometryProxy`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        structure = "SwiftUI.DocumentLaunchGeometryProxy",
-        available = "iOS 18.0, macCatalyst 18.0"
-    )
-)]
-pub struct DocumentLaunchGeometryProxy {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for DocumentLaunchGeometryProxy {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
+    /// `SwiftUI.ContentTransition.opacity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "opacity"))]
+    pub fn opacity(platform: Platform) -> ContentTransition {
+        platform.never()
     }
-}
 
-impl DocumentLaunchGeometryProxy {
-    /// `SwiftUI.DocumentLaunchGeometryProxy.frame`.
+    /// `SwiftUI.ContentTransition.interpolate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "interpolate"))]
+    pub fn interpolate(platform: Platform) -> ContentTransition {
+        platform.never()
+    }
+
+    /// `SwiftUI.ContentTransition.numericText(countsDown:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "frame", available = "iOS 18.0, macCatalyst 18.0")
+        rydshift_tool::apple(static_method = "numericText(countsDown:)")
     )]
-    pub fn frame(&self) -> CgRect {
-        match self.absent {}
+    pub fn numeric_text_counts_down(platform: Platform, counts_down: bool) -> ContentTransition {
+        let _ = counts_down;
+        platform.never()
     }
 
-    /// Sets `SwiftUI.DocumentLaunchGeometryProxy.frame`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "frame", set, available = "iOS 18.0, macCatalyst 18.0")
-    )]
-    pub fn set_frame(&mut self, value: CgRect) {
+    /// `SwiftUI.ContentTransition.numericText(value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "numericText(value:)"))]
+    pub fn numeric_text_value(platform: Platform, value: f64) -> ContentTransition {
         let _ = value;
+        platform.never()
+    }
+}
+
+/// `SwiftUI.ContentUnavailableView`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.ContentUnavailableView")
+)]
+pub struct ContentUnavailableView<Label: View, Description: View, Actions: View> {
+    pub(crate) absent: Absent,
+    label: PhantomData<Label>,
+    description: PhantomData<Description>,
+    actions: PhantomData<Actions>,
+}
+
+impl<Label: View, Description: View, Actions: View> Clone
+    for ContentUnavailableView<Label, Description, Actions>
+{
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = (self.label, self.description, self.actions);
         match self.absent {}
     }
+}
 
-    /// `SwiftUI.DocumentLaunchGeometryProxy.titleViewFrame`.
+/// The platform's own conformance of `SwiftUI.ContentUnavailableView` to `SwiftUI.View`.
+impl<Label: View, Description: View, Actions: View> View
+    for ContentUnavailableView<Label, Description, Actions>
+{
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = (self.absent, self.label, self.description, self.actions);
+        main.never::<SomeView>()
+    }
+}
+
+impl<Label: View, Description: View, Actions: View>
+    ContentUnavailableView<Label, Description, Actions>
+{
+    /// `SwiftUI.ContentUnavailableView.init(label:description:actions:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "titleViewFrame",
-            available = "iOS 18.0, macCatalyst 18.0"
+            init = "init(label:description:actions:)",
+            builder = "label",
+            builder = "description",
+            builder = "actions"
         )
     )]
-    pub fn title_view_frame(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUI.DocumentLaunchGeometryProxy.titleViewFrame`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "titleViewFrame",
-            set,
-            available = "iOS 18.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn set_title_view_frame(&mut self, value: CgRect) {
-        let _ = value;
-        match self.absent {}
+    pub fn with_label_description_actions(
+        platform: Platform,
+        label: Label,
+        description: Description,
+        actions: Actions,
+    ) -> ContentUnavailableView<Label, Description, Actions> {
+        let _ = (label, description, actions);
+        platform.never()
     }
 }
 
-/// `SwiftUI.DragGesture`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.DragGesture"))]
-pub struct DragGesture {
+/// `SwiftUI.ControlGroup`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.ControlGroup"))]
+pub struct ControlGroup<Content: View> {
     pub(crate) absent: Absent,
+    content: PhantomData<Content>,
 }
 
-impl Clone for DragGesture {
+impl<Content: View> Clone for ControlGroup<Content> {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.content;
         match self.absent {}
     }
 }
 
-impl DragGesture {
-    /// `SwiftUI.DragGesture.minimumDistance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumDistance"))]
-    pub fn minimum_distance(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUI.DragGesture.minimumDistance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumDistance", set))]
-    pub fn set_minimum_distance(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-/// `SwiftUI.DragGesture.Value`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.DragGesture.Value")
-)]
-pub struct DragGestureValue {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for DragGestureValue {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
+/// The platform's own conformance of `SwiftUI.ControlGroup` to `SwiftUI.View`.
+impl<Content: View> View for ControlGroup<Content> {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = (self.absent, self.content);
+        main.never::<SomeView>()
     }
 }

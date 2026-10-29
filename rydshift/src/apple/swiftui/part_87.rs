@@ -3,224 +3,199 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl ScrollTransitionConfiguration {
-    /// `SwiftUI.ScrollTransitionConfiguration.animated(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "animated(_:)"))]
-    pub fn animated_animation(
-        platform: Platform,
-        animation: &Animation,
-    ) -> ScrollTransitionConfiguration {
-        let _ = animation;
-        platform.never()
-    }
-
-    /// `SwiftUI.ScrollTransitionConfiguration.animated`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "animated"))]
-    pub fn animated(platform: Platform) -> ScrollTransitionConfiguration {
-        platform.never()
-    }
-
-    /// `SwiftUI.ScrollTransitionConfiguration.interactive(timingCurve:)`.
+impl PageTabViewStyleIndexDisplayMode {
+    /// `SwiftUI.PageTabViewStyle.IndexDisplayMode.automatic`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "interactive(timingCurve:)")
+        rydshift_tool::apple(
+            static_property = "automatic",
+            available = "iOS 18.0, macCatalyst 18.0"
+        )
     )]
-    pub fn interactive_timing_curve(
-        platform: Platform,
-        timing_curve: &UnitCurve,
-    ) -> ScrollTransitionConfiguration {
-        let _ = timing_curve;
+    pub fn automatic(platform: Platform) -> PageTabViewStyleIndexDisplayMode {
         platform.never()
     }
 
-    /// `SwiftUI.ScrollTransitionConfiguration.interactive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "interactive"))]
-    pub fn interactive(platform: Platform) -> ScrollTransitionConfiguration {
-        platform.never()
-    }
-
-    /// `SwiftUI.ScrollTransitionConfiguration.identity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identity"))]
-    pub fn identity(platform: Platform) -> ScrollTransitionConfiguration {
-        platform.never()
-    }
-
-    /// `SwiftUI.ScrollTransitionConfiguration.animation(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animation(_:)"))]
-    pub fn animation(&self, animation: &Animation) -> ScrollTransitionConfiguration {
-        let _ = animation;
-        match self.absent {}
-    }
-
-    /// `SwiftUI.ScrollTransitionConfiguration.threshold(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "threshold(_:)"))]
-    pub fn threshold(
-        &self,
-        threshold: &ScrollTransitionConfigurationThreshold,
-    ) -> ScrollTransitionConfiguration {
-        let _ = threshold;
-        match self.absent {}
-    }
-}
-
-/// `SwiftUI.ScrollTransitionConfiguration.Threshold`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.ScrollTransitionConfiguration.Threshold")
-)]
-pub struct ScrollTransitionConfigurationThreshold {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for ScrollTransitionConfigurationThreshold {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl ScrollTransitionConfigurationThreshold {
-    /// `SwiftUI.ScrollTransitionConfiguration.Threshold.visible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "visible"))]
-    pub fn visible(platform: Platform) -> ScrollTransitionConfigurationThreshold {
-        platform.never()
-    }
-
-    /// `SwiftUI.ScrollTransitionConfiguration.Threshold.hidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hidden"))]
-    pub fn hidden(platform: Platform) -> ScrollTransitionConfigurationThreshold {
-        platform.never()
-    }
-
-    /// `SwiftUI.ScrollTransitionConfiguration.Threshold.centered`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "centered"))]
-    pub fn centered(platform: Platform) -> ScrollTransitionConfigurationThreshold {
-        platform.never()
-    }
-
-    /// `SwiftUI.ScrollTransitionConfiguration.Threshold.visible(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "visible(_:)"))]
-    pub fn visible_f64(platform: Platform, amount: f64) -> ScrollTransitionConfigurationThreshold {
-        let _ = amount;
-        platform.never()
-    }
-
-    /// `SwiftUI.ScrollTransitionConfiguration.Threshold.interpolated(towards:amount:)`.
+    /// `SwiftUI.PageTabViewStyle.IndexDisplayMode.always`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "interpolated(towards:amount:)")
+        rydshift_tool::apple(static_property = "always", available = "iOS 18.0, macCatalyst 18.0")
     )]
-    pub fn interpolated(
+    pub fn always(platform: Platform) -> PageTabViewStyleIndexDisplayMode {
+        platform.never()
+    }
+
+    /// `SwiftUI.PageTabViewStyle.IndexDisplayMode.never`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "never", available = "iOS 18.0, macCatalyst 18.0")
+    )]
+    pub fn never_(platform: Platform) -> PageTabViewStyleIndexDisplayMode {
+        platform.never()
+    }
+}
+
+/// `SwiftUI.PagingScrollTargetBehavior`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.PagingScrollTargetBehavior")
+)]
+pub struct PagingScrollTargetBehavior {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for PagingScrollTargetBehavior {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PagingScrollTargetBehavior {
+    /// `SwiftUI.PagingScrollTargetBehavior.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> PagingScrollTargetBehavior {
+        platform.never()
+    }
+}
+
+/// `SwiftUI.PaletteControlGroupStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.PaletteControlGroupStyle")
+)]
+pub struct PaletteControlGroupStyle {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for PaletteControlGroupStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PaletteControlGroupStyle {
+    /// `SwiftUI.PaletteControlGroupStyle.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> PaletteControlGroupStyle {
+        platform.never()
+    }
+
+    /// `SwiftUI.PaletteControlGroupStyle.makeBody(configuration:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeBody(configuration:)", main_actor)
+    )]
+    pub fn make_body(
         &self,
-        other: &ScrollTransitionConfigurationThreshold,
-        amount: f64,
-    ) -> ScrollTransitionConfigurationThreshold {
-        let _ = (other, amount);
-        match self.absent {}
-    }
-
-    /// `SwiftUI.ScrollTransitionConfiguration.Threshold.inset(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "inset(by:)"))]
-    pub fn inset(&self, distance: f64) -> ScrollTransitionConfigurationThreshold {
-        let _ = distance;
-        match self.absent {}
+        main: MainThread,
+        configuration: &ControlGroupStyleConfiguration,
+    ) -> SomeView {
+        let _ = configuration;
+        main.never()
     }
 }
 
-/// `SwiftUI.ScrollTransitionPhase`.
+/// `SwiftUI.PalettePickerStyle`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "SwiftUI.ScrollTransitionPhase")
+    rydshift_tool::apple(structure = "SwiftUI.PalettePickerStyle")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum ScrollTransitionPhase {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "topLeading"))]
-    TopLeading,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "identity"))]
-    Identity,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bottomTrailing"))]
-    BottomTrailing,
-}
-
-/// `SwiftUI.ScrollViewProxy`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.ScrollViewProxy"))]
-pub struct ScrollViewProxy {
+pub struct PalettePickerStyle {
     pub(crate) absent: Absent,
 }
 
-impl Clone for ScrollViewProxy {
+impl Clone for PalettePickerStyle {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-/// `SwiftUI.SearchFieldPlacement`.
+impl PalettePickerStyle {
+    /// `SwiftUI.PalettePickerStyle.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> PalettePickerStyle {
+        platform.never()
+    }
+}
+
+/// `SwiftUI.PaletteSelectionEffect`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.SearchFieldPlacement")
+    rydshift_tool::apple(structure = "SwiftUI.PaletteSelectionEffect")
 )]
-pub struct SearchFieldPlacement {
+pub struct PaletteSelectionEffect {
     pub(crate) absent: Absent,
 }
 
-impl Clone for SearchFieldPlacement {
+impl Clone for PaletteSelectionEffect {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl SearchFieldPlacement {
-    /// `SwiftUI.SearchFieldPlacement.automatic`.
+impl PaletteSelectionEffect {
+    /// `SwiftUI.PaletteSelectionEffect.automatic`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automatic"))]
-    pub fn automatic(platform: Platform) -> SearchFieldPlacement {
+    pub fn automatic(platform: Platform) -> PaletteSelectionEffect {
         platform.never()
     }
 
-    /// `SwiftUI.SearchFieldPlacement.toolbar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "toolbar"))]
-    pub fn toolbar(platform: Platform) -> SearchFieldPlacement {
+    /// `SwiftUI.PaletteSelectionEffect.symbolVariant(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "symbolVariant(_:)"))]
+    pub fn symbol_variant(platform: Platform, variant: &SymbolVariants) -> PaletteSelectionEffect {
+        let _ = variant;
         platform.never()
     }
 
-    /// `SwiftUI.SearchFieldPlacement.toolbarPrincipal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "toolbarPrincipal"))]
-    pub fn toolbar_principal(platform: Platform) -> SearchFieldPlacement {
+    /// `SwiftUI.PaletteSelectionEffect.custom`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "custom"))]
+    pub fn custom(platform: Platform) -> PaletteSelectionEffect {
         platform.never()
     }
+}
 
-    /// `SwiftUI.SearchFieldPlacement.sidebar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sidebar"))]
-    pub fn sidebar(platform: Platform) -> SearchFieldPlacement {
-        platform.never()
+/// `SwiftUI.PasteButton`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.PasteButton"))]
+pub struct PasteButton {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for PasteButton {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
+}
 
-    /// `SwiftUI.SearchFieldPlacement.navigationBarDrawer`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "navigationBarDrawer",
-            available = "iOS 18.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn navigation_bar_drawer(platform: Platform) -> SearchFieldPlacement {
-        platform.never()
+/// The platform's own conformance of `SwiftUI.PasteButton` to `SwiftUI.View`.
+impl View for PasteButton {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = self.absent;
+        main.never::<SomeView>()
     }
+}
 
-    /// `SwiftUI.SearchFieldPlacement.navigationBarDrawer(displayMode:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "navigationBarDrawer(displayMode:)",
-            available = "iOS 18.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn navigation_bar_drawer_display_mode(
-        platform: Platform,
-        display_mode: &SearchFieldPlacementNavigationBarDrawerDisplayMode,
-    ) -> SearchFieldPlacement {
-        let _ = display_mode;
-        platform.never()
+/// `SwiftUI.Path`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.Path"))]
+pub struct Path {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for Path {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+/// The platform's own conformance of `SwiftUI.Path` to `SwiftUI.View`.
+impl View for Path {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = self.absent;
+        main.never::<SomeView>()
     }
 }

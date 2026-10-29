@@ -185,10 +185,26 @@ impl UiMutableApplicationShortcutItem {
         let _ = (type_, localized_title);
         platform.never()
     }
+}
 
-    /// `UIKit.UIMutableApplicationShortcutItem.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiMutableApplicationShortcutItem {
-        platform.never()
+/// `any UIKit.UIMutableTraits`.
+#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "UIKit.UIMutableTraits"))]
+pub struct AnyUiMutableTraits {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyUiMutableTraits {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyUiMutableTraits {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiMutableTraits) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

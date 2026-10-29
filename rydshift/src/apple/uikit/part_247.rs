@@ -4,6 +4,12 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiListContentConfiguration {
+    /// `UIKit.UIListContentConfiguration.secondaryText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryText"))]
+    pub fn secondary_text(&self) -> Option<String> {
+        match self.absent {}
+    }
+
     /// Sets `UIKit.UIListContentConfiguration.secondaryText`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryText", set))]
     pub fn set_secondary_text(&mut self, value: Option<&str>) {
@@ -80,15 +86,15 @@ impl UiListContentConfiguration {
         let _ = value;
         match self.absent {}
     }
+}
 
+impl UiListContentConfiguration {
     /// `UIKit.UIListContentConfiguration.imageToTextPadding`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageToTextPadding"))]
     pub fn image_to_text_padding(&self) -> f64 {
         match self.absent {}
     }
-}
 
-impl UiListContentConfiguration {
     /// Sets `UIKit.UIListContentConfiguration.imageToTextPadding`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageToTextPadding", set))]
     pub fn set_image_to_text_padding(&mut self, value: f64) {
@@ -158,7 +164,9 @@ impl UiListContentConfiguration {
     pub fn description(&self) -> String {
         match self.absent {}
     }
+}
 
+impl UiListContentConfiguration {
     /// `UIKit.UIListContentConfiguration.debugDescription`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
     pub fn debug_description(&self) -> String {

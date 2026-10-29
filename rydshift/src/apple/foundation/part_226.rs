@@ -117,19 +117,6 @@ impl NsUniqueIdSpecifier {
         platform.never()
     }
 
-    /// `Foundation.NSUniqueIDSpecifier.init(descriptor:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(descriptor:)", available = "macOS 15.0")
-    )]
-    pub fn with_descriptor(
-        platform: Platform,
-        descriptor: &NsAppleEventDescriptor,
-    ) -> Option<NsUniqueIdSpecifier> {
-        let _ = descriptor;
-        platform.never()
-    }
-
     /// `Foundation.NSUniqueIDSpecifier.init(containerSpecifier:key:)`.
     #[cfg_attr(
         rydshift,

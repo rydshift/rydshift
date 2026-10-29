@@ -3,104 +3,175 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiBlurEffect {
-    /// `UIKit.UIBlurEffect.init(style:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(style:)"))]
-    pub fn with_style(main: MainThread, style: UiBlurEffectStyle) -> UiBlurEffect {
-        let _ = style;
-        main.never()
+impl UiBezierPath {
+    /// `UIKit.UIBezierPath.isEmpty`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEmpty"))]
+    pub fn is_empty(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `UIKit.UIBlurEffect.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiBlurEffect> {
+    /// `UIKit.UIBezierPath.bounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds"))]
+    pub fn bounds(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBezierPath.currentPoint`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentPoint"))]
+    pub fn current_point(&self) -> CgPoint {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBezierPath.contains(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
+    pub fn contains(&self, point: CgPoint) -> bool {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBezierPath.lineWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineWidth"))]
+    pub fn line_width(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBezierPath.lineWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineWidth", set))]
+    pub fn set_line_width(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBezierPath.lineCapStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineCapStyle"))]
+    pub fn line_cap_style(&self) -> CgLineCap {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBezierPath.lineCapStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineCapStyle", set))]
+    pub fn set_line_cap_style(&self, value: CgLineCap) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBezierPath.lineJoinStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineJoinStyle"))]
+    pub fn line_join_style(&self) -> CgLineJoin {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBezierPath.lineJoinStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineJoinStyle", set))]
+    pub fn set_line_join_style(&self, value: CgLineJoin) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl UiBezierPath {
+    /// `UIKit.UIBezierPath.miterLimit`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miterLimit"))]
+    pub fn miter_limit(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBezierPath.miterLimit`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miterLimit", set))]
+    pub fn set_miter_limit(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBezierPath.flatness`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "flatness"))]
+    pub fn flatness(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBezierPath.flatness`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "flatness", set))]
+    pub fn set_flatness(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBezierPath.usesEvenOddFillRule`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesEvenOddFillRule"))]
+    pub fn uses_even_odd_fill_rule(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBezierPath.usesEvenOddFillRule`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesEvenOddFillRule", set))]
+    pub fn set_uses_even_odd_fill_rule(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBezierPath.fill()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fill()"))]
+    pub fn fill(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBezierPath.stroke()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stroke()"))]
+    pub fn stroke(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBezierPath.fill(with:alpha:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fill(with:alpha:)"))]
+    pub fn fill_with_alpha(&self, blend_mode: CgBlendMode, alpha: f64) {
+        let _ = (blend_mode, alpha);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBezierPath.stroke(with:alpha:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stroke(with:alpha:)"))]
+    pub fn stroke_with_alpha(&self, blend_mode: CgBlendMode, alpha: f64) {
+        let _ = (blend_mode, alpha);
+        match self.absent {}
+    }
+}
+
+impl UiBezierPath {
+    /// `UIKit.UIBezierPath.addClip()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addClip()"))]
+    pub fn add_clip(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBezierPath.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
         let _ = coder;
-        main.never()
+        match self.absent {}
     }
 
-    /// `UIKit.UIBlurEffect.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiBlurEffect {
-        main.never()
+    /// `UIKit.UIBezierPath.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
     }
 }
 
-/// `UIKit.UIBlurEffect.Style`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIBlurEffect.Style"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiBlurEffectStyle(pub isize);
-
-impl UiBlurEffectStyle {
-    /// `UIKit.UIBlurEffect.Style.extraLight`.
-    pub const EXTRA_LIGHT: UiBlurEffectStyle = UiBlurEffectStyle(0);
-
-    /// `UIKit.UIBlurEffect.Style.light`.
-    pub const LIGHT: UiBlurEffectStyle = UiBlurEffectStyle(1);
-
-    /// `UIKit.UIBlurEffect.Style.dark`.
-    pub const DARK: UiBlurEffectStyle = UiBlurEffectStyle(2);
-
-    /// `UIKit.UIBlurEffect.Style.regular`.
-    pub const REGULAR: UiBlurEffectStyle = UiBlurEffectStyle(4);
-
-    /// `UIKit.UIBlurEffect.Style.prominent`.
-    pub const PROMINENT: UiBlurEffectStyle = UiBlurEffectStyle(5);
-
-    /// `UIKit.UIBlurEffect.Style.systemUltraThinMaterial`.
-    pub const SYSTEM_ULTRA_THIN_MATERIAL: UiBlurEffectStyle = UiBlurEffectStyle(6);
-
-    /// `UIKit.UIBlurEffect.Style.systemThinMaterial`.
-    pub const SYSTEM_THIN_MATERIAL: UiBlurEffectStyle = UiBlurEffectStyle(7);
-
-    /// `UIKit.UIBlurEffect.Style.systemMaterial`.
-    pub const SYSTEM_MATERIAL: UiBlurEffectStyle = UiBlurEffectStyle(8);
-
-    /// `UIKit.UIBlurEffect.Style.systemThickMaterial`.
-    pub const SYSTEM_THICK_MATERIAL: UiBlurEffectStyle = UiBlurEffectStyle(9);
-
-    /// `UIKit.UIBlurEffect.Style.systemChromeMaterial`.
-    pub const SYSTEM_CHROME_MATERIAL: UiBlurEffectStyle = UiBlurEffectStyle(10);
-
-    /// `UIKit.UIBlurEffect.Style.systemUltraThinMaterialLight`.
-    pub const SYSTEM_ULTRA_THIN_MATERIAL_LIGHT: UiBlurEffectStyle = UiBlurEffectStyle(11);
-
-    /// `UIKit.UIBlurEffect.Style.systemThinMaterialLight`.
-    pub const SYSTEM_THIN_MATERIAL_LIGHT: UiBlurEffectStyle = UiBlurEffectStyle(12);
-
-    /// `UIKit.UIBlurEffect.Style.systemMaterialLight`.
-    pub const SYSTEM_MATERIAL_LIGHT: UiBlurEffectStyle = UiBlurEffectStyle(13);
-
-    /// `UIKit.UIBlurEffect.Style.systemThickMaterialLight`.
-    pub const SYSTEM_THICK_MATERIAL_LIGHT: UiBlurEffectStyle = UiBlurEffectStyle(14);
-
-    /// `UIKit.UIBlurEffect.Style.systemChromeMaterialLight`.
-    pub const SYSTEM_CHROME_MATERIAL_LIGHT: UiBlurEffectStyle = UiBlurEffectStyle(15);
-
-    /// `UIKit.UIBlurEffect.Style.systemUltraThinMaterialDark`.
-    pub const SYSTEM_ULTRA_THIN_MATERIAL_DARK: UiBlurEffectStyle = UiBlurEffectStyle(16);
-
-    /// `UIKit.UIBlurEffect.Style.systemThinMaterialDark`.
-    pub const SYSTEM_THIN_MATERIAL_DARK: UiBlurEffectStyle = UiBlurEffectStyle(17);
-
-    /// `UIKit.UIBlurEffect.Style.systemMaterialDark`.
-    pub const SYSTEM_MATERIAL_DARK: UiBlurEffectStyle = UiBlurEffectStyle(18);
-
-    /// `UIKit.UIBlurEffect.Style.systemThickMaterialDark`.
-    pub const SYSTEM_THICK_MATERIAL_DARK: UiBlurEffectStyle = UiBlurEffectStyle(19);
-
-    /// `UIKit.UIBlurEffect.Style.systemChromeMaterialDark`.
-    pub const SYSTEM_CHROME_MATERIAL_DARK: UiBlurEffectStyle = UiBlurEffectStyle(20);
-}
-
-/// `UIKit.UIButton`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIButton", main_actor))]
-pub struct UiButton {
+/// `UIKit.UIBlurEffect`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIBlurEffect", main_actor)
+)]
+pub struct UiBlurEffect {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiButton {
+impl Clone for UiBlurEffect {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -108,22 +179,10 @@ impl Clone for UiButton {
     }
 }
 
-impl UiButton {
-    /// The value as a `UIKit.UIControl`, a class it descends from.
+impl UiBlurEffect {
+    /// The value as a `UIKit.UIVisualEffect`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_control(&self) -> UiControl {
-        match self.absent {}
-    }
-
-    /// The value as a `UIKit.UIView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view(&self) -> UiView {
-        match self.absent {}
-    }
-
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
+    pub fn as_ui_visual_effect(&self) -> UiVisualEffect {
         match self.absent {}
     }
 
@@ -133,16 +192,16 @@ impl UiButton {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIButton`.
+    /// The value, where `object` is a `UIKit.UIBlurEffect`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiButton> {
+    pub fn downcast(object: &NsObject) -> Option<UiBlurEffect> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiButton) -> bool {
+    pub fn identical(&self, other: &UiBlurEffect) -> bool {
         let _ = other;
         match self.absent {}
     }

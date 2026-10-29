@@ -156,12 +156,6 @@ impl UiFocusMovementHint {
     pub fn translation(&self) -> CgVector {
         match self.absent {}
     }
-
-    /// `UIKit.UIFocusMovementHint.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiFocusMovementHint {
-        platform.never()
-    }
 }
 
 /// `UIKit.UIFocusSoundIdentifier`.

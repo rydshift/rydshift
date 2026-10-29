@@ -54,12 +54,6 @@ impl NsObject {
         match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.self()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "self()"))]
-    pub fn self_(&self) -> NsObject {
-        match self.absent {}
-    }
-
     /// `ObjectiveC.NSObject.isProxy()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "isProxy()"))]
     pub fn is_proxy(&self) -> bool {
@@ -149,12 +143,6 @@ impl NsOrderedCollectionChange {
         associated_index: isize,
     ) -> NsOrderedCollectionChange {
         let _ = (an_object, type_, index, associated_index);
-        platform.never()
-    }
-
-    /// `Foundation.NSOrderedCollectionChange.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsOrderedCollectionChange {
         platform.never()
     }
 }

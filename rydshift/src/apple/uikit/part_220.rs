@@ -4,236 +4,196 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiImage {
-    /// `UIKit.UIImage.resizableImage(withCapInsets:)`.
+    /// `UIKit.UIImage.checkmark`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "checkmark"))]
+    pub fn checkmark(platform: Platform) -> UiImage {
+        platform.never()
+    }
+
+    /// `UIKit.UIImage.strokedCheckmark`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "strokedCheckmark"))]
+    pub fn stroked_checkmark(platform: Platform) -> UiImage {
+        platform.never()
+    }
+
+    /// `UIKit.UIImage.stretchableImage(withLeftCapWidth:topCapHeight:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "resizableImage(withCapInsets:)")
+        rydshift_tool::apple(method = "stretchableImage(withLeftCapWidth:topCapHeight:)")
     )]
-    pub fn resizable_image_with_cap_insets(&self, cap_insets: UiEdgeInsets) -> UiImage {
-        let _ = cap_insets;
+    pub fn stretchable_image(&self, left_cap_width: isize, top_cap_height: isize) -> UiImage {
+        let _ = (left_cap_width, top_cap_height);
         match self.absent {}
     }
 
-    /// `UIKit.UIImage.resizableImage(withCapInsets:resizingMode:)`.
+    /// `UIKit.UIImage.leftCapWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftCapWidth"))]
+    pub fn left_cap_width(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImage.topCapHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topCapHeight"))]
+    pub fn top_cap_height(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImage.pngData()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pngData()"))]
+    pub fn png_data(&self) -> Option<Vec<u8>> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImage.jpegData(compressionQuality:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "resizableImage(withCapInsets:resizingMode:)")
+        rydshift_tool::apple(method = "jpegData(compressionQuality:)")
     )]
-    pub fn resizable_image_with_cap_insets_resizing_mode(
-        &self,
-        cap_insets: UiEdgeInsets,
-        resizing_mode: UiImageResizingMode,
-    ) -> UiImage {
-        let _ = (cap_insets, resizing_mode);
+    pub fn jpeg_data(&self, compression_quality: f64) -> Option<Vec<u8>> {
+        let _ = compression_quality;
         match self.absent {}
     }
 
-    /// `UIKit.UIImage.capInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "capInsets"))]
-    pub fn cap_insets(&self) -> UiEdgeInsets {
+    /// `UIKit.UIImage.heicData()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "heicData()"))]
+    pub fn heic_data(&self) -> Option<Vec<u8>> {
         match self.absent {}
     }
 
-    /// `UIKit.UIImage.resizingMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizingMode"))]
-    pub fn resizing_mode(&self) -> UiImageResizingMode {
-        match self.absent {}
+    /// `UIKit.UIImage.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiImage {
+        platform.never()
     }
 
-    /// `UIKit.UIImage.withAlignmentRectInsets(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withAlignmentRectInsets(_:)"))]
-    pub fn with_alignment_rect_insets(&self, alignment_insets: UiEdgeInsets) -> UiImage {
-        let _ = alignment_insets;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.alignmentRectInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignmentRectInsets"))]
-    pub fn alignment_rect_insets(&self) -> UiEdgeInsets {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.withRenderingMode(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withRenderingMode(_:)"))]
-    pub fn with_rendering_mode(&self, rendering_mode: UiImageRenderingMode) -> UiImage {
-        let _ = rendering_mode;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.renderingMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "renderingMode"))]
-    pub fn rendering_mode(&self) -> UiImageRenderingMode {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.imageRendererFormat`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageRendererFormat"))]
-    pub fn image_renderer_format(&self) -> UiGraphicsImageRendererFormat {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.traitCollection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitCollection"))]
-    pub fn trait_collection(&self) -> UiTraitCollection {
-        match self.absent {}
+    /// `UIKit.UIImage.accessibilityIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "accessibilityIdentifier", main_actor)
+    )]
+    pub fn accessibility_identifier(&self, main: MainThread) -> Option<String> {
+        main.never()
     }
 }
 
 impl UiImage {
-    /// `UIKit.UIImage.imageAsset`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageAsset"))]
-    pub fn image_asset(&self) -> Option<UiImageAsset> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.imageFlippedForRightToLeftLayoutDirection()`.
+    /// Sets `UIKit.UIImage.accessibilityIdentifier`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "imageFlippedForRightToLeftLayoutDirection()")
+        rydshift_tool::apple(property = "accessibilityIdentifier", set, main_actor)
     )]
-    pub fn image_flipped_for_right_to_left_layout_direction(&self) -> UiImage {
-        match self.absent {}
+    pub fn set_accessibility_identifier(&self, main: MainThread, value: Option<&str>) {
+        let _ = value;
+        main.never()
     }
 
-    /// `UIKit.UIImage.flipsForRightToLeftLayoutDirection`.
+    /// `UIKit.UIImage.preferredPresentationSizeForItemProvider`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "flipsForRightToLeftLayoutDirection")
+        rydshift_tool::apple(property = "preferredPresentationSizeForItemProvider", main_actor)
     )]
-    pub fn flips_for_right_to_left_layout_direction(&self) -> bool {
-        match self.absent {}
+    pub fn preferred_presentation_size_for_item_provider(&self, main: MainThread) -> CgSize {
+        main.never()
     }
 
-    /// `UIKit.UIImage.withHorizontallyFlippedOrientation()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "withHorizontallyFlippedOrientation()")
-    )]
-    pub fn with_horizontally_flipped_orientation(&self) -> UiImage {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.withBaselineOffset(fromBottom:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "withBaselineOffset(fromBottom:)")
-    )]
-    pub fn with_baseline_offset(&self, baseline_offset: f64) -> UiImage {
-        let _ = baseline_offset;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.imageWithoutBaseline()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "imageWithoutBaseline()"))]
-    pub fn image_without_baseline(&self) -> UiImage {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.configuration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "configuration"))]
-    pub fn configuration(&self) -> Option<UiImageConfiguration> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.withConfiguration(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withConfiguration(_:)"))]
-    pub fn with_configuration(&self, configuration: &UiImageConfiguration) -> UiImage {
-        let _ = configuration;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.symbolConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "symbolConfiguration"))]
-    pub fn symbol_configuration(&self) -> Option<UiImageSymbolConfiguration> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.applyingSymbolConfiguration(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "applyingSymbolConfiguration(_:)")
-    )]
-    pub fn applying_symbol_configuration(
-        &self,
-        configuration: &UiImageSymbolConfiguration,
-    ) -> Option<UiImage> {
-        let _ = configuration;
-        match self.absent {}
-    }
-}
-
-impl UiImage {
-    /// `UIKit.UIImage.withTintColor(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withTintColor(_:)"))]
-    pub fn with_tint_color(&self, color: &UiColor) -> UiImage {
-        let _ = color;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.withTintColor(_:renderingMode:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "withTintColor(_:renderingMode:)")
-    )]
-    pub fn with_tint_color_rendering_mode(
-        &self,
-        color: &UiColor,
-        rendering_mode: UiImageRenderingMode,
-    ) -> UiImage {
-        let _ = (color, rendering_mode);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.preparingForDisplay()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "preparingForDisplay()"))]
-    pub fn preparing_for_display(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.preparingThumbnail(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "preparingThumbnail(of:)"))]
-    pub fn preparing_thumbnail(&self, size: CgSize) -> Option<UiImage> {
-        let _ = size;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.isHighDynamicRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighDynamicRange"))]
-    pub fn is_high_dynamic_range(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.imageRestrictedToStandardDynamicRange()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "imageRestrictedToStandardDynamicRange()")
-    )]
-    pub fn image_restricted_to_standard_dynamic_range(&self) -> UiImage {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UiImage> {
+    /// `UIKit.UIImage.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
         let _ = coder;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImage.readableTypeIdentifiersForItemProvider`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "readableTypeIdentifiersForItemProvider")
+    )]
+    pub fn readable_type_identifiers_for_item_provider(platform: Platform) -> Vec<String> {
         platform.never()
     }
 
-    /// `UIKit.UIImage.actions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "actions"))]
-    pub fn actions(platform: Platform) -> UiImage {
+    /// `UIKit.UIImage.object(withItemProviderData:typeIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "object(withItemProviderData:typeIdentifier:)",
+            throws
+        )
+    )]
+    pub fn object(
+        platform: Platform,
+        data: &[u8],
+        type_identifier: &str,
+    ) -> Result<UiImage, Error> {
+        let _ = (data, type_identifier);
         platform.never()
     }
 
-    /// `UIKit.UIImage.add`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "add"))]
-    pub fn add(platform: Platform) -> UiImage {
+    /// `UIKit.UIImage.writableTypeIdentifiersForItemProvider`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "writableTypeIdentifiersForItemProvider")
+    )]
+    pub fn writable_type_identifiers_for_item_provider(platform: Platform) -> Vec<String> {
         platform.never()
     }
 
-    /// `UIKit.UIImage.remove`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "remove"))]
-    pub fn remove(platform: Platform) -> UiImage {
+    /// `UIKit.UIImage.itemProviderVisibilityForRepresentation(withTypeIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "itemProviderVisibilityForRepresentation(withTypeIdentifier:)"
+        )
+    )]
+    pub fn item_provider_visibility_for_representation(
+        platform: Platform,
+        type_identifier: &str,
+    ) -> NsItemProviderRepresentationVisibility {
+        let _ = type_identifier;
         platform.never()
+    }
+
+    /// `UIKit.UIImage.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
+    }
+}
+
+/// `UIKit.UIImageAsset`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIImageAsset"))]
+pub struct UiImageAsset {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiImageAsset {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiImageAsset {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UIImageAsset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiImageAsset> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiImageAsset) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

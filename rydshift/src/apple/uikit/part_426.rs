@@ -4,140 +4,199 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiTextField {
-    /// `UIKit.UITextField.textDragDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragDelegate"))]
-    pub fn text_drag_delegate(&self) -> Option<AnyUiTextDragDelegate> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.textDragDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragDelegate", set))]
-    pub fn set_text_drag_delegate(&self, value: Option<&AnyUiTextDragDelegate>) {
+    /// Sets `UIKit.UITextField.returnKeyType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "returnKeyType", set))]
+    pub fn set_return_key_type(&self, value: UiReturnKeyType) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.textDragInteraction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragInteraction"))]
-    pub fn text_drag_interaction(&self) -> Option<UiDragInteraction> {
+    /// `UIKit.UITextField.enablesReturnKeyAutomatically`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "enablesReturnKeyAutomatically")
+    )]
+    pub fn enables_return_key_automatically(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.isTextDragActive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTextDragActive"))]
-    pub fn is_text_drag_active(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.textDragOptions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragOptions"))]
-    pub fn text_drag_options(&self) -> UiTextDragOptions {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.textDragOptions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragOptions", set))]
-    pub fn set_text_drag_options(&self, value: UiTextDragOptions) {
+    /// Sets `UIKit.UITextField.enablesReturnKeyAutomatically`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "enablesReturnKeyAutomatically", set)
+    )]
+    pub fn set_enables_return_key_automatically(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.textDropDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDropDelegate"))]
-    pub fn text_drop_delegate(&self) -> Option<AnyUiTextDropDelegate> {
+    /// `UIKit.UITextField.isSecureTextEntry`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSecureTextEntry"))]
+    pub fn is_secure_text_entry(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextField.textDropDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDropDelegate", set))]
-    pub fn set_text_drop_delegate(&self, value: Option<&AnyUiTextDropDelegate>) {
+    /// Sets `UIKit.UITextField.isSecureTextEntry`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSecureTextEntry", set))]
+    pub fn set_is_secure_text_entry(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.textDropInteraction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDropInteraction"))]
-    pub fn text_drop_interaction(&self) -> Option<UiDropInteraction> {
+    /// `UIKit.UITextField.textContentType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContentType"))]
+    pub fn text_content_type(&self) -> Option<UiTextContentType> {
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.isTextDropActive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTextDropActive"))]
-    pub fn is_text_drop_active(&self) -> bool {
+    /// Sets `UIKit.UITextField.textContentType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContentType", set))]
+    pub fn set_text_content_type(&self, value: Option<&UiTextContentType>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.passwordRules`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passwordRules"))]
+    pub fn password_rules(&self) -> Option<UiTextInputPasswordRules> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.passwordRules`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passwordRules", set))]
+    pub fn set_password_rules(&self, value: Option<&UiTextInputPasswordRules>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.writingToolsBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior"))]
+    pub fn writing_tools_behavior(&self) -> UiWritingToolsBehavior {
         match self.absent {}
     }
 }
 
 impl UiTextField {
-    /// `UIKit.UITextField.text(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "text(in:)"))]
-    pub fn text_in(&self, range: &UiTextRange) -> Option<String> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.replace(_:withText:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "replace(_:withText:)"))]
-    pub fn replace_with_text(&self, range: &UiTextRange, text: &str) {
-        let _ = (range, text);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.selectedTextRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedTextRange"))]
-    pub fn selected_text_range(&self) -> Option<UiTextRange> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.selectedTextRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedTextRange", set))]
-    pub fn set_selected_text_range(&self, value: Option<&UiTextRange>) {
+    /// Sets `UIKit.UITextField.writingToolsBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior", set))]
+    pub fn set_writing_tools_behavior(&self, value: UiWritingToolsBehavior) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.markedTextRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "markedTextRange"))]
-    pub fn marked_text_range(&self) -> Option<UiTextRange> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.setMarkedText(_:selectedRange:)`.
+    /// `UIKit.UITextField.allowedWritingToolsResultOptions`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setMarkedText(_:selectedRange:)")
+        rydshift_tool::apple(property = "allowedWritingToolsResultOptions")
     )]
-    pub fn set_marked_text(&self, marked_text: Option<&str>, selected_range: NsRange) {
-        let _ = (marked_text, selected_range);
+    pub fn allowed_writing_tools_result_options(&self) -> UiWritingToolsResultOptions {
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.unmarkText()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unmarkText()"))]
-    pub fn unmark_text(&self) {
+    /// Sets `UIKit.UITextField.allowedWritingToolsResultOptions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowedWritingToolsResultOptions", set)
+    )]
+    pub fn set_allowed_writing_tools_result_options(&self, value: UiWritingToolsResultOptions) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.beginningOfDocument`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "beginningOfDocument"))]
-    pub fn beginning_of_document(&self) -> UiTextPosition {
+    /// `UIKit.UITextField.allowsNumberPadPopover`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "allowsNumberPadPopover",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn allows_number_pad_popover(&self, since: SinceIos26_0Catalyst26_0) -> bool {
+        let _ = since;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.endOfDocument`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endOfDocument"))]
-    pub fn end_of_document(&self) -> UiTextPosition {
+    /// Sets `UIKit.UITextField.allowsNumberPadPopover`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "allowsNumberPadPopover",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_allows_number_pad_popover(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
+        let _ = (since, value);
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.textRange(from:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textRange(from:to:)"))]
-    pub fn text_range(
-        &self,
-        from_position: &UiTextPosition,
-        to_position: &UiTextPosition,
-    ) -> Option<UiTextRange> {
-        let _ = (from_position, to_position);
+    /// `UIKit.UITextField.pasteDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pasteDelegate"))]
+    pub fn paste_delegate(&self) -> Option<AnyUiTextPasteDelegate> {
         match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.pasteDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pasteDelegate", set))]
+    pub fn set_paste_delegate(&self, value: Option<&AnyUiTextPasteDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UITextField.BorderStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UITextField.BorderStyle"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTextFieldBorderStyle(pub isize);
+
+impl UiTextFieldBorderStyle {
+    /// `UIKit.UITextField.BorderStyle.none`.
+    pub const NONE: UiTextFieldBorderStyle = UiTextFieldBorderStyle(0);
+
+    /// `UIKit.UITextField.BorderStyle.line`.
+    pub const LINE: UiTextFieldBorderStyle = UiTextFieldBorderStyle(1);
+
+    /// `UIKit.UITextField.BorderStyle.bezel`.
+    pub const BEZEL: UiTextFieldBorderStyle = UiTextFieldBorderStyle(2);
+
+    /// `UIKit.UITextField.BorderStyle.roundedRect`.
+    pub const ROUNDED_RECT: UiTextFieldBorderStyle = UiTextFieldBorderStyle(3);
+}
+
+/// `any UIKit.UITextFieldDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UITextFieldDelegate", main_actor)
+)]
+pub struct AnyUiTextFieldDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiTextFieldDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiTextFieldDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiTextFieldDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUiTextFieldDelegate {
+    /// An object that conforms to `UIKit.UITextFieldDelegate` by `value`'s impl of `UiTextFieldDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiTextFieldDelegate>(main: MainThread, value: T) -> AnyUiTextFieldDelegate {
+        let _ = value;
+        main.never()
     }
 }

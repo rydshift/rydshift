@@ -3,6 +3,7 @@
 //! `RydshiftApple`, which stands between the frameworks and the runtime.
 
 mod adapter;
+mod available;
 mod builder;
 mod call;
 mod callback;

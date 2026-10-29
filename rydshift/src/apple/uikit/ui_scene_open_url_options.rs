@@ -62,12 +62,6 @@ impl UiSceneOpenUrlOptions {
     pub fn event_attribution(&self) -> Option<UiEventAttribution> {
         match self.absent {}
     }
-
-    /// `UIKit.UIScene.OpenURLOptions.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiSceneOpenUrlOptions {
-        main.never()
-    }
 }
 
 /// `UIKit.UISceneSession`.
@@ -156,12 +150,6 @@ impl UiSceneSession {
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
     pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiSceneSession> {
         let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UISceneSession.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiSceneSession {
         main.never()
     }
 

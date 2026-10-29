@@ -3,197 +3,239 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl EmptyView {
-    /// `SwiftUICore.EmptyView.init()`.
+impl DefaultProgressViewStyle {
+    /// `SwiftUI.DefaultProgressViewStyle.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> EmptyView {
+    pub fn new(platform: Platform) -> DefaultProgressViewStyle {
         platform.never()
+    }
+
+    /// `SwiftUI.DefaultProgressViewStyle.makeBody(configuration:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeBody(configuration:)", main_actor)
+    )]
+    pub fn make_body(
+        &self,
+        main: MainThread,
+        configuration: &ProgressViewStyleConfiguration,
+    ) -> SomeView {
+        let _ = configuration;
+        main.never()
     }
 }
 
-/// `SwiftUICore.EmptyVisualEffect`.
+/// `SwiftUI.DefaultSettingsLinkLabel`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.EmptyVisualEffect")
+    rydshift_tool::apple(
+        structure = "SwiftUI.DefaultSettingsLinkLabel",
+        available = "macOS 15.0"
+    )
 )]
-pub struct EmptyVisualEffect {
+pub struct DefaultSettingsLinkLabel {
     pub(crate) absent: Absent,
 }
 
-impl Clone for EmptyVisualEffect {
+impl Clone for DefaultSettingsLinkLabel {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl EmptyVisualEffect {
-    /// `SwiftUICore.EmptyVisualEffect.init()`.
+/// The platform's own conformance of `SwiftUI.DefaultSettingsLinkLabel` to `SwiftUI.View`.
+impl View for DefaultSettingsLinkLabel {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = self.absent;
+        main.never::<SomeView>()
+    }
+}
+
+/// `SwiftUI.DefaultShareLinkLabel`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.DefaultShareLinkLabel")
+)]
+pub struct DefaultShareLinkLabel {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for DefaultShareLinkLabel {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+/// The platform's own conformance of `SwiftUI.DefaultShareLinkLabel` to `SwiftUI.View`.
+impl View for DefaultShareLinkLabel {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = self.absent;
+        main.never::<SomeView>()
+    }
+}
+
+/// `SwiftUI.DefaultTabLabel`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.DefaultTabLabel"))]
+pub struct DefaultTabLabel {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for DefaultTabLabel {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+/// The platform's own conformance of `SwiftUI.DefaultTabLabel` to `SwiftUI.View`.
+impl View for DefaultTabLabel {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = self.absent;
+        main.never::<SomeView>()
+    }
+}
+
+/// `SwiftUI.DefaultTabViewStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.DefaultTabViewStyle")
+)]
+pub struct DefaultTabViewStyle {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for DefaultTabViewStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl DefaultTabViewStyle {
+    /// `SwiftUI.DefaultTabViewStyle.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> EmptyVisualEffect {
+    pub fn new(platform: Platform) -> DefaultTabViewStyle {
         platform.never()
     }
 }
 
-/// `SwiftUI.EmptyWidgetConfiguration`.
+/// `SwiftUI.DefaultTextFieldStyle`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.EmptyWidgetConfiguration")
+    rydshift_tool::apple(structure = "SwiftUI.DefaultTextFieldStyle")
 )]
-pub struct EmptyWidgetConfiguration {
+pub struct DefaultTextFieldStyle {
     pub(crate) absent: Absent,
 }
 
-impl Clone for EmptyWidgetConfiguration {
+impl Clone for DefaultTextFieldStyle {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl EmptyWidgetConfiguration {
-    /// `SwiftUI.EmptyWidgetConfiguration.init()`.
+impl DefaultTextFieldStyle {
+    /// `SwiftUI.DefaultTextFieldStyle.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> EmptyWidgetConfiguration {
+    pub fn new(platform: Platform) -> DefaultTextFieldStyle {
         platform.never()
     }
 }
 
-/// `SwiftUICore.EnabledTextSelectability`.
+/// `SwiftUI.DefaultToggleStyle`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.EnabledTextSelectability")
+    rydshift_tool::apple(structure = "SwiftUI.DefaultToggleStyle")
 )]
-pub struct EnabledTextSelectability {
+pub struct DefaultToggleStyle {
     pub(crate) absent: Absent,
 }
 
-impl Clone for EnabledTextSelectability {
+impl Clone for DefaultToggleStyle {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl EnabledTextSelectability {
-    /// `SwiftUICore.EnabledTextSelectability.allowsSelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "allowsSelection"))]
-    pub fn allows_selection(platform: Platform) -> bool {
+impl DefaultToggleStyle {
+    /// `SwiftUI.DefaultToggleStyle.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> DefaultToggleStyle {
         platform.never()
+    }
+
+    /// `SwiftUI.DefaultToggleStyle.makeBody(configuration:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeBody(configuration:)", main_actor)
+    )]
+    pub fn make_body(
+        &self,
+        main: MainThread,
+        configuration: &ToggleStyleConfiguration,
+    ) -> SomeView {
+        let _ = configuration;
+        main.never()
     }
 }
 
-/// `SwiftUICore.EnvironmentValues`.
+/// `SwiftUI.DefaultWindowStyle`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.EnvironmentValues")
+    rydshift_tool::apple(structure = "SwiftUI.DefaultWindowStyle", available = "macOS 15.0")
 )]
-pub struct EnvironmentValues {
+pub struct DefaultWindowStyle {
     pub(crate) absent: Absent,
 }
 
-impl Clone for EnvironmentValues {
+impl Clone for DefaultWindowStyle {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl EnvironmentValues {
-    /// `SwiftUICore.EnvironmentValues.accessibilityLargeContentViewerEnabled`.
+impl DefaultWindowStyle {
+    /// `SwiftUI.DefaultWindowStyle.init()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityLargeContentViewerEnabled",
-            module = "SwiftUI"
-        )
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
     )]
-    pub fn accessibility_large_content_viewer_enabled(&self) -> bool {
+    pub fn new(platform: Platform) -> DefaultWindowStyle {
+        platform.never()
+    }
+}
+
+/// `SwiftUI.DefaultWindowToolbarStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        structure = "SwiftUI.DefaultWindowToolbarStyle",
+        available = "macOS 15.0"
+    )
+)]
+pub struct DefaultWindowToolbarStyle {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for DefaultWindowToolbarStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `SwiftUICore.EnvironmentValues.accessibilityAssistiveAccessEnabled`.
+impl DefaultWindowToolbarStyle {
+    /// `SwiftUI.DefaultWindowToolbarStyle.init()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "accessibilityAssistiveAccessEnabled", module = "SwiftUI")
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
     )]
-    pub fn accessibility_assistive_access_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.EnvironmentValues.accessibilityVoiceOverEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "accessibilityVoiceOverEnabled", module = "SwiftUI")
-    )]
-    pub fn accessibility_voice_over_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.EnvironmentValues.accessibilitySwitchControlEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "accessibilitySwitchControlEnabled", module = "SwiftUI")
-    )]
-    pub fn accessibility_switch_control_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.EnvironmentValues.supportsMultipleWindows`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "supportsMultipleWindows", module = "SwiftUI")
-    )]
-    pub fn supports_multiple_windows(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.EnvironmentValues.dismiss`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "dismiss", module = "SwiftUI")
-    )]
-    pub fn dismiss(&self) -> DismissAction {
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.EnvironmentValues.isPresented`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isPresented", module = "SwiftUI")
-    )]
-    pub fn is_presented(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.EnvironmentValues.writingToolsBehavior`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "writingToolsBehavior", module = "SwiftUI")
-    )]
-    pub fn writing_tools_behavior(&self) -> Option<WritingToolsBehavior> {
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.EnvironmentValues.openWindow`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "openWindow", module = "SwiftUI")
-    )]
-    pub fn open_window(&self) -> OpenWindowAction {
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.EnvironmentValues.newDocument`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "newDocument",
-            available = "macOS 15.0",
-            module = "SwiftUI"
-        )
-    )]
-    pub fn new_document(&self) -> NewDocumentAction {
-        match self.absent {}
+    pub fn new(platform: Platform) -> DefaultWindowToolbarStyle {
+        platform.never()
     }
 }

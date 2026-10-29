@@ -133,6 +133,45 @@ impl NsCoder {
         match self.absent {}
     }
 
+    /// `Foundation.NSCoder.encode(_:forKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "encode(_:forKey:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn encode_for_key_cg_point(&self, point: CgPoint, key: &str) {
+        let _ = (point, key);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCoder.encode(_:forKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "encode(_:forKey:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn encode_for_key_cg_size(&self, size: CgSize, key: &str) {
+        let _ = (size, key);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCoder.encode(_:forKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "encode(_:forKey:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn encode_for_key_cg_rect(&self, rect: CgRect, key: &str) {
+        let _ = (rect, key);
+        match self.absent {}
+    }
+
     /// `Foundation.NSCoder.decodePoint(forKey:)`.
     #[cfg_attr(
         rydshift,
@@ -143,39 +182,6 @@ impl NsCoder {
     )]
     pub fn decode_point_for_key(&self, key: &str) -> CgPoint {
         let _ = key;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCoder.decodeSize(forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "decodeSize(forKey:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn decode_size_for_key(&self, key: &str) -> CgSize {
-        let _ = key;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCoder.decodeRect(forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "decodeRect(forKey:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn decode_rect_for_key(&self, key: &str) -> CgRect {
-        let _ = key;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCoder.encode(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(_:)"))]
-    pub fn encode_u8(&self, data: &[u8]) {
-        let _ = data;
         match self.absent {}
     }
 }

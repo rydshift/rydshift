@@ -118,12 +118,6 @@ impl NsTextRange {
         let _ = text_range;
         match self.absent {}
     }
-
-    /// `UIKit.NSTextRange.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsTextRange {
-        platform.never()
-    }
 }
 
 /// `UIKit.NSTextScalingType`.

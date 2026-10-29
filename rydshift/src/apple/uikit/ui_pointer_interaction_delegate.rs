@@ -124,22 +124,19 @@ impl UiPointerLockState {
     /// `UIKit.UIPointerLockState.didChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didChangeNotification")
+        rydshift_tool::apple(static_property = "didChangeNotification", nonisolated)
     )]
-    pub fn did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
     /// `UIKit.UIPointerLockState.sceneUserInfoKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sceneUserInfoKey"))]
-    pub fn scene_user_info_key(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `UIKit.UIPointerLockState.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiPointerLockState {
-        main.never()
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "sceneUserInfoKey", nonisolated)
+    )]
+    pub fn scene_user_info_key(platform: Platform) -> String {
+        platform.never()
     }
 }
 
@@ -189,12 +186,6 @@ impl UiPointerRegion {
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "rect"))]
     pub fn rect(&self) -> CgRect {
         match self.absent {}
-    }
-
-    /// `UIKit.UIPointerRegion.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiPointerRegion {
-        main.never()
     }
 }
 

@@ -3,209 +3,6 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl AnyUiTabBarControllerSidebarDelegate {
-    /// An object that conforms to `UIKit.UITabBarController.Sidebar.Delegate` by `value`'s impl of `UiTabBarControllerSidebarDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiTabBarControllerSidebarDelegate>(
-        main: MainThread,
-        value: T,
-    ) -> AnyUiTabBarControllerSidebarDelegate {
-        let _ = value;
-        main.never()
-    }
-}
-
-/// `UIKit.UITabBarController.Sidebar.Delegate`, which a type conforms to through an adapter: `AnyUiTabBarControllerSidebarDelegate::new`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(adapter = "UIKit.UITabBarController.Sidebar.Delegate")
-)]
-pub trait UiTabBarControllerSidebarDelegate: Sized + 'static {
-    /// `UIKit.UITabBarController.Sidebar.Delegate.tabBarController(_:sidebar:contextMenuConfigurationFor:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            requirement = "tabBarController(_:sidebar:contextMenuConfigurationFor:)"
-        )
-    )]
-    fn tab_bar_controller_sidebar_context_menu_configuration_for(
-        &self,
-        main: MainThread,
-        tab_bar_controller: UiTabBarController,
-        sidebar: UiTabBarControllerSidebar,
-        tab: UiTab,
-    ) -> Option<UiContextMenuConfiguration> {
-        let _ = (tab_bar_controller, sidebar, tab);
-        main.never()
-    }
-
-    /// `UIKit.UITabBarController.Sidebar.Delegate.tabBarController(_:sidebar:didEndDisplaying:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(requirement = "tabBarController(_:sidebar:didEndDisplaying:)")
-    )]
-    fn tab_bar_controller_sidebar_did_end_displaying(
-        &self,
-        main: MainThread,
-        tab_bar_controller: UiTabBarController,
-        sidebar: UiTabBarControllerSidebar,
-        tab: UiTab,
-    ) {
-        let _ = (tab_bar_controller, sidebar, tab);
-        main.never()
-    }
-
-    /// `UIKit.UITabBarController.Sidebar.Delegate.tabBarController(_:sidebar:itemFor:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(requirement = "tabBarController(_:sidebar:itemFor:)")
-    )]
-    fn tab_bar_controller_sidebar_item_for(
-        &self,
-        main: MainThread,
-        tab_bar_controller: UiTabBarController,
-        sidebar: UiTabBarControllerSidebar,
-        request: UiTabSidebarItemRequest,
-    ) -> UiTabSidebarItem {
-        let _ = (tab_bar_controller, sidebar, request);
-        main.never()
-    }
-
-    /// `UIKit.UITabBarController.Sidebar.Delegate.tabBarController(_:sidebar:leadingSwipeActionsConfigurationFor:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            requirement = "tabBarController(_:sidebar:leadingSwipeActionsConfigurationFor:)"
-        )
-    )]
-    fn tab_bar_controller_sidebar_leading_swipe_actions_configuration_for(
-        &self,
-        main: MainThread,
-        tab_bar_controller: UiTabBarController,
-        sidebar: UiTabBarControllerSidebar,
-        tab: UiTab,
-    ) -> Option<UiSwipeActionsConfiguration> {
-        let _ = (tab_bar_controller, sidebar, tab);
-        main.never()
-    }
-
-    /// `UIKit.UITabBarController.Sidebar.Delegate.tabBarController(_:sidebar:trailingSwipeActionsConfigurationFor:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            requirement = "tabBarController(_:sidebar:trailingSwipeActionsConfigurationFor:)"
-        )
-    )]
-    fn tab_bar_controller_sidebar_trailing_swipe_actions_configuration_for(
-        &self,
-        main: MainThread,
-        tab_bar_controller: UiTabBarController,
-        sidebar: UiTabBarControllerSidebar,
-        tab: UiTab,
-    ) -> Option<UiSwipeActionsConfiguration> {
-        let _ = (tab_bar_controller, sidebar, tab);
-        main.never()
-    }
-
-    /// `UIKit.UITabBarController.Sidebar.Delegate.tabBarController(_:sidebar:update:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(requirement = "tabBarController(_:sidebar:update:)")
-    )]
-    fn tab_bar_controller_sidebar_update(
-        &self,
-        main: MainThread,
-        tab_bar_controller: UiTabBarController,
-        sidebar: UiTabBarControllerSidebar,
-        item: UiTabSidebarItem,
-    ) {
-        let _ = (tab_bar_controller, sidebar, item);
-        main.never()
-    }
-
-    /// `UIKit.UITabBarController.Sidebar.Delegate.tabBarController(_:sidebarVisibilityWillChange:animator:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            requirement = "tabBarController(_:sidebarVisibilityWillChange:animator:)"
-        )
-    )]
-    fn tab_bar_controller_sidebar_visibility_will_change_animator(
-        &self,
-        main: MainThread,
-        tab_bar_controller: UiTabBarController,
-        sidebar: UiTabBarControllerSidebar,
-        animator: AnyUiTabBarControllerSidebarAnimating,
-    ) {
-        let _ = (tab_bar_controller, sidebar, animator);
-        main.never()
-    }
-
-    /// `UIKit.UITabBarController.Sidebar.Delegate.tabBarController(_:sidebar:willBeginDisplaying:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(requirement = "tabBarController(_:sidebar:willBeginDisplaying:)")
-    )]
-    fn tab_bar_controller_sidebar_will_begin_displaying(
-        &self,
-        main: MainThread,
-        tab_bar_controller: UiTabBarController,
-        sidebar: UiTabBarControllerSidebar,
-        tab: UiTab,
-    ) {
-        let _ = (tab_bar_controller, sidebar, tab);
-        main.never()
-    }
-}
-
-/// `UIKit.UITabBarController.Sidebar.Layout`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UITabBarController.Sidebar.Layout")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiTabBarControllerSidebarLayout(pub isize);
-
-impl UiTabBarControllerSidebarLayout {
-    /// `UIKit.UITabBarController.Sidebar.Layout.automatic`.
-    pub const AUTOMATIC: UiTabBarControllerSidebarLayout = UiTabBarControllerSidebarLayout(0);
-
-    /// `UIKit.UITabBarController.Sidebar.Layout.overlap`.
-    pub const OVERLAP: UiTabBarControllerSidebarLayout = UiTabBarControllerSidebarLayout(1);
-
-    /// `UIKit.UITabBarController.Sidebar.Layout.tile`.
-    pub const TILE: UiTabBarControllerSidebarLayout = UiTabBarControllerSidebarLayout(2);
-}
-
-/// `any UIKit.UITabBarDelegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UITabBarDelegate", main_actor)
-)]
-pub struct AnyUiTabBarDelegate {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiTabBarDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiTabBarDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiTabBarDelegate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
 impl AnyUiTabBarDelegate {
     /// An object that conforms to `UIKit.UITabBarDelegate` by `value`'s impl of `UiTabBarDelegate`, holding `value` until
     /// the platform and Rust let go of it.
@@ -213,5 +10,210 @@ impl AnyUiTabBarDelegate {
     pub fn new<T: UiTabBarDelegate>(main: MainThread, value: T) -> AnyUiTabBarDelegate {
         let _ = value;
         main.never()
+    }
+}
+
+/// `UIKit.UITabBarDelegate`, which a type conforms to through an adapter: `AnyUiTabBarDelegate::new`.
+#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "UIKit.UITabBarDelegate"))]
+pub trait UiTabBarDelegate: Sized + 'static {
+    /// `UIKit.UITabBarDelegate.tabBar(_:didBeginCustomizing:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "tabBar(_:didBeginCustomizing:)")
+    )]
+    fn tab_bar_did_begin_customizing(
+        &self,
+        main: MainThread,
+        tab_bar: UiTabBar,
+        items: Vec<UiTabBarItem>,
+    ) {
+        let _ = (tab_bar, items);
+        main.never()
+    }
+
+    /// `UIKit.UITabBarDelegate.tabBar(_:didEndCustomizing:changed:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "tabBar(_:didEndCustomizing:changed:)")
+    )]
+    fn tab_bar_did_end_customizing_changed(
+        &self,
+        main: MainThread,
+        tab_bar: UiTabBar,
+        items: Vec<UiTabBarItem>,
+        changed: bool,
+    ) {
+        let _ = (tab_bar, items, changed);
+        main.never()
+    }
+
+    /// `UIKit.UITabBarDelegate.tabBar(_:didSelect:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "tabBar(_:didSelect:)"))]
+    fn tab_bar_did_select(&self, main: MainThread, tab_bar: UiTabBar, item: UiTabBarItem) {
+        let _ = (tab_bar, item);
+        main.never()
+    }
+
+    /// `UIKit.UITabBarDelegate.tabBar(_:willBeginCustomizing:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "tabBar(_:willBeginCustomizing:)")
+    )]
+    fn tab_bar_will_begin_customizing(
+        &self,
+        main: MainThread,
+        tab_bar: UiTabBar,
+        items: Vec<UiTabBarItem>,
+    ) {
+        let _ = (tab_bar, items);
+        main.never()
+    }
+
+    /// `UIKit.UITabBarDelegate.tabBar(_:willEndCustomizing:changed:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "tabBar(_:willEndCustomizing:changed:)")
+    )]
+    fn tab_bar_will_end_customizing_changed(
+        &self,
+        main: MainThread,
+        tab_bar: UiTabBar,
+        items: Vec<UiTabBarItem>,
+        changed: bool,
+    ) {
+        let _ = (tab_bar, items, changed);
+        main.never()
+    }
+}
+
+/// `UIKit.UITabBarItem`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UITabBarItem", main_actor)
+)]
+pub struct UiTabBarItem {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTabBarItem {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiTabBarItem {
+    /// The value as a `UIKit.UIBarItem`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_bar_item(&self) -> UiBarItem {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UITabBarItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTabBarItem> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTabBarItem) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiTabBarItem {
+    /// `UIKit.UITabBarItem.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTabBarItem {
+        main.never()
+    }
+
+    /// `UIKit.UITabBarItem.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTabBarItem> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UITabBarItem.init(title:image:tag:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(title:image:tag:)"))]
+    pub fn with_title_image_tag(
+        main: MainThread,
+        title: Option<&str>,
+        image: Option<&UiImage>,
+        tag: isize,
+    ) -> UiTabBarItem {
+        let _ = (title, image, tag);
+        main.never()
+    }
+
+    /// `UIKit.UITabBarItem.init(title:image:selectedImage:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(title:image:selectedImage:)")
+    )]
+    pub fn with_title_image_selected_image(
+        main: MainThread,
+        title: Option<&str>,
+        image: Option<&UiImage>,
+        selected_image: Option<&UiImage>,
+    ) -> UiTabBarItem {
+        let _ = (title, image, selected_image);
+        main.never()
+    }
+
+    /// `UIKit.UITabBarItem.init(tabBarSystemItem:tag:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(tabBarSystemItem:tag:)"))]
+    pub fn with_tab_bar_system_item_tag(
+        main: MainThread,
+        system_item: UiTabBarItemSystemItem,
+        tag: isize,
+    ) -> UiTabBarItem {
+        let _ = (system_item, tag);
+        main.never()
+    }
+
+    /// `UIKit.UITabBarItem.selectedImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedImage"))]
+    pub fn selected_image(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBarItem.selectedImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedImage", set))]
+    pub fn set_selected_image(&self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBarItem.badgeValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "badgeValue"))]
+    pub fn badge_value(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBarItem.badgeValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "badgeValue", set))]
+    pub fn set_badge_value(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBarItem.titlePositionAdjustment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titlePositionAdjustment"))]
+    pub fn title_position_adjustment(&self) -> UiOffset {
+        match self.absent {}
     }
 }

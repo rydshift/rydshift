@@ -49,6 +49,48 @@ impl NsViewControllerTransitionOptions {
         NsViewControllerTransitionOptions(4096);
 }
 
+/// `AppKit.NSViewController.ViewLoading`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSViewController.ViewLoading")
+)]
+pub struct NsViewControllerViewLoading<Value> {
+    pub(crate) absent: Absent,
+    value: PhantomData<Value>,
+}
+
+impl<Value> Clone for NsViewControllerViewLoading<Value> {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.value;
+        match self.absent {}
+    }
+}
+
+impl<Value> NsViewControllerViewLoading<Value> {
+    /// `AppKit.NSViewController.ViewLoading.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()", main_actor))]
+    pub fn new(main: MainThread) -> NsViewControllerViewLoading<Value> {
+        main.never()
+    }
+
+    /// `AppKit.NSViewController.ViewLoading.init(wrappedValue:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(wrappedValue:)", main_actor)
+    )]
+    pub fn with_wrapped_value(
+        main: MainThread,
+        wrapped_value: Value,
+    ) -> NsViewControllerViewLoading<Value>
+    where
+        Value: Copy,
+    {
+        let _ = wrapped_value;
+        main.never()
+    }
+}
+
 /// `AppKit.NSView.DefinitionOptionKey`.
 #[cfg_attr(
     rydshift,
@@ -136,72 +178,6 @@ pub struct NsViewFullScreenModeOptionKey {
 }
 
 impl Clone for NsViewFullScreenModeOptionKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsViewFullScreenModeOptionKey {
-    /// `AppKit.NSView.FullScreenModeOptionKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: &str) -> NsViewFullScreenModeOptionKey {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `AppKit.NSView.FullScreenModeOptionKey.fullScreenModeAllScreens`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fullScreenModeAllScreens", main_actor)
-    )]
-    pub fn full_screen_mode_all_screens(main: MainThread) -> NsViewFullScreenModeOptionKey {
-        main.never()
-    }
-
-    /// `AppKit.NSView.FullScreenModeOptionKey.fullScreenModeSetting`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fullScreenModeSetting", main_actor)
-    )]
-    pub fn full_screen_mode_setting(main: MainThread) -> NsViewFullScreenModeOptionKey {
-        main.never()
-    }
-
-    /// `AppKit.NSView.FullScreenModeOptionKey.fullScreenModeWindowLevel`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fullScreenModeWindowLevel", main_actor)
-    )]
-    pub fn full_screen_mode_window_level(main: MainThread) -> NsViewFullScreenModeOptionKey {
-        main.never()
-    }
-
-    /// `AppKit.NSView.FullScreenModeOptionKey.fullScreenModeApplicationPresentationOptions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "fullScreenModeApplicationPresentationOptions",
-            main_actor
-        )
-    )]
-    pub fn full_screen_mode_application_presentation_options(
-        main: MainThread,
-    ) -> NsViewFullScreenModeOptionKey {
-        main.never()
-    }
-}
-
-/// `AppKit.NSView.Invalidations.Constraints`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSView.Invalidations.Constraints")
-)]
-pub struct NsViewInvalidationsConstraints {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsViewInvalidationsConstraints {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}

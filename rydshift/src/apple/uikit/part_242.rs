@@ -183,10 +183,10 @@ impl UiLargeContentViewerInteraction {
     /// `UIKit.UILargeContentViewerInteraction.enabledStatusDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "enabledStatusDidChangeNotification")
+        rydshift_tool::apple(static_property = "enabledStatusDidChangeNotification", nonisolated)
     )]
-    pub fn enabled_status_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn enabled_status_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
     /// `UIKit.UILargeContentViewerInteraction.init()`.

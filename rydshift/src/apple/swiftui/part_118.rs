@@ -3,220 +3,208 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl WheelPickerStyle {
-    /// `SwiftUI.WheelPickerStyle.init()`.
+impl StrokeStyle {
+    /// `SwiftUI.StrokeStyle.lineWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineWidth"))]
+    pub fn line_width(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.StrokeStyle.lineWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineWidth", set))]
+    pub fn set_line_width(&mut self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.StrokeStyle.lineCap`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineCap"))]
+    pub fn line_cap(&self) -> CgLineCap {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.StrokeStyle.lineCap`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineCap", set))]
+    pub fn set_line_cap(&mut self, value: CgLineCap) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.StrokeStyle.lineJoin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineJoin"))]
+    pub fn line_join(&self) -> CgLineJoin {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.StrokeStyle.lineJoin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineJoin", set))]
+    pub fn set_line_join(&mut self, value: CgLineJoin) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.StrokeStyle.miterLimit`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miterLimit"))]
+    pub fn miter_limit(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.StrokeStyle.miterLimit`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miterLimit", set))]
+    pub fn set_miter_limit(&mut self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.StrokeStyle.dashPhase`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dashPhase"))]
+    pub fn dash_phase(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.StrokeStyle.dashPhase`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dashPhase", set))]
+    pub fn set_dash_phase(&mut self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl StrokeStyle {
+    /// `SwiftUI.StrokeStyle.init(lineWidth:lineCap:lineJoin:miterLimit:dash:dashPhase:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init()", available = "iOS 18.0, macCatalyst 18.0")
+        rydshift_tool::apple(
+            init = "init(lineWidth:lineCap:lineJoin:miterLimit:dash:dashPhase:)",
+            measured = "dash"
+        )
     )]
-    pub fn new(platform: Platform) -> WheelPickerStyle {
+    pub fn with_line_width_line_cap_line_join_miter_limit_dash_dash_phase(
+        platform: Platform,
+        line_width: f64,
+        line_cap: CgLineCap,
+        line_join: CgLineJoin,
+        miter_limit: f64,
+        dash: &[f64],
+        dash_phase: f64,
+    ) -> StrokeStyle {
+        let _ = (
+            line_width,
+            line_cap,
+            line_join,
+            miter_limit,
+            dash,
+            dash_phase,
+        );
         platform.never()
     }
 }
 
-/// `SwiftUI.WidgetBundleBuilder`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.WidgetBundleBuilder")
-)]
-pub struct WidgetBundleBuilder {
+/// `SwiftUI.SubmitLabel`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.SubmitLabel"))]
+pub struct SubmitLabel {
     pub(crate) absent: Absent,
 }
 
-impl Clone for WidgetBundleBuilder {
+impl Clone for SubmitLabel {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-/// `SwiftUI.WindowBackgroundShapeStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.WindowBackgroundShapeStyle")
-)]
-pub struct WindowBackgroundShapeStyle {
+impl SubmitLabel {
+    /// `SwiftUI.SubmitLabel.done`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "done"))]
+    pub fn done(platform: Platform) -> SubmitLabel {
+        platform.never()
+    }
+
+    /// `SwiftUI.SubmitLabel.go`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "go"))]
+    pub fn go(platform: Platform) -> SubmitLabel {
+        platform.never()
+    }
+
+    /// `SwiftUI.SubmitLabel.send`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "send"))]
+    pub fn send(platform: Platform) -> SubmitLabel {
+        platform.never()
+    }
+
+    /// `SwiftUI.SubmitLabel.join`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "join"))]
+    pub fn join(platform: Platform) -> SubmitLabel {
+        platform.never()
+    }
+
+    /// `SwiftUI.SubmitLabel.route`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "route"))]
+    pub fn route(platform: Platform) -> SubmitLabel {
+        platform.never()
+    }
+
+    /// `SwiftUI.SubmitLabel.search`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "search"))]
+    pub fn search(platform: Platform) -> SubmitLabel {
+        platform.never()
+    }
+
+    /// `SwiftUI.SubmitLabel.return`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "return"))]
+    pub fn return_(platform: Platform) -> SubmitLabel {
+        platform.never()
+    }
+
+    /// `SwiftUI.SubmitLabel.next`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "next"))]
+    pub fn next(platform: Platform) -> SubmitLabel {
+        platform.never()
+    }
+
+    /// `SwiftUI.SubmitLabel.continue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "continue"))]
+    pub fn continue_(platform: Platform) -> SubmitLabel {
+        platform.never()
+    }
+}
+
+/// `SwiftUI.SubmitTriggers`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.SubmitTriggers"))]
+pub struct SubmitTriggers {
     pub(crate) absent: Absent,
 }
 
-impl Clone for WindowBackgroundShapeStyle {
+impl Clone for SubmitTriggers {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl WindowBackgroundShapeStyle {
-    /// `SwiftUI.WindowBackgroundShapeStyle.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> WindowBackgroundShapeStyle {
-        platform.never()
-    }
-}
-
-/// `SwiftUI.WindowDragGesture`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.WindowDragGesture", available = "macOS 15.0")
-)]
-pub struct WindowDragGesture {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for WindowDragGesture {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+impl SubmitTriggers {
+    /// `SwiftUI.SubmitTriggers.rawValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rawValue"))]
+    pub fn raw_value(&self) -> isize {
         match self.absent {}
     }
-}
 
-impl WindowDragGesture {
-    /// `SwiftUI.WindowDragGesture.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
-    )]
-    pub fn new(platform: Platform) -> WindowDragGesture {
-        platform.never()
-    }
-}
-
-/// `SwiftUI.WindowDragGesture.Value`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        structure = "SwiftUI.WindowDragGesture.Value",
-        available = "macOS 15.0"
-    )
-)]
-pub struct WindowDragGestureValue {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for WindowDragGestureValue {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-/// `SwiftUI.WindowIdealSize`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.WindowIdealSize", available = "macOS 15.0")
-)]
-pub struct WindowIdealSize {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for WindowIdealSize {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl WindowIdealSize {
-    /// `SwiftUI.WindowIdealSize.automatic`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "automatic", available = "macOS 15.0")
-    )]
-    pub fn automatic(platform: Platform) -> WindowIdealSize {
+    /// `SwiftUI.SubmitTriggers.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: isize) -> SubmitTriggers {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `SwiftUI.WindowIdealSize.fitToContent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fitToContent", available = "macOS 15.0")
-    )]
-    pub fn fit_to_content(platform: Platform) -> WindowIdealSize {
+    /// `SwiftUI.SubmitTriggers.text`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "text"))]
+    pub fn text(platform: Platform) -> SubmitTriggers {
         platform.never()
     }
 
-    /// `SwiftUI.WindowIdealSize.maximum`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "maximum", available = "macOS 15.0")
-    )]
-    pub fn maximum(platform: Platform) -> WindowIdealSize {
+    /// `SwiftUI.SubmitTriggers.search`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "search"))]
+    pub fn search(platform: Platform) -> SubmitTriggers {
         platform.never()
-    }
-}
-
-/// `SwiftUI.WindowInteractionBehavior`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        structure = "SwiftUI.WindowInteractionBehavior",
-        available = "macOS 15.0"
-    )
-)]
-pub struct WindowInteractionBehavior {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for WindowInteractionBehavior {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl WindowInteractionBehavior {
-    /// `SwiftUI.WindowInteractionBehavior.automatic`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "automatic", available = "macOS 15.0")
-    )]
-    pub fn automatic(platform: Platform) -> WindowInteractionBehavior {
-        platform.never()
-    }
-
-    /// `SwiftUI.WindowInteractionBehavior.enabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "enabled", available = "macOS 15.0")
-    )]
-    pub fn enabled(platform: Platform) -> WindowInteractionBehavior {
-        platform.never()
-    }
-
-    /// `SwiftUI.WindowInteractionBehavior.disabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "disabled", available = "macOS 15.0")
-    )]
-    pub fn disabled(platform: Platform) -> WindowInteractionBehavior {
-        platform.never()
-    }
-}
-
-/// `SwiftUI.WindowLayoutRoot`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.WindowLayoutRoot", available = "macOS 15.0")
-)]
-pub struct WindowLayoutRoot {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for WindowLayoutRoot {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl WindowLayoutRoot {
-    /// `SwiftUI.WindowLayoutRoot.sizeThatFits(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "sizeThatFits(_:)", available = "macOS 15.0")
-    )]
-    pub fn size_that_fits(&self, proposal: &ProposedViewSize) -> CgSize {
-        let _ = proposal;
-        match self.absent {}
     }
 }

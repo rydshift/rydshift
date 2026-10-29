@@ -99,19 +99,6 @@ impl NsNameSpecifier {
         match self.absent {}
     }
 
-    /// `Foundation.NSNameSpecifier.init(descriptor:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(descriptor:)", available = "macOS 15.0")
-    )]
-    pub fn with_descriptor(
-        platform: Platform,
-        descriptor: &NsAppleEventDescriptor,
-    ) -> Option<NsNameSpecifier> {
-        let _ = descriptor;
-        platform.never()
-    }
-
     /// `Foundation.NSNameSpecifier.init(containerSpecifier:key:)`.
     #[cfg_attr(
         rydshift,
@@ -188,6 +175,45 @@ impl NsNotification {
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
     pub fn identical(&self, other: &NsNotification) -> bool {
         let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsNotification {
+    /// `Foundation.NSNotification.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
+    pub fn name(&self) -> NsNotificationName {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSNotification.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsNotification> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.init(name:object:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:object:)"))]
+    pub fn with_name_object(
+        platform: Platform,
+        a_name: &NsNotificationName,
+        an_object: Option<&NsObject>,
+    ) -> NsNotification {
+        let _ = (a_name, an_object);
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsNotification {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 }

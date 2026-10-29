@@ -43,12 +43,6 @@ impl UiPresentationController {
         match self.absent {}
     }
 
-    /// `UIKit.UIPresentationController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiPresentationController {
-        main.never()
-    }
-
     /// `UIKit.UIPresentationController.preferredContentSize`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredContentSize"))]
     pub fn preferred_content_size(&self) -> CgSize {
@@ -100,9 +94,7 @@ impl UiPresentationController {
         let _ = (size, coordinator);
         match self.absent {}
     }
-}
 
-impl UiPresentationController {
     /// `UIKit.UIPresentationController.willTransition(to:with:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "willTransition(to:with:)"))]
     pub fn will_transition(
@@ -113,7 +105,9 @@ impl UiPresentationController {
         let _ = (new_collection, coordinator);
         match self.absent {}
     }
+}
 
+impl UiPresentationController {
     /// `UIKit.UIPresentationController.contains(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
     pub fn contains(&self, environment: &AnyUiFocusEnvironment) -> bool {
@@ -177,9 +171,7 @@ impl UiPresentationController {
     pub fn focus_group_identifier(&self) -> Option<String> {
         match self.absent {}
     }
-}
 
-impl UiPresentationController {
     /// `UIKit.UIPresentationController.traitCollection`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitCollection"))]
     pub fn trait_collection(&self) -> UiTraitCollection {

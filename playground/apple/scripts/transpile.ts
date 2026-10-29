@@ -1,14 +1,14 @@
 #!/usr/bin/env -S deno run -A
 /**
- * Translation for one of the Apple playground's apps: `appkit`, or `uikit`, which runs on iOS and
- * Mac Catalyst.
+ * Translation for one of the Apple playground's apps: `appkit`, `uikit`, which runs on iOS and
+ * Mac Catalyst, or `swiftui`, which runs on the Mac too.
  *
  * Translates the app's Rust crate to Swift, writes the Swift package the app builds it from, each
  * crate a module of its own, and generates the app's Xcode project around them. The UIKit app is
- * translated for iOS and for Mac Catalyst, and one package serves both only where the two are the
- * same.
+ * translated for iOS and for Mac Catalyst, the SwiftUI app for the Mac as well, and one package
+ * serves them only where the translations are the same.
  *
- * usage: deno run -A scripts/transpile.ts <appkit | uikit>
+ * usage: deno run -A scripts/transpile.ts <appkit | uikit | swiftui>
  */
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,6 +20,7 @@ const ROOT_DIR = resolve(PLAYGROUND_DIR, "..", "..");
 const APPS: Readonly<Record<string, { readonly crate: string; readonly configs: readonly string[] }>> = {
 	appkit: { crate: "playground_appkit", configs: ["rydshift.toml"] },
 	uikit: { crate: "playground_uikit", configs: ["rydshift.ios.toml", "rydshift.maccatalyst.toml"] },
+	swiftui: { crate: "playground_swiftui", configs: ["rydshift.macos.toml", "rydshift.ios.toml", "rydshift.maccatalyst.toml"] },
 };
 
 const APP = Deno.args[0] ?? "";

@@ -3,26 +3,56 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTraitAccessibilityContrast {
-    /// `UIKit.UITraitAccessibilityContrast.defaultValue`.
+impl UiTraitEnvironmentLayoutDirection {
+    /// `UIKit.UITraitEnvironmentLayoutDirection.unspecified`.
+    pub const UNSPECIFIED: UiTraitEnvironmentLayoutDirection =
+        UiTraitEnvironmentLayoutDirection(-1);
+
+    /// `UIKit.UITraitEnvironmentLayoutDirection.leftToRight`.
+    pub const LEFT_TO_RIGHT: UiTraitEnvironmentLayoutDirection =
+        UiTraitEnvironmentLayoutDirection(0);
+
+    /// `UIKit.UITraitEnvironmentLayoutDirection.rightToLeft`.
+    pub const RIGHT_TO_LEFT: UiTraitEnvironmentLayoutDirection =
+        UiTraitEnvironmentLayoutDirection(1);
+}
+
+/// `UIKit.UITraitForceTouchCapability`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UITraitForceTouchCapability")
+)]
+pub struct UiTraitForceTouchCapability {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiTraitForceTouchCapability {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiTraitForceTouchCapability {
+    /// `UIKit.UITraitForceTouchCapability.defaultValue`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UiAccessibilityContrast {
+    pub fn default_value(platform: Platform) -> UiForceTouchCapability {
         platform.never()
     }
 
-    /// `UIKit.UITraitAccessibilityContrast.name`.
+    /// `UIKit.UITraitForceTouchCapability.name`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
     pub fn name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `UIKit.UITraitAccessibilityContrast.identifier`.
+    /// `UIKit.UITraitForceTouchCapability.identifier`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
     pub fn identifier(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `UIKit.UITraitAccessibilityContrast.affectsColorAppearance`.
+    /// `UIKit.UITraitForceTouchCapability.affectsColorAppearance`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(static_property = "affectsColorAppearance")
@@ -32,42 +62,42 @@ impl UiTraitAccessibilityContrast {
     }
 }
 
-/// `UIKit.UITraitActiveAppearance`.
+/// `UIKit.UITraitHorizontalSizeClass`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitActiveAppearance")
+    rydshift_tool::apple(structure = "UIKit.UITraitHorizontalSizeClass")
 )]
-pub struct UiTraitActiveAppearance {
+pub struct UiTraitHorizontalSizeClass {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiTraitActiveAppearance {
+impl Clone for UiTraitHorizontalSizeClass {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiTraitActiveAppearance {
-    /// `UIKit.UITraitActiveAppearance.defaultValue`.
+impl UiTraitHorizontalSizeClass {
+    /// `UIKit.UITraitHorizontalSizeClass.defaultValue`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UiUserInterfaceActiveAppearance {
+    pub fn default_value(platform: Platform) -> UiUserInterfaceSizeClass {
         platform.never()
     }
 
-    /// `UIKit.UITraitActiveAppearance.name`.
+    /// `UIKit.UITraitHorizontalSizeClass.name`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
     pub fn name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `UIKit.UITraitActiveAppearance.identifier`.
+    /// `UIKit.UITraitHorizontalSizeClass.identifier`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
     pub fn identifier(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `UIKit.UITraitActiveAppearance.affectsColorAppearance`.
+    /// `UIKit.UITraitHorizontalSizeClass.affectsColorAppearance`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(static_property = "affectsColorAppearance")
@@ -77,65 +107,137 @@ impl UiTraitActiveAppearance {
     }
 }
 
-/// `any UIKit.UITraitChangeRegistration`.
+/// `UIKit.UITraitImageDynamicRange`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UITraitChangeRegistration", main_actor)
+    rydshift_tool::apple(structure = "UIKit.UITraitImageDynamicRange")
 )]
-pub struct AnyUiTraitChangeRegistration {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiTraitChangeRegistration {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiTraitChangeRegistration {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiTraitChangeRegistration) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UITraitCollection`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UITraitCollection"))]
-pub struct UiTraitCollection {
+pub struct UiTraitImageDynamicRange {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiTraitCollection {
+impl Clone for UiTraitImageDynamicRange {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiTraitCollection {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+impl UiTraitImageDynamicRange {
+    /// `UIKit.UITraitImageDynamicRange.defaultValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
+    pub fn default_value(platform: Platform) -> UiImageDynamicRange {
+        platform.never()
     }
 
-    /// The value, where `object` is a `UIKit.UITraitCollection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTraitCollection> {
-        let _ = object;
-        None
+    /// `UIKit.UITraitImageDynamicRange.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
+    pub fn name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTraitCollection) -> bool {
-        let _ = other;
+    /// `UIKit.UITraitImageDynamicRange.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
+    pub fn identifier(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `UIKit.UITraitImageDynamicRange.affectsColorAppearance`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "affectsColorAppearance")
+    )]
+    pub fn affects_color_appearance(platform: Platform) -> bool {
+        platform.never()
+    }
+}
+
+/// `UIKit.UITraitLayoutDirection`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UITraitLayoutDirection")
+)]
+pub struct UiTraitLayoutDirection {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiTraitLayoutDirection {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
+    }
+}
+
+impl UiTraitLayoutDirection {
+    /// `UIKit.UITraitLayoutDirection.defaultValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
+    pub fn default_value(platform: Platform) -> UiTraitEnvironmentLayoutDirection {
+        platform.never()
+    }
+
+    /// `UIKit.UITraitLayoutDirection.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
+    pub fn name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `UIKit.UITraitLayoutDirection.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
+    pub fn identifier(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `UIKit.UITraitLayoutDirection.affectsColorAppearance`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "affectsColorAppearance")
+    )]
+    pub fn affects_color_appearance(platform: Platform) -> bool {
+        platform.never()
+    }
+}
+
+/// `UIKit.UITraitLegibilityWeight`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UITraitLegibilityWeight")
+)]
+pub struct UiTraitLegibilityWeight {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiTraitLegibilityWeight {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiTraitLegibilityWeight {
+    /// `UIKit.UITraitLegibilityWeight.defaultValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
+    pub fn default_value(platform: Platform) -> UiLegibilityWeight {
+        platform.never()
+    }
+
+    /// `UIKit.UITraitLegibilityWeight.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
+    pub fn name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `UIKit.UITraitLegibilityWeight.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
+    pub fn identifier(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `UIKit.UITraitLegibilityWeight.affectsColorAppearance`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "affectsColorAppearance")
+    )]
+    pub fn affects_color_appearance(platform: Platform) -> bool {
+        platform.never()
     }
 }

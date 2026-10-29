@@ -4,6 +4,90 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl Locale {
+    /// `Foundation.Locale.localizedString(forVariantCode:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "localizedString(forVariantCode:)")
+    )]
+    pub fn localized_string_for_variant_code(&self, variant_code: &str) -> Option<String> {
+        let _ = variant_code;
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.localizedString(forCurrencyCode:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "localizedString(forCurrencyCode:)")
+    )]
+    pub fn localized_string_for_currency_code(&self, currency_code: &str) -> Option<String> {
+        let _ = currency_code;
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.localizedString(forCollationIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "localizedString(forCollationIdentifier:)")
+    )]
+    pub fn localized_string_for_collation_identifier(
+        &self,
+        collation_identifier: &str,
+    ) -> Option<String> {
+        let _ = collation_identifier;
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.localizedString(forCollatorIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "localizedString(forCollatorIdentifier:)")
+    )]
+    pub fn localized_string_for_collator_identifier(
+        &self,
+        collator_identifier: &str,
+    ) -> Option<String> {
+        let _ = collator_identifier;
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.exemplarCharacterSet`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "exemplarCharacterSet"))]
+    pub fn exemplar_character_set(&self) -> Option<CharacterSet> {
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.calendar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar"))]
+    pub fn calendar(&self) -> Calendar {
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.decimalSeparator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decimalSeparator"))]
+    pub fn decimal_separator(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.groupingSeparator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupingSeparator"))]
+    pub fn grouping_separator(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.currencySymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencySymbol"))]
+    pub fn currency_symbol(&self) -> Option<String> {
+        match self.absent {}
+    }
+}
+
+impl Locale {
     /// `Foundation.Locale.collatorIdentifier`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "collatorIdentifier"))]
     pub fn collator_identifier(&self) -> Option<String> {
@@ -138,100 +222,5 @@ impl Locale {
     pub fn preferred_locales(platform: Platform, since: Since26_0) -> Vec<Locale> {
         let _ = since;
         platform.never()
-    }
-}
-
-impl Locale {
-    /// `Foundation.Locale.canonicalLanguageIdentifier(from:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "canonicalLanguageIdentifier(from:)")
-    )]
-    pub fn canonical_language_identifier(platform: Platform, string: &str) -> String {
-        let _ = string;
-        platform.never()
-    }
-
-    /// `Foundation.Locale.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.Locale.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.Locale.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.Locale.identifier(fromWindowsLocaleCode:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "identifier(fromWindowsLocaleCode:)")
-    )]
-    pub fn identifier_from_windows_locale_code(platform: Platform, code: isize) -> Option<String> {
-        let _ = code;
-        platform.never()
-    }
-
-    /// `Foundation.Locale.windowsLocaleCode(fromIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "windowsLocaleCode(fromIdentifier:)")
-    )]
-    pub fn windows_locale_code(platform: Platform, identifier: &str) -> Option<isize> {
-        let _ = identifier;
-        platform.never()
-    }
-
-    /// `Foundation.Locale.identifier(_:from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "identifier(_:from:)"))]
-    pub fn identifier_from(
-        platform: Platform,
-        type_: LocaleIdentifierType,
-        string: &str,
-    ) -> String {
-        let _ = (type_, string);
-        platform.never()
-    }
-
-    /// `Foundation.Locale.availableIdentifiers`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "availableIdentifiers")
-    )]
-    pub fn available_identifiers(platform: Platform) -> Vec<String> {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.commonISOCurrencyCodes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "commonISOCurrencyCodes")
-    )]
-    pub fn common_iso_currency_codes(platform: Platform) -> Vec<String> {
-        platform.never()
-    }
-}
-
-/// `Foundation.Locale.Collation`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.Locale.Collation")
-)]
-pub struct LocaleCollation {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for LocaleCollation {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
     }
 }

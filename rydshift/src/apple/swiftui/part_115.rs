@@ -3,213 +3,220 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UnitPoint {
-    /// `SwiftUICore.UnitPoint.x`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "x"))]
-    pub fn x(&self) -> f64 {
+impl SpatialEventCollectionEvent {
+    /// `SwiftUI.SpatialEventCollection.Event.inputDevicePose`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "inputDevicePose",
+            available = "macOS 26.0, iOS 18.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn input_device_pose(
+        &self,
+        since: SinceMacos26_0Ios18_0Catalyst18_0,
+    ) -> Option<SpatialEventCollectionEventInputDevicePose> {
+        let _ = since;
         match self.absent {}
     }
 
-    /// Sets `SwiftUICore.UnitPoint.x`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "x", set))]
-    pub fn set_x(&mut self, value: f64) {
-        let _ = value;
+    /// Sets `SwiftUI.SpatialEventCollection.Event.inputDevicePose`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "inputDevicePose",
+            set,
+            available = "macOS 26.0, iOS 18.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn set_input_device_pose(
+        &mut self,
+        since: SinceMacos26_0Ios18_0Catalyst18_0,
+        value: Option<&SpatialEventCollectionEventInputDevicePose>,
+    ) {
+        let _ = (since, value);
         match self.absent {}
     }
 
-    /// `SwiftUICore.UnitPoint.y`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "y"))]
-    pub fn y(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.UnitPoint.y`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "y", set))]
-    pub fn set_y(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.UnitPoint.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UnitPoint {
-        platform.never()
-    }
-
-    /// `SwiftUICore.UnitPoint.init(x:y:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(x:y:)"))]
-    pub fn with_x_y(platform: Platform, x: f64, y: f64) -> UnitPoint {
-        let _ = (x, y);
-        platform.never()
-    }
-
-    /// `SwiftUICore.UnitPoint.zero`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zero"))]
-    pub fn zero(platform: Platform) -> UnitPoint {
-        platform.never()
-    }
-
-    /// `SwiftUICore.UnitPoint.center`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "center"))]
-    pub fn center(platform: Platform) -> UnitPoint {
-        platform.never()
-    }
-
-    /// `SwiftUICore.UnitPoint.leading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "leading"))]
-    pub fn leading(platform: Platform) -> UnitPoint {
-        platform.never()
-    }
-
-    /// `SwiftUICore.UnitPoint.trailing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "trailing"))]
-    pub fn trailing(platform: Platform) -> UnitPoint {
-        platform.never()
-    }
-}
-
-impl UnitPoint {
-    /// `SwiftUICore.UnitPoint.top`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "top"))]
-    pub fn top(platform: Platform) -> UnitPoint {
-        platform.never()
-    }
-
-    /// `SwiftUICore.UnitPoint.bottom`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bottom"))]
-    pub fn bottom(platform: Platform) -> UnitPoint {
-        platform.never()
-    }
-
-    /// `SwiftUICore.UnitPoint.topLeading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "topLeading"))]
-    pub fn top_leading(platform: Platform) -> UnitPoint {
-        platform.never()
-    }
-
-    /// `SwiftUICore.UnitPoint.topTrailing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "topTrailing"))]
-    pub fn top_trailing(platform: Platform) -> UnitPoint {
-        platform.never()
-    }
-
-    /// `SwiftUICore.UnitPoint.bottomLeading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bottomLeading"))]
-    pub fn bottom_leading(platform: Platform) -> UnitPoint {
-        platform.never()
-    }
-
-    /// `SwiftUICore.UnitPoint.bottomTrailing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bottomTrailing"))]
-    pub fn bottom_trailing(platform: Platform) -> UnitPoint {
-        platform.never()
-    }
-
-    /// `SwiftUICore.UnitPoint.hashValue`.
+    /// `SwiftUI.SpatialEventCollection.Event.hashValue`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
     pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 }
 
-/// `SwiftUICore.UserInterfaceSizeClass`.
+/// `SwiftUI.SpatialEventCollection.Event.ID`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "SwiftUICore.UserInterfaceSizeClass")
+    rydshift_tool::apple(structure = "SwiftUI.SpatialEventCollection.Event.ID")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UserInterfaceSizeClass {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "compact"))]
-    Compact,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "regular"))]
-    Regular,
-}
-
-/// `SwiftUICore.VStackLayout`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUICore.VStackLayout"))]
-pub struct VStackLayout {
+pub struct SpatialEventCollectionEventId {
     pub(crate) absent: Absent,
 }
 
-impl Clone for VStackLayout {
+impl Clone for SpatialEventCollectionEventId {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl VStackLayout {
-    /// `SwiftUICore.VStackLayout.alignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment"))]
-    pub fn alignment(&self) -> HorizontalAlignment {
+impl SpatialEventCollectionEventId {
+    /// `SwiftUI.SpatialEventCollection.Event.ID.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+}
+
+/// `SwiftUI.SpatialEventCollection.Event.InputDevicePose`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.SpatialEventCollection.Event.InputDevicePose")
+)]
+pub struct SpatialEventCollectionEventInputDevicePose {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for SpatialEventCollectionEventInputDevicePose {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl SpatialEventCollectionEventInputDevicePose {
+    /// `SwiftUI.SpatialEventCollection.Event.InputDevicePose.altitude`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "altitude"))]
+    pub fn altitude(&self) -> Angle {
         match self.absent {}
     }
 
-    /// Sets `SwiftUICore.VStackLayout.alignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment", set))]
-    pub fn set_alignment(&mut self, value: &HorizontalAlignment) {
+    /// Sets `SwiftUI.SpatialEventCollection.Event.InputDevicePose.altitude`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "altitude", set))]
+    pub fn set_altitude(&mut self, value: &Angle) {
         let _ = value;
         match self.absent {}
     }
+
+    /// `SwiftUI.SpatialEventCollection.Event.InputDevicePose.azimuth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "azimuth"))]
+    pub fn azimuth(&self) -> Angle {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.SpatialEventCollection.Event.InputDevicePose.azimuth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "azimuth", set))]
+    pub fn set_azimuth(&mut self, value: &Angle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.SpatialEventCollection.Event.InputDevicePose.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
 }
 
-/// `SwiftUICore.VerticalAlignment`.
+/// `SwiftUI.SpatialEventCollection.Event.Phase`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.VerticalAlignment")
+    rydshift_tool::apple(cases = "SwiftUI.SpatialEventCollection.Event.Phase")
 )]
-pub struct VerticalAlignment {
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum SpatialEventCollectionEventPhase {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "active"))]
+    Active,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "ended"))]
+    Ended,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cancelled"))]
+    Cancelled,
+}
+
+/// `SwiftUI.SpatialEventCollection.Index`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.SpatialEventCollection.Index")
+)]
+pub struct SpatialEventCollectionIndex {
     pub(crate) absent: Absent,
 }
 
-impl Clone for VerticalAlignment {
+impl Clone for SpatialEventCollectionIndex {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl VerticalAlignment {
-    /// `SwiftUICore.VerticalAlignment.top`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "top"))]
-    pub fn top(platform: Platform) -> VerticalAlignment {
-        platform.never()
-    }
+/// `SwiftUI.SpatialEventCollection.Iterator`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.SpatialEventCollection.Iterator")
+)]
+pub struct SpatialEventCollectionIterator {
+    pub(crate) absent: Absent,
+}
 
-    /// `SwiftUICore.VerticalAlignment.center`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "center"))]
-    pub fn center(platform: Platform) -> VerticalAlignment {
-        platform.never()
-    }
-
-    /// `SwiftUICore.VerticalAlignment.bottom`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bottom"))]
-    pub fn bottom(platform: Platform) -> VerticalAlignment {
-        platform.never()
-    }
-
-    /// `SwiftUICore.VerticalAlignment.firstTextBaseline`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "firstTextBaseline"))]
-    pub fn first_text_baseline(platform: Platform) -> VerticalAlignment {
-        platform.never()
-    }
-
-    /// `SwiftUICore.VerticalAlignment.lastTextBaseline`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lastTextBaseline"))]
-    pub fn last_text_baseline(platform: Platform) -> VerticalAlignment {
-        platform.never()
+impl Clone for SpatialEventCollectionIterator {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
 }
 
-/// `SwiftUICore.VerticalDirection`.
+impl SpatialEventCollectionIterator {
+    /// `SwiftUI.SpatialEventCollection.Iterator.next()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "next()"))]
+    pub fn next_(&mut self) -> Option<SpatialEventCollectionEvent> {
+        match self.absent {}
+    }
+}
+
+/// `SwiftUI.SpatialEventGesture`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "SwiftUICore.VerticalDirection")
+    rydshift_tool::apple(structure = "SwiftUI.SpatialEventGesture")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum VerticalDirection {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "up"))]
-    Up,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "down"))]
-    Down,
+pub struct SpatialEventGesture {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for SpatialEventGesture {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+/// `SwiftUI.SpatialTapGesture`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.SpatialTapGesture")
+)]
+pub struct SpatialTapGesture {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for SpatialTapGesture {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl SpatialTapGesture {
+    /// `SwiftUI.SpatialTapGesture.count`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "count"))]
+    pub fn count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.SpatialTapGesture.count`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "count", set))]
+    pub fn set_count(&mut self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
 }

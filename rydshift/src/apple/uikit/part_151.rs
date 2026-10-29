@@ -84,12 +84,6 @@ impl UiCommand {
         main.never()
     }
 
-    /// `UIKit.UICommand.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCommand {
-        main.never()
-    }
-
     /// `UIKit.UICommand.selectedImage`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedImage"))]
     pub fn selected_image(&self) -> Option<UiImage> {
@@ -178,12 +172,6 @@ impl UiCommandAlternate {
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
     pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiCommandAlternate> {
         let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UICommandAlternate.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCommandAlternate {
         main.never()
     }
 

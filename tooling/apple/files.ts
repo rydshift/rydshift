@@ -7,7 +7,8 @@ import type { Availability } from "./model.ts";
 import { type BoundType, existentialName, type RustModule, RUST_MODULES } from "./plan.ts";
 import { bindingKey } from "./probe.ts";
 import type { Requirement } from "./protocols.ts";
-import { closureAliases, renderAdapting, renderBinding, renderCasts, renderClosureAlias, renderConstants, renderToken, renderTrait, renderType } from "./render.ts";
+import { closureAliases, declaredParameters, implFor, type Place, renderAdapting, renderBinding, renderBuilt, renderCasts, renderClosureAlias, renderConformances, renderConstants, renderDirect, renderToken, renderTrait, renderType } from "./render.ts";
+import { opaqueName } from "./direct.ts";
 import { grouped, includes, type Item, parts } from "../bindings/files.ts";
 import { codeUnitOrder } from "../bindings/order.ts";
 
@@ -55,10 +56,18 @@ class Uses {
 
 	constructor(readonly module: RustModule) {}
 
-	/** `type`, as what names it: a protocol's handle, `any` of it. */
+	/** `type`, as what names it: a protocol's handle, `any` of it, or its opaque type. */
 	type(type: BoundType): void {
+		this.named(type, type.kind.kind === "protocol" ? existentialName(type.rust) : type.kind.kind === "direct" ? opaqueName(type.rust) : type.rust);
+	}
+
+	/** The trait of `type`, a protocol a type conforms to itself, which a bound names. */
+	trait(type: BoundType): void {
+		this.named(type, type.rust);
+	}
+
+	private named(type: BoundType, name: string): void {
 		if (type.module === this.module) return;
-		const name = type.kind.kind === "protocol" ? existentialName(type.rust) : type.rust;
 		this.others.set(type.module, new Set([...(this.others.get(type.module) ?? []), name]));
 	}
 
@@ -74,12 +83,41 @@ class Uses {
 	}
 }
 
-function implBlocks(owner: string, functions: readonly string[]): Item[] {
+function implBlocks(owner: BoundType, types: ReadonlyMap<string, BoundType>, functions: readonly string[]): Item[] {
 	const items: Item[] = [];
+	const parameters = owner.kind.kind === "structure" ? owner.kind.parameters : [];
 	for (let start = 0; start < functions.length; start += IMPL_FUNCTIONS) {
-		items.push({ text: `impl ${owner} {\n${functions.slice(start, start + IMPL_FUNCTIONS).join("\n")}}\n\n`, defines: [] });
+		items.push({ text: `impl${declaredParameters(parameters, types)} ${implFor(owner)} {\n${functions.slice(start, start + IMPL_FUNCTIONS).join("\n")}}\n\n`, defines: [] });
 	}
 	return items;
+}
+
+/** What a type's generic parameters and its conformances name: the traits that hold them, and the
+ * proofs the requirements take. */
+function conformanceUses(type: BoundType, types: ReadonlyMap<string, BoundType>, uses: Uses): void {
+	if (type.kind.kind !== "structure") return;
+	if (type.kind.parameters.length > 0) uses.phantom = true;
+	const traits = [...type.kind.parameters.flatMap((parameter) => (parameter.bound === null ? [] : [parameter.bound])), ...type.kind.conformances.flatMap((conformance) => [conformance.protocol, ...[...conformance.bounds.values()].flat()])];
+	for (const precise of traits) {
+		const protocol = types.get(precise);
+		if (protocol?.kind.kind !== "direct") continue;
+		uses.trait(protocol);
+		if (type.kind.conformances.some((conformance) => conformance.protocol === precise)) directUses(protocol, types, uses);
+	}
+}
+
+/** What a protocol's requirements name: the proofs they take, and the opaque types they give. */
+function directUses(protocol: BoundType, types: ReadonlyMap<string, BoundType>, uses: Uses): void {
+	if (protocol.kind.kind !== "direct") return;
+	for (const requirement of protocol.kind.requirements) {
+		uses.host.add(requirement.mainActor ? "MainThread" : "Platform");
+		if (requirement.access === "initializer") continue;
+		const gives = types.get(requirement.gives);
+		if (gives !== undefined) {
+			uses.trait(gives);
+			uses.type(gives);
+		}
+	}
 }
 
 function bindingUses(binding: Binding, types: ReadonlyMap<string, BoundType>, uses: Uses): void {
@@ -128,12 +166,12 @@ export function rustFiles(generated: Generated): Map<string, string> {
 			else byOwner.set(binding.owner, [...(byOwner.get(binding.owner) ?? []), binding]);
 		}
 		// A closure too complex to write in a signature is named by an alias beside its binding's.
-		const rendered = (binding: Binding, indent: string) => {
+		const rendered = (binding: Binding, place: Place) => {
 			const name = names.get(bindingKey(binding)) ?? "";
 			const owner = binding.owner === null ? "" : (types.get(binding.owner)?.rust ?? "");
 			const aliases = closureAliases(binding, name, owner);
 			for (const { alias, rust } of aliases.values()) items.push({ text: renderClosureAlias(binding, alias, rust), defines: [alias] });
-			return renderBinding(binding, name, indent, aliases);
+			return renderBinding(binding, name, place, aliases);
 		};
 		const owned = [...types.values()].filter((type) => type.module === config.name).sort((first, second) => codeUnitOrder(first.rust, second.rust));
 		for (const type of owned) {
@@ -141,8 +179,20 @@ export function rustFiles(generated: Generated): Map<string, string> {
 				items.push(...protocolItems(type, requirements, adoptable, names, types, uses));
 				continue;
 			}
+			// What an extension of a protocol a type conforms to itself adds is a method of its trait.
+			if (type.kind.kind === "direct") {
+				uses.host.add("Absent");
+				directUses(type, types, uses);
+				const methods = (byOwner.get(type.precise) ?? []).map((binding) => rendered(binding, "trait"));
+				byOwner.delete(type.precise);
+				items.push({ text: `${renderDirect(type, types, methods)}${renderBuilt(type, types)}`, defines: [type.rust, opaqueName(type.rust)] });
+				continue;
+			}
 			let text = renderType(type, types);
-			if (type.kind.kind === "class" || type.kind.kind === "structure") uses.host.add("Absent");
+			conformanceUses(type, types, uses);
+			text += renderConformances(type, types);
+			if (type.kind.kind === "class" || type.kind.kind === "structure" || type.kind.kind === "text") uses.host.add("Absent");
+			if (type.kind.kind === "text") uses.host.add("Platform");
 			if (type.kind.kind === "class" && type.kind.mainActor) uses.phantom = true;
 			for (const field of type.kind.kind === "record" ? type.kind.fields : []) {
 				const held = field.holds === null ? undefined : types.get(field.holds);
@@ -155,7 +205,7 @@ export function rustFiles(generated: Generated): Map<string, string> {
 			}
 			items.push({ text, defines: [type.rust] });
 			items.push(...renderConstants(type, values).map((block) => ({ text: block, defines: [] })));
-			items.push(...implBlocks(type.rust, (byOwner.get(type.precise) ?? []).map((binding) => rendered(binding, "    "))));
+			items.push(...implBlocks(type, types, (byOwner.get(type.precise) ?? []).map((binding) => rendered(binding, "impl"))));
 			byOwner.delete(type.precise);
 		}
 		// What this module adds to another module's types.
@@ -163,11 +213,12 @@ export function rustFiles(generated: Generated): Map<string, string> {
 			const type = types.get(owner);
 			if (type === undefined) throw new Error(`a binding is of \`${owner}\`, which is not bound`);
 			uses.type(type);
-			items.push(...implBlocks(type.rust, members.map((binding) => rendered(binding, "    "))));
+			if (type.kind.kind === "direct") throw new Error(`a binding of another module is of \`${type.swift}\`, whose trait is written once`);
+			items.push(...implBlocks(type, types, members.map((binding) => rendered(binding, "impl"))));
 		}
 		for (let start = 0; start < free.length; start += IMPL_FUNCTIONS) {
 			const chunk = free.slice(start, start + IMPL_FUNCTIONS);
-			items.push({ text: `${chunk.map((binding) => rendered(binding, "")).join("\n")}\n`, defines: chunk.map((binding) => names.get(bindingKey(binding)) ?? "") });
+			items.push({ text: `${chunk.map((binding) => rendered(binding, "module")).join("\n")}\n`, defines: chunk.map((binding) => names.get(bindingKey(binding)) ?? "") });
 		}
 		const directory = config.name;
 		const header = `// ${config.title}\n//\n${note("//")}\n\n`;

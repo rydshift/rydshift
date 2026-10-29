@@ -3,168 +3,218 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl GraphicsContextGradientOptions {
-    /// `SwiftUICore.GraphicsContext.GradientOptions.rawValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rawValue"))]
-    pub fn raw_value(&self) -> u32 {
+impl FontWeight {
+    /// `SwiftUI.Font.Weight.ultraLight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ultraLight"))]
+    pub fn ultra_light(platform: Platform) -> FontWeight {
+        platform.never()
+    }
+
+    /// `SwiftUI.Font.Weight.thin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "thin"))]
+    pub fn thin(platform: Platform) -> FontWeight {
+        platform.never()
+    }
+
+    /// `SwiftUI.Font.Weight.light`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "light"))]
+    pub fn light(platform: Platform) -> FontWeight {
+        platform.never()
+    }
+
+    /// `SwiftUI.Font.Weight.regular`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "regular"))]
+    pub fn regular(platform: Platform) -> FontWeight {
+        platform.never()
+    }
+
+    /// `SwiftUI.Font.Weight.medium`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "medium"))]
+    pub fn medium(platform: Platform) -> FontWeight {
+        platform.never()
+    }
+
+    /// `SwiftUI.Font.Weight.semibold`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "semibold"))]
+    pub fn semibold(platform: Platform) -> FontWeight {
+        platform.never()
+    }
+
+    /// `SwiftUI.Font.Weight.bold`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bold"))]
+    pub fn bold(platform: Platform) -> FontWeight {
+        platform.never()
+    }
+
+    /// `SwiftUI.Font.Weight.heavy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "heavy"))]
+    pub fn heavy(platform: Platform) -> FontWeight {
+        platform.never()
+    }
+
+    /// `SwiftUI.Font.Weight.black`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "black"))]
+    pub fn black(platform: Platform) -> FontWeight {
+        platform.never()
+    }
+
+    /// `SwiftUI.Font.Weight.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
         match self.absent {}
-    }
-
-    /// `SwiftUICore.GraphicsContext.GradientOptions.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: u32) -> GraphicsContextGradientOptions {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `SwiftUICore.GraphicsContext.GradientOptions.repeat`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "repeat"))]
-    pub fn repeat(platform: Platform) -> GraphicsContextGradientOptions {
-        platform.never()
-    }
-
-    /// `SwiftUICore.GraphicsContext.GradientOptions.mirror`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mirror"))]
-    pub fn mirror(platform: Platform) -> GraphicsContextGradientOptions {
-        platform.never()
-    }
-
-    /// `SwiftUICore.GraphicsContext.GradientOptions.linearColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "linearColor"))]
-    pub fn linear_color(platform: Platform) -> GraphicsContextGradientOptions {
-        platform.never()
     }
 }
 
-/// `SwiftUICore.GraphicsContext.ResolvedImage`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.GraphicsContext.ResolvedImage")
-)]
-pub struct GraphicsContextResolvedImage {
+/// `SwiftUI.Font.Width`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.Font.Width"))]
+pub struct FontWidth {
     pub(crate) absent: Absent,
 }
 
-impl Clone for GraphicsContextResolvedImage {
+impl Clone for FontWidth {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl GraphicsContextResolvedImage {
-    /// `SwiftUICore.GraphicsContext.ResolvedImage.size`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "size"))]
-    pub fn size(&self) -> CgSize {
+impl FontWidth {
+    /// `SwiftUI.Font.Width.value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "value"))]
+    pub fn value(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `SwiftUICore.GraphicsContext.ResolvedImage.baseline`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseline"))]
-    pub fn baseline(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.GraphicsContext.ResolvedImage.shading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shading"))]
-    pub fn shading(&self) -> Option<GraphicsContextShading> {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.GraphicsContext.ResolvedImage.shading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shading", set))]
-    pub fn set_shading(&mut self, value: Option<&GraphicsContextShading>) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-/// `SwiftUICore.GraphicsContext.ResolvedSymbol`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.GraphicsContext.ResolvedSymbol")
-)]
-pub struct GraphicsContextResolvedSymbol {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for GraphicsContextResolvedSymbol {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl GraphicsContextResolvedSymbol {
-    /// `SwiftUICore.GraphicsContext.ResolvedSymbol.size`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "size"))]
-    pub fn size(&self) -> CgSize {
-        match self.absent {}
-    }
-}
-
-/// `SwiftUICore.GraphicsContext.ResolvedText`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.GraphicsContext.ResolvedText")
-)]
-pub struct GraphicsContextResolvedText {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for GraphicsContextResolvedText {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl GraphicsContextResolvedText {
-    /// `SwiftUICore.GraphicsContext.ResolvedText.shading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shading"))]
-    pub fn shading(&self) -> GraphicsContextShading {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.GraphicsContext.ResolvedText.shading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shading", set))]
-    pub fn set_shading(&mut self, value: &GraphicsContextShading) {
+    /// Sets `SwiftUI.Font.Width.value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "value", set))]
+    pub fn set_value(&mut self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `SwiftUICore.GraphicsContext.ResolvedText.measure(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "measure(in:)"))]
-    pub fn measure(&self, size: CgSize) -> CgSize {
-        let _ = size;
-        match self.absent {}
+    /// `SwiftUI.Font.Width.compressed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "compressed"))]
+    pub fn compressed(platform: Platform) -> FontWidth {
+        platform.never()
     }
 
-    /// `SwiftUICore.GraphicsContext.ResolvedText.firstBaseline(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "firstBaseline(in:)"))]
-    pub fn first_baseline(&self, size: CgSize) -> f64 {
-        let _ = size;
-        match self.absent {}
+    /// `SwiftUI.Font.Width.condensed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "condensed"))]
+    pub fn condensed(platform: Platform) -> FontWidth {
+        platform.never()
     }
 
-    /// `SwiftUICore.GraphicsContext.ResolvedText.lastBaseline(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "lastBaseline(in:)"))]
-    pub fn last_baseline(&self, size: CgSize) -> f64 {
-        let _ = size;
+    /// `SwiftUI.Font.Width.standard`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "standard"))]
+    pub fn standard(platform: Platform) -> FontWidth {
+        platform.never()
+    }
+
+    /// `SwiftUI.Font.Width.expanded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "expanded"))]
+    pub fn expanded(platform: Platform) -> FontWidth {
+        platform.never()
+    }
+
+    /// `SwiftUI.Font.Width.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, value: f64) -> FontWidth {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `SwiftUI.Font.Width.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 }
 
-/// `SwiftUICore.GraphicsContext.Shading`.
+/// `SwiftUI.ForEachSectionCollection`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.GraphicsContext.Shading")
+    rydshift_tool::apple(structure = "SwiftUI.ForEachSectionCollection")
 )]
-pub struct GraphicsContextShading {
+pub struct ForEachSectionCollection<Content: View> {
+    pub(crate) absent: Absent,
+    content: PhantomData<Content>,
+}
+
+impl<Content: View> Clone for ForEachSectionCollection<Content> {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.content;
+        match self.absent {}
+    }
+}
+
+impl<Content: View> ForEachSectionCollection<Content> {
+    /// `SwiftUI.ForEachSectionCollection.startIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startIndex"))]
+    pub fn start_index(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ForEachSectionCollection.endIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endIndex"))]
+    pub fn end_index(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ForEachSectionCollection.subscript(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(subscript = "subscript(_:)"))]
+    pub fn get(&self, index: isize) -> SectionConfiguration {
+        let _ = index;
+        match self.absent {}
+    }
+}
+
+/// `SwiftUI.ForEachSubviewCollection`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.ForEachSubviewCollection")
+)]
+pub struct ForEachSubviewCollection<Content: View> {
+    pub(crate) absent: Absent,
+    content: PhantomData<Content>,
+}
+
+impl<Content: View> Clone for ForEachSubviewCollection<Content> {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.content;
+        match self.absent {}
+    }
+}
+
+impl<Content: View> ForEachSubviewCollection<Content> {
+    /// `SwiftUI.ForEachSubviewCollection.startIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startIndex"))]
+    pub fn start_index(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ForEachSubviewCollection.endIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endIndex"))]
+    pub fn end_index(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ForEachSubviewCollection.subscript(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(subscript = "subscript(_:)"))]
+    pub fn get(&self, index: isize) -> Subview {
+        let _ = index;
+        match self.absent {}
+    }
+}
+
+/// `SwiftUI.ForegroundStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.ForegroundStyle"))]
+pub struct ForegroundStyle {
     pub(crate) absent: Absent,
 }
 
-impl Clone for GraphicsContextShading {
+impl Clone for ForegroundStyle {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}

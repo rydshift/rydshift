@@ -4,214 +4,189 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NumberFormatter {
-    /// Sets `Foundation.NumberFormatter.secondaryGroupingSize`.
+    /// Sets `Foundation.NumberFormatter.usesSignificantDigits`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "secondaryGroupingSize", set)
+        rydshift_tool::apple(property = "usesSignificantDigits", set)
     )]
-    pub fn set_secondary_grouping_size(&self, value: isize) {
+    pub fn set_uses_significant_digits(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.multiplier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "multiplier"))]
-    pub fn multiplier(&self) -> Option<NsNumber> {
+    /// `Foundation.NumberFormatter.minimumSignificantDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumSignificantDigits"))]
+    pub fn minimum_significant_digits(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.multiplier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "multiplier", set))]
-    pub fn set_multiplier(&self, value: Option<&NsNumber>) {
+    /// Sets `Foundation.NumberFormatter.minimumSignificantDigits`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "minimumSignificantDigits", set)
+    )]
+    pub fn set_minimum_significant_digits(&self, value: isize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.formatWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatWidth"))]
-    pub fn format_width(&self) -> isize {
+    /// `Foundation.NumberFormatter.maximumSignificantDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumSignificantDigits"))]
+    pub fn maximum_significant_digits(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.formatWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatWidth", set))]
-    pub fn set_format_width(&self, value: isize) {
+    /// Sets `Foundation.NumberFormatter.maximumSignificantDigits`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "maximumSignificantDigits", set)
+    )]
+    pub fn set_maximum_significant_digits(&self, value: isize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.paddingCharacter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paddingCharacter"))]
-    pub fn padding_character(&self) -> Option<String> {
+    /// `Foundation.NumberFormatter.isPartialStringValidationEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isPartialStringValidationEnabled")
+    )]
+    pub fn is_partial_string_validation_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.paddingCharacter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paddingCharacter", set))]
-    pub fn set_padding_character(&self, value: Option<&str>) {
+    /// Sets `Foundation.NumberFormatter.isPartialStringValidationEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isPartialStringValidationEnabled", set)
+    )]
+    pub fn set_is_partial_string_validation_enabled(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.paddingPosition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paddingPosition"))]
-    pub fn padding_position(&self) -> NumberFormatterPadPosition {
+    /// `Foundation.NumberFormatter.hasThousandSeparators`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "hasThousandSeparators", available = "macOS 15.0")
+    )]
+    pub fn has_thousand_separators(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.paddingPosition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paddingPosition", set))]
-    pub fn set_padding_position(&self, value: NumberFormatterPadPosition) {
+    /// Sets `Foundation.NumberFormatter.hasThousandSeparators`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "hasThousandSeparators", set, available = "macOS 15.0")
+    )]
+    pub fn set_has_thousand_separators(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.roundingMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "roundingMode"))]
-    pub fn rounding_mode(&self) -> NumberFormatterRoundingMode {
+    /// `Foundation.NumberFormatter.thousandSeparator`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "thousandSeparator", available = "macOS 15.0")
+    )]
+    pub fn thousand_separator(&self) -> Option<String> {
         match self.absent {}
     }
 }
 
 impl NumberFormatter {
-    /// Sets `Foundation.NumberFormatter.roundingMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "roundingMode", set))]
-    pub fn set_rounding_mode(&self, value: NumberFormatterRoundingMode) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.roundingIncrement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "roundingIncrement"))]
-    pub fn rounding_increment(&self) -> Option<NsNumber> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.roundingIncrement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "roundingIncrement", set))]
-    pub fn set_rounding_increment(&self, value: Option<&NsNumber>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.minimumIntegerDigits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumIntegerDigits"))]
-    pub fn minimum_integer_digits(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.minimumIntegerDigits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumIntegerDigits", set))]
-    pub fn set_minimum_integer_digits(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.maximumIntegerDigits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumIntegerDigits"))]
-    pub fn maximum_integer_digits(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.maximumIntegerDigits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumIntegerDigits", set))]
-    pub fn set_maximum_integer_digits(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.minimumFractionDigits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumFractionDigits"))]
-    pub fn minimum_fraction_digits(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.minimumFractionDigits`.
+    /// Sets `Foundation.NumberFormatter.thousandSeparator`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "minimumFractionDigits", set)
+        rydshift_tool::apple(property = "thousandSeparator", set, available = "macOS 15.0")
     )]
-    pub fn set_minimum_fraction_digits(&self, value: isize) {
+    pub fn set_thousand_separator(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.maximumFractionDigits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumFractionDigits"))]
-    pub fn maximum_fraction_digits(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-impl NumberFormatter {
-    /// Sets `Foundation.NumberFormatter.maximumFractionDigits`.
+    /// `Foundation.NumberFormatter.localizesFormat`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "maximumFractionDigits", set)
+        rydshift_tool::apple(property = "localizesFormat", available = "macOS 15.0")
     )]
-    pub fn set_maximum_fraction_digits(&self, value: isize) {
-        let _ = value;
+    pub fn localizes_format(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.minimum`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimum"))]
-    pub fn minimum(&self) -> Option<NsNumber> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.minimum`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimum", set))]
-    pub fn set_minimum(&self, value: Option<&NsNumber>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.maximum`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximum"))]
-    pub fn maximum(&self) -> Option<NsNumber> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.maximum`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximum", set))]
-    pub fn set_maximum(&self, value: Option<&NsNumber>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.currencyGroupingSeparator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencyGroupingSeparator"))]
-    pub fn currency_grouping_separator(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.currencyGroupingSeparator`.
+    /// Sets `Foundation.NumberFormatter.localizesFormat`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "currencyGroupingSeparator", set)
+        rydshift_tool::apple(property = "localizesFormat", set, available = "macOS 15.0")
     )]
-    pub fn set_currency_grouping_separator(&self, value: Option<&str>) {
+    pub fn set_localizes_format(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.isLenient`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLenient"))]
-    pub fn is_lenient(&self) -> bool {
+    /// `Foundation.NumberFormatter.format`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "format", available = "macOS 15.0")
+    )]
+    pub fn format(&self) -> String {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.isLenient`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLenient", set))]
-    pub fn set_is_lenient(&self, value: bool) {
+    /// Sets `Foundation.NumberFormatter.format`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "format", set, available = "macOS 15.0")
+    )]
+    pub fn set_format(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.usesSignificantDigits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesSignificantDigits"))]
-    pub fn uses_significant_digits(&self) -> bool {
+    /// `Foundation.NumberFormatter.attributedStringForZero`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "attributedStringForZero", available = "macOS 15.0")
+    )]
+    pub fn attributed_string_for_zero(&self) -> NsAttributedString {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.attributedStringForZero`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "attributedStringForZero", set, available = "macOS 15.0")
+    )]
+    pub fn set_attributed_string_for_zero(&self, value: &NsAttributedString) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.attributedStringForNil`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "attributedStringForNil", available = "macOS 15.0")
+    )]
+    pub fn attributed_string_for_nil(&self) -> NsAttributedString {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.attributedStringForNil`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "attributedStringForNil", set, available = "macOS 15.0")
+    )]
+    pub fn set_attributed_string_for_nil(&self, value: &NsAttributedString) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.attributedStringForNotANumber`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "attributedStringForNotANumber", available = "macOS 15.0")
+    )]
+    pub fn attributed_string_for_not_a_number(&self) -> NsAttributedString {
         match self.absent {}
     }
 }

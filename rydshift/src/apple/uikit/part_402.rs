@@ -4,124 +4,54 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiTableViewController {
-    /// `UIKit.UITableViewController.tableView(_:heightForRowAt:)`.
+    /// `UIKit.UITableViewController.tableView(_:leadingSwipeActionsConfigurationForRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:heightForRowAt:)")
+        rydshift_tool::apple(method = "tableView(_:leadingSwipeActionsConfigurationForRowAt:)")
     )]
-    pub fn table_view_height_for_row_at(
+    pub fn table_view_leading_swipe_actions_configuration_for_row_at(
         &self,
         table_view: &UiTableView,
         index_path: &IndexPath,
-    ) -> f64 {
+    ) -> Option<UiSwipeActionsConfiguration> {
         let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:heightForHeaderInSection:)`.
+    /// `UIKit.UITableViewController.tableView(_:trailingSwipeActionsConfigurationForRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:heightForHeaderInSection:)")
+        rydshift_tool::apple(method = "tableView(_:trailingSwipeActionsConfigurationForRowAt:)")
     )]
-    pub fn table_view_height_for_header_in_section(
-        &self,
-        table_view: &UiTableView,
-        section: isize,
-    ) -> f64 {
-        let _ = (table_view, section);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.tableView(_:heightForFooterInSection:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:heightForFooterInSection:)")
-    )]
-    pub fn table_view_height_for_footer_in_section(
-        &self,
-        table_view: &UiTableView,
-        section: isize,
-    ) -> f64 {
-        let _ = (table_view, section);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.tableView(_:estimatedHeightForRowAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:estimatedHeightForRowAt:)")
-    )]
-    pub fn table_view_estimated_height_for_row_at(
+    pub fn table_view_trailing_swipe_actions_configuration_for_row_at(
         &self,
         table_view: &UiTableView,
         index_path: &IndexPath,
-    ) -> f64 {
+    ) -> Option<UiSwipeActionsConfiguration> {
         let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:estimatedHeightForHeaderInSection:)`.
+    /// `UIKit.UITableViewController.tableView(_:shouldIndentWhileEditingRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:estimatedHeightForHeaderInSection:)")
+        rydshift_tool::apple(method = "tableView(_:shouldIndentWhileEditingRowAt:)")
     )]
-    pub fn table_view_estimated_height_for_header_in_section(
+    pub fn table_view_should_indent_while_editing_row_at(
         &self,
         table_view: &UiTableView,
-        section: isize,
-    ) -> f64 {
-        let _ = (table_view, section);
+        index_path: &IndexPath,
+    ) -> bool {
+        let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:estimatedHeightForFooterInSection:)`.
+    /// `UIKit.UITableViewController.tableView(_:willBeginEditingRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:estimatedHeightForFooterInSection:)")
+        rydshift_tool::apple(method = "tableView(_:willBeginEditingRowAt:)")
     )]
-    pub fn table_view_estimated_height_for_footer_in_section(
-        &self,
-        table_view: &UiTableView,
-        section: isize,
-    ) -> f64 {
-        let _ = (table_view, section);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.tableView(_:viewForHeaderInSection:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:viewForHeaderInSection:)")
-    )]
-    pub fn table_view_view_for_header_in_section(
-        &self,
-        table_view: &UiTableView,
-        section: isize,
-    ) -> Option<UiView> {
-        let _ = (table_view, section);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.tableView(_:viewForFooterInSection:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:viewForFooterInSection:)")
-    )]
-    pub fn table_view_view_for_footer_in_section(
-        &self,
-        table_view: &UiTableView,
-        section: isize,
-    ) -> Option<UiView> {
-        let _ = (table_view, section);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.tableView(_:accessoryButtonTappedForRowWith:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:accessoryButtonTappedForRowWith:)")
-    )]
-    pub fn table_view_accessory_button_tapped_for_row_with(
+    pub fn table_view_will_begin_editing_row_at(
         &self,
         table_view: &UiTableView,
         index_path: &IndexPath,
@@ -130,17 +60,92 @@ impl UiTableViewController {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:shouldHighlightRowAt:)`.
+    /// `UIKit.UITableViewController.tableView(_:didEndEditingRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:shouldHighlightRowAt:)")
+        rydshift_tool::apple(method = "tableView(_:didEndEditingRowAt:)")
     )]
-    pub fn table_view_should_highlight_row_at(
+    pub fn table_view_did_end_editing_row_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: Option<&IndexPath>,
+    ) {
+        let _ = (table_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:targetIndexPathForMoveFromRowAt:toProposedIndexPath:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "tableView(_:targetIndexPathForMoveFromRowAt:toProposedIndexPath:)"
+        )
+    )]
+    pub fn table_view_target_index_path_for_move_from_row_at_to_proposed_index_path(
+        &self,
+        table_view: &UiTableView,
+        source_index_path: &IndexPath,
+        proposed_destination_index_path: &IndexPath,
+    ) -> IndexPath {
+        let _ = (
+            table_view,
+            source_index_path,
+            proposed_destination_index_path,
+        );
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:indentationLevelForRowAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:indentationLevelForRowAt:)")
+    )]
+    pub fn table_view_indentation_level_for_row_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) -> isize {
+        let _ = (table_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:canFocusRowAt:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tableView(_:canFocusRowAt:)"))]
+    pub fn table_view_can_focus_row_at(
         &self,
         table_view: &UiTableView,
         index_path: &IndexPath,
     ) -> bool {
         let _ = (table_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:shouldUpdateFocusIn:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:shouldUpdateFocusIn:)")
+    )]
+    pub fn table_view_should_update_focus_in(
+        &self,
+        table_view: &UiTableView,
+        context: &UiTableViewFocusUpdateContext,
+    ) -> bool {
+        let _ = (table_view, context);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:didUpdateFocusIn:with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:didUpdateFocusIn:with:)")
+    )]
+    pub fn table_view_did_update_focus_in_with(
+        &self,
+        table_view: &UiTableView,
+        context: &UiTableViewFocusUpdateContext,
+        coordinator: &UiFocusAnimationCoordinator,
+    ) {
+        let _ = (table_view, context, coordinator);
         match self.absent {}
     }
 }

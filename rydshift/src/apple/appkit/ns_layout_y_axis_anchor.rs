@@ -79,6 +79,13 @@ impl NsLayoutYAxisAnchor {
         match self.absent {}
     }
 
+    /// `AppKit.NSLayoutYAxisAnchor.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsLayoutYAxisAnchor> {
+        let _ = coder;
+        platform.never()
+    }
+
     /// `AppKit.NSLayoutYAxisAnchor.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
     pub fn new(platform: Platform) -> NsLayoutYAxisAnchor {

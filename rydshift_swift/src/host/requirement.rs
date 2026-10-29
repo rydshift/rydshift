@@ -138,16 +138,14 @@ impl<'ir> Lowering<'ir, '_> {
             ),
         };
         body.push(Statement::Return(Some(returned)));
-        let entered = vec![Statement::Return(Some(
-            apple("Boundary")
-                .member("entered")
-                .call(vec![Expression::Closure {
-                    params: Vec::new(),
-                    throws: Some(panic_type()),
-                    output: output.clone(),
-                    body,
-                }]),
-        ))];
+        let made = apple("Boundary")
+            .member("entered")
+            .call(vec![Expression::Closure {
+                params: Vec::new(),
+                throws: Some(panic_type()),
+                output: output.clone(),
+                body,
+            }]);
         Some(match requirement.access {
             RequirementAccess::Method => Declaration::Function(SwiftFunction {
                 name: requirement.name.clone(),
@@ -157,13 +155,21 @@ impl<'ir> Lowering<'ir, '_> {
                 throws: None,
                 output,
                 requirements: Vec::new(),
-                body: Some(entered),
+                body: Some(vec![Statement::Return(Some(made))]),
             }),
             RequirementAccess::Property => Declaration::Computed {
                 name: requirement.name.clone(),
                 ty: output,
-                get: entered,
+                get: vec![Statement::Return(Some(made))],
                 set: None,
+            },
+            // An initializer makes the conformer of what the impl's function gives.
+            RequirementAccess::Initializer => Declaration::Initializer {
+                params: platform_params,
+                body: vec![Statement::Assign {
+                    target: Expression::SelfValue,
+                    value: made,
+                }],
             },
         })
     }

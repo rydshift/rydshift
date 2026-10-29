@@ -3,212 +3,239 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsxpcListenerEndpoint {
-    /// `Foundation.NSXPCListenerEndpoint.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsxpcListenerEndpoint> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `Foundation.NSXPCListenerEndpoint.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsxpcListenerEndpoint {
-        platform.never()
-    }
-
-    /// `Foundation.NSXPCListenerEndpoint.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSXPCListenerEndpoint.supportsSecureCoding`.
+impl NumberFormatStyleConfigurationPrecision {
+    /// `Foundation.NumberFormatStyleConfiguration.Precision.significantDigits(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
+        rydshift_tool::apple(static_method = "significantDigits(_:)")
     )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
+    pub fn significant_digits(
+        platform: Platform,
+        digits: isize,
+    ) -> NumberFormatStyleConfigurationPrecision {
+        let _ = digits;
         platform.never()
+    }
+
+    /// `Foundation.NumberFormatStyleConfiguration.Precision.integerAndFractionLength(integer:fraction:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "integerAndFractionLength(integer:fraction:)")
+    )]
+    pub fn integer_and_fraction_length(
+        platform: Platform,
+        integer: isize,
+        fraction: isize,
+    ) -> NumberFormatStyleConfigurationPrecision {
+        let _ = (integer, fraction);
+        platform.never()
+    }
+
+    /// `Foundation.NumberFormatStyleConfiguration.Precision.integerLength(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "integerLength(_:)"))]
+    pub fn integer_length(
+        platform: Platform,
+        length: isize,
+    ) -> NumberFormatStyleConfigurationPrecision {
+        let _ = length;
+        platform.never()
+    }
+
+    /// `Foundation.NumberFormatStyleConfiguration.Precision.fractionLength(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "fractionLength(_:)"))]
+    pub fn fraction_length(
+        platform: Platform,
+        length: isize,
+    ) -> NumberFormatStyleConfigurationPrecision {
+        let _ = length;
+        platform.never()
+    }
+
+    /// `Foundation.NumberFormatStyleConfiguration.Precision.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
     }
 }
 
-/// `any Foundation.NSXPCProxyCreating`.
+/// `Foundation.NumberFormatStyleConfiguration.SignDisplayStrategy`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(protocol = "Foundation.NSXPCProxyCreating")
+    rydshift_tool::apple(
+        structure = "Foundation.NumberFormatStyleConfiguration.SignDisplayStrategy"
+    )
 )]
-pub struct AnyNsxpcProxyCreating {
+pub struct NumberFormatStyleConfigurationSignDisplayStrategy {
     pub(crate) absent: Absent,
 }
 
-impl Clone for AnyNsxpcProxyCreating {
+impl Clone for NumberFormatStyleConfigurationSignDisplayStrategy {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl AnyNsxpcProxyCreating {
+impl NumberFormatStyleConfigurationSignDisplayStrategy {
+    /// `Foundation.NumberFormatStyleConfiguration.SignDisplayStrategy.automatic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automatic"))]
+    pub fn automatic(platform: Platform) -> NumberFormatStyleConfigurationSignDisplayStrategy {
+        platform.never()
+    }
+
+    /// `Foundation.NumberFormatStyleConfiguration.SignDisplayStrategy.never`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "never"))]
+    pub fn never_(platform: Platform) -> NumberFormatStyleConfigurationSignDisplayStrategy {
+        platform.never()
+    }
+
+    /// `Foundation.NumberFormatStyleConfiguration.SignDisplayStrategy.always(includingZero:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "always(includingZero:)")
+    )]
+    pub fn always(
+        platform: Platform,
+        including_zero: bool,
+    ) -> NumberFormatStyleConfigurationSignDisplayStrategy {
+        let _ = including_zero;
+        platform.never()
+    }
+
+    /// `Foundation.NumberFormatStyleConfiguration.SignDisplayStrategy.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatStyleConfiguration.SignDisplayStrategy.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+}
+
+/// `Foundation.NumberFormatter`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NumberFormatter"))]
+pub struct NumberFormatter {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NumberFormatter {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NumberFormatter {
+    /// The value as a `Foundation.Formatter`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_formatter(&self) -> Formatter {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.NumberFormatter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NumberFormatter> {
+        let _ = object;
+        None
+    }
+
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsxpcProxyCreating) -> bool {
+    pub fn identical(&self, other: &NumberFormatter) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-/// `Foundation.NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        structure = "Foundation.NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy"
-    )
-)]
-pub struct NumberFormatStyleConfigurationDecimalSeparatorDisplayStrategy {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NumberFormatStyleConfigurationDecimalSeparatorDisplayStrategy {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+impl NumberFormatter {
+    /// `Foundation.NumberFormatter.formattingContext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingContext"))]
+    pub fn formatting_context(&self) -> FormatterContext {
         match self.absent {}
     }
-}
 
-impl NumberFormatStyleConfigurationDecimalSeparatorDisplayStrategy {
-    /// `Foundation.NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy.automatic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automatic"))]
-    pub fn automatic(
+    /// Sets `Foundation.NumberFormatter.formattingContext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingContext", set))]
+    pub fn set_formatting_context(&self, value: FormatterContext) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.string(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(from:)"))]
+    pub fn string(&self, number: &NsNumber) -> Option<String> {
+        let _ = number;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.number(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "number(from:)"))]
+    pub fn number(&self, string: &str) -> Option<NsNumber> {
+        let _ = string;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.localizedString(from:number:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "localizedString(from:number:)")
+    )]
+    pub fn localized_string(
         platform: Platform,
-    ) -> NumberFormatStyleConfigurationDecimalSeparatorDisplayStrategy {
+        num: &NsNumber,
+        nstyle: NumberFormatterStyle,
+    ) -> String {
+        let _ = (num, nstyle);
         platform.never()
     }
 
-    /// `Foundation.NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy.always`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "always"))]
-    pub fn always(
-        platform: Platform,
-    ) -> NumberFormatStyleConfigurationDecimalSeparatorDisplayStrategy {
+    /// `Foundation.NumberFormatter.defaultFormatterBehavior()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "defaultFormatterBehavior()")
+    )]
+    pub fn default_formatter_behavior(platform: Platform) -> NumberFormatterBehavior {
         platform.never()
     }
 
-    /// `Foundation.NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.NumberFormatStyleConfiguration.Grouping`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.NumberFormatStyleConfiguration.Grouping")
-)]
-pub struct NumberFormatStyleConfigurationGrouping {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NumberFormatStyleConfigurationGrouping {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NumberFormatStyleConfigurationGrouping {
-    /// `Foundation.NumberFormatStyleConfiguration.Grouping.automatic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automatic"))]
-    pub fn automatic(platform: Platform) -> NumberFormatStyleConfigurationGrouping {
+    /// `Foundation.NumberFormatter.setDefaultFormatterBehavior(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "setDefaultFormatterBehavior(_:)")
+    )]
+    pub fn set_default_formatter_behavior(platform: Platform, behavior: NumberFormatterBehavior) {
+        let _ = behavior;
         platform.never()
     }
 
-    /// `Foundation.NumberFormatStyleConfiguration.Grouping.never`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "never"))]
-    pub fn never_(platform: Platform) -> NumberFormatStyleConfigurationGrouping {
-        platform.never()
-    }
-
-    /// `Foundation.NumberFormatStyleConfiguration.Grouping.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
+    /// `Foundation.NumberFormatter.minimumGroupingDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumGroupingDigits"))]
+    pub fn minimum_grouping_digits(&self) -> isize {
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatStyleConfiguration.Grouping.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.NumberFormatStyleConfiguration.Notation`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.NumberFormatStyleConfiguration.Notation")
-)]
-pub struct NumberFormatStyleConfigurationNotation {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NumberFormatStyleConfigurationNotation {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NumberFormatStyleConfigurationNotation {
-    /// `Foundation.NumberFormatStyleConfiguration.Notation.scientific`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "scientific"))]
-    pub fn scientific(platform: Platform) -> NumberFormatStyleConfigurationNotation {
-        platform.never()
-    }
-
-    /// `Foundation.NumberFormatStyleConfiguration.Notation.automatic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automatic"))]
-    pub fn automatic(platform: Platform) -> NumberFormatStyleConfigurationNotation {
-        platform.never()
-    }
-
-    /// `Foundation.NumberFormatStyleConfiguration.Notation.compactName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "compactName"))]
-    pub fn compact_name(platform: Platform) -> NumberFormatStyleConfigurationNotation {
-        platform.never()
-    }
-
-    /// `Foundation.NumberFormatStyleConfiguration.Notation.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
+    /// Sets `Foundation.NumberFormatter.minimumGroupingDigits`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "minimumGroupingDigits", set)
+    )]
+    pub fn set_minimum_grouping_digits(&self, value: isize) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatStyleConfiguration.Notation.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.NumberFormatStyleConfiguration.Precision`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.NumberFormatStyleConfiguration.Precision")
-)]
-pub struct NumberFormatStyleConfigurationPrecision {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NumberFormatStyleConfigurationPrecision {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `Foundation.NumberFormatter.numberStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberStyle"))]
+    pub fn number_style(&self) -> NumberFormatterStyle {
         match self.absent {}
     }
 }

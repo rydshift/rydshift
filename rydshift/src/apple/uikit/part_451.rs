@@ -4,156 +4,231 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiTextView {
-    /// Sets `UIKit.UITextView.adjustsFontForContentSizeCategory`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "adjustsFontForContentSizeCategory", set)
-    )]
-    pub fn set_adjusts_font_for_content_size_category(&self, value: bool) {
+    /// Sets `UIKit.UITextView.autocorrectionType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocorrectionType", set))]
+    pub fn set_autocorrection_type(&self, value: UiTextAutocorrectionType) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.findInteraction(_:sessionFor:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "findInteraction(_:sessionFor:)")
-    )]
-    pub fn find_interaction_session_for(
-        &self,
-        interaction: &UiFindInteraction,
-        view: &UiView,
-    ) -> Option<UiFindSession> {
-        let _ = (interaction, view);
+    /// `UIKit.UITextView.spellCheckingType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellCheckingType"))]
+    pub fn spell_checking_type(&self) -> UiTextSpellCheckingType {
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.findInteraction(_:didBegin:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "findInteraction(_:didBegin:)")
-    )]
-    pub fn find_interaction_did_begin(
-        &self,
-        interaction: &UiFindInteraction,
-        session: &UiFindSession,
-    ) {
-        let _ = (interaction, session);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.findInteraction(_:didEnd:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "findInteraction(_:didEnd:)"))]
-    pub fn find_interaction_did_end(
-        &self,
-        interaction: &UiFindInteraction,
-        session: &UiFindSession,
-    ) {
-        let _ = (interaction, session);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.hasText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasText"))]
-    pub fn has_text(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.insertText(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertText(_:)"))]
-    pub fn insert_text(&self, text: &str) {
-        let _ = text;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.deleteBackward()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteBackward()"))]
-    pub fn delete_backward(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.sizingRule`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sizingRule"))]
-    pub fn sizing_rule(&self) -> UiLetterformAwareSizingRule {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.sizingRule`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sizingRule", set))]
-    pub fn set_sizing_rule(&self, value: UiLetterformAwareSizingRule) {
+    /// Sets `UIKit.UITextView.spellCheckingType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellCheckingType", set))]
+    pub fn set_spell_checking_type(&self, value: UiTextSpellCheckingType) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.textDragDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragDelegate"))]
-    pub fn text_drag_delegate(&self) -> Option<AnyUiTextDragDelegate> {
+    /// `UIKit.UITextView.smartQuotesType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartQuotesType"))]
+    pub fn smart_quotes_type(&self) -> UiTextSmartQuotesType {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.smartQuotesType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartQuotesType", set))]
+    pub fn set_smart_quotes_type(&self, value: UiTextSmartQuotesType) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.smartDashesType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartDashesType"))]
+    pub fn smart_dashes_type(&self) -> UiTextSmartDashesType {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.smartDashesType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartDashesType", set))]
+    pub fn set_smart_dashes_type(&self, value: UiTextSmartDashesType) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.smartInsertDeleteType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartInsertDeleteType"))]
+    pub fn smart_insert_delete_type(&self) -> UiTextSmartInsertDeleteType {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.smartInsertDeleteType`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "smartInsertDeleteType", set)
+    )]
+    pub fn set_smart_insert_delete_type(&self, value: UiTextSmartInsertDeleteType) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.inlinePredictionType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inlinePredictionType"))]
+    pub fn inline_prediction_type(&self) -> UiTextInlinePredictionType {
         match self.absent {}
     }
 }
 
 impl UiTextView {
-    /// Sets `UIKit.UITextView.textDragDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragDelegate", set))]
-    pub fn set_text_drag_delegate(&self, value: Option<&AnyUiTextDragDelegate>) {
+    /// Sets `UIKit.UITextView.inlinePredictionType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inlinePredictionType", set))]
+    pub fn set_inline_prediction_type(&self, value: UiTextInlinePredictionType) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.textDragInteraction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragInteraction"))]
-    pub fn text_drag_interaction(&self) -> Option<UiDragInteraction> {
+    /// `UIKit.UITextView.mathExpressionCompletionType`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "mathExpressionCompletionType")
+    )]
+    pub fn math_expression_completion_type(&self) -> UiTextMathExpressionCompletionType {
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.isTextDragActive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTextDragActive"))]
-    pub fn is_text_drag_active(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.textDragOptions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragOptions"))]
-    pub fn text_drag_options(&self) -> UiTextDragOptions {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.textDragOptions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragOptions", set))]
-    pub fn set_text_drag_options(&self, value: UiTextDragOptions) {
+    /// Sets `UIKit.UITextView.mathExpressionCompletionType`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "mathExpressionCompletionType", set)
+    )]
+    pub fn set_math_expression_completion_type(&self, value: UiTextMathExpressionCompletionType) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.textDropDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDropDelegate"))]
-    pub fn text_drop_delegate(&self) -> Option<AnyUiTextDropDelegate> {
+    /// `UIKit.UITextView.keyboardType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardType"))]
+    pub fn keyboard_type(&self) -> UiKeyboardType {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextView.textDropDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDropDelegate", set))]
-    pub fn set_text_drop_delegate(&self, value: Option<&AnyUiTextDropDelegate>) {
+    /// Sets `UIKit.UITextView.keyboardType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardType", set))]
+    pub fn set_keyboard_type(&self, value: UiKeyboardType) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.textDropInteraction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDropInteraction"))]
-    pub fn text_drop_interaction(&self) -> Option<UiDropInteraction> {
+    /// `UIKit.UITextView.keyboardAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardAppearance"))]
+    pub fn keyboard_appearance(&self) -> UiKeyboardAppearance {
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.isTextDropActive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTextDropActive"))]
-    pub fn is_text_drop_active(&self) -> bool {
+    /// Sets `UIKit.UITextView.keyboardAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardAppearance", set))]
+    pub fn set_keyboard_appearance(&self, value: UiKeyboardAppearance) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.text(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "text(in:)"))]
-    pub fn text_in(&self, range: &UiTextRange) -> Option<String> {
-        let _ = range;
+    /// `UIKit.UITextView.returnKeyType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "returnKeyType"))]
+    pub fn return_key_type(&self) -> UiReturnKeyType {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.returnKeyType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "returnKeyType", set))]
+    pub fn set_return_key_type(&self, value: UiReturnKeyType) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.enablesReturnKeyAutomatically`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "enablesReturnKeyAutomatically")
+    )]
+    pub fn enables_return_key_automatically(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+impl UiTextView {
+    /// Sets `UIKit.UITextView.enablesReturnKeyAutomatically`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "enablesReturnKeyAutomatically", set)
+    )]
+    pub fn set_enables_return_key_automatically(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.isSecureTextEntry`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSecureTextEntry"))]
+    pub fn is_secure_text_entry(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.isSecureTextEntry`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSecureTextEntry", set))]
+    pub fn set_is_secure_text_entry(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.textContentType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContentType"))]
+    pub fn text_content_type(&self) -> Option<UiTextContentType> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.textContentType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContentType", set))]
+    pub fn set_text_content_type(&self, value: Option<&UiTextContentType>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.passwordRules`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passwordRules"))]
+    pub fn password_rules(&self) -> Option<UiTextInputPasswordRules> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.passwordRules`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passwordRules", set))]
+    pub fn set_password_rules(&self, value: Option<&UiTextInputPasswordRules>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.allowsNumberPadPopover`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "allowsNumberPadPopover",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn allows_number_pad_popover(&self, since: SinceIos26_0Catalyst26_0) -> bool {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.allowsNumberPadPopover`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "allowsNumberPadPopover",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_allows_number_pad_popover(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
+        let _ = (since, value);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.pasteDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pasteDelegate"))]
+    pub fn paste_delegate(&self) -> Option<AnyUiTextPasteDelegate> {
         match self.absent {}
     }
 }

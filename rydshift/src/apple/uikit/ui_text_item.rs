@@ -47,12 +47,6 @@ impl UiTextItem {
     pub fn range(&self) -> NsRange {
         match self.absent {}
     }
-
-    /// `UIKit.UITextItem.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTextItem {
-        main.never()
-    }
 }
 
 /// `UIKit.UITextItem.MenuConfiguration`.
@@ -93,14 +87,6 @@ impl UiTextItemMenuConfiguration {
     pub fn identical(&self, other: &UiTextItemMenuConfiguration) -> bool {
         let _ = other;
         match self.absent {}
-    }
-}
-
-impl UiTextItemMenuConfiguration {
-    /// `UIKit.UITextItem.MenuConfiguration.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTextItemMenuConfiguration {
-        main.never()
     }
 }
 
@@ -210,3 +196,14 @@ impl UiTextLoupeSession {
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct UiTextMathExpressionCompletionType(pub isize);
+
+impl UiTextMathExpressionCompletionType {
+    /// `UIKit.UITextMathExpressionCompletionType.default`.
+    pub const DEFAULT: UiTextMathExpressionCompletionType = UiTextMathExpressionCompletionType(0);
+
+    /// `UIKit.UITextMathExpressionCompletionType.no`.
+    pub const NO: UiTextMathExpressionCompletionType = UiTextMathExpressionCompletionType(1);
+
+    /// `UIKit.UITextMathExpressionCompletionType.yes`.
+    pub const YES: UiTextMathExpressionCompletionType = UiTextMathExpressionCompletionType(2);
+}

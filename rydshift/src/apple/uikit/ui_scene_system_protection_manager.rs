@@ -53,12 +53,6 @@ impl UiSceneSystemProtectionManager {
     pub fn is_user_authentication_enabled(&self) -> bool {
         match self.absent {}
     }
-
-    /// `UIKit.UIScene.SystemProtectionManager.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiSceneSystemProtectionManager {
-        main.never()
-    }
 }
 
 /// `UIKit.UISceneWindowingBehaviors`.
@@ -127,12 +121,6 @@ impl UiSceneWindowingBehaviors {
     pub fn set_is_miniaturizable(&self, value: bool) {
         let _ = value;
         match self.absent {}
-    }
-
-    /// `UIKit.UISceneWindowingBehaviors.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiSceneWindowingBehaviors {
-        main.never()
     }
 }
 

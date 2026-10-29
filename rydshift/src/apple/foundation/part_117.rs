@@ -76,15 +76,6 @@ impl NsBundleResourceRequest {
     pub fn progress(&self) -> Progress {
         match self.absent {}
     }
-
-    /// `Foundation.NSBundleResourceRequest.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "iOS 18.0, macCatalyst 18.0")
-    )]
-    pub fn new(platform: Platform) -> NsBundleResourceRequest {
-        platform.never()
-    }
 }
 
 /// `any Foundation.NSCacheDelegate`.

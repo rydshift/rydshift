@@ -3,180 +3,197 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindow {
-    /// `AppKit.NSWindow.enableSnapshotRestoration()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "enableSnapshotRestoration()"))]
-    pub fn enable_snapshot_restoration(&self) {
+impl NsVisualEffectView {
+    /// `AppKit.NSVisualEffectView.material`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "material"))]
+    pub fn material(&self) -> NsVisualEffectViewMaterial {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.frameRect(forContentRect:styleMask:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "frameRect(forContentRect:styleMask:)")
-    )]
-    pub fn frame_rect_for_content_rect_style_mask(
-        main: MainThread,
-        c_rect: CgRect,
-        style: NsWindowStyleMask,
-    ) -> CgRect {
-        let _ = (c_rect, style);
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.contentRect(forFrameRect:styleMask:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "contentRect(forFrameRect:styleMask:)")
-    )]
-    pub fn content_rect_for_frame_rect_style_mask(
-        main: MainThread,
-        f_rect: CgRect,
-        style: NsWindowStyleMask,
-    ) -> CgRect {
-        let _ = (f_rect, style);
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.minFrameWidth(withTitle:styleMask:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "minFrameWidth(withTitle:styleMask:)")
-    )]
-    pub fn min_frame_width(main: MainThread, title: &str, style: NsWindowStyleMask) -> f64 {
-        let _ = (title, style);
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.defaultDepthLimit`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultDepthLimit"))]
-    pub fn default_depth_limit(main: MainThread) -> NsWindowDepth {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.frameRect(forContentRect:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frameRect(forContentRect:)"))]
-    pub fn frame_rect_for_content_rect(&self, content_rect: CgRect) -> CgRect {
-        let _ = content_rect;
+    /// Sets `AppKit.NSVisualEffectView.material`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "material", set))]
+    pub fn set_material(&self, value: NsVisualEffectViewMaterial) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.contentRect(forFrameRect:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contentRect(forFrameRect:)"))]
-    pub fn content_rect_for_frame_rect(&self, frame_rect: CgRect) -> CgRect {
-        let _ = frame_rect;
+    /// `AppKit.NSVisualEffectView.interiorBackgroundStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "interiorBackgroundStyle"))]
+    pub fn interior_background_style(&self) -> NsViewBackgroundStyle {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.init(contentRect:styleMask:backing:defer:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:)")
-    )]
-    pub fn with_content_rect_style_mask_backing_defer(
-        main: MainThread,
-        content_rect: CgRect,
-        style: NsWindowStyleMask,
-        backing_store_type: NsWindowBackingStoreType,
-        flag: bool,
-    ) -> NsWindow {
-        let _ = (content_rect, style, backing_store_type, flag);
-        main.never()
+    /// `AppKit.NSVisualEffectView.blendingMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "blendingMode"))]
+    pub fn blending_mode(&self) -> NsVisualEffectViewBlendingMode {
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.init(contentRect:styleMask:backing:defer:screen:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:screen:)")
-    )]
-    pub fn with_content_rect_style_mask_backing_defer_screen(
-        main: MainThread,
-        content_rect: CgRect,
-        style: NsWindowStyleMask,
-        backing_store_type: NsWindowBackingStoreType,
-        flag: bool,
-        screen: Option<&NsScreen>,
-    ) -> NsWindow {
-        let _ = (content_rect, style, backing_store_type, flag, screen);
-        main.never()
+    /// Sets `AppKit.NSVisualEffectView.blendingMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "blendingMode", set))]
+    pub fn set_blending_mode(&self, value: NsVisualEffectViewBlendingMode) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> String {
+    /// `AppKit.NSVisualEffectView.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
+    pub fn state(&self) -> NsVisualEffectViewState {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSVisualEffectView.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state", set))]
+    pub fn set_state(&self, value: NsVisualEffectViewState) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSVisualEffectView.maskImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maskImage"))]
+    pub fn mask_image(&self) -> Option<NsImage> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSVisualEffectView.maskImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maskImage", set))]
+    pub fn set_mask_image(&self, value: Option<&NsImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSVisualEffectView.isEmphasized`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEmphasized"))]
+    pub fn is_emphasized(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl NsWindow {
-    /// Sets `AppKit.NSWindow.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
-    pub fn set_title(&self, value: &str) {
+impl NsVisualEffectView {
+    /// Sets `AppKit.NSVisualEffectView.isEmphasized`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEmphasized", set))]
+    pub fn set_is_emphasized(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.subtitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle"))]
-    pub fn subtitle(&self) -> String {
+    /// `AppKit.NSVisualEffectView.viewDidMoveToWindow()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidMoveToWindow()"))]
+    pub fn view_did_move_to_window(&self) {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.subtitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle", set))]
-    pub fn set_subtitle(&self, value: &str) {
-        let _ = value;
+    /// `AppKit.NSVisualEffectView.viewWillMove(toWindow:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillMove(toWindow:)"))]
+    pub fn view_will_move(&self, new_window: Option<&NsWindow>) {
+        let _ = new_window;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.titleVisibility`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleVisibility"))]
-    pub fn title_visibility(&self) -> NsWindowTitleVisibility {
-        match self.absent {}
+    /// `AppKit.NSVisualEffectView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsVisualEffectView {
+        let _ = frame_rect;
+        main.never()
     }
 
-    /// Sets `AppKit.NSWindow.titleVisibility`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleVisibility", set))]
-    pub fn set_title_visibility(&self, value: NsWindowTitleVisibility) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSVisualEffectView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsVisualEffectView> {
+        let _ = coder;
+        main.never()
     }
 
-    /// `AppKit.NSWindow.titlebarAppearsTransparent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "titlebarAppearsTransparent")
-    )]
-    pub fn titlebar_appears_transparent(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSVisualEffectView.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsVisualEffectView {
+        main.never()
     }
+}
 
-    /// Sets `AppKit.NSWindow.titlebarAppearsTransparent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "titlebarAppearsTransparent", set)
-    )]
-    pub fn set_titlebar_appears_transparent(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+/// `AppKit.NSVisualEffectView.BlendingMode`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSVisualEffectView.BlendingMode")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsVisualEffectViewBlendingMode(pub isize);
 
-    /// `AppKit.NSWindow.toolbarStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolbarStyle"))]
-    pub fn toolbar_style(&self) -> NsWindowToolbarStyle {
-        match self.absent {}
-    }
+impl NsVisualEffectViewBlendingMode {
+    /// `AppKit.NSVisualEffectView.BlendingMode.behindWindow`.
+    pub const BEHIND_WINDOW: NsVisualEffectViewBlendingMode = NsVisualEffectViewBlendingMode(0);
 
-    /// Sets `AppKit.NSWindow.toolbarStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolbarStyle", set))]
-    pub fn set_toolbar_style(&self, value: NsWindowToolbarStyle) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `AppKit.NSVisualEffectView.BlendingMode.withinWindow`.
+    pub const WITHIN_WINDOW: NsVisualEffectViewBlendingMode = NsVisualEffectViewBlendingMode(1);
+}
 
-    /// `AppKit.NSWindow.contentLayoutRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentLayoutRect"))]
-    pub fn content_layout_rect(&self) -> CgRect {
-        match self.absent {}
-    }
+/// `AppKit.NSVisualEffectView.Material`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSVisualEffectView.Material")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsVisualEffectViewMaterial(pub isize);
+
+impl NsVisualEffectViewMaterial {
+    /// `AppKit.NSVisualEffectView.Material.titlebar`.
+    pub const TITLEBAR: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(3);
+
+    /// `AppKit.NSVisualEffectView.Material.selection`.
+    pub const SELECTION: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(4);
+
+    /// `AppKit.NSVisualEffectView.Material.menu`.
+    pub const MENU: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(5);
+
+    /// `AppKit.NSVisualEffectView.Material.popover`.
+    pub const POPOVER: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(6);
+
+    /// `AppKit.NSVisualEffectView.Material.sidebar`.
+    pub const SIDEBAR: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(7);
+
+    /// `AppKit.NSVisualEffectView.Material.headerView`.
+    pub const HEADER_VIEW: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(10);
+
+    /// `AppKit.NSVisualEffectView.Material.sheet`.
+    pub const SHEET: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(11);
+
+    /// `AppKit.NSVisualEffectView.Material.windowBackground`.
+    pub const WINDOW_BACKGROUND: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(12);
+
+    /// `AppKit.NSVisualEffectView.Material.hudWindow`.
+    pub const HUD_WINDOW: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(13);
+
+    /// `AppKit.NSVisualEffectView.Material.fullScreenUI`.
+    pub const FULL_SCREEN_UI: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(15);
+
+    /// `AppKit.NSVisualEffectView.Material.toolTip`.
+    pub const TOOL_TIP: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(17);
+
+    /// `AppKit.NSVisualEffectView.Material.contentBackground`.
+    pub const CONTENT_BACKGROUND: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(18);
+
+    /// `AppKit.NSVisualEffectView.Material.underWindowBackground`.
+    pub const UNDER_WINDOW_BACKGROUND: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(21);
+
+    /// `AppKit.NSVisualEffectView.Material.underPageBackground`.
+    pub const UNDER_PAGE_BACKGROUND: NsVisualEffectViewMaterial = NsVisualEffectViewMaterial(22);
+}
+
+/// `AppKit.NSVisualEffectView.State`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSVisualEffectView.State")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsVisualEffectViewState(pub isize);
+
+impl NsVisualEffectViewState {
+    /// `AppKit.NSVisualEffectView.State.followsWindowActiveState`.
+    pub const FOLLOWS_WINDOW_ACTIVE_STATE: NsVisualEffectViewState = NsVisualEffectViewState(0);
+
+    /// `AppKit.NSVisualEffectView.State.active`.
+    pub const ACTIVE: NsVisualEffectViewState = NsVisualEffectViewState(1);
+
+    /// `AppKit.NSVisualEffectView.State.inactive`.
+    pub const INACTIVE: NsVisualEffectViewState = NsVisualEffectViewState(2);
 }

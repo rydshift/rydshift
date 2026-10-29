@@ -4,6 +4,22 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl CgContext {
+    /// `CoreGraphics.CGContext.drawLinearGradient(_:start:end:options:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "drawLinearGradient(_:start:end:options:)")
+    )]
+    pub fn draw_linear_gradient(
+        &self,
+        gradient: &CgGradient,
+        start_point: CgPoint,
+        end_point: CgPoint,
+        options: CgGradientDrawingOptions,
+    ) {
+        let _ = (gradient, start_point, end_point, options);
+        match self.absent {}
+    }
+
     /// `CoreGraphics.CGContext.drawRadialGradient(_:startCenter:startRadius:endCenter:endRadius:options:)`.
     #[cfg_attr(
         rydshift,
@@ -85,15 +101,15 @@ impl CgContext {
         let _ = page;
         match self.absent {}
     }
+}
 
+impl CgContext {
     /// `CoreGraphics.CGContext.endPage()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "endPage()"))]
     pub fn end_page(&self) {
         match self.absent {}
     }
-}
 
-impl CgContext {
     /// `CoreGraphics.CGContext.flush()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "flush()"))]
     pub fn flush(&self) {
@@ -164,16 +180,6 @@ impl CgContext {
     )]
     pub fn set_allows_font_subpixel_positioning(&self, allows_font_subpixel_positioning: bool) {
         let _ = allows_font_subpixel_positioning;
-        match self.absent {}
-    }
-
-    /// `CoreGraphics.CGContext.setShouldSubpixelQuantizeFonts(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setShouldSubpixelQuantizeFonts(_:)")
-    )]
-    pub fn set_should_subpixel_quantize_fonts(&self, should_subpixel_quantize_fonts: bool) {
-        let _ = should_subpixel_quantize_fonts;
         match self.absent {}
     }
 }

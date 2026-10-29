@@ -122,12 +122,6 @@ impl UiFontMetrics {
         let _ = (value, trait_collection);
         match self.absent {}
     }
-
-    /// `UIKit.UIFontMetrics.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiFontMetrics {
-        platform.never()
-    }
 }
 
 /// `UIKit.UIFontPickerViewController`.

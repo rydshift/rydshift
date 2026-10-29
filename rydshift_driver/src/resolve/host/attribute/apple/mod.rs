@@ -170,6 +170,10 @@ impl Resolver<'_> {
                 _ => return self.unknown(entry, "a requirement"),
             }
         }
+        // An initializer is a method of Swift's name, which makes the conformer.
+        if spelled.name == "init" && access == RequirementAccess::Method {
+            access = RequirementAccess::Initializer;
+        }
         // A property is named alone, and a method with its labels.
         if (access == RequirementAccess::Property) != spelled.labels.is_none() {
             self.error(

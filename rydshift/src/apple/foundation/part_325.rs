@@ -33,16 +33,6 @@ impl UrlResourceValues {
         match self.absent {}
     }
 
-    /// Sets `Foundation.URLResourceValues.tagNames`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "tagNames", set, available = "macOS 15.0")
-    )]
-    pub fn set_tag_names(&mut self, value: Option<&[&str]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
     /// `Foundation.URLResourceValues.path`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "path"))]
     pub fn path(&self) -> Option<String> {
@@ -72,15 +62,15 @@ impl UrlResourceValues {
     pub fn added_to_directory_date(&self) -> Option<Date> {
         match self.absent {}
     }
-}
 
-impl UrlResourceValues {
     /// `Foundation.URLResourceValues.mayHaveExtendedAttributes`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "mayHaveExtendedAttributes"))]
     pub fn may_have_extended_attributes(&self) -> Option<bool> {
         match self.absent {}
     }
+}
 
+impl UrlResourceValues {
     /// `Foundation.URLResourceValues.isPurgeable`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPurgeable"))]
     pub fn is_purgeable(&self) -> Option<bool> {
@@ -140,9 +130,7 @@ impl UrlResourceValues {
     pub fn volume_available_capacity_for_important_usage(&self) -> Option<i64> {
         match self.absent {}
     }
-}
 
-impl UrlResourceValues {
     /// `Foundation.URLResourceValues.volumeAvailableCapacityForOpportunisticUsage`.
     #[cfg_attr(
         rydshift,
@@ -151,7 +139,9 @@ impl UrlResourceValues {
     pub fn volume_available_capacity_for_opportunistic_usage(&self) -> Option<i64> {
         match self.absent {}
     }
+}
 
+impl UrlResourceValues {
     /// `Foundation.URLResourceValues.volumeResourceCount`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeResourceCount"))]
     pub fn volume_resource_count(&self) -> Option<isize> {
@@ -212,6 +202,15 @@ impl UrlResourceValues {
         rydshift_tool::apple(property = "volumeSupportsCaseSensitiveNames")
     )]
     pub fn volume_supports_case_sensitive_names(&self) -> Option<bool> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.volumeSupportsCasePreservedNames`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "volumeSupportsCasePreservedNames")
+    )]
+    pub fn volume_supports_case_preserved_names(&self) -> Option<bool> {
         match self.absent {}
     }
 }

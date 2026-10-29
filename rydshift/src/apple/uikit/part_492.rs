@@ -3,266 +3,204 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiViewController {
-    /// Sets `UIKit.UIViewController.restorationIdentifier`.
+impl UiViewControllerTransition {
+    /// `UIKit.UIViewController.Transition.zoom(options:sourceViewProvider:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "restorationIdentifier", set)
+        rydshift_tool::apple(
+            static_method = "zoom(options:sourceViewProvider:)",
+            callback = "main"
+        )
     )]
-    pub fn set_restoration_identifier(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
+    pub fn zoom_options_source_view_provider(
+        main: MainThread,
+        options: Option<&UiViewControllerTransitionZoomOptions>,
+        source_view_provider: Box<
+            dyn FnMut(UiViewControllerTransitionZoomSourceViewProviderContext) -> Option<UiView>,
+        >,
+    ) -> UiViewControllerTransition {
+        let _ = (options, source_view_provider);
+        main.never()
     }
 
-    /// `UIKit.UIViewController.encodeRestorableState(with:)`.
+    /// `UIKit.UIViewController.Transition.zoom(options:sourceBarButtonItemProvider:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "encodeRestorableState(with:)")
+        rydshift_tool::apple(
+            static_method = "zoom(options:sourceBarButtonItemProvider:)",
+            available = "iOS 26.0, macCatalyst 26.0",
+            callback = "main"
+        )
     )]
-    pub fn encode_restorable_state(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
+    pub fn zoom_options_source_bar_button_item_provider(
+        main: MainThread,
+        since: SinceIos26_0Catalyst26_0,
+        options: Option<&UiViewControllerTransitionZoomOptions>,
+        source_bar_button_item_provider: Box<
+            dyn FnMut(
+                UiViewControllerTransitionZoomSourceViewProviderContext,
+            ) -> Option<UiBarButtonItem>,
+        >,
+    ) -> UiViewControllerTransition {
+        let _ = (since, options, source_bar_button_item_provider);
+        main.never()
     }
 
-    /// `UIKit.UIViewController.decodeRestorableState(with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "decodeRestorableState(with:)")
-    )]
-    pub fn decode_restorable_state(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
+    /// `UIKit.UIViewController.Transition.coverVertical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "coverVertical"))]
+    pub fn cover_vertical(main: MainThread) -> UiViewControllerTransition {
+        main.never()
     }
 
-    /// `UIKit.UIViewController.applicationFinishedRestoringState()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "applicationFinishedRestoringState()")
-    )]
-    pub fn application_finished_restoring_state(&self) {
-        match self.absent {}
+    /// `UIKit.UIViewController.Transition.flipHorizontal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "flipHorizontal"))]
+    pub fn flip_horizontal(main: MainThread) -> UiViewControllerTransition {
+        main.never()
     }
 
-    /// `UIKit.UIViewController.updateViewConstraints()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateViewConstraints()"))]
-    pub fn update_view_constraints(&self) {
-        match self.absent {}
+    /// `UIKit.UIViewController.Transition.crossDissolve`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "crossDissolve"))]
+    pub fn cross_dissolve(main: MainThread) -> UiViewControllerTransition {
+        main.never()
     }
 
-    /// `UIKit.UIViewController.transitioningDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "transitioningDelegate"))]
-    pub fn transitioning_delegate(&self) -> Option<AnyUiViewControllerTransitioningDelegate> {
-        match self.absent {}
+    /// `UIKit.UIViewController.Transition.partialCurl`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "partialCurl"))]
+    pub fn partial_curl(main: MainThread) -> UiViewControllerTransition {
+        main.never()
     }
+}
 
-    /// Sets `UIKit.UIViewController.transitioningDelegate`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "transitioningDelegate", set)
-    )]
-    pub fn set_transitioning_delegate(
-        &self,
-        value: Option<&AnyUiViewControllerTransitioningDelegate>,
-    ) {
-        let _ = value;
-        match self.absent {}
-    }
+/// `any UIKit.UIViewControllerTransitionCoordinator`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIViewControllerTransitionCoordinator", main_actor)
+)]
+pub struct AnyUiViewControllerTransitionCoordinator {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// `UIKit.UIViewController.additionalSafeAreaInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "additionalSafeAreaInsets"))]
-    pub fn additional_safe_area_insets(&self) -> UiEdgeInsets {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewController.additionalSafeAreaInsets`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "additionalSafeAreaInsets", set)
-    )]
-    pub fn set_additional_safe_area_insets(&self, value: UiEdgeInsets) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.systemMinimumLayoutMargins`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "systemMinimumLayoutMargins")
-    )]
-    pub fn system_minimum_layout_margins(&self) -> NsDirectionalEdgeInsets {
+impl Clone for AnyUiViewControllerTransitionCoordinator {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiViewController {
-    /// `UIKit.UIViewController.viewRespectsSystemMinimumLayoutMargins`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "viewRespectsSystemMinimumLayoutMargins")
-    )]
-    pub fn view_respects_system_minimum_layout_margins(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewController.viewRespectsSystemMinimumLayoutMargins`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "viewRespectsSystemMinimumLayoutMargins", set)
-    )]
-    pub fn set_view_respects_system_minimum_layout_margins(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.viewLayoutMarginsDidChange()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "viewLayoutMarginsDidChange()")
-    )]
-    pub fn view_layout_margins_did_change(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.viewSafeAreaInsetsDidChange()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "viewSafeAreaInsetsDidChange()")
-    )]
-    pub fn view_safe_area_insets_did_change(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.addKeyCommand(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addKeyCommand(_:)"))]
-    pub fn add_key_command(&self, key_command: &UiKeyCommand) {
-        let _ = key_command;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.removeKeyCommand(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeKeyCommand(_:)"))]
-    pub fn remove_key_command(&self, key_command: &UiKeyCommand) {
-        let _ = key_command;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.performsActionsWhilePresentingModally`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "performsActionsWhilePresentingModally")
-    )]
-    pub fn performs_actions_while_presenting_modally(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.extensionContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "extensionContext"))]
-    pub fn extension_context(&self) -> Option<NsExtensionContext> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.presentationController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentationController"))]
-    pub fn presentation_controller(&self) -> Option<UiPresentationController> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.sheetPresentationController`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "sheetPresentationController")
-    )]
-    pub fn sheet_presentation_controller(&self) -> Option<UiSheetPresentationController> {
+impl AnyUiViewControllerTransitionCoordinator {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiViewControllerTransitionCoordinator) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl UiViewController {
-    /// `UIKit.UIViewController.popoverPresentationController`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "popoverPresentationController")
-    )]
-    pub fn popover_presentation_controller(&self) -> Option<UiPopoverPresentationController> {
+/// `any UIKit.UIViewControllerTransitionCoordinatorContext`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        protocol = "UIKit.UIViewControllerTransitionCoordinatorContext",
+        main_actor
+    )
+)]
+pub struct AnyUiViewControllerTransitionCoordinatorContext {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiViewControllerTransitionCoordinatorContext {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiViewControllerTransitionCoordinatorContext {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiViewControllerTransitionCoordinatorContext) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UIViewController.Transition.ZoomOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIViewController.Transition.ZoomOptions", main_actor)
+)]
+pub struct UiViewControllerTransitionZoomOptions {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiViewControllerTransitionZoomOptions {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiViewControllerTransitionZoomOptions {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.activePresentationController`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "activePresentationController")
-    )]
-    pub fn active_presentation_controller(&self) -> Option<UiPresentationController> {
+    /// The value, where `object` is a `UIKit.UIViewController.Transition.ZoomOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiViewControllerTransitionZoomOptions> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiViewControllerTransitionZoomOptions) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiViewControllerTransitionZoomOptions {
+    /// `UIKit.UIViewController.Transition.ZoomOptions.dimmingColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dimmingColor"))]
+    pub fn dimming_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.isModalInPresentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isModalInPresentation"))]
-    pub fn is_modal_in_presentation(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewController.isModalInPresentation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isModalInPresentation", set)
-    )]
-    pub fn set_is_modal_in_presentation(&self, value: bool) {
+    /// Sets `UIKit.UIViewController.Transition.ZoomOptions.dimmingColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dimmingColor", set))]
+    pub fn set_dimming_color(&self, value: Option<&UiColor>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.childForScreenEdgesDeferringSystemGestures`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "childForScreenEdgesDeferringSystemGestures")
-    )]
-    pub fn child_for_screen_edges_deferring_system_gestures(&self) -> Option<UiViewController> {
+    /// `UIKit.UIViewController.Transition.ZoomOptions.dimmingVisualEffect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dimmingVisualEffect"))]
+    pub fn dimming_visual_effect(&self) -> Option<UiBlurEffect> {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.setNeedsUpdateOfScreenEdgesDeferringSystemGestures()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setNeedsUpdateOfScreenEdgesDeferringSystemGestures()")
-    )]
-    pub fn set_needs_update_of_screen_edges_deferring_system_gestures(&self) {
+    /// Sets `UIKit.UIViewController.Transition.ZoomOptions.dimmingVisualEffect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dimmingVisualEffect", set))]
+    pub fn set_dimming_visual_effect(&self, value: Option<&UiBlurEffect>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.childForHomeIndicatorAutoHidden`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "childForHomeIndicatorAutoHidden")
-    )]
-    pub fn child_for_home_indicator_auto_hidden(&self) -> Option<UiViewController> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.prefersHomeIndicatorAutoHidden`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "prefersHomeIndicatorAutoHidden")
-    )]
-    pub fn prefers_home_indicator_auto_hidden(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.setNeedsUpdateOfHomeIndicatorAutoHidden()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setNeedsUpdateOfHomeIndicatorAutoHidden()")
-    )]
-    pub fn set_needs_update_of_home_indicator_auto_hidden(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.childViewControllerForPointerLock`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "childViewControllerForPointerLock")
-    )]
-    pub fn child_view_controller_for_pointer_lock(&self) -> Option<UiViewController> {
-        match self.absent {}
+    /// `UIKit.UIViewController.Transition.ZoomOptions.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiViewControllerTransitionZoomOptions {
+        main.never()
     }
 }

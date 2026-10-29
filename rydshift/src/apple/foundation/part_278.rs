@@ -59,6 +59,28 @@ impl StringTransform {
     }
 }
 
+/// `Swift.String`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Swift.String"))]
+#[derive(Clone, Copy)]
+pub struct SwiftString {
+    absent: Absent,
+}
+
+impl SwiftString {
+    /// `Swift.String(_:)`: `text` as Swift's.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, text: &str) -> SwiftString {
+        let _ = text;
+        platform.never()
+    }
+
+    /// `Swift.String.description`: the text as Rust's.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn text(&self) -> String {
+        match self.absent {}
+    }
+}
+
 /// `Foundation.TermOfAddress`.
 #[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.TermOfAddress"))]
 pub struct TermOfAddress {

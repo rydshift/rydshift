@@ -3,236 +3,191 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiApplication {
-    /// `UIKit.UIApplication.openNotificationSettingsURLString`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "openNotificationSettingsURLString")
-    )]
-    pub fn open_notification_settings_url_string(main: MainThread) -> String {
+impl UiAlertControllerStyle {
+    /// `UIKit.UIAlertController.Style.actionSheet`.
+    pub const ACTION_SHEET: UiAlertControllerStyle = UiAlertControllerStyle(0);
+
+    /// `UIKit.UIAlertController.Style.alert`.
+    pub const ALERT: UiAlertControllerStyle = UiAlertControllerStyle(1);
+}
+
+/// `any UIKit.UIAlertViewDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIAlertViewDelegate", main_actor)
+)]
+pub struct AnyUiAlertViewDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiAlertViewDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiAlertViewDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiAlertViewDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUiAlertViewDelegate {
+    /// An object that conforms to `UIKit.UIAlertViewDelegate` by `value`'s impl of `UiAlertViewDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiAlertViewDelegate>(main: MainThread, value: T) -> AnyUiAlertViewDelegate {
+        let _ = value;
         main.never()
     }
+}
 
-    /// `UIKit.UIApplication.shared`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
-    pub fn shared(main: MainThread) -> UiApplication {
+/// `UIKit.UIAlertViewDelegate`, which a type conforms to through an adapter: `AnyUiAlertViewDelegate::new`.
+#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "UIKit.UIAlertViewDelegate"))]
+pub trait UiAlertViewDelegate: Sized + 'static {}
+
+/// `UIKit.UIAlertViewStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIAlertViewStyle"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiAlertViewStyle(pub isize);
+
+impl UiAlertViewStyle {
+    /// `UIKit.UIAlertViewStyle.default`.
+    pub const DEFAULT: UiAlertViewStyle = UiAlertViewStyle(0);
+
+    /// `UIKit.UIAlertViewStyle.secureTextInput`.
+    pub const SECURE_TEXT_INPUT: UiAlertViewStyle = UiAlertViewStyle(1);
+
+    /// `UIKit.UIAlertViewStyle.plainTextInput`.
+    pub const PLAIN_TEXT_INPUT: UiAlertViewStyle = UiAlertViewStyle(2);
+
+    /// `UIKit.UIAlertViewStyle.loginAndPasswordInput`.
+    pub const LOGIN_AND_PASSWORD_INPUT: UiAlertViewStyle = UiAlertViewStyle(3);
+}
+
+/// `any UIKit.UIAppearance`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIAppearance", main_actor)
+)]
+pub struct AnyUiAppearance {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiAppearance {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiAppearance {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiAppearance) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `any UIKit.UIAppearanceContainer`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIAppearanceContainer", main_actor)
+)]
+pub struct AnyUiAppearanceContainer {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiAppearanceContainer {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiAppearanceContainer {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiAppearanceContainer) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUiAppearanceContainer {
+    /// An object that conforms to `UIKit.UIAppearanceContainer` by `value`'s impl of `UiAppearanceContainer`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiAppearanceContainer>(main: MainThread, value: T) -> AnyUiAppearanceContainer {
+        let _ = value;
         main.never()
     }
+}
 
-    /// `UIKit.UIApplication.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyUiApplicationDelegate> {
-        match self.absent {}
-    }
+/// `UIKit.UIAppearanceContainer`, which a type conforms to through an adapter: `AnyUiAppearanceContainer::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "UIKit.UIAppearanceContainer")
+)]
+pub trait UiAppearanceContainer: Sized + 'static {}
 
-    /// Sets `UIKit.UIApplication.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyUiApplicationDelegate>) {
-        let _ = value;
-        match self.absent {}
-    }
+/// `UIKit.UIApplication`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIApplication", main_actor)
+)]
+pub struct UiApplication {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// `UIKit.UIApplication.isIdleTimerDisabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isIdleTimerDisabled"))]
-    pub fn is_idle_timer_disabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIApplication.isIdleTimerDisabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isIdleTimerDisabled", set))]
-    pub fn set_is_idle_timer_disabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.canOpenURL(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canOpenURL(_:)"))]
-    pub fn can_open_url(&self, url: &Url) -> bool {
-        let _ = url;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.sendEvent(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendEvent(_:)"))]
-    pub fn send_event(&self, event: &UiEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.supportedInterfaceOrientations(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "supportedInterfaceOrientations(for:)")
-    )]
-    pub fn supported_interface_orientations(
-        &self,
-        window: Option<&UiWindow>,
-    ) -> UiInterfaceOrientationMask {
-        let _ = window;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.applicationSupportsShakeToEdit`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "applicationSupportsShakeToEdit")
-    )]
-    pub fn application_supports_shake_to_edit(&self) -> bool {
+impl Clone for UiApplication {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
 impl UiApplication {
-    /// Sets `UIKit.UIApplication.applicationSupportsShakeToEdit`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "applicationSupportsShakeToEdit", set)
-    )]
-    pub fn set_application_supports_shake_to_edit(&self, value: bool) {
-        let _ = value;
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
         match self.absent {}
     }
 
-    /// `UIKit.UIApplication.applicationState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "applicationState"))]
-    pub fn application_state(&self) -> UiApplicationState {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UIApplication.backgroundTimeRemaining`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundTimeRemaining"))]
-    pub fn background_time_remaining(&self) -> f64 {
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UIApplication`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiApplication> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UIApplication.endBackgroundTask(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endBackgroundTask(_:)"))]
-    pub fn end_background_task(&self, identifier: &UiBackgroundTaskIdentifier) {
-        let _ = identifier;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.backgroundRefreshStatus`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundRefreshStatus"))]
-    pub fn background_refresh_status(&self) -> UiBackgroundRefreshStatus {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.isProtectedDataAvailable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isProtectedDataAvailable"))]
-    pub fn is_protected_data_available(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.userInterfaceLayoutDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "userInterfaceLayoutDirection")
-    )]
-    pub fn user_interface_layout_direction(&self) -> UiUserInterfaceLayoutDirection {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.preferredContentSizeCategory`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredContentSizeCategory")
-    )]
-    pub fn preferred_content_size_category(&self) -> UiContentSizeCategory {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.supportsMultipleScenes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supportsMultipleScenes"))]
-    pub fn supports_multiple_scenes(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.requestSceneSessionRefresh(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "requestSceneSessionRefresh(_:)")
-    )]
-    pub fn request_scene_session_refresh(&self, scene_session: &UiSceneSession) {
-        let _ = scene_session;
-        match self.absent {}
-    }
-}
-
-impl UiApplication {
-    /// `UIKit.UIApplication.registerForRemoteNotifications()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "registerForRemoteNotifications()")
-    )]
-    pub fn register_for_remote_notifications(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.unregisterForRemoteNotifications()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "unregisterForRemoteNotifications()")
-    )]
-    pub fn unregister_for_remote_notifications(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.isRegisteredForRemoteNotifications`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isRegisteredForRemoteNotifications")
-    )]
-    pub fn is_registered_for_remote_notifications(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.beginReceivingRemoteControlEvents()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "beginReceivingRemoteControlEvents()")
-    )]
-    pub fn begin_receiving_remote_control_events(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.endReceivingRemoteControlEvents()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "endReceivingRemoteControlEvents()")
-    )]
-    pub fn end_receiving_remote_control_events(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.shortcutItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shortcutItems"))]
-    pub fn shortcut_items(&self) -> Option<Vec<UiApplicationShortcutItem>> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIApplication.shortcutItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shortcutItems", set))]
-    pub fn set_shortcut_items(&self, value: Option<&[&UiApplicationShortcutItem]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.supportsAlternateIcons`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supportsAlternateIcons"))]
-    pub fn supports_alternate_icons(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.alternateIconName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alternateIconName"))]
-    pub fn alternate_icon_name(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.extendStateRestoration()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "extendStateRestoration()"))]
-    pub fn extend_state_restoration(&self) {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiApplication) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

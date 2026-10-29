@@ -3,75 +3,139 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTapGestureRecognizer {
-    /// `UIKit.UITapGestureRecognizer.numberOfTapsRequired`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTapsRequired"))]
-    pub fn number_of_taps_required(&self) -> isize {
-        match self.absent {}
+impl UiTextContentType {
+    /// `UIKit.UITextContentType.dateTime`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "dateTime"))]
+    pub fn date_time(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// Sets `UIKit.UITapGestureRecognizer.numberOfTapsRequired`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTapsRequired", set))]
-    pub fn set_number_of_taps_required(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UITextContentType.birthdate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdate"))]
+    pub fn birthdate(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UITapGestureRecognizer.numberOfTouchesRequired`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTouchesRequired"))]
-    pub fn number_of_touches_required(&self) -> isize {
-        match self.absent {}
+    /// `UIKit.UITextContentType.birthdateDay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdateDay"))]
+    pub fn birthdate_day(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// Sets `UIKit.UITapGestureRecognizer.numberOfTouchesRequired`.
+    /// `UIKit.UITextContentType.birthdateMonth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdateMonth"))]
+    pub fn birthdate_month(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.birthdateYear`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdateYear"))]
+    pub fn birthdate_year(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.creditCardSecurityCode`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "numberOfTouchesRequired", set)
+        rydshift_tool::apple(static_property = "creditCardSecurityCode")
     )]
-    pub fn set_number_of_touches_required(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
+    pub fn credit_card_security_code(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UITapGestureRecognizer.buttonMaskRequired`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonMaskRequired"))]
-    pub fn button_mask_required(&self) -> UiEventButtonMask {
-        match self.absent {}
+    /// `UIKit.UITextContentType.creditCardName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "creditCardName"))]
+    pub fn credit_card_name(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// Sets `UIKit.UITapGestureRecognizer.buttonMaskRequired`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonMaskRequired", set))]
-    pub fn set_button_mask_required(&self, value: UiEventButtonMask) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UITextContentType.creditCardGivenName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardGivenName")
+    )]
+    pub fn credit_card_given_name(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UITapGestureRecognizer.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTapGestureRecognizer {
-        main.never()
+    /// `UIKit.UITextContentType.creditCardMiddleName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardMiddleName")
+    )]
+    pub fn credit_card_middle_name(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UITapGestureRecognizer.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTapGestureRecognizer> {
-        let _ = coder;
-        main.never()
+    /// `UIKit.UITextContentType.creditCardFamilyName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardFamilyName")
+    )]
+    pub fn credit_card_family_name(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 }
 
-/// `UIKit.UITargetedDragPreview`.
+impl UiTextContentType {
+    /// `UIKit.UITextContentType.creditCardExpiration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardExpiration")
+    )]
+    pub fn credit_card_expiration(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.creditCardExpirationMonth`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardExpirationMonth")
+    )]
+    pub fn credit_card_expiration_month(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.creditCardExpirationYear`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardExpirationYear")
+    )]
+    pub fn credit_card_expiration_year(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.creditCardType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "creditCardType"))]
+    pub fn credit_card_type(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.cellularEID`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cellularEID"))]
+    pub fn cellular_eid(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.cellularIMEI`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cellularIMEI"))]
+    pub fn cellular_imei(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+}
+
+/// `UIKit.UITextCursorDropPositionAnimator`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UITargetedDragPreview", main_actor)
+    rydshift_tool::apple(class = "UIKit.UITextCursorDropPositionAnimator", main_actor)
 )]
-pub struct UiTargetedDragPreview {
+pub struct UiTextCursorDropPositionAnimator {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiTargetedDragPreview {
+impl Clone for UiTextCursorDropPositionAnimator {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -79,114 +143,59 @@ impl Clone for UiTargetedDragPreview {
     }
 }
 
-impl UiTargetedDragPreview {
-    /// The value as a `UIKit.UITargetedPreview`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_targeted_preview(&self) -> UiTargetedPreview {
-        match self.absent {}
-    }
-
+impl UiTextCursorDropPositionAnimator {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UITargetedDragPreview`.
+    /// The value, where `object` is a `UIKit.UITextCursorDropPositionAnimator`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTargetedDragPreview> {
+    pub fn downcast(object: &NsObject) -> Option<UiTextCursorDropPositionAnimator> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTargetedDragPreview) -> bool {
+    pub fn identical(&self, other: &UiTextCursorDropPositionAnimator) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiTargetedDragPreview {
-    /// `UIKit.UITargetedDragPreview.retargetedPreview(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "retargetedPreview(with:)"))]
-    pub fn retargeted_preview(&self, new_target: &UiDragPreviewTarget) -> UiTargetedDragPreview {
-        let _ = new_target;
+impl UiTextCursorDropPositionAnimator {
+    /// `UIKit.UITextCursorDropPositionAnimator.setCursorVisible(_:animated:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setCursorVisible(_:animated:)")
+    )]
+    pub fn set_cursor_visible(&self, visible: bool, animated: bool) {
+        let _ = (visible, animated);
         match self.absent {}
     }
 
-    /// `UIKit.UITargetedDragPreview.init(for:target:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(for:target:)"))]
-    pub fn with_for_target(
-        main: MainThread,
-        url: &Url,
-        target: &UiDragPreviewTarget,
-    ) -> UiTargetedDragPreview {
-        let _ = (url, target);
-        main.never()
-    }
-
-    /// `UIKit.UITargetedDragPreview.init(for:title:target:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(for:title:target:)"))]
-    pub fn with_for_title_target(
-        main: MainThread,
-        url: &Url,
-        title: Option<&str>,
-        target: &UiDragPreviewTarget,
-    ) -> UiTargetedDragPreview {
-        let _ = (url, title, target);
-        main.never()
-    }
-
-    /// `UIKit.UITargetedDragPreview.init(view:parameters:target:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:parameters:target:)"))]
-    pub fn with_view_parameters_target(
-        main: MainThread,
-        view: &UiView,
-        parameters: &UiPreviewParameters,
-        target: &UiPreviewTarget,
-    ) -> UiTargetedDragPreview {
-        let _ = (view, parameters, target);
-        main.never()
-    }
-
-    /// `UIKit.UITargetedDragPreview.init(view:parameters:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:parameters:)"))]
-    pub fn with_view_parameters(
-        main: MainThread,
-        view: &UiView,
-        parameters: &UiPreviewParameters,
-    ) -> UiTargetedDragPreview {
-        let _ = (view, parameters);
-        main.never()
-    }
-
-    /// `UIKit.UITargetedDragPreview.init(view:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:)"))]
-    pub fn with_view(main: MainThread, view: &UiView) -> UiTargetedDragPreview {
-        let _ = view;
-        main.never()
-    }
-
-    /// `UIKit.UITargetedDragPreview.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTargetedDragPreview {
-        main.never()
+    /// `UIKit.UITextCursorDropPositionAnimator.placeCursor(at:animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "placeCursor(at:animated:)"))]
+    pub fn place_cursor(&self, position: Option<&UiTextPosition>, animated: bool) {
+        let _ = (position, animated);
+        match self.absent {}
     }
 }
 
-/// `UIKit.UITargetedPreview`.
+/// `any UIKit.UITextCursorView`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UITargetedPreview", main_actor)
+    rydshift_tool::apple(protocol = "UIKit.UITextCursorView", main_actor)
 )]
-pub struct UiTargetedPreview {
+pub struct AnyUiTextCursorView {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiTargetedPreview {
+impl Clone for AnyUiTextCursorView {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -194,24 +203,24 @@ impl Clone for UiTargetedPreview {
     }
 }
 
-impl UiTargetedPreview {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UITargetedPreview`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTargetedPreview> {
-        let _ = object;
-        None
-    }
-
+impl AnyUiTextCursorView {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTargetedPreview) -> bool {
+    pub fn identical(&self, other: &AnyUiTextCursorView) -> bool {
         let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UITextDirection`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UITextDirection"))]
+pub struct UiTextDirection {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiTextDirection {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

@@ -3,156 +3,234 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindowController {
-    /// Sets `AppKit.NSWindowController.shouldCloseDocument`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldCloseDocument", set))]
-    pub fn set_should_close_document(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.synchronizeWindowTitleWithDocumentName()`.
+impl NsWindow {
+    /// `AppKit.NSWindow.setAccessibilityDocument(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "synchronizeWindowTitleWithDocumentName()")
+        rydshift_tool::apple(method = "setAccessibilityDocument(_:)")
     )]
-    pub fn synchronize_window_title_with_document_name(&self) {
+    pub fn set_accessibility_document(&self, accessibility_document: Option<&str>) {
+        let _ = accessibility_document;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindowController.windowTitle(forDocumentDisplayName:)`.
+    /// `AppKit.NSWindow.setAccessibilityDefaultButton(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "windowTitle(forDocumentDisplayName:)")
+        rydshift_tool::apple(method = "setAccessibilityDefaultButton(_:)")
     )]
-    pub fn window_title(&self, display_name: &str) -> String {
-        let _ = display_name;
+    pub fn set_accessibility_default_button(
+        &self,
+        accessibility_default_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_default_button;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindowController.contentViewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentViewController"))]
-    pub fn content_view_controller(&self) -> Option<NsViewController> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindowController.contentViewController`.
+    /// `AppKit.NSWindow.setAccessibilityCloseButton(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "contentViewController", set)
+        rydshift_tool::apple(method = "setAccessibilityCloseButton(_:)")
     )]
-    pub fn set_content_view_controller(&self, value: Option<&NsViewController>) {
+    pub fn set_accessibility_close_button(&self, accessibility_close_button: Option<&NsObject>) {
+        let _ = accessibility_close_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.setAccessibilityZoomButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityZoomButton(_:)")
+    )]
+    pub fn set_accessibility_zoom_button(&self, accessibility_zoom_button: Option<&NsObject>) {
+        let _ = accessibility_zoom_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.setAccessibilityMinimizeButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMinimizeButton(_:)")
+    )]
+    pub fn set_accessibility_minimize_button(
+        &self,
+        accessibility_minimize_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_minimize_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.isAccessibilityMinimized()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityMinimized()"))]
+    pub fn is_accessibility_minimized(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.setAccessibilityMinimized(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMinimized(_:)")
+    )]
+    pub fn set_accessibility_minimized(&self, accessibility_minimized: bool) {
+        let _ = accessibility_minimized;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.accessibilityCustomActions()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityCustomActions()")
+    )]
+    pub fn accessibility_custom_actions(&self) -> Option<Vec<NsAccessibilityCustomAction>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.setAccessibilityCustomActions(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityCustomActions(_:)")
+    )]
+    pub fn set_accessibility_custom_actions(
+        &self,
+        accessibility_custom_actions: Option<&[&NsAccessibilityCustomAction]>,
+    ) {
+        let _ = accessibility_custom_actions;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.animator()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animator()"))]
+    pub fn animator(&self) -> NsWindow {
+        match self.absent {}
+    }
+}
+
+impl NsWindow {
+    /// `AppKit.NSWindow.appearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "appearance"))]
+    pub fn appearance(&self) -> Option<NsAppearance> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.appearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "appearance", set))]
+    pub fn set_appearance(&self, value: Option<&NsAppearance>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindowController.window`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "window"))]
-    pub fn window(&self) -> Option<NsWindow> {
+    /// `AppKit.NSWindow.effectiveAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "effectiveAppearance"))]
+    pub fn effective_appearance(&self) -> NsAppearance {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindowController.window`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "window", set))]
-    pub fn set_window(&self, value: Option<&NsWindow>) {
+    /// `AppKit.NSWindow.validateMenuItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateMenuItem(_:)"))]
+    pub fn validate_menu_item(&self, menu_item: &NsMenuItem) -> bool {
+        let _ = menu_item;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> Option<NsUserInterfaceItemIdentifier> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
+    pub fn set_identifier(&self, value: Option<&NsUserInterfaceItemIdentifier>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindowController.isWindowLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isWindowLoaded"))]
-    pub fn is_window_loaded(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.windowWillLoad()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "windowWillLoad()"))]
-    pub fn window_will_load(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.windowDidLoad()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "windowDidLoad()"))]
-    pub fn window_did_load(&self) {
+    /// `AppKit.NSWindow.validateUserInterfaceItem(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "validateUserInterfaceItem(_:)")
+    )]
+    pub fn validate_user_interface_item(&self, item: &AnyNsValidatedUserInterfaceItem) -> bool {
+        let _ = item;
         match self.absent {}
     }
 }
 
-impl NsWindowController {
-    /// `AppKit.NSWindowController.loadWindow()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "loadWindow()"))]
-    pub fn load_window(&self) {
-        match self.absent {}
-    }
+/// `AppKit.NSWindow.AnimationBehavior`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSWindow.AnimationBehavior")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWindowAnimationBehavior(pub isize);
 
-    /// `AppKit.NSWindowController.close()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
-    pub fn close(&self) {
-        match self.absent {}
-    }
+impl NsWindowAnimationBehavior {
+    /// `AppKit.NSWindow.AnimationBehavior.default`.
+    pub const DEFAULT: NsWindowAnimationBehavior = NsWindowAnimationBehavior(0);
 
-    /// `AppKit.NSWindowController.showWindow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "showWindow(_:)"))]
-    pub fn show_window(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
+    /// `AppKit.NSWindow.AnimationBehavior.none`.
+    pub const NONE: NsWindowAnimationBehavior = NsWindowAnimationBehavior(2);
 
-    /// `AppKit.NSWindowController.storyboard`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "storyboard"))]
-    pub fn storyboard(&self) -> Option<NsStoryboard> {
-        match self.absent {}
-    }
+    /// `AppKit.NSWindow.AnimationBehavior.documentWindow`.
+    pub const DOCUMENT_WINDOW: NsWindowAnimationBehavior = NsWindowAnimationBehavior(3);
 
-    /// `AppKit.NSWindowController.dismissController(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dismissController(_:)"))]
-    pub fn dismiss_controller(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
+    /// `AppKit.NSWindow.AnimationBehavior.utilityWindow`.
+    pub const UTILITY_WINDOW: NsWindowAnimationBehavior = NsWindowAnimationBehavior(4);
 
-    /// `AppKit.NSWindowController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsWindowController {
-        main.never()
-    }
-
-    /// `AppKit.NSWindowController.prepare(for:sender:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepare(for:sender:)"))]
-    pub fn prepare(&self, segue: &NsStoryboardSegue, sender: Option<&NsObject>) {
-        let _ = (segue, sender);
-        match self.absent {}
-    }
+    /// `AppKit.NSWindow.AnimationBehavior.alertPanel`.
+    pub const ALERT_PANEL: NsWindowAnimationBehavior = NsWindowAnimationBehavior(5);
 }
 
-/// `any AppKit.NSWindowDelegate`.
-#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSWindowDelegate"))]
-pub struct AnyNsWindowDelegate {
-    pub(crate) absent: Absent,
+/// `AppKit.NSWindow.BackingStoreType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSWindow.BackingStoreType")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWindowBackingStoreType(pub usize);
+
+impl NsWindowBackingStoreType {
+    /// `AppKit.NSWindow.BackingStoreType.buffered`.
+    pub const BUFFERED: NsWindowBackingStoreType = NsWindowBackingStoreType(2);
 }
 
-impl Clone for AnyNsWindowDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
+/// `AppKit.NSWindow.ButtonType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSWindow.ButtonType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWindowButtonType(pub usize);
+
+impl NsWindowButtonType {
+    /// `AppKit.NSWindow.ButtonType.closeButton`.
+    pub const CLOSE_BUTTON: NsWindowButtonType = NsWindowButtonType(0);
+
+    /// `AppKit.NSWindow.ButtonType.miniaturizeButton`.
+    pub const MINIATURIZE_BUTTON: NsWindowButtonType = NsWindowButtonType(1);
+
+    /// `AppKit.NSWindow.ButtonType.zoomButton`.
+    pub const ZOOM_BUTTON: NsWindowButtonType = NsWindowButtonType(2);
+
+    /// `AppKit.NSWindow.ButtonType.toolbarButton`.
+    pub const TOOLBAR_BUTTON: NsWindowButtonType = NsWindowButtonType(3);
+
+    /// `AppKit.NSWindow.ButtonType.documentIconButton`.
+    pub const DOCUMENT_ICON_BUTTON: NsWindowButtonType = NsWindowButtonType(4);
+
+    /// `AppKit.NSWindow.ButtonType.documentVersionsButton`.
+    pub const DOCUMENT_VERSIONS_BUTTON: NsWindowButtonType = NsWindowButtonType(6);
 }
 
-impl AnyNsWindowDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsWindowDelegate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
+/// `AppKit.NSWindow.CollectionBehavior`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSWindow.CollectionBehavior", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWindowCollectionBehavior(pub usize);
 
-impl AnyNsWindowDelegate {
-    /// An object that conforms to `AppKit.NSWindowDelegate` by `value`'s impl of `NsWindowDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: NsWindowDelegate>(main: MainThread, value: T) -> AnyNsWindowDelegate {
-        let _ = value;
-        main.never()
+impl std::ops::BitOr for NsWindowCollectionBehavior {
+    type Output = NsWindowCollectionBehavior;
+
+    fn bitor(self, other: NsWindowCollectionBehavior) -> NsWindowCollectionBehavior {
+        NsWindowCollectionBehavior(self.0 | other.0)
     }
 }

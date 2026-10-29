@@ -4,187 +4,178 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsTextView {
-    /// `AppKit.NSTextView.allowedInputSourceLocales`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedInputSourceLocales"))]
-    pub fn allowed_input_source_locales(&self) -> Option<Vec<String>> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.allowedInputSourceLocales`.
+    /// Sets `AppKit.NSTextView.isContinuousSpellCheckingEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowedInputSourceLocales", set)
+        rydshift_tool::apple(property = "isContinuousSpellCheckingEnabled", set)
     )]
-    pub fn set_allowed_input_source_locales(&self, value: Option<&[&str]>) {
+    pub fn set_is_continuous_spell_checking_enabled(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.isWritingToolsActive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isWritingToolsActive"))]
-    pub fn is_writing_tools_active(&self) -> bool {
+    /// `AppKit.NSTextView.toggleContinuousSpellChecking(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "toggleContinuousSpellChecking(_:)")
+    )]
+    pub fn toggle_continuous_spell_checking(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.writingToolsBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior"))]
-    pub fn writing_tools_behavior(&self) -> NsWritingToolsBehavior {
+    /// `AppKit.NSTextView.spellCheckerDocumentTag`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellCheckerDocumentTag"))]
+    pub fn spell_checker_document_tag(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.writingToolsBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior", set))]
-    pub fn set_writing_tools_behavior(&self, value: NsWritingToolsBehavior) {
+    /// `AppKit.NSTextView.isGrammarCheckingEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isGrammarCheckingEnabled"))]
+    pub fn is_grammar_checking_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.isGrammarCheckingEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isGrammarCheckingEnabled", set)
+    )]
+    pub fn set_is_grammar_checking_enabled(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.allowedWritingToolsResultOptions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowedWritingToolsResultOptions")
-    )]
-    pub fn allowed_writing_tools_result_options(&self) -> NsWritingToolsResultOptions {
+    /// `AppKit.NSTextView.toggleGrammarChecking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleGrammarChecking(_:)"))]
+    pub fn toggle_grammar_checking(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.allowedWritingToolsResultOptions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowedWritingToolsResultOptions", set)
-    )]
-    pub fn set_allowed_writing_tools_result_options(&self, value: NsWritingToolsResultOptions) {
-        let _ = value;
+    /// `AppKit.NSTextView.setSpellingState(_:range:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSpellingState(_:range:)"))]
+    pub fn set_spelling_state(&self, value: isize, char_range: NsRange) {
+        let _ = (value, char_range);
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.smartInsertDeleteEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartInsertDeleteEnabled"))]
-    pub fn smart_insert_delete_enabled(&self) -> bool {
+    /// `AppKit.NSTextView.shouldChangeText(inRanges:replacementStrings:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "shouldChangeText(inRanges:replacementStrings:)")
+    )]
+    pub fn should_change_text_in_ranges_replacement_strings(
+        &self,
+        affected_ranges: &[&NsValue],
+        replacement_strings: Option<&[&str]>,
+    ) -> bool {
+        let _ = (affected_ranges, replacement_strings);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.smartInsertDeleteEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "smartInsertDeleteEnabled", set)
-    )]
-    pub fn set_smart_insert_delete_enabled(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSTextView.rangesForUserTextChange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangesForUserTextChange"))]
+    pub fn ranges_for_user_text_change(&self) -> Option<Vec<NsValue>> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.smartDeleteRange(forProposedRange:)`.
+    /// `AppKit.NSTextView.rangesForUserCharacterAttributeChange`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "smartDeleteRange(forProposedRange:)")
+        rydshift_tool::apple(property = "rangesForUserCharacterAttributeChange")
     )]
-    pub fn smart_delete_range(&self, proposed_char_range: NsRange) -> NsRange {
-        let _ = proposed_char_range;
+    pub fn ranges_for_user_character_attribute_change(&self) -> Option<Vec<NsValue>> {
         match self.absent {}
     }
 }
 
 impl NsTextView {
-    /// `AppKit.NSTextView.toggleSmartInsertDelete(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleSmartInsertDelete(_:)"))]
-    pub fn toggle_smart_insert_delete(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSTextView.rangesForUserParagraphAttributeChange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "rangesForUserParagraphAttributeChange")
+    )]
+    pub fn ranges_for_user_paragraph_attribute_change(&self) -> Option<Vec<NsValue>> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.smartInsert(beforeStringFor:replacing:)`.
+    /// `AppKit.NSTextView.shouldChangeText(in:replacementString:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "smartInsert(beforeStringFor:replacing:)")
+        rydshift_tool::apple(method = "shouldChangeText(in:replacementString:)")
     )]
-    pub fn smart_insert_before_string_for_replacing(
+    pub fn should_change_text_in_replacement_string(
         &self,
-        paste_string: &str,
-        char_range_to_replace: NsRange,
-    ) -> Option<String> {
-        let _ = (paste_string, char_range_to_replace);
+        affected_char_range: NsRange,
+        replacement_string: Option<&str>,
+    ) -> bool {
+        let _ = (affected_char_range, replacement_string);
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.smartInsert(afterStringFor:replacing:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "smartInsert(afterStringFor:replacing:)")
-    )]
-    pub fn smart_insert_after_string_for_replacing(
-        &self,
-        paste_string: &str,
-        char_range_to_replace: NsRange,
-    ) -> Option<String> {
-        let _ = (paste_string, char_range_to_replace);
+    /// `AppKit.NSTextView.didChangeText()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didChangeText()"))]
+    pub fn did_change_text(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.isAutomaticQuoteSubstitutionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticQuoteSubstitutionEnabled")
-    )]
-    pub fn is_automatic_quote_substitution_enabled(&self) -> bool {
+    /// `AppKit.NSTextView.rangeForUserTextChange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeForUserTextChange"))]
+    pub fn range_for_user_text_change(&self) -> NsRange {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.isAutomaticQuoteSubstitutionEnabled`.
+    /// `AppKit.NSTextView.rangeForUserCharacterAttributeChange`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isAutomaticQuoteSubstitutionEnabled", set)
+        rydshift_tool::apple(property = "rangeForUserCharacterAttributeChange")
     )]
-    pub fn set_is_automatic_quote_substitution_enabled(&self, value: bool) {
+    pub fn range_for_user_character_attribute_change(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.rangeForUserParagraphAttributeChange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "rangeForUserParagraphAttributeChange")
+    )]
+    pub fn range_for_user_paragraph_attribute_change(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.allowsDocumentBackgroundColorChange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsDocumentBackgroundColorChange")
+    )]
+    pub fn allows_document_background_color_change(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.allowsDocumentBackgroundColorChange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsDocumentBackgroundColorChange", set)
+    )]
+    pub fn set_allows_document_background_color_change(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.toggleAutomaticQuoteSubstitution(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "toggleAutomaticQuoteSubstitution(_:)")
-    )]
-    pub fn toggle_automatic_quote_substitution(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSTextView.defaultParagraphStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultParagraphStyle"))]
+    pub fn default_paragraph_style(&self) -> Option<NsParagraphStyle> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.isAutomaticLinkDetectionEnabled`.
+    /// Sets `AppKit.NSTextView.defaultParagraphStyle`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isAutomaticLinkDetectionEnabled")
+        rydshift_tool::apple(property = "defaultParagraphStyle", set)
     )]
-    pub fn is_automatic_link_detection_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.isAutomaticLinkDetectionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticLinkDetectionEnabled", set)
-    )]
-    pub fn set_is_automatic_link_detection_enabled(&self, value: bool) {
+    pub fn set_default_paragraph_style(&self, value: Option<&NsParagraphStyle>) {
         let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.toggleAutomaticLinkDetection(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "toggleAutomaticLinkDetection(_:)")
-    )]
-    pub fn toggle_automatic_link_detection(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.isAutomaticDataDetectionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticDataDetectionEnabled")
-    )]
-    pub fn is_automatic_data_detection_enabled(&self) -> bool {
         match self.absent {}
     }
 }

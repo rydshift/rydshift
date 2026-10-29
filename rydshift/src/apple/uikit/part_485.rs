@@ -3,209 +3,173 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiView {
-    /// `UIKit.UIView.didHintFocusMovement(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didHintFocusMovement(_:)"))]
-    pub fn did_hint_focus_movement(&self, hint: &UiFocusMovementHint) {
-        let _ = hint;
+impl UiViewController {
+    /// `UIKit.UIViewController.viewDidLoad()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidLoad()"))]
+    pub fn view_did_load(&self) {
         match self.absent {}
     }
 
-    /// `UIKit.UIView.focusItems(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "focusItems(in:)"))]
-    pub fn focus_items(&self, rect: CgRect) -> Vec<AnyUiFocusItem> {
-        let _ = rect;
+    /// `UIKit.UIViewController.isViewLoaded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isViewLoaded"))]
+    pub fn is_view_loaded(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIView.frame(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frame(in:)"))]
-    pub fn frame_in(&self, reference_view: &UiView) -> Option<CgRect> {
-        let _ = reference_view;
+    /// `UIKit.UIViewController.nibName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nibName"))]
+    pub fn nib_name(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `UIKit.UIView.traitCollection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitCollection"))]
-    pub fn trait_collection(&self) -> UiTraitCollection {
+    /// `UIKit.UIViewController.nibBundle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nibBundle"))]
+    pub fn nib_bundle(&self) -> Option<Bundle> {
         match self.absent {}
     }
 
-    /// `UIKit.UIView.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
+    /// `UIKit.UIViewController.storyboard`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "storyboard"))]
+    pub fn storyboard(&self) -> Option<UiStoryboard> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.performSegue(withIdentifier:sender:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "performSegue(withIdentifier:sender:)")
+    )]
+    pub fn perform_segue(&self, identifier: &str, sender: Option<&NsObject>) {
+        let _ = (identifier, sender);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.shouldPerformSegue(withIdentifier:sender:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "shouldPerformSegue(withIdentifier:sender:)")
+    )]
+    pub fn should_perform_segue(&self, identifier: &str, sender: Option<&NsObject>) -> bool {
+        let _ = (identifier, sender);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.prepare(for:sender:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepare(for:sender:)"))]
+    pub fn prepare(&self, segue: &UiStoryboardSegue, sender: Option<&NsObject>) {
+        let _ = (segue, sender);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.allowedChildrenForUnwinding(from:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "allowedChildrenForUnwinding(from:)")
+    )]
+    pub fn allowed_children_for_unwinding(
+        &self,
+        source: &UiStoryboardUnwindSegueSource,
+    ) -> Vec<UiViewController> {
+        let _ = source;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.childContaining(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "childContaining(_:)"))]
+    pub fn child_containing(
+        &self,
+        source: &UiStoryboardUnwindSegueSource,
+    ) -> Option<UiViewController> {
+        let _ = source;
         match self.absent {}
     }
 }
 
-/// `any UIKit.UIViewAnimating`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIViewAnimating", main_actor)
-)]
-pub struct AnyUiViewAnimating {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiViewAnimating {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+impl UiViewController {
+    /// `UIKit.UIViewController.unwind(for:towards:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unwind(for:towards:)"))]
+    pub fn unwind(&self, unwind_segue: &UiStoryboardSegue, subsequent_vc: &UiViewController) {
+        let _ = (unwind_segue, subsequent_vc);
         match self.absent {}
     }
-}
 
-impl AnyUiViewAnimating {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiViewAnimating) -> bool {
-        let _ = other;
+    /// `UIKit.UIViewController.viewWillAppear(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillAppear(_:)"))]
+    pub fn view_will_appear(&self, animated: bool) {
+        let _ = animated;
         match self.absent {}
     }
-}
 
-/// `UIKit.UIViewAnimatingPosition`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIViewAnimatingPosition"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiViewAnimatingPosition(pub isize);
-
-impl UiViewAnimatingPosition {
-    /// `UIKit.UIViewAnimatingPosition.end`.
-    pub const END: UiViewAnimatingPosition = UiViewAnimatingPosition(0);
-
-    /// `UIKit.UIViewAnimatingPosition.start`.
-    pub const START: UiViewAnimatingPosition = UiViewAnimatingPosition(1);
-
-    /// `UIKit.UIViewAnimatingPosition.current`.
-    pub const CURRENT: UiViewAnimatingPosition = UiViewAnimatingPosition(2);
-}
-
-/// `UIKit.UIViewAnimatingState`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIViewAnimatingState"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiViewAnimatingState(pub isize);
-
-impl UiViewAnimatingState {
-    /// `UIKit.UIViewAnimatingState.inactive`.
-    pub const INACTIVE: UiViewAnimatingState = UiViewAnimatingState(0);
-
-    /// `UIKit.UIViewAnimatingState.active`.
-    pub const ACTIVE: UiViewAnimatingState = UiViewAnimatingState(1);
-
-    /// `UIKit.UIViewAnimatingState.stopped`.
-    pub const STOPPED: UiViewAnimatingState = UiViewAnimatingState(2);
-}
-
-/// `UIKit.UIView.AnimationCurve`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIView.AnimationCurve"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiViewAnimationCurve(pub isize);
-
-impl UiViewAnimationCurve {
-    /// `UIKit.UIView.AnimationCurve.easeInOut`.
-    pub const EASE_IN_OUT: UiViewAnimationCurve = UiViewAnimationCurve(0);
-
-    /// `UIKit.UIView.AnimationCurve.easeIn`.
-    pub const EASE_IN: UiViewAnimationCurve = UiViewAnimationCurve(1);
-
-    /// `UIKit.UIView.AnimationCurve.easeOut`.
-    pub const EASE_OUT: UiViewAnimationCurve = UiViewAnimationCurve(2);
-
-    /// `UIKit.UIView.AnimationCurve.linear`.
-    pub const LINEAR: UiViewAnimationCurve = UiViewAnimationCurve(3);
-}
-
-/// `UIKit.UIView.AnimationOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIView.AnimationOptions", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiViewAnimationOptions(pub usize);
-
-impl std::ops::BitOr for UiViewAnimationOptions {
-    type Output = UiViewAnimationOptions;
-
-    fn bitor(self, other: UiViewAnimationOptions) -> UiViewAnimationOptions {
-        UiViewAnimationOptions(self.0 | other.0)
+    /// `UIKit.UIViewController.viewIsAppearing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewIsAppearing(_:)"))]
+    pub fn view_is_appearing(&self, animated: bool) {
+        let _ = animated;
+        match self.absent {}
     }
-}
 
-impl UiViewAnimationOptions {
-    /// `UIKit.UIView.AnimationOptions.layoutSubviews`.
-    pub const LAYOUT_SUBVIEWS: UiViewAnimationOptions = UiViewAnimationOptions(1);
+    /// `UIKit.UIViewController.viewDidAppear(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidAppear(_:)"))]
+    pub fn view_did_appear(&self, animated: bool) {
+        let _ = animated;
+        match self.absent {}
+    }
 
-    /// `UIKit.UIView.AnimationOptions.allowUserInteraction`.
-    pub const ALLOW_USER_INTERACTION: UiViewAnimationOptions = UiViewAnimationOptions(2);
+    /// `UIKit.UIViewController.viewWillDisappear(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillDisappear(_:)"))]
+    pub fn view_will_disappear(&self, animated: bool) {
+        let _ = animated;
+        match self.absent {}
+    }
 
-    /// `UIKit.UIView.AnimationOptions.beginFromCurrentState`.
-    pub const BEGIN_FROM_CURRENT_STATE: UiViewAnimationOptions = UiViewAnimationOptions(4);
+    /// `UIKit.UIViewController.viewDidDisappear(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidDisappear(_:)"))]
+    pub fn view_did_disappear(&self, animated: bool) {
+        let _ = animated;
+        match self.absent {}
+    }
 
-    /// `UIKit.UIView.AnimationOptions.repeat`.
-    pub const REPEAT: UiViewAnimationOptions = UiViewAnimationOptions(8);
+    /// `UIKit.UIViewController.setNeedsUpdateProperties()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "setNeedsUpdateProperties()",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_needs_update_properties(&self, since: SinceIos26_0Catalyst26_0) {
+        let _ = since;
+        match self.absent {}
+    }
 
-    /// `UIKit.UIView.AnimationOptions.autoreverse`.
-    pub const AUTOREVERSE: UiViewAnimationOptions = UiViewAnimationOptions(16);
+    /// `UIKit.UIViewController.updateProperties()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "updateProperties()",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn update_properties(&self, since: SinceIos26_0Catalyst26_0) {
+        let _ = since;
+        match self.absent {}
+    }
 
-    /// `UIKit.UIView.AnimationOptions.overrideInheritedDuration`.
-    pub const OVERRIDE_INHERITED_DURATION: UiViewAnimationOptions = UiViewAnimationOptions(32);
+    /// `UIKit.UIViewController.updatePropertiesIfNeeded()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "updatePropertiesIfNeeded()",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn update_properties_if_needed(&self, since: SinceIos26_0Catalyst26_0) {
+        let _ = since;
+        match self.absent {}
+    }
 
-    /// `UIKit.UIView.AnimationOptions.overrideInheritedCurve`.
-    pub const OVERRIDE_INHERITED_CURVE: UiViewAnimationOptions = UiViewAnimationOptions(64);
-
-    /// `UIKit.UIView.AnimationOptions.allowAnimatedContent`.
-    pub const ALLOW_ANIMATED_CONTENT: UiViewAnimationOptions = UiViewAnimationOptions(128);
-
-    /// `UIKit.UIView.AnimationOptions.showHideTransitionViews`.
-    pub const SHOW_HIDE_TRANSITION_VIEWS: UiViewAnimationOptions = UiViewAnimationOptions(256);
-
-    /// `UIKit.UIView.AnimationOptions.overrideInheritedOptions`.
-    pub const OVERRIDE_INHERITED_OPTIONS: UiViewAnimationOptions = UiViewAnimationOptions(512);
-
-    /// `UIKit.UIView.AnimationOptions.curveEaseInOut`.
-    pub const CURVE_EASE_IN_OUT: UiViewAnimationOptions = UiViewAnimationOptions(0);
-
-    /// `UIKit.UIView.AnimationOptions.curveEaseIn`.
-    pub const CURVE_EASE_IN: UiViewAnimationOptions = UiViewAnimationOptions(65536);
-
-    /// `UIKit.UIView.AnimationOptions.curveEaseOut`.
-    pub const CURVE_EASE_OUT: UiViewAnimationOptions = UiViewAnimationOptions(131072);
-
-    /// `UIKit.UIView.AnimationOptions.curveLinear`.
-    pub const CURVE_LINEAR: UiViewAnimationOptions = UiViewAnimationOptions(196608);
-
-    /// `UIKit.UIView.AnimationOptions.transitionFlipFromLeft`.
-    pub const TRANSITION_FLIP_FROM_LEFT: UiViewAnimationOptions = UiViewAnimationOptions(1048576);
-
-    /// `UIKit.UIView.AnimationOptions.transitionFlipFromRight`.
-    pub const TRANSITION_FLIP_FROM_RIGHT: UiViewAnimationOptions = UiViewAnimationOptions(2097152);
-
-    /// `UIKit.UIView.AnimationOptions.transitionCurlUp`.
-    pub const TRANSITION_CURL_UP: UiViewAnimationOptions = UiViewAnimationOptions(3145728);
-
-    /// `UIKit.UIView.AnimationOptions.transitionCurlDown`.
-    pub const TRANSITION_CURL_DOWN: UiViewAnimationOptions = UiViewAnimationOptions(4194304);
-
-    /// `UIKit.UIView.AnimationOptions.transitionCrossDissolve`.
-    pub const TRANSITION_CROSS_DISSOLVE: UiViewAnimationOptions = UiViewAnimationOptions(5242880);
-
-    /// `UIKit.UIView.AnimationOptions.transitionFlipFromTop`.
-    pub const TRANSITION_FLIP_FROM_TOP: UiViewAnimationOptions = UiViewAnimationOptions(6291456);
-
-    /// `UIKit.UIView.AnimationOptions.transitionFlipFromBottom`.
-    pub const TRANSITION_FLIP_FROM_BOTTOM: UiViewAnimationOptions = UiViewAnimationOptions(7340032);
-
-    /// `UIKit.UIView.AnimationOptions.preferredFramesPerSecond60`.
-    pub const PREFERRED_FRAMES_PER_SECOND_60: UiViewAnimationOptions =
-        UiViewAnimationOptions(50331648);
-
-    /// `UIKit.UIView.AnimationOptions.preferredFramesPerSecond30`.
-    pub const PREFERRED_FRAMES_PER_SECOND_30: UiViewAnimationOptions =
-        UiViewAnimationOptions(117440512);
-
-    /// `UIKit.UIView.AnimationOptions.flushUpdates`.
-    pub const FLUSH_UPDATES: UiViewAnimationOptions = UiViewAnimationOptions(268435456);
+    /// `UIKit.UIViewController.viewWillLayoutSubviews()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillLayoutSubviews()"))]
+    pub fn view_will_layout_subviews(&self) {
+        match self.absent {}
+    }
 }

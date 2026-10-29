@@ -3,220 +3,184 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl SpatialEventCollectionEvent {
-    /// `SwiftUI.SpatialEventCollection.Event.inputDevicePose`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "inputDevicePose",
-            available = "macOS 26.0, iOS 18.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn input_device_pose(
-        &self,
-        since: SinceMacos26_0Ios18_0Catalyst18_0,
-    ) -> Option<SpatialEventCollectionEventInputDevicePose> {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUI.SpatialEventCollection.Event.inputDevicePose`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "inputDevicePose",
-            set,
-            available = "macOS 26.0, iOS 18.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn set_input_device_pose(
-        &mut self,
-        since: SinceMacos26_0Ios18_0Catalyst18_0,
-        value: Option<&SpatialEventCollectionEventInputDevicePose>,
-    ) {
-        let _ = (since, value);
-        match self.absent {}
-    }
-
-    /// `SwiftUI.SpatialEventCollection.Event.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
+impl PresentationSizingRoot {
+    /// `SwiftUI.PresentationSizingRoot.sizeThatFits(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeThatFits(_:)"))]
+    pub fn size_that_fits(&self, proposal: &ProposedViewSize) -> CgSize {
+        let _ = proposal;
         match self.absent {}
     }
 }
 
-/// `SwiftUI.SpatialEventCollection.Event.ID`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.SpatialEventCollection.Event.ID")
-)]
-pub struct SpatialEventCollectionEventId {
+/// `SwiftUI.PreviewDevice`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.PreviewDevice"))]
+pub struct PreviewDevice {
     pub(crate) absent: Absent,
 }
 
-impl Clone for SpatialEventCollectionEventId {
+impl Clone for PreviewDevice {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl SpatialEventCollectionEventId {
-    /// `SwiftUI.SpatialEventCollection.Event.ID.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
+impl PreviewDevice {
+    /// `SwiftUI.PreviewDevice.rawValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rawValue"))]
+    pub fn raw_value(&self) -> String {
         match self.absent {}
+    }
+
+    /// `SwiftUI.PreviewDevice.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> PreviewDevice {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `SwiftUI.PreviewDevice.init(stringLiteral:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(stringLiteral:)"))]
+    pub fn with_string_literal(platform: Platform, string_literal: &str) -> PreviewDevice {
+        let _ = string_literal;
+        platform.never()
     }
 }
 
-/// `SwiftUI.SpatialEventCollection.Event.InputDevicePose`.
+/// `SwiftUI.PreviewModifierContent`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.SpatialEventCollection.Event.InputDevicePose")
+    rydshift_tool::apple(structure = "SwiftUI.PreviewModifierContent")
 )]
-pub struct SpatialEventCollectionEventInputDevicePose {
+pub struct PreviewModifierContent {
     pub(crate) absent: Absent,
 }
 
-impl Clone for SpatialEventCollectionEventInputDevicePose {
+impl Clone for PreviewModifierContent {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl SpatialEventCollectionEventInputDevicePose {
-    /// `SwiftUI.SpatialEventCollection.Event.InputDevicePose.altitude`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "altitude"))]
-    pub fn altitude(&self) -> Angle {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUI.SpatialEventCollection.Event.InputDevicePose.altitude`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "altitude", set))]
-    pub fn set_altitude(&mut self, value: &Angle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUI.SpatialEventCollection.Event.InputDevicePose.azimuth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "azimuth"))]
-    pub fn azimuth(&self) -> Angle {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUI.SpatialEventCollection.Event.InputDevicePose.azimuth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "azimuth", set))]
-    pub fn set_azimuth(&mut self, value: &Angle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUI.SpatialEventCollection.Event.InputDevicePose.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
+/// The platform's own conformance of `SwiftUI.PreviewModifierContent` to `SwiftUI.View`.
+impl View for PreviewModifierContent {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = self.absent;
+        main.never::<SomeView>()
     }
 }
 
-/// `SwiftUI.SpatialEventCollection.Event.Phase`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "SwiftUI.SpatialEventCollection.Event.Phase")
-)]
+/// `SwiftUI.PreviewPlatform`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "SwiftUI.PreviewPlatform"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum SpatialEventCollectionEventPhase {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "active"))]
-    Active,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "ended"))]
-    Ended,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cancelled"))]
-    Cancelled,
+pub enum PreviewPlatform {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "iOS"))]
+    IOs,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "macOS"))]
+    MacOs,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "tvOS"))]
+    TvOs,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "watchOS"))]
+    WatchOs,
 }
 
-/// `SwiftUI.SpatialEventCollection.Index`.
+/// `SwiftUI.PrimitiveButtonStyleConfiguration`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.SpatialEventCollection.Index")
+    rydshift_tool::apple(structure = "SwiftUI.PrimitiveButtonStyleConfiguration")
 )]
-pub struct SpatialEventCollectionIndex {
+pub struct PrimitiveButtonStyleConfiguration {
     pub(crate) absent: Absent,
 }
 
-impl Clone for SpatialEventCollectionIndex {
+impl Clone for PrimitiveButtonStyleConfiguration {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-/// `SwiftUI.SpatialEventCollection.Iterator`.
+impl PrimitiveButtonStyleConfiguration {
+    /// `SwiftUI.PrimitiveButtonStyleConfiguration.role`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "role"))]
+    pub fn role(&self) -> Option<ButtonRole> {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.PrimitiveButtonStyleConfiguration.label`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "label"))]
+    pub fn label(&self) -> PrimitiveButtonStyleConfigurationLabel {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.PrimitiveButtonStyleConfiguration.trigger()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "trigger()"))]
+    pub fn trigger(&self) {
+        match self.absent {}
+    }
+}
+
+/// `SwiftUI.PrimitiveButtonStyleConfiguration.Label`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.SpatialEventCollection.Iterator")
+    rydshift_tool::apple(structure = "SwiftUI.PrimitiveButtonStyleConfiguration.Label")
 )]
-pub struct SpatialEventCollectionIterator {
+pub struct PrimitiveButtonStyleConfigurationLabel {
     pub(crate) absent: Absent,
 }
 
-impl Clone for SpatialEventCollectionIterator {
+impl Clone for PrimitiveButtonStyleConfigurationLabel {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl SpatialEventCollectionIterator {
-    /// `SwiftUI.SpatialEventCollection.Iterator.next()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "next()"))]
-    pub fn next_(&mut self) -> Option<SpatialEventCollectionEvent> {
+/// The platform's own conformance of `SwiftUI.PrimitiveButtonStyleConfiguration.Label` to `SwiftUI.View`.
+impl View for PrimitiveButtonStyleConfigurationLabel {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = self.absent;
+        main.never::<SomeView>()
+    }
+}
+
+/// `SwiftUI.ProgressView`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.ProgressView"))]
+pub struct ProgressView<Label: View, CurrentValueLabel: View> {
+    pub(crate) absent: Absent,
+    label: PhantomData<Label>,
+    current_value_label: PhantomData<CurrentValueLabel>,
+}
+
+impl<Label: View, CurrentValueLabel: View> Clone for ProgressView<Label, CurrentValueLabel> {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = (self.label, self.current_value_label);
         match self.absent {}
     }
 }
 
-/// `SwiftUI.SpatialEventGesture`.
+/// The platform's own conformance of `SwiftUI.ProgressView` to `SwiftUI.View`.
+impl<Label: View, CurrentValueLabel: View> View for ProgressView<Label, CurrentValueLabel> {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = (self.absent, self.label, self.current_value_label);
+        main.never::<SomeView>()
+    }
+}
+
+/// `SwiftUI.ProgressViewStyleConfiguration`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.SpatialEventGesture")
+    rydshift_tool::apple(structure = "SwiftUI.ProgressViewStyleConfiguration")
 )]
-pub struct SpatialEventGesture {
+pub struct ProgressViewStyleConfiguration {
     pub(crate) absent: Absent,
 }
 
-impl Clone for SpatialEventGesture {
+impl Clone for ProgressViewStyleConfiguration {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-/// `SwiftUI.SpatialTapGesture`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.SpatialTapGesture")
-)]
-pub struct SpatialTapGesture {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for SpatialTapGesture {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl SpatialTapGesture {
-    /// `SwiftUI.SpatialTapGesture.count`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "count"))]
-    pub fn count(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUI.SpatialTapGesture.count`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "count", set))]
-    pub fn set_count(&mut self, value: isize) {
-        let _ = value;
         match self.absent {}
     }
 }

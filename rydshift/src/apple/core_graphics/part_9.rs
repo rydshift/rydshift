@@ -4,6 +4,16 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl CgContext {
+    /// `CoreGraphics.CGContext.setShouldSubpixelQuantizeFonts(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setShouldSubpixelQuantizeFonts(_:)")
+    )]
+    pub fn set_should_subpixel_quantize_fonts(&self, should_subpixel_quantize_fonts: bool) {
+        let _ = should_subpixel_quantize_fonts;
+        match self.absent {}
+    }
+
     /// `CoreGraphics.CGContext.setAllowsFontSubpixelQuantization(_:)`.
     #[cfg_attr(
         rydshift,
@@ -70,15 +80,15 @@ impl CgContext {
         let _ = rect;
         match self.absent {}
     }
+}
 
+impl CgContext {
     /// `CoreGraphics.CGContext.width`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "width"))]
     pub fn width(&self) -> isize {
         match self.absent {}
     }
-}
 
-impl CgContext {
     /// `CoreGraphics.CGContext.height`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "height"))]
     pub fn height(&self) -> isize {
@@ -132,7 +142,9 @@ impl CgContext {
     pub fn close_pdf(&self) {
         match self.absent {}
     }
+}
 
+impl CgContext {
     /// `CoreGraphics.CGContext.endPDFPage()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "endPDFPage()"))]
     pub fn end_pdf_page(&self) {

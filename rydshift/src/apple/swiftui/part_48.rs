@@ -3,206 +3,187 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl GraphicsContextBlendMode {
-    /// `SwiftUICore.GraphicsContext.BlendMode.softLight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "softLight"))]
-    pub fn soft_light(platform: Platform) -> GraphicsContextBlendMode {
+impl Font {
+    /// `SwiftUI.Font.caption`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "caption"))]
+    pub fn caption(platform: Platform) -> Font {
         platform.never()
     }
 
-    /// `SwiftUICore.GraphicsContext.BlendMode.hardLight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hardLight"))]
-    pub fn hard_light(platform: Platform) -> GraphicsContextBlendMode {
+    /// `SwiftUI.Font.caption2`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "caption2"))]
+    pub fn caption2(platform: Platform) -> Font {
         platform.never()
     }
 
-    /// `SwiftUICore.GraphicsContext.BlendMode.difference`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "difference"))]
-    pub fn difference(platform: Platform) -> GraphicsContextBlendMode {
+    /// `SwiftUI.Font.system(_:design:weight:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "system(_:design:weight:)")
+    )]
+    pub fn system_design_weight(
+        platform: Platform,
+        style: FontTextStyle,
+        design: Option<FontDesign>,
+        weight: Option<&FontWeight>,
+    ) -> Font {
+        let _ = (style, design, weight);
         platform.never()
     }
 
-    /// `SwiftUICore.GraphicsContext.BlendMode.exclusion`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "exclusion"))]
-    pub fn exclusion(platform: Platform) -> GraphicsContextBlendMode {
-        platform.never()
+    /// `SwiftUI.Font.italic()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "italic()"))]
+    pub fn italic(&self) -> Font {
+        match self.absent {}
     }
 
-    /// `SwiftUICore.GraphicsContext.BlendMode.hue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hue"))]
-    pub fn hue(platform: Platform) -> GraphicsContextBlendMode {
-        platform.never()
+    /// `SwiftUI.Font.italic(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "italic(_:)",
+            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn italic_bool(&self, since: Since26_0, is_active: bool) -> Font {
+        let _ = (since, is_active);
+        match self.absent {}
     }
 
-    /// `SwiftUICore.GraphicsContext.BlendMode.saturation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "saturation"))]
-    pub fn saturation(platform: Platform) -> GraphicsContextBlendMode {
-        platform.never()
+    /// `SwiftUI.Font.smallCaps()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "smallCaps()"))]
+    pub fn small_caps(&self) -> Font {
+        match self.absent {}
     }
 
-    /// `SwiftUICore.GraphicsContext.BlendMode.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "color"))]
-    pub fn color(platform: Platform) -> GraphicsContextBlendMode {
-        platform.never()
+    /// `SwiftUI.Font.smallCaps(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "smallCaps(_:)",
+            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn small_caps_bool(&self, since: Since26_0, is_active: bool) -> Font {
+        let _ = (since, is_active);
+        match self.absent {}
     }
 
-    /// `SwiftUICore.GraphicsContext.BlendMode.luminosity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "luminosity"))]
-    pub fn luminosity(platform: Platform) -> GraphicsContextBlendMode {
-        platform.never()
+    /// `SwiftUI.Font.lowercaseSmallCaps()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "lowercaseSmallCaps()"))]
+    pub fn lowercase_small_caps(&self) -> Font {
+        match self.absent {}
     }
 
-    /// `SwiftUICore.GraphicsContext.BlendMode.clear`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "clear"))]
-    pub fn clear(platform: Platform) -> GraphicsContextBlendMode {
-        platform.never()
+    /// `SwiftUI.Font.lowercaseSmallCaps(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "lowercaseSmallCaps(_:)",
+            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn lowercase_small_caps_bool(&self, since: Since26_0, is_active: bool) -> Font {
+        let _ = (since, is_active);
+        match self.absent {}
     }
 
-    /// `SwiftUICore.GraphicsContext.BlendMode.copy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "copy"))]
-    pub fn copy(platform: Platform) -> GraphicsContextBlendMode {
-        platform.never()
-    }
-}
-
-impl GraphicsContextBlendMode {
-    /// `SwiftUICore.GraphicsContext.BlendMode.sourceIn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sourceIn"))]
-    pub fn source_in(platform: Platform) -> GraphicsContextBlendMode {
-        platform.never()
-    }
-
-    /// `SwiftUICore.GraphicsContext.BlendMode.sourceOut`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sourceOut"))]
-    pub fn source_out(platform: Platform) -> GraphicsContextBlendMode {
-        platform.never()
-    }
-
-    /// `SwiftUICore.GraphicsContext.BlendMode.sourceAtop`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sourceAtop"))]
-    pub fn source_atop(platform: Platform) -> GraphicsContextBlendMode {
-        platform.never()
-    }
-
-    /// `SwiftUICore.GraphicsContext.BlendMode.destinationOver`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "destinationOver"))]
-    pub fn destination_over(platform: Platform) -> GraphicsContextBlendMode {
-        platform.never()
-    }
-
-    /// `SwiftUICore.GraphicsContext.BlendMode.destinationIn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "destinationIn"))]
-    pub fn destination_in(platform: Platform) -> GraphicsContextBlendMode {
-        platform.never()
-    }
-
-    /// `SwiftUICore.GraphicsContext.BlendMode.destinationOut`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "destinationOut"))]
-    pub fn destination_out(platform: Platform) -> GraphicsContextBlendMode {
-        platform.never()
-    }
-
-    /// `SwiftUICore.GraphicsContext.BlendMode.destinationAtop`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "destinationAtop"))]
-    pub fn destination_atop(platform: Platform) -> GraphicsContextBlendMode {
-        platform.never()
-    }
-
-    /// `SwiftUICore.GraphicsContext.BlendMode.xor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "xor"))]
-    pub fn xor(platform: Platform) -> GraphicsContextBlendMode {
-        platform.never()
-    }
-
-    /// `SwiftUICore.GraphicsContext.BlendMode.plusDarker`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "plusDarker"))]
-    pub fn plus_darker(platform: Platform) -> GraphicsContextBlendMode {
-        platform.never()
-    }
-
-    /// `SwiftUICore.GraphicsContext.BlendMode.plusLighter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "plusLighter"))]
-    pub fn plus_lighter(platform: Platform) -> GraphicsContextBlendMode {
-        platform.never()
-    }
-}
-
-/// `SwiftUICore.GraphicsContext.BlurOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.GraphicsContext.BlurOptions")
-)]
-pub struct GraphicsContextBlurOptions {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for GraphicsContextBlurOptions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `SwiftUI.Font.uppercaseSmallCaps()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "uppercaseSmallCaps()"))]
+    pub fn uppercase_small_caps(&self) -> Font {
         match self.absent {}
     }
 }
 
-impl GraphicsContextBlurOptions {
-    /// `SwiftUICore.GraphicsContext.BlurOptions.rawValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rawValue"))]
-    pub fn raw_value(&self) -> u32 {
+impl Font {
+    /// `SwiftUI.Font.uppercaseSmallCaps(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "uppercaseSmallCaps(_:)",
+            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn uppercase_small_caps_bool(&self, since: Since26_0, is_active: bool) -> Font {
+        let _ = (since, is_active);
         match self.absent {}
     }
 
-    /// `SwiftUICore.GraphicsContext.BlurOptions.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: u32) -> GraphicsContextBlurOptions {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `SwiftUICore.GraphicsContext.BlurOptions.opaque`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "opaque"))]
-    pub fn opaque(platform: Platform) -> GraphicsContextBlurOptions {
-        platform.never()
-    }
-
-    /// `SwiftUICore.GraphicsContext.BlurOptions.dithersResult`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "dithersResult"))]
-    pub fn dithers_result(platform: Platform) -> GraphicsContextBlurOptions {
-        platform.never()
-    }
-}
-
-/// `SwiftUICore.GraphicsContext.ClipOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.GraphicsContext.ClipOptions")
-)]
-pub struct GraphicsContextClipOptions {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for GraphicsContextClipOptions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl GraphicsContextClipOptions {
-    /// `SwiftUICore.GraphicsContext.ClipOptions.rawValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rawValue"))]
-    pub fn raw_value(&self) -> u32 {
+    /// `SwiftUI.Font.monospacedDigit()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "monospacedDigit()"))]
+    pub fn monospaced_digit(&self) -> Font {
         match self.absent {}
     }
 
-    /// `SwiftUICore.GraphicsContext.ClipOptions.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: u32) -> GraphicsContextClipOptions {
-        let _ = raw_value;
-        platform.never()
+    /// `SwiftUI.Font.weight(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "weight(_:)"))]
+    pub fn weight(&self, weight: &FontWeight) -> Font {
+        let _ = weight;
+        match self.absent {}
     }
 
-    /// `SwiftUICore.GraphicsContext.ClipOptions.inverse`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "inverse"))]
-    pub fn inverse(platform: Platform) -> GraphicsContextClipOptions {
-        platform.never()
+    /// `SwiftUI.Font.width(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "width(_:)"))]
+    pub fn width(&self, width: &FontWidth) -> Font {
+        let _ = width;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.Font.bold()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "bold()"))]
+    pub fn bold(&self) -> Font {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.Font.bold(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "bold(_:)",
+            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn bold_bool(&self, since: Since26_0, is_active: bool) -> Font {
+        let _ = (since, is_active);
+        match self.absent {}
+    }
+
+    /// `SwiftUI.Font.monospaced()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "monospaced()"))]
+    pub fn monospaced(&self) -> Font {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.Font.monospaced(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "monospaced(_:)",
+            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn monospaced_bool(&self, since: Since26_0, is_active: bool) -> Font {
+        let _ = (since, is_active);
+        match self.absent {}
+    }
+
+    /// `SwiftUI.Font.leading(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "leading(_:)"))]
+    pub fn leading(&self, leading: FontLeading) -> Font {
+        let _ = leading;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.Font.pointSize(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "pointSize(_:)",
+            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn point_size(&self, since: Since26_0, size: f64) -> Font {
+        let _ = (since, size);
+        match self.absent {}
     }
 }

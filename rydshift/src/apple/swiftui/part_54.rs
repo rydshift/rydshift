@@ -3,229 +3,204 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl HorizontalAlignment {
-    /// `SwiftUICore.HorizontalAlignment.leading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "leading"))]
-    pub fn leading(platform: Platform) -> HorizontalAlignment {
+impl<Value> GestureState<Value> {
+    /// `SwiftUI.GestureState.init(wrappedValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(wrappedValue:)"))]
+    pub fn with_wrapped_value(platform: Platform, wrapped_value: Value) -> GestureState<Value>
+    where
+        Value: Copy,
+    {
+        let _ = wrapped_value;
         platform.never()
     }
 
-    /// `SwiftUICore.HorizontalAlignment.center`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "center"))]
-    pub fn center(platform: Platform) -> HorizontalAlignment {
+    /// `SwiftUI.GestureState.init(initialValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(initialValue:)"))]
+    pub fn with_initial_value(platform: Platform, initial_value: Value) -> GestureState<Value>
+    where
+        Value: Copy,
+    {
+        let _ = initial_value;
         platform.never()
     }
 
-    /// `SwiftUICore.HorizontalAlignment.trailing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "trailing"))]
-    pub fn trailing(platform: Platform) -> HorizontalAlignment {
-        platform.never()
-    }
-
-    /// `SwiftUICore.HorizontalAlignment.listRowSeparatorLeading`.
+    /// `SwiftUI.GestureState.init(wrappedValue:resetTransaction:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "listRowSeparatorLeading")
+        rydshift_tool::apple(init = "init(wrappedValue:resetTransaction:)")
     )]
-    pub fn list_row_separator_leading(platform: Platform) -> HorizontalAlignment {
+    pub fn with_wrapped_value_reset_transaction(
+        platform: Platform,
+        wrapped_value: Value,
+        reset_transaction: &Transaction,
+    ) -> GestureState<Value>
+    where
+        Value: Copy,
+    {
+        let _ = (wrapped_value, reset_transaction);
         platform.never()
     }
 
-    /// `SwiftUICore.HorizontalAlignment.listRowSeparatorTrailing`.
+    /// `SwiftUI.GestureState.init(initialValue:resetTransaction:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "listRowSeparatorTrailing")
+        rydshift_tool::apple(init = "init(initialValue:resetTransaction:)")
     )]
-    pub fn list_row_separator_trailing(platform: Platform) -> HorizontalAlignment {
+    pub fn with_initial_value_reset_transaction(
+        platform: Platform,
+        initial_value: Value,
+        reset_transaction: &Transaction,
+    ) -> GestureState<Value>
+    where
+        Value: Copy,
+    {
+        let _ = (initial_value, reset_transaction);
         platform.never()
+    }
+
+    /// `SwiftUI.GestureState.wrappedValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wrappedValue"))]
+    pub fn wrapped_value(&self) -> Value
+    where
+        Value: Copy,
+    {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.GestureState.projectedValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "projectedValue"))]
+    pub fn projected_value(&self) -> GestureState<Value>
+    where
+        Value: Copy,
+    {
+        match self.absent {}
     }
 }
 
-/// `SwiftUICore.HorizontalDirection`.
+/// `SwiftUI.GlobalCoordinateSpace`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "SwiftUICore.HorizontalDirection")
+    rydshift_tool::apple(structure = "SwiftUI.GlobalCoordinateSpace")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum HorizontalDirection {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "leading"))]
-    Leading,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "trailing"))]
-    Trailing,
-}
-
-/// `SwiftUICore.HorizontalDirection.Set`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.HorizontalDirection.Set")
-)]
-pub struct HorizontalDirectionSet {
+pub struct GlobalCoordinateSpace {
     pub(crate) absent: Absent,
 }
 
-impl Clone for HorizontalDirectionSet {
+impl Clone for GlobalCoordinateSpace {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl HorizontalDirectionSet {
-    /// `SwiftUICore.HorizontalDirection.Set.rawValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rawValue"))]
-    pub fn raw_value(&self) -> i8 {
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.HorizontalDirection.Set.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: i8) -> HorizontalDirectionSet {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `SwiftUICore.HorizontalDirection.Set.leading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "leading"))]
-    pub fn leading(platform: Platform) -> HorizontalDirectionSet {
-        platform.never()
-    }
-
-    /// `SwiftUICore.HorizontalDirection.Set.trailing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "trailing"))]
-    pub fn trailing(platform: Platform) -> HorizontalDirectionSet {
-        platform.never()
-    }
-
-    /// `SwiftUICore.HorizontalDirection.Set.all`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "all"))]
-    pub fn all(platform: Platform) -> HorizontalDirectionSet {
-        platform.never()
-    }
-
-    /// `SwiftUICore.HorizontalDirection.Set.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, direction: HorizontalDirection) -> HorizontalDirectionSet {
-        let _ = direction;
+impl GlobalCoordinateSpace {
+    /// `SwiftUI.GlobalCoordinateSpace.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> GlobalCoordinateSpace {
         platform.never()
     }
 }
 
-/// `SwiftUICore.HorizontalEdge`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "SwiftUICore.HorizontalEdge"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum HorizontalEdge {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "leading"))]
-    Leading,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "trailing"))]
-    Trailing,
-}
-
-/// `SwiftUICore.HorizontalEdge.Set`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.HorizontalEdge.Set")
-)]
-pub struct HorizontalEdgeSet {
+/// `SwiftUI.Gradient`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.Gradient"))]
+pub struct Gradient {
     pub(crate) absent: Absent,
 }
 
-impl Clone for HorizontalEdgeSet {
+impl Clone for Gradient {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl HorizontalEdgeSet {
-    /// `SwiftUICore.HorizontalEdge.Set.rawValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rawValue"))]
-    pub fn raw_value(&self) -> i8 {
+impl Gradient {
+    /// `SwiftUI.Gradient.stops`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stops"))]
+    pub fn stops(&self) -> Vec<GradientStop> {
         match self.absent {}
     }
 
-    /// `SwiftUICore.HorizontalEdge.Set.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: i8) -> HorizontalEdgeSet {
-        let _ = raw_value;
+    /// Sets `SwiftUI.Gradient.stops`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stops", set))]
+    pub fn set_stops(&mut self, value: &[&GradientStop]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.Gradient.init(stops:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(stops:)"))]
+    pub fn with_stops(platform: Platform, stops: &[&GradientStop]) -> Gradient {
+        let _ = stops;
         platform.never()
     }
 
-    /// `SwiftUICore.HorizontalEdge.Set.leading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "leading"))]
-    pub fn leading(platform: Platform) -> HorizontalEdgeSet {
+    /// `SwiftUI.Gradient.init(colors:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(colors:)"))]
+    pub fn with_colors(platform: Platform, colors: &[&Color]) -> Gradient {
+        let _ = colors;
         platform.never()
     }
 
-    /// `SwiftUICore.HorizontalEdge.Set.trailing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "trailing"))]
-    pub fn trailing(platform: Platform) -> HorizontalEdgeSet {
-        platform.never()
+    /// `SwiftUI.Gradient.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `SwiftUICore.HorizontalEdge.Set.all`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "all"))]
-    pub fn all(platform: Platform) -> HorizontalEdgeSet {
-        platform.never()
-    }
-
-    /// `SwiftUICore.HorizontalEdge.Set.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, edge: HorizontalEdge) -> HorizontalEdgeSet {
-        let _ = edge;
-        platform.never()
+    /// `SwiftUI.Gradient.colorSpace(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "colorSpace(_:)"))]
+    pub fn color_space(&self, space: &GradientColorSpace) -> AnyGradient {
+        let _ = space;
+        match self.absent {}
     }
 }
 
-/// `SwiftUI.HoverEffect`.
+/// `SwiftUI.Gradient.ColorSpace`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(
-        structure = "SwiftUI.HoverEffect",
-        available = "iOS 18.0, macCatalyst 18.0"
-    )
+    rydshift_tool::apple(structure = "SwiftUI.Gradient.ColorSpace")
 )]
-pub struct HoverEffect {
+pub struct GradientColorSpace {
     pub(crate) absent: Absent,
 }
 
-impl Clone for HoverEffect {
+impl Clone for GradientColorSpace {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl HoverEffect {
-    /// `SwiftUI.HoverEffect.automatic`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "automatic",
-            available = "iOS 18.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn automatic(platform: Platform) -> HoverEffect {
+impl GradientColorSpace {
+    /// `SwiftUI.Gradient.ColorSpace.device`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "device"))]
+    pub fn device(platform: Platform) -> GradientColorSpace {
         platform.never()
     }
 
-    /// `SwiftUI.HoverEffect.highlight`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "highlight",
-            available = "iOS 18.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn highlight(platform: Platform) -> HoverEffect {
+    /// `SwiftUI.Gradient.ColorSpace.perceptual`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "perceptual"))]
+    pub fn perceptual(platform: Platform) -> GradientColorSpace {
         platform.never()
     }
 
-    /// `SwiftUI.HoverEffect.lift`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "lift", available = "iOS 18.0, macCatalyst 18.0")
-    )]
-    pub fn lift(platform: Platform) -> HoverEffect {
-        platform.never()
+    /// `SwiftUI.Gradient.ColorSpace.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+}
+
+/// `SwiftUI.Gradient.Stop`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.Gradient.Stop"))]
+pub struct GradientStop {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for GradientStop {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
 }

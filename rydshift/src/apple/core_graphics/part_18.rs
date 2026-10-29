@@ -4,6 +4,24 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl CgPath {
+    /// `CoreGraphics.CGPath.copy(dashingWithPhase:lengths:transform:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "copy(dashingWithPhase:lengths:transform:)",
+            measured = "lengths"
+        )
+    )]
+    pub fn copy_dashing_with_phase_lengths_transform(
+        &self,
+        phase: f64,
+        lengths: &[f64],
+        transform: CgAffineTransform,
+    ) -> CgPath {
+        let _ = (phase, lengths, transform);
+        match self.absent {}
+    }
+
     /// `CoreGraphics.CGPath.copy(strokingWithWidth:lineCap:lineJoin:miterLimit:transform:)`.
     #[cfg_attr(
         rydshift,
@@ -89,16 +107,16 @@ impl CgPath {
         let _ = rule;
         match self.absent {}
     }
+}
 
+impl CgPath {
     /// `CoreGraphics.CGPath.flattened(threshold:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "flattened(threshold:)"))]
     pub fn flattened(&self, threshold: f64) -> CgPath {
         let _ = threshold;
         match self.absent {}
     }
-}
 
-impl CgPath {
     /// `CoreGraphics.CGPath.intersects(_:using:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "intersects(_:using:)"))]
     pub fn intersects(&self, other: &CgPath, rule: CgPathFillRule) -> bool {
@@ -207,20 +225,3 @@ impl CgPathElement {
 #[cfg_attr(rydshift, rydshift_tool::apple(raw = "CoreGraphics.CGPathElementType"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CgPathElementType(pub i32);
-
-impl CgPathElementType {
-    /// `CoreGraphics.CGPathElementType.moveToPoint`.
-    pub const MOVE_TO_POINT: CgPathElementType = CgPathElementType(0);
-
-    /// `CoreGraphics.CGPathElementType.addLineToPoint`.
-    pub const ADD_LINE_TO_POINT: CgPathElementType = CgPathElementType(1);
-
-    /// `CoreGraphics.CGPathElementType.addQuadCurveToPoint`.
-    pub const ADD_QUAD_CURVE_TO_POINT: CgPathElementType = CgPathElementType(2);
-
-    /// `CoreGraphics.CGPathElementType.addCurveToPoint`.
-    pub const ADD_CURVE_TO_POINT: CgPathElementType = CgPathElementType(3);
-
-    /// `CoreGraphics.CGPathElementType.closeSubpath`.
-    pub const CLOSE_SUBPATH: CgPathElementType = CgPathElementType(4);
-}

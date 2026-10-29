@@ -60,12 +60,6 @@ impl UiDragItem {
     pub fn set_needs_drop_preview_update(&self) {
         match self.absent {}
     }
-
-    /// `UIKit.UIDragItem.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiDragItem {
-        main.never()
-    }
 }
 
 /// `UIKit.UIDragPreview`.
@@ -153,12 +147,6 @@ impl UiDragPreview {
     pub fn parameters(&self) -> UiDragPreviewParameters {
         match self.absent {}
     }
-
-    /// `UIKit.UIDragPreview.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiDragPreview {
-        main.never()
-    }
 }
 
 /// `UIKit.UIDragPreviewParameters`.
@@ -205,5 +193,23 @@ impl UiDragPreviewParameters {
     pub fn identical(&self, other: &UiDragPreviewParameters) -> bool {
         let _ = other;
         match self.absent {}
+    }
+}
+
+impl UiDragPreviewParameters {
+    /// `UIKit.UIDragPreviewParameters.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiDragPreviewParameters {
+        main.never()
+    }
+
+    /// `UIKit.UIDragPreviewParameters.init(textLineRects:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textLineRects:)"))]
+    pub fn with_text_line_rects(
+        main: MainThread,
+        text_line_rects: &[&NsValue],
+    ) -> UiDragPreviewParameters {
+        let _ = text_line_rects;
+        main.never()
     }
 }

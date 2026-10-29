@@ -84,12 +84,6 @@ impl NsMeasurement {
         platform.never()
     }
 
-    /// `Foundation.NSMeasurement.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsMeasurement {
-        platform.never()
-    }
-
     /// `Foundation.NSMeasurement.encode(with:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
     pub fn encode(&self, coder: &NsCoder) {

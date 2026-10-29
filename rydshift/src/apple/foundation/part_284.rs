@@ -50,12 +50,6 @@ impl UnitAcceleration {
         let _ = coder;
         platform.never()
     }
-
-    /// `Foundation.UnitAcceleration.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UnitAcceleration {
-        platform.never()
-    }
 }
 
 /// `Foundation.UnitAngle`.
@@ -175,10 +169,49 @@ impl UnitAngle {
     }
 }
 
-impl UnitAngle {
-    /// `Foundation.UnitAngle.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UnitAngle {
-        platform.never()
+/// `Foundation.UnitArea`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitArea"))]
+pub struct UnitArea {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UnitArea {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UnitArea {
+    /// The value as a `Foundation.Dimension`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_dimension(&self) -> Dimension {
+        match self.absent {}
+    }
+
+    /// The value as a `Foundation.Unit`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_unit(&self) -> Unit {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.UnitArea`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UnitArea> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UnitArea) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

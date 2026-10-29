@@ -3,206 +3,211 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTableView {
-    /// `UIKit.UITableView.dragInteractionEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dragInteractionEnabled"))]
-    pub fn drag_interaction_enabled(&self) -> bool {
+impl UiTableViewCell {
+    /// `UIKit.UITableViewCell.multipleSelectionBackgroundView`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "multipleSelectionBackgroundView")
+    )]
+    pub fn multiple_selection_background_view(&self) -> Option<UiView> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableView.dragInteractionEnabled`.
+    /// Sets `UIKit.UITableViewCell.multipleSelectionBackgroundView`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "dragInteractionEnabled", set)
+        rydshift_tool::apple(property = "multipleSelectionBackgroundView", set)
     )]
-    pub fn set_drag_interaction_enabled(&self, value: bool) {
+    pub fn set_multiple_selection_background_view(&self, value: Option<&UiView>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.hasActiveDrag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasActiveDrag"))]
-    pub fn has_active_drag(&self) -> bool {
+    /// `UIKit.UITableViewCell.reuseIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "reuseIdentifier"))]
+    pub fn reuse_identifier(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.hasActiveDrop`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasActiveDrop"))]
-    pub fn has_active_drop(&self) -> bool {
+    /// `UIKit.UITableViewCell.prepareForReuse()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepareForReuse()"))]
+    pub fn prepare_for_reuse(&self) {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.contentHuggingElements`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentHuggingElements"))]
-    pub fn content_hugging_elements(&self) -> UiTableViewContentHuggingElements {
+    /// `UIKit.UITableViewCell.selectionStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionStyle"))]
+    pub fn selection_style(&self) -> UiTableViewCellSelectionStyle {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableView.contentHuggingElements`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "contentHuggingElements", set)
-    )]
-    pub fn set_content_hugging_elements(&self, value: UiTableViewContentHuggingElements) {
+    /// Sets `UIKit.UITableViewCell.selectionStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionStyle", set))]
+    pub fn set_selection_style(&self, value: UiTableViewCellSelectionStyle) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.indexSearch`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "indexSearch"))]
-    pub fn index_search(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `UIKit.UITableView.automaticDimension`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automaticDimension"))]
-    pub fn automatic_dimension(main: MainThread) -> f64 {
-        main.never()
-    }
-
-    /// `UIKit.UITableView.selectionDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "selectionDidChangeNotification")
-    )]
-    pub fn selection_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UITableView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiTableView {
-        let _ = frame;
-        main.never()
-    }
-}
-
-impl UiTableView {
-    /// `UIKit.UITableView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTableView {
-        main.never()
-    }
-
-    /// `UIKit.UITableView.presentationSectionIndex(forDataSourceSectionIndex:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentationSectionIndex(forDataSourceSectionIndex:)")
-    )]
-    pub fn presentation_section_index(&self, data_source_section_index: isize) -> isize {
-        let _ = data_source_section_index;
+    /// `UIKit.UITableViewCell.isSelected`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected"))]
+    pub fn is_selected(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.dataSourceSectionIndex(forPresentationSectionIndex:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "dataSourceSectionIndex(forPresentationSectionIndex:)")
-    )]
-    pub fn data_source_section_index(&self, presentation_section_index: isize) -> isize {
-        let _ = presentation_section_index;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.presentationIndexPath(forDataSourceIndexPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentationIndexPath(forDataSourceIndexPath:)")
-    )]
-    pub fn presentation_index_path(
-        &self,
-        data_source_index_path: Option<&IndexPath>,
-    ) -> Option<IndexPath> {
-        let _ = data_source_index_path;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.dataSourceIndexPath(forPresentationIndexPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "dataSourceIndexPath(forPresentationIndexPath:)")
-    )]
-    pub fn data_source_index_path(
-        &self,
-        presentation_index_path: Option<&IndexPath>,
-    ) -> Option<IndexPath> {
-        let _ = presentation_index_path;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.performUsingPresentationValues(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "performUsingPresentationValues(_:)", callback = "during")
-    )]
-    pub fn perform_using_presentation_values(&self, actions_to_translate: Box<dyn FnMut()>) {
-        let _ = actions_to_translate;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.isSpringLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded"))]
-    pub fn is_spring_loaded(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.isSpringLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded", set))]
-    pub fn set_is_spring_loaded(&self, value: bool) {
+    /// Sets `UIKit.UITableViewCell.isSelected`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected", set))]
+    pub fn set_is_selected(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
-}
 
-/// `UIKit.UITableViewCell`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UITableViewCell", main_actor)
-)]
-pub struct UiTableViewCell {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
+    /// `UIKit.UITableViewCell.isHighlighted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted"))]
+    pub fn is_highlighted(&self) -> bool {
+        match self.absent {}
+    }
 
-impl Clone for UiTableViewCell {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// Sets `UIKit.UITableViewCell.isHighlighted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted", set))]
+    pub fn set_is_highlighted(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
 impl UiTableViewCell {
-    /// The value as a `UIKit.UIView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view(&self) -> UiView {
+    /// `UIKit.UITableViewCell.setSelected(_:animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSelected(_:animated:)"))]
+    pub fn set_selected(&self, selected: bool, animated: bool) {
+        let _ = (selected, animated);
         match self.absent {}
     }
 
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
+    /// `UIKit.UITableViewCell.setHighlighted(_:animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setHighlighted(_:animated:)"))]
+    pub fn set_highlighted(&self, highlighted: bool, animated: bool) {
+        let _ = (highlighted, animated);
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `UIKit.UITableViewCell.editingStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editingStyle"))]
+    pub fn editing_style(&self) -> UiTableViewCellEditingStyle {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UITableViewCell`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTableViewCell> {
-        let _ = object;
-        None
+    /// `UIKit.UITableViewCell.showsReorderControl`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsReorderControl"))]
+    pub fn shows_reorder_control(&self) -> bool {
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTableViewCell) -> bool {
-        let _ = other;
+    /// Sets `UIKit.UITableViewCell.showsReorderControl`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsReorderControl", set))]
+    pub fn set_shows_reorder_control(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewCell.shouldIndentWhileEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldIndentWhileEditing"))]
+    pub fn should_indent_while_editing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableViewCell.shouldIndentWhileEditing`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "shouldIndentWhileEditing", set)
+    )]
+    pub fn set_should_indent_while_editing(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewCell.accessoryType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryType"))]
+    pub fn accessory_type(&self) -> UiTableViewCellAccessoryType {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableViewCell.accessoryType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryType", set))]
+    pub fn set_accessory_type(&self, value: UiTableViewCellAccessoryType) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewCell.accessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView"))]
+    pub fn accessory_view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+}
+
+impl UiTableViewCell {
+    /// Sets `UIKit.UITableViewCell.accessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView", set))]
+    pub fn set_accessory_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewCell.editingAccessoryType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editingAccessoryType"))]
+    pub fn editing_accessory_type(&self) -> UiTableViewCellAccessoryType {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableViewCell.editingAccessoryType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editingAccessoryType", set))]
+    pub fn set_editing_accessory_type(&self, value: UiTableViewCellAccessoryType) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewCell.editingAccessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editingAccessoryView"))]
+    pub fn editing_accessory_view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableViewCell.editingAccessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editingAccessoryView", set))]
+    pub fn set_editing_accessory_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewCell.indentationLevel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indentationLevel"))]
+    pub fn indentation_level(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableViewCell.indentationLevel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indentationLevel", set))]
+    pub fn set_indentation_level(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewCell.indentationWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indentationWidth"))]
+    pub fn indentation_width(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableViewCell.indentationWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indentationWidth", set))]
+    pub fn set_indentation_width(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewCell.separatorInset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorInset"))]
+    pub fn separator_inset(&self) -> UiEdgeInsets {
         match self.absent {}
     }
 }

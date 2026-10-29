@@ -208,10 +208,4 @@ impl UiViewControllerTransitionZoomSourceViewProviderContext {
     pub fn zoomed_view_controller(&self) -> UiViewController {
         match self.absent {}
     }
-
-    /// `UIKit.UIViewController.Transition.ZoomSourceViewProviderContext.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiViewControllerTransitionZoomSourceViewProviderContext {
-        main.never()
-    }
 }

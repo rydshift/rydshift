@@ -2,7 +2,7 @@
 // An Objective-C symbol's graph says only its own platform's availability, so a platform has a
 // symbol where its own graph has it, since what that graph says; Mac Catalyst has what iOS has
 // where it says nothing of its own.
-import type { Availability as Said, Fragment, Graph, Parameter, Symbol, Version } from "./graph.ts";
+import type { Availability as Said, Constraint, Fragment, Generics, Graph, Parameter, Symbol, Version } from "./graph.ts";
 import { PLATFORMS, type Platform } from "./inputs.ts";
 
 export type Since = { readonly kind: "always" } | { readonly kind: "version"; readonly version: Version } | { readonly kind: "never" };
@@ -25,7 +25,10 @@ export type Declaration = {
 	readonly availability: Availability;
 	/** Whether any platform deprecates it, or Swift renamed it. */
 	readonly deprecated: boolean;
+	/** Whether it is generic beyond what it is a member of: a parameter or a constraint of its own. */
 	readonly generic: boolean;
+	/** Its generic parameters and constraints, with those of what it is in. */
+	readonly generics: Generics;
 	readonly access: string;
 	/** Where the graphs first list it: a structure's fields are listed as it declares them. */
 	readonly order: number;
@@ -41,6 +44,8 @@ export type Model = {
 	readonly superclasses: ReadonlyMap<string, string>;
 	/** What each type conforms to. */
 	readonly conformances: ReadonlyMap<string, ReadonlySet<string>>;
+	/** What a type's conformance holds its parameters to, by `conditionKey`, where it does. */
+	readonly conditions: ReadonlyMap<string, readonly Constraint[]>;
 	/** The requirements of protocols, which a conforming type has: not what an extension adds. */
 	readonly requirements: ReadonlySet<string>;
 	/** The requirements a conforming type may leave out: Objective-C's `@optional`. */
@@ -107,6 +112,7 @@ export function buildModel(graphs: ReadonlyMap<Platform, readonly Graph[]>): Mod
 	const members = new Map<string, string[]>();
 	const superclasses = new Map<string, string>();
 	const conformances = new Map<string, Set<string>>();
+	const conditions = new Map<string, readonly Constraint[]>();
 	const requirements = new Set<string>();
 	const optional = new Set<string>();
 	for (const platform of PLATFORMS) {
@@ -136,6 +142,7 @@ export function buildModel(graphs: ReadonlyMap<Platform, readonly Graph[]>): Mod
 						break;
 					case "conformsTo":
 						conformances.set(relation.source, new Set([...(conformances.get(relation.source) ?? []), relation.target]));
+						if (named.constraints.length > 0) conditions.set(conditionKey(relation.source, relation.target), named.constraints);
 						break;
 				}
 			}
@@ -158,20 +165,56 @@ export function buildModel(graphs: ReadonlyMap<Platform, readonly Graph[]>): Mod
 			returns: symbol.returns,
 			availability: { macos: availability.macos ?? NEVER, ios: availability.ios ?? NEVER, catalyst: availability.catalyst ?? NEVER },
 			deprecated: [...on.values()].some(deprecated),
-			generic: symbol.generic,
+			generic: ownGenerics(symbol.generics, seen.get(parents.get(precise) ?? "")?.symbol.generics ?? null),
+			generics: symbol.generics,
 			access: symbol.access,
 			order: declarations.size,
 		});
 	}
-	return { declarations, parents, members, superclasses, conformances, requirements, optional };
+	return { declarations, parents, members, superclasses, conformances, conditions, requirements, optional };
+}
+
+/** The key of the conformance of `type` to `protocol` in a model's conditions. */
+export function conditionKey(type: string, protocol: string): string {
+	return `${type} ${protocol}`;
+}
+
+/** Whether `generics`, a declaration's, has a parameter or a constraint that `parent`'s, those of
+ * what it is a member of, have not. */
+function ownGenerics(generics: Generics, parent: Generics | null): boolean {
+	const parameters = new Set(parent?.parameters.map((parameter) => parameter.name) ?? []);
+	const constraint = (said: Generics["constraints"][number]) => `${said.kind} ${said.lhs} ${said.rhs}`;
+	const constraints = new Set(parent?.constraints.map(constraint) ?? []);
+	return generics.parameters.some((parameter) => !parameters.has(parameter.name)) || generics.constraints.some((said) => !constraints.has(constraint(said)));
 }
 
 /** The identifier of Swift's `MainActor`, which an isolated declaration's attribute names. */
 const MAIN_ACTOR = "s:ScM";
 
+/** The generics `declaration` is read in: its own, with those of what it is a member of, which a
+ * member whose graph says nothing of them is in too. */
+export function genericsIn(model: Model, declaration: Declaration): Generics {
+	const parent = model.parents.get(declaration.precise);
+	const owner = parent === undefined ? undefined : model.declarations.get(parent);
+	if (owner === undefined) return declaration.generics;
+	const outer = genericsIn(model, owner);
+	const names = new Set(declaration.generics.parameters.map((parameter) => parameter.name));
+	const said = new Set(declaration.generics.constraints.map((constraint) => `${constraint.kind} ${constraint.lhs} ${constraint.rhs}`));
+	return {
+		parameters: [...outer.parameters.filter((parameter) => !names.has(parameter.name)), ...declaration.generics.parameters],
+		constraints: [...outer.constraints.filter((constraint) => !said.has(`${constraint.kind} ${constraint.lhs} ${constraint.rhs}`)), ...declaration.generics.constraints],
+	};
+}
+
+/** Whether a declaration's fragments say it is `nonisolated`, which the graphs write as a keyword
+ * of some declarations and an attribute of others. */
+export function isNonisolated(fragments: readonly Fragment[]): boolean {
+	return fragments.some((fragment) => (fragment.kind === "keyword" || fragment.kind === "attribute") && fragment.spelling === "nonisolated");
+}
+
 /** Whether `declaration` is the main actor's, as its own fragments say, or its type's is. */
 export function isMainActor(model: Model, declaration: Declaration): boolean {
-	if (declaration.fragments.some((fragment) => fragment.kind === "keyword" && fragment.spelling === "nonisolated")) return false;
+	if (isNonisolated(declaration.fragments)) return false;
 	if (declaration.fragments.some((fragment) => fragment.precise === MAIN_ACTOR)) return true;
 	const parent = model.parents.get(declaration.precise);
 	const owner = parent === undefined ? undefined : model.declarations.get(parent);

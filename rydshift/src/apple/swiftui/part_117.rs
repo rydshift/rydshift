@@ -3,210 +3,205 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl ViewAlignedScrollTargetBehaviorLimitBehavior {
-    /// `SwiftUI.ViewAlignedScrollTargetBehavior.LimitBehavior.automatic`.
+impl SpringLoadingBehavior {
+    /// `SwiftUI.SpringLoadingBehavior.automatic`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automatic"))]
-    pub fn automatic(platform: Platform) -> ViewAlignedScrollTargetBehaviorLimitBehavior {
+    pub fn automatic(platform: Platform) -> SpringLoadingBehavior {
         platform.never()
     }
 
-    /// `SwiftUI.ViewAlignedScrollTargetBehavior.LimitBehavior.always`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "always"))]
-    pub fn always(platform: Platform) -> ViewAlignedScrollTargetBehaviorLimitBehavior {
+    /// `SwiftUI.SpringLoadingBehavior.enabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "enabled"))]
+    pub fn enabled(platform: Platform) -> SpringLoadingBehavior {
         platform.never()
     }
 
-    /// `SwiftUI.ViewAlignedScrollTargetBehavior.LimitBehavior.alwaysByFew`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "alwaysByFew"))]
-    pub fn always_by_few(platform: Platform) -> ViewAlignedScrollTargetBehaviorLimitBehavior {
+    /// `SwiftUI.SpringLoadingBehavior.disabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "disabled"))]
+    pub fn disabled(platform: Platform) -> SpringLoadingBehavior {
         platform.never()
     }
 
-    /// `SwiftUI.ViewAlignedScrollTargetBehavior.LimitBehavior.alwaysByOne`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "alwaysByOne"))]
-    pub fn always_by_one(platform: Platform) -> ViewAlignedScrollTargetBehaviorLimitBehavior {
-        platform.never()
-    }
-
-    /// `SwiftUI.ViewAlignedScrollTargetBehavior.LimitBehavior.never`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "never"))]
-    pub fn never_(platform: Platform) -> ViewAlignedScrollTargetBehaviorLimitBehavior {
-        platform.never()
-    }
-}
-
-/// `SwiftUICore.ViewBuilder`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUICore.ViewBuilder"))]
-pub struct ViewBuilder {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for ViewBuilder {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `SwiftUI.SpringLoadingBehavior.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 }
 
-impl ViewBuilder {
-    /// `SwiftUICore.ViewBuilder.buildBlock()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "buildBlock()"))]
-    pub fn build_block(platform: Platform) -> EmptyView {
-        platform.never()
-    }
-}
-
-/// `SwiftUICore.ViewDimensions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.ViewDimensions")
-)]
-pub struct ViewDimensions {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for ViewDimensions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl ViewDimensions {
-    /// `SwiftUICore.ViewDimensions.width`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "width"))]
-    pub fn width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ViewDimensions.height`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "height"))]
-    pub fn height(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ViewDimensions.subscript(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(subscript = "subscript(_:)"))]
-    pub fn get_horizontal_alignment(&self, guide: &HorizontalAlignment) -> f64 {
-        let _ = guide;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ViewDimensions.subscript(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(subscript = "subscript(_:)"))]
-    pub fn get_vertical_alignment(&self, guide: &VerticalAlignment) -> f64 {
-        let _ = guide;
-        match self.absent {}
-    }
-}
-
-/// `SwiftUICore.ViewSpacing`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUICore.ViewSpacing"))]
-pub struct ViewSpacing {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for ViewSpacing {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl ViewSpacing {
-    /// `SwiftUICore.ViewSpacing.zero`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zero"))]
-    pub fn zero(platform: Platform) -> ViewSpacing {
-        platform.never()
-    }
-
-    /// `SwiftUICore.ViewSpacing.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> ViewSpacing {
-        platform.never()
-    }
-
-    /// `SwiftUICore.ViewSpacing.formUnion(_:edges:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formUnion(_:edges:)"))]
-    pub fn form_union(&mut self, other: &ViewSpacing, edges: &EdgeSet) {
-        let _ = (other, edges);
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ViewSpacing.union(_:edges:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "union(_:edges:)"))]
-    pub fn union_(&self, other: &ViewSpacing, edges: &EdgeSet) -> ViewSpacing {
-        let _ = (other, edges);
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ViewSpacing.distance(to:along:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "distance(to:along:)"))]
-    pub fn distance(&self, next: &ViewSpacing, axis: Axis) -> f64 {
-        let _ = (next, axis);
-        match self.absent {}
-    }
-}
-
-/// `SwiftUICore.Visibility`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "SwiftUICore.Visibility"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum Visibility {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
-    Automatic,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "visible"))]
-    Visible,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "hidden"))]
-    Hidden,
-}
-
-/// `SwiftUI.WheelDatePickerStyle`.
+/// `SwiftUI.SquareBorderTextFieldStyle`.
 #[cfg_attr(
     rydshift,
     rydshift_tool::apple(
-        structure = "SwiftUI.WheelDatePickerStyle",
-        available = "iOS 18.0, macCatalyst 18.0"
+        structure = "SwiftUI.SquareBorderTextFieldStyle",
+        available = "macOS 15.0"
     )
 )]
-pub struct WheelDatePickerStyle {
+pub struct SquareBorderTextFieldStyle {
     pub(crate) absent: Absent,
 }
 
-impl Clone for WheelDatePickerStyle {
+impl Clone for SquareBorderTextFieldStyle {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl WheelDatePickerStyle {
-    /// `SwiftUI.WheelDatePickerStyle.init()`.
+impl SquareBorderTextFieldStyle {
+    /// `SwiftUI.SquareBorderTextFieldStyle.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
+    )]
+    pub fn new(platform: Platform) -> SquareBorderTextFieldStyle {
+        platform.never()
+    }
+}
+
+/// `SwiftUI.State`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.State"))]
+pub struct State<Value> {
+    pub(crate) absent: Absent,
+    value: PhantomData<Value>,
+}
+
+impl<Value> Clone for State<Value> {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.value;
+        match self.absent {}
+    }
+}
+
+impl<Value> State<Value> {
+    /// `SwiftUI.State.init(wrappedValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(wrappedValue:)"))]
+    pub fn with_wrapped_value(platform: Platform, value: Value) -> State<Value>
+    where
+        Value: Copy,
+    {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `SwiftUI.State.init(initialValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(initialValue:)"))]
+    pub fn with_initial_value(platform: Platform, value: Value) -> State<Value>
+    where
+        Value: Copy,
+    {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `SwiftUI.State.wrappedValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wrappedValue"))]
+    pub fn wrapped_value(&self) -> Value
+    where
+        Value: Copy,
+    {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.State.wrappedValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wrappedValue", set))]
+    pub fn set_wrapped_value(&self, value: Value)
+    where
+        Value: Copy,
+    {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.State.projectedValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "projectedValue"))]
+    pub fn projected_value(&self) -> Binding<Value>
+    where
+        Value: Copy,
+    {
+        match self.absent {}
+    }
+}
+
+/// `SwiftUI.Stepper`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.Stepper"))]
+pub struct Stepper<Label: View> {
+    pub(crate) absent: Absent,
+    label: PhantomData<Label>,
+}
+
+impl<Label: View> Clone for Stepper<Label> {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.label;
+        match self.absent {}
+    }
+}
+
+/// The platform's own conformance of `SwiftUI.Stepper` to `SwiftUI.View`.
+impl<Label: View> View for Stepper<Label> {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = (self.absent, self.label);
+        main.never::<SomeView>()
+    }
+}
+
+/// `SwiftUI.StepperFieldDatePickerStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        structure = "SwiftUI.StepperFieldDatePickerStyle",
+        available = "macOS 15.0"
+    )
+)]
+pub struct StepperFieldDatePickerStyle {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for StepperFieldDatePickerStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl StepperFieldDatePickerStyle {
+    /// `SwiftUI.StepperFieldDatePickerStyle.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
+    )]
+    pub fn new(platform: Platform) -> StepperFieldDatePickerStyle {
+        platform.never()
+    }
+
+    /// `SwiftUI.StepperFieldDatePickerStyle.makeBody(configuration:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            init = "init()",
+            method = "makeBody(configuration:)",
             main_actor,
-            available = "iOS 18.0, macCatalyst 18.0"
+            available = "macOS 15.0"
         )
     )]
-    pub fn new(main: MainThread) -> WheelDatePickerStyle {
+    pub fn make_body(
+        &self,
+        main: MainThread,
+        configuration: &DatePickerStyleConfiguration,
+    ) -> SomeView {
+        let _ = configuration;
         main.never()
     }
 }
 
-/// `SwiftUI.WheelPickerStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        structure = "SwiftUI.WheelPickerStyle",
-        available = "iOS 18.0, macCatalyst 18.0"
-    )
-)]
-pub struct WheelPickerStyle {
+/// `SwiftUI.StrokeStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.StrokeStyle"))]
+pub struct StrokeStyle {
     pub(crate) absent: Absent,
 }
 
-impl Clone for WheelPickerStyle {
+impl Clone for StrokeStyle {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}

@@ -22,12 +22,6 @@ impl UiScreenshotService {
     pub fn window_scene(&self) -> Option<UiWindowScene> {
         match self.absent {}
     }
-
-    /// `UIKit.UIScreenshotService.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiScreenshotService {
-        main.never()
-    }
 }
 
 /// `any UIKit.UIScreenshotServiceDelegate`.
@@ -148,12 +142,6 @@ impl UiScribbleInteraction {
         rydshift_tool::apple(static_property = "isPencilInputExpected")
     )]
     pub fn is_pencil_input_expected(main: MainThread) -> bool {
-        main.never()
-    }
-
-    /// `UIKit.UIScribbleInteraction.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiScribbleInteraction {
         main.never()
     }
 

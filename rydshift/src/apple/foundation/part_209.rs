@@ -106,17 +106,6 @@ impl NsScriptCommandDescription {
         match self.absent {}
     }
 
-    /// `Foundation.NSScriptCommandDescription.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn new(platform: Platform) -> NsScriptCommandDescription {
-        platform.never()
-    }
-}
-
-impl NsScriptCommandDescription {
     /// `Foundation.NSScriptCommandDescription.encode(with:)`.
     #[cfg_attr(
         rydshift,
@@ -189,5 +178,46 @@ impl NsScriptExecutionContext {
     )]
     pub fn new(platform: Platform) -> NsScriptExecutionContext {
         platform.never()
+    }
+}
+
+/// `Foundation.NSScriptObjectSpecifier`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        class = "Foundation.NSScriptObjectSpecifier",
+        available = "macOS 15.0, macCatalyst 18.0"
+    )
+)]
+pub struct NsScriptObjectSpecifier {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsScriptObjectSpecifier {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsScriptObjectSpecifier {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.NSScriptObjectSpecifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsScriptObjectSpecifier> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsScriptObjectSpecifier) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

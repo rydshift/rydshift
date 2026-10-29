@@ -3,188 +3,176 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextSearchOptionsWordMatchMethod {
-    /// `UIKit.UITextSearchOptions.WordMatchMethod.contains`.
-    pub const CONTAINS: UiTextSearchOptionsWordMatchMethod = UiTextSearchOptionsWordMatchMethod(0);
-
-    /// `UIKit.UITextSearchOptions.WordMatchMethod.startsWith`.
-    pub const STARTS_WITH: UiTextSearchOptionsWordMatchMethod =
-        UiTextSearchOptionsWordMatchMethod(1);
-
-    /// `UIKit.UITextSearchOptions.WordMatchMethod.fullWord`.
-    pub const FULL_WORD: UiTextSearchOptionsWordMatchMethod = UiTextSearchOptionsWordMatchMethod(2);
-}
-
-/// `UIKit.UITextSearchingFindSession`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UITextSearchingFindSession", main_actor)
-)]
-pub struct UiTextSearchingFindSession {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiTextSearchingFindSession {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiTextSearchingFindSession {
-    /// The value as a `UIKit.UIFindSession`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_find_session(&self) -> UiFindSession {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UITextSearchingFindSession`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextSearchingFindSession> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextSearchingFindSession) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiTextSearchingFindSession {
-    /// `UIKit.UITextSearchingFindSession.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTextSearchingFindSession {
-        main.never()
-    }
-}
-
-/// `UIKit.UITextSelectionDisplayInteraction`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UITextSelectionDisplayInteraction", main_actor)
-)]
-pub struct UiTextSelectionDisplayInteraction {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiTextSelectionDisplayInteraction {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiTextSelectionDisplayInteraction {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UITextSelectionDisplayInteraction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextSelectionDisplayInteraction> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextSelectionDisplayInteraction) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiTextSelectionDisplayInteraction {
-    /// `UIKit.UITextSelectionDisplayInteraction.isActivated`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isActivated"))]
-    pub fn is_activated(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextSelectionDisplayInteraction.isActivated`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isActivated", set))]
-    pub fn set_is_activated(&self, value: bool) {
+impl UiTextView {
+    /// Sets `UIKit.UITextView.usesStandardTextScaling`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "usesStandardTextScaling", set)
+    )]
+    pub fn set_uses_standard_text_scaling(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextSelectionDisplayInteraction.textInput`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textInput"))]
-    pub fn text_input(&self) -> Option<AnyUiTextInput> {
+    /// `UIKit.UITextView.findInteraction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "findInteraction"))]
+    pub fn find_interaction(&self) -> Option<UiFindInteraction> {
         match self.absent {}
     }
 
-    /// `UIKit.UITextSelectionDisplayInteraction.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyUiTextSelectionDisplayInteractionDelegate> {
+    /// `UIKit.UITextView.isFindInteractionEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFindInteractionEnabled"))]
+    pub fn is_find_interaction_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UITextSelectionDisplayInteraction.init(textInput:delegate:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textInput:delegate:)"))]
-    pub fn with_text_input_delegate(
-        main: MainThread,
-        text_input: &AnyUiTextInput,
-        delegate: &AnyUiTextSelectionDisplayInteractionDelegate,
-    ) -> UiTextSelectionDisplayInteraction {
-        let _ = (text_input, delegate);
-        main.never()
-    }
-
-    /// `UIKit.UITextSelectionDisplayInteraction.layoutManagedSubviews()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layoutManagedSubviews()"))]
-    pub fn layout_managed_subviews(&self) {
+    /// Sets `UIKit.UITextView.isFindInteractionEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isFindInteractionEnabled", set)
+    )]
+    pub fn set_is_find_interaction_enabled(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextSelectionDisplayInteraction.setNeedsSelectionUpdate()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNeedsSelectionUpdate()"))]
-    pub fn set_needs_selection_update(&self) {
+    /// `UIKit.UITextView.borderStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "borderStyle"))]
+    pub fn border_style(&self) -> UiTextViewBorderStyle {
         match self.absent {}
     }
 
-    /// `UIKit.UITextSelectionDisplayInteraction.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTextSelectionDisplayInteraction {
-        main.never()
-    }
-
-    /// `UIKit.UITextSelectionDisplayInteraction.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
-    pub fn view(&self) -> Option<UiView> {
+    /// Sets `UIKit.UITextView.borderStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "borderStyle", set))]
+    pub fn set_border_style(&self, value: UiTextViewBorderStyle) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextSelectionDisplayInteraction.willMove(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(to:)"))]
-    pub fn will_move(&self, view: Option<&UiView>) {
-        let _ = view;
+    /// `UIKit.UITextView.drawTextHighlightBackground(for:origin:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "drawTextHighlightBackground(for:origin:)")
+    )]
+    pub fn draw_text_highlight_background(&self, text_range: &NsTextRange, origin: CgPoint) {
+        let _ = (text_range, origin);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.isWritingToolsActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isWritingToolsActive"))]
+    pub fn is_writing_tools_active(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.writingToolsBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior"))]
+    pub fn writing_tools_behavior(&self) -> UiWritingToolsBehavior {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.writingToolsBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior", set))]
+    pub fn set_writing_tools_behavior(&self, value: UiWritingToolsBehavior) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl UiTextSelectionDisplayInteraction {
-    /// `UIKit.UITextSelectionDisplayInteraction.didMove(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMove(to:)"))]
-    pub fn did_move(&self, view: Option<&UiView>) {
-        let _ = view;
+impl UiTextView {
+    /// `UIKit.UITextView.allowedWritingToolsResultOptions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowedWritingToolsResultOptions")
+    )]
+    pub fn allowed_writing_tools_result_options(&self) -> UiWritingToolsResultOptions {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.allowedWritingToolsResultOptions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowedWritingToolsResultOptions", set)
+    )]
+    pub fn set_allowed_writing_tools_result_options(&self, value: UiWritingToolsResultOptions) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.textFormattingConfiguration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "textFormattingConfiguration", available = "iOS 18.0")
+    )]
+    pub fn text_formatting_configuration(
+        &self,
+    ) -> Option<UiTextFormattingViewControllerConfiguration> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.textFormattingConfiguration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "textFormattingConfiguration",
+            set,
+            available = "iOS 18.0"
+        )
+    )]
+    pub fn set_text_formatting_configuration(
+        &self,
+        value: Option<&UiTextFormattingViewControllerConfiguration>,
+    ) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.textDidBeginEditingNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textDidBeginEditingNotification", nonisolated)
+    )]
+    pub fn text_did_begin_editing_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `UIKit.UITextView.textDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textDidChangeNotification", nonisolated)
+    )]
+    pub fn text_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `UIKit.UITextView.textDidEndEditingNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textDidEndEditingNotification", nonisolated)
+    )]
+    pub fn text_did_end_editing_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `UIKit.UITextView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiTextView {
+        let _ = frame;
+        main.never()
+    }
+
+    /// `UIKit.UITextView.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTextView {
+        main.never()
+    }
+
+    /// `UIKit.UITextView.adjustsFontForContentSizeCategory`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "adjustsFontForContentSizeCategory")
+    )]
+    pub fn adjusts_font_for_content_size_category(&self) -> bool {
         match self.absent {}
     }
 }

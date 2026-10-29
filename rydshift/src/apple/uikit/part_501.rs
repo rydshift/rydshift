@@ -3,128 +3,91 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiViewPropertyAnimator {
-    /// `UIKit.UIViewPropertyAnimator.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiViewPropertyAnimator {
+impl UiWindowScene {
+    /// `UIKit.UIWindowScene.keyWindow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyWindow"))]
+    pub fn key_window(&self) -> Option<UiWindow> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIWindowScene.activityItemsConfigurationSource`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "activityItemsConfigurationSource")
+    )]
+    pub fn activity_items_configuration_source(
+        &self,
+    ) -> Option<AnyUiActivityItemsConfigurationProviding> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIWindowScene.activityItemsConfigurationSource`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "activityItemsConfigurationSource", set)
+    )]
+    pub fn set_activity_items_configuration_source(
+        &self,
+        value: Option<&AnyUiActivityItemsConfigurationProviding>,
+    ) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIWindowScene.windowingBehaviors`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windowingBehaviors"))]
+    pub fn windowing_behaviors(&self) -> Option<UiSceneWindowingBehaviors> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIWindowScene.isFullScreen`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFullScreen"))]
+    pub fn is_full_screen(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIWindowScene.focusSystem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusSystem"))]
+    pub fn focus_system(&self) -> Option<UiFocusSystem> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIWindowScene.titlebar`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "titlebar", available = "macCatalyst 18.0")
+    )]
+    pub fn titlebar(&self) -> Option<UiTitlebar> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIWindowScene.init(session:connectionOptions:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(session:connectionOptions:)")
+    )]
+    pub fn with_session_connection_options(
+        main: MainThread,
+        session: &UiSceneSession,
+        connection_options: &UiSceneConnectionOptions,
+    ) -> UiWindowScene {
+        let _ = (session, connection_options);
         main.never()
     }
-
-    /// `UIKit.UIViewPropertyAnimator.state`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
-    pub fn state(&self) -> UiViewAnimatingState {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.isRunning`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRunning"))]
-    pub fn is_running(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.isReversed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isReversed"))]
-    pub fn is_reversed(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewPropertyAnimator.isReversed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isReversed", set))]
-    pub fn set_is_reversed(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.fractionComplete`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fractionComplete"))]
-    pub fn fraction_complete(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewPropertyAnimator.fractionComplete`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fractionComplete", set))]
-    pub fn set_fraction_complete(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.startAnimation()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startAnimation()"))]
-    pub fn start_animation(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.startAnimation(afterDelay:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startAnimation(afterDelay:)"))]
-    pub fn start_animation_after_delay(&self, delay: f64) {
-        let _ = delay;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.pauseAnimation()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pauseAnimation()"))]
-    pub fn pause_animation(&self) {
-        match self.absent {}
-    }
 }
 
-impl UiViewPropertyAnimator {
-    /// `UIKit.UIViewPropertyAnimator.stopAnimation(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stopAnimation(_:)"))]
-    pub fn stop_animation(&self, without_finishing: bool) {
-        let _ = without_finishing;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.finishAnimation(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "finishAnimation(at:)"))]
-    pub fn finish_animation(&self, final_position: UiViewAnimatingPosition) {
-        let _ = final_position;
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIView.SystemAnimation`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIView.SystemAnimation"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiViewSystemAnimation(pub usize);
-
-impl UiViewSystemAnimation {
-    /// `UIKit.UIView.SystemAnimation.delete`.
-    pub const DELETE: UiViewSystemAnimation = UiViewSystemAnimation(0);
-}
-
-/// `UIKit.UIView.TintAdjustmentMode`.
+/// `UIKit.UIWindowScene.ActivationAction`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIView.TintAdjustmentMode")
+    rydshift_tool::apple(class = "UIKit.UIWindowScene.ActivationAction", main_actor)
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiViewTintAdjustmentMode(pub isize);
-
-impl UiViewTintAdjustmentMode {
-    /// `UIKit.UIView.TintAdjustmentMode.automatic`.
-    pub const AUTOMATIC: UiViewTintAdjustmentMode = UiViewTintAdjustmentMode(0);
-
-    /// `UIKit.UIView.TintAdjustmentMode.normal`.
-    pub const NORMAL: UiViewTintAdjustmentMode = UiViewTintAdjustmentMode(1);
-
-    /// `UIKit.UIView.TintAdjustmentMode.dimmed`.
-    pub const DIMMED: UiViewTintAdjustmentMode = UiViewTintAdjustmentMode(2);
-}
-
-/// `UIKit.UIVisualEffect`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIVisualEffect", main_actor)
-)]
-pub struct UiVisualEffect {
+pub struct UiWindowSceneActivationAction {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiVisualEffect {
+impl Clone for UiWindowSceneActivationAction {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -132,55 +95,99 @@ impl Clone for UiVisualEffect {
     }
 }
 
-impl UiVisualEffect {
+impl UiWindowSceneActivationAction {
+    /// The value as a `UIKit.UIAction`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_action(&self) -> UiAction {
+        match self.absent {}
+    }
+
+    /// The value as a `UIKit.UIMenuElement`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_menu_element(&self) -> UiMenuElement {
+        match self.absent {}
+    }
+
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIVisualEffect`.
+    /// The value, where `object` is a `UIKit.UIWindowScene.ActivationAction`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiVisualEffect> {
+    pub fn downcast(object: &NsObject) -> Option<UiWindowSceneActivationAction> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiVisualEffect) -> bool {
+    pub fn identical(&self, other: &UiWindowSceneActivationAction) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiVisualEffect {
-    /// `UIKit.UIVisualEffect.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiVisualEffect> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UIVisualEffect.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiVisualEffect {
-        main.never()
-    }
-
-    /// `UIKit.UIVisualEffect.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
+impl UiWindowSceneActivationAction {
+    /// `UIKit.UIWindowScene.ActivationAction.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `UIKit.UIVisualEffect.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(main: MainThread) -> bool {
+    /// Sets `UIKit.UIWindowScene.ActivationAction.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
+    pub fn set_title(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIWindowScene.ActivationAction.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiWindowSceneActivationAction> {
+        let _ = coder;
         main.never()
+    }
+}
+
+/// `UIKit.UIWindowScene.ActivationConfiguration`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIWindowScene.ActivationConfiguration", main_actor)
+)]
+pub struct UiWindowSceneActivationConfiguration {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiWindowSceneActivationConfiguration {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiWindowSceneActivationConfiguration {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UIWindowScene.ActivationConfiguration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiWindowSceneActivationConfiguration> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiWindowSceneActivationConfiguration) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

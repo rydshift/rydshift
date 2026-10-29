@@ -76,12 +76,6 @@ impl NsCollectionLayoutSpacing {
     pub fn is_fixed(&self) -> bool {
         match self.absent {}
     }
-
-    /// `UIKit.NSCollectionLayoutSpacing.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsCollectionLayoutSpacing {
-        main.never()
-    }
 }
 
 /// `UIKit.NSCollectionLayoutSupplementaryItem`.
@@ -215,12 +209,6 @@ impl NsCollectionLayoutSupplementaryItem {
         supplementary_items: &[&NsCollectionLayoutSupplementaryItem],
     ) -> NsCollectionLayoutSupplementaryItem {
         let _ = (layout_size, supplementary_items);
-        main.never()
-    }
-
-    /// `UIKit.NSCollectionLayoutSupplementaryItem.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsCollectionLayoutSupplementaryItem {
         main.never()
     }
 }

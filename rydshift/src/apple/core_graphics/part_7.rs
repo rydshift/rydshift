@@ -4,6 +4,12 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl CgContext {
+    /// `CoreGraphics.CGContext.resetClip()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resetClip()"))]
+    pub fn reset_clip(&self) {
+        match self.absent {}
+    }
+
     /// `CoreGraphics.CGContext.clip(to:mask:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "clip(to:mask:)"))]
     pub fn clip_to_mask(&self, rect: CgRect, mask: &CgImage) {
@@ -65,7 +71,9 @@ impl CgContext {
         let _ = (gray, alpha);
         match self.absent {}
     }
+}
 
+impl CgContext {
     /// `CoreGraphics.CGContext.setFillColor(red:green:blue:alpha:)`.
     #[cfg_attr(
         rydshift,
@@ -75,9 +83,7 @@ impl CgContext {
         let _ = (red, green, blue, alpha);
         match self.absent {}
     }
-}
 
-impl CgContext {
     /// `CoreGraphics.CGContext.setStrokeColor(red:green:blue:alpha:)`.
     #[cfg_attr(
         rydshift,
@@ -169,22 +175,6 @@ impl CgContext {
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "setShadow(offset:blur:)"))]
     pub fn set_shadow_offset_blur(&self, offset: CgSize, blur: f64) {
         let _ = (offset, blur);
-        match self.absent {}
-    }
-
-    /// `CoreGraphics.CGContext.drawLinearGradient(_:start:end:options:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "drawLinearGradient(_:start:end:options:)")
-    )]
-    pub fn draw_linear_gradient(
-        &self,
-        gradient: &CgGradient,
-        start_point: CgPoint,
-        end_point: CgPoint,
-        options: CgGradientDrawingOptions,
-    ) {
-        let _ = (gradient, start_point, end_point, options);
         match self.absent {}
     }
 }

@@ -3,230 +3,208 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl FormPresentationSizing {
-    /// `SwiftUI.FormPresentationSizing.proposedSize(for:context:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "proposedSize(for:context:)"))]
-    pub fn proposed_size(
-        &self,
-        root: &PresentationSizingRoot,
-        context: &PresentationSizingContext,
-    ) -> ProposedViewSize {
-        let _ = (root, context);
-        match self.absent {}
-    }
-}
-
-/// `SwiftUI.FormStyleConfiguration`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.FormStyleConfiguration")
-)]
-pub struct FormStyleConfiguration {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for FormStyleConfiguration {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl FormStyleConfiguration {
-    /// `SwiftUI.FormStyleConfiguration.content`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "content"))]
-    pub fn content(&self) -> FormStyleConfigurationContent {
-        match self.absent {}
-    }
-}
-
-/// `SwiftUI.FormStyleConfiguration.Content`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.FormStyleConfiguration.Content")
-)]
-pub struct FormStyleConfigurationContent {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for FormStyleConfigurationContent {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-/// `SwiftUI.FrameResizeDirection.Set`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        structure = "SwiftUI.FrameResizeDirection.Set",
-        available = "macOS 15.0"
-    )
-)]
-pub struct FrameResizeDirectionSet {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for FrameResizeDirectionSet {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl FrameResizeDirectionSet {
-    /// `SwiftUI.FrameResizeDirection.Set.rawValue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "rawValue", available = "macOS 15.0")
-    )]
-    pub fn raw_value(&self) -> i8 {
+impl EnvironmentValues {
+    /// Sets `SwiftUI.EnvironmentValues.backgroundProminence`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundProminence", set))]
+    pub fn set_background_prominence(&mut self, value: &BackgroundProminence) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `SwiftUI.FrameResizeDirection.Set.init(rawValue:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(rawValue:)", available = "macOS 15.0")
-    )]
-    pub fn with_raw_value(platform: Platform, raw_value: i8) -> FrameResizeDirectionSet {
-        let _ = raw_value;
+    /// `SwiftUI.EnvironmentValues.backgroundStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundStyle"))]
+    pub fn background_style(&self) -> Option<AnyShapeStyle> {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.EnvironmentValues.backgroundStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundStyle", set))]
+    pub fn set_background_style(&mut self, value: Option<&AnyShapeStyle>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.EnvironmentValues.appearsActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "appearsActive"))]
+    pub fn appears_active(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.EnvironmentValues.appearsActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "appearsActive", set))]
+    pub fn set_appears_active(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.EnvironmentValues.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> EnvironmentValues {
         platform.never()
     }
 
-    /// `SwiftUI.FrameResizeDirection.Set.inward`.
+    /// `SwiftUI.EnvironmentValues.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.EnvironmentValues.dynamicTypeSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dynamicTypeSize"))]
+    pub fn dynamic_type_size(&self) -> DynamicTypeSize {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.EnvironmentValues.dynamicTypeSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dynamicTypeSize", set))]
+    pub fn set_dynamic_type_size(&mut self, value: DynamicTypeSize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.EnvironmentValues.headerProminence`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerProminence"))]
+    pub fn header_prominence(&self) -> Prominence {
+        match self.absent {}
+    }
+}
+
+impl EnvironmentValues {
+    /// Sets `SwiftUI.EnvironmentValues.headerProminence`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerProminence", set))]
+    pub fn set_header_prominence(&mut self, value: Prominence) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.EnvironmentValues.allowedDynamicRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedDynamicRange"))]
+    pub fn allowed_dynamic_range(&self) -> Option<ImageDynamicRange> {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.EnvironmentValues.allowedDynamicRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedDynamicRange", set))]
+    pub fn set_allowed_dynamic_range(&mut self, value: Option<&ImageDynamicRange>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.EnvironmentValues.symbolVariants`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "symbolVariants"))]
+    pub fn symbol_variants(&self) -> SymbolVariants {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.EnvironmentValues.symbolVariants`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "symbolVariants", set))]
+    pub fn set_symbol_variants(&mut self, value: &SymbolVariants) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.EnvironmentValues.contentTransition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentTransition"))]
+    pub fn content_transition(&self) -> ContentTransition {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.EnvironmentValues.contentTransition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentTransition", set))]
+    pub fn set_content_transition(&mut self, value: &ContentTransition) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.EnvironmentValues.contentTransitionAddsDrawingGroup`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "inward", available = "macOS 15.0")
+        rydshift_tool::apple(property = "contentTransitionAddsDrawingGroup")
     )]
-    pub fn inward(platform: Platform) -> FrameResizeDirectionSet {
-        platform.never()
+    pub fn content_transition_adds_drawing_group(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `SwiftUI.FrameResizeDirection.Set.outward`.
+    /// Sets `SwiftUI.EnvironmentValues.contentTransitionAddsDrawingGroup`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "outward", available = "macOS 15.0")
+        rydshift_tool::apple(property = "contentTransitionAddsDrawingGroup", set)
     )]
-    pub fn outward(platform: Platform) -> FrameResizeDirectionSet {
-        platform.never()
-    }
-
-    /// `SwiftUI.FrameResizeDirection.Set.all`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "all", available = "macOS 15.0")
-    )]
-    pub fn all(platform: Platform) -> FrameResizeDirectionSet {
-        platform.never()
-    }
-}
-
-/// `SwiftUI.GaugeStyleConfiguration`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.GaugeStyleConfiguration")
-)]
-pub struct GaugeStyleConfiguration {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for GaugeStyleConfiguration {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl GaugeStyleConfiguration {
-    /// `SwiftUI.GaugeStyleConfiguration.value`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "value"))]
-    pub fn value(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUI.GaugeStyleConfiguration.value`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "value", set))]
-    pub fn set_value(&mut self, value: f64) {
+    pub fn set_content_transition_adds_drawing_group(&mut self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `SwiftUI.GaugeStyleConfiguration.label`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "label"))]
-    pub fn label(&self) -> GaugeStyleConfigurationLabel {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUI.GaugeStyleConfiguration.label`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "label", set))]
-    pub fn set_label(&mut self, value: &GaugeStyleConfigurationLabel) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUI.GaugeStyleConfiguration.currentValueLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentValueLabel"))]
-    pub fn current_value_label(&self) -> Option<GaugeStyleConfigurationCurrentValueLabel> {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUI.GaugeStyleConfiguration.currentValueLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentValueLabel", set))]
-    pub fn set_current_value_label(
-        &mut self,
-        value: Option<&GaugeStyleConfigurationCurrentValueLabel>,
-    ) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUI.GaugeStyleConfiguration.minimumValueLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumValueLabel"))]
-    pub fn minimum_value_label(&self) -> Option<GaugeStyleConfigurationMinimumValueLabel> {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUI.GaugeStyleConfiguration.minimumValueLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumValueLabel", set))]
-    pub fn set_minimum_value_label(
-        &mut self,
-        value: Option<&GaugeStyleConfigurationMinimumValueLabel>,
-    ) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUI.GaugeStyleConfiguration.maximumValueLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumValueLabel"))]
-    pub fn maximum_value_label(&self) -> Option<GaugeStyleConfigurationMaximumValueLabel> {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUI.GaugeStyleConfiguration.maximumValueLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumValueLabel", set))]
-    pub fn set_maximum_value_label(
-        &mut self,
-        value: Option<&GaugeStyleConfigurationMaximumValueLabel>,
-    ) {
-        let _ = value;
+    /// `SwiftUI.EnvironmentValues.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
+    pub fn font(&self) -> Option<Font> {
         match self.absent {}
     }
 }
 
-/// `SwiftUI.GaugeStyleConfiguration.CurrentValueLabel`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.GaugeStyleConfiguration.CurrentValueLabel")
-)]
-pub struct GaugeStyleConfigurationCurrentValueLabel {
-    pub(crate) absent: Absent,
-}
+impl EnvironmentValues {
+    /// Sets `SwiftUI.EnvironmentValues.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
+    pub fn set_font(&mut self, value: Option<&Font>) {
+        let _ = value;
+        match self.absent {}
+    }
 
-impl Clone for GaugeStyleConfigurationCurrentValueLabel {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `SwiftUI.EnvironmentValues.imageScale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageScale"))]
+    pub fn image_scale(&self) -> ImageScale {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.EnvironmentValues.imageScale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageScale", set))]
+    pub fn set_image_scale(&mut self, value: ImageScale) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.EnvironmentValues.displayScale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayScale"))]
+    pub fn display_scale(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.EnvironmentValues.displayScale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayScale", set))]
+    pub fn set_display_scale(&mut self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.EnvironmentValues.pixelLength`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pixelLength"))]
+    pub fn pixel_length(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.EnvironmentValues.legibilityWeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "legibilityWeight"))]
+    pub fn legibility_weight(&self) -> Option<LegibilityWeight> {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.EnvironmentValues.legibilityWeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "legibilityWeight", set))]
+    pub fn set_legibility_weight(&mut self, value: Option<LegibilityWeight>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.EnvironmentValues.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
+    pub fn locale(&self) -> Locale {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.EnvironmentValues.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
+    pub fn set_locale(&mut self, value: &Locale) {
+        let _ = value;
         match self.absent {}
     }
 }

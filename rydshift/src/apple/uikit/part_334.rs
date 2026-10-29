@@ -4,12 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiScrollView {
-    /// `UIKit.UIScrollView.scrollsToTop`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollsToTop"))]
-    pub fn scrolls_to_top(&self) -> bool {
-        match self.absent {}
-    }
-
     /// Sets `UIKit.UIScrollView.scrollsToTop`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollsToTop", set))]
     pub fn set_scrolls_to_top(&self, value: bool) {
@@ -69,15 +63,15 @@ impl UiScrollView {
         let _ = value;
         match self.absent {}
     }
-}
 
-impl UiScrollView {
     /// `UIKit.UIScrollView.allowsKeyboardScrolling`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsKeyboardScrolling"))]
     pub fn allows_keyboard_scrolling(&self) -> bool {
         match self.absent {}
     }
+}
 
+impl UiScrollView {
     /// Sets `UIKit.UIScrollView.allowsKeyboardScrolling`.
     #[cfg_attr(
         rydshift,

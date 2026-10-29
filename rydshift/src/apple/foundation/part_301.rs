@@ -3,133 +3,6 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UnitVolume {
-    /// `Foundation.UnitVolume.cups`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cups"))]
-    pub fn cups(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.pints`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pints"))]
-    pub fn pints(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.quarts`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "quarts"))]
-    pub fn quarts(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.gallons`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gallons"))]
-    pub fn gallons(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.imperialTeaspoons`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imperialTeaspoons"))]
-    pub fn imperial_teaspoons(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.imperialTablespoons`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "imperialTablespoons")
-    )]
-    pub fn imperial_tablespoons(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.imperialFluidOunces`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "imperialFluidOunces")
-    )]
-    pub fn imperial_fluid_ounces(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.imperialPints`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imperialPints"))]
-    pub fn imperial_pints(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.imperialQuarts`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imperialQuarts"))]
-    pub fn imperial_quarts(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.imperialGallons`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imperialGallons"))]
-    pub fn imperial_gallons(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-}
-
-impl UnitVolume {
-    /// `Foundation.UnitVolume.metricCups`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "metricCups"))]
-    pub fn metric_cups(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.init(forLocale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
-    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitVolume {
-        let _ = for_locale;
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.init(symbol:converter:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
-    pub fn with_symbol_converter(
-        platform: Platform,
-        symbol: &str,
-        converter: &UnitConverter,
-    ) -> UnitVolume {
-        let _ = (symbol, converter);
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.init(symbol:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
-    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitVolume {
-        let _ = symbol;
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitVolume> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-}
-
-/// `Foundation.URL`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.URL"))]
-pub struct Url {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for Url {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
 impl Url {
     /// `Foundation.URL.init(string:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
@@ -219,6 +92,74 @@ impl Url {
     /// `Foundation.URL.absoluteURL`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteURL"))]
     pub fn absolute_url(&self) -> Url {
+        match self.absent {}
+    }
+}
+
+impl Url {
+    /// `Foundation.URL.scheme`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scheme"))]
+    pub fn scheme(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.isFileURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFileURL"))]
+    pub fn is_file_url(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.host(percentEncoded:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "host(percentEncoded:)"))]
+    pub fn host(&self, percent_encoded: bool) -> Option<String> {
+        let _ = percent_encoded;
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.port`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "port"))]
+    pub fn port(&self) -> Option<isize> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.user(percentEncoded:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "user(percentEncoded:)"))]
+    pub fn user(&self, percent_encoded: bool) -> Option<String> {
+        let _ = percent_encoded;
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.password(percentEncoded:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "password(percentEncoded:)"))]
+    pub fn password(&self, percent_encoded: bool) -> Option<String> {
+        let _ = percent_encoded;
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.path(percentEncoded:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "path(percentEncoded:)"))]
+    pub fn path(&self, percent_encoded: bool) -> String {
+        let _ = percent_encoded;
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.relativePath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "relativePath"))]
+    pub fn relative_path(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.query(percentEncoded:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "query(percentEncoded:)"))]
+    pub fn query(&self, percent_encoded: bool) -> Option<String> {
+        let _ = percent_encoded;
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.fragment(percentEncoded:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fragment(percentEncoded:)"))]
+    pub fn fragment(&self, percent_encoded: bool) -> Option<String> {
+        let _ = percent_encoded;
         match self.absent {}
     }
 }

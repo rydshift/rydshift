@@ -150,10 +150,13 @@ impl UiScene {
     /// `UIKit.UIScene.systemProtectionDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "systemProtectionDidChangeNotification")
+        rydshift_tool::apple(
+            static_property = "systemProtectionDidChangeNotification",
+            nonisolated
+        )
     )]
-    pub fn system_protection_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn system_protection_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
     /// `UIKit.UIScene.init(session:connectionOptions:)`.

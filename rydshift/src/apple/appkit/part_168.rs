@@ -4,14 +4,11 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsDocument {
-    /// `AppKit.NSDocument.keepBackupFile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keepBackupFile"))]
-    pub fn keep_backup_file(&self) -> bool {
-        match self.absent {}
-    }
-
     /// `AppKit.NSDocument.backupFileURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backupFileURL"))]
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "backupFileURL", nonisolated)
+    )]
     pub fn backup_file_url(&self) -> Option<Url> {
         match self.absent {}
     }
@@ -56,7 +53,10 @@ impl NsDocument {
     /// `AppKit.NSDocument.fileNameExtensionWasHiddenInLastRunSavePanel`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "fileNameExtensionWasHiddenInLastRunSavePanel")
+        rydshift_tool::apple(
+            property = "fileNameExtensionWasHiddenInLastRunSavePanel",
+            nonisolated
+        )
     )]
     pub fn file_name_extension_was_hidden_in_last_run_save_panel(&self) -> bool {
         match self.absent {}
@@ -65,7 +65,7 @@ impl NsDocument {
     /// `AppKit.NSDocument.fileTypeFromLastRunSavePanel`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "fileTypeFromLastRunSavePanel")
+        rydshift_tool::apple(property = "fileTypeFromLastRunSavePanel", nonisolated)
     )]
     pub fn file_type_from_last_run_save_panel(&self) -> Option<String> {
         match self.absent {}
@@ -85,9 +85,7 @@ impl NsDocument {
         let _ = (url, type_name, save_operation);
         match self.absent {}
     }
-}
 
-impl NsDocument {
     /// `AppKit.NSDocument.checkAutosavingSafety()`.
     #[cfg_attr(
         rydshift,
@@ -96,7 +94,9 @@ impl NsDocument {
     pub fn check_autosaving_safety(&self) -> Result<(), Error> {
         match self.absent {}
     }
+}
 
+impl NsDocument {
     /// `AppKit.NSDocument.scheduleAutosaving()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "scheduleAutosaving()"))]
     pub fn schedule_autosaving(&self) {
@@ -110,9 +110,12 @@ impl NsDocument {
     }
 
     /// `AppKit.NSDocument.autosavesInPlace`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "autosavesInPlace"))]
-    pub fn autosaves_in_place(main: MainThread) -> bool {
-        main.never()
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "autosavesInPlace", nonisolated)
+    )]
+    pub fn autosaves_in_place(platform: Platform) -> bool {
+        platform.never()
     }
 
     /// `AppKit.NSDocument.preservesVersions`.
@@ -141,86 +144,30 @@ impl NsDocument {
     }
 
     /// `AppKit.NSDocument.autosavingFileType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosavingFileType"))]
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "autosavingFileType", nonisolated)
+    )]
     pub fn autosaving_file_type(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `AppKit.NSDocument.autosavedContentsFileURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosavedContentsFileURL"))]
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "autosavedContentsFileURL", nonisolated)
+    )]
     pub fn autosaved_contents_file_url(&self) -> Option<Url> {
         match self.absent {}
     }
-}
 
-impl NsDocument {
     /// Sets `AppKit.NSDocument.autosavedContentsFileURL`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "autosavedContentsFileURL", set)
+        rydshift_tool::apple(property = "autosavedContentsFileURL", set, nonisolated)
     )]
     pub fn set_autosaved_contents_file_url(&self, value: Option<&Url>) {
         let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.close()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
-    pub fn close(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.duplicate(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "duplicate(_:)"))]
-    pub fn duplicate_option_ns_object(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.duplicate()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "duplicate()", throws))]
-    pub fn duplicate(&self) -> Result<NsDocument, Error> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.rename(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rename(_:)"))]
-    pub fn rename(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.moveToUbiquityContainer(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveToUbiquityContainer(_:)"))]
-    pub fn move_to_ubiquity_container(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.move(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "move(_:)"))]
-    pub fn move_(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.lock(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "lock(_:)"))]
-    pub fn lock(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.unlock(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unlock(_:)"))]
-    pub fn unlock(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.isLocked`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLocked"))]
-    pub fn is_locked(&self) -> bool {
         match self.absent {}
     }
 }

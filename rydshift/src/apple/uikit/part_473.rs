@@ -3,233 +3,224 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiUpdateLink {
-    /// `UIKit.UIUpdateLink.init(windowScene:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(windowScene:)", available = "iOS 18.0")
-    )]
-    pub fn with_window_scene(main: MainThread, window_scene: &UiWindowScene) -> UiUpdateLink {
-        let _ = window_scene;
+impl UiView {
+    /// `UIKit.UIView.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiView {
         main.never()
     }
 
-    /// `UIKit.UIUpdateLink.init(view:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(view:)", available = "iOS 18.0")
-    )]
-    pub fn with_view(main: MainThread, view: &UiView) -> UiUpdateLink {
-        let _ = view;
-        main.never()
-    }
-
-    /// `UIKit.UIUpdateLink.addAction(to:handler:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "addAction(to:handler:)",
-            available = "iOS 18.0",
-            callback = "main"
-        )
-    )]
-    pub fn add_action_to_handler(
-        &self,
-        phase: &UiUpdateActionPhase,
-        handler: Box<dyn FnMut(UiUpdateLink, UiUpdateInfo)>,
-    ) {
-        let _ = (phase, handler);
+    /// `UIKit.UIView.isUserInteractionEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isUserInteractionEnabled"))]
+    pub fn is_user_interaction_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIUpdateLink.isEnabled`.
+    /// Sets `UIKit.UIView.isUserInteractionEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isEnabled", available = "iOS 18.0")
+        rydshift_tool::apple(property = "isUserInteractionEnabled", set)
     )]
-    pub fn is_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIUpdateLink.isEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isEnabled", set, available = "iOS 18.0")
-    )]
-    pub fn set_is_enabled(&self, value: bool) {
+    pub fn set_is_user_interaction_enabled(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIUpdateLink.requiresContinuousUpdates`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "requiresContinuousUpdates", available = "iOS 18.0")
-    )]
-    pub fn requires_continuous_updates(&self) -> bool {
+    /// `UIKit.UIView.tag`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tag"))]
+    pub fn tag(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIUpdateLink.requiresContinuousUpdates`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "requiresContinuousUpdates", set, available = "iOS 18.0")
-    )]
-    pub fn set_requires_continuous_updates(&self, value: bool) {
+    /// Sets `UIKit.UIView.tag`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tag", set))]
+    pub fn set_tag(&self, value: isize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIUpdateLink.wantsLowLatencyEventDispatch`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "wantsLowLatencyEventDispatch", available = "iOS 18.0")
-    )]
-    pub fn wants_low_latency_event_dispatch(&self) -> bool {
+    /// `UIKit.UIView.canBecomeFocused`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canBecomeFocused"))]
+    pub fn can_become_focused(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIUpdateLink.wantsLowLatencyEventDispatch`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "wantsLowLatencyEventDispatch",
-            set,
-            available = "iOS 18.0"
-        )
-    )]
-    pub fn set_wants_low_latency_event_dispatch(&self, value: bool) {
+    /// `UIKit.UIView.isFocused`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFocused"))]
+    pub fn is_focused(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.focusGroupIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusGroupIdentifier"))]
+    pub fn focus_group_identifier(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIView.focusGroupIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusGroupIdentifier", set))]
+    pub fn set_focus_group_identifier(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIUpdateLink.wantsImmediatePresentation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "wantsImmediatePresentation", available = "iOS 18.0")
-    )]
-    pub fn wants_immediate_presentation(&self) -> bool {
+    /// `UIKit.UIView.focusGroupPriority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusGroupPriority"))]
+    pub fn focus_group_priority(&self) -> UiFocusGroupPriority {
         match self.absent {}
     }
 }
 
-impl UiUpdateLink {
-    /// Sets `UIKit.UIUpdateLink.wantsImmediatePresentation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "wantsImmediatePresentation", set, available = "iOS 18.0")
-    )]
-    pub fn set_wants_immediate_presentation(&self, value: bool) {
+impl UiView {
+    /// Sets `UIKit.UIView.focusGroupPriority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusGroupPriority", set))]
+    pub fn set_focus_group_priority(&self, value: &UiFocusGroupPriority) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIUpdateLink.currentUpdateInfo()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "currentUpdateInfo()", available = "iOS 18.0")
-    )]
-    pub fn current_update_info(&self) -> Option<UiUpdateInfo> {
+    /// `UIKit.UIView.focusEffect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusEffect"))]
+    pub fn focus_effect(&self) -> Option<UiFocusEffect> {
         match self.absent {}
     }
 
-    /// `UIKit.UIUpdateLink.addAction(handler:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "addAction(handler:)",
-            available = "iOS 18.0",
-            callback = "main"
-        )
-    )]
-    pub fn add_action_handler(&self, handler: Box<dyn FnMut(UiUpdateLink, UiUpdateInfo)>) {
-        let _ = handler;
+    /// Sets `UIKit.UIView.focusEffect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusEffect", set))]
+    pub fn set_focus_effect(&self, value: Option<&UiFocusEffect>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIUpdateLink.init(windowScene:actionHandler:)`.
+    /// `UIKit.UIView.semanticContentAttribute`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "semanticContentAttribute"))]
+    pub fn semantic_content_attribute(&self) -> UiSemanticContentAttribute {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIView.semanticContentAttribute`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            init = "init(windowScene:actionHandler:)",
-            available = "iOS 18.0",
-            callback = "main"
-        )
+        rydshift_tool::apple(property = "semanticContentAttribute", set)
     )]
-    pub fn with_window_scene_action_handler(
+    pub fn set_semantic_content_attribute(&self, value: UiSemanticContentAttribute) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.userInterfaceLayoutDirection(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "userInterfaceLayoutDirection(for:)")
+    )]
+    pub fn user_interface_layout_direction_for(
         main: MainThread,
-        window_scene: &UiWindowScene,
-        handler: Box<dyn FnMut(UiUpdateLink, UiUpdateInfo)>,
-    ) -> UiUpdateLink {
-        let _ = (window_scene, handler);
+        attribute: UiSemanticContentAttribute,
+    ) -> UiUserInterfaceLayoutDirection {
+        let _ = attribute;
         main.never()
     }
 
-    /// `UIKit.UIUpdateLink.init(view:actionHandler:)`.
+    /// `UIKit.UIView.userInterfaceLayoutDirection(for:relativeTo:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            init = "init(view:actionHandler:)",
-            available = "iOS 18.0",
-            callback = "main"
-        )
+        rydshift_tool::apple(static_method = "userInterfaceLayoutDirection(for:relativeTo:)")
     )]
-    pub fn with_view_action_handler(
+    pub fn user_interface_layout_direction_for_relative_to(
         main: MainThread,
-        view: &UiView,
-        handler: Box<dyn FnMut(UiUpdateLink, UiUpdateInfo)>,
-    ) -> UiUpdateLink {
-        let _ = (view, handler);
+        semantic_content_attribute: UiSemanticContentAttribute,
+        layout_direction: UiUserInterfaceLayoutDirection,
+    ) -> UiUserInterfaceLayoutDirection {
+        let _ = (semantic_content_attribute, layout_direction);
         main.never()
     }
 
-    /// `UIKit.UIUpdateLink.init()`.
+    /// `UIKit.UIView.effectiveUserInterfaceLayoutDirection`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init()", available = "iOS 18.0")
+        rydshift_tool::apple(property = "effectiveUserInterfaceLayoutDirection")
     )]
-    pub fn new(main: MainThread) -> UiUpdateLink {
-        main.never()
-    }
-}
-
-/// `any UIKit.UIUserActivityRestoring`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIUserActivityRestoring", main_actor)
-)]
-pub struct AnyUiUserActivityRestoring {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiUserActivityRestoring {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    pub fn effective_user_interface_layout_direction(&self) -> UiUserInterfaceLayoutDirection {
         match self.absent {}
     }
-}
 
-impl AnyUiUserActivityRestoring {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiUserActivityRestoring) -> bool {
-        let _ = other;
+    /// `UIKit.UIView.frame`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame"))]
+    pub fn frame(&self) -> CgRect {
         match self.absent {}
     }
-}
 
-impl AnyUiUserActivityRestoring {
-    /// An object that conforms to `UIKit.UIUserActivityRestoring` by `value`'s impl of `UiUserActivityRestoring`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiUserActivityRestoring>(
-        main: MainThread,
-        value: T,
-    ) -> AnyUiUserActivityRestoring {
+    /// Sets `UIKit.UIView.frame`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame", set))]
+    pub fn set_frame(&self, value: CgRect) {
         let _ = value;
-        main.never()
+        match self.absent {}
+    }
+}
+
+impl UiView {
+    /// `UIKit.UIView.bounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds"))]
+    pub fn bounds(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIView.bounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds", set))]
+    pub fn set_bounds(&self, value: CgRect) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.center`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "center"))]
+    pub fn center(&self) -> CgPoint {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIView.center`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "center", set))]
+    pub fn set_center(&self, value: CgPoint) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.transform`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "transform"))]
+    pub fn transform(&self) -> CgAffineTransform {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIView.transform`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "transform", set))]
+    pub fn set_transform(&self, value: CgAffineTransform) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.contentScaleFactor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentScaleFactor"))]
+    pub fn content_scale_factor(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIView.contentScaleFactor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentScaleFactor", set))]
+    pub fn set_content_scale_factor(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.anchorPoint`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "anchorPoint"))]
+    pub fn anchor_point(&self) -> CgPoint {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIView.anchorPoint`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "anchorPoint", set))]
+    pub fn set_anchor_point(&self, value: CgPoint) {
+        let _ = value;
+        match self.absent {}
     }
 }

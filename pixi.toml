@@ -33,6 +33,10 @@ test = { cmd = "./target/debug/test-runner", depends-on = ["build", "build:kerne
 "apple:test:macos" = { cmd = "deno run -A playground/apple/scripts/test.ts macos", depends-on = ["apple:transpile:appkit"] }
 "apple:test:ios" = { cmd = "deno run -A playground/apple/scripts/test.ts ios", depends-on = ["apple:transpile:uikit"] }
 "apple:test:catalyst" = { cmd = "deno run -A playground/apple/scripts/test.ts catalyst", depends-on = ["apple:transpile:uikit"] }
+"apple:transpile:swiftui" = { cmd = "deno run -A playground/apple/scripts/transpile.ts swiftui", depends-on = ["build:compiler"] }
+"apple:test:swiftui:macos" = { cmd = "deno run -A playground/apple/scripts/test.ts swiftui-macos", depends-on = ["apple:transpile:swiftui"] }
+"apple:test:swiftui:ios" = { cmd = "deno run -A playground/apple/scripts/test.ts swiftui-ios", depends-on = ["apple:transpile:swiftui"] }
+"apple:test:swiftui:catalyst" = { cmd = "deno run -A playground/apple/scripts/test.ts swiftui-catalyst", depends-on = ["apple:transpile:swiftui"] }
 # The generator's rules on small samples of IDL and specification text.
 "test:generator" = "deno check tooling/bindings tooling/browser tooling/apple && npx vitest run --root tooling"
 "build:mirror" = { cmd = "deno run -A npm:typescript@7.0.2/tsc -p mirror/typescript", depends-on = ["build:kernels"] }

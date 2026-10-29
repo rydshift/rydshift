@@ -4,84 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiPageControl {
-    /// `UIKit.UIPageControl.currentPageIndicatorTintColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "currentPageIndicatorTintColor")
-    )]
-    pub fn current_page_indicator_tint_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPageControl.currentPageIndicatorTintColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "currentPageIndicatorTintColor", set)
-    )]
-    pub fn set_current_page_indicator_tint_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.backgroundStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundStyle"))]
-    pub fn background_style(&self) -> UiPageControlBackgroundStyle {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPageControl.backgroundStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundStyle", set))]
-    pub fn set_background_style(&self, value: UiPageControlBackgroundStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.direction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "direction"))]
-    pub fn direction(&self) -> UiPageControlDirection {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPageControl.direction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "direction", set))]
-    pub fn set_direction(&self, value: UiPageControlDirection) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.interactionState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "interactionState"))]
-    pub fn interaction_state(&self) -> UiPageControlInteractionState {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.allowsContinuousInteraction`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsContinuousInteraction")
-    )]
-    pub fn allows_continuous_interaction(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPageControl.allowsContinuousInteraction`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsContinuousInteraction", set)
-    )]
-    pub fn set_allows_continuous_interaction(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.preferredIndicatorImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredIndicatorImage"))]
-    pub fn preferred_indicator_image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-}
-
-impl UiPageControl {
     /// Sets `UIKit.UIPageControl.preferredIndicatorImage`.
     #[cfg_attr(
         rydshift,
@@ -237,3 +159,49 @@ impl UiPageControlDirection {
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct UiPageControlInteractionState(pub isize);
+
+impl UiPageControlInteractionState {
+    /// `UIKit.UIPageControl.InteractionState.none`.
+    pub const NONE: UiPageControlInteractionState = UiPageControlInteractionState(0);
+
+    /// `UIKit.UIPageControl.InteractionState.discrete`.
+    pub const DISCRETE: UiPageControlInteractionState = UiPageControlInteractionState(1);
+
+    /// `UIKit.UIPageControl.InteractionState.continuous`.
+    pub const CONTINUOUS: UiPageControlInteractionState = UiPageControlInteractionState(2);
+}
+
+/// `UIKit.UIPageControlProgress`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIPageControlProgress"))]
+pub struct UiPageControlProgress {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiPageControlProgress {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiPageControlProgress {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UIPageControlProgress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiPageControlProgress> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiPageControlProgress) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}

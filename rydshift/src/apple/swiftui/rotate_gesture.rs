@@ -148,11 +148,8 @@ impl RoundedBorderTextFieldStyle {
     }
 }
 
-/// `SwiftUICore.RoundedCornerStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "SwiftUICore.RoundedCornerStyle")
-)]
+/// `SwiftUI.RoundedCornerStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "SwiftUI.RoundedCornerStyle"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum RoundedCornerStyle {
     #[cfg_attr(rydshift, rydshift_tool::apple(case = "circular"))]
@@ -161,11 +158,8 @@ pub enum RoundedCornerStyle {
     Continuous,
 }
 
-/// `SwiftUICore.RoundedRectangle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.RoundedRectangle")
-)]
+/// `SwiftUI.RoundedRectangle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.RoundedRectangle"))]
 pub struct RoundedRectangle {
     pub(crate) absent: Absent,
 }
@@ -174,5 +168,13 @@ impl Clone for RoundedRectangle {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
+    }
+}
+
+/// The platform's own conformance of `SwiftUI.RoundedRectangle` to `SwiftUI.View`.
+impl View for RoundedRectangle {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = self.absent;
+        main.never::<SomeView>()
     }
 }

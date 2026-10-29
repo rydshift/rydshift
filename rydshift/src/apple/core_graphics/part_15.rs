@@ -4,6 +4,19 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl CgImage {
+    /// `CoreGraphics.CGImage.copy(maskingColorComponents:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "copy(maskingColorComponents:)",
+            measured = "maskingColorComponents"
+        )
+    )]
+    pub fn copy_masking_color_components(&self, components: &[f64]) -> Option<CgImage> {
+        let _ = components;
+        match self.absent {}
+    }
+
     /// `CoreGraphics.CGImage.copy()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "copy()"))]
     pub fn copy(&self) -> Option<CgImage> {
@@ -88,7 +101,9 @@ impl CgImage {
         let _ = (since, avll);
         match self.absent {}
     }
+}
 
+impl CgImage {
     /// `CoreGraphics.CGImage.copyWithCalculatedHDRStats()`.
     #[cfg_attr(
         rydshift,
@@ -101,9 +116,7 @@ impl CgImage {
         let _ = since;
         match self.absent {}
     }
-}
 
-impl CgImage {
     /// `CoreGraphics.CGImage.isMask`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMask"))]
     pub fn is_mask(&self) -> bool {
@@ -157,15 +170,15 @@ impl CgImage {
     pub fn data_provider(&self) -> Option<CgDataProvider> {
         match self.absent {}
     }
+}
 
+impl CgImage {
     /// `CoreGraphics.CGImage.shouldInterpolate`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldInterpolate"))]
     pub fn should_interpolate(&self) -> bool {
         match self.absent {}
     }
-}
 
-impl CgImage {
     /// `CoreGraphics.CGImage.renderingIntent`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "renderingIntent"))]
     pub fn rendering_intent(&self) -> CgColorRenderingIntent {

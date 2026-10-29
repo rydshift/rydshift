@@ -4,228 +4,193 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiAccessibility {
-    /// `UIKit.UIAccessibility.assistiveTouchStatusDidChangeNotification`.
+    /// `UIKit.UIAccessibility.grayscaleStatusDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "assistiveTouchStatusDidChangeNotification")
+        rydshift_tool::apple(static_property = "grayscaleStatusDidChangeNotification")
     )]
-    pub fn assistive_touch_status_did_change_notification(
+    pub fn grayscale_status_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibility.isReduceTransparencyEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isReduceTransparencyEnabled", main_actor)
+    )]
+    pub fn is_reduce_transparency_enabled(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibility.reduceTransparencyStatusDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "reduceTransparencyStatusDidChangeNotification")
+    )]
+    pub fn reduce_transparency_status_did_change_notification(
         platform: Platform,
     ) -> NsNotificationName {
         platform.never()
     }
 
-    /// `UIKit.UIAccessibility.shouldDifferentiateWithoutColor`.
+    /// `UIKit.UIAccessibility.isReduceMotionEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "shouldDifferentiateWithoutColor", main_actor)
+        rydshift_tool::apple(static_property = "isReduceMotionEnabled", main_actor)
     )]
-    pub fn should_differentiate_without_color(main: MainThread) -> bool {
+    pub fn is_reduce_motion_enabled(main: MainThread) -> bool {
         main.never()
     }
 
-    /// `UIKit.UIAccessibility.differentiateWithoutColorDidChangeNotification`.
+    /// `UIKit.UIAccessibility.reduceMotionStatusDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "differentiateWithoutColorDidChangeNotification")
+        rydshift_tool::apple(static_property = "reduceMotionStatusDidChangeNotification")
     )]
-    pub fn differentiate_without_color_did_change_notification(
+    pub fn reduce_motion_status_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibility.prefersCrossFadeTransitions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "prefersCrossFadeTransitions", main_actor)
+    )]
+    pub fn prefers_cross_fade_transitions(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibility.prefersCrossFadeTransitionsStatusDidChange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "prefersCrossFadeTransitionsStatusDidChange")
+    )]
+    pub fn prefers_cross_fade_transitions_status_did_change(
         platform: Platform,
     ) -> NsNotificationName {
         platform.never()
     }
 
-    /// `UIKit.UIAccessibility.isOnOffSwitchLabelsEnabled`.
+    /// `UIKit.UIAccessibility.isVideoAutoplayEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "isOnOffSwitchLabelsEnabled", main_actor)
+        rydshift_tool::apple(static_property = "isVideoAutoplayEnabled", main_actor)
     )]
-    pub fn is_on_off_switch_labels_enabled(main: MainThread) -> bool {
+    pub fn is_video_autoplay_enabled(main: MainThread) -> bool {
         main.never()
     }
 
-    /// `UIKit.UIAccessibility.onOffSwitchLabelsDidChangeNotification`.
+    /// `UIKit.UIAccessibility.videoAutoplayStatusDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "onOffSwitchLabelsDidChangeNotification")
+        rydshift_tool::apple(static_property = "videoAutoplayStatusDidChangeNotification")
     )]
-    pub fn on_off_switch_labels_did_change_notification(platform: Platform) -> NsNotificationName {
+    pub fn video_autoplay_status_did_change_notification(platform: Platform) -> NsNotificationName {
         platform.never()
     }
 
-    /// `UIKit.UIAccessibility.hearingDevicePairedEar`.
+    /// `UIKit.UIAccessibility.isDarkerSystemColorsEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "hearingDevicePairedEar", main_actor)
+        rydshift_tool::apple(static_property = "isDarkerSystemColorsEnabled", main_actor)
     )]
-    pub fn hearing_device_paired_ear(main: MainThread) -> UiAccessibilityHearingDeviceEar {
+    pub fn is_darker_system_colors_enabled(main: MainThread) -> bool {
         main.never()
-    }
-
-    /// `UIKit.UIAccessibility.hearingDevicePairedEarDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "hearingDevicePairedEarDidChangeNotification")
-    )]
-    pub fn hearing_device_paired_ear_did_change_notification(
-        platform: Platform,
-    ) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibility.announcementDidFinishNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "announcementDidFinishNotification")
-    )]
-    pub fn announcement_did_finish_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibility.announcementStringValueUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "announcementStringValueUserInfoKey")
-    )]
-    pub fn announcement_string_value_user_info_key(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibility.announcementWasSuccessfulUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "announcementWasSuccessfulUserInfoKey")
-    )]
-    pub fn announcement_was_successful_user_info_key(platform: Platform) -> String {
-        platform.never()
     }
 }
 
 impl UiAccessibility {
-    /// `UIKit.UIAccessibility.elementFocusedNotification`.
+    /// `UIKit.UIAccessibility.darkerSystemColorsStatusDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "elementFocusedNotification")
+        rydshift_tool::apple(static_property = "darkerSystemColorsStatusDidChangeNotification")
     )]
-    pub fn element_focused_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibility.focusedElementUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "focusedElementUserInfoKey")
-    )]
-    pub fn focused_element_user_info_key(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibility.unfocusedElementUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "unfocusedElementUserInfoKey")
-    )]
-    pub fn unfocused_element_user_info_key(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibility.assistiveTechnologyUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "assistiveTechnologyUserInfoKey")
-    )]
-    pub fn assistive_technology_user_info_key(platform: Platform) -> String {
-        platform.never()
-    }
-}
-
-/// `UIKit.UIAccessibility.AssistiveTechnologyIdentifier`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIAccessibility.AssistiveTechnologyIdentifier")
-)]
-pub struct UiAccessibilityAssistiveTechnologyIdentifier {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiAccessibilityAssistiveTechnologyIdentifier {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiAccessibilityAssistiveTechnologyIdentifier {
-    /// `UIKit.UIAccessibility.AssistiveTechnologyIdentifier.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(
+    pub fn darker_system_colors_status_did_change_notification(
         platform: Platform,
-        raw_value: &str,
-    ) -> UiAccessibilityAssistiveTechnologyIdentifier {
-        let _ = raw_value;
+    ) -> NsNotificationName {
         platform.never()
     }
 
-    /// `UIKit.UIAccessibility.AssistiveTechnologyIdentifier.notificationSwitchControl`.
+    /// `UIKit.UIAccessibility.isSwitchControlRunning`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "notificationSwitchControl")
+        rydshift_tool::apple(static_property = "isSwitchControlRunning", main_actor)
     )]
-    pub fn notification_switch_control(
-        platform: Platform,
-    ) -> UiAccessibilityAssistiveTechnologyIdentifier {
-        platform.never()
+    pub fn is_switch_control_running(main: MainThread) -> bool {
+        main.never()
     }
 
-    /// `UIKit.UIAccessibility.AssistiveTechnologyIdentifier.notificationVoiceOver`.
+    /// `UIKit.UIAccessibility.switchControlStatusDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "notificationVoiceOver")
+        rydshift_tool::apple(static_property = "switchControlStatusDidChangeNotification")
     )]
-    pub fn notification_voice_over(
-        platform: Platform,
-    ) -> UiAccessibilityAssistiveTechnologyIdentifier {
+    pub fn switch_control_status_did_change_notification(platform: Platform) -> NsNotificationName {
         platform.never()
     }
-}
 
-/// `any UIKit.UIAccessibilityContainerDataTable`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIAccessibilityContainerDataTable", main_actor)
-)]
-pub struct AnyUiAccessibilityContainerDataTable {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiAccessibilityContainerDataTable {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
+    /// `UIKit.UIAccessibility.isSpeakSelectionEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isSpeakSelectionEnabled", main_actor)
+    )]
+    pub fn is_speak_selection_enabled(main: MainThread) -> bool {
+        main.never()
     }
-}
 
-impl AnyUiAccessibilityContainerDataTable {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiAccessibilityContainerDataTable) -> bool {
-        let _ = other;
-        match self.absent {}
+    /// `UIKit.UIAccessibility.speakSelectionStatusDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "speakSelectionStatusDidChangeNotification")
+    )]
+    pub fn speak_selection_status_did_change_notification(
+        platform: Platform,
+    ) -> NsNotificationName {
+        platform.never()
     }
-}
 
-impl AnyUiAccessibilityContainerDataTable {
-    /// An object that conforms to `UIKit.UIAccessibilityContainerDataTable` by `value`'s impl of `UiAccessibilityContainerDataTable`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiAccessibilityContainerDataTable>(
-        main: MainThread,
-        value: T,
-    ) -> AnyUiAccessibilityContainerDataTable {
-        let _ = value;
+    /// `UIKit.UIAccessibility.isSpeakScreenEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isSpeakScreenEnabled", main_actor)
+    )]
+    pub fn is_speak_screen_enabled(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibility.speakScreenStatusDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "speakScreenStatusDidChangeNotification")
+    )]
+    pub fn speak_screen_status_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibility.isShakeToUndoEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isShakeToUndoEnabled", main_actor)
+    )]
+    pub fn is_shake_to_undo_enabled(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibility.shakeToUndoDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "shakeToUndoDidChangeNotification")
+    )]
+    pub fn shake_to_undo_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibility.isAssistiveTouchRunning`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isAssistiveTouchRunning", main_actor)
+    )]
+    pub fn is_assistive_touch_running(main: MainThread) -> bool {
         main.never()
     }
 }

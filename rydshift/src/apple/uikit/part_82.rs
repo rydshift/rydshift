@@ -4,213 +4,198 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiBarButtonItem {
-    /// `UIKit.UIBarButtonItem.backgroundImage(for:barMetrics:)`.
+    /// Sets `UIKit.UIBarButtonItem.preferredMenuElementOrder`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "backgroundImage(for:barMetrics:)")
+        rydshift_tool::apple(property = "preferredMenuElementOrder", set)
     )]
-    pub fn background_image_for_bar_metrics(
-        &self,
-        state: UiControlState,
-        bar_metrics: UiBarMetrics,
-    ) -> Option<UiImage> {
-        let _ = (state, bar_metrics);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarButtonItem.setBackgroundImage(_:for:style:barMetrics:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setBackgroundImage(_:for:style:barMetrics:)")
-    )]
-    pub fn set_background_image_for_style_bar_metrics(
-        &self,
-        background_image: Option<&UiImage>,
-        state: UiControlState,
-        style: UiBarButtonItemStyle,
-        bar_metrics: UiBarMetrics,
-    ) {
-        let _ = (background_image, state, style, bar_metrics);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarButtonItem.backgroundImage(for:style:barMetrics:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "backgroundImage(for:style:barMetrics:)")
-    )]
-    pub fn background_image_for_style_bar_metrics(
-        &self,
-        state: UiControlState,
-        style: UiBarButtonItemStyle,
-        bar_metrics: UiBarMetrics,
-    ) -> Option<UiImage> {
-        let _ = (state, style, bar_metrics);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarButtonItem.tintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
-    pub fn tint_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarButtonItem.tintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
-    pub fn set_tint_color(&self, value: Option<&UiColor>) {
+    pub fn set_preferred_menu_element_order(&self, value: UiContextMenuConfigurationElementOrder) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIBarButtonItem.setBackgroundVerticalPositionAdjustment(_:for:)`.
+    /// `UIKit.UIBarButtonItem.changesSelectionAsPrimaryAction`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setBackgroundVerticalPositionAdjustment(_:for:)")
+        rydshift_tool::apple(property = "changesSelectionAsPrimaryAction")
     )]
-    pub fn set_background_vertical_position_adjustment(
-        &self,
-        adjustment: f64,
-        bar_metrics: UiBarMetrics,
-    ) {
-        let _ = (adjustment, bar_metrics);
+    pub fn changes_selection_as_primary_action(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIBarButtonItem.backgroundVerticalPositionAdjustment(for:)`.
+    /// Sets `UIKit.UIBarButtonItem.changesSelectionAsPrimaryAction`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "backgroundVerticalPositionAdjustment(for:)")
+        rydshift_tool::apple(property = "changesSelectionAsPrimaryAction", set)
     )]
-    pub fn background_vertical_position_adjustment(&self, bar_metrics: UiBarMetrics) -> f64 {
-        let _ = bar_metrics;
+    pub fn set_changes_selection_as_primary_action(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIBarButtonItem.setTitlePositionAdjustment(_:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setTitlePositionAdjustment(_:for:)")
-    )]
-    pub fn set_title_position_adjustment(&self, adjustment: UiOffset, bar_metrics: UiBarMetrics) {
-        let _ = (adjustment, bar_metrics);
+    /// `UIKit.UIBarButtonItem.isSelected`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected"))]
+    pub fn is_selected(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIBarButtonItem.titlePositionAdjustment(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "titlePositionAdjustment(for:)")
-    )]
-    pub fn title_position_adjustment(&self, bar_metrics: UiBarMetrics) -> UiOffset {
-        let _ = bar_metrics;
+    /// Sets `UIKit.UIBarButtonItem.isSelected`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected", set))]
+    pub fn set_is_selected(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIBarButtonItem.setBackButtonBackgroundImage(_:for:barMetrics:)`.
+    /// `UIKit.UIBarButtonItem.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarButtonItem.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.isSymbolAnimationEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSymbolAnimationEnabled"))]
+    pub fn is_symbol_animation_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarButtonItem.isSymbolAnimationEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setBackButtonBackgroundImage(_:for:barMetrics:)")
+        rydshift_tool::apple(property = "isSymbolAnimationEnabled", set)
     )]
-    pub fn set_back_button_background_image(
+    pub fn set_is_symbol_animation_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.menuRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuRepresentation"))]
+    pub fn menu_representation(&self) -> Option<UiMenuElement> {
+        match self.absent {}
+    }
+}
+
+impl UiBarButtonItem {
+    /// Sets `UIKit.UIBarButtonItem.menuRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuRepresentation", set))]
+    pub fn set_menu_representation(&self, value: Option<&UiMenuElement>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.hidesSharedBackground`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "hidesSharedBackground",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn hides_shared_background(&self, since: SinceIos26_0Catalyst26_0) -> bool {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarButtonItem.hidesSharedBackground`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "hidesSharedBackground",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_hides_shared_background(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
+        let _ = (since, value);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.sharesBackground`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "sharesBackground",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn shares_background(&self, since: SinceIos26_0Catalyst26_0) -> bool {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarButtonItem.sharesBackground`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "sharesBackground",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_shares_background(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
+        let _ = (since, value);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.identifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "identifier", available = "iOS 26.0, macCatalyst 26.0")
+    )]
+    pub fn identifier(&self, since: SinceIos26_0Catalyst26_0) -> Option<String> {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarButtonItem.identifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "identifier",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_identifier(&self, since: SinceIos26_0Catalyst26_0, value: Option<&str>) {
+        let _ = (since, value);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.creatingFixedGroup()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "creatingFixedGroup()"))]
+    pub fn creating_fixed_group(&self) -> UiBarButtonItemGroup {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.creatingMovableGroup(customizationIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "creatingMovableGroup(customizationIdentifier:)")
+    )]
+    pub fn creating_movable_group(&self, customization_identifier: &str) -> UiBarButtonItemGroup {
+        let _ = customization_identifier;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.setBackgroundImage(_:for:barMetrics:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setBackgroundImage(_:for:barMetrics:)")
+    )]
+    pub fn set_background_image_for_bar_metrics(
         &self,
         background_image: Option<&UiImage>,
         state: UiControlState,
         bar_metrics: UiBarMetrics,
     ) {
         let _ = (background_image, state, bar_metrics);
-        match self.absent {}
-    }
-}
-
-impl UiBarButtonItem {
-    /// `UIKit.UIBarButtonItem.backButtonBackgroundImage(for:barMetrics:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "backButtonBackgroundImage(for:barMetrics:)")
-    )]
-    pub fn back_button_background_image(
-        &self,
-        state: UiControlState,
-        bar_metrics: UiBarMetrics,
-    ) -> Option<UiImage> {
-        let _ = (state, bar_metrics);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarButtonItem.setBackButtonTitlePositionAdjustment(_:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setBackButtonTitlePositionAdjustment(_:for:)")
-    )]
-    pub fn set_back_button_title_position_adjustment(
-        &self,
-        adjustment: UiOffset,
-        bar_metrics: UiBarMetrics,
-    ) {
-        let _ = (adjustment, bar_metrics);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarButtonItem.backButtonTitlePositionAdjustment(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "backButtonTitlePositionAdjustment(for:)")
-    )]
-    pub fn back_button_title_position_adjustment(&self, bar_metrics: UiBarMetrics) -> UiOffset {
-        let _ = bar_metrics;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarButtonItem.setBackButtonBackgroundVerticalPositionAdjustment(_:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setBackButtonBackgroundVerticalPositionAdjustment(_:for:)")
-    )]
-    pub fn set_back_button_background_vertical_position_adjustment(
-        &self,
-        adjustment: f64,
-        bar_metrics: UiBarMetrics,
-    ) {
-        let _ = (adjustment, bar_metrics);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarButtonItem.backButtonBackgroundVerticalPositionAdjustment(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "backButtonBackgroundVerticalPositionAdjustment(for:)")
-    )]
-    pub fn back_button_background_vertical_position_adjustment(
-        &self,
-        bar_metrics: UiBarMetrics,
-    ) -> f64 {
-        let _ = bar_metrics;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarButtonItem.buttonGroup`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonGroup"))]
-    pub fn button_group(&self) -> Option<UiBarButtonItemGroup> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarButtonItem.frame(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frame(in:)"))]
-    pub fn frame(&self, reference_view: &UiView) -> Option<CgRect> {
-        let _ = reference_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarButtonItem.isSpringLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded"))]
-    pub fn is_spring_loaded(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarButtonItem.isSpringLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded", set))]
-    pub fn set_is_spring_loaded(&self, value: bool) {
-        let _ = value;
         match self.absent {}
     }
 }

@@ -98,6 +98,28 @@ impl UiShape {
     }
 }
 
+/// `any UIKit.UIShapeProvider`.
+#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "UIKit.UIShapeProvider"))]
+pub struct AnyUiShapeProvider {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyUiShapeProvider {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyUiShapeProvider {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiShapeProvider) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
 /// `UIKit.UIShape.ResolutionContext`.
 #[cfg_attr(
     rydshift,

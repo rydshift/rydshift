@@ -49,6 +49,14 @@ impl Clone for LimitedAvailabilityConfiguration {
     }
 }
 
+/// The platform's own conformance of `SwiftUI.LimitedAvailabilityConfiguration` to `SwiftUI.WidgetConfiguration`.
+impl WidgetConfiguration for LimitedAvailabilityConfiguration {
+    fn body(&self, main: MainThread) -> impl WidgetConfiguration {
+        let _ = self.absent;
+        main.never::<SomeWidgetConfiguration>()
+    }
+}
+
 /// `SwiftUI.LinearCapacityGaugeStyle`.
 #[cfg_attr(
     rydshift,
@@ -71,13 +79,20 @@ impl LinearCapacityGaugeStyle {
     pub fn new(main: MainThread) -> LinearCapacityGaugeStyle {
         main.never()
     }
+
+    /// `SwiftUI.LinearCapacityGaugeStyle.makeBody(configuration:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeBody(configuration:)", main_actor)
+    )]
+    pub fn make_body(&self, main: MainThread, configuration: &GaugeStyleConfiguration) -> SomeView {
+        let _ = configuration;
+        main.never()
+    }
 }
 
-/// `SwiftUICore.LinearGradient`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.LinearGradient")
-)]
+/// `SwiftUI.LinearGradient`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.LinearGradient"))]
 pub struct LinearGradient {
     pub(crate) absent: Absent,
 }
@@ -89,8 +104,16 @@ impl Clone for LinearGradient {
     }
 }
 
+/// The platform's own conformance of `SwiftUI.LinearGradient` to `SwiftUI.View`.
+impl View for LinearGradient {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = self.absent;
+        main.never::<SomeView>()
+    }
+}
+
 impl LinearGradient {
-    /// `SwiftUICore.LinearGradient.init(gradient:startPoint:endPoint:)`.
+    /// `SwiftUI.LinearGradient.init(gradient:startPoint:endPoint:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(init = "init(gradient:startPoint:endPoint:)")
@@ -105,7 +128,7 @@ impl LinearGradient {
         platform.never()
     }
 
-    /// `SwiftUICore.LinearGradient.init(colors:startPoint:endPoint:)`.
+    /// `SwiftUI.LinearGradient.init(colors:startPoint:endPoint:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(init = "init(colors:startPoint:endPoint:)")
@@ -120,7 +143,7 @@ impl LinearGradient {
         platform.never()
     }
 
-    /// `SwiftUICore.LinearGradient.init(stops:startPoint:endPoint:)`.
+    /// `SwiftUI.LinearGradient.init(stops:startPoint:endPoint:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(init = "init(stops:startPoint:endPoint:)")
@@ -158,65 +181,41 @@ impl LinearProgressViewStyle {
     pub fn new(platform: Platform) -> LinearProgressViewStyle {
         platform.never()
     }
-}
 
-/// `SwiftUI.LinkButtonStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.LinkButtonStyle", available = "macOS 15.0")
-)]
-pub struct LinkButtonStyle {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for LinkButtonStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl LinkButtonStyle {
-    /// `SwiftUI.LinkButtonStyle.init()`.
+    /// `SwiftUI.LinearProgressViewStyle.makeBody(configuration:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
+        rydshift_tool::apple(method = "makeBody(configuration:)", main_actor)
     )]
-    pub fn new(platform: Platform) -> LinkButtonStyle {
-        platform.never()
+    pub fn make_body(
+        &self,
+        main: MainThread,
+        configuration: &ProgressViewStyleConfiguration,
+    ) -> SomeView {
+        let _ = configuration;
+        main.never()
     }
 }
 
-/// `SwiftUI.LinkShapeStyle`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.LinkShapeStyle"))]
-pub struct LinkShapeStyle {
+/// `SwiftUI.Link`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.Link"))]
+pub struct Link<Label: View> {
     pub(crate) absent: Absent,
+    label: PhantomData<Label>,
 }
 
-impl Clone for LinkShapeStyle {
+impl<Label: View> Clone for Link<Label> {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.label;
         match self.absent {}
     }
 }
 
-impl LinkShapeStyle {
-    /// `SwiftUI.LinkShapeStyle.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> LinkShapeStyle {
-        platform.never()
-    }
-}
-
-/// `SwiftUI.ListItemTint`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.ListItemTint"))]
-pub struct ListItemTint {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for ListItemTint {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
+/// The platform's own conformance of `SwiftUI.Link` to `SwiftUI.View`.
+impl<Label: View> View for Link<Label> {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = (self.absent, self.label);
+        main.never::<SomeView>()
     }
 }

@@ -4,6 +4,85 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiControl {
+    /// Sets `UIKit.UIControl.contentVerticalAlignment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "contentVerticalAlignment", set)
+    )]
+    pub fn set_content_vertical_alignment(&self, value: UiControlContentVerticalAlignment) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIControl.contentHorizontalAlignment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "contentHorizontalAlignment")
+    )]
+    pub fn content_horizontal_alignment(&self) -> UiControlContentHorizontalAlignment {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIControl.contentHorizontalAlignment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "contentHorizontalAlignment", set)
+    )]
+    pub fn set_content_horizontal_alignment(&self, value: UiControlContentHorizontalAlignment) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIControl.effectiveContentHorizontalAlignment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "effectiveContentHorizontalAlignment")
+    )]
+    pub fn effective_content_horizontal_alignment(&self) -> UiControlContentHorizontalAlignment {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIControl.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
+    pub fn state(&self) -> UiControlState {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIControl.isTracking`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTracking"))]
+    pub fn is_tracking(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIControl.isTouchInside`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTouchInside"))]
+    pub fn is_touch_inside(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIControl.beginTracking(_:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginTracking(_:with:)"))]
+    pub fn begin_tracking(&self, touch: &UiTouch, event: Option<&UiEvent>) -> bool {
+        let _ = (touch, event);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIControl.continueTracking(_:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "continueTracking(_:with:)"))]
+    pub fn continue_tracking(&self, touch: &UiTouch, event: Option<&UiEvent>) -> bool {
+        let _ = (touch, event);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIControl.endTracking(_:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endTracking(_:with:)"))]
+    pub fn end_tracking(&self, touch: Option<&UiTouch>, event: Option<&UiEvent>) {
+        let _ = (touch, event);
+        match self.absent {}
+    }
+}
+
+impl UiControl {
     /// `UIKit.UIControl.cancelTracking(with:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancelTracking(with:)"))]
     pub fn cancel_tracking(&self, event: Option<&UiEvent>) {

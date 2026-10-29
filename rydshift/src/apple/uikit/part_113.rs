@@ -4,6 +4,75 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiCollectionView {
+    /// `UIKit.UICollectionView.isPrefetchingEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPrefetchingEnabled"))]
+    pub fn is_prefetching_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICollectionView.isPrefetchingEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPrefetchingEnabled", set))]
+    pub fn set_is_prefetching_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionView.dragDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dragDelegate"))]
+    pub fn drag_delegate(&self) -> Option<AnyUiCollectionViewDragDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICollectionView.dragDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dragDelegate", set))]
+    pub fn set_drag_delegate(&self, value: Option<&AnyUiCollectionViewDragDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionView.dropDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dropDelegate"))]
+    pub fn drop_delegate(&self) -> Option<AnyUiCollectionViewDropDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICollectionView.dropDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dropDelegate", set))]
+    pub fn set_drop_delegate(&self, value: Option<&AnyUiCollectionViewDropDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionView.dragInteractionEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dragInteractionEnabled"))]
+    pub fn drag_interaction_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICollectionView.dragInteractionEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "dragInteractionEnabled", set)
+    )]
+    pub fn set_drag_interaction_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionView.contextMenuInteraction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contextMenuInteraction"))]
+    pub fn context_menu_interaction(&self) -> Option<UiContextMenuInteraction> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionView.reorderingCadence`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "reorderingCadence"))]
+    pub fn reordering_cadence(&self) -> UiCollectionViewReorderingCadence {
+        match self.absent {}
+    }
+}
+
+impl UiCollectionView {
     /// Sets `UIKit.UICollectionView.reorderingCadence`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "reorderingCadence", set))]
     pub fn set_reordering_cadence(&self, value: UiCollectionViewReorderingCadence) {
@@ -101,97 +170,6 @@ impl UiCollectionView {
     /// `UIKit.UICollectionView.allowsSelection`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsSelection"))]
     pub fn allows_selection(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl UiCollectionView {
-    /// Sets `UIKit.UICollectionView.allowsSelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsSelection", set))]
-    pub fn set_allows_selection(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionView.allowsMultipleSelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsMultipleSelection"))]
-    pub fn allows_multiple_selection(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionView.allowsMultipleSelection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsMultipleSelection", set)
-    )]
-    pub fn set_allows_multiple_selection(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionView.indexPathsForSelectedItems`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "indexPathsForSelectedItems")
-    )]
-    pub fn index_paths_for_selected_items(&self) -> Option<Vec<IndexPath>> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionView.selectItem(at:animated:scrollPosition:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "selectItem(at:animated:scrollPosition:)")
-    )]
-    pub fn select_item(
-        &self,
-        index_path: Option<&IndexPath>,
-        animated: bool,
-        scroll_position: UiCollectionViewScrollPosition,
-    ) {
-        let _ = (index_path, animated, scroll_position);
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionView.deselectItem(at:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deselectItem(at:animated:)"))]
-    pub fn deselect_item(&self, index_path: &IndexPath, animated: bool) {
-        let _ = (index_path, animated);
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionView.hasUncommittedUpdates`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasUncommittedUpdates"))]
-    pub fn has_uncommitted_updates(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionView.reloadData()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadData()"))]
-    pub fn reload_data(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionView.setCollectionViewLayout(_:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setCollectionViewLayout(_:animated:)")
-    )]
-    pub fn set_collection_view_layout_animated(
-        &self,
-        layout: &UiCollectionViewLayout,
-        animated: bool,
-    ) {
-        let _ = (layout, animated);
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionView.finishInteractiveTransition()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "finishInteractiveTransition()")
-    )]
-    pub fn finish_interactive_transition(&self) {
         match self.absent {}
     }
 }

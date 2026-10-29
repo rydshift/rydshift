@@ -4,68 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UnitInformationStorage {
-    /// `Foundation.UnitInformationStorage.kilobytes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kilobytes"))]
-    pub fn kilobytes(platform: Platform) -> UnitInformationStorage {
-        platform.never()
-    }
-
-    /// `Foundation.UnitInformationStorage.yottabits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "yottabits"))]
-    pub fn yottabits(platform: Platform) -> UnitInformationStorage {
-        platform.never()
-    }
-
-    /// `Foundation.UnitInformationStorage.zettabits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zettabits"))]
-    pub fn zettabits(platform: Platform) -> UnitInformationStorage {
-        platform.never()
-    }
-
-    /// `Foundation.UnitInformationStorage.exabits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "exabits"))]
-    pub fn exabits(platform: Platform) -> UnitInformationStorage {
-        platform.never()
-    }
-
-    /// `Foundation.UnitInformationStorage.petabits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "petabits"))]
-    pub fn petabits(platform: Platform) -> UnitInformationStorage {
-        platform.never()
-    }
-
-    /// `Foundation.UnitInformationStorage.terabits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "terabits"))]
-    pub fn terabits(platform: Platform) -> UnitInformationStorage {
-        platform.never()
-    }
-
-    /// `Foundation.UnitInformationStorage.gigabits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gigabits"))]
-    pub fn gigabits(platform: Platform) -> UnitInformationStorage {
-        platform.never()
-    }
-
-    /// `Foundation.UnitInformationStorage.megabits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "megabits"))]
-    pub fn megabits(platform: Platform) -> UnitInformationStorage {
-        platform.never()
-    }
-
-    /// `Foundation.UnitInformationStorage.kilobits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kilobits"))]
-    pub fn kilobits(platform: Platform) -> UnitInformationStorage {
-        platform.never()
-    }
-
-    /// `Foundation.UnitInformationStorage.yobibytes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "yobibytes"))]
-    pub fn yobibytes(platform: Platform) -> UnitInformationStorage {
-        platform.never()
-    }
-}
-
-impl UnitInformationStorage {
     /// `Foundation.UnitInformationStorage.zebibytes`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zebibytes"))]
     pub fn zebibytes(platform: Platform) -> UnitInformationStorage {
@@ -189,10 +127,51 @@ impl UnitInformationStorage {
         let _ = coder;
         platform.never()
     }
+}
 
-    /// `Foundation.UnitInformationStorage.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UnitInformationStorage {
-        platform.never()
+/// `Foundation.UnitLength`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitLength"))]
+pub struct UnitLength {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UnitLength {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UnitLength {
+    /// The value as a `Foundation.Dimension`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_dimension(&self) -> Dimension {
+        match self.absent {}
+    }
+
+    /// The value as a `Foundation.Unit`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_unit(&self) -> Unit {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.UnitLength`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UnitLength> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UnitLength) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

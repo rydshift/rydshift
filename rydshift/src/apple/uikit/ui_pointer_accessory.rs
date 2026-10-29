@@ -67,12 +67,6 @@ impl UiPointerAccessory {
         let _ = value;
         match self.absent {}
     }
-
-    /// `UIKit.UIPointerAccessory.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiPointerAccessory {
-        main.never()
-    }
 }
 
 /// `UIKit.UIPointerAccessory.Position`.

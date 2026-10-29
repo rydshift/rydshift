@@ -219,10 +219,4 @@ impl UiSceneSizeRestrictions {
         let _ = value;
         match self.absent {}
     }
-
-    /// `UIKit.UISceneSizeRestrictions.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiSceneSizeRestrictions {
-        main.never()
-    }
 }

@@ -4,6 +4,68 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl LocaleLanguageCode {
+    /// `Foundation.Locale.LanguageCode.samoan`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "samoan"))]
+    pub fn samoan(platform: Platform) -> LocaleLanguageCode {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.LanguageCode.sanskrit`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sanskrit"))]
+    pub fn sanskrit(platform: Platform) -> LocaleLanguageCode {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.LanguageCode.santali`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "santali"))]
+    pub fn santali(platform: Platform) -> LocaleLanguageCode {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.LanguageCode.serbian`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "serbian"))]
+    pub fn serbian(platform: Platform) -> LocaleLanguageCode {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.LanguageCode.sindhi`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sindhi"))]
+    pub fn sindhi(platform: Platform) -> LocaleLanguageCode {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.LanguageCode.sinhala`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sinhala"))]
+    pub fn sinhala(platform: Platform) -> LocaleLanguageCode {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.LanguageCode.slovak`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "slovak"))]
+    pub fn slovak(platform: Platform) -> LocaleLanguageCode {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.LanguageCode.slovenian`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "slovenian"))]
+    pub fn slovenian(platform: Platform) -> LocaleLanguageCode {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.LanguageCode.spanish`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "spanish"))]
+    pub fn spanish(platform: Platform) -> LocaleLanguageCode {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.LanguageCode.swahili`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "swahili"))]
+    pub fn swahili(platform: Platform) -> LocaleLanguageCode {
+        platform.never()
+    }
+}
+
+impl LocaleLanguageCode {
     /// `Foundation.Locale.LanguageCode.swedish`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "swedish"))]
     pub fn swedish(platform: Platform) -> LocaleLanguageCode {

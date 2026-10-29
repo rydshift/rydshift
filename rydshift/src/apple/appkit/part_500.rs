@@ -3,176 +3,242 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTouch {
-    /// `AppKit.NSTouch.phase`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "phase"))]
-    pub fn phase(&self) -> NsTouchPhase {
+impl NsToolbarItemGroup {
+    /// `AppKit.NSToolbarItemGroup.subitems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subitems"))]
+    pub fn subitems(&self) -> Vec<NsToolbarItem> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTouch.normalizedPosition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "normalizedPosition"))]
-    pub fn normalized_position(&self) -> CgPoint {
+    /// Sets `AppKit.NSToolbarItemGroup.subitems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subitems", set))]
+    pub fn set_subitems(&self, value: &[&NsToolbarItem]) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTouch.isResting`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isResting"))]
-    pub fn is_resting(&self) -> bool {
+    /// `AppKit.NSToolbarItemGroup.controlRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlRepresentation"))]
+    pub fn control_representation(&self) -> NsToolbarItemGroupControlRepresentation {
         match self.absent {}
     }
 
-    /// `AppKit.NSTouch.deviceSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "deviceSize"))]
-    pub fn device_size(&self) -> CgSize {
+    /// Sets `AppKit.NSToolbarItemGroup.controlRepresentation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "controlRepresentation", set)
+    )]
+    pub fn set_control_representation(&self, value: NsToolbarItemGroupControlRepresentation) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTouch.type`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "type"))]
-    pub fn type_(&self) -> NsTouchTouchType {
+    /// `AppKit.NSToolbarItemGroup.selectionMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionMode"))]
+    pub fn selection_mode(&self) -> NsToolbarItemGroupSelectionMode {
         match self.absent {}
     }
 
-    /// `AppKit.NSTouch.location(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "location(in:)"))]
-    pub fn location(&self, view: Option<&NsView>) -> CgPoint {
-        let _ = view;
+    /// Sets `AppKit.NSToolbarItemGroup.selectionMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionMode", set))]
+    pub fn set_selection_mode(&self, value: NsToolbarItemGroupSelectionMode) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTouch.previousLocation(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "previousLocation(in:)"))]
-    pub fn previous_location(&self, view: Option<&NsView>) -> CgPoint {
-        let _ = view;
+    /// `AppKit.NSToolbarItemGroup.selectedIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedIndex"))]
+    pub fn selected_index(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSTouch.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsTouch {
-        platform.never()
+    /// Sets `AppKit.NSToolbarItemGroup.selectedIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedIndex", set))]
+    pub fn set_selected_index(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSToolbarItemGroup.setSelected(_:at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSelected(_:at:)"))]
+    pub fn set_selected(&self, selected: bool, index: isize) {
+        let _ = (selected, index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSToolbarItemGroup.isSelected(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isSelected(at:)"))]
+    pub fn is_selected(&self, index: isize) -> bool {
+        let _ = index;
+        match self.absent {}
     }
 }
 
-/// `AppKit.NSTouchBar`.
+impl NsToolbarItemGroup {
+    /// `AppKit.NSToolbarItemGroup.init(itemIdentifier:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(itemIdentifier:)"))]
+    pub fn with_item_identifier(
+        main: MainThread,
+        item_identifier: &NsToolbarItemIdentifier,
+    ) -> NsToolbarItemGroup {
+        let _ = item_identifier;
+        main.never()
+    }
+
+    /// `AppKit.NSToolbarItemGroup.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsToolbarItemGroup {
+        main.never()
+    }
+}
+
+/// `AppKit.NSToolbarItemGroup.ControlRepresentation`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "AppKit.NSTouchBar", main_actor)
+    rydshift_tool::apple(raw = "AppKit.NSToolbarItemGroup.ControlRepresentation")
 )]
-pub struct NsTouchBar {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsToolbarItemGroupControlRepresentation(pub isize);
+
+impl NsToolbarItemGroupControlRepresentation {
+    /// `AppKit.NSToolbarItemGroup.ControlRepresentation.automatic`.
+    pub const AUTOMATIC: NsToolbarItemGroupControlRepresentation =
+        NsToolbarItemGroupControlRepresentation(0);
+
+    /// `AppKit.NSToolbarItemGroup.ControlRepresentation.expanded`.
+    pub const EXPANDED: NsToolbarItemGroupControlRepresentation =
+        NsToolbarItemGroupControlRepresentation(1);
+
+    /// `AppKit.NSToolbarItemGroup.ControlRepresentation.collapsed`.
+    pub const COLLAPSED: NsToolbarItemGroupControlRepresentation =
+        NsToolbarItemGroupControlRepresentation(2);
 }
 
-impl Clone for NsTouchBar {
+/// `AppKit.NSToolbarItemGroup.SelectionMode`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSToolbarItemGroup.SelectionMode")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsToolbarItemGroupSelectionMode(pub isize);
+
+impl NsToolbarItemGroupSelectionMode {
+    /// `AppKit.NSToolbarItemGroup.SelectionMode.selectOne`.
+    pub const SELECT_ONE: NsToolbarItemGroupSelectionMode = NsToolbarItemGroupSelectionMode(0);
+
+    /// `AppKit.NSToolbarItemGroup.SelectionMode.selectAny`.
+    pub const SELECT_ANY: NsToolbarItemGroupSelectionMode = NsToolbarItemGroupSelectionMode(1);
+
+    /// `AppKit.NSToolbarItemGroup.SelectionMode.momentary`.
+    pub const MOMENTARY: NsToolbarItemGroupSelectionMode = NsToolbarItemGroupSelectionMode(2);
+}
+
+/// `AppKit.NSToolbarItem.Identifier`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSToolbarItem.Identifier")
+)]
+pub struct NsToolbarItemIdentifier {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsToolbarItemIdentifier {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsTouchBar {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSTouchBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTouchBar> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTouchBar) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsTouchBar {
-    /// `AppKit.NSTouchBar.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsTouchBar {
+impl NsToolbarItemIdentifier {
+    /// `AppKit.NSToolbarItem.Identifier.space`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "space", main_actor))]
+    pub fn space(main: MainThread) -> NsToolbarItemIdentifier {
         main.never()
     }
 
-    /// `AppKit.NSTouchBar.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsTouchBar> {
-        let _ = coder;
+    /// `AppKit.NSToolbarItem.Identifier.flexibleSpace`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "flexibleSpace", main_actor)
+    )]
+    pub fn flexible_space(main: MainThread) -> NsToolbarItemIdentifier {
         main.never()
     }
 
-    /// `AppKit.NSTouchBar.customizationAllowedItemIdentifiers`.
+    /// `AppKit.NSToolbarItem.Identifier.showColors`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "customizationAllowedItemIdentifiers")
+        rydshift_tool::apple(static_property = "showColors", main_actor)
     )]
-    pub fn customization_allowed_item_identifiers(&self) -> Vec<NsTouchBarItemIdentifier> {
-        match self.absent {}
+    pub fn show_colors(main: MainThread) -> NsToolbarItemIdentifier {
+        main.never()
     }
 
-    /// Sets `AppKit.NSTouchBar.customizationAllowedItemIdentifiers`.
+    /// `AppKit.NSToolbarItem.Identifier.showFonts`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "customizationAllowedItemIdentifiers", set)
+        rydshift_tool::apple(static_property = "showFonts", main_actor)
     )]
-    pub fn set_customization_allowed_item_identifiers(&self, value: &[&NsTouchBarItemIdentifier]) {
-        let _ = value;
-        match self.absent {}
+    pub fn show_fonts(main: MainThread) -> NsToolbarItemIdentifier {
+        main.never()
     }
 
-    /// `AppKit.NSTouchBar.customizationRequiredItemIdentifiers`.
+    /// `AppKit.NSToolbarItem.Identifier.print`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "print", main_actor))]
+    pub fn print(main: MainThread) -> NsToolbarItemIdentifier {
+        main.never()
+    }
+
+    /// `AppKit.NSToolbarItem.Identifier.toggleSidebar`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "customizationRequiredItemIdentifiers")
+        rydshift_tool::apple(static_property = "toggleSidebar", main_actor)
     )]
-    pub fn customization_required_item_identifiers(&self) -> Vec<NsTouchBarItemIdentifier> {
-        match self.absent {}
+    pub fn toggle_sidebar(main: MainThread) -> NsToolbarItemIdentifier {
+        main.never()
     }
 
-    /// Sets `AppKit.NSTouchBar.customizationRequiredItemIdentifiers`.
+    /// `AppKit.NSToolbarItem.Identifier.toggleInspector`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "customizationRequiredItemIdentifiers", set)
+        rydshift_tool::apple(static_property = "toggleInspector", main_actor)
     )]
-    pub fn set_customization_required_item_identifiers(&self, value: &[&NsTouchBarItemIdentifier]) {
-        let _ = value;
-        match self.absent {}
+    pub fn toggle_inspector(main: MainThread) -> NsToolbarItemIdentifier {
+        main.never()
     }
 
-    /// `AppKit.NSTouchBar.defaultItemIdentifiers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultItemIdentifiers"))]
-    pub fn default_item_identifiers(&self) -> Vec<NsTouchBarItemIdentifier> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTouchBar.defaultItemIdentifiers`.
+    /// `AppKit.NSToolbarItem.Identifier.cloudSharing`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "defaultItemIdentifiers", set)
+        rydshift_tool::apple(static_property = "cloudSharing", main_actor)
     )]
-    pub fn set_default_item_identifiers(&self, value: &[&NsTouchBarItemIdentifier]) {
-        let _ = value;
-        match self.absent {}
+    pub fn cloud_sharing(main: MainThread) -> NsToolbarItemIdentifier {
+        main.never()
     }
 
-    /// `AppKit.NSTouchBar.itemIdentifiers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemIdentifiers"))]
-    pub fn item_identifiers(&self) -> Vec<NsTouchBarItemIdentifier> {
-        match self.absent {}
+    /// `AppKit.NSToolbarItem.Identifier.writingToolsItemIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "writingToolsItemIdentifier",
+            main_actor,
+            available = "macOS 15.2"
+        )
+    )]
+    pub fn writing_tools_item_identifier(
+        main: MainThread,
+        since: SinceMacos15_2,
+    ) -> NsToolbarItemIdentifier {
+        let _ = since;
+        main.never()
     }
 
-    /// `AppKit.NSTouchBar.principalItemIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "principalItemIdentifier"))]
-    pub fn principal_item_identifier(&self) -> Option<NsTouchBarItemIdentifier> {
-        match self.absent {}
+    /// `AppKit.NSToolbarItem.Identifier.sidebarTrackingSeparator`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "sidebarTrackingSeparator", main_actor)
+    )]
+    pub fn sidebar_tracking_separator(main: MainThread) -> NsToolbarItemIdentifier {
+        main.never()
     }
 }

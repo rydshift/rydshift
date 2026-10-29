@@ -56,12 +56,6 @@ impl NsCollectionLayoutDecorationItem {
         let _ = (layout_size, supplementary_items);
         main.never()
     }
-
-    /// `UIKit.NSCollectionLayoutDecorationItem.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsCollectionLayoutDecorationItem {
-        main.never()
-    }
 }
 
 /// `UIKit.NSCollectionLayoutDimension`.
@@ -189,11 +183,5 @@ impl NsCollectionLayoutDimension {
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "dimension"))]
     pub fn dimension(&self) -> f64 {
         match self.absent {}
-    }
-
-    /// `UIKit.NSCollectionLayoutDimension.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsCollectionLayoutDimension {
-        main.never()
     }
 }

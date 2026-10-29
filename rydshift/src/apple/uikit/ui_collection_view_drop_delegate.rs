@@ -204,10 +204,32 @@ impl UiCollectionViewDropPlaceholder {
         let _ = (insertion_index_path, reuse_identifier);
         main.never()
     }
+}
 
-    /// `UIKit.UICollectionViewDropPlaceholder.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCollectionViewDropPlaceholder {
-        main.never()
+/// `any UIKit.UICollectionViewDropPlaceholderContext`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UICollectionViewDropPlaceholderContext", main_actor)
+)]
+pub struct AnyUiCollectionViewDropPlaceholderContext {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiCollectionViewDropPlaceholderContext {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiCollectionViewDropPlaceholderContext {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiCollectionViewDropPlaceholderContext) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

@@ -52,8 +52,11 @@ declares it, and a member of an isolated type is isolated unless its fragments s
 
 `pixi run generate:apple` (`tooling/apple/`) writes the modules of `rydshift::apple` that are
 generated, each behind a feature of its own: `core_graphics` (CoreGraphics, and the geometry
-CoreFoundation declares), `foundation` (Foundation, and `NSObject`), `appkit` (AppKit, on macOS)
-and `uikit` (UIKit, on iOS and Catalyst), with the availability tokens they share in `available`.
+CoreFoundation declares), `foundation` (Foundation, `NSObject`, and Swift's own `String` as a
+value, `SwiftString`), `swiftui` (SwiftUICore and SwiftUI, whose implementation detail
+SwiftUICore is: a client imports SwiftUI alone, so what SwiftUICore declares is named SwiftUI's,
+`SwiftUI.View`), `appkit` (AppKit, on macOS) and
+`uikit` (UIKit, on iOS and Catalyst), with the availability tokens they share in `available`.
 Each module is bound over the ones before it, in that order, so a binding names no type of a later
 one; AppKit and UIKit share Objective-C classes, which each binds as its own. Its inputs are pinned to one Xcode build and cached under
 `RYDSHIFT_APPLE_INPUTS`, by default `target/apple-inputs`: each module's graphs for each platform,
@@ -65,12 +68,21 @@ graph says, and Catalyst has what iOS has where it says nothing of its own.
   raw value, with a constant of each case; an enum of Swift's whose cases hold nothing is its
   cases; a structure of C's whose fields each cross as a value is a record, and otherwise a
   handle. A type is bound where the baseline has it, and a value's type only where every
-  platform does, since its conversion names it.
+  platform does, since its conversion names it. A structure may be generic over parameters each
+  held to nothing or to a protocol a trait stands for (`VStack<Content: View>`), and conforms to
+  what the graphs say it does of those protocols, where each condition holds one of its
+  parameters to one of them. `Swift.String`, which no framework's graph declares, is
+  `SwiftString`: a value of Swift's made of Rust's text and read back as Rust's, which is what a
+  generic type of the platform's is of where Swift's is of text (`Binding<SwiftString>`).
 - **Members.** Each is a binding named by Swift's name in snake case; overloads are told apart by
   their labels, then by what they take, and those still alike are left out. A member that is
   deprecated anywhere, generic, async, or takes or gives what does not cross is left out too.
   `CGFloat` crosses as `f64` where Swift converts one to the other, which is where a value of
-  one is written and not inside an optional or an array. A parameter of `Any` takes an
+  one is written; inside an optional or an array of an argument Swift converts none, and the
+  binding names the argument (`measured = "spacing"`), whose floats the translation converts
+  itself. A value of a type's generic parameter crosses as itself, and a binding that takes or
+  gives one no protocol a trait stands for holds is held to `Copy`, since Swift copies what it
+  holds of one. A parameter of `Any` takes an
   `&NsObject`, which every class bound is. A requirement of an Objective-C protocol a class
   conforms to (`NSView`'s `identifier`, `UIView`'s `accessibilityIdentifier`) is a member of the
   class nearest the root that conforms, running where the class does; a graph lists it only on
@@ -82,6 +94,16 @@ graph says, and Catalyst has what iOS has where it says nothing of its own.
   protocol does not require has a body, which runs nothing. A protocol is adoptable where every
   requirement it requires is bound and Swift takes its adapter on each platform; an optional one that is not bound is
   left out, which the platform then sees as one the adapter does not respond to.
+- **Swift's protocols.** A protocol of Swift's whose requirements are associated types, each held
+  to one protocol, the properties that give them and `init()` (`View`, `Scene`, `App`) is a trait
+  a type conforms to itself. Its builder is the one its properties' attribute names, where the
+  blocks the builder makes of nothing and of a pack are bound types; what an extension of the
+  protocol adds is a method of the trait every conformer has, called on the conformer by value
+  (a modifier), or of the conformer's type (`App.main()`), and what it gives of a type generic
+  over the conformer is the protocol's opaque type (`SomeView`), which Swift is asked it conforms
+  to. Content a builder makes is the value Rust made (`@ViewBuilder content: () -> Content` is
+  `content: Content`, `builder = "content"`). A type's own member that meets a requirement is the
+  trait's impl.
 - **Raw values** are in no graph: a program the generator compiles and runs on the Mac reads
   each.
 - **Swift is asked.** Each binding becomes a probe, a function that makes its call as a
@@ -188,6 +210,23 @@ the same way (`VStack<(Text, Text)>` is `VStack<TupleView<(Text, Text)>>`). Rust
 as tuples everywhere else, and the bindings' conformances of tuples, `()` and options, which
 native code needs, are the builder's and not translated.
 
+Every conformer has what an extension of the protocol adds: a binding that is a method of the
+trait, with a body that runs nothing natively, is called on the value it is called on, which
+crosses as itself (`view.padding(..)`), or, a static method, on the conformer's type, the call's
+first type argument (`PlaygroundApp::main(main)` is `PlaygroundApp.main()`, which runs a SwiftUI
+app). A requirement named `init()` is an initializer, the trait's function of the proofs alone
+that gives `Self`: the extension's `init()` sets `self` to what the impl's function makes,
+through `Boundary`, as SwiftUI makes an app as it launches.
+
+Where content crosses into the crate's own generic code, an argument of a function at a
+parameter a protocol with builders holds, a tuple is made the builder's tuple view as a binding's
+content is, since Swift sees no tuple of views as a view.
+
+SwiftUI tells views apart by their identity, which keeps what it holds of each, its state, as
+views are put before it or taken away. `rydshift::apple::keyed::Keyed` is a `ForEach` of views,
+each told apart by an `i64` id Rust gives it, which Swift hashes as Rust compares it: its `new`
+gives `None` where two views share an id, which SwiftUI could not tell apart.
+
 What a binding gives as `impl View` is a type only SwiftUI knows: a struct with `opaque =
 "SwiftUI.View"` (`SomeView`), which the binding gives natively and which every opaque type of the
 platform's reveals, is Swift's `some SwiftUI.View`. A function that gives one gives `some View`, a
@@ -287,12 +326,14 @@ with `-swift-version 6 -warnings-as-errors` for macOS 15, the iOS 18 Simulator a
 
 A binding is tested by the app that uses it, driven through its interface by XCUITest:
 `xcodebuild test` on each platform's destination, finding controls by accessibility identifier.
-`playground/apple` has two: an AppKit app (`pixi run apple:test:macos`) and a UIKit app, which
-runs on iOS and Mac Catalyst (`pixi run apple:test:ios`, `apple:test:catalyst`). Each task
+`playground/apple` has three: an AppKit app (`pixi run apple:test:macos`), a UIKit app, which
+runs on iOS and Mac Catalyst (`pixi run apple:test:ios`, `apple:test:catalyst`), and a SwiftUI
+app, which runs on all three (`pixi run apple:test:swiftui:macos`, `apple:test:swiftui:ios`,
+`apple:test:swiftui:catalyst`), a target for the Mac and one for iOS and Catalyst. Each task
 translates the app's crate, generates its project and runs its UI tests. Each app has a project
 of its own: Xcode resolves one graph of packages for a project, and the two translations are
-packages of the same modules. The UIKit app is translated for iOS and for Catalyst, and one
-package serves both only where the two translations are the same. Xcode builds it with the toolchain `.swift-version` pins (`-toolchain`),
+packages of the same modules. The UIKit app is translated for iOS and for Catalyst, the SwiftUI
+app for the Mac too, and one package serves them only where the translations are the same. Xcode builds it with the toolchain `.swift-version` pins (`-toolchain`),
 which swiftly installs where Xcode finds toolchains, and resolves its packages with the package
 manager of its own Swift, so the runtime's manifest is of a version that one reads.
 

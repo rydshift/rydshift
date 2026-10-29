@@ -3,187 +3,158 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextField {
-    /// `UIKit.UITextField.textInputView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textInputView"))]
-    pub fn text_input_view(&self) -> UiView {
+impl UiTextFormattingCoordinator {
+    /// `UIKit.UITextFormattingCoordinator.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiTextFormattingCoordinatorDelegate> {
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.selectionAffinity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionAffinity"))]
-    pub fn selection_affinity(&self) -> UiTextStorageDirection {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.selectionAffinity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionAffinity", set))]
-    pub fn set_selection_affinity(&self, value: UiTextStorageDirection) {
+    /// Sets `UIKit.UITextFormattingCoordinator.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiTextFormattingCoordinatorDelegate>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.insertDictationResult(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertDictationResult(_:)"))]
-    pub fn insert_dictation_result(&self, dictation_result: &[&UiDictationPhrase]) {
-        let _ = dictation_result;
-        match self.absent {}
+    /// `UIKit.UITextFormattingCoordinator.isFontPanelVisible`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isFontPanelVisible"))]
+    pub fn is_font_panel_visible(main: MainThread) -> bool {
+        main.never()
     }
 
-    /// `UIKit.UITextField.dictationRecordingDidEnd()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dictationRecordingDidEnd()"))]
-    pub fn dictation_recording_did_end(&self) {
-        match self.absent {}
+    /// `UIKit.UITextFormattingCoordinator.init(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(for:)"))]
+    pub fn with_for(main: MainThread, window_scene: &UiWindowScene) -> UiTextFormattingCoordinator {
+        let _ = window_scene;
+        main.never()
     }
 
-    /// `UIKit.UITextField.dictationRecognitionFailed()`.
+    /// `UIKit.UITextFormattingCoordinator.init(windowScene:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(windowScene:)"))]
+    pub fn with_window_scene(
+        main: MainThread,
+        window_scene: &UiWindowScene,
+    ) -> UiTextFormattingCoordinator {
+        let _ = window_scene;
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingCoordinator.toggleFontPanel(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "toggleFontPanel(_:)"))]
+    pub fn toggle_font_panel(main: MainThread, sender: &NsObject) {
+        let _ = sender;
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingCoordinator.fontPickerViewControllerDidCancel(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "dictationRecognitionFailed()")
+        rydshift_tool::apple(method = "fontPickerViewControllerDidCancel(_:)")
     )]
-    pub fn dictation_recognition_failed(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.frame(forDictationResultPlaceholder:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "frame(forDictationResultPlaceholder:)")
-    )]
-    pub fn frame(&self, placeholder: &NsObject) -> CgRect {
-        let _ = placeholder;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.removeDictationResultPlaceholder(_:willInsertResult:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "removeDictationResultPlaceholder(_:willInsertResult:)")
-    )]
-    pub fn remove_dictation_result_placeholder(
+    pub fn font_picker_view_controller_did_cancel(
         &self,
-        placeholder: &NsObject,
-        will_insert_result: bool,
+        view_controller: &UiFontPickerViewController,
     ) {
-        let _ = (placeholder, will_insert_result);
+        let _ = view_controller;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.insertText(_:alternatives:style:)`.
+    /// `UIKit.UITextFormattingCoordinator.fontPickerViewControllerDidPickFont(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertText(_:alternatives:style:)")
+        rydshift_tool::apple(method = "fontPickerViewControllerDidPickFont(_:)")
     )]
-    pub fn insert_text_alternatives_style(
+    pub fn font_picker_view_controller_did_pick_font(
         &self,
-        text: &str,
-        alternatives: &[&str],
-        style: UiTextAlternativeStyle,
+        view_controller: &UiFontPickerViewController,
     ) {
-        let _ = (text, alternatives, style);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.setAttributedMarkedText(_:selectedRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAttributedMarkedText(_:selectedRange:)")
-    )]
-    pub fn set_attributed_marked_text(
-        &self,
-        marked_text: Option<&NsAttributedString>,
-        selected_range: NsRange,
-    ) {
-        let _ = (marked_text, selected_range);
+        let _ = view_controller;
         match self.absent {}
     }
 }
 
-impl UiTextField {
-    /// `UIKit.UITextField.insertTextPlaceholder(with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "insertTextPlaceholder(with:)")
-    )]
-    pub fn insert_text_placeholder(&self, size: CgSize) -> UiTextPlaceholder {
-        let _ = size;
+/// `any UIKit.UITextFormattingCoordinatorDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UITextFormattingCoordinatorDelegate", main_actor)
+)]
+pub struct AnyUiTextFormattingCoordinatorDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiTextFormattingCoordinatorDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiTextFormattingCoordinatorDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiTextFormattingCoordinatorDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UITextFormattingViewController`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        class = "UIKit.UITextFormattingViewController",
+        main_actor,
+        available = "iOS 18.0"
+    )
+)]
+pub struct UiTextFormattingViewController {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTextFormattingViewController {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiTextFormattingViewController {
+    /// The value as a `UIKit.UIViewController`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view_controller(&self) -> UiViewController {
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.remove(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:)"))]
-    pub fn remove(&self, text_placeholder: &UiTextPlaceholder) {
-        let _ = text_placeholder;
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.beginFloatingCursor(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginFloatingCursor(at:)"))]
-    pub fn begin_floating_cursor(&self, point: CgPoint) {
-        let _ = point;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.updateFloatingCursor(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateFloatingCursor(at:)"))]
-    pub fn update_floating_cursor(&self, point: CgPoint) {
-        let _ = point;
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UITextFormattingViewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTextFormattingViewController> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UITextField.endFloatingCursor()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endFloatingCursor()"))]
-    pub fn end_floating_cursor(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.caretTransform(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "caretTransform(for:)"))]
-    pub fn caret_transform(&self, position: &UiTextPosition) -> CgAffineTransform {
-        let _ = position;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.editMenu(for:suggestedActions:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "editMenu(for:suggestedActions:)")
-    )]
-    pub fn edit_menu(
-        &self,
-        text_range: &UiTextRange,
-        suggested_actions: &[&UiMenuElement],
-    ) -> Option<UiMenu> {
-        let _ = (text_range, suggested_actions);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.willPresentEditMenu(animator:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "willPresentEditMenu(animator:)")
-    )]
-    pub fn will_present_edit_menu(&self, animator: &AnyUiEditMenuInteractionAnimating) {
-        let _ = animator;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.willDismissEditMenu(animator:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "willDismissEditMenu(animator:)")
-    )]
-    pub fn will_dismiss_edit_menu(&self, animator: &AnyUiEditMenuInteractionAnimating) {
-        let _ = animator;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.supportsAdaptiveImageGlyph`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "supportsAdaptiveImageGlyph")
-    )]
-    pub fn supports_adaptive_image_glyph(&self) -> bool {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTextFormattingViewController) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

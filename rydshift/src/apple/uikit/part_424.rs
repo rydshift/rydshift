@@ -4,213 +4,186 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiTextField {
-    /// `UIKit.UITextField.borderStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "borderStyle"))]
-    pub fn border_style(&self) -> UiTextFieldBorderStyle {
+    /// `UIKit.UITextField.textInputView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textInputView"))]
+    pub fn text_input_view(&self) -> UiView {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextField.borderStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "borderStyle", set))]
-    pub fn set_border_style(&self, value: UiTextFieldBorderStyle) {
+    /// `UIKit.UITextField.selectionAffinity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionAffinity"))]
+    pub fn selection_affinity(&self) -> UiTextStorageDirection {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.selectionAffinity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionAffinity", set))]
+    pub fn set_selection_affinity(&self, value: UiTextStorageDirection) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.placeholder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "placeholder"))]
-    pub fn placeholder(&self) -> Option<String> {
+    /// `UIKit.UITextField.insertDictationResult(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertDictationResult(_:)"))]
+    pub fn insert_dictation_result(&self, dictation_result: &[&UiDictationPhrase]) {
+        let _ = dictation_result;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextField.placeholder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "placeholder", set))]
-    pub fn set_placeholder(&self, value: Option<&str>) {
-        let _ = value;
+    /// `UIKit.UITextField.dictationRecordingDidEnd()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dictationRecordingDidEnd()"))]
+    pub fn dictation_recording_did_end(&self) {
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.attributedPlaceholder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedPlaceholder"))]
-    pub fn attributed_placeholder(&self) -> Option<NsAttributedString> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.attributedPlaceholder`.
+    /// `UIKit.UITextField.dictationRecognitionFailed()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "attributedPlaceholder", set)
+        rydshift_tool::apple(method = "dictationRecognitionFailed()")
     )]
-    pub fn set_attributed_placeholder(&self, value: Option<&NsAttributedString>) {
-        let _ = value;
+    pub fn dictation_recognition_failed(&self) {
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.clearsOnBeginEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearsOnBeginEditing"))]
-    pub fn clears_on_begin_editing(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.clearsOnBeginEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearsOnBeginEditing", set))]
-    pub fn set_clears_on_begin_editing(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.adjustsFontSizeToFitWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "adjustsFontSizeToFitWidth"))]
-    pub fn adjusts_font_size_to_fit_width(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.adjustsFontSizeToFitWidth`.
+    /// `UIKit.UITextField.frame(forDictationResultPlaceholder:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "adjustsFontSizeToFitWidth", set)
+        rydshift_tool::apple(method = "frame(forDictationResultPlaceholder:)")
     )]
-    pub fn set_adjusts_font_size_to_fit_width(&self, value: bool) {
-        let _ = value;
+    pub fn frame(&self, placeholder: &NsObject) -> CgRect {
+        let _ = placeholder;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.removeDictationResultPlaceholder(_:willInsertResult:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeDictationResultPlaceholder(_:willInsertResult:)")
+    )]
+    pub fn remove_dictation_result_placeholder(
+        &self,
+        placeholder: &NsObject,
+        will_insert_result: bool,
+    ) {
+        let _ = (placeholder, will_insert_result);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.insertText(_:alternatives:style:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insertText(_:alternatives:style:)")
+    )]
+    pub fn insert_text_alternatives_style(
+        &self,
+        text: &str,
+        alternatives: &[&str],
+        style: UiTextAlternativeStyle,
+    ) {
+        let _ = (text, alternatives, style);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.setAttributedMarkedText(_:selectedRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAttributedMarkedText(_:selectedRange:)")
+    )]
+    pub fn set_attributed_marked_text(
+        &self,
+        marked_text: Option<&NsAttributedString>,
+        selected_range: NsRange,
+    ) {
+        let _ = (marked_text, selected_range);
         match self.absent {}
     }
 }
 
 impl UiTextField {
-    /// `UIKit.UITextField.minimumFontSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumFontSize"))]
-    pub fn minimum_font_size(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.minimumFontSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumFontSize", set))]
-    pub fn set_minimum_font_size(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyUiTextFieldDelegate> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyUiTextFieldDelegate>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.background`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "background"))]
-    pub fn background(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.background`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "background", set))]
-    pub fn set_background(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.disabledBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "disabledBackground"))]
-    pub fn disabled_background(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.disabledBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "disabledBackground", set))]
-    pub fn set_disabled_background(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.isEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing"))]
-    pub fn is_editing(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.allowsEditingTextAttributes`.
+    /// `UIKit.UITextField.insertTextPlaceholder(with:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsEditingTextAttributes")
+        rydshift_tool::apple(method = "insertTextPlaceholder(with:)")
     )]
-    pub fn allows_editing_text_attributes(&self) -> bool {
+    pub fn insert_text_placeholder(&self, size: CgSize) -> UiTextPlaceholder {
+        let _ = size;
         match self.absent {}
     }
-}
 
-impl UiTextField {
-    /// Sets `UIKit.UITextField.allowsEditingTextAttributes`.
+    /// `UIKit.UITextField.remove(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:)"))]
+    pub fn remove(&self, text_placeholder: &UiTextPlaceholder) {
+        let _ = text_placeholder;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.beginFloatingCursor(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginFloatingCursor(at:)"))]
+    pub fn begin_floating_cursor(&self, point: CgPoint) {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.updateFloatingCursor(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateFloatingCursor(at:)"))]
+    pub fn update_floating_cursor(&self, point: CgPoint) {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.endFloatingCursor()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endFloatingCursor()"))]
+    pub fn end_floating_cursor(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.caretTransform(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "caretTransform(for:)"))]
+    pub fn caret_transform(&self, position: &UiTextPosition) -> CgAffineTransform {
+        let _ = position;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.editMenu(for:suggestedActions:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsEditingTextAttributes", set)
+        rydshift_tool::apple(method = "editMenu(for:suggestedActions:)")
     )]
-    pub fn set_allows_editing_text_attributes(&self, value: bool) {
-        let _ = value;
+    pub fn edit_menu(
+        &self,
+        text_range: &UiTextRange,
+        suggested_actions: &[&UiMenuElement],
+    ) -> Option<UiMenu> {
+        let _ = (text_range, suggested_actions);
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.clearButtonMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearButtonMode"))]
-    pub fn clear_button_mode(&self) -> UiTextFieldViewMode {
+    /// `UIKit.UITextField.willPresentEditMenu(animator:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "willPresentEditMenu(animator:)")
+    )]
+    pub fn will_present_edit_menu(&self, animator: &AnyUiEditMenuInteractionAnimating) {
+        let _ = animator;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextField.clearButtonMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearButtonMode", set))]
-    pub fn set_clear_button_mode(&self, value: UiTextFieldViewMode) {
-        let _ = value;
+    /// `UIKit.UITextField.willDismissEditMenu(animator:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "willDismissEditMenu(animator:)")
+    )]
+    pub fn will_dismiss_edit_menu(&self, animator: &AnyUiEditMenuInteractionAnimating) {
+        let _ = animator;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.leftView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftView"))]
-    pub fn left_view(&self) -> Option<UiView> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.leftView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftView", set))]
-    pub fn set_left_view(&self, value: Option<&UiView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.leftViewMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftViewMode"))]
-    pub fn left_view_mode(&self) -> UiTextFieldViewMode {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.leftViewMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftViewMode", set))]
-    pub fn set_left_view_mode(&self, value: UiTextFieldViewMode) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.rightView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightView"))]
-    pub fn right_view(&self) -> Option<UiView> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.rightView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightView", set))]
-    pub fn set_right_view(&self, value: Option<&UiView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.rightViewMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightViewMode"))]
-    pub fn right_view_mode(&self) -> UiTextFieldViewMode {
+    /// `UIKit.UITextField.supportsAdaptiveImageGlyph`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "supportsAdaptiveImageGlyph")
+    )]
+    pub fn supports_adaptive_image_glyph(&self) -> bool {
         match self.absent {}
     }
 }

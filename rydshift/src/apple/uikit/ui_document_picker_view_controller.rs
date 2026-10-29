@@ -200,3 +200,28 @@ impl UiDocumentProperties {
         match self.absent {}
     }
 }
+
+impl UiDocumentProperties {
+    /// `UIKit.UIDocumentProperties.init(url:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(url:)"))]
+    pub fn with_url(main: MainThread, url: &Url) -> UiDocumentProperties {
+        let _ = url;
+        main.never()
+    }
+
+    /// `UIKit.UIDocumentProperties.wantsIconRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsIconRepresentation"))]
+    pub fn wants_icon_representation(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDocumentProperties.wantsIconRepresentation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "wantsIconRepresentation", set)
+    )]
+    pub fn set_wants_icon_representation(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+}

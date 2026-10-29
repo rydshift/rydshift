@@ -3,6 +3,144 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
+impl UiCollectionLayoutListConfiguration {
+    /// `UIKit.UICollectionLayoutListConfiguration.footerMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "footerMode"))]
+    pub fn footer_mode(&self) -> UiCollectionLayoutListConfigurationFooterMode {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICollectionLayoutListConfiguration.footerMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "footerMode", set))]
+    pub fn set_footer_mode(&mut self, value: UiCollectionLayoutListConfigurationFooterMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionLayoutListConfiguration.contentHuggingElements`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentHuggingElements"))]
+    pub fn content_hugging_elements(
+        &self,
+    ) -> UiCollectionLayoutListConfigurationContentHuggingElements {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICollectionLayoutListConfiguration.contentHuggingElements`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "contentHuggingElements", set)
+    )]
+    pub fn set_content_hugging_elements(
+        &mut self,
+        value: &UiCollectionLayoutListConfigurationContentHuggingElements,
+    ) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UICollectionLayoutListConfiguration.Appearance`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UICollectionLayoutListConfiguration.Appearance")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiCollectionLayoutListConfigurationAppearance {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "plain"))]
+    Plain,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "grouped"))]
+    Grouped,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "insetGrouped"))]
+    InsetGrouped,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "sidebar"))]
+    Sidebar,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "sidebarPlain"))]
+    SidebarPlain,
+}
+
+/// `UIKit.UICollectionLayoutListConfiguration.ContentHuggingElements`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        structure = "UIKit.UICollectionLayoutListConfiguration.ContentHuggingElements"
+    )
+)]
+pub struct UiCollectionLayoutListConfigurationContentHuggingElements {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiCollectionLayoutListConfigurationContentHuggingElements {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiCollectionLayoutListConfigurationContentHuggingElements {
+    /// `UIKit.UICollectionLayoutListConfiguration.ContentHuggingElements.rawValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rawValue"))]
+    pub fn raw_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionLayoutListConfiguration.ContentHuggingElements.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(
+        platform: Platform,
+        raw_value: isize,
+    ) -> UiCollectionLayoutListConfigurationContentHuggingElements {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `UIKit.UICollectionLayoutListConfiguration.ContentHuggingElements.supplementaryHeader`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supplementaryHeader")
+    )]
+    pub fn supplementary_header(
+        platform: Platform,
+    ) -> UiCollectionLayoutListConfigurationContentHuggingElements {
+        platform.never()
+    }
+}
+
+/// `UIKit.UICollectionLayoutListConfiguration.FooterMode`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UICollectionLayoutListConfiguration.FooterMode")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiCollectionLayoutListConfigurationFooterMode {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
+    None,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "supplementary"))]
+    Supplementary,
+}
+
+/// `UIKit.UICollectionLayoutListConfiguration.HeaderMode`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UICollectionLayoutListConfiguration.HeaderMode")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiCollectionLayoutListConfigurationHeaderMode {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
+    None,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "supplementary"))]
+    Supplementary,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "firstItemInSection"))]
+    FirstItemInSection,
+}
+
+/// `UIKit.UICollectionLayoutSectionOrthogonalScrollingBehavior`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UICollectionLayoutSectionOrthogonalScrollingBehavior")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiCollectionLayoutSectionOrthogonalScrollingBehavior(pub isize);
+
 impl UiCollectionLayoutSectionOrthogonalScrollingBehavior {
     /// `UIKit.UICollectionLayoutSectionOrthogonalScrollingBehavior.none`.
     pub const NONE: UiCollectionLayoutSectionOrthogonalScrollingBehavior =
@@ -76,125 +214,5 @@ impl UiCollectionLayoutSectionOrthogonalScrollingProperties {
     ) -> bool {
         let _ = other;
         match self.absent {}
-    }
-}
-
-impl UiCollectionLayoutSectionOrthogonalScrollingProperties {
-    /// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.decelerationRate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decelerationRate"))]
-    pub fn deceleration_rate(
-        &self,
-    ) -> UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.decelerationRate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decelerationRate", set))]
-    pub fn set_deceleration_rate(
-        &self,
-        value: &UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate,
-    ) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.bounce`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounce"))]
-    pub fn bounce(&self) -> UiCollectionLayoutSectionOrthogonalScrollingPropertiesBounce {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.bounce`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounce", set))]
-    pub fn set_bounce(&self, value: UiCollectionLayoutSectionOrthogonalScrollingPropertiesBounce) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCollectionLayoutSectionOrthogonalScrollingProperties {
-        main.never()
-    }
-}
-
-/// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.Bounce`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        raw = "UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.Bounce"
-    )
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiCollectionLayoutSectionOrthogonalScrollingPropertiesBounce(pub isize);
-
-impl UiCollectionLayoutSectionOrthogonalScrollingPropertiesBounce {
-    /// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.Bounce.automatic`.
-    pub const AUTOMATIC: UiCollectionLayoutSectionOrthogonalScrollingPropertiesBounce =
-        UiCollectionLayoutSectionOrthogonalScrollingPropertiesBounce(0);
-
-    /// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.Bounce.always`.
-    pub const ALWAYS: UiCollectionLayoutSectionOrthogonalScrollingPropertiesBounce =
-        UiCollectionLayoutSectionOrthogonalScrollingPropertiesBounce(1);
-
-    /// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.Bounce.never`.
-    pub const NEVER: UiCollectionLayoutSectionOrthogonalScrollingPropertiesBounce =
-        UiCollectionLayoutSectionOrthogonalScrollingPropertiesBounce(2);
-}
-
-/// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.DecelerationRate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        structure = "UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.DecelerationRate"
-    )
-)]
-pub struct UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate {
-    /// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.DecelerationRate.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(
-        main: MainThread,
-        raw_value: f64,
-    ) -> UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.DecelerationRate.automatic`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "automatic", main_actor)
-    )]
-    pub fn automatic(
-        main: MainThread,
-    ) -> UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate {
-        main.never()
-    }
-
-    /// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.DecelerationRate.normal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "normal", main_actor))]
-    pub fn normal(
-        main: MainThread,
-    ) -> UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate {
-        main.never()
-    }
-
-    /// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.DecelerationRate.fast`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fast", main_actor))]
-    pub fn fast(
-        main: MainThread,
-    ) -> UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate {
-        main.never()
     }
 }

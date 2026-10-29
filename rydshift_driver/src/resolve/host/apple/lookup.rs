@@ -2,9 +2,10 @@
 //! option or result of one a binding is of.
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::ty::{Ty, TyKind, Unnormalized};
+use rustc_middle::ty::{FloatTy, Ty, TyKind, Unnormalized};
 use rustc_span::Span;
-use rydshift_ir::host::swift::{Isolation, SwiftHostType, SwiftPath};
+use rydshift_ir::host::swift::conformance::ConformanceKind;
+use rydshift_ir::host::swift::{Conversion, Isolation, SwiftHostType, SwiftPath};
 use rydshift_ir::std_item::StdType;
 
 use crate::resolve::body::BodyResolver;
@@ -21,6 +22,41 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             },
             _ => None,
         }
+    }
+
+    /// How `ty`, `f64` inside options and slices, crosses where Swift measures it in `CGFloat`.
+    pub(super) fn measured(&self, ty: Ty<'tcx>, span: Span) -> Option<Conversion> {
+        let ty = ty.peel_refs();
+        match ty.kind() {
+            TyKind::Float(FloatTy::F64) => Some(Conversion::Measure),
+            TyKind::Adt(adt, arguments)
+                if StdType::parse(&std_path(self.resolver.tcx, adt.did()))
+                    == Some(StdType::Option) =>
+            {
+                let held = arguments.types().next()?;
+                Some(Conversion::Optional(Box::new(self.measured(held, span)?)))
+            }
+            TyKind::Slice(element) => Some(Conversion::Sequence(Box::new(
+                self.measured(*element, span)?,
+            ))),
+            _ => {
+                self.resolver.error(
+                    span,
+                    format!("rydshift: `measured` names an argument of `{ty}`, which holds no `f64` Swift measures in `CGFloat`"),
+                );
+                None
+            }
+        }
+    }
+
+    /// Whether `def_id` is a method of a trait that stands for a protocol a type conforms to
+    /// itself, which every conformer has.
+    pub(super) fn of_conformer(&self, def_id: DefId) -> bool {
+        self.resolver
+            .tcx
+            .trait_of_assoc(def_id)
+            .and_then(|trait_def| self.resolver.conformance_of(trait_def))
+            .is_some_and(|(_, kind)| kind == ConformanceKind::Direct)
     }
 
     /// The type the impl of `def_id` is of, and where its members run: what an initializer, a

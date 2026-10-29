@@ -42,56 +42,6 @@ impl NsUserActivity {
         let _ = value;
         match self.absent {}
     }
-
-    /// `Foundation.NSUserActivity.readableTypeIdentifiersForItemProvider`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "readableTypeIdentifiersForItemProvider")
-    )]
-    pub fn readable_type_identifiers_for_item_provider(platform: Platform) -> Vec<String> {
-        platform.never()
-    }
-
-    /// `Foundation.NSUserActivity.object(withItemProviderData:typeIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "object(withItemProviderData:typeIdentifier:)",
-            throws
-        )
-    )]
-    pub fn object(
-        platform: Platform,
-        data: &[u8],
-        type_identifier: &str,
-    ) -> Result<NsUserActivity, Error> {
-        let _ = (data, type_identifier);
-        platform.never()
-    }
-
-    /// `Foundation.NSUserActivity.writableTypeIdentifiersForItemProvider`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "writableTypeIdentifiersForItemProvider")
-    )]
-    pub fn writable_type_identifiers_for_item_provider(platform: Platform) -> Vec<String> {
-        platform.never()
-    }
-
-    /// `Foundation.NSUserActivity.itemProviderVisibilityForRepresentation(withTypeIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "itemProviderVisibilityForRepresentation(withTypeIdentifier:)"
-        )
-    )]
-    pub fn item_provider_visibility_for_representation(
-        platform: Platform,
-        type_identifier: &str,
-    ) -> NsItemProviderRepresentationVisibility {
-        let _ = type_identifier;
-        platform.never()
-    }
 }
 
 /// `any Foundation.NSUserActivityDelegate`.
@@ -197,6 +147,71 @@ impl NsUserAppleScriptTask {
         rydshift_tool::apple(init = "init()", available = "macOS 15.0")
     )]
     pub fn new(platform: Platform) -> NsUserAppleScriptTask {
+        platform.never()
+    }
+}
+
+/// `Foundation.NSUserAutomatorTask`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.NSUserAutomatorTask", available = "macOS 15.0")
+)]
+pub struct NsUserAutomatorTask {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsUserAutomatorTask {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsUserAutomatorTask {
+    /// The value as a `Foundation.NSUserScriptTask`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_user_script_task(&self) -> NsUserScriptTask {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.NSUserAutomatorTask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsUserAutomatorTask> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsUserAutomatorTask) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsUserAutomatorTask {
+    /// `Foundation.NSUserAutomatorTask.init(url:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(url:)", throws, available = "macOS 15.0")
+    )]
+    pub fn with_url(platform: Platform, url: &Url) -> Result<NsUserAutomatorTask, Error> {
+        let _ = url;
+        platform.never()
+    }
+
+    /// `Foundation.NSUserAutomatorTask.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
+    )]
+    pub fn new(platform: Platform) -> NsUserAutomatorTask {
         platform.never()
     }
 }

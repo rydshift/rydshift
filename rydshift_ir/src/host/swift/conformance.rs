@@ -48,6 +48,9 @@ pub enum RequirementAccess {
     Method,
     /// A property the protocol reads, which takes no argument.
     Property,
+    /// An initializer, which makes a value of the conformer: SwiftUI's `App` is made by the
+    /// platform as it launches.
+    Initializer,
 }
 
 /// What a protocol's result builder makes of the values Rust holds content in, which conform to

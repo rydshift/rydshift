@@ -160,12 +160,6 @@ impl NsCollectionLayoutSection {
         let _ = value;
         match self.absent {}
     }
-
-    /// `UIKit.NSCollectionLayoutSection.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsCollectionLayoutSection {
-        main.never()
-    }
 }
 
 /// `UIKit.NSCollectionLayoutSize`.
@@ -234,11 +228,5 @@ impl NsCollectionLayoutSize {
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "heightDimension"))]
     pub fn height_dimension(&self) -> NsCollectionLayoutDimension {
         match self.absent {}
-    }
-
-    /// `UIKit.NSCollectionLayoutSize.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsCollectionLayoutSize {
-        main.never()
     }
 }

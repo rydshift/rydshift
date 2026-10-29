@@ -1,0 +1,13 @@
+[package]
+name = "playground_swiftui"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+rydshift = { path = "../../../../rydshift", features = ["swiftui"] }
+
+# Keep this crate standalone (not part of parent workspace)
+[workspace]

@@ -282,13 +282,31 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 }
                 continue;
             }
+            // Floats inside an optional or an array that Swift measures in `CGFloat`.
+            if let Some(label) = label
+                .as_ref()
+                .filter(|label| binding.measured.contains(label))
+            {
+                let conversion = self.measured(input, span)?;
+                if let Some(slot) = operands.get_mut(*index) {
+                    *slot = Operand::Argument {
+                        label: Some(label.clone()),
+                        conversion,
+                    };
+                }
+                continue;
+            }
             let conversion = match resolver.swift_callback(input, binding.delivery, span)? {
                 Some(callback) => {
                     delivered = binding.delivery;
                     callback
                 }
-                None if resolver.declared_generic(def_id, Some(*index)) => Conversion::Same,
-                None => resolver.swift_conversion(input, span)?,
+                None => resolver.swift_conversion(
+                    resolver
+                        .declared_generic(def_id, Some(*index))
+                        .unwrap_or(input),
+                    span,
+                )?,
             };
             if let Some(slot) = operands.get_mut(*index) {
                 *slot = Operand::Argument { label, conversion };
@@ -305,6 +323,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let operation = match binding.operation {
             AppleOperation::Initializer(_) => SwiftOperation::Initializer(owner()?.0),
             AppleOperation::Method(spelled) => SwiftOperation::Method(spelled.name),
+            // A static method of a protocol a type conforms to itself is of the conformer.
+            AppleOperation::StaticMethod(spelled) if self.of_conformer(def_id) => {
+                SwiftOperation::ConformerStatic(spelled.name)
+            }
             AppleOperation::StaticMethod(spelled) => SwiftOperation::StaticMethod {
                 owner: owner()?.0,
                 name: spelled.name,
@@ -384,8 +406,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 };
                 Conversion::Throws(Box::new(resolver.swift_conversion(value, span)?))
             }
-            _ if resolver.declared_generic(def_id, None) => Conversion::Same,
-            _ => resolver.swift_conversion(output, span)?,
+            _ => resolver.swift_conversion(
+                resolver.declared_generic(def_id, None).unwrap_or(output),
+                span,
+            )?,
         };
         let isolation = match (&operation, binding.isolation) {
             (SwiftOperation::Detect(_), _) => Isolation::Nonisolated,

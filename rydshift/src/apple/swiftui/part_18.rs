@@ -3,211 +3,220 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl ColorMatrix {
-    /// `SwiftUICore.ColorMatrix.g1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "g1"))]
-    pub fn g1(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.ColorMatrix.g1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "g1", set))]
-    pub fn set_g1(&mut self, value: f32) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ColorMatrix.g2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "g2"))]
-    pub fn g2(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.ColorMatrix.g2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "g2", set))]
-    pub fn set_g2(&mut self, value: f32) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ColorMatrix.g3`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "g3"))]
-    pub fn g3(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.ColorMatrix.g3`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "g3", set))]
-    pub fn set_g3(&mut self, value: f32) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ColorMatrix.g4`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "g4"))]
-    pub fn g4(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.ColorMatrix.g4`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "g4", set))]
-    pub fn set_g4(&mut self, value: f32) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ColorMatrix.g5`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "g5"))]
-    pub fn g5(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.ColorMatrix.g5`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "g5", set))]
-    pub fn set_g5(&mut self, value: f32) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl ColorMatrix {
-    /// `SwiftUICore.ColorMatrix.b1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "b1"))]
-    pub fn b1(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.ColorMatrix.b1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "b1", set))]
-    pub fn set_b1(&mut self, value: f32) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ColorMatrix.b2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "b2"))]
-    pub fn b2(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.ColorMatrix.b2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "b2", set))]
-    pub fn set_b2(&mut self, value: f32) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ColorMatrix.b3`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "b3"))]
-    pub fn b3(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.ColorMatrix.b3`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "b3", set))]
-    pub fn set_b3(&mut self, value: f32) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ColorMatrix.b4`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "b4"))]
-    pub fn b4(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.ColorMatrix.b4`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "b4", set))]
-    pub fn set_b4(&mut self, value: f32) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ColorMatrix.b5`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "b5"))]
-    pub fn b5(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.ColorMatrix.b5`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "b5", set))]
-    pub fn set_b5(&mut self, value: f32) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl ColorMatrix {
-    /// `SwiftUICore.ColorMatrix.a1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "a1"))]
-    pub fn a1(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.ColorMatrix.a1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "a1", set))]
-    pub fn set_a1(&mut self, value: f32) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ColorMatrix.a2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "a2"))]
-    pub fn a2(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.ColorMatrix.a2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "a2", set))]
-    pub fn set_a2(&mut self, value: f32) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ColorMatrix.a3`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "a3"))]
-    pub fn a3(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.ColorMatrix.a3`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "a3", set))]
-    pub fn set_a3(&mut self, value: f32) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ColorMatrix.a4`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "a4"))]
-    pub fn a4(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.ColorMatrix.a4`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "a4", set))]
-    pub fn set_a4(&mut self, value: f32) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ColorMatrix.a5`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "a5"))]
-    pub fn a5(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.ColorMatrix.a5`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "a5", set))]
-    pub fn set_a5(&mut self, value: f32) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl ColorMatrix {
-    /// `SwiftUICore.ColorMatrix.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> ColorMatrix {
+impl ButtonRole {
+    /// `SwiftUI.ButtonRole.destructive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "destructive"))]
+    pub fn destructive(platform: Platform) -> ButtonRole {
         platform.never()
+    }
+
+    /// `SwiftUI.ButtonRole.cancel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cancel"))]
+    pub fn cancel(platform: Platform) -> ButtonRole {
+        platform.never()
+    }
+
+    /// `SwiftUI.ButtonRole.confirm`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "confirm",
+            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn confirm(platform: Platform, since: Since26_0) -> ButtonRole {
+        let _ = since;
+        platform.never()
+    }
+
+    /// `SwiftUI.ButtonRole.close`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "close",
+            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn close(platform: Platform, since: Since26_0) -> ButtonRole {
+        let _ = since;
+        platform.never()
+    }
+}
+
+/// `SwiftUI.ButtonStyleConfiguration`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.ButtonStyleConfiguration")
+)]
+pub struct ButtonStyleConfiguration {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for ButtonStyleConfiguration {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl ButtonStyleConfiguration {
+    /// `SwiftUI.ButtonStyleConfiguration.role`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "role"))]
+    pub fn role(&self) -> Option<ButtonRole> {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ButtonStyleConfiguration.label`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "label"))]
+    pub fn label(&self) -> ButtonStyleConfigurationLabel {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ButtonStyleConfiguration.isPressed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPressed"))]
+    pub fn is_pressed(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+/// `SwiftUI.ButtonStyleConfiguration.Label`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.ButtonStyleConfiguration.Label")
+)]
+pub struct ButtonStyleConfigurationLabel {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for ButtonStyleConfigurationLabel {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+/// The platform's own conformance of `SwiftUI.ButtonStyleConfiguration.Label` to `SwiftUI.View`.
+impl View for ButtonStyleConfigurationLabel {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = self.absent;
+        main.never::<SomeView>()
+    }
+}
+
+/// `SwiftUI.ButtonToggleStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.ButtonToggleStyle")
+)]
+pub struct ButtonToggleStyle {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for ButtonToggleStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl ButtonToggleStyle {
+    /// `SwiftUI.ButtonToggleStyle.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> ButtonToggleStyle {
+        platform.never()
+    }
+
+    /// `SwiftUI.ButtonToggleStyle.makeBody(configuration:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeBody(configuration:)", main_actor)
+    )]
+    pub fn make_body(
+        &self,
+        main: MainThread,
+        configuration: &ToggleStyleConfiguration,
+    ) -> SomeView {
+        let _ = configuration;
+        main.never()
+    }
+}
+
+/// `SwiftUI.Canvas`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.Canvas"))]
+pub struct Canvas<Symbols: View> {
+    pub(crate) absent: Absent,
+    symbols: PhantomData<Symbols>,
+}
+
+impl<Symbols: View> Clone for Canvas<Symbols> {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.symbols;
+        match self.absent {}
+    }
+}
+
+/// The platform's own conformance of `SwiftUI.Canvas` to `SwiftUI.View`.
+impl<Symbols: View> View for Canvas<Symbols> {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = (self.absent, self.symbols);
+        main.never::<SomeView>()
+    }
+}
+
+impl<Symbols: View> Canvas<Symbols> {
+    /// `SwiftUI.Canvas.symbols`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "symbols"))]
+    pub fn symbols(&self) -> Symbols {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.Canvas.symbols`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "symbols", set))]
+    pub fn set_symbols(&mut self, value: Symbols) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.Canvas.isOpaque`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOpaque"))]
+    pub fn is_opaque(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.Canvas.isOpaque`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOpaque", set))]
+    pub fn set_is_opaque(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.Canvas.colorMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colorMode"))]
+    pub fn color_mode(&self) -> ColorRenderingMode {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.Canvas.colorMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colorMode", set))]
+    pub fn set_color_mode(&mut self, value: ColorRenderingMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.Canvas.rendersAsynchronously`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rendersAsynchronously"))]
+    pub fn renders_asynchronously(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.Canvas.rendersAsynchronously`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "rendersAsynchronously", set)
+    )]
+    pub fn set_renders_asynchronously(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 }

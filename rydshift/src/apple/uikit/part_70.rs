@@ -4,255 +4,244 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiApplication {
-    /// `UIKit.UIApplication.completeStateRestoration()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "completeStateRestoration()"))]
-    pub fn complete_state_restoration(&self) {
+    /// `UIKit.UIApplication.openNotificationSettingsURLString`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "openNotificationSettingsURLString", nonisolated)
+    )]
+    pub fn open_notification_settings_url_string(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `UIKit.UIApplication.shared`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
+    pub fn shared(main: MainThread) -> UiApplication {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiApplicationDelegate> {
         match self.absent {}
     }
 
-    /// `UIKit.UIApplication.ignoreSnapshotOnNextApplicationLaunch()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "ignoreSnapshotOnNextApplicationLaunch()")
-    )]
-    pub fn ignore_snapshot_on_next_application_launch(&self) {
+    /// Sets `UIKit.UIApplication.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiApplicationDelegate>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIApplication.registerObject(forStateRestoration:restorationIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "registerObject(forStateRestoration:restorationIdentifier:)"
-        )
-    )]
-    pub fn register_object(
-        main: MainThread,
-        object: &AnyUiStateRestoring,
-        restoration_identifier: &str,
-    ) {
-        let _ = (object, restoration_identifier);
-        main.never()
+    /// `UIKit.UIApplication.isIdleTimerDisabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isIdleTimerDisabled"))]
+    pub fn is_idle_timer_disabled(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `UIKit.UIApplication.didEnterBackgroundNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didEnterBackgroundNotification")
-    )]
-    pub fn did_enter_background_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// Sets `UIKit.UIApplication.isIdleTimerDisabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isIdleTimerDisabled", set))]
+    pub fn set_is_idle_timer_disabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIApplication.willEnterForegroundNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willEnterForegroundNotification")
-    )]
-    pub fn will_enter_foreground_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `UIKit.UIApplication.canOpenURL(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canOpenURL(_:)", nonisolated))]
+    pub fn can_open_url(&self, url: &Url) -> bool {
+        let _ = url;
+        match self.absent {}
     }
 
-    /// `UIKit.UIApplication.didFinishLaunchingNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didFinishLaunchingNotification")
-    )]
-    pub fn did_finish_launching_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `UIKit.UIApplication.sendEvent(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendEvent(_:)"))]
+    pub fn send_event(&self, event: &UiEvent) {
+        let _ = event;
+        match self.absent {}
     }
 
-    /// `UIKit.UIApplication.didBecomeActiveNotification`.
+    /// `UIKit.UIApplication.supportedInterfaceOrientations(for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didBecomeActiveNotification")
+        rydshift_tool::apple(method = "supportedInterfaceOrientations(for:)")
     )]
-    pub fn did_become_active_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn supported_interface_orientations(
+        &self,
+        window: Option<&UiWindow>,
+    ) -> UiInterfaceOrientationMask {
+        let _ = window;
+        match self.absent {}
     }
 
-    /// `UIKit.UIApplication.willResignActiveNotification`.
+    /// `UIKit.UIApplication.applicationSupportsShakeToEdit`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "willResignActiveNotification")
+        rydshift_tool::apple(property = "applicationSupportsShakeToEdit")
     )]
-    pub fn will_resign_active_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.didReceiveMemoryWarningNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didReceiveMemoryWarningNotification")
-    )]
-    pub fn did_receive_memory_warning_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.willTerminateNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willTerminateNotification")
-    )]
-    pub fn will_terminate_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn application_supports_shake_to_edit(&self) -> bool {
+        match self.absent {}
     }
 }
 
 impl UiApplication {
-    /// `UIKit.UIApplication.significantTimeChangeNotification`.
+    /// Sets `UIKit.UIApplication.applicationSupportsShakeToEdit`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "significantTimeChangeNotification")
+        rydshift_tool::apple(property = "applicationSupportsShakeToEdit", set)
     )]
-    pub fn significant_time_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn set_application_supports_shake_to_edit(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIApplication.backgroundRefreshStatusDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "backgroundRefreshStatusDidChangeNotification")
-    )]
-    pub fn background_refresh_status_did_change_notification(
-        main: MainThread,
-    ) -> NsNotificationName {
-        main.never()
+    /// `UIKit.UIApplication.applicationState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "applicationState"))]
+    pub fn application_state(&self) -> UiApplicationState {
+        match self.absent {}
     }
 
-    /// `UIKit.UIApplication.protectedDataWillBecomeUnavailableNotification`.
+    /// `UIKit.UIApplication.backgroundTimeRemaining`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "protectedDataWillBecomeUnavailableNotification")
+        rydshift_tool::apple(property = "backgroundTimeRemaining", nonisolated)
     )]
-    pub fn protected_data_will_become_unavailable_notification(
-        main: MainThread,
-    ) -> NsNotificationName {
-        main.never()
+    pub fn background_time_remaining(&self) -> f64 {
+        match self.absent {}
     }
 
-    /// `UIKit.UIApplication.protectedDataDidBecomeAvailableNotification`.
+    /// `UIKit.UIApplication.endBackgroundTask(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "protectedDataDidBecomeAvailableNotification")
+        rydshift_tool::apple(method = "endBackgroundTask(_:)", nonisolated)
     )]
-    pub fn protected_data_did_become_available_notification(
-        main: MainThread,
-    ) -> NsNotificationName {
-        main.never()
+    pub fn end_background_task(&self, identifier: &UiBackgroundTaskIdentifier) {
+        let _ = identifier;
+        match self.absent {}
     }
 
-    /// `UIKit.UIApplication.openSettingsURLString`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "openSettingsURLString")
-    )]
-    pub fn open_settings_url_string(main: MainThread) -> String {
-        main.never()
+    /// `UIKit.UIApplication.backgroundRefreshStatus`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundRefreshStatus"))]
+    pub fn background_refresh_status(&self) -> UiBackgroundRefreshStatus {
+        match self.absent {}
     }
 
-    /// `UIKit.UIApplication.openDefaultApplicationsSettingsURLString`.
+    /// `UIKit.UIApplication.isProtectedDataAvailable`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "openDefaultApplicationsSettingsURLString",
-            available = "iOS 18.3, macCatalyst 18.3"
-        )
+        rydshift_tool::apple(property = "isProtectedDataAvailable", nonisolated)
     )]
-    pub fn open_default_applications_settings_url_string(
-        main: MainThread,
-        since: SinceIos18_3Catalyst18_3,
-    ) -> String {
-        let _ = since;
-        main.never()
+    pub fn is_protected_data_available(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `UIKit.UIApplication.userDidTakeScreenshotNotification`.
+    /// `UIKit.UIApplication.userInterfaceLayoutDirection`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "userDidTakeScreenshotNotification")
+        rydshift_tool::apple(property = "userInterfaceLayoutDirection")
     )]
-    pub fn user_did_take_screenshot_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn user_interface_layout_direction(&self) -> UiUserInterfaceLayoutDirection {
+        match self.absent {}
     }
 
-    /// `UIKit.UIApplication.invalidInterfaceOrientationException`.
+    /// `UIKit.UIApplication.preferredContentSizeCategory`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "invalidInterfaceOrientationException")
+        rydshift_tool::apple(property = "preferredContentSizeCategory")
     )]
-    pub fn invalid_interface_orientation_exception(main: MainThread) -> NsExceptionName {
-        main.never()
+    pub fn preferred_content_size_category(&self) -> UiContentSizeCategory {
+        match self.absent {}
     }
 
-    /// `UIKit.UIApplication.backgroundFetchIntervalMinimum`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "backgroundFetchIntervalMinimum")
-    )]
-    pub fn background_fetch_interval_minimum(main: MainThread) -> f64 {
-        main.never()
+    /// `UIKit.UIApplication.supportsMultipleScenes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supportsMultipleScenes"))]
+    pub fn supports_multiple_scenes(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `UIKit.UIApplication.backgroundFetchIntervalNever`.
+    /// `UIKit.UIApplication.requestSceneSessionRefresh(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "backgroundFetchIntervalNever")
+        rydshift_tool::apple(method = "requestSceneSessionRefresh(_:)")
     )]
-    pub fn background_fetch_interval_never(main: MainThread) -> f64 {
-        main.never()
+    pub fn request_scene_session_refresh(&self, scene_session: &UiSceneSession) {
+        let _ = scene_session;
+        match self.absent {}
     }
 }
 
 impl UiApplication {
-    /// `UIKit.UIApplication.stateRestorationViewControllerStoryboardKey`.
+    /// `UIKit.UIApplication.registerForRemoteNotifications()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "stateRestorationViewControllerStoryboardKey")
+        rydshift_tool::apple(method = "registerForRemoteNotifications()")
     )]
-    pub fn state_restoration_view_controller_storyboard_key(main: MainThread) -> String {
-        main.never()
+    pub fn register_for_remote_notifications(&self) {
+        match self.absent {}
     }
 
-    /// `UIKit.UIApplication.stateRestorationBundleVersionKey`.
+    /// `UIKit.UIApplication.unregisterForRemoteNotifications()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "stateRestorationBundleVersionKey")
+        rydshift_tool::apple(method = "unregisterForRemoteNotifications()")
     )]
-    pub fn state_restoration_bundle_version_key(main: MainThread) -> String {
-        main.never()
+    pub fn unregister_for_remote_notifications(&self) {
+        match self.absent {}
     }
 
-    /// `UIKit.UIApplication.stateRestorationUserInterfaceIdiomKey`.
+    /// `UIKit.UIApplication.isRegisteredForRemoteNotifications`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "stateRestorationUserInterfaceIdiomKey")
+        rydshift_tool::apple(property = "isRegisteredForRemoteNotifications")
     )]
-    pub fn state_restoration_user_interface_idiom_key(main: MainThread) -> String {
-        main.never()
+    pub fn is_registered_for_remote_notifications(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `UIKit.UIApplication.stateRestorationTimestampKey`.
+    /// `UIKit.UIApplication.beginReceivingRemoteControlEvents()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "stateRestorationTimestampKey")
+        rydshift_tool::apple(method = "beginReceivingRemoteControlEvents()")
     )]
-    pub fn state_restoration_timestamp_key(main: MainThread) -> String {
-        main.never()
+    pub fn begin_receiving_remote_control_events(&self) {
+        match self.absent {}
     }
 
-    /// `UIKit.UIApplication.stateRestorationSystemVersionKey`.
+    /// `UIKit.UIApplication.endReceivingRemoteControlEvents()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "stateRestorationSystemVersionKey")
+        rydshift_tool::apple(method = "endReceivingRemoteControlEvents()")
     )]
-    pub fn state_restoration_system_version_key(main: MainThread) -> String {
-        main.never()
+    pub fn end_receiving_remote_control_events(&self) {
+        match self.absent {}
     }
 
-    /// `UIKit.UIApplication.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiApplication {
-        main.never()
+    /// `UIKit.UIApplication.shortcutItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shortcutItems"))]
+    pub fn shortcut_items(&self) -> Option<Vec<UiApplicationShortcutItem>> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIApplication.shortcutItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shortcutItems", set))]
+    pub fn set_shortcut_items(&self, value: Option<&[&UiApplicationShortcutItem]>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIApplication.supportsAlternateIcons`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supportsAlternateIcons"))]
+    pub fn supports_alternate_icons(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIApplication.alternateIconName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alternateIconName"))]
+    pub fn alternate_icon_name(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIApplication.extendStateRestoration()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "extendStateRestoration()"))]
+    pub fn extend_state_restoration(&self) {
+        match self.absent {}
     }
 }

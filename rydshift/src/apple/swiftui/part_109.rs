@@ -3,212 +3,213 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl ToggleStyleConfiguration {
-    /// `SwiftUI.ToggleStyleConfiguration.label`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "label"))]
-    pub fn label(&self) -> ToggleStyleConfigurationLabel {
+impl SectionCollection {
+    /// `SwiftUI.SectionCollection.subscript(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(subscript = "subscript(_:)"))]
+    pub fn get(&self, index: isize) -> SectionConfiguration {
+        let _ = index;
         match self.absent {}
     }
 
-    /// `SwiftUI.ToggleStyleConfiguration.isOn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOn"))]
-    pub fn is_on(&self) -> bool {
+    /// `SwiftUI.SectionCollection.startIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startIndex"))]
+    pub fn start_index(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `SwiftUI.ToggleStyleConfiguration.isOn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOn", set))]
-    pub fn set_is_on(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUI.ToggleStyleConfiguration.isMixed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMixed"))]
-    pub fn is_mixed(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUI.ToggleStyleConfiguration.isMixed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMixed", set))]
-    pub fn set_is_mixed(&mut self, value: bool) {
-        let _ = value;
+    /// `SwiftUI.SectionCollection.endIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endIndex"))]
+    pub fn end_index(&self) -> isize {
         match self.absent {}
     }
 }
 
-/// `SwiftUI.ToggleStyleConfiguration.Label`.
+/// `SwiftUI.SectionConfiguration`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.ToggleStyleConfiguration.Label")
+    rydshift_tool::apple(structure = "SwiftUI.SectionConfiguration")
 )]
-pub struct ToggleStyleConfigurationLabel {
+pub struct SectionConfiguration {
     pub(crate) absent: Absent,
 }
 
-impl Clone for ToggleStyleConfigurationLabel {
+impl Clone for SectionConfiguration {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-/// `SwiftUI.ToolbarCommands`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.ToolbarCommands"))]
-pub struct ToolbarCommands {
-    pub(crate) absent: Absent,
-}
+impl SectionConfiguration {
+    /// `SwiftUI.SectionConfiguration.actions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "actions"))]
+    pub fn actions(&self) -> SectionConfigurationActions {
+        match self.absent {}
+    }
 
-impl Clone for ToolbarCommands {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `SwiftUI.SectionConfiguration.id`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "id"))]
+    pub fn id(&self) -> SectionConfigurationId {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.SectionConfiguration.containerValues`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "containerValues"))]
+    pub fn container_values(&self) -> ContainerValues {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.SectionConfiguration.header`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "header"))]
+    pub fn header(&self) -> SubviewsCollection {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.SectionConfiguration.footer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "footer"))]
+    pub fn footer(&self) -> SubviewsCollection {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.SectionConfiguration.content`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "content"))]
+    pub fn content(&self) -> SubviewsCollection {
         match self.absent {}
     }
 }
 
-impl ToolbarCommands {
-    /// `SwiftUI.ToolbarCommands.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> ToolbarCommands {
-        platform.never()
-    }
-}
-
-/// `SwiftUI.ToolbarContentBuilder`.
+/// `SwiftUI.SectionConfiguration.Actions`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.ToolbarContentBuilder")
+    rydshift_tool::apple(structure = "SwiftUI.SectionConfiguration.Actions")
 )]
-pub struct ToolbarContentBuilder {
+pub struct SectionConfigurationActions {
     pub(crate) absent: Absent,
 }
 
-impl Clone for ToolbarContentBuilder {
+impl Clone for SectionConfigurationActions {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-/// `SwiftUI.ToolbarCustomizationBehavior`.
+/// The platform's own conformance of `SwiftUI.SectionConfiguration.Actions` to `SwiftUI.View`.
+impl View for SectionConfigurationActions {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = self.absent;
+        main.never::<SomeView>()
+    }
+}
+
+/// `SwiftUI.SectionConfiguration.ID`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.ToolbarCustomizationBehavior")
+    rydshift_tool::apple(structure = "SwiftUI.SectionConfiguration.ID")
 )]
-pub struct ToolbarCustomizationBehavior {
+pub struct SectionConfigurationId {
     pub(crate) absent: Absent,
 }
 
-impl Clone for ToolbarCustomizationBehavior {
+impl Clone for SectionConfigurationId {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl ToolbarCustomizationBehavior {
-    /// `SwiftUI.ToolbarCustomizationBehavior.default`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
-    pub fn default(platform: Platform) -> ToolbarCustomizationBehavior {
-        platform.never()
-    }
-
-    /// `SwiftUI.ToolbarCustomizationBehavior.reorderable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "reorderable"))]
-    pub fn reorderable(platform: Platform) -> ToolbarCustomizationBehavior {
-        platform.never()
-    }
-
-    /// `SwiftUI.ToolbarCustomizationBehavior.disabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "disabled"))]
-    pub fn disabled(platform: Platform) -> ToolbarCustomizationBehavior {
-        platform.never()
+impl SectionConfigurationId {
+    /// `SwiftUI.SectionConfiguration.ID.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
     }
 }
 
-/// `SwiftUI.ToolbarCustomizationOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.ToolbarCustomizationOptions")
-)]
-pub struct ToolbarCustomizationOptions {
+/// `SwiftUI.SecureField`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.SecureField"))]
+pub struct SecureField<Label: View> {
     pub(crate) absent: Absent,
+    label: PhantomData<Label>,
 }
 
-impl Clone for ToolbarCustomizationOptions {
+impl<Label: View> Clone for SecureField<Label> {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.label;
         match self.absent {}
     }
 }
 
-impl ToolbarCustomizationOptions {
-    /// `SwiftUI.ToolbarCustomizationOptions.alwaysAvailable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "alwaysAvailable"))]
-    pub fn always_available(platform: Platform) -> ToolbarCustomizationOptions {
-        platform.never()
-    }
-
-    /// `SwiftUI.ToolbarCustomizationOptions.rawValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rawValue"))]
-    pub fn raw_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUI.ToolbarCustomizationOptions.rawValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rawValue", set))]
-    pub fn set_raw_value(&mut self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUI.ToolbarCustomizationOptions.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: isize) -> ToolbarCustomizationOptions {
-        let _ = raw_value;
-        platform.never()
+/// The platform's own conformance of `SwiftUI.SecureField` to `SwiftUI.View`.
+impl<Label: View> View for SecureField<Label> {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = (self.absent, self.label);
+        main.never::<SomeView>()
     }
 }
 
-/// `SwiftUI.ToolbarDefaultItemKind`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.ToolbarDefaultItemKind")
-)]
-pub struct ToolbarDefaultItemKind {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for ToolbarDefaultItemKind {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl ToolbarDefaultItemKind {
-    /// `SwiftUI.ToolbarDefaultItemKind.sidebarToggle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sidebarToggle"))]
-    pub fn sidebar_toggle(platform: Platform) -> ToolbarDefaultItemKind {
-        platform.never()
-    }
-
-    /// `SwiftUI.ToolbarDefaultItemKind.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "title"))]
-    pub fn title(platform: Platform) -> ToolbarDefaultItemKind {
-        platform.never()
-    }
-
-    /// `SwiftUI.ToolbarDefaultItemKind.search`.
+impl<Label: View> SecureField<Label> {
+    /// `SwiftUI.SecureField.init(text:prompt:label:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "search",
-            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(init = "init(text:prompt:label:)", builder = "label")
     )]
-    pub fn search(platform: Platform, since: Since26_0) -> ToolbarDefaultItemKind {
-        let _ = since;
+    pub fn with_text_prompt_label(
+        platform: Platform,
+        text: &Binding<SwiftString>,
+        prompt: Option<&Text>,
+        label: Label,
+    ) -> SecureField<Label> {
+        let _ = (text, prompt, label);
+        platform.never()
+    }
+}
+
+/// `SwiftUI.SegmentedPickerStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.SegmentedPickerStyle")
+)]
+pub struct SegmentedPickerStyle {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for SegmentedPickerStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl SegmentedPickerStyle {
+    /// `SwiftUI.SegmentedPickerStyle.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> SegmentedPickerStyle {
+        platform.never()
+    }
+}
+
+/// `SwiftUI.SelectionShapeStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.SelectionShapeStyle")
+)]
+pub struct SelectionShapeStyle {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for SelectionShapeStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl SelectionShapeStyle {
+    /// `SwiftUI.SelectionShapeStyle.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> SelectionShapeStyle {
         platform.never()
     }
 }

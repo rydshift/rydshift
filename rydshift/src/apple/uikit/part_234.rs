@@ -4,140 +4,81 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiKeyCommand {
-    /// `UIKit.UIKeyCommand.inputUpArrow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "inputUpArrow"))]
-    pub fn input_up_arrow(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `UIKit.UIKeyCommand.inputDownArrow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "inputDownArrow"))]
-    pub fn input_down_arrow(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `UIKit.UIKeyCommand.inputLeftArrow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "inputLeftArrow"))]
-    pub fn input_left_arrow(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `UIKit.UIKeyCommand.inputRightArrow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "inputRightArrow"))]
-    pub fn input_right_arrow(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `UIKit.UIKeyCommand.inputEscape`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "inputEscape"))]
-    pub fn input_escape(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `UIKit.UIKeyCommand.inputPageUp`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "inputPageUp"))]
-    pub fn input_page_up(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `UIKit.UIKeyCommand.inputPageDown`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "inputPageDown"))]
-    pub fn input_page_down(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `UIKit.UIKeyCommand.inputHome`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "inputHome"))]
-    pub fn input_home(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `UIKit.UIKeyCommand.inputEnd`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "inputEnd"))]
-    pub fn input_end(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `UIKit.UIKeyCommand.f1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f1"))]
-    pub fn f1(main: MainThread) -> String {
-        main.never()
-    }
-}
-
-impl UiKeyCommand {
     /// `UIKit.UIKeyCommand.f2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f2"))]
-    pub fn f2(main: MainThread) -> String {
-        main.never()
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f2", nonisolated))]
+    pub fn f2(platform: Platform) -> String {
+        platform.never()
     }
 
     /// `UIKit.UIKeyCommand.f3`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f3"))]
-    pub fn f3(main: MainThread) -> String {
-        main.never()
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f3", nonisolated))]
+    pub fn f3(platform: Platform) -> String {
+        platform.never()
     }
 
     /// `UIKit.UIKeyCommand.f4`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f4"))]
-    pub fn f4(main: MainThread) -> String {
-        main.never()
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f4", nonisolated))]
+    pub fn f4(platform: Platform) -> String {
+        platform.never()
     }
 
     /// `UIKit.UIKeyCommand.f5`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f5"))]
-    pub fn f5(main: MainThread) -> String {
-        main.never()
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f5", nonisolated))]
+    pub fn f5(platform: Platform) -> String {
+        platform.never()
     }
 
     /// `UIKit.UIKeyCommand.f6`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f6"))]
-    pub fn f6(main: MainThread) -> String {
-        main.never()
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f6", nonisolated))]
+    pub fn f6(platform: Platform) -> String {
+        platform.never()
     }
 
     /// `UIKit.UIKeyCommand.f7`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f7"))]
-    pub fn f7(main: MainThread) -> String {
-        main.never()
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f7", nonisolated))]
+    pub fn f7(platform: Platform) -> String {
+        platform.never()
     }
 
     /// `UIKit.UIKeyCommand.f8`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f8"))]
-    pub fn f8(main: MainThread) -> String {
-        main.never()
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f8", nonisolated))]
+    pub fn f8(platform: Platform) -> String {
+        platform.never()
     }
 
     /// `UIKit.UIKeyCommand.f9`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f9"))]
-    pub fn f9(main: MainThread) -> String {
-        main.never()
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f9", nonisolated))]
+    pub fn f9(platform: Platform) -> String {
+        platform.never()
     }
 
     /// `UIKit.UIKeyCommand.f10`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f10"))]
-    pub fn f10(main: MainThread) -> String {
-        main.never()
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f10", nonisolated))]
+    pub fn f10(platform: Platform) -> String {
+        platform.never()
     }
 
     /// `UIKit.UIKeyCommand.f11`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f11"))]
-    pub fn f11(main: MainThread) -> String {
-        main.never()
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f11", nonisolated))]
+    pub fn f11(platform: Platform) -> String {
+        platform.never()
     }
 }
 
 impl UiKeyCommand {
     /// `UIKit.UIKeyCommand.f12`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f12"))]
-    pub fn f12(main: MainThread) -> String {
-        main.never()
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f12", nonisolated))]
+    pub fn f12(platform: Platform) -> String {
+        platform.never()
     }
 
     /// `UIKit.UIKeyCommand.inputDelete`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "inputDelete"))]
-    pub fn input_delete(main: MainThread) -> String {
-        main.never()
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "inputDelete", nonisolated)
+    )]
+    pub fn input_delete(platform: Platform) -> String {
+        platform.never()
     }
 
     /// `UIKit.UIKeyCommand.init()`.
@@ -189,6 +130,80 @@ impl UiKeyCommand {
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "discoverabilityTitle", set))]
     pub fn set_discoverability_title(&self, value: Option<&str>) {
         let _ = value;
+        match self.absent {}
+    }
+}
+
+impl UiKeyCommand {
+    /// `UIKit.UIKeyCommand.input`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "input"))]
+    pub fn input(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIKeyCommand.modifierFlags`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modifierFlags"))]
+    pub fn modifier_flags(&self) -> UiKeyModifierFlags {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIKeyCommand.attributes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributes"))]
+    pub fn attributes(&self) -> UiMenuElementAttributes {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIKeyCommand.attributes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributes", set))]
+    pub fn set_attributes(&self, value: UiMenuElementAttributes) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIKeyCommand.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
+    pub fn state(&self) -> UiMenuElementState {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIKeyCommand.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state", set))]
+    pub fn set_state(&self, value: UiMenuElementState) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIKeyCommand.alternates`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alternates"))]
+    pub fn alternates(&self) -> Vec<UiCommandAlternate> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIKeyCommand.wantsPriorityOverSystemBehavior`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "wantsPriorityOverSystemBehavior")
+    )]
+    pub fn wants_priority_over_system_behavior(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIKeyCommand.wantsPriorityOverSystemBehavior`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "wantsPriorityOverSystemBehavior", set)
+    )]
+    pub fn set_wants_priority_over_system_behavior(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIKeyCommand.allowsAutomaticLocalization`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsAutomaticLocalization")
+    )]
+    pub fn allows_automatic_localization(&self) -> bool {
         match self.absent {}
     }
 }

@@ -3,171 +3,225 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTypesetter {
-    /// `AppKit.NSTypesetter.bidiProcessingEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bidiProcessingEnabled"))]
-    pub fn bidi_processing_enabled(&self) -> bool {
+impl NsTreeController {
+    /// `AppKit.NSTreeController.canInsert`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canInsert"))]
+    pub fn can_insert(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTypesetter.bidiProcessingEnabled`.
+    /// `AppKit.NSTreeController.canInsertChild`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canInsertChild"))]
+    pub fn can_insert_child(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTreeController.canAddChild`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canAddChild"))]
+    pub fn can_add_child(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTreeController.insert(_:atArrangedObjectIndexPath:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "bidiProcessingEnabled", set)
+        rydshift_tool::apple(method = "insert(_:atArrangedObjectIndexPath:)")
     )]
-    pub fn set_bidi_processing_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTypesetter.attributedString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedString"))]
-    pub fn attributed_string(&self) -> Option<NsAttributedString> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTypesetter.attributedString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedString", set))]
-    pub fn set_attributed_string(&self, value: Option<&NsAttributedString>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTypesetter.setParagraphGlyphRange(_:separatorGlyphRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setParagraphGlyphRange(_:separatorGlyphRange:)")
-    )]
-    pub fn set_paragraph_glyph_range(
+    pub fn insert_at_arranged_object_index_path(
         &self,
-        paragraph_range: NsRange,
-        paragraph_separator_range: NsRange,
+        object: Option<&NsObject>,
+        index_path: &IndexPath,
     ) {
-        let _ = (paragraph_range, paragraph_separator_range);
+        let _ = (object, index_path);
         match self.absent {}
     }
 
-    /// `AppKit.NSTypesetter.paragraphGlyphRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paragraphGlyphRange"))]
-    pub fn paragraph_glyph_range(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTypesetter.paragraphSeparatorGlyphRange`.
+    /// `AppKit.NSTreeController.insert(_:atArrangedObjectIndexPaths:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "paragraphSeparatorGlyphRange")
+        rydshift_tool::apple(method = "insert(_:atArrangedObjectIndexPaths:)")
     )]
-    pub fn paragraph_separator_glyph_range(&self) -> NsRange {
+    pub fn insert_at_arranged_object_index_paths(
+        &self,
+        objects: &[&NsObject],
+        index_paths: &[&IndexPath],
+    ) {
+        let _ = (objects, index_paths);
         match self.absent {}
     }
 
-    /// `AppKit.NSTypesetter.paragraphCharacterRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paragraphCharacterRange"))]
-    pub fn paragraph_character_range(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTypesetter.paragraphSeparatorCharacterRange`.
+    /// `AppKit.NSTreeController.removeObject(atArrangedObjectIndexPath:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "paragraphSeparatorCharacterRange")
+        rydshift_tool::apple(method = "removeObject(atArrangedObjectIndexPath:)")
     )]
-    pub fn paragraph_separator_character_range(&self) -> NsRange {
+    pub fn remove_object(&self, index_path: &IndexPath) {
+        let _ = index_path;
         match self.absent {}
     }
 
-    /// `AppKit.NSTypesetter.beginParagraph()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginParagraph()"))]
-    pub fn begin_paragraph(&self) {
+    /// `AppKit.NSTreeController.removeObjects(atArrangedObjectIndexPaths:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeObjects(atArrangedObjectIndexPaths:)")
+    )]
+    pub fn remove_objects(&self, index_paths: &[&IndexPath]) {
+        let _ = index_paths;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTreeController.avoidsEmptySelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "avoidsEmptySelection"))]
+    pub fn avoids_empty_selection(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTreeController.avoidsEmptySelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "avoidsEmptySelection", set))]
+    pub fn set_avoids_empty_selection(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTreeController.preservesSelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preservesSelection"))]
+    pub fn preserves_selection(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl NsTypesetter {
-    /// `AppKit.NSTypesetter.endParagraph()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endParagraph()"))]
-    pub fn end_paragraph(&self) {
+impl NsTreeController {
+    /// Sets `AppKit.NSTreeController.preservesSelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preservesSelection", set))]
+    pub fn set_preserves_selection(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTypesetter.beginLine(withGlyphAt:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginLine(withGlyphAt:)"))]
-    pub fn begin_line(&self, glyph_index: isize) {
-        let _ = glyph_index;
+    /// `AppKit.NSTreeController.selectsInsertedObjects`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectsInsertedObjects"))]
+    pub fn selects_inserted_objects(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTypesetter.endLine(withGlyphRange:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endLine(withGlyphRange:)"))]
-    pub fn end_line(&self, line_glyph_range: NsRange) {
-        let _ = line_glyph_range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTypesetter.lineSpacing(afterGlyphAt:withProposedLineFragmentRect:)`.
+    /// Sets `AppKit.NSTreeController.selectsInsertedObjects`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "lineSpacing(afterGlyphAt:withProposedLineFragmentRect:)")
+        rydshift_tool::apple(property = "selectsInsertedObjects", set)
     )]
-    pub fn line_spacing(&self, glyph_index: isize, rect: CgRect) -> f64 {
-        let _ = (glyph_index, rect);
+    pub fn set_selects_inserted_objects(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTypesetter.paragraphSpacing(beforeGlyphAt:withProposedLineFragmentRect:)`.
+    /// `AppKit.NSTreeController.alwaysUsesMultipleValuesMarker`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "paragraphSpacing(beforeGlyphAt:withProposedLineFragmentRect:)"
-        )
+        rydshift_tool::apple(property = "alwaysUsesMultipleValuesMarker")
     )]
-    pub fn paragraph_spacing_before_glyph_at_with_proposed_line_fragment_rect(
-        &self,
-        glyph_index: isize,
-        rect: CgRect,
-    ) -> f64 {
-        let _ = (glyph_index, rect);
+    pub fn always_uses_multiple_values_marker(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTypesetter.paragraphSpacing(afterGlyphAt:withProposedLineFragmentRect:)`.
+    /// Sets `AppKit.NSTreeController.alwaysUsesMultipleValuesMarker`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "paragraphSpacing(afterGlyphAt:withProposedLineFragmentRect:)"
-        )
+        rydshift_tool::apple(property = "alwaysUsesMultipleValuesMarker", set)
     )]
-    pub fn paragraph_spacing_after_glyph_at_with_proposed_line_fragment_rect(
-        &self,
-        glyph_index: isize,
-        rect: CgRect,
-    ) -> f64 {
-        let _ = (glyph_index, rect);
+    pub fn set_always_uses_multiple_values_marker(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTypesetter.layoutManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutManager"))]
-    pub fn layout_manager(&self) -> Option<NsLayoutManager> {
+    /// `AppKit.NSTreeController.setSelectionIndexPaths(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSelectionIndexPaths(_:)"))]
+    pub fn set_selection_index_paths(&self, index_paths: &[&IndexPath]) -> bool {
+        let _ = index_paths;
         match self.absent {}
     }
 
-    /// `AppKit.NSTypesetter.textContainers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContainers"))]
-    pub fn text_containers(&self) -> Option<NsArray> {
+    /// `AppKit.NSTreeController.selectionIndexPaths`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionIndexPaths"))]
+    pub fn selection_index_paths(&self) -> Vec<IndexPath> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTypesetter.currentTextContainer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentTextContainer"))]
-    pub fn current_text_container(&self) -> Option<NsTextContainer> {
+    /// `AppKit.NSTreeController.setSelectionIndexPath(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSelectionIndexPath(_:)"))]
+    pub fn set_selection_index_path(&self, index_path: Option<&IndexPath>) -> bool {
+        let _ = index_path;
         match self.absent {}
     }
 
-    /// `AppKit.NSTypesetter.currentParagraphStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentParagraphStyle"))]
-    pub fn current_paragraph_style(&self) -> Option<NsParagraphStyle> {
+    /// `AppKit.NSTreeController.selectionIndexPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionIndexPath"))]
+    pub fn selection_index_path(&self) -> Option<IndexPath> {
         match self.absent {}
+    }
+
+    /// `AppKit.NSTreeController.addSelectionIndexPaths(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addSelectionIndexPaths(_:)"))]
+    pub fn add_selection_index_paths(&self, index_paths: &[&IndexPath]) -> bool {
+        let _ = index_paths;
+        match self.absent {}
+    }
+}
+
+impl NsTreeController {
+    /// `AppKit.NSTreeController.removeSelectionIndexPaths(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeSelectionIndexPaths(_:)")
+    )]
+    pub fn remove_selection_index_paths(&self, index_paths: &[&IndexPath]) -> bool {
+        let _ = index_paths;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTreeController.selectedNodes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedNodes"))]
+    pub fn selected_nodes(&self) -> Vec<NsTreeNode> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTreeController.childrenKeyPath(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "childrenKeyPath(for:)"))]
+    pub fn children_key_path_for(&self, node: &NsTreeNode) -> Option<String> {
+        let _ = node;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTreeController.countKeyPath(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "countKeyPath(for:)"))]
+    pub fn count_key_path_for(&self, node: &NsTreeNode) -> Option<String> {
+        let _ = node;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTreeController.leafKeyPath(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "leafKeyPath(for:)"))]
+    pub fn leaf_key_path_for(&self, node: &NsTreeNode) -> Option<String> {
+        let _ = node;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTreeController.init(content:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(content:)"))]
+    pub fn with_content(platform: Platform, content: Option<&NsObject>) -> NsTreeController {
+        let _ = content;
+        platform.never()
+    }
+
+    /// `AppKit.NSTreeController.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTreeController> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `AppKit.NSTreeController.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsTreeController {
+        platform.never()
     }
 }

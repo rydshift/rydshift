@@ -3,10 +3,10 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-/// `SwiftUICore.Image.DynamicRange`.
+/// `SwiftUI.Image.DynamicRange`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.Image.DynamicRange")
+    rydshift_tool::apple(structure = "SwiftUI.Image.DynamicRange")
 )]
 pub struct ImageDynamicRange {
     pub(crate) absent: Absent,
@@ -20,36 +20,33 @@ impl Clone for ImageDynamicRange {
 }
 
 impl ImageDynamicRange {
-    /// `SwiftUICore.Image.DynamicRange.standard`.
+    /// `SwiftUI.Image.DynamicRange.standard`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "standard"))]
     pub fn standard(platform: Platform) -> ImageDynamicRange {
         platform.never()
     }
 
-    /// `SwiftUICore.Image.DynamicRange.constrainedHigh`.
+    /// `SwiftUI.Image.DynamicRange.constrainedHigh`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "constrainedHigh"))]
     pub fn constrained_high(platform: Platform) -> ImageDynamicRange {
         platform.never()
     }
 
-    /// `SwiftUICore.Image.DynamicRange.high`.
+    /// `SwiftUI.Image.DynamicRange.high`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "high"))]
     pub fn high(platform: Platform) -> ImageDynamicRange {
         platform.never()
     }
 
-    /// `SwiftUICore.Image.DynamicRange.hashValue`.
+    /// `SwiftUI.Image.DynamicRange.hashValue`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
     pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 }
 
-/// `SwiftUICore.Image.Interpolation`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "SwiftUICore.Image.Interpolation")
-)]
+/// `SwiftUI.Image.Interpolation`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "SwiftUI.Image.Interpolation"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum ImageInterpolation {
     #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
@@ -62,11 +59,8 @@ pub enum ImageInterpolation {
     High,
 }
 
-/// `SwiftUICore.Image.Orientation`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "SwiftUICore.Image.Orientation")
-)]
+/// `SwiftUI.Image.Orientation`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "SwiftUI.Image.Orientation"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum ImageOrientation {
     #[cfg_attr(rydshift, rydshift_tool::apple(case = "up"))]
@@ -87,8 +81,8 @@ pub enum ImageOrientation {
     RightMirrored,
 }
 
-/// `SwiftUICore.ImagePaint`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUICore.ImagePaint"))]
+/// `SwiftUI.ImagePaint`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.ImagePaint"))]
 pub struct ImagePaint {
     pub(crate) absent: Absent,
 }
@@ -101,46 +95,46 @@ impl Clone for ImagePaint {
 }
 
 impl ImagePaint {
-    /// `SwiftUICore.ImagePaint.image`.
+    /// `SwiftUI.ImagePaint.image`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
     pub fn image(&self) -> Image {
         match self.absent {}
     }
 
-    /// Sets `SwiftUICore.ImagePaint.image`.
+    /// Sets `SwiftUI.ImagePaint.image`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
     pub fn set_image(&mut self, value: &Image) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `SwiftUICore.ImagePaint.sourceRect`.
+    /// `SwiftUI.ImagePaint.sourceRect`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "sourceRect"))]
     pub fn source_rect(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// Sets `SwiftUICore.ImagePaint.sourceRect`.
+    /// Sets `SwiftUI.ImagePaint.sourceRect`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "sourceRect", set))]
     pub fn set_source_rect(&mut self, value: CgRect) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `SwiftUICore.ImagePaint.scale`.
+    /// `SwiftUI.ImagePaint.scale`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "scale"))]
     pub fn scale(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `SwiftUICore.ImagePaint.scale`.
+    /// Sets `SwiftUI.ImagePaint.scale`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "scale", set))]
     pub fn set_scale(&mut self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `SwiftUICore.ImagePaint.init(image:sourceRect:scale:)`.
+    /// `SwiftUI.ImagePaint.init(image:sourceRect:scale:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(image:sourceRect:scale:)"))]
     pub fn with_image_source_rect_scale(
         platform: Platform,
@@ -153,11 +147,8 @@ impl ImagePaint {
     }
 }
 
-/// `SwiftUICore.Image.ResizingMode`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "SwiftUICore.Image.ResizingMode")
-)]
+/// `SwiftUI.Image.ResizingMode`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "SwiftUI.Image.ResizingMode"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum ImageResizingMode {
     #[cfg_attr(rydshift, rydshift_tool::apple(case = "tile"))]
@@ -166,8 +157,8 @@ pub enum ImageResizingMode {
     Stretch,
 }
 
-/// `SwiftUICore.Image.Scale`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "SwiftUICore.Image.Scale"))]
+/// `SwiftUI.Image.Scale`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "SwiftUI.Image.Scale"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum ImageScale {
     #[cfg_attr(rydshift, rydshift_tool::apple(case = "small"))]
@@ -178,10 +169,10 @@ pub enum ImageScale {
     Large,
 }
 
-/// `SwiftUICore.Image.TemplateRenderingMode`.
+/// `SwiftUI.Image.TemplateRenderingMode`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "SwiftUICore.Image.TemplateRenderingMode")
+    rydshift_tool::apple(cases = "SwiftUI.Image.TemplateRenderingMode")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum ImageTemplateRenderingMode {
@@ -207,6 +198,14 @@ impl Clone for ImportFromDevicesCommands {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
+    }
+}
+
+/// The platform's own conformance of `SwiftUI.ImportFromDevicesCommands` to `SwiftUI.Commands`.
+impl Commands for ImportFromDevicesCommands {
+    fn body(&self, main: MainThread) -> impl Commands {
+        let _ = self.absent;
+        main.never::<SomeCommands>()
     }
 }
 

@@ -3,181 +3,221 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl SpringLoadingBehavior {
-    /// `SwiftUI.SpringLoadingBehavior.automatic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automatic"))]
-    pub fn automatic(platform: Platform) -> SpringLoadingBehavior {
+impl ProjectionTransform {
+    /// `SwiftUI.ProjectionTransform.m23`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "m23"))]
+    pub fn m23(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.ProjectionTransform.m23`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "m23", set))]
+    pub fn set_m23(&mut self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ProjectionTransform.m31`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "m31"))]
+    pub fn m31(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.ProjectionTransform.m31`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "m31", set))]
+    pub fn set_m31(&mut self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ProjectionTransform.m32`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "m32"))]
+    pub fn m32(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.ProjectionTransform.m32`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "m32", set))]
+    pub fn set_m32(&mut self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ProjectionTransform.m33`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "m33"))]
+    pub fn m33(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.ProjectionTransform.m33`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "m33", set))]
+    pub fn set_m33(&mut self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ProjectionTransform.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> ProjectionTransform {
         platform.never()
     }
 
-    /// `SwiftUI.SpringLoadingBehavior.enabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "enabled"))]
-    pub fn enabled(platform: Platform) -> SpringLoadingBehavior {
+    /// `SwiftUI.ProjectionTransform.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new_cg_affine_transform(
+        platform: Platform,
+        m: CgAffineTransform,
+    ) -> ProjectionTransform {
+        let _ = m;
         platform.never()
     }
+}
 
-    /// `SwiftUI.SpringLoadingBehavior.disabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "disabled"))]
-    pub fn disabled(platform: Platform) -> SpringLoadingBehavior {
-        platform.never()
+impl ProjectionTransform {
+    /// `SwiftUI.ProjectionTransform.isIdentity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isIdentity"))]
+    pub fn is_identity(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `SwiftUI.SpringLoadingBehavior.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
+    /// `SwiftUI.ProjectionTransform.isAffine`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAffine"))]
+    pub fn is_affine(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ProjectionTransform.invert()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invert()"))]
+    pub fn invert(&mut self) -> bool {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ProjectionTransform.inverted()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "inverted()"))]
+    pub fn inverted(&self) -> ProjectionTransform {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ProjectionTransform.concatenating(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "concatenating(_:)"))]
+    pub fn concatenating(&self, rhs: &ProjectionTransform) -> ProjectionTransform {
+        let _ = rhs;
         match self.absent {}
     }
 }
 
-/// `SwiftUI.SquareBorderTextFieldStyle`.
+/// `SwiftUI.Prominence`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "SwiftUI.Prominence"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum Prominence {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "standard"))]
+    Standard,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "increased"))]
+    Increased,
+}
+
+/// `SwiftUI.ProminentDetailNavigationSplitViewStyle`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(
-        structure = "SwiftUI.SquareBorderTextFieldStyle",
-        available = "macOS 15.0"
-    )
+    rydshift_tool::apple(structure = "SwiftUI.ProminentDetailNavigationSplitViewStyle")
 )]
-pub struct SquareBorderTextFieldStyle {
+pub struct ProminentDetailNavigationSplitViewStyle {
     pub(crate) absent: Absent,
 }
 
-impl Clone for SquareBorderTextFieldStyle {
+impl Clone for ProminentDetailNavigationSplitViewStyle {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl SquareBorderTextFieldStyle {
-    /// `SwiftUI.SquareBorderTextFieldStyle.init()`.
+impl ProminentDetailNavigationSplitViewStyle {
+    /// `SwiftUI.ProminentDetailNavigationSplitViewStyle.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()", main_actor))]
+    pub fn new(main: MainThread) -> ProminentDetailNavigationSplitViewStyle {
+        main.never()
+    }
+
+    /// `SwiftUI.ProminentDetailNavigationSplitViewStyle.makeBody(configuration:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
+        rydshift_tool::apple(method = "makeBody(configuration:)", main_actor)
     )]
-    pub fn new(platform: Platform) -> SquareBorderTextFieldStyle {
-        platform.never()
+    pub fn make_body(
+        &self,
+        main: MainThread,
+        configuration: &NavigationSplitViewStyleConfiguration,
+    ) -> SomeView {
+        let _ = configuration;
+        main.never()
     }
 }
 
-/// `SwiftUI.StepperFieldDatePickerStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        structure = "SwiftUI.StepperFieldDatePickerStyle",
-        available = "macOS 15.0"
-    )
-)]
-pub struct StepperFieldDatePickerStyle {
+/// `SwiftUI.ProposedViewSize`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.ProposedViewSize"))]
+pub struct ProposedViewSize {
     pub(crate) absent: Absent,
 }
 
-impl Clone for StepperFieldDatePickerStyle {
+impl Clone for ProposedViewSize {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl StepperFieldDatePickerStyle {
-    /// `SwiftUI.StepperFieldDatePickerStyle.init()`.
+impl ProposedViewSize {
+    /// `SwiftUI.ProposedViewSize.zero`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zero"))]
+    pub fn zero(platform: Platform) -> ProposedViewSize {
+        platform.never()
+    }
+
+    /// `SwiftUI.ProposedViewSize.unspecified`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unspecified"))]
+    pub fn unspecified(platform: Platform) -> ProposedViewSize {
+        platform.never()
+    }
+
+    /// `SwiftUI.ProposedViewSize.infinity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "infinity"))]
+    pub fn infinity(platform: Platform) -> ProposedViewSize {
+        platform.never()
+    }
+
+    /// `SwiftUI.ProposedViewSize.init(width:height:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
+        rydshift_tool::apple(
+            init = "init(width:height:)",
+            measured = "width",
+            measured = "height"
+        )
     )]
-    pub fn new(platform: Platform) -> StepperFieldDatePickerStyle {
+    pub fn with_width_height(
+        platform: Platform,
+        width: Option<f64>,
+        height: Option<f64>,
+    ) -> ProposedViewSize {
+        let _ = (width, height);
         platform.never()
     }
-}
 
-/// `SwiftUICore.StrokeStyle`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUICore.StrokeStyle"))]
-pub struct StrokeStyle {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for StrokeStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl StrokeStyle {
-    /// `SwiftUICore.StrokeStyle.lineWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineWidth"))]
-    pub fn line_width(&self) -> f64 {
-        match self.absent {}
+    /// `SwiftUI.ProposedViewSize.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, size: CgSize) -> ProposedViewSize {
+        let _ = size;
+        platform.never()
     }
 
-    /// Sets `SwiftUICore.StrokeStyle.lineWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineWidth", set))]
-    pub fn set_line_width(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.StrokeStyle.lineCap`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineCap"))]
-    pub fn line_cap(&self) -> CgLineCap {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.StrokeStyle.lineCap`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineCap", set))]
-    pub fn set_line_cap(&mut self, value: CgLineCap) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.StrokeStyle.lineJoin`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineJoin"))]
-    pub fn line_join(&self) -> CgLineJoin {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.StrokeStyle.lineJoin`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineJoin", set))]
-    pub fn set_line_join(&mut self, value: CgLineJoin) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.StrokeStyle.miterLimit`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miterLimit"))]
-    pub fn miter_limit(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.StrokeStyle.miterLimit`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miterLimit", set))]
-    pub fn set_miter_limit(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.StrokeStyle.dashPhase`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dashPhase"))]
-    pub fn dash_phase(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.StrokeStyle.dashPhase`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dashPhase", set))]
-    pub fn set_dash_phase(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-/// `SwiftUI.SubmitLabel`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.SubmitLabel"))]
-pub struct SubmitLabel {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for SubmitLabel {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `SwiftUI.ProposedViewSize.replacingUnspecifiedDimensions(by:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "replacingUnspecifiedDimensions(by:)")
+    )]
+    pub fn replacing_unspecified_dimensions(&self, size: CgSize) -> CgSize {
+        let _ = size;
         match self.absent {}
     }
 }

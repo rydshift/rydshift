@@ -130,12 +130,6 @@ impl NsCollectionLayoutAnchor {
     pub fn is_fractional_offset(&self) -> bool {
         match self.absent {}
     }
-
-    /// `UIKit.NSCollectionLayoutAnchor.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsCollectionLayoutAnchor {
-        main.never()
-    }
 }
 
 /// `UIKit.NSCollectionLayoutBoundarySupplementaryItem`.

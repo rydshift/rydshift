@@ -13,37 +13,37 @@ impl UiDevice {
     /// `UIKit.UIDevice.orientationDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "orientationDidChangeNotification")
+        rydshift_tool::apple(static_property = "orientationDidChangeNotification", nonisolated)
     )]
-    pub fn orientation_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn orientation_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
     /// `UIKit.UIDevice.batteryStateDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "batteryStateDidChangeNotification")
+        rydshift_tool::apple(static_property = "batteryStateDidChangeNotification", nonisolated)
     )]
-    pub fn battery_state_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn battery_state_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
     /// `UIKit.UIDevice.batteryLevelDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "batteryLevelDidChangeNotification")
+        rydshift_tool::apple(static_property = "batteryLevelDidChangeNotification", nonisolated)
     )]
-    pub fn battery_level_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn battery_level_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
     /// `UIKit.UIDevice.proximityStateDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "proximityStateDidChangeNotification")
+        rydshift_tool::apple(static_property = "proximityStateDidChangeNotification", nonisolated)
     )]
-    pub fn proximity_state_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn proximity_state_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
     /// `UIKit.UIDevice.init()`.

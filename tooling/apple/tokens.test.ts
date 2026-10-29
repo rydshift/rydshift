@@ -17,7 +17,6 @@ describe("availability", () => {
 			availability: [{ domain: "iOS", introduced: { major: 26, minor: 0 }, deprecated: false, unavailable: false }],
 			access: "open",
 			extended: null,
-			generic: false,
 			generics: { parameters: [], constraints: [] },
 		};
 		expect(sinceOn(symbol, "ios")).toEqual(since(26));

@@ -4,172 +4,210 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiViewController {
-    /// `UIKit.UIViewController.nibName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nibName"))]
-    pub fn nib_name(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.nibBundle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nibBundle"))]
-    pub fn nib_bundle(&self) -> Option<Bundle> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.storyboard`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "storyboard"))]
-    pub fn storyboard(&self) -> Option<UiStoryboard> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.performSegue(withIdentifier:sender:)`.
+    /// `UIKit.UIViewController.setNeedsUpdateOfHomeIndicatorAutoHidden()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "performSegue(withIdentifier:sender:)")
+        rydshift_tool::apple(method = "setNeedsUpdateOfHomeIndicatorAutoHidden()")
     )]
-    pub fn perform_segue(&self, identifier: &str, sender: Option<&NsObject>) {
-        let _ = (identifier, sender);
+    pub fn set_needs_update_of_home_indicator_auto_hidden(&self) {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.shouldPerformSegue(withIdentifier:sender:)`.
+    /// `UIKit.UIViewController.childViewControllerForPointerLock`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "shouldPerformSegue(withIdentifier:sender:)")
+        rydshift_tool::apple(property = "childViewControllerForPointerLock")
     )]
-    pub fn should_perform_segue(&self, identifier: &str, sender: Option<&NsObject>) -> bool {
-        let _ = (identifier, sender);
+    pub fn child_view_controller_for_pointer_lock(&self) -> Option<UiViewController> {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.prepare(for:sender:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepare(for:sender:)"))]
-    pub fn prepare(&self, segue: &UiStoryboardSegue, sender: Option<&NsObject>) {
-        let _ = (segue, sender);
+    /// `UIKit.UIViewController.prefersPointerLocked`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersPointerLocked"))]
+    pub fn prefers_pointer_locked(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.allowedChildrenForUnwinding(from:)`.
+    /// `UIKit.UIViewController.setNeedsUpdateOfPrefersPointerLocked()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "allowedChildrenForUnwinding(from:)")
+        rydshift_tool::apple(method = "setNeedsUpdateOfPrefersPointerLocked()")
     )]
-    pub fn allowed_children_for_unwinding(
+    pub fn set_needs_update_of_prefers_pointer_locked(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.setNeedsUpdateContentUnavailableConfiguration()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setNeedsUpdateContentUnavailableConfiguration()")
+    )]
+    pub fn set_needs_update_content_unavailable_configuration(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.childForInterfaceOrientationLock`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "childForInterfaceOrientationLock",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn child_for_interface_orientation_lock(
         &self,
-        source: &UiStoryboardUnwindSegueSource,
-    ) -> Vec<UiViewController> {
-        let _ = source;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.childContaining(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "childContaining(_:)"))]
-    pub fn child_containing(
-        &self,
-        source: &UiStoryboardUnwindSegueSource,
+        since: SinceIos26_0Catalyst26_0,
     ) -> Option<UiViewController> {
-        let _ = source;
+        let _ = since;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.unwind(for:towards:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unwind(for:towards:)"))]
-    pub fn unwind(&self, unwind_segue: &UiStoryboardSegue, subsequent_vc: &UiViewController) {
-        let _ = (unwind_segue, subsequent_vc);
+    /// `UIKit.UIViewController.prefersInterfaceOrientationLocked`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "prefersInterfaceOrientationLocked",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn prefers_interface_orientation_locked(&self, since: SinceIos26_0Catalyst26_0) -> bool {
+        let _ = since;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.viewWillAppear(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillAppear(_:)"))]
-    pub fn view_will_appear(&self, animated: bool) {
-        let _ = animated;
+    /// `UIKit.UIViewController.setNeedsUpdateOfPrefersInterfaceOrientationLocked()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "setNeedsUpdateOfPrefersInterfaceOrientationLocked()",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_needs_update_of_prefers_interface_orientation_locked(
+        &self,
+        since: SinceIos26_0Catalyst26_0,
+    ) {
+        let _ = since;
         match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.updateTraitsIfNeeded()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateTraitsIfNeeded()"))]
+    pub fn update_traits_if_needed(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.showDetailTargetDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "showDetailTargetDidChangeNotification",
+            nonisolated
+        )
+    )]
+    pub fn show_detail_target_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 }
 
 impl UiViewController {
-    /// `UIKit.UIViewController.viewIsAppearing(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewIsAppearing(_:)"))]
-    pub fn view_is_appearing(&self, animated: bool) {
-        let _ = animated;
-        match self.absent {}
+    /// `UIKit.UIViewController.hierarchyInconsistencyException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "hierarchyInconsistencyException")
+    )]
+    pub fn hierarchy_inconsistency_exception(main: MainThread) -> NsExceptionName {
+        main.never()
     }
 
-    /// `UIKit.UIViewController.viewDidAppear(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidAppear(_:)"))]
-    pub fn view_did_appear(&self, animated: bool) {
-        let _ = animated;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.viewWillDisappear(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillDisappear(_:)"))]
-    pub fn view_will_disappear(&self, animated: bool) {
-        let _ = animated;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.viewDidDisappear(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidDisappear(_:)"))]
-    pub fn view_did_disappear(&self, animated: bool) {
-        let _ = animated;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.setNeedsUpdateProperties()`.
+    /// `UIKit.UIViewController.childViewControllerForTouchBar`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            method = "setNeedsUpdateProperties()",
-            available = "iOS 26.0, macCatalyst 26.0"
+            property = "childViewControllerForTouchBar",
+            available = "macCatalyst 18.0"
         )
     )]
-    pub fn set_needs_update_properties(&self, since: SinceIos26_0Catalyst26_0) {
-        let _ = since;
+    pub fn child_view_controller_for_touch_bar(&self) -> Option<UiViewController> {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.updateProperties()`.
+    /// `UIKit.UIViewController.setNeedsTouchBarUpdate()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setNeedsTouchBarUpdate()", available = "macCatalyst 18.0")
+    )]
+    pub fn set_needs_touch_bar_update(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiViewController {
+        main.never()
+    }
+
+    /// `UIKit.UIViewController.preferredContentSizeDidChange(forChildContentContainer:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "preferredContentSizeDidChange(forChildContentContainer:)")
+    )]
+    pub fn preferred_content_size_did_change(&self, container: &AnyUiContentContainer) {
+        let _ = container;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.systemLayoutFittingSizeDidChange(forChildContentContainer:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            method = "updateProperties()",
-            available = "iOS 26.0, macCatalyst 26.0"
+            method = "systemLayoutFittingSizeDidChange(forChildContentContainer:)"
         )
     )]
-    pub fn update_properties(&self, since: SinceIos26_0Catalyst26_0) {
-        let _ = since;
+    pub fn system_layout_fitting_size_did_change(&self, container: &AnyUiContentContainer) {
+        let _ = container;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.updatePropertiesIfNeeded()`.
+    /// `UIKit.UIViewController.size(forChildContentContainer:withParentContainerSize:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "updatePropertiesIfNeeded()",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(method = "size(forChildContentContainer:withParentContainerSize:)")
     )]
-    pub fn update_properties_if_needed(&self, since: SinceIos26_0Catalyst26_0) {
-        let _ = since;
+    pub fn size(&self, container: &AnyUiContentContainer, parent_size: CgSize) -> CgSize {
+        let _ = (container, parent_size);
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.viewWillLayoutSubviews()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillLayoutSubviews()"))]
-    pub fn view_will_layout_subviews(&self) {
+    /// `UIKit.UIViewController.viewWillTransition(to:with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "viewWillTransition(to:with:)")
+    )]
+    pub fn view_will_transition(
+        &self,
+        size: CgSize,
+        coordinator: &AnyUiViewControllerTransitionCoordinator,
+    ) {
+        let _ = (size, coordinator);
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.viewDidLayoutSubviews()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidLayoutSubviews()"))]
-    pub fn view_did_layout_subviews(&self) {
+    /// `UIKit.UIViewController.willTransition(to:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willTransition(to:with:)"))]
+    pub fn will_transition(
+        &self,
+        new_collection: &UiTraitCollection,
+        coordinator: &AnyUiViewControllerTransitionCoordinator,
+    ) {
+        let _ = (new_collection, coordinator);
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> Option<String> {
+    /// `UIKit.UIViewController.contains(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
+    pub fn contains(&self, environment: &AnyUiFocusEnvironment) -> bool {
+        let _ = environment;
         match self.absent {}
     }
 }

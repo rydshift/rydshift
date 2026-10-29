@@ -4,100 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl Nsurl {
-    /// `Foundation.NSURL.init(string:encodingInvalidCharacters:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(string:encodingInvalidCharacters:)")
-    )]
-    pub fn with_string_encoding_invalid_characters(
-        platform: Platform,
-        url_string: &str,
-        encoding_invalid_characters: bool,
-    ) -> Option<Nsurl> {
-        let _ = (url_string, encoding_invalid_characters);
-        platform.never()
-    }
-
-    /// `Foundation.NSURL.init(dataRepresentation:relativeTo:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(dataRepresentation:relativeTo:)")
-    )]
-    pub fn with_data_representation_relative_to(
-        platform: Platform,
-        data: &[u8],
-        base_url: Option<&Url>,
-    ) -> Nsurl {
-        let _ = (data, base_url);
-        platform.never()
-    }
-
-    /// `Foundation.NSURL.init(absoluteURLWithDataRepresentation:relativeTo:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(absoluteURLWithDataRepresentation:relativeTo:)")
-    )]
-    pub fn with_absolute_url_with_data_representation_relative_to(
-        platform: Platform,
-        data: &[u8],
-        base_url: Option<&Url>,
-    ) -> Nsurl {
-        let _ = (data, base_url);
-        platform.never()
-    }
-
-    /// `Foundation.NSURL.absoluteURL(withDataRepresentation:relativeTo:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "absoluteURL(withDataRepresentation:relativeTo:)")
-    )]
-    pub fn absolute_url_with_data_representation_relative_to(
-        platform: Platform,
-        data: &[u8],
-        base_url: Option<&Url>,
-    ) -> Url {
-        let _ = (data, base_url);
-        platform.never()
-    }
-
-    /// `Foundation.NSURL.dataRepresentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataRepresentation"))]
-    pub fn data_representation(&self) -> Vec<u8> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.absoluteString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteString"))]
-    pub fn absolute_string(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.relativeString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "relativeString"))]
-    pub fn relative_string(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.baseURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseURL"))]
-    pub fn base_url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.absoluteURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteURL"))]
-    pub fn absolute_url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.scheme`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scheme"))]
-    pub fn scheme(&self) -> Option<String> {
-        match self.absent {}
-    }
-}
-
-impl Nsurl {
     /// `Foundation.NSURL.resourceSpecifier`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "resourceSpecifier"))]
     pub fn resource_specifier(&self) -> Option<String> {
@@ -156,5 +62,103 @@ impl Nsurl {
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasDirectoryPath"))]
     pub fn has_directory_path(&self) -> bool {
         match self.absent {}
+    }
+}
+
+impl Nsurl {
+    /// `Foundation.NSURL.isFileURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFileURL"))]
+    pub fn is_file_url(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURL.standardized`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standardized"))]
+    pub fn standardized(&self) -> Option<Url> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURL.isFileReferenceURL()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isFileReferenceURL()"))]
+    pub fn is_file_reference_url(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURL.fileReferenceURL()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileReferenceURL()"))]
+    pub fn file_reference_url(&self) -> Option<Url> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURL.filePathURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "filePathURL"))]
+    pub fn file_path_url(&self) -> Option<Url> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURL.setResourceValue(_:forKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setResourceValue(_:forKey:)", throws)
+    )]
+    pub fn set_resource_value(
+        &self,
+        value: Option<&NsObject>,
+        key: &UrlResourceKey,
+    ) -> Result<(), Error> {
+        let _ = (value, key);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURL.removeCachedResourceValue(forKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeCachedResourceValue(forKey:)")
+    )]
+    pub fn remove_cached_resource_value(&self, key: &UrlResourceKey) {
+        let _ = key;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURL.removeAllCachedResourceValues()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeAllCachedResourceValues()")
+    )]
+    pub fn remove_all_cached_resource_values(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURL.bookmarkData(options:includingResourceValuesForKeys:relativeTo:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "bookmarkData(options:includingResourceValuesForKeys:relativeTo:)",
+            throws
+        )
+    )]
+    pub fn bookmark_data_options_including_resource_values_for_keys_relative_to(
+        &self,
+        options: NsurlBookmarkCreationOptions,
+        keys: Option<&[&UrlResourceKey]>,
+        relative_url: Option<&Url>,
+    ) -> Result<Vec<u8>, Error> {
+        let _ = (options, keys, relative_url);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURL.writeBookmarkData(_:to:options:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "writeBookmarkData(_:to:options:)", throws)
+    )]
+    pub fn write_bookmark_data(
+        platform: Platform,
+        bookmark_data: &[u8],
+        bookmark_file_url: &Url,
+        options: isize,
+    ) -> Result<(), Error> {
+        let _ = (bookmark_data, bookmark_file_url, options);
+        platform.never()
     }
 }

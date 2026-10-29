@@ -3,214 +3,193 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl DisabledTextSelectability {
-    /// `SwiftUICore.DisabledTextSelectability.allowsSelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "allowsSelection"))]
-    pub fn allows_selection(platform: Platform) -> bool {
+impl CompactMenuControlGroupStyle {
+    /// `SwiftUI.CompactMenuControlGroupStyle.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> CompactMenuControlGroupStyle {
+        platform.never()
+    }
+
+    /// `SwiftUI.CompactMenuControlGroupStyle.makeBody(configuration:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeBody(configuration:)", main_actor)
+    )]
+    pub fn make_body(
+        &self,
+        main: MainThread,
+        configuration: &ControlGroupStyleConfiguration,
+    ) -> SomeView {
+        let _ = configuration;
+        main.never()
+    }
+}
+
+/// `SwiftUI.ContainerBackgroundPlacement`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.ContainerBackgroundPlacement")
+)]
+pub struct ContainerBackgroundPlacement {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for ContainerBackgroundPlacement {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl ContainerBackgroundPlacement {
+    /// `SwiftUI.ContainerBackgroundPlacement.window`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "window", available = "macOS 15.0")
+    )]
+    pub fn window(platform: Platform) -> ContainerBackgroundPlacement {
+        platform.never()
+    }
+
+    /// `SwiftUI.ContainerBackgroundPlacement.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ContainerBackgroundPlacement.navigation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "navigation",
+            available = "iOS 18.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn navigation(platform: Platform) -> ContainerBackgroundPlacement {
+        platform.never()
+    }
+
+    /// `SwiftUI.ContainerBackgroundPlacement.navigationSplitView`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "navigationSplitView",
+            available = "iOS 18.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn navigation_split_view(platform: Platform) -> ContainerBackgroundPlacement {
         platform.never()
     }
 }
 
-/// `SwiftUI.DisclosureGroupStyleConfiguration`.
+/// `SwiftUI.ContainerRelativeShape`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.DisclosureGroupStyleConfiguration")
+    rydshift_tool::apple(structure = "SwiftUI.ContainerRelativeShape")
 )]
-pub struct DisclosureGroupStyleConfiguration {
+pub struct ContainerRelativeShape {
     pub(crate) absent: Absent,
 }
 
-impl Clone for DisclosureGroupStyleConfiguration {
+impl Clone for ContainerRelativeShape {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl DisclosureGroupStyleConfiguration {
-    /// `SwiftUI.DisclosureGroupStyleConfiguration.label`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "label"))]
-    pub fn label(&self) -> DisclosureGroupStyleConfigurationLabel {
+/// The platform's own conformance of `SwiftUI.ContainerRelativeShape` to `SwiftUI.View`.
+impl View for ContainerRelativeShape {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = self.absent;
+        main.never::<SomeView>()
+    }
+}
+
+impl ContainerRelativeShape {
+    /// `SwiftUI.ContainerRelativeShape.path(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "path(in:)"))]
+    pub fn path(&self, rect: CgRect) -> Path {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// `SwiftUI.DisclosureGroupStyleConfiguration.content`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "content"))]
-    pub fn content(&self) -> DisclosureGroupStyleConfigurationContent {
-        match self.absent {}
-    }
-
-    /// `SwiftUI.DisclosureGroupStyleConfiguration.isExpanded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExpanded"))]
-    pub fn is_expanded(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUI.DisclosureGroupStyleConfiguration.isExpanded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExpanded", set))]
-    pub fn set_is_expanded(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-/// `SwiftUI.DisclosureGroupStyleConfiguration.Content`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.DisclosureGroupStyleConfiguration.Content")
-)]
-pub struct DisclosureGroupStyleConfigurationContent {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for DisclosureGroupStyleConfigurationContent {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-/// `SwiftUI.DisclosureGroupStyleConfiguration.Label`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.DisclosureGroupStyleConfiguration.Label")
-)]
-pub struct DisclosureGroupStyleConfigurationLabel {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for DisclosureGroupStyleConfigurationLabel {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-/// `SwiftUI.DismissAction`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.DismissAction"))]
-pub struct DismissAction {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for DismissAction {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl DismissAction {
-    /// `SwiftUI.DismissAction.callAsFunction()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "callAsFunction()", main_actor)
-    )]
-    pub fn call_as_function(&self, main: MainThread) {
-        main.never()
-    }
-}
-
-/// `SwiftUI.DismissBehavior`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.DismissBehavior"))]
-pub struct DismissBehavior {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for DismissBehavior {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl DismissBehavior {
-    /// `SwiftUI.DismissBehavior.interactive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "interactive"))]
-    pub fn interactive(platform: Platform) -> DismissBehavior {
-        platform.never()
-    }
-
-    /// `SwiftUI.DismissBehavior.destructive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "destructive"))]
-    pub fn destructive(platform: Platform) -> DismissBehavior {
+    /// `SwiftUI.ContainerRelativeShape.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> ContainerRelativeShape {
         platform.never()
     }
 }
 
-/// `SwiftUI.DismissSearchAction`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.DismissSearchAction")
-)]
-pub struct DismissSearchAction {
+/// `SwiftUI.ContainerValues`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.ContainerValues"))]
+pub struct ContainerValues {
     pub(crate) absent: Absent,
 }
 
-impl Clone for DismissSearchAction {
+impl Clone for ContainerValues {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl DismissSearchAction {
-    /// `SwiftUI.DismissSearchAction.callAsFunction()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "callAsFunction()", main_actor)
-    )]
-    pub fn call_as_function(&self, main: MainThread) {
-        main.never()
-    }
-}
-
-/// `SwiftUI.DismissWindowAction`.
+/// `SwiftUI.ContentMarginPlacement`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.DismissWindowAction")
+    rydshift_tool::apple(structure = "SwiftUI.ContentMarginPlacement")
 )]
-pub struct DismissWindowAction {
+pub struct ContentMarginPlacement {
     pub(crate) absent: Absent,
 }
 
-impl Clone for DismissWindowAction {
+impl Clone for ContentMarginPlacement {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl DismissWindowAction {
-    /// `SwiftUI.DismissWindowAction.callAsFunction()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "callAsFunction()", main_actor)
-    )]
-    pub fn call_as_function(&self, main: MainThread) {
-        main.never()
+impl ContentMarginPlacement {
+    /// `SwiftUI.ContentMarginPlacement.automatic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automatic"))]
+    pub fn automatic(platform: Platform) -> ContentMarginPlacement {
+        platform.never()
     }
 
-    /// `SwiftUI.DismissWindowAction.callAsFunction(id:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "callAsFunction(id:)", main_actor)
-    )]
-    pub fn call_as_function_id(&self, main: MainThread, id: &str) {
-        let _ = id;
-        main.never()
+    /// `SwiftUI.ContentMarginPlacement.scrollContent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "scrollContent"))]
+    pub fn scroll_content(platform: Platform) -> ContentMarginPlacement {
+        platform.never()
+    }
+
+    /// `SwiftUI.ContentMarginPlacement.scrollIndicators`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "scrollIndicators"))]
+    pub fn scroll_indicators(platform: Platform) -> ContentMarginPlacement {
+        platform.never()
     }
 }
 
-/// `SwiftUI.DisplayProxy`.
+/// `SwiftUI.ContentMode`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "SwiftUI.ContentMode"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum ContentMode {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fit"))]
+    Fit,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fill"))]
+    Fill,
+}
+
+/// `SwiftUI.ContentShapeKinds`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.DisplayProxy", available = "macOS 15.0")
+    rydshift_tool::apple(structure = "SwiftUI.ContentShapeKinds")
 )]
-pub struct DisplayProxy {
+pub struct ContentShapeKinds {
     pub(crate) absent: Absent,
 }
 
-impl Clone for DisplayProxy {
+impl Clone for ContentShapeKinds {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}

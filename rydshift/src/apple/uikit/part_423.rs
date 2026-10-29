@@ -3,192 +3,195 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextDropProposalProgressMode {
-    /// `UIKit.UITextDropProposal.ProgressMode.system`.
-    pub const SYSTEM: UiTextDropProposalProgressMode = UiTextDropProposalProgressMode(0);
-
-    /// `UIKit.UITextDropProposal.ProgressMode.custom`.
-    pub const CUSTOM: UiTextDropProposalProgressMode = UiTextDropProposalProgressMode(1);
-}
-
-/// `any UIKit.UITextDropRequest`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UITextDropRequest", main_actor)
-)]
-pub struct AnyUiTextDropRequest {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiTextDropRequest {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+impl UiTextField {
+    /// `UIKit.UITextField.position(from:offset:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "position(from:offset:)"))]
+    pub fn position_from_offset(
+        &self,
+        position: &UiTextPosition,
+        offset: isize,
+    ) -> Option<UiTextPosition> {
+        let _ = (position, offset);
         match self.absent {}
     }
-}
 
-impl AnyUiTextDropRequest {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiTextDropRequest) -> bool {
-        let _ = other;
+    /// `UIKit.UITextField.position(from:in:offset:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "position(from:in:offset:)"))]
+    pub fn position_from_in_offset(
+        &self,
+        position: &UiTextPosition,
+        direction: UiTextLayoutDirection,
+        offset: isize,
+    ) -> Option<UiTextPosition> {
+        let _ = (position, direction, offset);
         match self.absent {}
     }
-}
 
-/// `any UIKit.UITextDroppable`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UITextDroppable", main_actor)
-)]
-pub struct AnyUiTextDroppable {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiTextDroppable {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// `UIKit.UITextField.compare(_:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:to:)"))]
+    pub fn compare(&self, position: &UiTextPosition, other: &UiTextPosition) -> ComparisonResult {
+        let _ = (position, other);
         match self.absent {}
     }
-}
 
-impl AnyUiTextDroppable {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiTextDroppable) -> bool {
-        let _ = other;
+    /// `UIKit.UITextField.offset(from:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "offset(from:to:)"))]
+    pub fn offset(&self, from: &UiTextPosition, to_position: &UiTextPosition) -> isize {
+        let _ = (from, to_position);
         match self.absent {}
     }
-}
 
-/// `UIKit.UITextField`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UITextField", main_actor)
-)]
-pub struct UiTextField {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
+    /// `UIKit.UITextField.inputDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputDelegate"))]
+    pub fn input_delegate(&self) -> Option<AnyUiTextInputDelegate> {
+        match self.absent {}
+    }
 
-impl Clone for UiTextField {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// Sets `UIKit.UITextField.inputDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputDelegate", set))]
+    pub fn set_input_delegate(&self, value: Option<&AnyUiTextInputDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.tokenizer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tokenizer"))]
+    pub fn tokenizer(&self) -> AnyUiTextInputTokenizer {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.position(within:farthestIn:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "position(within:farthestIn:)")
+    )]
+    pub fn position_within_farthest_in(
+        &self,
+        range: &UiTextRange,
+        direction: UiTextLayoutDirection,
+    ) -> Option<UiTextPosition> {
+        let _ = (range, direction);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.characterRange(byExtending:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "characterRange(byExtending:in:)")
+    )]
+    pub fn character_range_by_extending_in(
+        &self,
+        position: &UiTextPosition,
+        direction: UiTextLayoutDirection,
+    ) -> Option<UiTextRange> {
+        let _ = (position, direction);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.baseWritingDirection(for:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "baseWritingDirection(for:in:)")
+    )]
+    pub fn base_writing_direction(
+        &self,
+        position: &UiTextPosition,
+        direction: UiTextStorageDirection,
+    ) -> NsWritingDirection {
+        let _ = (position, direction);
         match self.absent {}
     }
 }
 
 impl UiTextField {
-    /// The value as a `UIKit.UIControl`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_control(&self) -> UiControl {
+    /// `UIKit.UITextField.setBaseWritingDirection(_:for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setBaseWritingDirection(_:for:)")
+    )]
+    pub fn set_base_writing_direction(
+        &self,
+        writing_direction: NsWritingDirection,
+        range: &UiTextRange,
+    ) {
+        let _ = (writing_direction, range);
         match self.absent {}
     }
 
-    /// The value as a `UIKit.UIView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view(&self) -> UiView {
+    /// `UIKit.UITextField.firstRect(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "firstRect(for:)"))]
+    pub fn first_rect(&self, range: &UiTextRange) -> CgRect {
+        let _ = range;
         match self.absent {}
     }
 
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
+    /// `UIKit.UITextField.caretRect(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "caretRect(for:)"))]
+    pub fn caret_rect(&self, position: &UiTextPosition) -> CgRect {
+        let _ = position;
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `UIKit.UITextField.selectionRects(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectionRects(for:)"))]
+    pub fn selection_rects(&self, range: &UiTextRange) -> Vec<UiTextSelectionRect> {
+        let _ = range;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UITextField`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextField> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextField) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiTextField {
-    /// `UIKit.UITextField.text`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text"))]
-    pub fn text(&self) -> Option<String> {
+    /// `UIKit.UITextField.closestPosition(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "closestPosition(to:)"))]
+    pub fn closest_position_to(&self, point: CgPoint) -> Option<UiTextPosition> {
+        let _ = point;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextField.text`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text", set))]
-    pub fn set_text(&self, value: Option<&str>) {
-        let _ = value;
+    /// `UIKit.UITextField.closestPosition(to:within:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "closestPosition(to:within:)"))]
+    pub fn closest_position_to_within(
+        &self,
+        point: CgPoint,
+        range: &UiTextRange,
+    ) -> Option<UiTextPosition> {
+        let _ = (point, range);
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.attributedText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText"))]
-    pub fn attributed_text(&self) -> Option<NsAttributedString> {
+    /// `UIKit.UITextField.characterRange(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterRange(at:)"))]
+    pub fn character_range_at(&self, point: CgPoint) -> Option<UiTextRange> {
+        let _ = point;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextField.attributedText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText", set))]
-    pub fn set_attributed_text(&self, value: Option<&NsAttributedString>) {
-        let _ = value;
+    /// `UIKit.UITextField.shouldChangeText(in:replacementText:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "shouldChangeText(in:replacementText:)")
+    )]
+    pub fn should_change_text(&self, range: &UiTextRange, text: &str) -> bool {
+        let _ = (range, text);
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.textColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor"))]
-    pub fn text_color(&self) -> Option<UiColor> {
+    /// `UIKit.UITextField.position(within:atCharacterOffset:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "position(within:atCharacterOffset:)")
+    )]
+    pub fn position_within_at_character_offset(
+        &self,
+        range: &UiTextRange,
+        offset: isize,
+    ) -> Option<UiTextPosition> {
+        let _ = (range, offset);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextField.textColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor", set))]
-    pub fn set_text_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
-    pub fn font(&self) -> Option<UiFont> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
-    pub fn set_font(&self, value: Option<&UiFont>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.textAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAlignment"))]
-    pub fn text_alignment(&self) -> NsTextAlignment {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.textAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAlignment", set))]
-    pub fn set_text_alignment(&self, value: NsTextAlignment) {
-        let _ = value;
+    /// `UIKit.UITextField.characterOffset(of:within:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterOffset(of:within:)"))]
+    pub fn character_offset(&self, position: &UiTextPosition, range: &UiTextRange) -> isize {
+        let _ = (position, range);
         match self.absent {}
     }
 }

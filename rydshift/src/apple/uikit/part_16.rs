@@ -121,6 +121,15 @@ impl NsLayoutDimension {
         match self.absent {}
     }
 
+    /// `UIKit.NSLayoutDimension.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsLayoutDimension> {
+        let _ = coder;
+        main.never()
+    }
+}
+
+impl NsLayoutDimension {
     /// `UIKit.NSLayoutDimension.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
     pub fn new(main: MainThread) -> NsLayoutDimension {
@@ -159,77 +168,6 @@ impl NsLayoutManager {
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
     pub fn identical(&self, other: &NsLayoutManager) -> bool {
         let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsLayoutManager {
-    /// `UIKit.NSLayoutManager.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsLayoutManager {
-        platform.never()
-    }
-
-    /// `UIKit.NSLayoutManager.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsLayoutManager> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `UIKit.NSLayoutManager.textStorage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textStorage"))]
-    pub fn text_storage(&self) -> Option<NsTextStorage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.NSLayoutManager.textStorage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textStorage", set))]
-    pub fn set_text_storage(&self, value: Option<&NsTextStorage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.textContainers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContainers"))]
-    pub fn text_containers(&self) -> Vec<NsTextContainer> {
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.addTextContainer(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addTextContainer(_:)"))]
-    pub fn add_text_container(&self, container: &NsTextContainer) {
-        let _ = container;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.insertTextContainer(_:at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertTextContainer(_:at:)"))]
-    pub fn insert_text_container(&self, container: &NsTextContainer, index: isize) {
-        let _ = (container, index);
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.removeTextContainer(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeTextContainer(at:)"))]
-    pub fn remove_text_container(&self, index: isize) {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.textContainerChangedGeometry(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textContainerChangedGeometry(_:)")
-    )]
-    pub fn text_container_changed_geometry(&self, container: &NsTextContainer) {
-        let _ = container;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyNsLayoutManagerDelegate> {
         match self.absent {}
     }
 }

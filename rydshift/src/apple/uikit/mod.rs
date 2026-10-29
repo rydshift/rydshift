@@ -18,7 +18,7 @@ use crate::apple::foundation::{
     AnyNsCopying, AnyNsItemProviderWriting, AttributeContainer,
     AttributeScopesFoundationAttributes, AttributedString, AttributedStringMarkdownParsingOptions,
     Bundle, Calendar, CharacterSet, ComparisonResult, Date, DateComponents, DateInterval,
-    FileWrapper, IndexPath, IndexSet, Locale, LocaleLanguage, LocalizedStringResource, NsArray,
+    FileWrapper, IndexPath, IndexSet, Locale, LocaleLanguage, LocalizedStringResource,
     NsAttributedString, NsAttributedStringKey, NsCoder, NsDecimalNumber, NsExceptionName,
     NsExtensionContext, NsFileVersion, NsIndexPath, NsItemProvider,
     NsItemProviderRepresentationVisibility, NsMutableAttributedString, NsNotificationName,

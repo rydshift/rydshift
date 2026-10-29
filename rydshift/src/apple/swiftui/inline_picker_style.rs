@@ -97,6 +97,16 @@ impl InsetTableStyle {
     pub fn new(platform: Platform) -> InsetTableStyle {
         platform.never()
     }
+
+    /// `SwiftUI.InsetTableStyle.makeBody(configuration:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeBody(configuration:)", main_actor)
+    )]
+    pub fn make_body(&self, main: MainThread, configuration: &TableStyleConfiguration) -> SomeView {
+        let _ = configuration;
+        main.never()
+    }
 }
 
 /// `SwiftUI.InspectorCommands`.
@@ -112,6 +122,14 @@ impl Clone for InspectorCommands {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
+    }
+}
+
+/// The platform's own conformance of `SwiftUI.InspectorCommands` to `SwiftUI.Commands`.
+impl Commands for InspectorCommands {
+    fn body(&self, main: MainThread) -> impl Commands {
+        let _ = self.absent;
+        main.never::<SomeCommands>()
     }
 }
 
@@ -187,19 +205,6 @@ pub struct ItemProviderTableRowModifier {
 }
 
 impl Clone for ItemProviderTableRowModifier {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-/// `SwiftUI.KeyEquivalent`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.KeyEquivalent"))]
-pub struct KeyEquivalent {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for KeyEquivalent {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}

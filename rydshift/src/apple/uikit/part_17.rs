@@ -4,6 +4,77 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsLayoutManager {
+    /// `UIKit.NSLayoutManager.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsLayoutManager {
+        platform.never()
+    }
+
+    /// `UIKit.NSLayoutManager.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsLayoutManager> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `UIKit.NSLayoutManager.textStorage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textStorage"))]
+    pub fn text_storage(&self) -> Option<NsTextStorage> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.NSLayoutManager.textStorage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textStorage", set))]
+    pub fn set_text_storage(&self, value: Option<&NsTextStorage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.textContainers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContainers"))]
+    pub fn text_containers(&self) -> Vec<NsTextContainer> {
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.addTextContainer(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addTextContainer(_:)"))]
+    pub fn add_text_container(&self, container: &NsTextContainer) {
+        let _ = container;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.insertTextContainer(_:at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertTextContainer(_:at:)"))]
+    pub fn insert_text_container(&self, container: &NsTextContainer, index: isize) {
+        let _ = (container, index);
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.removeTextContainer(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeTextContainer(at:)"))]
+    pub fn remove_text_container(&self, index: isize) {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.textContainerChangedGeometry(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "textContainerChangedGeometry(_:)")
+    )]
+    pub fn text_container_changed_geometry(&self, container: &NsTextContainer) {
+        let _ = container;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsLayoutManagerDelegate> {
+        match self.absent {}
+    }
+}
+
+impl NsLayoutManager {
     /// Sets `UIKit.NSLayoutManager.delegate`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
     pub fn set_delegate(&self, value: Option<&AnyNsLayoutManagerDelegate>) {
@@ -75,118 +146,6 @@ impl NsLayoutManager {
     /// `UIKit.NSLayoutManager.hasNonContiguousLayout`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasNonContiguousLayout"))]
     pub fn has_non_contiguous_layout(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl NsLayoutManager {
-    /// `UIKit.NSLayoutManager.limitsLayoutForSuspiciousContents`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "limitsLayoutForSuspiciousContents")
-    )]
-    pub fn limits_layout_for_suspicious_contents(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.NSLayoutManager.limitsLayoutForSuspiciousContents`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "limitsLayoutForSuspiciousContents", set)
-    )]
-    pub fn set_limits_layout_for_suspicious_contents(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.usesDefaultHyphenation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesDefaultHyphenation"))]
-    pub fn uses_default_hyphenation(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.NSLayoutManager.usesDefaultHyphenation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "usesDefaultHyphenation", set)
-    )]
-    pub fn set_uses_default_hyphenation(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.invalidateDisplay(forCharacterRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "invalidateDisplay(forCharacterRange:)")
-    )]
-    pub fn invalidate_display_for_character_range(&self, char_range: NsRange) {
-        let _ = char_range;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.invalidateDisplay(forGlyphRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "invalidateDisplay(forGlyphRange:)")
-    )]
-    pub fn invalidate_display_for_glyph_range(&self, glyph_range: NsRange) {
-        let _ = glyph_range;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.processEditing(for:edited:range:changeInLength:invalidatedRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "processEditing(for:edited:range:changeInLength:invalidatedRange:)"
-        )
-    )]
-    pub fn process_editing(
-        &self,
-        text_storage: &NsTextStorage,
-        edit_mask: NsTextStorageEditActions,
-        new_char_range: NsRange,
-        delta: isize,
-        invalidated_char_range: NsRange,
-    ) {
-        let _ = (
-            text_storage,
-            edit_mask,
-            new_char_range,
-            delta,
-            invalidated_char_range,
-        );
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.ensureGlyphs(forCharacterRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "ensureGlyphs(forCharacterRange:)")
-    )]
-    pub fn ensure_glyphs_for_character_range(&self, char_range: NsRange) {
-        let _ = char_range;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.ensureGlyphs(forGlyphRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "ensureGlyphs(forGlyphRange:)")
-    )]
-    pub fn ensure_glyphs_for_glyph_range(&self, glyph_range: NsRange) {
-        let _ = glyph_range;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.ensureLayout(forCharacterRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "ensureLayout(forCharacterRange:)")
-    )]
-    pub fn ensure_layout_for_character_range(&self, char_range: NsRange) {
-        let _ = char_range;
         match self.absent {}
     }
 }

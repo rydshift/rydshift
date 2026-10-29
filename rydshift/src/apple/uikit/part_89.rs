@@ -4,205 +4,186 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiBezierPath {
-    /// `UIKit.UIBezierPath.isEmpty`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEmpty"))]
-    pub fn is_empty(&self) -> bool {
+    /// `UIKit.UIBezierPath.init(rect:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rect:)"))]
+    pub fn with_rect(platform: Platform, rect: CgRect) -> UiBezierPath {
+        let _ = rect;
+        platform.never()
+    }
+
+    /// `UIKit.UIBezierPath.init(ovalIn:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(ovalIn:)"))]
+    pub fn with_oval_in(platform: Platform, rect: CgRect) -> UiBezierPath {
+        let _ = rect;
+        platform.never()
+    }
+
+    /// `UIKit.UIBezierPath.init(roundedRect:cornerRadius:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(roundedRect:cornerRadius:)")
+    )]
+    pub fn with_rounded_rect_corner_radius(
+        platform: Platform,
+        rect: CgRect,
+        corner_radius: f64,
+    ) -> UiBezierPath {
+        let _ = (rect, corner_radius);
+        platform.never()
+    }
+
+    /// `UIKit.UIBezierPath.init(roundedRect:byRoundingCorners:cornerRadii:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(roundedRect:byRoundingCorners:cornerRadii:)")
+    )]
+    pub fn with_rounded_rect_by_rounding_corners_corner_radii(
+        platform: Platform,
+        rect: CgRect,
+        corners: UiRectCorner,
+        corner_radii: CgSize,
+    ) -> UiBezierPath {
+        let _ = (rect, corners, corner_radii);
+        platform.never()
+    }
+
+    /// `UIKit.UIBezierPath.init(arcCenter:radius:startAngle:endAngle:clockwise:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(arcCenter:radius:startAngle:endAngle:clockwise:)")
+    )]
+    pub fn with_arc_center_radius_start_angle_end_angle_clockwise(
+        platform: Platform,
+        center: CgPoint,
+        radius: f64,
+        start_angle: f64,
+        end_angle: f64,
+        clockwise: bool,
+    ) -> UiBezierPath {
+        let _ = (center, radius, start_angle, end_angle, clockwise);
+        platform.never()
+    }
+
+    /// `UIKit.UIBezierPath.init(cgPath:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgPath:)"))]
+    pub fn with_cg_path(platform: Platform, cg_path: &CgPath) -> UiBezierPath {
+        let _ = cg_path;
+        platform.never()
+    }
+
+    /// `UIKit.UIBezierPath.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiBezierPath {
+        platform.never()
+    }
+
+    /// `UIKit.UIBezierPath.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UiBezierPath> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `UIKit.UIBezierPath.cgPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgPath"))]
+    pub fn cg_path(&self) -> CgPath {
         match self.absent {}
     }
 
-    /// `UIKit.UIBezierPath.bounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds"))]
-    pub fn bounds(&self) -> CgRect {
+    /// Sets `UIKit.UIBezierPath.cgPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgPath", set))]
+    pub fn set_cg_path(&self, value: &CgPath) {
+        let _ = value;
         match self.absent {}
     }
+}
 
-    /// `UIKit.UIBezierPath.currentPoint`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentPoint"))]
-    pub fn current_point(&self) -> CgPoint {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBezierPath.contains(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
-    pub fn contains(&self, point: CgPoint) -> bool {
+impl UiBezierPath {
+    /// `UIKit.UIBezierPath.move(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "move(to:)"))]
+    pub fn move_(&self, point: CgPoint) {
         let _ = point;
         match self.absent {}
     }
 
-    /// `UIKit.UIBezierPath.lineWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineWidth"))]
-    pub fn line_width(&self) -> f64 {
+    /// `UIKit.UIBezierPath.addLine(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addLine(to:)"))]
+    pub fn add_line(&self, point: CgPoint) {
+        let _ = point;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIBezierPath.lineWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineWidth", set))]
-    pub fn set_line_width(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBezierPath.lineCapStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineCapStyle"))]
-    pub fn line_cap_style(&self) -> CgLineCap {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBezierPath.lineCapStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineCapStyle", set))]
-    pub fn set_line_cap_style(&self, value: CgLineCap) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBezierPath.lineJoinStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineJoinStyle"))]
-    pub fn line_join_style(&self) -> CgLineJoin {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBezierPath.lineJoinStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineJoinStyle", set))]
-    pub fn set_line_join_style(&self, value: CgLineJoin) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl UiBezierPath {
-    /// `UIKit.UIBezierPath.miterLimit`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miterLimit"))]
-    pub fn miter_limit(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBezierPath.miterLimit`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miterLimit", set))]
-    pub fn set_miter_limit(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBezierPath.flatness`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "flatness"))]
-    pub fn flatness(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBezierPath.flatness`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "flatness", set))]
-    pub fn set_flatness(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBezierPath.usesEvenOddFillRule`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesEvenOddFillRule"))]
-    pub fn uses_even_odd_fill_rule(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBezierPath.usesEvenOddFillRule`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesEvenOddFillRule", set))]
-    pub fn set_uses_even_odd_fill_rule(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBezierPath.fill()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fill()"))]
-    pub fn fill(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBezierPath.stroke()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stroke()"))]
-    pub fn stroke(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBezierPath.fill(with:alpha:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fill(with:alpha:)"))]
-    pub fn fill_with_alpha(&self, blend_mode: CgBlendMode, alpha: f64) {
-        let _ = (blend_mode, alpha);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBezierPath.stroke(with:alpha:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stroke(with:alpha:)"))]
-    pub fn stroke_with_alpha(&self, blend_mode: CgBlendMode, alpha: f64) {
-        let _ = (blend_mode, alpha);
-        match self.absent {}
-    }
-}
-
-impl UiBezierPath {
-    /// `UIKit.UIBezierPath.addClip()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addClip()"))]
-    pub fn add_clip(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBezierPath.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBezierPath.supportsSecureCoding`.
+    /// `UIKit.UIBezierPath.addCurve(to:controlPoint1:controlPoint2:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
+        rydshift_tool::apple(method = "addCurve(to:controlPoint1:controlPoint2:)")
     )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `UIKit.UIBlurEffect`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIBlurEffect", main_actor)
-)]
-pub struct UiBlurEffect {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiBlurEffect {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiBlurEffect {
-    /// The value as a `UIKit.UIVisualEffect`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_visual_effect(&self) -> UiVisualEffect {
+    pub fn add_curve(
+        &self,
+        end_point: CgPoint,
+        control_point_1: CgPoint,
+        control_point_2: CgPoint,
+    ) {
+        let _ = (end_point, control_point_1, control_point_2);
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `UIKit.UIBezierPath.addQuadCurve(to:controlPoint:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "addQuadCurve(to:controlPoint:)")
+    )]
+    pub fn add_quad_curve(&self, end_point: CgPoint, control_point: CgPoint) {
+        let _ = (end_point, control_point);
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIBlurEffect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiBlurEffect> {
-        let _ = object;
-        None
+    /// `UIKit.UIBezierPath.addArc(withCenter:radius:startAngle:endAngle:clockwise:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "addArc(withCenter:radius:startAngle:endAngle:clockwise:)")
+    )]
+    pub fn add_arc(
+        &self,
+        center: CgPoint,
+        radius: f64,
+        start_angle: f64,
+        end_angle: f64,
+        clockwise: bool,
+    ) {
+        let _ = (center, radius, start_angle, end_angle, clockwise);
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiBlurEffect) -> bool {
-        let _ = other;
+    /// `UIKit.UIBezierPath.close()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
+    pub fn close(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBezierPath.removeAllPoints()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllPoints()"))]
+    pub fn remove_all_points(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBezierPath.append(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "append(_:)"))]
+    pub fn append(&self, bezier_path: &UiBezierPath) {
+        let _ = bezier_path;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBezierPath.reversing()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reversing()"))]
+    pub fn reversing(&self) -> UiBezierPath {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBezierPath.apply(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "apply(_:)"))]
+    pub fn apply(&self, transform: CgAffineTransform) {
+        let _ = transform;
         match self.absent {}
     }
 }

@@ -159,12 +159,6 @@ impl UiScrollView {
         match self.absent {}
     }
 
-    /// `UIKit.UIScrollView.scrollIndicatorInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollIndicatorInsets"))]
-    pub fn scroll_indicator_insets(&self) -> UiEdgeInsets {
-        match self.absent {}
-    }
-
     /// Sets `UIKit.UIScrollView.scrollIndicatorInsets`.
     #[cfg_attr(
         rydshift,
@@ -172,6 +166,12 @@ impl UiScrollView {
     )]
     pub fn set_scroll_indicator_insets(&self, value: UiEdgeInsets) {
         let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.decelerationRate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decelerationRate"))]
+    pub fn deceleration_rate(&self) -> UiScrollViewDecelerationRate {
         match self.absent {}
     }
 }

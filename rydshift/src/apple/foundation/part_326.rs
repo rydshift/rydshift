@@ -4,15 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UrlResourceValues {
-    /// `Foundation.URLResourceValues.volumeSupportsCasePreservedNames`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "volumeSupportsCasePreservedNames")
-    )]
-    pub fn volume_supports_case_preserved_names(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
     /// `Foundation.URLResourceValues.volumeSupportsRootDirectoryDates`.
     #[cfg_attr(
         rydshift,
@@ -75,15 +66,15 @@ impl UrlResourceValues {
     pub fn volume_is_removable(&self) -> Option<bool> {
         match self.absent {}
     }
-}
 
-impl UrlResourceValues {
     /// `Foundation.URLResourceValues.volumeIsInternal`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsInternal"))]
     pub fn volume_is_internal(&self) -> Option<bool> {
         match self.absent {}
     }
+}
 
+impl UrlResourceValues {
     /// `Foundation.URLResourceValues.volumeIsAutomounted`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsAutomounted"))]
     pub fn volume_is_automounted(&self) -> Option<bool> {
@@ -138,15 +129,15 @@ impl UrlResourceValues {
     pub fn volume_localized_name(&self) -> Option<String> {
         match self.absent {}
     }
-}
 
-impl UrlResourceValues {
     /// `Foundation.URLResourceValues.volumeIsEncrypted`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsEncrypted"))]
     pub fn volume_is_encrypted(&self) -> Option<bool> {
         match self.absent {}
     }
+}
 
+impl UrlResourceValues {
     /// `Foundation.URLResourceValues.volumeIsRootFileSystem`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsRootFileSystem"))]
     pub fn volume_is_root_file_system(&self) -> Option<bool> {
@@ -210,6 +201,12 @@ impl UrlResourceValues {
     /// `Foundation.URLResourceValues.volumeSubtype`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeSubtype"))]
     pub fn volume_subtype(&self) -> Option<isize> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.volumeMountFromLocation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeMountFromLocation"))]
+    pub fn volume_mount_from_location(&self) -> Option<String> {
         match self.absent {}
     }
 }

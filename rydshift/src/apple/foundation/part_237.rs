@@ -4,87 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsurlComponents {
-    /// `Foundation.NSURLComponents.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsurlComponents {
-        platform.never()
-    }
-
-    /// `Foundation.NSURLComponents.init(url:resolvingAgainstBaseURL:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(url:resolvingAgainstBaseURL:)")
-    )]
-    pub fn with_url_resolving_against_base_url(
-        platform: Platform,
-        url: &Url,
-        resolve: bool,
-    ) -> Option<NsurlComponents> {
-        let _ = (url, resolve);
-        platform.never()
-    }
-
-    /// `Foundation.NSURLComponents.init(string:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
-    pub fn with_string(platform: Platform, url_string: &str) -> Option<NsurlComponents> {
-        let _ = url_string;
-        platform.never()
-    }
-
-    /// `Foundation.NSURLComponents.init(string:encodingInvalidCharacters:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(string:encodingInvalidCharacters:)")
-    )]
-    pub fn with_string_encoding_invalid_characters(
-        platform: Platform,
-        url_string: &str,
-        encoding_invalid_characters: bool,
-    ) -> Option<NsurlComponents> {
-        let _ = (url_string, encoding_invalid_characters);
-        platform.never()
-    }
-
-    /// `Foundation.NSURLComponents.url`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
-    pub fn url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLComponents.url(relativeTo:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "url(relativeTo:)"))]
-    pub fn url_relative_to(&self, base_url: Option<&Url>) -> Option<Url> {
-        let _ = base_url;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLComponents.string`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "string"))]
-    pub fn string(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLComponents.scheme`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scheme"))]
-    pub fn scheme(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSURLComponents.scheme`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scheme", set))]
-    pub fn set_scheme(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLComponents.user`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "user"))]
-    pub fn user(&self) -> Option<String> {
-        match self.absent {}
-    }
-}
-
-impl NsurlComponents {
     /// Sets `Foundation.NSURLComponents.user`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "user", set))]
     pub fn set_user(&self, value: Option<&str>) {
@@ -217,6 +136,74 @@ impl NsurlComponents {
     /// `Foundation.NSURLComponents.percentEncodedQuery`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedQuery"))]
     pub fn percent_encoded_query(&self) -> Option<String> {
+        match self.absent {}
+    }
+}
+
+impl NsurlComponents {
+    /// Sets `Foundation.NSURLComponents.percentEncodedQuery`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedQuery", set))]
+    pub fn set_percent_encoded_query(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLComponents.percentEncodedFragment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedFragment"))]
+    pub fn percent_encoded_fragment(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSURLComponents.percentEncodedFragment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "percentEncodedFragment", set)
+    )]
+    pub fn set_percent_encoded_fragment(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLComponents.encodedHost`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "encodedHost"))]
+    pub fn encoded_host(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSURLComponents.encodedHost`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "encodedHost", set))]
+    pub fn set_encoded_host(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLComponents.rangeOfScheme`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfScheme"))]
+    pub fn range_of_scheme(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLComponents.rangeOfUser`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfUser"))]
+    pub fn range_of_user(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLComponents.rangeOfPassword`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfPassword"))]
+    pub fn range_of_password(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLComponents.rangeOfHost`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfHost"))]
+    pub fn range_of_host(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLComponents.rangeOfPort`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfPort"))]
+    pub fn range_of_port(&self) -> NsRange {
         match self.absent {}
     }
 }

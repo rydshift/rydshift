@@ -8,7 +8,11 @@ export type SwiftType =
 	| { readonly kind: "optional"; readonly inner: SwiftType }
 	| { readonly kind: "array"; readonly element: SwiftType }
 	| { readonly kind: "tuple"; readonly parts: readonly SwiftType[] }
-	| { readonly kind: "function"; readonly params: readonly SwiftType[]; readonly output: SwiftType; readonly sendable: boolean; readonly delivery: Delivery }
+	| { readonly kind: "function"; readonly params: readonly SwiftType[]; readonly output: SwiftType; readonly sendable: boolean; readonly delivery: Delivery; readonly isolated: boolean }
+	/** `some P`: a type only Swift knows, which conforms to the protocol. */
+	| { readonly kind: "opaque"; readonly protocol: SwiftType }
+	/** A generic parameter of the declaration or of what it is in. */
+	| { readonly kind: "parameter"; readonly name: string }
 	| { readonly kind: "any" }
 	| { readonly kind: "unsupported"; readonly reason: string };
 
@@ -72,7 +76,6 @@ function unsupported(reason: string): SwiftType {
 /** What the words before a type say it is, where it is not one a binding can cross. */
 const WORDS: Readonly<Record<string, string>> = {
 	inout: "a parameter Swift writes back to (`inout`)",
-	some: "an opaque type (`some`)",
 	"@autoclosure": "a closure Swift makes of an expression (`@autoclosure`)",
 	borrowing: "a borrowed parameter",
 	consuming: "a consumed parameter",
@@ -117,8 +120,9 @@ class Parser {
 		if (escaping || sendable || isolated) {
 			const closure = this.primary();
 			if (closure.kind !== "function") return closure.kind === "unsupported" ? closure : unsupported("an attribute of what is no closure");
-			if (isolated) return unsupported("a closure of the main actor");
-			return { ...closure, sendable, delivery: delivered(escaping, sendable) };
+			if (isolated && sendable) return unsupported("a closure of the main actor that is `Sendable`");
+			// A closure of the main actor's is called there, wherever it was handed from.
+			return { ...closure, sendable, isolated, delivery: isolated ? (escaping ? "main" : "during") : delivered(escaping, sendable) };
 		}
 		const token = this.peek();
 		if (token === undefined) return unsupported("no type");
@@ -132,6 +136,15 @@ class Parser {
 			this.position += 1;
 			const named = this.primary();
 			return named.kind === "named" ? this.postfix(named) : unsupported("an existential of no protocol");
+		}
+		if (token.kind === "word" && token.spelling === "some") {
+			this.position += 1;
+			const named = this.primary();
+			if (named.kind !== "named") return unsupported("an opaque type of no protocol");
+			// `some P & Q` is no protocol a trait stands for.
+			const after = this.peek();
+			if (after?.kind === "mark" && after.spelling === "&") return unsupported("an opaque type of a composition of protocols");
+			return this.postfix({ kind: "opaque", protocol: named });
 		}
 		if (token.kind === "word") {
 			this.position += 1;
@@ -184,7 +197,7 @@ class Parser {
 				const unsupportedPart = parts.find((part) => part.kind === "unsupported");
 				if (unsupportedPart !== undefined) return unsupportedPart;
 				// A closure of no attribute does not escape.
-				return { kind: "function", params: parts, output, sendable: false, delivery: "during" };
+				return { kind: "function", params: parts, output, sendable: false, delivery: "during", isolated: false };
 			}
 			return parts.length === 1 && parts[0] !== undefined ? parts[0] : { kind: "tuple", parts };
 		}
@@ -236,14 +249,16 @@ export function parameterType(fragments: readonly Fragment[]): SwiftType {
 /** Where a type is written, which says how a value of it crosses. */
 export type Position = "parameter" | "output";
 
-/** A Rust type and the Swift type a translation holds for it. */
-export type Mapped = { readonly rust: string; readonly swift: string };
+/** A Rust type and the Swift type a translation holds for it, and whether it holds an `f64` that
+ * is a `CGFloat` inside an optional or an array, which the binding says it converts. */
+export type Mapped = { readonly rust: string; readonly swift: string; readonly measured?: boolean };
 
 export type Mapping = Mapped | { readonly skipped: string };
 
-/** What a binding names of the bound types: a handle, which is borrowed where it is handed, or a
- * value, which crosses as itself. */
-export type Bound = { readonly rust: string; readonly swift: string; readonly handle: boolean; readonly class: boolean };
+/** What a binding names of the bound types: a handle, which is borrowed where it is handed, a
+ * value, which crosses as itself, or the opaque type of a protocol a type conforms to itself; and
+ * how many generic parameters it has. */
+export type Bound = { readonly rust: string; readonly swift: string; readonly handle: boolean; readonly class: boolean; readonly opaque: boolean; readonly parameters: number };
 
 /** Swift's own types, by their identifiers, that cross as a Rust type of the same values. */
 const SCALARS: ReadonlyMap<string, Mapped> = new Map([
@@ -280,6 +295,15 @@ export function mapType(type: SwiftType, position: Position, bound: (precise: st
 			return { skipped: type.parts.length === 0 ? "`()` as a value" : "a tuple" };
 		case "function":
 			return mapCallback(type, position, bound, nested);
+		// A value Swift's generic code holds as Rust's representation of it crosses as itself.
+		case "parameter":
+			return { rust: type.name, swift: type.name };
+		case "opaque": {
+			if (position !== "output" || nested) return { skipped: "an opaque type (`some`) that is not what a binding gives" };
+			const protocol = type.protocol.kind === "named" ? bound(type.protocol.precise ?? "") : null;
+			if (protocol === null || !protocol.opaque) return { skipped: `\`some ${type.protocol.kind === "named" ? type.protocol.spelling : "?"}\`, of a protocol no trait stands for` };
+			return { rust: protocol.rust, swift: protocol.swift };
+		}
 		// An object handed where Swift takes `Any` is the object: a parameter takes `NSObject`.
 		case "any": {
 			if (position !== "parameter") return { skipped: "`Any`" };
@@ -289,30 +313,75 @@ export function mapType(type: SwiftType, position: Position, bound: (precise: st
 		case "optional": {
 			const inner = mapType(type.inner, position, bound, true);
 			if ("skipped" in inner) return inner;
-			return { rust: `Option<${inner.rust}>`, swift: `Swift.Optional<${inner.swift}>` };
+			return { rust: `Option<${inner.rust}>`, swift: `Swift.Optional<${inner.swift}>`, ...(inner.measured === true ? { measured: true } : {}) };
 		}
 		case "array": {
 			if (type.element.kind === "named" && type.element.precise === UINT8) return { skipped: "an array of `UInt8`, which `[u8]` crosses as `Data`" };
 			const element = mapType(type.element, position, bound, true);
 			if ("skipped" in element) return element;
-			return { rust: position === "parameter" ? `&[${element.rust}]` : `Vec<${element.rust}>`, swift: `Swift.Array<${element.swift}>` };
+			return { rust: position === "parameter" ? `&[${element.rust}]` : `Vec<${element.rust}>`, swift: `Swift.Array<${element.swift}>`, ...(element.measured === true ? { measured: true } : {}) };
 		}
 		case "named": {
-			if (type.arguments.length > 0) return { skipped: `the generic type \`${type.spelling}\`` };
 			// A type the graphs name with no identifier is one the generator knows by its name.
 			const precise = type.precise ?? knownPrecise(type.spelling);
+			if (type.arguments.length > 0) return mapGeneric(type, precise, position, bound);
 			const scalar = SCALARS.get(precise);
 			if (scalar !== undefined) return scalar;
 			if (precise === CG_FLOAT) {
-				return nested ? { skipped: "a `CGFloat` inside an optional or an array, which Swift does not convert" } : { rust: "f64", swift: "Swift.Double" };
+				// Inside an optional or an array a `CGFloat` is converted as the binding says.
+				if (!nested) return { rust: "f64", swift: "Swift.Double" };
+				return position === "parameter" ? { rust: "f64", swift: "CoreFoundation.CGFloat", measured: true } : { skipped: "a `CGFloat` inside an optional or an array, which Swift does not convert" };
 			}
 			if (precise === STRING) return { rust: position === "parameter" ? "&str" : "String", swift: "Swift.String" };
 			if (precise === DATA) return { rust: position === "parameter" ? "&[u8]" : "Vec<u8>", swift: "Foundation.Data" };
 			if (precise === UINT) return { skipped: "a `UInt`, which no Rust integer crosses as" };
 			const found = bound(precise);
 			if (found === null) return { skipped: `\`${type.spelling}\`, which is not bound` };
+			if (found.opaque) return { skipped: `\`${type.spelling}\`, a protocol, as a type` };
+			if (found.parameters !== 0) return { skipped: `\`${type.spelling}\` with no arguments` };
 			return { rust: found.handle && position === "parameter" ? `&${found.rust}` : found.rust, swift: found.swift };
 		}
+	}
+}
+
+/** A bound generic type at its arguments, each a type that Rust's representation is in Swift:
+ * a scalar, a type of the platform's or a generic parameter, as Swift's generic code holds it. */
+function mapGeneric(type: Extract<SwiftType, { kind: "named" }>, precise: string, position: Position, bound: (precise: string) => Bound | null): Mapping {
+	const found = bound(precise);
+	if (found === null) return { skipped: `\`${type.spelling}\`, which is not bound` };
+	if (found.parameters !== type.arguments.length) return { skipped: `the generic type \`${type.spelling}\`` };
+	const arguments_: Mapped[] = [];
+	for (const argument of type.arguments) {
+		const mapped = sameArgument(argument, bound);
+		if ("skipped" in mapped) return { skipped: `\`${type.spelling}\` of ${mapped.skipped}` };
+		arguments_.push(mapped);
+	}
+	const rust = `${found.rust}<${arguments_.map((argument) => argument.rust).join(", ")}>`;
+	return { rust: found.handle && position === "parameter" ? `&${rust}` : rust, swift: `${found.swift}<${arguments_.map((argument) => argument.swift).join(", ")}>` };
+}
+
+/** `type` as an argument of a generic type: one Rust's representation of is the Swift type. */
+function sameArgument(type: SwiftType, bound: (precise: string) => Bound | null): Mapping {
+	switch (type.kind) {
+		case "parameter":
+			return { rust: type.name, swift: type.name };
+		case "named": {
+			const precise = type.precise ?? knownPrecise(type.spelling);
+			const scalar = SCALARS.get(precise);
+			if (scalar !== undefined) return scalar;
+			if (type.arguments.length > 0) return mapGeneric(type, precise, "output", bound);
+			const found = bound(precise);
+			if (found === null || found.opaque || found.parameters !== 0) return { skipped: `\`${type.spelling}\`, which Rust does not hold as Swift does` };
+			return { rust: found.rust, swift: found.swift };
+		}
+		case "optional":
+		case "array":
+		case "tuple":
+		case "function":
+		case "opaque":
+		case "any":
+		case "unsupported":
+			return { skipped: "a type Rust does not hold as Swift does" };
 	}
 }
 
@@ -339,7 +408,8 @@ function mapCallback(type: Extract<SwiftType, { kind: "function" }>, position: P
 	const output = unit ? { rust: "()", swift: "()" } : mapType(type.output, "output", bound, false);
 	if ("skipped" in output) return { skipped: `a closure that gives ${output.skipped}` };
 	const rustOutput = unit ? "" : ` -> ${output.rust}`;
-	const attributes = type.delivery === "during" ? "" : type.delivery === "hopped" ? "@escaping @Sendable " : "@escaping ";
+	const isolation = type.isolated ? "@MainActor " : "";
+	const attributes = type.delivery === "during" ? isolation : type.delivery === "hopped" ? "@escaping @Sendable " : `@escaping ${isolation}`;
 	return {
 		rust: `Box<dyn FnMut(${params.map((param) => param.rust).join(", ")})${rustOutput}>`,
 		swift: `${attributes}(${params.map((param) => param.swift).join(", ")}) -> ${output.swift}`,

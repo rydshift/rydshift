@@ -3,206 +3,155 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl TabBarPlacement {
-    /// `SwiftUI.TabBarPlacement.topBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "topBar"))]
-    pub fn top_bar(platform: Platform) -> TabBarPlacement {
+impl RoundedRectangle {
+    /// `SwiftUI.RoundedRectangle.cornerSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cornerSize"))]
+    pub fn corner_size(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.RoundedRectangle.cornerSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cornerSize", set))]
+    pub fn set_corner_size(&mut self, value: CgSize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.RoundedRectangle.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
+    pub fn style(&self) -> RoundedCornerStyle {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.RoundedRectangle.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
+    pub fn set_style(&mut self, value: RoundedCornerStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.RoundedRectangle.init(cornerSize:style:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cornerSize:style:)"))]
+    pub fn with_corner_size_style(
+        platform: Platform,
+        corner_size: CgSize,
+        style: RoundedCornerStyle,
+    ) -> RoundedRectangle {
+        let _ = (corner_size, style);
         platform.never()
     }
 
-    /// `SwiftUI.TabBarPlacement.sidebar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sidebar"))]
-    pub fn sidebar(platform: Platform) -> TabBarPlacement {
+    /// `SwiftUI.RoundedRectangle.init(cornerRadius:style:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cornerRadius:style:)"))]
+    pub fn with_corner_radius_style(
+        platform: Platform,
+        corner_radius: f64,
+        style: RoundedCornerStyle,
+    ) -> RoundedRectangle {
+        let _ = (corner_radius, style);
         platform.never()
     }
 
-    /// `SwiftUI.TabBarPlacement.bottomBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bottomBar"))]
-    pub fn bottom_bar(platform: Platform) -> TabBarPlacement {
-        platform.never()
-    }
-
-    /// `SwiftUI.TabBarPlacement.ornament`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ornament"))]
-    pub fn ornament(platform: Platform) -> TabBarPlacement {
-        platform.never()
-    }
-
-    /// `SwiftUI.TabBarPlacement.pageIndicator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pageIndicator"))]
-    pub fn page_indicator(platform: Platform) -> TabBarPlacement {
-        platform.never()
-    }
-
-    /// `SwiftUI.TabBarPlacement.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
+    /// `SwiftUI.RoundedRectangle.path(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "path(in:)"))]
+    pub fn path(&self, rect: CgRect) -> Path {
+        let _ = rect;
         match self.absent {}
     }
 }
 
-/// `SwiftUI.TabCustomizationBehavior`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.TabCustomizationBehavior")
-)]
-pub struct TabCustomizationBehavior {
+/// `SwiftUI.SafeAreaRegions`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.SafeAreaRegions"))]
+pub struct SafeAreaRegions {
     pub(crate) absent: Absent,
 }
 
-impl Clone for TabCustomizationBehavior {
+impl Clone for SafeAreaRegions {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl TabCustomizationBehavior {
-    /// `SwiftUI.TabCustomizationBehavior.automatic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automatic"))]
-    pub fn automatic(platform: Platform) -> TabCustomizationBehavior {
+impl SafeAreaRegions {
+    /// `SwiftUI.SafeAreaRegions.container`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "container"))]
+    pub fn container(platform: Platform) -> SafeAreaRegions {
         platform.never()
     }
 
-    /// `SwiftUI.TabCustomizationBehavior.reorderable`.
+    /// `SwiftUI.SafeAreaRegions.keyboard`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "keyboard"))]
+    pub fn keyboard(platform: Platform) -> SafeAreaRegions {
+        platform.never()
+    }
+
+    /// `SwiftUI.SafeAreaRegions.all`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "all"))]
+    pub fn all(platform: Platform) -> SafeAreaRegions {
+        platform.never()
+    }
+}
+
+/// `SwiftUI.ScaleTransition`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.ScaleTransition"))]
+pub struct ScaleTransition {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for ScaleTransition {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl ScaleTransition {
+    /// `SwiftUI.ScaleTransition.scale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scale"))]
+    pub fn scale(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.ScaleTransition.scale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scale", set))]
+    pub fn set_scale(&mut self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ScaleTransition.anchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "anchor"))]
+    pub fn anchor(&self) -> UnitPoint {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.ScaleTransition.anchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "anchor", set))]
+    pub fn set_anchor(&mut self, value: &UnitPoint) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ScaleTransition.init(_:anchor:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:anchor:)"))]
+    pub fn with_anchor(platform: Platform, scale: f64, anchor: &UnitPoint) -> ScaleTransition {
+        let _ = (scale, anchor);
+        platform.never()
+    }
+
+    /// `SwiftUI.ScaleTransition.body(content:phase:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "reorderable",
-            available = "iOS 18.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(method = "body(content:phase:)", main_actor)
     )]
-    pub fn reorderable(platform: Platform) -> TabCustomizationBehavior {
-        platform.never()
-    }
-
-    /// `SwiftUI.TabCustomizationBehavior.disabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "disabled",
-            available = "iOS 18.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn disabled(platform: Platform) -> TabCustomizationBehavior {
-        platform.never()
-    }
-}
-
-/// `SwiftUI.TabPlacement`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.TabPlacement"))]
-pub struct TabPlacement {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for TabPlacement {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl TabPlacement {
-    /// `SwiftUI.TabPlacement.automatic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automatic"))]
-    pub fn automatic(platform: Platform) -> TabPlacement {
-        platform.never()
-    }
-
-    /// `SwiftUI.TabPlacement.pinned`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pinned"))]
-    pub fn pinned(platform: Platform) -> TabPlacement {
-        platform.never()
-    }
-
-    /// `SwiftUI.TabPlacement.sidebarOnly`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sidebarOnly"))]
-    pub fn sidebar_only(platform: Platform) -> TabPlacement {
-        platform.never()
-    }
-
-    /// `SwiftUI.TabPlacement.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-/// `SwiftUI.TabRole`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.TabRole"))]
-pub struct TabRole {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for TabRole {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl TabRole {
-    /// `SwiftUI.TabRole.search`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "search"))]
-    pub fn search(platform: Platform) -> TabRole {
-        platform.never()
-    }
-
-    /// `SwiftUI.TabRole.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-/// `SwiftUI.TabViewCustomization`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.TabViewCustomization")
-)]
-pub struct TabViewCustomization {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for TabViewCustomization {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl TabViewCustomization {
-    /// `SwiftUI.TabViewCustomization.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> TabViewCustomization {
-        platform.never()
-    }
-
-    /// `SwiftUI.TabViewCustomization.resetVisibility()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resetVisibility()"))]
-    pub fn reset_visibility(&mut self) {
-        match self.absent {}
-    }
-
-    /// `SwiftUI.TabViewCustomization.resetSectionOrder()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resetSectionOrder()"))]
-    pub fn reset_section_order(&mut self) {
-        match self.absent {}
-    }
-}
-
-/// `SwiftUI.TableColumnAlignment`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.TableColumnAlignment")
-)]
-pub struct TableColumnAlignment {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for TableColumnAlignment {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
+    pub fn body(
+        &self,
+        main: MainThread,
+        content: &PlaceholderContentView<ScaleTransition>,
+        phase: TransitionPhase,
+    ) -> SomeView {
+        let _ = (content, phase);
+        main.never()
     }
 }

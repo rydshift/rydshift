@@ -4,6 +4,16 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl CgContext {
+    /// `CoreGraphics.CGContext.setLineDash(phase:lengths:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setLineDash(phase:lengths:)", measured = "lengths")
+    )]
+    pub fn set_line_dash(&self, phase: f64, lengths: &[f64]) {
+        let _ = (phase, lengths);
+        match self.absent {}
+    }
+
     /// `CoreGraphics.CGContext.move(to:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "move(to:)"))]
     pub fn move_(&self, point: CgPoint) {
@@ -87,16 +97,16 @@ impl CgContext {
         let _ = rule;
         match self.absent {}
     }
+}
 
+impl CgContext {
     /// `CoreGraphics.CGContext.clip(using:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "clip(using:)"))]
     pub fn clip_using(&self, rule: CgPathFillRule) {
         let _ = rule;
         match self.absent {}
     }
-}
 
-impl CgContext {
     /// `CoreGraphics.CGContext.strokeLineSegments(between:)`.
     #[cfg_attr(
         rydshift,
@@ -157,13 +167,6 @@ impl CgContext {
     /// `CoreGraphics.CGContext.restoreGState()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "restoreGState()"))]
     pub fn restore_g_state(&self) {
-        match self.absent {}
-    }
-
-    /// `CoreGraphics.CGContext.scaleBy(x:y:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scaleBy(x:y:)"))]
-    pub fn scale_by(&self, sx: f64, sy: f64) {
-        let _ = (sx, sy);
         match self.absent {}
     }
 }

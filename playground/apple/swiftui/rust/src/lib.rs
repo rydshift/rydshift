@@ -1,0 +1,221 @@
+//! The Apple playground's SwiftUI app, made from Rust through `rydshift::apple::swiftui`, on the
+//! Mac, iOS and Mac Catalyst: its window counts the presses of a button into a label, shows a
+//! toggle's state beside it, greets what is typed into a field, and lists rows that buttons put
+//! before the first or take away, each with a toggle of its own that keeps its state as rows move.
+//! The state is SwiftUI's, which keeps it across the bodies it asks Rust for. The app's
+//! `main.swift` calls `launch` on the main thread, and its UI tests find the controls by their
+//! identifiers.
+
+use rydshift::apple::foundation::SwiftString;
+use rydshift::apple::host::{MainThread, Platform};
+use rydshift::apple::keyed::Keyed;
+use rydshift::apple::swiftui::{
+    App, Button, HStack, HorizontalAlignment, Scene, SomeView, State, Text, TextField, Toggle,
+    VStack, VerticalAlignment, View, WindowGroup,
+};
+
+/// Text, found by `identifier`.
+fn label(platform: Platform, text: &str, identifier: &str) -> SomeView {
+    Text::with_verbatim(platform, text).accessibility_identifier(platform, identifier)
+}
+
+/// A button labelled `title` that runs `action`, found by `identifier`.
+fn button(
+    main: MainThread,
+    platform: Platform,
+    title: &str,
+    identifier: &str,
+    action: Box<dyn FnMut()>,
+) -> SomeView {
+    let label = Text::with_verbatim(platform, title);
+    Button::with_action_label(main, action, label).accessibility_identifier(platform, identifier)
+}
+
+/// A row of the list, told apart by its id, whose toggle SwiftUI keeps the state of.
+#[derive(Clone)]
+struct Row {
+    platform: Platform,
+    id: i64,
+    on: State<bool>,
+}
+
+impl View for Row {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = main;
+        let platform = self.platform;
+        let named = format!("Row {}", self.id);
+        let toggled = format!("toggle-{}", self.id);
+        let toggle = Toggle::with_is_on_label(
+            platform,
+            &self.on.projected_value(),
+            Text::with_verbatim(platform, &named),
+        )
+        .accessibility_identifier(platform, &toggled);
+        let shown = format!("state-{}", self.id);
+        let state = label(
+            platform,
+            if self.on.wrapped_value() { "On" } else { "Off" },
+            &shown,
+        );
+        HStack::with_alignment_spacing_content(
+            platform,
+            &VerticalAlignment::center(platform),
+            Some(8.0),
+            (toggle, state),
+        )
+    }
+}
+
+/// Rows of the ids from `first` to before `last`, and the buttons that put one before the first
+/// and take the first away.
+#[derive(Clone)]
+struct Rows {
+    platform: Platform,
+    first: State<i64>,
+    last: State<i64>,
+}
+
+impl View for Rows {
+    fn body(&self, main: MainThread) -> impl View {
+        let platform = self.platform;
+        let first = self.first.clone();
+        let insert = button(
+            main,
+            platform,
+            "Insert",
+            "insert",
+            Box::new(move || first.set_wrapped_value(first.wrapped_value() - 1)),
+        );
+        let (first, last) = (self.first.clone(), self.last.clone());
+        let remove = button(
+            main,
+            platform,
+            "Remove",
+            "remove",
+            Box::new(move || {
+                if first.wrapped_value() < last.wrapped_value() {
+                    first.set_wrapped_value(first.wrapped_value() + 1);
+                }
+            }),
+        );
+        let ids: Vec<i64> = (self.first.wrapped_value()..self.last.wrapped_value()).collect();
+        let rows = ids
+            .iter()
+            .map(|id| Row {
+                platform,
+                id: *id,
+                on: State::with_initial_value(platform, false),
+            })
+            .collect();
+        // Each id is the range's own, so no two rows share one.
+        let listed = Keyed::new(platform, &ids, rows);
+        VStack::with_alignment_spacing_content(
+            platform,
+            &HorizontalAlignment::center(platform),
+            Some(8.0),
+            (insert, remove, listed),
+        )
+    }
+}
+
+/// The window's content: what SwiftUI keeps for it, and the platform it runs on.
+#[derive(Clone)]
+struct Playground {
+    platform: Platform,
+    count: State<i32>,
+    enabled: State<bool>,
+    name: State<SwiftString>,
+    rows: Rows,
+}
+
+impl View for Playground {
+    fn body(&self, main: MainThread) -> impl View {
+        let platform = self.platform;
+        let count = self.count.clone();
+        let increment = button(
+            main,
+            platform,
+            "Increment",
+            "increment",
+            Box::new(move || count.set_wrapped_value(count.wrapped_value() + 1)),
+        );
+        let counted = format!("Count: {}", self.count.wrapped_value());
+        let shown = label(platform, &counted, "count");
+        let toggle = Toggle::with_is_on_label(
+            platform,
+            &self.enabled.projected_value(),
+            Text::with_verbatim(platform, "Enabled"),
+        )
+        .accessibility_identifier(platform, "enabled");
+        let state = label(
+            platform,
+            if self.enabled.wrapped_value() {
+                "On"
+            } else {
+                "Off"
+            },
+            "state",
+        );
+        let field = TextField::with_text_prompt_label(
+            platform,
+            &self.name.projected_value(),
+            None,
+            Text::with_verbatim(platform, "Name"),
+        )
+        .accessibility_identifier(platform, "name");
+        let greeted = format!("Hello, {}", self.name.wrapped_value().text());
+        let greeting = label(platform, &greeted, "greeting");
+        VStack::with_alignment_spacing_content(
+            platform,
+            &HorizontalAlignment::center(platform),
+            Some(12.0),
+            (
+                shown,
+                increment,
+                toggle,
+                state,
+                field,
+                greeting,
+                self.rows.clone(),
+            ),
+        )
+        .padding_f64(platform, 20.0)
+    }
+}
+
+/// The app, of one window, which the platform makes as it launches.
+struct PlaygroundApp {
+    content: Playground,
+}
+
+impl App for PlaygroundApp {
+    fn new(main: MainThread) -> Self {
+        let _ = main;
+        let Some(platform) = Platform::detect() else {
+            panic!("the app launched on no Apple platform");
+        };
+        PlaygroundApp {
+            content: Playground {
+                platform,
+                count: State::with_initial_value(platform, 0),
+                enabled: State::with_initial_value(platform, false),
+                name: State::with_initial_value(platform, SwiftString::new(platform, "")),
+                rows: Rows {
+                    platform,
+                    first: State::with_initial_value(platform, 0),
+                    last: State::with_initial_value(platform, 3),
+                },
+            },
+        }
+    }
+
+    fn body(&self, main: MainThread) -> impl Scene {
+        let _ = main;
+        WindowGroup::with_make_content_content(self.content.platform, self.content.clone())
+    }
+}
+
+/// Runs the app until it ends.
+pub fn launch(main: MainThread) {
+    PlaygroundApp::main(main);
+}

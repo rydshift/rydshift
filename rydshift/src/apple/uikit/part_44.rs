@@ -3,218 +3,206 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextStorage {
-    /// `UIKit.NSTextStorage.fixesAttributesLazily`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fixesAttributesLazily"))]
-    pub fn fixes_attributes_lazily(&self) -> bool {
-        match self.absent {}
-    }
+impl NsTextSelectionNavigationDirection {
+    /// `UIKit.NSTextSelectionNavigation.Direction.forward`.
+    pub const FORWARD: NsTextSelectionNavigationDirection = NsTextSelectionNavigationDirection(0);
 
-    /// `UIKit.NSTextStorage.invalidateAttributes(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateAttributes(in:)"))]
-    pub fn invalidate_attributes(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
+    /// `UIKit.NSTextSelectionNavigation.Direction.backward`.
+    pub const BACKWARD: NsTextSelectionNavigationDirection = NsTextSelectionNavigationDirection(1);
 
-    /// `UIKit.NSTextStorage.ensureAttributesAreFixed(in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "ensureAttributesAreFixed(in:)")
-    )]
-    pub fn ensure_attributes_are_fixed(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
+    /// `UIKit.NSTextSelectionNavigation.Direction.right`.
+    pub const RIGHT: NsTextSelectionNavigationDirection = NsTextSelectionNavigationDirection(2);
 
-    /// `UIKit.NSTextStorage.textStorageObserver`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textStorageObserver"))]
-    pub fn text_storage_observer(&self) -> Option<AnyNsTextStorageObserving> {
-        match self.absent {}
-    }
+    /// `UIKit.NSTextSelectionNavigation.Direction.left`.
+    pub const LEFT: NsTextSelectionNavigationDirection = NsTextSelectionNavigationDirection(3);
 
-    /// Sets `UIKit.NSTextStorage.textStorageObserver`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textStorageObserver", set))]
-    pub fn set_text_storage_observer(&self, value: Option<&AnyNsTextStorageObserving>) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.NSTextSelectionNavigation.Direction.up`.
+    pub const UP: NsTextSelectionNavigationDirection = NsTextSelectionNavigationDirection(4);
 
-    /// `UIKit.NSTextStorage.willProcessEditingNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willProcessEditingNotification")
-    )]
-    pub fn will_process_editing_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `UIKit.NSTextStorage.didProcessEditingNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didProcessEditingNotification")
-    )]
-    pub fn did_process_editing_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `UIKit.NSTextStorage.init(contentsOf:options:baseURL:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(contentsOf:options:baseURL:)", throws)
-    )]
-    pub fn with_contents_of_options_base_url(
-        platform: Platform,
-        url: &Url,
-        options: &AttributedStringMarkdownParsingOptions,
-        base_url: Option<&Url>,
-    ) -> Result<NsTextStorage, Error> {
-        let _ = (url, options, base_url);
-        platform.never()
-    }
-
-    /// `UIKit.NSTextStorage.init(markdown:options:baseURL:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(markdown:options:baseURL:)", throws)
-    )]
-    pub fn with_markdown_options_base_url(
-        platform: Platform,
-        markdown: &[u8],
-        options: &AttributedStringMarkdownParsingOptions,
-        base_url: Option<&Url>,
-    ) -> Result<NsTextStorage, Error> {
-        let _ = (markdown, options, base_url);
-        platform.never()
-    }
-
-    /// `UIKit.NSTextStorage.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new_attributed_string(platform: Platform, attr_str: &AttributedString) -> NsTextStorage {
-        let _ = attr_str;
-        platform.never()
-    }
+    /// `UIKit.NSTextSelectionNavigation.Direction.down`.
+    pub const DOWN: NsTextSelectionNavigationDirection = NsTextSelectionNavigationDirection(5);
 }
 
-impl NsTextStorage {
-    /// `UIKit.NSTextStorage.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextStorage> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `UIKit.NSTextStorage.init(string:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
-    pub fn with_string(platform: Platform, str: &str) -> NsTextStorage {
-        let _ = str;
-        platform.never()
-    }
-
-    /// `UIKit.NSTextStorage.init(attributedString:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(attributedString:)"))]
-    pub fn with_attributed_string(
-        platform: Platform,
-        attr_str: &NsAttributedString,
-    ) -> NsTextStorage {
-        let _ = attr_str;
-        platform.never()
-    }
-
-    /// `UIKit.NSTextStorage.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsTextStorage {
-        platform.never()
-    }
-}
-
-/// `any UIKit.NSTextStorageDelegate`.
+/// `UIKit.NSTextSelectionNavigation.LayoutOrientation`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(protocol = "UIKit.NSTextStorageDelegate")
-)]
-pub struct AnyNsTextStorageDelegate {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AnyNsTextStorageDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl AnyNsTextStorageDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsTextStorageDelegate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyNsTextStorageDelegate {
-    /// An object that conforms to `UIKit.NSTextStorageDelegate` by `value`'s impl of `NsTextStorageDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: NsTextStorageDelegate>(main: MainThread, value: T) -> AnyNsTextStorageDelegate {
-        let _ = value;
-        main.never()
-    }
-}
-
-/// `UIKit.NSTextStorageDelegate`, which a type conforms to through an adapter: `AnyNsTextStorageDelegate::new`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(adapter = "UIKit.NSTextStorageDelegate")
-)]
-pub trait NsTextStorageDelegate: Sized + 'static {}
-
-/// `UIKit.NSTextStorage.EditActions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.NSTextStorage.EditActions", options)
+    rydshift_tool::apple(raw = "UIKit.NSTextSelectionNavigation.LayoutOrientation")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsTextStorageEditActions(pub usize);
+pub struct NsTextSelectionNavigationLayoutOrientation(pub isize);
 
-impl std::ops::BitOr for NsTextStorageEditActions {
-    type Output = NsTextStorageEditActions;
+impl NsTextSelectionNavigationLayoutOrientation {
+    /// `UIKit.NSTextSelectionNavigation.LayoutOrientation.horizontal`.
+    pub const HORIZONTAL: NsTextSelectionNavigationLayoutOrientation =
+        NsTextSelectionNavigationLayoutOrientation(0);
 
-    fn bitor(self, other: NsTextStorageEditActions) -> NsTextStorageEditActions {
-        NsTextStorageEditActions(self.0 | other.0)
+    /// `UIKit.NSTextSelectionNavigation.LayoutOrientation.vertical`.
+    pub const VERTICAL: NsTextSelectionNavigationLayoutOrientation =
+        NsTextSelectionNavigationLayoutOrientation(1);
+}
+
+/// `UIKit.NSTextSelectionNavigation.Modifier`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.NSTextSelectionNavigation.Modifier", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTextSelectionNavigationModifier(pub usize);
+
+impl std::ops::BitOr for NsTextSelectionNavigationModifier {
+    type Output = NsTextSelectionNavigationModifier;
+
+    fn bitor(self, other: NsTextSelectionNavigationModifier) -> NsTextSelectionNavigationModifier {
+        NsTextSelectionNavigationModifier(self.0 | other.0)
     }
 }
 
-impl NsTextStorageEditActions {
-    /// `UIKit.NSTextStorage.EditActions.editedAttributes`.
-    pub const EDITED_ATTRIBUTES: NsTextStorageEditActions = NsTextStorageEditActions(1);
+impl NsTextSelectionNavigationModifier {
+    /// `UIKit.NSTextSelectionNavigation.Modifier.extend`.
+    pub const EXTEND: NsTextSelectionNavigationModifier = NsTextSelectionNavigationModifier(1);
 
-    /// `UIKit.NSTextStorage.EditActions.editedCharacters`.
-    pub const EDITED_CHARACTERS: NsTextStorageEditActions = NsTextStorageEditActions(2);
+    /// `UIKit.NSTextSelectionNavigation.Modifier.visual`.
+    pub const VISUAL: NsTextSelectionNavigationModifier = NsTextSelectionNavigationModifier(2);
+
+    /// `UIKit.NSTextSelectionNavigation.Modifier.multiple`.
+    pub const MULTIPLE: NsTextSelectionNavigationModifier = NsTextSelectionNavigationModifier(4);
 }
 
-/// `any UIKit.NSTextStorageObserving`.
+/// `UIKit.NSTextSelectionNavigation.WritingDirection`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(protocol = "UIKit.NSTextStorageObserving")
+    rydshift_tool::apple(raw = "UIKit.NSTextSelectionNavigation.WritingDirection")
 )]
-pub struct AnyNsTextStorageObserving {
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTextSelectionNavigationWritingDirection(pub isize);
+
+impl NsTextSelectionNavigationWritingDirection {
+    /// `UIKit.NSTextSelectionNavigation.WritingDirection.leftToRight`.
+    pub const LEFT_TO_RIGHT: NsTextSelectionNavigationWritingDirection =
+        NsTextSelectionNavigationWritingDirection(0);
+
+    /// `UIKit.NSTextSelectionNavigation.WritingDirection.rightToLeft`.
+    pub const RIGHT_TO_LEFT: NsTextSelectionNavigationWritingDirection =
+        NsTextSelectionNavigationWritingDirection(1);
+}
+
+/// `UIKit.NSTextStorage`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.NSTextStorage"))]
+pub struct NsTextStorage {
     pub(crate) absent: Absent,
 }
 
-impl Clone for AnyNsTextStorageObserving {
+impl Clone for NsTextStorage {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl AnyNsTextStorageObserving {
+impl NsTextStorage {
+    /// The value as a `Foundation.NSMutableAttributedString`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_mutable_attributed_string(&self) -> NsMutableAttributedString {
+        match self.absent {}
+    }
+
+    /// The value as a `Foundation.NSAttributedString`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_attributed_string(&self) -> NsAttributedString {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.NSTextStorage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsTextStorage> {
+        let _ = object;
+        None
+    }
+
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsTextStorageObserving) -> bool {
+    pub fn identical(&self, other: &NsTextStorage) -> bool {
         let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsTextStorage {
+    /// `UIKit.NSTextStorage.layoutManagers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutManagers"))]
+    pub fn layout_managers(&self) -> Vec<NsLayoutManager> {
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextStorage.addLayoutManager(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addLayoutManager(_:)"))]
+    pub fn add_layout_manager(&self, a_layout_manager: &NsLayoutManager) {
+        let _ = a_layout_manager;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextStorage.removeLayoutManager(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeLayoutManager(_:)"))]
+    pub fn remove_layout_manager(&self, a_layout_manager: &NsLayoutManager) {
+        let _ = a_layout_manager;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextStorage.editedMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editedMask"))]
+    pub fn edited_mask(&self) -> NsTextStorageEditActions {
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextStorage.editedRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editedRange"))]
+    pub fn edited_range(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextStorage.changeInLength`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "changeInLength"))]
+    pub fn change_in_length(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextStorage.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsTextStorageDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.NSTextStorage.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyNsTextStorageDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextStorage.edited(_:range:changeInLength:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "edited(_:range:changeInLength:)")
+    )]
+    pub fn edited(
+        &self,
+        edited_mask: NsTextStorageEditActions,
+        edited_range: NsRange,
+        delta: isize,
+    ) {
+        let _ = (edited_mask, edited_range, delta);
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextStorage.processEditing()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "processEditing()"))]
+    pub fn process_editing(&self) {
         match self.absent {}
     }
 }

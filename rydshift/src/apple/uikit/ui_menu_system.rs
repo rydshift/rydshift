@@ -68,12 +68,6 @@ impl UiMenuSystem {
     pub fn set_needs_revalidate(&self) {
         match self.absent {}
     }
-
-    /// `UIKit.UIMenuSystem.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiMenuSystem {
-        main.never()
-    }
 }
 
 /// `UIKit.UIModalPresentationStyle`.

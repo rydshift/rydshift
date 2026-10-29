@@ -138,43 +138,51 @@ impl JsonSerializationWritingOptions {
         JsonSerializationWritingOptions(8);
 }
 
-/// `Foundation.LengthFormatter`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.LengthFormatter"))]
-pub struct LengthFormatter {
+/// `Foundation.KeyPathComparator`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.KeyPathComparator")
+)]
+pub struct KeyPathComparator<Compared> {
     pub(crate) absent: Absent,
+    compared: PhantomData<Compared>,
 }
 
-impl Clone for LengthFormatter {
+impl<Compared> Clone for KeyPathComparator<Compared> {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.compared;
         match self.absent {}
     }
 }
 
-impl LengthFormatter {
-    /// The value as a `Foundation.Formatter`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_formatter(&self) -> Formatter {
+impl<Compared> KeyPathComparator<Compared> {
+    /// `Foundation.KeyPathComparator.order`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "order"))]
+    pub fn order(&self) -> SortOrder {
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// Sets `Foundation.KeyPathComparator.order`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "order", set))]
+    pub fn set_order(&mut self, value: SortOrder) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.LengthFormatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<LengthFormatter> {
-        let _ = object;
-        None
+    /// `Foundation.KeyPathComparator.compare(_:_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:_:)"))]
+    pub fn compare(&self, lhs: Compared, rhs: Compared) -> ComparisonResult
+    where
+        Compared: Copy,
+    {
+        let _ = (lhs, rhs);
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &LengthFormatter) -> bool {
-        let _ = other;
+    /// `Foundation.KeyPathComparator.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 }

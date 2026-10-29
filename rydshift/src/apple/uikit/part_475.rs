@@ -3,215 +3,233 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiVibrancyEffectStyle {
-    /// `UIKit.UIVibrancyEffectStyle.label`.
-    pub const LABEL: UiVibrancyEffectStyle = UiVibrancyEffectStyle(0);
-
-    /// `UIKit.UIVibrancyEffectStyle.secondaryLabel`.
-    pub const SECONDARY_LABEL: UiVibrancyEffectStyle = UiVibrancyEffectStyle(1);
-
-    /// `UIKit.UIVibrancyEffectStyle.tertiaryLabel`.
-    pub const TERTIARY_LABEL: UiVibrancyEffectStyle = UiVibrancyEffectStyle(2);
-
-    /// `UIKit.UIVibrancyEffectStyle.quaternaryLabel`.
-    pub const QUATERNARY_LABEL: UiVibrancyEffectStyle = UiVibrancyEffectStyle(3);
-
-    /// `UIKit.UIVibrancyEffectStyle.fill`.
-    pub const FILL: UiVibrancyEffectStyle = UiVibrancyEffectStyle(4);
-
-    /// `UIKit.UIVibrancyEffectStyle.secondaryFill`.
-    pub const SECONDARY_FILL: UiVibrancyEffectStyle = UiVibrancyEffectStyle(5);
-
-    /// `UIKit.UIVibrancyEffectStyle.tertiaryFill`.
-    pub const TERTIARY_FILL: UiVibrancyEffectStyle = UiVibrancyEffectStyle(6);
-
-    /// `UIKit.UIVibrancyEffectStyle.separator`.
-    pub const SEPARATOR: UiVibrancyEffectStyle = UiVibrancyEffectStyle(7);
-}
-
-/// `UIKit.UIVideoEditorController`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIVideoEditorController", main_actor)
-)]
-pub struct UiVideoEditorController {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiVideoEditorController {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiVideoEditorController {
-    /// The value as a `UIKit.UINavigationController`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_navigation_controller(&self) -> UiNavigationController {
+impl UiView {
+    /// `UIKit.UIView.didMoveToSuperview()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMoveToSuperview()"))]
+    pub fn did_move_to_superview(&self) {
         match self.absent {}
     }
 
-    /// The value as a `UIKit.UIViewController`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view_controller(&self) -> UiViewController {
+    /// `UIKit.UIView.willMove(toWindow:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(toWindow:)"))]
+    pub fn will_move_to_window(&self, new_window: Option<&UiWindow>) {
+        let _ = new_window;
         match self.absent {}
     }
 
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
+    /// `UIKit.UIView.didMoveToWindow()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMoveToWindow()"))]
+    pub fn did_move_to_window(&self) {
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `UIKit.UIView.isDescendant(of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isDescendant(of:)"))]
+    pub fn is_descendant(&self, view: &UiView) -> bool {
+        let _ = view;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIVideoEditorController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiVideoEditorController> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiVideoEditorController) -> bool {
-        let _ = other;
+    /// `UIKit.UIView.viewWithTag(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWithTag(_:)"))]
+    pub fn view_with_tag(&self, tag: isize) -> Option<UiView> {
+        let _ = tag;
         match self.absent {}
     }
-}
 
-impl UiVideoEditorController {
-    /// `UIKit.UIVideoEditorController.canEditVideo(atPath:)`.
+    /// `UIKit.UIView.setNeedsUpdateProperties()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "canEditVideo(atPath:)")
+        rydshift_tool::apple(
+            method = "setNeedsUpdateProperties()",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn can_edit_video(main: MainThread, video_path: &str) -> bool {
-        let _ = video_path;
-        main.never()
-    }
-
-    /// `UIKit.UIVideoEditorController.videoPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "videoPath"))]
-    pub fn video_path(&self) -> String {
+    pub fn set_needs_update_properties(&self, since: SinceIos26_0Catalyst26_0) {
+        let _ = since;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIVideoEditorController.videoPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "videoPath", set))]
-    pub fn set_video_path(&self, value: &str) {
+    /// `UIKit.UIView.updateProperties()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "updateProperties()",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn update_properties(&self, since: SinceIos26_0Catalyst26_0) {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.updatePropertiesIfNeeded()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "updatePropertiesIfNeeded()",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn update_properties_if_needed(&self, since: SinceIos26_0Catalyst26_0) {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.setNeedsLayout()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNeedsLayout()"))]
+    pub fn set_needs_layout(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.layoutIfNeeded()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layoutIfNeeded()"))]
+    pub fn layout_if_needed(&self) {
+        match self.absent {}
+    }
+}
+
+impl UiView {
+    /// `UIKit.UIView.layoutSubviews()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layoutSubviews()"))]
+    pub fn layout_subviews(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.layoutMargins`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutMargins"))]
+    pub fn layout_margins(&self) -> UiEdgeInsets {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIView.layoutMargins`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutMargins", set))]
+    pub fn set_layout_margins(&self, value: UiEdgeInsets) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIVideoEditorController.videoMaximumDuration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "videoMaximumDuration"))]
-    pub fn video_maximum_duration(&self) -> f64 {
+    /// `UIKit.UIView.directionalLayoutMargins`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "directionalLayoutMargins"))]
+    pub fn directional_layout_margins(&self) -> NsDirectionalEdgeInsets {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIVideoEditorController.videoMaximumDuration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "videoMaximumDuration", set))]
-    pub fn set_video_maximum_duration(&self, value: f64) {
+    /// Sets `UIKit.UIView.directionalLayoutMargins`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "directionalLayoutMargins", set)
+    )]
+    pub fn set_directional_layout_margins(&self, value: NsDirectionalEdgeInsets) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIVideoEditorController.videoQuality`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "videoQuality"))]
-    pub fn video_quality(&self) -> UiImagePickerControllerQualityType {
+    /// `UIKit.UIView.preservesSuperviewLayoutMargins`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preservesSuperviewLayoutMargins")
+    )]
+    pub fn preserves_superview_layout_margins(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIVideoEditorController.videoQuality`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "videoQuality", set))]
-    pub fn set_video_quality(&self, value: UiImagePickerControllerQualityType) {
+    /// Sets `UIKit.UIView.preservesSuperviewLayoutMargins`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preservesSuperviewLayoutMargins", set)
+    )]
+    pub fn set_preserves_superview_layout_margins(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIVideoEditorController.init(rootViewController:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rootViewController:)"))]
-    pub fn with_root_view_controller(
-        main: MainThread,
-        root_view_controller: &UiViewController,
-    ) -> UiVideoEditorController {
-        let _ = root_view_controller;
-        main.never()
-    }
-
-    /// `UIKit.UIVideoEditorController.init(nibName:bundle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
-    pub fn with_nib_name_bundle(
-        main: MainThread,
-        nib_name_or_nil: Option<&str>,
-        nib_bundle_or_nil: Option<&Bundle>,
-    ) -> UiVideoEditorController {
-        let _ = (nib_name_or_nil, nib_bundle_or_nil);
-        main.never()
-    }
-
-    /// `UIKit.UIVideoEditorController.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, a_decoder: &NsCoder) -> Option<UiVideoEditorController> {
-        let _ = a_decoder;
-        main.never()
-    }
-}
-
-impl UiVideoEditorController {
-    /// `UIKit.UIVideoEditorController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiVideoEditorController {
-        main.never()
-    }
-}
-
-/// `any UIKit.UIVideoEditorControllerDelegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIVideoEditorControllerDelegate", main_actor)
-)]
-pub struct AnyUiVideoEditorControllerDelegate {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiVideoEditorControllerDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// `UIKit.UIView.insetsLayoutMarginsFromSafeArea`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "insetsLayoutMarginsFromSafeArea")
+    )]
+    pub fn insets_layout_margins_from_safe_area(&self) -> bool {
         match self.absent {}
     }
-}
 
-impl AnyUiVideoEditorControllerDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiVideoEditorControllerDelegate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyUiVideoEditorControllerDelegate {
-    /// An object that conforms to `UIKit.UIVideoEditorControllerDelegate` by `value`'s impl of `UiVideoEditorControllerDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiVideoEditorControllerDelegate>(
-        main: MainThread,
-        value: T,
-    ) -> AnyUiVideoEditorControllerDelegate {
+    /// Sets `UIKit.UIView.insetsLayoutMarginsFromSafeArea`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "insetsLayoutMarginsFromSafeArea", set)
+    )]
+    pub fn set_insets_layout_margins_from_safe_area(&self, value: bool) {
         let _ = value;
-        main.never()
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.layoutMarginsDidChange()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layoutMarginsDidChange()"))]
+    pub fn layout_margins_did_change(&self) {
+        match self.absent {}
+    }
+}
+
+impl UiView {
+    /// `UIKit.UIView.safeAreaInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "safeAreaInsets"))]
+    pub fn safe_area_insets(&self) -> UiEdgeInsets {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.safeAreaInsetsDidChange()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "safeAreaInsetsDidChange()"))]
+    pub fn safe_area_insets_did_change(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.layoutMarginsGuide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutMarginsGuide"))]
+    pub fn layout_margins_guide(&self) -> UiLayoutGuide {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.readableContentGuide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "readableContentGuide"))]
+    pub fn readable_content_guide(&self) -> UiLayoutGuide {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.safeAreaLayoutGuide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "safeAreaLayoutGuide"))]
+    pub fn safe_area_layout_guide(&self) -> UiLayoutGuide {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.keyboardLayoutGuide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardLayoutGuide"))]
+    pub fn keyboard_layout_guide(&self) -> UiKeyboardLayoutGuide {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.draw(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(_:)"))]
+    pub fn draw(&self, rect: CgRect) {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.setNeedsDisplay()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNeedsDisplay()"))]
+    pub fn set_needs_display(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.setNeedsDisplay(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNeedsDisplay(_:)"))]
+    pub fn set_needs_display_cg_rect(&self, rect: CgRect) {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.clipsToBounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clipsToBounds"))]
+    pub fn clips_to_bounds(&self) -> bool {
+        match self.absent {}
     }
 }

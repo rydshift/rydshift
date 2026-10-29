@@ -3,77 +3,98 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTokenField {
-    /// `AppKit.NSTokenField.init(labelWithString:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(labelWithString:)"))]
-    pub fn with_label_with_string(main: MainThread, string_value: &str) -> NsTokenField {
-        let _ = string_value;
-        main.never()
+impl NsTintConfiguration {
+    /// `AppKit.NSTintConfiguration.default`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
+    pub fn default(platform: Platform) -> NsTintConfiguration {
+        platform.never()
     }
 
-    /// `AppKit.NSTokenField.init(wrappingLabelWithString:)`.
+    /// `AppKit.NSTintConfiguration.monochrome`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "monochrome"))]
+    pub fn monochrome(platform: Platform) -> NsTintConfiguration {
+        platform.never()
+    }
+
+    /// `AppKit.NSTintConfiguration.init(preferredColor:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(preferredColor:)"))]
+    pub fn with_preferred_color(platform: Platform, color: &NsColor) -> NsTintConfiguration {
+        let _ = color;
+        platform.never()
+    }
+
+    /// `AppKit.NSTintConfiguration.init(fixedColor:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(fixedColor:)"))]
+    pub fn with_fixed_color(platform: Platform, color: &NsColor) -> NsTintConfiguration {
+        let _ = color;
+        platform.never()
+    }
+
+    /// `AppKit.NSTintConfiguration.baseTintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseTintColor"))]
+    pub fn base_tint_color(&self) -> Option<NsColor> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTintConfiguration.equivalentContentTintColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(wrappingLabelWithString:)")
+        rydshift_tool::apple(property = "equivalentContentTintColor")
     )]
-    pub fn with_wrapping_label_with_string(main: MainThread, string_value: &str) -> NsTokenField {
-        let _ = string_value;
-        main.never()
+    pub fn equivalent_content_tint_color(&self) -> Option<NsColor> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSTokenField.init(labelWithAttributedString:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(labelWithAttributedString:)")
-    )]
-    pub fn with_label_with_attributed_string(
-        main: MainThread,
-        attributed_string_value: &NsAttributedString,
-    ) -> NsTokenField {
-        let _ = attributed_string_value;
-        main.never()
+    /// `AppKit.NSTintConfiguration.adaptsToUserAccentColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "adaptsToUserAccentColor"))]
+    pub fn adapts_to_user_accent_color(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSTokenField.init(string:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
-    pub fn with_string(main: MainThread, string_value: &str) -> NsTokenField {
-        let _ = string_value;
-        main.never()
-    }
-
-    /// `AppKit.NSTokenField.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsTokenField {
-        let _ = frame_rect;
-        main.never()
-    }
-
-    /// `AppKit.NSTokenField.init(coder:)`.
+    /// `AppKit.NSTintConfiguration.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsTokenField> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTintConfiguration> {
         let _ = coder;
-        main.never()
+        platform.never()
     }
 
-    /// `AppKit.NSTokenField.init()`.
+    /// `AppKit.NSTintConfiguration.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsTokenField {
-        main.never()
+    pub fn new(platform: Platform) -> NsTintConfiguration {
+        platform.never()
+    }
+
+    /// `AppKit.NSTintConfiguration.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
     }
 }
 
-/// `AppKit.NSTokenFieldCell`.
+impl NsTintConfiguration {
+    /// `AppKit.NSTintConfiguration.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSTitlebarAccessoryViewController`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "AppKit.NSTokenFieldCell", main_actor)
+    rydshift_tool::apple(class = "AppKit.NSTitlebarAccessoryViewController", main_actor)
 )]
-pub struct NsTokenFieldCell {
+pub struct NsTitlebarAccessoryViewController {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for NsTokenFieldCell {
+impl Clone for NsTitlebarAccessoryViewController {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -81,22 +102,16 @@ impl Clone for NsTokenFieldCell {
     }
 }
 
-impl NsTokenFieldCell {
-    /// The value as a `AppKit.NSTextFieldCell`, a class it descends from.
+impl NsTitlebarAccessoryViewController {
+    /// The value as a `AppKit.NSViewController`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_text_field_cell(&self) -> NsTextFieldCell {
+    pub fn as_ns_view_controller(&self) -> NsViewController {
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSActionCell`, a class it descends from.
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_action_cell(&self) -> NsActionCell {
-        match self.absent {}
-    }
-
-    /// The value as a `AppKit.NSCell`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_cell(&self) -> NsCell {
+    pub fn as_ns_responder(&self) -> NsResponder {
         match self.absent {}
     }
 
@@ -106,114 +121,86 @@ impl NsTokenFieldCell {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSTokenFieldCell`.
+    /// The value, where `object` is a `AppKit.NSTitlebarAccessoryViewController`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTokenFieldCell> {
+    pub fn downcast(object: &NsObject) -> Option<NsTitlebarAccessoryViewController> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTokenFieldCell) -> bool {
+    pub fn identical(&self, other: &NsTitlebarAccessoryViewController) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NsTokenFieldCell {
-    /// `AppKit.NSTokenFieldCell.tokenStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tokenStyle"))]
-    pub fn token_style(&self) -> NsTokenFieldTokenStyle {
+impl NsTitlebarAccessoryViewController {
+    /// `AppKit.NSTitlebarAccessoryViewController.layoutAttribute`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutAttribute"))]
+    pub fn layout_attribute(&self) -> NsLayoutConstraintAttribute {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTokenFieldCell.tokenStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tokenStyle", set))]
-    pub fn set_token_style(&self, value: NsTokenFieldTokenStyle) {
+    /// Sets `AppKit.NSTitlebarAccessoryViewController.layoutAttribute`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutAttribute", set))]
+    pub fn set_layout_attribute(&self, value: NsLayoutConstraintAttribute) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTokenFieldCell.completionDelay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "completionDelay"))]
-    pub fn completion_delay(&self) -> f64 {
+    /// `AppKit.NSTitlebarAccessoryViewController.fullScreenMinHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fullScreenMinHeight"))]
+    pub fn full_screen_min_height(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTokenFieldCell.completionDelay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "completionDelay", set))]
-    pub fn set_completion_delay(&self, value: f64) {
+    /// Sets `AppKit.NSTitlebarAccessoryViewController.fullScreenMinHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fullScreenMinHeight", set))]
+    pub fn set_full_screen_min_height(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTokenFieldCell.defaultCompletionDelay`.
+    /// `AppKit.NSTitlebarAccessoryViewController.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTitlebarAccessoryViewController.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTitlebarAccessoryViewController.automaticallyAdjustsSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "automaticallyAdjustsSize"))]
+    pub fn automatically_adjusts_size(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTitlebarAccessoryViewController.automaticallyAdjustsSize`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "defaultCompletionDelay")
+        rydshift_tool::apple(property = "automaticallyAdjustsSize", set)
     )]
-    pub fn default_completion_delay(main: MainThread) -> f64 {
-        main.never()
-    }
-
-    /// `AppKit.NSTokenFieldCell.tokenizingCharacterSet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tokenizingCharacterSet"))]
-    pub fn tokenizing_character_set(&self) -> Option<CharacterSet> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTokenFieldCell.tokenizingCharacterSet`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "tokenizingCharacterSet", set)
-    )]
-    pub fn set_tokenizing_character_set(&self, value: Option<&CharacterSet>) {
+    pub fn set_automatically_adjusts_size(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTokenFieldCell.defaultTokenizingCharacterSet`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultTokenizingCharacterSet")
-    )]
-    pub fn default_tokenizing_character_set(main: MainThread) -> CharacterSet {
-        main.never()
-    }
-
-    /// `AppKit.NSTokenFieldCell.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyNsTokenFieldCellDelegate> {
+    /// `AppKit.NSTitlebarAccessoryViewController.viewWillAppear()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillAppear()"))]
+    pub fn view_will_appear(&self) {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTokenFieldCell.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyNsTokenFieldCellDelegate>) {
-        let _ = value;
+    /// `AppKit.NSTitlebarAccessoryViewController.viewDidAppear()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidAppear()"))]
+    pub fn view_did_appear(&self) {
         match self.absent {}
-    }
-}
-
-impl NsTokenFieldCell {
-    /// `AppKit.NSTokenFieldCell.init(textCell:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textCell:)"))]
-    pub fn with_text_cell(main: MainThread, string: &str) -> NsTokenFieldCell {
-        let _ = string;
-        main.never()
-    }
-
-    /// `AppKit.NSTokenFieldCell.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsTokenFieldCell {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSTokenFieldCell.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsTokenFieldCell {
-        main.never()
     }
 }

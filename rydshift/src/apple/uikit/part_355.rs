@@ -37,12 +37,6 @@ impl UiSheetPresentationController {
         let _ = (presented_view_controller, presenting_view_controller);
         main.never()
     }
-
-    /// `UIKit.UISheetPresentationController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiSheetPresentationController {
-        main.never()
-    }
 }
 
 /// `any UIKit.UISheetPresentationControllerDelegate`.
@@ -82,6 +76,164 @@ impl AnyUiSheetPresentationControllerDelegate {
         value: T,
     ) -> AnyUiSheetPresentationControllerDelegate {
         let _ = value;
+        main.never()
+    }
+}
+
+/// `UIKit.UISheetPresentationControllerDelegate`, which a type conforms to through an adapter: `AnyUiSheetPresentationControllerDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "UIKit.UISheetPresentationControllerDelegate")
+)]
+pub trait UiSheetPresentationControllerDelegate: Sized + 'static {
+    /// `UIKit.UISheetPresentationControllerDelegate.adaptivePresentationStyle(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "adaptivePresentationStyle(for:)")
+    )]
+    fn adaptive_presentation_style_for(
+        &self,
+        main: MainThread,
+        controller: UiPresentationController,
+    ) -> UiModalPresentationStyle {
+        let _ = controller;
+        main.never()
+    }
+
+    /// `UIKit.UISheetPresentationControllerDelegate.adaptivePresentationStyle(for:traitCollection:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "adaptivePresentationStyle(for:traitCollection:)")
+    )]
+    fn adaptive_presentation_style_for_trait_collection(
+        &self,
+        main: MainThread,
+        controller: UiPresentationController,
+        trait_collection: UiTraitCollection,
+    ) -> UiModalPresentationStyle {
+        let _ = (controller, trait_collection);
+        main.never()
+    }
+
+    /// `UIKit.UISheetPresentationControllerDelegate.presentationControllerDidAttemptToDismiss(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "presentationControllerDidAttemptToDismiss(_:)")
+    )]
+    fn presentation_controller_did_attempt_to_dismiss(
+        &self,
+        main: MainThread,
+        presentation_controller: UiPresentationController,
+    ) {
+        let _ = presentation_controller;
+        main.never()
+    }
+
+    /// `UIKit.UISheetPresentationControllerDelegate.presentationControllerDidDismiss(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "presentationControllerDidDismiss(_:)")
+    )]
+    fn presentation_controller_did_dismiss(
+        &self,
+        main: MainThread,
+        presentation_controller: UiPresentationController,
+    ) {
+        let _ = presentation_controller;
+        main.never()
+    }
+
+    /// `UIKit.UISheetPresentationControllerDelegate.presentationController(_:prepare:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "presentationController(_:prepare:)")
+    )]
+    fn presentation_controller_prepare(
+        &self,
+        main: MainThread,
+        presentation_controller: UiPresentationController,
+        adaptive_presentation_controller: UiPresentationController,
+    ) {
+        let _ = (presentation_controller, adaptive_presentation_controller);
+        main.never()
+    }
+
+    /// `UIKit.UISheetPresentationControllerDelegate.presentationControllerShouldDismiss(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "presentationControllerShouldDismiss(_:)")
+    )]
+    fn presentation_controller_should_dismiss(
+        &self,
+        main: MainThread,
+        presentation_controller: UiPresentationController,
+    ) -> bool {
+        let _ = presentation_controller;
+        main.never()
+    }
+
+    /// `UIKit.UISheetPresentationControllerDelegate.presentationController(_:viewControllerForAdaptivePresentationStyle:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            requirement = "presentationController(_:viewControllerForAdaptivePresentationStyle:)"
+        )
+    )]
+    fn presentation_controller_view_controller_for_adaptive_presentation_style(
+        &self,
+        main: MainThread,
+        controller: UiPresentationController,
+        style: UiModalPresentationStyle,
+    ) -> Option<UiViewController> {
+        let _ = (controller, style);
+        main.never()
+    }
+
+    /// `UIKit.UISheetPresentationControllerDelegate.presentationControllerWillDismiss(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "presentationControllerWillDismiss(_:)")
+    )]
+    fn presentation_controller_will_dismiss(
+        &self,
+        main: MainThread,
+        presentation_controller: UiPresentationController,
+    ) {
+        let _ = presentation_controller;
+        main.never()
+    }
+
+    /// `UIKit.UISheetPresentationControllerDelegate.presentationController(_:willPresentWithAdaptiveStyle:transitionCoordinator:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            requirement = "presentationController(_:willPresentWithAdaptiveStyle:transitionCoordinator:)"
+        )
+    )]
+    fn presentation_controller_will_present_with_adaptive_style_transition_coordinator(
+        &self,
+        main: MainThread,
+        presentation_controller: UiPresentationController,
+        style: UiModalPresentationStyle,
+        transition_coordinator: Option<AnyUiViewControllerTransitionCoordinator>,
+    ) {
+        let _ = (presentation_controller, style, transition_coordinator);
+        main.never()
+    }
+
+    /// `UIKit.UISheetPresentationControllerDelegate.sheetPresentationControllerDidChangeSelectedDetentIdentifier(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            requirement = "sheetPresentationControllerDidChangeSelectedDetentIdentifier(_:)"
+        )
+    )]
+    fn sheet_presentation_controller_did_change_selected_detent_identifier(
+        &self,
+        main: MainThread,
+        sheet_presentation_controller: UiSheetPresentationController,
+    ) {
+        let _ = sheet_presentation_controller;
         main.never()
     }
 }

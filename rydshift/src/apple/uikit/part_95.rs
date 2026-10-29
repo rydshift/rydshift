@@ -4,205 +4,168 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiButtonConfiguration {
-    /// Sets `UIKit.UIButton.Configuration.baseBackgroundColor`.
+    /// `UIKit.UIButton.Configuration.plain()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "plain()", main_actor))]
+    pub fn plain(main: MainThread) -> UiButtonConfiguration {
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.tinted()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "tinted()", main_actor))]
+    pub fn tinted(main: MainThread) -> UiButtonConfiguration {
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.gray()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "gray()", main_actor))]
+    pub fn gray(main: MainThread) -> UiButtonConfiguration {
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.filled()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "filled()", main_actor))]
+    pub fn filled(main: MainThread) -> UiButtonConfiguration {
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.borderless()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "baseBackgroundColor", set, main_actor)
+        rydshift_tool::apple(static_method = "borderless()", main_actor)
     )]
-    pub fn set_base_background_color(&mut self, main: MainThread, value: Option<&UiColor>) {
-        let _ = value;
+    pub fn borderless(main: MainThread) -> UiButtonConfiguration {
         main.never()
     }
 
-    /// `UIKit.UIButton.Configuration.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", main_actor))]
-    pub fn image(&self, main: MainThread) -> Option<UiImage> {
-        main.never()
-    }
-
-    /// Sets `UIKit.UIButton.Configuration.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set, main_actor))]
-    pub fn set_image(&mut self, main: MainThread, value: Option<&UiImage>) {
-        let _ = value;
-        main.never()
-    }
-
-    /// `UIKit.UIButton.Configuration.imageColorTransformer`.
+    /// `UIKit.UIButton.Configuration.bordered()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "imageColorTransformer", main_actor)
+        rydshift_tool::apple(static_method = "bordered()", main_actor)
     )]
-    pub fn image_color_transformer(
-        &self,
-        main: MainThread,
-    ) -> Option<UiConfigurationColorTransformer> {
+    pub fn bordered(main: MainThread) -> UiButtonConfiguration {
         main.never()
     }
 
-    /// Sets `UIKit.UIButton.Configuration.imageColorTransformer`.
+    /// `UIKit.UIButton.Configuration.borderedTinted()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "imageColorTransformer", set, main_actor)
+        rydshift_tool::apple(static_method = "borderedTinted()", main_actor)
     )]
-    pub fn set_image_color_transformer(
-        &mut self,
-        main: MainThread,
-        value: Option<&UiConfigurationColorTransformer>,
-    ) {
-        let _ = value;
+    pub fn bordered_tinted(main: MainThread) -> UiButtonConfiguration {
         main.never()
     }
 
-    /// `UIKit.UIButton.Configuration.preferredSymbolConfigurationForImage`.
+    /// `UIKit.UIButton.Configuration.borderedProminent()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "preferredSymbolConfigurationForImage", main_actor)
+        rydshift_tool::apple(static_method = "borderedProminent()", main_actor)
     )]
-    pub fn preferred_symbol_configuration_for_image(
-        &self,
-        main: MainThread,
-    ) -> Option<UiImageSymbolConfiguration> {
+    pub fn bordered_prominent(main: MainThread) -> UiButtonConfiguration {
         main.never()
     }
 
-    /// Sets `UIKit.UIButton.Configuration.preferredSymbolConfigurationForImage`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredSymbolConfigurationForImage", set, main_actor)
-    )]
-    pub fn set_preferred_symbol_configuration_for_image(
-        &mut self,
-        main: MainThread,
-        value: Option<&UiImageSymbolConfiguration>,
-    ) {
-        let _ = value;
+    /// `UIKit.UIButton.Configuration.updated(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updated(for:)", main_actor))]
+    pub fn updated(&self, main: MainThread, button: &UiButton) -> UiButtonConfiguration {
+        let _ = button;
         main.never()
     }
 
-    /// `UIKit.UIButton.Configuration.showsActivityIndicator`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "showsActivityIndicator", main_actor)
-    )]
-    pub fn shows_activity_indicator(&self, main: MainThread) -> bool {
-        main.never()
-    }
-
-    /// Sets `UIKit.UIButton.Configuration.showsActivityIndicator`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "showsActivityIndicator", set, main_actor)
-    )]
-    pub fn set_shows_activity_indicator(&mut self, main: MainThread, value: bool) {
-        let _ = value;
-        main.never()
-    }
-
-    /// `UIKit.UIButton.Configuration.activityIndicatorColorTransformer`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "activityIndicatorColorTransformer", main_actor)
-    )]
-    pub fn activity_indicator_color_transformer(
-        &self,
-        main: MainThread,
-    ) -> Option<UiConfigurationColorTransformer> {
+    /// `UIKit.UIButton.Configuration.background`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "background", main_actor))]
+    pub fn background(&self, main: MainThread) -> UiBackgroundConfiguration {
         main.never()
     }
 }
 
 impl UiButtonConfiguration {
-    /// Sets `UIKit.UIButton.Configuration.activityIndicatorColorTransformer`.
+    /// Sets `UIKit.UIButton.Configuration.background`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "activityIndicatorColorTransformer", set, main_actor)
+        rydshift_tool::apple(property = "background", set, main_actor)
     )]
-    pub fn set_activity_indicator_color_transformer(
+    pub fn set_background(&mut self, main: MainThread, value: &UiBackgroundConfiguration) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.cornerStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cornerStyle", main_actor))]
+    pub fn corner_style(&self, main: MainThread) -> UiButtonConfigurationCornerStyle {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.cornerStyle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "cornerStyle", set, main_actor)
+    )]
+    pub fn set_corner_style(&mut self, main: MainThread, value: UiButtonConfigurationCornerStyle) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.buttonSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonSize", main_actor))]
+    pub fn button_size(&self, main: MainThread) -> UiButtonConfigurationSize {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.buttonSize`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "buttonSize", set, main_actor)
+    )]
+    pub fn set_button_size(&mut self, main: MainThread, value: UiButtonConfigurationSize) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.macIdiomStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "macIdiomStyle", main_actor))]
+    pub fn mac_idiom_style(&self, main: MainThread) -> UiButtonConfigurationMacIdiomStyle {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.macIdiomStyle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "macIdiomStyle", set, main_actor)
+    )]
+    pub fn set_mac_idiom_style(
         &mut self,
         main: MainThread,
-        value: Option<&UiConfigurationColorTransformer>,
+        value: UiButtonConfigurationMacIdiomStyle,
     ) {
         let _ = value;
         main.never()
     }
 
-    /// `UIKit.UIButton.Configuration.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", main_actor))]
-    pub fn title(&self, main: MainThread) -> Option<String> {
+    /// `UIKit.UIButton.Configuration.baseForegroundColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "baseForegroundColor", main_actor)
+    )]
+    pub fn base_foreground_color(&self, main: MainThread) -> Option<UiColor> {
         main.never()
     }
 
-    /// Sets `UIKit.UIButton.Configuration.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set, main_actor))]
-    pub fn set_title(&mut self, main: MainThread, value: Option<&str>) {
+    /// Sets `UIKit.UIButton.Configuration.baseForegroundColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "baseForegroundColor", set, main_actor)
+    )]
+    pub fn set_base_foreground_color(&mut self, main: MainThread, value: Option<&UiColor>) {
         let _ = value;
         main.never()
     }
 
-    /// `UIKit.UIButton.Configuration.attributedTitle`.
+    /// `UIKit.UIButton.Configuration.baseBackgroundColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "attributedTitle", main_actor)
+        rydshift_tool::apple(property = "baseBackgroundColor", main_actor)
     )]
-    pub fn attributed_title(&self, main: MainThread) -> Option<AttributedString> {
-        main.never()
-    }
-
-    /// Sets `UIKit.UIButton.Configuration.attributedTitle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "attributedTitle", set, main_actor)
-    )]
-    pub fn set_attributed_title(&mut self, main: MainThread, value: Option<&AttributedString>) {
-        let _ = value;
-        main.never()
-    }
-
-    /// `UIKit.UIButton.Configuration.titleTextAttributesTransformer`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "titleTextAttributesTransformer", main_actor)
-    )]
-    pub fn title_text_attributes_transformer(
-        &self,
-        main: MainThread,
-    ) -> Option<UiConfigurationTextAttributesTransformer> {
-        main.never()
-    }
-
-    /// Sets `UIKit.UIButton.Configuration.titleTextAttributesTransformer`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "titleTextAttributesTransformer", set, main_actor)
-    )]
-    pub fn set_title_text_attributes_transformer(
-        &mut self,
-        main: MainThread,
-        value: Option<&UiConfigurationTextAttributesTransformer>,
-    ) {
-        let _ = value;
-        main.never()
-    }
-
-    /// `UIKit.UIButton.Configuration.subtitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle", main_actor))]
-    pub fn subtitle(&self, main: MainThread) -> Option<String> {
-        main.never()
-    }
-
-    /// Sets `UIKit.UIButton.Configuration.subtitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle", set, main_actor))]
-    pub fn set_subtitle(&mut self, main: MainThread, value: Option<&str>) {
-        let _ = value;
-        main.never()
-    }
-
-    /// `UIKit.UIButton.Configuration.attributedSubtitle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "attributedSubtitle", main_actor)
-    )]
-    pub fn attributed_subtitle(&self, main: MainThread) -> Option<AttributedString> {
+    pub fn base_background_color(&self, main: MainThread) -> Option<UiColor> {
         main.never()
     }
 }

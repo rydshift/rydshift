@@ -4,243 +4,175 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsTextView {
-    /// `AppKit.NSTextView.ignoreModifierKeys(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "ignoreModifierKeys(for:)"))]
-    pub fn ignore_modifier_keys(&self, session: &NsDraggingSession) -> bool {
-        let _ = session;
+    /// `AppKit.NSTextView.isIncrementalSearchingEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isIncrementalSearchingEnabled")
+    )]
+    pub fn is_incremental_searching_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.validateMenuItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateMenuItem(_:)"))]
-    pub fn validate_menu_item(&self, menu_item: &NsMenuItem) -> bool {
-        let _ = menu_item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.contentType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentType"))]
-    pub fn content_type(&self) -> Option<NsTextContentType> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.contentType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentType", set))]
-    pub fn set_content_type(&self, value: Option<&NsTextContentType>) {
+    /// Sets `AppKit.NSTextView.isIncrementalSearchingEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isIncrementalSearchingEnabled", set)
+    )]
+    pub fn set_is_incremental_searching_enabled(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.insertText(_:replacementRange:)`.
+    /// `AppKit.NSTextView.inlinePredictionType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inlinePredictionType"))]
+    pub fn inline_prediction_type(&self) -> NsTextInputTraitType {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.inlinePredictionType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inlinePredictionType", set))]
+    pub fn set_inline_prediction_type(&self, value: NsTextInputTraitType) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.mathExpressionCompletionType`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertText(_:replacementRange:)")
+        rydshift_tool::apple(property = "mathExpressionCompletionType")
     )]
-    pub fn insert_text(&self, string: &NsObject, replacement_range: NsRange) {
-        let _ = (string, replacement_range);
+    pub fn math_expression_completion_type(&self) -> NsTextInputTraitType {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.setMarkedText(_:selectedRange:replacementRange:)`.
+    /// Sets `AppKit.NSTextView.mathExpressionCompletionType`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setMarkedText(_:selectedRange:replacementRange:)")
+        rydshift_tool::apple(property = "mathExpressionCompletionType", set)
     )]
-    pub fn set_marked_text(
-        &self,
-        string: &NsObject,
-        selected_range: NsRange,
-        replacement_range: NsRange,
-    ) {
-        let _ = (string, selected_range, replacement_range);
+    pub fn set_math_expression_completion_type(&self, value: NsTextInputTraitType) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.unmarkText()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unmarkText()"))]
-    pub fn unmark_text(&self) {
+    /// `AppKit.NSTextView.toggleQuickLookPreviewPanel(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "toggleQuickLookPreviewPanel(_:)")
+    )]
+    pub fn toggle_quick_look_preview_panel(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.selectedRange()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectedRange()"))]
-    pub fn selected_range(&self) -> NsRange {
+    /// `AppKit.NSTextView.updateQuickLookPreviewPanel()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "updateQuickLookPreviewPanel()")
+    )]
+    pub fn update_quick_look_preview_panel(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.markedRange()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "markedRange()"))]
-    pub fn marked_range(&self) -> NsRange {
+    /// `AppKit.NSTextView.orderFrontSharingServicePicker(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "orderFrontSharingServicePicker(_:)")
+    )]
+    pub fn order_front_sharing_service_picker(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.hasMarkedText()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hasMarkedText()"))]
-    pub fn has_marked_text(&self) -> bool {
+    /// `AppKit.NSTextView.isAutomaticTextCompletionEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isAutomaticTextCompletionEnabled")
+    )]
+    pub fn is_automatic_text_completion_enabled(&self) -> bool {
         match self.absent {}
     }
 }
 
 impl NsTextView {
-    /// `AppKit.NSTextView.validAttributesForMarkedText()`.
+    /// Sets `AppKit.NSTextView.isAutomaticTextCompletionEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "validAttributesForMarkedText()")
+        rydshift_tool::apple(property = "isAutomaticTextCompletionEnabled", set)
     )]
-    pub fn valid_attributes_for_marked_text(&self) -> Vec<NsAttributedStringKey> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.characterIndex(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterIndex(for:)"))]
-    pub fn character_index(&self, point: CgPoint) -> isize {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.attributedString()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attributedString()"))]
-    pub fn attributed_string(&self) -> NsAttributedString {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.fractionOfDistanceThroughGlyph(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "fractionOfDistanceThroughGlyph(for:)")
-    )]
-    pub fn fraction_of_distance_through_glyph(&self, point: CgPoint) -> f64 {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.baselineDeltaForCharacter(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "baselineDeltaForCharacter(at:)")
-    )]
-    pub fn baseline_delta_for_character(&self, an_index: isize) -> f64 {
-        let _ = an_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.windowLevel()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "windowLevel()"))]
-    pub fn window_level(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.drawsVerticallyForCharacter(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "drawsVerticallyForCharacter(at:)")
-    )]
-    pub fn draws_vertically_for_character(&self, char_index: isize) -> bool {
-        let _ = char_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.preferredTextAccessoryPlacement()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "preferredTextAccessoryPlacement()")
-    )]
-    pub fn preferred_text_accessory_placement(&self) -> NsTextCursorAccessoryPlacement {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.unionRectInVisibleSelectedRange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "unionRectInVisibleSelectedRange")
-    )]
-    pub fn union_rect_in_visible_selected_range(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.documentVisibleRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentVisibleRect"))]
-    pub fn document_visible_rect(&self) -> CgRect {
-        match self.absent {}
-    }
-}
-
-impl NsTextView {
-    /// `AppKit.NSTextView.supportsAdaptiveImageGlyph`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "supportsAdaptiveImageGlyph")
-    )]
-    pub fn supports_adaptive_image_glyph(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.insert(_:replacementRange:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insert(_:replacementRange:)"))]
-    pub fn insert(&self, adaptive_image_glyph: &NsAdaptiveImageGlyph, replacement_range: NsRange) {
-        let _ = (adaptive_image_glyph, replacement_range);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.layoutOrientation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutOrientation"))]
-    pub fn layout_orientation(&self) -> NsLayoutManagerTextLayoutOrientation {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.touchBar(_:makeItemForIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "touchBar(_:makeItemForIdentifier:)")
-    )]
-    pub fn touch_bar(
-        &self,
-        touch_bar: &NsTouchBar,
-        identifier: &NsTouchBarItemIdentifier,
-    ) -> Option<NsTouchBarItem> {
-        let _ = (touch_bar, identifier);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.validateUserInterfaceItem(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "validateUserInterfaceItem(_:)")
-    )]
-    pub fn validate_user_interface_item(&self, item: &AnyNsValidatedUserInterfaceItem) -> bool {
-        let _ = item;
-        match self.absent {}
-    }
-}
-
-/// `any AppKit.NSTextViewDelegate`.
-#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSTextViewDelegate"))]
-pub struct AnyNsTextViewDelegate {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AnyNsTextViewDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl AnyNsTextViewDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsTextViewDelegate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyNsTextViewDelegate {
-    /// An object that conforms to `AppKit.NSTextViewDelegate` by `value`'s impl of `NsTextViewDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: NsTextViewDelegate>(main: MainThread, value: T) -> AnyNsTextViewDelegate {
+    pub fn set_is_automatic_text_completion_enabled(&self, value: bool) {
         let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.toggleAutomaticTextCompletion(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "toggleAutomaticTextCompletion(_:)")
+    )]
+    pub fn toggle_automatic_text_completion(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.allowsCharacterPickerTouchBarItem`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsCharacterPickerTouchBarItem")
+    )]
+    pub fn allows_character_picker_touch_bar_item(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.allowsCharacterPickerTouchBarItem`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsCharacterPickerTouchBarItem", set)
+    )]
+    pub fn set_allows_character_picker_touch_bar_item(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.updateTouchBarItemIdentifiers()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "updateTouchBarItemIdentifiers()")
+    )]
+    pub fn update_touch_bar_item_identifiers(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.updateTextTouchBarItems()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateTextTouchBarItems()"))]
+    pub fn update_text_touch_bar_items(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.updateCandidates()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateCandidates()"))]
+    pub fn update_candidates(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.scrollableTextView()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "scrollableTextView()"))]
+    pub fn scrollable_text_view(main: MainThread) -> NsScrollView {
+        main.never()
+    }
+
+    /// `AppKit.NSTextView.fieldEditor()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "fieldEditor()"))]
+    pub fn field_editor(main: MainThread) -> NsTextView {
+        main.never()
+    }
+
+    /// `AppKit.NSTextView.scrollableDocumentContentTextView()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "scrollableDocumentContentTextView()")
+    )]
+    pub fn scrollable_document_content_text_view(main: MainThread) -> NsScrollView {
         main.never()
     }
 }

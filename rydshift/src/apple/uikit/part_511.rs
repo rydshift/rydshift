@@ -3,237 +3,125 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAttributedStringKey {
-    /// `Foundation.NSAttributedString.Key.writingToolsExclusionAttributeName`.
+impl NsObject {
+    /// `ObjectiveC.NSObject.accessibilityAttributedHint`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            static_property = "writingToolsExclusionAttributeName",
-            available = "iOS 18.2, macCatalyst 18.2",
+            property = "accessibilityAttributedHint",
+            main_actor,
             module = "UIKit"
         )
     )]
-    pub fn writing_tools_exclusion_attribute_name(
-        platform: Platform,
-        since: SinceIos18_2Catalyst18_2,
-    ) -> NsAttributedStringKey {
-        let _ = since;
-        platform.never()
+    pub fn accessibility_attributed_hint(&self, main: MainThread) -> Option<NsAttributedString> {
+        main.never()
     }
 
-    /// `Foundation.NSAttributedString.Key.textItemTag`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textItemTag", module = "UIKit")
-    )]
-    pub fn text_item_tag(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.accessibilitySpeechPunctuation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilitySpeechPunctuation", module = "UIKit")
-    )]
-    pub fn accessibility_speech_punctuation(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.accessibilitySpeechLanguage`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilitySpeechLanguage", module = "UIKit")
-    )]
-    pub fn accessibility_speech_language(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.accessibilitySpeechPitch`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilitySpeechPitch", module = "UIKit")
-    )]
-    pub fn accessibility_speech_pitch(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.accessibilitySpeechQueueAnnouncement`.
+    /// Sets `ObjectiveC.NSObject.accessibilityAttributedHint`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            static_property = "accessibilitySpeechQueueAnnouncement",
+            property = "accessibilityAttributedHint",
+            set,
+            main_actor,
             module = "UIKit"
         )
     )]
-    pub fn accessibility_speech_queue_announcement(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.accessibilitySpeechAnnouncementPriority`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "accessibilitySpeechAnnouncementPriority",
-            module = "UIKit"
-        )
-    )]
-    pub fn accessibility_speech_announcement_priority(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.accessibilitySpeechIPANotation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilitySpeechIPANotation", module = "UIKit")
-    )]
-    pub fn accessibility_speech_ipa_notation(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.accessibilitySpeechSpellOut`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilitySpeechSpellOut", module = "UIKit")
-    )]
-    pub fn accessibility_speech_spell_out(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.accessibilityTextHeadingLevel`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityTextHeadingLevel", module = "UIKit")
-    )]
-    pub fn accessibility_text_heading_level(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-}
-
-impl NsAttributedStringKey {
-    /// `Foundation.NSAttributedString.Key.accessibilityTextCustom`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityTextCustom", module = "UIKit")
-    )]
-    pub fn accessibility_text_custom(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.UIAccessibilityTextAttributeContext`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "UIAccessibilityTextAttributeContext",
-            module = "UIKit"
-        )
-    )]
-    pub fn ui_accessibility_text_attribute_context(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-}
-
-impl NsCoder {
-    /// `Foundation.NSCoder.encode(_:forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "encode(_:forKey:)", module = "UIKit")
-    )]
-    pub fn encode_for_key_cg_vector(&self, vector: CgVector, key: &str) {
-        let _ = (vector, key);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCoder.encode(_:forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "encode(_:forKey:)", module = "UIKit")
-    )]
-    pub fn encode_for_key_cg_affine_transform(&self, transform: CgAffineTransform, key: &str) {
-        let _ = (transform, key);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCoder.encode(_:forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "encode(_:forKey:)", module = "UIKit")
-    )]
-    pub fn encode_for_key_ui_edge_insets(&self, insets: UiEdgeInsets, key: &str) {
-        let _ = (insets, key);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCoder.encode(_:forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "encode(_:forKey:)", module = "UIKit")
-    )]
-    pub fn encode_for_key_ns_directional_edge_insets(
+    pub fn set_accessibility_attributed_hint(
         &self,
-        insets: NsDirectionalEdgeInsets,
-        key: &str,
+        main: MainThread,
+        value: Option<&NsAttributedString>,
     ) {
-        let _ = (insets, key);
-        match self.absent {}
+        let _ = value;
+        main.never()
     }
 
-    /// `Foundation.NSCoder.encode(_:forKey:)`.
+    /// `ObjectiveC.NSObject.accessibilityValue`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "encode(_:forKey:)", module = "UIKit")
+        rydshift_tool::apple(property = "accessibilityValue", main_actor, module = "UIKit")
     )]
-    pub fn encode_for_key_ui_offset(&self, offset: UiOffset, key: &str) {
-        let _ = (offset, key);
-        match self.absent {}
+    pub fn accessibility_value(&self, main: MainThread) -> Option<String> {
+        main.never()
     }
 
-    /// `Foundation.NSCoder.decodeCGPoint(forKey:)`.
+    /// Sets `ObjectiveC.NSObject.accessibilityValue`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "decodeCGPoint(forKey:)", module = "UIKit")
+        rydshift_tool::apple(property = "accessibilityValue", set, main_actor, module = "UIKit")
     )]
-    pub fn decode_cg_point(&self, key: &str) -> CgPoint {
-        let _ = key;
-        match self.absent {}
+    pub fn set_accessibility_value(&self, main: MainThread, value: Option<&str>) {
+        let _ = value;
+        main.never()
     }
 
-    /// `Foundation.NSCoder.decodeCGVector(forKey:)`.
+    /// `ObjectiveC.NSObject.accessibilityAttributedValue`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "decodeCGVector(forKey:)", module = "UIKit")
+        rydshift_tool::apple(
+            property = "accessibilityAttributedValue",
+            main_actor,
+            module = "UIKit"
+        )
     )]
-    pub fn decode_cg_vector(&self, key: &str) -> CgVector {
-        let _ = key;
-        match self.absent {}
+    pub fn accessibility_attributed_value(&self, main: MainThread) -> Option<NsAttributedString> {
+        main.never()
     }
 
-    /// `Foundation.NSCoder.decodeCGSize(forKey:)`.
+    /// Sets `ObjectiveC.NSObject.accessibilityAttributedValue`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "decodeCGSize(forKey:)", module = "UIKit")
+        rydshift_tool::apple(
+            property = "accessibilityAttributedValue",
+            set,
+            main_actor,
+            module = "UIKit"
+        )
     )]
-    pub fn decode_cg_size(&self, key: &str) -> CgSize {
-        let _ = key;
-        match self.absent {}
+    pub fn set_accessibility_attributed_value(
+        &self,
+        main: MainThread,
+        value: Option<&NsAttributedString>,
+    ) {
+        let _ = value;
+        main.never()
     }
 
-    /// `Foundation.NSCoder.decodeCGRect(forKey:)`.
+    /// `ObjectiveC.NSObject.accessibilityTraits`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "decodeCGRect(forKey:)", module = "UIKit")
+        rydshift_tool::apple(property = "accessibilityTraits", main_actor, module = "UIKit")
     )]
-    pub fn decode_cg_rect(&self, key: &str) -> CgRect {
-        let _ = key;
-        match self.absent {}
+    pub fn accessibility_traits(&self, main: MainThread) -> UiAccessibilityTraits {
+        main.never()
     }
 
-    /// `Foundation.NSCoder.decodeCGAffineTransform(forKey:)`.
+    /// Sets `ObjectiveC.NSObject.accessibilityTraits`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "decodeCGAffineTransform(forKey:)", module = "UIKit")
+        rydshift_tool::apple(property = "accessibilityTraits", set, main_actor, module = "UIKit")
     )]
-    pub fn decode_cg_affine_transform(&self, key: &str) -> CgAffineTransform {
-        let _ = key;
-        match self.absent {}
+    pub fn set_accessibility_traits(&self, main: MainThread, value: &UiAccessibilityTraits) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `ObjectiveC.NSObject.accessibilityFrame`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "accessibilityFrame", main_actor, module = "UIKit")
+    )]
+    pub fn accessibility_frame(&self, main: MainThread) -> CgRect {
+        main.never()
+    }
+
+    /// Sets `ObjectiveC.NSObject.accessibilityFrame`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "accessibilityFrame", set, main_actor, module = "UIKit")
+    )]
+    pub fn set_accessibility_frame(&self, main: MainThread, value: CgRect) {
+        let _ = value;
+        main.never()
     }
 }

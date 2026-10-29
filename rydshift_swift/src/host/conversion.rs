@@ -33,6 +33,11 @@ fn held(ty: &Type) -> Option<&Type> {
     }
 }
 
+/// CoreGraphics' `CGFloat`, which its frameworks measure in.
+fn measure() -> SwiftType {
+    SwiftType::named("CoreFoundation", &["CGFloat"])
+}
+
 impl<'ir> Lowering<'ir, '_> {
     /// `value`, of the Rust type `ty`, as Swift's.
     pub(super) fn platform_value(
@@ -48,6 +53,7 @@ impl<'ir> Lowering<'ir, '_> {
                 Expression::Try(Box::new(bridge("platformCount", unlabelled(vec![value]))))
             }
             Conversion::Text => bridge("platformText", unlabelled(vec![value])),
+            Conversion::Measure => Expression::TypeName(measure()).call(vec![value]),
             Conversion::Data => bridge("platformData", unlabelled(vec![value])),
             Conversion::Optional(inner) => {
                 let held = held(ty)?;
@@ -151,6 +157,9 @@ impl<'ir> Lowering<'ir, '_> {
                 Expression::Try(Box::new(bridge("rustCount", unlabelled(vec![value]))))
             }
             Conversion::Text => bridge("rustText", unlabelled(vec![value])),
+            Conversion::Measure => {
+                Expression::TypeName(SwiftType::named("Swift", &["Double"])).call(vec![value])
+            }
             Conversion::Data => bridge("rustData", unlabelled(vec![value])),
             Conversion::Optional(inner) => {
                 if matches!(**inner, Conversion::Same) {
@@ -251,6 +260,7 @@ impl<'ir> Lowering<'ir, '_> {
             Conversion::Unit => SwiftType::unit(),
             Conversion::Count => SwiftType::named("Swift", &["Int"]),
             Conversion::Text => SwiftType::named("Swift", &["String"]),
+            Conversion::Measure => measure(),
             Conversion::Data => SwiftType::named("Foundation", &["Data"]),
             Conversion::Optional(inner) => SwiftType::Named {
                 path: vec!["Swift".to_owned(), "Optional".to_owned()],

@@ -95,10 +95,13 @@ impl UiTextInputMode {
     /// `UIKit.UITextInputMode.currentInputModeDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "currentInputModeDidChangeNotification")
+        rydshift_tool::apple(
+            static_property = "currentInputModeDidChangeNotification",
+            nonisolated
+        )
     )]
-    pub fn current_input_mode_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn current_input_mode_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
     /// `UIKit.UITextInputMode.init()`.
@@ -186,12 +189,6 @@ impl UiTextInputPasswordRules {
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
     pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTextInputPasswordRules> {
         let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UITextInputPasswordRules.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTextInputPasswordRules {
         main.never()
     }
 

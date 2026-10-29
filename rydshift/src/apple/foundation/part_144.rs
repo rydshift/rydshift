@@ -49,15 +49,6 @@ impl NsDistributedLock {
     pub fn lock_date(&self) -> Date {
         match self.absent {}
     }
-
-    /// `Foundation.NSDistributedLock.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn new(platform: Platform) -> NsDistributedLock {
-        platform.never()
-    }
 }
 
 /// `Foundation.NSEdgeInsets`.

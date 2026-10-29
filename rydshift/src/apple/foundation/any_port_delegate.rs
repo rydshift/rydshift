@@ -189,18 +189,17 @@ impl PosixError {
     }
 }
 
-/// `Foundation.PredicateBindings`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.PredicateBindings")
-)]
-pub struct PredicateBindings {
+/// `Foundation.Predicate`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.Predicate"))]
+pub struct Predicate<Input> {
     pub(crate) absent: Absent,
+    input: PhantomData<Input>,
 }
 
-impl Clone for PredicateBindings {
+impl<Input> Clone for Predicate<Input> {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.input;
         match self.absent {}
     }
 }

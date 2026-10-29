@@ -4,6 +4,77 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiResponder {
+    /// `UIKit.UIResponder.remoteControlReceived(with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "remoteControlReceived(with:)")
+    )]
+    pub fn remote_control_received(&self, event: Option<&UiEvent>) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.buildMenu(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "buildMenu(with:)"))]
+    pub fn build_menu(&self, builder: &AnyUiMenuBuilder) {
+        let _ = builder;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.validate(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validate(_:)"))]
+    pub fn validate(&self, command: &UiCommand) {
+        let _ = command;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.undoManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager"))]
+    pub fn undo_manager(&self) -> Option<UndoManager> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.editingInteractionConfiguration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "editingInteractionConfiguration")
+    )]
+    pub fn editing_interaction_configuration(&self) -> UiEditingInteractionConfiguration {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.keyCommands`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyCommands"))]
+    pub fn key_commands(&self) -> Option<Vec<UiKeyCommand>> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.inputView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputView"))]
+    pub fn input_view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.inputAccessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputAccessoryView"))]
+    pub fn input_accessory_view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.inputAssistantItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputAssistantItem"))]
+    pub fn input_assistant_item(&self) -> UiTextInputAssistantItem {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.inputViewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputViewController"))]
+    pub fn input_view_controller(&self) -> Option<UiInputViewController> {
+        match self.absent {}
+    }
+}
+
+impl UiResponder {
     /// `UIKit.UIResponder.inputAccessoryViewController`.
     #[cfg_attr(
         rydshift,

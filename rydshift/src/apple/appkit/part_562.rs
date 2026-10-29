@@ -3,182 +3,198 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindowCollectionBehavior {
-    /// `AppKit.NSWindow.CollectionBehavior.canJoinAllSpaces`.
-    pub const CAN_JOIN_ALL_SPACES: NsWindowCollectionBehavior = NsWindowCollectionBehavior(1);
-
-    /// `AppKit.NSWindow.CollectionBehavior.moveToActiveSpace`.
-    pub const MOVE_TO_ACTIVE_SPACE: NsWindowCollectionBehavior = NsWindowCollectionBehavior(2);
-
-    /// `AppKit.NSWindow.CollectionBehavior.managed`.
-    pub const MANAGED: NsWindowCollectionBehavior = NsWindowCollectionBehavior(4);
-
-    /// `AppKit.NSWindow.CollectionBehavior.transient`.
-    pub const TRANSIENT: NsWindowCollectionBehavior = NsWindowCollectionBehavior(8);
-
-    /// `AppKit.NSWindow.CollectionBehavior.stationary`.
-    pub const STATIONARY: NsWindowCollectionBehavior = NsWindowCollectionBehavior(16);
-
-    /// `AppKit.NSWindow.CollectionBehavior.participatesInCycle`.
-    pub const PARTICIPATES_IN_CYCLE: NsWindowCollectionBehavior = NsWindowCollectionBehavior(32);
-
-    /// `AppKit.NSWindow.CollectionBehavior.ignoresCycle`.
-    pub const IGNORES_CYCLE: NsWindowCollectionBehavior = NsWindowCollectionBehavior(64);
-
-    /// `AppKit.NSWindow.CollectionBehavior.fullScreenPrimary`.
-    pub const FULL_SCREEN_PRIMARY: NsWindowCollectionBehavior = NsWindowCollectionBehavior(128);
-
-    /// `AppKit.NSWindow.CollectionBehavior.fullScreenAuxiliary`.
-    pub const FULL_SCREEN_AUXILIARY: NsWindowCollectionBehavior = NsWindowCollectionBehavior(256);
-
-    /// `AppKit.NSWindow.CollectionBehavior.fullScreenNone`.
-    pub const FULL_SCREEN_NONE: NsWindowCollectionBehavior = NsWindowCollectionBehavior(512);
-
-    /// `AppKit.NSWindow.CollectionBehavior.fullScreenAllowsTiling`.
-    pub const FULL_SCREEN_ALLOWS_TILING: NsWindowCollectionBehavior =
-        NsWindowCollectionBehavior(2048);
-
-    /// `AppKit.NSWindow.CollectionBehavior.fullScreenDisallowsTiling`.
-    pub const FULL_SCREEN_DISALLOWS_TILING: NsWindowCollectionBehavior =
-        NsWindowCollectionBehavior(4096);
-
-    /// `AppKit.NSWindow.CollectionBehavior.primary`.
-    pub const PRIMARY: NsWindowCollectionBehavior = NsWindowCollectionBehavior(65536);
-
-    /// `AppKit.NSWindow.CollectionBehavior.auxiliary`.
-    pub const AUXILIARY: NsWindowCollectionBehavior = NsWindowCollectionBehavior(131072);
-
-    /// `AppKit.NSWindow.CollectionBehavior.canJoinAllApplications`.
-    pub const CAN_JOIN_ALL_APPLICATIONS: NsWindowCollectionBehavior =
-        NsWindowCollectionBehavior(262144);
-}
-
-/// `AppKit.NSWindowController`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSWindowController", main_actor)
-)]
-pub struct NsWindowController {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsWindowController {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsWindowController {
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSWindowController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsWindowController> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsWindowController) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsWindowController {
-    /// `AppKit.NSWindowController.init(window:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(window:)"))]
-    pub fn with_window(main: MainThread, window: Option<&NsWindow>) -> NsWindowController {
-        let _ = window;
-        main.never()
-    }
-
-    /// `AppKit.NSWindowController.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsWindowController> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSWindowController.init(windowNibPath:owner:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(windowNibPath:owner:)"))]
-    pub fn with_window_nib_path_owner(
-        main: MainThread,
-        window_nib_path: &str,
-        owner: &NsObject,
-    ) -> NsWindowController {
-        let _ = (window_nib_path, owner);
-        main.never()
-    }
-
-    /// `AppKit.NSWindowController.windowNibPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windowNibPath"))]
-    pub fn window_nib_path(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.shouldCascadeWindows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldCascadeWindows"))]
-    pub fn should_cascade_windows(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindowController.shouldCascadeWindows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldCascadeWindows", set))]
-    pub fn set_should_cascade_windows(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.previewRepresentableActivityItems`.
+impl NsWindow {
+    /// `AppKit.NSWindow.setAccessibilitySharedTextUIElements(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "previewRepresentableActivityItems")
+        rydshift_tool::apple(method = "setAccessibilitySharedTextUIElements(_:)")
     )]
-    pub fn preview_representable_activity_items(
+    pub fn set_accessibility_shared_text_ui_elements(
         &self,
-    ) -> Option<Vec<AnyNsPreviewRepresentableActivityItem>> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindowController.previewRepresentableActivityItems`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "previewRepresentableActivityItems", set)
-    )]
-    pub fn set_preview_representable_activity_items(
-        &self,
-        value: Option<&[&AnyNsPreviewRepresentableActivityItem]>,
+        accessibility_shared_text_ui_elements: Option<&[&NsObject]>,
     ) {
-        let _ = value;
+        let _ = accessibility_shared_text_ui_elements;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindowController.setDocumentEdited(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setDocumentEdited(_:)"))]
-    pub fn set_document_edited(&self, dirty_flag: bool) {
-        let _ = dirty_flag;
+    /// `AppKit.NSWindow.accessibilityVisibleCharacterRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityVisibleCharacterRange()")
+    )]
+    pub fn accessibility_visible_character_range(&self) -> NsRange {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindowController.shouldCloseDocument`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldCloseDocument"))]
-    pub fn should_close_document(&self) -> bool {
+    /// `AppKit.NSWindow.setAccessibilityVisibleCharacterRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVisibleCharacterRange(_:)")
+    )]
+    pub fn set_accessibility_visible_character_range(
+        &self,
+        accessibility_visible_character_range: NsRange,
+    ) {
+        let _ = accessibility_visible_character_range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.accessibilityNumberOfCharacters()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityNumberOfCharacters()")
+    )]
+    pub fn accessibility_number_of_characters(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.setAccessibilityNumberOfCharacters(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityNumberOfCharacters(_:)")
+    )]
+    pub fn set_accessibility_number_of_characters(
+        &self,
+        accessibility_number_of_characters: isize,
+    ) {
+        let _ = accessibility_number_of_characters;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.accessibilitySelectedText()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilitySelectedText()"))]
+    pub fn accessibility_selected_text(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.setAccessibilitySelectedText(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedText(_:)")
+    )]
+    pub fn set_accessibility_selected_text(&self, accessibility_selected_text: Option<&str>) {
+        let _ = accessibility_selected_text;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.accessibilitySelectedTextRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilitySelectedTextRange()")
+    )]
+    pub fn accessibility_selected_text_range(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.setAccessibilitySelectedTextRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedTextRange(_:)")
+    )]
+    pub fn set_accessibility_selected_text_range(
+        &self,
+        accessibility_selected_text_range: NsRange,
+    ) {
+        let _ = accessibility_selected_text_range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.accessibilitySelectedTextRanges()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilitySelectedTextRanges()")
+    )]
+    pub fn accessibility_selected_text_ranges(&self) -> Option<Vec<NsValue>> {
+        match self.absent {}
+    }
+}
+
+impl NsWindow {
+    /// `AppKit.NSWindow.setAccessibilitySelectedTextRanges(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedTextRanges(_:)")
+    )]
+    pub fn set_accessibility_selected_text_ranges(
+        &self,
+        accessibility_selected_text_ranges: Option<&[&NsValue]>,
+    ) {
+        let _ = accessibility_selected_text_ranges;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.setAccessibilityToolbarButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityToolbarButton(_:)")
+    )]
+    pub fn set_accessibility_toolbar_button(
+        &self,
+        accessibility_toolbar_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_toolbar_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.isAccessibilityModal()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityModal()"))]
+    pub fn is_accessibility_modal(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.setAccessibilityModal(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityModal(_:)"))]
+    pub fn set_accessibility_modal(&self, accessibility_modal: bool) {
+        let _ = accessibility_modal;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.setAccessibilityProxy(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityProxy(_:)"))]
+    pub fn set_accessibility_proxy(&self, accessibility_proxy: Option<&NsObject>) {
+        let _ = accessibility_proxy;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.isAccessibilityMain()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityMain()"))]
+    pub fn is_accessibility_main(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.setAccessibilityMain(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityMain(_:)"))]
+    pub fn set_accessibility_main(&self, accessibility_main: bool) {
+        let _ = accessibility_main;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.setAccessibilityFullScreenButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityFullScreenButton(_:)")
+    )]
+    pub fn set_accessibility_full_screen_button(
+        &self,
+        accessibility_full_screen_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_full_screen_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.setAccessibilityGrowArea(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityGrowArea(_:)")
+    )]
+    pub fn set_accessibility_grow_area(&self, accessibility_grow_area: Option<&NsObject>) {
+        let _ = accessibility_grow_area;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.accessibilityDocument()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityDocument()"))]
+    pub fn accessibility_document(&self) -> Option<String> {
         match self.absent {}
     }
 }

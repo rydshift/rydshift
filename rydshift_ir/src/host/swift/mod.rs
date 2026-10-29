@@ -326,6 +326,9 @@ pub enum SwiftOperation {
     Method(String),
     /// `Owner.name(label: ..)`.
     StaticMethod { owner: SwiftPath, name: String },
+    /// `Conformer.name(label: ..)`: a static method of a protocol a type conforms to itself, of
+    /// the type the call is of, its first type argument.
+    ConformerStatic(String),
     /// `Module.name(label: ..)`: a function of a module.
     Function { module: String, name: String },
     /// `receiver.name`, or `receiver.name = value`.
@@ -381,6 +384,9 @@ pub enum Conversion {
     Count,
     /// Text: `&str` or `String`, Swift's `String`, copied each way.
     Text,
+    /// `f64` as CoreGraphics' `CGFloat`, where Swift does not convert one itself: inside an
+    /// optional or an array.
+    Measure,
     /// `Option<T>`: Swift's optional.
     Optional(Box<Conversion>),
     /// `Vec<T>` or `&[T]`: a Swift array, copied each way.

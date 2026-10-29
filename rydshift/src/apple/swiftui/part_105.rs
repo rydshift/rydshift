@@ -3,216 +3,175 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl TextInputDictationActivation {
-    /// `SwiftUI.TextInputDictationActivation.onSelect`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "onSelect",
-            available = "iOS 18.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn on_select(platform: Platform) -> TextInputDictationActivation {
-        platform.never()
+impl ScrollPosition {
+    /// `SwiftUI.ScrollPosition.scrollTo(edge:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollTo(edge:)"))]
+    pub fn scroll_to_edge(&mut self, edge: Edge) {
+        let _ = edge;
+        match self.absent {}
     }
 
-    /// `SwiftUI.TextInputDictationActivation.onLook`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "onLook", available = "iOS 18.0, macCatalyst 18.0")
-    )]
-    pub fn on_look(platform: Platform) -> TextInputDictationActivation {
-        platform.never()
+    /// `SwiftUI.ScrollPosition.scrollTo(point:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollTo(point:)"))]
+    pub fn scroll_to_point(&mut self, point: CgPoint) {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ScrollPosition.scrollTo(x:y:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollTo(x:y:)"))]
+    pub fn scroll_to_x_y(&mut self, x: f64, y: f64) {
+        let _ = (x, y);
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ScrollPosition.scrollTo(x:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollTo(x:)"))]
+    pub fn scroll_to_x(&mut self, x: f64) {
+        let _ = x;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ScrollPosition.scrollTo(y:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollTo(y:)"))]
+    pub fn scroll_to_y(&mut self, y: f64) {
+        let _ = y;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ScrollPosition.isPositionedByUser`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPositionedByUser"))]
+    pub fn is_positioned_by_user(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.ScrollPosition.isPositionedByUser`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPositionedByUser", set))]
+    pub fn set_is_positioned_by_user(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ScrollPosition.edge`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "edge"))]
+    pub fn edge(&self) -> Option<Edge> {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ScrollPosition.point`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "point"))]
+    pub fn point(&self) -> Option<CgPoint> {
+        match self.absent {}
     }
 }
 
-/// `SwiftUI.TextInputDictationBehavior`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        structure = "SwiftUI.TextInputDictationBehavior",
-        available = "iOS 18.0, macCatalyst 18.0"
-    )
-)]
-pub struct TextInputDictationBehavior {
+/// `SwiftUI.ScrollTarget`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.ScrollTarget"))]
+pub struct ScrollTarget {
     pub(crate) absent: Absent,
 }
 
-impl Clone for TextInputDictationBehavior {
+impl Clone for ScrollTarget {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl TextInputDictationBehavior {
-    /// `SwiftUI.TextInputDictationBehavior.automatic`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "automatic",
-            available = "iOS 18.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn automatic(platform: Platform) -> TextInputDictationBehavior {
-        platform.never()
-    }
-
-    /// `SwiftUI.TextInputDictationBehavior.inline(activation:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "inline(activation:)",
-            available = "iOS 18.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn inline(
-        platform: Platform,
-        activation: &TextInputDictationActivation,
-    ) -> TextInputDictationBehavior {
-        let _ = activation;
-        platform.never()
-    }
-}
-
-/// `SwiftUICore.Text.Layout`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUICore.Text.Layout"))]
-pub struct TextLayout {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for TextLayout {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl TextLayout {
-    /// `SwiftUICore.Text.Layout.isTruncated`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTruncated"))]
-    pub fn is_truncated(&self) -> bool {
+impl ScrollTarget {
+    /// `SwiftUI.ScrollTarget.rect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rect"))]
+    pub fn rect(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// `SwiftUICore.Text.Layout.startIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startIndex"))]
-    pub fn start_index(&self) -> isize {
+    /// Sets `SwiftUI.ScrollTarget.rect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rect", set))]
+    pub fn set_rect(&mut self, value: CgRect) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `SwiftUICore.Text.Layout.endIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endIndex"))]
-    pub fn end_index(&self) -> isize {
+    /// `SwiftUI.ScrollTarget.anchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "anchor"))]
+    pub fn anchor(&self) -> Option<UnitPoint> {
         match self.absent {}
     }
 
-    /// `SwiftUICore.Text.Layout.subscript(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(subscript = "subscript(_:)"))]
-    pub fn get(&self, index: isize) -> TextLayoutLine {
-        let _ = index;
-        match self.absent {}
-    }
-}
-
-/// `SwiftUICore.Text.Layout.CharacterIndex`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.Text.Layout.CharacterIndex")
-)]
-pub struct TextLayoutCharacterIndex {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for TextLayoutCharacterIndex {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl TextLayoutCharacterIndex {
-    /// `SwiftUICore.Text.Layout.CharacterIndex.advanced(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "advanced(by:)"))]
-    pub fn advanced(&self, n: isize) -> TextLayoutCharacterIndex {
-        let _ = n;
+    /// Sets `SwiftUI.ScrollTarget.anchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "anchor", set))]
+    pub fn set_anchor(&mut self, value: Option<&UnitPoint>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `SwiftUICore.Text.Layout.CharacterIndex.distance(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "distance(to:)"))]
-    pub fn distance(&self, other: &TextLayoutCharacterIndex) -> isize {
-        let _ = other;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.Text.Layout.CharacterIndex.hashValue`.
+    /// `SwiftUI.ScrollTarget.hashValue`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
     pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 }
 
-/// `SwiftUICore.Text.Layout.DrawingOptions`.
+/// `SwiftUI.ScrollTargetBehaviorContext`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.Text.Layout.DrawingOptions")
+    rydshift_tool::apple(structure = "SwiftUI.ScrollTargetBehaviorContext")
 )]
-pub struct TextLayoutDrawingOptions {
+pub struct ScrollTargetBehaviorContext {
     pub(crate) absent: Absent,
 }
 
-impl Clone for TextLayoutDrawingOptions {
+impl Clone for ScrollTargetBehaviorContext {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl TextLayoutDrawingOptions {
-    /// `SwiftUICore.Text.Layout.DrawingOptions.rawValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rawValue"))]
-    pub fn raw_value(&self) -> u32 {
+impl ScrollTargetBehaviorContext {
+    /// `SwiftUI.ScrollTargetBehaviorContext.originalTarget`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "originalTarget"))]
+    pub fn original_target(&self) -> ScrollTarget {
         match self.absent {}
     }
 
-    /// `SwiftUICore.Text.Layout.DrawingOptions.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: u32) -> TextLayoutDrawingOptions {
-        let _ = raw_value;
-        platform.never()
+    /// `SwiftUI.ScrollTargetBehaviorContext.velocity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "velocity"))]
+    pub fn velocity(&self) -> CgVector {
+        match self.absent {}
     }
 
-    /// `SwiftUICore.Text.Layout.DrawingOptions.disablesSubpixelQuantization`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "disablesSubpixelQuantization")
-    )]
-    pub fn disables_subpixel_quantization(platform: Platform) -> TextLayoutDrawingOptions {
-        platform.never()
+    /// `SwiftUI.ScrollTargetBehaviorContext.contentSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentSize"))]
+    pub fn content_size(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ScrollTargetBehaviorContext.containerSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "containerSize"))]
+    pub fn container_size(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ScrollTargetBehaviorContext.axes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "axes"))]
+    pub fn axes(&self) -> AxisSet {
+        match self.absent {}
     }
 }
 
-/// `SwiftUICore.Text.LayoutKey`.
+/// `SwiftUI.ScrollTransitionConfiguration`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.Text.LayoutKey")
+    rydshift_tool::apple(structure = "SwiftUI.ScrollTransitionConfiguration")
 )]
-pub struct TextLayoutKey {
+pub struct ScrollTransitionConfiguration {
     pub(crate) absent: Absent,
 }
 
-impl Clone for TextLayoutKey {
+impl Clone for ScrollTransitionConfiguration {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
-    }
-}
-
-impl TextLayoutKey {
-    /// `SwiftUICore.Text.LayoutKey.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> Vec<TextLayoutKeyAnchoredLayout> {
-        platform.never()
     }
 }

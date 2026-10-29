@@ -4,214 +4,218 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsView {
-    /// `AppKit.NSView.canBecomeKeyView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canBecomeKeyView"))]
-    pub fn can_become_key_view(&self) -> bool {
+    /// `AppKit.NSView.performKeyEquivalent(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performKeyEquivalent(with:)"))]
+    pub fn perform_key_equivalent(&self, event: &NsEvent) -> bool {
+        let _ = event;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setKeyboardFocusRingNeedsDisplay(_:)`.
+    /// `AppKit.NSView.acceptsFirstMouse(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "acceptsFirstMouse(for:)"))]
+    pub fn accepts_first_mouse(&self, event: Option<&NsEvent>) -> bool {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.shouldDelayWindowOrdering(for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setKeyboardFocusRingNeedsDisplay(_:)")
+        rydshift_tool::apple(method = "shouldDelayWindowOrdering(for:)")
     )]
-    pub fn set_keyboard_focus_ring_needs_display(&self, rect: CgRect) {
-        let _ = rect;
+    pub fn should_delay_window_ordering(&self, event: &NsEvent) -> bool {
+        let _ = event;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.focusRingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusRingType"))]
-    pub fn focus_ring_type(&self) -> NsFocusRingType {
+    /// `AppKit.NSView.needsPanelToBecomeKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsPanelToBecomeKey"))]
+    pub fn needs_panel_to_become_key(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSView.focusRingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusRingType", set))]
-    pub fn set_focus_ring_type(&self, value: NsFocusRingType) {
+    /// `AppKit.NSView.mouseDownCanMoveWindow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mouseDownCanMoveWindow"))]
+    pub fn mouse_down_can_move_window(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.wantsRestingTouches`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsRestingTouches"))]
+    pub fn wants_resting_touches(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.wantsRestingTouches`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsRestingTouches", set))]
+    pub fn set_wants_resting_touches(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.defaultFocusRingType`.
+    /// `AppKit.NSView.layerContentsRedrawPolicy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layerContentsRedrawPolicy"))]
+    pub fn layer_contents_redraw_policy(&self) -> NsViewLayerContentsRedrawPolicy {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.layerContentsRedrawPolicy`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "defaultFocusRingType")
+        rydshift_tool::apple(property = "layerContentsRedrawPolicy", set)
     )]
-    pub fn default_focus_ring_type(main: MainThread) -> NsFocusRingType {
-        main.never()
-    }
-
-    /// `AppKit.NSView.drawFocusRingMask()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawFocusRingMask()"))]
-    pub fn draw_focus_ring_mask(&self) {
+    pub fn set_layer_contents_redraw_policy(&self, value: NsViewLayerContentsRedrawPolicy) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.focusRingMaskBounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusRingMaskBounds"))]
-    pub fn focus_ring_mask_bounds(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.noteFocusRingMaskChanged()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "noteFocusRingMaskChanged()"))]
-    pub fn note_focus_ring_mask_changed(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.writeEPS(inside:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writeEPS(inside:to:)"))]
-    pub fn write_eps(&self, rect: CgRect, pasteboard: &NsPasteboard) {
-        let _ = (rect, pasteboard);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.dataWithEPS(inside:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataWithEPS(inside:)"))]
-    pub fn data_with_eps(&self, rect: CgRect) -> Vec<u8> {
-        let _ = rect;
+    /// `AppKit.NSView.layerContentsPlacement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layerContentsPlacement"))]
+    pub fn layer_contents_placement(&self) -> NsViewLayerContentsPlacement {
         match self.absent {}
     }
 }
 
 impl NsView {
-    /// `AppKit.NSView.writePDF(inside:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writePDF(inside:to:)"))]
-    pub fn write_pdf(&self, rect: CgRect, pasteboard: &NsPasteboard) {
-        let _ = (rect, pasteboard);
+    /// Sets `AppKit.NSView.layerContentsPlacement`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "layerContentsPlacement", set)
+    )]
+    pub fn set_layer_contents_placement(&self, value: NsViewLayerContentsPlacement) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.dataWithPDF(inside:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataWithPDF(inside:)"))]
-    pub fn data_with_pdf(&self, rect: CgRect) -> Vec<u8> {
-        let _ = rect;
+    /// `AppKit.NSView.wantsLayer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsLayer"))]
+    pub fn wants_layer(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.printView(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "printView(_:)"))]
-    pub fn print_view(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// Sets `AppKit.NSView.wantsLayer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsLayer", set))]
+    pub fn set_wants_layer(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.heightAdjustLimit`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "heightAdjustLimit"))]
-    pub fn height_adjust_limit(&self) -> f64 {
+    /// `AppKit.NSView.wantsUpdateLayer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsUpdateLayer"))]
+    pub fn wants_update_layer(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.widthAdjustLimit`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "widthAdjustLimit"))]
-    pub fn width_adjust_limit(&self) -> f64 {
+    /// `AppKit.NSView.updateLayer()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateLayer()"))]
+    pub fn update_layer(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.rectForPage(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rectForPage(_:)"))]
-    pub fn rect_for_page(&self, page: isize) -> CgRect {
-        let _ = page;
+    /// `AppKit.NSView.canDrawSubviewsIntoLayer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canDrawSubviewsIntoLayer"))]
+    pub fn can_draw_subviews_into_layer(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.locationOfPrintRect(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "locationOfPrintRect(_:)"))]
-    pub fn location_of_print_rect(&self, rect: CgRect) -> CgPoint {
-        let _ = rect;
+    /// Sets `AppKit.NSView.canDrawSubviewsIntoLayer`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "canDrawSubviewsIntoLayer", set)
+    )]
+    pub fn set_can_draw_subviews_into_layer(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.drawPageBorder(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawPageBorder(with:)"))]
-    pub fn draw_page_border(&self, border_size: CgSize) {
-        let _ = border_size;
+    /// `AppKit.NSView.layoutSubtreeIfNeeded()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layoutSubtreeIfNeeded()"))]
+    pub fn layout_subtree_if_needed(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.pageHeader`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pageHeader"))]
-    pub fn page_header(&self) -> NsAttributedString {
+    /// `AppKit.NSView.layout()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layout()"))]
+    pub fn layout(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.pageFooter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pageFooter"))]
-    pub fn page_footer(&self) -> NsAttributedString {
+    /// `AppKit.NSView.needsLayout`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsLayout"))]
+    pub fn needs_layout(&self) -> bool {
         match self.absent {}
     }
 }
 
 impl NsView {
-    /// `AppKit.NSView.printJobTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printJobTitle"))]
-    pub fn print_job_title(&self) -> String {
+    /// Sets `AppKit.NSView.needsLayout`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsLayout", set))]
+    pub fn set_needs_layout(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.beginDocument()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginDocument()"))]
-    pub fn begin_document(&self) {
+    /// `AppKit.NSView.alphaValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alphaValue"))]
+    pub fn alpha_value(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.endDocument()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endDocument()"))]
-    pub fn end_document(&self) {
+    /// Sets `AppKit.NSView.alphaValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alphaValue", set))]
+    pub fn set_alpha_value(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.beginPage(in:atPlacement:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginPage(in:atPlacement:)"))]
-    pub fn begin_page(&self, rect: CgRect, location: CgPoint) {
-        let _ = (rect, location);
+    /// `AppKit.NSView.layerUsesCoreImageFilters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layerUsesCoreImageFilters"))]
+    pub fn layer_uses_core_image_filters(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.endPage()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endPage()"))]
-    pub fn end_page(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.beginDraggingSession(with:event:source:)`.
+    /// Sets `AppKit.NSView.layerUsesCoreImageFilters`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "beginDraggingSession(with:event:source:)")
+        rydshift_tool::apple(property = "layerUsesCoreImageFilters", set)
     )]
-    pub fn begin_dragging_session(
-        &self,
-        items: &[&NsDraggingItem],
-        event: &NsEvent,
-        source: &AnyNsDraggingSource,
-    ) -> NsDraggingSession {
-        let _ = (items, event, source);
+    pub fn set_layer_uses_core_image_filters(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.registeredDraggedTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "registeredDraggedTypes"))]
-    pub fn registered_dragged_types(&self) -> Vec<NsPasteboardPasteboardType> {
+    /// `AppKit.NSView.shadow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadow"))]
+    pub fn shadow(&self) -> Option<NsShadow> {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.registerForDraggedTypes(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "registerForDraggedTypes(_:)"))]
-    pub fn register_for_dragged_types(&self, new_types: &[&NsPasteboardPasteboardType]) {
-        let _ = new_types;
+    /// Sets `AppKit.NSView.shadow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadow", set))]
+    pub fn set_shadow(&self, value: Option<&NsShadow>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.unregisterDraggedTypes()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unregisterDraggedTypes()"))]
-    pub fn unregister_dragged_types(&self) {
+    /// `AppKit.NSView.clipsToBounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clipsToBounds"))]
+    pub fn clips_to_bounds(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.isInFullScreenMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isInFullScreenMode"))]
-    pub fn is_in_full_screen_mode(&self) -> bool {
+    /// Sets `AppKit.NSView.clipsToBounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clipsToBounds", set))]
+    pub fn set_clips_to_bounds(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.postsBoundsChangedNotifications`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "postsBoundsChangedNotifications")
+    )]
+    pub fn posts_bounds_changed_notifications(&self) -> bool {
         match self.absent {}
     }
 }

@@ -4,214 +4,214 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NumberFormatter {
-    /// Sets `Foundation.NumberFormatter.positiveInfinitySymbol`.
+    /// Sets `Foundation.NumberFormatter.secondaryGroupingSize`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "positiveInfinitySymbol", set)
+        rydshift_tool::apple(property = "secondaryGroupingSize", set)
     )]
-    pub fn set_positive_infinity_symbol(&self, value: &str) {
+    pub fn set_secondary_grouping_size(&self, value: isize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.negativeInfinitySymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativeInfinitySymbol"))]
-    pub fn negative_infinity_symbol(&self) -> String {
+    /// `Foundation.NumberFormatter.multiplier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "multiplier"))]
+    pub fn multiplier(&self) -> Option<NsNumber> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.negativeInfinitySymbol`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "negativeInfinitySymbol", set)
-    )]
-    pub fn set_negative_infinity_symbol(&self, value: &str) {
+    /// Sets `Foundation.NumberFormatter.multiplier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "multiplier", set))]
+    pub fn set_multiplier(&self, value: Option<&NsNumber>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.positivePrefix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positivePrefix"))]
-    pub fn positive_prefix(&self) -> Option<String> {
+    /// `Foundation.NumberFormatter.formatWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatWidth"))]
+    pub fn format_width(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.positivePrefix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positivePrefix", set))]
-    pub fn set_positive_prefix(&self, value: Option<&str>) {
+    /// Sets `Foundation.NumberFormatter.formatWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatWidth", set))]
+    pub fn set_format_width(&self, value: isize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.positiveSuffix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positiveSuffix"))]
-    pub fn positive_suffix(&self) -> Option<String> {
+    /// `Foundation.NumberFormatter.paddingCharacter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paddingCharacter"))]
+    pub fn padding_character(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.positiveSuffix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positiveSuffix", set))]
-    pub fn set_positive_suffix(&self, value: Option<&str>) {
+    /// Sets `Foundation.NumberFormatter.paddingCharacter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paddingCharacter", set))]
+    pub fn set_padding_character(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.negativePrefix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativePrefix"))]
-    pub fn negative_prefix(&self) -> Option<String> {
+    /// `Foundation.NumberFormatter.paddingPosition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paddingPosition"))]
+    pub fn padding_position(&self) -> NumberFormatterPadPosition {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.negativePrefix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativePrefix", set))]
-    pub fn set_negative_prefix(&self, value: Option<&str>) {
+    /// Sets `Foundation.NumberFormatter.paddingPosition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paddingPosition", set))]
+    pub fn set_padding_position(&self, value: NumberFormatterPadPosition) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.negativeSuffix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativeSuffix"))]
-    pub fn negative_suffix(&self) -> Option<String> {
+    /// `Foundation.NumberFormatter.roundingMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "roundingMode"))]
+    pub fn rounding_mode(&self) -> NumberFormatterRoundingMode {
         match self.absent {}
     }
 }
 
 impl NumberFormatter {
-    /// Sets `Foundation.NumberFormatter.negativeSuffix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativeSuffix", set))]
-    pub fn set_negative_suffix(&self, value: Option<&str>) {
+    /// Sets `Foundation.NumberFormatter.roundingMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "roundingMode", set))]
+    pub fn set_rounding_mode(&self, value: NumberFormatterRoundingMode) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.currencyCode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencyCode"))]
-    pub fn currency_code(&self) -> Option<String> {
+    /// `Foundation.NumberFormatter.roundingIncrement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "roundingIncrement"))]
+    pub fn rounding_increment(&self) -> Option<NsNumber> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.currencyCode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencyCode", set))]
-    pub fn set_currency_code(&self, value: Option<&str>) {
+    /// Sets `Foundation.NumberFormatter.roundingIncrement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "roundingIncrement", set))]
+    pub fn set_rounding_increment(&self, value: Option<&NsNumber>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.currencySymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencySymbol"))]
-    pub fn currency_symbol(&self) -> Option<String> {
+    /// `Foundation.NumberFormatter.minimumIntegerDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumIntegerDigits"))]
+    pub fn minimum_integer_digits(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.currencySymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencySymbol", set))]
-    pub fn set_currency_symbol(&self, value: Option<&str>) {
+    /// Sets `Foundation.NumberFormatter.minimumIntegerDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumIntegerDigits", set))]
+    pub fn set_minimum_integer_digits(&self, value: isize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.internationalCurrencySymbol`.
+    /// `Foundation.NumberFormatter.maximumIntegerDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumIntegerDigits"))]
+    pub fn maximum_integer_digits(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.maximumIntegerDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumIntegerDigits", set))]
+    pub fn set_maximum_integer_digits(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.minimumFractionDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumFractionDigits"))]
+    pub fn minimum_fraction_digits(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.minimumFractionDigits`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "internationalCurrencySymbol")
+        rydshift_tool::apple(property = "minimumFractionDigits", set)
     )]
-    pub fn international_currency_symbol(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.internationalCurrencySymbol`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "internationalCurrencySymbol", set)
-    )]
-    pub fn set_international_currency_symbol(&self, value: Option<&str>) {
+    pub fn set_minimum_fraction_digits(&self, value: isize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.percentSymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentSymbol"))]
-    pub fn percent_symbol(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.percentSymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentSymbol", set))]
-    pub fn set_percent_symbol(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.perMillSymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "perMillSymbol"))]
-    pub fn per_mill_symbol(&self) -> Option<String> {
+    /// `Foundation.NumberFormatter.maximumFractionDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumFractionDigits"))]
+    pub fn maximum_fraction_digits(&self) -> isize {
         match self.absent {}
     }
 }
 
 impl NumberFormatter {
-    /// Sets `Foundation.NumberFormatter.perMillSymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "perMillSymbol", set))]
-    pub fn set_per_mill_symbol(&self, value: Option<&str>) {
+    /// Sets `Foundation.NumberFormatter.maximumFractionDigits`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "maximumFractionDigits", set)
+    )]
+    pub fn set_maximum_fraction_digits(&self, value: isize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.minusSign`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minusSign"))]
-    pub fn minus_sign(&self) -> Option<String> {
+    /// `Foundation.NumberFormatter.minimum`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimum"))]
+    pub fn minimum(&self) -> Option<NsNumber> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.minusSign`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minusSign", set))]
-    pub fn set_minus_sign(&self, value: Option<&str>) {
+    /// Sets `Foundation.NumberFormatter.minimum`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimum", set))]
+    pub fn set_minimum(&self, value: Option<&NsNumber>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.plusSign`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "plusSign"))]
-    pub fn plus_sign(&self) -> Option<String> {
+    /// `Foundation.NumberFormatter.maximum`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximum"))]
+    pub fn maximum(&self) -> Option<NsNumber> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.plusSign`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "plusSign", set))]
-    pub fn set_plus_sign(&self, value: Option<&str>) {
+    /// Sets `Foundation.NumberFormatter.maximum`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximum", set))]
+    pub fn set_maximum(&self, value: Option<&NsNumber>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.exponentSymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "exponentSymbol"))]
-    pub fn exponent_symbol(&self) -> Option<String> {
+    /// `Foundation.NumberFormatter.currencyGroupingSeparator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencyGroupingSeparator"))]
+    pub fn currency_grouping_separator(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.exponentSymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "exponentSymbol", set))]
-    pub fn set_exponent_symbol(&self, value: Option<&str>) {
+    /// Sets `Foundation.NumberFormatter.currencyGroupingSeparator`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "currencyGroupingSeparator", set)
+    )]
+    pub fn set_currency_grouping_separator(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.groupingSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupingSize"))]
-    pub fn grouping_size(&self) -> isize {
+    /// `Foundation.NumberFormatter.isLenient`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLenient"))]
+    pub fn is_lenient(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.groupingSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupingSize", set))]
-    pub fn set_grouping_size(&self, value: isize) {
+    /// Sets `Foundation.NumberFormatter.isLenient`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLenient", set))]
+    pub fn set_is_lenient(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.secondaryGroupingSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryGroupingSize"))]
-    pub fn secondary_grouping_size(&self) -> isize {
+    /// `Foundation.NumberFormatter.usesSignificantDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesSignificantDigits"))]
+    pub fn uses_significant_digits(&self) -> bool {
         match self.absent {}
     }
 }

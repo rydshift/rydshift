@@ -4,6 +4,181 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsLayoutManager {
+    /// `UIKit.NSLayoutManager.glyphRange(forBoundingRect:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "glyphRange(forBoundingRect:in:)")
+    )]
+    pub fn glyph_range_for_bounding_rect_in(
+        &self,
+        bounds: CgRect,
+        container: &NsTextContainer,
+    ) -> NsRange {
+        let _ = (bounds, container);
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.glyphRange(forBoundingRectWithoutAdditionalLayout:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "glyphRange(forBoundingRectWithoutAdditionalLayout:in:)")
+    )]
+    pub fn glyph_range_for_bounding_rect_without_additional_layout_in(
+        &self,
+        bounds: CgRect,
+        container: &NsTextContainer,
+    ) -> NsRange {
+        let _ = (bounds, container);
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.glyphIndex(for:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "glyphIndex(for:in:)"))]
+    pub fn glyph_index(&self, point: CgPoint, container: &NsTextContainer) -> isize {
+        let _ = (point, container);
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.fractionOfDistanceThroughGlyph(for:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "fractionOfDistanceThroughGlyph(for:in:)")
+    )]
+    pub fn fraction_of_distance_through_glyph(
+        &self,
+        point: CgPoint,
+        container: &NsTextContainer,
+    ) -> f64 {
+        let _ = (point, container);
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.drawBackground(forGlyphRange:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "drawBackground(forGlyphRange:at:)")
+    )]
+    pub fn draw_background(&self, glyphs_to_show: NsRange, origin: CgPoint) {
+        let _ = (glyphs_to_show, origin);
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.drawGlyphs(forGlyphRange:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "drawGlyphs(forGlyphRange:at:)")
+    )]
+    pub fn draw_glyphs(&self, glyphs_to_show: NsRange, origin: CgPoint) {
+        let _ = (glyphs_to_show, origin);
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.drawUnderline(forGlyphRange:underlineType:baselineOffset:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "drawUnderline(forGlyphRange:underlineType:baselineOffset:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)"
+        )
+    )]
+    pub fn draw_underline(
+        &self,
+        glyph_range: NsRange,
+        underline_val: NsUnderlineStyle,
+        baseline_offset: f64,
+        line_rect: CgRect,
+        line_glyph_range: NsRange,
+        container_origin: CgPoint,
+    ) {
+        let _ = (
+            glyph_range,
+            underline_val,
+            baseline_offset,
+            line_rect,
+            line_glyph_range,
+            container_origin,
+        );
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.underlineGlyphRange(_:underlineType:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "underlineGlyphRange(_:underlineType:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)"
+        )
+    )]
+    pub fn underline_glyph_range(
+        &self,
+        glyph_range: NsRange,
+        underline_val: NsUnderlineStyle,
+        line_rect: CgRect,
+        line_glyph_range: NsRange,
+        container_origin: CgPoint,
+    ) {
+        let _ = (
+            glyph_range,
+            underline_val,
+            line_rect,
+            line_glyph_range,
+            container_origin,
+        );
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.drawStrikethrough(forGlyphRange:strikethroughType:baselineOffset:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "drawStrikethrough(forGlyphRange:strikethroughType:baselineOffset:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)"
+        )
+    )]
+    pub fn draw_strikethrough(
+        &self,
+        glyph_range: NsRange,
+        strikethrough_val: NsUnderlineStyle,
+        baseline_offset: f64,
+        line_rect: CgRect,
+        line_glyph_range: NsRange,
+        container_origin: CgPoint,
+    ) {
+        let _ = (
+            glyph_range,
+            strikethrough_val,
+            baseline_offset,
+            line_rect,
+            line_glyph_range,
+            container_origin,
+        );
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.strikethroughGlyphRange(_:strikethroughType:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "strikethroughGlyphRange(_:strikethroughType:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)"
+        )
+    )]
+    pub fn strikethrough_glyph_range(
+        &self,
+        glyph_range: NsRange,
+        strikethrough_val: NsUnderlineStyle,
+        line_rect: CgRect,
+        line_glyph_range: NsRange,
+        container_origin: CgPoint,
+    ) {
+        let _ = (
+            glyph_range,
+            strikethrough_val,
+            line_rect,
+            line_glyph_range,
+            container_origin,
+        );
+        match self.absent {}
+    }
+}
+
+impl NsLayoutManager {
     /// `UIKit.NSLayoutManager.glyph(at:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "glyph(at:)"))]
     pub fn glyph(&self, glyph_index: isize) -> u16 {
@@ -71,125 +246,4 @@ impl NsLayoutManagerControlCharacterAction {
     /// `UIKit.NSLayoutManager.ControlCharacterAction.containerBreak`.
     pub const CONTAINER_BREAK: NsLayoutManagerControlCharacterAction =
         NsLayoutManagerControlCharacterAction(32);
-}
-
-/// `any UIKit.NSLayoutManagerDelegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.NSLayoutManagerDelegate")
-)]
-pub struct AnyNsLayoutManagerDelegate {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AnyNsLayoutManagerDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl AnyNsLayoutManagerDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsLayoutManagerDelegate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyNsLayoutManagerDelegate {
-    /// An object that conforms to `UIKit.NSLayoutManagerDelegate` by `value`'s impl of `NsLayoutManagerDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: NsLayoutManagerDelegate>(
-        main: MainThread,
-        value: T,
-    ) -> AnyNsLayoutManagerDelegate {
-        let _ = value;
-        main.never()
-    }
-}
-
-/// `UIKit.NSLayoutManagerDelegate`, which a type conforms to through an adapter: `AnyNsLayoutManagerDelegate::new`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(adapter = "UIKit.NSLayoutManagerDelegate")
-)]
-pub trait NsLayoutManagerDelegate: Sized + 'static {}
-
-/// `UIKit.NSLayoutManager.GlyphProperty`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.NSLayoutManager.GlyphProperty", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsLayoutManagerGlyphProperty(pub isize);
-
-impl std::ops::BitOr for NsLayoutManagerGlyphProperty {
-    type Output = NsLayoutManagerGlyphProperty;
-
-    fn bitor(self, other: NsLayoutManagerGlyphProperty) -> NsLayoutManagerGlyphProperty {
-        NsLayoutManagerGlyphProperty(self.0 | other.0)
-    }
-}
-
-impl NsLayoutManagerGlyphProperty {
-    /// `UIKit.NSLayoutManager.GlyphProperty.null`.
-    pub const NULL: NsLayoutManagerGlyphProperty = NsLayoutManagerGlyphProperty(1);
-
-    /// `UIKit.NSLayoutManager.GlyphProperty.controlCharacter`.
-    pub const CONTROL_CHARACTER: NsLayoutManagerGlyphProperty = NsLayoutManagerGlyphProperty(2);
-
-    /// `UIKit.NSLayoutManager.GlyphProperty.elastic`.
-    pub const ELASTIC: NsLayoutManagerGlyphProperty = NsLayoutManagerGlyphProperty(4);
-
-    /// `UIKit.NSLayoutManager.GlyphProperty.nonBaseCharacter`.
-    pub const NON_BASE_CHARACTER: NsLayoutManagerGlyphProperty = NsLayoutManagerGlyphProperty(8);
-}
-
-/// `UIKit.NSLayoutManager.TextLayoutOrientation`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.NSLayoutManager.TextLayoutOrientation")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsLayoutManagerTextLayoutOrientation(pub isize);
-
-impl NsLayoutManagerTextLayoutOrientation {
-    /// `UIKit.NSLayoutManager.TextLayoutOrientation.horizontal`.
-    pub const HORIZONTAL: NsLayoutManagerTextLayoutOrientation =
-        NsLayoutManagerTextLayoutOrientation(0);
-
-    /// `UIKit.NSLayoutManager.TextLayoutOrientation.vertical`.
-    pub const VERTICAL: NsLayoutManagerTextLayoutOrientation =
-        NsLayoutManagerTextLayoutOrientation(1);
-}
-
-/// `UIKit.NSLayoutXAxisAnchor`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.NSLayoutXAxisAnchor", main_actor)
-)]
-pub struct NsLayoutXAxisAnchor {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsLayoutXAxisAnchor {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsLayoutXAxisAnchor {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsLayoutXAxisAnchor) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
 }

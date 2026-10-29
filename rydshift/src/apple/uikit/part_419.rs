@@ -3,206 +3,232 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextContentType {
-    /// `UIKit.UITextContentType.location`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "location"))]
-    pub fn location(platform: Platform) -> UiTextContentType {
-        platform.never()
+impl UiTextDropProposal {
+    /// `UIKit.UITextDropProposal.dropAction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dropAction"))]
+    pub fn drop_action(&self) -> UiTextDropProposalAction {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.fullStreetAddress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fullStreetAddress"))]
-    pub fn full_street_address(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// Sets `UIKit.UITextDropProposal.dropAction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dropAction", set))]
+    pub fn set_drop_action(&self, value: UiTextDropProposalAction) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.streetAddressLine1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "streetAddressLine1"))]
-    pub fn street_address_line1(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// `UIKit.UITextDropProposal.dropProgressMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dropProgressMode"))]
+    pub fn drop_progress_mode(&self) -> UiTextDropProposalProgressMode {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.streetAddressLine2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "streetAddressLine2"))]
-    pub fn street_address_line2(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// Sets `UIKit.UITextDropProposal.dropProgressMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dropProgressMode", set))]
+    pub fn set_drop_progress_mode(&self, value: UiTextDropProposalProgressMode) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.addressCity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "addressCity"))]
-    pub fn address_city(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// `UIKit.UITextDropProposal.useFastSameViewOperations`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "useFastSameViewOperations"))]
+    pub fn use_fast_same_view_operations(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.addressState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "addressState"))]
-    pub fn address_state(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
-
-    /// `UIKit.UITextContentType.addressCityAndState`.
+    /// Sets `UIKit.UITextDropProposal.useFastSameViewOperations`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "addressCityAndState")
+        rydshift_tool::apple(property = "useFastSameViewOperations", set)
     )]
-    pub fn address_city_and_state(platform: Platform) -> UiTextContentType {
-        platform.never()
+    pub fn set_use_fast_same_view_operations(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.sublocality`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sublocality"))]
-    pub fn sublocality(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// `UIKit.UITextDropProposal.dropPerformer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dropPerformer"))]
+    pub fn drop_performer(&self) -> UiTextDropProposalPerformer {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.countryName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "countryName"))]
-    pub fn country_name(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// Sets `UIKit.UITextDropProposal.dropPerformer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dropPerformer", set))]
+    pub fn set_drop_performer(&self, value: UiTextDropProposalPerformer) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.postalCode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "postalCode"))]
-    pub fn postal_code(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// `UIKit.UITextDropProposal.init(operation:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(operation:)"))]
+    pub fn with_operation(main: MainThread, operation: UiDropOperation) -> UiTextDropProposal {
+        let _ = operation;
+        main.never()
     }
 }
 
-impl UiTextContentType {
-    /// `UIKit.UITextContentType.telephoneNumber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "telephoneNumber"))]
-    pub fn telephone_number(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
+/// `UIKit.UITextDropProposal.Action`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UITextDropProposal.Action")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTextDropProposalAction(pub usize);
 
-    /// `UIKit.UITextContentType.emailAddress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "emailAddress"))]
-    pub fn email_address(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
+impl UiTextDropProposalAction {
+    /// `UIKit.UITextDropProposal.Action.insert`.
+    pub const INSERT: UiTextDropProposalAction = UiTextDropProposalAction(0);
 
-    /// `UIKit.UITextContentType.URL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "URL"))]
-    pub fn url(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
+    /// `UIKit.UITextDropProposal.Action.replaceSelection`.
+    pub const REPLACE_SELECTION: UiTextDropProposalAction = UiTextDropProposalAction(1);
 
-    /// `UIKit.UITextContentType.creditCardNumber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "creditCardNumber"))]
-    pub fn credit_card_number(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
+    /// `UIKit.UITextDropProposal.Action.replaceAll`.
+    pub const REPLACE_ALL: UiTextDropProposalAction = UiTextDropProposalAction(2);
+}
 
-    /// `UIKit.UITextContentType.username`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "username"))]
-    pub fn username(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
+/// `UIKit.UITextDropProposal.Performer`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UITextDropProposal.Performer")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTextDropProposalPerformer(pub usize);
 
-    /// `UIKit.UITextContentType.password`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "password"))]
-    pub fn password(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
+impl UiTextDropProposalPerformer {
+    /// `UIKit.UITextDropProposal.Performer.view`.
+    pub const VIEW: UiTextDropProposalPerformer = UiTextDropProposalPerformer(0);
 
-    /// `UIKit.UITextContentType.newPassword`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "newPassword"))]
-    pub fn new_password(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
+    /// `UIKit.UITextDropProposal.Performer.delegate`.
+    pub const DELEGATE: UiTextDropProposalPerformer = UiTextDropProposalPerformer(1);
+}
 
-    /// `UIKit.UITextContentType.oneTimeCode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "oneTimeCode"))]
-    pub fn one_time_code(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
+/// `UIKit.UITextDropProposal.ProgressMode`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UITextDropProposal.ProgressMode")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTextDropProposalProgressMode(pub usize);
 
-    /// `UIKit.UITextContentType.shipmentTrackingNumber`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "shipmentTrackingNumber")
-    )]
-    pub fn shipment_tracking_number(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
+impl UiTextDropProposalProgressMode {
+    /// `UIKit.UITextDropProposal.ProgressMode.system`.
+    pub const SYSTEM: UiTextDropProposalProgressMode = UiTextDropProposalProgressMode(0);
 
-    /// `UIKit.UITextContentType.flightNumber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "flightNumber"))]
-    pub fn flight_number(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// `UIKit.UITextDropProposal.ProgressMode.custom`.
+    pub const CUSTOM: UiTextDropProposalProgressMode = UiTextDropProposalProgressMode(1);
+}
+
+/// `any UIKit.UITextDropRequest`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UITextDropRequest", main_actor)
+)]
+pub struct AnyUiTextDropRequest {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiTextDropRequest {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
     }
 }
 
-impl UiTextContentType {
-    /// `UIKit.UITextContentType.dateTime`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "dateTime"))]
-    pub fn date_time(platform: Platform) -> UiTextContentType {
-        platform.never()
+impl AnyUiTextDropRequest {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiTextDropRequest) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `any UIKit.UITextDroppable`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UITextDroppable", main_actor)
+)]
+pub struct AnyUiTextDroppable {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiTextDroppable {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiTextDroppable {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiTextDroppable) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UITextField`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UITextField", main_actor)
+)]
+pub struct UiTextField {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTextField {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiTextField {
+    /// The value as a `UIKit.UIControl`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_control(&self) -> UiControl {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.birthdate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdate"))]
-    pub fn birthdate(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// The value as a `UIKit.UIView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view(&self) -> UiView {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.birthdateDay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdateDay"))]
-    pub fn birthdate_day(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.birthdateMonth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdateMonth"))]
-    pub fn birthdate_month(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.birthdateYear`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdateYear"))]
-    pub fn birthdate_year(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// The value, where `object` is a `UIKit.UITextField`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTextField> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UITextContentType.creditCardSecurityCode`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "creditCardSecurityCode")
-    )]
-    pub fn credit_card_security_code(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
-
-    /// `UIKit.UITextContentType.creditCardName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "creditCardName"))]
-    pub fn credit_card_name(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
-
-    /// `UIKit.UITextContentType.creditCardGivenName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "creditCardGivenName")
-    )]
-    pub fn credit_card_given_name(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
-
-    /// `UIKit.UITextContentType.creditCardMiddleName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "creditCardMiddleName")
-    )]
-    pub fn credit_card_middle_name(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
-
-    /// `UIKit.UITextContentType.creditCardFamilyName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "creditCardFamilyName")
-    )]
-    pub fn credit_card_family_name(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTextField) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

@@ -4,6 +4,73 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl AccessibilitySystemRotor {
+    /// `SwiftUI.AccessibilitySystemRotor.links(visited:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "links(visited:)"))]
+    pub fn links_visited(platform: Platform, visited: bool) -> AccessibilitySystemRotor {
+        let _ = visited;
+        platform.never()
+    }
+
+    /// `SwiftUI.AccessibilitySystemRotor.links`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "links"))]
+    pub fn links(platform: Platform) -> AccessibilitySystemRotor {
+        platform.never()
+    }
+
+    /// `SwiftUI.AccessibilitySystemRotor.headings(level:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "headings(level:)"))]
+    pub fn headings_level(
+        platform: Platform,
+        level: AccessibilityHeadingLevel,
+    ) -> AccessibilitySystemRotor {
+        let _ = level;
+        platform.never()
+    }
+
+    /// `SwiftUI.AccessibilitySystemRotor.headings`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "headings"))]
+    pub fn headings(platform: Platform) -> AccessibilitySystemRotor {
+        platform.never()
+    }
+
+    /// `SwiftUI.AccessibilitySystemRotor.boldText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "boldText"))]
+    pub fn bold_text(platform: Platform) -> AccessibilitySystemRotor {
+        platform.never()
+    }
+
+    /// `SwiftUI.AccessibilitySystemRotor.italicText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "italicText"))]
+    pub fn italic_text(platform: Platform) -> AccessibilitySystemRotor {
+        platform.never()
+    }
+
+    /// `SwiftUI.AccessibilitySystemRotor.underlineText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "underlineText"))]
+    pub fn underline_text(platform: Platform) -> AccessibilitySystemRotor {
+        platform.never()
+    }
+
+    /// `SwiftUI.AccessibilitySystemRotor.misspelledWords`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "misspelledWords"))]
+    pub fn misspelled_words(platform: Platform) -> AccessibilitySystemRotor {
+        platform.never()
+    }
+
+    /// `SwiftUI.AccessibilitySystemRotor.images`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "images"))]
+    pub fn images(platform: Platform) -> AccessibilitySystemRotor {
+        platform.never()
+    }
+
+    /// `SwiftUI.AccessibilitySystemRotor.textFields`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "textFields"))]
+    pub fn text_fields(platform: Platform) -> AccessibilitySystemRotor {
+        platform.never()
+    }
+}
+
+impl AccessibilitySystemRotor {
     /// `SwiftUI.AccessibilitySystemRotor.tables`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tables"))]
     pub fn tables(platform: Platform) -> AccessibilitySystemRotor {
@@ -133,82 +200,16 @@ impl AccessibilityTechnologies {
     }
 }
 
-/// `SwiftUICore.AccessibilityTextContentType`.
+/// `SwiftUI.AccessibilityTextContentType`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.AccessibilityTextContentType")
+    rydshift_tool::apple(structure = "SwiftUI.AccessibilityTextContentType")
 )]
 pub struct AccessibilityTextContentType {
     pub(crate) absent: Absent,
 }
 
 impl Clone for AccessibilityTextContentType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl AccessibilityTextContentType {
-    /// `SwiftUICore.AccessibilityTextContentType.plain`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "plain"))]
-    pub fn plain(platform: Platform) -> AccessibilityTextContentType {
-        platform.never()
-    }
-
-    /// `SwiftUICore.AccessibilityTextContentType.console`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "console"))]
-    pub fn console(platform: Platform) -> AccessibilityTextContentType {
-        platform.never()
-    }
-
-    /// `SwiftUICore.AccessibilityTextContentType.fileSystem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileSystem"))]
-    pub fn file_system(platform: Platform) -> AccessibilityTextContentType {
-        platform.never()
-    }
-
-    /// `SwiftUICore.AccessibilityTextContentType.messaging`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "messaging"))]
-    pub fn messaging(platform: Platform) -> AccessibilityTextContentType {
-        platform.never()
-    }
-
-    /// `SwiftUICore.AccessibilityTextContentType.narrative`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "narrative"))]
-    pub fn narrative(platform: Platform) -> AccessibilityTextContentType {
-        platform.never()
-    }
-
-    /// `SwiftUICore.AccessibilityTextContentType.sourceCode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sourceCode"))]
-    pub fn source_code(platform: Platform) -> AccessibilityTextContentType {
-        platform.never()
-    }
-
-    /// `SwiftUICore.AccessibilityTextContentType.spreadsheet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "spreadsheet"))]
-    pub fn spreadsheet(platform: Platform) -> AccessibilityTextContentType {
-        platform.never()
-    }
-
-    /// `SwiftUICore.AccessibilityTextContentType.wordProcessing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "wordProcessing"))]
-    pub fn word_processing(platform: Platform) -> AccessibilityTextContentType {
-        platform.never()
-    }
-}
-
-/// `SwiftUICore.AccessibilityTraits`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.AccessibilityTraits")
-)]
-pub struct AccessibilityTraits {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AccessibilityTraits {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}

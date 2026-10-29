@@ -111,12 +111,6 @@ impl UiTableViewDiffableDataSourceReference {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewDiffableDataSourceReference.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTableViewDiffableDataSourceReference {
-        main.never()
-    }
-
     /// `UIKit.UITableViewDiffableDataSourceReference.tableView(_:numberOfRowsInSection:)`.
     #[cfg_attr(
         rydshift,
@@ -139,6 +133,114 @@ impl UiTableViewDiffableDataSourceReference {
         index_path: &IndexPath,
     ) -> UiTableViewCell {
         let _ = (table_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewDiffableDataSourceReference.numberOfSections(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "numberOfSections(in:)"))]
+    pub fn number_of_sections(&self, table_view: &UiTableView) -> isize {
+        let _ = table_view;
+        match self.absent {}
+    }
+}
+
+impl UiTableViewDiffableDataSourceReference {
+    /// `UIKit.UITableViewDiffableDataSourceReference.tableView(_:titleForHeaderInSection:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:titleForHeaderInSection:)")
+    )]
+    pub fn table_view_title_for_header_in_section(
+        &self,
+        table_view: &UiTableView,
+        section: isize,
+    ) -> Option<String> {
+        let _ = (table_view, section);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewDiffableDataSourceReference.tableView(_:titleForFooterInSection:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:titleForFooterInSection:)")
+    )]
+    pub fn table_view_title_for_footer_in_section(
+        &self,
+        table_view: &UiTableView,
+        section: isize,
+    ) -> Option<String> {
+        let _ = (table_view, section);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewDiffableDataSourceReference.tableView(_:canEditRowAt:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tableView(_:canEditRowAt:)"))]
+    pub fn table_view_can_edit_row_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) -> bool {
+        let _ = (table_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewDiffableDataSourceReference.tableView(_:canMoveRowAt:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tableView(_:canMoveRowAt:)"))]
+    pub fn table_view_can_move_row_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) -> bool {
+        let _ = (table_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewDiffableDataSourceReference.sectionIndexTitles(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sectionIndexTitles(for:)"))]
+    pub fn section_index_titles(&self, table_view: &UiTableView) -> Option<Vec<String>> {
+        let _ = table_view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewDiffableDataSourceReference.tableView(_:sectionForSectionIndexTitle:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:sectionForSectionIndexTitle:at:)")
+    )]
+    pub fn table_view_section_for_section_index_title_at(
+        &self,
+        table_view: &UiTableView,
+        title: &str,
+        index: isize,
+    ) -> isize {
+        let _ = (table_view, title, index);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewDiffableDataSourceReference.tableView(_:commit:forRowAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:commit:forRowAt:)")
+    )]
+    pub fn table_view_commit_for_row_at(
+        &self,
+        table_view: &UiTableView,
+        editing_style: UiTableViewCellEditingStyle,
+        index_path: &IndexPath,
+    ) {
+        let _ = (table_view, editing_style, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewDiffableDataSourceReference.tableView(_:moveRowAt:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tableView(_:moveRowAt:to:)"))]
+    pub fn table_view_move_row_at_to(
+        &self,
+        table_view: &UiTableView,
+        source_index_path: &IndexPath,
+        destination_index_path: &IndexPath,
+    ) {
+        let _ = (table_view, source_index_path, destination_index_path);
         match self.absent {}
     }
 }

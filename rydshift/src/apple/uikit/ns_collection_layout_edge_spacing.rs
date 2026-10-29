@@ -84,12 +84,6 @@ impl NsCollectionLayoutEdgeSpacing {
     pub fn bottom(&self) -> Option<NsCollectionLayoutSpacing> {
         match self.absent {}
     }
-
-    /// `UIKit.NSCollectionLayoutEdgeSpacing.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsCollectionLayoutEdgeSpacing {
-        main.never()
-    }
 }
 
 /// `any UIKit.NSCollectionLayoutEnvironment`.

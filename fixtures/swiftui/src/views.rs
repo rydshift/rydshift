@@ -1,14 +1,29 @@
 //! Views of the crate's, each conforming to SwiftUI's `View` itself: a body built of the
-//! platform's views and a modifier is an opaque type, `some View`, generic code over views is
-//! bounded by the protocol, and a generic view conforms where what it holds does.
+//! platform's views and modifiers is an opaque type, `some View`, generic code over views is
+//! bounded by the protocol, a generic view conforms where what it holds does, and an app is made
+//! by the platform of its scenes.
 
+use rydshift::apple::foundation::SwiftString;
 use rydshift::apple::host::{MainThread, Platform};
-
-use crate::ui::{Button, State, Text, VStack, View, padded};
+use rydshift::apple::keyed::Keyed;
+use rydshift::apple::swiftui::{
+    App, Button, HorizontalAlignment, Scene, State, Text, TextField, Toggle, VStack, View,
+    WindowGroup,
+};
 
 /// `view` with room around it, of any view.
 fn framed<V: View>(platform: Platform, view: V) -> impl View {
-    padded(view, platform, 8.0)
+    view.padding_f64(platform, 8.0)
+}
+
+/// Views one above another, at the stack's own spacing.
+fn stacked<Content: View>(platform: Platform, content: Content) -> VStack<Content> {
+    VStack::with_alignment_spacing_content(
+        platform,
+        &HorizontalAlignment::center(platform),
+        None,
+        content,
+    )
 }
 
 /// A greeting of `name`.
@@ -20,7 +35,7 @@ pub struct Greeting {
 impl View for Greeting {
     fn body(&self, main: MainThread) -> impl View {
         let _ = main;
-        framed(self.platform, Text::verbatim(self.platform, self.name))
+        framed(self.platform, Text::with_verbatim(self.platform, self.name))
     }
 }
 
@@ -37,7 +52,7 @@ impl<V: View + Copy> View for Boxed<V> {
     }
 }
 
-/// A title above its framed text, in a stack built of a pair.
+/// A title above its framed text, in a stack built of a pair, found by its identifier.
 pub struct Card {
     platform: Platform,
     title: &'static str,
@@ -46,13 +61,14 @@ pub struct Card {
 impl View for Card {
     fn body(&self, main: MainThread) -> impl View {
         let _ = main;
-        let title = Text::verbatim(self.platform, self.title);
-        let text = framed(self.platform, Text::verbatim(self.platform, "text"));
-        VStack::new(self.platform, (title, text))
+        let title = Text::with_verbatim(self.platform, self.title);
+        let text = framed(self.platform, Text::with_verbatim(self.platform, "text"));
+        stacked(self.platform, (title, text)).accessibility_identifier(self.platform, "card")
     }
 }
 
 /// Two views one after another, given as a pair, which the builder makes one view of.
+#[derive(Clone, Copy)]
 pub struct Pair {
     platform: Platform,
 }
@@ -61,8 +77,8 @@ impl View for Pair {
     fn body(&self, main: MainThread) -> impl View {
         let _ = main;
         (
-            Text::verbatim(self.platform, "first"),
-            Text::verbatim(self.platform, "second"),
+            Text::with_verbatim(self.platform, "first"),
+            Text::with_verbatim(self.platform, "second"),
         )
     }
 }
@@ -75,15 +91,99 @@ pub struct Counter {
 
 impl View for Counter {
     fn body(&self, main: MainThread) -> impl View {
-        let shown = Text::verbatim(self.platform, &format!("Count: {}", self.count.get(main)));
+        let shown = Text::with_verbatim(
+            self.platform,
+            &format!("Count: {}", self.count.wrapped_value()),
+        );
         let count = self.count.clone();
-        let label = Text::verbatim(self.platform, "Add");
-        let add = Button::new(
+        let label = Text::with_verbatim(self.platform, "Add");
+        let add = Button::with_action_label(
             main,
-            Box::new(move || count.set(main, count.get(main) + 1)),
+            Box::new(move || count.set_wrapped_value(count.wrapped_value() + 1)),
             label,
         );
-        VStack::new(self.platform, (shown, add))
+        stacked(self.platform, (shown, add))
+    }
+}
+
+/// A switch and a field SwiftUI keeps the state of, each shown beside it.
+pub struct Settings {
+    platform: Platform,
+    on: State<bool>,
+    name: State<SwiftString>,
+}
+
+impl View for Settings {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = main;
+        let platform = self.platform;
+        let switch = Toggle::with_is_on_label(
+            platform,
+            &self.on.projected_value(),
+            Text::with_verbatim(platform, "Enabled"),
+        );
+        let state =
+            Text::with_verbatim(platform, if self.on.wrapped_value() { "On" } else { "Off" });
+        let field = TextField::with_text_prompt_label(
+            platform,
+            &self.name.projected_value(),
+            None,
+            Text::with_verbatim(platform, "Name"),
+        );
+        let greeting = format!("Hello, {}", self.name.wrapped_value().text());
+        stacked(
+            platform,
+            (
+                switch,
+                state,
+                field,
+                Text::with_verbatim(platform, &greeting),
+            ),
+        )
+    }
+}
+
+/// Rows SwiftUI tells apart by their ids, where no two share one.
+pub struct Listed {
+    platform: Platform,
+    ids: &'static [i64],
+}
+
+impl View for Listed {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = main;
+        let rows = self
+            .ids
+            .iter()
+            .map(|id| Text::with_verbatim(self.platform, &format!("row {id}")))
+            .collect();
+        Keyed::new(self.platform, self.ids, rows)
+    }
+}
+
+/// An app of one window, which the platform makes as it launches.
+pub struct Launched {
+    platform: Platform,
+}
+
+impl App for Launched {
+    fn new(main: MainThread) -> Self {
+        let _ = main;
+        let Some(platform) = Platform::detect() else {
+            panic!("an app launched on no Apple platform");
+        };
+        Launched { platform }
+    }
+
+    fn body(&self, main: MainThread) -> impl Scene {
+        let _ = main;
+        WindowGroup::with_make_content_content(
+            self.platform,
+            Greeting {
+                platform: self.platform,
+                name: "app",
+            },
+        )
     }
 }
 
@@ -99,7 +199,7 @@ pub fn main() {
     println!("made the view of {}", greeting.name);
     let boxed = Boxed {
         platform,
-        inner: Text::verbatim(platform, "inside"),
+        inner: Pair { platform },
     };
     let _boxed = boxed.body(main);
     println!("made the boxed view");
@@ -114,8 +214,32 @@ pub fn main() {
     println!("made the pair");
     let counter = Counter {
         platform,
-        count: State::new(platform, 0),
+        count: State::with_initial_value(platform, 0),
     };
     let _counter = counter.body(main);
     println!("made the counter");
+    let settings = Settings {
+        platform,
+        on: State::with_initial_value(platform, false),
+        name: State::with_initial_value(platform, SwiftString::new(platform, "Ada")),
+    };
+    let _settings = settings.body(main);
+    println!(
+        "made the settings of {}",
+        settings.name.wrapped_value().text()
+    );
+    let listed = Listed {
+        platform,
+        ids: &[3, 1, 2],
+    };
+    let _listed = listed.body(main);
+    let rows = vec![
+        Text::with_verbatim(platform, "a"),
+        Text::with_verbatim(platform, "b"),
+    ];
+    let shared = Keyed::new(platform, &[1, 1], rows);
+    println!("rows sharing an id are listed: {}", shared.is_some());
+    let launched = Launched::new(main);
+    let _scene = launched.body(main);
+    println!("made the app's scene");
 }

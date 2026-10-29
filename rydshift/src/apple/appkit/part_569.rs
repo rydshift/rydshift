@@ -3,269 +3,177 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWorkspace {
-    /// `AppKit.NSWorkspace.urlForApplication(toOpen:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "urlForApplication(toOpen:)"))]
-    pub fn url_for_application_to_open(&self, url: &Url) -> Option<Url> {
-        let _ = url;
+impl NsWindowTabGroup {
+    /// `AppKit.NSWindowTabGroup.windows`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windows"))]
+    pub fn windows(&self) -> Vec<NsWindow> {
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.urlsForApplications(toOpen:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "urlsForApplications(toOpen:)")
-    )]
-    pub fn urls_for_applications_to_open(&self, url: &Url) -> Vec<Url> {
-        let _ = url;
+    /// `AppKit.NSWindowTabGroup.isOverviewVisible`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOverviewVisible"))]
+    pub fn is_overview_visible(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.frontmostApplication`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frontmostApplication"))]
-    pub fn frontmost_application(&self) -> Option<NsRunningApplication> {
+    /// Sets `AppKit.NSWindowTabGroup.isOverviewVisible`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOverviewVisible", set))]
+    pub fn set_is_overview_visible(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.menuBarOwningApplication`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuBarOwningApplication"))]
-    pub fn menu_bar_owning_application(&self) -> Option<NsRunningApplication> {
+    /// `AppKit.NSWindowTabGroup.isTabBarVisible`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTabBarVisible"))]
+    pub fn is_tab_bar_visible(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.desktopImageURL(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "desktopImageURL(for:)"))]
-    pub fn desktop_image_url(&self, screen: &NsScreen) -> Option<Url> {
-        let _ = screen;
+    /// `AppKit.NSWindowTabGroup.selectedWindow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedWindow"))]
+    pub fn selected_window(&self) -> Option<NsWindow> {
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.applicationUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "applicationUserInfoKey")
-    )]
-    pub fn application_user_info_key(platform: Platform) -> String {
-        platform.never()
+    /// Sets `AppKit.NSWindowTabGroup.selectedWindow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedWindow", set))]
+    pub fn set_selected_window(&self, value: Option<&NsWindow>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.willLaunchApplicationNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willLaunchApplicationNotification")
-    )]
-    pub fn will_launch_application_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    /// `AppKit.NSWindowTabGroup.addWindow(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addWindow(_:)"))]
+    pub fn add_window(&self, window: &NsWindow) {
+        let _ = window;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.didLaunchApplicationNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didLaunchApplicationNotification")
-    )]
-    pub fn did_launch_application_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    /// `AppKit.NSWindowTabGroup.insertWindow(_:at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertWindow(_:at:)"))]
+    pub fn insert_window(&self, window: &NsWindow, index: isize) {
+        let _ = (window, index);
+        match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.didTerminateApplicationNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didTerminateApplicationNotification")
-    )]
-    pub fn did_terminate_application_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    /// `AppKit.NSWindowTabGroup.removeWindow(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeWindow(_:)"))]
+    pub fn remove_window(&self, window: &NsWindow) {
+        let _ = window;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.didHideApplicationNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didHideApplicationNotification")
-    )]
-    pub fn did_hide_application_notification(platform: Platform) -> NsNotificationName {
+    /// `AppKit.NSWindowTabGroup.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsWindowTabGroup {
         platform.never()
     }
 }
 
-impl NsWorkspace {
-    /// `AppKit.NSWorkspace.didUnhideApplicationNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didUnhideApplicationNotification")
-    )]
-    pub fn did_unhide_application_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
+/// `AppKit.NSWindow.TabbingMode`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSWindow.TabbingMode"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWindowTabbingMode(pub isize);
 
-    /// `AppKit.NSWorkspace.didActivateApplicationNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didActivateApplicationNotification")
-    )]
-    pub fn did_activate_application_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
+impl NsWindowTabbingMode {
+    /// `AppKit.NSWindow.TabbingMode.automatic`.
+    pub const AUTOMATIC: NsWindowTabbingMode = NsWindowTabbingMode(0);
 
-    /// `AppKit.NSWorkspace.didDeactivateApplicationNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didDeactivateApplicationNotification")
-    )]
-    pub fn did_deactivate_application_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
+    /// `AppKit.NSWindow.TabbingMode.preferred`.
+    pub const PREFERRED: NsWindowTabbingMode = NsWindowTabbingMode(1);
 
-    /// `AppKit.NSWorkspace.localizedVolumeNameUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "localizedVolumeNameUserInfoKey")
-    )]
-    pub fn localized_volume_name_user_info_key(platform: Platform) -> String {
-        platform.never()
-    }
+    /// `AppKit.NSWindow.TabbingMode.disallowed`.
+    pub const DISALLOWED: NsWindowTabbingMode = NsWindowTabbingMode(2);
+}
 
-    /// `AppKit.NSWorkspace.volumeURLUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "volumeURLUserInfoKey")
-    )]
-    pub fn volume_url_user_info_key(platform: Platform) -> String {
-        platform.never()
-    }
+/// `AppKit.NSWindow.TitleVisibility`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSWindow.TitleVisibility")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWindowTitleVisibility(pub isize);
 
-    /// `AppKit.NSWorkspace.oldLocalizedVolumeNameUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "oldLocalizedVolumeNameUserInfoKey")
-    )]
-    pub fn old_localized_volume_name_user_info_key(platform: Platform) -> String {
-        platform.never()
-    }
+impl NsWindowTitleVisibility {
+    /// `AppKit.NSWindow.TitleVisibility.visible`.
+    pub const VISIBLE: NsWindowTitleVisibility = NsWindowTitleVisibility(0);
 
-    /// `AppKit.NSWorkspace.oldVolumeURLUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "oldVolumeURLUserInfoKey")
-    )]
-    pub fn old_volume_url_user_info_key(platform: Platform) -> String {
-        platform.never()
-    }
+    /// `AppKit.NSWindow.TitleVisibility.hidden`.
+    pub const HIDDEN: NsWindowTitleVisibility = NsWindowTitleVisibility(1);
+}
 
-    /// `AppKit.NSWorkspace.didMountNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didMountNotification")
-    )]
-    pub fn did_mount_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
+/// `AppKit.NSWindow.ToolbarStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSWindow.ToolbarStyle"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWindowToolbarStyle(pub isize);
 
-    /// `AppKit.NSWorkspace.didUnmountNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didUnmountNotification")
-    )]
-    pub fn did_unmount_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
+impl NsWindowToolbarStyle {
+    /// `AppKit.NSWindow.ToolbarStyle.automatic`.
+    pub const AUTOMATIC: NsWindowToolbarStyle = NsWindowToolbarStyle(0);
 
-    /// `AppKit.NSWorkspace.willUnmountNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willUnmountNotification")
-    )]
-    pub fn will_unmount_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    /// `AppKit.NSWindow.ToolbarStyle.expanded`.
+    pub const EXPANDED: NsWindowToolbarStyle = NsWindowToolbarStyle(1);
+
+    /// `AppKit.NSWindow.ToolbarStyle.preference`.
+    pub const PREFERENCE: NsWindowToolbarStyle = NsWindowToolbarStyle(2);
+
+    /// `AppKit.NSWindow.ToolbarStyle.unified`.
+    pub const UNIFIED: NsWindowToolbarStyle = NsWindowToolbarStyle(3);
+
+    /// `AppKit.NSWindow.ToolbarStyle.unifiedCompact`.
+    pub const UNIFIED_COMPACT: NsWindowToolbarStyle = NsWindowToolbarStyle(4);
+}
+
+/// `AppKit.NSWindow.UserTabbingPreference`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSWindow.UserTabbingPreference")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWindowUserTabbingPreference(pub isize);
+
+impl NsWindowUserTabbingPreference {
+    /// `AppKit.NSWindow.UserTabbingPreference.manual`.
+    pub const MANUAL: NsWindowUserTabbingPreference = NsWindowUserTabbingPreference(0);
+
+    /// `AppKit.NSWindow.UserTabbingPreference.always`.
+    pub const ALWAYS: NsWindowUserTabbingPreference = NsWindowUserTabbingPreference(1);
+
+    /// `AppKit.NSWindow.UserTabbingPreference.inFullScreen`.
+    pub const IN_FULL_SCREEN: NsWindowUserTabbingPreference = NsWindowUserTabbingPreference(2);
+}
+
+/// `AppKit.NSWorkspace`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSWorkspace"))]
+pub struct NsWorkspace {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsWorkspace {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
 }
 
 impl NsWorkspace {
-    /// `AppKit.NSWorkspace.didRenameVolumeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didRenameVolumeNotification")
-    )]
-    pub fn did_rename_volume_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.willPowerOffNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willPowerOffNotification")
-    )]
-    pub fn will_power_off_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    /// The value, where `object` is a `AppKit.NSWorkspace`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsWorkspace> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSWorkspace.willSleepNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willSleepNotification")
-    )]
-    pub fn will_sleep_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.didWakeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didWakeNotification")
-    )]
-    pub fn did_wake_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.screensDidSleepNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "screensDidSleepNotification")
-    )]
-    pub fn screens_did_sleep_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.screensDidWakeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "screensDidWakeNotification")
-    )]
-    pub fn screens_did_wake_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.sessionDidBecomeActiveNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "sessionDidBecomeActiveNotification")
-    )]
-    pub fn session_did_become_active_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.sessionDidResignActiveNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "sessionDidResignActiveNotification")
-    )]
-    pub fn session_did_resign_active_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.didChangeFileLabelsNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didChangeFileLabelsNotification")
-    )]
-    pub fn did_change_file_labels_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.activeSpaceDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "activeSpaceDidChangeNotification")
-    )]
-    pub fn active_space_did_change_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsWorkspace) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

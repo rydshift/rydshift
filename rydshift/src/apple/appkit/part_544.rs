@@ -4,209 +4,168 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsWindow {
-    /// `AppKit.NSWindow.close()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
-    pub fn close(&self) {
+    /// `AppKit.NSWindow.titlebarAccessoryViewControllers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "titlebarAccessoryViewControllers")
+    )]
+    pub fn titlebar_accessory_view_controllers(&self) -> Vec<NsTitlebarAccessoryViewController> {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isReleasedWhenClosed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isReleasedWhenClosed"))]
-    pub fn is_released_when_closed(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.isReleasedWhenClosed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isReleasedWhenClosed", set))]
-    pub fn set_is_released_when_closed(&self, value: bool) {
+    /// Sets `AppKit.NSWindow.titlebarAccessoryViewControllers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "titlebarAccessoryViewControllers", set)
+    )]
+    pub fn set_titlebar_accessory_view_controllers(
+        &self,
+        value: &[&NsTitlebarAccessoryViewController],
+    ) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.miniaturize(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "miniaturize(_:)"))]
-    pub fn miniaturize(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSWindow.addTitlebarAccessoryViewController(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "addTitlebarAccessoryViewController(_:)")
+    )]
+    pub fn add_titlebar_accessory_view_controller(
+        &self,
+        child_view_controller: &NsTitlebarAccessoryViewController,
+    ) {
+        let _ = child_view_controller;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.deminiaturize(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deminiaturize(_:)"))]
-    pub fn deminiaturize(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSWindow.insertTitlebarAccessoryViewController(_:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insertTitlebarAccessoryViewController(_:at:)")
+    )]
+    pub fn insert_titlebar_accessory_view_controller(
+        &self,
+        child_view_controller: &NsTitlebarAccessoryViewController,
+        index: isize,
+    ) {
+        let _ = (child_view_controller, index);
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isZoomed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isZoomed"))]
-    pub fn is_zoomed(&self) -> bool {
+    /// `AppKit.NSWindow.removeTitlebarAccessoryViewController(at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeTitlebarAccessoryViewController(at:)")
+    )]
+    pub fn remove_titlebar_accessory_view_controller(&self, index: isize) {
+        let _ = index;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.zoom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "zoom(_:)"))]
-    pub fn zoom(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSWindow.representedURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representedURL"))]
+    pub fn represented_url(&self) -> Option<Url> {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isMiniaturized`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMiniaturized"))]
-    pub fn is_miniaturized(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
-    pub fn background_color(&self) -> Option<NsColor> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
-    pub fn set_background_color(&self, value: Option<&NsColor>) {
+    /// Sets `AppKit.NSWindow.representedURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representedURL", set))]
+    pub fn set_represented_url(&self, value: Option<&Url>) {
         let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.representedFilename`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representedFilename"))]
+    pub fn represented_filename(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.representedFilename`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representedFilename", set))]
+    pub fn set_represented_filename(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.setTitleWithRepresentedFilename(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setTitleWithRepresentedFilename(_:)")
+    )]
+    pub fn set_title_with_represented_filename(&self, filename: &str) {
+        let _ = filename;
         match self.absent {}
     }
 }
 
 impl NsWindow {
-    /// `AppKit.NSWindow.isMovable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMovable"))]
-    pub fn is_movable(&self) -> bool {
+    /// `AppKit.NSWindow.isExcludedFromWindowsMenu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExcludedFromWindowsMenu"))]
+    pub fn is_excluded_from_windows_menu(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.isMovable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMovable", set))]
-    pub fn set_is_movable(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.isMovableByWindowBackground`.
+    /// Sets `AppKit.NSWindow.isExcludedFromWindowsMenu`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isMovableByWindowBackground")
+        rydshift_tool::apple(property = "isExcludedFromWindowsMenu", set)
     )]
-    pub fn is_movable_by_window_background(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.isMovableByWindowBackground`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isMovableByWindowBackground", set)
-    )]
-    pub fn set_is_movable_by_window_background(&self, value: bool) {
+    pub fn set_is_excluded_from_windows_menu(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.hidesOnDeactivate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesOnDeactivate"))]
-    pub fn hides_on_deactivate(&self) -> bool {
+    /// `AppKit.NSWindow.contentView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentView"))]
+    pub fn content_view(&self) -> Option<NsView> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.hidesOnDeactivate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesOnDeactivate", set))]
-    pub fn set_hides_on_deactivate(&self, value: bool) {
+    /// Sets `AppKit.NSWindow.contentView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentView", set))]
+    pub fn set_content_view(&self, value: Option<&NsView>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.canHide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canHide"))]
-    pub fn can_hide(&self) -> bool {
+    /// `AppKit.NSWindow.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsWindowDelegate> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.canHide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canHide", set))]
-    pub fn set_can_hide(&self, value: bool) {
+    /// Sets `AppKit.NSWindow.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyNsWindowDelegate>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.center()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "center()"))]
-    pub fn center(&self) {
+    /// `AppKit.NSWindow.windowNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windowNumber"))]
+    pub fn window_number(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.makeKeyAndOrderFront(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeKeyAndOrderFront(_:)"))]
-    pub fn make_key_and_order_front(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-}
-
-impl NsWindow {
-    /// `AppKit.NSWindow.orderFront(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFront(_:)"))]
-    pub fn order_front(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSWindow.styleMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "styleMask"))]
+    pub fn style_mask(&self) -> NsWindowStyleMask {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.orderBack(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderBack(_:)"))]
-    pub fn order_back(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.orderOut(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderOut(_:)"))]
-    pub fn order_out(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.order(_:relativeTo:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "order(_:relativeTo:)"))]
-    pub fn order(&self, place: NsWindowOrderingMode, other_win: isize) {
-        let _ = (place, other_win);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.orderFrontRegardless()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFrontRegardless()"))]
-    pub fn order_front_regardless(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.miniwindowImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miniwindowImage"))]
-    pub fn miniwindow_image(&self) -> Option<NsImage> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.miniwindowImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miniwindowImage", set))]
-    pub fn set_miniwindow_image(&self, value: Option<&NsImage>) {
+    /// Sets `AppKit.NSWindow.styleMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "styleMask", set))]
+    pub fn set_style_mask(&self, value: NsWindowStyleMask) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.miniwindowTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miniwindowTitle"))]
-    pub fn miniwindow_title(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.miniwindowTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miniwindowTitle", set))]
-    pub fn set_miniwindow_title(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.dockTile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dockTile"))]
-    pub fn dock_tile(&self) -> NsDockTile {
+    /// `AppKit.NSWindow.fieldEditor(_:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fieldEditor(_:for:)"))]
+    pub fn field_editor(&self, create_flag: bool, object: Option<&NsObject>) -> Option<NsText> {
+        let _ = (create_flag, object);
         match self.absent {}
     }
 }

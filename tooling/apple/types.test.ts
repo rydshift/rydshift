@@ -8,9 +8,9 @@ const STRING = named("String", "s:SS");
 const INT = named("Int", "s:Si");
 
 const handles: Record<string, Bound> = {
-	"c:objc(cs)NSString": { rust: "NsString", swift: "Foundation.NSString", handle: true, class: true },
-	"c:@S@_NSRange": { rust: "NsRange", swift: "Foundation.NSRange", handle: false, class: false },
-	"c:objc(cs)NSObject": { rust: "NsObject", swift: "ObjectiveC.NSObject", handle: true, class: true },
+	"c:objc(cs)NSString": { rust: "NsString", swift: "Foundation.NSString", handle: true, class: true, opaque: false, parameters: 0 },
+	"c:@S@_NSRange": { rust: "NsRange", swift: "Foundation.NSRange", handle: false, class: false, opaque: false, parameters: 0 },
+	"c:objc(cs)NSObject": { rust: "NsObject", swift: "ObjectiveC.NSObject", handle: true, class: true, opaque: false, parameters: 0 },
 };
 const bound = (precise: string) => handles[precise] ?? null;
 

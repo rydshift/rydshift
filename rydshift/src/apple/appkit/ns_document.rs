@@ -188,26 +188,29 @@ impl NsDocument {
     }
 
     /// `AppKit.NSDocument.fileType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileType"))]
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileType", nonisolated))]
     pub fn file_type(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// Sets `AppKit.NSDocument.fileType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileType", set))]
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "fileType", set, nonisolated)
+    )]
     pub fn set_file_type(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
     /// `AppKit.NSDocument.fileURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileURL"))]
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileURL", nonisolated))]
     pub fn file_url(&self) -> Option<Url> {
         match self.absent {}
     }
 
     /// Sets `AppKit.NSDocument.fileURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileURL", set))]
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileURL", set, nonisolated))]
     pub fn set_file_url(&self, value: Option<&Url>) {
         let _ = value;
         match self.absent {}

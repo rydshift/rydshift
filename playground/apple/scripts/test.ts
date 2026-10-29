@@ -4,7 +4,7 @@
  * pins, which swiftly installs where Xcode finds toolchains, and driven by XCUITest on the
  * destination. `scripts/transpile.ts` generates the app's project first.
  *
- * usage: deno run -A scripts/test.ts <macos | ios | catalyst>
+ * usage: deno run -A scripts/test.ts <macos | ios | catalyst | swiftui-macos | swiftui-ios | swiftui-catalyst>
  */
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -32,6 +32,9 @@ const DESTINATIONS: Readonly<Record<string, () => Promise<{ app: string; project
 	macos: async () => ({ app: "appkit", project: "AppKitPlayground", scheme: "AppKitPlayground", destination: "platform=macOS" }),
 	ios: async () => ({ app: "uikit", project: "UIKitPlayground", scheme: "UIKitPlayground", destination: `platform=iOS Simulator,name=${await simulator()}` }),
 	catalyst: async () => ({ app: "uikit", project: "UIKitPlayground", scheme: "UIKitPlayground", destination: "platform=macOS,variant=Mac Catalyst" }),
+	"swiftui-macos": async () => ({ app: "swiftui", project: "SwiftUIPlayground", scheme: "SwiftUIPlayground", destination: "platform=macOS" }),
+	"swiftui-ios": async () => ({ app: "swiftui", project: "SwiftUIPlayground", scheme: "SwiftUIPlaygroundMobile", destination: `platform=iOS Simulator,name=${await simulator()}` }),
+	"swiftui-catalyst": async () => ({ app: "swiftui", project: "SwiftUIPlayground", scheme: "SwiftUIPlaygroundMobile", destination: "platform=macOS,variant=Mac Catalyst" }),
 };
 
 const chosen = DESTINATIONS[Deno.args[0] ?? ""];

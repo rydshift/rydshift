@@ -126,12 +126,6 @@ impl UiCollectionViewDiffableDataSourceReference {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewDiffableDataSourceReference.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCollectionViewDiffableDataSourceReference {
-        main.never()
-    }
-
     /// `UIKit.UICollectionViewDiffableDataSourceReference.collectionView(_:numberOfItemsInSection:)`.
     #[cfg_attr(
         rydshift,
@@ -159,16 +153,16 @@ impl UiCollectionViewDiffableDataSourceReference {
         let _ = (collection_view, index_path);
         match self.absent {}
     }
-}
 
-impl UiCollectionViewDiffableDataSourceReference {
     /// `UIKit.UICollectionViewDiffableDataSourceReference.numberOfSections(in:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "numberOfSections(in:)"))]
     pub fn number_of_sections(&self, collection_view: &UiCollectionView) -> isize {
         let _ = collection_view;
         match self.absent {}
     }
+}
 
+impl UiCollectionViewDiffableDataSourceReference {
     /// `UIKit.UICollectionViewDiffableDataSourceReference.collectionView(_:viewForSupplementaryElementOfKind:at:)`.
     #[cfg_attr(
         rydshift,

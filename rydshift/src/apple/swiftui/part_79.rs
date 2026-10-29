@@ -3,206 +3,175 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl ProjectionTransform {
-    /// `SwiftUICore.ProjectionTransform.m11`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "m11"))]
-    pub fn m11(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.ProjectionTransform.m11`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "m11", set))]
-    pub fn set_m11(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ProjectionTransform.m12`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "m12"))]
-    pub fn m12(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.ProjectionTransform.m12`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "m12", set))]
-    pub fn set_m12(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ProjectionTransform.m13`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "m13"))]
-    pub fn m13(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.ProjectionTransform.m13`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "m13", set))]
-    pub fn set_m13(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ProjectionTransform.m21`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "m21"))]
-    pub fn m21(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.ProjectionTransform.m21`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "m21", set))]
-    pub fn set_m21(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ProjectionTransform.m22`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "m22"))]
-    pub fn m22(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.ProjectionTransform.m22`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "m22", set))]
-    pub fn set_m22(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl ProjectionTransform {
-    /// `SwiftUICore.ProjectionTransform.m23`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "m23"))]
-    pub fn m23(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.ProjectionTransform.m23`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "m23", set))]
-    pub fn set_m23(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ProjectionTransform.m31`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "m31"))]
-    pub fn m31(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.ProjectionTransform.m31`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "m31", set))]
-    pub fn set_m31(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ProjectionTransform.m32`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "m32"))]
-    pub fn m32(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.ProjectionTransform.m32`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "m32", set))]
-    pub fn set_m32(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ProjectionTransform.m33`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "m33"))]
-    pub fn m33(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.ProjectionTransform.m33`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "m33", set))]
-    pub fn set_m33(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ProjectionTransform.init()`.
+impl MenuControlGroupStyle {
+    /// `SwiftUI.MenuControlGroupStyle.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> ProjectionTransform {
+    pub fn new(platform: Platform) -> MenuControlGroupStyle {
         platform.never()
     }
 
-    /// `SwiftUICore.ProjectionTransform.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new_cg_affine_transform(
-        platform: Platform,
-        m: CgAffineTransform,
-    ) -> ProjectionTransform {
-        let _ = m;
-        platform.never()
+    /// `SwiftUI.MenuControlGroupStyle.makeBody(configuration:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeBody(configuration:)", main_actor)
+    )]
+    pub fn make_body(
+        &self,
+        main: MainThread,
+        configuration: &ControlGroupStyleConfiguration,
+    ) -> SomeView {
+        let _ = configuration;
+        main.never()
     }
 }
 
-impl ProjectionTransform {
-    /// `SwiftUICore.ProjectionTransform.isIdentity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isIdentity"))]
-    pub fn is_identity(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ProjectionTransform.isAffine`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAffine"))]
-    pub fn is_affine(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ProjectionTransform.invert()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invert()"))]
-    pub fn invert(&mut self) -> bool {
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ProjectionTransform.inverted()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "inverted()"))]
-    pub fn inverted(&self) -> ProjectionTransform {
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.ProjectionTransform.concatenating(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "concatenating(_:)"))]
-    pub fn concatenating(&self, rhs: &ProjectionTransform) -> ProjectionTransform {
-        let _ = rhs;
-        match self.absent {}
-    }
-}
-
-/// `SwiftUICore.Prominence`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "SwiftUICore.Prominence"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum Prominence {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "standard"))]
-    Standard,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "increased"))]
-    Increased,
-}
-
-/// `SwiftUI.ProminentDetailNavigationSplitViewStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.ProminentDetailNavigationSplitViewStyle")
-)]
-pub struct ProminentDetailNavigationSplitViewStyle {
+/// `SwiftUI.MenuOrder`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.MenuOrder"))]
+pub struct MenuOrder {
     pub(crate) absent: Absent,
 }
 
-impl Clone for ProminentDetailNavigationSplitViewStyle {
+impl Clone for MenuOrder {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl ProminentDetailNavigationSplitViewStyle {
-    /// `SwiftUI.ProminentDetailNavigationSplitViewStyle.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()", main_actor))]
-    pub fn new(main: MainThread) -> ProminentDetailNavigationSplitViewStyle {
-        main.never()
+impl MenuOrder {
+    /// `SwiftUI.MenuOrder.automatic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automatic"))]
+    pub fn automatic(platform: Platform) -> MenuOrder {
+        platform.never()
+    }
+
+    /// `SwiftUI.MenuOrder.fixed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fixed"))]
+    pub fn fixed(platform: Platform) -> MenuOrder {
+        platform.never()
+    }
+
+    /// `SwiftUI.MenuOrder.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.MenuOrder.priority`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "priority",
+            available = "iOS 18.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn priority(platform: Platform) -> MenuOrder {
+        platform.never()
+    }
+}
+
+/// `SwiftUI.MenuPickerStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.MenuPickerStyle"))]
+pub struct MenuPickerStyle {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for MenuPickerStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl MenuPickerStyle {
+    /// `SwiftUI.MenuPickerStyle.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> MenuPickerStyle {
+        platform.never()
+    }
+}
+
+/// `SwiftUI.MenuStyleConfiguration`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.MenuStyleConfiguration")
+)]
+pub struct MenuStyleConfiguration {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for MenuStyleConfiguration {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+/// `SwiftUI.MenuStyleConfiguration.Content`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.MenuStyleConfiguration.Content")
+)]
+pub struct MenuStyleConfigurationContent {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for MenuStyleConfigurationContent {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+/// The platform's own conformance of `SwiftUI.MenuStyleConfiguration.Content` to `SwiftUI.View`.
+impl View for MenuStyleConfigurationContent {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = self.absent;
+        main.never::<SomeView>()
+    }
+}
+
+/// `SwiftUI.MenuStyleConfiguration.Label`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.MenuStyleConfiguration.Label")
+)]
+pub struct MenuStyleConfigurationLabel {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for MenuStyleConfigurationLabel {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+/// The platform's own conformance of `SwiftUI.MenuStyleConfiguration.Label` to `SwiftUI.View`.
+impl View for MenuStyleConfigurationLabel {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = self.absent;
+        main.never::<SomeView>()
+    }
+}
+
+/// `SwiftUI.MeshGradient`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.MeshGradient"))]
+pub struct MeshGradient {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for MeshGradient {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+/// The platform's own conformance of `SwiftUI.MeshGradient` to `SwiftUI.View`.
+impl View for MeshGradient {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = self.absent;
+        main.never::<SomeView>()
     }
 }

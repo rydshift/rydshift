@@ -3,223 +3,212 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl SelectionShapeStyle {
-    /// `SwiftUI.SelectionShapeStyle.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> SelectionShapeStyle {
-        platform.never()
+impl PencilDoubleTapGestureValue {
+    /// `SwiftUI.PencilDoubleTapGestureValue.hoverPose`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hoverPose"))]
+    pub fn hover_pose(&self) -> Option<PencilHoverPose> {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.PencilDoubleTapGestureValue.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
     }
 }
 
-/// `SwiftUI.SensoryFeedback`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.SensoryFeedback"))]
-pub struct SensoryFeedback {
+/// `SwiftUI.PencilHoverPose`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.PencilHoverPose"))]
+pub struct PencilHoverPose {
     pub(crate) absent: Absent,
 }
 
-impl Clone for SensoryFeedback {
+impl Clone for PencilHoverPose {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl SensoryFeedback {
-    /// `SwiftUI.SensoryFeedback.success`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "success"))]
-    pub fn success(platform: Platform) -> SensoryFeedback {
-        platform.never()
+impl PencilHoverPose {
+    /// `SwiftUI.PencilHoverPose.location`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "location"))]
+    pub fn location(&self) -> CgPoint {
+        match self.absent {}
     }
 
-    /// `SwiftUI.SensoryFeedback.warning`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "warning"))]
-    pub fn warning(platform: Platform) -> SensoryFeedback {
-        platform.never()
+    /// `SwiftUI.PencilHoverPose.anchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "anchor"))]
+    pub fn anchor(&self) -> UnitPoint {
+        match self.absent {}
     }
 
-    /// `SwiftUI.SensoryFeedback.error`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "error"))]
-    pub fn error(platform: Platform) -> SensoryFeedback {
-        platform.never()
+    /// `SwiftUI.PencilHoverPose.zDistance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zDistance"))]
+    pub fn z_distance(&self) -> f64 {
+        match self.absent {}
     }
 
-    /// `SwiftUI.SensoryFeedback.selection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selection"))]
-    pub fn selection(platform: Platform) -> SensoryFeedback {
-        platform.never()
+    /// `SwiftUI.PencilHoverPose.altitude`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "altitude"))]
+    pub fn altitude(&self) -> Angle {
+        match self.absent {}
     }
 
-    /// `SwiftUI.SensoryFeedback.increase`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "increase"))]
-    pub fn increase(platform: Platform) -> SensoryFeedback {
-        platform.never()
+    /// `SwiftUI.PencilHoverPose.azimuth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "azimuth"))]
+    pub fn azimuth(&self) -> Angle {
+        match self.absent {}
     }
 
-    /// `SwiftUI.SensoryFeedback.decrease`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "decrease"))]
-    pub fn decrease(platform: Platform) -> SensoryFeedback {
-        platform.never()
+    /// `SwiftUI.PencilHoverPose.roll`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "roll"))]
+    pub fn roll(&self) -> Angle {
+        match self.absent {}
     }
 
-    /// `SwiftUI.SensoryFeedback.start`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "start"))]
-    pub fn start(platform: Platform) -> SensoryFeedback {
-        platform.never()
-    }
-
-    /// `SwiftUI.SensoryFeedback.stop`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "stop"))]
-    pub fn stop(platform: Platform) -> SensoryFeedback {
-        platform.never()
-    }
-
-    /// `SwiftUI.SensoryFeedback.alignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "alignment"))]
-    pub fn alignment(platform: Platform) -> SensoryFeedback {
-        platform.never()
-    }
-
-    /// `SwiftUI.SensoryFeedback.levelChange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "levelChange"))]
-    pub fn level_change(platform: Platform) -> SensoryFeedback {
-        platform.never()
+    /// `SwiftUI.PencilHoverPose.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
     }
 }
 
-impl SensoryFeedback {
-    /// `SwiftUI.SensoryFeedback.pathComplete`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pathComplete"))]
-    pub fn path_complete(platform: Platform) -> SensoryFeedback {
+/// `SwiftUI.PencilPreferredAction`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.PencilPreferredAction")
+)]
+pub struct PencilPreferredAction {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for PencilPreferredAction {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PencilPreferredAction {
+    /// `SwiftUI.PencilPreferredAction.switchEraser`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "switchEraser"))]
+    pub fn switch_eraser(platform: Platform) -> PencilPreferredAction {
         platform.never()
     }
 
-    /// `SwiftUI.SensoryFeedback.impact`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "impact"))]
-    pub fn impact(platform: Platform) -> SensoryFeedback {
+    /// `SwiftUI.PencilPreferredAction.switchPrevious`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "switchPrevious"))]
+    pub fn switch_previous(platform: Platform) -> PencilPreferredAction {
         platform.never()
     }
 
-    /// `SwiftUI.SensoryFeedback.impact(weight:intensity:)`.
+    /// `SwiftUI.PencilPreferredAction.showColorPalette`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "showColorPalette"))]
+    pub fn show_color_palette(platform: Platform) -> PencilPreferredAction {
+        platform.never()
+    }
+
+    /// `SwiftUI.PencilPreferredAction.showInkAttributes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "showInkAttributes"))]
+    pub fn show_ink_attributes(platform: Platform) -> PencilPreferredAction {
+        platform.never()
+    }
+
+    /// `SwiftUI.PencilPreferredAction.showContextualPalette`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "impact(weight:intensity:)")
+        rydshift_tool::apple(static_property = "showContextualPalette")
     )]
-    pub fn impact_weight_intensity(
+    pub fn show_contextual_palette(platform: Platform) -> PencilPreferredAction {
+        platform.never()
+    }
+
+    /// `SwiftUI.PencilPreferredAction.runSystemShortcut`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "runSystemShortcut"))]
+    pub fn run_system_shortcut(platform: Platform) -> PencilPreferredAction {
+        platform.never()
+    }
+
+    /// `SwiftUI.PencilPreferredAction.ignore`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ignore"))]
+    pub fn ignore(platform: Platform) -> PencilPreferredAction {
+        platform.never()
+    }
+
+    /// `SwiftUI.PencilPreferredAction.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+}
+
+/// `SwiftUI.PencilSqueezeGestureValue`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.PencilSqueezeGestureValue")
+)]
+pub struct PencilSqueezeGestureValue {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for PencilSqueezeGestureValue {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PencilSqueezeGestureValue {
+    /// `SwiftUI.PencilSqueezeGestureValue.hoverPose`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hoverPose"))]
+    pub fn hover_pose(&self) -> Option<PencilHoverPose> {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.PencilSqueezeGestureValue.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+}
+
+/// `SwiftUI.PeriodicTimelineSchedule`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.PeriodicTimelineSchedule")
+)]
+pub struct PeriodicTimelineSchedule {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for PeriodicTimelineSchedule {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PeriodicTimelineSchedule {
+    /// `SwiftUI.PeriodicTimelineSchedule.init(from:by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(from:by:)"))]
+    pub fn with_from_by(
         platform: Platform,
-        weight: &SensoryFeedbackWeight,
-        intensity: f64,
-    ) -> SensoryFeedback {
-        let _ = (weight, intensity);
+        start_date: &Date,
+        interval: f64,
+    ) -> PeriodicTimelineSchedule {
+        let _ = (start_date, interval);
         platform.never()
     }
 
-    /// `SwiftUI.SensoryFeedback.impact(flexibility:intensity:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "impact(flexibility:intensity:)")
-    )]
-    pub fn impact_flexibility_intensity(
-        platform: Platform,
-        flexibility: &SensoryFeedbackFlexibility,
-        intensity: f64,
-    ) -> SensoryFeedback {
-        let _ = (flexibility, intensity);
-        platform.never()
-    }
-}
-
-/// `SwiftUI.SensoryFeedback.Flexibility`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.SensoryFeedback.Flexibility")
-)]
-pub struct SensoryFeedbackFlexibility {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for SensoryFeedbackFlexibility {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `SwiftUI.PeriodicTimelineSchedule.entries(from:mode:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "entries(from:mode:)"))]
+    pub fn entries(
+        &self,
+        start_date: &Date,
+        mode: TimelineScheduleMode,
+    ) -> PeriodicTimelineScheduleEntries {
+        let _ = (start_date, mode);
         match self.absent {}
-    }
-}
-
-impl SensoryFeedbackFlexibility {
-    /// `SwiftUI.SensoryFeedback.Flexibility.rigid`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rigid"))]
-    pub fn rigid(platform: Platform) -> SensoryFeedbackFlexibility {
-        platform.never()
-    }
-
-    /// `SwiftUI.SensoryFeedback.Flexibility.solid`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "solid"))]
-    pub fn solid(platform: Platform) -> SensoryFeedbackFlexibility {
-        platform.never()
-    }
-
-    /// `SwiftUI.SensoryFeedback.Flexibility.soft`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "soft"))]
-    pub fn soft(platform: Platform) -> SensoryFeedbackFlexibility {
-        platform.never()
-    }
-}
-
-/// `SwiftUI.SensoryFeedback.Weight`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.SensoryFeedback.Weight")
-)]
-pub struct SensoryFeedbackWeight {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for SensoryFeedbackWeight {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl SensoryFeedbackWeight {
-    /// `SwiftUI.SensoryFeedback.Weight.light`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "light"))]
-    pub fn light(platform: Platform) -> SensoryFeedbackWeight {
-        platform.never()
-    }
-
-    /// `SwiftUI.SensoryFeedback.Weight.medium`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "medium"))]
-    pub fn medium(platform: Platform) -> SensoryFeedbackWeight {
-        platform.never()
-    }
-
-    /// `SwiftUI.SensoryFeedback.Weight.heavy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "heavy"))]
-    pub fn heavy(platform: Platform) -> SensoryFeedbackWeight {
-        platform.never()
-    }
-}
-
-/// `SwiftUICore.SeparatorShapeStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.SeparatorShapeStyle")
-)]
-pub struct SeparatorShapeStyle {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for SeparatorShapeStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl SeparatorShapeStyle {
-    /// `SwiftUICore.SeparatorShapeStyle.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> SeparatorShapeStyle {
-        platform.never()
     }
 }

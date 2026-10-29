@@ -3,214 +3,227 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl ShaderLibrary {
-    /// `SwiftUICore.ShaderLibrary.default`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
-    pub fn default(platform: Platform) -> ShaderLibrary {
+impl PlainTextFieldStyle {
+    /// `SwiftUI.PlainTextFieldStyle.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> PlainTextFieldStyle {
         platform.never()
-    }
-
-    /// `SwiftUICore.ShaderLibrary.bundle(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "bundle(_:)"))]
-    pub fn bundle(platform: Platform, bundle: &Bundle) -> ShaderLibrary {
-        let _ = bundle;
-        platform.never()
-    }
-
-    /// `SwiftUICore.ShaderLibrary.init(data:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(data:)"))]
-    pub fn with_data(platform: Platform, data: &[u8]) -> ShaderLibrary {
-        let _ = data;
-        platform.never()
-    }
-
-    /// `SwiftUICore.ShaderLibrary.init(url:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(url:)"))]
-    pub fn with_url(platform: Platform, url: &Url) -> ShaderLibrary {
-        let _ = url;
-        platform.never()
-    }
-
-    /// `SwiftUICore.ShaderLibrary.subscript(dynamicMember:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(subscript = "subscript(dynamicMember:)")
-    )]
-    pub fn get(&self, name: &str) -> ShaderFunction {
-        let _ = name;
-        match self.absent {}
     }
 }
 
-/// `SwiftUICore.Shader.UsageType`.
+/// `SwiftUI.PlainWindowStyle`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.Shader.UsageType")
+    rydshift_tool::apple(structure = "SwiftUI.PlainWindowStyle", available = "macOS 15.0")
 )]
-pub struct ShaderUsageType {
+pub struct PlainWindowStyle {
     pub(crate) absent: Absent,
 }
 
-impl Clone for ShaderUsageType {
+impl Clone for PlainWindowStyle {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl ShaderUsageType {
-    /// `SwiftUICore.Shader.UsageType.shapeStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shapeStyle"))]
-    pub fn shape_style(platform: Platform) -> ShaderUsageType {
-        platform.never()
-    }
-
-    /// `SwiftUICore.Shader.UsageType.colorEffect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "colorEffect"))]
-    pub fn color_effect(platform: Platform) -> ShaderUsageType {
-        platform.never()
-    }
-
-    /// `SwiftUICore.Shader.UsageType.distortionEffect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "distortionEffect"))]
-    pub fn distortion_effect(platform: Platform) -> ShaderUsageType {
-        platform.never()
-    }
-
-    /// `SwiftUICore.Shader.UsageType.layerEffect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "layerEffect"))]
-    pub fn layer_effect(platform: Platform) -> ShaderUsageType {
-        platform.never()
-    }
-
-    /// `SwiftUICore.Shader.UsageType.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-/// `SwiftUICore.ShadowStyle`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUICore.ShadowStyle"))]
-pub struct ShadowStyle {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for ShadowStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl ShadowStyle {
-    /// `SwiftUICore.ShadowStyle.drop(color:radius:x:y:)`.
+impl PlainWindowStyle {
+    /// `SwiftUI.PlainWindowStyle.init()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "drop(color:radius:x:y:)")
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
     )]
-    pub fn drop(platform: Platform, color: &Color, radius: f64, x: f64, y: f64) -> ShadowStyle {
-        let _ = (color, radius, x, y);
-        platform.never()
-    }
-
-    /// `SwiftUICore.ShadowStyle.inner(color:radius:x:y:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "inner(color:radius:x:y:)")
-    )]
-    pub fn inner(platform: Platform, color: &Color, radius: f64, x: f64, y: f64) -> ShadowStyle {
-        let _ = (color, radius, x, y);
+    pub fn new(platform: Platform) -> PlainWindowStyle {
         platform.never()
     }
 }
 
-/// `SwiftUICore.ShapeRole`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "SwiftUICore.ShapeRole"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum ShapeRole {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fill"))]
-    Fill,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "stroke"))]
-    Stroke,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "separator"))]
-    Separator,
-}
-
-/// `SwiftUI.SidebarAdaptableTabViewStyle`.
+/// `SwiftUI.PointerStyle`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.SidebarAdaptableTabViewStyle")
+    rydshift_tool::apple(structure = "SwiftUI.PointerStyle", available = "macOS 15.0")
 )]
-pub struct SidebarAdaptableTabViewStyle {
+pub struct PointerStyle {
     pub(crate) absent: Absent,
 }
 
-impl Clone for SidebarAdaptableTabViewStyle {
+impl Clone for PointerStyle {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl SidebarAdaptableTabViewStyle {
-    /// `SwiftUI.SidebarAdaptableTabViewStyle.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> SidebarAdaptableTabViewStyle {
+impl PointerStyle {
+    /// `SwiftUI.PointerStyle.default`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "default", available = "macOS 15.0")
+    )]
+    pub fn default(platform: Platform) -> PointerStyle {
+        platform.never()
+    }
+
+    /// `SwiftUI.PointerStyle.horizontalText`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "horizontalText", available = "macOS 15.0")
+    )]
+    pub fn horizontal_text(platform: Platform) -> PointerStyle {
+        platform.never()
+    }
+
+    /// `SwiftUI.PointerStyle.verticalText`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "verticalText", available = "macOS 15.0")
+    )]
+    pub fn vertical_text(platform: Platform) -> PointerStyle {
+        platform.never()
+    }
+
+    /// `SwiftUI.PointerStyle.rectSelection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "rectSelection", available = "macOS 15.0")
+    )]
+    pub fn rect_selection(platform: Platform) -> PointerStyle {
+        platform.never()
+    }
+
+    /// `SwiftUI.PointerStyle.grabIdle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "grabIdle", available = "macOS 15.0")
+    )]
+    pub fn grab_idle(platform: Platform) -> PointerStyle {
+        platform.never()
+    }
+
+    /// `SwiftUI.PointerStyle.grabActive`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "grabActive", available = "macOS 15.0")
+    )]
+    pub fn grab_active(platform: Platform) -> PointerStyle {
+        platform.never()
+    }
+
+    /// `SwiftUI.PointerStyle.link`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "link", available = "macOS 15.0")
+    )]
+    pub fn link(platform: Platform) -> PointerStyle {
+        platform.never()
+    }
+
+    /// `SwiftUI.PointerStyle.zoomIn`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "zoomIn", available = "macOS 15.0")
+    )]
+    pub fn zoom_in(platform: Platform) -> PointerStyle {
+        platform.never()
+    }
+
+    /// `SwiftUI.PointerStyle.zoomOut`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "zoomOut", available = "macOS 15.0")
+    )]
+    pub fn zoom_out(platform: Platform) -> PointerStyle {
+        platform.never()
+    }
+
+    /// `SwiftUI.PointerStyle.columnResize`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "columnResize", available = "macOS 15.0")
+    )]
+    pub fn column_resize(platform: Platform) -> PointerStyle {
         platform.never()
     }
 }
 
-/// `SwiftUI.SidebarCommands`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.SidebarCommands"))]
-pub struct SidebarCommands {
+impl PointerStyle {
+    /// `SwiftUI.PointerStyle.columnResize(directions:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "columnResize(directions:)",
+            available = "macOS 15.0"
+        )
+    )]
+    pub fn column_resize_directions(
+        platform: Platform,
+        directions: &HorizontalDirectionSet,
+    ) -> PointerStyle {
+        let _ = directions;
+        platform.never()
+    }
+
+    /// `SwiftUI.PointerStyle.rowResize`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "rowResize", available = "macOS 15.0")
+    )]
+    pub fn row_resize(platform: Platform) -> PointerStyle {
+        platform.never()
+    }
+
+    /// `SwiftUI.PointerStyle.rowResize(directions:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "rowResize(directions:)", available = "macOS 15.0")
+    )]
+    pub fn row_resize_directions(
+        platform: Platform,
+        directions: &VerticalDirectionSet,
+    ) -> PointerStyle {
+        let _ = directions;
+        platform.never()
+    }
+
+    /// `SwiftUI.PointerStyle.image(_:hotSpot:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "image(_:hotSpot:)", available = "macOS 15.0")
+    )]
+    pub fn image(platform: Platform, image: &Image, hot_spot: &UnitPoint) -> PointerStyle {
+        let _ = (image, hot_spot);
+        platform.never()
+    }
+}
+
+/// `SwiftUI.PreferredColorSchemeKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.PreferredColorSchemeKey")
+)]
+pub struct PreferredColorSchemeKey {
     pub(crate) absent: Absent,
 }
 
-impl Clone for SidebarCommands {
+impl Clone for PreferredColorSchemeKey {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl SidebarCommands {
-    /// `SwiftUI.SidebarCommands.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> SidebarCommands {
-        platform.never()
-    }
-}
-
-/// `SwiftUI.SidebarListStyle`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.SidebarListStyle"))]
-pub struct SidebarListStyle {
+/// `SwiftUI.PresentationAdaptation`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.PresentationAdaptation")
+)]
+pub struct PresentationAdaptation {
     pub(crate) absent: Absent,
 }
 
-impl Clone for SidebarListStyle {
+impl Clone for PresentationAdaptation {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
-}
-
-impl SidebarListStyle {
-    /// `SwiftUI.SidebarListStyle.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> SidebarListStyle {
-        platform.never()
-    }
-}
-
-/// `SwiftUI.SidebarRowSize`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "SwiftUI.SidebarRowSize"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum SidebarRowSize {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "small"))]
-    Small,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "medium"))]
-    Medium,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "large"))]
-    Large,
 }

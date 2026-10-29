@@ -3,215 +3,227 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl ScenePadding {
-    /// `SwiftUI.ScenePadding.minimum`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "minimum"))]
-    pub fn minimum(platform: Platform) -> ScenePadding {
+impl NsHostingSizingOptions {
+    /// `SwiftUI.NSHostingSizingOptions.rawValue`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "rawValue", available = "macOS 15.0")
+    )]
+    pub fn raw_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.NSHostingSizingOptions.init(rawValue:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(rawValue:)", available = "macOS 15.0")
+    )]
+    pub fn with_raw_value(platform: Platform, raw_value: isize) -> NsHostingSizingOptions {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `SwiftUI.NSHostingSizingOptions.minSize`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "minSize", available = "macOS 15.0")
+    )]
+    pub fn min_size(platform: Platform) -> NsHostingSizingOptions {
+        platform.never()
+    }
+
+    /// `SwiftUI.NSHostingSizingOptions.intrinsicContentSize`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "intrinsicContentSize", available = "macOS 15.0")
+    )]
+    pub fn intrinsic_content_size(platform: Platform) -> NsHostingSizingOptions {
+        platform.never()
+    }
+
+    /// `SwiftUI.NSHostingSizingOptions.maxSize`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "maxSize", available = "macOS 15.0")
+    )]
+    pub fn max_size(platform: Platform) -> NsHostingSizingOptions {
+        platform.never()
+    }
+
+    /// `SwiftUI.NSHostingSizingOptions.preferredContentSize`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "preferredContentSize", available = "macOS 15.0")
+    )]
+    pub fn preferred_content_size(platform: Platform) -> NsHostingSizingOptions {
+        platform.never()
+    }
+
+    /// `SwiftUI.NSHostingSizingOptions.standardBounds`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "standardBounds", available = "macOS 15.0")
+    )]
+    pub fn standard_bounds(platform: Platform) -> NsHostingSizingOptions {
         platform.never()
     }
 }
 
-/// `SwiftUI.ScenePhase`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "SwiftUI.ScenePhase"))]
+/// `Foundation.NSUserActivity.TypedPayloadError`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "Foundation.NSUserActivity.TypedPayloadError")
+)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum ScenePhase {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "background"))]
-    Background,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "inactive"))]
-    Inactive,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "active"))]
-    Active,
+pub enum NsUserActivityTypedPayloadError {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "invalidContent"))]
+    InvalidContent,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "encodingError"))]
+    EncodingError,
 }
 
-/// `SwiftUI.SceneRestorationBehavior`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.SceneRestorationBehavior")
-)]
-pub struct SceneRestorationBehavior {
+/// `SwiftUI.OffsetTransition`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.OffsetTransition"))]
+pub struct OffsetTransition {
     pub(crate) absent: Absent,
 }
 
-impl Clone for SceneRestorationBehavior {
+impl Clone for OffsetTransition {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl SceneRestorationBehavior {
-    /// `SwiftUI.SceneRestorationBehavior.automatic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automatic"))]
-    pub fn automatic(platform: Platform) -> SceneRestorationBehavior {
+impl OffsetTransition {
+    /// `SwiftUI.OffsetTransition.offset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "offset"))]
+    pub fn offset(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.OffsetTransition.offset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "offset", set))]
+    pub fn set_offset(&mut self, value: CgSize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.OffsetTransition.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, offset: CgSize) -> OffsetTransition {
+        let _ = offset;
         platform.never()
     }
 
-    /// `SwiftUI.SceneRestorationBehavior.disabled`.
+    /// `SwiftUI.OffsetTransition.body(content:phase:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "disabled", available = "macOS 15.0")
+        rydshift_tool::apple(method = "body(content:phase:)", main_actor)
     )]
-    pub fn disabled(platform: Platform) -> SceneRestorationBehavior {
-        platform.never()
+    pub fn body(
+        &self,
+        main: MainThread,
+        content: &PlaceholderContentView<OffsetTransition>,
+        phase: TransitionPhase,
+    ) -> SomeView {
+        let _ = (content, phase);
+        main.never()
     }
 }
 
-/// `SwiftUI.ScrollAnchorRole`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.ScrollAnchorRole"))]
-pub struct ScrollAnchorRole {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for ScrollAnchorRole {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl ScrollAnchorRole {
-    /// `SwiftUI.ScrollAnchorRole.initialOffset`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "initialOffset"))]
-    pub fn initial_offset(platform: Platform) -> ScrollAnchorRole {
-        platform.never()
-    }
-
-    /// `SwiftUI.ScrollAnchorRole.sizeChanges`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sizeChanges"))]
-    pub fn size_changes(platform: Platform) -> ScrollAnchorRole {
-        platform.never()
-    }
-
-    /// `SwiftUI.ScrollAnchorRole.alignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "alignment"))]
-    pub fn alignment(platform: Platform) -> ScrollAnchorRole {
-        platform.never()
-    }
-
-    /// `SwiftUI.ScrollAnchorRole.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-/// `SwiftUI.ScrollBounceBehavior`.
+/// `SwiftUI.OnInsertTableRowModifier`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.ScrollBounceBehavior")
+    rydshift_tool::apple(structure = "SwiftUI.OnInsertTableRowModifier")
 )]
-pub struct ScrollBounceBehavior {
+pub struct OnInsertTableRowModifier {
     pub(crate) absent: Absent,
 }
 
-impl Clone for ScrollBounceBehavior {
+impl Clone for OnInsertTableRowModifier {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl ScrollBounceBehavior {
-    /// `SwiftUI.ScrollBounceBehavior.automatic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automatic"))]
-    pub fn automatic(platform: Platform) -> ScrollBounceBehavior {
-        platform.never()
-    }
-
-    /// `SwiftUI.ScrollBounceBehavior.always`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "always"))]
-    pub fn always(platform: Platform) -> ScrollBounceBehavior {
-        platform.never()
-    }
-
-    /// `SwiftUI.ScrollBounceBehavior.basedOnSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "basedOnSize"))]
-    pub fn based_on_size(platform: Platform) -> ScrollBounceBehavior {
-        platform.never()
-    }
-}
-
-/// `SwiftUICore.ScrollContentOffsetAdjustmentBehavior`.
+/// `SwiftUI.OpacityTransition`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.ScrollContentOffsetAdjustmentBehavior")
+    rydshift_tool::apple(structure = "SwiftUI.OpacityTransition")
 )]
-pub struct ScrollContentOffsetAdjustmentBehavior {
+pub struct OpacityTransition {
     pub(crate) absent: Absent,
 }
 
-impl Clone for ScrollContentOffsetAdjustmentBehavior {
+impl Clone for OpacityTransition {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl ScrollContentOffsetAdjustmentBehavior {
-    /// `SwiftUICore.ScrollContentOffsetAdjustmentBehavior.automatic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automatic"))]
-    pub fn automatic(platform: Platform) -> ScrollContentOffsetAdjustmentBehavior {
+impl OpacityTransition {
+    /// `SwiftUI.OpacityTransition.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> OpacityTransition {
         platform.never()
     }
 
-    /// `SwiftUICore.ScrollContentOffsetAdjustmentBehavior.disabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "disabled"))]
-    pub fn disabled(platform: Platform) -> ScrollContentOffsetAdjustmentBehavior {
-        platform.never()
-    }
-}
-
-/// `SwiftUI.ScrollDismissesKeyboardMode`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUI.ScrollDismissesKeyboardMode")
-)]
-pub struct ScrollDismissesKeyboardMode {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for ScrollDismissesKeyboardMode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl ScrollDismissesKeyboardMode {
-    /// `SwiftUI.ScrollDismissesKeyboardMode.automatic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automatic"))]
-    pub fn automatic(platform: Platform) -> ScrollDismissesKeyboardMode {
-        platform.never()
-    }
-
-    /// `SwiftUI.ScrollDismissesKeyboardMode.immediately`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "immediately"))]
-    pub fn immediately(platform: Platform) -> ScrollDismissesKeyboardMode {
-        platform.never()
-    }
-
-    /// `SwiftUI.ScrollDismissesKeyboardMode.interactively`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "interactively"))]
-    pub fn interactively(platform: Platform) -> ScrollDismissesKeyboardMode {
-        platform.never()
-    }
-
-    /// `SwiftUI.ScrollDismissesKeyboardMode.never`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "never"))]
-    pub fn never_(platform: Platform) -> ScrollDismissesKeyboardMode {
-        platform.never()
-    }
-
-    /// `SwiftUI.ScrollDismissesKeyboardMode.hashValue`.
+    /// `SwiftUI.OpacityTransition.body(content:phase:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "hashValue",
-            available = "macOS 15.2, iOS 18.2, macCatalyst 18.2"
-        )
+        rydshift_tool::apple(method = "body(content:phase:)", main_actor)
     )]
-    pub fn hash_value(&self, since: SinceMacos15_2Ios18_2Catalyst18_2) -> isize {
-        let _ = since;
+    pub fn body(
+        &self,
+        main: MainThread,
+        content: &PlaceholderContentView<OpacityTransition>,
+        phase: TransitionPhase,
+    ) -> SomeView {
+        let _ = (content, phase);
+        main.never()
+    }
+
+    /// `SwiftUI.OpacityTransition.properties`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "properties", main_actor)
+    )]
+    pub fn properties(main: MainThread) -> TransitionProperties {
+        main.never()
+    }
+}
+
+/// `SwiftUI.OpenDocumentAction`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.OpenDocumentAction", available = "macOS 15.0")
+)]
+pub struct OpenDocumentAction {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for OpenDocumentAction {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+/// `SwiftUI.OpenSettingsAction`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.OpenSettingsAction", available = "macOS 15.0")
+)]
+pub struct OpenSettingsAction {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for OpenSettingsAction {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

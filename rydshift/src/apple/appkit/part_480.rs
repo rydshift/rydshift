@@ -4,157 +4,179 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsTextView {
-    /// `AppKit.NSTextView.cleanUpAfterDragOperation()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cleanUpAfterDragOperation()"))]
-    pub fn clean_up_after_drag_operation(&self) {
+    /// `AppKit.NSTextView.rulerView(_:shouldMove:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:shouldMove:)"))]
+    pub fn ruler_view_should_move(&self, ruler: &NsRulerView, marker: &NsRulerMarker) -> bool {
+        let _ = (ruler, marker);
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.selectedRanges`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedRanges"))]
-    pub fn selected_ranges(&self) -> Vec<NsValue> {
+    /// `AppKit.NSTextView.rulerView(_:shouldAdd:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:shouldAdd:)"))]
+    pub fn ruler_view_should_add(&self, ruler: &NsRulerView, marker: &NsRulerMarker) -> bool {
+        let _ = (ruler, marker);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.selectedRanges`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedRanges", set))]
-    pub fn set_selected_ranges(&self, value: &[&NsValue]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.setSelectedRanges(_:affinity:stillSelecting:)`.
+    /// `AppKit.NSTextView.rulerView(_:willMove:toLocation:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setSelectedRanges(_:affinity:stillSelecting:)")
+        rydshift_tool::apple(method = "rulerView(_:willMove:toLocation:)")
     )]
-    pub fn set_selected_ranges_affinity_still_selecting(
+    pub fn ruler_view_will_move_to_location(
         &self,
-        ranges: &[&NsValue],
-        affinity: NsSelectionAffinity,
-        still_selecting_flag: bool,
-    ) {
-        let _ = (ranges, affinity, still_selecting_flag);
+        ruler: &NsRulerView,
+        marker: &NsRulerMarker,
+        location: f64,
+    ) -> f64 {
+        let _ = (ruler, marker, location);
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.setSelectedRange(_:affinity:stillSelecting:)`.
+    /// `AppKit.NSTextView.rulerView(_:shouldRemove:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:shouldRemove:)"))]
+    pub fn ruler_view_should_remove(&self, ruler: &NsRulerView, marker: &NsRulerMarker) -> bool {
+        let _ = (ruler, marker);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.rulerView(_:willAdd:atLocation:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setSelectedRange(_:affinity:stillSelecting:)")
+        rydshift_tool::apple(method = "rulerView(_:willAdd:atLocation:)")
     )]
-    pub fn set_selected_range_affinity_still_selecting(
+    pub fn ruler_view_will_add_at_location(
         &self,
-        char_range: NsRange,
-        affinity: NsSelectionAffinity,
-        still_selecting_flag: bool,
-    ) {
-        let _ = (char_range, affinity, still_selecting_flag);
+        ruler: &NsRulerView,
+        marker: &NsRulerMarker,
+        location: f64,
+    ) -> f64 {
+        let _ = (ruler, marker, location);
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.selectionAffinity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionAffinity"))]
-    pub fn selection_affinity(&self) -> NsSelectionAffinity {
+    /// `AppKit.NSTextView.rulerView(_:handleMouseDownWith:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "rulerView(_:handleMouseDownWith:)")
+    )]
+    pub fn ruler_view_handle_mouse_down_with(&self, ruler: &NsRulerView, event: &NsEvent) {
+        let _ = (ruler, event);
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.selectionGranularity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionGranularity"))]
-    pub fn selection_granularity(&self) -> NsSelectionGranularity {
+    /// `AppKit.NSTextView.setNeedsDisplay(_:avoidAdditionalLayout:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setNeedsDisplay(_:avoidAdditionalLayout:)")
+    )]
+    pub fn set_needs_display(&self, rect: CgRect, flag: bool) {
+        let _ = (rect, flag);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.selectionGranularity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionGranularity", set))]
-    pub fn set_selection_granularity(&self, value: NsSelectionGranularity) {
-        let _ = value;
+    /// `AppKit.NSTextView.shouldDrawInsertionPoint`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldDrawInsertionPoint"))]
+    pub fn should_draw_insertion_point(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.insertionPointColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "insertionPointColor"))]
-    pub fn insertion_point_color(&self) -> Option<NsColor> {
+    /// `AppKit.NSTextView.drawInsertionPoint(in:color:turnedOn:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "drawInsertionPoint(in:color:turnedOn:)")
+    )]
+    pub fn draw_insertion_point(&self, rect: CgRect, color: &NsColor, flag: bool) {
+        let _ = (rect, color, flag);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.insertionPointColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "insertionPointColor", set))]
-    pub fn set_insertion_point_color(&self, value: Option<&NsColor>) {
-        let _ = value;
+    /// `AppKit.NSTextView.drawBackground(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawBackground(in:)"))]
+    pub fn draw_background(&self, rect: CgRect) {
+        let _ = rect;
         match self.absent {}
     }
 }
 
 impl NsTextView {
-    /// `AppKit.NSTextView.updateInsertionPointStateAndRestartTimer(_:)`.
+    /// `AppKit.NSTextView.updateRuler()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateRuler()"))]
+    pub fn update_ruler(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.updateFontPanel()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateFontPanel()"))]
+    pub fn update_font_panel(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.updateDragTypeRegistration()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "updateInsertionPointStateAndRestartTimer(_:)")
+        rydshift_tool::apple(method = "updateDragTypeRegistration()")
     )]
-    pub fn update_insertion_point_state_and_restart_timer(&self, restart_flag: bool) {
-        let _ = restart_flag;
+    pub fn update_drag_type_registration(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.displaysLinkToolTips`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displaysLinkToolTips"))]
-    pub fn displays_link_tool_tips(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.displaysLinkToolTips`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displaysLinkToolTips", set))]
-    pub fn set_displays_link_tool_tips(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.acceptsGlyphInfo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "acceptsGlyphInfo"))]
-    pub fn accepts_glyph_info(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.acceptsGlyphInfo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "acceptsGlyphInfo", set))]
-    pub fn set_accepts_glyph_info(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.usesRuler`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesRuler"))]
-    pub fn uses_ruler(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.usesRuler`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesRuler", set))]
-    pub fn set_uses_ruler(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.usesInspectorBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesInspectorBar"))]
-    pub fn uses_inspector_bar(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.usesInspectorBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesInspectorBar", set))]
-    pub fn set_uses_inspector_bar(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.isContinuousSpellCheckingEnabled`.
+    /// `AppKit.NSTextView.selectionRange(forProposedRange:granularity:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isContinuousSpellCheckingEnabled")
+        rydshift_tool::apple(method = "selectionRange(forProposedRange:granularity:)")
     )]
-    pub fn is_continuous_spell_checking_enabled(&self) -> bool {
+    pub fn selection_range(
+        &self,
+        proposed_char_range: NsRange,
+        granularity: NsSelectionGranularity,
+    ) -> NsRange {
+        let _ = (proposed_char_range, granularity);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.clicked(onLink:at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "clicked(onLink:at:)"))]
+    pub fn clicked(&self, link: &NsObject, char_index: isize) {
+        let _ = (link, char_index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.startSpeaking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startSpeaking(_:)"))]
+    pub fn start_speaking(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.stopSpeaking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stopSpeaking(_:)"))]
+    pub fn stop_speaking(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.setLayoutOrientation(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setLayoutOrientation(_:)"))]
+    pub fn set_layout_orientation(&self, orientation: NsLayoutManagerTextLayoutOrientation) {
+        let _ = orientation;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.changeLayoutOrientation(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "changeLayoutOrientation(_:)"))]
+    pub fn change_layout_orientation(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.characterIndexForInsertion(at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "characterIndexForInsertion(at:)")
+    )]
+    pub fn character_index_for_insertion(&self, point: CgPoint) -> isize {
+        let _ = point;
         match self.absent {}
     }
 }

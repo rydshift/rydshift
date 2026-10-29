@@ -3,171 +3,195 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl DragGestureValue {
-    /// `SwiftUI.DragGesture.Value.time`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "time"))]
-    pub fn time(&self) -> Date {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUI.DragGesture.Value.time`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "time", set))]
-    pub fn set_time(&mut self, value: &Date) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUI.DragGesture.Value.location`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "location"))]
-    pub fn location(&self) -> CgPoint {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUI.DragGesture.Value.location`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "location", set))]
-    pub fn set_location(&mut self, value: CgPoint) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUI.DragGesture.Value.startLocation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startLocation"))]
-    pub fn start_location(&self) -> CgPoint {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUI.DragGesture.Value.startLocation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startLocation", set))]
-    pub fn set_start_location(&mut self, value: CgPoint) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUI.DragGesture.Value.translation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "translation"))]
-    pub fn translation(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// `SwiftUI.DragGesture.Value.velocity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "velocity"))]
-    pub fn velocity(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// `SwiftUI.DragGesture.Value.predictedEndLocation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "predictedEndLocation"))]
-    pub fn predicted_end_location(&self) -> CgPoint {
-        match self.absent {}
-    }
-
-    /// `SwiftUI.DragGesture.Value.predictedEndTranslation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "predictedEndTranslation"))]
-    pub fn predicted_end_translation(&self) -> CgSize {
-        match self.absent {}
+impl<Content: View> ControlGroup<Content> {
+    /// `SwiftUI.ControlGroup.init(content:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(content:)", builder = "content")
+    )]
+    pub fn with_content(platform: Platform, content: Content) -> ControlGroup<Content> {
+        let _ = content;
+        platform.never()
     }
 }
 
-/// `SwiftUI.DropInfo`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.DropInfo"))]
-pub struct DropInfo {
+/// `SwiftUI.ControlGroupStyleConfiguration`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.ControlGroupStyleConfiguration")
+)]
+pub struct ControlGroupStyleConfiguration {
     pub(crate) absent: Absent,
 }
 
-impl Clone for DropInfo {
+impl Clone for ControlGroupStyleConfiguration {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl DropInfo {
-    /// `SwiftUI.DropInfo.location`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "location"))]
-    pub fn location(&self) -> CgPoint {
+impl ControlGroupStyleConfiguration {
+    /// `SwiftUI.ControlGroupStyleConfiguration.content`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "content"))]
+    pub fn content(&self) -> ControlGroupStyleConfigurationContent {
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ControlGroupStyleConfiguration.label`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "label"))]
+    pub fn label(&self) -> ControlGroupStyleConfigurationLabel {
         match self.absent {}
     }
 }
 
-/// `SwiftUI.DropProposal`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.DropProposal"))]
-pub struct DropProposal {
+/// `SwiftUI.ControlGroupStyleConfiguration.Content`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.ControlGroupStyleConfiguration.Content")
+)]
+pub struct ControlGroupStyleConfigurationContent {
     pub(crate) absent: Absent,
 }
 
-impl Clone for DropProposal {
+impl Clone for ControlGroupStyleConfigurationContent {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl DropProposal {
-    /// `SwiftUI.DropProposal.debugDescription`.
+/// The platform's own conformance of `SwiftUI.ControlGroupStyleConfiguration.Content` to `SwiftUI.View`.
+impl View for ControlGroupStyleConfigurationContent {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = self.absent;
+        main.never::<SomeView>()
+    }
+}
+
+/// `SwiftUI.ControlGroupStyleConfiguration.Label`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.ControlGroupStyleConfiguration.Label")
+)]
+pub struct ControlGroupStyleConfigurationLabel {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for ControlGroupStyleConfigurationLabel {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+/// The platform's own conformance of `SwiftUI.ControlGroupStyleConfiguration.Label` to `SwiftUI.View`.
+impl View for ControlGroupStyleConfigurationLabel {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = self.absent;
+        main.never::<SomeView>()
+    }
+}
+
+/// `SwiftUI.ControlSize`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "SwiftUI.ControlSize"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum ControlSize {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "mini"))]
+    Mini,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "small"))]
+    Small,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "regular"))]
+    Regular,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "large"))]
+    Large,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "extraLarge"))]
+    ExtraLarge,
+}
+
+/// `SwiftUI.DatePicker`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.DatePicker"))]
+pub struct DatePicker<Label: View> {
+    pub(crate) absent: Absent,
+    label: PhantomData<Label>,
+}
+
+impl<Label: View> Clone for DatePicker<Label> {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.label;
+        match self.absent {}
+    }
+}
+
+/// The platform's own conformance of `SwiftUI.DatePicker` to `SwiftUI.View`.
+impl<Label: View> View for DatePicker<Label> {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = (self.absent, self.label);
+        main.never::<SomeView>()
+    }
+}
+
+impl<Label: View> DatePicker<Label> {
+    /// `SwiftUI.DatePicker.init(selection:displayedComponents:label:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "debugDescription",
-            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
+            init = "init(selection:displayedComponents:label:)",
+            builder = "label"
         )
     )]
-    pub fn debug_description(&self, since: Since26_0) -> String {
-        let _ = since;
+    pub fn with_selection_displayed_components_label(
+        platform: Platform,
+        selection: &Binding<Date>,
+        displayed_components: &DatePickerComponents,
+        label: Label,
+    ) -> DatePicker<Label> {
+        let _ = (selection, displayed_components, label);
+        platform.never()
+    }
+}
+
+/// `SwiftUI.DatePickerComponents`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.DatePickerComponents")
+)]
+pub struct DatePickerComponents {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for DatePickerComponents {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-/// `SwiftUICore.DynamicTypeSize`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "SwiftUICore.DynamicTypeSize"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum DynamicTypeSize {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "xSmall"))]
-    XSmall,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "small"))]
-    Small,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "medium"))]
-    Medium,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "large"))]
-    Large,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "xLarge"))]
-    XLarge,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "xxLarge"))]
-    XxLarge,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "xxxLarge"))]
-    XxxLarge,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "accessibility1"))]
-    Accessibility1,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "accessibility2"))]
-    Accessibility2,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "accessibility3"))]
-    Accessibility3,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "accessibility4"))]
-    Accessibility4,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "accessibility5"))]
-    Accessibility5,
+impl DatePickerComponents {
+    /// `SwiftUI.DatePickerComponents.hourAndMinute`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hourAndMinute"))]
+    pub fn hour_and_minute(platform: Platform) -> DatePickerComponents {
+        platform.never()
+    }
+
+    /// `SwiftUI.DatePickerComponents.date`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "date"))]
+    pub fn date(platform: Platform) -> DatePickerComponents {
+        platform.never()
+    }
 }
 
-/// `SwiftUICore.Edge`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "SwiftUICore.Edge"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum Edge {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "top"))]
-    Top,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "leading"))]
-    Leading,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bottom"))]
-    Bottom,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "trailing"))]
-    Trailing,
-}
-
-/// `SwiftUICore.EdgeInsets`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUICore.EdgeInsets"))]
-pub struct EdgeInsets {
+/// `SwiftUI.DatePickerStyleConfiguration`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "SwiftUI.DatePickerStyleConfiguration")
+)]
+pub struct DatePickerStyleConfiguration {
     pub(crate) absent: Absent,
 }
 
-impl Clone for EdgeInsets {
+impl Clone for DatePickerStyleConfiguration {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}

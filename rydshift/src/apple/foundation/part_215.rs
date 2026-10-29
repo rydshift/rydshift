@@ -68,15 +68,6 @@ impl NsSpecifierTest {
         let _ = in_coder;
         platform.never()
     }
-
-    /// `Foundation.NSSpecifierTest.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn new(platform: Platform) -> NsSpecifierTest {
-        platform.never()
-    }
 }
 
 /// `Foundation.NSSpellServer`.
@@ -214,5 +205,15 @@ impl AnyNsSpellServerDelegate {
     pub fn identical(&self, other: &AnyNsSpellServerDelegate) -> bool {
         let _ = other;
         match self.absent {}
+    }
+}
+
+impl AnyNsSpellServerDelegate {
+    /// An object that conforms to `Foundation.NSSpellServerDelegate` by `value`'s impl of `NsSpellServerDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsSpellServerDelegate>(main: MainThread, value: T) -> AnyNsSpellServerDelegate {
+        let _ = value;
+        main.never()
     }
 }

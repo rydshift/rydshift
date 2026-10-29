@@ -206,6 +206,13 @@ impl NsLayoutXAxisAnchor {
         match self.absent {}
     }
 
+    /// `AppKit.NSLayoutXAxisAnchor.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsLayoutXAxisAnchor> {
+        let _ = coder;
+        platform.never()
+    }
+
     /// `AppKit.NSLayoutXAxisAnchor.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
     pub fn new(platform: Platform) -> NsLayoutXAxisAnchor {

@@ -40,46 +40,46 @@ impl UiScene {
     /// `UIKit.UIScene.willConnectNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "willConnectNotification")
+        rydshift_tool::apple(static_property = "willConnectNotification", nonisolated)
     )]
-    pub fn will_connect_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn will_connect_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
     /// `UIKit.UIScene.didDisconnectNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didDisconnectNotification")
+        rydshift_tool::apple(static_property = "didDisconnectNotification", nonisolated)
     )]
-    pub fn did_disconnect_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn did_disconnect_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
     /// `UIKit.UIScene.didActivateNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didActivateNotification")
+        rydshift_tool::apple(static_property = "didActivateNotification", nonisolated)
     )]
-    pub fn did_activate_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn did_activate_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
     /// `UIKit.UIScene.willDeactivateNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "willDeactivateNotification")
+        rydshift_tool::apple(static_property = "willDeactivateNotification", nonisolated)
     )]
-    pub fn will_deactivate_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn will_deactivate_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
     /// `UIKit.UIScene.willEnterForegroundNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "willEnterForegroundNotification")
+        rydshift_tool::apple(static_property = "willEnterForegroundNotification", nonisolated)
     )]
-    pub fn will_enter_foreground_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn will_enter_foreground_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 }
 
@@ -87,22 +87,16 @@ impl UiScene {
     /// `UIKit.UIScene.didEnterBackgroundNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didEnterBackgroundNotification")
+        rydshift_tool::apple(static_property = "didEnterBackgroundNotification", nonisolated)
     )]
-    pub fn did_enter_background_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn did_enter_background_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
     /// `UIKit.UIScene.pointerLockState`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "pointerLockState"))]
     pub fn pointer_lock_state(&self) -> Option<UiPointerLockState> {
         match self.absent {}
-    }
-
-    /// `UIKit.UIScene.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiScene {
-        main.never()
     }
 }
 

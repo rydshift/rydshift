@@ -4,6 +4,94 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiContentUnavailableConfiguration {
+    /// `UIKit.UIContentUnavailableConfiguration.directionalLayoutMargins`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "directionalLayoutMargins"))]
+    pub fn directional_layout_margins(&self) -> NsDirectionalEdgeInsets {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.directionalLayoutMargins`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "directionalLayoutMargins", set)
+    )]
+    pub fn set_directional_layout_margins(&mut self, value: NsDirectionalEdgeInsets) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.imageToTextPadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageToTextPadding"))]
+    pub fn image_to_text_padding(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.imageToTextPadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageToTextPadding", set))]
+    pub fn set_image_to_text_padding(&mut self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.textToSecondaryTextPadding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "textToSecondaryTextPadding")
+    )]
+    pub fn text_to_secondary_text_padding(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.textToSecondaryTextPadding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "textToSecondaryTextPadding", set)
+    )]
+    pub fn set_text_to_secondary_text_padding(&mut self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.textToButtonPadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textToButtonPadding"))]
+    pub fn text_to_button_padding(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.textToButtonPadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textToButtonPadding", set))]
+    pub fn set_text_to_button_padding(&mut self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.buttonToSecondaryButtonPadding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "buttonToSecondaryButtonPadding")
+    )]
+    pub fn button_to_secondary_button_padding(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.buttonToSecondaryButtonPadding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "buttonToSecondaryButtonPadding", set)
+    )]
+    pub fn set_button_to_secondary_button_padding(&mut self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl UiContentUnavailableConfiguration {
+    /// `UIKit.UIContentUnavailableConfiguration.background`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "background"))]
+    pub fn background(&self) -> UiBackgroundConfiguration {
+        match self.absent {}
+    }
+
     /// Sets `UIKit.UIContentUnavailableConfiguration.background`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "background", set))]
     pub fn set_background(&mut self, value: &UiBackgroundConfiguration) {
@@ -129,22 +217,6 @@ impl UiContentUnavailableConfigurationButtonProperties {
     /// `UIKit.UIContentUnavailableConfiguration.ButtonProperties.debugDescription`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
     pub fn debug_description(&self) -> String {
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIContentUnavailableConfiguration.ImageProperties`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIContentUnavailableConfiguration.ImageProperties")
-)]
-pub struct UiContentUnavailableConfigurationImageProperties {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiContentUnavailableConfigurationImageProperties {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

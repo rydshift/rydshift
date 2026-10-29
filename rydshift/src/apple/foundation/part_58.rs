@@ -47,12 +47,6 @@ impl Dimension {
         let _ = coder;
         platform.never()
     }
-
-    /// `Foundation.Dimension.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> Dimension {
-        platform.never()
-    }
 }
 
 /// `Foundation.DistributedNotificationCenter`.

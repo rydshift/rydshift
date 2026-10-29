@@ -3,210 +3,191 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Transaction {
-    /// `SwiftUICore.Transaction.dismissBehavior`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "dismissBehavior", module = "SwiftUI")
-    )]
-    pub fn dismiss_behavior(&self) -> DismissBehavior {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.Transaction.dismissBehavior`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "dismissBehavior", set, module = "SwiftUI")
-    )]
-    pub fn set_dismiss_behavior(&mut self, value: &DismissBehavior) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.Transaction.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> Transaction {
+impl ShaderArgument {
+    /// `SwiftUI.Shader.Argument.float2(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "float2(_:)"))]
+    pub fn float2_cg_point(platform: Platform, point: CgPoint) -> ShaderArgument {
+        let _ = point;
         platform.never()
     }
 
-    /// `SwiftUICore.Transaction.isContinuous`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isContinuous"))]
-    pub fn is_continuous(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.Transaction.isContinuous`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isContinuous", set))]
-    pub fn set_is_continuous(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.Transaction.scrollTargetAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollTargetAnchor"))]
-    pub fn scroll_target_anchor(&self) -> Option<UnitPoint> {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.Transaction.scrollTargetAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollTargetAnchor", set))]
-    pub fn set_scroll_target_anchor(&mut self, value: Option<&UnitPoint>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.Transaction.scrollPositionUpdatePreservesVelocity`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "scrollPositionUpdatePreservesVelocity")
-    )]
-    pub fn scroll_position_update_preserves_velocity(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `SwiftUICore.Transaction.scrollPositionUpdatePreservesVelocity`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "scrollPositionUpdatePreservesVelocity", set)
-    )]
-    pub fn set_scroll_position_update_preserves_velocity(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.Transaction.scrollContentOffsetAdjustmentBehavior`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "scrollContentOffsetAdjustmentBehavior")
-    )]
-    pub fn scroll_content_offset_adjustment_behavior(
-        &self,
-    ) -> ScrollContentOffsetAdjustmentBehavior {
-        match self.absent {}
-    }
-}
-
-impl Transaction {
-    /// Sets `SwiftUICore.Transaction.scrollContentOffsetAdjustmentBehavior`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "scrollContentOffsetAdjustmentBehavior", set)
-    )]
-    pub fn set_scroll_content_offset_adjustment_behavior(
-        &mut self,
-        value: &ScrollContentOffsetAdjustmentBehavior,
-    ) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `SwiftUICore.Transaction.init(animation:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(animation:)"))]
-    pub fn with_animation(platform: Platform, animation: Option<&Animation>) -> Transaction {
-        let _ = animation;
+    /// `SwiftUI.Shader.Argument.float2(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "float2(_:)"))]
+    pub fn float2_cg_size(platform: Platform, size: CgSize) -> ShaderArgument {
+        let _ = size;
         platform.never()
     }
 
-    /// `SwiftUICore.Transaction.animation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animation"))]
-    pub fn animation(&self) -> Option<Animation> {
-        match self.absent {}
+    /// `SwiftUI.Shader.Argument.float2(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "float2(_:)"))]
+    pub fn float2_cg_vector(platform: Platform, vector: CgVector) -> ShaderArgument {
+        let _ = vector;
+        platform.never()
     }
 
-    /// Sets `SwiftUICore.Transaction.animation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animation", set))]
-    pub fn set_animation(&mut self, value: Option<&Animation>) {
-        let _ = value;
-        match self.absent {}
+    /// `SwiftUI.Shader.Argument.floatArray(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "floatArray(_:)"))]
+    pub fn float_array(platform: Platform, array: &[f32]) -> ShaderArgument {
+        let _ = array;
+        platform.never()
     }
 
-    /// `SwiftUICore.Transaction.disablesAnimations`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "disablesAnimations"))]
-    pub fn disables_animations(&self) -> bool {
-        match self.absent {}
+    /// `SwiftUI.Shader.Argument.boundingRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "boundingRect"))]
+    pub fn bounding_rect(platform: Platform) -> ShaderArgument {
+        platform.never()
     }
 
-    /// Sets `SwiftUICore.Transaction.disablesAnimations`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "disablesAnimations", set))]
-    pub fn set_disables_animations(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `SwiftUI.Shader.Argument.color(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "color(_:)"))]
+    pub fn color(platform: Platform, color: &Color) -> ShaderArgument {
+        let _ = color;
+        platform.never()
     }
 
-    /// `SwiftUICore.Transaction.tracksVelocity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tracksVelocity"))]
-    pub fn tracks_velocity(&self) -> bool {
-        match self.absent {}
+    /// `SwiftUI.Shader.Argument.colorArray(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "colorArray(_:)"))]
+    pub fn color_array(platform: Platform, array: &[&Color]) -> ShaderArgument {
+        let _ = array;
+        platform.never()
     }
 
-    /// Sets `SwiftUICore.Transaction.tracksVelocity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tracksVelocity", set))]
-    pub fn set_tracks_velocity(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `SwiftUI.Shader.Argument.image(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "image(_:)"))]
+    pub fn image(platform: Platform, image: &Image) -> ShaderArgument {
+        let _ = image;
+        platform.never()
+    }
+
+    /// `SwiftUI.Shader.Argument.data(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "data(_:)"))]
+    pub fn data(platform: Platform, data: &[u8]) -> ShaderArgument {
+        let _ = data;
+        platform.never()
     }
 }
 
-/// `SwiftUICore.TransitionPhase`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "SwiftUICore.TransitionPhase"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum TransitionPhase {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "willAppear"))]
-    WillAppear,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "identity"))]
-    Identity,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "didDisappear"))]
-    DidDisappear,
-}
-
-/// `SwiftUICore.TransitionProperties`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.TransitionProperties")
-)]
-pub struct TransitionProperties {
+/// `SwiftUI.ShaderFunction`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.ShaderFunction"))]
+pub struct ShaderFunction {
     pub(crate) absent: Absent,
 }
 
-impl Clone for TransitionProperties {
+impl Clone for ShaderFunction {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl TransitionProperties {
-    /// `SwiftUICore.TransitionProperties.init(hasMotion:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(hasMotion:)"))]
-    pub fn with_has_motion(platform: Platform, has_motion: bool) -> TransitionProperties {
-        let _ = has_motion;
-        platform.never()
-    }
-
-    /// `SwiftUICore.TransitionProperties.hasMotion`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasMotion"))]
-    pub fn has_motion(&self) -> bool {
+impl ShaderFunction {
+    /// `SwiftUI.ShaderFunction.library`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "library"))]
+    pub fn library(&self) -> ShaderLibrary {
         match self.absent {}
     }
 
-    /// Sets `SwiftUICore.TransitionProperties.hasMotion`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasMotion", set))]
-    pub fn set_has_motion(&mut self, value: bool) {
+    /// Sets `SwiftUI.ShaderFunction.library`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "library", set))]
+    pub fn set_library(&mut self, value: &ShaderLibrary) {
         let _ = value;
         match self.absent {}
     }
+
+    /// `SwiftUI.ShaderFunction.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
+    pub fn name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `SwiftUI.ShaderFunction.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name", set))]
+    pub fn set_name(&mut self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `SwiftUI.ShaderFunction.init(library:name:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(library:name:)"))]
+    pub fn with_library_name(
+        platform: Platform,
+        library: &ShaderLibrary,
+        name: &str,
+    ) -> ShaderFunction {
+        let _ = (library, name);
+        platform.never()
+    }
+
+    /// `SwiftUI.ShaderFunction.dynamicallyCall(withArguments:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "dynamicallyCall(withArguments:)")
+    )]
+    pub fn dynamically_call(&self, args: &[&ShaderArgument]) -> Shader {
+        let _ = args;
+        match self.absent {}
+    }
 }
 
-/// `SwiftUICore.TypesettingLanguage`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "SwiftUICore.TypesettingLanguage")
-)]
-pub struct TypesettingLanguage {
+/// `SwiftUI.ShaderLibrary`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.ShaderLibrary"))]
+pub struct ShaderLibrary {
     pub(crate) absent: Absent,
 }
 
-impl Clone for TypesettingLanguage {
+impl Clone for ShaderLibrary {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl ShaderLibrary {
+    /// `SwiftUI.ShaderLibrary.default`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
+    pub fn default(platform: Platform) -> ShaderLibrary {
+        platform.never()
+    }
+
+    /// `SwiftUI.ShaderLibrary.bundle(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "bundle(_:)"))]
+    pub fn bundle(platform: Platform, bundle: &Bundle) -> ShaderLibrary {
+        let _ = bundle;
+        platform.never()
+    }
+
+    /// `SwiftUI.ShaderLibrary.init(data:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(data:)"))]
+    pub fn with_data(platform: Platform, data: &[u8]) -> ShaderLibrary {
+        let _ = data;
+        platform.never()
+    }
+
+    /// `SwiftUI.ShaderLibrary.init(url:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(url:)"))]
+    pub fn with_url(platform: Platform, url: &Url) -> ShaderLibrary {
+        let _ = url;
+        platform.never()
+    }
+
+    /// `SwiftUI.ShaderLibrary.subscript(dynamicMember:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(subscript = "subscript(dynamicMember:)")
+    )]
+    pub fn get(&self, name: &str) -> ShaderFunction {
+        let _ = name;
+        match self.absent {}
+    }
+}
+
+/// `SwiftUI.Shader.UsageType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.Shader.UsageType"))]
+pub struct ShaderUsageType {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for ShaderUsageType {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}

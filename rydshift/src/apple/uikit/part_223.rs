@@ -3,44 +3,176 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiImageOrientation {
-    /// `UIKit.UIImage.Orientation.up`.
-    pub const UP: UiImageOrientation = UiImageOrientation(0);
+impl UiImagePickerController {
+    /// Sets `UIKit.UIImagePickerController.cameraViewTransform`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cameraViewTransform", set))]
+    pub fn set_camera_view_transform(&self, value: CgAffineTransform) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `UIKit.UIImage.Orientation.down`.
-    pub const DOWN: UiImageOrientation = UiImageOrientation(1);
+    /// `UIKit.UIImagePickerController.takePicture()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takePicture()"))]
+    pub fn take_picture(&self) {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIImage.Orientation.left`.
-    pub const LEFT: UiImageOrientation = UiImageOrientation(2);
+    /// `UIKit.UIImagePickerController.startVideoCapture()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startVideoCapture()"))]
+    pub fn start_video_capture(&self) -> bool {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIImage.Orientation.right`.
-    pub const RIGHT: UiImageOrientation = UiImageOrientation(3);
+    /// `UIKit.UIImagePickerController.stopVideoCapture()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stopVideoCapture()"))]
+    pub fn stop_video_capture(&self) {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIImage.Orientation.upMirrored`.
-    pub const UP_MIRRORED: UiImageOrientation = UiImageOrientation(4);
+    /// `UIKit.UIImagePickerController.cameraCaptureMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cameraCaptureMode"))]
+    pub fn camera_capture_mode(&self) -> UiImagePickerControllerCameraCaptureMode {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIImage.Orientation.downMirrored`.
-    pub const DOWN_MIRRORED: UiImageOrientation = UiImageOrientation(5);
+    /// Sets `UIKit.UIImagePickerController.cameraCaptureMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cameraCaptureMode", set))]
+    pub fn set_camera_capture_mode(&self, value: UiImagePickerControllerCameraCaptureMode) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `UIKit.UIImage.Orientation.leftMirrored`.
-    pub const LEFT_MIRRORED: UiImageOrientation = UiImageOrientation(6);
+    /// `UIKit.UIImagePickerController.cameraDevice`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cameraDevice"))]
+    pub fn camera_device(&self) -> UiImagePickerControllerCameraDevice {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIImage.Orientation.rightMirrored`.
-    pub const RIGHT_MIRRORED: UiImageOrientation = UiImageOrientation(7);
+    /// Sets `UIKit.UIImagePickerController.cameraDevice`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cameraDevice", set))]
+    pub fn set_camera_device(&self, value: UiImagePickerControllerCameraDevice) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImagePickerController.cameraFlashMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cameraFlashMode"))]
+    pub fn camera_flash_mode(&self) -> UiImagePickerControllerCameraFlashMode {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIImagePickerController.cameraFlashMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cameraFlashMode", set))]
+    pub fn set_camera_flash_mode(&self, value: UiImagePickerControllerCameraFlashMode) {
+        let _ = value;
+        match self.absent {}
+    }
 }
 
-/// `UIKit.UIImagePickerController`.
+impl UiImagePickerController {
+    /// `UIKit.UIImagePickerController.init(rootViewController:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rootViewController:)"))]
+    pub fn with_root_view_controller(
+        main: MainThread,
+        root_view_controller: &UiViewController,
+    ) -> UiImagePickerController {
+        let _ = root_view_controller;
+        main.never()
+    }
+
+    /// `UIKit.UIImagePickerController.init(nibName:bundle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
+    pub fn with_nib_name_bundle(
+        main: MainThread,
+        nib_name_or_nil: Option<&str>,
+        nib_bundle_or_nil: Option<&Bundle>,
+    ) -> UiImagePickerController {
+        let _ = (nib_name_or_nil, nib_bundle_or_nil);
+        main.never()
+    }
+
+    /// `UIKit.UIImagePickerController.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, a_decoder: &NsCoder) -> Option<UiImagePickerController> {
+        let _ = a_decoder;
+        main.never()
+    }
+
+    /// `UIKit.UIImagePickerController.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiImagePickerController {
+        main.never()
+    }
+}
+
+/// `UIKit.UIImagePickerController.CameraCaptureMode`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIImagePickerController", main_actor)
+    rydshift_tool::apple(raw = "UIKit.UIImagePickerController.CameraCaptureMode")
 )]
-pub struct UiImagePickerController {
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiImagePickerControllerCameraCaptureMode(pub isize);
+
+impl UiImagePickerControllerCameraCaptureMode {
+    /// `UIKit.UIImagePickerController.CameraCaptureMode.photo`.
+    pub const PHOTO: UiImagePickerControllerCameraCaptureMode =
+        UiImagePickerControllerCameraCaptureMode(0);
+
+    /// `UIKit.UIImagePickerController.CameraCaptureMode.video`.
+    pub const VIDEO: UiImagePickerControllerCameraCaptureMode =
+        UiImagePickerControllerCameraCaptureMode(1);
+}
+
+/// `UIKit.UIImagePickerController.CameraDevice`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UIImagePickerController.CameraDevice")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiImagePickerControllerCameraDevice(pub isize);
+
+impl UiImagePickerControllerCameraDevice {
+    /// `UIKit.UIImagePickerController.CameraDevice.rear`.
+    pub const REAR: UiImagePickerControllerCameraDevice = UiImagePickerControllerCameraDevice(0);
+
+    /// `UIKit.UIImagePickerController.CameraDevice.front`.
+    pub const FRONT: UiImagePickerControllerCameraDevice = UiImagePickerControllerCameraDevice(1);
+}
+
+/// `UIKit.UIImagePickerController.CameraFlashMode`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UIImagePickerController.CameraFlashMode")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiImagePickerControllerCameraFlashMode(pub isize);
+
+impl UiImagePickerControllerCameraFlashMode {
+    /// `UIKit.UIImagePickerController.CameraFlashMode.off`.
+    pub const OFF: UiImagePickerControllerCameraFlashMode =
+        UiImagePickerControllerCameraFlashMode(-1);
+
+    /// `UIKit.UIImagePickerController.CameraFlashMode.auto`.
+    pub const AUTO: UiImagePickerControllerCameraFlashMode =
+        UiImagePickerControllerCameraFlashMode(0);
+
+    /// `UIKit.UIImagePickerController.CameraFlashMode.on`.
+    pub const ON: UiImagePickerControllerCameraFlashMode =
+        UiImagePickerControllerCameraFlashMode(1);
+}
+
+/// `any UIKit.UIImagePickerControllerDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIImagePickerControllerDelegate", main_actor)
+)]
+pub struct AnyUiImagePickerControllerDelegate {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiImagePickerController {
+impl Clone for AnyUiImagePickerControllerDelegate {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -48,141 +180,24 @@ impl Clone for UiImagePickerController {
     }
 }
 
-impl UiImagePickerController {
-    /// The value as a `UIKit.UINavigationController`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_navigation_controller(&self) -> UiNavigationController {
-        match self.absent {}
-    }
-
-    /// The value as a `UIKit.UIViewController`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view_controller(&self) -> UiViewController {
-        match self.absent {}
-    }
-
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIImagePickerController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiImagePickerController> {
-        let _ = object;
-        None
-    }
-
+impl AnyUiImagePickerControllerDelegate {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiImagePickerController) -> bool {
+    pub fn identical(&self, other: &AnyUiImagePickerControllerDelegate) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiImagePickerController {
-    /// `UIKit.UIImagePickerController.isSourceTypeAvailable(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "isSourceTypeAvailable(_:)")
-    )]
-    pub fn is_source_type_available(
+impl AnyUiImagePickerControllerDelegate {
+    /// An object that conforms to `UIKit.UIImagePickerControllerDelegate` by `value`'s impl of `UiImagePickerControllerDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiImagePickerControllerDelegate>(
         main: MainThread,
-        source_type: UiImagePickerControllerSourceType,
-    ) -> bool {
-        let _ = source_type;
-        main.never()
-    }
-
-    /// `UIKit.UIImagePickerController.availableMediaTypes(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "availableMediaTypes(for:)")
-    )]
-    pub fn available_media_types(
-        main: MainThread,
-        source_type: UiImagePickerControllerSourceType,
-    ) -> Option<Vec<String>> {
-        let _ = source_type;
-        main.never()
-    }
-
-    /// `UIKit.UIImagePickerController.isCameraDeviceAvailable(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "isCameraDeviceAvailable(_:)")
-    )]
-    pub fn is_camera_device_available(
-        main: MainThread,
-        camera_device: UiImagePickerControllerCameraDevice,
-    ) -> bool {
-        let _ = camera_device;
-        main.never()
-    }
-
-    /// `UIKit.UIImagePickerController.isFlashAvailable(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "isFlashAvailable(for:)")
-    )]
-    pub fn is_flash_available(
-        main: MainThread,
-        camera_device: UiImagePickerControllerCameraDevice,
-    ) -> bool {
-        let _ = camera_device;
-        main.never()
-    }
-
-    /// `UIKit.UIImagePickerController.availableCaptureModes(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "availableCaptureModes(for:)")
-    )]
-    pub fn available_capture_modes(
-        main: MainThread,
-        camera_device: UiImagePickerControllerCameraDevice,
-    ) -> Option<Vec<NsNumber>> {
-        let _ = camera_device;
-        main.never()
-    }
-
-    /// `UIKit.UIImagePickerController.sourceType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sourceType"))]
-    pub fn source_type(&self) -> UiImagePickerControllerSourceType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIImagePickerController.sourceType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sourceType", set))]
-    pub fn set_source_type(&self, value: UiImagePickerControllerSourceType) {
+        value: T,
+    ) -> AnyUiImagePickerControllerDelegate {
         let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImagePickerController.mediaTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mediaTypes"))]
-    pub fn media_types(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIImagePickerController.mediaTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mediaTypes", set))]
-    pub fn set_media_types(&self, value: &[&str]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImagePickerController.allowsEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsEditing"))]
-    pub fn allows_editing(&self) -> bool {
-        match self.absent {}
+        main.never()
     }
 }

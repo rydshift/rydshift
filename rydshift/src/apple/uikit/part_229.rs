@@ -3,193 +3,123 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiImageView {
-    /// `UIKit.UIImageView.isHighlighted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted"))]
-    pub fn is_highlighted(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIImageView.isHighlighted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted", set))]
-    pub fn set_is_highlighted(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImageView.animationImages`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationImages"))]
-    pub fn animation_images(&self) -> Option<Vec<UiImage>> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIImageView.animationImages`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationImages", set))]
-    pub fn set_animation_images(&self, value: Option<&[&UiImage]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImageView.highlightedAnimationImages`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "highlightedAnimationImages")
-    )]
-    pub fn highlighted_animation_images(&self) -> Option<Vec<UiImage>> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIImageView.highlightedAnimationImages`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "highlightedAnimationImages", set)
-    )]
-    pub fn set_highlighted_animation_images(&self, value: Option<&[&UiImage]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImageView.animationDuration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationDuration"))]
-    pub fn animation_duration(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIImageView.animationDuration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationDuration", set))]
-    pub fn set_animation_duration(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImageView.animationRepeatCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationRepeatCount"))]
-    pub fn animation_repeat_count(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIImageView.animationRepeatCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationRepeatCount", set))]
-    pub fn set_animation_repeat_count(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl UiImageView {
-    /// `UIKit.UIImageView.tintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
-    pub fn tint_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIImageView.tintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
-    pub fn set_tint_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImageView.startAnimating()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startAnimating()"))]
-    pub fn start_animating(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImageView.stopAnimating()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stopAnimating()"))]
-    pub fn stop_animating(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImageView.isAnimating`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAnimating"))]
-    pub fn is_animating(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImageView.preferredImageDynamicRange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredImageDynamicRange")
-    )]
-    pub fn preferred_image_dynamic_range(&self) -> UiImageDynamicRange {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIImageView.preferredImageDynamicRange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredImageDynamicRange", set)
-    )]
-    pub fn set_preferred_image_dynamic_range(&self, value: UiImageDynamicRange) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImageView.imageDynamicRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageDynamicRange"))]
-    pub fn image_dynamic_range(&self) -> UiImageDynamicRange {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImageView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiImageView {
-        let _ = frame;
+impl UiImpactFeedbackGenerator {
+    /// `UIKit.UIImpactFeedbackGenerator.init(style:view:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(style:view:)"))]
+    pub fn with_style_view(
+        main: MainThread,
+        style: UiImpactFeedbackGeneratorFeedbackStyle,
+        view: &UiView,
+    ) -> UiImpactFeedbackGenerator {
+        let _ = (style, view);
         main.never()
     }
 
-    /// `UIKit.UIImageView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiImageView> {
-        let _ = coder;
+    /// `UIKit.UIImpactFeedbackGenerator.impactOccurred()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "impactOccurred()"))]
+    pub fn impact_occurred(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImpactFeedbackGenerator.impactOccurred(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "impactOccurred(at:)"))]
+    pub fn impact_occurred_at(&self, location: CgPoint) {
+        let _ = location;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImpactFeedbackGenerator.impactOccurred(intensity:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "impactOccurred(intensity:)"))]
+    pub fn impact_occurred_intensity(&self, intensity: f64) {
+        let _ = intensity;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImpactFeedbackGenerator.impactOccurred(intensity:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "impactOccurred(intensity:at:)")
+    )]
+    pub fn impact_occurred_intensity_at(&self, intensity: f64, location: CgPoint) {
+        let _ = (intensity, location);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImpactFeedbackGenerator.init(view:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:)"))]
+    pub fn with_view(main: MainThread, view: &UiView) -> UiImpactFeedbackGenerator {
+        let _ = view;
         main.never()
     }
 }
 
-impl UiImageView {
-    /// `UIKit.UIImageView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiImageView {
-        main.never()
-    }
-
-    /// `UIKit.UIImageView.adjustsImageSizeForAccessibilityContentSizeCategory`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "adjustsImageSizeForAccessibilityContentSizeCategory")
-    )]
-    pub fn adjusts_image_size_for_accessibility_content_size_category(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIImageView.adjustsImageSizeForAccessibilityContentSizeCategory`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "adjustsImageSizeForAccessibilityContentSizeCategory",
-            set
-        )
-    )]
-    pub fn set_adjusts_image_size_for_accessibility_content_size_category(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIImpactFeedbackGenerator`.
+/// `UIKit.UIImpactFeedbackGenerator.FeedbackStyle`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIImpactFeedbackGenerator", main_actor)
+    rydshift_tool::apple(raw = "UIKit.UIImpactFeedbackGenerator.FeedbackStyle")
 )]
-pub struct UiImpactFeedbackGenerator {
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiImpactFeedbackGeneratorFeedbackStyle(pub isize);
+
+impl UiImpactFeedbackGeneratorFeedbackStyle {
+    /// `UIKit.UIImpactFeedbackGenerator.FeedbackStyle.light`.
+    pub const LIGHT: UiImpactFeedbackGeneratorFeedbackStyle =
+        UiImpactFeedbackGeneratorFeedbackStyle(0);
+
+    /// `UIKit.UIImpactFeedbackGenerator.FeedbackStyle.medium`.
+    pub const MEDIUM: UiImpactFeedbackGeneratorFeedbackStyle =
+        UiImpactFeedbackGeneratorFeedbackStyle(1);
+
+    /// `UIKit.UIImpactFeedbackGenerator.FeedbackStyle.heavy`.
+    pub const HEAVY: UiImpactFeedbackGeneratorFeedbackStyle =
+        UiImpactFeedbackGeneratorFeedbackStyle(2);
+
+    /// `UIKit.UIImpactFeedbackGenerator.FeedbackStyle.soft`.
+    pub const SOFT: UiImpactFeedbackGeneratorFeedbackStyle =
+        UiImpactFeedbackGeneratorFeedbackStyle(3);
+
+    /// `UIKit.UIImpactFeedbackGenerator.FeedbackStyle.rigid`.
+    pub const RIGID: UiImpactFeedbackGeneratorFeedbackStyle =
+        UiImpactFeedbackGeneratorFeedbackStyle(4);
+}
+
+/// `any UIKit.UIIndirectScribbleInteractionDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIIndirectScribbleInteractionDelegate")
+)]
+pub struct AnyUiIndirectScribbleInteractionDelegate {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyUiIndirectScribbleInteractionDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyUiIndirectScribbleInteractionDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiIndirectScribbleInteractionDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UIInputView`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIInputView", main_actor)
+)]
+pub struct UiInputView {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiImpactFeedbackGenerator {
+impl Clone for UiInputView {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -197,10 +127,16 @@ impl Clone for UiImpactFeedbackGenerator {
     }
 }
 
-impl UiImpactFeedbackGenerator {
-    /// The value as a `UIKit.UIFeedbackGenerator`, a class it descends from.
+impl UiInputView {
+    /// The value as a `UIKit.UIView`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_feedback_generator(&self) -> UiFeedbackGenerator {
+    pub fn as_ui_view(&self) -> UiView {
+        match self.absent {}
+    }
+
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
         match self.absent {}
     }
 
@@ -210,17 +146,69 @@ impl UiImpactFeedbackGenerator {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIImpactFeedbackGenerator`.
+    /// The value, where `object` is a `UIKit.UIInputView`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiImpactFeedbackGenerator> {
+    pub fn downcast(object: &NsObject) -> Option<UiInputView> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiImpactFeedbackGenerator) -> bool {
+    pub fn identical(&self, other: &UiInputView) -> bool {
         let _ = other;
         match self.absent {}
+    }
+}
+
+impl UiInputView {
+    /// `UIKit.UIInputView.inputViewStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputViewStyle"))]
+    pub fn input_view_style(&self) -> UiInputViewStyle {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIInputView.allowsSelfSizing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsSelfSizing"))]
+    pub fn allows_self_sizing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIInputView.allowsSelfSizing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsSelfSizing", set))]
+    pub fn set_allows_self_sizing(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIInputView.init(frame:inputViewStyle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:inputViewStyle:)"))]
+    pub fn with_frame_input_view_style(
+        main: MainThread,
+        frame: CgRect,
+        input_view_style: UiInputViewStyle,
+    ) -> UiInputView {
+        let _ = (frame, input_view_style);
+        main.never()
+    }
+
+    /// `UIKit.UIInputView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiInputView> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UIInputView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiInputView {
+        let _ = frame;
+        main.never()
+    }
+
+    /// `UIKit.UIInputView.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiInputView {
+        main.never()
     }
 }

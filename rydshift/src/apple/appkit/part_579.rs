@@ -3,205 +3,174 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAttributedStringKey {
-    /// `Foundation.NSAttributedString.Key.accessibilityFont`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityFont", module = "AppKit")
-    )]
-    pub fn accessibility_font(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.accessibilityForegroundColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityForegroundColor", module = "AppKit")
-    )]
-    pub fn accessibility_foreground_color(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.accessibilityBackgroundColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityBackgroundColor", module = "AppKit")
-    )]
-    pub fn accessibility_background_color(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.accessibilityUnderlineColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityUnderlineColor", module = "AppKit")
-    )]
-    pub fn accessibility_underline_color(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.accessibilityStrikethroughColor`.
+impl CocoaErrorCode {
+    /// `Foundation.CocoaError.Code.textReadInapplicableDocumentType`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            static_property = "accessibilityStrikethroughColor",
+            static_property = "textReadInapplicableDocumentType",
             module = "AppKit"
         )
     )]
-    pub fn accessibility_strikethrough_color(platform: Platform) -> NsAttributedStringKey {
+    pub fn text_read_inapplicable_document_type(platform: Platform) -> CocoaErrorCode {
         platform.never()
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityUnderline`.
+    /// `Foundation.CocoaError.Code.textWriteInapplicableDocumentType`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "accessibilityUnderline", module = "AppKit")
+        rydshift_tool::apple(
+            static_property = "textWriteInapplicableDocumentType",
+            module = "AppKit"
+        )
     )]
-    pub fn accessibility_underline(platform: Platform) -> NsAttributedStringKey {
+    pub fn text_write_inapplicable_document_type(platform: Platform) -> CocoaErrorCode {
         platform.never()
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilitySuperscript`.
+    /// `Foundation.CocoaError.Code.serviceApplicationNotFound`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "accessibilitySuperscript", module = "AppKit")
+        rydshift_tool::apple(static_property = "serviceApplicationNotFound", module = "AppKit")
     )]
-    pub fn accessibility_superscript(platform: Platform) -> NsAttributedStringKey {
+    pub fn service_application_not_found(platform: Platform) -> CocoaErrorCode {
         platform.never()
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityStrikethrough`.
+    /// `Foundation.CocoaError.Code.serviceApplicationLaunchFailed`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "accessibilityStrikethrough", module = "AppKit")
+        rydshift_tool::apple(
+            static_property = "serviceApplicationLaunchFailed",
+            module = "AppKit"
+        )
     )]
-    pub fn accessibility_strikethrough(platform: Platform) -> NsAttributedStringKey {
+    pub fn service_application_launch_failed(platform: Platform) -> CocoaErrorCode {
         platform.never()
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityShadow`.
+    /// `Foundation.CocoaError.Code.serviceRequestTimedOut`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "accessibilityShadow", module = "AppKit")
+        rydshift_tool::apple(static_property = "serviceRequestTimedOut", module = "AppKit")
     )]
-    pub fn accessibility_shadow(platform: Platform) -> NsAttributedStringKey {
+    pub fn service_request_timed_out(platform: Platform) -> CocoaErrorCode {
         platform.never()
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityAttachment`.
+    /// `Foundation.CocoaError.Code.serviceInvalidPasteboardData`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "accessibilityAttachment", module = "AppKit")
+        rydshift_tool::apple(static_property = "serviceInvalidPasteboardData", module = "AppKit")
     )]
-    pub fn accessibility_attachment(platform: Platform) -> NsAttributedStringKey {
+    pub fn service_invalid_pasteboard_data(platform: Platform) -> CocoaErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.CocoaError.Code.serviceMalformedServiceDictionary`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "serviceMalformedServiceDictionary",
+            module = "AppKit"
+        )
+    )]
+    pub fn service_malformed_service_dictionary(platform: Platform) -> CocoaErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.CocoaError.Code.serviceMiscellaneousError`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "serviceMiscellaneousError", module = "AppKit")
+    )]
+    pub fn service_miscellaneous_error(platform: Platform) -> CocoaErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.CocoaError.Code.sharingServiceNotConfigured`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "sharingServiceNotConfigured", module = "AppKit")
+    )]
+    pub fn sharing_service_not_configured(platform: Platform) -> CocoaErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.CocoaError.Code.fontAssetDownloadError`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "fontAssetDownloadError", module = "AppKit")
+    )]
+    pub fn font_asset_download_error(platform: Platform) -> CocoaErrorCode {
         platform.never()
     }
 }
 
-impl NsAttributedStringKey {
-    /// `Foundation.NSAttributedString.Key.accessibilityLink`.
+impl FileManager {
+    /// `Foundation.FileManager.init(authorization:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "accessibilityLink", module = "AppKit")
+        rydshift_tool::apple(init = "init(authorization:)", module = "AppKit")
     )]
-    pub fn accessibility_link(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.accessibilityAutocorrected`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityAutocorrected", module = "AppKit")
-    )]
-    pub fn accessibility_autocorrected(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.accessibilityAlignment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityAlignment", module = "AppKit")
-    )]
-    pub fn accessibility_alignment(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.accessibilityFontBoldAttribute`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "accessibilityFontBoldAttribute",
-            available = "macOS 26.0",
-            module = "AppKit"
-        )
-    )]
-    pub fn accessibility_font_bold_attribute(
+    pub fn with_authorization(
         platform: Platform,
-        since: SinceMacos26_0,
-    ) -> NsAttributedStringKey {
-        let _ = since;
+        authorization: &NsWorkspaceAuthorization,
+    ) -> FileManager {
+        let _ = authorization;
         platform.never()
     }
+}
 
-    /// `Foundation.NSAttributedString.Key.accessibilityFontItalicAttribute`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "accessibilityFontItalicAttribute",
-            available = "macOS 26.0",
-            module = "AppKit"
-        )
-    )]
-    pub fn accessibility_font_italic_attribute(
-        platform: Platform,
-        since: SinceMacos26_0,
-    ) -> NsAttributedStringKey {
-        let _ = since;
-        platform.never()
+impl FileWrapper {
+    /// `Foundation.FileWrapper.icon`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "icon", module = "AppKit"))]
+    pub fn icon(&self) -> Option<NsImage> {
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityListItemPrefix`.
+    /// Sets `Foundation.FileWrapper.icon`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "accessibilityListItemPrefix", module = "AppKit")
+        rydshift_tool::apple(property = "icon", set, module = "AppKit")
     )]
-    pub fn accessibility_list_item_prefix(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    pub fn set_icon(&self, value: Option<&NsImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsAffineTransform {
+    /// `Foundation.NSAffineTransform.transform(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "transform(_:)", module = "AppKit")
+    )]
+    pub fn transform_ns_bezier_path(&self, path: &NsBezierPath) -> NsBezierPath {
+        let _ = path;
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityListItemIndex`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityListItemIndex", module = "AppKit")
-    )]
-    pub fn accessibility_list_item_index(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `Foundation.NSAffineTransform.set()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set()", module = "AppKit"))]
+    pub fn set(&self) {
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityListItemLevel`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityListItemLevel", module = "AppKit")
-    )]
-    pub fn accessibility_list_item_level(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `Foundation.NSAffineTransform.concat()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "concat()", module = "AppKit"))]
+    pub fn concat(&self) {
+        match self.absent {}
     }
+}
 
-    /// `Foundation.NSAttributedString.Key.accessibilityMisspelled`.
+impl NsAppleScript {
+    /// `Foundation.NSAppleScript.richTextSource`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "accessibilityMisspelled", module = "AppKit")
+        rydshift_tool::apple(property = "richTextSource", module = "AppKit")
     )]
-    pub fn accessibility_misspelled(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.accessibilityMarkedMisspelled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityMarkedMisspelled", module = "AppKit")
-    )]
-    pub fn accessibility_marked_misspelled(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    pub fn rich_text_source(&self) -> Option<NsAttributedString> {
+        match self.absent {}
     }
 }
