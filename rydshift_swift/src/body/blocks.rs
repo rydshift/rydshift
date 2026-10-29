@@ -1,7 +1,7 @@
 //! Blocks and their statements.
 
 use rydshift_ir::body::{Block, Statement as IrStatement};
-use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::expression::{Expression, ExpressionKind, TemporaryScope};
 use rydshift_ir::pattern::{BindingRead, Pattern};
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
@@ -17,7 +17,10 @@ impl<'ir> Lowering<'ir, '_> {
         dest: &Dest,
         out: &mut Vec<Statement>,
     ) -> Option<()> {
-        self.statements(&block.statements, block.tail.as_deref(), dest, out)
+        self.depth = self.depth.saturating_add(1);
+        let lowered = self.statements(&block.statements, block.tail.as_deref(), dest, out);
+        self.depth = self.depth.saturating_sub(1);
+        lowered
     }
 
     /// `statements`, then `tail` where `dest` says. What a `let` binds that has drop glue is
@@ -35,11 +38,37 @@ impl<'ir> Lowering<'ir, '_> {
                 None => self.deliver(SwiftExpression::Tuple(Vec::new()), &Type::Unit, dest, out),
             };
         };
-        let Some(bound) = self.statement(first, out)? else {
-            return self.statements(rest, tail, dest, out);
+        let before = self.extended.len();
+        let bound = self.statement(first, out)?;
+        // What a `super let` declared in a block of the statement is this block's from the
+        // statement on, declared before what the statement binds; one of this block's own is the
+        // block around it's.
+        let declared: Vec<(usize, (LocalId, String))> = self.extended.drain(before..).collect();
+        let (deeper, own): (Vec<_>, Vec<_>) = declared
+            .into_iter()
+            .partition(|(depth, _)| *depth > self.depth);
+        self.extended.extend(own);
+        let mut owned: Vec<(LocalId, String)> =
+            deeper.into_iter().map(|(_, local)| local).collect();
+        let span = match bound {
+            Some((local, span)) => {
+                owned.push(local);
+                span
+            }
+            None => {
+                let Some((local, _)) = owned.first() else {
+                    return self.statements(rest, tail, dest, out);
+                };
+                let Some(declared) = self.body.local(*local) else {
+                    self.module.error_unplaced(
+                        "rydshift: a `super let` of a local its body does not declare",
+                    );
+                    return None;
+                };
+                declared.span
+            }
         };
-        let span = bound.1;
-        self.owning(vec![bound.0], span, out, |lowering, inner| {
+        self.owning(owned, span, out, |lowering, inner| {
             lowering.statements(rest, tail, dest, inner)
         })
     }
@@ -182,7 +211,22 @@ impl<'ir> Lowering<'ir, '_> {
             return Some(None);
         }
         let name = self.declare(*local, span);
-        let owned = owns.then(|| ((*local, name.clone()), span));
+        let owned = match (owns, declared.extended) {
+            (false, _) => None,
+            (true, None) => Some(((*local, name.clone()), span)),
+            // `super let` is the standard library's alone (`pin!`), whose block ends in what it
+            // makes of the local, which cannot panic: the local is the enclosing block's.
+            (true, Some(TemporaryScope::Block)) => {
+                self.extended.push((self.depth, (*local, name.clone())));
+                None
+            }
+            (true, Some(TemporaryScope::Scope(_))) => {
+                return self.module.unsupported(
+                    Some(span),
+                    "a `super let` of a value with a destructor that a temporary's scope drops",
+                );
+            }
+        };
         // A local declared without a value is a variable: Swift does not follow its one
         // assignment through a loop that breaks after it, as Rust does.
         out.push(if mutable || value.is_none() {

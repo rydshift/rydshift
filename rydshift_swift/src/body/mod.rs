@@ -74,6 +74,11 @@ pub(crate) struct Lowering<'ir, 'module> {
     captured: BTreeMap<LocalId, String>,
     /// Whether the body being lowered is an async one's, which suspends where it yields.
     suspending: bool,
+    /// The locals with glue a `super let` declared, each with the depth of the block it is in:
+    /// the block around that one owns it from the statement it is declared in on.
+    extended: Vec<(usize, (LocalId, String))>,
+    /// How many blocks lowering is inside.
+    depth: usize,
 }
 
 impl<'ir, 'module> Lowering<'ir, 'module> {
@@ -89,6 +94,8 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             drops: Vec::new(),
             captured: BTreeMap::new(),
             suspending: false,
+            extended: Vec::new(),
+            depth: 0,
         }
     }
 
