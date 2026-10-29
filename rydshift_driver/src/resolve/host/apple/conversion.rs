@@ -21,6 +21,14 @@ impl<'tcx> Resolver<'tcx> {
         }
         Some(match ty.kind() {
             TyKind::Tuple(fields) if fields.is_empty() => Conversion::Unit,
+            // Swift has no tuple of one part.
+            TyKind::Tuple(fields) if fields.len() == 1 => return self.crosses_not(ty, span),
+            TyKind::Tuple(fields) => Conversion::Tuple(
+                fields
+                    .iter()
+                    .map(|field| self.swift_conversion(field, span))
+                    .collect::<Option<_>>()?,
+            ),
             TyKind::Bool | TyKind::Float(_) => Conversion::Same,
             TyKind::Uint(UintTy::Usize) => Conversion::Count,
             TyKind::Int(IntTy::I128) | TyKind::Uint(UintTy::U128) | TyKind::Char => {

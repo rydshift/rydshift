@@ -7,7 +7,7 @@ import type { Availability } from "./model.ts";
 import { type BoundType, existentialName, type RustModule, RUST_MODULES } from "./plan.ts";
 import { bindingKey } from "./probe.ts";
 import type { Requirement } from "./protocols.ts";
-import { closureAliases, declaredParameters, implFor, type Place, renderAdapting, renderBinding, renderBuilt, renderCasts, renderClosureAlias, renderConformances, renderConstants, renderDirect, renderToken, renderTrait, renderType } from "./render.ts";
+import { declaredParameters, implFor, type Place, renderAdapting, renderAlias, renderBinding, renderBuilt, renderCasts, renderConformances, renderConstants, renderDirect, renderToken, renderTrait, renderType, typeAliases } from "./render.ts";
 import { opaqueName } from "./direct.ts";
 import { grouped, includes, type Item, parts } from "../bindings/files.ts";
 import { codeUnitOrder } from "../bindings/order.ts";
@@ -169,12 +169,12 @@ export function rustFiles(generated: Generated): Map<string, string> {
 			if (binding.owner === null) free.push(binding);
 			else byOwner.set(binding.owner, [...(byOwner.get(binding.owner) ?? []), binding]);
 		}
-		// A closure too complex to write in a signature is named by an alias beside its binding's.
+		// A type too complex to write in a signature is named by an alias beside its binding's.
 		const rendered = (binding: Binding, place: Place) => {
 			const name = names.get(bindingKey(binding)) ?? "";
 			const owner = binding.owner === null ? "" : (types.get(binding.owner)?.rust ?? "");
-			const aliases = closureAliases(binding, name, owner);
-			for (const { alias, rust } of aliases.values()) items.push({ text: renderClosureAlias(binding, alias, rust), defines: [alias] });
+			const aliases = typeAliases(binding, name, owner);
+			for (const alias of [...aliases.parameters.values(), ...(aliases.output === null ? [] : [aliases.output])]) items.push({ text: renderAlias(alias), defines: [alias.alias] });
 			return renderBinding(binding, name, place, aliases);
 		};
 		const owned = [...types.values()].filter((type) => type.module === config.name).sort((first, second) => codeUnitOrder(first.rust, second.rust));

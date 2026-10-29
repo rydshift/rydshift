@@ -291,8 +291,18 @@ export function mapType(type: SwiftType, position: Position, bound: (precise: st
 	switch (type.kind) {
 		case "unsupported":
 			return { skipped: type.reason };
-		case "tuple":
-			return { skipped: type.parts.length === 0 ? "`()` as a value" : "a tuple" };
+		case "tuple": {
+			if (type.parts.length === 0) return { skipped: "`()` as a value" };
+			// Each part crosses as a value of its own, inside which Swift converts no `CGFloat`.
+			const parts: Mapped[] = [];
+			for (const part of type.parts) {
+				const mapped = mapType(part, position, bound, true);
+				if ("skipped" in mapped) return mapped;
+				if (mapped.measured === true) return { skipped: "a `CGFloat` inside a tuple, which Swift does not convert" };
+				parts.push(mapped);
+			}
+			return { rust: `(${parts.map((part) => part.rust).join(", ")})`, swift: `(${parts.map((part) => part.swift).join(", ")})` };
+		}
 		case "function":
 			return mapCallback(type, position, bound, nested);
 		// A value Swift's generic code holds as Rust's representation of it crosses as itself.
@@ -330,7 +340,7 @@ export function mapType(type: SwiftType, position: Position, bound: (precise: st
 			if (precise === CG_FLOAT) {
 				// Inside an optional or an array a `CGFloat` is converted as the binding says.
 				if (!nested) return { rust: "f64", swift: "Swift.Double" };
-				return position === "parameter" ? { rust: "f64", swift: "CoreFoundation.CGFloat", measured: true } : { skipped: "a `CGFloat` inside an optional or an array, which Swift does not convert" };
+				return position === "parameter" ? { rust: "f64", swift: "CoreFoundation.CGFloat", measured: true } : { skipped: "a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert" };
 			}
 			if (precise === STRING) return { rust: position === "parameter" ? "&str" : "String", swift: "Swift.String" };
 			if (precise === DATA) return { rust: position === "parameter" ? "&[u8]" : "Vec<u8>", swift: "Foundation.Data" };

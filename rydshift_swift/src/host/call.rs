@@ -412,10 +412,21 @@ impl<'ir> Lowering<'ir, '_> {
             | Conversion::Data
             | Conversion::Raw { .. }
             | Conversion::Cases { .. }
-            | Conversion::Record { .. }
             | Conversion::Callback { .. }
             | Conversion::Built(_)
             | Conversion::Future => self.rust_value(output, called, ty, span),
+            // What a record's members or a tuple's parts are read of is the call's value, made
+            // once.
+            Conversion::Record { .. } | Conversion::Tuple(_) => {
+                let platform = self.platform_type(output, ty, span)?;
+                let name = self.fresh("given");
+                out.push(Statement::Let {
+                    name: name.clone(),
+                    ty: Some(platform),
+                    value: Some(called),
+                });
+                self.rust_value(output, SwiftExpression::Name(name), ty, span)
+            }
         }
     }
 }

@@ -3,210 +3,186 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlSessionTask {
-    /// `Foundation.URLSessionTask.state`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
-    pub fn state(&self) -> UrlSessionTaskState {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTask.suspend()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "suspend()"))]
-    pub fn suspend(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTask.resume()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resume()"))]
-    pub fn resume(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTask.priority`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "priority"))]
-    pub fn priority(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLSessionTask.priority`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "priority", set))]
-    pub fn set_priority(&self, value: f32) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTask.prefersIncrementalDelivery`.
+impl UrlSessionDownloadTask {
+    /// `Foundation.URLSessionDownloadTask.cancel(byProducingResumeData:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "prefersIncrementalDelivery")
+        rydshift_tool::apple(method = "cancel(byProducingResumeData:)", callback = "hopped")
     )]
-    pub fn prefers_incremental_delivery(&self) -> bool {
+    pub fn cancel(&self, completion_handler: Box<dyn FnMut(Option<Vec<u8>>)>) {
+        let _ = completion_handler;
         match self.absent {}
-    }
-
-    /// Sets `Foundation.URLSessionTask.prefersIncrementalDelivery`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "prefersIncrementalDelivery", set)
-    )]
-    pub fn set_prefers_incremental_delivery(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTask.defaultPriority`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultPriority"))]
-    pub fn default_priority(platform: Platform) -> f32 {
-        platform.never()
-    }
-
-    /// `Foundation.URLSessionTask.lowPriority`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lowPriority"))]
-    pub fn low_priority(platform: Platform) -> f32 {
-        platform.never()
-    }
-
-    /// `Foundation.URLSessionTask.highPriority`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "highPriority"))]
-    pub fn high_priority(platform: Platform) -> f32 {
-        platform.never()
     }
 }
 
-/// `any Foundation.URLSessionTaskDelegate`.
+/// `Foundation.URLSession.ResponseDisposition`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(protocol = "Foundation.URLSessionTaskDelegate")
+    rydshift_tool::apple(raw = "Foundation.URLSession.ResponseDisposition")
 )]
-pub struct AnyUrlSessionTaskDelegate {
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UrlSessionResponseDisposition(pub isize);
+
+impl UrlSessionResponseDisposition {
+    /// `Foundation.URLSession.ResponseDisposition.cancel`.
+    pub const CANCEL: UrlSessionResponseDisposition = UrlSessionResponseDisposition(0);
+
+    /// `Foundation.URLSession.ResponseDisposition.allow`.
+    pub const ALLOW: UrlSessionResponseDisposition = UrlSessionResponseDisposition(1);
+
+    /// `Foundation.URLSession.ResponseDisposition.becomeDownload`.
+    pub const BECOME_DOWNLOAD: UrlSessionResponseDisposition = UrlSessionResponseDisposition(2);
+
+    /// `Foundation.URLSession.ResponseDisposition.becomeStream`.
+    pub const BECOME_STREAM: UrlSessionResponseDisposition = UrlSessionResponseDisposition(3);
+}
+
+/// `any Foundation.URLSessionStreamDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "Foundation.URLSessionStreamDelegate")
+)]
+pub struct AnyUrlSessionStreamDelegate {
     pub(crate) absent: Absent,
 }
 
-impl Clone for AnyUrlSessionTaskDelegate {
+impl Clone for AnyUrlSessionStreamDelegate {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl AnyUrlSessionTaskDelegate {
+impl AnyUrlSessionStreamDelegate {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUrlSessionTaskDelegate) -> bool {
+    pub fn identical(&self, other: &AnyUrlSessionStreamDelegate) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl AnyUrlSessionTaskDelegate {
-    /// An object that conforms to `Foundation.URLSessionTaskDelegate` by `value`'s impl of `UrlSessionTaskDelegate`, holding `value` until
+impl AnyUrlSessionStreamDelegate {
+    /// An object that conforms to `Foundation.URLSessionStreamDelegate` by `value`'s impl of `UrlSessionStreamDelegate`, holding `value` until
     /// the platform and Rust let go of it.
     #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UrlSessionTaskDelegate>(main: MainThread, value: T) -> AnyUrlSessionTaskDelegate {
+    pub fn new<T: UrlSessionStreamDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUrlSessionStreamDelegate {
         let _ = value;
         main.never()
     }
 }
 
-/// `Foundation.URLSessionTaskDelegate`, which a type conforms to through an adapter: `AnyUrlSessionTaskDelegate::new`.
+/// `Foundation.URLSessionStreamDelegate`, which a type conforms to through an adapter: `AnyUrlSessionStreamDelegate::new`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(adapter = "Foundation.URLSessionTaskDelegate")
+    rydshift_tool::apple(adapter = "Foundation.URLSessionStreamDelegate")
 )]
-pub trait UrlSessionTaskDelegate: Sized + 'static {}
+pub trait UrlSessionStreamDelegate: Sized + 'static {}
 
-/// `Foundation.URLSessionTaskMetrics`.
+/// `Foundation.URLSessionStreamTask`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "Foundation.URLSessionTaskMetrics")
+    rydshift_tool::apple(class = "Foundation.URLSessionStreamTask")
 )]
-pub struct UrlSessionTaskMetrics {
+pub struct UrlSessionStreamTask {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UrlSessionTaskMetrics {
+impl Clone for UrlSessionStreamTask {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UrlSessionTaskMetrics {
+impl UrlSessionStreamTask {
+    /// The value as a `Foundation.URLSessionTask`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_url_session_task(&self) -> UrlSessionTask {
+        match self.absent {}
+    }
+
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.URLSessionTaskMetrics`.
+    /// The value, where `object` is a `Foundation.URLSessionStreamTask`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UrlSessionTaskMetrics> {
+    pub fn downcast(object: &NsObject) -> Option<UrlSessionStreamTask> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UrlSessionTaskMetrics) -> bool {
+    pub fn identical(&self, other: &UrlSessionStreamTask) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UrlSessionTaskMetrics {
-    /// `Foundation.URLSessionTaskMetrics.transactionMetrics`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "transactionMetrics"))]
-    pub fn transaction_metrics(&self) -> Vec<UrlSessionTaskTransactionMetrics> {
+impl UrlSessionStreamTask {
+    /// `Foundation.URLSessionStreamTask.captureStreams()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "captureStreams()"))]
+    pub fn capture_streams(&self) {
         match self.absent {}
     }
 
-    /// `Foundation.URLSessionTaskMetrics.taskInterval`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "taskInterval"))]
-    pub fn task_interval(&self) -> DateInterval {
+    /// `Foundation.URLSessionStreamTask.closeWrite()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "closeWrite()"))]
+    pub fn close_write(&self) {
         match self.absent {}
     }
 
-    /// `Foundation.URLSessionTaskMetrics.redirectCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "redirectCount"))]
-    pub fn redirect_count(&self) -> isize {
+    /// `Foundation.URLSessionStreamTask.closeRead()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "closeRead()"))]
+    pub fn close_read(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionStreamTask.startSecureConnection()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startSecureConnection()"))]
+    pub fn start_secure_connection(&self) {
         match self.absent {}
     }
 }
 
-/// `Foundation.URLSessionTaskMetrics.DomainResolutionProtocol`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.URLSessionTaskMetrics.DomainResolutionProtocol")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UrlSessionTaskMetricsDomainResolutionProtocol(pub isize);
-
-impl UrlSessionTaskMetricsDomainResolutionProtocol {
-    /// `Foundation.URLSessionTaskMetrics.DomainResolutionProtocol.unknown`.
-    pub const UNKNOWN: UrlSessionTaskMetricsDomainResolutionProtocol =
-        UrlSessionTaskMetricsDomainResolutionProtocol(0);
-
-    /// `Foundation.URLSessionTaskMetrics.DomainResolutionProtocol.udp`.
-    pub const UDP: UrlSessionTaskMetricsDomainResolutionProtocol =
-        UrlSessionTaskMetricsDomainResolutionProtocol(1);
-
-    /// `Foundation.URLSessionTaskMetrics.DomainResolutionProtocol.tcp`.
-    pub const TCP: UrlSessionTaskMetricsDomainResolutionProtocol =
-        UrlSessionTaskMetricsDomainResolutionProtocol(2);
-
-    /// `Foundation.URLSessionTaskMetrics.DomainResolutionProtocol.tls`.
-    pub const TLS: UrlSessionTaskMetricsDomainResolutionProtocol =
-        UrlSessionTaskMetricsDomainResolutionProtocol(3);
-
-    /// `Foundation.URLSessionTaskMetrics.DomainResolutionProtocol.https`.
-    pub const HTTPS: UrlSessionTaskMetricsDomainResolutionProtocol =
-        UrlSessionTaskMetricsDomainResolutionProtocol(4);
+/// `Foundation.URLSessionTask`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.URLSessionTask"))]
+pub struct UrlSessionTask {
+    pub(crate) absent: Absent,
 }
 
-/// `Foundation.URLSessionTaskMetrics.ResourceFetchType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.URLSessionTaskMetrics.ResourceFetchType")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UrlSessionTaskMetricsResourceFetchType(pub isize);
+impl Clone for UrlSessionTask {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UrlSessionTask {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.URLSessionTask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UrlSessionTask> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UrlSessionTask) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}

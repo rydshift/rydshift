@@ -17,6 +17,7 @@ pub mod statics;
 pub mod tasks;
 pub mod text;
 pub mod timers;
+pub mod tuples;
 pub mod undo;
 pub mod urls;
 pub mod values;

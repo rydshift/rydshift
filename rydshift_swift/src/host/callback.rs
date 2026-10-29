@@ -98,6 +98,7 @@ impl<'ir> Lowering<'ir, '_> {
             | Conversion::Raw { .. }
             | Conversion::Cases { .. }
             | Conversion::Record { .. }
+            | Conversion::Tuple(_)
             | Conversion::Throws(_)
             | Conversion::Built(_)
             | Conversion::Callback { .. }) => (

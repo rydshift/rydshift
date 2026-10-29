@@ -78,7 +78,9 @@ graph says, and Catalyst has what iOS has where it says nothing of its own.
   their labels, then by what they take, and those still alike are left out. A member that is
   deprecated anywhere, generic, or takes or gives what does not cross is left out too. One Swift
   awaits gives a `Pending` of what it gives, unless it writes through the value it is on, which
-  the future would do after the borrow ended.
+  the future would do after the borrow ended; where Swift gives a member at once too, that one is
+  bound, and where a member hands what it gives to a completion handler and Swift awaits the
+  same member without the handler, the one Swift awaits is.
   `CGFloat` crosses as `f64` where Swift converts one to the other, which is where a value of
   one is written; inside an optional or an array of an argument Swift converts none, and the
   binding names the argument (`measured = "spacing"`), whose floats the translation converts
@@ -140,8 +142,9 @@ A binding says what it is in Swift with `#[cfg_attr(rydshift, rydshift_tool::app
 - **Values.** A value crosses as itself where Rust's representation is Swift's (handles,
   `bool`, integers and floats of Swift's width); text and bytes are copied each way, as Swift's
   `String` and `Data`; a `usize` is a framework's `Int` count, which panics past what either
-  side holds; an option is Swift's optional, a vector or slice an array. What a binding gives is
-  a value, never a borrow.
+  side holds; an option is Swift's optional, a vector or slice an array, and a tuple Swift's tuple
+  of what each part crosses as. What a binding gives is a value, never a borrow, and is made once
+  before its parts are read.
 
 A closure the platform calls is a parameter `Box<dyn FnMut(A) -> R>` (or `Fn`, or `FnOnce`), and
 the binding says when it is called with `callback = ".."`, which the generator reads off Swift's

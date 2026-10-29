@@ -3,168 +3,76 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl XmlDocument {
-    /// `Foundation.XMLDocument.dtd`.
+impl ValueTransformer {
+    /// `Foundation.ValueTransformer.setValueTransformer(_:forName:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "dtd", available = "macOS 15.0, macCatalyst 18.0")
+        rydshift_tool::apple(static_method = "setValueTransformer(_:forName:)")
     )]
-    pub fn dtd(&self) -> Option<Xmldtd> {
-        match self.absent {}
+    pub fn set_value_transformer(
+        platform: Platform,
+        transformer: Option<&ValueTransformer>,
+        name: &NsValueTransformerName,
+    ) {
+        let _ = (transformer, name);
+        platform.never()
     }
 
-    /// Sets `Foundation.XMLDocument.dtd`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "dtd", set, available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn set_dtd(&self, value: Option<&Xmldtd>) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.ValueTransformer.init(forName:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forName:)"))]
+    pub fn with_for_name(
+        platform: Platform,
+        name: &NsValueTransformerName,
+    ) -> Option<ValueTransformer> {
+        let _ = name;
+        platform.never()
     }
 
-    /// `Foundation.XMLDocument.setRootElement(_:)`.
+    /// `Foundation.ValueTransformer.valueTransformerNames()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "setRootElement(_:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(static_method = "valueTransformerNames()")
     )]
-    pub fn set_root_element(&self, root: &XmlElement) {
-        let _ = root;
-        match self.absent {}
+    pub fn value_transformer_names(platform: Platform) -> Vec<NsValueTransformerName> {
+        platform.never()
     }
 
-    /// `Foundation.XMLDocument.rootElement()`.
+    /// `Foundation.ValueTransformer.allowsReverseTransformation()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "rootElement()", available = "macOS 15.0, macCatalyst 18.0")
+        rydshift_tool::apple(static_method = "allowsReverseTransformation()")
     )]
-    pub fn root_element(&self) -> Option<XmlElement> {
-        match self.absent {}
+    pub fn allows_reverse_transformation(platform: Platform) -> bool {
+        platform.never()
     }
 
-    /// `Foundation.XMLDocument.insertChild(_:at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "insertChild(_:at:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn insert_child(&self, child: &XmlNode, index: isize) {
-        let _ = (child, index);
-        match self.absent {}
-    }
-
-    /// `Foundation.XMLDocument.insertChildren(_:at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "insertChildren(_:at:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn insert_children(&self, children: &[&XmlNode], index: isize) {
-        let _ = (children, index);
-        match self.absent {}
-    }
-
-    /// `Foundation.XMLDocument.removeChild(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "removeChild(at:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn remove_child(&self, index: isize) {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `Foundation.XMLDocument.setChildren(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "setChildren(_:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn set_children(&self, children: Option<&[&XmlNode]>) {
-        let _ = children;
-        match self.absent {}
-    }
-
-    /// `Foundation.XMLDocument.addChild(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "addChild(_:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn add_child(&self, child: &XmlNode) {
-        let _ = child;
-        match self.absent {}
-    }
-
-    /// `Foundation.XMLDocument.replaceChild(at:with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "replaceChild(at:with:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn replace_child(&self, index: isize, node: &XmlNode) {
-        let _ = (index, node);
-        match self.absent {}
+    /// `Foundation.ValueTransformer.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> ValueTransformer {
+        platform.never()
     }
 }
 
-impl XmlDocument {
-    /// `Foundation.XMLDocument.xmlData`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "xmlData", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn xml_data(&self) -> Vec<u8> {
-        match self.absent {}
-    }
-
-    /// `Foundation.XMLDocument.validate()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "validate()",
-            throws,
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn validate(&self) -> Result<(), Error> {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.XMLElement`.
+/// `Foundation.XMLDocument`.
 #[cfg_attr(
     rydshift,
     rydshift_tool::apple(
-        class = "Foundation.XMLElement",
+        class = "Foundation.XMLDocument",
         available = "macOS 15.0, macCatalyst 18.0"
     )
 )]
-pub struct XmlElement {
+pub struct XmlDocument {
     pub(crate) absent: Absent,
 }
 
-impl Clone for XmlElement {
+impl Clone for XmlDocument {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl XmlElement {
+impl XmlDocument {
     /// The value as a `Foundation.XMLNode`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_xml_node(&self) -> XmlNode {
@@ -177,17 +85,139 @@ impl XmlElement {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.XMLElement`.
+    /// The value, where `object` is a `Foundation.XMLDocument`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<XmlElement> {
+    pub fn downcast(object: &NsObject) -> Option<XmlDocument> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &XmlElement) -> bool {
+    pub fn identical(&self, other: &XmlDocument) -> bool {
         let _ = other;
+        match self.absent {}
+    }
+}
+
+impl XmlDocument {
+    /// `Foundation.XMLDocument.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn new(platform: Platform) -> XmlDocument {
+        platform.never()
+    }
+
+    /// `Foundation.XMLDocument.init(rootElement:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(rootElement:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn with_root_element(platform: Platform, element: Option<&XmlElement>) -> XmlDocument {
+        let _ = element;
+        platform.never()
+    }
+
+    /// `Foundation.XMLDocument.characterEncoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "characterEncoding",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn character_encoding(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.XMLDocument.characterEncoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "characterEncoding",
+            set,
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn set_character_encoding(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.XMLDocument.version`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "version", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn version(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.XMLDocument.version`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "version",
+            set,
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn set_version(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.XMLDocument.isStandalone`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "isStandalone",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn is_standalone(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.XMLDocument.isStandalone`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "isStandalone",
+            set,
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn set_is_standalone(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.XMLDocument.mimeType`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "mimeType", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn mime_type(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.XMLDocument.mimeType`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "mimeType",
+            set,
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn set_mime_type(&self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 }

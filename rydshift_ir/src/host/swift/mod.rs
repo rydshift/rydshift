@@ -428,6 +428,8 @@ pub enum Conversion {
         platform: SwiftPath,
         members: Vec<RecordMember>,
     },
+    /// A tuple of two or more parts: Swift's tuple of what each part crosses as.
+    Tuple(Vec<Conversion>),
     /// `Result<T, Error>` of a binding that throws: what it gives, or what it threw.
     Throws(Box<Conversion>),
     /// Content a result builder takes, of a type a protocol with builders bounds: handed as a

@@ -131,7 +131,16 @@ export function chooseBindings(model: Model, types: ReadonlyMap<string, BoundTyp
 	const returned = new Set(bindings.filter((binding) => !binding.awaited).map(signature));
 	const awaitedAlso = (binding: Binding) => binding.awaited && returned.has(signature(binding));
 	for (const binding of bindings.filter(awaitedAlso)) skipped.push({ what: binding.what, reason: "Swift gives it at once too, which is bound" });
-	return { bindings: bindings.filter((binding) => !awaitedAlso(binding)), skipped };
+	// A member that hands what it gives to a closure it takes last, a completion handler, is the
+	// one Swift awaits where Swift has that too: the same name without the handler's label.
+	const named = (binding: Binding, labels: readonly (string | null)[]) => [binding.owner, binding.base, ...labels.map((label) => label ?? "_")].join("|");
+	const awaitedNames = new Set(bindings.filter((binding) => binding.awaited && !awaitedAlso(binding)).map((binding) => named(binding, binding.labels)));
+	const handled = (binding: Binding) => {
+		const last = binding.parameters.at(-1);
+		return !binding.awaited && last !== undefined && last.type.rust.startsWith("Box<dyn Fn") && awaitedNames.has(named(binding, binding.labels.slice(0, -1)));
+	};
+	for (const binding of bindings.filter(handled)) skipped.push({ what: binding.what, reason: "Swift awaits it too, which is bound" });
+	return { bindings: bindings.filter((binding) => !awaitedAlso(binding) && !handled(binding)), skipped };
 }
 
 /** The module a member of `type` that `declaration` declares is written in: the later of its

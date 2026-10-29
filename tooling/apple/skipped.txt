@@ -871,7 +871,7 @@ AppKit.NSController.commitEditing(withDelegate:didCommit:contextInfo:): it takes
 AppKit.NSConvertGlyphsToPackedGlyphs(_:_:_:_:): deprecated
 AppKit.NSCopyBits(_:_:_:): deprecated
 AppKit.NSCursor.FrameResizeDirection.Set.init(rawValue:): it takes `RawValue`, which is not bound
-AppKit.NSCursor.FrameResizeDirection.Set.insert(_:): it gives a tuple
+AppKit.NSCursor.FrameResizeDirection.Set.insert(_:): it gives `inserted`
 AppKit.NSCursor.FrameResizeDirection.Set.rawValue: it gives `RawValue`, which is not bound
 AppKit.NSCursor.FrameResizeDirection.rawValue: a member of a raw value or of cases
 AppKit.NSCursor.FrameResizePosition.bottomLeading(relativeTo:): a member of a raw value or of cases
@@ -1139,7 +1139,7 @@ AppKit.NSHapticFeedbackPerformer (adapter): its required `AppKit.NSHapticFeedbac
 AppKit.NSHelpManager.find(_:inBook:): it takes `BookName`, which is not bound
 AppKit.NSHelpManager.openHelpAnchor(_:inBook:): it takes `AnchorName`, which is not bound
 AppKit.NSHorizontalDirection.Set.init(rawValue:): it takes `RawValue`, which is not bound
-AppKit.NSHorizontalDirection.Set.insert(_:): it gives a tuple
+AppKit.NSHorizontalDirection.Set.insert(_:): it gives `inserted`
 AppKit.NSHorizontalDirection.Set.rawValue: it gives `RawValue`, which is not bound
 AppKit.NSHorizontalDirection.leading(relativeTo:): a member of a raw value or of cases
 AppKit.NSHorizontalDirection.rawValue: a member of a raw value or of cases
@@ -2585,7 +2585,7 @@ AppKit.NSUserInterfaceItemSearching.performAction(forItem:): a requirement not o
 AppKit.NSUserInterfaceItemSearching.showAllHelpTopics(forSearch:): a requirement not of the main actor, which the platform may call on another thread
 AppKit.NSValidatedUserInterfaceItem (adapter): its required `AppKit.NSValidatedUserInterfaceItem.action` is left out: a property requirement
 AppKit.NSVerticalDirection.Set.init(rawValue:): it takes `RawValue`, which is not bound
-AppKit.NSVerticalDirection.Set.insert(_:): it gives a tuple
+AppKit.NSVerticalDirection.Set.insert(_:): it gives `inserted`
 AppKit.NSVerticalDirection.Set.rawValue: it gives `RawValue`, which is not bound
 AppKit.NSVerticalDirection.rawValue: a member of a raw value or of cases
 AppKit.NSView.Invalidating: named `NsViewInvalidating` in Rust, as `AppKit.NSViewInvalidating` is
@@ -2855,8 +2855,8 @@ AppKit.NSWindow.preferredBackingLocation: deprecated
 AppKit.NSWindow.removeFrame(usingName:): it takes `FrameAutosaveName`, which is not bound
 AppKit.NSWindow.requestSharingOfWindow(_:completionHandler:): it takes a closure that takes `Error`, which is not bound
 AppKit.NSWindow.requestSharingOfWindow(usingPreview:title:completionHandler:): it takes a closure that takes `Error`, which is not bound
-AppKit.NSWindow.restorationClass (set): it gives a tuple
-AppKit.NSWindow.restorationClass: it gives a tuple
+AppKit.NSWindow.restorationClass (set): it gives an existential of no protocol
+AppKit.NSWindow.restorationClass: it gives an existential of no protocol
 AppKit.NSWindow.restoreCachedImage(): deprecated
 AppKit.NSWindow.saveFrame(usingName:): it takes `FrameAutosaveName`, which is not bound
 AppKit.NSWindow.setAutorecalculatesContentBorderThickness(_:for:): it takes `NSRectEdge`, which is not bound
@@ -3043,7 +3043,7 @@ CoreGraphics.CGBitmapParameters: newer than the baseline, which a type is bound 
 CoreGraphics.CGCancelDisplayConfiguration(_:): it takes `OpaquePointer`, which is not bound
 CoreGraphics.CGCaptureAllDisplaysWithOptions(_:): it takes `CGCaptureOptions`, which is not bound
 CoreGraphics.CGCaptureOptions: a value of a type not wherever its module is
-CoreGraphics.CGColor.components: it gives a `CGFloat` inside an optional or an array, which Swift does not convert
+CoreGraphics.CGColor.components: it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
 CoreGraphics.CGColor.conversionBlackPointCompensation: it gives `CFString`, which is not bound
 CoreGraphics.CGColor.conversionTRCSize: it gives `CFString`, which is not bound
 CoreGraphics.CGColor.converted(to:intent:options:): it takes `CFDictionary`, which is not bound
@@ -3316,7 +3316,7 @@ CoreGraphics.CGGetDisplaysWithOpenGLDisplayMask(_:_:_:_:): it takes `UnsafeMutab
 CoreGraphics.CGGetDisplaysWithPoint(_:_:_:_:): it takes `UnsafeMutablePointer`, which is not bound
 CoreGraphics.CGGetDisplaysWithRect(_:_:_:_:): it takes `UnsafeMutablePointer`, which is not bound
 CoreGraphics.CGGetEventTapList(_:_:_:): it takes `UnsafeMutablePointer`, which is not bound
-CoreGraphics.CGGetLastMouseDelta(): it gives a tuple
+CoreGraphics.CGGetLastMouseDelta(): it gives `x`
 CoreGraphics.CGGetOnlineDisplayList(_:_:_:): it takes `UnsafeMutablePointer`, which is not bound
 CoreGraphics.CGGradient.init(colorSpace:colorComponents:locations:count:): it takes `UnsafePointer`, which is not bound
 CoreGraphics.CGGradient.init(colorsSpace:colors:locations:): it takes `CFArray`, which is not bound
@@ -3496,9 +3496,9 @@ CoreGraphics.CGWindowServerCreateServerPort(): it gives `CFMachPort`, which is n
 CoreGraphics.CGWindowSharingType: a value of a type not wherever its module is
 CoreGraphics.ilogb(_:): deprecated
 CoreGraphics.ldexp(_:_:): deprecated
-CoreGraphics.lgamma(_:): it gives a tuple
+CoreGraphics.lgamma(_:): it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
 CoreGraphics.nan(_:): deprecated
-CoreGraphics.remquo(_:_:): it gives a tuple
+CoreGraphics.remquo(_:_:): it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
 Foundation.AffineTransform.==(_:_:): an operator
 Foundation.AffineTransform.encode(to:): it takes `Encoder`, which is not bound
 Foundation.AffineTransform.hash(into:): it takes a parameter Swift writes back to (`inout`)
@@ -4367,7 +4367,7 @@ Foundation.Expression.expression: it gives `StandardPredicateExpression`, which 
 Foundation.Expression.init(_:): it takes `repeat`
 Foundation.Expression.init(from:): it takes `Decoder`, which is not bound
 Foundation.Expression.init(from:configuration:): it takes `Decoder`, which is not bound
-Foundation.Expression.variable: it gives a tuple
+Foundation.Expression.variable: it gives `repeat`
 Foundation.FileHandle.AsyncBytes.Iterator.next(): a member Swift awaits that writes through the value
 Foundation.FileHandle.ConnectionAcceptedMessage: newer than the baseline, which a type is bound only where it is
 Foundation.FileHandle.DataAvailableMessage: newer than the baseline, which a type is bound only where it is
@@ -4414,7 +4414,7 @@ Foundation.FileManager.resumeSyncForUbiquitousItem(at:with:completionHandler:): 
 Foundation.FileManager.setAttributes(_:ofItemAtPath:): it takes a dictionary
 Foundation.FileManager.string(withFileSystemRepresentation:length:): it takes `UnsafePointer`, which is not bound
 Foundation.FileManager.trashItem(at:resultingItemURL:): it takes `AutoreleasingUnsafeMutablePointer`, which is not bound
-Foundation.FileManager.ubiquityIdentityToken: it gives a tuple
+Foundation.FileManager.ubiquityIdentityToken: it gives a composition of protocols
 Foundation.FileManager.unmountVolume(at:options:completionHandler:): it takes `UnmountOptions`, which is not bound
 Foundation.FileManager.uploadLocalVersionOfUbiquitousItem(at:withConflictResolutionPolicy:completionHandler:): it takes `NSFileManagerUploadLocalVersionConflictPolicy`, which is not bound
 Foundation.FileManager.url(forPublishingUbiquitousItemAt:expiration:): it takes `AutoreleasingUnsafeMutablePointer`, which is not bound
@@ -4530,7 +4530,7 @@ Foundation.IndexSet.init(from:): it takes `Decoder`, which is not bound
 Foundation.IndexSet.init(integersIn:): generic
 Foundation.IndexSet.init(integersIn:): it takes `RangeSet`, which is not bound
 Foundation.IndexSet.init(integersIn:): it takes `Range`, which is not bound
-Foundation.IndexSet.insert(_:): it gives a tuple
+Foundation.IndexSet.insert(_:): it gives `inserted`
 Foundation.IndexSet.insert(integersIn:): generic
 Foundation.IndexSet.insert(integersIn:): it takes `Range`, which is not bound
 Foundation.IndexSet.intersects(integersIn:): generic
@@ -5184,7 +5184,7 @@ Foundation.NSDecimalPower(_:_:_:_:): it takes `UnsafeMutablePointer`, which is n
 Foundation.NSDecimalRound(_:_:_:_:): it takes `UnsafeMutablePointer`, which is not bound
 Foundation.NSDecimalString(_:_:): it takes `UnsafePointer`, which is not bound
 Foundation.NSDecimalSubtract(_:_:_:_:): it takes `UnsafeMutablePointer`, which is not bound
-Foundation.NSDictionary.Iterator.next(): it gives a tuple
+Foundation.NSDictionary.Iterator.next(): it gives `key`
 Foundation.NSDictionary.allKeys(for:): it gives `Any`
 Foundation.NSDictionary.allKeys: it gives `Any`
 Foundation.NSDictionary.allValues: it gives `Any`
@@ -5267,8 +5267,8 @@ Foundation.NSExtensionItem.userInfo: it gives a dictionary
 Foundation.NSExtensionRequestHandling (adapter): its required `Foundation.NSExtensionRequestHandling.beginRequest(with:)` is left out: a requirement not of the main actor, which the platform may call on another thread
 Foundation.NSFastEnumeration (adapter): its required `Foundation.NSFastEnumeration.countByEnumerating(with:objects:count:)` is left out: a requirement not of the main actor, which the platform may call on another thread
 Foundation.NSFastEnumerationIterator.next(): it gives `Any`
-Foundation.NSFastEnumerationState.extra (set): it gives a tuple
-Foundation.NSFastEnumerationState.extra: it gives a tuple
+Foundation.NSFastEnumerationState.extra (set): it gives a `UInt`, which no Rust integer crosses as
+Foundation.NSFastEnumerationState.extra: it gives a `UInt`, which no Rust integer crosses as
 Foundation.NSFastEnumerationState.init(state:itemsPtr:mutationsPtr:extra:): it takes a `UInt`, which no Rust integer crosses as
 Foundation.NSFastEnumerationState.itemsPtr (set): it gives `AutoreleasingUnsafeMutablePointer`, which is not bound
 Foundation.NSFastEnumerationState.itemsPtr: it gives `AutoreleasingUnsafeMutablePointer`, which is not bound
@@ -6265,7 +6265,7 @@ Foundation.NotificationCenter.addObserver(of:for:using:): generic
 Foundation.NotificationCenter.messages(of:for:bufferSize:): generic
 Foundation.NotificationCenter.messages(of:for:bufferSize:): generic
 Foundation.NotificationCenter.messages(of:for:bufferSize:): generic
-Foundation.NotificationCenter.notifications(named:object:): it takes a tuple
+Foundation.NotificationCenter.notifications(named:object:): it takes a composition of protocols
 Foundation.NotificationCenter.post(_:): generic
 Foundation.NotificationCenter.post(_:): generic
 Foundation.NotificationCenter.post(_:subject:): generic
@@ -6492,7 +6492,7 @@ Foundation.Predicate.init(_:): it takes `repeat`
 Foundation.Predicate.init(from:): it takes `Decoder`, which is not bound
 Foundation.Predicate.init(from:configuration:): it takes `Decoder`, which is not bound
 Foundation.Predicate.true: it gives `repeat`
-Foundation.Predicate.variable: it gives a tuple
+Foundation.Predicate.variable: it gives `repeat`
 Foundation.PredicateBindings.binding(_:to:): generic
 Foundation.PredicateBindings.init(_:): generic
 Foundation.PredicateBindings.subscript(_:) (set): generic
@@ -6972,8 +6972,8 @@ Foundation.URLResourceKey.thumbnailKey: deprecated
 Foundation.URLResourceKey.typeIdentifierKey: deprecated
 Foundation.URLResourceValues.allValues: it gives a dictionary
 Foundation.URLResourceValues.effectiveIcon: it gives `AnyObject`, which is not bound
-Foundation.URLResourceValues.fileResourceIdentifier: it gives a tuple
-Foundation.URLResourceValues.generationIdentifier: it gives a tuple
+Foundation.URLResourceValues.fileResourceIdentifier: it gives a composition of protocols
+Foundation.URLResourceValues.generationIdentifier: it gives a composition of protocols
 Foundation.URLResourceValues.quarantineProperties (set): it gives a dictionary
 Foundation.URLResourceValues.quarantineProperties: it gives a dictionary
 Foundation.URLResourceValues.tagNames (set): Swift does not take it on macos: setter for 'tagNames' is only available in macOS 26.0 or newer
@@ -6982,22 +6982,13 @@ Foundation.URLResourceValues.thumbnailDictionary: deprecated
 Foundation.URLResourceValues.thumbnailDictionary: deprecated
 Foundation.URLResourceValues.typeIdentifier: deprecated
 Foundation.URLResourceValues.ubiquitousItemSupportedSyncControls: it gives `NSFileManagerSupportedSyncControls`, which is not bound
-Foundation.URLResourceValues.volumeIdentifier: it gives a tuple
+Foundation.URLResourceValues.volumeIdentifier: it gives a composition of protocols
 Foundation.URLResponse.copy(with:): it takes `NSZone`, which is not bound
 Foundation.URLResponse.init(URL:MIMEType:expectedContentLength:textEncodingName:): deprecated
 Foundation.URLSession.AsyncBytes.Iterator.next(): a member Swift awaits that writes through the value
 Foundation.URLSession.DataTaskPublisher.receive(subscriber:): generic
-Foundation.URLSession.bytes(for:delegate:): it gives a tuple
-Foundation.URLSession.bytes(from:delegate:): it gives a tuple
-Foundation.URLSession.data(for:): it gives a tuple
-Foundation.URLSession.data(for:delegate:): it gives a tuple
-Foundation.URLSession.data(from:): it gives a tuple
-Foundation.URLSession.data(from:delegate:): it gives a tuple
 Foundation.URLSession.dataTask(with:completionHandler:): it takes a closure that takes `Error`, which is not bound
 Foundation.URLSession.dataTask(with:completionHandler:): it takes a closure that takes `Error`, which is not bound
-Foundation.URLSession.download(for:delegate:): it gives a tuple
-Foundation.URLSession.download(from:delegate:): it gives a tuple
-Foundation.URLSession.download(resumeFrom:delegate:): it gives a tuple
 Foundation.URLSession.downloadTask(with:completionHandler:): it takes a closure that takes `Error`, which is not bound
 Foundation.URLSession.downloadTask(with:completionHandler:): it takes a closure that takes `Error`, which is not bound
 Foundation.URLSession.downloadTask(withResumeData:completionHandler:): it takes a closure that takes `Error`, which is not bound
@@ -7006,10 +6997,6 @@ Foundation.URLSession.getTasksWithCompletionHandler(_:): it takes a closure call
 Foundation.URLSession.init(): deprecated
 Foundation.URLSession.new(): deprecated
 Foundation.URLSession.streamTask(with:): deprecated
-Foundation.URLSession.upload(for:from:): it gives a tuple
-Foundation.URLSession.upload(for:from:delegate:): it gives a tuple
-Foundation.URLSession.upload(for:fromFile:): it gives a tuple
-Foundation.URLSession.upload(for:fromFile:delegate:): it gives a tuple
 Foundation.URLSession.uploadTask(with:from:completionHandler:): it takes a closure that takes `Error`, which is not bound
 Foundation.URLSession.uploadTask(with:fromFile:completionHandler:): it takes a closure that takes `Error`, which is not bound
 Foundation.URLSession.uploadTask(withResumeData:completionHandler:): it takes a closure that takes `Error`, which is not bound
@@ -7159,9 +7146,7 @@ Foundation.UUID.customMirror: it gives `Mirror`, which is not bound
 Foundation.UUID.encode(to:): it takes `Encoder`, which is not bound
 Foundation.UUID.hash(into:): it takes a parameter Swift writes back to (`inout`)
 Foundation.UUID.init(from:): it takes `Decoder`, which is not bound
-Foundation.UUID.init(uuid:): it takes a tuple
 Foundation.UUID.random(using:): generic
-Foundation.UUID.uuid: it gives a tuple
 Foundation.UndoManager.CheckpointMessage: newer than the baseline, which a type is bound only where it is
 Foundation.UndoManager.DidCloseUndoGroupMessage: newer than the baseline, which a type is bound only where it is
 Foundation.UndoManager.DidOpenUndoGroupMessage: newer than the baseline, which a type is bound only where it is
@@ -7880,9 +7865,9 @@ SwiftUI.AccessibilityRotorContentBuilder.buildExpression(_:): generic
 SwiftUI.AccessibilityRotorContentBuilder.buildIf(_:): generic
 SwiftUI.AccessibilityRotorEntry: generic over `ID`, held to a protocol no trait stands for
 SwiftUI.AccessibilityTechnologies.==(_:_:): an operator
-SwiftUI.AccessibilityTechnologies.insert(_:): it gives a tuple
+SwiftUI.AccessibilityTechnologies.insert(_:): it gives `inserted`
 SwiftUI.AccessibilityTraits.==(_:_:): an operator
-SwiftUI.AccessibilityTraits.insert(_:): it gives a tuple
+SwiftUI.AccessibilityTraits.insert(_:): it gives `inserted`
 SwiftUI.AccessibilityZoomGestureAction.Direction.==(_:_:): an operator
 SwiftUI.AccessibilityZoomGestureAction.Direction.hash(into:): a member of a raw value or of cases
 SwiftUI.AccessibilityZoomGestureAction.Direction.hashValue: a member of a raw value or of cases
@@ -8453,16 +8438,16 @@ SwiftUI.EnvironmentValues.accessibilityShowButtonShapes: deprecated
 SwiftUI.EnvironmentValues.buttonSizing: it gives `ButtonSizing`, which is not bound
 SwiftUI.EnvironmentValues.controlActiveState (set): deprecated
 SwiftUI.EnvironmentValues.controlActiveState: deprecated
-SwiftUI.EnvironmentValues.defaultMinListHeaderHeight (set): it gives a `CGFloat` inside an optional or an array, which Swift does not convert
-SwiftUI.EnvironmentValues.defaultMinListHeaderHeight: it gives a `CGFloat` inside an optional or an array, which Swift does not convert
+SwiftUI.EnvironmentValues.defaultMinListHeaderHeight (set): it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
+SwiftUI.EnvironmentValues.defaultMinListHeaderHeight: it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
 SwiftUI.EnvironmentValues.disableAutocorrection (set): deprecated
 SwiftUI.EnvironmentValues.disableAutocorrection: deprecated
 SwiftUI.EnvironmentValues.dismissImmersiveSpace: it gives `DismissImmersiveSpaceAction`, which is not bound
 SwiftUI.EnvironmentValues.editMode (set): it gives `Binding` of `EditMode`, which Rust does not hold as Swift does
 SwiftUI.EnvironmentValues.editMode: it gives `Binding` of `EditMode`, which Rust does not hold as Swift does
 SwiftUI.EnvironmentValues.findContext: it gives `FindContext`, which is not bound
-SwiftUI.EnvironmentValues.labelIconToTitleSpacing: it gives a `CGFloat` inside an optional or an array, which Swift does not convert
-SwiftUI.EnvironmentValues.labelReservedIconWidth: it gives a `CGFloat` inside an optional or an array, which Swift does not convert
+SwiftUI.EnvironmentValues.labelIconToTitleSpacing: it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
+SwiftUI.EnvironmentValues.labelReservedIconWidth: it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
 SwiftUI.EnvironmentValues.lineHeight (set): it gives `LineHeight`, which is not bound
 SwiftUI.EnvironmentValues.lineHeight: it gives `LineHeight`, which is not bound
 SwiftUI.EnvironmentValues.managedObjectContext (set): it gives `NSManagedObjectContext`, which is not bound
@@ -8585,19 +8570,19 @@ SwiftUI.GridItem.Size: an enum whose cases hold values
 SwiftUI.GridItem.init(_:spacing:alignment:): it takes `Size`, which is not bound
 SwiftUI.GridItem.size (set): it gives `Size`, which is not bound
 SwiftUI.GridItem.size: it gives `Size`, which is not bound
-SwiftUI.GridItem.spacing (set): it gives a `CGFloat` inside an optional or an array, which Swift does not convert
-SwiftUI.GridItem.spacing: it gives a `CGFloat` inside an optional or an array, which Swift does not convert
+SwiftUI.GridItem.spacing (set): it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
+SwiftUI.GridItem.spacing: it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
 SwiftUI.GridLayout.body(children:): generic
 SwiftUI.GridLayout.explicitAlignment(of:in:proposal:subviews:cache:): it takes a parameter Swift writes back to (`inout`)
 SwiftUI.GridLayout.explicitAlignment(of:in:proposal:subviews:cache:): it takes a parameter Swift writes back to (`inout`)
-SwiftUI.GridLayout.horizontalSpacing (set): it gives a `CGFloat` inside an optional or an array, which Swift does not convert
-SwiftUI.GridLayout.horizontalSpacing: it gives a `CGFloat` inside an optional or an array, which Swift does not convert
+SwiftUI.GridLayout.horizontalSpacing (set): it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
+SwiftUI.GridLayout.horizontalSpacing: it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
 SwiftUI.GridLayout.placeSubviews(in:proposal:subviews:cache:): it takes a parameter Swift writes back to (`inout`)
 SwiftUI.GridLayout.sizeThatFits(proposal:subviews:cache:): it takes a parameter Swift writes back to (`inout`)
 SwiftUI.GridLayout.spacing(subviews:cache:): it takes a parameter Swift writes back to (`inout`)
 SwiftUI.GridLayout.updateCache(_:subviews:): it takes a parameter Swift writes back to (`inout`)
-SwiftUI.GridLayout.verticalSpacing (set): it gives a `CGFloat` inside an optional or an array, which Swift does not convert
-SwiftUI.GridLayout.verticalSpacing: it gives a `CGFloat` inside an optional or an array, which Swift does not convert
+SwiftUI.GridLayout.verticalSpacing (set): it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
+SwiftUI.GridLayout.verticalSpacing: it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
 SwiftUI.Group.init(content:): generic
 SwiftUI.Group.init(content:): generic
 SwiftUI.Group.init(content:): generic
@@ -8618,8 +8603,8 @@ SwiftUI.GroupBox.init(_:content:): generic
 SwiftUI.GroupBox.init(content:): generic
 SwiftUI.GroupBox.init(label:content:): deprecated
 SwiftUI.GroupBoxStyle: a protocol of Swift's with the requirement `makeBody(configuration:)`, which is no property of an associated type a conformer reads
-SwiftUI.HStackLayout.spacing (set): it gives a `CGFloat` inside an optional or an array, which Swift does not convert
-SwiftUI.HStackLayout.spacing: it gives a `CGFloat` inside an optional or an array, which Swift does not convert
+SwiftUI.HStackLayout.spacing (set): it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
+SwiftUI.HStackLayout.spacing: it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
 SwiftUI.HandGestureShortcut.==(_:_:): an operator
 SwiftUI.HelpLink.init(action:): a closure Swift calls later where it was handed from, of a binding not of the main actor
 SwiftUI.HelpLink.init(anchor:): it takes `AnchorName`, which is not bound
@@ -9132,10 +9117,10 @@ SwiftUI.Prominence.==(_:_:): an operator
 SwiftUI.Prominence.hash(into:): a member of a raw value or of cases
 SwiftUI.Prominence.hashValue: a member of a raw value or of cases
 SwiftUI.ProposedViewSize.==(_:_:): an operator
-SwiftUI.ProposedViewSize.height (set): it gives a `CGFloat` inside an optional or an array, which Swift does not convert
-SwiftUI.ProposedViewSize.height: it gives a `CGFloat` inside an optional or an array, which Swift does not convert
-SwiftUI.ProposedViewSize.width (set): it gives a `CGFloat` inside an optional or an array, which Swift does not convert
-SwiftUI.ProposedViewSize.width: it gives a `CGFloat` inside an optional or an array, which Swift does not convert
+SwiftUI.ProposedViewSize.height (set): it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
+SwiftUI.ProposedViewSize.height: it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
+SwiftUI.ProposedViewSize.width (set): it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
+SwiftUI.ProposedViewSize.width: it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
 SwiftUI.PullDownMenuButtonStyle: deprecated
 SwiftUI.Rectangle.corners(in:): it gives `RoundedRectangularShapeCorners`, which is not bound
 SwiftUI.Rectangle.inset(by:): it gives `some InsettableShape`, of a protocol no trait stands for
@@ -9191,7 +9176,7 @@ SwiftUI.SceneBuilder.buildBlock(_:): generic
 SwiftUI.SceneBuilder.buildBlock(_:): generic
 SwiftUI.SceneBuilder.buildExpression(_:): generic
 SwiftUI.SceneBuilder.buildLimitedAvailability(_:): generic
-SwiftUI.SceneBuilder.buildOptional(_:): it takes a tuple
+SwiftUI.SceneBuilder.buildOptional(_:): it takes a composition of protocols
 SwiftUI.ScenePadding.==(_:_:): an operator
 SwiftUI.ScenePhase.<(_:_:): an operator
 SwiftUI.ScenePhase.==(_:_:): an operator
@@ -9241,9 +9226,9 @@ SwiftUI.ScrollPosition.init(idType:x:y:): generic
 SwiftUI.ScrollPosition.init(idType:y:): generic
 SwiftUI.ScrollPosition.scrollTo(id:anchor:): generic
 SwiftUI.ScrollPosition.viewID(type:): generic
-SwiftUI.ScrollPosition.viewID: it gives a tuple
-SwiftUI.ScrollPosition.x: it gives a `CGFloat` inside an optional or an array, which Swift does not convert
-SwiftUI.ScrollPosition.y: it gives a `CGFloat` inside an optional or an array, which Swift does not convert
+SwiftUI.ScrollPosition.viewID: it gives a composition of protocols
+SwiftUI.ScrollPosition.x: it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
+SwiftUI.ScrollPosition.y: it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
 SwiftUI.ScrollTarget.==(_:_:): an operator
 SwiftUI.ScrollTarget.hash(into:): it takes a parameter Swift writes back to (`inout`)
 SwiftUI.ScrollTargetBehavior: a protocol of Swift's with the requirement `updateTarget(_:context:)`, which is no property of an associated type a conformer reads
@@ -9354,8 +9339,8 @@ SwiftUI.SliderTick: newer than the baseline, which a type is bound only where it
 SwiftUI.SliderTickBuilder: newer than the baseline, which a type is bound only where it is
 SwiftUI.SliderTickContent: newer than the baseline, which a type is bound only where it is
 SwiftUI.SliderTickContentForEach: newer than the baseline, which a type is bound only where it is
-SwiftUI.Spacer.minLength (set): it gives a `CGFloat` inside an optional or an array, which Swift does not convert
-SwiftUI.Spacer.minLength: it gives a `CGFloat` inside an optional or an array, which Swift does not convert
+SwiftUI.Spacer.minLength (set): it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
+SwiftUI.Spacer.minLength: it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
 SwiftUI.SpacerSizing: newer than the baseline, which a type is bound only where it is
 SwiftUI.SpatialEventCollection.==(_:_:): an operator
 SwiftUI.SpatialEventCollection.Event.==(_:_:): an operator
@@ -9430,8 +9415,8 @@ SwiftUI.StrokeShapeView: generic over `Content`, held to a protocol no trait sta
 SwiftUI.StrokeStyle.==(_:_:): an operator
 SwiftUI.StrokeStyle.animatableData (set): it gives `AnimatablePair`, which is not bound
 SwiftUI.StrokeStyle.animatableData: it gives `AnimatablePair`, which is not bound
-SwiftUI.StrokeStyle.dash (set): it gives a `CGFloat` inside an optional or an array, which Swift does not convert
-SwiftUI.StrokeStyle.dash: it gives a `CGFloat` inside an optional or an array, which Swift does not convert
+SwiftUI.StrokeStyle.dash (set): it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
+SwiftUI.StrokeStyle.dash: it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
 SwiftUI.SubscriptionView: generic, with a constraint of no parameter of its own
 SwiftUI.Subview.ContainerSizingOptions: newer than the baseline, which a type is bound only where it is
 SwiftUI.Subview.ID.==(_:_:): an operator
@@ -9572,7 +9557,7 @@ SwiftUI.TableColumnBuilder: generic over `RowValue`, held to a protocol no trait
 SwiftUI.TableColumnContent: a protocol of Swift's whose associated type `TableRowValue` is not held to one protocol alone
 SwiftUI.TableColumnCustomization: generic over `RowValue`, held to a protocol no trait stands for
 SwiftUI.TableColumnCustomizationBehavior.==(_:_:): an operator
-SwiftUI.TableColumnCustomizationBehavior.insert(_:): it gives a tuple
+SwiftUI.TableColumnCustomizationBehavior.insert(_:): it gives `inserted`
 SwiftUI.TableColumnForEach: generic over `RowValue`, held to `Content.TableRowValue`
 SwiftUI.TableForEachContent: generic, with a constraint of no parameter of its own
 SwiftUI.TableHeaderRowContent: generic over `Value`, held to a protocol no trait stands for
@@ -9834,8 +9819,8 @@ SwiftUI.UserInterfaceSizeClass.==(_:_:): an operator
 SwiftUI.UserInterfaceSizeClass.hash(into:): a member of a raw value or of cases
 SwiftUI.UserInterfaceSizeClass.hashValue: a member of a raw value or of cases
 SwiftUI.UtilityWindow.init(_:id:content:): generic
-SwiftUI.VStackLayout.spacing (set): it gives a `CGFloat` inside an optional or an array, which Swift does not convert
-SwiftUI.VStackLayout.spacing: it gives a `CGFloat` inside an optional or an array, which Swift does not convert
+SwiftUI.VStackLayout.spacing (set): it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
+SwiftUI.VStackLayout.spacing: it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
 SwiftUI.VectorArithmetic: a protocol of Swift's that inherits `s:s18AdditiveArithmeticP`
 SwiftUI.VerticalAlignment.==(_:_:): an operator
 SwiftUI.VerticalAlignment.combineExplicit(_:): generic
@@ -10248,7 +10233,7 @@ SwiftUI.View.progressViewStyle(_:): generic
 SwiftUI.View.refreshable(action:): it takes an async closure
 SwiftUI.View.renameAction(_:): a closure Swift calls later where it was handed from, of a binding not of the main actor
 SwiftUI.View.renameAction(_:): it takes `Binding`, which is not bound
-SwiftUI.View.rotation3DEffect(_:axis:anchor:anchorZ:perspective:): it takes a tuple
+SwiftUI.View.rotation3DEffect(_:axis:anchor:anchorZ:perspective:): it takes `x`
 SwiftUI.View.safeAreaInset(edge:alignment:spacing:content:): generic
 SwiftUI.View.safeAreaInset(edge:alignment:spacing:content:): generic
 SwiftUI.View.safeAreaPadding(_:_:): it takes a `CGFloat` inside an optional or an array its name does not label
@@ -10374,8 +10359,8 @@ SwiftUI.ViewBuilder.buildExpression(_:): generic
 SwiftUI.ViewBuilder.buildIf(_:): generic
 SwiftUI.ViewBuilder.buildLimitedAvailability(_:): generic
 SwiftUI.ViewDimensions.==(_:_:): an operator
-SwiftUI.ViewDimensions.subscript(explicit:): it gives a `CGFloat` inside an optional or an array, which Swift does not convert
-SwiftUI.ViewDimensions.subscript(explicit:): it gives a `CGFloat` inside an optional or an array, which Swift does not convert
+SwiftUI.ViewDimensions.subscript(explicit:): it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
+SwiftUI.ViewDimensions.subscript(explicit:): it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
 SwiftUI.ViewModifier: a protocol of Swift's with the requirement `body(content:)`, which is no property of an associated type a conformer reads
 SwiftUI.Visibility.==(_:_:): an operator
 SwiftUI.Visibility.hash(into:): a member of a raw value or of cases
@@ -10387,7 +10372,7 @@ SwiftUI.WidgetBundleBuilder.buildExpression(_:): generic
 SwiftUI.WidgetBundleBuilder.buildExpression(_:): generic
 SwiftUI.WidgetBundleBuilder.buildLimitedAvailability(_:): generic
 SwiftUI.WidgetBundleBuilder.buildLimitedAvailability(_:): generic
-SwiftUI.WidgetBundleBuilder.buildOptional(_:): it takes a tuple
+SwiftUI.WidgetBundleBuilder.buildOptional(_:): it takes a composition of protocols
 SwiftUI.WidgetConfiguration.backgroundTask(_:action:): generic
 SwiftUI.Window.init(_:id:content:): generic
 SwiftUI.WindowDragGesture.Value.==(_:_:): an operator
@@ -11105,8 +11090,8 @@ UIKit.UICollectionLayoutListConfiguration.FooterMode.hashValue: a member of a ra
 UIKit.UICollectionLayoutListConfiguration.HeaderMode.==(_:_:): an operator
 UIKit.UICollectionLayoutListConfiguration.HeaderMode.hash(into:): a member of a raw value or of cases
 UIKit.UICollectionLayoutListConfiguration.HeaderMode.hashValue: a member of a raw value or of cases
-UIKit.UICollectionLayoutListConfiguration.headerTopPadding (set): it gives a `CGFloat` inside an optional or an array, which Swift does not convert
-UIKit.UICollectionLayoutListConfiguration.headerTopPadding: it gives a `CGFloat` inside an optional or an array, which Swift does not convert
+UIKit.UICollectionLayoutListConfiguration.headerTopPadding (set): it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
+UIKit.UICollectionLayoutListConfiguration.headerTopPadding: it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
 UIKit.UICollectionLayoutListConfiguration.itemSeparatorHandler (set): it gives `ItemSeparatorHandler`, which is not bound
 UIKit.UICollectionLayoutListConfiguration.itemSeparatorHandler: it gives `ItemSeparatorHandler`, which is not bound
 UIKit.UICollectionLayoutListConfiguration.leadingSwipeActionsConfigurationProvider (set): it gives `SwipeActionsConfigurationProvider`, which is not bound
@@ -11566,7 +11551,7 @@ UIKit.UIImage.SymbolConfiguration.init(colorRenderingMode:): it takes `SymbolCol
 UIKit.UIImage.SymbolConfiguration.init(variableValueMode:): it takes `SymbolVariableValueMode`, which is not bound
 UIKit.UIImage.SymbolVariableValueMode: newer than the baseline, which a type is bound only where it is
 UIKit.UIImage.SymbolWeight.fontWeight(): a member of a raw value or of cases
-UIKit.UIImage.baselineOffsetFromBottom: it gives a `CGFloat` inside an optional or an array, which Swift does not convert
+UIKit.UIImage.baselineOffsetFromBottom: it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
 UIKit.UIImage.ciImage: it gives `CIImage`, which is not bound
 UIKit.UIImage.init(CGImage:): deprecated
 UIKit.UIImage.init(CGImage:): deprecated
@@ -11587,8 +11572,8 @@ UIKit.UIImage.prepareThumbnail(of:completionHandler:): it takes a closure called
 UIKit.UIImagePickerController.ImageURLExportPreset: deprecated
 UIKit.UIImagePickerController.InfoKey.phAsset: deprecated
 UIKit.UIImagePickerController.InfoKey.referenceURL: deprecated
-UIKit.UIImagePickerController.delegate (set): it gives a tuple
-UIKit.UIImagePickerController.delegate: it gives a tuple
+UIKit.UIImagePickerController.delegate (set): it gives a composition of protocols
+UIKit.UIImagePickerController.delegate: it gives a composition of protocols
 UIKit.UIImagePickerController.imageExportPreset (set): deprecated
 UIKit.UIImagePickerController.imageExportPreset: deprecated
 UIKit.UIImagePickerController.init(navigationBarClass:toolbarClass:): it takes `AnyClass`, which is not bound
@@ -11875,8 +11860,8 @@ UIKit.UIPopoverPresentationController.barButtonItem (set): deprecated
 UIKit.UIPopoverPresentationController.barButtonItem: deprecated
 UIKit.UIPopoverPresentationController.init(): Swift does not take it on ios: 'init()' is unavailable
 UIKit.UIPopoverPresentationController.init(presentedViewController:presentingViewController:): deprecated
-UIKit.UIPopoverPresentationController.popoverBackgroundViewClass (set): it gives a tuple
-UIKit.UIPopoverPresentationController.popoverBackgroundViewClass: it gives a tuple
+UIKit.UIPopoverPresentationController.popoverBackgroundViewClass (set): it gives an existential of no protocol
+UIKit.UIPopoverPresentationController.popoverBackgroundViewClass: it gives an existential of no protocol
 UIKit.UIPopoverPresentationControllerDelegate.popoverPresentationController(_:willRepositionPopoverTo:in:): it takes `UnsafeMutablePointer`, which is not bound
 UIKit.UIPopoverPresentationControllerDelegate.popoverPresentationControllerDidDismissPopover(_:): deprecated
 UIKit.UIPopoverPresentationControllerDelegate.popoverPresentationControllerShouldDismissPopover(_:): deprecated
@@ -12112,13 +12097,13 @@ UIKit.UIShape.==(_:_:): an operator
 UIKit.UIShape.Resolved.==(_:_:): an operator
 UIKit.UIShape.init(_:): generic
 UIKit.UIShapeProvider (adapter): its required `UIKit.UIShapeProvider.resolve(in:)` is left out: a requirement not of the main actor, which the platform may call on another thread
-UIKit.UISheetPresentationController.Detent.custom(identifier:resolver:): it takes a closure that gives a `CGFloat` inside an optional or an array, which Swift does not convert
+UIKit.UISheetPresentationController.Detent.custom(identifier:resolver:): it takes a closure that gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
 UIKit.UISheetPresentationController.Detent.init(): Swift does not take it on ios: 'init()' is unavailable
-UIKit.UISheetPresentationController.Detent.resolvedValue(in:): it gives a `CGFloat` inside an optional or an array, which Swift does not convert
+UIKit.UISheetPresentationController.Detent.resolvedValue(in:): it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
 UIKit.UISheetPresentationController.init(): Swift does not take it on ios: 'init()' is unavailable
 UIKit.UISheetPresentationController.init(presentedViewController:presentingViewController:): deprecated
-UIKit.UISheetPresentationController.preferredCornerRadius (set): it gives a `CGFloat` inside an optional or an array, which Swift does not convert
-UIKit.UISheetPresentationController.preferredCornerRadius: it gives a `CGFloat` inside an optional or an array, which Swift does not convert
+UIKit.UISheetPresentationController.preferredCornerRadius (set): it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
+UIKit.UISheetPresentationController.preferredCornerRadius: it gives a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert
 UIKit.UISheetPresentationControllerDetentResolutionContext (adapter): its required `UIKit.UISheetPresentationControllerDetentResolutionContext.containerTraitCollection` is left out: a property requirement
 UIKit.UISlider.Style: newer than the baseline, which a type is bound only where it is
 UIKit.UISlider.TrackConfiguration.Tick: newer than the baseline, which a type is bound only where it is
@@ -12253,10 +12238,10 @@ UIKit.UITargetedDragPreview.init(forURL:title:target:): deprecated
 UIKit.UITargetedPreview.copy(with:): it takes `NSZone`, which is not bound
 UIKit.UITargetedPreview.init(): Swift does not take it on ios: 'init()' is unavailable
 UIKit.UITextCursorDropPositionAnimator.animate(alongsideChanges:completion:): it takes a closure that is not a parameter of its own
-UIKit.UITextCursorDropPositionAnimator.cursorView: it gives a tuple
+UIKit.UITextCursorDropPositionAnimator.cursorView: it gives a composition of protocols
 UIKit.UITextCursorDropPositionAnimator.init(): Swift does not take it on ios: 'init()' is unavailable
-UIKit.UITextCursorDropPositionAnimator.init(textCursorView:textInput:): it takes a tuple
-UIKit.UITextCursorDropPositionAnimator.textInput: it gives a tuple
+UIKit.UITextCursorDropPositionAnimator.init(textCursorView:textInput:): it takes a composition of protocols
+UIKit.UITextCursorDropPositionAnimator.textInput: it gives a composition of protocols
 UIKit.UITextCursorView (adapter): its required `UIKit.UITextCursorView.isBlinking` is left out: a property requirement
 UIKit.UITextDocumentProxy (adapter): its required `UIKit.UITextDocumentProxy.documentContextBeforeInput` is left out: a property requirement
 UIKit.UITextDocumentProxy.allowedWritingToolsResultOptions: a property requirement
@@ -12461,8 +12446,8 @@ UIKit.UITextInputTraits.spellCheckingType: a property requirement
 UIKit.UITextInputTraits.textContentType: a property requirement
 UIKit.UITextInputTraits.writingToolsBehavior: a property requirement
 UIKit.UITextInteraction.init(forMode:): deprecated
-UIKit.UITextInteraction.textInput (set): it gives a tuple
-UIKit.UITextInteraction.textInput: it gives a tuple
+UIKit.UITextInteraction.textInput (set): it gives a composition of protocols
+UIKit.UITextInteraction.textInput: it gives a composition of protocols
 UIKit.UITextItem.Content: an enum whose cases hold values
 UIKit.UITextItem.MenuConfiguration.Preview: an enum whose cases hold values
 UIKit.UITextItem.MenuConfiguration.init(): Swift does not take it on ios: 'init()' is unavailable
@@ -12668,8 +12653,8 @@ UIKit.UIUserNotificationSettings: deprecated
 UIKit.UIUserNotificationType: deprecated
 UIKit.UIVibrancyEffect.init(forBlurEffect:): deprecated
 UIKit.UIVibrancyEffect.init(forBlurEffect:style:): deprecated
-UIKit.UIVideoEditorController.delegate (set): it gives a tuple
-UIKit.UIVideoEditorController.delegate: it gives a tuple
+UIKit.UIVideoEditorController.delegate (set): it gives a composition of protocols
+UIKit.UIVideoEditorController.delegate: it gives a composition of protocols
 UIKit.UIVideoEditorController.init(navigationBarClass:toolbarClass:): it takes `AnyClass`, which is not bound
 UIKit.UIVideoEditorControllerDelegate.videoEditorController(_:didFailWithError:): it takes `Error`, which is not bound
 UIKit.UIView.Invalidating: named `UiViewInvalidating` in Rust, as `UIKit.UIViewInvalidating` is
@@ -12745,7 +12730,7 @@ UIKit.UIViewController.forUnwindSegueAction(_:from:withSender:): deprecated
 UIKit.UIViewController.interfaceOrientation: deprecated
 UIKit.UIViewController.isModalInPopover (set): deprecated
 UIKit.UIViewController.isModalInPopover: deprecated
-UIKit.UIViewController.objectRestorationClass: it gives a tuple
+UIKit.UIViewController.objectRestorationClass: it gives an existential of no protocol
 UIKit.UIViewController.overrideTraitCollection(forChild:): deprecated
 UIKit.UIViewController.preferredFocusedView: deprecated
 UIKit.UIViewController.preferredScreenEdgesDeferringSystemGestures: it gives `UIRectEdge`, which is not bound
@@ -12755,8 +12740,8 @@ UIKit.UIViewController.registerForPreviewing(with:sourceView:): deprecated
 UIKit.UIViewController.registerForTraitChanges(_:action:): it takes `UITrait`, which is not bound
 UIKit.UIViewController.registerForTraitChanges(_:handler:): generic
 UIKit.UIViewController.registerForTraitChanges(_:target:action:): it takes `UITrait`, which is not bound
-UIKit.UIViewController.restorationClass (set): it gives a tuple
-UIKit.UIViewController.restorationClass: it gives a tuple
+UIKit.UIViewController.restorationClass (set): it gives an existential of no protocol
+UIKit.UIViewController.restorationClass: it gives an existential of no protocol
 UIKit.UIViewController.rotatingFooterView(): deprecated
 UIKit.UIViewController.rotatingHeaderView(): deprecated
 UIKit.UIViewController.searchDisplayController: deprecated

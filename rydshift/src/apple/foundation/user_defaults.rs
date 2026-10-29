@@ -3,83 +3,6 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-/// `Foundation.URLUbiquitousSharedItemPermissions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.URLUbiquitousSharedItemPermissions")
-)]
-pub struct UrlUbiquitousSharedItemPermissions {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UrlUbiquitousSharedItemPermissions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UrlUbiquitousSharedItemPermissions {
-    /// `Foundation.URLUbiquitousSharedItemPermissions.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(
-        platform: Platform,
-        raw_value: &str,
-    ) -> UrlUbiquitousSharedItemPermissions {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `Foundation.URLUbiquitousSharedItemPermissions.readOnly`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "readOnly"))]
-    pub fn read_only(platform: Platform) -> UrlUbiquitousSharedItemPermissions {
-        platform.never()
-    }
-
-    /// `Foundation.URLUbiquitousSharedItemPermissions.readWrite`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "readWrite"))]
-    pub fn read_write(platform: Platform) -> UrlUbiquitousSharedItemPermissions {
-        platform.never()
-    }
-}
-
-/// `Foundation.URLUbiquitousSharedItemRole`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.URLUbiquitousSharedItemRole")
-)]
-pub struct UrlUbiquitousSharedItemRole {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UrlUbiquitousSharedItemRole {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UrlUbiquitousSharedItemRole {
-    /// `Foundation.URLUbiquitousSharedItemRole.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UrlUbiquitousSharedItemRole {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `Foundation.URLUbiquitousSharedItemRole.owner`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "owner"))]
-    pub fn owner(platform: Platform) -> UrlUbiquitousSharedItemRole {
-        platform.never()
-    }
-
-    /// `Foundation.URLUbiquitousSharedItemRole.participant`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "participant"))]
-    pub fn participant(platform: Platform) -> UrlUbiquitousSharedItemRole {
-        platform.never()
-    }
-}
-
 /// `Foundation.UserDefaults`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UserDefaults"))]
 pub struct UserDefaults {
@@ -183,6 +106,78 @@ impl UserDefaults {
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "integer(forKey:)"))]
     pub fn integer(&self, default_name: &str) -> isize {
         let _ = default_name;
+        match self.absent {}
+    }
+}
+
+impl UserDefaults {
+    /// `Foundation.UserDefaults.float(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "float(forKey:)"))]
+    pub fn float(&self, default_name: &str) -> f32 {
+        let _ = default_name;
+        match self.absent {}
+    }
+
+    /// `Foundation.UserDefaults.double(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "double(forKey:)"))]
+    pub fn double(&self, default_name: &str) -> f64 {
+        let _ = default_name;
+        match self.absent {}
+    }
+
+    /// `Foundation.UserDefaults.bool(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "bool(forKey:)"))]
+    pub fn bool(&self, default_name: &str) -> bool {
+        let _ = default_name;
+        match self.absent {}
+    }
+
+    /// `Foundation.UserDefaults.url(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "url(forKey:)"))]
+    pub fn url(&self, default_name: &str) -> Option<Url> {
+        let _ = default_name;
+        match self.absent {}
+    }
+
+    /// `Foundation.UserDefaults.set(_:forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(_:forKey:)"))]
+    pub fn set_for_key_isize(&self, value: isize, default_name: &str) {
+        let _ = (value, default_name);
+        match self.absent {}
+    }
+
+    /// `Foundation.UserDefaults.set(_:forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(_:forKey:)"))]
+    pub fn set_for_key_f32(&self, value: f32, default_name: &str) {
+        let _ = (value, default_name);
+        match self.absent {}
+    }
+
+    /// `Foundation.UserDefaults.set(_:forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(_:forKey:)"))]
+    pub fn set_for_key_f64(&self, value: f64, default_name: &str) {
+        let _ = (value, default_name);
+        match self.absent {}
+    }
+
+    /// `Foundation.UserDefaults.set(_:forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(_:forKey:)"))]
+    pub fn set_for_key_bool(&self, value: bool, default_name: &str) {
+        let _ = (value, default_name);
+        match self.absent {}
+    }
+
+    /// `Foundation.UserDefaults.set(_:forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(_:forKey:)"))]
+    pub fn set_for_key_option_url(&self, url: Option<&Url>, default_name: &str) {
+        let _ = (url, default_name);
+        match self.absent {}
+    }
+
+    /// `Foundation.UserDefaults.addSuite(named:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addSuite(named:)"))]
+    pub fn add_suite(&self, suite_name: &str) {
+        let _ = suite_name;
         match self.absent {}
     }
 }

@@ -46,10 +46,18 @@ describe("types", () => {
 		expect(mapType(parseType([text("["), STRING, text("]")]), "parameter", bound)).toEqual({ rust: "&[&str]", swift: "Swift.Array<Swift.String>" });
 	});
 
+	it("maps a tuple as a tuple of its parts, inside which Swift converts no CGFloat", () => {
+		const pair = parseType([text("("), STRING, text(", "), named("NSString", "c:objc(cs)NSString"), text(")")]);
+		expect(mapType(pair, "output", bound)).toEqual({ rust: "(String, NsString)", swift: "(Swift.String, Foundation.NSString)" });
+		expect(mapType(pair, "parameter", bound)).toEqual({ rust: "(&str, &NsString)", swift: "(Swift.String, Foundation.NSString)" });
+		const measured = parseType([text("("), named("CGFloat", "s:14CoreFoundation7CGFloatV"), text(", "), INT, text(")")]);
+		expect(mapType(measured, "output", bound)).toEqual({ skipped: "a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert" });
+	});
+
 	it("takes a CGFloat as a Double only where Swift converts it", () => {
 		const float = named("CGFloat", "s:14CoreFoundation7CGFloatV");
 		expect(mapType(parseType([float]), "output", bound)).toEqual({ rust: "f64", swift: "Swift.Double" });
-		expect(mapType(parseType([float, text("?")]), "output", bound)).toEqual({ skipped: "a `CGFloat` inside an optional or an array, which Swift does not convert" });
+		expect(mapType(parseType([float, text("?")]), "output", bound)).toEqual({ skipped: "a `CGFloat` inside an optional, an array or a tuple, which Swift does not convert" });
 	});
 
 	it("leaves out what no Rust type crosses as", () => {

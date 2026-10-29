@@ -3,203 +3,219 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlSessionTaskMetricsResourceFetchType {
-    /// `Foundation.URLSessionTaskMetrics.ResourceFetchType.unknown`.
-    pub const UNKNOWN: UrlSessionTaskMetricsResourceFetchType =
-        UrlSessionTaskMetricsResourceFetchType(0);
-
-    /// `Foundation.URLSessionTaskMetrics.ResourceFetchType.networkLoad`.
-    pub const NETWORK_LOAD: UrlSessionTaskMetricsResourceFetchType =
-        UrlSessionTaskMetricsResourceFetchType(1);
-
-    /// `Foundation.URLSessionTaskMetrics.ResourceFetchType.localCache`.
-    pub const LOCAL_CACHE: UrlSessionTaskMetricsResourceFetchType =
-        UrlSessionTaskMetricsResourceFetchType(3);
-}
-
-/// `Foundation.URLSessionTask.State`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.URLSessionTask.State")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UrlSessionTaskState(pub isize);
-
-impl UrlSessionTaskState {
-    /// `Foundation.URLSessionTask.State.running`.
-    pub const RUNNING: UrlSessionTaskState = UrlSessionTaskState(0);
-
-    /// `Foundation.URLSessionTask.State.suspended`.
-    pub const SUSPENDED: UrlSessionTaskState = UrlSessionTaskState(1);
-
-    /// `Foundation.URLSessionTask.State.canceling`.
-    pub const CANCELING: UrlSessionTaskState = UrlSessionTaskState(2);
-
-    /// `Foundation.URLSessionTask.State.completed`.
-    pub const COMPLETED: UrlSessionTaskState = UrlSessionTaskState(3);
-}
-
-/// `Foundation.URLSessionTaskTransactionMetrics`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "Foundation.URLSessionTaskTransactionMetrics")
-)]
-pub struct UrlSessionTaskTransactionMetrics {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UrlSessionTaskTransactionMetrics {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UrlSessionTaskTransactionMetrics {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl UrlSessionTask {
+    /// `Foundation.URLSessionTask.taskIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "taskIdentifier"))]
+    pub fn task_identifier(&self) -> isize {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.URLSessionTaskTransactionMetrics`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UrlSessionTaskTransactionMetrics> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UrlSessionTaskTransactionMetrics) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UrlSessionTaskTransactionMetrics {
-    /// `Foundation.URLSessionTaskTransactionMetrics.localPort`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localPort"))]
-    pub fn local_port(&self) -> Option<isize> {
+    /// `Foundation.URLSessionTask.originalRequest`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "originalRequest"))]
+    pub fn original_request(&self) -> Option<UrlRequest> {
         match self.absent {}
     }
 
-    /// `Foundation.URLSessionTaskTransactionMetrics.remotePort`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "remotePort"))]
-    pub fn remote_port(&self) -> Option<isize> {
+    /// `Foundation.URLSessionTask.currentRequest`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentRequest"))]
+    pub fn current_request(&self) -> Option<UrlRequest> {
         match self.absent {}
     }
 
-    /// `Foundation.URLSessionTaskTransactionMetrics.request`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "request"))]
-    pub fn request(&self) -> UrlRequest {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.response`.
+    /// `Foundation.URLSessionTask.response`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "response"))]
     pub fn response(&self) -> Option<UrlResponse> {
         match self.absent {}
     }
 
-    /// `Foundation.URLSessionTaskTransactionMetrics.fetchStartDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fetchStartDate"))]
-    pub fn fetch_start_date(&self) -> Option<Date> {
+    /// `Foundation.URLSessionTask.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUrlSessionTaskDelegate> {
         match self.absent {}
     }
 
-    /// `Foundation.URLSessionTaskTransactionMetrics.domainLookupStartDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "domainLookupStartDate"))]
-    pub fn domain_lookup_start_date(&self) -> Option<Date> {
+    /// Sets `Foundation.URLSessionTask.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUrlSessionTaskDelegate>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.URLSessionTaskTransactionMetrics.domainLookupEndDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "domainLookupEndDate"))]
-    pub fn domain_lookup_end_date(&self) -> Option<Date> {
+    /// `Foundation.URLSessionTask.progress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "progress"))]
+    pub fn progress(&self) -> Progress {
         match self.absent {}
     }
 
-    /// `Foundation.URLSessionTaskTransactionMetrics.connectStartDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "connectStartDate"))]
-    pub fn connect_start_date(&self) -> Option<Date> {
+    /// `Foundation.URLSessionTask.earliestBeginDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "earliestBeginDate"))]
+    pub fn earliest_begin_date(&self) -> Option<Date> {
         match self.absent {}
     }
 
-    /// `Foundation.URLSessionTaskTransactionMetrics.secureConnectionStartDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secureConnectionStartDate"))]
-    pub fn secure_connection_start_date(&self) -> Option<Date> {
+    /// Sets `Foundation.URLSessionTask.earliestBeginDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "earliestBeginDate", set))]
+    pub fn set_earliest_begin_date(&self, value: Option<&Date>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.URLSessionTaskTransactionMetrics.secureConnectionEndDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secureConnectionEndDate"))]
-    pub fn secure_connection_end_date(&self) -> Option<Date> {
+    /// `Foundation.URLSessionTask.countOfBytesClientExpectsToSend`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "countOfBytesClientExpectsToSend")
+    )]
+    pub fn count_of_bytes_client_expects_to_send(&self) -> i64 {
         match self.absent {}
     }
 }
 
-impl UrlSessionTaskTransactionMetrics {
-    /// `Foundation.URLSessionTaskTransactionMetrics.connectEndDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "connectEndDate"))]
-    pub fn connect_end_date(&self) -> Option<Date> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.requestStartDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requestStartDate"))]
-    pub fn request_start_date(&self) -> Option<Date> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.requestEndDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requestEndDate"))]
-    pub fn request_end_date(&self) -> Option<Date> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.responseStartDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "responseStartDate"))]
-    pub fn response_start_date(&self) -> Option<Date> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.responseEndDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "responseEndDate"))]
-    pub fn response_end_date(&self) -> Option<Date> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.networkProtocolName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "networkProtocolName"))]
-    pub fn network_protocol_name(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.isProxyConnection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isProxyConnection"))]
-    pub fn is_proxy_connection(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.isReusedConnection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isReusedConnection"))]
-    pub fn is_reused_connection(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.resourceFetchType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resourceFetchType"))]
-    pub fn resource_fetch_type(&self) -> UrlSessionTaskMetricsResourceFetchType {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.countOfRequestHeaderBytesSent`.
+impl UrlSessionTask {
+    /// Sets `Foundation.URLSessionTask.countOfBytesClientExpectsToSend`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "countOfRequestHeaderBytesSent")
+        rydshift_tool::apple(property = "countOfBytesClientExpectsToSend", set)
     )]
-    pub fn count_of_request_header_bytes_sent(&self) -> i64 {
+    pub fn set_count_of_bytes_client_expects_to_send(&self, value: i64) {
+        let _ = value;
         match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.countOfBytesClientExpectsToReceive`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "countOfBytesClientExpectsToReceive")
+    )]
+    pub fn count_of_bytes_client_expects_to_receive(&self) -> i64 {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLSessionTask.countOfBytesClientExpectsToReceive`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "countOfBytesClientExpectsToReceive", set)
+    )]
+    pub fn set_count_of_bytes_client_expects_to_receive(&self, value: i64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.countOfBytesSent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "countOfBytesSent"))]
+    pub fn count_of_bytes_sent(&self) -> i64 {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.countOfBytesReceived`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "countOfBytesReceived"))]
+    pub fn count_of_bytes_received(&self) -> i64 {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.countOfBytesExpectedToSend`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "countOfBytesExpectedToSend")
+    )]
+    pub fn count_of_bytes_expected_to_send(&self) -> i64 {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.countOfBytesExpectedToReceive`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "countOfBytesExpectedToReceive")
+    )]
+    pub fn count_of_bytes_expected_to_receive(&self) -> i64 {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.taskDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "taskDescription"))]
+    pub fn task_description(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLSessionTask.taskDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "taskDescription", set))]
+    pub fn set_task_description(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.cancel()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancel()"))]
+    pub fn cancel(&self) {
+        match self.absent {}
+    }
+}
+
+impl UrlSessionTask {
+    /// `Foundation.URLSessionTask.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
+    pub fn state(&self) -> UrlSessionTaskState {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.suspend()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "suspend()"))]
+    pub fn suspend(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.resume()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resume()"))]
+    pub fn resume(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.priority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "priority"))]
+    pub fn priority(&self) -> f32 {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLSessionTask.priority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "priority", set))]
+    pub fn set_priority(&self, value: f32) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.prefersIncrementalDelivery`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "prefersIncrementalDelivery")
+    )]
+    pub fn prefers_incremental_delivery(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLSessionTask.prefersIncrementalDelivery`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "prefersIncrementalDelivery", set)
+    )]
+    pub fn set_prefers_incremental_delivery(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.defaultPriority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultPriority"))]
+    pub fn default_priority(platform: Platform) -> f32 {
+        platform.never()
+    }
+
+    /// `Foundation.URLSessionTask.lowPriority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lowPriority"))]
+    pub fn low_priority(platform: Platform) -> f32 {
+        platform.never()
+    }
+
+    /// `Foundation.URLSessionTask.highPriority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "highPriority"))]
+    pub fn high_priority(platform: Platform) -> f32 {
+        platform.never()
     }
 }

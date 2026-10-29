@@ -16,6 +16,8 @@ function symbol(kind: string, precise: string, path: string[], fragments: Fragme
 const identify = "c:objc(pl)NSIdentifiable(im)setIdentifier:";
 const encode = "c:objc(pl)NSCodingish(im)encodeName:";
 const fetch = "c:objc(cs)NSViewish(im)fetch";
+const reset = "c:objc(cs)NSViewish(im)resetWithCompletionHandler:";
+const resetAwaited = "s:NSViewish5reset";
 
 const graph: Graph = {
 	module: "AppKit",
@@ -25,6 +27,10 @@ const graph: Graph = {
 		symbol("swift.protocol", "c:objc(pl)NSIdentifiable", ["NSIdentifiable"]),
 		symbol("swift.method", identify, ["NSIdentifiable", "setIdentifier(_:)"], [keyword("func"), text(" setIdentifier(_ identifier: "), string, text(")")], [{ name: "identifier", fragments: [{ kind: "internalParam", spelling: "identifier", precise: null }, text(": "), string] }]),
 		{ ...symbol("swift.method", fetch, ["NSViewish", "fetch()"], [keyword("func"), text(" fetch() "), keyword("async"), text(" "), keyword("throws"), text(" -> "), string], []), returns: [string] },
+		symbol("swift.method", reset, ["NSViewish", "reset(completionHandler:)"], [keyword("func"), text(" reset(completionHandler: "), keyword("@escaping"), text(" () -> "), { kind: "typeIdentifier", spelling: "Void", precise: "s:s4Voida" }, text(")")], [
+			{ name: "completionHandler", fragments: [{ kind: "internalParam", spelling: "completionHandler", precise: null }, text(": () -> "), { kind: "typeIdentifier", spelling: "Void", precise: "s:s4Voida" }] },
+		]),
+		symbol("swift.method", resetAwaited, ["NSViewish", "reset()"], [keyword("func"), text(" reset() "), keyword("async")], []),
 	],
 	relationships: [
 		{ kind: "inheritsFrom", source: "c:objc(cs)NSButtonish", target: "c:objc(cs)NSViewish", constraints: [] },
@@ -33,6 +39,8 @@ const graph: Graph = {
 		{ kind: "requirementOf", source: identify, target: "c:objc(pl)NSIdentifiable", constraints: [] },
 		{ kind: "conformsTo", source: "c:objc(cs)NSViewish", target: "c:objc(pl)NSCodingish", constraints: [] },
 		{ kind: "memberOf", source: fetch, target: "c:objc(cs)NSViewish", constraints: [] },
+		{ kind: "memberOf", source: reset, target: "c:objc(cs)NSViewish", constraints: [] },
+		{ kind: "memberOf", source: resetAwaited, target: "c:objc(cs)NSViewish", constraints: [] },
 	],
 };
 
@@ -77,5 +85,13 @@ describe("bindings", () => {
 		const rendered = renderBinding(awaited, "fetch", "impl");
 		expect(rendered).toContain("async");
 		expect(rendered).toContain("-> Pending<Result<String, Error>>");
+	});
+
+	it("binds what Swift awaits in place of the member that hands it to a completion handler", () => {
+		const { types } = chooseTypes(model, { values: new Map(), rawTypes: new Map() });
+		const { bindings, skipped } = chooseBindings(model, types);
+		const resets = bindings.filter((binding) => binding.base === "reset");
+		expect(resets.map((binding) => [binding.what, binding.awaited])).toEqual([["AppKit.NSViewish.reset()", true]]);
+		expect(skipped).toContainEqual({ what: "AppKit.NSViewish.reset(completionHandler:)", reason: "Swift awaits it too, which is bound" });
 	});
 });

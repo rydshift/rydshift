@@ -248,14 +248,12 @@ function entries(binding: Binding): string[] {
 	];
 }
 
-/** The arguments a closure of `rust`, `Box<dyn FnMut(A, B) -> R>`, takes. */
-function closureArguments(rust: string): number {
-	const open = rust.indexOf("(");
-	if (!rust.startsWith("Box<dyn Fn") || open === -1) return 0;
+/** How many parts `inside`, what a parenthesis holds, lists at its top level. */
+function topLevelParts(inside: string): number {
 	let depth = 0;
 	let count = 0;
 	let any = false;
-	for (const character of rust.slice(open + 1)) {
+	for (const character of inside) {
 		if (character === "(" || character === "<") depth += 1;
 		else if (character === ">") depth -= 1;
 		else if (character === ")") {
@@ -267,25 +265,49 @@ function closureArguments(rust: string): number {
 	return any ? count + 1 : 0;
 }
 
-/** What a closure takes at most before its type is named, as clippy asks of a complex type. */
-const NAMED_CLOSURE = 5;
-
-/** The type alias of each closure `binding`, named `name` and of `owner`, takes that is too complex
- * to write in its signature: by its parameter's position. */
-export function closureAliases(binding: Binding, name: string, owner: string): Map<number, { readonly alias: string; readonly rust: string }> {
-	const aliases = new Map<number, { readonly alias: string; readonly rust: string }>();
-	const names = parameterNames(binding);
-	binding.parameters.forEach((parameter, index) => {
-		if (closureArguments(parameter.type.rust) < NAMED_CLOSURE) return;
-		const pascal = (words: string) => words.split("_").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join("");
-		aliases.set(index, { alias: `${owner}${pascal(name)}${pascal(names[index] ?? "")}`, rust: parameter.type.rust });
-	});
-	return aliases;
+/** The arguments a closure of `rust`, `Box<dyn FnMut(A, B) -> R>`, takes. */
+function closureArguments(rust: string): number {
+	const open = rust.indexOf("(");
+	if (!rust.startsWith("Box<dyn Fn") || open === -1) return 0;
+	return topLevelParts(rust.slice(open + 1));
 }
 
-/** A closure's type, which a binding names by its alias. */
-export function renderClosureAlias(binding: Binding, alias: string, rust: string): string {
-	return `/// What \`${binding.what}\` calls.\npub type ${alias} = ${rust};\n\n`;
+/** The parts of `rust` where it is a tuple. */
+function tupleParts(rust: string): number {
+	return rust.startsWith("(") ? topLevelParts(rust.slice(1)) : 0;
+}
+
+/** What a closure takes at most, and a tuple holds, before its type is named, as clippy asks of a
+ * complex type. */
+const NAMED_CLOSURE = 5;
+const NAMED_TUPLE = 5;
+
+/** A type a binding names by an alias, which says what the binding does with it. */
+export type Alias = { readonly alias: string; readonly rust: string; readonly doc: string };
+
+/** The aliases of what `binding` takes, by its parameter's position, and of what it gives. */
+export type Aliases = { readonly parameters: ReadonlyMap<number, Alias>; readonly output: Alias | null };
+
+/** The type alias of each type `binding`, named `name` and of `owner`, takes or gives that is too
+ * complex to write in its signature: a closure of many arguments, or a tuple of many parts. */
+export function typeAliases(binding: Binding, name: string, owner: string): Aliases {
+	const pascal = (words: string) => words.split("_").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join("");
+	const parameters = new Map<number, Alias>();
+	const names = parameterNames(binding);
+	binding.parameters.forEach((parameter, index) => {
+		const rust = parameter.type.rust;
+		const alias = `${owner}${pascal(name)}${pascal(names[index] ?? "")}`;
+		if (closureArguments(rust) >= NAMED_CLOSURE) parameters.set(index, { alias, rust, doc: `What \`${binding.what}\` calls.` });
+		else if (tupleParts(rust) >= NAMED_TUPLE) parameters.set(index, { alias, rust, doc: `What \`${binding.what}\` takes.` });
+	});
+	const given = binding.output?.rust ?? "";
+	const output = tupleParts(given) >= NAMED_TUPLE ? { alias: `${owner}${pascal(name)}`, rust: given, doc: `What \`${binding.what}\` gives.` } : null;
+	return { parameters, output };
+}
+
+/** A type a binding names by its alias. */
+export function renderAlias(alias: Alias): string {
+	return `/// ${alias.doc}\npub type ${alias.alias} = ${alias.rust};\n\n`;
 }
 
 /** Where a binding is written: a function of a module, of an impl, or a method of a trait every
@@ -293,7 +315,7 @@ export function renderClosureAlias(binding: Binding, alias: string, rust: string
 export type Place = "module" | "impl" | "trait";
 
 /** A binding as a function of `place`. */
-export function renderBinding(binding: Binding, name: string, place: Place, aliases: ReadonlyMap<number, { readonly alias: string }> = new Map()): string {
+export function renderBinding(binding: Binding, name: string, place: Place, aliases: Aliases = { parameters: new Map(), output: null }): string {
 	const indent = place === "module" ? "" : "    ";
 	const visibility = place === "trait" ? "" : "pub ";
 	const names = parameterNames(binding);
@@ -303,13 +325,13 @@ export function renderBinding(binding: Binding, name: string, place: Place, alia
 	if (binding.receiver === "owned") parameters.push("self");
 	if (binding.proof !== null) parameters.push(`${PROOF_PARAMETER[binding.proof]}: ${PROOF_TYPE[binding.proof]}`);
 	if (binding.token !== null) parameters.push(`since: ${binding.token}`);
-	binding.parameters.forEach((parameter, index) => parameters.push(`${names[index]}: ${aliases.get(index)?.alias ?? parameter.type.rust}`));
+	binding.parameters.forEach((parameter, index) => parameters.push(`${names[index]}: ${aliases.parameters.get(index)?.alias ?? parameter.type.rust}`));
 	// The body ends in the proof's `never` where there is one, and otherwise in the receiver's
 	// absence; the rest it only names.
 	const ends = binding.proof === null ? "match self.absent {}" : `${PROOF_PARAMETER[binding.proof]}.never()`;
 	const unused = [...(binding.token === null ? [] : ["since"]), ...names];
 	const ignored = unused.length === 0 ? "" : `${indent}    let _ = ${unused.length === 1 ? unused[0] : `(${unused.join(", ")})`};\n`;
-	const given = binding.output?.rust ?? "()";
+	const given = aliases.output?.alias ?? binding.output?.rust ?? "()";
 	const settled = binding.throws ? `Result<${given}, Error>` : given;
 	const output = binding.awaited ? ` -> Pending<${settled}>` : binding.throws || binding.output !== null ? ` -> ${settled}` : "";
 	const doc = binding.set ? `/// Sets \`${binding.what.replace(/ \(set\)$/, "")}\`.` : documented(binding.what).trimEnd();

@@ -33,6 +33,15 @@ fn held(ty: &Type) -> Option<&Type> {
     }
 }
 
+/// The parts of `ty`, a tuple, or of the tuple it borrows.
+fn tuple_parts(ty: &Type) -> Option<&[Type]> {
+    if let Type::Tuple(parts) = ty.peel_references() {
+        Some(parts)
+    } else {
+        None
+    }
+}
+
 /// CoreGraphics' `CGFloat`, which its frameworks measure in.
 fn measure() -> SwiftType {
     SwiftType::named("CoreFoundation", &["CGFloat"])
@@ -127,6 +136,14 @@ impl<'ir> Lowering<'ir, '_> {
                 }
                 Expression::TypeName(self.module.framework_type(platform, Some(span))?)
                     .call_with(arguments)
+            }
+            Conversion::Tuple(parts) => {
+                let mut handed = Vec::new();
+                for (index, (part, part_type)) in parts.iter().zip(tuple_parts(ty)?).enumerate() {
+                    let read = value.clone().member(&index.to_string());
+                    handed.push(self.platform_value(part, read, part_type, span)?);
+                }
+                Expression::Tuple(handed)
             }
             Conversion::Throws(_) => {
                 self.module
@@ -234,6 +251,14 @@ impl<'ir> Lowering<'ir, '_> {
                 }
                 Expression::TypeName(self.ty(ty, span)?).call_with(arguments)
             }
+            Conversion::Tuple(parts) => {
+                let mut given = Vec::new();
+                for (index, (part, part_type)) in parts.iter().zip(tuple_parts(ty)?).enumerate() {
+                    let read = value.clone().member(&index.to_string());
+                    given.push(self.rust_value(part, read, part_type, span)?);
+                }
+                Expression::Tuple(given)
+            }
             Conversion::Throws(_) => {
                 self.module.error(
                     span,
@@ -293,6 +318,13 @@ impl<'ir> Lowering<'ir, '_> {
                 self.platform_type(inner, value, span)?
             }
             Conversion::Future => return self.future_elsewhere(span),
+            Conversion::Tuple(parts) => SwiftType::Tuple(
+                parts
+                    .iter()
+                    .zip(tuple_parts(ty)?)
+                    .map(|(part, part_type)| self.platform_type(part, part_type, span))
+                    .collect::<Option<_>>()?,
+            ),
             Conversion::Built(builder) => SwiftType::Function {
                 params: Vec::new(),
                 throws: None,
