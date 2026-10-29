@@ -17,7 +17,7 @@ use crate::swift::throws::may_throw;
 use crate::swift::{
     Catch, Declaration, Expression, Function as SwiftFunction, Param, Statement, Type as SwiftType,
 };
-use crate::types::substituted;
+use crate::types::{runtime_future_output, substituted};
 
 /// The member of a type with glue that drops a value of it.
 pub(crate) const DROP: &str = "_drop";
@@ -59,8 +59,8 @@ impl SwiftCodegen<'_> {
         }
     }
 
-    /// What dropping a value of `ty` runs. A type parameter's is nothing: no generic item is
-    /// handed a type with glue for one that may need it.
+    /// What dropping a value of `ty` runs. A type parameter's is the function its item is handed
+    /// that drops one, where the item may drop its values, and nothing otherwise.
     pub(crate) fn glue(&self, ty: &Type) -> Glue {
         self.glue_within(ty, &mut Vec::new())
     }
@@ -130,9 +130,27 @@ impl SwiftCodegen<'_> {
             | Type::Float(_)
             | Type::Reference { .. }
             | Type::Slice(_)
-            | Type::Parameter(_)
-            | Type::Projection { .. }
-            | Type::TraitObject(_) => Glue::Nothing,
+            | Type::Projection { .. } => Glue::Nothing,
+            // A `dyn Future` drops what its future holds; no other trait object owns its value.
+            Type::TraitObject(_) => {
+                if runtime_future_output(ty).is_some() {
+                    Glue::Runs
+                } else {
+                    Glue::Nothing
+                }
+            }
+            Type::Parameter(param) => {
+                if self
+                    .dropping
+                    .borrow()
+                    .iter()
+                    .any(|(dropped, _)| dropped == param)
+                {
+                    Glue::Runs
+                } else {
+                    Glue::Nothing
+                }
+            }
             // A future of what Swift awaits cancels its task; any other value of the platform's
             // is Swift's to release.
             Type::Host(host) => match host.as_ref() {
@@ -247,16 +265,25 @@ impl SwiftCodegen<'_> {
                 Some(pinned) => self.drop_value(pinned, value, span)?,
                 None => Vec::new(),
             },
+            // A value of a type parameter is dropped by the function the item is handed.
+            Type::Parameter(param) => {
+                let dropping = self.dropping.borrow();
+                let Some((_, function)) = dropping.iter().find(|(dropped, _)| dropped == param)
+                else {
+                    self.error(
+                        span,
+                        "rydshift: the drop of a type parameter with no function that drops one",
+                    );
+                    return None;
+                };
+                vec![Statement::Expression(
+                    Expression::name(function).call(vec![value]).tried(),
+                )]
+            }
             // A future suspended unwinds its body from where it stopped, and one of what Swift
-            // awaits cancels its task.
-            Type::Std(StdType::Future, _) => vec![Statement::Expression(
-                value.member("drop").call(Vec::new()).tried(),
-            )],
-            Type::Host(host)
-                if matches!(
-                    host.as_ref(),
-                    HostType::Swift(SwiftHostType::Pending { .. })
-                ) =>
+            // awaits cancels its task; a `dyn Future` is either.
+            Type::Std(StdType::Future, _) | Type::Host(_) | Type::TraitObject(_)
+                if runtime_future_output(ty).is_some() =>
             {
                 vec![Statement::Expression(
                     value.member("drop").call(Vec::new()).tried(),
@@ -275,7 +302,6 @@ impl SwiftCodegen<'_> {
             | Type::Float(_)
             | Type::Reference { .. }
             | Type::Slice(_)
-            | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::TraitObject(_)
             | Type::Host(_) => {

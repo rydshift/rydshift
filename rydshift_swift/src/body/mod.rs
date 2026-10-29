@@ -17,6 +17,7 @@ mod literals;
 mod loops;
 mod operators;
 mod owned;
+mod parts;
 pub(crate) mod patterns;
 pub(crate) mod references;
 mod resume;
@@ -24,7 +25,7 @@ mod suspend;
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use rydshift_ir::body::Body;
+use rydshift_ir::body::{Body, PartStep};
 use rydshift_ir::symbol::{LocalId, SpanId, SymbolId, TargetId};
 use rydshift_ir::types::Type;
 
@@ -79,6 +80,9 @@ pub(crate) struct Lowering<'ir, 'module> {
     extended: Vec<(usize, (LocalId, String))>,
     /// How many blocks lowering is inside.
     depth: usize,
+    /// The flag of each part of a local that moves out on its own and has glue, which says the
+    /// local still holds it.
+    part_flags: BTreeMap<(LocalId, Vec<PartStep>), String>,
 }
 
 impl<'ir, 'module> Lowering<'ir, 'module> {
@@ -96,6 +100,7 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             suspending: false,
             extended: Vec::new(),
             depth: 0,
+            part_flags: BTreeMap::new(),
         }
     }
 

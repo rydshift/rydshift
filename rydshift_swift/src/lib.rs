@@ -133,6 +133,9 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// The bounds of the item being generated, by the index its witness is named by, which a
     /// projection of one of them reads its witness's associated type through.
     pub(crate) bounds: RefCell<Vec<(usize, rydshift_ir::generics::TraitRef)>>,
+    /// The type parameters of the function being generated whose values it may drop, each with
+    /// the parameter that drops one, which its caller hands it.
+    pub(crate) dropping: RefCell<Vec<(rydshift_ir::generics::GenericParamId, String)>>,
     /// The modules the file names beside the runtime: frameworks, and what stands between
     /// them and the runtime.
     pub(crate) imports: RefCell<BTreeSet<String>>,
@@ -147,6 +150,7 @@ impl<'ir> SwiftCodegen<'ir> {
             self_bound: Cell::new(None),
             erased: RefCell::new(Vec::new()),
             bounds: RefCell::new(Vec::new()),
+            dropping: RefCell::new(Vec::new()),
             imports: RefCell::new(BTreeSet::new()),
         }
     }

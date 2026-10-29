@@ -167,10 +167,11 @@ impl<'ir> Lowering<'ir, '_> {
                     .value()
                     .member(ordering_case(constructor)?),
             ),
+            // A failed comparison's kind is the comparison, as its message writes it.
+            StdConstructor::AssertEq => Some(comparison("==")),
+            StdConstructor::AssertNe => Some(comparison("!=")),
+            StdConstructor::AssertMatch => Some(comparison("matches")),
             StdConstructor::Alignment(_)
-            | StdConstructor::AssertEq
-            | StdConstructor::AssertNe
-            | StdConstructor::AssertMatch
             | StdConstructor::Reverse
             | StdConstructor::RangeFull
             | StdConstructor::PhantomData
@@ -344,6 +345,14 @@ impl<'ir> Lowering<'ir, '_> {
             self.pattern(pattern, payload, &payload_type, span, matched)?;
         }
         Some(())
+    }
+}
+
+/// `text`, the comparison of a failed `assert_eq!`, `assert_ne!` or `assert_matches!`.
+fn comparison(text: &str) -> SwiftExpression {
+    SwiftExpression::Typed {
+        literal: crate::swift::Literal::String(text.to_owned()),
+        ty: crate::swift::Type::named("Swift", &["StaticString"]),
     }
 }
 

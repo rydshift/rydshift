@@ -9,8 +9,8 @@ mod standard;
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::item::Impl;
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
-use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -133,11 +133,12 @@ impl SwiftCodegen<'_> {
                     }
                 })
             }
-            // An async block's future is the runtime's, polled by its own `poll`.
-            ProofSource::Builtin
+            // An async block's future, one of what Swift awaits and a `dyn Future` are the
+            // runtime's, polled by its own `poll`.
+            ProofSource::Builtin | ProofSource::Vtable { .. }
                 if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Future)
-                    && let Type::Std(StdType::Future, arguments) = &proof.trait_ref.self_ty
-                    && let Some(output) = arguments.first() =>
+                    && let Some(output) =
+                        types::runtime_future_output(&proof.trait_ref.self_ty) =>
             {
                 Some(Runtime::Polled.ty(vec![self.swift_type(output, Some(span))?]))
             }

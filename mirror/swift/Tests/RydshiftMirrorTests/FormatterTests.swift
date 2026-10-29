@@ -62,3 +62,17 @@ func display<T: FixedWidthInteger>(_ value: T) -> Argument {
         #expect(panic.message == Array("attempt to calculate the remainder with a divisor of zero".utf8))
     }
 }
+
+@Test func aFailedComparisonPanicsAsRustWritesIt() throws {
+    let message = Arguments([.literal("of "), placeholder(0)], [display(Int32(3))])
+    do {
+        try Panics.assertFailed("==", display(Int32(1)), display(Int32(2)), message)
+    } catch let panic {
+        #expect(Swift.String(decoding: panic.message, as: UTF8.self) == "assertion `left == right` failed: of 3\n  left: 1\n right: 2")
+    }
+    do {
+        try Panics.assertFailed("!=", display(Int32(4)), display(Int32(4)), nil)
+    } catch let panic {
+        #expect(Swift.String(decoding: panic.message, as: UTF8.self) == "assertion `left != right` failed\n  left: 4\n right: 4")
+    }
+}

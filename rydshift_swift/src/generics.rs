@@ -17,7 +17,7 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use crate::SwiftCodegen;
 use crate::drops::Glue;
-use crate::runtime::Runtime;
+use crate::runtime::{Runtime, panic_type};
 use crate::swift::{Expression, Generic, Param, Relation, Requirement, Type as SwiftType};
 use crate::types::parameter;
 
@@ -295,6 +295,73 @@ impl SwiftCodegen<'_> {
             requirements: Vec::new(),
             params: Vec::new(),
         }
+    }
+
+    /// The type parameters of `params` whose values generic code of them may drop, which it is
+    /// handed a function that drops one of: not those it takes as function types, which are
+    /// refused glue, nor those `bounds` hold to a protocol a type conforms to itself, which no
+    /// type with glue conforms to.
+    pub(crate) fn dropped_params<'param, 'bound>(
+        &self,
+        params: impl Iterator<Item = &'param GenericParam>,
+        bounds: impl Iterator<Item = &'bound TraitRef> + Clone,
+    ) -> Vec<&'param GenericParam> {
+        params
+            .filter(|param| self.drops_values(param, bounds.clone()))
+            .collect()
+    }
+
+    /// Whether generic code is handed a function that drops a value of `param`, held to `bounds`.
+    fn drops_values<'bound>(
+        &self,
+        param: &GenericParam,
+        mut bounds: impl Iterator<Item = &'bound TraitRef>,
+    ) -> bool {
+        let conforming = bounds.any(|bound| {
+            bound.self_ty == Type::Parameter(param.id.clone())
+                && self.direct_protocol(bound.trait_id).is_some()
+        });
+        matches!(param.kind, GenericParamKind::Type)
+            && param.may_need_drop
+            && !param.id.is_self
+            && !self.is_erased(&param.id)
+            && !conforming
+    }
+
+    /// The drop functions a call hands generic code, one for each of `params` whose values it may
+    /// drop, of the type `arguments` has at its place: each drops a value of that type.
+    pub(crate) fn drop_functions<'param, 'bound>(
+        &self,
+        params: impl Iterator<Item = &'param GenericParam>,
+        bounds: impl Iterator<Item = &'bound TraitRef> + Clone,
+        arguments: &[Type],
+        span: SpanId,
+    ) -> Option<Vec<Expression>> {
+        let types = params.filter(|param| matches!(param.kind, GenericParamKind::Type));
+        let mut functions = Vec::new();
+        for (param, argument) in types.zip(arguments) {
+            if !self.drops_values(param, bounds.clone()) {
+                // A parameter taken as a function type is handed no drop function.
+                if param.may_need_drop
+                    && self.is_erased(&param.id)
+                    && self.glue(argument) != Glue::Nothing
+                {
+                    return self.unsupported(
+                        Some(span),
+                        "generic code handed a closure with a destructor",
+                    );
+                }
+                continue;
+            }
+            let held = "dropped".to_owned();
+            functions.push(Expression::Closure {
+                params: vec![(held.clone(), self.swift_type(argument, Some(span))?)],
+                throws: Some(panic_type()),
+                output: SwiftType::unit(),
+                body: self.drop_value(argument, Expression::Name(held), span)?,
+            });
+        }
+        Some(functions)
     }
 
     /// Reports generic code handed, for a type parameter of `params` that may need to drop its

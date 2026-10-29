@@ -1,13 +1,13 @@
 //! What takes a value apart by a pattern: a `let` with an `else`, a `match`, and an `if let`.
 
-use rydshift_ir::body::Block;
+use rydshift_ir::body::{Block, MoveSite};
 use rydshift_ir::expression::{Expression, ExpressionKind, MatchArm};
 use rydshift_ir::operator::LogicalOp;
 use rydshift_ir::pattern::{BindingRead, Pattern};
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
-use super::{Matched, all, binds_in_place, contains_let, not, writes_through};
+use super::{Matched, all, binds_in_place, contains_let, is_local_place, not, writes_through};
 use crate::body::{Dest, Lowering};
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
@@ -35,20 +35,20 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// `let pattern = initializer else { otherwise };`: the pattern's bindings, once it matched,
-    /// and where it does not, the `else`, which never ends where it began.
+    /// and where it does not, the `else`, which never ends where it began; what it binds with glue
+    /// is given, for what follows to own.
     pub(crate) fn destructure(
         &mut self,
         pattern: &'ir Pattern,
         initializer: &'ir Expression,
         otherwise: Option<&'ir Block>,
         out: &mut Vec<Statement>,
-    ) -> Option<()> {
+    ) -> Option<Vec<(LocalId, String)>> {
         let span = initializer.span;
-        if self.module.has_glue(&initializer.ty, span)? {
-            return self.module.unsupported(
-                Some(span),
-                "a pattern that takes apart a value with a destructor",
-            );
+        // What a pattern leaves of a local stays the local's; what it leaves of a temporary
+        // would be dropped as the statement ends, which nothing here does.
+        if !is_local_place(initializer) && self.leaves_glue(pattern, &initializer.ty, span)? {
+            return self.taken_from_temporary(span);
         }
         let place = self.matched(initializer, std::iter::once(pattern), span, out)?;
         let mut matched = Matched::default();
@@ -79,7 +79,11 @@ impl<'ir> Lowering<'ir, '_> {
                 otherwise: None,
             });
         }
-        self.bind(matched, span, out)
+        let bound = self.bind(matched, span, out)?;
+        // The parts it binds move out of the local once it has matched.
+        self.mark_moved_parts(MoveSite::Evaluated(span), span, out)?;
+        self.mark_moved_parts(MoveSite::Matched(span), span, out)?;
+        Some(bound)
     }
 
     /// A `match`: each arm in a block of its own, which a pattern or guard that fails leaves,
@@ -129,7 +133,13 @@ impl<'ir> Lowering<'ir, '_> {
                     otherwise: None,
                 });
             }
-            self.bind(matched, arm.body.span, &mut arm_statements)?;
+            let bound = self.bind(matched, arm.body.span, &mut arm_statements)?;
+            if !bound.is_empty()
+                && !is_local_place(scrutinee)
+                && self.leaves_glue(&arm.pattern, &scrutinee.ty, scrutinee.span)?
+            {
+                return self.taken_from_temporary(scrutinee.span);
+            }
             if let Some(guard) = &arm.guard {
                 let Some(holds) = self.value(guard, &mut arm_statements) else {
                     statements.push(Statement::Do {
@@ -145,10 +155,14 @@ impl<'ir> Lowering<'ir, '_> {
                     otherwise: None,
                 });
             }
-            if self
-                .lower_into(&arm.body, dest, &mut arm_statements)
-                .is_some()
-            {
+            // What the arm binds with glue moves out of the scrutinee as its body is entered,
+            // which owns it.
+            let span = arm.body.span;
+            let entered = self.owning(bound, span, &mut arm_statements, |lowering, inner| {
+                lowering.mark_moved_parts(MoveSite::Matched(span), span, inner)?;
+                lowering.lower_into(&arm.body, dest, inner)
+            });
+            if entered.is_some() {
                 flows = true;
                 arm_statements.push(Statement::Break(Some(matched_label.clone())));
             }
@@ -219,11 +233,21 @@ impl<'ir> Lowering<'ir, '_> {
         let tested = self.label();
         let mut tests = Vec::new();
         let mut then_flows = false;
-        if self.test(condition, &tested, &mut tests).is_some()
-            && self.lower_into(then, dest, &mut tests).is_some()
+        let mut bound = Vec::new();
+        if self
+            .test(condition, &tested, &mut bound, &mut tests)
+            .is_some()
         {
-            then_flows = true;
-            tests.push(Statement::Break(Some(done.clone())));
+            // What the condition binds with glue moves out as `then` is entered, which owns it.
+            let span = then.span;
+            let entered = self.owning(bound, span, &mut tests, |lowering, inner| {
+                lowering.mark_moved_parts(MoveSite::Matched(span), span, inner)?;
+                lowering.lower_into(then, dest, inner)
+            });
+            if entered.is_some() {
+                then_flows = true;
+                tests.push(Statement::Break(Some(done.clone())));
+            }
         }
         let mut statements = vec![Statement::Do {
             label: Some(tested),
@@ -248,11 +272,12 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// Tests `condition`, a `let` or `&&` of tests, leaving `failed` when it does not hold, and
-    /// binding what each `let` of it binds.
+    /// binding what each `let` of it binds: those with glue are added to `bound`.
     fn test(
         &mut self,
         condition: &'ir Expression,
         failed: &str,
+        bound: &mut Vec<(LocalId, String)>,
         out: &mut Vec<Statement>,
     ) -> Option<()> {
         if let ExpressionKind::Logical {
@@ -262,8 +287,8 @@ impl<'ir> Lowering<'ir, '_> {
         } = &condition.kind
             && contains_let(condition)
         {
-            self.test(lhs, failed, out)?;
-            return self.test(rhs, failed, out);
+            self.test(lhs, failed, bound, out)?;
+            return self.test(rhs, failed, bound, out);
         }
         if let ExpressionKind::Let { scrutinee, pattern } = &condition.kind {
             let patterns = std::iter::once(pattern);
@@ -278,7 +303,15 @@ impl<'ir> Lowering<'ir, '_> {
                     otherwise: None,
                 });
             }
-            return self.bind(matched, condition.span, out);
+            let binds = self.bind(matched, condition.span, out)?;
+            if !binds.is_empty()
+                && !is_local_place(scrutinee)
+                && self.leaves_glue(pattern, &scrutinee.ty, scrutinee.span)?
+            {
+                return self.taken_from_temporary(scrutinee.span);
+            }
+            bound.extend(binds);
+            return Some(());
         }
         let holds = self.value(condition, out)?;
         out.push(Statement::If {
@@ -287,5 +320,14 @@ impl<'ir> Lowering<'ir, '_> {
             otherwise: None,
         });
         Some(())
+    }
+
+    /// Refuses a pattern that binds a value with glue out of a temporary: what it leaves would be
+    /// dropped as the statement ends, which nothing here does.
+    fn taken_from_temporary<T>(&self, span: SpanId) -> Option<T> {
+        self.module.unsupported(
+            Some(span),
+            "a pattern that takes apart a temporary with a destructor",
+        )
     }
 }

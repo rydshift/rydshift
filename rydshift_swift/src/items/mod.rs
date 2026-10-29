@@ -14,7 +14,10 @@ use crate::SwiftCodegen;
 use crate::body::{Dest, Lowering};
 use crate::generics::erased;
 use crate::runtime::panic_type;
-use crate::swift::{Declaration, Expression, Function as SwiftFunction, Param, Statement};
+use crate::swift::{
+    Declaration, Expression, Function as SwiftFunction, Param, Statement, Type as SwiftType,
+};
+use crate::types::parameter;
 
 /// Where a declaration of an item goes in its module's file.
 pub(crate) enum Placed {
@@ -94,9 +97,30 @@ impl<'ir> SwiftCodegen<'ir> {
             .enumerate()
             .collect();
         let outer = self.bounds.replace(bounds);
+        // A function of a module or of a type's own impl is handed a function that drops a value
+        // of each type parameter whose values it may drop; a trait's method is not.
+        let dropped = match member {
+            Member::Module | Member::Inherent(_) | Member::Platform(_) => self
+                .dropped_params(
+                    parent
+                        .into_iter()
+                        .flat_map(|generics| &generics.params)
+                        .chain(&function.generics.params),
+                    parent
+                        .into_iter()
+                        .flat_map(|generics| &generics.bounds)
+                        .chain(&function.generics.bounds),
+                )
+                .into_iter()
+                .map(|param| (param.id.clone(), format!("drop{}", parameter(&param.id))))
+                .collect(),
+            Member::TraitImpl { .. } | Member::TraitDefault(_) => Vec::new(),
+        };
+        let dropping = self.dropping.replace(dropped);
         let declared = self.declared_function(function, member);
         self.erased.replace(previous);
         self.bounds.replace(outer);
+        self.dropping.replace(dropping);
         declared
     }
 
@@ -174,6 +198,21 @@ impl<'ir> SwiftCodegen<'ir> {
             });
         }
         swift_params.extend(witnesses.params);
+        for (param, name) in self.dropping.borrow().iter() {
+            swift_params.push(Param {
+                label: None,
+                name: name.clone(),
+                ty: SwiftType::Function {
+                    params: vec![SwiftType::Named {
+                        path: vec![parameter(param)],
+                        arguments: Vec::new(),
+                    }],
+                    throws: Some(Box::new(panic_type())),
+                    output: Box::new(SwiftType::unit()),
+                },
+                inout: false,
+            });
+        }
         let output = self.swift_type(&function.output, span)?;
         // The parameters are owned by the body, and dropped after its locals.
         let owned = params

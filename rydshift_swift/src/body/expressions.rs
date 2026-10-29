@@ -1,5 +1,6 @@
 //! Expressions as values.
 
+use rydshift_ir::body::MoveSite;
 use rydshift_ir::expression::ClosureKind;
 use rydshift_ir::expression::{Expression, ExpressionKind, StdField};
 use rydshift_ir::format::Piece;
@@ -47,9 +48,12 @@ impl<'ir> Lowering<'ir, '_> {
             {
                 self.value(inner, out)
             }
+            // A part moved out of a local leaves the local without it.
             ExpressionKind::TupleField { base, index } => {
                 let single = single(&base.ty);
-                Some(tuple_field(self.value(base, out)?, *index, single))
+                let read = tuple_field(self.value(base, out)?, *index, single);
+                self.mark_moved_parts(MoveSite::Evaluated(span), span, out)?;
+                Some(read)
             }
             ExpressionKind::Binary {
                 op,
@@ -176,7 +180,9 @@ impl<'ir> Lowering<'ir, '_> {
                 field,
             } => {
                 let member = self.field_member(*symbol, *variant, *field, span)?;
-                Some(self.value(base, out)?.member(&member))
+                let read = self.value(base, out)?.member(&member);
+                self.mark_moved_parts(MoveSite::Evaluated(span), span, out)?;
+                Some(read)
             }
             ExpressionKind::StdField {
                 base,

@@ -354,7 +354,13 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 return None;
             }
-            self.bind(matched, item.span, &mut statements)?;
+            let owned = self.bind(matched, item.span, &mut statements)?;
+            if !owned.is_empty() {
+                return self.module.unsupported(
+                    Some(item.span),
+                    "a pattern of a loop's item or a closure's parameter that binds a value with a destructor",
+                );
+            }
         }
         Some((bound, statements))
     }

@@ -1,10 +1,11 @@
-//! Futures that cross to the platform: what an operation Swift awaits gives, the runtime's future
-//! whose first poll starts it, and a Rust future a binding is handed, as the runtime's future of it.
+//! Futures as the runtime's: what an operation Swift awaits gives, the runtime's future whose first
+//! poll starts it, and a Rust future a binding is handed or a `dyn Future` is made of, as the
+//! runtime's future of it.
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::host::HostType;
 use rydshift_ir::host::swift::{SwiftCall, SwiftHostType};
-use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -13,6 +14,7 @@ use super::call::Lowered;
 use crate::body::Lowering;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::{Argument, Expression, Statement, Type as SwiftType};
+use crate::types::runtime_future_output;
 
 impl Lowering<'_, '_> {
     /// What a call of an operation Swift awaits gives, as `ty`, a `Pending`: the runtime's future
@@ -63,7 +65,7 @@ impl Lowering<'_, '_> {
         proofs: &[Proof],
         span: SpanId,
     ) -> Option<SwiftType> {
-        let output = match runtime_output(ty) {
+        let output = match runtime_future_output(ty) {
             Some(output) => self.ty(output, span)?,
             None => self
                 .future_witness(ty, proofs, span)?
@@ -90,14 +92,14 @@ impl Lowering<'_, '_> {
     /// The Rust future `value`, of `ty`, as the runtime's future of what it gives: a future of an
     /// async body or of what Swift awaits is one already, and one of the crate's is polled through
     /// the witness of its `Future` among `proofs`, and dropped once it is ready.
-    pub(super) fn future_argument(
+    pub(crate) fn future_argument(
         &mut self,
         value: Expression,
         ty: &Type,
         proofs: &[Proof],
         span: SpanId,
     ) -> Option<Expression> {
-        if runtime_output(ty).is_some() {
+        if runtime_future_output(ty).is_some() {
             return Some(value);
         }
         let witness = self.future_witness(ty, proofs, span)?;
@@ -123,44 +125,5 @@ impl Lowering<'_, '_> {
                     },
                 ]),
         )
-    }
-}
-
-/// What a Rust future of `ty` gives, where it is the runtime's future already: an async body's,
-/// or one of what Swift awaits.
-fn runtime_output(ty: &Type) -> Option<&Type> {
-    match ty {
-        Type::Std(StdType::Future, arguments) => arguments.first(),
-        Type::Host(host) => match host.as_ref() {
-            HostType::Swift(SwiftHostType::Pending { output }) => Some(output),
-            HostType::Swift(
-                SwiftHostType::Class { .. }
-                | SwiftHostType::Existential { .. }
-                | SwiftHostType::Structure { .. }
-                | SwiftHostType::Error
-                | SwiftHostType::Platform
-                | SwiftHostType::MainThread
-                | SwiftHostType::Available(_)
-                | SwiftHostType::Opaque { .. },
-            )
-            | HostType::Web(_) => None,
-        },
-        Type::Unit
-        | Type::Never
-        | Type::Bool
-        | Type::Char
-        | Type::Str
-        | Type::Int(_)
-        | Type::Float(_)
-        | Type::Reference { .. }
-        | Type::Slice(_)
-        | Type::Array { .. }
-        | Type::Tuple(_)
-        | Type::Adt(..)
-        | Type::Std(..)
-        | Type::Parameter(_)
-        | Type::Projection { .. }
-        | Type::TraitObject(_)
-        | Type::Function { .. } => None,
     }
 }

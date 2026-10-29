@@ -57,12 +57,9 @@ impl<'ir> Lowering<'ir, '_> {
             if !self.module.has_glue(&ty, declared_span)? {
                 continue;
             }
-            if !self.body.moved_parts(local).is_empty() {
-                return self.module.unsupported(
-                    Some(declared_span),
-                    "a value with a destructor that a part of it moves out of",
-                );
-            }
+            // A part that moves out on its own is held while its flag says so.
+            let parts = self.declare_part_flags(local, &ty, declared_span, out)?;
+            self.part_flags.extend(parts);
             let flag = self.fresh(&format!("live_{name}"));
             owned.push(Owned {
                 local,
@@ -96,7 +93,8 @@ impl<'ir> Lowering<'ir, '_> {
         let mut unwound = Vec::new();
         let mut ended = Vec::new();
         for owned in scope.owned.iter().rev() {
-            let dropped = self.module.drop_value(
+            let dropped = self.local_drop(
+                owned.local,
                 &owned.ty,
                 SwiftExpression::Name(owned.name.clone()),
                 owned.span,
@@ -134,6 +132,7 @@ impl<'ir> Lowering<'ir, '_> {
             for owned in scope.owned.iter_mut().rev() {
                 owned.flagged = true;
                 pending.push((
+                    owned.local,
                     owned.flag.clone(),
                     owned.name.clone(),
                     owned.ty.clone(),
@@ -141,10 +140,8 @@ impl<'ir> Lowering<'ir, '_> {
                 ));
             }
         }
-        for (flag, name, ty, span) in pending {
-            let dropped = self
-                .module
-                .drop_value(&ty, SwiftExpression::Name(name), span)?;
+        for (local, flag, name, ty, span) in pending {
+            let dropped = self.local_drop(local, &ty, SwiftExpression::Name(name), span)?;
             statements.push(Statement::If {
                 condition: holds(&flag),
                 then: std::iter::once(Statement::Assign {

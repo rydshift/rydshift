@@ -11,6 +11,7 @@ use rydshift_ir::types::Type;
 use super::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement};
+use crate::types::runtime_future_output;
 
 /// Whether `proof` is of `From<T> for T`, which gives its value back.
 fn identity(proof: &Proof) -> bool {
@@ -38,6 +39,11 @@ impl<'ir> Lowering<'ir, '_> {
                 let ty = &proof.trait_ref.self_ty;
                 self.written_by(Runtime::DynDebug, &witness, value, ty, span, out)
             }
+            CoercionKind::TraitObject {
+                trait_id: TraitId::Std(StdTrait::Future),
+                proof,
+                ..
+            } => self.future_object(operand, proof, ty, span, out),
             CoercionKind::TraitObject { .. } => self
                 .module
                 .unsupported(Some(span), "a trait object of this trait"),
@@ -62,6 +68,44 @@ impl<'ir> Lowering<'ir, '_> {
                 self.module.unsupported(Some(span), "this coercion")
             }
         }
+    }
+
+    /// A box of a future, pinned or not, as one of a `dyn Future`, which is the runtime's future of
+    /// what it gives: one of an async body or of what Swift awaits is one already, and one of the
+    /// crate's moves out of its box into the runtime's future of it, in a box of its own.
+    fn future_object(
+        &mut self,
+        operand: &'ir Expression,
+        proof: &Proof,
+        ty: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let unpinned = if let Type::Std(StdType::Pin, arguments) = &operand.ty {
+            arguments.first()
+        } else {
+            Some(&operand.ty)
+        };
+        let Some(Type::Std(StdType::Box, held)) = unpinned else {
+            return self
+                .module
+                .unsupported(Some(span), "a `dyn Future` of other than a box");
+        };
+        let Some(future) = held.first() else {
+            self.module.error(span, "rydshift: a box of nothing");
+            return None;
+        };
+        let value = self.value(operand, out)?;
+        if runtime_future_output(future).is_some() {
+            return Some(value);
+        }
+        let polled = self.future_argument(
+            value.member("value"),
+            future,
+            std::slice::from_ref(proof),
+            span,
+        )?;
+        Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(vec![polled]))
     }
 
     /// A box of, or a shared reference to, a function value as one of a `dyn Fn…`: the runtime's

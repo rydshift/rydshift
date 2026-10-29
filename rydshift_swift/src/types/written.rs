@@ -10,7 +10,7 @@ use rydshift_ir::std_item::{EntryVariant, StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-use super::{changed_in_place, float, integer, parameter, stepped, yielded};
+use super::{changed_in_place, float, integer, parameter, runtime_future_output, stepped, yielded};
 use crate::generics::witness_parameter;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
 
@@ -203,11 +203,17 @@ impl SwiftCodegen<'_> {
             {
                 Runtime::DynDebug.ty(Vec::new())
             }
+            // A `dyn Future` is the runtime's future of what it gives.
+            Type::TraitObject(_) if let Some(output) = runtime_future_output(ty) => {
+                Runtime::Future.ty(vec![self.swift_type(output, span)?])
+            }
             Type::Array { element, .. } => SwiftType::Named {
                 path: vec!["Swift".to_owned(), "Array".to_owned()],
                 arguments: vec![self.swift_type(element, span)?],
             },
             Type::Std(StdType::FmtArguments, _) => Runtime::Arguments.ty(Vec::new()),
+            // A failed comparison's kind is the comparison, as its message writes it.
+            Type::Std(StdType::AssertKind, _) => SwiftType::named("Swift", &["StaticString"]),
             Type::Std(StdType::Range, arguments)
                 if let [bound] = arguments.as_slice()
                     && stepped(bound) =>
@@ -236,6 +242,15 @@ impl SwiftCodegen<'_> {
             }
             Type::Std(StdType::FmtArgument, _) => Runtime::Argument.ty(Vec::new()),
             // An associated type of a bound is its witness's, which declares it.
+            // What the runtime's future gives is known where the future is.
+            Type::Projection {
+                trait_ref,
+                associated: AssociatedTypeId::Std(StdAssociatedType::Output),
+            } if trait_ref.trait_id == TraitId::Std(StdTrait::Future)
+                && let Some(output) = runtime_future_output(&trait_ref.self_ty) =>
+            {
+                self.swift_type(output, span)?
+            }
             Type::Projection {
                 trait_ref,
                 associated,

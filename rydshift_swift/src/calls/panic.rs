@@ -93,9 +93,63 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(Runtime::Io.value().member("exit").call(vec![code]))
             }
             PanicFunction::Abort => Some(Runtime::Io.value().member("abort").call(Vec::new())),
-            PanicFunction::AssertFailed => self
-                .module
-                .unsupported(Some(span), "a failed `assert_eq!` or `assert_ne!`"),
+            PanicFunction::AssertFailed => self.assert_failed(call, arguments, span, out),
         }
+    }
+
+    /// `assert_failed(kind, &left, &right, message)`: the runtime's panic of a failed comparison,
+    /// `kind`, with each side written by its `Debug`, the first two proofs of the call.
+    fn assert_failed(
+        &mut self,
+        call: &'ir Call,
+        arguments: &'ir [Expression],
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let ([kind, left, right, message], [left_proof, right_proof, ..]) =
+            (arguments, call.proofs.as_slice())
+        else {
+            self.module.error(
+                span,
+                "rydshift: a failed comparison without its sides, its message and their `Debug`",
+            );
+            return None;
+        };
+        let values = self.operands([kind, left, right, message].into_iter(), out)?;
+        let Ok([kind_value, left_value, right_value, message_value]) =
+            <[SwiftExpression; 4]>::try_from(values)
+        else {
+            self.module
+                .error(span, "rydshift: a failed comparison's operands were lost");
+            return None;
+        };
+        let left_witness = self.witness(left_proof, span)?;
+        let right_witness = self.witness(right_proof, span)?;
+        let left_argument = self.fmt_argument(
+            &left_witness,
+            left_value,
+            &left_proof.trait_ref.self_ty,
+            span,
+            out,
+        )?;
+        let right_argument = self.fmt_argument(
+            &right_witness,
+            right_value,
+            &right_proof.trait_ref.self_ty,
+            span,
+            out,
+        )?;
+        Some(
+            Runtime::Panics
+                .value()
+                .member("assertFailed")
+                .call(vec![
+                    kind_value,
+                    left_argument,
+                    right_argument,
+                    message_value,
+                ])
+                .tried(),
+        )
     }
 }

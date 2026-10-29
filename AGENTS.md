@@ -172,8 +172,15 @@ code in the parity suite and the vanilla playground.
   it through the runtime's `Panics.unwinding`, after which it is dropped where the scope ends,
   and a `return`, `break` or `continue` drops it before it leaves. A local that may move out has
   a flag, read through `Live.holds` so Swift does not warn of a drop a move left unreachable on
-  one path. What is not generated yet (a temporary, a partial move or an assignment of a value
-  with glue, generic code handed one) is an error at its span. A closure that owns a value with
+  one path. A local a part of which moves out on its own has a flag of each such part with glue,
+  cleared where it moves, and drops what it still holds part by part (`body/parts.rs`); what a
+  pattern binds with glue is owned by the code it guards, and one that takes apart a temporary
+  is refused where it leaves a part with glue behind (`patterns/left.rs`). A function of a module
+  or of a type's own impl is handed, after its witnesses, a function that drops a value of each
+  type parameter whose values it may drop (`dropT`), which its drops call; a trait's method is
+  handed none, and a parameter of a protocol of Swift's needs none. What is not generated yet (a
+  temporary or an assignment of a value with glue, a trait's method handed one) is an error at
+  its span. A closure that owns a value with
   glue, and a `dyn Fn…`, is the runtime's `Owning`, generic at what it takes and gives
   (`lang/Owning.swift`: Swift does not compile a closure that throws `Panic` held as a value of a
   generic type): its drop drops each capture it still holds, under a flag a move in its body
@@ -190,7 +197,9 @@ code in the parity suite and the vanilla playground.
   `catch` handing on a destructor's panic (`Panics.unwound`). The body's locals are the closures'
   captures, and one declared before it is given a value an optional every read unwraps
   (`resume/deferred.rs`), as Swift refuses to capture one not yet given a value. A future of the
-  crate's is polled through its `FutureWitness` (`calls/futures.rs`).
+  crate's is polled through its `FutureWitness` (`calls/futures.rs`), and a `dyn Future` is the
+  runtime's future of what it gives, a box of the crate's future coerced to one boxed again around
+  the runtime's `Future.polling` of it (`body/coercions.rs`).
   A numeric type's method is the member of the runtime's `Integer<T>` or `Floating<T>` that Rust's
   name is in camel case (`calls/numbers.rs`), and a float's math that Rust asks the C library for
   is asked of the platform's, through the runtime's `RustFloat` (`num/float/Libm.swift`).

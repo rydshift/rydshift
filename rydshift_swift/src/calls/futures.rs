@@ -44,8 +44,14 @@ impl<'ir> Lowering<'ir, '_> {
             FutureFunction::Poll => {
                 let (future, context) = (operand()?, operand()?);
                 match call.proofs.first() {
-                    // An impl of the crate's polls its value through its witness.
-                    Some(proof) if !matches!(proof.source, ProofSource::Builtin) => {
+                    // An impl of the crate's polls its value through its witness; the runtime's
+                    // future, which a `dyn Future` is too, polls itself.
+                    Some(proof)
+                        if !matches!(
+                            proof.source,
+                            ProofSource::Builtin | ProofSource::Vtable { .. }
+                        ) =>
+                    {
                         SwiftExpression::TypeName(self.module.witness_type(proof, span)?)
                             .member("poll")
                             .call(vec![future, context])

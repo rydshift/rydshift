@@ -9,6 +9,7 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{LocalId, SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
+use super::parts::PartFlag;
 use super::{Dest, Lowering};
 use crate::drops::drop_each;
 use crate::index::Owner;
@@ -23,6 +24,8 @@ use crate::types::changed_in_place;
 pub(super) struct Taken<'ir> {
     copies: Vec<(LocalId, String)>,
     owned: Vec<Owned<'ir>>,
+    /// The flag of each part of what it owns that moves out on its own in its body.
+    part_flags: Vec<PartFlag>,
 }
 
 /// A value with glue a closure took: its local, its variable, the flag that says the closure still
@@ -88,6 +91,7 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<Taken<'ir>> {
         let mut copies = Vec::new();
         let mut owned = Vec::new();
+        let mut part_flags = Vec::new();
         for capture in captures {
             let value = self.value(&capture.value, out)?;
             let ty = self.ty(&capture.value.ty, span)?;
@@ -111,6 +115,12 @@ impl<'ir> Lowering<'ir, '_> {
                 }
             });
             if self.module.has_glue(&capture.value.ty, span)? {
+                part_flags.extend(self.declare_part_flags(
+                    capture.local,
+                    &capture.value.ty,
+                    span,
+                    out,
+                )?);
                 let flag = self.fresh(&format!("owned_{name}"));
                 out.push(Statement::Var {
                     name: flag.clone(),
@@ -125,7 +135,11 @@ impl<'ir> Lowering<'ir, '_> {
                 });
             }
         }
-        Some(Taken { copies, owned })
+        Some(Taken {
+            copies,
+            owned,
+            part_flags,
+        })
     }
 
     /// Runs `lower` on the body of a closure or async block that took `taken`: its body reads
@@ -153,11 +167,16 @@ impl<'ir> Lowering<'ir, '_> {
                 .collect(),
         );
         let outer = std::mem::replace(&mut self.suspending, suspending);
+        let part_flags = std::mem::replace(
+            &mut self.part_flags,
+            taken.part_flags.iter().cloned().collect(),
+        );
         let lowered = lower(self);
         self.drops = drops;
         self.targets = targets;
         self.captured = captured;
         self.suspending = outer;
+        self.part_flags = part_flags;
         for (local, name) in previous.into_iter().rev() {
             self.restore(local, name);
         }
@@ -166,12 +185,36 @@ impl<'ir> Lowering<'ir, '_> {
 
     /// What drops what a closure or an async block still holds of `taken`, in the order it took
     /// them.
-    pub(super) fn owned_drop(&self, taken: &Taken<'ir>, span: SpanId) -> Option<SwiftExpression> {
+    pub(super) fn owned_drop(
+        &mut self,
+        taken: &Taken<'ir>,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        // What a closure owns it drops by the flags of its own parts.
+        let outer = std::mem::replace(
+            &mut self.part_flags,
+            taken.part_flags.iter().cloned().collect(),
+        );
+        let dropped = self.owned_drops(taken, span);
+        self.part_flags = outer;
+        Some(SwiftExpression::Closure {
+            params: Vec::new(),
+            throws: Some(panic_type()),
+            output: SwiftType::unit(),
+            body: drop_each(dropped?),
+        })
+    }
+
+    /// The drop of each value of `taken` the closure still holds, in the order it took them.
+    fn owned_drops(&self, taken: &Taken<'ir>, span: SpanId) -> Option<Vec<Vec<Statement>>> {
         let mut dropped = Vec::new();
         for owned in &taken.owned {
-            let glue =
-                self.module
-                    .drop_value(owned.ty, SwiftExpression::name(&owned.name), span)?;
+            let glue = self.local_drop(
+                owned.local,
+                owned.ty,
+                SwiftExpression::name(&owned.name),
+                span,
+            )?;
             dropped.push(vec![Statement::If {
                 condition: Runtime::Live
                     .value()
@@ -186,12 +229,7 @@ impl<'ir> Lowering<'ir, '_> {
                 otherwise: None,
             }]);
         }
-        Some(SwiftExpression::Closure {
-            params: Vec::new(),
-            throws: Some(panic_type()),
-            output: SwiftType::unit(),
-            body: drop_each(dropped),
-        })
+        Some(dropped)
     }
 
     fn closure_body(

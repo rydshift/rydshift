@@ -141,3 +141,29 @@ extension Panics {
         }
     }
 }
+
+extension Panics {
+    /// `core::panicking::assert_failed`: panics with what Rust writes of a failed `assert_eq!`,
+    /// `assert_ne!` or `assert_matches!`: the comparison, the message where one was given, and
+    /// what each side's `Debug` writes.
+    public static func assertFailed(
+        _ comparison: StaticString, _ left: Argument, _ right: Argument, _ message: Arguments?
+    ) throws(Panic) -> Never {
+        let compared = comparison.withUTF8Buffer { buffer in Array(buffer) }
+        var text = Array("assertion `left ".utf8) + compared + Array(" right` failed".utf8)
+        if let message {
+            text += Array(": ".utf8) + (try message.text())
+        }
+        text += Array("\n  left: ".utf8) + (try debugged(left))
+        text += Array("\n right: ".utf8) + (try debugged(right))
+        try raise(bytes: text)
+    }
+
+    /// What `argument` writes in a placeholder that asks nothing of it.
+    private static func debugged(_ argument: Argument) throws(Panic) -> [UInt8] {
+        let placeholder = Placeholder(
+            argument: 0, fill: " ", align: nil, signPlus: false, signMinus: false,
+            alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)
+        return try Arguments([.placeholder(placeholder)], [argument]).text()
+    }
+}

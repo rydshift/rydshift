@@ -1,6 +1,7 @@
 //! Calls of the crate's functions, of its impls' methods and of its traits' methods. A call
 //! passes, after its arguments, the witness of each bound of the callee's own that its proofs
-//! select; a method of a trait impl is called on the impl's witness, which holds the impl's.
+//! select, then a function that drops a value of each type parameter whose values the callee may
+//! drop; a method of a trait impl is called on the impl's witness, which holds the impl's.
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
@@ -46,14 +47,29 @@ impl<'ir> Lowering<'ir, '_> {
             Owner::Trait(trait_item) => Some(&trait_item.generics),
             Owner::Module => None,
         };
-        self.module.refuse_handed_glue(
+        let params = || {
             parent
                 .into_iter()
                 .flat_map(|generics| &generics.params)
-                .chain(&function.generics.params),
-            &call.type_arguments,
-            span,
-        )?;
+                .chain(&function.generics.params)
+        };
+        // A function of a module or of a type's own impl is handed a function that drops a value
+        // of each type parameter whose values it may drop; a trait's method drops none.
+        let drops = match owner {
+            Owner::Module | Owner::Inherent(_) => {
+                let bounds = parent
+                    .into_iter()
+                    .flat_map(|generics| &generics.bounds)
+                    .chain(&function.generics.bounds);
+                self.module
+                    .drop_functions(params(), bounds, &call.type_arguments, span)?
+            }
+            Owner::TraitImpl(_) | Owner::Trait(_) => {
+                self.module
+                    .refuse_handed_glue(params(), &call.type_arguments, span)?;
+                Vec::new()
+            }
+        };
         let (callee, witnesses) = match owner {
             Owner::Module | Owner::Inherent(_) => {
                 let Some(callee) = context
@@ -143,6 +159,7 @@ impl<'ir> Lowering<'ir, '_> {
             .collect();
         self.built_arguments(&mut values, arguments, function, &bounds, span, out)?;
         values.extend(witnesses);
+        values.extend(drops);
         Some(callee.call(values).tried())
     }
 

@@ -2,11 +2,12 @@
 
 mod written;
 
+use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParam, GenericParamId};
 use rydshift_ir::host::HostType;
 use rydshift_ir::host::swift::SwiftHostType;
-use rydshift_ir::std_item::StdType;
-use rydshift_ir::types::{FloatType, IntType, Type};
+use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::types::{AssociatedTypeId, FloatType, IntType, StdAssociatedType, Type};
 
 use crate::swift::Type as SwiftType;
 
@@ -119,8 +120,8 @@ pub(crate) fn changed_in_place(ty: &Type) -> bool {
     ) || yielded(ty).is_some()
         // A pin is what it pins, which an object of the runtime's is in place.
         || matches!(ty, Type::Std(StdType::Pin, pinned) if pinned.first().is_some_and(changed_in_place))
-        // What Swift awaits is the runtime's future.
-        || matches!(ty, Type::Host(host) if matches!(host.as_ref(), HostType::Swift(SwiftHostType::Pending { .. })))
+        // What Swift awaits and a `dyn Future` are the runtime's future.
+        || runtime_future_output(ty).is_some()
 }
 
 /// Whether a range of `ty` is the runtime's, which steps through its values: an integer or a
@@ -236,5 +237,49 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::RangeToInclusive
         | StdType::TypeId
         | StdType::Discriminant => None,
+    }
+}
+
+/// What a Rust future of `ty` gives, where it is the runtime's future already: an async body's,
+/// one of what Swift awaits, or a `dyn Future`, which is the runtime's future of what it gives.
+pub(crate) fn runtime_future_output(ty: &Type) -> Option<&Type> {
+    match ty {
+        Type::Std(StdType::Future, arguments) => arguments.first(),
+        Type::Host(host) => match host.as_ref() {
+            HostType::Swift(SwiftHostType::Pending { output }) => Some(output),
+            HostType::Swift(
+                SwiftHostType::Class { .. }
+                | SwiftHostType::Existential { .. }
+                | SwiftHostType::Structure { .. }
+                | SwiftHostType::Error
+                | SwiftHostType::Platform
+                | SwiftHostType::MainThread
+                | SwiftHostType::Available(_)
+                | SwiftHostType::Opaque { .. },
+            )
+            | HostType::Web(_) => None,
+        },
+        Type::TraitObject(object) if object.trait_id == TraitId::Std(StdTrait::Future) => object
+            .associated
+            .iter()
+            .find(|(associated, _)| *associated == AssociatedTypeId::Std(StdAssociatedType::Output))
+            .map(|(_, output)| output),
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Reference { .. }
+        | Type::Slice(_)
+        | Type::Array { .. }
+        | Type::Tuple(_)
+        | Type::Adt(..)
+        | Type::Std(..)
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::TraitObject(_)
+        | Type::Function { .. } => None,
     }
 }

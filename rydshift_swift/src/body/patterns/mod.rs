@@ -1,5 +1,6 @@
 //! Patterns, matched against a place: what has to hold for one to match, and what it binds.
 
+mod left;
 mod matching;
 
 use rydshift_ir::expression::{Expression, ExpressionKind};
@@ -242,13 +243,15 @@ impl<'ir> Lowering<'ir, '_> {
         }
     }
 
-    /// Declares each local `matched` binds.
+    /// Declares each local `matched` binds, and gives those with glue, which the code the
+    /// pattern guards owns.
     pub(crate) fn bind(
         &mut self,
         matched: Matched,
         span: SpanId,
         out: &mut Vec<Statement>,
-    ) -> Option<()> {
+    ) -> Option<Vec<(LocalId, String)>> {
+        let mut owned = Vec::new();
         for (local, value) in matched.bindings {
             let Some(declared) = self.body.local(local) else {
                 self.module.error(
@@ -258,15 +261,13 @@ impl<'ir> Lowering<'ir, '_> {
                 return None;
             };
             let ty = declared.ty.clone();
-            if self.module.has_glue(&ty, declared.span)? {
-                return self.module.unsupported(
-                    Some(declared.span),
-                    "a binding of a value with a destructor in a pattern",
-                );
-            }
+            let glue = self.module.has_glue(&ty, declared.span)?;
             let mutable = self.variable(local);
             let swift_type = self.ty(&ty, span)?;
             let name = self.declare(local, span);
+            if glue {
+                owned.push((local, name.clone()));
+            }
             out.push(if mutable {
                 Statement::Var {
                     name,
@@ -281,8 +282,19 @@ impl<'ir> Lowering<'ir, '_> {
                 }
             });
         }
-        Some(())
+        Some(owned)
     }
+}
+
+/// Whether `expression` is a local, or a part of one, which a pattern moves parts out of while
+/// the rest stays the local's.
+pub(crate) fn is_local_place(expression: &Expression) -> bool {
+    if let ExpressionKind::Field { base, .. } | ExpressionKind::TupleField { base, .. } =
+        &expression.kind
+    {
+        return is_local_place(base);
+    }
+    matches!(expression.kind, ExpressionKind::Local(_))
 }
 
 /// Whether a local of `ty` binds a place to write it: a mutable reference of what is no object

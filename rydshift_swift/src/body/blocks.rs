@@ -3,7 +3,7 @@
 use rydshift_ir::body::{Block, Statement as IrStatement};
 use rydshift_ir::expression::{Expression, ExpressionKind, TemporaryScope};
 use rydshift_ir::pattern::{BindingRead, Pattern};
-use rydshift_ir::symbol::{LocalId, SpanId};
+use rydshift_ir::symbol::LocalId;
 use rydshift_ir::types::Type;
 
 use super::{Dest, Lowering};
@@ -50,36 +50,28 @@ impl<'ir> Lowering<'ir, '_> {
         self.extended.extend(own);
         let mut owned: Vec<(LocalId, String)> =
             deeper.into_iter().map(|(_, local)| local).collect();
-        let span = match bound {
-            Some((local, span)) => {
-                owned.push(local);
-                span
-            }
-            None => {
-                let Some((local, _)) = owned.first() else {
-                    return self.statements(rest, tail, dest, out);
-                };
-                let Some(declared) = self.body.local(*local) else {
-                    self.module.error_unplaced(
-                        "rydshift: a `super let` of a local its body does not declare",
-                    );
-                    return None;
-                };
-                declared.span
-            }
+        owned.extend(bound);
+        let Some((local, _)) = owned.first() else {
+            return self.statements(rest, tail, dest, out);
         };
+        let Some(declared) = self.body.local(*local) else {
+            self.module
+                .error_unplaced("rydshift: a statement owns a local its body does not declare");
+            return None;
+        };
+        let span = declared.span;
         self.owning(owned, span, out, |lowering, inner| {
             lowering.statements(rest, tail, dest, inner)
         })
     }
 
-    /// `statement`, and the local a `let` of it binds with its Swift name, which what follows
-    /// it owns.
+    /// `statement`, and the locals with glue a `let` of it binds with their Swift names, which
+    /// what follows it owns.
     fn statement(
         &mut self,
         statement: &'ir IrStatement,
         out: &mut Vec<Statement>,
-    ) -> Option<Option<((LocalId, String), SpanId)>> {
+    ) -> Option<Vec<(LocalId, String)>> {
         match statement {
             // What the statement declares are its temporaries, which end with it as Rust's do. A
             // scope of their own also keeps Swift's type-checking of a long body linear.
@@ -95,7 +87,7 @@ impl<'ir> Lowering<'ir, '_> {
                 } else {
                     out.extend(body);
                 }
-                reached.map(|()| None)
+                reached.map(|()| Vec::new())
             }
             IrStatement::Let {
                 pattern,
@@ -110,14 +102,13 @@ impl<'ir> Lowering<'ir, '_> {
                     if !self.module.has_glue(&initializer.ty, initializer.span)? =>
                 {
                     self.lower_into(initializer, &Dest::Discard, out)?;
-                    Some(None)
+                    Some(Vec::new())
                 }
                 (_, Some(initializer), _) => {
-                    self.destructure(pattern, initializer, otherwise.as_ref(), out)?;
-                    Some(None)
+                    self.destructure(pattern, initializer, otherwise.as_ref(), out)
                 }
                 // `let _: T;`, which a derive writes to check a type, does nothing.
-                (Pattern::Wildcard, None, None) => Some(None),
+                (Pattern::Wildcard, None, None) => Some(Vec::new()),
                 (_, None, _) => {
                     self.module
                         .error_unplaced("rydshift: a `let` of a pattern with no value to match");
@@ -160,13 +151,13 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// `let pattern = initializer;`, for a pattern that is one binding of the whole value, and
-    /// the local it binds where the value has drop glue.
+    /// the local it binds where the value has drop glue, which what follows it owns.
     fn binding(
         &mut self,
         pattern: &'ir Pattern,
         initializer: Option<&'ir Expression>,
         out: &mut Vec<Statement>,
-    ) -> Option<Option<((LocalId, String), SpanId)>> {
+    ) -> Option<Vec<(LocalId, String)>> {
         let Pattern::Binding { local, read } = pattern else {
             self.module
                 .error_unplaced("rydshift: a binding `let` of a pattern that is no binding");
@@ -208,17 +199,17 @@ impl<'ir> Lowering<'ir, '_> {
                     value,
                 });
             }
-            return Some(None);
+            return Some(Vec::new());
         }
         let name = self.declare(*local, span);
         let owned = match (owns, declared.extended) {
-            (false, _) => None,
-            (true, None) => Some(((*local, name.clone()), span)),
+            (false, _) => Vec::new(),
+            (true, None) => vec![(*local, name.clone())],
             // `super let` is the standard library's alone (`pin!`), whose block ends in what it
             // makes of the local, which cannot panic: the local is the enclosing block's.
             (true, Some(TemporaryScope::Block)) => {
                 self.extended.push((self.depth, (*local, name.clone())));
-                None
+                Vec::new()
             }
             (true, Some(TemporaryScope::Scope(_))) => {
                 return self.module.unsupported(
