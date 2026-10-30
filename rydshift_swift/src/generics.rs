@@ -26,6 +26,23 @@ pub(crate) fn witness_parameter(index: usize) -> String {
     format!("Witness{index}")
 }
 
+/// The parameter of generic code that drops a value of the type parameter `param`.
+pub(crate) fn drop_function(param: &GenericParamId) -> String {
+    format!("drop{}", parameter(param))
+}
+
+/// The type of the function that drops a value of the type parameter `param`.
+pub(crate) fn drop_function_type(param: &GenericParamId) -> SwiftType {
+    SwiftType::Function {
+        params: vec![SwiftType::Named {
+            path: vec![parameter(param)],
+            arguments: Vec::new(),
+        }],
+        throws: Some(Box::new(panic_type())),
+        output: Box::new(SwiftType::unit()),
+    }
+}
+
 /// Whether a bound by `trait_id` hands on a proof: it is a trait of the crate's, or one of the
 /// standard library's that is no marker and that a closure does not meet.
 fn runtime_bound(trait_id: TraitId) -> bool {
@@ -311,8 +328,30 @@ impl SwiftCodegen<'_> {
             .collect()
     }
 
+    /// The type parameters of a type whose values its `_drop` may drop, which it is handed a
+    /// function that drops one of. A type takes none as a function type.
+    pub(crate) fn type_dropped_params<'param>(
+        &self,
+        generics: &'param Generics,
+    ) -> Vec<&'param GenericParam> {
+        generics
+            .params
+            .iter()
+            .filter(|param| self.holds_droppable(param, generics.bounds.iter()))
+            .collect()
+    }
+
     /// Whether generic code is handed a function that drops a value of `param`, held to `bounds`.
     fn drops_values<'bound>(
+        &self,
+        param: &GenericParam,
+        bounds: impl Iterator<Item = &'bound TraitRef>,
+    ) -> bool {
+        self.holds_droppable(param, bounds) && !self.is_erased(&param.id)
+    }
+
+    /// Whether a value of `param`, held to `bounds`, may have glue that generic code runs.
+    fn holds_droppable<'bound>(
         &self,
         param: &GenericParam,
         mut bounds: impl Iterator<Item = &'bound TraitRef>,
@@ -324,7 +363,6 @@ impl SwiftCodegen<'_> {
         matches!(param.kind, GenericParamKind::Type)
             && param.may_need_drop
             && !param.id.is_self
-            && !self.is_erased(&param.id)
             && !conforming
     }
 

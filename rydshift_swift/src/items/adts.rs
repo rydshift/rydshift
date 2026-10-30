@@ -5,7 +5,7 @@
 
 use rydshift_ir::adt::{Adt, AdtKind, Field, Variant};
 use rydshift_ir::generics::GenericParamKind;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::IntType;
 
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
@@ -92,23 +92,12 @@ impl<'ir> SwiftCodegen<'ir> {
             }
         };
         // A type with drop glue has a `_drop` that runs it.
-        let own = Type::Adt(
-            adt.symbol,
-            adt.generics
-                .params
-                .iter()
-                .map(|param| Type::Parameter(param.id.clone()))
-                .collect(),
-        );
         if let Some(place) = span
-            && self.has_glue(&own, place)?
-        {
-            let dropped = self.adt_drop(adt, SwiftType::Conforming, place)?;
-            if let Declaration::Struct { members, .. } | Declaration::Enum { members, .. } =
+            && let Some(dropped) = self.type_drop(adt, place)?
+            && let Declaration::Struct { members, .. } | Declaration::Enum { members, .. } =
                 &mut declaration
-            {
-                members.push(dropped);
-            }
+        {
+            members.push(dropped);
         }
         Some(declaration)
     }

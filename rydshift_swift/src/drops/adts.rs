@@ -1,0 +1,375 @@
+//! The glue of a struct or an enum of the crate's: its `_drop`, which runs its destructor on a
+//! variable of the value, then the glue of each field of its variant. A generic type's `_drop` is
+//! handed, as generic code is, a function that drops a value of each type parameter whose values
+//! it may drop, and hands its destructor those of the destructor's impl.
+
+use rydshift_ir::adt::{Adt, AdtKind};
+use rydshift_ir::call::TraitId;
+use rydshift_ir::generics::GenericParamId;
+use rydshift_ir::item::Impl;
+use rydshift_ir::symbol::{SpanId, SymbolId};
+use rydshift_ir::types::Type;
+
+use super::{DROP, Glue, drop_each};
+use crate::SwiftCodegen;
+use crate::body::references::mut_ref;
+use crate::generics::{drop_function, drop_function_type};
+use crate::index::Owner;
+use crate::runtime::panic_type;
+use crate::swift::{
+    Declaration, Expression, Function as SwiftFunction, Param, Statement, Type as SwiftType,
+};
+use crate::types::substituted;
+
+/// `adt` at its own parameters.
+fn own_type(adt: &Adt) -> Type {
+    Type::Adt(
+        adt.symbol,
+        adt.generics
+            .params
+            .iter()
+            .map(|param| Type::Parameter(param.id.clone()))
+            .collect(),
+    )
+}
+
+/// The types of the fields of every variant of `adt`, at its own parameters.
+fn declared_fields(adt: &Adt) -> Vec<Type> {
+    adt.fields()
+        .into_iter()
+        .flat_map(|fields| &fields.variants)
+        .flat_map(|variant| &variant.fields)
+        .map(|field| field.ty.clone())
+        .collect()
+}
+
+/// What a value of `adt` runs of its own before its fields: its destructor, where it has one.
+fn destructor_glue(adt: &Adt) -> Glue {
+    if adt.destructor.is_some() {
+        Glue::Runs
+    } else {
+        Glue::Nothing
+    }
+}
+
+impl SwiftCodegen<'_> {
+    /// What dropping a value of `adt` at `arguments` runs.
+    pub(super) fn adt_glue(&self, adt: &Adt, arguments: &[Type], visiting: &mut Vec<Type>) -> Glue {
+        let fields: Vec<Type> = declared_fields(adt)
+            .iter()
+            .map(|field| substituted(field, &adt.generics.params, arguments))
+            .collect();
+        let glue = destructor_glue(adt).and(self.parts_glue(&fields, visiting));
+        if glue != Glue::Runs {
+            return glue;
+        }
+        if adt.fields().is_none() {
+            return Glue::Untranslated("the drop of a value an island keeps");
+        }
+        if adt.generics.params.is_empty() {
+            return glue;
+        }
+        if let Some(what) = self.untranslated_destructor(adt) {
+            return Glue::Untranslated(what);
+        }
+        // The value is dropped by its type's `_drop`, which the type has where its glue at its
+        // own parameters is generated.
+        match self.declared_glue(adt, visiting) {
+            Glue::Runs => Glue::Runs,
+            Glue::Nothing => {
+                Glue::Untranslated("the drop of a generic type whose own glue it cannot follow")
+            }
+            untranslated @ (Glue::Untranslated(_) | Glue::UntranslatedStd(_)) => untranslated,
+        }
+    }
+
+    /// What the `_drop` of `adt`, a generic type, runs: its glue at its own parameters, each
+    /// dropped by the function it is handed. Each `_drop` being followed is marked in `visiting`
+    /// by its type without arguments, which no generic type has; one met again counts as running
+    /// glue, as the one following it decides.
+    fn declared_glue(&self, adt: &Adt, visiting: &[Type]) -> Glue {
+        let marker = Type::Adt(adt.symbol, Vec::new());
+        if visiting.contains(&marker) {
+            return Glue::Runs;
+        }
+        // The parts are followed apart from the types being dropped around it, whose parameters
+        // are not the type's.
+        let mut following: Vec<Type> = visiting
+            .iter()
+            .filter(|ty| self.is_followed(ty))
+            .cloned()
+            .collect();
+        following.push(marker);
+        let outer = self.dropping.replace(self.type_dropping(adt));
+        let fields = declared_fields(adt);
+        let glue = destructor_glue(adt).and(self.parts_glue(&fields, &mut following));
+        self.dropping.replace(outer);
+        glue
+    }
+
+    /// Whether `ty` marks a `_drop` being followed.
+    fn is_followed(&self, ty: &Type) -> bool {
+        matches!(ty, Type::Adt(symbol, arguments)
+            if arguments.is_empty()
+                && self
+                    .context
+                    .index
+                    .adt(*symbol)
+                    .is_some_and(|adt| !adt.generics.params.is_empty()))
+    }
+
+    /// Why the destructor of `adt`, a generic type, is not called: its impl is handed the
+    /// witnesses of its bounds, which a value of the type does not keep.
+    fn untranslated_destructor(&self, adt: &Adt) -> Option<&'static str> {
+        let destructor = adt.destructor?;
+        let Some(implementation) = self.destructor_impl(destructor) else {
+            return Some("the drop of a type whose destructor is in no impl of the crate's");
+        };
+        implementation
+            .generics
+            .bounds
+            .iter()
+            .any(
+                |bound| !matches!(bound.trait_id, TraitId::Std(std_trait) if std_trait.is_marker()),
+            )
+            .then_some(
+                "the drop of a generic type whose `Drop` impl has a bound by a trait that is no \
+                 marker",
+            )
+    }
+
+    /// The impl of `Drop` whose method `destructor` is.
+    fn destructor_impl(&self, destructor: SymbolId) -> Option<&Impl> {
+        match self.context.index.function(destructor)? {
+            (Owner::TraitImpl(implementation), _) => Some(implementation),
+            (Owner::Module | Owner::Inherent(_) | Owner::Trait(_), _) => None,
+        }
+    }
+
+    /// The type parameters of `adt` whose values its `_drop` may drop, each with the parameter of
+    /// its `_drop` that drops one.
+    fn type_dropping(&self, adt: &Adt) -> Vec<(GenericParamId, String)> {
+        self.type_dropped_params(&adt.generics)
+            .into_iter()
+            .map(|param| (param.id.clone(), drop_function(&param.id)))
+            .collect()
+    }
+
+    /// What drops `value`, of `ty`, the type `symbol` names at `arguments`, which has glue: its
+    /// `_drop`, handed a function that drops a value of each argument its parameter's values may
+    /// be dropped of.
+    pub(super) fn adt_drop_call(
+        &self,
+        ty: &Type,
+        symbol: SymbolId,
+        arguments: &[Type],
+        value: Expression,
+        span: SpanId,
+    ) -> Option<Vec<Statement>> {
+        let Some(adt) = self.context.index.adt(symbol) else {
+            return self.no_glue(span);
+        };
+        if arguments.len() != adt.generics.params.len() {
+            self.error(
+                span,
+                "rydshift: the drop of a type without an argument of each of its parameters",
+            );
+            return None;
+        }
+        let mut handed = vec![value];
+        for param in self.type_dropped_params(&adt.generics) {
+            let argument = substituted(
+                &Type::Parameter(param.id.clone()),
+                &adt.generics.params,
+                arguments,
+            );
+            handed.push(self.dropping_closure(&argument, span)?);
+        }
+        Some(vec![Statement::Expression(
+            Expression::TypeName(self.swift_type(ty, Some(span))?)
+                .member(DROP)
+                .call(handed)
+                .tried(),
+        )])
+    }
+
+    /// The `_drop` of `adt`, where dropping a value of it at its own parameters runs glue. A
+    /// generic type has none where that glue is not generated, and a value of it with glue is
+    /// refused where it is dropped.
+    pub(crate) fn type_drop(&self, adt: &Adt, span: SpanId) -> Option<Option<Declaration>> {
+        let outer = self.dropping.replace(self.type_dropping(adt));
+        let declared = self.type_drop_within(adt, span);
+        self.dropping.replace(outer);
+        declared
+    }
+
+    fn type_drop_within(&self, adt: &Adt, span: SpanId) -> Option<Option<Declaration>> {
+        let own = own_type(adt);
+        let runs = if adt.generics.params.is_empty() {
+            self.has_glue(&own, span)?
+        } else {
+            self.glue(&own) == Glue::Runs
+        };
+        if !runs {
+            return Some(None);
+        }
+        self.adt_drop(adt, span).map(Some)
+    }
+
+    /// The `_drop` of `adt`, which has glue: its destructor on a variable of the value, then the
+    /// glue of each field of its variant. It takes the value, then the function that drops a value
+    /// of each type parameter whose values it may drop.
+    fn adt_drop(&self, adt: &Adt, span: SpanId) -> Option<Declaration> {
+        let Some(fields) = adt.fields() else {
+            self.error(span, "rydshift: drop glue of a value an island keeps");
+            return None;
+        };
+        let self_type = SwiftType::Conforming;
+        let mut statements = Vec::new();
+        let mut drops = Vec::new();
+        let value = match adt.destructor {
+            Some(destructor) => {
+                statements.push(Statement::Var {
+                    name: "place".to_owned(),
+                    ty: Some(self_type.clone()),
+                    value: Some(Expression::name("value")),
+                });
+                drops.push(vec![self.destructor_call(
+                    adt,
+                    destructor,
+                    Expression::name("place"),
+                    span,
+                )?]);
+                Expression::name("place")
+            }
+            None => Expression::name("value"),
+        };
+        match fields.kind {
+            AdtKind::Struct => {
+                for variant in &fields.variants {
+                    for (index, field) in variant.fields.iter().enumerate() {
+                        let name = crate::items::field_name(field, index);
+                        drops.push(self.drop_value(
+                            &field.ty,
+                            value.clone().member(&name),
+                            span,
+                        )?);
+                    }
+                }
+            }
+            AdtKind::Enum => {
+                let mut cases = Vec::new();
+                for variant in &fields.variants {
+                    let mut parts = Vec::new();
+                    let mut bindings = Vec::new();
+                    for (index, field) in variant.fields.iter().enumerate() {
+                        let name = format!("field{index}");
+                        let dropped = self.drop_value(&field.ty, Expression::name(&name), span)?;
+                        bindings.push((!dropped.is_empty()).then(|| name.clone()));
+                        parts.push(dropped);
+                    }
+                    let then = drop_each(parts);
+                    if !then.is_empty() {
+                        cases.push(Statement::IfCase {
+                            case: variant.name.clone(),
+                            bindings,
+                            value: value.clone(),
+                            then,
+                        });
+                    }
+                }
+                drops.push(cases);
+            }
+        }
+        statements.extend(drop_each(drops));
+        let mut params = vec![Param {
+            label: None,
+            name: "value".to_owned(),
+            ty: self_type,
+            inout: false,
+        }];
+        for (param, name) in self.dropping.borrow().iter() {
+            params.push(Param {
+                label: None,
+                name: name.clone(),
+                ty: drop_function_type(param),
+                inout: false,
+            });
+        }
+        Some(Declaration::Function(SwiftFunction {
+            name: DROP.to_owned(),
+            is_static: true,
+            generics: Vec::new(),
+            params,
+            throws: Some(panic_type()),
+            output: SwiftType::unit(),
+            requirements: Vec::new(),
+            body: Some(statements),
+        }))
+    }
+
+    /// The call of `destructor`, the `drop` of `adt`'s `Drop` impl, on `place`, a variable of the
+    /// value: the method of the impl's witness at the type's parameters, handed the value's place
+    /// and the function that drops a value of each of the impl's parameters whose values it may
+    /// drop.
+    fn destructor_call(
+        &self,
+        adt: &Adt,
+        destructor: SymbolId,
+        place: Expression,
+        span: SpanId,
+    ) -> Option<Statement> {
+        let (Some(implementation), Some(path)) = (
+            self.destructor_impl(destructor),
+            self.context.index.path(self.context.krate, destructor),
+        ) else {
+            self.error(span, "rydshift: a destructor the crate does not have");
+            return None;
+        };
+        let Some((method, witness)) = path.split_last() else {
+            self.error(span, "rydshift: a destructor the crate does not have");
+            return None;
+        };
+        let Type::Adt(_, declared) = &implementation.self_ty else {
+            self.error(span, "rydshift: a destructor the crate does not have");
+            return None;
+        };
+        // The impl may name the type's parameters in another order than the type does.
+        let of_type = |param: &GenericParamId| -> Option<Type> {
+            let Some(own) = declared
+                .iter()
+                .position(|ty| *ty == Type::Parameter(param.clone()))
+                .and_then(|position| adt.generics.params.get(position))
+            else {
+                self.error(
+                    span,
+                    "rydshift: a destructor's impl of a parameter its type does not take",
+                );
+                return None;
+            };
+            Some(Type::Parameter(own.id.clone()))
+        };
+        let mut arguments = Vec::new();
+        for param in implementation
+            .generics
+            .params
+            .iter()
+            .filter(|param| !param.id.is_self)
+        {
+            arguments.push(self.swift_type(&of_type(&param.id)?, Some(span))?);
+        }
+        let mut handed = vec![mut_ref(place, SwiftType::Conforming, "written".to_owned())];
+        for param in self.type_dropped_params(&implementation.generics) {
+            handed.push(self.dropping_closure(&of_type(&param.id)?, span)?);
+        }
+        Some(Statement::Expression(
+            Expression::TypeName(SwiftType::Named {
+                path: witness.to_vec(),
+                arguments,
+            })
+            .member(method)
+            .call(handed)
+            .tried(),
+        ))
+    }
+}

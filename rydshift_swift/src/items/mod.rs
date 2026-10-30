@@ -9,14 +9,14 @@ pub(crate) use adts::{DISCRIMINANT, VARIANT, accessor, field_name};
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::Generics;
 use rydshift_ir::item::{Code, Function};
+use rydshift_ir::std_item::StdTrait;
 
 use crate::SwiftCodegen;
 use crate::body::owned::Layer;
 use crate::body::{Dest, Lowering};
-use crate::generics::erased;
+use crate::generics::{drop_function, drop_function_type, erased};
 use crate::runtime::panic_type;
-use crate::swift::{Declaration, Function as SwiftFunction, Param, Type as SwiftType};
-use crate::types::parameter;
+use crate::swift::{Declaration, Function as SwiftFunction, Param};
 
 /// Where a declaration of an item goes in its module's file.
 pub(crate) enum Placed {
@@ -97,9 +97,16 @@ impl<'ir> SwiftCodegen<'ir> {
             .collect();
         let outer = self.bounds.replace(bounds);
         // A function of a module or of a type's own impl is handed a function that drops a value
-        // of each type parameter whose values it may drop; a trait's method is not.
+        // of each type parameter whose values it may drop, and so is a destructor, by its type's
+        // `_drop`; any other trait's method is not.
         let dropped = match member {
-            Member::Module | Member::Inherent(_) | Member::Platform(_) => self
+            Member::Module
+            | Member::Inherent(_)
+            | Member::Platform(_)
+            | Member::TraitImpl {
+                trait_id: TraitId::Std(StdTrait::Drop),
+                ..
+            } => self
                 .dropped_params(
                     parent
                         .into_iter()
@@ -111,7 +118,7 @@ impl<'ir> SwiftCodegen<'ir> {
                         .chain(&function.generics.bounds),
                 )
                 .into_iter()
-                .map(|param| (param.id.clone(), format!("drop{}", parameter(&param.id))))
+                .map(|param| (param.id.clone(), drop_function(&param.id)))
                 .collect(),
             Member::TraitImpl { .. } | Member::TraitDefault(_) => Vec::new(),
         };
@@ -199,14 +206,7 @@ impl<'ir> SwiftCodegen<'ir> {
             swift_params.push(Param {
                 label: None,
                 name: name.clone(),
-                ty: SwiftType::Function {
-                    params: vec![SwiftType::Named {
-                        path: vec![parameter(param)],
-                        arguments: Vec::new(),
-                    }],
-                    throws: Some(Box::new(panic_type())),
-                    output: Box::new(SwiftType::unit()),
-                },
+                ty: drop_function_type(param),
                 inout: false,
             });
         }

@@ -3,7 +3,6 @@
 //! the type's `_drop` runs; a tuple's, an array's and a collection's is each part's, in order.
 //! Once one panics, the rest run as the panic unwinds (`drop_each`, and the runtime's `dropAll`).
 
-use rydshift_ir::adt::{Adt, AdtKind};
 use rydshift_ir::host::HostType;
 use rydshift_ir::host::swift::SwiftHostType;
 use rydshift_ir::std_item::StdType;
@@ -11,14 +10,12 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Captures, Type};
 
 use crate::SwiftCodegen;
-use crate::body::references::mut_ref;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::throws::may_throw;
-use crate::swift::{
-    Catch, Declaration, Expression, Function as SwiftFunction, Param, Statement, Type as SwiftType,
-};
-use crate::types::{runtime_future_output, substituted};
+use crate::swift::{Catch, Expression, Statement, Type as SwiftType};
+use crate::types::runtime_future_output;
 
+mod adts;
 mod shared;
 mod standard;
 
@@ -75,28 +72,7 @@ impl SwiftCodegen<'_> {
         visiting.push(ty.clone());
         let glue = match ty {
             Type::Adt(symbol, arguments) => match self.context.index.adt(*symbol) {
-                Some(adt) => {
-                    let own = if adt.destructor.is_some() {
-                        Glue::Runs
-                    } else {
-                        Glue::Nothing
-                    };
-                    let fields: Vec<Type> = adt
-                        .fields()
-                        .into_iter()
-                        .flat_map(|fields| &fields.variants)
-                        .flat_map(|variant| &variant.fields)
-                        .map(|field| substituted(&field.ty, &adt.generics.params, arguments))
-                        .collect();
-                    let glue = own.and(self.parts_glue(&fields, visiting));
-                    if glue == Glue::Runs && !adt.generics.params.is_empty() {
-                        Glue::Untranslated("the drop of a generic type with a destructor")
-                    } else if glue == Glue::Runs && adt.fields().is_none() {
-                        Glue::Untranslated("the drop of a value an island keeps")
-                    } else {
-                        glue
-                    }
-                }
+                Some(adt) => self.adt_glue(adt, arguments, visiting),
                 None => Glue::Untranslated("the drop of a type of another crate"),
             },
             Type::Tuple(fields) => self.parts_glue(fields, visiting),
@@ -191,12 +167,9 @@ impl SwiftCodegen<'_> {
             return Some(Vec::new());
         }
         Some(match ty {
-            Type::Adt(..) => vec![Statement::Expression(
-                Expression::TypeName(self.swift_type(ty, Some(span))?)
-                    .member(DROP)
-                    .call(vec![value])
-                    .tried(),
-            )],
+            Type::Adt(symbol, arguments) => {
+                self.adt_drop_call(ty, *symbol, arguments, value, span)?
+            }
             Type::Tuple(fields) => {
                 let single = fields.len() == 1;
                 let mut drops = Vec::new();
@@ -311,100 +284,6 @@ impl SwiftCodegen<'_> {
                 ])
                 .tried(),
         )])
-    }
-
-    /// The `_drop` of `adt`, which has glue: its destructor on a variable of the value, then the
-    /// glue of each field of its variant.
-    pub(crate) fn adt_drop(
-        &self,
-        adt: &Adt,
-        self_type: SwiftType,
-        span: SpanId,
-    ) -> Option<Declaration> {
-        let Some(fields) = adt.fields() else {
-            self.error(span, "rydshift: drop glue of a value an island keeps");
-            return None;
-        };
-        let mut statements = Vec::new();
-        let mut drops = Vec::new();
-        let value = match adt.destructor {
-            Some(destructor) => {
-                let Some(path) = self.context.index.path(self.context.krate, destructor) else {
-                    self.error(span, "rydshift: a destructor the crate does not have");
-                    return None;
-                };
-                let callee = Expression::qualified(&path)?;
-                statements.push(Statement::Var {
-                    name: "place".to_owned(),
-                    ty: Some(self_type.clone()),
-                    value: Some(Expression::name("value")),
-                });
-                drops.push(vec![Statement::Expression(
-                    callee
-                        .call(vec![mut_ref(
-                            Expression::name("place"),
-                            self_type.clone(),
-                            "written".to_owned(),
-                        )])
-                        .tried(),
-                )]);
-                Expression::name("place")
-            }
-            None => Expression::name("value"),
-        };
-        match fields.kind {
-            AdtKind::Struct => {
-                for variant in &fields.variants {
-                    for (index, field) in variant.fields.iter().enumerate() {
-                        let name = crate::items::field_name(field, index);
-                        drops.push(self.drop_value(
-                            &field.ty,
-                            value.clone().member(&name),
-                            span,
-                        )?);
-                    }
-                }
-            }
-            AdtKind::Enum => {
-                let mut cases = Vec::new();
-                for variant in &fields.variants {
-                    let mut parts = Vec::new();
-                    let mut bindings = Vec::new();
-                    for (index, field) in variant.fields.iter().enumerate() {
-                        let name = format!("field{index}");
-                        let dropped = self.drop_value(&field.ty, Expression::name(&name), span)?;
-                        bindings.push((!dropped.is_empty()).then(|| name.clone()));
-                        parts.push(dropped);
-                    }
-                    let then = drop_each(parts);
-                    if !then.is_empty() {
-                        cases.push(Statement::IfCase {
-                            case: variant.name.clone(),
-                            bindings,
-                            value: value.clone(),
-                            then,
-                        });
-                    }
-                }
-                drops.push(cases);
-            }
-        }
-        statements.extend(drop_each(drops));
-        Some(Declaration::Function(SwiftFunction {
-            name: DROP.to_owned(),
-            is_static: true,
-            generics: Vec::new(),
-            params: vec![Param {
-                label: None,
-                name: "value".to_owned(),
-                ty: self_type,
-                inout: false,
-            }],
-            throws: Some(panic_type()),
-            output: SwiftType::unit(),
-            requirements: Vec::new(),
-            body: Some(statements),
-        }))
     }
 }
 
