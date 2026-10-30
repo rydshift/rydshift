@@ -13,6 +13,8 @@ packages:
 settings:
   base:
     SWIFT_VERSION: "6.0"
+    # The apps declare no App Intents, so there is no metadata to extract.
+    LM_SKIP_METADATA_EXTRACTION: YES
     GENERATE_INFOPLIST_FILE: YES
     CODE_SIGN_STYLE: Manual
     # Signed to run locally, which has no team: a test runner with the hardened runtime loads
