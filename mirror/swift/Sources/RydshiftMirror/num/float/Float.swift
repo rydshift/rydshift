@@ -4,6 +4,15 @@ public enum Floating<T: BinaryFloatingPoint & LosslessStringConvertible> {
     public typealias Copy = Copied<T>
     public typealias PartialEq = Primitive<T>
 
+    // Rust's comparison operators of floats, as functions: what the program's constants decide of
+    // a comparison, a NaN's, Swift warns of where it sees the operator itself.
+    @inlinable public static func lt(_ value: T, _ other: T) -> Swift.Bool { value < other }
+    @inlinable public static func le(_ value: T, _ other: T) -> Swift.Bool { value <= other }
+    @inlinable public static func gt(_ value: T, _ other: T) -> Swift.Bool { value > other }
+    @inlinable public static func ge(_ value: T, _ other: T) -> Swift.Bool { value >= other }
+    @inlinable public static func eq(_ value: T, _ other: T) -> Swift.Bool { value == other }
+    @inlinable public static func ne(_ value: T, _ other: T) -> Swift.Bool { value != other }
+
     /// `PartialOrd`: unordered where either is NaN.
     public enum PartialOrd: PartialOrdWitness {
         public typealias Value = T

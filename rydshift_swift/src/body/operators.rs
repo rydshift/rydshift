@@ -4,7 +4,7 @@ use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::operator::{BinaryOp, LogicalOp, Overflow, UnaryOp};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{FloatType, IntType, Type};
 
 use super::Lowering;
 use crate::runtime::Runtime;
@@ -16,7 +16,7 @@ use crate::types;
 #[derive(Clone, Copy)]
 enum Primitive {
     Int(IntType),
-    Float,
+    Float(FloatType),
     Bool,
     Char,
     Unit,
@@ -26,7 +26,7 @@ impl Primitive {
     fn of(ty: &Type) -> Option<Primitive> {
         match ty {
             Type::Int(int) => Some(Primitive::Int(*int)),
-            Type::Float(_) => Some(Primitive::Float),
+            Type::Float(float) => Some(Primitive::Float(*float)),
             Type::Bool => Some(Primitive::Bool),
             Type::Char => Some(Primitive::Char),
             Type::Unit => Some(Primitive::Unit),
@@ -175,6 +175,12 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         match Operator::of(op) {
+            // A float's comparison is the runtime's, which Swift does not judge by its operands.
+            Operator::Compare(_) if let Primitive::Float(float) = primitive => Some(
+                SwiftExpression::TypeName(Runtime::Floating.ty(vec![types::float(float)]))
+                    .member(operator_method(op))
+                    .call(vec![left, right]),
+            ),
             Operator::Compare(operator) => Some(infix(operator, left, right)),
             Operator::Arithmetic(arithmetic) => {
                 self.arithmetic(arithmetic, left, right, primitive, span)
@@ -193,7 +199,7 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         match primitive {
             Primitive::Int(int) => Some(self.integer_arithmetic(op, left, right, int)),
-            Primitive::Float => match op {
+            Primitive::Float(_) => match op {
                 Arithmetic::Add => Some(infix("+", left, right)),
                 Arithmetic::Sub => Some(infix("-", left, right)),
                 Arithmetic::Mul => Some(infix("*", left, right)),
@@ -296,8 +302,8 @@ impl<'ir> Lowering<'ir, '_> {
                     value,
                 ),
             }),
-            (UnaryOp::Neg, Primitive::Float) => Some(prefix("-", value)),
-            (UnaryOp::Not, Primitive::Float | Primitive::Char | Primitive::Unit)
+            (UnaryOp::Neg, Primitive::Float(_)) => Some(prefix("-", value)),
+            (UnaryOp::Not, Primitive::Float(_) | Primitive::Char | Primitive::Unit)
             | (UnaryOp::Neg, Primitive::Bool | Primitive::Char | Primitive::Unit) => {
                 self.module.unsupported(Some(span), "this operator")
             }
