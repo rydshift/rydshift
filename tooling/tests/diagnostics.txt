@@ -63,6 +63,8 @@ internal: rydshift: Option::unzip takes a pair
 internal: rydshift: `black_box` without a value
 internal: rydshift: `contains` without the `PartialEq` it compares by
 internal: rydshift: `into_iter` without what it is of
+internal: rydshift: `join` without its separator
+internal: rydshift: `join` without the `Clone` it clones by
 internal: rydshift: `min` or `max` of an iterator whose items are not known here
 internal: rydshift: `to_vec` without the `Clone` it clones by
 internal: rydshift: a `Debug` of a struct without its formatter
@@ -518,3 +520,6 @@ internal: rydshift: a scope's temporaries were lost while it was lowered
 internal: rydshift: a constructor as a value of no function's type
 internal: rydshift: a method of a trait as a value without its declaration
 internal: rydshift: the drop of a hash table without its state's type
+internal: rydshift: a hash table without the type of what it holds
+internal: rydshift: a hash map without the type of its values
+internal: rydshift: a hash table without the type of its state

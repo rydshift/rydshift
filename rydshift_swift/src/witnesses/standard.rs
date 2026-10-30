@@ -218,8 +218,8 @@ impl SwiftCodegen<'_> {
                 Witnessed::Format(FmtTrait::Display) => {
                     runtime_type(Runtime::Char, Vec::new()).member("CaseMappingDisplay", Vec::new())
                 }
+                Witnessed::Clone => return self.iterator_clone_witness(ty, proof, span),
                 Witnessed::Format(_)
-                | Witnessed::Clone
                 | Witnessed::Copy
                 | Witnessed::PartialEq
                 | Witnessed::PartialOrd
@@ -369,6 +369,10 @@ impl SwiftCodegen<'_> {
                     | Witnessed::Hash
                     | Witnessed::Hasher => return unsupported(),
                 }
+            }
+            // A standard iterator's is the runtime's of the class it is.
+            Type::Std(..) if witnessed == Witnessed::Clone && types::yielded(ty).is_some() => {
+                return self.iterator_clone_witness(ty, proof, span);
             }
             Type::Std(StdType::Duration, _) => time_witness(Runtime::RustDuration)?,
             Type::Std(StdType::FmtError, _) => time_witness(Runtime::FmtError)?,

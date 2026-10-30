@@ -165,6 +165,7 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
             pointee: Box::new(element.clone()),
         }),
         StdType::Chars | StdType::CharToLowercase | StdType::CharToUppercase => Some(Type::Char),
+        StdType::CharIndices => Some(Type::Tuple(vec![Type::Int(IntType::Usize), Type::Char])),
         StdType::Range | StdType::RangeInclusive | StdType::RangeFrom => {
             first.filter(|bound| stepped(bound)).cloned()
         }
@@ -230,7 +231,6 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::VecSplice
         | StdType::Windows
         | StdType::Chunks
-        | StdType::CharIndices
         | StdType::Bytes
         | StdType::StrSplit
         | StdType::SplitWhitespace

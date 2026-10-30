@@ -273,7 +273,8 @@ impl<'a> TsCodegen<'_, 'a> {
             StdIterator::Empty
             | StdIterator::Once
             | StdIterator::Owning(_)
-            | StdIterator::Borrowing(_) => (CloneFunction::Array, vec![item()]),
+            | StdIterator::Borrowing(_)
+            | StdIterator::HashDrain => (CloneFunction::Array, vec![item()]),
             StdIterator::BTreeSetRange | StdIterator::StrPieces => {
                 (CloneFunction::Uncounted, vec![item()])
             }

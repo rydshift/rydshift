@@ -12,6 +12,10 @@ use crate::body::Lowering;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
 
+/// Where an entry's type names its key, and its value.
+const KEY: usize = 0;
+const VALUE: usize = 1;
+
 impl<'ir> Lowering<'ir, '_> {
     /// A function of a hash map or set, or of a map's entry.
     pub(super) fn hashed_function(
@@ -59,6 +63,31 @@ impl<'ir> Lowering<'ir, '_> {
             }
             Some(_) | None => false,
         };
+        // The drop of an entry's key or its value, handed after the arguments where it has glue:
+        // the value an occupied entry does not keep, and the key of a vacant one whose value
+        // panics as it is made.
+        let dropping = |lowering: &Self,
+                        part: usize,
+                        mut handed: Vec<SwiftExpression>|
+         -> Option<Vec<SwiftExpression>> {
+            let Some(Type::Std(StdType::HashEntry(_), parts)) =
+                arguments.first().map(|entry| entry.ty.peel_references())
+            else {
+                lowering
+                    .module
+                    .error(span, "rydshift: a method of an entry called on no entry");
+                return None;
+            };
+            let Some(dropped) = parts.get(part) else {
+                lowering.module.error(
+                    span,
+                    "rydshift: a hash table without the type of what it holds",
+                );
+                return None;
+            };
+            handed.extend(lowering.glue_drop(dropped, span)?);
+            Some(handed)
+        };
         Some(match function {
             CollectionFunction::From(_) | CollectionFunction::Collect(_) => {
                 let iterable = arguments.first().map(|iterable| &iterable.ty)?;
@@ -75,21 +104,25 @@ impl<'ir> Lowering<'ir, '_> {
                 receiver.member("index").call(vec![key]).tried()
             }
             CollectionFunction::EntryKey(_) => receiver.member("key"),
-            CollectionFunction::OrInsert(_) => {
-                place(self, receiver.member("orInsert").call(values.collect()))?
-            }
+            CollectionFunction::OrInsert(_) => place(
+                self,
+                receiver
+                    .member("orInsert")
+                    .call(dropping(self, VALUE, values.collect())?)
+                    .tried(),
+            )?,
             CollectionFunction::OrInsertWith(_) => place(
                 self,
                 receiver
                     .member("orInsertWith")
-                    .call(values.collect())
+                    .call(dropping(self, KEY, values.collect())?)
                     .tried(),
             )?,
             CollectionFunction::OrInsertWithKey(_) => place(
                 self,
                 receiver
                     .member("orInsertWithKey")
-                    .call(values.collect())
+                    .call(dropping(self, KEY, values.collect())?)
                     .tried(),
             )?,
             CollectionFunction::OrDefault(_) => {
@@ -103,7 +136,10 @@ impl<'ir> Lowering<'ir, '_> {
                 let making = SwiftExpression::Metatype(self.module.witness_type(proof, span)?);
                 place(
                     self,
-                    receiver.member("orDefault").call(vec![making]).tried(),
+                    receiver
+                        .member("orDefault")
+                        .call(dropping(self, KEY, vec![making])?)
+                        .tried(),
                 )?
             }
             CollectionFunction::AndModify(_) => {

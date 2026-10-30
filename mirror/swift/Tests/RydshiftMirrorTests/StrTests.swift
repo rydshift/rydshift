@@ -43,3 +43,108 @@ func plain(_ text: Str?) -> Swift.String? {
     try accented.truncate(0)
     #expect(accented.pop() == nil)
 }
+
+/// A character and the byte it starts at, as text Swift compares.
+func placed(_ item: (Swift.UInt, Unicode.Scalar)?) -> Swift.String? {
+    item.map { (character: (Swift.UInt, Unicode.Scalar)) in "\(character.0) \(character.1)" }
+}
+
+/// What `indices` gives from the front, each as `placed` writes it.
+func allPlaced(_ indices: CharIndices) throws -> [Swift.String?] {
+    try taken(indices).map { (character: (Swift.UInt, Unicode.Scalar)) in placed(character) }
+}
+
+@Test func charIndicesCountInBytes() throws {
+    let indices = CharIndices(str("aé€😀"))
+    #expect(try allPlaced(indices) == ["0 a", "1 é", "3 €", "6 😀"])
+    #expect(try placed(indices.next()) == nil)
+    #expect(indices.offset() == 10)
+    // A text that starts inside another counts from its own start.
+    let tail = Str(bytes: ArraySlice(Array("xxaé".utf8))[2...])
+    #expect(try allPlaced(CharIndices(tail)) == ["0 a", "1 é"])
+}
+
+@Test func charIndicesMeetFromEitherEnd() throws {
+    let indices = CharIndices(str("aé€😀"))
+    #expect(try placed(indices.next()) == "0 a")
+    #expect(try placed(indices.nextBack()) == "6 😀")
+    #expect(try placed(indices.nextBack()) == "3 €")
+    #expect(indices.offset() == 1)
+    #expect(try placed(indices.next()) == "1 é")
+    #expect(try placed(indices.next()) == nil)
+    #expect(try placed(indices.nextBack()) == nil)
+    #expect(indices.offset() == 3)
+}
+
+@Test func charIndicesHintAndOffsetAsRustsDo() throws {
+    let indices = CharIndices(str("a楽"))
+    #expect(try hinted(indices) == [1, 4])
+    #expect(indices.offset() == 0)
+    #expect(try placed(indices.next()) == "0 a")
+    #expect(try hinted(indices) == [1, 3])
+    #expect(indices.offset() == 1)
+    #expect(try placed(indices.next()) == "1 楽")
+    #expect(try hinted(indices) == [0, 0])
+    #expect(indices.offset() == 4)
+    #expect(try placed(indices.next()) == nil)
+    #expect(indices.offset() == 4)
+    #expect(try hinted(CharIndices(str("aé€😀"))) == [3, 10])
+}
+
+@Test func charIndicesCountAndTakeTheLast() throws {
+    #expect(try CharIndices(str("aé€😀")).count() == 4)
+    #expect(try placed(CharIndices(str("aé€😀")).last()) == "6 😀")
+    #expect(try placed(CharIndices(str("")).last()) == nil)
+    let walked = CharIndices(str("héllo"))
+    _ = try walked.nextBack()
+    #expect(try placed(walked.last()) == "4 l")
+}
+
+@Test func textKeepsTheCharsRetainKeeps() throws {
+    let text = RustString(str("héllo wörld"))
+    var handed: [Unicode.Scalar] = []
+    try text.retain { (character: Unicode.Scalar) throws(Panic) in
+        handed.append(character)
+        return character != "l"
+    }
+    #expect(plain(text) == "héo wörd")
+    #expect(handed == Array("héllo wörld".unicodeScalars))
+    let empty = RustString()
+    try empty.retain { (_: Unicode.Scalar) throws(Panic) -> Swift.Bool in
+        try Panics.raise("called")
+    }
+    #expect(plain(empty) == "")
+}
+
+@Test func aPanicOfRetainLeavesWhatRustsGuardLeaves() {
+    // Before a char is rejected nothing is written, so the text is whole.
+    let untouched = RustString(str("aéc"))
+    #expect(
+        panicked { () throws(Panic) in
+            try untouched.retain { (character: Unicode.Scalar) throws(Panic) in
+                if character == "c" { try Panics.raise("keep") }
+                return true
+            }
+        } == "keep")
+    #expect(plain(untouched) == "aéc")
+    // After one is, the text is cut to what was kept, the rest dropped.
+    let cut = RustString(str("aXéyz"))
+    #expect(
+        panicked { () throws(Panic) in
+            try cut.retain { (character: Unicode.Scalar) throws(Panic) in
+                if character == "y" { try Panics.raise("keep") }
+                return character != "X"
+            }
+        } == "keep")
+    #expect(plain(cut) == "aé")
+}
+
+@Test func textIsJoinedBehindItsSeparator() throws {
+    let words: ArraySlice<Str> = [str("a"), str("é"), str("")]
+    #expect(try plain(Str.join(words, str(", "))) == "a, é, ")
+    let owned: ArraySlice<RustString> = [RustString(str("x")), RustString(str("y"))]
+    #expect(try plain(Str.join(owned, str(""))) == "xy")
+    #expect(try plain(Str.join(ArraySlice<Str>(), str("-"))) == "")
+    let single: ArraySlice<Str> = [str("one")]
+    #expect(try plain(Str.join(single, str("-"))) == "one")
+}

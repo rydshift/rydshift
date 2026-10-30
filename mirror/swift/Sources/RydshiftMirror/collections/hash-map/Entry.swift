@@ -25,25 +25,51 @@ public final class HashEntry<K, V> {
         return valuePlace(table, made)
     }
 
-    /// The entry's value, or `value` inserted.
-    public func orInsert(_ value: V) -> MutRef<V> {
+    /// The entry's value, or `value` inserted; an occupied entry drops `value` by `dropValue`.
+    public func orInsert(_ value: V, _ dropValue: ((V) throws(Panic) -> Void)? = nil) throws(Panic) -> MutRef<V> {
         guard let index else { return inserted(value) }
+        try dropValue?(value)
         return valuePlace(table, index)
     }
 
-    public func orInsertWith(_ make: () throws(Panic) -> V) throws(Panic) -> MutRef<V> {
-        guard let index else { return inserted(try make()) }
+    /// The drop of the entry: a vacant one drops the key it was given, which an occupied one
+    /// dropped as it was made.
+    public func drop(_ dropKey: (K) throws(Panic) -> Void) throws(Panic) {
+        if index == nil { try dropKey(given) }
+    }
+
+    /// What `make` gives, inserted: a panic of it drops the vacant entry, and so its key by
+    /// `dropKey`, as it unwinds.
+    func insertMade(_ make: () throws(Panic) -> V, _ dropKey: ((K) throws(Panic) -> Void)?) throws(Panic) -> MutRef<V> {
+        let value: V
+        do {
+            value = try make()
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in try dropKey?(given) }
+            throw panic
+        }
+        return inserted(value)
+    }
+
+    public func orInsertWith(
+        _ make: () throws(Panic) -> V, _ dropKey: ((K) throws(Panic) -> Void)? = nil
+    ) throws(Panic) -> MutRef<V> {
+        guard let index else { return try insertMade(make, dropKey) }
         return valuePlace(table, index)
     }
 
-    public func orInsertWithKey(_ make: (K) throws(Panic) -> V) throws(Panic) -> MutRef<V> {
-        guard let index else { return inserted(try make(given)) }
+    public func orInsertWithKey(
+        _ make: (K) throws(Panic) -> V, _ dropKey: ((K) throws(Panic) -> Void)? = nil
+    ) throws(Panic) -> MutRef<V> {
+        guard let index else { return try insertMade({ () throws(Panic) in try make(given) }, dropKey) }
         return valuePlace(table, index)
     }
 
-    public func orDefault<Making: DefaultWitness>(_ making: Making.Type) throws(Panic) -> MutRef<V>
+    public func orDefault<Making: DefaultWitness>(
+        _ making: Making.Type, _ dropKey: ((K) throws(Panic) -> Void)? = nil
+    ) throws(Panic) -> MutRef<V>
     where Making.Value == V {
-        try orInsertWith { () throws(Panic) in try Making.default() }
+        try orInsertWith({ () throws(Panic) in try Making.default() }, dropKey)
     }
 
     /// The entry, its value changed by `modify` where it is occupied.

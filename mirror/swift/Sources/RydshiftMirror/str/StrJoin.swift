@@ -1,0 +1,37 @@
+/// `join` of a slice of text by text, as `Join<&str> for [S]` joins it.
+extension Str {
+    /// `[&str]::join`.
+    public static func join(_ parts: ArraySlice<Str>, _ separator: Str) throws(Panic) -> RustString {
+        try joined(parts.map { (part: Str) in part.bytes }, separator)
+    }
+
+    /// `[String]::join`.
+    public static func join(_ parts: ArraySlice<RustString>, _ separator: Str) throws(Panic)
+        -> RustString
+    {
+        try joined(parts.map { (part: RustString) in part.bytes[...] }, separator)
+    }
+
+    /// `join_generic_copy`: the joined length, which panics where it passes `usize::MAX` and as
+    /// the buffer's capacity overflows, then the first part, and each after it behind the
+    /// separator.
+    static func joined(_ parts: [ArraySlice<UInt8>], _ separator: Str) throws(Panic) -> RustString {
+        guard let first = parts.first else { return RustString() }
+        let rest = parts.dropFirst()
+        var (reserved, overflowed) = Swift.UInt(separator.bytes.count)
+            .multipliedReportingOverflow(by: Swift.UInt(rest.count))
+        for part in parts where !overflowed {
+            (reserved, overflowed) = reserved.addingReportingOverflow(Swift.UInt(part.count))
+        }
+        if overflowed { try Panics.raise("attempt to join into collection with len > usize::MAX") }
+        guard reserved <= Swift.UInt(Swift.Int.max) else { try Panics.raise("capacity overflow") }
+        var bytes: [UInt8] = []
+        bytes.reserveCapacity(Swift.Int(reserved))
+        bytes.append(contentsOf: first)
+        for part in rest {
+            bytes.append(contentsOf: separator.bytes)
+            bytes.append(contentsOf: part)
+        }
+        return RustString(bytes: bytes)
+    }
+}

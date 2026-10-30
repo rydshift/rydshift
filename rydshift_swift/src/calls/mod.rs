@@ -8,10 +8,12 @@ mod deques;
 pub(crate) mod fmt;
 mod functions;
 mod futures;
+mod hash_drops;
 mod hash_entries;
 mod hash_maps;
 pub(crate) mod indexing;
 mod iterators;
+mod joins;
 mod library;
 mod mem;
 mod numbers;
@@ -30,6 +32,8 @@ mod vecs;
 use rydshift_ir::call::{Call, CallItem, Proof, TraitId, TraitMethodId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::host::HostCall;
+use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
+use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
 use rydshift_ir::std_item::hint::HintFunction;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
@@ -198,12 +202,27 @@ impl Lowering<'_, '_> {
 }
 
 /// Whether the back end runs the glue of what `item` drops inside the library: the part of a
-/// result an unwrap or an expect gives up as it panics, and the items an iterator's method
-/// passes over, which the iterator drops (`Iter.dropping`).
+/// result an unwrap or an expect gives up as it panics, the items an iterator's method passes
+/// over, which the iterator drops (`Iter.dropping`), and what a hash map or set drops, which its
+/// method is handed the drops of (`hash_drops.rs`).
 fn drops_given_up(item: StdItem) -> bool {
     matches!(
         item,
-        StdItem::OptionResult(
+        StdItem::CollectionMethod(CollectionCall {
+            kind: CollectionKind::HashMap | CollectionKind::HashSet,
+            operation: CollectionOperation::Insert
+                | CollectionOperation::Remove
+                | CollectionOperation::Entry
+                | CollectionOperation::Extend
+                | CollectionOperation::Clear
+                | CollectionOperation::Retain
+                | CollectionOperation::Drain
+                | CollectionOperation::Reserve,
+        }) | StdItem::Collection(
+            CollectionFunction::OrInsert(CollectionKind::HashMap)
+                | CollectionFunction::Collect(CollectionKind::HashMap | CollectionKind::HashSet)
+                | CollectionFunction::From(CollectionKind::HashMap | CollectionKind::HashSet)
+        ) | StdItem::OptionResult(
             OptionResultFunction::ResultUnwrap
                 | OptionResultFunction::ResultExpect
                 | OptionResultFunction::ResultUnwrapErr

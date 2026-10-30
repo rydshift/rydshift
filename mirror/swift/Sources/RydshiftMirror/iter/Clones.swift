@@ -1,0 +1,311 @@
+// `Clone` of the standard library's iterators: a witness of each class an iterator's Rust type
+// makes, at the witnesses of what the bounds of its `Clone` impl clone, in their order. Most
+// derive it, which clones each field in order and drops those cloned as a later one's clone
+// panics. A closure an adapter calls holds nothing a clone copies, so its clone is itself.
+
+/// `Clone` of a standard iterator Swift holds as an `Iter` of its items, by the witness of the
+/// class its Rust type makes it, which the back end names from that type.
+public enum IterClone<Item, Class: CloneWitness>: CloneWitness where Class.Value: Iter<Item> {
+    public typealias Value = Iter<Item>
+
+    public static func clone(_ value: Iter<Item>) throws(Panic) -> Iter<Item> {
+        guard let held = value as? Class.Value else {
+            fatalError("an iterator cloned as an iterator of a class it is not")
+        }
+        return try Class.clone(held)
+    }
+}
+
+extension Iter {
+    /// What `next` makes while this clone is held, which a panic of `next` drops as it unwinds.
+    func whileHeld<Next>(_ next: () throws(Panic) -> Next) throws(Panic) -> Next {
+        do {
+            return try next()
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in try drop() }
+            throw panic
+        }
+    }
+
+    /// The iterator, its items dropped as `original`'s are: a clone of `original`.
+    func dropsAs(_ original: Iter<Item>) -> Self {
+        dropItem = original.dropItem
+        return self
+    }
+}
+
+extension Elements {
+    /// `Clone` of what lends its elements, a slice's iterator or what holds none: what it has
+    /// left, lent again.
+    public enum Clone: CloneWitness {
+        public typealias Value = Elements<Item>
+
+        public static func clone(_ value: Elements<Item>) throws(Panic) -> Elements<Item> {
+            Elements(value.elements[value.front..<value.back], value.reading).dropsAs(value)
+        }
+    }
+
+    /// `Clone` of what gives up its elements, `vec::IntoIter`'s and `array::IntoIter`'s: a clone
+    /// of each it has left, in order, as `to_vec` makes them, which drops those it made as a
+    /// clone panics.
+    public enum CloneEach<Element: CloneWitness>: CloneWitness where Element.Value == Item {
+        public typealias Value = Elements<Item>
+
+        public static func clone(_ value: Elements<Item>) throws(Panic) -> Elements<Item> {
+            var cloned: [Item] = []
+            cloned.reserveCapacity(value.back - value.front)
+            for element in value.elements[value.front..<value.back] {
+                do {
+                    cloned.append(try Element.clone(element))
+                } catch let panic {
+                    if let dropItem = value.dropItem {
+                        Panics.unwinding(panic) { () throws(Panic) in try Panics.dropAll(cloned, dropItem) }
+                    }
+                    throw panic
+                }
+            }
+            return Elements(cloned, value.reading).dropsAs(value)
+        }
+    }
+}
+
+extension ZipIter {
+    /// `Zip<A, B>` derives `Clone`: a clone of each side, read by position as far as it was.
+    public enum Clone<LeftClone: CloneWitness, RightClone: CloneWitness>: CloneWitness
+    where LeftClone.Value == Iter<Left>, RightClone.Value == Iter<Right> {
+        public typealias Value = ZipIter<Left, Right>
+
+        public static func clone(_ value: ZipIter<Left, Right>) throws(Panic) -> ZipIter<Left, Right> {
+            let left = try LeftClone.clone(value.left)
+            let right = try left.whileHeld { () throws(Panic) in try RightClone.clone(value.right) }
+            return ZipIter(left, right, as: value).dropsAs(value)
+        }
+    }
+}
+
+extension ChainIter {
+    /// `Chain<A, B>` derives `Clone`: a clone of each it still holds, the first first.
+    public enum Clone<FirstClone: CloneWitness, SecondClone: CloneWitness>: CloneWitness
+    where FirstClone.Value == Iter<Item>, SecondClone.Value == Iter<Item> {
+        public typealias Value = ChainIter<Item>
+
+        public static func clone(_ value: ChainIter<Item>) throws(Panic) -> ChainIter<Item> {
+            var first: Iter<Item>? = nil
+            if let held = value.first { first = try FirstClone.clone(held) }
+            var second: Iter<Item>? = nil
+            if let held = value.second {
+                let cloned = { () throws(Panic) in try SecondClone.clone(held) }
+                if let first {
+                    second = try first.whileHeld(cloned)
+                } else {
+                    second = try cloned()
+                }
+            }
+            return ChainIter(first, second, as: value).dropsAs(value)
+        }
+    }
+}
+
+extension TakeIter {
+    /// `Take<I>` derives `Clone`.
+    public enum Clone<SourceClone: CloneWitness>: CloneWitness where SourceClone.Value == Iter<Item> {
+        public typealias Value = TakeIter<Item>
+
+        public static func clone(_ value: TakeIter<Item>) throws(Panic) -> TakeIter<Item> {
+            TakeIter(try SourceClone.clone(value.source), value.remaining).dropsAs(value)
+        }
+    }
+}
+
+extension SkipIter {
+    /// `Skip<I>` derives `Clone`.
+    public enum Clone<SourceClone: CloneWitness>: CloneWitness where SourceClone.Value == Iter<Item> {
+        public typealias Value = SkipIter<Item>
+
+        public static func clone(_ value: SkipIter<Item>) throws(Panic) -> SkipIter<Item> {
+            SkipIter(try SourceClone.clone(value.source), value.skipping).dropsAs(value)
+        }
+    }
+}
+
+extension EnumerateIter {
+    /// `Enumerate<I>` derives `Clone`: a clone that counts on from where it counted.
+    public enum Clone<SourceClone: CloneWitness>: CloneWitness where SourceClone.Value == Iter<Source> {
+        public typealias Value = EnumerateIter<Source>
+
+        public static func clone(_ value: EnumerateIter<Source>) throws(Panic) -> EnumerateIter<Source> {
+            let made = EnumerateIter(try SourceClone.clone(value.source))
+            made.counted = value.counted
+            return made.dropsAs(value)
+        }
+    }
+}
+
+extension RevIter {
+    /// `Rev<I>` derives `Clone`.
+    public enum Clone<SourceClone: CloneWitness>: CloneWitness where SourceClone.Value == Iter<Item> {
+        public typealias Value = RevIter<Item>
+
+        public static func clone(_ value: RevIter<Item>) throws(Panic) -> RevIter<Item> {
+            RevIter(try SourceClone.clone(value.source)).dropsAs(value)
+        }
+    }
+}
+
+extension FuseIter {
+    /// `Fuse<I>` derives `Clone`: a clone of what it adapts while it still does.
+    public enum Clone<SourceClone: CloneWitness>: CloneWitness where SourceClone.Value == Iter<Item> {
+        public typealias Value = FuseIter<Item>
+
+        public static func clone(_ value: FuseIter<Item>) throws(Panic) -> FuseIter<Item> {
+            var source: Iter<Item>? = nil
+            if let held = value.source { source = try SourceClone.clone(held) }
+            return FuseIter(source, as: value).dropsAs(value)
+        }
+    }
+}
+
+extension StepByIter {
+    /// `StepBy<I>` derives `Clone`: a clone as far through its steps.
+    public enum Clone<SourceClone: CloneWitness>: CloneWitness where SourceClone.Value == Iter<Item> {
+        public typealias Value = StepByIter<Item>
+
+        public static func clone(_ value: StepByIter<Item>) throws(Panic) -> StepByIter<Item> {
+            StepByIter(try SourceClone.clone(value.source), as: value).dropsAs(value)
+        }
+    }
+}
+
+extension Peekable {
+    /// `Peekable<I>` derives `Clone`: a clone of what it adapts, then of what it peeked at.
+    public enum Clone<SourceClone: CloneWitness, ItemClone: CloneWitness>: CloneWitness
+    where SourceClone.Value == Iter<Item>, ItemClone.Value == Item {
+        public typealias Value = Peekable<Item>
+
+        public static func clone(_ value: Peekable<Item>) throws(Panic) -> Peekable<Item> {
+            let source = try SourceClone.clone(value.source)
+            let made = Peekable(source)
+            made.peeked = try source.whileHeld { () throws(Panic) -> Item?? in
+                guard case .some(.some(let item)) = value.peeked else { return value.peeked }
+                return .some(.some(try ItemClone.clone(item)))
+            }
+            return made.dropsAs(value)
+        }
+    }
+}
+
+extension MapIter {
+    /// `Map<I, F>`, and `Cloned<I>`, which maps by `Clone`, derive `Clone`.
+    public enum Clone<SourceClone: CloneWitness>: CloneWitness where SourceClone.Value == Iter<Source> {
+        public typealias Value = MapIter<Source, Item>
+
+        public static func clone(_ value: MapIter<Source, Item>) throws(Panic) -> MapIter<Source, Item> {
+            MapIter(try SourceClone.clone(value.source), value.mapper).dropsAs(value)
+        }
+    }
+}
+
+extension FilterIter {
+    /// `Filter<I, P>` derives `Clone`.
+    public enum Clone<SourceClone: CloneWitness>: CloneWitness where SourceClone.Value == Iter<Item> {
+        public typealias Value = FilterIter<Item>
+
+        public static func clone(_ value: FilterIter<Item>) throws(Panic) -> FilterIter<Item> {
+            FilterIter(try SourceClone.clone(value.source), value.predicate).dropsAs(value)
+        }
+    }
+}
+
+extension FilterMapIter {
+    /// `FilterMap<I, F>` derives `Clone`.
+    public enum Clone<SourceClone: CloneWitness>: CloneWitness where SourceClone.Value == Iter<Source> {
+        public typealias Value = FilterMapIter<Source, Item>
+
+        public static func clone(_ value: FilterMapIter<Source, Item>) throws(Panic) -> FilterMapIter<Source, Item> {
+            FilterMapIter(try SourceClone.clone(value.source), value.mapper).dropsAs(value)
+        }
+    }
+}
+
+extension MapWhileIter {
+    /// `MapWhile<I, P>` derives `Clone`.
+    public enum Clone<SourceClone: CloneWitness>: CloneWitness where SourceClone.Value == Iter<Source> {
+        public typealias Value = MapWhileIter<Source, Item>
+
+        public static func clone(_ value: MapWhileIter<Source, Item>) throws(Panic) -> MapWhileIter<Source, Item> {
+            MapWhileIter(try SourceClone.clone(value.source), value.mapper).dropsAs(value)
+        }
+    }
+}
+
+extension InspectIter {
+    /// `Inspect<I, F>` derives `Clone`.
+    public enum Clone<SourceClone: CloneWitness>: CloneWitness where SourceClone.Value == Iter<Item> {
+        public typealias Value = InspectIter<Item>
+
+        public static func clone(_ value: InspectIter<Item>) throws(Panic) -> InspectIter<Item> {
+            InspectIter(try SourceClone.clone(value.source), value.inspector).dropsAs(value)
+        }
+    }
+}
+
+extension TakeWhileIter {
+    /// `TakeWhile<I, P>` derives `Clone`: a clone stopped where it stopped.
+    public enum Clone<SourceClone: CloneWitness>: CloneWitness where SourceClone.Value == Iter<Item> {
+        public typealias Value = TakeWhileIter<Item>
+
+        public static func clone(_ value: TakeWhileIter<Item>) throws(Panic) -> TakeWhileIter<Item> {
+            let made = TakeWhileIter(try SourceClone.clone(value.source), value.predicate)
+            made.finished = value.finished
+            return made.dropsAs(value)
+        }
+    }
+}
+
+extension SkipWhileIter {
+    /// `SkipWhile<I, P>` derives `Clone`: a clone that has skipped where it has.
+    public enum Clone<SourceClone: CloneWitness>: CloneWitness where SourceClone.Value == Iter<Item> {
+        public typealias Value = SkipWhileIter<Item>
+
+        public static func clone(_ value: SkipWhileIter<Item>) throws(Panic) -> SkipWhileIter<Item> {
+            let made = SkipWhileIter(try SourceClone.clone(value.source), value.predicate)
+            made.skipped = value.skipped
+            return made.dropsAs(value)
+        }
+    }
+}
+
+extension Repeat {
+    /// `Repeat<A>` derives `Clone`: a clone of its value.
+    public enum Clone<ValueClone: CloneWitness>: CloneWitness where ValueClone.Value == Item {
+        public typealias Value = Repeat<Item>
+
+        public static func clone(_ value: Repeat<Item>) throws(Panic) -> Repeat<Item> {
+            Repeat(try ValueClone.clone(value.value), value.clone).dropsAs(value)
+        }
+    }
+}
+
+extension FromFn {
+    /// `FromFn<F>` derives `Clone`.
+    public enum Clone: CloneWitness {
+        public typealias Value = FromFn<Item>
+
+        public static func clone(_ value: FromFn<Item>) throws(Panic) -> FromFn<Item> {
+            FromFn(value.producer).dropsAs(value)
+        }
+    }
+}
+
+extension Successors {
+    /// `Successors<T, F>` derives `Clone`: a clone of what it gives next, where it has one.
+    public enum Clone<ValueClone: CloneWitness>: CloneWitness where ValueClone.Value == Item {
+        public typealias Value = Successors<Item>
+
+        public static func clone(_ value: Successors<Item>) throws(Panic) -> Successors<Item> {
+            var pending: Item? = nil
+            if let held = value.pending { pending = try ValueClone.clone(held) }
+            return Successors(pending, value.successor).dropsAs(value)
+        }
+    }
+}

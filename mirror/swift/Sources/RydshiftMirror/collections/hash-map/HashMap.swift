@@ -70,20 +70,36 @@ public final class HashMap<K, V, S> {
         _ = other.replace(with: held)
     }
 
-    /// A map of `state` that holds each of `items`, inserted in turn: `FromIterator`, and `From`
-    /// of an array.
+    /// A map of the state `state` makes that holds each of `items`, inserted in turn:
+    /// `FromIterator`, and `From` of an array, which makes the state once it holds the iterator.
+    /// A panic drops the iterator, then the map, its state by `dropState` and its entries by
+    /// `drops`, as they unwind out of `from_iter`.
     public static func gathered<Hashing: HashWitness, Comparing: PartialEqWitness, Building: BuildHasherWitness>(
-        _ items: Iter<(K, V)>, _ state: S, _ hashing: Hashing.Type, _ comparing: Comparing.Type,
-        _ building: Building.Type, _ size: Swift.Int?, _ group: TableGroup
+        _ items: Iter<(K, V)>, _ state: () throws(Panic) -> S, _ hashing: Hashing.Type,
+        _ comparing: Comparing.Type, _ building: Building.Type, _ size: Swift.Int?, _ group: TableGroup,
+        _ drops: EntryDrops<K, V> = .none, _ dropState: ((S) throws(Panic) -> Void)? = nil
     ) throws(Panic) -> HashMap<K, V, S>
     where Hashing.Value == K, Comparing.Value == K, Comparing.Other == K, Building.Value == S {
-        let map = try withHasher(state, hashing, comparing, building, size, group)
-        try map.extend(items)
+        let map = try items.owning { () throws(Panic) in
+            try withHasher(try state(), hashing, comparing, building, size, group)
+        }
+        do {
+            try map.extend(items, drops)
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in try map.drop(dropState, drops) }
+            throw panic
+        }
         return map
     }
 
     func rehash(_ entry: (key: K, value: V)) throws(Panic) -> UInt64 {
         try hashOf(entry.key)
+    }
+
+    /// What drops an entry the table drops itself, where `drops` drops anything.
+    func entryDrop(_ drops: EntryDrops<K, V>) -> (((key: K, value: V)) throws(Panic) -> Void)? {
+        if drops.key == nil && drops.value == nil { return nil }
+        return { (entry: (key: K, value: V)) throws(Panic) in try drops.dropPair(entry.key, entry.value) }
     }
 
     public var len: Swift.UInt { Swift.UInt(table.items) }
@@ -103,25 +119,46 @@ public final class HashMap<K, V, S> {
     }
 
     /// The entry of `key`: the key is hashed and searched for, each stored key asked whether it
-    /// is `key` (`rustc_entry`), and a vacant entry makes room for one more.
-    public func entry(_ key: K) throws(Panic) -> HashEntry<K, V> {
-        let hash = try hashOf(key)
-        let found = try table.find(hash) { (entry: (key: K, value: V)) throws(Panic) in try keyEq(entry.key, key) }
-        if found == nil { try table.reserve(1, rehash) }
+    /// is `key` (`rustc_entry`), and a vacant entry makes room for one more. An occupied entry
+    /// drops `key` before it is made, and a panic drops it as it unwinds.
+    public func entry(_ key: K, _ drops: EntryDrops<K, V> = .none) throws(Panic) -> HashEntry<K, V> {
+        let hash: UInt64
+        let found: Swift.Int?
+        do {
+            hash = try hashOf(key)
+            found = try table.find(hash) { (entry: (key: K, value: V)) throws(Panic) in try keyEq(entry.key, key) }
+            if found == nil { try table.reserve(1, rehash, entryDrop(drops)) }
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in try drops.dropKey(key) }
+            throw panic
+        }
+        if found != nil { try drops.dropKey(key) }
         return HashEntry(table, key, hash, found)
     }
 
-    /// Inserts the pair, or replaces the value of an equal key, which keeps its key. The key is
-    /// hashed, the map makes room, and then the key is compared.
-    public func insert(_ key: K, _ value: V) throws(Panic) -> V? {
-        let hash = try hashOf(key)
-        try table.reserve(1, rehash)
-        let placed = try table.findOrInsertIndex(hash) { (entry: (key: K, value: V)) throws(Panic) in
-            try keyEq(key, entry.key)
+    /// Inserts the pair, or replaces the value of an equal key, which keeps its key and drops
+    /// `key`. The key is hashed, the map makes room, and then the key is compared; a panic in any
+    /// of them drops the value, then the key, the parameters of the frame it unwinds.
+    public func insert(_ key: K, _ value: V, _ drops: EntryDrops<K, V> = .none) throws(Panic) -> V? {
+        let hash: UInt64
+        let placed: (found: Swift.Bool, index: Swift.Int)
+        do {
+            hash = try hashOf(key)
+            try table.reserve(1, rehash, entryDrop(drops))
+            placed = try table.findOrInsertIndex(hash) { (entry: (key: K, value: V)) throws(Panic) in
+                try keyEq(key, entry.key)
+            }
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in
+                try drops.dropValue(value)
+                try drops.dropKey(key)
+            }
+            throw panic
         }
         if placed.found {
             let previous = table.item(placed.index)
             table.slots[placed.index] = (previous.key, value)
+            try drops.dropKey(key)
             return previous.value
         }
         table.insert(at: placed.index, hash, (key, value))
@@ -163,13 +200,16 @@ public final class HashMap<K, V, S> {
         }
     }
 
-    public func remove(_ key: K) throws(Panic) -> V? {
-        try removeEntry(key).map { (entry: (K, V)) in entry.1 }
+    /// Removes the entry of `key`, dropping the key it held, and gives back its value.
+    public func remove(_ key: K, _ drops: EntryDrops<K, V> = .none) throws(Panic) -> V? {
+        guard let entry = try removeEntry(key) else { return nil }
+        try drops.dropKey(entry.0)
+        return entry.1
     }
 
     /// Makes room for `additional` more entries, hashing every key again when entries move.
-    public func reserve(_ additional: Swift.UInt) throws(Panic) {
-        try table.reserve(try counted(additional), rehash)
+    public func reserve(_ additional: Swift.UInt, _ drops: EntryDrops<K, V> = .none) throws(Panic) {
+        try table.reserve(try counted(additional), rehash, entryDrop(drops))
     }
 
     public func shrinkTo(_ minimum: Swift.UInt) throws(Panic) {
@@ -180,9 +220,22 @@ public final class HashMap<K, V, S> {
         try table.shrink(to: 0, rehash)
     }
 
-    /// Empties the map, which keeps its room.
-    public func clear() {
+    /// Empties the map, which keeps its room, dropping each entry in the order the map iterates.
+    /// A destructor that panics leaves the rest undropped, and the map empty. An empty map is
+    /// left as it is.
+    public func clear(_ drops: EntryDrops<K, V> = .none) throws(Panic) {
+        if table.items == 0 { return }
+        let dropped = entries
         table.clearNoDrop()
+        for entry in dropped { try drops.dropPair(entry.key, entry.value) }
+    }
+
+    /// The drop of a map a panic leaves behind, by what it was made with.
+    func drop(_ dropState: ((S) throws(Panic) -> Void)?, _ drops: EntryDrops<K, V>) throws(Panic) {
+        try drop(
+            { (held: S) throws(Panic) in try dropState?(held) },
+            { (key: K) throws(Panic) in try drops.dropKey(key) },
+            { (value: V) throws(Panic) in try drops.dropValue(value) })
     }
 
     /// The drop of the map, as hashbrown's: the state, then each entry in the order the map
@@ -233,36 +286,54 @@ public final class HashMap<K, V, S> {
     }
 
     /// Takes every entry out, in the order the map iterates; the map keeps its room.
-    public func drain() -> Listed<(K, V)> {
-        let taken = iter()
-        table.clearNoDrop()
-        return taken
+    public func drain() -> TableDrain<(K, V)> {
+        drained { (entry: (key: K, value: V)) in (entry.key, entry.value) }
     }
 
-    /// Removes the entries `keep` says not to keep, in the order the map iterates; a panic of
-    /// `keep` stops it there.
-    public func retain(_ keep: (K, MutRef<V>) throws(Panic) -> Swift.Bool) throws(Panic) {
+    /// Takes every entry out as what `item` makes of it, emptying the table, which a drain that
+    /// panics as it drops leaves with no buckets.
+    func drained<Item>(_ item: ((key: K, value: V)) -> Item) -> TableDrain<Item> {
+        let taken = entries.map(item)
+        table.clearNoDrop()
+        return TableDrain(taken) { () in self.table.adopt(RawTable.empty(self.table.group, self.table.itemSize)) }
+    }
+
+    /// Removes the entries `keep` says not to keep, in the order the map iterates, dropping each
+    /// once it is out; a panic of `keep` or of a destructor stops it there.
+    public func retain(
+        _ keep: (K, MutRef<V>) throws(Panic) -> Swift.Bool, _ drops: EntryDrops<K, V> = .none
+    ) throws(Panic) {
         for index in table.fullIndices() where !(try keep(table.item(index).key, place(index))) {
-            table.erase(index)
+            let removed = table.erase(index)
+            try drops.dropPair(removed.key, removed.value)
         }
     }
 
     /// `retain` of values that are objects, which a `&mut` of is the object.
-    public func retainObjects(_ keep: (K, V) throws(Panic) -> Swift.Bool) throws(Panic) {
+    public func retainObjects(
+        _ keep: (K, V) throws(Panic) -> Swift.Bool, _ drops: EntryDrops<K, V> = .none
+    ) throws(Panic) {
         for index in table.fullIndices() {
             let entry = table.item(index)
-            if !(try keep(entry.key, entry.value)) { table.erase(index) }
+            if !(try keep(entry.key, entry.value)) {
+                table.erase(index)
+                try drops.dropPair(entry.key, entry.value)
+            }
         }
     }
 
     /// Reserves for what `items` holds, as `extend` does: all of its hint into an empty map, half
-    /// otherwise; then inserts each.
-    public func extend(_ items: Iter<(K, V)>) throws(Panic) {
-        let (hint, _) = try items.sizeHint()
-        try reserve(isEmpty ? hint : hint / 2 + hint % 2)
-        while let entry = try items.next() {
-            _ = try insert(entry.0, entry.1)
+    /// otherwise; then inserts each by a `for_each`, dropping the value an equal key held. The
+    /// iterator is dropped once it is done, and as a panic unwinds.
+    public func extend(_ items: Iter<(K, V)>, _ drops: EntryDrops<K, V> = .none) throws(Panic) {
+        try items.owning { () throws(Panic) in
+            let (hint, _) = try items.sizeHint()
+            try reserve(isEmpty ? hint : hint / 2 + hint % 2, drops)
+            try items.forEach { (entry: (K, V)) throws(Panic) in
+                if let replaced = try insert(entry.0, entry.1, drops) { try drops.dropValue(replaced) }
+            }
         }
+        try items.drop()
     }
 }
 

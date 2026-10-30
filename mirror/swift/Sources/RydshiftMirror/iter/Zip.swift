@@ -20,6 +20,15 @@ public final class ZipIter<Left, Right>: Iter<(Left, Right)> {
         }
     }
 
+    /// A clone's: the clones of `original`'s sides, read by position as far as it has read.
+    init(_ left: Iter<Left>, _ right: Iter<Right>, as original: ZipIter<Left, Right>) {
+        self.left = left
+        self.right = right
+        index = original.index
+        length = original.length
+        positional = original.positional
+    }
+
     override public var trustedLen: Swift.Bool { left.trustedLen && right.trustedLen }
     override public var access: Access { Swift.min(left.access, right.access) }
     override public var sideEffects: Swift.Bool { left.sideEffects || right.sideEffects }
@@ -150,6 +159,13 @@ public final class ChainIter<Item>: Iter<Item> {
         self.first = first
         self.second = second
         trusted = first.trustedLen && second.trustedLen
+    }
+
+    /// A clone's: the clones of what `original` still holds.
+    init(_ first: Iter<Item>?, _ second: Iter<Item>?, as original: ChainIter<Item>) {
+        self.first = first
+        self.second = second
+        trusted = original.trusted
     }
 
     override public var trustedLen: Swift.Bool { trusted }

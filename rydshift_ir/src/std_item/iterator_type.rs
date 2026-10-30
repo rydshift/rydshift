@@ -37,6 +37,9 @@ pub enum StdIterator {
     Owning(Owner),
     /// What a collection lends, element by element, in an order of its own.
     Borrowing(Lender),
+    /// What a hash map's or a hash set's `drain` takes out of it, which it drops as it is
+    /// dropped.
+    HashDrain,
     /// A tree's range of a set, and the pieces a search of a string finds.
     BTreeSetRange,
     StrPieces,
@@ -133,6 +136,9 @@ impl StdIterator {
             "alloc::collections::binary_heap::Iter" => Self::Borrowing(Lender::BinaryHeap),
             "alloc::collections::btree::set::Iter" => Self::Borrowing(Lender::BTreeSet),
             "std::collections::hash::set::Iter" => Self::Borrowing(Lender::HashSet),
+            "std::collections::hash::map::Drain" | "std::collections::hash::set::Drain" => {
+                Self::HashDrain
+            }
             "core::slice::iter::ChunksExact" => Self::Borrowing(Lender::ChunksExact),
             "core::char::EscapeDebug" => Self::Borrowing(Lender::CharEscapeDebug),
             "alloc::collections::btree::set::Range" => Self::BTreeSetRange,
@@ -192,6 +198,7 @@ impl StdIterator {
             | Self::Successors
             | Self::Owning(_)
             | Self::Borrowing(_)
+            | Self::HashDrain
             | Self::BTreeSetRange
             | Self::StrPieces
             | Self::HashSetDifference
@@ -230,6 +237,7 @@ impl StdIterator {
             Self::Once | Self::Repeat | Self::RepeatN | Self::Owning(_) => &[Value],
             Self::Empty
             | Self::Borrowing(_)
+            | Self::HashDrain
             | Self::BTreeSetRange
             | Self::StrPieces
             | Self::HashSetDifference

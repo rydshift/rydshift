@@ -245,10 +245,21 @@ impl<'ir> Lowering<'ir, '_> {
             | IterFunction::CollectResultUnit => {
                 return self.gathered(iterator, output, &receiver.ty, None, span);
             }
+            // A cycle clones the iterator it holds, as an adapter holds one.
             IterFunction::Cycle => {
-                return self
-                    .module
-                    .unsupported(Some(span), "`cycle`, which clones an iterator");
+                let Some(proof) = proof_of(&call.proofs, StdTrait::Clone) else {
+                    self.module.error(
+                        span,
+                        "rydshift: an iterator method without the impl it handles its items by",
+                    );
+                    return None;
+                };
+                let cloning = self.module.held_iterator_clone(proof, span)?;
+                call_method(
+                    "cycle",
+                    vec![SwiftExpression::Metatype(cloning)],
+                    Panics::May,
+                )
             }
             IterFunction::TryFold | IterFunction::TryForEach => {
                 self.module

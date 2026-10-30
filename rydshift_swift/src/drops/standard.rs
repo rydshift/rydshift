@@ -1,8 +1,8 @@
 //! The glue of the standard library's types: a collection's, an option's, a result's and a box's
 //! is what they hold; a pointer's, a borrow's and a lock's guard's gives back what it holds; an
-//! iterator's is what it still holds of what it owns.
+//! iterator's is what it still holds of what it owns, and a hash map's vacant entry's its key.
 
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::{EntryVariant, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -43,6 +43,8 @@ enum Held {
     Suspended,
     /// What an iterator still holds of what its type says it owns, which the runtime's drops.
     Iterated,
+    /// The key a vacant entry of a hash map holds; an occupied one dropped its key as it was made.
+    VacantKey,
     /// Nothing: neither `MaybeUninit` nor `ManuallyDrop` drops what it holds.
     Kept,
     /// Nothing: it owns no value of its type arguments, as a borrowing iterator, a formatter's
@@ -73,8 +75,10 @@ impl Held {
             | StdType::RwLockWriteGuard => Held::Guard,
             StdType::Future => Held::Suspended,
             StdType::Iterated(_) | StdType::Peekable => Held::Iterated,
+            StdType::HashEntry(EntryVariant::Entry | EntryVariant::Vacant) => Held::VacantKey,
             StdType::MaybeUninit | StdType::ManuallyDrop => Held::Kept,
-            StdType::String
+            StdType::HashEntry(EntryVariant::Occupied)
+            | StdType::String
             | StdType::SliceIter
             | StdType::SliceIterMut
             | StdType::OptionIter
@@ -140,7 +144,6 @@ impl Held {
             | StdType::BinaryHeap
             | StdType::Reverse
             | StdType::HashMapIntoIter
-            | StdType::HashEntry(_)
             | StdType::BTreeEntry(_)
             | StdType::RangeTo
             | StdType::RangeToInclusive
@@ -174,6 +177,7 @@ impl SwiftCodegen<'_> {
             Held::Iterated => {
                 self.parts_glue(Type::owned_by_iterator(std_type, arguments), visiting)
             }
+            Held::VacantKey => self.parts_glue(arguments.get(..1).unwrap_or_default(), visiting),
             Held::Kept | Held::Borrowed => Glue::Nothing,
             Held::Untranslated => match self.parts_glue(arguments, visiting) {
                 Glue::Nothing => Glue::Nothing,
@@ -253,6 +257,15 @@ impl SwiftCodegen<'_> {
             // A future suspended unwinds its body from where it stopped.
             Held::Suspended if runtime_future_output(ty).is_some() => dropped(value),
             Held::Iterated => dropped(value),
+            Held::VacantKey => match first {
+                Some(key) => vec![Statement::Expression(
+                    value
+                        .member("drop")
+                        .call(vec![self.dropping_closure(key, span)?])
+                        .tried(),
+                )],
+                None => Vec::new(),
+            },
             Held::Suspended | Held::Kept | Held::Borrowed | Held::Untranslated => {
                 return self.no_glue(span);
             }

@@ -1,0 +1,267 @@
+//! The witnesses of `Clone` of the standard library's iterators: the runtime's, of the class
+//! each iterator's Rust type makes it, at the witnesses of what the bounds of its impl clone
+//! (`StdIterator::clone_parts`). Swift holds most of them as an `Iter` of their items, which the
+//! runtime's `IterClone` narrows to the class it is.
+
+use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
+use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::{Cloning, Type};
+
+use super::runtime_type;
+use crate::SwiftCodegen;
+use crate::runtime::Runtime;
+use crate::swift::Type as SwiftType;
+use crate::types;
+
+impl SwiftCodegen<'_> {
+    /// The witness of `Clone` of the standard iterator `ty`, whose nested proofs `proof` holds,
+    /// of the value Swift holds it as.
+    pub(super) fn iterator_clone_witness(
+        &self,
+        ty: &Type,
+        proof: &Proof,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let class = self.class_clone(ty, proof, span)?;
+        let item = self.iterated(ty, span)?;
+        Some(
+            if self.swift_type(ty, Some(span))? == Runtime::Iter.ty(vec![item.clone()]) {
+                runtime_type(Runtime::IterClone, vec![item, class])
+            } else {
+                class
+            },
+        )
+    }
+
+    /// The witness of `Clone` of the iterator `proof` is of, as a standard adapter holds it: an
+    /// `Iter` of its items.
+    pub(crate) fn held_iterator_clone(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
+        let ty = &proof.trait_ref.self_ty;
+        let class = self.class_clone(ty, proof, span)?;
+        Some(runtime_type(
+            Runtime::IterClone,
+            vec![self.iterated(ty, span)?, class],
+        ))
+    }
+
+    /// What the standard iterator `ty` gives, as Swift holds it.
+    fn iterated(&self, ty: &Type, span: SpanId) -> Option<SwiftType> {
+        let Some(item) = types::yielded(ty) else {
+            return self.unsupported(
+                Some(span),
+                "a clone of an iterator of the crate's, or of one a bound hands in, that the standard library holds",
+            );
+        };
+        self.swift_type(&item, Some(span))
+    }
+
+    /// The witness of `Clone` of the runtime's class the standard iterator `ty` is.
+    fn class_clone(&self, ty: &Type, proof: &Proof, span: SpanId) -> Option<SwiftType> {
+        let item = self.iterated(ty, span)?;
+        let parts: Vec<&Proof> = proof
+            .nested
+            .iter()
+            .filter(|part| part.trait_ref.trait_id == TraitId::Std(StdTrait::Clone))
+            .collect();
+        if let Type::Std(StdType::Iterated(kind), _) = ty {
+            return self.iterated_clone(*kind, item, &parts, span);
+        }
+        if matches!(ty, Type::Std(StdType::Peekable, _)) {
+            let (Some(source), Some(peeked)) = (parts.first(), parts.get(1)) else {
+                self.error(
+                    span,
+                    "rydshift: a standard iterator's clone is not handed what the runtime clones it with",
+                );
+                return None;
+            };
+            return Some(runtime_type(Runtime::Peekable, vec![item]).member(
+                "Clone",
+                vec![
+                    self.held_iterator_clone(source, span)?,
+                    self.witness_type(peeked, span)?,
+                ],
+            ));
+        }
+        // What a slice's iterator and a `char`'s case mapping hold is lent again.
+        if matches!(
+            ty,
+            Type::Std(
+                StdType::SliceIter | StdType::CharToLowercase | StdType::CharToUppercase,
+                _
+            )
+        ) {
+            return Some(runtime_type(Runtime::Elements, vec![item]).member("Clone", Vec::new()));
+        }
+        if matches!(ty, Type::Std(StdType::Chars, _)) {
+            return Some(runtime_type(Runtime::Chars, Vec::new()).member("Clone", Vec::new()));
+        }
+        // A range is its own iterator.
+        if matches!(
+            ty,
+            Type::Std(
+                StdType::Range | StdType::RangeInclusive | StdType::RangeFrom,
+                _
+            )
+        ) {
+            return Some(self.swift_type(ty, Some(span))?.member("Clone", Vec::new()));
+        }
+        self.unsupported(
+            Some(span),
+            "a clone of this iterator of the standard library's",
+        )
+    }
+
+    /// The witness of `Clone` of the class the standard iterator `kind` of `item`s is, given the
+    /// proofs of what its impl's bounds clone.
+    fn iterated_clone(
+        &self,
+        kind: StdIterator,
+        item: SwiftType,
+        parts: &[&Proof],
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let mismatched = || {
+            self.error(
+                span,
+                "rydshift: a standard iterator's clone is not handed what the runtime clones it with",
+            );
+        };
+        if parts.len() != kind.clone_parts().len() {
+            mismatched();
+            return None;
+        }
+        let part = |index: usize| {
+            let found = parts.get(index).copied();
+            if found.is_none() {
+                mismatched();
+            }
+            found
+        };
+        // An iterator it adapts, held as an `Iter` of its items.
+        let held = |index: usize| self.held_iterator_clone(part(index)?, span);
+        // A value it holds, cloned by its own impl.
+        let value = |index: usize| self.witness_type(part(index)?, span);
+        // What an iterator it adapts gives, which its class is generic at.
+        let source = |index: usize| self.iterated(&part(index)?.trait_ref.self_ty, span);
+        // A closure it calls is itself where it holds nothing a clone copies.
+        let shared = |index: usize| -> Option<()> {
+            if let Type::Function {
+                cloning: Cloning::Shares,
+                ..
+            } = &part(index)?.trait_ref.self_ty
+            {
+                Some(())
+            } else {
+                self.unsupported(
+                    Some(span),
+                    "a clone of a closure that holds values a clone copies",
+                )
+            }
+        };
+        let class = |runtime: Runtime, arguments: Vec<SwiftType>, witnesses: Vec<SwiftType>| {
+            Some(runtime_type(runtime, arguments).member("Clone", witnesses))
+        };
+        match kind {
+            StdIterator::Zip => class(
+                Runtime::ZipIter,
+                vec![source(0)?, source(1)?],
+                vec![held(0)?, held(1)?],
+            ),
+            StdIterator::Chain => class(Runtime::ChainIter, vec![item], vec![held(0)?, held(1)?]),
+            StdIterator::Take => class(Runtime::TakeIter, vec![item], vec![held(0)?]),
+            StdIterator::Skip => class(Runtime::SkipIter, vec![item], vec![held(0)?]),
+            StdIterator::Rev => class(Runtime::RevIter, vec![item], vec![held(0)?]),
+            StdIterator::Fuse => class(Runtime::FuseIter, vec![item], vec![held(0)?]),
+            StdIterator::StepBy => class(Runtime::StepByIter, vec![item], vec![held(0)?]),
+            StdIterator::Cycle => class(Runtime::CycleIter, vec![item], vec![held(0)?]),
+            StdIterator::Enumerate => {
+                class(Runtime::EnumerateIter, vec![source(0)?], vec![held(0)?])
+            }
+            // A copy of a borrowed item is the item, so the iterator it copies is itself.
+            StdIterator::Copied => {
+                let copied = part(0)?;
+                self.class_clone(&copied.trait_ref.self_ty, copied, span)
+            }
+            // `cloned` maps each item by its `Clone`, which holds nothing.
+            StdIterator::Cloned => class(Runtime::MapIter, vec![source(0)?, item], vec![held(0)?]),
+            StdIterator::Map => {
+                shared(1)?;
+                class(Runtime::MapIter, vec![source(0)?, item], vec![held(0)?])
+            }
+            StdIterator::FilterMap => {
+                shared(1)?;
+                class(
+                    Runtime::FilterMapIter,
+                    vec![source(0)?, item],
+                    vec![held(0)?],
+                )
+            }
+            StdIterator::MapWhile => {
+                shared(1)?;
+                class(
+                    Runtime::MapWhileIter,
+                    vec![source(0)?, item],
+                    vec![held(0)?],
+                )
+            }
+            StdIterator::Filter => {
+                shared(1)?;
+                class(Runtime::FilterIter, vec![item], vec![held(0)?])
+            }
+            StdIterator::Inspect => {
+                shared(1)?;
+                class(Runtime::InspectIter, vec![item], vec![held(0)?])
+            }
+            StdIterator::TakeWhile => {
+                shared(1)?;
+                class(Runtime::TakeWhileIter, vec![item], vec![held(0)?])
+            }
+            StdIterator::SkipWhile => {
+                shared(1)?;
+                class(Runtime::SkipWhileIter, vec![item], vec![held(0)?])
+            }
+            // What gives up its elements clones each it has left.
+            StdIterator::Owning(Owner::Vec | Owner::Array | Owner::Option) | StdIterator::Once => {
+                Some(
+                    runtime_type(Runtime::Elements, vec![item])
+                        .member("CloneEach", vec![value(0)?]),
+                )
+            }
+            StdIterator::Empty => {
+                Some(runtime_type(Runtime::Elements, vec![item]).member("Clone", Vec::new()))
+            }
+            StdIterator::Repeat => class(Runtime::Repeat, vec![item], vec![value(0)?]),
+            StdIterator::FromFn => {
+                shared(0)?;
+                class(Runtime::FromFn, vec![item], Vec::new())
+            }
+            StdIterator::Successors => {
+                shared(1)?;
+                class(Runtime::Successors, vec![item], vec![value(0)?])
+            }
+            StdIterator::Owning(Owner::Result | Owner::VecDeque | Owner::BinaryHeap)
+            | StdIterator::Borrowing(_)
+            | StdIterator::Scan
+            | StdIterator::FlatMap
+            | StdIterator::Flatten
+            | StdIterator::RepeatN
+            | StdIterator::BTreeSetRange
+            | StdIterator::StrPieces
+            | StdIterator::HashSetDifference
+            | StdIterator::HashSetIntersection
+            | StdIterator::HashSetUnion
+            | StdIterator::HashSetSymmetricDifference
+            | StdIterator::BTreeSetDifference
+            | StdIterator::BTreeSetIntersection
+            | StdIterator::BTreeSetUnion
+            | StdIterator::BTreeSetSymmetricDifference
+            | StdIterator::StrEscapeDebug
+            | StdIterator::HashDrain => self.unsupported(
+                Some(span),
+                "a clone of this iterator of the standard library's",
+            ),
+        }
+    }
+}

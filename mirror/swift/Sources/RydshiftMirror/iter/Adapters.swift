@@ -359,6 +359,14 @@ public final class FuseIter<Item>: Iter<Item> {
         effects = source.sideEffects
     }
 
+    /// A clone's: the clone of what `original` adapts while it still does.
+    init(_ source: Iter<Item>?, as original: FuseIter<Item>) {
+        self.source = source
+        trusted = original.trusted
+        reading = original.reading
+        effects = original.effects
+    }
+
     /// `and_then_or_clear`: what `step` gives of the source, which is let go of once it gives
     /// nothing.
     private func stepped(_ step: (Iter<Item>) throws(Panic) -> Item?) throws(Panic) -> Item? {

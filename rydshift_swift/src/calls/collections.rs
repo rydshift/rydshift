@@ -12,7 +12,7 @@ use rydshift_ir::types::Type;
 
 use super::hash_maps::Hashed;
 use crate::body::Lowering;
-use crate::runtime::Runtime;
+use crate::runtime::{Runtime, panic_type};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
 /// The collection `function` is of.
@@ -154,14 +154,25 @@ impl<'ir> Lowering<'ir, '_> {
         let made = SwiftExpression::TypeName(self.ty(output, span)?);
         let metatypes =
             |witnesses: Vec<SwiftType>| witnesses.into_iter().map(SwiftExpression::Metatype);
+        let hashed = if kind == CollectionKind::HashMap {
+            Hashed::Map
+        } else {
+            Hashed::Set
+        };
         let (name, handed) = match kind {
-            // A map made `From` an array is of `RandomState`, the only state that is for.
+            // A map made `From` an array is of `RandomState`, the only state that is for. The
+            // state is made once the iterator is handed over, as `from_iter` makes it, and what
+            // the map holds is dropped as a panic unwinds out of it.
             CollectionKind::HashMap | CollectionKind::HashSet
                 if !proofs.iter().any(|proof| {
                     proof.trait_ref.trait_id == TraitId::Std(StdTrait::BuildHasher)
                 }) =>
             {
-                let mut handed = vec![iterator, Runtime::RandomState.value().call(Vec::new())];
+                let state = made_state(
+                    Runtime::RandomState.value().call(Vec::new()),
+                    Runtime::RandomState.ty(Vec::new()),
+                );
+                let mut handed = vec![iterator, state];
                 handed.extend(metatypes(self.handed_witnesses(
                     proofs,
                     &[StdTrait::Hash, StdTrait::PartialEq],
@@ -174,6 +185,7 @@ impl<'ir> Lowering<'ir, '_> {
                 ));
                 handed.push(self.entry_size(layouts, span)?);
                 handed.push(self.table_group());
+                handed.extend(self.gathered_drops(hashed, output, span)?);
                 ("gathered", handed)
             }
             CollectionKind::HashMap | CollectionKind::HashSet => {
@@ -193,14 +205,23 @@ impl<'ir> Lowering<'ir, '_> {
                     );
                     return None;
                 };
-                let state = SwiftExpression::TypeName(making)
-                    .member("default")
-                    .call(Vec::new())
-                    .tried();
+                let Some(state_type) = collection_parts(output).last() else {
+                    self.module
+                        .error(span, "rydshift: a hash table without the type of its state");
+                    return None;
+                };
+                let state = made_state(
+                    SwiftExpression::TypeName(making)
+                        .member("default")
+                        .call(Vec::new())
+                        .tried(),
+                    self.ty(state_type, span)?,
+                );
                 let mut handed = vec![iterator, state];
                 handed.extend(metatypes(vec![hashing, comparing, building]));
                 handed.push(self.entry_size(layouts, span)?);
                 handed.push(self.table_group());
+                handed.extend(self.gathered_drops(hashed, output, span)?);
                 ("gathered", handed)
             }
             CollectionKind::BTreeMap | CollectionKind::BTreeSet => {
@@ -225,5 +246,25 @@ impl<'ir> Lowering<'ir, '_> {
             }
         };
         Some(made.member(name).call(handed).tried())
+    }
+}
+
+/// The type's arguments of a collection of the standard library's, behind any references.
+pub(super) fn collection_parts(collection: &Type) -> &[Type] {
+    if let Type::Std(_, parts) = collection.peel_references() {
+        parts
+    } else {
+        &[]
+    }
+}
+
+/// A closure that makes a collection's state, `state`, of `ty`: a map gathered from an iterator
+/// makes it once it holds the iterator.
+fn made_state(state: SwiftExpression, ty: SwiftType) -> SwiftExpression {
+    SwiftExpression::Closure {
+        params: Vec::new(),
+        throws: Some(panic_type()),
+        output: ty,
+        body: vec![Statement::Return(Some(state))],
     }
 }

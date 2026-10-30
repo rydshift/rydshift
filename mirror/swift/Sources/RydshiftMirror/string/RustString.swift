@@ -87,6 +87,34 @@ public final class RustString {
         bytes.removeAll(keepingCapacity: true)
     }
 
+    /// `String::retain`: each character handed to `keep` in order, those it rejects taken out.
+    /// Nothing is written before the first it rejects, so a panic there leaves the text whole;
+    /// after it, Rust's guard cuts the text to what was kept so far, the rest dropped.
+    public func retain(_ keep: (Unicode.Scalar) throws(Panic) -> Swift.Bool) throws(Panic) {
+        let length = bytes.count
+        var read = 0
+        var write = 0
+        while true {
+            guard read < length else { return }
+            let width = Chars.width(bytes[read])
+            let kept = try keep(Chars.scalar(bytes, read, width))
+            read += width
+            if !kept {
+                write = read - width
+                break
+            }
+        }
+        defer { bytes.removeSubrange(write..<length) }
+        while read < length {
+            let width = Chars.width(bytes[read])
+            if try keep(Chars.scalar(bytes, read, width)) {
+                for offset in 0..<width { bytes[write + offset] = bytes[read + offset] }
+                write += width
+            }
+            read += width
+        }
+    }
+
     /// `format!`: the text `arguments` write, which panics where an implementation fails on
     /// its own.
     public static func format(_ arguments: Arguments) throws(Panic) -> RustString {

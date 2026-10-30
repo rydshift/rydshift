@@ -240,8 +240,10 @@ final class RawTable<T> {
     /// Rehashes every item into the buckets it has, which frees those `deleted` bytes held.
     /// Each item moves to the first free bucket of its probe unless that is in the group it is
     /// in; one taken by an item not yet rehashed swaps with it. A hash that panics frees every
-    /// item not yet rehashed.
-    func rehashInPlace(_ hasher: (T) throws(Panic) -> UInt64) throws(Panic) {
+    /// item not yet rehashed, in order of its bucket, dropping each by `dropItem` as it unwinds.
+    func rehashInPlace(
+        _ hasher: (T) throws(Panic) -> UInt64, _ dropItem: ((T) throws(Panic) -> Void)?
+    ) throws(Panic) {
         prepareRehashInPlace()
         do {
             for index in 0..<buckets where ctrl[index] == TableGroup.deleted {
@@ -265,26 +267,34 @@ final class RawTable<T> {
                 }
             }
         } catch let panic {
-            for index in 0..<buckets where ctrl[index] == TableGroup.deleted {
-                setCtrl(index, TableGroup.empty)
-                slots[index] = nil
-                items -= 1
+            Panics.unwinding(panic) { () throws(Panic) in
+                for index in 0..<buckets where ctrl[index] == TableGroup.deleted {
+                    setCtrl(index, TableGroup.empty)
+                    let freed = slots[index]
+                    slots[index] = nil
+                    items -= 1
+                    if let dropItem, let freed { try dropItem(freed) }
+                }
+                growthLeft = bucketMaskToCapacity(bucketMask) - items
             }
-            growthLeft = bucketMaskToCapacity(bucketMask) - items
             throw panic
         }
         growthLeft = bucketMaskToCapacity(bucketMask) - items
     }
 
     /// Makes room for `additional` more items (`reserve`). Without it, a table at most half full
-    /// of its capacity rehashes in place, and any other moves to one of the next size.
-    func reserve(_ additional: Swift.Int, _ hasher: (T) throws(Panic) -> UInt64) throws(Panic) {
+    /// of its capacity rehashes in place, and any other moves to one of the next size; only a
+    /// rehash in place drops items, those a hash that panics leaves unplaced.
+    func reserve(
+        _ additional: Swift.Int, _ hasher: (T) throws(Panic) -> UInt64,
+        _ dropItem: ((T) throws(Panic) -> Void)? = nil
+    ) throws(Panic) {
         if additional <= growthLeft { return }
         let (newItems, overflowed) = items.addingReportingOverflow(additional)
         if overflowed { try capacityOverflow() }
         let fullCapacity = bucketMaskToCapacity(bucketMask)
         if newItems <= fullCapacity / 2 {
-            try rehashInPlace(hasher)
+            try rehashInPlace(hasher, dropItem)
         } else {
             try resize(Swift.max(newItems, fullCapacity + 1), hasher)
         }

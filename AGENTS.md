@@ -167,7 +167,12 @@ code in the parity suite and the vanilla playground.
   (`Stepped`, and `Borrowed` behind a `&mut`), a `&mut` of a standard one that a method takes by
   value is the runtime's `ByRef`, as Rust's `impl Iterator for &mut I`, and what is only
   `IntoIterator` is made one as its impl makes it (`receivers.rs`); `collect`, `sum` and `product` gather into the standard
-  library's types (`collect.rs`). An iterator of items with glue is made with their drop
+  library's types (`collect.rs`). A standard iterator's `Clone` is the runtime's witness of the
+  class its Rust type makes it (`witnesses/iterators.rs`, the runtime's `iter/Clones.swift`), at
+  the witnesses of what its impl's bounds clone, each iterator it adapts held as an `Iter` of its
+  items, which `IterClone` narrows to the class it is; a closure it calls is itself where it holds
+  nothing a clone copies, and is refused otherwise. `cycle` is the runtime's `CycleIter`, which
+  runs the iterator, then clone after clone of the one it cloned as it was made. An iterator of items with glue is made with their drop
   (`Iter.dropping`), which the runtime's methods run wherever Rust's drop an item they pass over,
   reject or replace, and an owning one runs on what it still holds as it drops; each adapter's drop
   is what it adapts', and a method that consumes an iterator with glue drops it once it is done,
@@ -183,9 +188,17 @@ code in the parity suite and the vanilla playground.
   or a collection, the rest running as a panic unwinds once one panics; a type of the standard
   library's is classed by what it holds (`drops/standard.rs`), and a standard function that drops
   a value with glue inside the library is refused, but for an unwrap or an expect of a `Result`,
-  handed the drop of the part it gives up as it panics, and the methods of an iterator that drops
-  its items itself; a hash map's or set's drop is its state's, then its entries' in the order it
-  iterates, the rest undropped once one panics, as hashbrown's. A local with glue
+  handed the drop of the part it gives up as it panics, the methods of an iterator that drops
+  its items itself, and those of a hash map or set that drop what it holds, handed the runtime's
+  `EntryDrops` of its keys and values (`calls/hash_drops.rs`), which drop them where hashbrown's
+  do: an insert the key it is given where an equal one is held, and the value then the key as a
+  hash or a comparison panics; a removal the key it held; an entry the key it is given where it
+  is occupied, and a vacant one its key as it drops or as its value panics as it is made; a
+  `clear`, a `retain` and a drain's iterator what they remove, the rest undropped once one
+  panics; a `reserve`'s rehash in place what a hash that panics leaves unplaced; an `extend`,
+  and a map gathered from an iterator, the value an equal key held and the iterator once it is
+  done. A hash map's or set's drop is its state's, then its entries' in the order it iterates,
+  the rest undropped once one panics, as hashbrown's. A local with glue
   (`body/owned.rs`) owns what follows it in its scope: a `do throws(Panic)` whose `catch` drops
   it through the runtime's `Panics.unwinding`, after which it is dropped where the scope ends,
   and a `return`, `break` or `continue` drops it before it leaves. A local that may move out has
@@ -308,7 +321,10 @@ code in the parity suite and the vanilla playground.
   (`hash/`); a `HashMap` is hashbrown's table, ported byte for byte (`collections/hash-map/`),
   made with closures of how its keys hash and compare, since only its construction is handed
   their impls, so a map whose hasher a program sees iterates and grows as Rust's, and one of
-  `RandomState` hashes with SipHash-1-3 keyed as Rust's is; a `VecDeque` is a ring, and its
+  `RandomState` hashes with SipHash-1-3 keyed as Rust's is; each method that drops what the map
+  holds is handed the `EntryDrops` of its keys and values, and its drain is a `TableDrain`, whose
+  drop drops what it still holds until one panics, leaving the table no buckets, as hashbrown's
+  `RawDrain` does; a `VecDeque` is a ring, and its
   sorts, selection, `BinaryHeap` and B-tree (`slice/sort/`, `collections/`) are ports of Rust's,
   held to the same oracles as `mirror/typescript`'s, the B-tree's drops made with the glue a
   collection is made with (`EntryDrops`); its `Future` (`future/`) steps its body once per poll,
@@ -979,7 +995,12 @@ pixi run npm run test:e2e   # build, then the browser spec
   `unwinding`, and one that panics there aborts the process (`SIGABRT`, after
   `thread caused non-unwinding panic. aborting.`). A sequence of drops goes on after one that
   panics (`TsCodegen::continuing`, the runtime's `dropEach`), the rest run as the panic unwinds.
-  The runtime's own cleanup does the same through `withCleanup` and `unwinding`.
+  The runtime's own cleanup does the same through `withCleanup` and `unwinding`. What runs as a
+  panic unwinds is panicking (the runtime's `panicking`, which is `thread::panicking`, set by
+  `unwinding` and between `continued` and `continueUnwinding`, never for a dropped future), so a
+  `Mutex`, or an `RwLock` through its write guard, is poisoned as Rust's is: by a guard given
+  while no panic unwound that drops as one does. A `PoisonError` and a `TryLockError` hold the
+  guard, which their drop gives back.
 - **Std coverage** is an item in `rydshift_ir/src/std_item/`, parsed from its definition path, what the
   back end generates for it in `rydshift_typescript/src/calls/`, and a runtime implementation in
   `mirror/typescript` with its own tests. A family whose members all become the same kind

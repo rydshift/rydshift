@@ -85,3 +85,229 @@ func keys<K, V, S>(_ map: HashMap<K, V, S>) throws -> [K] {
     #expect(try map.remove(1) == 12)
     #expect(map.isEmpty)
 }
+
+/// Whether the hashes of the keys that share it panic.
+private final class Fuse {
+    var lit = false
+}
+
+/// A key equal to another of its `key`, which says which it is by its `id`, and whose hash
+/// panics once its fuse is lit, as a program's `Hash` may.
+private struct FusedKey {
+    let key: UInt32
+    let id: UInt32
+    let fuse: Fuse?
+}
+
+private enum FusedHash: HashWitness {
+    typealias Value = FusedKey
+
+    static func hash<State, Hashing: HasherWitness>(
+        _ value: FusedKey, _ state: MutRef<State>, _ hashing: Hashing.Type
+    ) throws(Panic) where Hashing.Value == State {
+        if value.fuse?.lit == true {
+            let message: Swift.String = "hash of \(value.key) panics"
+            try Panics.raise(message)
+        }
+        try Integer<UInt32>.Hash.hash(value.key, state, hashing)
+    }
+}
+
+private enum FusedEq: PartialEqWitness {
+    typealias Value = FusedKey
+    typealias Other = FusedKey
+
+    static func eq(_ value: FusedKey, _ other: FusedKey) throws(Panic) -> Swift.Bool {
+        value.key == other.key
+    }
+}
+
+/// The drops a map runs of its keys and values, in order; the drop of `panicking` panics.
+private final class DropLog {
+    var dropped: [Swift.String] = []
+    var panicking: Int32?
+
+    func dropKey(_ key: FusedKey) throws(Panic) {
+        dropped.append("key \(key.key)#\(key.id)")
+    }
+
+    func dropValue(_ value: Int32) throws(Panic) {
+        dropped.append("value \(value)")
+        if value == panicking {
+            let message: Swift.String = "drop of \(value) panics"
+            try Panics.raise(message)
+        }
+    }
+
+    /// The drop of an entry an iterator holds: its key, then its value.
+    func dropPair(_ entry: (FusedKey, Int32)) throws(Panic) {
+        try dropKey(entry.0)
+        try dropValue(entry.1)
+    }
+
+    var entries: EntryDrops<FusedKey, Int32> { EntryDrops(key: dropKey, value: dropValue) }
+}
+
+private func fused(_ key: UInt32, _ id: UInt32, _ fuse: Fuse? = nil) -> FusedKey {
+    FusedKey(key: key, id: id, fuse: fuse)
+}
+
+private func fusedMap() throws -> HashMap<FusedKey, Int32, Seen> {
+    try seenMap(FusedHash.self, FusedEq.self, size: 8)
+}
+
+/// A map of the keys from 1 through `last`, each its own id, each value ten times its key.
+private func filledMap(_ last: UInt32, _ log: DropLog, _ fuse: Fuse? = nil) throws -> HashMap<FusedKey, Int32, Seen> {
+    let map = try fusedMap()
+    for key in UInt32(1)...last { _ = try map.insert(fused(key, key, fuse), Int32(key) * 10, log.entries) }
+    return map
+}
+
+/// What `DropLog` records of the entries of `keys` a filled map holds, in order.
+private func drops<Keys: Sequence>(of keys: Keys) -> [Swift.String] where Keys.Element == FusedKey {
+    keys.flatMap { (key: FusedKey) in ["key \(key.key)#\(key.id)", "value \(Int32(key.key) * 10)"] }
+}
+
+private func madePanics() throws(Panic) -> Int32 {
+    try Panics.raise("made")
+}
+
+@Test func anInsertKeepsTheKeyItHoldsAndDropsTheOneItIsGiven() throws {
+    let log = DropLog()
+    let map = try fusedMap()
+    #expect(try map.insert(fused(1, 100), 10, log.entries) == nil)
+    #expect(try map.insert(fused(1, 200), 11, log.entries) == 10)
+    #expect(log.dropped == ["key 1#200"])
+    #expect(try map.remove(fused(1, 300), log.entries) == 11)
+    #expect(log.dropped == ["key 1#200", "key 1#100"])
+    #expect(try map.remove(fused(1, 400), log.entries) == nil)
+    #expect(log.dropped == ["key 1#200", "key 1#100"])
+}
+
+@Test func anInsertWhoseHashPanicsDropsTheValueThenTheKey() throws {
+    let log = DropLog()
+    let map = try filledMap(1, log)
+    let fuse = Fuse()
+    fuse.lit = true
+    #expect(panicked { () throws(Panic) in try map.insert(fused(7, 700, fuse), 70, log.entries) } == "hash of 7 panics")
+    #expect(log.dropped == ["value 70", "key 7#700"])
+    #expect(map.len == 1)
+}
+
+@Test func aRehashInPlaceWhoseHashPanicsDropsWhatItLeavesUnplaced() throws {
+    let log = DropLog()
+    let fuse = Fuse()
+    let map = try filledMap(5, log, fuse)
+    let order = try keys(map)
+    let capacity = map.capacity
+    fuse.lit = true
+    let rehashed = panicked { () throws(Panic) in try map.table.rehashInPlace(map.rehash, map.entryDrop(log.entries)) }
+    #expect(rehashed == "hash of \(order[0].key) panics")
+    #expect(log.dropped == drops(of: order))
+    #expect(map.isEmpty)
+    #expect(map.capacity == capacity)
+}
+
+@Test func aClearDropsEachEntryUntilADropPanics() throws {
+    let log = DropLog()
+    let map = try filledMap(4, log)
+    let order = try keys(map)
+    let capacity = map.capacity
+    try filledMap(4, log).clear(log.entries)
+    #expect(log.dropped == drops(of: order))
+    log.dropped = []
+    log.panicking = Int32(order[1].key) * 10
+    #expect(panicked { () throws(Panic) in try map.clear(log.entries) } == "drop of \(Int32(order[1].key) * 10) panics")
+    #expect(log.dropped == drops(of: order[...1]))
+    #expect(map.isEmpty)
+    #expect(map.capacity == capacity)
+}
+
+@Test func aRetainDropsWhatItRemoves() throws {
+    let log = DropLog()
+    let map = try filledMap(6, log)
+    let order = try keys(map)
+    try map.retain({ (key: FusedKey, _: MutRef<Int32>) throws(Panic) in key.key % 2 == 0 }, log.entries)
+    #expect(log.dropped == drops(of: order.filter { (key: FusedKey) in key.key % 2 == 1 }))
+    #expect(map.len == 3)
+}
+
+@Test func anEntryDropsTheKeyItIsGivenWhereItIsOccupied() throws {
+    let log = DropLog()
+    let map = try filledMap(1, log)
+    let occupied = try map.entry(fused(1, 200), log.entries)
+    #expect(log.dropped == ["key 1#200"])
+    #expect(try occupied.orInsert(11, log.dropValue).value == 10)
+    #expect(log.dropped == ["key 1#200", "value 11"])
+    try occupied.drop(log.dropKey)
+    #expect(log.dropped == ["key 1#200", "value 11"])
+    let vacant = try map.entry(fused(2, 300), log.entries)
+    try vacant.drop(log.dropKey)
+    #expect(log.dropped == ["key 1#200", "value 11", "key 2#300"])
+    let made = try map.entry(fused(3, 400), log.entries)
+    #expect(panicked { () throws(Panic) in try made.orInsertWith(madePanics, log.dropKey) } == "made")
+    #expect(log.dropped == ["key 1#200", "value 11", "key 2#300", "key 3#400"])
+    #expect(try map.entry(fused(4, 500), log.entries).orInsert(40, log.dropValue).value == 40)
+    #expect(log.dropped.count == 4)
+    #expect(map.len == 2)
+}
+
+@Test func aDrainDropsWhatItStillHoldsAndADropThatPanicsLeavesNoBuckets() throws {
+    let log = DropLog()
+    let map = try filledMap(4, log)
+    let order = try keys(map)
+    let capacity = map.capacity
+    let drain = map.drain().dropping(log.dropPair)
+    #expect(try drain.next()?.0.key == order[0].key)
+    #expect(map.isEmpty)
+    #expect(map.capacity == capacity)
+    log.panicking = Int32(order[2].key) * 10
+    #expect(panicked { () throws(Panic) in try drain.drop() } == "drop of \(Int32(order[2].key) * 10) panics")
+    #expect(log.dropped == drops(of: order[1...2]))
+    #expect(map.capacity == 0)
+}
+
+@Test func anExtendDropsTheValueAKeyHeldAndWhatItsIteratorStillHolds() throws {
+    let log = DropLog()
+    let map = try filledMap(1, log)
+    try map.extend(Elements([(fused(1, 200), 11), (fused(2, 300), 20)], .sequential).dropping(log.dropPair), log.entries)
+    #expect(log.dropped == ["key 1#200", "value 10"])
+    log.dropped = []
+    let fuse = Fuse()
+    fuse.lit = true
+    let items = Elements([(fused(3, 400), 30), (fused(4, 500, fuse), 40), (fused(5, 600), 50)], .sequential)
+        .dropping(log.dropPair)
+    #expect(panicked { () throws(Panic) in try map.extend(items, log.entries) } == "hash of 4 panics")
+    #expect(log.dropped == ["value 40", "key 4#500", "key 5#600", "value 50"])
+    #expect(map.len == 3)
+}
+
+@Test func aMapGatheredFromAnIteratorDropsItThenWhatItHoldsAsAPanicUnwinds() throws {
+    let log = DropLog()
+    let fuse = Fuse()
+    fuse.lit = true
+    let items = Elements([(fused(1, 100), 10), (fused(2, 200, fuse), 20), (fused(3, 300), 30)], .sequential)
+        .dropping(log.dropPair)
+    let gathered = panicked { () throws(Panic) in
+        try HashMap<FusedKey, Int32, Seen>.gathered(
+            items, { () throws(Panic) in Seen() }, FusedHash.self, FusedEq.self, SeenBuilding.self, 8, .wide,
+            log.entries)
+    }
+    #expect(gathered == "hash of 2 panics")
+    #expect(log.dropped == ["value 20", "key 2#200", "key 3#300", "value 30", "key 1#100", "value 10"])
+}
+
+@Test func aSetDropsTheValueItIsGivenForOneItHoldsAndTheOneItRemoves() throws {
+    let log = DropLog()
+    let set: HashSet<FusedKey, Seen> = try .withHasher(Seen(), FusedHash.self, FusedEq.self, SeenBuilding.self, 8, .wide)
+    let drops = EntryDrops<FusedKey, ()>(key: log.dropKey, value: nil)
+    #expect(try set.insert(fused(1, 100), drops))
+    #expect(!(try set.insert(fused(1, 200), drops)))
+    #expect(try set.remove(fused(1, 300), drops))
+    #expect(log.dropped == ["key 1#200", "key 1#100"])
+    _ = try set.insert(fused(2, 400), drops)
+    let drain = set.drain().dropping(log.dropKey)
+    try drain.drop()
+    #expect(log.dropped == ["key 1#200", "key 1#100", "key 2#400"])
+    #expect(set.isEmpty)
+}

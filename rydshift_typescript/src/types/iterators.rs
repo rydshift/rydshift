@@ -304,7 +304,8 @@ impl<'a> TsCodegen<'_, 'a> {
             StdIterator::Empty
             | StdIterator::Once
             | StdIterator::Owning(_)
-            | StdIterator::Borrowing(_) => (RuntimeType::ArrayIter, vec![item]),
+            | StdIterator::Borrowing(_)
+            | StdIterator::HashDrain => (RuntimeType::ArrayIter, vec![item]),
             StdIterator::BTreeSetRange | StdIterator::StrPieces => {
                 (RuntimeType::UncountedIter, vec![item])
             }

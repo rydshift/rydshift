@@ -25,4 +25,13 @@ public final class RustRangeFrom<T: RustStep>: Iter<T> {
     override public func sizeHint() throws(Panic) -> SizeHint { (Swift.UInt.max, nil) }
 
     override public var trustedLen: Swift.Bool { true }
+
+    /// `RangeFrom` derives `Clone`: where it is, stepped on as the program checks overflow.
+    public enum Clone: CloneWitness {
+        public typealias Value = RustRangeFrom<T>
+
+        public static func clone(_ value: RustRangeFrom<T>) throws(Panic) -> RustRangeFrom<T> {
+            RustRangeFrom(value.start, value.checks)
+        }
+    }
 }

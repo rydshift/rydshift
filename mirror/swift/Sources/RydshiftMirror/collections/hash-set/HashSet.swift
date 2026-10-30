@@ -34,14 +34,23 @@ public final class HashSet<T, S> {
         map.swap(with: other.map)
     }
 
-    /// A set of `state` that holds each of `values`, inserted in turn.
+    /// A set of the state `state` makes that holds each of `values`, inserted in turn, as a map's
+    /// `gathered` makes one: a panic drops the iterator, then the set.
     public static func gathered<Hashing: HashWitness, Comparing: PartialEqWitness, Building: BuildHasherWitness>(
-        _ values: Iter<T>, _ state: S, _ hashing: Hashing.Type, _ comparing: Comparing.Type,
-        _ building: Building.Type, _ size: Swift.Int?, _ group: TableGroup
+        _ values: Iter<T>, _ state: () throws(Panic) -> S, _ hashing: Hashing.Type,
+        _ comparing: Comparing.Type, _ building: Building.Type, _ size: Swift.Int?, _ group: TableGroup,
+        _ drops: EntryDrops<T, ()> = .none, _ dropState: ((S) throws(Panic) -> Void)? = nil
     ) throws(Panic) -> HashSet<T, S>
     where Hashing.Value == T, Comparing.Value == T, Comparing.Other == T, Building.Value == S {
-        let set = try withHasher(state, hashing, comparing, building, size, group)
-        try set.extend(values)
+        let set = try values.owning { () throws(Panic) in
+            try withHasher(try state(), hashing, comparing, building, size, group)
+        }
+        do {
+            try set.extend(values, drops)
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in try set.map.drop(dropState, drops) }
+            throw panic
+        }
         return set
     }
 
@@ -50,9 +59,10 @@ public final class HashSet<T, S> {
     public var isEmpty: Swift.Bool { map.isEmpty }
     public var capacity: Swift.UInt { map.capacity }
 
-    /// Whether the value was not in the set; an equal one there keeps its place.
-    public func insert(_ value: T) throws(Panic) -> Swift.Bool {
-        try map.insert(value, ()) == nil
+    /// Whether the value was not in the set; an equal one there keeps its place, and the value
+    /// is dropped.
+    public func insert(_ value: T, _ drops: EntryDrops<T, ()> = .none) throws(Panic) -> Swift.Bool {
+        try map.insert(value, (), drops) == nil
     }
 
     public func contains(_ value: T) throws(Panic) -> Swift.Bool {
@@ -63,18 +73,22 @@ public final class HashSet<T, S> {
         try map.getKeyValue(value).map { (entry: (T, ())) in entry.0 }
     }
 
-    public func remove(_ value: T) throws(Panic) -> Swift.Bool {
-        try map.remove(value) != nil
+    /// Whether the value was in the set, which drops the one it held.
+    public func remove(_ value: T, _ drops: EntryDrops<T, ()> = .none) throws(Panic) -> Swift.Bool {
+        try map.remove(value, drops) != nil
     }
 
     public func take(_ value: T) throws(Panic) -> T? {
         try map.removeEntry(value).map { (entry: (T, ())) in entry.0 }
     }
 
-    public func reserve(_ additional: Swift.UInt) throws(Panic) { try map.reserve(additional) }
+    public func reserve(_ additional: Swift.UInt, _ drops: EntryDrops<T, ()> = .none) throws(Panic) {
+        try map.reserve(additional, drops)
+    }
+
     public func shrinkTo(_ minimum: Swift.UInt) throws(Panic) { try map.shrinkTo(minimum) }
     public func shrinkToFit() throws(Panic) { try map.shrinkToFit() }
-    public func clear() { map.clear() }
+    public func clear(_ drops: EntryDrops<T, ()> = .none) throws(Panic) { try map.clear(drops) }
 
     /// The drop of the set: its map's, of which each element is a key.
     public func drop(_ dropState: (S) throws(Panic) -> Void, _ dropElement: (T) throws(Panic) -> Void)
@@ -86,22 +100,23 @@ public final class HashSet<T, S> {
     public func iter() -> Listed<T> { map.keys() }
     public func intoIter() -> Listed<T> { map.keys() }
 
-    public func drain() -> Listed<T> {
-        let taken = map.keys()
-        map.clear()
-        return taken
+    public func drain() -> TableDrain<T> {
+        map.drained { (entry: (key: T, value: ())) in entry.key }
     }
 
-    public func retain(_ keep: (T) throws(Panic) -> Swift.Bool) throws(Panic) {
-        try map.retain { (value: T, _: MutRef<()>) throws(Panic) in try keep(value) }
+    public func retain(_ keep: (T) throws(Panic) -> Swift.Bool, _ drops: EntryDrops<T, ()> = .none) throws(Panic) {
+        try map.retain({ (value: T, _: MutRef<()>) throws(Panic) in try keep(value) }, drops)
     }
 
-    public func extend(_ values: Iter<T>) throws(Panic) {
-        let (hint, _) = try values.sizeHint()
-        try map.reserve(isEmpty ? hint : hint / 2 + hint % 2)
-        while let value = try values.next() {
-            _ = try insert(value)
+    /// The map's `extend` of each value: the iterator dropped once it is done, and as a panic
+    /// unwinds.
+    public func extend(_ values: Iter<T>, _ drops: EntryDrops<T, ()> = .none) throws(Panic) {
+        try values.owning { () throws(Panic) in
+            let (hint, _) = try values.sizeHint()
+            try map.reserve(isEmpty ? hint : hint / 2 + hint % 2, drops)
+            try values.forEach { (value: T) throws(Panic) in _ = try map.insert(value, (), drops) }
         }
+        try values.drop()
     }
 
     /// The values not in `other`, each asked of it as the iterator reaches it.

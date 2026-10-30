@@ -22,6 +22,14 @@ pub(super) enum Hashed {
     Set,
 }
 
+/// What a drain of a table of `parts` gives: a map's key and value, or a set's element.
+fn drained_item(hashed: Hashed, parts: &[Type]) -> Option<Type> {
+    match hashed {
+        Hashed::Map => Some(Type::Tuple(parts.get(..2)?.to_vec())),
+        Hashed::Set => parts.first().cloned(),
+    }
+}
+
 /// The runtime's name of the group of control bytes `group` is.
 const fn group_name(group: TableGroup) -> &'static str {
     match group {
@@ -33,7 +41,10 @@ const fn group_name(group: TableGroup) -> &'static str {
 }
 
 impl<'ir> Lowering<'ir, '_> {
-    /// A method of a hash map or set.
+    /// A method of a hash map or set. One that drops what the table holds is handed the drops
+    /// of its keys and values, or of its elements, where they have glue: an insert, a removal,
+    /// an entry, an `extend`, a `clear` and a `retain`, and a `reserve`, whose rehash in place
+    /// drops what a hash that panics leaves unplaced; a drain's iterator drops what it holds.
     pub(super) fn hashed_method(
         &mut self,
         hashed: Hashed,
@@ -72,6 +83,12 @@ impl<'ir> Lowering<'ir, '_> {
                 ),
             )
         };
+        // What a method that drops what the table holds is handed after its arguments.
+        let dropping =
+            |lowering: &Self, mut handed: Vec<SwiftExpression>| -> Option<Vec<SwiftExpression>> {
+                handed.extend(lowering.entry_glue(hashed, parts, span)?.drops());
+                Some(handed)
+            };
         Some(match (hashed, method.operation) {
             (Hashed::Map | Hashed::Set, CollectionOperation::Len) => receiver.member("len"),
             (Hashed::Map | Hashed::Set, CollectionOperation::IsEmpty) => receiver.member("isEmpty"),
@@ -79,9 +96,11 @@ impl<'ir> Lowering<'ir, '_> {
                 receiver.member("capacity")
             }
             (Hashed::Map | Hashed::Set, CollectionOperation::Hasher) => receiver.member("state"),
-            (Hashed::Map | Hashed::Set, CollectionOperation::Clear) => called("clear", Vec::new()),
+            (Hashed::Map | Hashed::Set, CollectionOperation::Clear) => {
+                called("clear", dropping(self, Vec::new())?).tried()
+            }
             (Hashed::Map | Hashed::Set, CollectionOperation::Reserve) => {
-                called("reserve", values.collect()).tried()
+                called("reserve", dropping(self, values.collect())?).tried()
             }
             (Hashed::Map | Hashed::Set, CollectionOperation::ShrinkTo) => {
                 called("shrinkTo", values.collect()).tried()
@@ -94,7 +113,19 @@ impl<'ir> Lowering<'ir, '_> {
                 called("values", Vec::new())
             }
             (Hashed::Map | Hashed::Set, CollectionOperation::Iter) => called("iter", Vec::new()),
-            (Hashed::Map | Hashed::Set, CollectionOperation::Drain) => called("drain", Vec::new()),
+            (Hashed::Map | Hashed::Set, CollectionOperation::Drain) => {
+                let drained = called("drain", Vec::new());
+                match drained_item(hashed, parts) {
+                    Some(item) => self.module.items_dropped(drained, &item, span)?,
+                    None => {
+                        self.module.error(
+                            span,
+                            "rydshift: a hash table without the type of what it holds",
+                        );
+                        return None;
+                    }
+                }
+            }
             (Hashed::Map, CollectionOperation::ValuesMut) => {
                 called(if objects { "values" } else { "valuesMut" }, Vec::new())
             }
@@ -103,16 +134,16 @@ impl<'ir> Lowering<'ir, '_> {
             }
             (Hashed::Map, CollectionOperation::Retain) => called(
                 if objects { "retainObjects" } else { "retain" },
-                values.collect(),
+                dropping(self, values.collect())?,
             )
             .tried(),
             (Hashed::Set, CollectionOperation::Retain) => {
-                called("retain", values.collect()).tried()
+                called("retain", dropping(self, values.collect())?).tried()
             }
             (Hashed::Map | Hashed::Set, CollectionOperation::Insert) => {
                 let mut handed = vec![self.key_argument(values.next(), arguments, parts, span)?];
                 handed.extend(values);
-                called("insert", handed).tried()
+                called("insert", dropping(self, handed)?).tried()
             }
             (Hashed::Map | Hashed::Set, CollectionOperation::Get) => called(
                 "get",
@@ -133,13 +164,16 @@ impl<'ir> Lowering<'ir, '_> {
             }
             (Hashed::Map | Hashed::Set, CollectionOperation::Remove) => {
                 let key = self.key_argument(values.next(), arguments, parts, span)?;
-                called("remove", vec![key]).tried()
+                called("remove", dropping(self, vec![key])?).tried()
             }
             (Hashed::Map, CollectionOperation::RemoveEntry) => {
                 let key = self.key_argument(values.next(), arguments, parts, span)?;
                 called("removeEntry", vec![key]).tried()
             }
-            (Hashed::Map, CollectionOperation::Entry) => called("entry", values.collect()).tried(),
+            (Hashed::Map, CollectionOperation::Entry) => {
+                called("entry", dropping(self, values.collect())?).tried()
+            }
+            // The runtime drops the iterator it is handed once it is done.
             (Hashed::Map | Hashed::Set, CollectionOperation::Extend) => {
                 let (Some(iterable), Some(value)) = (arguments.get(1), values.next()) else {
                     self.module
@@ -147,7 +181,7 @@ impl<'ir> Lowering<'ir, '_> {
                     return None;
                 };
                 let iterator = self.iterator_of(value, &iterable.ty, &call.proofs, span)?;
-                called("extend", vec![iterator]).tried()
+                called("extend", dropping(self, vec![iterator])?).tried()
             }
             (Hashed::Set, CollectionOperation::Union) => called("union", values.collect()),
             (Hashed::Set, CollectionOperation::Intersection) => {

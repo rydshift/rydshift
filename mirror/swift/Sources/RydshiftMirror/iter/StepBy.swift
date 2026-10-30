@@ -11,6 +11,13 @@ public final class StepByIter<Item>: Iter<Item> {
         stepMinusOne = step - 1
     }
 
+    /// A clone's: the clone of what `original` adapts, as far through its steps.
+    init(_ source: Iter<Item>, as original: StepByIter<Item>) {
+        self.source = source
+        stepMinusOne = original.stepMinusOne
+        firstTake = original.firstTake
+    }
+
     var step: Swift.UInt { stepMinusOne + 1 }
 
     /// The drop: what it adapts, as its Rust type's fields drop.

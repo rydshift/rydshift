@@ -80,6 +80,7 @@ impl<'ir> Lowering<'ir, '_> {
             SliceFunction::SortUnstableByKey => {
                 self.slice_sort(Sorting::SortUnstableByKey, call, arguments, span, out)
             }
+            SliceFunction::Join => self.slice_join(call, arguments, element, span, out),
             SliceFunction::Get
             | SliceFunction::SplitAtMut
             | SliceFunction::SplitAt
@@ -90,7 +91,6 @@ impl<'ir> Lowering<'ir, '_> {
             | SliceFunction::Windows
             | SliceFunction::Chunks
             | SliceFunction::Concat
-            | SliceFunction::Join
             | SliceFunction::Reverse
             | SliceFunction::Swap
             | SliceFunction::FirstMut

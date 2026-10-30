@@ -85,6 +85,12 @@ impl<'ir> Lowering<'ir, '_> {
                 text.member("truncate").call(values.collect()).tried()
             }
             StringFunction::Pop => receiver()?.member("pop").call(Vec::new()),
+            // The closure is handed each `char` in order.
+            StringFunction::Retain => {
+                self.refuse_owning(arguments, span)?;
+                let text = receiver()?;
+                text.member("retain").call(values.collect()).tried()
+            }
             // An index that starts no `char` panics.
             StringFunction::Insert => {
                 let text = receiver()?;
@@ -98,6 +104,7 @@ impl<'ir> Lowering<'ir, '_> {
             StringFunction::TrimStart => receiver()?.member("trimStart").call(Vec::new()),
             StringFunction::TrimEnd => receiver()?.member("trimEnd").call(Vec::new()),
             StringFunction::Chars => Runtime::Chars.value().call(vec![receiver()?]),
+            StringFunction::CharIndices => Runtime::CharIndices.value().call(vec![receiver()?]),
             StringFunction::Parse => {
                 let text = receiver()?;
                 let Type::Std(StdType::Result, parts) = output.peel_references() else {
@@ -116,7 +123,6 @@ impl<'ir> Lowering<'ir, '_> {
                 receiver()?.member("toAsciiLowercase").call(Vec::new())
             }
             StringFunction::AsBytes
-            | StringFunction::CharIndices
             | StringFunction::Bytes
             | StringFunction::Rfind
             | StringFunction::Split
@@ -129,7 +135,6 @@ impl<'ir> Lowering<'ir, '_> {
             | StringFunction::EqIgnoreAsciiCase
             | StringFunction::Index
             | StringFunction::Get
-            | StringFunction::Retain
             | StringFunction::SplitOff
             | StringFunction::Drain
             | StringFunction::TrimStartMatches

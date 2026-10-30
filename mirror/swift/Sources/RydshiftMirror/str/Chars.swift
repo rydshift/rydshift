@@ -10,8 +10,22 @@ public final class Chars: Iter<Unicode.Scalar> {
         back = text.bytes.endIndex
     }
 
-    /// The character whose UTF-8 is the `width` bytes from `start`.
-    private func scalar(_ start: Swift.Int, _ width: Swift.Int) -> Unicode.Scalar {
+    /// A clone's: the bytes `original` has left.
+    init(as original: Chars) {
+        bytes = original.bytes
+        front = original.front
+        back = original.back
+    }
+
+    /// How many bytes the UTF-8 of a character is, by its first.
+    static func width(_ lead: UInt8) -> Swift.Int {
+        lead < 0x80 ? 1 : lead < 0xE0 ? 2 : lead < 0xF0 ? 3 : 4
+    }
+
+    /// The character whose UTF-8 is the `width` bytes of `bytes` from `start`.
+    static func scalar<Bytes: RandomAccessCollection>(
+        _ bytes: Bytes, _ start: Swift.Int, _ width: Swift.Int
+    ) -> Unicode.Scalar where Bytes.Element == UInt8, Bytes.Index == Swift.Int {
         let lead = UInt32(bytes[start])
         var value: UInt32
         switch width {
@@ -32,10 +46,9 @@ public final class Chars: Iter<Unicode.Scalar> {
 
     override public func next() throws(Panic) -> Unicode.Scalar? {
         guard front < back else { return nil }
-        let lead = bytes[front]
-        let width = lead < 0x80 ? 1 : lead < 0xE0 ? 2 : lead < 0xF0 ? 3 : 4
+        let width = Chars.width(bytes[front])
         defer { front += width }
-        return scalar(front, width)
+        return Chars.scalar(bytes, front, width)
     }
 
     override public func nextBack() throws(Panic) -> Unicode.Scalar? {
@@ -44,12 +57,23 @@ public final class Chars: Iter<Unicode.Scalar> {
         while bytes[start] & 0xC0 == 0x80 { start -= 1 }
         let width = back - start
         back = start
-        return scalar(start, width)
+        return Chars.scalar(bytes, start, width)
     }
+
+    /// The bytes it has left, Rust's `self.iter.len()`.
+    var remaining: Swift.UInt { Swift.UInt(back - front) }
 
     /// As Rust's: from the bytes left, of which a character is at least one and at most four.
     override public func sizeHint() throws(Panic) -> SizeHint {
-        let left = Swift.UInt(back - front)
-        return ((left + 3) / 4, left)
+        ((remaining + 3) / 4, remaining)
+    }
+
+    /// `Chars` derives `Clone`: what it has left of the text it borrows.
+    public enum Clone: CloneWitness {
+        public typealias Value = Chars
+
+        public static func clone(_ value: Chars) throws(Panic) -> Chars {
+            Chars(as: value).dropsAs(value)
+        }
     }
 }

@@ -5,6 +5,7 @@
 
 mod collections;
 mod defaults;
+mod iterators;
 mod operators;
 mod shared;
 mod standard;
