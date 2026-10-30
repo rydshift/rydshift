@@ -6,12 +6,12 @@ use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::Expression as SwiftExpression;
-use crate::types::{changed_in_place, yielded};
+use crate::types::{changed_in_place, substituted, yielded};
 
 /// The proof among `proofs`, or nested in one, that `ty` is an iterator.
 pub(super) fn iterator_proof<'proof>(proofs: &'proof [Proof], ty: &Type) -> Option<&'proof Proof> {
@@ -54,6 +54,23 @@ pub(super) fn iterable_item(iterable: &Type) -> Option<Type> {
 }
 
 impl<'ir> Lowering<'ir, '_> {
+    /// What the crate's impl of `Iterator` that `proof` selects yields, at the proof's types.
+    fn local_item(&self, proof: &Proof) -> Option<Type> {
+        let ProofSource::Local(symbol) = proof.source else {
+            return None;
+        };
+        let implementation = self.module.context.index.implementation(symbol)?;
+        let item = implementation
+            .associated_types
+            .iter()
+            .find(|associated| associated.id == AssociatedTypeId::Std(StdAssociatedType::Item))?;
+        Some(substituted(
+            &item.ty,
+            &implementation.generics.params,
+            &proof.type_arguments,
+        ))
+    }
+
     /// `value`, of `ty`, as an iterator of the runtime's: `None` once what it cannot be one of
     /// is reported at `span`.
     pub(super) fn as_iter(
@@ -125,8 +142,13 @@ impl<'ir> Lowering<'ir, '_> {
                 .module
                 .unsupported(Some(span), "an iterator of this type");
         }
-        // The adapter that holds it would drop it, which is not generated.
-        if self.module.has_glue(iterator, span)? {
+        // The adapter that holds it would drop it, and its defaults the items they pass over,
+        // neither of which is generated.
+        let item_glue = match self.local_item(proof) {
+            Some(item) => self.module.has_glue(&item, span)?,
+            None => false,
+        };
+        if self.module.has_glue(iterator, span)? || item_glue {
             return self.module.unsupported(
                 Some(span),
                 "an iterator with a destructor handed to the standard library",
@@ -142,8 +164,27 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// `value`, of `ty`, made an iterator as its `IntoIterator` makes one: an iterator is its
-    /// own, a collection gives up its elements, or lends them where it is borrowed.
+    /// own, a collection gives up its elements, or lends them where it is borrowed. One that gives
+    /// up items with a destructor drops those the standard library drops.
     pub(crate) fn iterator_of(
+        &self,
+        value: SwiftExpression,
+        ty: &Type,
+        proofs: &[Proof],
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let made = self.made_iterator(value, ty, proofs, span)?;
+        // An iterator of the standard library's drops its items as it was made to.
+        if yielded(ty.peel_references()).is_some() {
+            return Some(made);
+        }
+        match iterable_item(ty) {
+            Some(item) => self.module.items_dropped(made, &item, span),
+            None => Some(made),
+        }
+    }
+
+    fn made_iterator(
         &self,
         value: SwiftExpression,
         ty: &Type,
@@ -212,6 +253,15 @@ impl<'ir> Lowering<'ir, '_> {
             }
             // A collection of `std::collections` lends its elements, or a map the places of its
             // values, or the values themselves where they are objects; or gives them up.
+            // Each collection drops what it has not given up its own way.
+            (Type::Std(_, _), Borrow::Owned)
+                if CollectionKind::of(held).is_some() && self.module.has_glue(held, span)? =>
+            {
+                return self.module.unsupported(
+                    Some(span),
+                    "a collection given up by its iterator that holds values with a destructor",
+                );
+            }
             (Type::Std(_, arguments), Borrow::Shared | Borrow::Mutable | Borrow::Owned)
                 if let Some(kind) = CollectionKind::of(held) =>
             {

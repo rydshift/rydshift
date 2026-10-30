@@ -11,10 +11,16 @@ public final class TakeWhileIter<Item>: Iter<Item> {
         self.predicate = predicate
     }
 
+    /// The drop: what it adapts, as its Rust type's fields drop.
+    override public func drop() throws(Panic) {
+        try source.drop()
+    }
+
     override public func next() throws(Panic) -> Item? {
         guard !finished, let value = try source.next() else { return nil }
-        if try predicate(value) { return value }
+        if try guarding(value, { () throws(Panic) in try predicate(value) }) { return value }
         finished = true
+        try discard(value)
         return nil
     }
 
@@ -28,8 +34,9 @@ public final class TakeWhileIter<Item>: Iter<Item> {
         guard !finished else { return .proceed(initial) }
         let flow: Flow<Accumulated, Flow<Accumulated, Stop>> = try source.tryFold(initial) {
             (accumulated: Accumulated, item: Item) throws(Panic) in
-            guard try predicate(item) else {
+            guard try guarding(item, { () throws(Panic) in try predicate(item) }) else {
                 finished = true
+                try discard(item)
                 return .stop(.proceed(accumulated))
             }
             switch try folder(accumulated, item) {
@@ -53,6 +60,11 @@ public final class SkipWhileIter<Item>: Iter<Item> {
     init(_ source: Iter<Item>, _ predicate: @escaping (Item) throws(Panic) -> Swift.Bool) {
         self.source = source
         self.predicate = predicate
+    }
+
+    /// The drop: what it adapts, as its Rust type's fields drop.
+    override public func drop() throws(Panic) {
+        try source.drop()
     }
 
     override public func next() throws(Panic) -> Item? {

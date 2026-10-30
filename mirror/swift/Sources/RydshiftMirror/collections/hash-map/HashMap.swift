@@ -185,6 +185,23 @@ public final class HashMap<K, V, S> {
         table.clearNoDrop()
     }
 
+    /// The drop of the map, as hashbrown's: the state, then each entry in the order the map
+    /// iterates, its key then its value; a panic leaves the entries after it undropped.
+    public func drop(
+        _ dropState: (S) throws(Panic) -> Void, _ dropKey: (K) throws(Panic) -> Void,
+        _ dropValue: (V) throws(Panic) -> Void
+    ) throws(Panic) {
+        let dropped = entries
+        table.clearNoDrop()
+        try Panics.withCleanup({ () throws(Panic) in try dropState(state) }) { () throws(Panic) in
+            for entry in dropped {
+                try Panics.withCleanup({ () throws(Panic) in try dropKey(entry.key) }) { () throws(Panic) in
+                    try dropValue(entry.value)
+                }
+            }
+        }
+    }
+
     /// The entries, in the order the map iterates.
     var entries: [(key: K, value: V)] {
         table.fullIndices().map(table.item)

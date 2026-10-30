@@ -8,6 +8,15 @@ public final class Peekable<Item>: Iter<Item> {
         self.source = source
     }
 
+    /// The drop: the source, then what it peeked at, as Rust's fields drop.
+    override public func drop() throws(Panic) {
+        let held = peeked
+        peeked = nil
+        try Panics.withCleanup({ () throws(Panic) in try source.drop() }) { () throws(Panic) in
+            if case .some(.some(let item)) = held { try discard(item) }
+        }
+    }
+
     public func peek() throws(Panic) -> Item? {
         if let held = peeked { return held }
         let value = try source.next()
@@ -30,7 +39,9 @@ public final class Peekable<Item>: Iter<Item> {
     /// The next item where `predicate` holds of it, which is put back otherwise.
     public func nextIf(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Item? {
         let value = try next()
-        if let matched = value, try predicate(matched) { return matched }
+        if let matched = value, try guarding(matched, { () throws(Panic) in try predicate(matched) }) {
+            return matched
+        }
         peeked = .some(value)
         return nil
     }
@@ -45,7 +56,9 @@ public final class Peekable<Item>: Iter<Item> {
     override public func count() throws(Panic) -> Swift.UInt {
         switch taken() {
         case .some(.none): return 0
-        case .some(.some): return try Integer<Swift.UInt>.add(1, try source.count())
+        // The item it peeked at is dropped once the source is counted, as Rust's `match` drops it.
+        case .some(.some(let held)):
+            return try discarding(held) { () throws(Panic) in try Integer<Swift.UInt>.add(1, try source.count()) }
         case .none: return try source.count()
         }
     }
@@ -53,7 +66,9 @@ public final class Peekable<Item>: Iter<Item> {
     override public func nth(_ index: Swift.UInt) throws(Panic) -> Item? {
         switch taken() {
         case .some(.none): return nil
-        case .some(.some(let held)): return index == 0 ? held : try source.nth(index - 1)
+        case .some(.some(let held)):
+            if index == 0 { return held }
+            return try discarding(held) { () throws(Panic) in try source.nth(index - 1) }
         case .none: return try source.nth(index)
         }
     }
@@ -65,7 +80,16 @@ public final class Peekable<Item>: Iter<Item> {
         case .some(.some(let value)): held = value
         case .none: held = nil
         }
-        return try source.last() ?? held
+        // `iter.last().or(peeked)`: what it peeked at is dropped where the source has a last.
+        let last: Item?
+        if let held {
+            last = try guarding(held) { () throws(Panic) in try source.last() }
+        } else {
+            last = try source.last()
+        }
+        guard let last else { return held }
+        if let held { try discard(held) }
+        return last
     }
 
     override public func sizeHint() throws(Panic) -> SizeHint {

@@ -1,7 +1,7 @@
 //! Values of structs and enums, of the crate's and of the standard library's: building them,
 //! reading their fields, and the patterns that take them apart.
 
-use rydshift_ir::adt::AdtKind;
+use rydshift_ir::adt::{AdtKind, Variant};
 use rydshift_ir::constructor::{StdConstructor, TaggedVariant};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::pattern::Pattern;
@@ -11,9 +11,40 @@ use rydshift_ir::types::Type;
 use super::Lowering;
 use super::patterns::Matched;
 use crate::items::{VARIANT, accessor, field_name};
-use crate::runtime::Runtime;
-use crate::swift::{Argument, Expression as SwiftExpression, Statement};
+use crate::runtime::{Runtime, panic_type};
+use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::substituted;
+
+/// The value of `declared`, a variant of a type of `kind` written `swift_type`, made of `fields`,
+/// each its index among the variant's and its value, in their declared order.
+fn built(
+    kind: AdtKind,
+    declared: &Variant,
+    swift_type: SwiftType,
+    fields: Vec<(usize, SwiftExpression)>,
+) -> SwiftExpression {
+    let arguments: Vec<Argument> = fields
+        .into_iter()
+        .map(|(index, value)| Argument {
+            label: declared
+                .fields
+                .get(index)
+                .and_then(|field| field.name.clone()),
+            value,
+        })
+        .collect();
+    let callee = match kind {
+        AdtKind::Struct => SwiftExpression::TypeName(swift_type),
+        AdtKind::Enum if arguments.is_empty() => {
+            return SwiftExpression::TypeName(swift_type).member(&declared.name);
+        }
+        AdtKind::Enum => SwiftExpression::TypeName(swift_type).member(&declared.name),
+    };
+    SwiftExpression::Call {
+        callee: Box::new(callee),
+        arguments,
+    }
+}
 
 /// A variant of a struct or an enum of the crate's: the type, and which of its variants.
 #[derive(Clone, Copy)]
@@ -61,20 +92,7 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let Some((kind, declared)) = self
-            .module
-            .context
-            .index
-            .adt(symbol)
-            .and_then(|adt| adt.fields())
-            .and_then(|adt_fields| Some((adt_fields.kind, adt_fields.variants.get(variant)?)))
-        else {
-            self.module.error(
-                span,
-                "rydshift: a value of a type the crate does not declare",
-            );
-            return None;
-        };
+        let (kind, declared) = self.declared_variant(VariantOf { symbol, variant }, span)?;
         let swift_type = self.ty(ty, span)?;
         let mut values = self.operands(fields.iter().map(|(_, value)| value), out)?;
         // Swift builds a value from its fields in their declared order, and Rust evaluates them
@@ -110,27 +128,66 @@ impl<'ir> Lowering<'ir, '_> {
         let mut ordered: Vec<(usize, SwiftExpression)> =
             fields.iter().map(|(index, _)| *index).zip(values).collect();
         ordered.sort_by_key(|(index, _)| *index);
-        let arguments: Vec<Argument> = ordered
-            .into_iter()
-            .map(|(index, value)| Argument {
-                label: declared
-                    .fields
-                    .get(index)
-                    .and_then(|field| field.name.clone()),
-                value,
-            })
-            .collect();
-        let callee = match kind {
-            AdtKind::Struct => SwiftExpression::TypeName(swift_type),
-            AdtKind::Enum if arguments.is_empty() => {
-                return Some(SwiftExpression::TypeName(swift_type).member(&declared.name));
-            }
-            AdtKind::Enum => SwiftExpression::TypeName(swift_type).member(&declared.name),
+        Some(built(kind, declared, swift_type, ordered))
+    }
+
+    /// The constructor of the variant `variant` of the type `symbol` as a value of `ty`, a
+    /// function of its fields in their declared order: a closure that builds the variant.
+    pub(crate) fn constructor_value(
+        &mut self,
+        variant: VariantOf,
+        ty: &Type,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let Type::Function { params, output, .. } = ty else {
+            self.module.error(
+                span,
+                "rydshift: a constructor as a value of no function's type",
+            );
+            return None;
         };
-        Some(SwiftExpression::Call {
-            callee: Box::new(callee),
-            arguments,
+        let (kind, declared) = self.declared_variant(variant, span)?;
+        let mut taken = Vec::new();
+        let mut fields = Vec::new();
+        for (index, param) in params.iter().enumerate() {
+            let name = self.fresh(&format!("field{index}"));
+            taken.push((name.clone(), self.ty(param, span)?));
+            fields.push((index, SwiftExpression::Name(name)));
+        }
+        let output = self.ty(output, span)?;
+        Some(SwiftExpression::Closure {
+            params: taken,
+            throws: Some(panic_type()),
+            body: vec![Statement::Return(Some(built(
+                kind,
+                declared,
+                output.clone(),
+                fields,
+            )))],
+            output,
         })
+    }
+
+    /// The kind of the type `symbol` and its variant `variant`, as the crate declares them.
+    fn declared_variant(
+        &self,
+        VariantOf { symbol, variant }: VariantOf,
+        span: SpanId,
+    ) -> Option<(AdtKind, &'ir Variant)> {
+        let declared = self
+            .module
+            .context
+            .index
+            .adt(symbol)
+            .and_then(|adt| adt.fields())
+            .and_then(|adt_fields| Some((adt_fields.kind, adt_fields.variants.get(variant)?)));
+        if declared.is_none() {
+            self.module.error(
+                span,
+                "rydshift: a value of a type the crate does not declare",
+            );
+        }
+        declared
     }
 
     /// A value of a type of the standard library built by `constructor`.

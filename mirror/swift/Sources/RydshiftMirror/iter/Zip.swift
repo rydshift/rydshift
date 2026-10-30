@@ -29,6 +29,11 @@ public final class ZipIter<Left, Right>: Iter<(Left, Right)> {
         return (try left.item(at: read), try right.item(at: read))
     }
 
+    /// The drop: what it adapts, as its Rust type's fields drop.
+    override public func drop() throws(Panic) {
+        try Panics.withCleanup({ () throws(Panic) in try left.drop() }) { () throws(Panic) in try right.drop() }
+    }
+
     override public func next() throws(Panic) -> Item? {
         if positional {
             guard index < length else { return nil }
@@ -36,7 +41,12 @@ public final class ZipIter<Left, Right>: Iter<(Left, Right)> {
             index += 1
             return (try left.item(at: read), try right.item(at: read))
         }
-        guard let first = try left.next(), let second = try right.next() else { return nil }
+        guard let first = try left.next() else { return nil }
+        // Rust's `Zip` drops the left item it took where the right has none.
+        guard let second = try left.guarding(first, { () throws(Panic) in try right.next() }) else {
+            try left.discard(first)
+            return nil
+        }
         return (first, second)
     }
 
@@ -58,6 +68,7 @@ public final class ZipIter<Left, Right>: Iter<(Left, Right)> {
         var wanted = index
         while let item = try next() {
             if wanted == 0 { return item }
+            try discard(item)
             wanted -= 1
         }
         return nil
@@ -87,10 +98,10 @@ public final class ZipIter<Left, Right>: Iter<(Left, Right)> {
                 let rightSize = try right.sizeHint().0
                 if leftSize != rightSize && (previous == leftSize || previous == rightSize) {
                     if left.sideEffects && leftSize > previous {
-                        for _ in 0..<(leftSize - previous) { _ = try left.nextBack() }
+                        for _ in 0..<(leftSize - previous) { _ = try left.passed(try left.nextBack()) }
                     }
                     if right.sideEffects && rightSize > previous {
-                        for _ in 0..<(rightSize - previous) { _ = try right.nextBack() }
+                        for _ in 0..<(rightSize - previous) { _ = try right.passed(try right.nextBack()) }
                     }
                 }
             }
@@ -99,9 +110,9 @@ public final class ZipIter<Left, Right>: Iter<(Left, Right)> {
         let leftLength = try left.len()
         let rightLength = try right.len()
         if leftLength > rightLength {
-            for _ in 0..<(leftLength - rightLength) { _ = try left.nextBack() }
+            for _ in 0..<(leftLength - rightLength) { _ = try left.passed(try left.nextBack()) }
         } else if rightLength > leftLength {
-            for _ in 0..<(rightLength - leftLength) { _ = try right.nextBack() }
+            for _ in 0..<(rightLength - leftLength) { _ = try right.passed(try right.nextBack()) }
         }
         switch (try left.nextBack(), try right.nextBack()) {
         case (let first?, let second?): return (first, second)
@@ -142,6 +153,11 @@ public final class ChainIter<Item>: Iter<Item> {
     }
 
     override public var trustedLen: Swift.Bool { trusted }
+
+    /// The drop: what it adapts, as its Rust type's fields drop.
+    override public func drop() throws(Panic) {
+        try Panics.withCleanup({ () throws(Panic) in try first?.drop() }) { () throws(Panic) in try second?.drop() }
+    }
 
     override public func next() throws(Panic) -> Item? {
         if let running = first {

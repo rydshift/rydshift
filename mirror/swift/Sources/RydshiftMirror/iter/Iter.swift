@@ -25,7 +25,22 @@ public enum Access: Swift.Int, Comparable {
 /// default. A move of an iterator shares the object, which Rust never reaches again through the
 /// place it moved from, so a `&mut` of an iterator is the iterator itself.
 public class Iter<Item> {
+    /// The drop of an item it gives, where items have a destructor: what drops each item Rust's
+    /// methods drop inside the standard library, and those an owning one still holds as it drops.
+    var dropItem: ((Item) throws(Panic) -> Void)?
+
     init() {}
+
+    /// The iterator, its items dropped by `dropItem` wherever the standard library drops one.
+    public func dropping(_ dropItem: @escaping (Item) throws(Panic) -> Void) -> Self {
+        self.dropItem = dropItem
+        return self
+    }
+
+    /// Drops `item`, which the standard library gives back to nothing.
+    func discard(_ item: Item) throws(Panic) {
+        try dropItem?(item)
+    }
 
     /// `Iterator::next`, which every subclass has.
     public func next() throws(Panic) -> Item? {
@@ -39,6 +54,43 @@ public class Iter<Item> {
 
     public func sizeHint() throws(Panic) -> SizeHint {
         (0, nil)
+    }
+
+    /// The drop of the iterator: what it still holds of what it owns. One that owns nothing with
+    /// a destructor, or borrows what it gives, drops nothing.
+    public func drop() throws(Panic) {}
+
+    /// What `body` gives of `item`, which a panic of `body` drops as it unwinds: an item a
+    /// closure of Rust's holds while the program's closure judges it.
+    func guarding<Result>(_ item: Item, _ body: () throws(Panic) -> Result) throws(Panic) -> Result {
+        do {
+            return try body()
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in try discard(item) }
+            throw panic
+        }
+    }
+
+    /// Whether `predicate` holds of `item`, which it drops where it does not: an item a filter
+    /// rejects.
+    func kept(_ item: Item, _ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool {
+        let holds = try guarding(item) { () throws(Panic) in try predicate(item) }
+        if !holds { try discard(item) }
+        return holds
+    }
+
+    /// Whether `item` was given, which is dropped: an item a statement of Rust's takes and keeps
+    /// nothing of.
+    func passed(_ item: Item?) throws(Panic) -> Swift.Bool {
+        guard let item else { return false }
+        try discard(item)
+        return true
+    }
+
+    /// Drops `item` once `body` gives what it gives, and as a panic of `body` unwinds: a closure's
+    /// parameter that its body does not bind.
+    func discarding<Result>(_ item: Item, _ body: () throws(Panic) -> Result) throws(Panic) -> Result {
+        try Panics.withCleanup(body) { () throws(Panic) in try discard(item) }
     }
 
     /// `ExactSizeIterator::len`: the hint, which must be exact.
@@ -70,7 +122,8 @@ public class Iter<Item> {
     public func advanceBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
         var taken: Swift.UInt = 0
         while taken < count {
-            guard try next() != nil else { return count - taken }
+            guard let item = try next() else { return count - taken }
+            try discard(item)
             taken += 1
         }
         return 0
@@ -79,7 +132,8 @@ public class Iter<Item> {
     public func advanceBackBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
         var taken: Swift.UInt = 0
         while taken < count {
-            guard try nextBack() != nil else { return count - taken }
+            guard let item = try nextBack() else { return count - taken }
+            try discard(item)
             taken += 1
         }
         return 0
@@ -96,11 +150,17 @@ public class Iter<Item> {
     }
 
     public func count() throws(Panic) -> Swift.UInt {
-        try fold(0) { (counted: Swift.UInt, _: Item) throws(Panic) in try Integer<Swift.UInt>.add(counted, 1) }
+        try fold(0) { (counted: Swift.UInt, item: Item) throws(Panic) in
+            try discarding(item) { () throws(Panic) in try Integer<Swift.UInt>.add(counted, 1) }
+        }
     }
 
+    /// `fold(None, |_, x| Some(x))`: each item it held dropped as it takes the next.
     public func last() throws(Panic) -> Item? {
-        try fold(nil) { (_: Item?, item: Item) throws(Panic) in item }
+        try fold(nil) { (previous: Item?, item: Item) throws(Panic) in
+            if let previous { try discard(previous) }
+            return item
+        }
     }
 
     public func fold<Accumulated>(

@@ -10,6 +10,11 @@ public final class MapIter<Source, Item>: Iter<Item> {
         self.mapper = mapper
     }
 
+    /// The drop: what it adapts, as its Rust type's fields drop.
+    override public func drop() throws(Panic) {
+        try source.drop()
+    }
+
     override public func next() throws(Panic) -> Item? {
         guard let value = try source.next() else { return nil }
         return try mapper(value)
@@ -69,6 +74,11 @@ public final class FilterIter<Item>: Iter<Item> {
         self.predicate = predicate
     }
 
+    /// The drop: what it adapts, as its Rust type's fields drop.
+    override public func drop() throws(Panic) {
+        try source.drop()
+    }
+
     override public func next() throws(Panic) -> Item? { try source.find(predicate) }
     override public func nextBack() throws(Panic) -> Item? { try source.rfind(predicate) }
     override public func sizeHint() throws(Panic) -> SizeHint { (0, try source.sizeHint().1) }
@@ -76,7 +86,9 @@ public final class FilterIter<Item>: Iter<Item> {
     /// As Rust's: a sum of whether each item passes.
     override public func count() throws(Panic) -> Swift.UInt {
         try source.fold(0) { (counted: Swift.UInt, item: Item) throws(Panic) in
-            try Integer<Swift.UInt>.add(counted, try predicate(item) ? 1 : 0)
+            try discarding(item) { () throws(Panic) in
+                try Integer<Swift.UInt>.add(counted, try predicate(item) ? 1 : 0)
+            }
         }
     }
 
@@ -84,7 +96,7 @@ public final class FilterIter<Item>: Iter<Item> {
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         try source.fold(initial) { (accumulated: Accumulated, item: Item) throws(Panic) in
-            try predicate(item) ? try folder(accumulated, item) : accumulated
+            try kept(item, predicate) ? try folder(accumulated, item) : accumulated
         }
     }
 
@@ -92,7 +104,7 @@ public final class FilterIter<Item>: Iter<Item> {
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         try source.rfold(initial) { (accumulated: Accumulated, item: Item) throws(Panic) in
-            try predicate(item) ? try folder(accumulated, item) : accumulated
+            try kept(item, predicate) ? try folder(accumulated, item) : accumulated
         }
     }
 
@@ -100,7 +112,7 @@ public final class FilterIter<Item>: Iter<Item> {
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         try source.tryFold(initial) { (accumulated: Accumulated, item: Item) throws(Panic) in
-            try predicate(item) ? try folder(accumulated, item) : .proceed(accumulated)
+            try kept(item, predicate) ? try folder(accumulated, item) : .proceed(accumulated)
         }
     }
 
@@ -108,7 +120,7 @@ public final class FilterIter<Item>: Iter<Item> {
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         try source.tryRfold(initial) { (accumulated: Accumulated, item: Item) throws(Panic) in
-            try predicate(item) ? try folder(accumulated, item) : .proceed(accumulated)
+            try kept(item, predicate) ? try folder(accumulated, item) : .proceed(accumulated)
         }
     }
 }
@@ -121,6 +133,11 @@ public final class FilterMapIter<Source, Item>: Iter<Item> {
     init(_ source: Iter<Source>, _ mapper: @escaping (Source) throws(Panic) -> Item?) {
         self.source = source
         self.mapper = mapper
+    }
+
+    /// The drop: what it adapts, as its Rust type's fields drop.
+    override public func drop() throws(Panic) {
+        try source.drop()
     }
 
     override public func next() throws(Panic) -> Item? { try source.findMap(mapper) }
@@ -183,6 +200,11 @@ public final class MapWhileIter<Source, Item>: Iter<Item> {
         self.mapper = mapper
     }
 
+    /// The drop: what it adapts, as its Rust type's fields drop.
+    override public func drop() throws(Panic) {
+        try source.drop()
+    }
+
     override public func next() throws(Panic) -> Item? {
         guard let value = try source.next() else { return nil }
         return try mapper(value)
@@ -215,6 +237,11 @@ public final class InspectIter<Item>: Iter<Item> {
     init(_ source: Iter<Item>, _ inspector: @escaping (Item) throws(Panic) -> Void) {
         self.source = source
         self.inspector = inspector
+    }
+
+    /// The drop: what it adapts, as its Rust type's fields drop.
+    override public func drop() throws(Panic) {
+        try source.drop()
     }
 
     override public func next() throws(Panic) -> Item? {
@@ -277,6 +304,11 @@ public final class RevIter<Item>: Iter<Item> {
         self.source = source
     }
 
+    /// The drop: what it adapts, as its Rust type's fields drop.
+    override public func drop() throws(Panic) {
+        try source.drop()
+    }
+
     override public func next() throws(Panic) -> Item? { try source.nextBack() }
     override public func nextBack() throws(Panic) -> Item? { try source.next() }
     override public func sizeHint() throws(Panic) -> SizeHint { try source.sizeHint() }
@@ -334,6 +366,11 @@ public final class FuseIter<Item>: Iter<Item> {
         if let value = try step(running) { return value }
         source = nil
         return nil
+    }
+
+    /// The drop: what it adapts, as its Rust type's fields drop.
+    override public func drop() throws(Panic) {
+        try source?.drop()
     }
 
     override public func next() throws(Panic) -> Item? {

@@ -123,9 +123,19 @@ impl<'ir> Lowering<'ir, '_> {
             ExpressionKind::Deref(inner) => self.dereference(inner, span, out),
             ExpressionKind::Function(call) => self.function_value(call, span),
             ExpressionKind::Item(symbol) => self.named_function(*symbol, span),
-            ExpressionKind::TraitFunction { .. } | ExpressionKind::Constructor { .. } => {
-                self.module.unsupported(Some(span), "an item as a value")
+            ExpressionKind::TraitFunction { method, proof, own } => {
+                self.trait_function_value(*method, proof, own, span)
             }
+            ExpressionKind::Constructor {
+                symbol, variant, ..
+            } => self.constructor_value(
+                VariantOf {
+                    symbol: *symbol,
+                    variant: *variant,
+                },
+                &expression.ty,
+                span,
+            ),
             ExpressionKind::Static(symbol) | ExpressionKind::StaticMut(symbol) => {
                 self.constant_path(*symbol, span)
             }

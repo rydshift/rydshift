@@ -10,6 +10,11 @@ public final class EnumerateIter<Source>: Iter<(Swift.UInt, Source)> {
 
     public typealias Item = (Swift.UInt, Source)
 
+    /// The drop: what it adapts, as its Rust type's fields drop.
+    override public func drop() throws(Panic) {
+        try source.drop()
+    }
+
     override public func next() throws(Panic) -> Item? {
         guard let value = try source.next() else { return nil }
         let index = counted
@@ -111,6 +116,11 @@ public final class TakeIter<Item>: Iter<Item> {
     /// Rust's `Take<Repeat<T>>` is double-ended of its own, and knows its length.
     var repeats: Swift.Bool { source is Repeat<Item> }
 
+    /// The drop: what it adapts, as its Rust type's fields drop.
+    override public func drop() throws(Panic) {
+        try source.drop()
+    }
+
     override public func next() throws(Panic) -> Item? {
         guard remaining != 0 else { return nil }
         remaining -= 1
@@ -123,7 +133,7 @@ public final class TakeIter<Item>: Iter<Item> {
             return try source.nth(index)
         }
         if remaining > 0 {
-            _ = try source.nth(remaining - 1)
+            if let passed = try source.nth(remaining - 1) { try discard(passed) }
             remaining = 0
         }
         return nil
@@ -210,7 +220,7 @@ public final class TakeIter<Item>: Iter<Item> {
             remaining -= index + 1
             return try source.nthBack(skipped)
         }
-        if length > 0 { _ = try source.nthBack(length - 1) }
+        if length > 0 { _ = try source.passed(try source.nthBack(length - 1)) }
         return nil
     }
 
@@ -220,7 +230,9 @@ public final class TakeIter<Item>: Iter<Item> {
         if repeats { return try tryFold(initial, folder) }
         guard remaining != 0 else { return .proceed(initial) }
         let length = try source.len()
-        if length > remaining, try source.nthBack(length - remaining - 1) == nil { return .proceed(initial) }
+        if length > remaining, !(try source.passed(try source.nthBack(length - remaining - 1))) {
+            return .proceed(initial)
+        }
         return try source.tryRfold(initial, folder)
     }
 
@@ -230,7 +242,7 @@ public final class TakeIter<Item>: Iter<Item> {
         if repeats { return try fold(initial, folder) }
         guard remaining != 0 else { return initial }
         let length = try source.len()
-        if length > remaining, try source.nthBack(length - remaining - 1) == nil { return initial }
+        if length > remaining, !(try source.passed(try source.nthBack(length - remaining - 1))) { return initial }
         return try source.rfold(initial, folder)
     }
 
@@ -253,6 +265,11 @@ public final class SkipIter<Item>: Iter<Item> {
         skipping = count
     }
 
+    /// The drop: what it adapts, as its Rust type's fields drop.
+    override public func drop() throws(Panic) {
+        try source.drop()
+    }
+
     override public func next() throws(Panic) -> Item? {
         guard skipping > 0 else { return try source.next() }
         let skipped = skipping
@@ -265,19 +282,19 @@ public final class SkipIter<Item>: Iter<Item> {
         let skipped = skipping
         skipping = 0
         guard let position = checkedAdd(skipped, index) else {
-            guard try source.nth(skipped - 1) != nil else { return nil }
+            guard try source.passed(try source.nth(skipped - 1)) else { return nil }
             return try source.nth(index)
         }
         return try source.nth(position)
     }
 
     override public func count() throws(Panic) -> Swift.UInt {
-        if skipping > 0, try source.nth(skipping - 1) == nil { return 0 }
+        if skipping > 0, !(try source.passed(try source.nth(skipping - 1))) { return 0 }
         return try source.count()
     }
 
     override public func last() throws(Panic) -> Item? {
-        if skipping > 0, try source.nth(skipping - 1) == nil { return nil }
+        if skipping > 0, !(try source.passed(try source.nth(skipping - 1))) { return nil }
         return try source.last()
     }
 
@@ -307,14 +324,14 @@ public final class SkipIter<Item>: Iter<Item> {
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         let skipped = skipping
         skipping = 0
-        if skipped > 0, try source.nth(skipped - 1) == nil { return .proceed(initial) }
+        if skipped > 0, !(try source.passed(try source.nth(skipped - 1))) { return .proceed(initial) }
         return try source.tryFold(initial, folder)
     }
 
     override public func fold<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
-        if skipping > 0, try source.nth(skipping - 1) == nil { return initial }
+        if skipping > 0, !(try source.passed(try source.nth(skipping - 1))) { return initial }
         return try source.fold(initial, folder)
     }
 
@@ -337,7 +354,7 @@ public final class SkipIter<Item>: Iter<Item> {
     override public func nthBack(_ index: Swift.UInt) throws(Panic) -> Item? {
         let length = try len()
         if index < length { return try source.nthBack(index) }
-        if length > 0 { _ = try source.nthBack(length - 1) }
+        if length > 0 { _ = try source.passed(try source.nthBack(length - 1)) }
         return nil
     }
 

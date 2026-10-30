@@ -13,6 +13,11 @@ public final class StepByIter<Item>: Iter<Item> {
 
     var step: Swift.UInt { stepMinusOne + 1 }
 
+    /// The drop: what it adapts, as its Rust type's fields drop.
+    override public func drop() throws(Panic) {
+        try source.drop()
+    }
+
     override public func next() throws(Panic) -> Item? {
         let skipped = firstTake ? 0 : stepMinusOne
         firstTake = false
@@ -40,7 +45,7 @@ public final class StepByIter<Item>: Iter<Item> {
         }
         var stride = step
         if wanted == Swift.UInt.max {
-            guard try source.nth(stride - 1) != nil else { return nil }
+            guard try source.passed(try source.nth(stride - 1)) else { return nil }
         } else {
             wanted += 1
         }
@@ -59,7 +64,7 @@ public final class StepByIter<Item>: Iter<Item> {
                 wanted -= reachStep
                 reached = byStep
             }
-            guard try source.nth(reached - 1) != nil else { return nil }
+            guard try source.passed(try source.nth(reached - 1)) else { return nil }
         }
     }
 

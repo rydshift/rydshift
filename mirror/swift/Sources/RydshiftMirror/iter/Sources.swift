@@ -24,6 +24,19 @@ public final class Elements<Item>: Iter<Item> {
         self.init(optional.map { (payload: Item) in [payload] } ?? [], .sequential)
     }
 
+    /// Drops the elements of `range`, which it no longer holds, as a slice's are dropped.
+    func dropped(_ range: Range<Swift.Int>) throws(Panic) {
+        guard let dropItem, !range.isEmpty else { return }
+        try Panics.dropAll(Array(elements[range]), dropItem)
+    }
+
+    /// The drop: the elements it has not given up, as `vec::IntoIter`'s drops them.
+    override public func drop() throws(Panic) {
+        let left = front..<back
+        front = back
+        try dropped(left)
+    }
+
     var left: Swift.UInt { Swift.UInt(back - front) }
 
     override public func next() throws(Panic) -> Item? {
@@ -48,15 +61,20 @@ public final class Elements<Item>: Iter<Item> {
         elements[front + Swift.Int(index)]
     }
 
+    /// `advance_by`: the elements passed over, which an owning one drops once it is past them.
     override public func advanceBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
         let step = Swift.min(count, left)
+        let passed = front..<(front + Swift.Int(step))
         front += Swift.Int(step)
+        try dropped(passed)
         return count - step
     }
 
     override public func advanceBackBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
         let step = Swift.min(count, left)
+        let passed = (back - Swift.Int(step))..<back
         back -= Swift.Int(step)
+        try dropped(passed)
         return count - step
     }
 }

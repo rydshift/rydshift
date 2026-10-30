@@ -76,6 +76,13 @@ public final class HashSet<T, S> {
     public func shrinkToFit() throws(Panic) { try map.shrinkToFit() }
     public func clear() { map.clear() }
 
+    /// The drop of the set: its map's, of which each element is a key.
+    public func drop(_ dropState: (S) throws(Panic) -> Void, _ dropElement: (T) throws(Panic) -> Void)
+        throws(Panic)
+    {
+        try map.drop(dropState, dropElement) { (_: ()) in }
+    }
+
     public func iter() -> Listed<T> { map.keys() }
     public func intoIter() -> Listed<T> { map.keys() }
 

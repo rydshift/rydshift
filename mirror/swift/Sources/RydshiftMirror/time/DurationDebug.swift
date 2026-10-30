@@ -126,7 +126,7 @@ extension Iter where Item == RustDuration {
 extension Iter {
     /// `Sum` of options of durations: the sum of a shunt, which ends at the first `None`.
     public func sumDurationsSome() throws(Panic) -> RustDuration? where Item == RustDuration? {
-        let shunt = Shunt(self, optionBranch)
+        let shunt = Shunt(self, optionBranch, someOf)
         let total = try shunt.sumDurations()
         return shunt.residual == nil ? total : nil
     }
@@ -134,7 +134,7 @@ extension Iter {
     /// `Sum` of results of durations, which ends at the first `Err`.
     public func sumDurationsOk<Failure>() throws(Panic) -> RustResult<RustDuration, Failure>
     where Item == RustResult<RustDuration, Failure> {
-        let shunt = Shunt(self, resultBranch)
+        let shunt = Shunt(self, resultBranch, okOf)
         let total = try shunt.sumDurations()
         if let failure = shunt.residual { return .err(failure) }
         return .ok(total)

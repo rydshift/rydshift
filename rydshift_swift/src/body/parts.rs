@@ -1,9 +1,11 @@
 //! Locals a part of which moves out on its own. Each such part with glue has a flag that says the
 //! local still holds it, cleared where the part moves, and the local's drop drops what it still
-//! holds part by part, each part in the order Rust declares them, as Rust's drop elaboration does.
+//! holds part by part, each part in the order Rust declares them, of the variant an enum is, as
+//! Rust's drop elaboration does.
 
-use rydshift_ir::adt::AdtKind;
-use rydshift_ir::body::{MoveSite, PartStep};
+use rydshift_ir::adt::{AdtKind, Variant};
+use rydshift_ir::body::{MoveSite, PartStep, StdPayload};
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
@@ -98,13 +100,27 @@ impl Lowering<'_, '_> {
             *owner == local && flagged.len() > path.len() && flagged.starts_with(path)
         });
         let drops = if moves_inside {
-            let mut each = Vec::new();
-            for (step, part, read) in self.parts(ty, &value, span)? {
-                path.push(step);
-                each.push(self.part_drops(local, path, &part, read, span)?);
-                path.pop();
+            let mut cases = Vec::new();
+            for case in self.parts(ty, &value, path.len(), span)? {
+                let mut each = Vec::new();
+                for (step, part, read) in case.fields {
+                    path.push(step);
+                    each.push(self.part_drops(local, path, &part, read, span)?);
+                    path.pop();
+                }
+                let dropped = drop_each(each);
+                match case.variant {
+                    None => cases.extend(dropped),
+                    Some(_) if dropped.is_empty() => {}
+                    Some((name, bindings)) => cases.push(Statement::IfCase {
+                        case: name,
+                        bindings: bindings.into_iter().map(Some).collect(),
+                        value: value.clone(),
+                        then: dropped,
+                    }),
+                }
             }
-            drop_each(each)
+            cases
         } else {
             self.module.drop_value(ty, value, span)?
         };
@@ -129,8 +145,9 @@ impl Lowering<'_, '_> {
         };
         let placeholder = SwiftExpression::name("_");
         let part = self
-            .parts(ty, &placeholder, span)?
+            .parts(ty, &placeholder, 0, span)?
             .into_iter()
+            .flat_map(|case| case.fields)
             .find(|(candidate, _, _)| candidate == step)
             .map(|(_, part, _)| part);
         let Some(part) = part else {
@@ -141,60 +158,115 @@ impl Lowering<'_, '_> {
         self.part_type(&part, rest, span)
     }
 
-    /// The parts of `value`, of `ty`, each with its step, its type and how it is read: a tuple's
-    /// fields, or a struct's, which has no destructor of its own, since Rust moves nothing out of
-    /// one that has.
+    /// What `value`, of `ty`, is made of, `depth` parts down: a tuple's fields, or a struct's, or
+    /// an enum's variants, each with its fields, of one of the crate's or an option or a result.
+    /// A type of the crate's has no destructor of its own, since Rust moves nothing out of one
+    /// that has.
     fn parts(
         &self,
         ty: &Type,
         value: &SwiftExpression,
+        depth: usize,
         span: SpanId,
-    ) -> Option<Vec<(PartStep, Type, SwiftExpression)>> {
-        let step = |field: usize| PartStep::Field { variant: 0, field };
+    ) -> Option<Vec<Case>> {
+        let unsupported = || {
+            self.module
+                .unsupported(Some(span), "a part moved out of a value of this type")
+        };
+        let step = |variant: usize, field: usize| PartStep::Field { variant, field };
+        // A variant's fields are read through what its case binds, each at its step.
+        let case = |variant: usize, name: &str, fields: Vec<(PartStep, Type)>| {
+            let bindings: Vec<String> = (0..fields.len())
+                .map(|field| format!("part{depth}_{variant}_{field}"))
+                .collect();
+            Case {
+                fields: fields
+                    .into_iter()
+                    .zip(&bindings)
+                    .map(|((at, part), binding)| (at, part, SwiftExpression::name(binding)))
+                    .collect(),
+                variant: Some((name.to_owned(), bindings)),
+            }
+        };
+        let payload = |at: StdPayload, part: Option<&Type>| -> Vec<(PartStep, Type)> {
+            part.map(|part| (PartStep::Payload(at), part.clone()))
+                .into_iter()
+                .collect()
+        };
         match ty {
-            Type::Tuple(parts) => Some(
-                parts
+            Type::Tuple(parts) => Some(vec![Case {
+                variant: None,
+                fields: parts
                     .iter()
                     .enumerate()
                     .map(|(index, part)| {
                         (
-                            step(index),
+                            step(0, index),
                             part.clone(),
                             tuple_field(value.clone(), index, parts.len() == 1),
                         )
                     })
                     .collect(),
-            ),
+            }]),
+            Type::Std(StdType::Option, arguments) => Some(vec![
+                case(0, "none", Vec::new()),
+                case(1, "some", payload(StdPayload::Some, arguments.first())),
+            ]),
+            Type::Std(StdType::Result, arguments) => Some(vec![
+                case(0, "ok", payload(StdPayload::Ok, arguments.first())),
+                case(1, "err", payload(StdPayload::Err, arguments.get(1))),
+            ]),
             Type::Adt(symbol, arguments) => {
-                let fields = self
+                let Some((adt, fields)) = self
                     .module
                     .context
                     .index
                     .adt(*symbol)
                     .and_then(|adt| Some((adt, adt.fields()?)))
-                    .filter(|(adt, fields)| {
-                        fields.kind == AdtKind::Struct && adt.destructor.is_none()
-                    });
-                let Some((adt, fields)) = fields else {
-                    return self
-                        .module
-                        .unsupported(Some(span), "a part moved out of a value of this type");
+                    .filter(|(adt, _)| adt.destructor.is_none())
+                else {
+                    return unsupported();
                 };
-                Some(
-                    fields
-                        .variants
-                        .first()
+                let types = |variant: &Variant| -> Vec<Type> {
+                    variant
+                        .fields
+                        .iter()
+                        .map(|field| substituted(&field.ty, &adt.generics.params, arguments))
+                        .collect()
+                };
+                let steps = |index: usize, variant: &Variant| -> Vec<(PartStep, Type)> {
+                    types(variant)
                         .into_iter()
-                        .flat_map(|variant| variant.fields.iter().enumerate())
-                        .map(|(index, field)| {
-                            (
-                                step(index),
-                                substituted(&field.ty, &adt.generics.params, arguments),
-                                value.clone().member(&field_name(field, index)),
-                            )
-                        })
+                        .enumerate()
+                        .map(|(field, part)| (step(index, field), part))
+                        .collect()
+                };
+                Some(match fields.kind {
+                    AdtKind::Struct => vec![Case {
+                        variant: None,
+                        fields: fields
+                            .variants
+                            .first()
+                            .into_iter()
+                            .flat_map(|variant| {
+                                variant.fields.iter().enumerate().zip(types(variant))
+                            })
+                            .map(|((index, field), part)| {
+                                (
+                                    step(0, index),
+                                    part,
+                                    value.clone().member(&field_name(field, index)),
+                                )
+                            })
+                            .collect(),
+                    }],
+                    AdtKind::Enum => fields
+                        .variants
+                        .iter()
+                        .enumerate()
+                        .map(|(index, variant)| case(index, &variant.name, steps(index, variant)))
                         .collect(),
-                )
+                })
             }
             Type::Unit
             | Type::Never
@@ -211,9 +283,14 @@ impl Lowering<'_, '_> {
             | Type::Projection { .. }
             | Type::TraitObject(_)
             | Type::Host(_)
-            | Type::Function { .. } => self
-                .module
-                .unsupported(Some(span), "a part moved out of a value of this type"),
+            | Type::Function { .. } => unsupported(),
         }
     }
+}
+
+/// A variant of what a value is made of: the case that matches it and the names it binds, where
+/// the value is an enum, and each field, with its step, its type and how it is read.
+struct Case {
+    variant: Option<(String, Vec<String>)>,
+    fields: Vec<(PartStep, Type, SwiftExpression)>,
 }

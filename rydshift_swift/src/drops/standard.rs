@@ -1,5 +1,6 @@
 //! The glue of the standard library's types: a collection's, an option's, a result's and a box's
-//! is what they hold; a pointer's, a borrow's and a lock's guard's gives back what it holds.
+//! is what they hold; a pointer's, a borrow's and a lock's guard's gives back what it holds; an
+//! iterator's is what it still holds of what it owns.
 
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
@@ -25,6 +26,9 @@ enum Held {
     Pinned,
     /// What a cell or a lock holds.
     Contents,
+    /// A hash map's or a hash set's state, then its entries in the order it iterates, the rest
+    /// left undropped once one panics, as hashbrown's table drops them.
+    Table,
     /// What a lock's error would have given.
     Poisoned,
     /// The `PoisonError` a `try_lock`'s error may hold.
@@ -37,6 +41,8 @@ enum Held {
     Guard,
     /// What a future's body holds across a suspension, which its type names after what it gives.
     Suspended,
+    /// What an iterator still holds of what its type says it owns, which the runtime's drops.
+    Iterated,
     /// Nothing: neither `MaybeUninit` nor `ManuallyDrop` drops what it holds.
     Kept,
     /// Nothing: it owns no value of its type arguments, as a borrowing iterator, a formatter's
@@ -56,6 +62,7 @@ impl Held {
             StdType::Pin => Held::Pinned,
             StdType::Cell | StdType::RefCell | StdType::Mutex | StdType::RwLock => Held::Contents,
             StdType::PoisonError => Held::Poisoned,
+            StdType::HashMap | StdType::HashSet => Held::Table,
             StdType::TryLockError => Held::TryLocked,
             StdType::Rc => Held::Counted,
             StdType::Weak => Held::Weak,
@@ -65,6 +72,7 @@ impl Held {
             | StdType::RwLockReadGuard
             | StdType::RwLockWriteGuard => Held::Guard,
             StdType::Future => Held::Suspended,
+            StdType::Iterated(_) | StdType::Peekable => Held::Iterated,
             StdType::MaybeUninit | StdType::ManuallyDrop => Held::Kept,
             StdType::String
             | StdType::SliceIter
@@ -126,8 +134,6 @@ impl Held {
             | StdType::Bound
             | StdType::Cow
             | StdType::VecSplice
-            | StdType::HashMap
-            | StdType::HashSet
             | StdType::BTreeMap
             | StdType::BTreeSet
             | StdType::VecDeque
@@ -138,8 +144,6 @@ impl Held {
             | StdType::BTreeEntry(_)
             | StdType::RangeTo
             | StdType::RangeToInclusive
-            | StdType::Peekable
-            | StdType::Iterated(_)
             | StdType::Iterator => Held::Untranslated,
         }
     }
@@ -160,12 +164,16 @@ impl SwiftCodegen<'_> {
             | Held::Boxed
             | Held::Pinned
             | Held::Contents
+            | Held::Table
             | Held::Poisoned
             | Held::TryLocked => self.parts_glue(arguments, visiting),
             Held::Counted | Held::Weak | Held::Guard => {
                 Glue::Runs.and(self.parts_glue(arguments, visiting))
             }
             Held::Suspended => self.parts_glue(arguments.get(1..).unwrap_or_default(), visiting),
+            Held::Iterated => {
+                self.parts_glue(Type::owned_by_iterator(std_type, arguments), visiting)
+            }
             Held::Kept | Held::Borrowed => Glue::Nothing,
             Held::Untranslated => match self.parts_glue(arguments, visiting) {
                 Glue::Nothing => Glue::Nothing,
@@ -205,14 +213,19 @@ impl SwiftCodegen<'_> {
                 }],
                 None => Vec::new(),
             },
+            // Only the variants whose payload has glue are matched.
             Held::Cases => {
                 let mut drops = Vec::new();
                 for (case, part) in ["ok", "err"].into_iter().zip(arguments) {
+                    let dropped = self.drop_value(part, Expression::name("payload"), span)?;
+                    if dropped.is_empty() {
+                        continue;
+                    }
                     drops.push(Statement::IfCase {
                         case: case.to_owned(),
                         bindings: vec![Some("payload".to_owned())],
                         value: value.clone(),
-                        then: self.drop_value(part, Expression::name("payload"), span)?,
+                        then: dropped,
                     });
                 }
                 drops
@@ -229,6 +242,7 @@ impl SwiftCodegen<'_> {
                 None => Vec::new(),
             },
             Held::Contents => self.cell_drop(first, value, span)?,
+            Held::Table => self.table_drop(arguments, value, span)?,
             Held::Poisoned => self.poison_drop(first, value, span)?,
             Held::TryLocked => self.try_lock_drop(arguments, value, span)?,
             Held::Counted => self.rc_drop(first, value, span)?,
@@ -238,6 +252,7 @@ impl SwiftCodegen<'_> {
             Held::Guard => vec![Statement::Expression(value.member("drop").call(Vec::new()))],
             // A future suspended unwinds its body from where it stopped.
             Held::Suspended if runtime_future_output(ty).is_some() => dropped(value),
+            Held::Iterated => dropped(value),
             Held::Suspended | Held::Kept | Held::Borrowed | Held::Untranslated => {
                 return self.no_glue(span);
             }

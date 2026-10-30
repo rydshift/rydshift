@@ -4,16 +4,31 @@
 extension Iter {
     /// The two compared item by item by `compare`, which stops at the first pair it decides by:
     /// what it stopped with, or, where neither did, how their lengths order.
+    /// Each pair is the parameters of Rust's closure, dropped once it decides, the other's item
+    /// first; an item the other has none to pair with is dropped, and so is one the other has
+    /// left once this one ends.
     func compared<Other, Decided>(
         _ other: Iter<Other>, _ compare: (Item, Other) throws(Panic) -> Decided?
     ) throws(Panic) -> Flow<Ordering, Decided> {
         let flow = try tryFold(()) { (_: Void, item: Item) throws(Panic) -> Flow<Void, Flow<Ordering, Decided>> in
-            guard let paired = try other.next() else { return .stop(.proceed(.Greater)) }
-            guard let decided = try compare(item, paired) else { return .proceed(()) }
+            guard let paired = try guarding(item, { () throws(Panic) in try other.next() }) else {
+                try discard(item)
+                return .stop(.proceed(.Greater))
+            }
+            let decided = try Panics.withCleanup({ () throws(Panic) in try compare(item, paired) }) {
+                () throws(Panic) in
+                try Panics.withCleanup({ () throws(Panic) in try other.discard(paired) }) { () throws(Panic) in
+                    try discard(item)
+                }
+            }
+            guard let decided else { return .proceed(()) }
             return .stop(.stop(decided))
         }
         switch flow {
-        case .proceed: return .proceed(try other.next() == nil ? .Equal : .Less)
+        case .proceed:
+            guard let left = try other.next() else { return .proceed(.Equal) }
+            try other.discard(left)
+            return .proceed(.Less)
         case .stop(let stopped): return stopped
         }
     }

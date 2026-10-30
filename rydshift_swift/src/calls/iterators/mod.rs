@@ -3,22 +3,24 @@
 //! `product` gather.
 
 mod collect;
+mod methods;
 mod receivers;
 mod sources;
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::iter::IterFunction;
-use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{ArrayLength, IntType, Type};
 
+use self::methods::Method;
 use self::receivers::iterator_proof;
 use crate::body::Lowering;
-use crate::calls::proof_of;
+use crate::drops::drop_each;
 use crate::runtime::{Runtime, panic_type};
-use crate::swift::{Argument, Expression as SwiftExpression, Literal, Statement};
-use crate::types::{changed_in_place, integer, yielded};
+use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
+use crate::types::{integer, yielded};
 
 /// How a method of the runtime's `Iter` is called: whether it may panic, and so is tried.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -94,235 +96,107 @@ impl<'ir> Lowering<'ir, '_> {
         }
         let rest: Vec<SwiftExpression> = values.collect();
         let others = arguments.get(1..).unwrap_or_default();
-        let call_method = |name: &str, arguments: Vec<SwiftExpression>, panics: Panics| {
-            let called = iterator.clone().member(name).call(arguments);
-            match panics {
-                Panics::Never => called,
-                Panics::May => called.tried(),
-            }
-        };
-        let witness = |lowering: &Self, by: StdTrait| -> Option<SwiftExpression> {
-            let Some(proof) = proof_of(&call.proofs, by) else {
-                lowering.module.error(
-                    span,
-                    "rydshift: an iterator method without the impl it handles its items by",
-                );
-                return None;
+        // A method that takes the iterator by value and gives none drops it once it is done,
+        // and as it panics, with what it holds of values with a destructor.
+        let consumes = takes_by_value(function)
+            && yielded(output).is_none()
+            && !matches!(receiver.ty, Type::Reference { .. })
+            && self.module.has_glue(&receiver.ty, span)?;
+        if consumes {
+            iterator = self.spill(iterator, out);
+        }
+        let mut rest = rest.into_iter();
+        let mut dropped = Vec::new();
+        let other = if compares_iterators(function) {
+            let other = self.other_iterator(rest.next(), others, call, span)?;
+            let owned = others
+                .first()
+                .filter(|other| !matches!(other.ty, Type::Reference { .. }));
+            let owned_glue = match owned {
+                Some(other) => self.module.has_glue(&other.ty, span)?,
+                None => false,
             };
-            Some(SwiftExpression::Metatype(
-                lowering.module.witness_type(proof, span)?,
-            ))
+            if owned_glue {
+                let held = self.spill(other, out);
+                dropped.push(held.clone());
+                Some(held)
+            } else {
+                Some(other)
+            }
+        } else {
+            None
         };
-        let compare = |lowering: &Self,
-                       name: &str,
-                       by: StdTrait,
-                       rest: Vec<SwiftExpression>|
-         -> Option<SwiftExpression> {
-            let compared = witness(lowering, by)?;
-            let other = lowering.other_iterator(rest, others, call, span)?;
-            Some(
-                iterator
-                    .clone()
-                    .member(name)
-                    .call(vec![other, compared])
-                    .tried(),
-            )
+        // Rust's comparisons drop the other iterator, then their own: their parameters.
+        if consumes {
+            dropped.push(iterator.clone());
+        }
+        let made = self.iter_method(
+            Method {
+                function,
+                iterator,
+                other,
+                rest: rest.collect(),
+                others,
+                receiver,
+            },
+            call,
+            output,
+            span,
+        )?;
+        // An adapter of items with a destructor drops those it passes over.
+        let made = match yielded(output) {
+            Some(item) => self.module.items_dropped(made, &item, span)?,
+            None => made,
         };
-        Some(match function {
-            IterFunction::Map => call_method("map", rest, Panics::Never),
-            IterFunction::Filter => call_method("filter", rest, Panics::Never),
-            IterFunction::FilterMap => call_method("filterMap", rest, Panics::Never),
-            IterFunction::MapWhile => call_method("mapWhile", rest, Panics::Never),
-            IterFunction::Enumerate => call_method("enumerate", rest, Panics::Never),
-            IterFunction::Take => call_method("take", rest, Panics::Never),
-            IterFunction::Skip => call_method("skip", rest, Panics::Never),
-            IterFunction::TakeWhile => call_method("takeWhile", rest, Panics::Never),
-            IterFunction::SkipWhile => call_method("skipWhile", rest, Panics::Never),
-            IterFunction::StepBy => call_method("stepBy", rest, Panics::May),
-            IterFunction::Rev => call_method("rev", rest, Panics::Never),
-            IterFunction::Inspect => call_method("inspect", rest, Panics::Never),
-            IterFunction::Fuse | IterFunction::FuseFused => {
-                call_method("fuse", rest, Panics::Never)
-            }
-            IterFunction::Peekable => call_method("peekable", rest, Panics::Never),
-            IterFunction::Copied => call_method("copied", rest, Panics::Never),
-            IterFunction::Cloned => call_method(
-                "cloned",
-                vec![witness(self, StdTrait::Clone)?],
-                Panics::Never,
-            ),
-            IterFunction::Zip | IterFunction::Chain => {
-                let other = self.other_iterator(rest, others, call, span)?;
-                // A zip reads how many each side holds where it reads them by position.
-                let (name, panics) = if function == IterFunction::Zip {
-                    ("zip", Panics::May)
-                } else {
-                    ("chain", Panics::Never)
-                };
-                call_method(name, vec![other], panics)
-            }
-            IterFunction::Scan => {
-                let state = others.first().map(|state| &state.ty);
-                if state.is_some_and(changed_in_place) {
-                    return self.module.unsupported(
-                        Some(span),
-                        "a `scan` whose state is an object of the runtime's",
-                    );
-                }
-                call_method("scan", rest, Panics::Never)
-            }
-            IterFunction::Flatten
-            | IterFunction::FlattenFused
-            | IterFunction::FlatMap
-            | IterFunction::FlatMapFused => {
-                let (into, holds) = self.flattened(function, output, call, span)?;
-                let mut called = rest
-                    .into_iter()
-                    .map(Argument::unlabelled)
-                    .collect::<Vec<_>>();
-                called.push(Argument::unlabelled(into));
-                called.push(Argument::unlabelled(holds));
-                let name = if function.maps_then_flattens() {
-                    "flatMap"
-                } else {
-                    "flatten"
-                };
-                SwiftExpression::Call {
-                    callee: Box::new(iterator.member(name)),
-                    arguments: called,
-                }
-            }
-            IterFunction::Count => call_method("count", rest, Panics::May),
-            IterFunction::Last => call_method("last", rest, Panics::May),
-            IterFunction::Fold => call_method("fold", rest, Panics::May),
-            IterFunction::Rfold => call_method("rfold", rest, Panics::May),
-            IterFunction::Reduce => call_method("reduce", rest, Panics::May),
-            IterFunction::ForEach => call_method("forEach", rest, Panics::May),
-            IterFunction::All => call_method("all", rest, Panics::May),
-            IterFunction::Any => call_method("any", rest, Panics::May),
-            IterFunction::Find => call_method("find", rest, Panics::May),
-            IterFunction::Rfind => call_method("rfind", rest, Panics::May),
-            IterFunction::FindMap => call_method("findMap", rest, Panics::May),
-            IterFunction::Position => call_method("position", rest, Panics::May),
-            IterFunction::Rposition => call_method("rposition", rest, Panics::May),
-            IterFunction::MaxBy => call_method("maxBy", rest, Panics::May),
-            IterFunction::MinBy => call_method("minBy", rest, Panics::May),
-            IterFunction::Max => {
-                call_method("max", vec![witness(self, StdTrait::Ord)?], Panics::May)
-            }
-            IterFunction::Min => {
-                call_method("min", vec![witness(self, StdTrait::Ord)?], Panics::May)
-            }
-            IterFunction::MaxByKey | IterFunction::MinByKey => {
-                let mut handed = rest;
-                handed.push(witness(self, StdTrait::Ord)?);
-                let name = if function == IterFunction::MaxByKey {
-                    "maxByKey"
-                } else {
-                    "minByKey"
-                };
-                call_method(name, handed, Panics::May)
-            }
-            IterFunction::Partition | IterFunction::Unzip => {
-                if !gathers_vectors(output) {
-                    return self.module.unsupported(
-                        Some(span),
-                        &format!("`{function:?}` into other than vectors"),
-                    );
-                }
-                let name = if function == IterFunction::Partition {
-                    "partition"
-                } else {
-                    "unzip"
-                };
-                call_method(name, rest, Panics::May)
-            }
-            IterFunction::TryFoldOption => call_method("tryFoldOption", rest, Panics::May),
-            IterFunction::TryFoldResult => call_method("tryFoldResult", rest, Panics::May),
-            IterFunction::TryForEachOption => call_method("tryForEachOption", rest, Panics::May),
-            IterFunction::TryForEachResult => call_method("tryForEachResult", rest, Panics::May),
-            IterFunction::IsSortedBy => call_method("isSortedBy", rest, Panics::May),
-            IterFunction::IsSorted => call_method(
-                "isSorted",
-                vec![witness(self, StdTrait::PartialOrd)?],
-                Panics::May,
-            ),
-            IterFunction::IsSortedByKey => {
-                let mut handed = rest;
-                handed.push(witness(self, StdTrait::PartialOrd)?);
-                call_method("isSortedByKey", handed, Panics::May)
-            }
-            IterFunction::Eq => compare(self, "eq", StdTrait::PartialEq, rest)?,
-            IterFunction::Ne => compare(self, "ne", StdTrait::PartialEq, rest)?,
-            IterFunction::Cmp => compare(self, "cmp", StdTrait::Ord, rest)?,
-            IterFunction::PartialCmp => compare(self, "partialCmp", StdTrait::PartialOrd, rest)?,
-            IterFunction::Lt => compare(self, "lt", StdTrait::PartialOrd, rest)?,
-            IterFunction::Le => compare(self, "le", StdTrait::PartialOrd, rest)?,
-            IterFunction::Gt => compare(self, "gt", StdTrait::PartialOrd, rest)?,
-            IterFunction::Ge => compare(self, "ge", StdTrait::PartialOrd, rest)?,
-            IterFunction::Next => call_method("next", rest, Panics::May),
-            IterFunction::NextBack => call_method("nextBack", rest, Panics::May),
-            IterFunction::Nth => call_method("nth", rest, Panics::May),
-            IterFunction::NthBack => call_method("nthBack", rest, Panics::May),
-            IterFunction::SizeHint => call_method("sizeHint", rest, Panics::May),
-            IterFunction::Len => call_method("len", rest, Panics::May),
-            IterFunction::Peek => call_method("peek", rest, Panics::May),
-            IterFunction::NextIf => call_method("nextIf", rest, Panics::May),
-            IterFunction::NextIfEq => {
-                let mut handed = rest;
-                handed.push(witness(self, StdTrait::PartialEq)?);
-                call_method("nextIfEq", handed, Panics::May)
-            }
-            IterFunction::Sum | IterFunction::Product => {
-                return self.accumulated(function, iterator, output, span);
-            }
-            IterFunction::CollectVec
-            | IterFunction::CollectOptionVec
-            | IterFunction::CollectResultVec
-            | IterFunction::CollectString
-            | IterFunction::CollectOptionString
-            | IterFunction::CollectResultString
-            | IterFunction::CollectUnit
-            | IterFunction::CollectOptionUnit
-            | IterFunction::CollectResultUnit => {
-                return self.gathered(iterator, output, &receiver.ty, None, span);
-            }
-            IterFunction::Cycle => {
-                return self
-                    .module
-                    .unsupported(Some(span), "`cycle`, which clones an iterator");
-            }
-            IterFunction::TryFold | IterFunction::TryForEach => {
-                self.module
-                    .error(span, "rydshift: a `try_` method without its residual");
-                return None;
-            }
-            IterFunction::ByRef
-            | IterFunction::IntoIter
-            | IterFunction::RepeatN
-            | IterFunction::Repeat
-            | IterFunction::Once
-            | IterFunction::Empty
-            | IterFunction::FromFn
-            | IterFunction::Successors => {
-                self.module.error(
-                    span,
-                    "rydshift: an iterator method generated as a source of iterators",
-                );
-                return None;
-            }
-        })
+        if dropped.is_empty() {
+            return Some(made);
+        }
+        self.dropping_after_made(made, dropped, output, span)
     }
 
-    /// The second iterable a method takes, made an iterator: the first of `values`.
-    fn other_iterator(
+    /// `made`, then the drop of each of `dropped` once it is made, and as it panics.
+    fn dropping_after_made(
         &self,
-        values: Vec<SwiftExpression>,
+        made: SwiftExpression,
+        dropped: Vec<SwiftExpression>,
+        output: &Type,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let drops = dropped
+            .into_iter()
+            .map(|iterator| {
+                vec![Statement::Expression(
+                    iterator.member("drop").call(Vec::new()).tried(),
+                )]
+            })
+            .collect();
+        let closure = |output: SwiftType, body: Vec<Statement>| SwiftExpression::Closure {
+            params: Vec::new(),
+            throws: Some(panic_type()),
+            output,
+            body,
+        };
+        Some(
+            Runtime::Panics
+                .value()
+                .member("withCleanup")
+                .call(vec![
+                    closure(self.ty(output, span)?, vec![Statement::Return(Some(made))]),
+                    closure(SwiftType::unit(), drop_each(drops)),
+                ])
+                .tried(),
+        )
+    }
+
+    /// The second iterable a method takes, made an iterator: `value`.
+    pub(super) fn other_iterator(
+        &self,
+        value: Option<SwiftExpression>,
         others: &[Expression],
         call: &Call,
         span: SpanId,
     ) -> Option<SwiftExpression> {
-        let (Some(value), Some(other)) = (values.into_iter().next(), others.first()) else {
+        let (Some(value), Some(other)) = (value, others.first()) else {
             self.module.error(
                 span,
                 "rydshift: a method of two iterators without the second",
@@ -459,8 +333,23 @@ fn takes_by_value(function: IterFunction) -> bool {
     )
 }
 
+/// Whether the method walks two iterators side by side, consuming both.
+fn compares_iterators(function: IterFunction) -> bool {
+    matches!(
+        function,
+        IterFunction::Eq
+            | IterFunction::Ne
+            | IterFunction::Cmp
+            | IterFunction::PartialCmp
+            | IterFunction::Lt
+            | IterFunction::Le
+            | IterFunction::Gt
+            | IterFunction::Ge
+    )
+}
+
 /// Whether `output` is a pair of vectors, which `partition` and `unzip` gather into.
-fn gathers_vectors(output: &Type) -> bool {
+pub(super) fn gathers_vectors(output: &Type) -> bool {
     matches!(output, Type::Tuple(parts)
         if parts.len() == 2 && parts.iter().all(|part| matches!(part, Type::Std(StdType::Vec, _))))
 }

@@ -31,15 +31,16 @@ extension Iter {
         }) != nil
     }
 
+    /// `find`: each item the predicate rejects dropped.
     public func find(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Item? {
         stopped(try tryFold(()) { (_: Void, item: Item) throws(Panic) -> Flow<Void, Item> in
-            try predicate(item) ? .stop(item) : .proceed(())
+            try kept(item, predicate) ? .stop(item) : .proceed(())
         })
     }
 
     public func rfind(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Item? {
         stopped(try tryRfold(()) { (_: Void, item: Item) throws(Panic) -> Flow<Void, Item> in
-            try predicate(item) ? .stop(item) : .proceed(())
+            try kept(item, predicate) ? .stop(item) : .proceed(())
         })
     }
 
@@ -68,14 +69,41 @@ extension Iter {
         return index
     }
 
-    /// `max_by`: of equal items, the last.
-    public func maxBy(_ compare: (Item, Item) throws(Panic) -> Ordering) throws(Panic) -> Item? {
-        try reduce { (best: Item, item: Item) throws(Panic) in try compare(best, item) == .Greater ? best : item }
+    /// `compare` of the best so far and the next, which `cmp::max_by` and `min_by` hold as their
+    /// parameters: a panic drops them as it unwinds, the later first.
+    func weighed(_ best: Item, _ item: Item, _ compare: (Item, Item) throws(Panic) -> Ordering) throws(Panic)
+        -> Ordering
+    {
+        do {
+            return try compare(best, item)
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in
+                try Panics.withCleanup({ () throws(Panic) in try discard(item) }) { () throws(Panic) in
+                    try discard(best)
+                }
+            }
+            throw panic
+        }
     }
 
-    /// `min_by`: of equal items, the first.
+    /// The one of `best` and `item` `chosen` says, the other dropped.
+    func chosen(_ best: Item, _ item: Item, keepsBest: Swift.Bool) throws(Panic) -> Item {
+        try discard(keepsBest ? item : best)
+        return keepsBest ? best : item
+    }
+
+    /// `max_by`: of equal items, the last; each other dropped.
+    public func maxBy(_ compare: (Item, Item) throws(Panic) -> Ordering) throws(Panic) -> Item? {
+        try reduce { (best: Item, item: Item) throws(Panic) in
+            try chosen(best, item, keepsBest: try weighed(best, item, compare) == .Greater)
+        }
+    }
+
+    /// `min_by`: of equal items, the first; each other dropped.
     public func minBy(_ compare: (Item, Item) throws(Panic) -> Ordering) throws(Panic) -> Item? {
-        try reduce { (best: Item, item: Item) throws(Panic) in try compare(best, item) == .Greater ? item : best }
+        try reduce { (best: Item, item: Item) throws(Panic) in
+            try chosen(best, item, keepsBest: try weighed(best, item, compare) != .Greater)
+        }
     }
 
     /// `reduce(Ord::max)`, by the impl's own `max` or Rust's default.
@@ -93,18 +121,26 @@ extension Iter {
     public func maxByKey<Compared: OrdWitness>(
         _ key: @escaping (Item) throws(Panic) -> Compared.Value, _ compared: Compared.Type
     ) throws(Panic) -> Item? {
-        let keyed = map { (item: Item) throws(Panic) in (try key(item), item) }
+        let keyed = map { (item: Item) throws(Panic) in (try self.guarding(item) { () throws(Panic) in try key(item) }, item) }
         return try keyed.reduce { (best: (Compared.Value, Item), item: (Compared.Value, Item)) throws(Panic) in
-            try Compared.Comparing.lt(item.0, best.0) ? best : item
+            let keepsBest = try weighed(best.1, item.1) { (_: Item, _: Item) throws(Panic) in
+                try Compared.Comparing.lt(item.0, best.0) ? .Greater : .Less
+            } == .Greater
+            let kept = try chosen(best.1, item.1, keepsBest: keepsBest)
+            return (keepsBest ? best.0 : item.0, kept)
         }?.1
     }
 
     public func minByKey<Compared: OrdWitness>(
         _ key: @escaping (Item) throws(Panic) -> Compared.Value, _ compared: Compared.Type
     ) throws(Panic) -> Item? {
-        let keyed = map { (item: Item) throws(Panic) in (try key(item), item) }
+        let keyed = map { (item: Item) throws(Panic) in (try self.guarding(item) { () throws(Panic) in try key(item) }, item) }
         return try keyed.reduce { (best: (Compared.Value, Item), item: (Compared.Value, Item)) throws(Panic) in
-            try Compared.Comparing.lt(item.0, best.0) ? item : best
+            let keepsBest = try weighed(best.1, item.1) { (_: Item, _: Item) throws(Panic) in
+                try Compared.Comparing.lt(item.0, best.0) ? .Greater : .Less
+            } != .Greater
+            let kept = try chosen(best.1, item.1, keepsBest: keepsBest)
+            return (keepsBest ? best.0 : item.0, kept)
         }?.1
     }
 
@@ -168,14 +204,22 @@ extension Iter {
         try tryFoldResult(()) { (_: Void, item: Item) throws(Panic) in try visitor(item) }
     }
 
-    /// `is_sorted_by`: whether `ordered` holds of each item and the one after it.
+    /// `is_sorted_by`: whether `ordered` holds of each item and the one after it. The item it
+    /// holds as `last` is dropped as the next replaces it, and once it ends; one that is out of
+    /// order is dropped there.
     public func isSortedBy(_ ordered: (Item, Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool {
         guard var last = try next() else { return true }
-        return try all { (current: Item) throws(Panic) in
-            if !(try ordered(last, current)) { return false }
-            last = current
-            return true
-        }
+        return try Panics.withCleanup({ () throws(Panic) in
+            try all { (current: Item) throws(Panic) in
+                guard try kept(current, { (current: Item) throws(Panic) in try ordered(last, current) }) else {
+                    return false
+                }
+                let previous = last
+                last = current
+                try discard(previous)
+                return true
+            }
+        }) { () throws(Panic) in try discard(last) }
     }
 
     /// `is_sorted`: each item `<=` the one after it.

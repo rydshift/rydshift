@@ -163,7 +163,11 @@ code in the parity suite and the vanilla playground.
   (`Stepped`, and `Borrowed` behind a `&mut`), a `&mut` of a standard one that a method takes by
   value is the runtime's `ByRef`, as Rust's `impl Iterator for &mut I`, and what is only
   `IntoIterator` is made one as its impl makes it (`receivers.rs`); `collect`, `sum` and `product` gather into the standard
-  library's types (`collect.rs`). A shared borrow of a slice is a Swift
+  library's types (`collect.rs`). An iterator of items with glue is made with their drop
+  (`Iter.dropping`), which the runtime's methods run wherever Rust's drop an item they pass over,
+  reject or replace, and an owning one runs on what it still holds as it drops; each adapter's drop
+  is what it adapts', and a method that consumes an iterator with glue drops it once it is done,
+  and as it panics (`calls/iterators/mod.rs`). A shared borrow of a slice is a Swift
   `ArraySlice` of what it borrows, which counts from where it begins, so the runtime's `Slices`
   reads it by position and slices it at a range as Rust's `Index` checks one
   (`calls/indexing.rs`); a mutable one is not translated yet, but for what a sort is handed: the
@@ -175,13 +179,16 @@ code in the parity suite and the vanilla playground.
   or a collection, the rest running as a panic unwinds once one panics; a type of the standard
   library's is classed by what it holds (`drops/standard.rs`), and a standard function that drops
   a value with glue inside the library is refused, but for an unwrap or an expect of a `Result`,
-  handed the drop of the part it gives up as it panics. A local with glue
+  handed the drop of the part it gives up as it panics, and the methods of an iterator that drops
+  its items itself; a hash map's or set's drop is its state's, then its entries' in the order it
+  iterates, the rest undropped once one panics, as hashbrown's. A local with glue
   (`body/owned.rs`) owns what follows it in its scope: a `do throws(Panic)` whose `catch` drops
   it through the runtime's `Panics.unwinding`, after which it is dropped where the scope ends,
   and a `return`, `break` or `continue` drops it before it leaves. A local that may move out has
   a flag, read through `Live.holds` so Swift does not warn of a drop a move left unreachable on
   one path. A local a part of which moves out on its own has a flag of each such part with glue,
-  cleared where it moves, and drops what it still holds part by part (`body/parts.rs`); what a
+  cleared where it moves, and drops what it still holds part by part, of the variant it is where
+  it is an enum (`body/parts.rs`); what a
   pattern binds with glue is owned by the code it guards, and one that takes apart a temporary
   is refused where it leaves a part with glue behind (`patterns/left.rs`). A function of a module
   or of a type's own impl is handed, after its witnesses, a function that drops a value of each
@@ -197,7 +204,9 @@ code in the parity suite and the vanilla playground.
   generic type): its drop drops each capture it still holds, under a flag a move in its body
   clears, and a call that consumes it drops what it still holds once the call ends
   (`body/closures.rs`); a box of, or a reference to, a function coerced to a `dyn Fn…` wraps it in
-  one with nothing to drop (`body/coercions.rs`). Every function and closure throws a `Panic`, and integer arithmetic that Rust checks is the runtime's `Integer<T>`.
+  one with nothing to drop (`body/coercions.rs`). A function of the crate's taken as a value is
+  the function, a method of a trait the member of the witness its proof selects
+  (`calls/functions.rs`), and a constructor a closure that builds the variant (`body/adts.rs`). Every function and closure throws a `Panic`, and integer arithmetic that Rust checks is the runtime's `Integer<T>`.
   An async block or `async fn` is the runtime's `Future.stepping` of its body (`body/suspend.rs`),
   which drops what the block took once the body ends; the body lowers as any does, with a
   `Suspend` where it yields, and is split there into steps (`body/resume/`): each suspension

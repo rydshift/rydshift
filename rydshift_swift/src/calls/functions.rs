@@ -3,7 +3,7 @@
 //! select, then a function that drops a value of each type parameter whose values the callee may
 //! drop; a method of a trait impl is called on the impl's witness, which holds the impl's.
 
-use rydshift_ir::call::Call;
+use rydshift_ir::call::{Call, MethodArguments, Proof};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::host::swift::conformance::BuilderTypes;
@@ -234,6 +234,38 @@ impl<'ir> Lowering<'ir, '_> {
                 .call(values)
                 .tried(),
         )
+    }
+
+    /// The method `method` of a trait of the crate's as a value: the member of the witness of the
+    /// impl `proof` selects. One with generics of its own would need its bounds' witnesses.
+    pub(crate) fn trait_function_value(
+        &mut self,
+        method: SymbolId,
+        proof: &Proof,
+        own: &MethodArguments,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let Some(declared) = self.module.context.index.trait_method(method) else {
+            self.module.error(
+                span,
+                "rydshift: a method of a trait as a value without its declaration",
+            );
+            return None;
+        };
+        let generic = declared
+            .generics
+            .params
+            .iter()
+            .any(|param| !param.id.is_self)
+            || !declared.generics.bounds.is_empty()
+            || !own.proofs.is_empty();
+        if generic {
+            return self
+                .module
+                .unsupported(Some(span), "a generic method of a trait as a value");
+        }
+        let name = self.symbol_name(method, span)?;
+        Some(SwiftExpression::TypeName(self.module.witness_type(proof, span)?).member(&name))
     }
 
     /// The name the crate gives `symbol`.

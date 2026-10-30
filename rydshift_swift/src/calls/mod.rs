@@ -31,9 +31,11 @@ use rydshift_ir::call::{Call, CallItem, Proof, TraitId, TraitMethodId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::host::HostCall;
 use rydshift_ir::std_item::hint::HintFunction;
+use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
 use rydshift_ir::std_item::ownership::Drops;
-use rydshift_ir::std_item::{StdItem, StdTrait};
+use rydshift_ir::std_item::{StdItem, StdTrait, StdType};
+use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
 use crate::swift::{Expression as SwiftExpression, Statement};
@@ -79,20 +81,11 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let span = expression.span;
-        if item.drops() != Drops::Nothing && !drops_given_up(item) {
-            let types = call
-                .type_arguments
-                .iter()
-                .chain(arguments.iter().map(|argument| &argument.ty))
-                .chain(std::iter::once(&expression.ty));
-            for ty in types {
-                if self.module.has_glue(ty, span)? {
-                    return self.module.unsupported(
-                        Some(span),
-                        "a function of the standard library that drops a value with a destructor",
-                    );
-                }
-            }
+        if !drops_given_up(item) && self.drops_glue(item, call, arguments, expression)? {
+            return self.module.unsupported(
+                Some(span),
+                "a function of the standard library that drops a value with a destructor",
+            );
         }
         match item {
             StdItem::Fmt(function) => self.fmt_call(function, call, arguments, span, out),
@@ -149,8 +142,64 @@ impl<'ir> Lowering<'ir, '_> {
     }
 }
 
+impl Lowering<'_, '_> {
+    /// Whether `item`, called with `arguments`, may drop a value with glue inside the library:
+    /// what it says it drops of what it is handed.
+    fn drops_glue(
+        &self,
+        item: StdItem,
+        call: &Call,
+        arguments: &[Expression],
+        expression: &Expression,
+    ) -> Option<bool> {
+        let span = expression.span;
+        let receiver = arguments
+            .first()
+            .map(|receiver| receiver.ty.peel_references());
+        match item.drops() {
+            Drops::Nothing => Some(false),
+            Drops::Anything => {
+                let types = call
+                    .type_arguments
+                    .iter()
+                    .chain(arguments.iter().map(|argument| &argument.ty))
+                    .chain(std::iter::once(&expression.ty));
+                for ty in types {
+                    if self.module.has_glue(ty, span)? {
+                        return Some(true);
+                    }
+                }
+                Some(false)
+            }
+            Drops::Argument(position) => match arguments.get(position) {
+                Some(argument) => self.module.has_glue(&argument.ty, span),
+                None => Some(false),
+            },
+            Drops::ReceiverPart(part) => match receiver {
+                Some(Type::Std(StdType::Option | StdType::Result, parts)) => {
+                    match parts.get(part) {
+                        Some(part) => self.module.has_glue(part, span),
+                        None => Some(false),
+                    }
+                }
+                Some(_) | None => Some(false),
+            },
+            // What an iterator holds besides its items is dropped with it, once a method that
+            // consumes it is done.
+            Drops::Items => match receiver.and_then(Type::iterator_item) {
+                Some(item) => self.module.has_glue(item, span),
+                None => match receiver {
+                    Some(receiver) => self.module.has_glue(receiver, span),
+                    None => Some(false),
+                },
+            },
+        }
+    }
+}
+
 /// Whether the back end runs the glue of what `item` drops inside the library: the part of a
-/// result an unwrap or an expect gives up as it panics.
+/// result an unwrap or an expect gives up as it panics, and the items an iterator's method
+/// passes over, which the iterator drops (`Iter.dropping`).
 fn drops_given_up(item: StdItem) -> bool {
     matches!(
         item,
@@ -159,6 +208,35 @@ fn drops_given_up(item: StdItem) -> bool {
                 | OptionResultFunction::ResultExpect
                 | OptionResultFunction::ResultUnwrapErr
                 | OptionResultFunction::ResultExpectErr
+        ) | StdItem::Iter(
+            IterFunction::Filter
+                | IterFunction::Count
+                | IterFunction::Find
+                | IterFunction::Rfind
+                | IterFunction::Skip
+                | IterFunction::TakeWhile
+                | IterFunction::SkipWhile
+                | IterFunction::StepBy
+                | IterFunction::Last
+                | IterFunction::Nth
+                | IterFunction::NthBack
+                | IterFunction::MaxBy
+                | IterFunction::MinBy
+                | IterFunction::MaxByKey
+                | IterFunction::MinByKey
+                | IterFunction::Eq
+                | IterFunction::Ne
+                | IterFunction::Cmp
+                | IterFunction::PartialCmp
+                | IterFunction::Lt
+                | IterFunction::Le
+                | IterFunction::Gt
+                | IterFunction::Ge
+                | IterFunction::IsSorted
+                | IterFunction::IsSortedBy
+                | IterFunction::CollectVec
+                | IterFunction::CollectOptionVec
+                | IterFunction::CollectResultVec
         )
     )
 }

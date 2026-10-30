@@ -43,6 +43,13 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
         return nil
     }
 
+    /// The drop: what it adapts, as its Rust type's fields drop.
+    override public func drop() throws(Panic) {
+        try Panics.withCleanup({ () throws(Panic) in try source.drop() }) { () throws(Panic) in
+            try Panics.withCleanup({ () throws(Panic) in try front?.drop() }) { () throws(Panic) in try back?.drop() }
+        }
+    }
+
     override public func next() throws(Panic) -> Item? {
         if oneShot {
             while let item = try source.next() {

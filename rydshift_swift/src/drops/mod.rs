@@ -253,6 +253,24 @@ impl SwiftCodegen<'_> {
         })
     }
 
+    /// `iterator`, of items of `item`, as one that drops those the standard library drops,
+    /// where they have a destructor.
+    pub(crate) fn items_dropped(
+        &self,
+        iterator: Expression,
+        item: &Type,
+        span: SpanId,
+    ) -> Option<Expression> {
+        if !self.has_glue(item, span)? {
+            return Some(iterator);
+        }
+        Some(
+            iterator
+                .member("dropping")
+                .call(vec![self.dropping_closure(item, span)?]),
+        )
+    }
+
     /// A closure that drops the value of `ty` it is handed.
     pub(crate) fn dropping_closure(&self, ty: &Type, span: SpanId) -> Option<Expression> {
         Some(Expression::Closure {

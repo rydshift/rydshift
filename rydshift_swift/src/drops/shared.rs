@@ -1,6 +1,6 @@
-//! The drops of the standard library's pointers, cells and locks: a cell or a lock drops what it
-//! holds, a lock's error what it would have given, and an `Rc` gives back its reference,
-//! dropping what it holds once none is left.
+//! The drops of the standard library's pointers, cells, locks and hash tables: a cell or a lock
+//! drops what it holds, a lock's error what it would have given, a table its entries, and an `Rc`
+//! gives back its reference, dropping what it holds once none is left.
 
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
@@ -51,6 +51,30 @@ impl SwiftCodegen<'_> {
             value: error,
             then: self.drop_value(&poisoned, Expression::name("poisoned"), span)?,
         }])
+    }
+
+    /// What drops `table`, a `HashMap` of `arguments`, its key, value and state, or a `HashSet`,
+    /// its element and state: the runtime's drop, handed the state's drop and then the parts'.
+    pub(super) fn table_drop(
+        &self,
+        arguments: &[Type],
+        table: Expression,
+        span: SpanId,
+    ) -> Option<Vec<Statement>> {
+        let Some((state, parts)) = arguments.split_last() else {
+            self.error(
+                span,
+                "rydshift: the drop of a hash table without its state's type",
+            );
+            return None;
+        };
+        let mut handed = vec![self.dropping_closure(state, span)?];
+        for part in parts {
+            handed.push(self.dropping_closure(part, span)?);
+        }
+        Some(vec![Statement::Expression(
+            table.member("drop").call(handed).tried(),
+        )])
     }
 
     /// What drops `rc`, an `Rc` of a value of `held`.

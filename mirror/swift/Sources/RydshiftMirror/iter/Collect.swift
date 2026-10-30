@@ -8,9 +8,21 @@ final class Shunt<Source, Payload, Residual>: Iter<Payload> {
     let branch: (Source) -> Flow<Payload, Residual>
     var residual: Residual?
 
-    init(_ source: Iter<Source>, _ branch: @escaping (Source) -> Flow<Payload, Residual>) {
+    /// A payload is dropped as the item of the source that holds it, which `holding` makes.
+    init(
+        _ source: Iter<Source>, _ branch: @escaping (Source) -> Flow<Payload, Residual>,
+        _ holding: @escaping (Payload) -> Source
+    ) {
         self.source = source
         self.branch = branch
+        super.init()
+        if let dropSource = source.dropItem {
+            dropItem = { (payload: Payload) throws(Panic) in try dropSource(holding(payload)) }
+        }
+    }
+
+    override func drop() throws(Panic) {
+        try source.drop()
     }
 
     override func next() throws(Panic) -> Payload? {
@@ -52,6 +64,12 @@ final class Shunt<Source, Payload, Residual>: Iter<Payload> {
     }
 }
 
+/// What holds an option's payload.
+func someOf<Payload>(_ payload: Payload) -> Payload? { payload }
+
+/// What holds a result's payload.
+func okOf<Payload, Failure>(_ payload: Payload) -> RustResult<Payload, Failure> { .ok(payload) }
+
 /// What a shunt stops an option at.
 func optionBranch<Payload>(_ item: Payload?) -> Flow<Payload, Void> {
     guard let payload = item else { return .stop(()) }
@@ -67,19 +85,58 @@ func resultBranch<Payload, Failure>(_ item: RustResult<Payload, Failure>) -> Flo
 }
 
 extension Iter {
+    /// What `body` gives, the iterator dropped as a panic of it unwinds: a step of a function of
+    /// Rust's that the iterator is a parameter of.
+    func owning<Result>(_ body: () throws(Panic) -> Result) throws(Panic) -> Result {
+        do {
+            return try body()
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in try drop() }
+            throw panic
+        }
+    }
+
+    /// Drops what `vector` gathered of its items, as a vector drops its elements.
+    func abandon(_ vector: Vec<Item>) throws(Panic) {
+        if let dropItem { try Panics.dropAll(vector.elements, dropItem) }
+    }
+
+    /// `gather`, which pushes onto `vector`; a panic of it drops the iterator, then what was
+    /// gathered, as they unwind out of `Vec::from_iter`.
+    func gathering(_ vector: Vec<Item>, _ gather: () throws(Panic) -> Void) throws(Panic) {
+        do {
+            try gather()
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in
+                try Panics.withCleanup({ () throws(Panic) in try drop() }) { () throws(Panic) in try abandon(vector) }
+            }
+            throw panic
+        }
+    }
+
     /// `Vec`'s `FromIterator`. A `TrustedLen` iterator is gathered by a fold, after its hint says
-    /// how many, and any other by `next`, its hint asked after its first item.
+    /// how many, and any other by `next`, its hint asked after its first item. The iterator is
+    /// dropped once it is gathered.
     public func collectVec() throws(Panic) -> Vec<Item> {
         if trustedLen {
-            guard let upper = try sizeHint().1 else { try Panics.raise("capacity overflow") }
+            guard let upper = try owning({ () throws(Panic) in try sizeHint().1 }) else {
+                try owning { () throws(Panic) in try Panics.raise("capacity overflow") }
+            }
             let vector = Vec<Item>.withCapacity(upper)
-            try forEach { (item: Item) throws(Panic) in vector.push(item) }
+            try gathering(vector) { () throws(Panic) in try forEach { (item: Item) throws(Panic) in vector.push(item) } }
+            try drop()
             return vector
         }
-        guard let first = try next() else { return Vec() }
-        _ = try sizeHint()
+        guard let first = try owning({ () throws(Panic) in try next() }) else {
+            try drop()
+            return Vec()
+        }
+        _ = try owning { () throws(Panic) in try guarding(first) { () throws(Panic) in try sizeHint() } }
         let vector = Vec<Item>(elements: [first])
-        while let item = try next() { vector.push(item) }
+        try gathering(vector) { () throws(Panic) in
+            while let item = try next() { vector.push(item) }
+        }
+        try drop()
         return vector
     }
 
@@ -88,29 +145,38 @@ extension Iter {
         try forEach { (_: Item) throws(Panic) in }
     }
 
+    /// `try_process`: what the shunt gathered, which is dropped once the iterator is where it
+    /// stopped at a `None`.
     public func collectOptionVec<Payload>() throws(Panic) -> Vec<Payload>? where Item == Payload? {
-        let shunt = Shunt(self, optionBranch)
+        let shunt = Shunt(self, optionBranch, someOf)
         let vector = try shunt.collectVec()
-        return shunt.residual == nil ? vector : nil
+        guard shunt.residual == nil else {
+            try shunt.abandon(vector)
+            return nil
+        }
+        return vector
     }
 
     public func collectResultVec<Payload, Failure>() throws(Panic) -> RustResult<Vec<Payload>, Failure>
     where Item == RustResult<Payload, Failure> {
-        let shunt = Shunt(self, resultBranch)
+        let shunt = Shunt(self, resultBranch, okOf)
         let vector = try shunt.collectVec()
-        if let failure = shunt.residual { return .err(failure) }
+        if let failure = shunt.residual {
+            try shunt.abandon(vector)
+            return .err(failure)
+        }
         return .ok(vector)
     }
 
     public func collectOptionUnit() throws(Panic) -> Void? where Item == Void? {
-        let shunt = Shunt(self, optionBranch)
+        let shunt = Shunt(self, optionBranch, someOf)
         try shunt.collectUnit()
         return shunt.residual == nil ? () : nil
     }
 
     public func collectResultUnit<Failure>() throws(Panic) -> RustResult<Void, Failure>
     where Item == RustResult<Void, Failure> {
-        let shunt = Shunt(self, resultBranch)
+        let shunt = Shunt(self, resultBranch, okOf)
         try shunt.collectUnit()
         if let failure = shunt.residual { return .err(failure) }
         return .ok(())
@@ -120,7 +186,7 @@ extension Iter {
     public func foldSome<Payload>(_ initial: Payload, _ combine: (Payload, Payload) throws(Panic) -> Payload)
         throws(Panic) -> Payload? where Item == Payload?
     {
-        let shunt = Shunt(self, optionBranch)
+        let shunt = Shunt(self, optionBranch, someOf)
         let total = try shunt.fold(initial, combine)
         return shunt.residual == nil ? total : nil
     }
@@ -129,7 +195,7 @@ extension Iter {
     public func foldOk<Payload, Failure>(
         _ initial: Payload, _ combine: (Payload, Payload) throws(Panic) -> Payload
     ) throws(Panic) -> RustResult<Payload, Failure> where Item == RustResult<Payload, Failure> {
-        let shunt = Shunt(self, resultBranch)
+        let shunt = Shunt(self, resultBranch, okOf)
         let total = try shunt.fold(initial, combine)
         if let failure = shunt.residual { return .err(failure) }
         return .ok(total)
@@ -165,14 +231,14 @@ extension Iter where Item == RustString {
 
 extension Iter {
     public func collectOptionString() throws(Panic) -> RustString? where Item == Unicode.Scalar? {
-        let shunt = Shunt(self, optionBranch)
+        let shunt = Shunt(self, optionBranch, someOf)
         let text = try shunt.collectString()
         return shunt.residual == nil ? text : nil
     }
 
     public func collectResultString<Failure>() throws(Panic) -> RustResult<RustString, Failure>
     where Item == RustResult<Unicode.Scalar, Failure> {
-        let shunt = Shunt(self, resultBranch)
+        let shunt = Shunt(self, resultBranch, okOf)
         let text = try shunt.collectString()
         if let failure = shunt.residual { return .err(failure) }
         return .ok(text)
@@ -181,14 +247,14 @@ extension Iter {
 
 extension Iter {
     public func collectOptionString() throws(Panic) -> RustString? where Item == Str? {
-        let shunt = Shunt(self, optionBranch)
+        let shunt = Shunt(self, optionBranch, someOf)
         let text = try shunt.collectString()
         return shunt.residual == nil ? text : nil
     }
 
     public func collectResultString<Failure>() throws(Panic) -> RustResult<RustString, Failure>
     where Item == RustResult<Str, Failure> {
-        let shunt = Shunt(self, resultBranch)
+        let shunt = Shunt(self, resultBranch, okOf)
         let text = try shunt.collectString()
         if let failure = shunt.residual { return .err(failure) }
         return .ok(text)
@@ -197,14 +263,14 @@ extension Iter {
 
 extension Iter {
     public func collectOptionString() throws(Panic) -> RustString? where Item == RustString? {
-        let shunt = Shunt(self, optionBranch)
+        let shunt = Shunt(self, optionBranch, someOf)
         let text = try shunt.collectString()
         return shunt.residual == nil ? text : nil
     }
 
     public func collectResultString<Failure>() throws(Panic) -> RustResult<RustString, Failure>
     where Item == RustResult<RustString, Failure> {
-        let shunt = Shunt(self, resultBranch)
+        let shunt = Shunt(self, resultBranch, okOf)
         let text = try shunt.collectString()
         if let failure = shunt.residual { return .err(failure) }
         return .ok(text)
