@@ -3,9 +3,6 @@ export {
 	read,
 	write,
 	readValueRwLock as readValue,
-	writeValueRwLock as writeValue,
-	releaseRead,
-	releaseWrite,
 	newRwLock as new,
 	DebugRwLock as Debug,
 } from "../sync.ts";

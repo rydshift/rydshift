@@ -53,6 +53,7 @@ pub fn library_member(function: LibraryFunction) -> (RuntimeValue, &'static str)
         LibraryFunction::RwLockWrite => (RuntimeValue::RwLock, "write"),
         LibraryFunction::PoisonErrorIntoInner => (RuntimeValue::PoisonError, "intoInner"),
         LibraryFunction::PoisonErrorGetRef => (RuntimeValue::PoisonError, "getRef"),
+        LibraryFunction::ThreadPanicking => (RuntimeValue::Thread, "panicking"),
         LibraryFunction::OptionUnwrapUnchecked => (RuntimeValue::Option, "unwrapUnchecked"),
         LibraryFunction::OptionInspect => (RuntimeValue::Option, "inspect"),
         LibraryFunction::OptionAnd => (RuntimeValue::Option, "and"),

@@ -90,3 +90,18 @@ impl LockMember {
         }
     }
 }
+
+/// A variant of a `TryLockError` the runtime tags with its name.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum TryLockVariant {
+    /// The variant that holds a `PoisonError`.
+    Poisoned,
+}
+
+impl TryLockVariant {
+    pub const fn tag(self) -> &'static str {
+        match self {
+            Self::Poisoned => "Poisoned",
+        }
+    }
+}

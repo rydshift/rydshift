@@ -300,6 +300,7 @@ pub mod std_bounds_more;
 pub mod std_coverage;
 pub mod std_durations;
 pub mod std_objects;
+pub mod sync_poisoning;
 pub mod text_boundaries;
 pub mod text_case_mapping;
 pub mod text_literal_patterns;

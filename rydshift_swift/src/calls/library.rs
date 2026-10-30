@@ -39,6 +39,10 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let (called, panics) = match function {
+            // `thread::panicking`: whether a destructor a panic unwinds through runs.
+            LibraryFunction::ThreadPanicking => {
+                return Some(Runtime::Panics.value().member("panicking"));
+            }
             LibraryFunction::DefaultHasherNew => {
                 return Some(Runtime::DefaultHasher.value().call(Vec::new()));
             }

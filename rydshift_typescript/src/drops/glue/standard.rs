@@ -6,6 +6,7 @@ use rydshift_ir::constructor::TaggedVariant;
 use rydshift_ir::expression::StdField;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::collection_method::CollectionOperation;
+use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::types::Type;
 
 use super::super::shapes::{StdDrop, std_drop};
@@ -14,11 +15,12 @@ use crate::index_number;
 use crate::js::Param as JsParam;
 use crate::place::may_be_nullish;
 use crate::runtime::RuntimeValue;
-use crate::runtime::cells::{CellMember, GuardMember, LockMember};
+use crate::runtime::cells::{CellMember, GuardMember, LockMember, TryLockVariant};
 use crate::runtime::collection::CollectionMethod;
 use crate::runtime::collection_method::collection_member;
 use crate::runtime::dynamic::DynField;
-use crate::runtime::javascript::{RcField, ResultField, std_field_member};
+use crate::runtime::javascript::{AdtField, RcField, ResultField, std_field_member};
+use crate::runtime::library::library_member;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// What dropping `value`, of the standard type `ty`, drops of what it owns.
@@ -165,11 +167,43 @@ impl<'a> TsCodegen<'_, 'a> {
                 .collect(),
             StdDrop::Lock => first
                 .and_then(|inner| {
-                    let value = js.call(js.member(thin(), LockMember::ReadValue.as_str()), []);
+                    let namespace = if std_type == StdType::Mutex {
+                        RuntimeValue::Mutex
+                    } else {
+                        RuntimeValue::RwLock
+                    };
+                    let value = js.call(
+                        self.runtime_member(namespace, LockMember::ReadValue.as_str()),
+                        [thin()],
+                    );
                     self.drop_call(inner, held(inner, value))
                 })
                 .into_iter()
                 .collect(),
+            // The guard the poisoned lock was taken with, which gives the lock back.
+            StdDrop::Poisoned => first
+                .and_then(|guard| {
+                    let (namespace, into_inner) =
+                        library_member(LibraryFunction::PoisonErrorIntoInner);
+                    let value = js.call(self.runtime_member(namespace, into_inner), [read()]);
+                    self.drop_call(guard, value)
+                })
+                .into_iter()
+                .collect(),
+            StdDrop::TryLocked => {
+                let poisoned = Type::Std(StdType::PoisonError, arguments.to_vec());
+                self.drop_call(&poisoned, js.index(read(), js.number(index_number(0))))
+                    .map(|inner| {
+                        let holding = js.binary(
+                            js.member(read(), AdtField::Tag.as_str()),
+                            BinaryOperator::StrictEquality,
+                            js.string(TryLockVariant::Poisoned.tag()),
+                        );
+                        js.if_stmt(holding, vec![inner], None)
+                    })
+                    .into_iter()
+                    .collect()
+            }
             StdDrop::VacantKey => first
                 .and_then(|key| {
                     let held = "key";

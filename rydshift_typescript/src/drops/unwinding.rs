@@ -40,7 +40,8 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// `statements` run in turn, each whatever the ones before it did, as Rust drops the fields
     /// and locals after one whose destructor panicked: the first panic is kept while the rest
-    /// run, a second one aborts (`continued`), and the first goes on once all have run.
+    /// run as it unwinds, a second one aborts (`continued`), and the first goes on once all have
+    /// run (`continueUnwinding`).
     pub(crate) fn continuing(&self, statements: Vec<Statement<'a>>) -> Vec<Statement<'a>> {
         if statements.len() < 2 {
             return statements;
@@ -65,7 +66,11 @@ impl<'a> TsCodegen<'_, 'a> {
             BinaryOperator::StrictInequality,
             js.undefined(),
         );
-        sequence.push(js.if_stmt(failed, vec![js.throw_stmt(js.ident(&failure))], None));
+        let unwound = js.call(
+            self.runtime(RuntimeValue::ContinueUnwinding),
+            [js.ident(&failure)],
+        );
+        sequence.push(js.if_stmt(failed, vec![js.throw_stmt(unwound)], None));
         sequence
     }
 }

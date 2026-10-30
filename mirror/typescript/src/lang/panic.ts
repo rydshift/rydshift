@@ -38,6 +38,17 @@ export function panic(message: string): never {
 /** Whether panics are reported as Rust's default hook reports them: in a program's main thread. */
 let reporting = false;
 
+/** How many panics are unwinding through destructors. */
+let unwinds = 0;
+
+/**
+ * `thread::panicking`: whether what runs is a destructor a panic unwinds through, which is all
+ * a panic runs before it ends the thread, since nothing catches one.
+ */
+export function panicking(): boolean {
+	return unwinds > 0;
+}
+
 /** A program's main thread reports its panics; a library's caller sees them thrown. */
 export function reportPanics(): undefined {
 	reporting = true;
@@ -86,20 +97,36 @@ export function unwinding(thrown: unknown, cleanup: () => void): undefined {
 		cleanup();
 		return;
 	}
+	unwinds += 1;
 	try {
 		cleanup();
 	} catch (error) {
 		if (!(error instanceof RustPanic)) throw error;
 		abortInCleanup(thrown, error);
+	} finally {
+		unwinds -= 1;
 	}
 }
 
 /**
  * What a sequence of drops goes on with when one of them throws `error`: the first panic, which
- * the drops after it run beside as it unwinds. A second panic out of one of them aborts.
+ * the drops after it run beside as it unwinds (`continueUnwinding` ends that). A second panic
+ * out of one of them aborts.
  */
 export function continued(previous: unknown, error: unknown): unknown {
-	if (previous === undefined) return error;
-	if (previous instanceof RustPanic && error instanceof RustPanic) abortInCleanup(previous, error);
+	if (previous === undefined) {
+		if (error instanceof RustPanic) unwinds += 1;
+		return error;
+	}
+	if (previous instanceof RustPanic) {
+		unwinds -= 1;
+		if (error instanceof RustPanic) abortInCleanup(previous, error);
+	}
 	throw error;
+}
+
+/** `failure`, the panic a sequence of drops kept (`continued`), to throw once all have run. */
+export function continueUnwinding(failure: unknown): unknown {
+	if (failure instanceof RustPanic) unwinds -= 1;
+	return failure;
 }

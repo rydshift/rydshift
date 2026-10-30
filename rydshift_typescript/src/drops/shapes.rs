@@ -42,6 +42,10 @@ pub(super) enum StdDrop {
     Splices,
     /// A lock, whose value is read out to be dropped.
     Lock,
+    /// A `PoisonError`, which holds the guard its lock was taken with.
+    Poisoned,
+    /// A `TryLockError`, which holds a `PoisonError` where its lock is poisoned.
+    TryLocked,
     /// It owns values of its type arguments and their drops are not generated.
     Opaque,
     /// A map's entry, which holds the key it was made with while it is vacant.
@@ -123,11 +127,9 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::SystemTimeError
         | StdType::DefaultHasher
         | StdType::RandomState
-        | StdType::BuildHasherDefault
-        // A lock on one thread is never poisoned and never held by another: these errors are
-        // never made with a guard inside.
-        | StdType::PoisonError
-        | StdType::TryLockError => StdDrop::Nothing,
+        | StdType::BuildHasherDefault => StdDrop::Nothing,
+        StdType::PoisonError => StdDrop::Poisoned,
+        StdType::TryLockError => StdDrop::TryLocked,
         StdType::RangeInclusive
         | StdType::Range
         | StdType::RangeFrom

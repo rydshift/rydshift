@@ -26,6 +26,8 @@ pub(super) fn glue_function_drops(ty: &Type) -> bool {
             | StdDrop::Cell
             | StdDrop::RefCell
             | StdDrop::Lock
+            | StdDrop::Poisoned
+            | StdDrop::TryLocked
             | StdDrop::Opaque
             | StdDrop::Ends
             | StdDrop::VacantKey => true,

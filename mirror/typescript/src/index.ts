@@ -9,6 +9,7 @@ export {
 	cell,
 	Closure,
 	continued,
+	continueUnwinding,
 	deref,
 	Destructor,
 	Dyn,
@@ -169,6 +170,7 @@ export {
 	RwLockWriteGuard,
 	TryLockError,
 } from "./sync/index.ts";
+export { Thread } from "./thread/index.ts";
 
 export { Context, Future, Poll, Waker } from "./future/index.ts";
 export { Browser, host } from "./browser/index.ts";

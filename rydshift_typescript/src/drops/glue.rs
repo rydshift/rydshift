@@ -102,6 +102,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdDrop::Cell
                 | StdDrop::RefCell
                 | StdDrop::Lock
+                | StdDrop::Poisoned
+                | StdDrop::TryLocked
                 | StdDrop::Opaque
                 | StdDrop::Ends
                 | StdDrop::VacantKey => {}

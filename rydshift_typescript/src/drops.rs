@@ -105,7 +105,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdDrop::Cell
                 | StdDrop::RefCell
                 | StdDrop::Ends
-                | StdDrop::Lock => self.parts_support(arguments, visiting),
+                | StdDrop::Lock
+                | StdDrop::Poisoned
+                | StdDrop::TryLocked => self.parts_support(arguments, visiting),
                 StdDrop::Opaque => self.opaque_support(arguments, visiting),
                 StdDrop::VacantKey => {
                     self.parts_support(arguments.get(..1).unwrap_or_default(), visiting)

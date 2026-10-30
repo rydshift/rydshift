@@ -3,8 +3,6 @@ export {
 	lock,
 	tryLock,
 	readValueMutex as readValue,
-	writeValueMutex as writeValue,
-	release,
 	newMutex as new,
 	intoInner,
 	getMut,
