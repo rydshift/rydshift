@@ -138,9 +138,10 @@ impl<'ir> Lowering<'ir, '_> {
                     );
                     return None;
                 };
+                // A formatter, or a `String`, which is `fmt::Write` and never fails.
                 if !matches!(
                     receiver.ty.peel_references(),
-                    Type::Std(StdType::Formatter, _)
+                    Type::Std(StdType::Formatter | StdType::String, _)
                 ) {
                     return self
                         .module
@@ -161,7 +162,11 @@ impl<'ir> Lowering<'ir, '_> {
                     Written::Text => "writeStr",
                     Written::Char => "writeChar",
                 };
-                Some(formatter.member(method).call(vec![value]).tried())
+                let write = formatter.member(method).call(vec![value]);
+                // A `String`'s `write_str` and `write_char` push, which cannot panic.
+                let pushed = matches!(written, Written::Text | Written::Char)
+                    && matches!(receiver.ty.peel_references(), Type::Std(StdType::String, _));
+                Some(if pushed { write } else { write.tried() })
             }
             FmtFunction::DebugStructFinish(_) => {
                 let mut values = self.operands(arguments.iter(), out)?.into_iter();

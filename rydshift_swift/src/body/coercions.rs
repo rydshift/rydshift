@@ -183,19 +183,31 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        if conversion.is_some_and(|proof| !identity(proof)) {
-            return self
-                .module
-                .unsupported(Some(span), "`?` that converts the error");
-        }
+        // The error is converted by `From::from` of the impl the proof selects: the crate's.
+        let converted = match conversion {
+            Some(proof) if identity(proof) => None,
+            Some(proof) if matches!(proof.source, ProofSource::Local(_)) => Some(
+                SwiftExpression::TypeName(self.module.witness_type(proof, span)?),
+            ),
+            Some(_) => {
+                return self
+                    .module
+                    .unsupported(Some(span), "`?` that converts the error");
+            }
+            None => None,
+        };
         let value = self.value(operand, out)?;
         let tried = self.spill_typed(value, &operand.ty, span, out)?;
         match returns {
             TryType::Result => {
                 let mut then = Vec::new();
+                let failure = tried.clone().member("errValue");
+                let failure = match converted {
+                    Some(witness) => witness.member("from").call(vec![failure]).tried(),
+                    None => failure,
+                };
                 self.returning_settled(
-                    SwiftExpression::Implicit("err".to_owned())
-                        .call(vec![tried.clone().member("errValue")]),
+                    SwiftExpression::Implicit("err".to_owned()).call(vec![failure]),
                     &mut then,
                 )?;
                 out.push(Statement::If {

@@ -1,6 +1,36 @@
-/// `fmt::Error`.
-public struct FmtError: Equatable {
+/// `fmt::Error`, a struct of no fields, whose derives are a unit's: every one equal to every
+/// other, and nothing hashed.
+public struct FmtError: Comparable, Sendable {
     public init() {}
+
+    public static func < (lhs: FmtError, rhs: FmtError) -> Swift.Bool { false }
+
+    public enum Debug: DebugWitness {
+        public typealias Value = FmtError
+
+        public static func fmt(_ value: FmtError, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try formatter.writeStr(Str("Error"))
+        }
+    }
+
+    public enum Hash: HashWitness {
+        public typealias Value = FmtError
+
+        public static func hash<State, Hashing: HasherWitness>(
+            _ value: FmtError, _ state: MutRef<State>, _ hashing: Hashing.Type
+        ) throws(Panic) where Hashing.Value == State {}
+    }
+
+    public enum Default: DefaultWitness {
+        public typealias Value = FmtError
+        public static func `default`() throws(Panic) -> FmtError { FmtError() }
+    }
+
+    public typealias Clone = Copied<FmtError>
+    public typealias Copy = Copied<FmtError>
+    public typealias PartialEq = Primitive<FmtError>
+    public typealias PartialOrd = Ordered<FmtError>
+    public typealias Ord = Ordered<FmtError>
 }
 
 /// `fmt::Result`.

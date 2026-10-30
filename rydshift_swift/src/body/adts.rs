@@ -316,14 +316,15 @@ impl<'ir> Lowering<'ir, '_> {
                 None,
                 None,
             ),
+            // A struct of no fields: its one value is every value of its type.
+            StdConstructor::FmtError | StdConstructor::PhantomData | StdConstructor::RangeFull => {
+                return Some(());
+            }
             StdConstructor::Alignment(_)
             | StdConstructor::AssertEq
             | StdConstructor::AssertNe
             | StdConstructor::AssertMatch
             | StdConstructor::Reverse
-            | StdConstructor::RangeFull
-            | StdConstructor::PhantomData
-            | StdConstructor::FmtError
             | StdConstructor::Tagged(_)
             | StdConstructor::EntryOccupied(_)
             | StdConstructor::EntryVacant(_) => {

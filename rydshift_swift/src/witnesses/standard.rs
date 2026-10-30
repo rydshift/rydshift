@@ -53,7 +53,7 @@ impl SwiftCodegen<'_> {
             | Witnessed::Hash
             | Witnessed::Hasher => unsupported(),
         };
-        // A span or a point of time, a value its derives compare and hash.
+        // A span or a point of time, or `fmt::Error`: a value its derives compare and hash.
         let time_witness = |runtime: Runtime| match witnessed {
             Witnessed::Format(FmtTrait::Debug)
             | Witnessed::Clone
@@ -368,6 +368,7 @@ impl SwiftCodegen<'_> {
                 }
             }
             Type::Std(StdType::Duration, _) => time_witness(Runtime::RustDuration)?,
+            Type::Std(StdType::FmtError, _) => time_witness(Runtime::FmtError)?,
             Type::Std(StdType::Instant, _) => time_witness(Runtime::Instant)?,
             Type::Std(StdType::SystemTime, _) => time_witness(Runtime::SystemTime)?,
             Type::Std(StdType::SystemTimeError, _) => match witnessed {
