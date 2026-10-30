@@ -62,7 +62,6 @@ internal: rydshift: Option without a payload type
 internal: rydshift: Option::unzip takes a pair
 internal: rydshift: `black_box` without a value
 internal: rydshift: `contains` without the `PartialEq` it compares by
-internal: rydshift: `into_iter` of a result of no result
 internal: rydshift: `into_iter` without what it is of
 internal: rydshift: `min` or `max` of an iterator whose items are not known here
 internal: rydshift: `to_vec` without the `Clone` it clones by
@@ -505,8 +504,11 @@ internal: rydshift: a failed comparison without its sides, its message and their
 internal: rydshift: a failed comparison's operands were lost
 internal: rydshift: an island's session is not told the platforms its back end reaches: {error}
 internal: rydshift: the platforms an island's session is told of name `{value}`, which is none
-internal: rydshift: a method of time without its receiver
+internal: rydshift: a method of the runtime's without its receiver
+internal: rydshift: a choice by a key without the key's `PartialOrd`
+internal: rydshift: an iterator of a result of no result
 internal: rydshift: a sort without the slice it sorts
 internal: rydshift: a sort without what it compares by
 internal: rydshift: a sort without the `PartialOrd` it compares by
 internal: rydshift: a tree built without the layout it sorts by
+internal: rydshift: a dedup without the `PartialEq` it compares by

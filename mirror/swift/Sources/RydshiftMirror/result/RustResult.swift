@@ -81,4 +81,16 @@ extension RustResult {
     }
 }
 
+extension RustResult {
+    /// `Result::transpose`: `Ok(Some(x))` is `Some(Ok(x))`, `Ok(None)` is `None`, and `Err(e)` is
+    /// `Some(Err(e))`.
+    public func transpose<Held>() -> RustResult<Held, E>? where T == Held? {
+        switch self {
+        case .ok(let held?): .ok(held)
+        case .ok(nil): nil
+        case .err(let failure): .err(failure)
+        }
+    }
+}
+
 extension RustResult: Equatable where T: Equatable, E: Equatable {}

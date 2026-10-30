@@ -1,103 +1,141 @@
 //! The standard library's functions that the resolver has nothing to decide about, each the
-//! runtime's: those of time a static or a method of its type.
+//! runtime's: a static or a method of one of its types.
 
+use rydshift_ir::call::{Call, TraitId};
 use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
 
-use super::time::{Panics, Timed};
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
+
+/// How a function of the runtime is called: a static of one of its types, or a method of what it
+/// is called on, its first argument.
+#[derive(Clone, Copy)]
+pub(super) enum Called {
+    Made(Runtime, &'static str),
+    Method(&'static str),
+}
+
+/// Whether a function of the runtime may panic, and is called with `try`.
+#[derive(Clone, Copy)]
+pub(super) enum Panics {
+    May,
+    Never,
+}
 
 impl<'ir> Lowering<'ir, '_> {
     pub(super) fn library_call(
         &mut self,
         function: LibraryFunction,
+        call: &'ir Call,
         arguments: &'ir [Expression],
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let (timed, panics) = match function {
+        let (called, panics) = match function {
             LibraryFunction::DefaultHasherNew => {
                 return Some(Runtime::DefaultHasher.value().call(Vec::new()));
             }
+            // A borrow of what a result holds is what it holds.
+            LibraryFunction::ResultAsRef => return self.one(arguments, span, out),
+            LibraryFunction::ResultIter => {
+                let result = arguments.first()?;
+                let value = self.one(arguments, span, out)?;
+                return self.result_items(value, &result.ty, call, span);
+            }
+            LibraryFunction::OptionTranspose | LibraryFunction::ResultTranspose => {
+                (Called::Method("transpose"), Panics::Never)
+            }
+            LibraryFunction::CmpMaxBy => (Called::Made(Runtime::Cmp, "maxBy"), Panics::May),
+            LibraryFunction::CmpMinBy => (Called::Made(Runtime::Cmp, "minBy"), Panics::May),
+            LibraryFunction::CmpMaxByKey => {
+                return self.chosen_by_key("maxByKey", call, arguments, span, out);
+            }
+            LibraryFunction::CmpMinByKey => {
+                return self.chosen_by_key("minByKey", call, arguments, span, out);
+            }
             LibraryFunction::DurationNew => {
-                (Timed::Made(Runtime::RustDuration, "new"), Panics::May)
+                (Called::Made(Runtime::RustDuration, "new"), Panics::May)
             }
             LibraryFunction::DurationFromMicros => (
-                Timed::Made(Runtime::RustDuration, "fromMicros"),
+                Called::Made(Runtime::RustDuration, "fromMicros"),
                 Panics::Never,
             ),
             LibraryFunction::DurationFromNanos => (
-                Timed::Made(Runtime::RustDuration, "fromNanos"),
+                Called::Made(Runtime::RustDuration, "fromNanos"),
                 Panics::Never,
             ),
             LibraryFunction::DurationFromSecsF64 => (
-                Timed::Made(Runtime::RustDuration, "fromSecsF64"),
+                Called::Made(Runtime::RustDuration, "fromSecsF64"),
                 Panics::May,
             ),
             LibraryFunction::DurationFromSecsF32 => (
-                Timed::Made(Runtime::RustDuration, "fromSecsF32"),
+                Called::Made(Runtime::RustDuration, "fromSecsF32"),
                 Panics::May,
             ),
             LibraryFunction::DurationTryFromSecsF64 => (
-                Timed::Made(Runtime::RustDuration, "tryFromSecsF64"),
+                Called::Made(Runtime::RustDuration, "tryFromSecsF64"),
                 Panics::Never,
             ),
             LibraryFunction::DurationTryFromSecsF32 => (
-                Timed::Made(Runtime::RustDuration, "tryFromSecsF32"),
+                Called::Made(Runtime::RustDuration, "tryFromSecsF32"),
                 Panics::Never,
             ),
-            LibraryFunction::InstantNow => (Timed::Made(Runtime::Instant, "now"), Panics::May),
+            LibraryFunction::InstantNow => (Called::Made(Runtime::Instant, "now"), Panics::May),
             LibraryFunction::SystemTimeNow => {
-                (Timed::Made(Runtime::SystemTime, "now"), Panics::May)
+                (Called::Made(Runtime::SystemTime, "now"), Panics::May)
             }
-            LibraryFunction::DurationIsZero => (Timed::Method("isZero"), Panics::Never),
-            LibraryFunction::DurationSubsecMicros => (Timed::Method("subsecMicros"), Panics::Never),
-            LibraryFunction::DurationSubsecNanos => (Timed::Method("subsecNanos"), Panics::Never),
-            LibraryFunction::DurationAsMicros => (Timed::Method("asMicros"), Panics::Never),
-            LibraryFunction::DurationAsNanos => (Timed::Method("asNanos"), Panics::Never),
-            LibraryFunction::DurationAsSecsF64 => (Timed::Method("asSecsF64"), Panics::Never),
-            LibraryFunction::DurationAsSecsF32 => (Timed::Method("asSecsF32"), Panics::Never),
-            LibraryFunction::DurationAbsDiff => (Timed::Method("absDiff"), Panics::Never),
-            LibraryFunction::DurationCheckedAdd => (Timed::Method("checkedAdd"), Panics::Never),
-            LibraryFunction::DurationCheckedSub => (Timed::Method("checkedSub"), Panics::Never),
-            LibraryFunction::DurationCheckedMul => (Timed::Method("checkedMul"), Panics::Never),
-            LibraryFunction::DurationCheckedDiv => (Timed::Method("checkedDiv"), Panics::Never),
+            LibraryFunction::DurationIsZero => (Called::Method("isZero"), Panics::Never),
+            LibraryFunction::DurationSubsecMicros => {
+                (Called::Method("subsecMicros"), Panics::Never)
+            }
+            LibraryFunction::DurationSubsecNanos => (Called::Method("subsecNanos"), Panics::Never),
+            LibraryFunction::DurationAsMicros => (Called::Method("asMicros"), Panics::Never),
+            LibraryFunction::DurationAsNanos => (Called::Method("asNanos"), Panics::Never),
+            LibraryFunction::DurationAsSecsF64 => (Called::Method("asSecsF64"), Panics::Never),
+            LibraryFunction::DurationAsSecsF32 => (Called::Method("asSecsF32"), Panics::Never),
+            LibraryFunction::DurationAbsDiff => (Called::Method("absDiff"), Panics::Never),
+            LibraryFunction::DurationCheckedAdd => (Called::Method("checkedAdd"), Panics::Never),
+            LibraryFunction::DurationCheckedSub => (Called::Method("checkedSub"), Panics::Never),
+            LibraryFunction::DurationCheckedMul => (Called::Method("checkedMul"), Panics::Never),
+            LibraryFunction::DurationCheckedDiv => (Called::Method("checkedDiv"), Panics::Never),
             LibraryFunction::DurationSaturatingAdd => {
-                (Timed::Method("saturatingAdd"), Panics::Never)
+                (Called::Method("saturatingAdd"), Panics::Never)
             }
             LibraryFunction::DurationSaturatingSub => {
-                (Timed::Method("saturatingSub"), Panics::Never)
+                (Called::Method("saturatingSub"), Panics::Never)
             }
             LibraryFunction::DurationSaturatingMul => {
-                (Timed::Method("saturatingMul"), Panics::Never)
+                (Called::Method("saturatingMul"), Panics::Never)
             }
-            LibraryFunction::DurationMulF64 => (Timed::Method("mulF64"), Panics::May),
-            LibraryFunction::DurationDivF64 => (Timed::Method("divF64"), Panics::May),
+            LibraryFunction::DurationMulF64 => (Called::Method("mulF64"), Panics::May),
+            LibraryFunction::DurationDivF64 => (Called::Method("divF64"), Panics::May),
             LibraryFunction::DurationDivDurationF64 => {
-                (Timed::Method("divDurationF64"), Panics::Never)
+                (Called::Method("divDurationF64"), Panics::Never)
             }
-            LibraryFunction::InstantElapsed => (Timed::Method("elapsed"), Panics::May),
+            LibraryFunction::InstantElapsed => (Called::Method("elapsed"), Panics::May),
             LibraryFunction::InstantDurationSince => {
-                (Timed::Method("durationSince"), Panics::Never)
+                (Called::Method("durationSince"), Panics::Never)
             }
             LibraryFunction::InstantCheckedDurationSince => {
-                (Timed::Method("checkedDurationSince"), Panics::Never)
+                (Called::Method("checkedDurationSince"), Panics::Never)
             }
             LibraryFunction::InstantSaturatingDurationSince => {
-                (Timed::Method("saturatingDurationSince"), Panics::Never)
+                (Called::Method("saturatingDurationSince"), Panics::Never)
             }
-            LibraryFunction::InstantCheckedAdd => (Timed::Method("checkedAdd"), Panics::Never),
-            LibraryFunction::InstantCheckedSub => (Timed::Method("checkedSub"), Panics::Never),
+            LibraryFunction::InstantCheckedAdd => (Called::Method("checkedAdd"), Panics::Never),
+            LibraryFunction::InstantCheckedSub => (Called::Method("checkedSub"), Panics::Never),
             LibraryFunction::SystemTimeDurationSince => {
-                (Timed::Method("durationSince"), Panics::Never)
+                (Called::Method("durationSince"), Panics::Never)
             }
-            LibraryFunction::SystemTimeElapsed => (Timed::Method("elapsed"), Panics::May),
-            LibraryFunction::SystemTimeCheckedAdd => (Timed::Method("checkedAdd"), Panics::Never),
-            LibraryFunction::SystemTimeCheckedSub => (Timed::Method("checkedSub"), Panics::Never),
-            LibraryFunction::SystemTimeErrorDuration => (Timed::Method("duration"), Panics::Never),
+            LibraryFunction::SystemTimeElapsed => (Called::Method("elapsed"), Panics::May),
+            LibraryFunction::SystemTimeCheckedAdd => (Called::Method("checkedAdd"), Panics::Never),
+            LibraryFunction::SystemTimeCheckedSub => (Called::Method("checkedSub"), Panics::Never),
+            LibraryFunction::SystemTimeErrorDuration => (Called::Method("duration"), Panics::Never),
             LibraryFunction::ArcNew
             | LibraryFunction::ArcStrongCount
             | LibraryFunction::ArcWeakCount
@@ -129,10 +167,8 @@ impl<'ir> Lowering<'ir, '_> {
             | LibraryFunction::OptionUnwrapUnchecked
             | LibraryFunction::OptionInspect
             | LibraryFunction::OptionAnd
-            | LibraryFunction::OptionTranspose
             | LibraryFunction::ResultIsOkAnd
             | LibraryFunction::ResultIsErrAnd
-            | LibraryFunction::ResultAsRef
             | LibraryFunction::ResultMapOr
             | LibraryFunction::ResultMapOrElse
             | LibraryFunction::ResultInspect
@@ -142,14 +178,8 @@ impl<'ir> Lowering<'ir, '_> {
             | LibraryFunction::ResultUnwrapUnchecked
             | LibraryFunction::ResultUnwrapErrUnchecked
             | LibraryFunction::ResultUnwrapOrElse
-            | LibraryFunction::ResultIter
-            | LibraryFunction::ResultTranspose
             | LibraryFunction::ResultFlatten
             | LibraryFunction::ResultCopied
-            | LibraryFunction::CmpMaxBy
-            | LibraryFunction::CmpMinBy
-            | LibraryFunction::CmpMaxByKey
-            | LibraryFunction::CmpMinByKey
             | LibraryFunction::StringWithCapacity
             | LibraryFunction::StringFromUtf8
             | LibraryFunction::StringFromUtf8Lossy
@@ -228,6 +258,78 @@ impl<'ir> Lowering<'ir, '_> {
                 );
             }
         };
-        self.time_call(timed, panics, arguments, span, out)
+        self.runtime_call(called, panics, arguments, span, out)
+    }
+
+    pub(super) fn runtime_call(
+        &mut self,
+        called: Called,
+        panics: Panics,
+        arguments: &'ir [Expression],
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        self.refuse_owning(arguments, span)?;
+        let mut values = self.operands(arguments.iter(), out)?.into_iter();
+        let call = match called {
+            Called::Made(runtime, name) => runtime.value().member(name).call(values.collect()),
+            Called::Method(name) => {
+                let Some(receiver) = values.next() else {
+                    self.module.error(
+                        span,
+                        "rydshift: a method of the runtime's without its receiver",
+                    );
+                    return None;
+                };
+                receiver.member(name).call(values.collect())
+            }
+        };
+        Some(match panics {
+            Panics::May => call.tried(),
+            Panics::Never => call,
+        })
+    }
+
+    /// `max_by_key` or `min_by_key`, by the runtime's `Cmp`, handed the `PartialOrd` its `<` of
+    /// two keys is.
+    fn chosen_by_key(
+        &mut self,
+        name: &'static str,
+        call: &'ir Call,
+        arguments: &'ir [Expression],
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        self.refuse_owning(arguments, span)?;
+        let Some(proof) = call
+            .proofs
+            .iter()
+            .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::PartialOrd))
+        else {
+            self.module.error(
+                span,
+                "rydshift: a choice by a key without the key's `PartialOrd`",
+            );
+            return None;
+        };
+        let witness = self.module.witness_type(proof, span)?;
+        let mut values = self.operands(arguments.iter(), out)?;
+        values.push(SwiftExpression::Metatype(witness));
+        Some(Runtime::Cmp.value().member(name).call(values).tried())
+    }
+
+    /// Nothing where no argument is a closure that owns a value with a destructor, which the
+    /// runtime's functions take only as plain Swift closures.
+    pub(super) fn refuse_owning(&self, arguments: &[Expression], span: SpanId) -> Option<()> {
+        let owning = arguments.iter().any(|argument| {
+            matches!(&argument.ty, Type::Function { captures, .. } if self.module.owns(captures))
+        });
+        if owning {
+            return self.module.unsupported(
+                Some(span),
+                "a closure that owns a value with a destructor handed to the standard library",
+            );
+        }
+        Some(())
     }
 }

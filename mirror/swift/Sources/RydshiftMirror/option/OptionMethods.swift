@@ -99,6 +99,16 @@ extension Optional {
         self ?? nil
     }
 
+    /// `Option::transpose`: `Some(Ok(x))` is `Ok(Some(x))`, `Some(Err(e))` is `Err(e)`, and
+    /// `None` is `Ok(None)`.
+    public func transpose<Held, Failure>() -> RustResult<Held?, Failure> where Wrapped == RustResult<Held, Failure> {
+        switch self {
+        case .ok(let held)?: .ok(held)
+        case .err(let failure)?: .err(failure)
+        case nil: .ok(nil)
+        }
+    }
+
     public func unzip<Left, Right>() -> (Left?, Right?) where Wrapped == (Left, Right) {
         guard let (left, right) = self else { return (nil, nil) }
         return (left, right)

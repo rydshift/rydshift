@@ -102,6 +102,86 @@ public final class Vec<T> {
         return elements.remove(at: Swift.Int(index))
     }
 
+    /// `Vec::retain`: each element tested in order, those rejected removed. A panic of `keep`
+    /// leaves the element it was testing and those after it, behind those it kept.
+    public func retain(_ keep: (T) throws(Panic) -> Swift.Bool) throws(Panic) {
+        var kept = 0
+        var tested = 0
+        defer { elements.removeSubrange(kept..<tested) }
+        while tested < elements.count {
+            let element = elements[tested]
+            let keeps = try keep(element)
+            if keeps {
+                if kept != tested { elements[kept] = element }
+                kept += 1
+            }
+            tested += 1
+        }
+    }
+
+    /// `Vec::retain_mut`: `retain`, each element handed as a reference to its place, which `keep`
+    /// may change before it decides.
+    public func retainMut(_ keep: (MutRef<T>) throws(Panic) -> Swift.Bool) throws(Panic) {
+        var kept = 0
+        var tested = 0
+        defer { elements.removeSubrange(kept..<tested) }
+        while tested < elements.count {
+            let place = tested
+            let keeps = try keep(MutRef(get: { self.elements[place] }, set: { self.elements[place] = $0 }))
+            if keeps {
+                if kept != tested { elements[kept] = elements[tested] }
+                kept += 1
+            }
+            tested += 1
+        }
+    }
+
+    /// `Vec::dedup`: each element compared, `eq`, with the last one kept before it, and removed
+    /// where they are equal, as `dedup_by` compares.
+    public func dedup<Equal: PartialEqWitness>(_ equal: Equal.Type) throws(Panic)
+    where Equal.Value == T, Equal.Other == T {
+        try dedupBy { (current: T, previous: T) throws(Panic) in try Equal.eq(current, previous) }
+    }
+
+    /// `Vec::dedup_by_key`: the key of each element, then of the last one kept, compared by `eq`.
+    /// Each element is handed to `key` as a reference to its place.
+    public func dedupByKey<K, Equal: PartialEqWitness>(
+        _ key: (MutRef<T>) throws(Panic) -> K, _ equal: Equal.Type
+    ) throws(Panic) where Equal.Value == K, Equal.Other == K {
+        try dedupPlaces { (current: MutRef<T>, previous: MutRef<T>) throws(Panic) in
+            let currentKey = try key(current)
+            return try Equal.eq(currentKey, try key(previous))
+        }
+    }
+
+    /// `dedup_by` of values, where a reference to one is the value.
+    func dedupBy(_ sameBucket: (T, T) throws(Panic) -> Swift.Bool) throws(Panic) {
+        try dedupPlaces { (current: MutRef<T>, previous: MutRef<T>) throws(Panic) in
+            try sameBucket(current.value, previous.value)
+        }
+    }
+
+    /// `Vec::dedup_by`: each element, and the last one kept before it, handed to `sameBucket` as
+    /// references to their places, and the first removed where it says so. A panic of
+    /// `sameBucket` leaves the element it was handed and those after it, behind those kept.
+    func dedupPlaces(_ sameBucket: (MutRef<T>, MutRef<T>) throws(Panic) -> Swift.Bool) throws(Panic) {
+        guard elements.count > 1 else { return }
+        var written = 1
+        var read = 1
+        defer { elements.removeSubrange(written..<read) }
+        while read < elements.count {
+            let (current, previous) = (read, written - 1)
+            let same = try sameBucket(
+                MutRef(get: { self.elements[current] }, set: { self.elements[current] = $0 }),
+                MutRef(get: { self.elements[previous] }, set: { self.elements[previous] = $0 }))
+            if !same {
+                if written != read { elements[written] = elements[read] }
+                written += 1
+            }
+            read += 1
+        }
+    }
+
     /// `Vec::truncate`.
     public func truncate(_ length: Swift.UInt) {
         if length < len {

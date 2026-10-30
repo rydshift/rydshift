@@ -138,14 +138,7 @@ impl<'ir> Lowering<'ir, '_> {
                 self.iterator_of(receiver, &held.ty, &call.proofs, span)?
             }
             OptionResultFunction::ResultIntoIter => {
-                let Type::Std(StdType::Result, parts) = held.ty.peel_references() else {
-                    self.module
-                        .error(span, "rydshift: `into_iter` of a result of no result");
-                    return None;
-                };
-                let ok = receiver.member("ok").call(Vec::new());
-                let option = Type::Std(StdType::Option, parts.iter().take(1).cloned().collect());
-                self.iterator_of(ok, &option, &call.proofs, span)?
+                self.result_items(receiver, &held.ty, call, span)?
             }
             OptionResultFunction::ResultUnwrap => method("unwrap", vec![debug()?], Panics::May),
             OptionResultFunction::ResultExpect => {
@@ -210,6 +203,25 @@ impl<'ir> Lowering<'ir, '_> {
                 SwiftExpression::Name(name).member("str"),
             ))],
         }]))
+    }
+
+    /// An iterator of what `Ok` holds of `result`, of `ty`: its `iter`, and its `into_iter`,
+    /// which are one where a borrow is what it borrows.
+    pub(super) fn result_items(
+        &mut self,
+        result: SwiftExpression,
+        ty: &Type,
+        call: &'ir Call,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let Type::Std(StdType::Result, parts) = ty.peel_references() else {
+            self.module
+                .error(span, "rydshift: an iterator of a result of no result");
+            return None;
+        };
+        let ok = result.member("ok").call(Vec::new());
+        let option = Type::Std(StdType::Option, parts.iter().take(1).cloned().collect());
+        self.iterator_of(ok, &option, &call.proofs, span)
     }
 }
 

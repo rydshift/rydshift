@@ -1,14 +1,16 @@
 //! `Vec`, and what `vec!` is made of.
 
-use rydshift_ir::call::Call;
+use rydshift_ir::call::{Call, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::vec::VecFunction;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::types::changed_in_place;
 
 impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn vec_call(
@@ -145,11 +147,62 @@ impl<'ir> Lowering<'ir, '_> {
                     .call(vec![value, count, SwiftExpression::Metatype(witness)])
                     .tried()
             }
-            VecFunction::AsSlice
-            | VecFunction::SwapRemove
-            | VecFunction::Dedup
-            | VecFunction::DedupByKey
-            | VecFunction::Retain
+            // A shared borrow of a vector as a slice is a view of its elements.
+            VecFunction::AsSlice => {
+                SwiftExpression::Whole(Box::new(receiver()?.member("elements")))
+            }
+            // An element an object of the runtime's is what a `&mut` of it is.
+            VecFunction::RetainMut => {
+                self.refuse_owning(arguments, span)?;
+                let changed = arguments.first().is_some_and(|vector| {
+                    matches!(vector.ty.peel_references(), Type::Std(StdType::Vec, elements)
+                        if elements.first().is_some_and(changed_in_place))
+                });
+                let vector = receiver()?;
+                let method = if changed { "retain" } else { "retainMut" };
+                vector.member(method).call(values.collect()).tried()
+            }
+            VecFunction::Dedup | VecFunction::DedupByKey => {
+                self.refuse_owning(arguments, span)?;
+                // The runtime hands `dedup_by_key`'s closure a `MutRef` of each element's place.
+                let objects = arguments.first().is_some_and(|vector| {
+                    matches!(vector.ty.peel_references(), Type::Std(StdType::Vec, elements)
+                        if elements.first().is_some_and(changed_in_place))
+                });
+                if function == VecFunction::DedupByKey && objects {
+                    return self.module.unsupported(
+                        Some(span),
+                        "`dedup_by_key` of a vector of the runtime's objects",
+                    );
+                }
+                let Some(proof) = call
+                    .proofs
+                    .iter()
+                    .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::PartialEq))
+                else {
+                    self.module.error(
+                        span,
+                        "rydshift: a dedup without the `PartialEq` it compares by",
+                    );
+                    return None;
+                };
+                let witness = self.module.witness_type(proof, span)?;
+                let vector = receiver()?;
+                let method = if function == VecFunction::Dedup {
+                    "dedup"
+                } else {
+                    "dedupByKey"
+                };
+                let mut handed: Vec<SwiftExpression> = values.collect();
+                handed.push(SwiftExpression::Metatype(witness));
+                vector.member(method).call(handed).tried()
+            }
+            VecFunction::Retain => {
+                self.refuse_owning(arguments, span)?;
+                let vector = receiver()?;
+                vector.member("retain").call(values.collect()).tried()
+            }
+            VecFunction::SwapRemove
             | VecFunction::Drain
             | VecFunction::Splice
             | VecFunction::Extend
@@ -157,7 +210,6 @@ impl<'ir> Lowering<'ir, '_> {
             | VecFunction::SplitOff
             | VecFunction::Resize
             | VecFunction::ResizeWith
-            | VecFunction::RetainMut
             | VecFunction::DedupBy => {
                 return self.module.unsupported(
                     Some(span),

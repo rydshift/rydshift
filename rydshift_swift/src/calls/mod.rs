@@ -124,7 +124,7 @@ impl<'ir> Lowering<'ir, '_> {
             StdItem::Range(function) => {
                 self.range_call(function, arguments, &expression.ty, span, out)
             }
-            StdItem::Library(function) => self.library_call(function, arguments, span, out),
+            StdItem::Library(function) => self.library_call(function, call, arguments, span, out),
             StdItem::Duration(function) => self.duration_call(function, arguments, span, out),
             StdItem::CollectionMethod(method) => {
                 self.collection_method(method, call, arguments, &expression.ty, span, out)
