@@ -1,12 +1,16 @@
 //! Ranges of integers, which are the runtime's, and their own iterators.
 
 use rydshift_ir::expression::Expression;
+use rydshift_ir::operator::Overflow;
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::range::RangeFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
+use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::types::stepped;
 
 impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn range_call(
@@ -34,6 +38,18 @@ impl<'ir> Lowering<'ir, '_> {
             RangeFunction::IntoInner => {
                 let range = self.spill(first, out);
                 SwiftExpression::Tuple(vec![range.clone().member("start"), range.member("end")])
+            }
+            // `start..` steps on as the program checks overflow, as `Step::forward` inherits it.
+            RangeFunction::From
+                if let Type::Std(StdType::RangeFrom, bounds) = output
+                    && bounds.first().is_some_and(stepped) =>
+            {
+                let checks = match self.overflow() {
+                    Overflow::Checked => "checked",
+                    Overflow::Wrapping | Overflow::Unchecked => "wrapping",
+                };
+                SwiftExpression::TypeName(self.ty(output, span)?)
+                    .call(vec![first, Runtime::OverflowChecks.value().member(checks)])
             }
             RangeFunction::From | RangeFunction::To | RangeFunction::ToInclusive => {
                 return self.module.unsupported(

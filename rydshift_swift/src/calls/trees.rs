@@ -3,7 +3,6 @@
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
-use rydshift_ir::layout::{ArgumentLayout, LayoutSite};
 use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
 use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -11,10 +10,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
-use crate::runtime::Runtime;
-use crate::swift::{
-    Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
-};
+use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
 
 /// Which of the three a call is of.
@@ -43,72 +39,6 @@ impl<'ir> Lowering<'ir, '_> {
             .into_iter()
             .next()?;
         Some(SwiftExpression::Metatype(witness))
-    }
-
-    /// The layout a tree sorts the values it is built from by.
-    pub(super) fn sort_layout(
-        &self,
-        layouts: Option<LayoutSite>,
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
-        let Some(site) = layouts else {
-            self.module.error(
-                span,
-                "rydshift: a tree built without the layout it sorts by",
-            );
-            return None;
-        };
-        let Some(handed) = self
-            .module
-            .context
-            .krate
-            .layouts_of(site.krate)
-            .and_then(|layouts| layouts.site(site.index))
-        else {
-            self.module
-                .error(span, "rydshift: a site of layouts its crate does not have");
-            return None;
-        };
-        let layout = match handed.first() {
-            Some(ArgumentLayout::Known(layout)) => layout,
-            Some(ArgumentLayout::Need(_) | ArgumentLayout::Unknown) => {
-                return self.module.unsupported(
-                    Some(span),
-                    "a tree built in generic code, which is handed the layout it sorts by",
-                );
-            }
-            None => {
-                self.module.error(
-                    span,
-                    "rydshift: a tree built without the layout it sorts by",
-                );
-                return None;
-            }
-        };
-        let flag = |value: bool| SwiftExpression::Literal(Literal::Bool(value));
-        Some(SwiftExpression::Call {
-            callee: Box::new(Runtime::SortLayout.value()),
-            arguments: vec![
-                Argument {
-                    label: Some("size".to_owned()),
-                    value: SwiftExpression::Typed {
-                        literal: Literal::Integer {
-                            magnitude: u128::from(layout.size),
-                            negative: false,
-                        },
-                        ty: SwiftType::named("Swift", &["Int"]),
-                    },
-                },
-                Argument {
-                    label: Some("copy".to_owned()),
-                    value: flag(layout.copy),
-                },
-                Argument {
-                    label: Some("freeze".to_owned()),
-                    value: flag(layout.freeze),
-                },
-            ],
-        })
     }
 
     pub(super) fn ordered_method(

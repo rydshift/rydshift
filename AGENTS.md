@@ -155,8 +155,9 @@ code in the parity suite and the vanilla playground.
   elements, a loop over the integers of a range the runtime's `Integer` steps, or one over what
   an iterator's `next` gives: the impl's of an iterator of the crate's or a bound's, and
   otherwise the runtime's. Every iterator of the standard library is the runtime's `Iter` of its
-  items (`Peekable` its own class, and an integer range the runtime's `RustRange`, which is its
-  own iterator), an object, so a `&mut` of one is the iterator; each adapter and consumer is a
+  items (`Peekable` its own class, and an integer range the runtime's `RustRange`, and `start..`
+  its `RustRangeFrom`, which steps on as the crate checks overflow, each its own iterator), an
+  object, so a `&mut` of one is the iterator; each adapter and consumer is a
   method of it (`calls/iterators/`). An iterator of the crate's, or one a bound hands in, is
   stepped by its witness of the runtime's `IteratorWitness` where the standard library holds it
   (`Stepped`, and `Borrowed` behind a `&mut`), a `&mut` of a standard one that a method takes by
@@ -165,7 +166,11 @@ code in the parity suite and the vanilla playground.
   library's types (`collect.rs`). A shared borrow of a slice is a Swift
   `ArraySlice` of what it borrows, which counts from where it begins, so the runtime's `Slices`
   reads it by position and slices it at a range as Rust's `Index` checks one
-  (`calls/indexing.rs`); a mutable one is not translated yet. A type's drop glue (`drops.rs`) is its `_drop`
+  (`calls/indexing.rs`); a mutable one is not translated yet, but for what a sort is handed: the
+  elements of the vector or the array it borrows, in place, which the runtime's `Sorts` sorts by
+  the layout of what they are (`calls/sorts.rs`). A `&mut` of a value that is not changed in place
+  is formatted, compared and hashed by its value's impls, through the runtime's `MutRef`'s
+  witnesses. A type's drop glue (`drops.rs`) is its `_drop`
   for a struct or an enum, its destructor then its fields, and each part's for a tuple, an array
   or a collection, the rest running as a panic unwinds once one panics. A local with glue
   (`body/owned.rs`) owns what follows it in its scope: a `do throws(Panic)` whose `catch` drops

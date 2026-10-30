@@ -21,6 +21,16 @@ public protocol RustStep: Comparable {
     static var rangeAccess: Access { get }
     /// The value `index` steps on from `start`, which a range read by position holds.
     static func offset(_ start: Self, _ index: Swift.UInt) -> Self
+    /// `Step::forward`: `count` steps on from `start`, where passing the type's last value panics,
+    /// as an integer's does only under `checks`, wrapping otherwise.
+    static func forward(_ start: Self, _ count: Swift.UInt, _ checks: OverflowChecks) throws(Panic) -> Self
+}
+
+/// Whether the program checks integer overflow: what a function of the standard library marked
+/// `#[rustc_inherit_overflow_checks]` does as the code that calls it does.
+public enum OverflowChecks: Sendable {
+    case checked
+    case wrapping
 }
 
 extension RustStep where Self: FixedWidthInteger {
@@ -75,6 +85,14 @@ extension RustStep where Self: FixedWidthInteger {
     @inlinable
     public static func offset(_ start: Self, _ index: Swift.UInt) -> Self {
         Self(truncatingIfNeeded: Magnitude(truncatingIfNeeded: start) &+ Magnitude(truncatingIfNeeded: index))
+    }
+
+    /// `start.wrapping_add(n as Self)`, after `Self::MAX + 1` where it overflows.
+    public static func forward(_ start: Self, _ count: Swift.UInt, _ checks: OverflowChecks) throws(Panic) -> Self {
+        if checks == .checked && forwardChecked(start, count) == nil {
+            try Panics.raise("attempt to add with overflow")
+        }
+        return start &+ Self(truncatingIfNeeded: count)
     }
 }
 
@@ -153,6 +171,16 @@ extension Unicode.Scalar: RustStep {
     }
 
     public static var rangeAccess: Access { .sequential }
+
+    /// `Step::forward`'s default, which panics past `char::MAX` whatever the program checks.
+    public static func forward(_ start: Unicode.Scalar, _ count: Swift.UInt, _ checks: OverflowChecks) throws(Panic)
+        -> Unicode.Scalar
+    {
+        guard let reached = forwardChecked(start, count) else {
+            try Panics.raise("overflow in `Step::forward`")
+        }
+        return reached
+    }
 
     public static func offset(_ start: Unicode.Scalar, _ index: Swift.UInt) -> Unicode.Scalar {
         forwardChecked(start, index) ?? start

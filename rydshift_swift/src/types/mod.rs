@@ -160,7 +160,9 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
             pointee: Box::new(element.clone()),
         }),
         StdType::Chars | StdType::CharToLowercase | StdType::CharToUppercase => Some(Type::Char),
-        StdType::Range | StdType::RangeInclusive => first.filter(|bound| stepped(bound)).cloned(),
+        StdType::Range | StdType::RangeInclusive | StdType::RangeFrom => {
+            first.filter(|bound| stepped(bound)).cloned()
+        }
         // A map's iterators borrow or give up its keys and values, which a borrow of is the
         // value it borrows.
         StdType::HashMapIter | StdType::HashMapIntoIter | StdType::BTreeMapRange => {
@@ -173,7 +175,6 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::String
         | StdType::Vec
         | StdType::OptionIter
-        | StdType::RangeFrom
         | StdType::Box
         | StdType::Rc
         | StdType::Weak

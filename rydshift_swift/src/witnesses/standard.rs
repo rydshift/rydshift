@@ -76,9 +76,30 @@ impl SwiftCodegen<'_> {
                     let referred = proof
                         .nested
                         .first()
-                        .filter(|inner| inner.trait_ref.self_ty == **pointee)
-                        .unwrap_or(proof);
-                    return self.standard_witness(witnessed, pointee, referred, span);
+                        .filter(|inner| inner.trait_ref.self_ty == **pointee);
+                    let inner = match referred {
+                        Some(referred) => self.witness_type(referred, span)?,
+                        None => self.standard_witness(witnessed, pointee, proof, span)?,
+                    };
+                    // A `&mut` of a value that is not changed in place is a `MutRef` of it.
+                    if !*mutable || types::changed_in_place(pointee) {
+                        return Some(inner);
+                    }
+                    match witnessed {
+                        Witnessed::Format(FmtTrait::Debug | FmtTrait::Display)
+                        | Witnessed::PartialEq
+                        | Witnessed::PartialOrd
+                        | Witnessed::Ord
+                        | Witnessed::Hash => runtime_type(
+                            Runtime::MutRef,
+                            vec![self.swift_type(pointee, Some(span))?],
+                        )
+                        .member(name, vec![inner]),
+                        Witnessed::Format(_)
+                        | Witnessed::Clone
+                        | Witnessed::Copy
+                        | Witnessed::Hasher => return unsupported(),
+                    }
                 }
                 // A shared reference is copied by Swift's copy of it.
                 Witnessed::Clone | Witnessed::Copy => {
@@ -138,15 +159,13 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Vec, _) => match witnessed {
                 Witnessed::Clone
                 | Witnessed::PartialEq
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
                 | Witnessed::Hash
                 | Witnessed::Format(FmtTrait::Debug) => self
                     .swift_type(ty, Some(span))?
                     .member(sequence_witness(witnessed, proof), vec![nested(0)?]),
-                Witnessed::Format(_)
-                | Witnessed::Copy
-                | Witnessed::PartialOrd
-                | Witnessed::Ord
-                | Witnessed::Hasher => {
+                Witnessed::Format(_) | Witnessed::Copy | Witnessed::Hasher => {
                     return unsupported();
                 }
             },
@@ -253,17 +272,16 @@ impl SwiftCodegen<'_> {
                 }
             },
             Type::Slice(element) => match witnessed {
-                Witnessed::Format(FmtTrait::Debug) | Witnessed::PartialEq | Witnessed::Hash => {
-                    Runtime::Slices
-                        .ty(vec![self.swift_type(element, Some(span))?])
-                        .member(sequence_witness(witnessed, proof), vec![nested(0)?])
-                }
-                Witnessed::Format(_)
-                | Witnessed::Clone
-                | Witnessed::Copy
+                Witnessed::Format(FmtTrait::Debug)
+                | Witnessed::PartialEq
                 | Witnessed::PartialOrd
                 | Witnessed::Ord
-                | Witnessed::Hasher => return unsupported(),
+                | Witnessed::Hash => Runtime::Slices
+                    .ty(vec![self.swift_type(element, Some(span))?])
+                    .member(sequence_witness(witnessed, proof), vec![nested(0)?]),
+                Witnessed::Format(_) | Witnessed::Clone | Witnessed::Copy | Witnessed::Hasher => {
+                    return unsupported();
+                }
             },
             Type::Array { element, .. } => match witnessed {
                 Witnessed::Format(FmtTrait::Debug)

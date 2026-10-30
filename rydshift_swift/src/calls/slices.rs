@@ -6,6 +6,7 @@ use rydshift_ir::std_item::slice::SliceFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::sorts::Sorting;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
@@ -65,15 +66,24 @@ impl<'ir> Lowering<'ir, '_> {
                 values.push(SwiftExpression::Metatype(witness));
                 Some(slices.member("contains").call(values).tried())
             }
+            SliceFunction::Sort => self.slice_sort(Sorting::Sort, call, arguments, span, out),
+            SliceFunction::SortBy => self.slice_sort(Sorting::SortBy, call, arguments, span, out),
+            SliceFunction::SortByKey => {
+                self.slice_sort(Sorting::SortByKey, call, arguments, span, out)
+            }
+            SliceFunction::SortUnstable => {
+                self.slice_sort(Sorting::SortUnstable, call, arguments, span, out)
+            }
+            SliceFunction::SortUnstableBy => {
+                self.slice_sort(Sorting::SortUnstableBy, call, arguments, span, out)
+            }
+            SliceFunction::SortUnstableByKey => {
+                self.slice_sort(Sorting::SortUnstableByKey, call, arguments, span, out)
+            }
             SliceFunction::Get
             | SliceFunction::SplitAtMut
             | SliceFunction::SplitAt
             | SliceFunction::IterMut
-            | SliceFunction::Sort
-            | SliceFunction::SortBy
-            | SliceFunction::SortByKey
-            | SliceFunction::SortUnstable
-            | SliceFunction::SortUnstableBy
             | SliceFunction::BinarySearchBy
             | SliceFunction::RotateLeft
             | SliceFunction::BinarySearch
@@ -91,7 +101,6 @@ impl<'ir> Lowering<'ir, '_> {
             | SliceFunction::CloneFromSlice
             | SliceFunction::StartsWith
             | SliceFunction::EndsWith
-            | SliceFunction::SortUnstableByKey
             | SliceFunction::BinarySearchByKey
             | SliceFunction::SplitFirstMut
             | SliceFunction::SplitLastMut

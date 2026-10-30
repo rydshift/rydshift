@@ -224,6 +224,12 @@ impl SwiftCodegen<'_> {
             {
                 Runtime::RustRange.ty(vec![self.swift_type(bound, span)?])
             }
+            Type::Std(StdType::RangeFrom, arguments)
+                if let [bound] = arguments.as_slice()
+                    && stepped(bound) =>
+            {
+                Runtime::RustRangeFrom.ty(vec![self.swift_type(bound, span)?])
+            }
             Type::Std(StdType::RangeInclusive, arguments)
                 if let [bound] = arguments.as_slice()
                     && stepped(bound) =>

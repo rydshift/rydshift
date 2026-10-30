@@ -19,6 +19,7 @@ mod options;
 mod panic;
 mod ranges;
 mod slices;
+mod sorts;
 mod strings;
 mod time;
 mod traits;
