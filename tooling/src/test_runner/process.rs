@@ -16,7 +16,8 @@ use super::landed::Landed;
 pub(super) const RUN_TIMEOUT: Duration = Duration::from_secs(30);
 pub(super) const TOOL_TIMEOUT: Duration = Duration::from_secs(300);
 /// A build of a package runs cargo once for the analysis and once more for each island, each
-/// optimized, while the suite's other builds share the machine.
+/// optimized, and a back end's check compiles the whole output, while the suite's other builds
+/// share the machine.
 pub(super) const BUILD_TIMEOUT: Duration = Duration::from_secs(900);
 
 pub(super) struct ProcessOutput {
