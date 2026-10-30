@@ -38,6 +38,7 @@ use rydshift_ir::std_item::hint::HintFunction;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
 use rydshift_ir::std_item::ownership::Drops;
+use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::std_item::{StdItem, StdTrait, StdType};
 use rydshift_ir::types::Type;
 
@@ -256,7 +257,7 @@ fn drops_given_up(item: StdItem) -> bool {
                 | IterFunction::CollectVec
                 | IterFunction::CollectOptionVec
                 | IterFunction::CollectResultVec
-        )
+        ) | StdItem::Vec(VecFunction::FromElem)
     )
 }
 

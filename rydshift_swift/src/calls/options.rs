@@ -1,18 +1,20 @@
 //! The methods of `Option` and `Result`, and `bool::then`: each a method of the runtime's on the
 //! value, or on a `&mut` of an option for those that change it in place.
 
-use rydshift_ir::call::Call;
+use rydshift_ir::call::{Call, Proof, ProofSource, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use crate::body::Lowering;
 use crate::calls::proof_of;
-use crate::swift::{Expression as SwiftExpression, Statement};
-use crate::types::changed_in_place;
+use crate::items::method_name;
+use crate::runtime::panic_type;
+use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
+use crate::types::{changed_in_place, substituted};
 
 /// Whether a method of the runtime's may panic, and so is tried.
 #[derive(Clone, Copy)]
@@ -21,7 +23,6 @@ enum Panics {
     May,
 }
 
-/// The proof among `proofs` of `by`.
 impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn option_result_call(
         &mut self,
@@ -124,7 +125,10 @@ impl<'ir> Lowering<'ir, '_> {
                 method("cloned", vec![witness(self, StdTrait::Clone)?], Panics::May)
             }
             OptionResultFunction::OptionAsDeref => {
-                self.dereferenced_payload(receiver, &held.ty, span)?
+                self.dereferenced_payload(receiver, &held.ty, &call.proofs, span)?
+            }
+            OptionResultFunction::OptionAsDerefMut => {
+                self.mutably_dereferenced_payload(receiver, &held.ty, span)?
             }
             OptionResultFunction::OptionTake => method("take", rest, Panics::Never),
             OptionResultFunction::OptionTakeIf => method("takeIf", rest, Panics::May),
@@ -173,8 +177,7 @@ impl<'ir> Lowering<'ir, '_> {
                 vec![witness(self, StdTrait::Default)?],
                 Panics::May,
             )?,
-            OptionResultFunction::OptionAsDerefMut
-            | OptionResultFunction::OptionIterMut
+            OptionResultFunction::OptionIterMut
             | OptionResultFunction::ResultAsMut
             | OptionResultFunction::ResultIterMut => {
                 return self.module.unsupported(
@@ -185,28 +188,189 @@ impl<'ir> Lowering<'ir, '_> {
         })
     }
 
-    /// `as_deref` of an option of `ty`: the text of the `String` it holds.
+    /// `as_deref` of `option`, of `ty`: an option of what its payload dereferences to, as the
+    /// payload's `Deref` does. A reference is what it refers to, a `String` its text and a vector
+    /// its elements; a box and an `Rc` hold their value; a type of the crate's dereferences
+    /// through its own impl, which `proofs` selects.
     fn dereferenced_payload(
-        &self,
+        &mut self,
         option: SwiftExpression,
         ty: &Type,
+        proofs: &[Proof],
         span: SpanId,
     ) -> Option<SwiftExpression> {
-        let Some(held @ Type::Std(StdType::String, _)) = payload(ty) else {
+        let refused = |lowering: &Self| {
+            lowering
+                .module
+                .unsupported(Some(span), "`as_deref` of an option of this type")
+        };
+        let Some(held) = payload(ty) else {
+            return refused(self);
+        };
+        let name = self.fresh("held");
+        let bound = SwiftExpression::Name(name.clone());
+        let (target, dereferenced, panics) = match held {
+            // A shared reference is the value, and a `&mut` of an object of the runtime's the
+            // object, either of which is what a shared one of it is.
+            Type::Reference { mutable: false, .. } => return Some(option),
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } if changed_in_place(pointee) => return Some(option),
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } => ((**pointee).clone(), bound.member("value"), Panics::Never),
+            Type::Std(StdType::String, _) => (Type::Str, bound.member("str"), Panics::Never),
+            Type::Std(StdType::Vec, elements) if let Some(element) = elements.first() => (
+                Type::Slice(Box::new(element.clone())),
+                SwiftExpression::Whole(Box::new(bound.member("elements"))),
+                Panics::Never,
+            ),
+            // A box of a function is the function's `Owning`, which holds no `value`.
+            Type::Std(StdType::Box | StdType::Rc, parts)
+                if let Some(inner) = parts.first()
+                    && !matches!(inner, Type::Function { .. }) =>
+            {
+                (inner.clone(), bound.member("value"), Panics::Never)
+            }
+            Type::Adt(..) => {
+                let (target, witness) = self.deref_impl(proofs, span)?;
+                let member = method_name("deref", TraitId::Std(StdTrait::Deref));
+                let called = SwiftExpression::TypeName(witness)
+                    .member(&member)
+                    .call(vec![bound])
+                    .tried();
+                (target, called, Panics::May)
+            }
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Std(..)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Host(_) => return refused(self),
+        };
+        let params = vec![(name, self.named_ty(held, span)?)];
+        let output = self.named_ty(&target, span)?;
+        let throws = match panics {
+            Panics::Never => None,
+            Panics::May => Some(panic_type()),
+        };
+        let mapped = option.member("map").call(vec![SwiftExpression::Closure {
+            params,
+            throws,
+            output,
+            body: vec![Statement::Return(Some(dereferenced))],
+        }]);
+        Some(match panics {
+            Panics::Never => mapped,
+            Panics::May => mapped.tried(),
+        })
+    }
+
+    /// The target of the crate's `Deref` impl among `proofs`, at the proof's types, and the
+    /// impl's witness.
+    fn deref_impl(&self, proofs: &[Proof], span: SpanId) -> Option<(Type, SwiftType)> {
+        let Some(proof) = proof_of(proofs, StdTrait::Deref) else {
+            self.module.error(
+                span,
+                "rydshift: a method of an option or a result without the impl it calls",
+            );
+            return None;
+        };
+        let ProofSource::Local(symbol) = &proof.source else {
             return self
                 .module
                 .unsupported(Some(span), "`as_deref` of an option of this type");
         };
-        let name = "held".to_owned();
-        let held_type = self.ty(held, span)?;
-        Some(option.member("map").call(vec![SwiftExpression::Closure {
-            params: vec![(name.clone(), held_type)],
-            throws: None,
-            output: self.ty(&Type::Str, span)?,
-            body: vec![Statement::Return(Some(
-                SwiftExpression::Name(name).member("str"),
-            ))],
-        }]))
+        let unavailable = "rydshift: the selected `Deref` impl is unavailable";
+        let Some(implementation) = self.module.context.index.implementation(*symbol) else {
+            self.module.error(span, unavailable);
+            return None;
+        };
+        let Some(target) = implementation
+            .associated_types
+            .iter()
+            .find(|associated| associated.id == AssociatedTypeId::Std(StdAssociatedType::Target))
+        else {
+            self.module.error(span, unavailable);
+            return None;
+        };
+        let target = substituted(
+            &target.ty,
+            &implementation.generics.params,
+            &proof.type_arguments,
+        );
+        Some((target, self.module.witness_type(proof, span)?))
+    }
+
+    /// `as_deref_mut` of `option`, a `&mut` of an option of `ty`: an option of a `&mut` of
+    /// what the box it holds holds, which is the object where that is one of the runtime's. A
+    /// box is an object, so a write through it reaches the option's.
+    fn mutably_dereferenced_payload(
+        &mut self,
+        option: SwiftExpression,
+        ty: &Type,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let refused = |lowering: &Self| {
+            lowering
+                .module
+                .unsupported(Some(span), "`as_deref_mut` of an option of this type")
+        };
+        let Type::Reference {
+            mutable: true,
+            pointee,
+        } = ty
+        else {
+            return refused(self);
+        };
+        let Some(boxed @ Type::Std(StdType::Box, parts)) = payload(pointee) else {
+            return refused(self);
+        };
+        let Some(inner) = parts
+            .first()
+            .filter(|inner| !matches!(inner, Type::Function { .. }))
+        else {
+            return refused(self);
+        };
+        let name = self.fresh("held");
+        let contents = SwiftExpression::Name(name.clone()).member("value");
+        let lent = if changed_in_place(inner) {
+            contents
+        } else {
+            self.place_reference(contents, inner, span)?
+        };
+        let params = vec![(name, self.named_ty(boxed, span)?)];
+        let output = self.named_ty(
+            &Type::Reference {
+                mutable: true,
+                pointee: Box::new(inner.clone()),
+            },
+            span,
+        )?;
+        // The option is read through the `MutRef` a `&mut` of it is.
+        Some(
+            option
+                .member("value")
+                .member("map")
+                .call(vec![SwiftExpression::Closure {
+                    params,
+                    throws: None,
+                    output,
+                    body: vec![Statement::Return(Some(lent))],
+                }]),
+        )
     }
 
     /// An iterator of what `Ok` holds of `result`, of `ty`: its `iter`, and its `into_iter`,

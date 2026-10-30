@@ -184,21 +184,24 @@ code in the parity suite and the vanilla playground.
   the layout of what they are (`calls/sorts.rs`). A `&mut` of a value that is not changed in place
   is formatted, compared and hashed by its value's impls, through the runtime's `MutRef`'s
   witnesses. A type's drop glue (`drops/`) is its `_drop`
-  for a struct or an enum, its destructor then its fields, and each part's for a tuple, an array
+  for a struct or an enum (`drops/adts.rs`), its destructor then its fields, a generic type's
+  handed a function that drops a value of each type parameter, as generic code is, which it hands
+  its destructor, and each part's for a tuple, an array
   or a collection, the rest running as a panic unwinds once one panics; a type of the standard
   library's is classed by what it holds (`drops/standard.rs`), and a standard function that drops
   a value with glue inside the library is refused, but for an unwrap or an expect of a `Result`,
-  handed the drop of the part it gives up as it panics, the methods of an iterator that drops
-  its items itself, and those of a hash map or set that drop what it holds, handed the runtime's
-  `EntryDrops` of its keys and values (`calls/hash_drops.rs`), which drop them where hashbrown's
-  do: an insert the key it is given where an equal one is held, and the value then the key as a
-  hash or a comparison panics; a removal the key it held; an entry the key it is given where it
-  is occupied, and a vacant one its key as it drops or as its value panics as it is made; a
-  `clear`, a `retain` and a drain's iterator what they remove, the rest undropped once one
-  panics; a `reserve`'s rehash in place what a hash that panics leaves unplaced; an `extend`,
-  and a map gathered from an iterator, the value an equal key held and the iterator once it is
-  done. A hash map's or set's drop is its state's, then its entries' in the order it iterates,
-  the rest undropped once one panics, as hashbrown's. A local with glue
+  handed the drop of the part it gives up as it panics, `vec![value; n]`, which drops the
+  value where no element takes it and the clones made so far as a clone panics, the methods of
+  an iterator that drops its items itself, and those of a hash map or set that drop what it
+  holds, handed the runtime's `EntryDrops` of its keys and values (`calls/hash_drops.rs`), which
+  drop them where hashbrown's do: an insert the key it is given where an equal one is held, and
+  the value then the key as a hash or a comparison panics; a removal the key it held; an entry
+  the key it is given where it is occupied, and a vacant one its key as it drops or as its value
+  panics as it is made; a `clear`, a `retain` and a drain's iterator what they remove, the rest
+  undropped once one panics; a `reserve`'s rehash in place what a hash that panics leaves
+  unplaced; an `extend`, and a map gathered from an iterator, the value an equal key held and the
+  iterator once it is done. A hash map's or set's drop is its state's, then its entries' in the
+  order it iterates, the rest undropped once one panics, as hashbrown's. A local with glue
   (`body/owned.rs`) owns what follows it in its scope: a `do throws(Panic)` whose `catch` drops
   it through the runtime's `Panics.unwinding`, after which it is dropped where the scope ends,
   and a `return`, `break` or `continue` drops it before it leaves. A local that may move out has
@@ -209,16 +212,18 @@ code in the parity suite and the vanilla playground.
   pattern binds with glue is owned by the code it guards, and one that takes apart a temporary
   is refused where it leaves a part with glue behind (`patterns/left.rs`). A function of a module
   or of a type's own impl is handed, after its witnesses, a function that drops a value of each
-  type parameter whose values it may drop (`dropT`), which its drops call; a trait's method is
-  handed none, and a parameter of a protocol of Swift's needs none. A temporary with glue is
+  type parameter whose values it may drop (`dropT`), which its drops call, and so is a
+  destructor, by its type's `_drop`; any other trait's method is handed none, and a parameter of
+  a protocol of Swift's needs none. A temporary with glue is
   held in an optional declared before the scope it names, whose code is a `do` that drops those
   made so far as a panic unwinds; they are dropped in reverse once the scope ends, and a jump
   out of it drops those of the scopes it leaves (`body/temporaries.rs`). An assignment to a place
   with glue drops what the place still holds, then writes it, which a destructor that panics
   writes too as it unwinds; a local or a part of one that moved out holds its value again once
   written (`body/reassigned.rs`). What is not generated yet (a temporary that lives to its
-  block's end or that a value moves out of, a trait's method handed one) is an error at its
-  span. A closure that owns a value with
+  block's end or that a value moves out of, a trait's method handed one, the drop of a generic
+  type whose `Drop` impl has a bound that hands a witness, which no value keeps) is an error at
+  its span. A closure that owns a value with
   glue, and a `dyn Fn…`, is the runtime's `Owning`, generic at what it takes and gives
   (`lang/Owning.swift`: Swift does not compile a closure that throws `Panic` held as a value of a
   generic type): its drop drops each capture it still holds, under a flag a move in its body
@@ -321,7 +326,9 @@ code in the parity suite and the vanilla playground.
   (`hash/`); a `HashMap` is hashbrown's table, ported byte for byte (`collections/hash-map/`),
   made with closures of how its keys hash and compare, since only its construction is handed
   their impls, so a map whose hasher a program sees iterates and grows as Rust's, and one of
-  `RandomState` hashes with SipHash-1-3 keyed as Rust's is; each method that drops what the map
+  `RandomState` hashes with SipHash-1-3 keyed as Rust's is; its `Default`, a witness and so a
+  type, is told the table's group and its entries' size as types (`hash-map/TableShape.swift`);
+  each method that drops what the map
   holds is handed the `EntryDrops` of its keys and values, and its drain is a `TableDrain`, whose
   drop drops what it still holds until one panics, leaving the table no buckets, as hashbrown's
   `RawDrain` does; a `VecDeque` is a ring, and its

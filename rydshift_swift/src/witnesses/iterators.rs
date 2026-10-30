@@ -84,11 +84,14 @@ impl SwiftCodegen<'_> {
                 ],
             ));
         }
-        // What a slice's iterator and a `char`'s case mapping hold is lent again.
+        // What a slice's iterator, a text's bytes and a `char`'s case mapping hold is lent again.
         if matches!(
             ty,
             Type::Std(
-                StdType::SliceIter | StdType::CharToLowercase | StdType::CharToUppercase,
+                StdType::SliceIter
+                    | StdType::Bytes
+                    | StdType::CharToLowercase
+                    | StdType::CharToUppercase,
                 _
             )
         ) {

@@ -12,8 +12,8 @@ mod standard;
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::item::Impl;
-use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -131,6 +131,18 @@ impl SwiftCodegen<'_> {
                         ),
                     );
                 };
+                // A vector's `Clone` drops what it cloned as a later clone panics, with its
+                // elements' glue, which only a call of it is handed (`calls/clone.rs`).
+                if witnessed == Witnessed::Clone
+                    && let Type::Std(StdType::Vec, arguments) = &proof.trait_ref.self_ty
+                    && let Some(element) = arguments.first()
+                    && self.has_glue(element, span)?
+                {
+                    return self.unsupported(
+                        Some(span),
+                        "the `Clone` of a vector of values with a destructor handed on as a witness",
+                    );
+                }
                 self.standard_witness(witnessed, &proof.trait_ref.self_ty, proof, span)
             }
             ProofSource::EnclosingBound { supertraits, .. } if !supertraits.is_empty() => {

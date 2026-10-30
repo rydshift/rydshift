@@ -63,6 +63,13 @@ public final class RwLock<T> {
             return try builder.finishNonExhaustive()
         }
     }
+
+    /// `Default`: a lock of its value's default.
+    public enum Default<Held: DefaultWitness>: DefaultWitness where Held.Value == T {
+        public typealias Value = RwLock<T>
+
+        public static func `default`() throws(Panic) -> RwLock<T> { RwLock(try Held.default()) }
+    }
 }
 
 /// `sync::RwLockReadGuard<T>`: a shared read of an `RwLock`, which its drop gives back.

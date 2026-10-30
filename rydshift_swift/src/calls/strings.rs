@@ -60,6 +60,10 @@ impl<'ir> Lowering<'ir, '_> {
                 let text = receiver()?;
                 self.patterned(text, "find", arguments, values.next(), span)?
             }
+            StringFunction::Rfind => {
+                let text = receiver()?;
+                self.patterned(text, "rfind", arguments, values.next(), span)?
+            }
             StringFunction::Contains => {
                 let text = receiver()?;
                 self.patterned(text, "contains", arguments, values.next(), span)?
@@ -105,6 +109,13 @@ impl<'ir> Lowering<'ir, '_> {
             StringFunction::TrimEnd => receiver()?.member("trimEnd").call(Vec::new()),
             StringFunction::Chars => Runtime::Chars.value().call(vec![receiver()?]),
             StringFunction::CharIndices => Runtime::CharIndices.value().call(vec![receiver()?]),
+            // `Bytes` is `Copied` of a slice's iterator, which the runtime's `Elements` of the
+            // text's bytes is, read by position wherever, as `Bytes` is `TrustedRandomAccess`.
+            StringFunction::Bytes => SwiftExpression::TypeName(Runtime::Elements.ty(Vec::new()))
+                .call(vec![
+                    receiver()?.member("bytes"),
+                    SwiftExpression::Implicit("coercible".to_owned()),
+                ]),
             StringFunction::Parse => {
                 let text = receiver()?;
                 let Type::Std(StdType::Result, parts) = output.peel_references() else {
@@ -123,8 +134,6 @@ impl<'ir> Lowering<'ir, '_> {
                 receiver()?.member("toAsciiLowercase").call(Vec::new())
             }
             StringFunction::AsBytes
-            | StringFunction::Bytes
-            | StringFunction::Rfind
             | StringFunction::Split
             | StringFunction::SplitWhitespace
             | StringFunction::Lines
@@ -147,9 +156,9 @@ impl<'ir> Lowering<'ir, '_> {
         })
     }
 
-    /// `text`'s method `name` of a pattern: a `char` or text, which the runtime's `Str` matches
-    /// by its overloads, and a `String` matched as its text. A pattern of any other type, a
-    /// closure or a slice of `char`s, is not translated.
+    /// `text`'s method `name` of a pattern: a `char`, text or a closure of a `char`, which the
+    /// runtime's `Str` matches by its overloads, and a `String` matched as its text. A pattern of
+    /// any other type, a slice of `char`s or a borrowed closure, is not translated.
     fn patterned(
         &self,
         text: SwiftExpression,
@@ -168,6 +177,12 @@ impl<'ir> Lowering<'ir, '_> {
         let pattern = match argument.ty.peel_references() {
             Type::Char | Type::Str => pattern,
             Type::Std(StdType::String, _) => pattern.member("str"),
+            // A closure is handed each `char` the search reaches, and may panic. A `&mut` of one
+            // is the runtime's `MutRef`, which the runtime's searches do not take.
+            Type::Function { .. } if matches!(argument.ty, Type::Function { .. }) => {
+                self.refuse_owning(arguments, span)?;
+                return Some(text.member(name).call(vec![pattern]).tried());
+            }
             Type::Unit
             | Type::Never
             | Type::Bool

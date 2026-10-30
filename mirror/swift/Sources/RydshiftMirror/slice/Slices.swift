@@ -74,14 +74,11 @@ public enum Slices<T> {
         return false
     }
 
-    /// `slice.to_vec()`: a vector of each element's clone.
-    public static func toVec<Cloned: CloneWitness>(_ slice: ArraySlice<T>, _ witness: Cloned.Type)
-        throws(Panic) -> Vec<T> where Cloned.Value == T
-    {
-        var elements: [T] = []
-        elements.reserveCapacity(slice.count)
-        for element in slice { elements.append(try Cloned.clone(element)) }
-        return Vec(elements: elements)
+    /// `Default` of `&[T]`: the empty slice.
+    public enum Default: DefaultWitness {
+        public typealias Value = ArraySlice<T>
+
+        public static func `default`() throws(Panic) -> ArraySlice<T> { [] }
     }
 
     /// A list of its elements' `Debug`.

@@ -34,27 +34,22 @@ public struct Str: Equatable {
             return try formatter.written(escaped)
         }
     }
+
+    /// `Default` of `&str`: the empty text.
+    public enum Default: DefaultWitness {
+        public typealias Value = Str
+
+        public static func `default`() throws(Panic) -> Str { Str(bytes: []) }
+    }
 }
 
 extension Str {
-    /// Whether `bytes` occur in the text.
-    func has(_ bytes: [UInt8]) -> Swift.Bool {
-        if bytes.isEmpty { return true }
-        guard bytes.count <= self.bytes.count else { return false }
-        var start = self.bytes.startIndex
-        while start <= self.bytes.endIndex - bytes.count {
-            if self.bytes[start..<(start + bytes.count)].elementsEqual(bytes) { return true }
-            start += 1
-        }
-        return false
-    }
-
     public func contains(_ pattern: Str) -> Swift.Bool {
-        has(Array(pattern.bytes))
+        find(pattern) != nil
     }
 
     public func contains(_ pattern: Unicode.Scalar) -> Swift.Bool {
-        has(Char.utf8(pattern))
+        find(pattern) != nil
     }
 
     public func startsWith(_ pattern: Str) -> Swift.Bool {

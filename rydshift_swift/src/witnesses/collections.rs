@@ -21,7 +21,7 @@ struct Parts<'proof> {
 
 impl SwiftCodegen<'_> {
     /// The witness of the nested proof of `trait_id` for `ty` of `proof`.
-    fn nested_witness(
+    pub(super) fn nested_witness(
         &self,
         proof: &Proof,
         trait_id: StdTrait,

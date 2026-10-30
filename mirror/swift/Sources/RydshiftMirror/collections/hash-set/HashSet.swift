@@ -206,4 +206,22 @@ extension HashSet {
             HashSet(try HashMap<T, (), S>.Clone<Element, Copied<()>, State>.clone(value.map))
         }
     }
+
+    /// `HashSet::default`: an empty set of the state `Making` makes, as `with_hasher` makes one.
+    public enum Default<
+        Making: DefaultWitness, Hashing: HashWitness, Comparing: PartialEqWitness,
+        Building: BuildHasherWitness, Group: TableGroupKind, Items: TableItemsKind
+    >: DefaultWitness
+    where
+        Making.Value == S, Hashing.Value == T, Comparing.Value == T, Comparing.Other == T,
+        Building.Value == S
+    {
+        public typealias Value = HashSet<T, S>
+
+        public static func `default`() throws(Panic) -> HashSet<T, S> {
+            try HashSet<T, S>.withHasher(
+                try Making.default(), Hashing.self, Comparing.self, Building.self, Items.itemSize,
+                Group.group)
+        }
+    }
 }

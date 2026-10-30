@@ -16,8 +16,65 @@ enum Recorded: CloneWitness {
     }
 }
 
+/// `Recorded`, which panics at the third clone.
+enum RecordedTwice: CloneWitness {
+    typealias Value = Int32
+
+    static func clone(_ value: Int32) throws(Panic) -> Int32 {
+        if clones.count == 2 { try Panics.raise("third clone") }
+        clones.append(value)
+        return -value
+    }
+}
+
+/// `Clone` of an `Int32` that panics on zero, and tells a clone from the value by its sign.
+enum PanicsOnZero: CloneWitness {
+    typealias Value = Int32
+
+    static func clone(_ value: Int32) throws(Panic) -> Int32 {
+        if value == 0 { try Panics.raise("clone of zero") }
+        return -value
+    }
+}
+
+/// The drops of the elements of a vector, in order.
+private final class ElementDrops {
+    var dropped: [Int32] = []
+
+    var glue: (Int32) throws(Panic) -> Void {
+        { (element: Int32) throws(Panic) in self.dropped.append(element) }
+    }
+}
+
+@Test func aCloneThatPanicsDropsTheClonesMadeBeforeItInOrder() throws {
+    let drops = ElementDrops()
+    let vector = Vec<Int32>(elements: [1, 2, 0, 3])
+    let failed = panicked { () throws(Panic) in try Vec<Int32>.cloned(vector.elements, PanicsOnZero.self, drops.glue) }
+    #expect(failed == "clone of zero")
+    #expect(drops.dropped == [-1, -2])
+    #expect(try Vec<Int32>.cloned(vector.elements[0..<2], PanicsOnZero.self, drops.glue).elements == [-1, -2])
+    #expect(drops.dropped == [-1, -2])
+    #expect(try Vec<Int32>.Clone<PanicsOnZero>.clone(Vec(elements: [4, 5])).elements == [-4, -5])
+    #expect(panicked { () throws(Panic) in try Vec<Int32>.Clone<PanicsOnZero>.clone(vector) } == "clone of zero")
+}
+
 /// What writes down clones, one test at a time, since they share the record.
 @Suite(.serialized) struct Cloning {
+    @Test func aRepeatedValueWhoseClonePanicsDropsTheValueThenTheClonesMade() throws {
+        clones = []
+        let drops = ElementDrops()
+        let failed = panicked { () throws(Panic) in try Vec<Int32>.fromElem(7, 5, RecordedTwice.self, drops.glue) }
+        #expect(failed == "third clone")
+        #expect(drops.dropped == [7, -7, -7])
+        drops.dropped = []
+        clones = []
+        #expect(try Vec<Int32>.fromElem(7, 0, Recorded.self, drops.glue).elements.isEmpty)
+        #expect(drops.dropped == [7])
+        #expect(try Vec<Int32>.fromElem(7, 3, Recorded.self, drops.glue).elements == [-7, -7, 7])
+        #expect(drops.dropped == [7])
+        #expect(clones == [7, 7])
+    }
+
     @Test func aRepeatedValueIsClonedThenMovedInLast() throws {
         clones = []
         #expect(try Vec<Int32>.fromElem(7, 3, Recorded.self).elements == [-7, -7, 7])

@@ -5,8 +5,11 @@ public final class StepByIter<Item>: Iter<Item> {
     let stepMinusOne: Swift.UInt
     var firstTake = true
 
+    /// A step of zero panics, dropping the source, a parameter of Rust's `StepBy::new`.
     init(_ source: Iter<Item>, _ step: Swift.UInt) throws(Panic) {
-        guard step != 0 else { try Panics.raise("assertion failed: step != 0") }
+        guard step != 0 else {
+            try source.owning { () throws(Panic) in try Panics.raise("assertion failed: step != 0") }
+        }
         self.source = source
         stepMinusOne = step - 1
     }

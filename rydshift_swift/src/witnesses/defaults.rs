@@ -1,7 +1,9 @@
 //! The witnesses of the standard library's `Default`.
 
+use rydshift_ir::TableGroup;
 use rydshift_ir::call::Proof;
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::layout::ArgumentLayout;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -32,6 +34,17 @@ impl SwiftCodegen<'_> {
             Type::Bool => named(Runtime::Boolean),
             Type::Char => named(Runtime::Char),
             Type::Unit => named(Runtime::Unit),
+            // `&str` and `&[T]` are empty.
+            Type::Reference {
+                mutable: false,
+                pointee,
+            } if matches!(**pointee, Type::Str) => named(Runtime::Str),
+            Type::Reference {
+                mutable: false,
+                pointee,
+            } if let Type::Slice(element) = &**pointee => Runtime::Slices
+                .ty(vec![self.swift_type(element, Some(span))?])
+                .member("Default", Vec::new()),
             Type::Std(StdType::String, _) => named(Runtime::RustString),
             Type::Std(StdType::Duration, _) => named(Runtime::RustDuration),
             Type::Std(StdType::FmtError, _) => named(Runtime::FmtError),
@@ -40,13 +53,35 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::BTreeMap | StdType::BTreeSet, arguments) => {
                 return self.tree_default_witness(ty, arguments, proof, span);
             }
-            Type::Std(
-                StdType::Vec | StdType::Option | StdType::BuildHasherDefault | StdType::VecDeque,
-                _,
-            ) => self
+            Type::Std(StdType::HashMap, arguments) => {
+                return self.hashed_default_witness(ty, arguments, 2, proof, span);
+            }
+            Type::Std(StdType::HashSet, arguments) => {
+                return self.hashed_default_witness(ty, arguments, 1, proof, span);
+            }
+            // Swift holds an option as an optional, whose impls are the runtime's `Option`'s.
+            Type::Std(StdType::Option, arguments) => Runtime::Option
+                .ty(arguments
+                    .iter()
+                    .take(1)
+                    .map(|payload| self.swift_type(payload, Some(span)))
+                    .collect::<Option<_>>()?)
+                .member("Default", Vec::new()),
+            Type::Std(StdType::Vec | StdType::BuildHasherDefault | StdType::VecDeque, _) => self
                 .swift_type(ty, Some(span))?
                 .member("Default", Vec::new()),
-            Type::Std(StdType::Box | StdType::Rc | StdType::Cell | StdType::RefCell, _) => {
+            // Each is made of its parameter's default: what a pointer, a cell or a lock holds,
+            // and both ends of a range.
+            Type::Std(
+                StdType::Box
+                | StdType::Rc
+                | StdType::Cell
+                | StdType::RefCell
+                | StdType::Mutex
+                | StdType::RwLock
+                | StdType::Range,
+                _,
+            ) => {
                 let Some(held) = proof.nested.first() else {
                     self.error(
                         span,
@@ -89,5 +124,83 @@ impl SwiftCodegen<'_> {
                     .unsupported(Some(span), "the standard library's `Default` of this type");
             }
         })
+    }
+
+    /// The witness of `Default` for `ty`, a hash map or set whose state is its parameter at
+    /// `state_at`: an empty one of the state's default, made with how its keys hash and compare,
+    /// what makes its hashers, and the group and the size of entries its table grows by.
+    fn hashed_default_witness(
+        &self,
+        ty: &Type,
+        arguments: &[Type],
+        state_at: usize,
+        proof: &Proof,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let (Some(key), Some(state)) = (arguments.first(), arguments.get(state_at)) else {
+            self.error(span, "rydshift: a collection without its parameters");
+            return None;
+        };
+        let mut witnesses = Vec::new();
+        for (trait_id, part) in [
+            (StdTrait::Default, state),
+            (StdTrait::Hash, key),
+            (StdTrait::PartialEq, key),
+            (StdTrait::BuildHasher, state),
+        ] {
+            witnesses.push(self.nested_witness(proof, trait_id, part, span)?);
+        }
+        witnesses.push(self.table_group_kind());
+        witnesses.push(self.table_items_kind(proof, span)?);
+        Some(
+            self.swift_type(ty, Some(span))?
+                .member("Default", witnesses),
+        )
+    }
+
+    /// The runtime's type of the group of control bytes the target's tables read.
+    fn table_group_kind(&self) -> SwiftType {
+        let kind = match self.context.krate.table_group {
+            TableGroup::Wide => "Wide",
+            TableGroup::Neon => "Neon",
+            TableGroup::Generic => "Generic",
+            TableGroup::GenericNarrow => "GenericNarrow",
+        };
+        runtime_type(Runtime::TableGroup, Vec::new()).member(kind, Vec::new())
+    }
+
+    /// The runtime's type of the size of the entries of the table `proof` makes, which decides
+    /// how many buckets a small one starts with, as hashbrown's `capacity_to_buckets` reads it.
+    fn table_items_kind(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
+        let missing = "rydshift: a hash map built without the layout it grows by";
+        let Some(site) = proof.layouts else {
+            self.error(span, missing);
+            return None;
+        };
+        let Some(handed) = self
+            .context
+            .krate
+            .layouts_of(site.krate)
+            .and_then(|layouts| layouts.site(site.index))
+        else {
+            self.error(span, "rydshift: a site of layouts its crate does not have");
+            return None;
+        };
+        let kind = match handed.first() {
+            Some(ArgumentLayout::Known(layout)) if layout.size <= 1 => "UpToOne",
+            Some(ArgumentLayout::Known(layout)) if layout.size <= 3 => "UpToThree",
+            Some(ArgumentLayout::Known(_) | ArgumentLayout::Unknown) => "Wider",
+            Some(ArgumentLayout::Need(_)) => {
+                return self.unsupported(
+                    Some(span),
+                    "a hash map made in generic code, which is handed the size of its entries",
+                );
+            }
+            None => {
+                self.error(span, missing);
+                return None;
+            }
+        };
+        Some(runtime_type(Runtime::TableItems, Vec::new()).member(kind, Vec::new()))
     }
 }

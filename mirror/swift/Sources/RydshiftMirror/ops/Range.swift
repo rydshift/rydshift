@@ -111,6 +111,16 @@ public final class RustRange<T: RustStep>: Iter<T> {
             value.start == other.start && value.end == other.end
         }
     }
+
+    /// The derived `Default`: each end its bound's default, the start first.
+    public enum Default<Bound: DefaultWitness>: DefaultWitness where Bound.Value == T {
+        public typealias Value = RustRange<T>
+
+        public static func `default`() throws(Panic) -> RustRange<T> {
+            let start = try Bound.default()
+            return RustRange(start, try Bound.default())
+        }
+    }
 }
 
 /// `start..=end` of integers or `char`s. It steps its ends past each other, and is exhausted once

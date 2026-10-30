@@ -68,15 +68,14 @@ extension BTreeMap {
         }
     }
 
-    /// `FromIterator` and `From<[(K, V); N]>`: the pairs sorted stably by key, then taken in
-    /// order, of equal keys the last (`bulk_build_from_sorted_iter`), and pushed into the tree in
-    /// order, which shapes it.
+    /// `FromIterator` and `From<[(K, V); N]>`: the pairs gathered into a vector, which drops the
+    /// iterator, sorted stably by key, then taken in order, of equal keys the last
+    /// (`bulk_build_from_sorted_iter`), and pushed into the tree in order, which shapes it.
     public static func gathered<Ordered: OrdWitness, Comparing: PartialEqWitness>(
         _ items: Iter<(K, V)>, _ ordered: Ordered.Type, _ comparing: Comparing.Type, _ layout: SortLayout,
         _ drops: EntryDrops<K, V> = .none
     ) throws(Panic) -> BTreeMap<K, V> where Ordered.Value == K, Comparing.Value == K, Comparing.Other == K {
-        var pairs: [(K, V)] = []
-        while let pair = try items.next() { pairs.append(pair) }
+        let pairs = try items.collectVec().elements
         let map = new(ordered, drops)
         let kept = try sortedDistinct(
             pairs,
@@ -223,7 +222,8 @@ final class Appending<K, V> {
 /// last (`DedupSortedIter`), the others dropped as they are passed. A panic while they are sorted
 /// drops them all; one while two are compared for equality drops the one it was taking, those
 /// not yet looked at, then the one it peeked at, and leaks those already kept, as Rust's
-/// unfinished tree does.
+/// unfinished tree does. A drop of one passed over that panics drops those not yet looked at,
+/// then the one peeked at, as the peekable iterator's fields drop.
 func sortedDistinct<T>(
     _ values: [T], _ isLess: @escaping (T, T) throws(Panic) -> Swift.Bool,
     _ differ: (T, T) throws(Panic) -> Swift.Bool, _ layout: SortLayout, _ dropValue: (T) throws(Panic) -> Void
@@ -251,7 +251,17 @@ func sortedDistinct<T>(
             Panics.unwinding(panic) { () throws(Panic) in try Panics.dropAll(left, dropValue) }
             throw panic
         }
-        if distinct { kept.append(next) } else { try dropValue(next) }
+        if distinct {
+            kept.append(next)
+            continue
+        }
+        do {
+            try dropValue(next)
+        } catch let panic {
+            let left = Array(sorted[(index + 2)...]) + [sorted[index + 1]]
+            Panics.unwinding(panic) { () throws(Panic) in try Panics.dropAll(left, dropValue) }
+            throw panic
+        }
     }
     return kept
 }

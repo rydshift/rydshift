@@ -13,14 +13,14 @@ public final class BTreeSet<T> {
         BTreeSet(BTreeMap.new(ordered, drops))
     }
 
-    /// `FromIterator` and `From<[T; N]>`: the values sorted stably by `PartialOrd::lt`, then of
-    /// each run of equal ones the last, pushed into a tree as a map's entries are.
+    /// `FromIterator` and `From<[T; N]>`: the values gathered into a vector, which drops the
+    /// iterator, sorted stably by `PartialOrd::lt`, then of each run of equal ones the last,
+    /// pushed into a tree as a map's entries are.
     public static func gathered<Ordered: OrdWitness, Comparing: PartialEqWitness>(
         _ items: Iter<T>, _ ordered: Ordered.Type, _ comparing: Comparing.Type, _ layout: SortLayout,
         _ drops: EntryDrops<T, ()> = .none
     ) throws(Panic) -> BTreeSet<T> where Ordered.Value == T, Comparing.Value == T, Comparing.Other == T {
-        var values: [T] = []
-        while let value = try items.next() { values.append(value) }
+        let values = try items.collectVec().elements
         let kept = try sortedDistinct(
             values, { (left: T, right: T) throws(Panic) in try Ordered.Comparing.lt(left, right) },
             { (left: T, right: T) throws(Panic) in try Comparing.ne(left, right) }, layout,

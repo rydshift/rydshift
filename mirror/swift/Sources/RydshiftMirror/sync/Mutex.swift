@@ -70,6 +70,13 @@ public final class Mutex<T> {
             return try builder.finishNonExhaustive()
         }
     }
+
+    /// `Default`: a lock of its value's default.
+    public enum Default<Held: DefaultWitness>: DefaultWitness where Held.Value == T {
+        public typealias Value = Mutex<T>
+
+        public static func `default`() throws(Panic) -> Mutex<T> { Mutex(try Held.default()) }
+    }
 }
 
 /// `sync::MutexGuard<T>`: the lock of a `Mutex`, which its drop gives back.

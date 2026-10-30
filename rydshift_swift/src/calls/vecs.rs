@@ -8,7 +8,6 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
-use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
 
@@ -78,7 +77,8 @@ impl<'ir> Lowering<'ir, '_> {
                 let vector = receiver()?;
                 vector.member("truncate").call(values.collect())
             }
-            // `to_vec` is a slice's: a vector of each element's clone.
+            // `to_vec` is a slice's: a vector of each element's clone, those made dropped where a
+            // later one panics.
             VecFunction::ToVec => {
                 let Some(Type::Slice(element)) =
                     arguments.first().map(|slice| slice.ty.peel_references())
@@ -91,12 +91,11 @@ impl<'ir> Lowering<'ir, '_> {
                     return None;
                 };
                 let witness = self.module.witness_type(proof, span)?;
-                let slices = Runtime::Slices.ty(vec![self.ty(element, span)?]);
+                let dropping = self.glue_drop(element, span)?;
                 let slice = receiver()?;
-                SwiftExpression::TypeName(slices)
-                    .member("toVec")
-                    .call(vec![slice, SwiftExpression::Metatype(witness)])
-                    .tried()
+                let mut handed = vec![slice, SwiftExpression::Metatype(witness)];
+                handed.extend(dropping);
+                made(self)?.member("cloned").call(handed).tried()
             }
             // `iter` of an array or a slice, and `into_iter` of a vector: its elements.
             VecFunction::Iter | VecFunction::IntoIter => {
@@ -115,19 +114,15 @@ impl<'ir> Lowering<'ir, '_> {
                     _ => made(self)?.call(vec![value]),
                 }
             }
-            // The value given is dropped where no element takes it, which generated code a
-            // runtime function cannot call.
+            // A value with glue is dropped where no element takes it, and with the clones made
+            // where one panics.
             VecFunction::FromElem => {
                 let Some(element) = arguments.first() else {
                     self.module
                         .error(span, "rydshift: `vec![value; n]` without its value");
                     return None;
                 };
-                if self.module.has_glue(&element.ty, span)? {
-                    return self
-                        .module
-                        .unsupported(Some(span), "`vec![value; n]` of a value with a destructor");
-                }
+                let dropping = self.glue_drop(&element.ty, span)?;
                 let Some(proof) = call.proofs.first() else {
                     self.module.error(
                         span,
@@ -142,10 +137,9 @@ impl<'ir> Lowering<'ir, '_> {
                         .error(span, "rydshift: `vec![value; n]` without its count");
                     return None;
                 };
-                made(self)?
-                    .member("fromElem")
-                    .call(vec![value, count, SwiftExpression::Metatype(witness)])
-                    .tried()
+                let mut handed = vec![value, count, SwiftExpression::Metatype(witness)];
+                handed.extend(dropping);
+                made(self)?.member("fromElem").call(handed).tried()
             }
             // A shared borrow of a vector as a slice is a view of its elements.
             VecFunction::AsSlice => {

@@ -154,7 +154,8 @@ impl<'ir> Lowering<'ir, '_> {
         let made = SwiftExpression::TypeName(self.ty(output, span)?);
         let metatypes =
             |witnesses: Vec<SwiftType>| witnesses.into_iter().map(SwiftExpression::Metatype);
-        let hashed = if kind == CollectionKind::HashMap {
+        // What a keyed collection holds: a map's keys and values, or a set's elements.
+        let hashed = if matches!(kind, CollectionKind::HashMap | CollectionKind::BTreeMap) {
             Hashed::Map
         } else {
             Hashed::Set
@@ -224,6 +225,8 @@ impl<'ir> Lowering<'ir, '_> {
                 handed.extend(self.gathered_drops(hashed, output, span)?);
                 ("gathered", handed)
             }
+            // A tree drops what it holds where Rust's does: the pairs of equal keys it passes
+            // over, and what a panic unwinds through before the tree is built.
             CollectionKind::BTreeMap | CollectionKind::BTreeSet => {
                 let mut handed = vec![iterator];
                 handed.extend(metatypes(self.handed_witnesses(
@@ -232,6 +235,10 @@ impl<'ir> Lowering<'ir, '_> {
                     span,
                 )?));
                 handed.push(self.sort_layout(layouts, span)?);
+                handed.extend(
+                    self.entry_glue(hashed, collection_parts(output), span)?
+                        .drops(),
+                );
                 ("gathered", handed)
             }
             CollectionKind::VecDeque => ("gathered", vec![iterator]),

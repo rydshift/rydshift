@@ -83,20 +83,4 @@ extension Str {
     }
 
     public func getThrough(_ end: Swift.UInt) -> Str? { getThrough(0, end) }
-
-    /// `str::find` of a `char`: where its first occurrence starts.
-    public func find(_ pattern: Unicode.Scalar) -> Swift.UInt? {
-        find(Str(bytes: Char.utf8(pattern)[...]))
-    }
-
-    /// `str::find` of text: where its first occurrence starts, the start for empty text.
-    public func find(_ pattern: Str) -> Swift.UInt? {
-        let needle = Array(pattern.bytes)
-        let haystack = Array(bytes)
-        guard needle.count <= haystack.count else { return nil }
-        for start in 0...(haystack.count - needle.count) where haystack[start..<(start + needle.count)].elementsEqual(needle) {
-            return Swift.UInt(start)
-        }
-        return nil
-    }
 }

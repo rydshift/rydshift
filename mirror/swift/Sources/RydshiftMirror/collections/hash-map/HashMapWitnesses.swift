@@ -38,4 +38,22 @@ extension HashMap {
             return HashMap(state, value.hashOf, value.keyEq, table)
         }
     }
+
+    /// `HashMap::default`: an empty map of the state `Making` makes, as `with_hasher` makes one.
+    public enum Default<
+        Making: DefaultWitness, Hashing: HashWitness, Comparing: PartialEqWitness,
+        Building: BuildHasherWitness, Group: TableGroupKind, Items: TableItemsKind
+    >: DefaultWitness
+    where
+        Making.Value == S, Hashing.Value == K, Comparing.Value == K, Comparing.Other == K,
+        Building.Value == S
+    {
+        public typealias Value = HashMap<K, V, S>
+
+        public static func `default`() throws(Panic) -> HashMap<K, V, S> {
+            try HashMap<K, V, S>.withHasher(
+                try Making.default(), Hashing.self, Comparing.self, Building.self, Items.itemSize,
+                Group.group)
+        }
+    }
 }

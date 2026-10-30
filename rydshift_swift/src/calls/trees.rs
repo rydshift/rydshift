@@ -9,6 +9,8 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::collections::collection_parts;
+use super::hash_maps::Hashed;
 use crate::body::Lowering;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
@@ -27,6 +29,16 @@ impl Ordered {
         match self {
             Ordered::Map | Ordered::Set => StdTrait::Ord,
             Ordered::Heap => StdTrait::PartialOrd,
+        }
+    }
+
+    /// What a tree holds, which it is made with the drops of: a map's keys and values, or a set's
+    /// elements. A heap is made with none.
+    fn held(self) -> Option<Hashed> {
+        match self {
+            Ordered::Map => Some(Hashed::Map),
+            Ordered::Set => Some(Hashed::Set),
+            Ordered::Heap => None,
         }
     }
 }
@@ -60,11 +72,17 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let values = self.operands(arguments.iter(), out)?;
         if operation == CollectionOperation::New {
-            let comparing = self.handed(call, ordered.comparing(), span)?;
+            let mut handed = vec![self.handed(call, ordered.comparing(), span)?];
+            if let Some(held) = ordered.held() {
+                handed.extend(
+                    self.entry_glue(held, collection_parts(output), span)?
+                        .drops(),
+                );
+            }
             return Some(
                 SwiftExpression::TypeName(self.ty(output, span)?)
                     .member("new")
-                    .call(vec![comparing]),
+                    .call(handed),
             );
         }
         let mut values = values.into_iter();

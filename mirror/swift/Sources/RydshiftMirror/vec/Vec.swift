@@ -34,18 +34,56 @@ public final class Vec<T> {
     }
 
     /// `vec![value; count]`: `count - 1` clones of `value`, made in order, then `value` itself,
-    /// as Rust's `extend_with` moves it in last.
+    /// as Rust's `extend_with` moves it in last. `dropping` is the elements' glue, where they
+    /// have any: a count of zero drops `value`, and a clone that panics drops `value`, then the
+    /// clones made, in order, as `extend_with` and then `from_elem` unwind.
     public static func fromElem<Cloned: CloneWitness>(
-        _ value: T, _ count: Swift.UInt, _ witness: Cloned.Type
+        _ value: T, _ count: Swift.UInt, _ witness: Cloned.Type,
+        _ dropping: ((T) throws(Panic) -> Void)? = nil
     ) throws(Panic) -> Vec<T> where Cloned.Value == T {
         let vector = Vec<T>()
-        guard count > 0 else { return vector }
+        guard count > 0 else {
+            try dropping?(value)
+            return vector
+        }
         vector.elements.reserveCapacity(Swift.Int(clamping: count))
         for _ in 1..<count {
-            vector.elements.append(try Cloned.clone(value))
+            do {
+                vector.elements.append(try Cloned.clone(value))
+            } catch let panic {
+                if let dropping {
+                    Panics.unwinding(panic) { () throws(Panic) in
+                        try dropping(value)
+                        try Panics.dropAll(vector.elements, dropping)
+                    }
+                }
+                throw panic
+            }
         }
         vector.elements.append(value)
         return vector
+    }
+
+    /// `<[T]>::to_vec`, which a vector's `Clone` is: a clone of each element, in order. `dropping`
+    /// is the elements' glue, where they have any: a clone that panics drops those made before
+    /// it, in order, as the guard of `to_vec` leaves them to the vector's drop.
+    public static func cloned<Cloned: CloneWitness, Elements: Collection>(
+        _ elements: Elements, _ witness: Cloned.Type, _ dropping: ((T) throws(Panic) -> Void)? = nil
+    ) throws(Panic) -> Vec<T> where Cloned.Value == T, Elements.Element == T {
+        var made: [T] = []
+        made.reserveCapacity(elements.count)
+        for element in elements {
+            do {
+                made.append(try Cloned.clone(element))
+            } catch let panic {
+                if let dropping {
+                    let left = made
+                    Panics.unwinding(panic) { () throws(Panic) in try Panics.dropAll(left, dropping) }
+                }
+                throw panic
+            }
+        }
+        return Vec(elements: made)
     }
 
     /// `len`.
@@ -217,17 +255,13 @@ extension Vec {
         public static func `default`() throws(Panic) -> Vec<T> { Vec() }
     }
 
-    /// `Clone` of a vector: a vector of its elements' clones.
+    /// `Clone` of a vector of elements without glue: a vector of their clones. One of elements
+    /// with glue is `cloned`, handed it.
     public enum Clone<Element: CloneWitness>: CloneWitness where Element.Value == T {
         public typealias Value = Vec<T>
 
         public static func clone(_ value: Vec<T>) throws(Panic) -> Vec<T> {
-            var elements: [T] = []
-            elements.reserveCapacity(value.elements.count)
-            for element in value.elements {
-                elements.append(try Element.clone(element))
-            }
-            return Vec(elements: elements)
+            try Vec.cloned(value.elements, Element.self)
         }
     }
 
