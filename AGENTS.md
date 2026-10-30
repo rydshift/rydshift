@@ -203,6 +203,10 @@ code in the parity suite and the vanilla playground.
   A numeric type's method is the member of the runtime's `Integer<T>` or `Floating<T>` that Rust's
   name is in camel case (`calls/numbers.rs`), and a float's math that Rust asks the C library for
   is asked of the platform's, through the runtime's `RustFloat` (`num/float/Libm.swift`).
+  A span or a point of time is a value of the runtime's (`RustDuration`, `Instant`, `SystemTime`),
+  made by its statics and asked by its methods (`calls/time.rs`), and an operator of one is its
+  witness's (`witnesses/operators.rs`), a compound assignment what the operator gives, as Rust's
+  impls assign it.
   A local is a Swift variable where Rust changes it as itself (`assigned.rs`). It hosts no islands, and a build opted in to them is refused.
   It reaches Apple's platforms (`host/`): a type of a framework is its path, each file imports the
   frameworks it names, Foundation and `RydshiftApple`, and a framework the build's platform does
@@ -281,7 +285,10 @@ code in the parity suite and the vanilla playground.
   sorts, selection, `BinaryHeap` and B-tree (`slice/sort/`, `collections/`) are ports of Rust's,
   held to the same oracles as `mirror/typescript`'s, the B-tree's drops made with the glue a
   collection is made with (`EntryDrops`); its `Future` (`future/`) steps its body once per poll,
-  and its `Poll`, `Waker` and `Context` are Rust's (`task/`); its `Formatter` writes to a sink as
+  and its `Poll`, `Waker` and `Context` are Rust's (`task/`); its `Duration` (`time/`) is
+  Rust's, its float seconds rounded on the float's bits and its `Debug` Rust's `fmt_decimal`, and
+  its `Instant` and `SystemTime` read the clocks Rust's do, as Rust's Unix `Timespec`; its
+  `Formatter` writes to a sink as
   Rust's does, and a float
   as Rust's does (`num/float/`): the shortest digits from Swift's own, of two as near the one
   further from zero, and every rounding on the float's exact decimal expansion

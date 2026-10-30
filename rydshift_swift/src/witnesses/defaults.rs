@@ -33,6 +33,7 @@ impl SwiftCodegen<'_> {
             Type::Char => named(Runtime::Char),
             Type::Unit => named(Runtime::Unit),
             Type::Std(StdType::String, _) => named(Runtime::RustString),
+            Type::Std(StdType::Duration, _) => named(Runtime::RustDuration),
             Type::Std(StdType::DefaultHasher, _) => named(Runtime::DefaultHasher),
             Type::Std(StdType::RandomState, _) => named(Runtime::RandomState),
             Type::Std(StdType::BTreeMap | StdType::BTreeSet, arguments) => {

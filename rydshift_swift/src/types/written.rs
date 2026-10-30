@@ -169,6 +169,10 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::ParseCharError, _) => Runtime::ParseCharError.ty(Vec::new()),
             Type::Std(StdType::CharTryFromError, _) => Runtime::CharTryFromError.ty(Vec::new()),
             Type::Std(StdType::Ordering, _) => Runtime::Ordering.ty(Vec::new()),
+            Type::Std(StdType::Duration, _) => Runtime::RustDuration.ty(Vec::new()),
+            Type::Std(StdType::Instant, _) => Runtime::Instant.ty(Vec::new()),
+            Type::Std(StdType::SystemTime, _) => Runtime::SystemTime.ty(Vec::new()),
+            Type::Std(StdType::SystemTimeError, _) => Runtime::SystemTimeError.ty(Vec::new()),
             Type::Std(StdType::DefaultHasher, _) => Runtime::DefaultHasher.ty(Vec::new()),
             Type::Std(StdType::RandomState, _) => Runtime::RandomState.ty(Vec::new()),
             Type::Std(StdType::BuildHasherDefault, arguments) => {

@@ -10,8 +10,10 @@ use rydshift_ir::std_item::ops::OpsFunction;
 use rydshift_ir::symbol::SpanId;
 
 use crate::body::Lowering;
+use crate::body::operators::operator_method;
 use crate::items::DISCRIMINANT;
 use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::types::timed;
 
 impl<'ir> Lowering<'ir, '_> {
     /// The proof of the impl of `trait_id` a call of one of its methods selects: the call has
@@ -84,6 +86,10 @@ impl<'ir> Lowering<'ir, '_> {
                         "a compound assignment through a mutable reference",
                     );
                 };
+                if timed(&place.ty) {
+                    self.assign_operated(op, place, value, span, out)?;
+                    return Some(SwiftExpression::Tuple(Vec::new()));
+                }
                 self.compound_assign(op, place, value, span, out)?;
                 Some(SwiftExpression::Tuple(Vec::new()))
             }
@@ -96,6 +102,32 @@ impl<'ir> Lowering<'ir, '_> {
                 &format!("the standard library's `{function:?}`"),
             ),
         }
+    }
+
+    /// `place op= value` of a span or a point of time, whose impl assigns what its operator
+    /// gives: `*self = *self + rhs`. The place is borrowed before the value is evaluated.
+    fn assign_operated(
+        &mut self,
+        op: BinaryOp,
+        place: &'ir Expression,
+        value: &'ir Expression,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<()> {
+        let target = self.place(place, out)?;
+        let operand = self.value(value, out)?;
+        let witness = self
+            .module
+            .operator_witness(op, &place.ty, Some(&value.ty), span)?;
+        let operated = SwiftExpression::TypeName(witness)
+            .member(operator_method(op))
+            .call(vec![target.clone(), operand])
+            .tried();
+        out.push(Statement::Assign {
+            target,
+            value: operated,
+        });
+        Some(())
     }
 
     pub(crate) fn cmp_call(

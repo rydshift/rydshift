@@ -80,3 +80,5 @@ extension RustResult {
         }
     }
 }
+
+extension RustResult: Equatable where T: Equatable, E: Equatable {}

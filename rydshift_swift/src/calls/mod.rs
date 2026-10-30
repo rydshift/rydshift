@@ -20,6 +20,7 @@ mod panic;
 mod ranges;
 mod slices;
 mod strings;
+mod time;
 mod traits;
 mod trees;
 mod vecs;
@@ -122,7 +123,8 @@ impl<'ir> Lowering<'ir, '_> {
             StdItem::Range(function) => {
                 self.range_call(function, arguments, &expression.ty, span, out)
             }
-            StdItem::Library(function) => self.library_call(function, span),
+            StdItem::Library(function) => self.library_call(function, arguments, span, out),
+            StdItem::Duration(function) => self.duration_call(function, arguments, span, out),
             StdItem::CollectionMethod(method) => {
                 self.collection_method(method, call, arguments, &expression.ty, span, out)
             }
@@ -132,7 +134,7 @@ impl<'ir> Lowering<'ir, '_> {
             StdItem::Future(function) => {
                 self.future_call(function, call, arguments, &expression.ty, span, out)
             }
-            StdItem::Any(_) | StdItem::Cell(_) | StdItem::Duration(_) => self
+            StdItem::Any(_) | StdItem::Cell(_) => self
                 .module
                 .unsupported(Some(span), &format!("the standard library's `{item:?}`")),
         }

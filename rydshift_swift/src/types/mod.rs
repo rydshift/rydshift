@@ -124,6 +124,18 @@ pub(crate) fn changed_in_place(ty: &Type) -> bool {
         || runtime_future_output(ty).is_some()
 }
 
+/// Whether `ty` is a span or a point of time, a value of the runtime's whose operators are its
+/// witnesses' methods.
+pub(crate) fn timed(ty: &Type) -> bool {
+    matches!(
+        ty,
+        Type::Std(
+            StdType::Duration | StdType::Instant | StdType::SystemTime,
+            _
+        )
+    )
+}
+
 /// Whether a range of `ty` is the runtime's, which steps through its values: an integer or a
 /// `char`, which the runtime's `RustStep` is.
 pub(super) fn stepped(ty: &Type) -> bool {

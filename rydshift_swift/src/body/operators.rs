@@ -100,7 +100,7 @@ fn infix(operator: &'static str, lhs: SwiftExpression, rhs: SwiftExpression) -> 
 }
 
 /// The method of the trait `op` is, as its witness names it.
-fn method(op: BinaryOp) -> &'static str {
+pub(crate) fn operator_method(op: BinaryOp) -> &'static str {
     match op {
         BinaryOp::Add => "add",
         BinaryOp::Sub => "sub",
@@ -154,14 +154,14 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let primitive = Primitive::of(&lhs.ty);
-        // An impl of the crate's, or of a type that is no primitive, is its witness's method.
+        let primitive = Primitive::of(&lhs.ty).filter(|_| Primitive::of(&rhs.ty).is_some());
+        // An impl of the crate's, or of an operand that is no primitive, is its witness's method.
         let by_witness = proof
             .filter(|proof| primitive.is_none() || matches!(proof.source, ProofSource::Local(_)));
         if let Some(proof) = by_witness {
             let witness = self.witness(proof, span)?;
             let values = self.operands([lhs, rhs].into_iter(), out)?;
-            return Some(witness.member(method(op)).call(values).tried());
+            return Some(witness.member(operator_method(op)).call(values).tried());
         }
         let Some(primitive) = primitive else {
             return self

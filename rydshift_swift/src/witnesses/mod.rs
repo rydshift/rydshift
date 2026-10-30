@@ -5,6 +5,7 @@
 
 mod collections;
 mod defaults;
+mod operators;
 mod standard;
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
@@ -102,6 +103,16 @@ impl SwiftCodegen<'_> {
                 if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Default) =>
             {
                 self.default_witness(&proof.trait_ref.self_ty, proof, span)
+            }
+            ProofSource::Standard
+                if let TraitId::Std(StdTrait::Binary(op)) = proof.trait_ref.trait_id =>
+            {
+                self.operator_witness(
+                    op,
+                    &proof.trait_ref.self_ty,
+                    proof.trait_ref.arguments.first(),
+                    span,
+                )
             }
             ProofSource::Standard
                 if proof.trait_ref.trait_id == TraitId::Std(StdTrait::BuildHasher) =>

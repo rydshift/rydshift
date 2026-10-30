@@ -1,23 +1,103 @@
 //! The standard library's functions that the resolver has nothing to decide about, each the
-//! runtime's.
+//! runtime's: those of time a static or a method of its type.
 
+use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::symbol::SpanId;
 
+use super::time::{Panics, Timed};
 use crate::body::Lowering;
 use crate::runtime::Runtime;
-use crate::swift::Expression as SwiftExpression;
+use crate::swift::{Expression as SwiftExpression, Statement};
 
-impl Lowering<'_, '_> {
+impl<'ir> Lowering<'ir, '_> {
     pub(super) fn library_call(
-        &self,
+        &mut self,
         function: LibraryFunction,
+        arguments: &'ir [Expression],
         span: SpanId,
+        out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        match function {
+        let (timed, panics) = match function {
             LibraryFunction::DefaultHasherNew => {
-                Some(Runtime::DefaultHasher.value().call(Vec::new()))
+                return Some(Runtime::DefaultHasher.value().call(Vec::new()));
             }
+            LibraryFunction::DurationNew => {
+                (Timed::Made(Runtime::RustDuration, "new"), Panics::May)
+            }
+            LibraryFunction::DurationFromMicros => (
+                Timed::Made(Runtime::RustDuration, "fromMicros"),
+                Panics::Never,
+            ),
+            LibraryFunction::DurationFromNanos => (
+                Timed::Made(Runtime::RustDuration, "fromNanos"),
+                Panics::Never,
+            ),
+            LibraryFunction::DurationFromSecsF64 => (
+                Timed::Made(Runtime::RustDuration, "fromSecsF64"),
+                Panics::May,
+            ),
+            LibraryFunction::DurationFromSecsF32 => (
+                Timed::Made(Runtime::RustDuration, "fromSecsF32"),
+                Panics::May,
+            ),
+            LibraryFunction::DurationTryFromSecsF64 => (
+                Timed::Made(Runtime::RustDuration, "tryFromSecsF64"),
+                Panics::Never,
+            ),
+            LibraryFunction::DurationTryFromSecsF32 => (
+                Timed::Made(Runtime::RustDuration, "tryFromSecsF32"),
+                Panics::Never,
+            ),
+            LibraryFunction::InstantNow => (Timed::Made(Runtime::Instant, "now"), Panics::May),
+            LibraryFunction::SystemTimeNow => {
+                (Timed::Made(Runtime::SystemTime, "now"), Panics::May)
+            }
+            LibraryFunction::DurationIsZero => (Timed::Method("isZero"), Panics::Never),
+            LibraryFunction::DurationSubsecMicros => (Timed::Method("subsecMicros"), Panics::Never),
+            LibraryFunction::DurationSubsecNanos => (Timed::Method("subsecNanos"), Panics::Never),
+            LibraryFunction::DurationAsMicros => (Timed::Method("asMicros"), Panics::Never),
+            LibraryFunction::DurationAsNanos => (Timed::Method("asNanos"), Panics::Never),
+            LibraryFunction::DurationAsSecsF64 => (Timed::Method("asSecsF64"), Panics::Never),
+            LibraryFunction::DurationAsSecsF32 => (Timed::Method("asSecsF32"), Panics::Never),
+            LibraryFunction::DurationAbsDiff => (Timed::Method("absDiff"), Panics::Never),
+            LibraryFunction::DurationCheckedAdd => (Timed::Method("checkedAdd"), Panics::Never),
+            LibraryFunction::DurationCheckedSub => (Timed::Method("checkedSub"), Panics::Never),
+            LibraryFunction::DurationCheckedMul => (Timed::Method("checkedMul"), Panics::Never),
+            LibraryFunction::DurationCheckedDiv => (Timed::Method("checkedDiv"), Panics::Never),
+            LibraryFunction::DurationSaturatingAdd => {
+                (Timed::Method("saturatingAdd"), Panics::Never)
+            }
+            LibraryFunction::DurationSaturatingSub => {
+                (Timed::Method("saturatingSub"), Panics::Never)
+            }
+            LibraryFunction::DurationSaturatingMul => {
+                (Timed::Method("saturatingMul"), Panics::Never)
+            }
+            LibraryFunction::DurationMulF64 => (Timed::Method("mulF64"), Panics::May),
+            LibraryFunction::DurationDivF64 => (Timed::Method("divF64"), Panics::May),
+            LibraryFunction::DurationDivDurationF64 => {
+                (Timed::Method("divDurationF64"), Panics::Never)
+            }
+            LibraryFunction::InstantElapsed => (Timed::Method("elapsed"), Panics::May),
+            LibraryFunction::InstantDurationSince => {
+                (Timed::Method("durationSince"), Panics::Never)
+            }
+            LibraryFunction::InstantCheckedDurationSince => {
+                (Timed::Method("checkedDurationSince"), Panics::Never)
+            }
+            LibraryFunction::InstantSaturatingDurationSince => {
+                (Timed::Method("saturatingDurationSince"), Panics::Never)
+            }
+            LibraryFunction::InstantCheckedAdd => (Timed::Method("checkedAdd"), Panics::Never),
+            LibraryFunction::InstantCheckedSub => (Timed::Method("checkedSub"), Panics::Never),
+            LibraryFunction::SystemTimeDurationSince => {
+                (Timed::Method("durationSince"), Panics::Never)
+            }
+            LibraryFunction::SystemTimeElapsed => (Timed::Method("elapsed"), Panics::May),
+            LibraryFunction::SystemTimeCheckedAdd => (Timed::Method("checkedAdd"), Panics::Never),
+            LibraryFunction::SystemTimeCheckedSub => (Timed::Method("checkedSub"), Panics::Never),
+            LibraryFunction::SystemTimeErrorDuration => (Timed::Method("duration"), Panics::Never),
             LibraryFunction::ArcNew
             | LibraryFunction::ArcStrongCount
             | LibraryFunction::ArcWeakCount
@@ -125,44 +205,6 @@ impl Lowering<'_, '_> {
             | LibraryFunction::CharLenUtf16
             | LibraryFunction::CharEscapeDebug
             | LibraryFunction::CharFromU32
-            | LibraryFunction::DurationNew
-            | LibraryFunction::DurationFromMicros
-            | LibraryFunction::DurationFromNanos
-            | LibraryFunction::DurationFromSecsF64
-            | LibraryFunction::DurationFromSecsF32
-            | LibraryFunction::DurationTryFromSecsF64
-            | LibraryFunction::DurationTryFromSecsF32
-            | LibraryFunction::DurationIsZero
-            | LibraryFunction::DurationSubsecMicros
-            | LibraryFunction::DurationSubsecNanos
-            | LibraryFunction::DurationAsMicros
-            | LibraryFunction::DurationAsNanos
-            | LibraryFunction::DurationAsSecsF64
-            | LibraryFunction::DurationAsSecsF32
-            | LibraryFunction::DurationAbsDiff
-            | LibraryFunction::DurationCheckedAdd
-            | LibraryFunction::DurationCheckedSub
-            | LibraryFunction::DurationCheckedMul
-            | LibraryFunction::DurationCheckedDiv
-            | LibraryFunction::DurationSaturatingAdd
-            | LibraryFunction::DurationSaturatingSub
-            | LibraryFunction::DurationSaturatingMul
-            | LibraryFunction::DurationMulF64
-            | LibraryFunction::DurationDivF64
-            | LibraryFunction::DurationDivDurationF64
-            | LibraryFunction::InstantNow
-            | LibraryFunction::InstantElapsed
-            | LibraryFunction::InstantDurationSince
-            | LibraryFunction::InstantCheckedDurationSince
-            | LibraryFunction::InstantSaturatingDurationSince
-            | LibraryFunction::InstantCheckedAdd
-            | LibraryFunction::InstantCheckedSub
-            | LibraryFunction::SystemTimeNow
-            | LibraryFunction::SystemTimeDurationSince
-            | LibraryFunction::SystemTimeElapsed
-            | LibraryFunction::SystemTimeCheckedAdd
-            | LibraryFunction::SystemTimeCheckedSub
-            | LibraryFunction::SystemTimeErrorDuration
             | LibraryFunction::RandomStateNew
             | LibraryFunction::BuildHasherDefaultNew
             | LibraryFunction::BoundMap
@@ -179,10 +221,13 @@ impl Lowering<'_, '_> {
             | LibraryFunction::SliceChunksExact
             | LibraryFunction::SliceSplitFirst
             | LibraryFunction::SliceSplitLast
-            | LibraryFunction::ArrayMap => self.module.unsupported(
-                Some(span),
-                &format!("the standard library's `{function:?}`"),
-            ),
-        }
+            | LibraryFunction::ArrayMap => {
+                return self.module.unsupported(
+                    Some(span),
+                    &format!("the standard library's `{function:?}`"),
+                );
+            }
+        };
+        self.time_call(timed, panics, arguments, span, out)
     }
 }

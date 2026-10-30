@@ -53,6 +53,17 @@ impl SwiftCodegen<'_> {
             | Witnessed::Hash
             | Witnessed::Hasher => unsupported(),
         };
+        // A span or a point of time, a value its derives compare and hash.
+        let time_witness = |runtime: Runtime| match witnessed {
+            Witnessed::Format(FmtTrait::Debug)
+            | Witnessed::Clone
+            | Witnessed::Copy
+            | Witnessed::PartialEq
+            | Witnessed::PartialOrd
+            | Witnessed::Ord
+            | Witnessed::Hash => Some(primitive(runtime)),
+            Witnessed::Format(_) | Witnessed::Hasher => unsupported(),
+        };
         Some(match ty {
             Type::Reference { mutable, pointee } => match witnessed {
                 // A reference is formatted and compared as what it refers to, by the impl its
@@ -338,6 +349,21 @@ impl SwiftCodegen<'_> {
                     | Witnessed::Hasher => return unsupported(),
                 }
             }
+            Type::Std(StdType::Duration, _) => time_witness(Runtime::RustDuration)?,
+            Type::Std(StdType::Instant, _) => time_witness(Runtime::Instant)?,
+            Type::Std(StdType::SystemTime, _) => time_witness(Runtime::SystemTime)?,
+            Type::Std(StdType::SystemTimeError, _) => match witnessed {
+                Witnessed::Format(FmtTrait::Debug | FmtTrait::Display) | Witnessed::Clone => {
+                    primitive(Runtime::SystemTimeError)
+                }
+                Witnessed::Format(_)
+                | Witnessed::Copy
+                | Witnessed::PartialEq
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
+                | Witnessed::Hash
+                | Witnessed::Hasher => return unsupported(),
+            },
             Type::Std(StdType::TryFromIntError, _) => error_witness(Runtime::TryFromIntError)?,
             Type::Std(StdType::CharTryFromError, _) => error_witness(Runtime::CharTryFromError)?,
             Type::Std(StdType::ParseIntError, _) => error_witness(Runtime::ParseIntError)?,

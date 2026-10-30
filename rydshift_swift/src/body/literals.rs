@@ -1,6 +1,7 @@
 //! Rust's literals as Swift writes them, each of the type Rust gave it.
 
 use rydshift_ir::expression::Literal;
+use rydshift_ir::std_item::constant::StdConstant;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{FloatType, IntType, Type};
 
@@ -66,11 +67,28 @@ impl<'ir> Lowering<'ir, '_> {
                     })
                     .collect(),
             )),
-            Literal::Std(_) => self
-                .module
-                .unsupported(Some(span), "a constant of the standard library"),
+            Literal::Std(constant) => self.std_constant(*constant, span),
             Literal::ConstParameter(_) => self.module.unsupported(Some(span), "a const parameter"),
         }
+    }
+
+    /// A constant of the standard library: a static of the runtime's type it is a value of.
+    fn std_constant(&self, constant: StdConstant, span: SpanId) -> Option<SwiftExpression> {
+        let (runtime, name) = match constant {
+            StdConstant::DurationZero => (Runtime::RustDuration, "ZERO"),
+            StdConstant::DurationMax => (Runtime::RustDuration, "MAX"),
+            StdConstant::DurationSecond => (Runtime::RustDuration, "SECOND"),
+            StdConstant::DurationMillisecond => (Runtime::RustDuration, "MILLISECOND"),
+            StdConstant::DurationMicrosecond => (Runtime::RustDuration, "MICROSECOND"),
+            StdConstant::DurationNanosecond => (Runtime::RustDuration, "NANOSECOND"),
+            StdConstant::UnixEpoch => (Runtime::SystemTime, "UNIX_EPOCH"),
+            StdConstant::ExitSuccess | StdConstant::ExitFailure => {
+                return self
+                    .module
+                    .unsupported(Some(span), "a constant of the standard library");
+            }
+        };
+        Some(runtime.value().member(name))
     }
 }
 

@@ -183,6 +183,15 @@ impl<'ir> Lowering<'ir, '_> {
                         .member(operation),
                 )
             }
+            // Durations add as Rust's `sum_durations!` does, through the iterator's `next`.
+            Type::Std(StdType::Duration, _) if sum => {
+                let method = match stops {
+                    Stops::Never => "sumDurations",
+                    Stops::AtNone => "sumDurationsSome",
+                    Stops::AtErr => "sumDurationsOk",
+                };
+                return Some(iterator.member(method).call(Vec::new()).tried());
+            }
             Type::Float(float_type) => {
                 let floating =
                     SwiftExpression::TypeName(Runtime::Floating.ty(vec![float(*float_type)]));
