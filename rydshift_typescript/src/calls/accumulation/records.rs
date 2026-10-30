@@ -13,10 +13,10 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 use super::super::super::TsCodegen;
 use super::super::super::format::StdCall;
 use super::super::super::js::Param as JsParam;
+use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::iterator::IteratorMethod;
 use super::super::super::runtime::ordering::TraitMethod;
 use super::super::super::runtime::records::RecordParameter;
-use super::super::super::runtime::{DurationMethod, RuntimeValue};
 use super::super::numeric::Numeric;
 use super::super::std_traits::from_iterator_item;
 use super::{MADE, TAKEN, TAKEN_GLUE, TAKEN_RECORD};
@@ -51,8 +51,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_member(RuntimeValue::Iter, method.as_str()),
                 [stepped, numeric],
             ),
-            Numeric::Durations => self.js.call(
-                self.runtime_member(RuntimeValue::Duration, DurationMethod::Sum.as_str()),
+            Numeric::Durations(summing) => self.js.call(
+                self.runtime_member(RuntimeValue::Duration, summing.as_str()),
                 [stepped],
             ),
         };

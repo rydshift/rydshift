@@ -15,8 +15,9 @@ pub(super) enum Numeric<'a> {
     /// The method of the runtime's `Iter` that computes it, and the operations on the numbers
     /// it adds or multiplies.
     Operations(IterMethod, JsExpression<'a>),
-    /// A sum of durations, which the runtime's `Duration` computes.
-    Durations,
+    /// A sum of durations, of options or of results of them, which this function of the
+    /// runtime's `Duration` computes as Rust's `sum_durations!` does.
+    Durations(DurationMethod),
 }
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -30,7 +31,15 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> Option<Numeric<'a>> {
         let sum = function == IterFunction::Sum;
         let output = output.peel_references();
+        let duration =
+            |parts: &[Type]| matches!(parts.first(), Some(Type::Std(StdType::Duration, _)));
         let (method, number) = match output {
+            Type::Std(StdType::Option, parts) if sum && duration(parts) => {
+                return Some(Numeric::Durations(DurationMethod::SumSome));
+            }
+            Type::Std(StdType::Result, parts) if sum && duration(parts) => {
+                return Some(Numeric::Durations(DurationMethod::SumOk));
+            }
             Type::Std(StdType::Option, parts) => (
                 if sum {
                     IterMethod::SumOptions
@@ -47,7 +56,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 },
                 parts.first(),
             ),
-            Type::Std(StdType::Duration, _) if sum => return Some(Numeric::Durations),
+            Type::Std(StdType::Duration, _) if sum => {
+                return Some(Numeric::Durations(DurationMethod::Sum));
+            }
             Type::Unit
             | Type::Never
             | Type::Bool
@@ -105,10 +116,6 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Some(Type::Int(int)) => self.runtime(RuntimeValue::of_int(*int, self.program.integers)),
             Some(Type::Float(float)) => self.runtime(RuntimeValue::of_float(*float)),
-            // Durations only add: a sum of options or results of them is of what they hold.
-            Some(Type::Std(StdType::Duration, _)) if sum => {
-                self.runtime_member(RuntimeValue::Duration, DurationMethod::SumRecord.as_str())
-            }
             Some(
                 Type::Unit
                 | Type::Never

@@ -9,10 +9,10 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
+use super::super::runtime::RuntimeValue;
 use super::super::runtime::iterator::IteratorMethod;
 use super::super::runtime::iterator::{FuseEnd, IterMethod};
 use super::super::runtime::javascript::ReferenceField;
-use super::super::runtime::{DurationMethod, RuntimeValue};
 use super::iterator_functions::{
     compares_iterators, consumes_iterator, hands_item_glue, is_source, iter_method,
 };
@@ -209,9 +209,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     method = numeric_method;
                     arguments.push(numeric);
                 }
-                Some(Numeric::Durations) => {
+                Some(Numeric::Durations(summing)) => {
                     return self.js.call(
-                        self.runtime_member(RuntimeValue::Duration, DurationMethod::Sum.as_str()),
+                        self.runtime_member(RuntimeValue::Duration, summing.as_str()),
                         [receiver],
                     );
                 }

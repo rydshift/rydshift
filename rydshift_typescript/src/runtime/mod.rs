@@ -303,8 +303,10 @@ pub enum DurationMethod {
     SubsecMillis,
     AsMillis,
     Sum,
-    /// The record a sum of options or results of durations adds with.
-    SumRecord,
+    /// A sum of options of durations, which ends at the first `None`.
+    SumSome,
+    /// A sum of results of durations, which ends at the first `Err`.
+    SumOk,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

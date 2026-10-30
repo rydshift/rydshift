@@ -35,8 +35,6 @@ export {
 	mulF64,
 	divF64,
 	divDurationF64,
-	sum,
-	SumDuration as SumOps,
 	ZERO,
 	MAX,
 	SECOND,
@@ -56,5 +54,5 @@ export {
 	Sub,
 	Mul,
 	Div,
-	Sum,
 } from "../duration.ts";
+export { sum, sumSome, sumOk, Sum } from "../sum.ts";

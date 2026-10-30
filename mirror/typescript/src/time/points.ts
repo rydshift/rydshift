@@ -14,7 +14,16 @@ import {
 	asNanos as asNanosDuration,
 	fromNanos as fromNanosDuration,
 } from "./duration.ts";
-import { writeStrFormatter } from "../fmt/fmt.ts";
+import {
+	type FmtResult,
+	type Formatter,
+	debugStruct,
+	fieldDebugStruct,
+	finishDebugStruct,
+	writeStrFormatter,
+} from "../fmt/fmt.ts";
+import { Debug as DebugI64 } from "../num/integer/namespaces/i64.ts";
+import { Debug as DebugU32 } from "../num/integer/namespaces/u32.ts";
 
 /** A monotonic instant with the resolution supplied by `performance.now()`. */
 export class Instant {
@@ -44,9 +53,7 @@ export const PartialOrdInstant = recordsInstant.PartialOrd;
 export const HashInstant = recordsInstant.Hash;
 
 export const DebugInstant: Debug<Instant> = {
-  fmt: (value, formatter) => writeStrFormatter(formatter,
-    `Instant { tv_sec: ${value.ticks / NANOS_PER_SECOND}, tv_nsec: ${value.ticks % NANOS_PER_SECOND} }`,
-  ),
+  fmt: (value, formatter) => debugTimespec(formatter, "Instant", value.ticks),
 };
 
 export const AddInstant = { add: addInstant };
@@ -80,7 +87,7 @@ export function checkedAddInstant(value: Instant, duration: Duration): Instant |
 
 export function checkedSubInstant(value: Instant, duration: Duration): Instant | null {
   const ticks = value.ticks - asNanosDuration(duration);
-  return ticks < 0n ? null : new Instant(ticks);
+  return ticks < I64_MIN_NANOS ? null : new Instant(ticks);
 }
 
 export function addInstant(value: Instant, duration: Duration): Instant {
@@ -162,12 +169,7 @@ export const PartialOrdSystemTime = recordsSystemTime.PartialOrd;
 export const HashSystemTime = recordsSystemTime.Hash;
 
 export const DebugSystemTime: Debug<SystemTime> = {
-  fmt: (value, formatter) => {
-    const [seconds, nanos] = parts(value.unixNanos);
-    return writeStrFormatter(formatter,
-      `SystemTime { tv_sec: ${seconds}, tv_nsec: ${nanos} }`,
-    );
-  },
+  fmt: (value, formatter) => debugTimespec(formatter, "SystemTime", value.unixNanos),
 };
 
 export const AddSystemTime = { add: addSystemTime };
@@ -205,6 +207,13 @@ export function addSystemTime(value: SystemTime, duration: Duration): SystemTime
 export function subSystemTime(value: SystemTime, duration: Duration): SystemTime {
   return checkedSubSystemTime(value, duration) ??
     panic("overflow when subtracting duration from `SystemTime`");
+}
+
+/** A struct of the seconds of `total` nanoseconds and the nanoseconds of the second, as the platform's `Instant` and `SystemTime` write theirs. */
+function debugTimespec(formatter: Formatter, name: string, total: bigint): FmtResult {
+  const [seconds, nanos] = parts(total);
+  const fields = fieldDebugStruct(debugStruct(formatter, name), "tv_sec", seconds, DebugI64);
+  return finishDebugStruct(fieldDebugStruct(fields, "tv_nsec", nanos, DebugU32));
 }
 
 export function parts(nanos: bigint): [bigint, number] {

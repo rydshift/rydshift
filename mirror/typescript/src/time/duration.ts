@@ -12,8 +12,8 @@ import {
 	widthFormatter,
 	writeStrFormatter,
 } from "../fmt/fmt.ts";
-import type { SumOps } from "../iter/iter.ts";
 import { panic } from "../lang/panic.ts";
+import { fromBigIntF32 } from "../num/float/general.ts";
 import { err, ok } from "../result/result.ts";
 import type { Result } from "../result/index.ts";
 import type {
@@ -31,7 +31,7 @@ import { writeI64 as writeI64Hasher, writeU32 as writeU32Hasher, writeU64 as wri
 
 export const NANOS_PER_SECOND = 1_000_000_000n;
 export const NANOS_PER_MILLI = 1_000_000n;
-const U64_MAX = (1n << 64n) - 1n;
+export const U64_MAX = (1n << 64n) - 1n;
 const MAX_DURATION_NANOS = U64_MAX * NANOS_PER_SECOND + 999_999_999n;
 export const I64_MIN_NANOS = -(1n << 63n) * NANOS_PER_SECOND;
 export const I64_MAX_NANOS = ((1n << 63n) - 1n) * NANOS_PER_SECOND + 999_999_999n;
@@ -267,8 +267,6 @@ export const Mul = { mul: mul };
 
 export const Div = { div: div };
 
-export const Sum = { sum: sum };
-
 export function newDuration(secs: bigint, nanos: number): Duration {
   const carry = BigInt(Math.floor(nanos / 1_000_000_000));
   if (secs > U64_MAX - carry) return panic("adding carry-over seconds from nanoseconds should not exceed u64::MAX");
@@ -338,9 +336,10 @@ export function asSecsF64(value: Duration): number {
   return Number(value.secs) + value.nanos / 1_000_000_000;
 }
 
+/** In `f32`, each step rounded once as Rust's is: the seconds, then the nanoseconds over a second. */
 export function asSecsF32(value: Duration): number {
   return Math.fround(
-    Math.fround(Number(value.secs)) + Math.fround(value.nanos / 1_000_000_000),
+    fromBigIntF32(value.secs) + Math.fround(Math.fround(value.nanos) / Math.fround(1_000_000_000)),
   );
 }
 
@@ -417,23 +416,6 @@ export function divDurationF64(left: Duration, right: Duration): number {
   const leftNanos = Number(left.secs) * 1_000_000_000 + left.nanos;
   const rightNanos = Number(right.secs) * 1_000_000_000 + right.nanos;
   return leftNanos / rightNanos;
-}
-
-/** What a sum of options or of results of durations adds them with, as `Sum` of `Duration` does. */
-export const SumDuration: SumOps<Duration> = {
-  sumIdentity: ZERO,
-  add: (left, right) => checkedAdd(left, right) ?? panic("sum over duration iterator should not overflow u64::MAX"),
-};
-
-export function sum(values: Iterable<Duration>): Duration {
-  let total = 0n;
-  for (const value of values) {
-    total += totalNanos(value);
-    if (total > MAX_DURATION_NANOS) {
-      return panic("sum over duration iterator should not overflow u64::MAX");
-    }
-  }
-  return fromTotalNanos(total);
 }
 
 export function totalNanos(value: Duration): bigint {

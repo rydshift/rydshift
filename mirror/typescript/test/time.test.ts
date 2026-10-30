@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { Formatter, type FormatSpec, toString as toStringFormatter } from "../src/fmt/fmt.ts";
 import { finish as finishHasher, writeU32 as writeU32Hasher, writeU64 as writeU64Hasher } from "../src/hash/hash.ts";
 import { DefaultHasher } from "../src/hash/sip.ts";
+import { fromFn, of } from "../src/iter/sources.ts";
 import {
 	Duration,
 	TryFromFloatSecsError,
@@ -22,7 +23,6 @@ import {
 	PartialOrdDuration,
 	SECOND as SECONDDuration,
 	Sub as SubDuration,
-	Sum as SumDuration,
 	ZERO as ZERODuration,
 	absDiff as absDiffDuration,
 	add as addDuration,
@@ -57,7 +57,6 @@ import {
 	subsecMicros as subsecMicrosDuration,
 	subsecMillis as subsecMillisDuration,
 	subsecNanos as subsecNanosDuration,
-	sum as sumDuration,
 	tryFromSecsF32 as tryFromSecsF32Duration,
 	tryFromSecsF64 as tryFromSecsF64Duration,
 	CloneTryFromFloatSecsError,
@@ -65,6 +64,7 @@ import {
 	DisplayTryFromFloatSecsError,
 	PartialEqTryFromFloatSecsError,
 } from "../src/time/duration.ts";
+import { Sum as SumDuration, sum as sumDuration, sumOk as sumOkDuration, sumSome as sumSomeDuration } from "../src/time/sum.ts";
 import {
 	Instant,
 	SystemTime,
@@ -163,6 +163,8 @@ describe("Duration", () => {
     expect(asNanosDuration(value)).toBe(5_730_023_852n);
     expect(asSecsF64Duration(value)).toBe(5.730023852);
     expect(asSecsF32Duration(value)).toBe(Math.fround(5.730023852));
+    // The seconds are rounded to `f32` once, not to `f64` first.
+    expect(asSecsF32Duration(newDuration((1n << 53n) + (1n << 29n) + 1n, 0))).toBe(2 ** 53 + 2 ** 30);
   });
 
   it("converts IEEE floats with Rust's ties-to-even rounding", () => {
@@ -234,8 +236,11 @@ describe("Duration", () => {
     );
     expect(divDurationF64Duration(new Duration(2n, 700_000_000), new Duration(5n, 400_000_000)))
       .toBe(0.5);
-    expect(sumDuration([two, half])).toEqual(new Duration(2n, 500_000_000));
-    expect(sumDuration([])).toEqual(ZERODuration);
+    expect(sumDuration(of([two, half]))).toEqual(new Duration(2n, 500_000_000));
+    expect(sumDuration(of([]))).toEqual(ZERODuration);
+    expect(sumSomeDuration(of([two, null, half]))).toBeNull();
+    expect(sumSomeDuration(of([two, half]))).toEqual(new Duration(2n, 500_000_000));
+    expect(sumOkDuration(of([{ ok: true, value: two }, { ok: false, error: "no" }]))).toEqual({ ok: false, error: "no" });
   });
 
   it("uses std's exact arithmetic panic messages", () => {
@@ -251,9 +256,13 @@ describe("Duration", () => {
     expect(() => divDuration(SECONDDuration, 0)).toThrow(
       "divisor should not be zero",
     );
-    expect(() => sumDuration([MAXDuration, NANOSECONDDuration])).toThrow(
+    // The nanoseconds carry into the seconds once every duration is taken.
+    const parts = [MAXDuration, NANOSECONDDuration];
+    let taken = 0;
+    expect(() => sumDuration(fromFn(() => parts[taken++] ?? null))).toThrow(
       "sum over duration iterator should not overflow u64::MAX",
     );
+    expect(taken).toBe(3);
   });
 
   it("matches std Debug output, including precision, width, alignment, and sign", () => {
@@ -292,7 +301,7 @@ describe("Duration", () => {
     expect(SubDuration.sub(two, one)).toEqual(one);
     expect(MulDuration.mul(one, 2)).toEqual(two);
     expect(DivDuration.div(two, 2)).toEqual(one);
-    expect(SumDuration.sum([one, two])).toEqual(fromSecsDuration(3n));
+    expect(SumDuration.sum(of([one, two]))).toEqual(fromSecsDuration(3n));
     const actual = new DefaultHasher();
     HashDuration.hash(new Duration(3n, 4), actual);
     const expected = new DefaultHasher();
@@ -312,11 +321,13 @@ describe("Instant", () => {
     expect(checkedDurationSinceInstant(early, late)).toBeNull();
     expect(checkedAddInstant(early, SECONDDuration)).toEqual(new Instant(2_000_000_000n));
     expect(checkedSubInstant(early, SECONDDuration)).toEqual(new Instant(0n));
-    expect(checkedSubInstant(early, fromSecsDuration(2n))).toBeNull();
+    // An instant before the clock's zero is one, as Rust's `Timespec` holds it.
+    expect(checkedSubInstant(early, fromSecsDuration(2n))).toEqual(new Instant(early.ticks - 2_000_000_000n));
+    expect(render(new Instant(-1n), DebugInstant)).toBe("Instant { tv_sec: -1, tv_nsec: 999999999 }");
     expect(addInstant(early, SECONDDuration)).toEqual(new Instant(2_000_000_000n));
     expect(subDurationInstant(late, SECONDDuration)).toEqual(new Instant(2_500_000_000n));
     expect(subInstant(late, early)).toEqual(new Duration(2n, 500_000_000));
-    expect(() => subDurationInstant(early, fromSecsDuration(2n))).toThrow(
+    expect(() => subDurationInstant(new Instant(-(1n << 63n) * 1_000_000_000n), NANOSECONDDuration)).toThrow(
       "overflow when subtracting duration from instant",
     );
     const maximum = new Instant(
