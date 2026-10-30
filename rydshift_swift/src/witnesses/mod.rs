@@ -6,6 +6,7 @@
 mod collections;
 mod defaults;
 mod operators;
+mod shared;
 mod standard;
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};

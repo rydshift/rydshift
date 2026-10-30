@@ -183,9 +183,12 @@ code in the parity suite and the vanilla playground.
   is refused where it leaves a part with glue behind (`patterns/left.rs`). A function of a module
   or of a type's own impl is handed, after its witnesses, a function that drops a value of each
   type parameter whose values it may drop (`dropT`), which its drops call; a trait's method is
-  handed none, and a parameter of a protocol of Swift's needs none. What is not generated yet (a
-  temporary or an assignment of a value with glue, a trait's method handed one) is an error at
-  its span. A closure that owns a value with
+  handed none, and a parameter of a protocol of Swift's needs none. A temporary with glue is
+  held in an optional declared before the scope it names, whose code is a `do` that drops those
+  made so far as a panic unwinds; they are dropped in reverse once the scope ends, and a jump
+  out of it drops those of the scopes it leaves (`body/temporaries.rs`). What is not generated
+  yet (an assignment of a value with glue, a temporary that lives to its block's end or that a
+  value moves out of, a trait's method handed one) is an error at its span. A closure that owns a value with
   glue, and a `dyn Fn…`, is the runtime's `Owning`, generic at what it takes and gives
   (`lang/Owning.swift`: Swift does not compile a closure that throws `Panic` held as a value of a
   generic type): its drop drops each capture it still holds, under a flag a move in its body
@@ -290,7 +293,10 @@ code in the parity suite and the vanilla playground.
   sorts, selection, `BinaryHeap` and B-tree (`slice/sort/`, `collections/`) are ports of Rust's,
   held to the same oracles as `mirror/typescript`'s, the B-tree's drops made with the glue a
   collection is made with (`EntryDrops`); its `Future` (`future/`) steps its body once per poll,
-  and its `Poll`, `Waker` and `Context` are Rust's (`task/`); its `Duration` (`time/`) is
+  and its `Poll`, `Waker` and `Context` are Rust's (`task/`); its `Rc` (`rc/`) is an object over
+  an allocation that counts its strong and weak references, and `Cell` and `RefCell` (`cell/`)
+  objects, a `RefCell`'s borrows counted by the guards it gives, `Ref` and `RefMut`, which read
+  and give back their borrow through closures, so a mapped one keeps the cell's; its `Duration` (`time/`) is
   Rust's, its float seconds rounded on the float's bits and its `Debug` Rust's `fmt_decimal`, and
   its `Instant` and `SystemTime` read the clocks Rust's do, as Rust's Unix `Timespec`; its
   `Formatter` writes to a sink as

@@ -19,6 +19,8 @@ use crate::swift::{
 };
 use crate::types::{runtime_future_output, substituted};
 
+mod shared;
+
 /// The member of a type with glue that drops a value of it.
 pub(crate) const DROP: &str = "_drop";
 
@@ -104,9 +106,18 @@ impl SwiftCodegen<'_> {
             Type::Tuple(fields) => parts(fields, visiting),
             Type::Array { element, .. } => self.glue_within(element, visiting),
             Type::Std(
-                StdType::Option | StdType::Vec | StdType::Result | StdType::Box,
+                StdType::Option
+                | StdType::Vec
+                | StdType::Result
+                | StdType::Box
+                | StdType::Cell
+                | StdType::RefCell,
                 arguments,
             ) => parts(arguments, visiting),
+            // A reference counted, or a borrow, is given back.
+            Type::Std(StdType::Rc | StdType::Weak | StdType::Ref | StdType::RefMut, arguments) => {
+                Glue::Runs.and(parts(arguments, visiting))
+            }
             // Neither drops what it holds.
             Type::Std(StdType::MaybeUninit | StdType::ManuallyDrop, _) => Glue::Nothing,
             // A future holds what its body holds across a suspension, which its type names after
@@ -265,6 +276,19 @@ impl SwiftCodegen<'_> {
                 Some(pinned) => self.drop_value(pinned, value, span)?,
                 None => Vec::new(),
             },
+            Type::Std(StdType::Cell | StdType::RefCell, arguments) => {
+                self.cell_drop(arguments.first(), value, span)?
+            }
+            Type::Std(StdType::Rc, arguments) => self.rc_drop(arguments.first(), value, span)?,
+            // A weak reference, and a guard's borrow, are given back.
+            Type::Std(StdType::Weak, _) => {
+                vec![Statement::Expression(
+                    value.member("release").call(Vec::new()),
+                )]
+            }
+            Type::Std(StdType::Ref | StdType::RefMut, _) => {
+                vec![Statement::Expression(value.member("drop").call(Vec::new()))]
+            }
             // A value of a type parameter is dropped by the function the item is handed.
             Type::Parameter(param) => {
                 let dropping = self.dropping.borrow();

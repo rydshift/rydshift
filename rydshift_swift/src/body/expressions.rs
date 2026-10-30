@@ -88,7 +88,14 @@ impl<'ir> Lowering<'ir, '_> {
                 )
             }
             // A temporary read as a value is a constant; one reached as a place, a variable.
-            ExpressionKind::Temporary { value, local, .. } => {
+            ExpressionKind::Temporary {
+                value,
+                local,
+                scope,
+            } => {
+                if self.module.has_glue(&value.ty, span)? {
+                    return self.glue_temporary(value, *local, scope, span, out);
+                }
                 let (name, ty, held) = self.temporary(value, *local, span, out)?;
                 out.push(Statement::Let {
                     name: name.clone(),

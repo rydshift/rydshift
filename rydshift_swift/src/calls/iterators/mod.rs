@@ -6,7 +6,7 @@ mod collect;
 mod receivers;
 mod sources;
 
-use rydshift_ir::call::{Call, Proof, TraitId};
+use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -15,6 +15,7 @@ use rydshift_ir::types::{ArrayLength, IntType, Type};
 
 use self::receivers::iterator_proof;
 use crate::body::Lowering;
+use crate::calls::proof_of;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::{Argument, Expression as SwiftExpression, Literal, Statement};
 use crate::types::{changed_in_place, integer, yielded};
@@ -424,13 +425,6 @@ impl Lowering<'_, '_> {
             | Type::Host(_) => holds.member("many"),
         }
     }
-}
-
-/// The proof among `proofs` of `by` for the items a method compares or clones.
-pub(super) fn proof_of(proofs: &[Proof], by: StdTrait) -> Option<&Proof> {
-    proofs
-        .iter()
-        .find(|proof| proof.trait_ref.trait_id == TraitId::Std(by))
 }
 
 /// Whether the method takes the iterator by value, where every other takes it through a `&mut`

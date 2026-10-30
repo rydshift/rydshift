@@ -1,5 +1,6 @@
 //! Calls: of the crate's functions, and of the standard library's, by family.
 
+mod cells;
 mod chars;
 mod clone;
 mod collections;
@@ -26,12 +27,12 @@ mod traits;
 mod trees;
 mod vecs;
 
-use rydshift_ir::call::{Call, CallItem, TraitMethodId};
+use rydshift_ir::call::{Call, CallItem, Proof, TraitId, TraitMethodId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::host::HostCall;
-use rydshift_ir::std_item::StdItem;
 use rydshift_ir::std_item::hint::HintFunction;
 use rydshift_ir::std_item::ownership::Drops;
+use rydshift_ir::std_item::{StdItem, StdTrait};
 
 use crate::body::Lowering;
 use crate::swift::{Expression as SwiftExpression, Statement};
@@ -124,7 +125,9 @@ impl<'ir> Lowering<'ir, '_> {
             StdItem::Range(function) => {
                 self.range_call(function, arguments, &expression.ty, span, out)
             }
-            StdItem::Library(function) => self.library_call(function, call, arguments, span, out),
+            StdItem::Library(function) => {
+                self.library_call(function, call, arguments, &expression.ty, span, out)
+            }
             StdItem::Duration(function) => self.duration_call(function, arguments, span, out),
             StdItem::CollectionMethod(method) => {
                 self.collection_method(method, call, arguments, &expression.ty, span, out)
@@ -135,9 +138,19 @@ impl<'ir> Lowering<'ir, '_> {
             StdItem::Future(function) => {
                 self.future_call(function, call, arguments, &expression.ty, span, out)
             }
-            StdItem::Any(_) | StdItem::Cell(_) => self
+            StdItem::Cell(function) => {
+                self.cell_call(function, call, arguments, &expression.ty, span, out)
+            }
+            StdItem::Any(_) => self
                 .module
                 .unsupported(Some(span), &format!("the standard library's `{item:?}`")),
         }
     }
+}
+
+/// The proof among `proofs` of `by`: of what a method compares, clones or makes.
+pub(crate) fn proof_of(proofs: &[Proof], by: StdTrait) -> Option<&Proof> {
+    proofs
+        .iter()
+        .find(|proof| proof.trait_ref.trait_id == TraitId::Std(by))
 }

@@ -108,12 +108,24 @@ pub(crate) enum Runtime {
     Unit,
     Vec,
     VecDeque,
+    Cell,
+    Rc,
+    Ref,
+    RefCell,
+    RefMut,
+    Weak,
 }
 
 impl Runtime {
     pub(crate) const fn as_str(self) -> &'static str {
         match self {
             Runtime::Argument => "Argument",
+            Runtime::Cell => "Cell",
+            Runtime::Rc => "Rc",
+            Runtime::Ref => "Ref",
+            Runtime::RefCell => "RefCell",
+            Runtime::RefMut => "RefMut",
+            Runtime::Weak => "Weak",
             Runtime::Arguments => "Arguments",
             Runtime::Arrays => "Arrays",
             Runtime::BinaryHeap => "BinaryHeap",

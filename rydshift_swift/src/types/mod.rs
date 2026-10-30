@@ -114,7 +114,10 @@ pub(crate) fn changed_in_place(ty: &Type) -> bool {
                 | StdType::BinaryHeap
                 | StdType::Future
                 | StdType::Context
-                | StdType::Waker,
+                | StdType::Waker
+                | StdType::Rc
+                | StdType::Cell
+                | StdType::RefCell,
             _
         )
     ) || yielded(ty).is_some()

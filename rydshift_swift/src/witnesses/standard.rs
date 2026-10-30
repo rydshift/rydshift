@@ -6,6 +6,7 @@ use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::shared::Shared;
 use super::{Witnessed, runtime_type};
 use crate::SwiftCodegen;
 use crate::runtime::{MODULE, Runtime};
@@ -369,6 +370,24 @@ impl SwiftCodegen<'_> {
             }
             Type::Std(StdType::Duration, _) => time_witness(Runtime::RustDuration)?,
             Type::Std(StdType::FmtError, _) => time_witness(Runtime::FmtError)?,
+            Type::Std(StdType::Rc, _) => {
+                return self.shared_witness(Shared::Rc, witnessed, ty, proof, span);
+            }
+            Type::Std(StdType::Weak, _) => {
+                return self.shared_witness(Shared::Weak, witnessed, ty, proof, span);
+            }
+            Type::Std(StdType::Cell, _) => {
+                return self.shared_witness(Shared::Cell, witnessed, ty, proof, span);
+            }
+            Type::Std(StdType::RefCell, _) => {
+                return self.shared_witness(Shared::RefCell, witnessed, ty, proof, span);
+            }
+            Type::Std(StdType::Ref, _) => {
+                return self.shared_witness(Shared::Ref, witnessed, ty, proof, span);
+            }
+            Type::Std(StdType::RefMut, _) => {
+                return self.shared_witness(Shared::RefMut, witnessed, ty, proof, span);
+            }
             Type::Std(StdType::Instant, _) => time_witness(Runtime::Instant)?,
             Type::Std(StdType::SystemTime, _) => time_witness(Runtime::SystemTime)?,
             Type::Std(StdType::SystemTimeError, _) => match witnessed {

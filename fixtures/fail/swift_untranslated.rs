@@ -1,7 +1,7 @@
 //@ backend: swift
 // What the Swift back end does not translate is an error at it.
-pub fn cell() -> std::cell::Cell<i32> { //~ ERROR rydshift: the Swift back end does not translate
-    std::cell::Cell::new(1)
+pub fn mutex() -> std::sync::Mutex<i32> { //~ ERROR rydshift: the Swift back end does not translate
+    std::sync::Mutex::new(1)
 }
 
 pub struct Noisy;

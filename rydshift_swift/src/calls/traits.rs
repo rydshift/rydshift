@@ -152,6 +152,27 @@ impl<'ir> Lowering<'ir, '_> {
             {
                 Some(self.one(arguments, span, out)?.member("str"))
             }
+            // A pointer and a guard deref to what they hold, and a `&mut` through a guard is its
+            // place, or the object it holds.
+            StdTraitMethodName::Deref
+                if matches!(
+                    self_type,
+                    Some(Type::Std(StdType::Rc | StdType::Ref | StdType::RefMut, _))
+                ) =>
+            {
+                Some(self.one(arguments, span, out)?.member("value"))
+            }
+            // The guard is reached through the `MutRef` of it a `&mut` of one is.
+            StdTraitMethodName::DerefMut
+                if let Some(Type::Std(StdType::RefMut, held)) = self_type =>
+            {
+                let guard = self.one(arguments, span, out)?.member("value");
+                Some(if held.first().is_some_and(changed_in_place) {
+                    guard.member("value")
+                } else {
+                    guard.member("place")
+                })
+            }
             // A shared borrow of a vector as a slice is a view of its elements.
             StdTraitMethodName::Deref if matches!(self_type, Some(Type::Std(StdType::Vec, _))) => {
                 let vector = self.one(arguments, span, out)?;

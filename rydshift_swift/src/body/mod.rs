@@ -22,6 +22,7 @@ pub(crate) mod patterns;
 pub(crate) mod references;
 mod resume;
 mod suspend;
+mod temporaries;
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -52,8 +53,8 @@ struct Target {
     value: Dest,
     /// Whether a `break` leaves it, without which a loop never ends.
     broken: bool,
-    /// How many scopes owned locals where it began, which a jump to it leaves the rest of.
-    depth: usize,
+    /// How deep what owns values was where it began, which a jump to it leaves the rest of.
+    depth: owned::Depth,
 }
 
 /// The lowering of one body.
@@ -83,6 +84,8 @@ pub(crate) struct Lowering<'ir, 'module> {
     /// The flag of each part of a local that moves out on its own and has glue, which says the
     /// local still holds it.
     part_flags: BTreeMap<(LocalId, Vec<PartStep>), String>,
+    /// The scopes open where lowering is, each with the temporaries with glue made in it.
+    temporaries: Vec<temporaries::TemporaryScopeFrame>,
 }
 
 impl<'ir, 'module> Lowering<'ir, 'module> {
@@ -101,6 +104,7 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             extended: Vec::new(),
             depth: 0,
             part_flags: BTreeMap::new(),
+            temporaries: Vec::new(),
         }
     }
 

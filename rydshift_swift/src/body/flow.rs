@@ -22,7 +22,7 @@ impl<'ir> Lowering<'ir, '_> {
         let span = expression.span;
         match &expression.kind {
             ExpressionKind::Block(block) => self.block(block, dest, out),
-            ExpressionKind::Scope { value, .. } => self.lower_into(value, dest, out),
+            ExpressionKind::Scope { scope, value } => self.scoped(*scope, value, dest, out),
             ExpressionKind::If {
                 condition,
                 then,
@@ -78,7 +78,7 @@ impl<'ir> Lowering<'ir, '_> {
                         label: label.clone(),
                         value: dest.clone(),
                         broken: false,
-                        depth: self.drops.len(),
+                        depth: self.drop_depth(),
                     },
                 );
                 let mut statements = Vec::new();
@@ -102,7 +102,7 @@ impl<'ir> Lowering<'ir, '_> {
                         label: label.clone(),
                         value: dest.clone(),
                         broken: false,
-                        depth: self.drops.len(),
+                        depth: self.drop_depth(),
                     },
                 );
                 let mut statements = Vec::new();
@@ -313,7 +313,15 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let span = expression.span;
-        if let ExpressionKind::Temporary { value, local, .. } = &expression.kind {
+        if let ExpressionKind::Temporary {
+            value,
+            local,
+            scope,
+        } = &expression.kind
+        {
+            if self.module.has_glue(&value.ty, span)? {
+                return self.glue_temporary(value, *local, scope, span, out);
+            }
             let (name, ty, held) = self.temporary(value, *local, span, out)?;
             out.push(Statement::Var {
                 name: name.clone(),

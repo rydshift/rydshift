@@ -1,0 +1,175 @@
+/// `cell::Cell<T>`: a value changed through a shared reference. An object, so every reference to
+/// one reaches the same value.
+public final class Cell<T> {
+    public var value: T
+
+    /// `Cell::new`.
+    public init(_ value: T) {
+        self.value = value
+    }
+
+    public func get() -> T { value }
+
+    public func set(_ replacement: T) { value = replacement }
+
+    public func replace(_ replacement: T) -> T {
+        let previous = value
+        value = replacement
+        return previous
+    }
+
+    /// `Cell::take`: the value, its type's default left in its place.
+    public func take<Made: DefaultWitness>(_ making: Made.Type) throws(Panic) -> T where Made.Value == T {
+        replace(try Made.default())
+    }
+
+    public func intoInner() -> T { value }
+
+    /// `Cell::swap`, which does nothing of a cell with itself.
+    public func swap(_ other: Cell<T>) {
+        if self === other { return }
+        (value, other.value) = (other.value, value)
+    }
+
+    /// `impl<T: Copy> Clone for Cell<T>`: a cell of what it holds.
+    public enum Clone: CloneWitness {
+        public typealias Value = Cell<T>
+
+        public static func clone(_ value: Cell<T>) throws(Panic) -> Cell<T> { Cell(value.get()) }
+    }
+
+    /// A struct of the value it holds.
+    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == T {
+        public typealias Value = Cell<T>
+
+        public static func fmt(_ value: Cell<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            let held = value.get()
+            return try Formatter.debugStruct(
+                formatter, Str("Cell"),
+                [(Str("value"), DynDebug { (formatter: Formatter) throws(Panic) in try Held.fmt(held, formatter) })])
+        }
+    }
+
+    public enum PartialEq<Held: PartialEqWitness>: PartialEqWitness where Held.Value == T, Held.Other == T {
+        public typealias Value = Cell<T>
+        public typealias Other = Cell<T>
+
+        public static func eq(_ value: Cell<T>, _ other: Cell<T>) throws(Panic) -> Swift.Bool {
+            try Held.eq(value.get(), other.get())
+        }
+    }
+
+    public enum Default<Held: DefaultWitness>: DefaultWitness where Held.Value == T {
+        public typealias Value = Cell<T>
+
+        public static func `default`() throws(Panic) -> Cell<T> { Cell(try Held.default()) }
+    }
+}
+
+/// `cell::RefCell<T>`: a value borrowed through a shared reference, its borrows counted as they are
+/// made and dropped: many shared at once, or one mutable.
+public final class RefCell<T> {
+    var value: T
+    /// How many shared borrows there are, or -1 while there is a mutable one.
+    var borrows = 0
+
+    /// `RefCell::new`.
+    public init(_ value: T) {
+        self.value = value
+    }
+
+    /// `RefCell::borrow`.
+    public func borrow() throws(Panic) -> Ref<T> {
+        if borrows < 0 { try Panics.raise("RefCell already mutably borrowed") }
+        borrows += 1
+        return Ref(read: { self.value }, retain: { self.borrows += 1 }, release: { self.borrows -= 1 })
+    }
+
+    /// `RefCell::borrow_mut`.
+    public func borrowMut() throws(Panic) -> RefMut<T> {
+        if borrows != 0 { try Panics.raise("RefCell already borrowed") }
+        borrows = -1
+        return RefMut(place: MutRef(get: { self.value }, set: { self.value = $0 }), release: { self.borrows = 0 })
+    }
+
+    public func intoInner() -> T { value }
+
+    /// `RefCell::replace`: `mem::replace(&mut *self.borrow_mut(), t)`.
+    public func replace(_ replacement: T) throws(Panic) -> T {
+        let guarded = try borrowMut()
+        defer { guarded.release() }
+        let previous = guarded.place.value
+        guarded.place.value = replacement
+        return previous
+    }
+
+    /// `RefCell::replace_with`: the replacement made of a `&mut` of the value, borrowed for both.
+    public func replaceWith(_ replacing: (MutRef<T>) throws(Panic) -> T) throws(Panic) -> T {
+        let guarded = try borrowMut()
+        defer { guarded.release() }
+        let replacement = try replacing(guarded.place)
+        let previous = guarded.place.value
+        guarded.place.value = replacement
+        return previous
+    }
+
+    /// `replace_with` of a value an object of the runtime's, which its `&mut` is.
+    public func replaceWithObject(_ replacing: (T) throws(Panic) -> T) throws(Panic) -> T {
+        try replaceWith { (place: MutRef<T>) throws(Panic) in try replacing(place.value) }
+    }
+
+    /// `RefCell::take`: the default made, then the value replaced by it.
+    public func take<Made: DefaultWitness>(_ making: Made.Type) throws(Panic) -> T where Made.Value == T {
+        try replace(try Made.default())
+    }
+
+    /// `Debug`: a struct of the value, or of `<borrowed>` while it is borrowed mutably.
+    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == T {
+        public typealias Value = RefCell<T>
+
+        public static func fmt(_ value: RefCell<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            guard value.borrows >= 0 else {
+                return try Formatter.debugStruct(
+                    formatter, Str("RefCell"),
+                    [(Str("value"), DynDebug { (formatter: Formatter) throws(Panic) in try formatter.writeStr(Str("<borrowed>")) })])
+            }
+            let guarded = try value.borrow()
+            defer { guarded.release() }
+            let held = guarded.value
+            return try Formatter.debugStruct(
+                formatter, Str("RefCell"),
+                [(Str("value"), DynDebug { (formatter: Formatter) throws(Panic) in try Held.fmt(held, formatter) })])
+        }
+    }
+
+    /// `Clone`: a cell of a clone of the value, borrowed while it is cloned.
+    public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == T {
+        public typealias Value = RefCell<T>
+
+        public static func clone(_ value: RefCell<T>) throws(Panic) -> RefCell<T> {
+            let guarded = try value.borrow()
+            defer { guarded.release() }
+            return RefCell(try Held.clone(guarded.value))
+        }
+    }
+
+    /// `PartialEq`: the values compared, each borrowed, the left first.
+    public enum PartialEq<Held: PartialEqWitness>: PartialEqWitness where Held.Value == T, Held.Other == T {
+        public typealias Value = RefCell<T>
+        public typealias Other = RefCell<T>
+
+        public static func eq(_ value: RefCell<T>, _ other: RefCell<T>) throws(Panic) -> Swift.Bool {
+            let left = try value.borrow()
+            defer { left.release() }
+            let right = try other.borrow()
+            defer { right.release() }
+            return try Held.eq(left.value, right.value)
+        }
+    }
+
+    public enum Default<Held: DefaultWitness>: DefaultWitness where Held.Value == T {
+        public typealias Value = RefCell<T>
+
+        public static func `default`() throws(Panic) -> RefCell<T> { RefCell(try Held.default()) }
+    }
+}

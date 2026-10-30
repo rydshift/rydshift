@@ -46,7 +46,7 @@ impl SwiftCodegen<'_> {
             ) => self
                 .swift_type(ty, Some(span))?
                 .member("Default", Vec::new()),
-            Type::Std(StdType::Box, _) => {
+            Type::Std(StdType::Box | StdType::Rc | StdType::Cell | StdType::RefCell, _) => {
                 let Some(held) = proof.nested.first() else {
                     self.error(
                         span,

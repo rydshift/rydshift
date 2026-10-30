@@ -4,6 +4,7 @@
 use rydshift_ir::call::{Call, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::cell::CellFunction;
 use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -33,6 +34,7 @@ impl<'ir> Lowering<'ir, '_> {
         function: LibraryFunction,
         call: &'ir Call,
         arguments: &'ir [Expression],
+        output: &Type,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
@@ -51,6 +53,25 @@ impl<'ir> Lowering<'ir, '_> {
                 (Called::Method("transpose"), Panics::Never)
             }
             LibraryFunction::StrIsCharBoundary => (Called::Method("isCharBoundary"), Panics::Never),
+            LibraryFunction::ArcNew => {
+                return self.cell_call(CellFunction::RcNew, call, arguments, output, span, out);
+            }
+            LibraryFunction::ArcStrongCount => {
+                (Called::Made(Runtime::Rc, "strongCount"), Panics::Never)
+            }
+            LibraryFunction::ArcWeakCount => {
+                (Called::Made(Runtime::Rc, "weakCount"), Panics::Never)
+            }
+            LibraryFunction::ArcDowngrade => {
+                (Called::Made(Runtime::Rc, "downgrade"), Panics::Never)
+            }
+            LibraryFunction::ArcPtrEq => (Called::Made(Runtime::Rc, "ptrEq"), Panics::Never),
+            LibraryFunction::WeakUpgrade => (Called::Made(Runtime::Weak, "upgrade"), Panics::Never),
+            LibraryFunction::CellReplace => (Called::Method("replace"), Panics::Never),
+            LibraryFunction::CellIntoInner => (Called::Method("intoInner"), Panics::Never),
+            LibraryFunction::CellSwap => (Called::Method("swap"), Panics::Never),
+            LibraryFunction::RefClone => (Called::Made(Runtime::Ref, "clone"), Panics::Never),
+            LibraryFunction::RefMap => (Called::Made(Runtime::Ref, "map"), Panics::May),
             LibraryFunction::CmpMaxBy => (Called::Made(Runtime::Cmp, "maxBy"), Panics::May),
             LibraryFunction::CmpMinBy => (Called::Made(Runtime::Cmp, "minBy"), Panics::May),
             LibraryFunction::CmpMaxByKey => {
@@ -137,25 +158,14 @@ impl<'ir> Lowering<'ir, '_> {
             LibraryFunction::SystemTimeCheckedAdd => (Called::Method("checkedAdd"), Panics::Never),
             LibraryFunction::SystemTimeCheckedSub => (Called::Method("checkedSub"), Panics::Never),
             LibraryFunction::SystemTimeErrorDuration => (Called::Method("duration"), Panics::Never),
-            LibraryFunction::ArcNew
-            | LibraryFunction::ArcStrongCount
-            | LibraryFunction::ArcWeakCount
-            | LibraryFunction::ArcDowngrade
-            | LibraryFunction::ArcPtrEq
-            | LibraryFunction::RcTryUnwrap
+            LibraryFunction::RcTryUnwrap
             | LibraryFunction::ArcTryUnwrap
             | LibraryFunction::WeakNew
-            | LibraryFunction::WeakUpgrade
             | LibraryFunction::WeakStrongCount
             | LibraryFunction::WeakWeakCount
-            | LibraryFunction::CellReplace
-            | LibraryFunction::CellIntoInner
-            | LibraryFunction::CellSwap
             | LibraryFunction::RefCellTryBorrow
             | LibraryFunction::RefCellTryBorrowMut
             | LibraryFunction::RefCellSwap
-            | LibraryFunction::RefClone
-            | LibraryFunction::RefMap
             | LibraryFunction::MutexNew
             | LibraryFunction::MutexLock
             | LibraryFunction::MutexTryLock

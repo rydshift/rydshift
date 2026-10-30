@@ -34,6 +34,21 @@ pub(super) struct DropScope {
     owned: Vec<Owned>,
 }
 
+/// How deep what owns values is: the scopes that own locals, and the scopes of temporaries.
+#[derive(Clone, Copy)]
+pub(super) struct Depth {
+    pub(super) drops: usize,
+    pub(super) temporaries: usize,
+}
+
+impl Depth {
+    /// What a `return` leaves: everything.
+    pub(super) const FUNCTION: Depth = Depth {
+        drops: 0,
+        temporaries: 0,
+    };
+}
+
 impl<'ir> Lowering<'ir, '_> {
     /// Lowers `inner` with `locals`, which their Swift names hold, owned by its scope: dropped
     /// when it ends, as a panic unwinds through it, and on each way out of it.
@@ -123,13 +138,26 @@ impl<'ir> Lowering<'ir, '_> {
         flows
     }
 
-    /// What leaves every scope deeper than `depth` drops first: each local still holding its
-    /// value, the innermost scope's first, each in the reverse of the order it was declared in.
-    pub(super) fn exits(&mut self, depth: usize) -> Option<Vec<Statement>> {
+    /// What leaving everything deeper than `depth` drops first: each local still holding its
+    /// value and each temporary made since, the innermost scope's first, each in the reverse of
+    /// the order it was declared or made in.
+    pub(super) fn exits(&mut self, depth: Depth) -> Option<Vec<Statement>> {
         let mut statements = Vec::new();
-        let mut pending = Vec::new();
-        for scope in self.drops.iter_mut().skip(depth).rev() {
-            for owned in scope.owned.iter_mut().rev() {
+        for level in (depth.drops..=self.drops.len()).rev() {
+            for dropped in self.temporaries_leaving(depth.temporaries, level)? {
+                statements.extend(dropped);
+            }
+            let Some(scope) = level.checked_sub(1).filter(|_| level > depth.drops) else {
+                continue;
+            };
+            let mut pending = Vec::new();
+            for owned in self
+                .drops
+                .get_mut(scope)
+                .into_iter()
+                .flat_map(|scope| scope.owned.iter_mut())
+                .rev()
+            {
                 owned.flagged = true;
                 pending.push((
                     owned.local,
@@ -139,26 +167,29 @@ impl<'ir> Lowering<'ir, '_> {
                     owned.span,
                 ));
             }
-        }
-        for (local, flag, name, ty, span) in pending {
-            let dropped = self.local_drop(local, &ty, SwiftExpression::Name(name), span)?;
-            statements.push(Statement::If {
-                condition: holds(&flag),
-                then: std::iter::once(Statement::Assign {
-                    target: SwiftExpression::Name(flag),
-                    value: SwiftExpression::Literal(Literal::Bool(false)),
-                })
-                .chain(dropped)
-                .collect(),
-                otherwise: None,
-            });
+            for (local, flag, name, ty, span) in pending {
+                let dropped = self.local_drop(local, &ty, SwiftExpression::Name(name), span)?;
+                statements.push(Statement::If {
+                    condition: holds(&flag),
+                    then: std::iter::once(Statement::Assign {
+                        target: SwiftExpression::Name(flag),
+                        value: SwiftExpression::Literal(Literal::Bool(false)),
+                    })
+                    .chain(dropped)
+                    .collect(),
+                    otherwise: None,
+                });
+            }
         }
         Some(statements)
     }
 
-    /// How deep the scopes that own locals are now, which a target a jump goes to records.
-    pub(super) fn drop_depth(&self) -> usize {
-        self.drops.len()
+    /// How deep what owns values is now, which a target a jump goes to records.
+    pub(super) fn drop_depth(&self) -> Depth {
+        Depth {
+            drops: self.drops.len(),
+            temporaries: self.temporaries.len(),
+        }
     }
 
     /// Notes that `local` moves out where the expression at `span` reads it: a local a scope owns
@@ -193,7 +224,7 @@ impl<'ir> Lowering<'ir, '_> {
         value: Option<(SwiftExpression, &Type)>,
         out: &mut Vec<Statement>,
     ) -> Option<()> {
-        let exits = self.exits(0)?;
+        let exits = self.exits(Depth::FUNCTION)?;
         if exits.is_empty() {
             out.push(Statement::Return(value.map(|(value, _)| value)));
             return Some(());
@@ -225,7 +256,7 @@ impl Lowering<'_, '_> {
         value: SwiftExpression,
         out: &mut Vec<Statement>,
     ) -> Option<()> {
-        let exits = self.exits(0)?;
+        let exits = self.exits(Depth::FUNCTION)?;
         out.extend(exits);
         out.push(Statement::Return(Some(value)));
         Some(())

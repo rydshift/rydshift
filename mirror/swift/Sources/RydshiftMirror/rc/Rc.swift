@@ -1,0 +1,251 @@
+/// What the `Rc`s and `Weak`s of one value share: the value, and how many of each there are.
+public final class RcAllocation<T> {
+    var value: T
+    var strong: Swift.UInt = 1
+    var weak: Swift.UInt = 0
+
+    init(_ value: T) {
+        self.value = value
+    }
+}
+
+/// `rc::Rc<T>`: a strong reference to a shared allocation. An object, so a `&mut` of one is the
+/// object, which `make_mut` points at an allocation of its own.
+public final class Rc<T> {
+    var allocation: RcAllocation<T>
+
+    init(allocation: RcAllocation<T>) {
+        self.allocation = allocation
+    }
+
+    /// `Rc::new`.
+    public convenience init(_ value: T) {
+        self.init(allocation: RcAllocation(value))
+    }
+
+    /// What it points to, which `Deref` reads.
+    public var value: T { allocation.value }
+
+    /// The drop: one strong reference fewer, and the value dropped with `dropValue` once none is
+    /// left.
+    public func release(_ dropValue: (T) throws(Panic) -> Void = { (_: T) in }) throws(Panic) {
+        allocation.strong -= 1
+        if allocation.strong == 0 { try dropValue(allocation.value) }
+    }
+
+    public static func strongCount(_ rc: Rc<T>) -> Swift.UInt { rc.allocation.strong }
+
+    public static func weakCount(_ rc: Rc<T>) -> Swift.UInt { rc.allocation.weak }
+
+    public static func ptrEq(_ left: Rc<T>, _ right: Rc<T>) -> Swift.Bool {
+        left.allocation === right.allocation
+    }
+
+    public static func downgrade(_ rc: Rc<T>) -> Weak<T> {
+        rc.allocation.weak += 1
+        return Weak(allocation: rc.allocation)
+    }
+
+    /// `is_unique`: the one strong reference, and no weak one.
+    var unique: Swift.Bool { allocation.strong == 1 && allocation.weak == 0 }
+
+    /// A `&mut` of the value in its allocation.
+    var place: MutRef<T> {
+        let allocation = self.allocation
+        return MutRef(get: { allocation.value }, set: { allocation.value = $0 })
+    }
+
+    /// `Rc::get_mut`: the value, where this is its one reference.
+    public static func getMut(_ rc: Rc<T>) -> MutRef<T>? { rc.unique ? rc.place : nil }
+
+    /// `Rc::get_mut` of a value that is an object of the runtime's, which is its `&mut`.
+    public static func getMutObject(_ rc: Rc<T>) -> T? { rc.unique ? rc.value : nil }
+
+    /// `Rc::make_mut`: where others share the value, a clone of it in an allocation of its own;
+    /// where only weak references do, the value moved to one, which they no longer reach.
+    public static func makeMut<Cloned: CloneWitness>(_ rc: Rc<T>, _ cloning: Cloned.Type) throws(Panic)
+        -> MutRef<T> where Cloned.Value == T
+    {
+        try makeUnique(rc, cloning)
+        return rc.place
+    }
+
+    public static func makeMutObject<Cloned: CloneWitness>(_ rc: Rc<T>, _ cloning: Cloned.Type) throws(Panic)
+        -> T where Cloned.Value == T
+    {
+        try makeUnique(rc, cloning)
+        return rc.value
+    }
+
+    static func makeUnique<Cloned: CloneWitness>(_ rc: Rc<T>, _ cloning: Cloned.Type) throws(Panic)
+    where Cloned.Value == T {
+        let previous = rc.allocation
+        if previous.strong != 1 {
+            let cloned = try Cloned.clone(previous.value)
+            previous.strong -= 1
+            rc.allocation = RcAllocation(cloned)
+        } else if previous.weak != 0 {
+            previous.strong = 0
+            rc.allocation = RcAllocation(previous.value)
+        }
+    }
+
+    /// `Rc::into_inner`: the value, where this was its last strong reference, and otherwise none,
+    /// the reference dropped.
+    public static func intoInner(_ rc: Rc<T>) -> T? {
+        rc.allocation.strong -= 1
+        return rc.allocation.strong == 0 ? rc.allocation.value : nil
+    }
+
+    /// `Rc::clone`: one more strong reference to the same allocation.
+    public enum Clone: CloneWitness {
+        public typealias Value = Rc<T>
+
+        public static func clone(_ value: Rc<T>) throws(Panic) -> Rc<T> {
+            value.allocation.strong += 1
+            return Rc(allocation: value.allocation)
+        }
+    }
+
+    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == T {
+        public typealias Value = Rc<T>
+
+        public static func fmt(_ value: Rc<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try Held.fmt(value.value, formatter)
+        }
+    }
+
+    public enum Display<Held: DisplayWitness>: DisplayWitness where Held.Value == T {
+        public typealias Value = Rc<T>
+
+        public static func fmt(_ value: Rc<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try Held.fmt(value.value, formatter)
+        }
+    }
+
+    public enum PartialEq<Held: PartialEqWitness>: PartialEqWitness where Held.Value == T, Held.Other == T {
+        public typealias Value = Rc<T>
+        public typealias Other = Rc<T>
+
+        public static func eq(_ value: Rc<T>, _ other: Rc<T>) throws(Panic) -> Swift.Bool {
+            try Held.eq(value.value, other.value)
+        }
+
+        public static func ne(_ value: Rc<T>, _ other: Rc<T>) throws(Panic) -> Swift.Bool {
+            try Held.ne(value.value, other.value)
+        }
+    }
+
+    /// `==` of what is `Eq`, which Rust specializes: one allocation is equal to itself without
+    /// what it holds being asked.
+    public enum PartialEqIdentity<Held: PartialEqWitness>: PartialEqWitness
+    where Held.Value == T, Held.Other == T {
+        public typealias Value = Rc<T>
+        public typealias Other = Rc<T>
+
+        public static func eq(_ value: Rc<T>, _ other: Rc<T>) throws(Panic) -> Swift.Bool {
+            if ptrEq(value, other) { return true }
+            return try Held.eq(value.value, other.value)
+        }
+
+        public static func ne(_ value: Rc<T>, _ other: Rc<T>) throws(Panic) -> Swift.Bool {
+            if ptrEq(value, other) { return false }
+            return try Held.ne(value.value, other.value)
+        }
+    }
+
+    public enum PartialOrd<Held: PartialOrdWitness>: PartialOrdWitness where Held.Value == T, Held.Other == T {
+        public typealias Value = Rc<T>
+        public typealias Other = Rc<T>
+
+        public static func partialCmp(_ value: Rc<T>, _ other: Rc<T>) throws(Panic) -> Ordering? {
+            try Held.partialCmp(value.value, other.value)
+        }
+
+        public static func lt(_ value: Rc<T>, _ other: Rc<T>) throws(Panic) -> Swift.Bool {
+            try Held.lt(value.value, other.value)
+        }
+
+        public static func le(_ value: Rc<T>, _ other: Rc<T>) throws(Panic) -> Swift.Bool {
+            try Held.le(value.value, other.value)
+        }
+
+        public static func gt(_ value: Rc<T>, _ other: Rc<T>) throws(Panic) -> Swift.Bool {
+            try Held.gt(value.value, other.value)
+        }
+
+        public static func ge(_ value: Rc<T>, _ other: Rc<T>) throws(Panic) -> Swift.Bool {
+            try Held.ge(value.value, other.value)
+        }
+    }
+
+    public enum Ord<Held: OrdWitness>: OrdWitness where Held.Value == T {
+        public typealias Value = Rc<T>
+        public typealias Comparing = PartialOrd<Held.Comparing>
+
+        public static func cmp(_ value: Rc<T>, _ other: Rc<T>) throws(Panic) -> Ordering {
+            try Held.cmp(value.value, other.value)
+        }
+    }
+
+    public enum Hash<Held: HashWitness>: HashWitness where Held.Value == T {
+        public typealias Value = Rc<T>
+
+        public static func hash<State, Hashing: HasherWitness>(
+            _ value: Rc<T>, _ state: MutRef<State>, _ hashing: Hashing.Type
+        ) throws(Panic) where Hashing.Value == State {
+            try Held.hash(value.value, state, hashing)
+        }
+    }
+
+    public enum Default<Held: DefaultWitness>: DefaultWitness where Held.Value == T {
+        public typealias Value = Rc<T>
+
+        public static func `default`() throws(Panic) -> Rc<T> { Rc(try Held.default()) }
+    }
+}
+
+/// `rc::Weak<T>`: a reference that keeps the allocation but not the value, which it upgrades to an
+/// `Rc` while a strong reference holds it.
+public struct Weak<T> {
+    let allocation: RcAllocation<T>?
+
+    /// `Weak::new`, of no allocation.
+    public init() {
+        allocation = nil
+    }
+
+    init(allocation: RcAllocation<T>) {
+        self.allocation = allocation
+    }
+
+    public static func upgrade(_ weak: Weak<T>) -> Rc<T>? {
+        guard let allocation = weak.allocation, allocation.strong > 0 else { return nil }
+        allocation.strong += 1
+        return Rc(allocation: allocation)
+    }
+
+    /// The drop: one weak reference fewer.
+    public func release() {
+        if let allocation { allocation.weak -= 1 }
+    }
+
+    public enum Clone: CloneWitness {
+        public typealias Value = Weak<T>
+
+        public static func clone(_ value: Weak<T>) throws(Panic) -> Weak<T> {
+            guard let allocation = value.allocation else { return value }
+            allocation.weak += 1
+            return Weak(allocation: allocation)
+        }
+    }
+
+    /// Rust writes every `Weak` as `(Weak)`, whatever it points to.
+    public enum Debug: DebugWitness {
+        public typealias Value = Weak<T>
+
+        public static func fmt(_ value: Weak<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try formatter.writeStr(Str("(Weak)"))
+        }
+    }
+}

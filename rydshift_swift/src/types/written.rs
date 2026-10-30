@@ -170,6 +170,22 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::CharTryFromError, _) => Runtime::CharTryFromError.ty(Vec::new()),
             Type::Std(StdType::Ordering, _) => Runtime::Ordering.ty(Vec::new()),
             Type::Std(StdType::Duration, _) => Runtime::RustDuration.ty(Vec::new()),
+            Type::Std(StdType::Rc, arguments) => Runtime::Rc.ty(self.swift_types(arguments, span)?),
+            Type::Std(StdType::Weak, arguments) => {
+                Runtime::Weak.ty(self.swift_types(arguments, span)?)
+            }
+            Type::Std(StdType::Cell, arguments) => {
+                Runtime::Cell.ty(self.swift_types(arguments, span)?)
+            }
+            Type::Std(StdType::RefCell, arguments) => {
+                Runtime::RefCell.ty(self.swift_types(arguments, span)?)
+            }
+            Type::Std(StdType::Ref, arguments) => {
+                Runtime::Ref.ty(self.swift_types(arguments, span)?)
+            }
+            Type::Std(StdType::RefMut, arguments) => {
+                Runtime::RefMut.ty(self.swift_types(arguments, span)?)
+            }
             Type::Std(StdType::Instant, _) => Runtime::Instant.ty(Vec::new()),
             Type::Std(StdType::SystemTime, _) => Runtime::SystemTime.ty(Vec::new()),
             Type::Std(StdType::SystemTimeError, _) => Runtime::SystemTimeError.ty(Vec::new()),

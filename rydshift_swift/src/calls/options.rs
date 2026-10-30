@@ -1,7 +1,7 @@
 //! The methods of `Option` and `Result`, and `bool::then`: each a method of the runtime's on the
 //! value, or on a `&mut` of an option for those that change it in place.
 
-use rydshift_ir::call::{Call, Proof, TraitId};
+use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
@@ -10,6 +10,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
+use crate::calls::proof_of;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
 
@@ -21,12 +22,6 @@ enum Panics {
 }
 
 /// The proof among `proofs` of `by`.
-fn proof_of(proofs: &[Proof], by: StdTrait) -> Option<&Proof> {
-    proofs
-        .iter()
-        .find(|proof| proof.trait_ref.trait_id == TraitId::Std(by))
-}
-
 impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn option_result_call(
         &mut self,
