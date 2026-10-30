@@ -1,6 +1,9 @@
 //! `for` loops, by what they iterate: an array or a vector is Swift's own loop over its
 //! elements, an integer range a loop over the integers it holds, and an iterator of the crate's
-//! a loop over what its impl's `next` gives.
+//! a loop over what its impl's `next` gives. One over values with a destructor owns them
+//! (`owned.rs`).
+
+mod owned;
 
 use rydshift_ir::call::{CallItem, Proof, ProofSource, StdTraitMethodName, TraitMethodId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
@@ -56,9 +59,7 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<()> {
         let span = iterable.span;
         if self.module.has_glue(&item.ty, item.span)? || self.module.has_glue(&iterable.ty, span)? {
-            return self
-                .module
-                .unsupported(Some(span), "a `for` loop over values with a destructor");
+            return self.owned_loop(id, item, iterable, body, iterator, out);
         }
         let iterated = self.iterated(iterable, iterator, out)?;
         let label = self.label();

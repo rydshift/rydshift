@@ -19,6 +19,7 @@ pub(crate) mod operators;
 mod owned;
 mod parts;
 pub(crate) mod patterns;
+mod reassigned;
 pub(crate) mod references;
 mod resume;
 mod suspend;

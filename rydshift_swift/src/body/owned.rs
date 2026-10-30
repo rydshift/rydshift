@@ -14,12 +14,19 @@ use crate::runtime::{Runtime, panic_type};
 use crate::swift::throws::may_throw;
 use crate::swift::{Catch, Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
 
-/// A local of a scope that has drop glue.
+/// What a scope owns that has drop glue: a local of the body's, or a value only the translation
+/// holds, such as what a `for` loop iterates, with what drops it.
+#[derive(Clone)]
+enum Holding {
+    Local { local: LocalId, ty: Type },
+    Value(Vec<Statement>),
+}
+
+/// A local or a value of a scope that has drop glue.
 pub(super) struct Owned {
-    local: LocalId,
+    holding: Holding,
     /// The Swift name of what holds its value.
     name: String,
-    ty: Type,
     span: SpanId,
     /// Whether it still holds its value.
     flag: String,
@@ -77,14 +84,59 @@ impl<'ir> Lowering<'ir, '_> {
             self.part_flags.extend(parts);
             let flag = self.fresh(&format!("live_{name}"));
             owned.push(Owned {
-                local,
+                holding: Holding::Local { local, ty },
                 name,
-                ty,
                 span: declared_span,
                 flag,
                 flagged: false,
             });
         }
+        self.own(owned, span, out, inner)
+    }
+
+    /// Lowers `inner` with `values`, each its Swift name and what drops it, owned by its scope as
+    /// `owning` owns locals.
+    pub(crate) fn owning_values(
+        &mut self,
+        values: Vec<(String, Vec<Statement>)>,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+        inner: impl FnOnce(&mut Self, &mut Vec<Statement>) -> Option<()>,
+    ) -> Option<()> {
+        let mut owned = Vec::new();
+        for (name, dropped) in values {
+            let flag = self.fresh(&format!("live_{name}"));
+            owned.push(Owned {
+                holding: Holding::Value(dropped),
+                name,
+                span,
+                flag,
+                flagged: false,
+            });
+        }
+        self.own(owned, span, out, inner)
+    }
+
+    /// The drop of what `owned` holds.
+    fn holding_drop(&self, owned: &Owned) -> Option<Vec<Statement>> {
+        match &owned.holding {
+            Holding::Local { local, ty } => self.local_drop(
+                *local,
+                ty,
+                SwiftExpression::Name(owned.name.clone()),
+                owned.span,
+            ),
+            Holding::Value(dropped) => Some(dropped.clone()),
+        }
+    }
+
+    fn own(
+        &mut self,
+        owned: Vec<Owned>,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+        inner: impl FnOnce(&mut Self, &mut Vec<Statement>) -> Option<()>,
+    ) -> Option<()> {
         if owned.is_empty() {
             return inner(self, out);
         }
@@ -108,12 +160,7 @@ impl<'ir> Lowering<'ir, '_> {
         let mut unwound = Vec::new();
         let mut ended = Vec::new();
         for owned in scope.owned.iter().rev() {
-            let dropped = self.local_drop(
-                owned.local,
-                &owned.ty,
-                SwiftExpression::Name(owned.name.clone()),
-                owned.span,
-            )?;
+            let dropped = self.holding_drop(owned)?;
             let guarded = guarded(owned, dropped);
             unwound.extend(guarded.clone());
             ended.push(guarded);
@@ -159,16 +206,17 @@ impl<'ir> Lowering<'ir, '_> {
                 .rev()
             {
                 owned.flagged = true;
-                pending.push((
-                    owned.local,
-                    owned.flag.clone(),
-                    owned.name.clone(),
-                    owned.ty.clone(),
-                    owned.span,
-                ));
+                pending.push(Owned {
+                    holding: owned.holding.clone(),
+                    name: owned.name.clone(),
+                    span: owned.span,
+                    flag: owned.flag.clone(),
+                    flagged: true,
+                });
             }
-            for (local, flag, name, ty, span) in pending {
-                let dropped = self.local_drop(local, &ty, SwiftExpression::Name(name), span)?;
+            for owned in pending {
+                let dropped = self.holding_drop(&owned)?;
+                let flag = owned.flag;
                 statements.push(Statement::If {
                     condition: holds(&flag),
                     then: std::iter::once(Statement::Assign {
@@ -182,6 +230,30 @@ impl<'ir> Lowering<'ir, '_> {
             }
         }
         Some(statements)
+    }
+
+    /// The flag that says `local` still holds its value, where it may move out: one a scope owns,
+    /// which is then declared, or one a closure took.
+    pub(super) fn local_flag(&mut self, local: LocalId) -> Option<String> {
+        if self
+            .body
+            .local(local)
+            .is_none_or(|declared| declared.usage.moves.is_empty())
+        {
+            return None;
+        }
+        let owned = self
+            .drops
+            .iter_mut()
+            .flat_map(|scope| scope.owned.iter_mut())
+            .find(|owned| matches!(owned.holding, Holding::Local { local: held, .. } if held == local));
+        match owned {
+            Some(owned) => {
+                owned.flagged = true;
+                Some(owned.flag.clone())
+            }
+            None => self.captured.get(&local).cloned(),
+        }
     }
 
     /// How deep what owns values is now, which a target a jump goes to records.
@@ -202,7 +274,7 @@ impl<'ir> Lowering<'ir, '_> {
             .drops
             .iter_mut()
             .flat_map(|scope| scope.owned.iter_mut())
-            .find(|owned| owned.local == local);
+            .find(|owned| matches!(owned.holding, Holding::Local { local: held, .. } if held == local));
         if let Some(owned) = owned {
             owned.flagged = true;
             out.push(Statement::Assign {

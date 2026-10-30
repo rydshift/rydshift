@@ -165,12 +165,6 @@ impl<'ir> Lowering<'ir, '_> {
                 None
             }
             ExpressionKind::Assign { target, value } => {
-                if self.module.has_glue(&target.ty, span)? {
-                    return self.module.unsupported(
-                        Some(span),
-                        "an assignment that drops a value with a destructor",
-                    );
-                }
                 // Rust evaluates what is assigned before the place it goes to.
                 let value = self.value(value, out)?;
                 let value = if self.settled(&value) {
@@ -178,6 +172,15 @@ impl<'ir> Lowering<'ir, '_> {
                 } else {
                     self.spill(value, out)
                 };
+                if self.module.has_glue(&target.ty, span)? {
+                    self.assign_dropping(target, value, span, out)?;
+                    return self.deliver(
+                        SwiftExpression::Tuple(Vec::new()),
+                        &Type::Unit,
+                        dest,
+                        out,
+                    );
+                }
                 let written = match self.written_object(target, span, out)? {
                     Some(object) => Statement::Assign {
                         target: SwiftExpression::name("_"),

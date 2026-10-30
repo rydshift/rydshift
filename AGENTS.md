@@ -151,10 +151,12 @@ code in the parity suite and the vanilla playground.
   nested proofs select (`Vec<Swift.Int32>.Debug<Integer<Swift.Int32>.Debug>`). A tuple's are
   structs over a type pack of its fields' witnesses (`lang/Tuples.swift`: `TupleDebug`,
   `TuplePartialOrd`), since a Swift enum cannot declare one, and an `Option`'s the runtime's
-  `Option<T>`. A `for` loop (`body/loops.rs`) is Swift's own over an array's or a vector's
+  `Option<T>`. A `for` loop (`body/loops/`) is Swift's own over an array's or a vector's
   elements, a loop over the integers of a range the runtime's `Integer` steps, or one over what
   an iterator's `next` gives: the impl's of an iterator of the crate's or a bound's, and
-  otherwise the runtime's. Every iterator of the standard library is the runtime's `Iter` of its
+  otherwise the runtime's. One over values with glue (`loops/owned.rs`) steps an iterator the
+  loop owns, which its scope drops once the loop ends, as a panic unwinds and on each way out,
+  and each item is owned by the body it runs. Every iterator of the standard library is the runtime's `Iter` of its
   items (`Peekable` its own class, and an integer range the runtime's `RustRange`, and `start..`
   its `RustRangeFrom`, which steps on as the crate checks overflow, each its own iterator), an
   object, so a `&mut` of one is the iterator; each adapter and consumer is a
@@ -196,9 +198,12 @@ code in the parity suite and the vanilla playground.
   handed none, and a parameter of a protocol of Swift's needs none. A temporary with glue is
   held in an optional declared before the scope it names, whose code is a `do` that drops those
   made so far as a panic unwinds; they are dropped in reverse once the scope ends, and a jump
-  out of it drops those of the scopes it leaves (`body/temporaries.rs`). What is not generated
-  yet (an assignment of a value with glue, a temporary that lives to its block's end or that a
-  value moves out of, a trait's method handed one) is an error at its span. A closure that owns a value with
+  out of it drops those of the scopes it leaves (`body/temporaries.rs`). An assignment to a place
+  with glue drops what the place still holds, then writes it, which a destructor that panics
+  writes too as it unwinds; a local or a part of one that moved out holds its value again once
+  written (`body/reassigned.rs`). What is not generated yet (a temporary that lives to its
+  block's end or that a value moves out of, a trait's method handed one) is an error at its
+  span. A closure that owns a value with
   glue, and a `dyn Fn…`, is the runtime's `Owning`, generic at what it takes and gives
   (`lang/Owning.swift`: Swift does not compile a closure that throws `Panic` held as a value of a
   generic type): its drop drops each capture it still holds, under a flag a move in its body

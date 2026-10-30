@@ -88,7 +88,7 @@ impl Lowering<'_, '_> {
         self.part_drops(local, &mut Vec::new(), ty, value, span)
     }
 
-    fn part_drops(
+    pub(super) fn part_drops(
         &self,
         local: LocalId,
         path: &mut Vec<PartStep>,
