@@ -50,6 +50,7 @@ impl<'ir> Lowering<'ir, '_> {
             LibraryFunction::OptionTranspose | LibraryFunction::ResultTranspose => {
                 (Called::Method("transpose"), Panics::Never)
             }
+            LibraryFunction::StrIsCharBoundary => (Called::Method("isCharBoundary"), Panics::Never),
             LibraryFunction::CmpMaxBy => (Called::Made(Runtime::Cmp, "maxBy"), Panics::May),
             LibraryFunction::CmpMinBy => (Called::Made(Runtime::Cmp, "minBy"), Panics::May),
             LibraryFunction::CmpMaxByKey => {
@@ -193,7 +194,6 @@ impl<'ir> Lowering<'ir, '_> {
             | LibraryFunction::CowToMut
             | LibraryFunction::StringAsBytes
             | LibraryFunction::StringIntoBytes
-            | LibraryFunction::StrIsCharBoundary
             | LibraryFunction::StrRsplit
             | LibraryFunction::StrRmatches
             | LibraryFunction::StrRmatchIndices

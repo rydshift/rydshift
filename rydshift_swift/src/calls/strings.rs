@@ -7,6 +7,7 @@ use rydshift_ir::std_item::string::StringFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::indexing::TextSlice;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
@@ -21,6 +22,12 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        // `get` of text by a range takes the range apart, as an index of the text does.
+        if function == StringFunction::Get
+            && let [text, range] = arguments
+        {
+            return self.text_sliced(text, range, TextSlice::Get, span, out);
+        }
         let mut values = self.operands(arguments.iter(), out)?.into_iter();
         let mut receiver = || {
             let receiver = values.next();
@@ -45,6 +52,14 @@ impl<'ir> Lowering<'ir, '_> {
                 text.member("pushStr").call(values.collect())
             }
             StringFunction::Clear => receiver()?.member("clear").call(Vec::new()),
+            StringFunction::Remove => {
+                let text = receiver()?;
+                text.member("remove").call(values.collect()).tried()
+            }
+            StringFunction::Find => {
+                let text = receiver()?;
+                self.patterned(text, "find", arguments, values.next(), span)?
+            }
             StringFunction::Contains => {
                 let text = receiver()?;
                 self.patterned(text, "contains", arguments, values.next(), span)?
@@ -103,8 +118,6 @@ impl<'ir> Lowering<'ir, '_> {
             StringFunction::AsBytes
             | StringFunction::CharIndices
             | StringFunction::Bytes
-            | StringFunction::Get
-            | StringFunction::Find
             | StringFunction::Rfind
             | StringFunction::Split
             | StringFunction::SplitWhitespace
@@ -115,8 +128,8 @@ impl<'ir> Lowering<'ir, '_> {
             | StringFunction::SplitOnce
             | StringFunction::EqIgnoreAsciiCase
             | StringFunction::Index
+            | StringFunction::Get
             | StringFunction::Retain
-            | StringFunction::Remove
             | StringFunction::SplitOff
             | StringFunction::Drain
             | StringFunction::TrimStartMatches

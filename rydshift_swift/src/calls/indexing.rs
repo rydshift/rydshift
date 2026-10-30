@@ -70,6 +70,25 @@ impl Indexed {
     }
 }
 
+/// How text is sliced at a range: `index`, which panics where the range does not slice it, or
+/// `get`, which gives none.
+#[derive(Clone, Copy)]
+pub(crate) enum TextSlice {
+    Index,
+    Get,
+}
+
+/// The runtime's `get` of text at the range its `index` is `member`: `getRange` of `range`.
+fn got(member: &str) -> String {
+    let mut name = "get".to_owned();
+    let mut characters = member.chars();
+    if let Some(first) = characters.next() {
+        name.extend(first.to_uppercase());
+        name.push_str(characters.as_str());
+    }
+    name
+}
+
 /// The bounds of a range a slice is indexed by.
 enum Range<'ir> {
     /// `start..end`.
@@ -89,6 +108,10 @@ enum Range<'ir> {
 impl<'ir> Range<'ir> {
     /// The range `index` writes, where it is one written in place.
     fn of(index: &'ir Expression) -> Option<Range<'ir>> {
+        // Where the integers a function takes cross is the TypeScript back end's to read.
+        if let ExpressionKind::IntegerCrossing { value, .. } = &index.kind {
+            return Range::of(value);
+        }
         if let ExpressionKind::Range { start, end } = &index.kind {
             return Some(Range::Between(start, end));
         }
@@ -142,6 +165,9 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        if let Type::Str | Type::Std(StdType::String, _) = base.ty.peel_references() {
+            return self.text_sliced(base, index, TextSlice::Index, span, out);
+        }
         let Some((indexed, element)) = Indexed::of(&base.ty) else {
             return self.module.unsupported(Some(span), "an index of this type");
         };
@@ -260,6 +286,55 @@ impl<'ir> Lowering<'ir, '_> {
                 .call(arguments)
                 .tried(),
         )
+    }
+
+    /// The text of `base`, a `str` or a `String`, at the range `index`, sliced at char boundaries
+    /// as Rust's `SliceIndex<str>` is: by its `index`, which panics, or its `get`.
+    pub(crate) fn text_sliced(
+        &mut self,
+        base: &'ir Expression,
+        index: &'ir Expression,
+        slice: TextSlice,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let Some(range) = Range::of(index) else {
+            return self
+                .module
+                .unsupported(Some(span), "an index of text by this range");
+        };
+        // `..` is the whole text.
+        let (member, bounds): (Option<&str>, Vec<&'ir Expression>) = match range {
+            Range::Between(start, end) => (Some("range"), vec![start, end]),
+            Range::Through(start, end) => (Some("through"), vec![start, end]),
+            Range::From(start) => (Some("from"), vec![start]),
+            Range::To(end) => (Some("to"), vec![end]),
+            Range::ToThrough(end) => (Some("through"), vec![end]),
+            Range::Full => (None, Vec::new()),
+        };
+        let owned = matches!(base.ty.peel_references(), Type::Std(StdType::String, _));
+        let mut values = self
+            .operands(std::iter::once(base).chain(bounds), out)?
+            .into_iter();
+        let Some(text) = values.next() else {
+            self.module.error(span, "rydshift: an index with no base");
+            return None;
+        };
+        let text = if owned { text.member("str") } else { text };
+        let Some(member) = member else {
+            return Some(match slice {
+                TextSlice::Index => text,
+                TextSlice::Get => {
+                    SwiftExpression::TypeName(SwiftType::named("Swift", &["Optional"]))
+                        .member("some")
+                        .call(vec![text])
+                }
+            });
+        };
+        Some(match slice {
+            TextSlice::Index => text.member(member).call(values.collect()).tried(),
+            TextSlice::Get => text.member(&got(member)).call(values.collect()),
+        })
     }
 
     /// A `&mut` of `place`, an element of a value of `ty`, which the program changes there.

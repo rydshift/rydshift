@@ -63,18 +63,7 @@ public final class Formatter {
     /// calls: the name in `names`, separated by spaces, that starts at the byte `start`, written as
     /// `write_str(&names[start..].split(' ').next().unwrap())`.
     public func debugCLikeEnumWriteStr(_ names: Str, _ start: Swift.UInt) throws(Panic) -> FmtResult {
-        let length = Swift.UInt(names.bytes.count)
-        guard start <= length else {
-            throw Panic("start byte index \(start) is out of bounds for string of length \(length)")
-        }
-        guard names.isCharBoundary(start) else {
-            // The `char` the index is inside, and where its bytes are.
-            let (at, scalar) = names.scalars.last { $0.0 - names.bytes.startIndex < Swift.Int(start) } ?? (names.bytes.startIndex, " ")
-            let begin = at - names.bytes.startIndex
-            let quoted = Swift.String(decoding: Char.escapedDebug(scalar, quote: "'"), as: UTF8.self)
-            throw Panic("start byte index \(start) is not a char boundary; it is inside '\(quoted)' (bytes \(begin)..\(begin + Char.utf8(scalar).count) of string)")
-        }
-        let rest = names.bytes.dropFirst(Swift.Int(start))
+        let rest = try names.from(start).bytes
         return try written(rest.prefix { $0 != UInt8(ascii: " ") })
     }
 
