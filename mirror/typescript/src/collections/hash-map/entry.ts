@@ -17,6 +17,8 @@ export class Entry<K, V> {
     public readonly hash: bigint,
     /** The entry an occupied one is, and where it is. */
     public found: Located<K, V> | null,
+    /** What drops the key of a vacant entry dropped as a panic unwinds out of what it inserts. */
+    public readonly dropKey?: (key: K) => void,
   ) {}
 }
 
@@ -32,7 +34,7 @@ export function entryHashMap<K, V, S>(self: HashMap<K, V, S>, key: K, drops?: En
     return located;
   }, () => drops?.key?.(key));
   if (found !== null) drops?.key?.(key);
-  return new Entry(self.store, key, hash, found);
+  return new Entry(self.store, key, hash, found, drops?.key);
 }
 
 export function keyEntry<K, V>(self: Entry<K, V>): K {
@@ -61,12 +63,17 @@ export function orInsert<K, V>(self: Entry<K, V>, value: V, dropValue?: (value: 
   return placeOf(self.found.pair);
 }
 
+/** The value a vacant entry is given by `producer`: a panic in it drops the entry, and its key with it. */
+function produced<K, V>(self: Entry<K, V>, producer: () => V): V {
+  return guarded(producer, () => self.dropKey?.(self.entryKey));
+}
+
 export function orInsertWith<K, V>(self: Entry<K, V>, producer: () => V): Ref<V> {
-  return self.found === null ? inserted(self, producer()) : placeOf(self.found.pair);
+  return self.found === null ? inserted(self, produced(self, producer)) : placeOf(self.found.pair);
 }
 
 export function orInsertWithKey<K, V>(self: Entry<K, V>, producer: (key: K) => V): Ref<V> {
-  return self.found === null ? inserted(self, producer(self.entryKey)) : placeOf(self.found.pair);
+  return self.found === null ? inserted(self, produced(self, () => producer(self.entryKey))) : placeOf(self.found.pair);
 }
 
 export function orDefault<K, V>(self: Entry<K, V>, defaultRecord: Default<V>): Ref<V> {

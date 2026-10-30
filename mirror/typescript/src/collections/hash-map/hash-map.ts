@@ -8,14 +8,14 @@ import type { Option } from "../../option/index.ts";
 import { some, unwrapSome } from "../../option/option.ts";
 import type { Ref } from "../../lang/ref.ts";
 import { ref } from "../../lang/ref.ts";
-import { type ArrayIter, Iter } from "../../iter/iter.ts";
+import { type ArrayIter, Iter, owning } from "../../iter/iter.ts";
 import { panic, unwinding, withCleanup } from "../../lang/panic.ts";
 import { of } from "../../iter/sources.ts";
 import type { SortLayout } from "../../slice/sort/layout.ts";
 import type { EntryDrops } from "../entry-drops.ts";
-import { consume } from "../../iter/consume.ts";
 import { type BuildHasher, hashOne } from "../../hash/build.ts";
 import { BuildHasherRandomState, type RandomState, newRandomState } from "../../hash/random.ts";
+import { type HashDrain, drainStore } from "./drain.ts";
 import type { Group } from "./raw/group.ts";
 import { bucketMaskToCapacity, capacityToBuckets, withCapacity as tableWithCapacity } from "./raw/table.ts";
 import { InsertedStore } from "./store/inserted.ts";
@@ -172,15 +172,18 @@ export function guarded<R>(step: () => R, unwound: () => void): R {
 /**
  * Inserts the pair, or replaces the value of an equal key, which keeps its key and drops the
  * one given. The key is hashed, the map makes room, and then the key is compared; a panic in
- * any of them drops the value, then the key, the parameters of the frame it unwinds.
+ * any of them drops the value, then the key, the parameters of the frame it unwinds, and one
+ * out of the value's drop aborts before the key's runs.
  */
 export function insert<K, V, S>(self: HashMap<K, V, S>, key: K, value: V, drops?: EntryDrops<K, V>): Option<V> {
-  const dropBoth = () => withCleanup(() => drops?.value?.(value), () => drops?.key?.(key));
   const { hash, placed } = guarded(() => {
     const hash = hashOf(self, key);
     reserveFor(self, 1, drops);
     return { hash, placed: self.store.findOrPlace(hash, key, givenFirst(self, key)) };
-  }, dropBoth);
+  }, () => {
+    drops?.value?.(value);
+    drops?.key?.(key);
+  });
   if (typeof placed !== "number") {
     const previous = placed.pair.value;
     placed.pair.value = value;
@@ -329,11 +332,9 @@ export function iterMutValue<K, V, S>(self: HashMap<K, V, S>): ArrayIter<[K, V]>
   return iter(self);
 }
 
-/** Takes every entry out, in the order the map iterates; the map keeps its room. */
-export function drain<K, V, S>(self: HashMap<K, V, S>, dropEntry?: (entry: [K, V]) => void): ArrayIter<[K, V]> {
-  const taken = Array.from(self);
-  self.store.clearNoDrop();
-  return of(taken, dropEntry);
+/** Takes every entry out, in the order the map iterates; the map keeps its room unless the drain's drop panics. */
+export function drain<K, V, S>(self: HashMap<K, V, S>, dropEntry?: (entry: [K, V]) => void): HashDrain<[K, V]> {
+  return drainStore(self.store, Array.from(self), dropEntry);
 }
 
 /**
@@ -357,40 +358,42 @@ export function retainValue<K, V, S>(self: HashMap<K, V, S>, predicate: (key: K,
   retaining(self, (pair) => predicate(pair.key, pair.value), drops);
 }
 
-/** The lower bound of what `entries` holds, as its `size_hint` says. */
-export function lowerBound<T>(entries: Iterable<T>): number {
-  if (entries instanceof Iter) return entries.sizeHint()[0];
-  if (Array.isArray(entries)) return entries.length;
-  return 0;
+/**
+ * What `extend` turns `items` into: an iterator is itself, and a collection the iterator of what
+ * it holds, which drops with `dropItem` what it has not given.
+ */
+function intoIterator<T>(items: Iterable<T>, dropItem: ((item: T) => void) | undefined): Iter<T> {
+  return items instanceof Iter ? items : of(Array.from(items), dropItem);
 }
 
 /**
  * Reserves for what `items` holds, as `extend` does: all of its hint into an empty map, half
- * otherwise. Then inserts the entry of each; an equal key keeps its key and drops the value it
- * held. A panic drops the pair being inserted, then the rest of `items`.
+ * otherwise. Then folds it, inserting the entry of each item; an equal key keeps its key and
+ * drops the value it held. The fold drops the iterator once it ends, and as a panic unwinds.
  */
 export function extendFrom<K, V, S, T>(
   self: HashMap<K, V, S>,
   items: Iterable<T>,
   entryOf: (item: T) => [K, V],
+  dropItem: ((item: T) => void) | undefined,
   drops?: EntryDrops<K, V>,
 ): undefined {
-  return consume(
-    items,
-    (item) => {
-      const [key, value] = entryOf(item);
-      const previous = insert(self, key, value, drops);
-      if (previous !== null) drops?.value?.(unwrapSome<V>(previous));
-    },
-    () => {
-      const hint = lowerBound(items);
-      reserveFor(self, len(self) === 0 ? hint : Math.ceil(hint / 2), drops);
-    },
-  );
+  const iterator = intoIterator(items, dropItem);
+  owning(iterator, () => {
+    const hint = iterator.sizeHint()[0];
+    reserveFor(self, len(self) === 0 ? hint : Math.ceil(hint / 2), drops);
+  });
+  iterator.fold(undefined, (_unit, item) => {
+    const [key, value] = entryOf(item);
+    const previous = insert(self, key, value, drops);
+    if (previous !== null) drops?.value?.(unwrapSome<V>(previous));
+    return undefined;
+  });
+  return undefined;
 }
 
 export function extend<K, V, S>(self: HashMap<K, V, S>, entries: Iterable<[K, V]>, drops?: EntryDrops<K, V>): undefined {
-  extendFrom(self, entries, (entry) => entry, drops);
+  extendFrom(self, entries, (entry) => entry, dropPair(drops), drops);
 }
 
 export function from<K, V>(

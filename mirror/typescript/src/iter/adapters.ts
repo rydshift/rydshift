@@ -1,7 +1,7 @@
 import type { Clone } from "../lang/traits.ts";
 import type { Option } from "../option/index.ts";
 import type { Ref } from "../lang/ref.ts";
-import { panic } from "../lang/panic.ts";
+import { panic, withCleanup } from "../lang/panic.ts";
 import { ByRefIter, ChainIter, CycleIter, EnumerateIter, FilterIter, FilterMapIter, FlatMapIter, FlattenIter, FuseIter, InspectIter, Iter, MapIter, MapWhileIter, Peekable, RevIter, ScanIter, SkipIter, SkipWhileIter, StepByIter, TakeIter, TakeWhileIter, ZipIter, isDoubleEnded, type DoubleEndedIter, type FuseEnd, type Holds, type Access } from "./iter.ts";
 import { from } from "./sources.ts";
 
@@ -60,9 +60,10 @@ export function mapWhile<T, U>(self: Iter<T>, mapper: (value: T) => Option<U>): 
   return new MapWhileIter(self, mapper);
 }
 
+/** A step of zero panics, dropping the source, a parameter of Rust's `StepBy::new`. */
 export function stepBy<T>(self: Iter<T>, step: number, dropItem?: (value: T) => void): StepByIter<T> {
   if (!Number.isInteger(step) || step <= 0) {
-    panic("assertion failed: step != 0");
+    withCleanup(() => panic("assertion failed: step != 0"), () => self.drop());
   }
   return new StepByIter(self, step, dropItem);
 }

@@ -147,6 +147,7 @@ export type { RangeBounds, RangeBoundsRecord } from "./ops/index.ts";
 export { SliceMut, Vec } from "./vec/index.ts";
 export type { MutSlice } from "./vec/index.ts";
 export { Entry, HashMap } from "./collections/hash-map/index.ts";
+export type { HashDrain } from "./collections/hash-map/index.ts";
 export { HashSet } from "./collections/hash-set/index.ts";
 export { BTreeEntry, BTreeMap } from "./collections/btree-map/index.ts";
 export { BTreeSet } from "./collections/btree-set/index.ts";

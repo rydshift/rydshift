@@ -84,7 +84,6 @@ export function collectHashMap<K, V, S>(
 ): HashMap<K, V, S> {
   const map = withDefaultHasher<K, V, S>(hash, eq, stateDefault, build, layout, group);
   withUnwound(() => extendHashMap(map, self, drops), () => clearHashMap(map, drops));
-  self.drop();
   return map;
 }
 
@@ -101,7 +100,6 @@ export function collectHashSet<T, S>(
 ): HashSet<T, S> {
   const set = withDefaultHasherHashSet(hash, eq, stateDefault, build, layout, group);
   withUnwound(() => extendHashSet(set, self, dropValue), () => clearHashSet(set, dropValue));
-  self.drop();
   return set;
 }
 

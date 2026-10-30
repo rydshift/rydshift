@@ -8,6 +8,7 @@ import {
   cloneTable,
   erase,
   find,
+  forsake,
   findOrInsertIndex,
   findInsertIndex,
   fullIndices,
@@ -78,6 +79,10 @@ export class ProbedStore<K, V> implements Store<K, V> {
 
   clearNoDrop(): undefined {
     clearNoDrop(this.table);
+  }
+
+  forsake(): undefined {
+    forsake(this.table);
   }
 
   clone(copy: (pair: Pair<K, V>) => Pair<K, V>, drop?: (pair: Pair<K, V>) => void): Store<K, V> {

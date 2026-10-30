@@ -36,9 +36,9 @@ import {
   withHasher as withHasherHashMap,
 } from "../hash-map/hash-map.ts";
 import { CloneHashMap } from "../hash-map/records.ts";
+import { type HashDrain, drainStore } from "../hash-map/drain.ts";
 import { chain, filter } from "../../iter/adapters.ts";
 import { all } from "../../iter/consumers.ts";
-import { of } from "../../iter/sources.ts";
 import { cloneArray, cloneChain, cloneFilter } from "../../iter/clone.ts";
 import { cloneShared } from "../../lang/closure.ts";
 import { debugSet as debugSetFormatter, entriesDebugList, finishDebugList } from "../../fmt/fmt.ts";
@@ -189,11 +189,9 @@ export function iter<T, S>(self: HashSet<T, S>): ArrayIter<T> {
   return keysHashMap(self.map);
 }
 
-/** Takes every element out, in the order the set iterates; the set keeps its room. */
-export function drain<T, S>(self: HashSet<T, S>, dropValue?: (value: T) => void): ArrayIter<T> {
-  const values = Array.from(self);
-  self.map.store.clearNoDrop();
-  return of(values, dropValue);
+/** Takes every element out, in the order the set iterates; the set keeps its room unless the drain's drop panics. */
+export function drain<T, S>(self: HashSet<T, S>, dropValue?: (value: T) => void): HashDrain<T> {
+  return drainStore(self.map.store, Array.from(self), dropValue);
 }
 
 export function retain<T, S>(self: HashSet<T, S>, predicate: (value: T) => boolean, dropValue?: (value: T) => void): undefined {
@@ -201,7 +199,7 @@ export function retain<T, S>(self: HashSet<T, S>, predicate: (value: T) => boole
 }
 
 export function extend<T, S>(self: HashSet<T, S>, values: Iterable<T>, dropValue?: (value: T) => void): undefined {
-  extendFrom(self.map, values, (value): [T, true] => [value, true], dropValue === undefined ? undefined : { key: dropValue });
+  extendFrom(self.map, values, (value): [T, true] => [value, true], dropValue, dropValue === undefined ? undefined : { key: dropValue });
 }
 
 /** The larger set's elements, then those of the smaller it does not have. */

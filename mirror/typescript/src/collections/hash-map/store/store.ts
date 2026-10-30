@@ -40,6 +40,8 @@ export interface Store<K, V> {
   shrinkTo(minimum: number, rehash: Rehash<K, V>): undefined;
   /** Forgets every entry and keeps the room. */
   clearNoDrop(): undefined;
+  /** Forgets every entry and becomes the table of no buckets. */
+  forsake(): undefined;
   /** The same store, each entry made by `copy`, in the order the map iterates. */
   clone(copy: (pair: Pair<K, V>) => Pair<K, V>, drop?: (pair: Pair<K, V>) => void): Store<K, V>;
 }

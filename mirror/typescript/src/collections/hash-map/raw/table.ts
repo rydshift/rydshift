@@ -247,6 +247,11 @@ function adopt<T>(table: RawTable<T>, source: RawTable<T>): undefined {
   table.growthLeft = source.growthLeft;
 }
 
+/** Becomes the table of no buckets, forgetting what it held. */
+export function forsake<T>(table: RawTable<T>): undefined {
+  adopt(table, emptyTable(table.group, table.itemSize));
+}
+
 /**
  * Moves every item into a table for `capacity`, hashing each in order of its bucket. A hash that
  * panics leaves the table as it was.
@@ -358,7 +363,7 @@ export function reserve<T>(
 export function shrinkTo<T>(table: RawTable<T>, minimum: number, hasher: (item: T) => bigint): undefined {
   const wanted = Math.max(table.items, minimum);
   if (wanted === 0) {
-    adopt(table, emptyTable(table.group, table.itemSize));
+    forsake(table);
     return;
   }
   if (capacityToBuckets(wanted, table.group, table.itemSize) >= bucketsOf(table)) return;

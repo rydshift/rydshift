@@ -251,6 +251,7 @@ runtime_names! {
         SortLayout => "SortLayout",
         ArrayIter => "ArrayIter",
         UncountedIter => "UncountedIter",
+        HashDrain => "HashDrain",
         TextIter => "TextIter",
         SpliceIter => "SpliceIter",
         FromFnIter => "FromFnIter",

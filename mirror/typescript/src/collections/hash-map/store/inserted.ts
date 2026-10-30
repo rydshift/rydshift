@@ -122,6 +122,12 @@ export class InsertedStore<K, V> implements Store<K, V> {
     this.growthLeft = bucketMaskToCapacity(this.bucketMask);
   }
 
+  forsake(): undefined {
+    this.clearNoDrop();
+    this.bucketMask = 0;
+    this.growthLeft = 0;
+  }
+
   clone(copy: (pair: Pair<K, V>) => Pair<K, V>, drop?: (pair: Pair<K, V>) => void): Store<K, V> {
     const made = new InsertedStore<K, V>(
       this.group,
