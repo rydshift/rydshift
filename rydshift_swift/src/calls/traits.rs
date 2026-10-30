@@ -157,14 +157,25 @@ impl<'ir> Lowering<'ir, '_> {
             StdTraitMethodName::Deref
                 if matches!(
                     self_type,
-                    Some(Type::Std(StdType::Rc | StdType::Ref | StdType::RefMut, _))
+                    Some(Type::Std(
+                        StdType::Rc
+                            | StdType::Ref
+                            | StdType::RefMut
+                            | StdType::MutexGuard
+                            | StdType::RwLockReadGuard
+                            | StdType::RwLockWriteGuard,
+                        _
+                    ))
                 ) =>
             {
                 Some(self.one(arguments, span, out)?.member("value"))
             }
             // The guard is reached through the `MutRef` of it a `&mut` of one is.
             StdTraitMethodName::DerefMut
-                if let Some(Type::Std(StdType::RefMut, held)) = self_type =>
+                if let Some(Type::Std(
+                    StdType::RefMut | StdType::MutexGuard | StdType::RwLockWriteGuard,
+                    held,
+                )) = self_type =>
             {
                 let guard = self.one(arguments, span, out)?.member("value");
                 Some(if held.first().is_some_and(changed_in_place) {

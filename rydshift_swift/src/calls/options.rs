@@ -59,10 +59,17 @@ impl<'ir> Lowering<'ir, '_> {
                 lowering.module.witness_type(proof, span)?,
             ))
         };
-        let debug = || witness(self, StdTrait::Fmt(FmtTrait::Debug));
-        let with = |mut handed: Vec<SwiftExpression>, last: SwiftExpression| {
-            handed.push(last);
-            handed
+        // An unwrap's or an expect's witness, then the drop of the part of the result it gives
+        // up as it panics, where that has glue: the value (0) or the error (1).
+        let failing = |lowering: &Self, mut handed: Vec<SwiftExpression>, part: usize| {
+            handed.push(witness(lowering, StdTrait::Fmt(FmtTrait::Debug))?);
+            if let Type::Std(StdType::Result, parts) = &held.ty
+                && let Some(given_up) = parts.get(part)
+                && lowering.module.has_glue(given_up, span)?
+            {
+                handed.push(lowering.module.dropping_closure(given_up, span)?);
+            }
+            Some(handed)
         };
         // What an option lends of its payload is the place of it, which an object of the
         // runtime's would be itself.
@@ -135,15 +142,17 @@ impl<'ir> Lowering<'ir, '_> {
             OptionResultFunction::ResultIntoIter => {
                 self.result_items(receiver, &held.ty, call, span)?
             }
-            OptionResultFunction::ResultUnwrap => method("unwrap", vec![debug()?], Panics::May),
+            OptionResultFunction::ResultUnwrap => {
+                method("unwrap", failing(self, Vec::new(), 1)?, Panics::May)
+            }
             OptionResultFunction::ResultExpect => {
-                method("expect", with(rest, debug()?), Panics::May)
+                method("expect", failing(self, rest, 1)?, Panics::May)
             }
             OptionResultFunction::ResultUnwrapErr => {
-                method("unwrapErr", vec![debug()?], Panics::May)
+                method("unwrapErr", failing(self, Vec::new(), 0)?, Panics::May)
             }
             OptionResultFunction::ResultExpectErr => {
-                method("expectErr", with(rest, debug()?), Panics::May)
+                method("expectErr", failing(self, rest, 0)?, Panics::May)
             }
             OptionResultFunction::ResultIsOk => receiver.member("isOk"),
             OptionResultFunction::ResultIsErr => receiver.member("isErr"),

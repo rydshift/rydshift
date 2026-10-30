@@ -20,6 +20,7 @@ use crate::swift::{
 use crate::types::{runtime_future_output, substituted};
 
 mod shared;
+mod standard;
 
 /// The member of a type with glue that drops a value of it.
 pub(crate) const DROP: &str = "_drop";
@@ -72,11 +73,6 @@ impl SwiftCodegen<'_> {
             return Glue::Nothing;
         }
         visiting.push(ty.clone());
-        let parts = |parts: &[Type], visiting: &mut Vec<Type>| {
-            parts.iter().fold(Glue::Nothing, |glue, part| {
-                glue.and(self.glue_within(part, visiting))
-            })
-        };
         let glue = match ty {
             Type::Adt(symbol, arguments) => match self.context.index.adt(*symbol) {
                 Some(adt) => {
@@ -92,7 +88,7 @@ impl SwiftCodegen<'_> {
                         .flat_map(|variant| &variant.fields)
                         .map(|field| substituted(&field.ty, &adt.generics.params, arguments))
                         .collect();
-                    let glue = own.and(parts(&fields, visiting));
+                    let glue = own.and(self.parts_glue(&fields, visiting));
                     if glue == Glue::Runs && !adt.generics.params.is_empty() {
                         Glue::Untranslated("the drop of a generic type with a destructor")
                     } else if glue == Glue::Runs && adt.fields().is_none() {
@@ -103,35 +99,9 @@ impl SwiftCodegen<'_> {
                 }
                 None => Glue::Untranslated("the drop of a type of another crate"),
             },
-            Type::Tuple(fields) => parts(fields, visiting),
+            Type::Tuple(fields) => self.parts_glue(fields, visiting),
             Type::Array { element, .. } => self.glue_within(element, visiting),
-            Type::Std(
-                StdType::Option
-                | StdType::Vec
-                | StdType::Result
-                | StdType::Box
-                | StdType::Cell
-                | StdType::RefCell,
-                arguments,
-            ) => parts(arguments, visiting),
-            // A reference counted, or a borrow, is given back.
-            Type::Std(StdType::Rc | StdType::Weak | StdType::Ref | StdType::RefMut, arguments) => {
-                Glue::Runs.and(parts(arguments, visiting))
-            }
-            // Neither drops what it holds.
-            Type::Std(StdType::MaybeUninit | StdType::ManuallyDrop, _) => Glue::Nothing,
-            // A future holds what its body holds across a suspension, which its type names after
-            // what it gives; a pin drops what it pins.
-            Type::Std(StdType::Future, arguments) => {
-                parts(arguments.get(1..).unwrap_or_default(), visiting)
-            }
-            Type::Std(StdType::Pin, arguments) => parts(arguments, visiting),
-            Type::Std(std_type, arguments) => match parts(arguments, visiting) {
-                Glue::Nothing => Glue::Nothing,
-                Glue::Runs | Glue::Untranslated(_) | Glue::UntranslatedStd(_) => {
-                    Glue::UntranslatedStd(*std_type)
-                }
-            },
+            Type::Std(std_type, arguments) => self.std_glue(*std_type, arguments, visiting),
             Type::Unit
             | Type::Never
             | Type::Bool
@@ -182,12 +152,19 @@ impl SwiftCodegen<'_> {
             // which drops what it owns.
             Type::Function { captures, .. } => match captures {
                 Captures::None => Glue::Nothing,
-                Captures::Owned(owned) => parts(owned, visiting),
+                Captures::Owned(owned) => self.parts_glue(owned, visiting),
                 Captures::Unknown => Glue::Runs,
             },
         };
         visiting.pop();
         glue
+    }
+
+    /// What dropping each of `parts` runs.
+    fn parts_glue(&self, parts: &[Type], visiting: &mut Vec<Type>) -> Glue {
+        parts.iter().fold(Glue::Nothing, |glue, part| {
+            glue.and(self.glue_within(part, visiting))
+        })
     }
 
     /// Whether a value of `ty` has glue to run, reporting at `span` glue that is not generated.
@@ -234,60 +211,8 @@ impl SwiftCodegen<'_> {
                 drop_each(drops)
             }
             Type::Array { element, .. } => self.drop_all(element, value, span)?,
-            Type::Std(StdType::Vec, arguments) => match arguments.first() {
-                Some(element) => self.drop_all(element, value.member("elements"), span)?,
-                None => Vec::new(),
-            },
-            Type::Std(StdType::Option, arguments) => match arguments.first() {
-                Some(payload) => vec![Statement::IfCase {
-                    case: "some".to_owned(),
-                    bindings: vec![Some("payload".to_owned())],
-                    value,
-                    then: self.drop_value(payload, Expression::name("payload"), span)?,
-                }],
-                None => Vec::new(),
-            },
-            Type::Std(StdType::Result, arguments) => {
-                let mut drops = Vec::new();
-                for (case, part) in ["ok", "err"].into_iter().zip(arguments) {
-                    drops.push(Statement::IfCase {
-                        case: case.to_owned(),
-                        bindings: vec![Some("payload".to_owned())],
-                        value: value.clone(),
-                        then: self.drop_value(part, Expression::name("payload"), span)?,
-                    });
-                }
-                drops
-            }
-            // What the box holds is dropped, and Swift frees the box once nothing holds it.
-            // A box of a function is the function's `Owning`.
-            Type::Std(StdType::Box, arguments)
-                if matches!(arguments.first(), Some(Type::Function { .. })) =>
-            {
-                vec![Statement::Expression(
-                    value.member("drop").call(Vec::new()).tried(),
-                )]
-            }
-            Type::Std(StdType::Box, arguments) => match arguments.first() {
-                Some(held) => self.drop_value(held, value.member("value"), span)?,
-                None => Vec::new(),
-            },
-            Type::Std(StdType::Pin, arguments) => match arguments.first() {
-                Some(pinned) => self.drop_value(pinned, value, span)?,
-                None => Vec::new(),
-            },
-            Type::Std(StdType::Cell | StdType::RefCell, arguments) => {
-                self.cell_drop(arguments.first(), value, span)?
-            }
-            Type::Std(StdType::Rc, arguments) => self.rc_drop(arguments.first(), value, span)?,
-            // A weak reference, and a guard's borrow, are given back.
-            Type::Std(StdType::Weak, _) => {
-                vec![Statement::Expression(
-                    value.member("release").call(Vec::new()),
-                )]
-            }
-            Type::Std(StdType::Ref | StdType::RefMut, _) => {
-                vec![Statement::Expression(value.member("drop").call(Vec::new()))]
+            Type::Std(std_type, arguments) => {
+                self.std_drop(ty, *std_type, arguments, value, span)?
             }
             // A value of a type parameter is dropped by the function the item is handed.
             Type::Parameter(param) => {
@@ -304,11 +229,8 @@ impl SwiftCodegen<'_> {
                     Expression::name(function).call(vec![value]).tried(),
                 )]
             }
-            // A future suspended unwinds its body from where it stopped, and one of what Swift
-            // awaits cancels its task; a `dyn Future` is either.
-            Type::Std(StdType::Future, _) | Type::Host(_) | Type::TraitObject(_)
-                if runtime_future_output(ty).is_some() =>
-            {
+            // A future of what Swift awaits cancels its task, and a `dyn Future` drops its future.
+            Type::Host(_) | Type::TraitObject(_) if runtime_future_output(ty).is_some() => {
                 vec![Statement::Expression(
                     value.member("drop").call(Vec::new()).tried(),
                 )]
@@ -316,8 +238,7 @@ impl SwiftCodegen<'_> {
             Type::Function { .. } => vec![Statement::Expression(
                 value.member("drop").call(Vec::new()).tried(),
             )],
-            Type::Std(..)
-            | Type::Unit
+            Type::Unit
             | Type::Never
             | Type::Bool
             | Type::Char
@@ -328,15 +249,33 @@ impl SwiftCodegen<'_> {
             | Type::Slice(_)
             | Type::Projection { .. }
             | Type::TraitObject(_)
-            | Type::Host(_) => {
-                self.error(span, "rydshift: drop glue of a type it has no glue for");
-                return None;
-            }
+            | Type::Host(_) => return self.no_glue(span),
         })
     }
 
+    /// A closure that drops the value of `ty` it is handed.
+    pub(crate) fn dropping_closure(&self, ty: &Type, span: SpanId) -> Option<Expression> {
+        Some(Expression::Closure {
+            params: vec![("dropped".to_owned(), self.swift_type(ty, Some(span))?)],
+            throws: Some(panic_type()),
+            output: SwiftType::unit(),
+            body: self.drop_value(ty, Expression::name("dropped"), span)?,
+        })
+    }
+
+    /// The drop of a value whose type `has_glue` said has none.
+    pub(super) fn no_glue(&self, span: SpanId) -> Option<Vec<Statement>> {
+        self.error(span, "rydshift: drop glue of a type it has no glue for");
+        None
+    }
+
     /// Drops each element of the array `values`, in order.
-    fn drop_all(&self, element: &Type, values: Expression, span: SpanId) -> Option<Vec<Statement>> {
+    pub(super) fn drop_all(
+        &self,
+        element: &Type,
+        values: Expression,
+        span: SpanId,
+    ) -> Option<Vec<Statement>> {
         let ty = self.swift_type(element, Some(span))?;
         let glue = self.drop_value(element, Expression::name("element"), span)?;
         Some(vec![Statement::Expression(

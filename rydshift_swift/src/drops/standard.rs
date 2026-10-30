@@ -1,0 +1,246 @@
+//! The glue of the standard library's types: a collection's, an option's, a result's and a box's
+//! is what they hold; a pointer's, a borrow's and a lock's guard's gives back what it holds.
+
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use super::Glue;
+use crate::SwiftCodegen;
+use crate::swift::{Expression, Statement};
+use crate::types::runtime_future_output;
+
+/// How the glue of a type of the standard library's is made.
+#[derive(Clone, Copy)]
+enum Held {
+    /// A vector's elements, each dropped in order.
+    Elements,
+    /// What `Some` holds.
+    Payload,
+    /// What `Ok` or `Err` holds.
+    Cases,
+    /// What a box holds, or the function's `Owning` a box of one is.
+    Boxed,
+    /// What a pin pins.
+    Pinned,
+    /// What a cell or a lock holds.
+    Contents,
+    /// What a lock's error would have given.
+    Poisoned,
+    /// The `PoisonError` a `try_lock`'s error may hold.
+    TryLocked,
+    /// An `Rc`'s reference, and what it holds once none is left.
+    Counted,
+    /// A weak reference, given back.
+    Weak,
+    /// A guard's borrow or lock, given back.
+    Guard,
+    /// What a future's body holds across a suspension, which its type names after what it gives.
+    Suspended,
+    /// Nothing: neither `MaybeUninit` nor `ManuallyDrop` drops what it holds.
+    Kept,
+    /// Nothing: it owns no value of its type arguments, as a borrowing iterator, a formatter's
+    /// builder, a hasher or an error does.
+    Borrowed,
+    /// Glue the Swift back end does not generate where what the type holds has any.
+    Untranslated,
+}
+
+impl Held {
+    fn of(std_type: StdType) -> Held {
+        match std_type {
+            StdType::Vec => Held::Elements,
+            StdType::Option => Held::Payload,
+            StdType::Result => Held::Cases,
+            StdType::Box => Held::Boxed,
+            StdType::Pin => Held::Pinned,
+            StdType::Cell | StdType::RefCell | StdType::Mutex | StdType::RwLock => Held::Contents,
+            StdType::PoisonError => Held::Poisoned,
+            StdType::TryLockError => Held::TryLocked,
+            StdType::Rc => Held::Counted,
+            StdType::Weak => Held::Weak,
+            StdType::Ref
+            | StdType::RefMut
+            | StdType::MutexGuard
+            | StdType::RwLockReadGuard
+            | StdType::RwLockWriteGuard => Held::Guard,
+            StdType::Future => Held::Suspended,
+            StdType::MaybeUninit | StdType::ManuallyDrop => Held::Kept,
+            StdType::String
+            | StdType::SliceIter
+            | StdType::SliceIterMut
+            | StdType::OptionIter
+            | StdType::Instant
+            | StdType::SystemTime
+            | StdType::SystemTimeError
+            | StdType::DefaultHasher
+            | StdType::RandomState
+            | StdType::BuildHasherDefault
+            | StdType::ExitCode
+            | StdType::FmtArguments
+            | StdType::FmtArgument
+            | StdType::ParseIntError
+            | StdType::Utf8Error
+            | StdType::FromUtf8Error
+            | StdType::TryFromIntError
+            | StdType::CharTryFromError
+            | StdType::Duration
+            | StdType::ParseFloatError
+            | StdType::ParseBoolError
+            | StdType::ParseCharError
+            | StdType::Ordering
+            | StdType::Alignment
+            | StdType::AssertKind
+            | StdType::Chars
+            | StdType::CharToLowercase
+            | StdType::CharToUppercase
+            | StdType::RangeFull
+            | StdType::PhantomData
+            | StdType::Context
+            | StdType::Waker
+            | StdType::RangeView
+            | StdType::Windows
+            | StdType::Chunks
+            | StdType::CharIndices
+            | StdType::Bytes
+            | StdType::StrSplit
+            | StdType::SplitWhitespace
+            | StdType::Lines
+            | StdType::FmtError
+            | StdType::Formatter
+            | StdType::DebugStruct
+            | StdType::DebugTuple
+            | StdType::DebugList
+            | StdType::DebugSet
+            | StdType::DebugMap
+            | StdType::HashMapIter
+            | StdType::MapValues
+            | StdType::MapKeys
+            | StdType::BTreeMapRange
+            | StdType::TypeId
+            | StdType::Discriminant => Held::Borrowed,
+            StdType::RangeInclusive
+            | StdType::Range
+            | StdType::RangeFrom
+            | StdType::Poll
+            | StdType::Bound
+            | StdType::Cow
+            | StdType::VecSplice
+            | StdType::HashMap
+            | StdType::HashSet
+            | StdType::BTreeMap
+            | StdType::BTreeSet
+            | StdType::VecDeque
+            | StdType::BinaryHeap
+            | StdType::Reverse
+            | StdType::HashMapIntoIter
+            | StdType::HashEntry(_)
+            | StdType::BTreeEntry(_)
+            | StdType::RangeTo
+            | StdType::RangeToInclusive
+            | StdType::Peekable
+            | StdType::Iterated(_)
+            | StdType::Iterator => Held::Untranslated,
+        }
+    }
+}
+
+impl SwiftCodegen<'_> {
+    /// What dropping a value of `std_type` of `arguments` runs.
+    pub(super) fn std_glue(
+        &self,
+        std_type: StdType,
+        arguments: &[Type],
+        visiting: &mut Vec<Type>,
+    ) -> Glue {
+        match Held::of(std_type) {
+            Held::Elements
+            | Held::Payload
+            | Held::Cases
+            | Held::Boxed
+            | Held::Pinned
+            | Held::Contents
+            | Held::Poisoned
+            | Held::TryLocked => self.parts_glue(arguments, visiting),
+            Held::Counted | Held::Weak | Held::Guard => {
+                Glue::Runs.and(self.parts_glue(arguments, visiting))
+            }
+            Held::Suspended => self.parts_glue(arguments.get(1..).unwrap_or_default(), visiting),
+            Held::Kept | Held::Borrowed => Glue::Nothing,
+            Held::Untranslated => match self.parts_glue(arguments, visiting) {
+                Glue::Nothing => Glue::Nothing,
+                Glue::Runs | Glue::Untranslated(_) | Glue::UntranslatedStd(_) => {
+                    Glue::UntranslatedStd(std_type)
+                }
+            },
+        }
+    }
+
+    /// What drops `value`, of `ty`, a `std_type` of `arguments` with glue.
+    pub(super) fn std_drop(
+        &self,
+        ty: &Type,
+        std_type: StdType,
+        arguments: &[Type],
+        value: Expression,
+        span: SpanId,
+    ) -> Option<Vec<Statement>> {
+        let first = arguments.first();
+        let dropped = |value: Expression| {
+            vec![Statement::Expression(
+                value.member("drop").call(Vec::new()).tried(),
+            )]
+        };
+        Some(match Held::of(std_type) {
+            Held::Elements => match first {
+                Some(element) => self.drop_all(element, value.member("elements"), span)?,
+                None => Vec::new(),
+            },
+            Held::Payload => match first {
+                Some(payload) => vec![Statement::IfCase {
+                    case: "some".to_owned(),
+                    bindings: vec![Some("payload".to_owned())],
+                    value,
+                    then: self.drop_value(payload, Expression::name("payload"), span)?,
+                }],
+                None => Vec::new(),
+            },
+            Held::Cases => {
+                let mut drops = Vec::new();
+                for (case, part) in ["ok", "err"].into_iter().zip(arguments) {
+                    drops.push(Statement::IfCase {
+                        case: case.to_owned(),
+                        bindings: vec![Some("payload".to_owned())],
+                        value: value.clone(),
+                        then: self.drop_value(part, Expression::name("payload"), span)?,
+                    });
+                }
+                drops
+            }
+            // A box of a function is the function's `Owning`.
+            Held::Boxed if matches!(first, Some(Type::Function { .. })) => dropped(value),
+            // What the box holds is dropped, and Swift frees the box once nothing holds it.
+            Held::Boxed => match first {
+                Some(held) => self.drop_value(held, value.member("value"), span)?,
+                None => Vec::new(),
+            },
+            Held::Pinned => match first {
+                Some(pinned) => self.drop_value(pinned, value, span)?,
+                None => Vec::new(),
+            },
+            Held::Contents => self.cell_drop(first, value, span)?,
+            Held::Poisoned => self.poison_drop(first, value, span)?,
+            Held::TryLocked => self.try_lock_drop(arguments, value, span)?,
+            Held::Counted => self.rc_drop(first, value, span)?,
+            Held::Weak => vec![Statement::Expression(
+                value.member("release").call(Vec::new()),
+            )],
+            Held::Guard => vec![Statement::Expression(value.member("drop").call(Vec::new()))],
+            // A future suspended unwinds its body from where it stopped.
+            Held::Suspended if runtime_future_output(ty).is_some() => dropped(value),
+            Held::Suspended | Held::Kept | Held::Borrowed | Held::Untranslated => {
+                return self.no_glue(span);
+            }
+        })
+    }
+}

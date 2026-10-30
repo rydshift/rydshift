@@ -1,8 +1,6 @@
 //@ backend: swift
 // What the Swift back end does not translate is an error at it.
-pub fn mutex() -> std::sync::Mutex<i32> { //~ ERROR rydshift: the Swift back end does not translate
-    std::sync::Mutex::new(1)
-}
+pub fn cleared(_values: &mut [i32]) {} //~ ERROR rydshift: the Swift back end does not translate a mutable slice
 
 pub struct Noisy;
 

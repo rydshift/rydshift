@@ -31,6 +31,7 @@ use rydshift_ir::call::{Call, CallItem, Proof, TraitId, TraitMethodId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::host::HostCall;
 use rydshift_ir::std_item::hint::HintFunction;
+use rydshift_ir::std_item::option_result::OptionResultFunction;
 use rydshift_ir::std_item::ownership::Drops;
 use rydshift_ir::std_item::{StdItem, StdTrait};
 
@@ -78,7 +79,7 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let span = expression.span;
-        if item.drops() != Drops::Nothing {
+        if item.drops() != Drops::Nothing && !drops_given_up(item) {
             let types = call
                 .type_arguments
                 .iter()
@@ -146,6 +147,20 @@ impl<'ir> Lowering<'ir, '_> {
                 .unsupported(Some(span), &format!("the standard library's `{item:?}`")),
         }
     }
+}
+
+/// Whether the back end runs the glue of what `item` drops inside the library: the part of a
+/// result an unwrap or an expect gives up as it panics.
+fn drops_given_up(item: StdItem) -> bool {
+    matches!(
+        item,
+        StdItem::OptionResult(
+            OptionResultFunction::ResultUnwrap
+                | OptionResultFunction::ResultExpect
+                | OptionResultFunction::ResultUnwrapErr
+                | OptionResultFunction::ResultExpectErr
+        )
+    )
 }
 
 /// The proof among `proofs` of `by`: of what a method compares, clones or makes.

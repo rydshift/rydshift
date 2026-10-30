@@ -67,6 +67,20 @@ impl<'ir> Lowering<'ir, '_> {
             }
             LibraryFunction::ArcPtrEq => (Called::Made(Runtime::Rc, "ptrEq"), Panics::Never),
             LibraryFunction::WeakUpgrade => (Called::Made(Runtime::Weak, "upgrade"), Panics::Never),
+            LibraryFunction::MutexNew | LibraryFunction::RwLockNew => {
+                self.refuse_owning(arguments, span)?;
+                let values = self.operands(arguments.iter(), out)?;
+                return Some(SwiftExpression::TypeName(self.ty(output, span)?).call(values));
+            }
+            LibraryFunction::MutexLock => (Called::Method("lock"), Panics::May),
+            LibraryFunction::MutexTryLock => (Called::Method("tryLock"), Panics::Never),
+            LibraryFunction::MutexIntoInner | LibraryFunction::PoisonErrorIntoInner => {
+                (Called::Method("intoInner"), Panics::Never)
+            }
+            LibraryFunction::RwLockRead => (Called::Method("read"), Panics::May),
+            LibraryFunction::RwLockWrite => (Called::Method("write"), Panics::May),
+            LibraryFunction::PoisonErrorGetRef => (Called::Method("getRef"), Panics::Never),
+            LibraryFunction::ResultUnwrapOrElse => (Called::Method("unwrapOrElse"), Panics::May),
             LibraryFunction::CellReplace => (Called::Method("replace"), Panics::Never),
             LibraryFunction::CellIntoInner => (Called::Method("intoInner"), Panics::Never),
             LibraryFunction::CellSwap => (Called::Method("swap"), Panics::Never),
@@ -166,15 +180,6 @@ impl<'ir> Lowering<'ir, '_> {
             | LibraryFunction::RefCellTryBorrow
             | LibraryFunction::RefCellTryBorrowMut
             | LibraryFunction::RefCellSwap
-            | LibraryFunction::MutexNew
-            | LibraryFunction::MutexLock
-            | LibraryFunction::MutexTryLock
-            | LibraryFunction::MutexIntoInner
-            | LibraryFunction::RwLockNew
-            | LibraryFunction::RwLockRead
-            | LibraryFunction::RwLockWrite
-            | LibraryFunction::PoisonErrorIntoInner
-            | LibraryFunction::PoisonErrorGetRef
             | LibraryFunction::OptionUnwrapUnchecked
             | LibraryFunction::OptionInspect
             | LibraryFunction::OptionAnd
@@ -188,7 +193,6 @@ impl<'ir> Lowering<'ir, '_> {
             | LibraryFunction::ResultOr
             | LibraryFunction::ResultUnwrapUnchecked
             | LibraryFunction::ResultUnwrapErrUnchecked
-            | LibraryFunction::ResultUnwrapOrElse
             | LibraryFunction::ResultFlatten
             | LibraryFunction::ResultCopied
             | LibraryFunction::StringWithCapacity

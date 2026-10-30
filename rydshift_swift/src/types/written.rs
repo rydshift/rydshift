@@ -186,6 +186,27 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::RefMut, arguments) => {
                 Runtime::RefMut.ty(self.swift_types(arguments, span)?)
             }
+            Type::Std(StdType::Mutex, arguments) => {
+                Runtime::Mutex.ty(self.swift_types(arguments, span)?)
+            }
+            Type::Std(StdType::MutexGuard, arguments) => {
+                Runtime::MutexGuard.ty(self.swift_types(arguments, span)?)
+            }
+            Type::Std(StdType::RwLock, arguments) => {
+                Runtime::RwLock.ty(self.swift_types(arguments, span)?)
+            }
+            Type::Std(StdType::RwLockReadGuard, arguments) => {
+                Runtime::RwLockReadGuard.ty(self.swift_types(arguments, span)?)
+            }
+            Type::Std(StdType::RwLockWriteGuard, arguments) => {
+                Runtime::RwLockWriteGuard.ty(self.swift_types(arguments, span)?)
+            }
+            Type::Std(StdType::PoisonError, arguments) => {
+                Runtime::PoisonError.ty(self.swift_types(arguments, span)?)
+            }
+            Type::Std(StdType::TryLockError, arguments) => {
+                Runtime::TryLockError.ty(self.swift_types(arguments, span)?)
+            }
             Type::Std(StdType::Instant, _) => Runtime::Instant.ty(Vec::new()),
             Type::Std(StdType::SystemTime, _) => Runtime::SystemTime.ty(Vec::new()),
             Type::Std(StdType::SystemTimeError, _) => Runtime::SystemTimeError.ty(Vec::new()),

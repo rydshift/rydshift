@@ -170,9 +170,12 @@ code in the parity suite and the vanilla playground.
   elements of the vector or the array it borrows, in place, which the runtime's `Sorts` sorts by
   the layout of what they are (`calls/sorts.rs`). A `&mut` of a value that is not changed in place
   is formatted, compared and hashed by its value's impls, through the runtime's `MutRef`'s
-  witnesses. A type's drop glue (`drops.rs`) is its `_drop`
+  witnesses. A type's drop glue (`drops/`) is its `_drop`
   for a struct or an enum, its destructor then its fields, and each part's for a tuple, an array
-  or a collection, the rest running as a panic unwinds once one panics. A local with glue
+  or a collection, the rest running as a panic unwinds once one panics; a type of the standard
+  library's is classed by what it holds (`drops/standard.rs`), and a standard function that drops
+  a value with glue inside the library is refused, but for an unwrap or an expect of a `Result`,
+  handed the drop of the part it gives up as it panics. A local with glue
   (`body/owned.rs`) owns what follows it in its scope: a `do throws(Panic)` whose `catch` drops
   it through the runtime's `Panics.unwinding`, after which it is dropped where the scope ends,
   and a `return`, `break` or `continue` drops it before it leaves. A local that may move out has
@@ -296,7 +299,11 @@ code in the parity suite and the vanilla playground.
   and its `Poll`, `Waker` and `Context` are Rust's (`task/`); its `Rc` (`rc/`) is an object over
   an allocation that counts its strong and weak references, and `Cell` and `RefCell` (`cell/`)
   objects, a `RefCell`'s borrows counted by the guards it gives, `Ref` and `RefMut`, which read
-  and give back their borrow through closures, so a mapped one keeps the cell's; its `Duration` (`time/`) is
+  and give back their borrow through closures, so a mapped one keeps the cell's; its `Mutex` and
+  `RwLock` (`sync/`) are objects a guard holds until it drops, a lock taken again where the program
+  holds it a panic, as Rust allows of what never returns there, and poisoned as Rust's are, by a
+  write guard given while no panic unwound that drops as one does (`Panics.panicking`, true inside
+  the runtime's unwinding cleanup); its `Duration` (`time/`) is
   Rust's, its float seconds rounded on the float's bits and its `Debug` Rust's `fmt_decimal`, and
   its `Instant` and `SystemTime` read the clocks Rust's do, as Rust's Unix `Timespec`; its
   `Formatter` writes to a sink as

@@ -65,6 +65,8 @@ impl SwiftCodegen<'_> {
             | Witnessed::Hash => Some(primitive(runtime)),
             Witnessed::Format(_) | Witnessed::Hasher => unsupported(),
         };
+        // A pointer's, a cell's or a lock's, over what it holds.
+        let shared = |kind: Shared| self.shared_witness(kind, witnessed, ty, proof, span);
         Some(match ty {
             Type::Reference { mutable, pointee } => match witnessed {
                 // A reference is formatted and compared as what it refers to, by the impl its
@@ -370,23 +372,20 @@ impl SwiftCodegen<'_> {
             }
             Type::Std(StdType::Duration, _) => time_witness(Runtime::RustDuration)?,
             Type::Std(StdType::FmtError, _) => time_witness(Runtime::FmtError)?,
-            Type::Std(StdType::Rc, _) => {
-                return self.shared_witness(Shared::Rc, witnessed, ty, proof, span);
-            }
-            Type::Std(StdType::Weak, _) => {
-                return self.shared_witness(Shared::Weak, witnessed, ty, proof, span);
-            }
-            Type::Std(StdType::Cell, _) => {
-                return self.shared_witness(Shared::Cell, witnessed, ty, proof, span);
-            }
-            Type::Std(StdType::RefCell, _) => {
-                return self.shared_witness(Shared::RefCell, witnessed, ty, proof, span);
-            }
-            Type::Std(StdType::Ref, _) => {
-                return self.shared_witness(Shared::Ref, witnessed, ty, proof, span);
-            }
-            Type::Std(StdType::RefMut, _) => {
-                return self.shared_witness(Shared::RefMut, witnessed, ty, proof, span);
+            Type::Std(StdType::Rc, _) => return shared(Shared::Rc),
+            Type::Std(StdType::Weak, _) => return shared(Shared::Weak),
+            Type::Std(StdType::Cell, _) => return shared(Shared::Cell),
+            Type::Std(StdType::RefCell, _) => return shared(Shared::RefCell),
+            Type::Std(StdType::Ref, _) => return shared(Shared::Ref),
+            Type::Std(StdType::RefMut, _) => return shared(Shared::RefMut),
+            Type::Std(StdType::Mutex, _) => return shared(Shared::Mutex),
+            Type::Std(StdType::RwLock, _) => return shared(Shared::RwLock),
+            Type::Std(
+                StdType::MutexGuard | StdType::RwLockReadGuard | StdType::RwLockWriteGuard,
+                _,
+            ) => return shared(Shared::LockGuard),
+            Type::Std(StdType::PoisonError | StdType::TryLockError, _) => {
+                return shared(Shared::LockError);
             }
             Type::Std(StdType::Instant, _) => time_witness(Runtime::Instant)?,
             Type::Std(StdType::SystemTime, _) => time_witness(Runtime::SystemTime)?,

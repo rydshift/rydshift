@@ -1,15 +1,17 @@
-//! The drops of the standard library's pointers and cells: a cell drops what it holds, and an
-//! `Rc` gives back its reference, dropping what it holds once none is left.
+//! The drops of the standard library's pointers, cells and locks: a cell or a lock drops what it
+//! holds, a lock's error what it would have given, and an `Rc` gives back its reference,
+//! dropping what it holds once none is left.
 
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::SwiftCodegen;
-use crate::runtime::panic_type;
-use crate::swift::{Expression, Statement, Type as SwiftType};
+use crate::swift::{Expression, Statement};
 
 impl SwiftCodegen<'_> {
-    /// What drops `cell`, a `Cell` or a `RefCell` holding a value of `held`.
+    /// What drops `cell`, a `Cell`, a `RefCell`, a `Mutex` or an `RwLock` holding a value of
+    /// `held`.
     pub(super) fn cell_drop(
         &self,
         held: Option<&Type>,
@@ -22,6 +24,35 @@ impl SwiftCodegen<'_> {
         }
     }
 
+    /// What drops `error`, a `PoisonError` holding a value of `held`.
+    pub(super) fn poison_drop(
+        &self,
+        held: Option<&Type>,
+        error: Expression,
+        span: SpanId,
+    ) -> Option<Vec<Statement>> {
+        match held {
+            Some(held) => self.drop_value(held, error.member("intoInner").call(Vec::new()), span),
+            None => Some(Vec::new()),
+        }
+    }
+
+    /// What drops `error`, a `TryLockError` of `arguments`: the `PoisonError` it may hold.
+    pub(super) fn try_lock_drop(
+        &self,
+        arguments: &[Type],
+        error: Expression,
+        span: SpanId,
+    ) -> Option<Vec<Statement>> {
+        let poisoned = Type::Std(StdType::PoisonError, arguments.to_vec());
+        Some(vec![Statement::IfCase {
+            case: "poisoned".to_owned(),
+            bindings: vec![Some("poisoned".to_owned())],
+            value: error,
+            then: self.drop_value(&poisoned, Expression::name("poisoned"), span)?,
+        }])
+    }
+
     /// What drops `rc`, an `Rc` of a value of `held`.
     pub(super) fn rc_drop(
         &self,
@@ -30,12 +61,7 @@ impl SwiftCodegen<'_> {
         span: SpanId,
     ) -> Option<Vec<Statement>> {
         let dropped = match held {
-            Some(held) if self.has_glue(held, span)? => vec![Expression::Closure {
-                params: vec![("held".to_owned(), self.swift_type(held, Some(span))?)],
-                throws: Some(panic_type()),
-                output: SwiftType::unit(),
-                body: self.drop_value(held, Expression::name("held"), span)?,
-            }],
+            Some(held) if self.has_glue(held, span)? => vec![self.dropping_closure(held, span)?],
             Some(_) | None => Vec::new(),
         };
         Some(vec![Statement::Expression(

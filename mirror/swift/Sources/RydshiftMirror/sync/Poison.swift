@@ -1,0 +1,85 @@
+/// Rust's `poison::Flag`: set where a guard, given while no panic unwound, drops as one unwinds.
+struct PoisonFlag {
+    var failed = false
+
+    /// `Flag::done`, for a guard given while `panicking` said so.
+    mutating func done(_ panicking: Swift.Bool) {
+        if !panicking && Panics.panicking { failed = true }
+    }
+}
+
+/// `sync::PoisonError<T>`: what a lock a panic poisoned gives, holding what it would have.
+public struct PoisonError<T> {
+    let guarded: T
+
+    init(_ guarded: T) {
+        self.guarded = guarded
+    }
+
+    /// `PoisonError::into_inner`.
+    public func intoInner() -> T { guarded }
+
+    /// `PoisonError::get_ref`: a shared borrow of what it holds, which is what it holds.
+    public func getRef() -> T { guarded }
+
+    public enum Debug: DebugWitness {
+        public typealias Value = PoisonError<T>
+
+        public static func fmt(_ value: PoisonError<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try DebugStruct(formatter, Str("PoisonError")).finishNonExhaustive()
+        }
+    }
+
+    public enum Display: DisplayWitness {
+        public typealias Value = PoisonError<T>
+
+        public static func fmt(_ value: PoisonError<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try Str.Display.fmt(Str("poisoned lock: another task failed inside"), formatter)
+        }
+    }
+}
+
+/// `sync::TryLockError<T>`.
+public enum TryLockError<T> {
+    case poisoned(PoisonError<T>)
+    case wouldBlock
+
+    /// Rust's writes the variant's name as a `str`'s `Debug` does.
+    public enum Debug: DebugWitness {
+        public typealias Value = TryLockError<T>
+
+        public static func fmt(_ value: TryLockError<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            switch value {
+            case .poisoned: return try Str.Debug.fmt(Str("Poisoned(..)"), formatter)
+            case .wouldBlock: return try Str.Debug.fmt(Str("WouldBlock"), formatter)
+            }
+        }
+    }
+
+    public enum Display: DisplayWitness {
+        public typealias Value = TryLockError<T>
+
+        public static func fmt(_ value: TryLockError<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            switch value {
+            case .poisoned:
+                return try Str.Display.fmt(Str("poisoned lock: another task failed inside"), formatter)
+            case .wouldBlock:
+                return try Str.Display.fmt(Str("try_lock failed because the operation would block"), formatter)
+            }
+        }
+    }
+}
+
+extension DebugStruct {
+    /// The `data` field of a lock's `Debug`, written with `guarded` and `guarded` then dropped by
+    /// `release`, as a panic of the field's unwinds too.
+    func lockedField<T, Held: DebugWitness>(
+        _ guarded: T, _ held: Held.Type, _ release: () -> Void
+    ) throws(Panic) where Held.Value == T {
+        try Panics.withCleanup(
+            { () throws(Panic) in
+                try field(Str("data"), DynDebug { (formatter: Formatter) throws(Panic) in try Held.fmt(guarded, formatter) })
+            },
+            { () throws(Panic) in release() })
+    }
+}

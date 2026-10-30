@@ -69,7 +69,7 @@ public final class Cell<T> {
 /// `cell::RefCell<T>`: a value borrowed through a shared reference, its borrows counted as they are
 /// made and dropped: many shared at once, or one mutable.
 public final class RefCell<T> {
-    var value: T
+    public internal(set) var value: T
     /// How many shared borrows there are, or -1 while there is a mutable one.
     var borrows = 0
 

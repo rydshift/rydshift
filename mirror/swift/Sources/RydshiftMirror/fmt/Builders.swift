@@ -122,6 +122,21 @@ public final class DebugStruct {
         }
         return result
     }
+
+    /// `DebugStruct::finish_non_exhaustive`: `..` where the fields end.
+    public func finishNonExhaustive() throws(Panic) -> FmtResult {
+        guard case .ok = result else { return result }
+        if !hasFields {
+            result = try formatter.written(" { .. }")
+        } else if formatter.alternate {
+            let writer = formatter.wrapped(PadAdapter(formatter.sink))
+            result = try writer.written("..\n")
+            if case .ok = result { result = try formatter.written("}") }
+        } else {
+            result = try formatter.written(", .. }")
+        }
+        return result
+    }
 }
 
 /// `fmt::DebugTuple`.

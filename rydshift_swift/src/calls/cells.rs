@@ -1,4 +1,5 @@
-//! `Rc`, `Weak`, `Cell` and `RefCell`, and the guards of a `RefCell`'s borrows: the runtime's.
+//! `Rc`, `Weak`, `Cell`, `RefCell` and `Mutex`, and the guards of a `RefCell`'s borrows: the
+//! runtime's.
 //! What a `&mut` of a value is, a `MutRef` or the object itself, chooses the method that hands
 //! one out or takes a closure of one.
 
@@ -153,9 +154,12 @@ impl<'ir> Lowering<'ir, '_> {
                 made(self, first)?.member(name).call(values).tried()
             }
             CellFunction::MutexGetMut => {
-                return self
-                    .module
-                    .unsupported(Some(span), "the standard library's `Mutex::get_mut`");
+                let name = if object(first.and_then(held)) {
+                    "getMutObject"
+                } else {
+                    "getMut"
+                };
+                method(name, rest)
             }
         })
     }

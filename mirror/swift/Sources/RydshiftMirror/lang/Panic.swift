@@ -39,6 +39,12 @@ public enum Panics {
     /// Whether panics are reported as Rust's default hook reports them: in a program's main
     /// thread. A library's caller sees them thrown.
     nonisolated(unsafe) static var reporting = false
+    /// How many panics are unwinding through destructors.
+    nonisolated(unsafe) static var unwinds = 0
+
+    /// `thread::panicking`: whether what runs is a destructor a panic unwinds through, which is
+    /// all a panic runs before it ends the thread, since nothing catches one.
+    public static var panicking: Swift.Bool { unwinds > 0 }
 
     /// The program's main thread reports its panics.
     public static func reportPanics() {
@@ -91,6 +97,8 @@ public enum Panics {
     /// out of one of them ends the process, as Rust aborts on a panic in a destructor during
     /// cleanup.
     public static func unwinding(_ thrown: Panic, _ cleanup: () throws(Panic) -> Void) {
+        unwinds += 1
+        defer { unwinds -= 1 }
         do {
             try cleanup()
         } catch let second {
@@ -103,6 +111,10 @@ public enum Panics {
     /// future, a destructor's panic is a panic of that drop, which goes on unwinding in its place;
     /// a panic out of a destructor while a panic unwinds ends the process, as `unwinding` does.
     public static func unwound(_ thrown: Panic, _ cleanup: () throws(Panic) -> Void) -> Panic {
+        // The drop of a suspended future is no panic.
+        let unwinding = thrown.dropped ? 0 : 1
+        unwinds += unwinding
+        defer { unwinds -= unwinding }
         do {
             try cleanup()
         } catch let second {

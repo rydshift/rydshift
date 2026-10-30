@@ -1,5 +1,5 @@
-//! The witnesses of the standard library's impls for `Rc`, `Weak`, `Cell`, `RefCell` and a
-//! `RefCell`'s guards: the runtime's, over the witness of what each holds.
+//! The witnesses of the standard library's impls for `Rc`, `Weak`, `Cell`, `RefCell`, the locks,
+//! their guards and their errors: the runtime's, over the witness of what each holds.
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::StdTrait;
@@ -11,7 +11,8 @@ use super::Witnessed;
 use crate::SwiftCodegen;
 use crate::swift::Type as SwiftType;
 
-/// A pointer or a cell of the standard library's, which the runtime has a class or a struct of.
+/// A pointer, a cell or a lock of the standard library's, a guard of one or a lock's error, which
+/// the runtime has a class, a struct or an enum of.
 #[derive(Clone, Copy)]
 pub(super) enum Shared {
     Rc,
@@ -20,6 +21,12 @@ pub(super) enum Shared {
     RefCell,
     Ref,
     RefMut,
+    Mutex,
+    RwLock,
+    /// A `MutexGuard`, an `RwLockReadGuard` or an `RwLockWriteGuard`.
+    LockGuard,
+    /// A `PoisonError` or a `TryLockError`.
+    LockError,
 }
 
 /// How the impl of a trait for a pointer or a cell is the runtime's.
@@ -39,15 +46,26 @@ impl Shared {
         let display = StdTrait::Fmt(FmtTrait::Display);
         match (self, witnessed) {
             (Shared::Rc | Shared::Weak | Shared::Cell, Witnessed::Clone)
-            | (Shared::Weak, Witnessed::Format(FmtTrait::Debug)) => Selected::Own,
+            | (Shared::Weak, Witnessed::Format(FmtTrait::Debug))
+            | (Shared::LockError, Witnessed::Format(FmtTrait::Debug | FmtTrait::Display)) => {
+                Selected::Own
+            }
             (Shared::RefCell, Witnessed::Clone) => Selected::Over(StdTrait::Clone),
             (
-                Shared::Rc | Shared::Cell | Shared::RefCell | Shared::Ref | Shared::RefMut,
+                Shared::Rc
+                | Shared::Cell
+                | Shared::RefCell
+                | Shared::Ref
+                | Shared::RefMut
+                | Shared::Mutex
+                | Shared::RwLock
+                | Shared::LockGuard,
                 Witnessed::Format(FmtTrait::Debug),
             ) => Selected::Over(debug),
-            (Shared::Rc | Shared::Ref | Shared::RefMut, Witnessed::Format(FmtTrait::Display)) => {
-                Selected::Over(display)
-            }
+            (
+                Shared::Rc | Shared::Ref | Shared::RefMut | Shared::LockGuard,
+                Witnessed::Format(FmtTrait::Display),
+            ) => Selected::Over(display),
             (Shared::Rc, Witnessed::PartialEq) if eq => Selected::Identity,
             (Shared::Rc | Shared::Cell | Shared::RefCell, Witnessed::PartialEq) => {
                 Selected::Over(StdTrait::PartialEq)
@@ -61,7 +79,11 @@ impl Shared {
                 | Shared::Cell
                 | Shared::RefCell
                 | Shared::Ref
-                | Shared::RefMut,
+                | Shared::RefMut
+                | Shared::Mutex
+                | Shared::RwLock
+                | Shared::LockGuard
+                | Shared::LockError,
                 Witnessed::Format(_)
                 | Witnessed::Clone
                 | Witnessed::Copy

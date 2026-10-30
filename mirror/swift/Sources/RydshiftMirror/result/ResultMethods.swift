@@ -52,6 +52,62 @@ extension RustResult {
         }
     }
 
+    /// `failed`, and `value` then dropped by `dropValue` as the panic unwinds, as it unwinds out
+    /// of the frame of Rust's that held it.
+    static func failed<Shown: DebugWitness>(
+        _ message: [UInt8], _ value: Shown.Value, _ shown: Shown.Type,
+        _ dropValue: (Shown.Value) throws(Panic) -> Void
+    ) throws(Panic) -> Never {
+        do {
+            try failed(message, value, shown)
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in try dropValue(value) }
+            throw panic
+        }
+    }
+
+    /// `unwrap` of a result whose error has glue, which `dropError` runs.
+    public func unwrap<Failure: DebugWitness>(_ failure: Failure.Type, _ dropError: (E) throws(Panic) -> Void)
+        throws(Panic) -> T where Failure.Value == E
+    {
+        switch self {
+        case .ok(let held): return held
+        case .err(let error):
+            try Self.failed(Array("called `Result::unwrap()` on an `Err` value".utf8), error, failure, dropError)
+        }
+    }
+
+    /// `expect` of a result whose error has glue, which `dropError` runs.
+    public func expect<Failure: DebugWitness>(
+        _ message: Str, _ failure: Failure.Type, _ dropError: (E) throws(Panic) -> Void
+    ) throws(Panic) -> T where Failure.Value == E {
+        switch self {
+        case .ok(let held): return held
+        case .err(let error): try Self.failed(Array(message.bytes), error, failure, dropError)
+        }
+    }
+
+    /// `unwrap_err` of a result whose value has glue, which `dropValue` runs.
+    public func unwrapErr<Held: DebugWitness>(_ held: Held.Type, _ dropValue: (T) throws(Panic) -> Void)
+        throws(Panic) -> E where Held.Value == T
+    {
+        switch self {
+        case .ok(let value):
+            try Self.failed(Array("called `Result::unwrap_err()` on an `Ok` value".utf8), value, held, dropValue)
+        case .err(let error): return error
+        }
+    }
+
+    /// `expect_err` of a result whose value has glue, which `dropValue` runs.
+    public func expectErr<Held: DebugWitness>(
+        _ message: Str, _ held: Held.Type, _ dropValue: (T) throws(Panic) -> Void
+    ) throws(Panic) -> E where Held.Value == T {
+        switch self {
+        case .ok(let value): try Self.failed(Array(message.bytes), value, held, dropValue)
+        case .err(let error): return error
+        }
+    }
+
     public var isErr: Swift.Bool { !isOk }
 
     public func ok() -> T? {
