@@ -3,13 +3,20 @@
 //! toggle's state beside it, greets what is typed into a field, and lists rows that buttons put
 //! before the first or take away, each with a toggle of its own that keeps its state as rows move.
 //! A future it runs while it is shown counts that it waited, and a button spawns a future that
-//! waits, then says so. The state is SwiftUI's, which keeps it across the bodies it asks Rust for. The app's
+//! waits, then says so. A label of the platform's own, AppKit's on the Mac and UIKit's elsewhere,
+//! shows the count, which SwiftUI updates it with. The state is SwiftUI's, which keeps it across the bodies it asks Rust for. The app's
 //! `main.swift` calls `launch` on the main thread, and its UI tests find the controls by their
 //! identifiers.
 
+#[cfg(feature = "appkit")]
+use rydshift::apple::appkit::{NsTextField, NsUserInterfaceItemIdentifier};
 use rydshift::apple::either::Either;
 use rydshift::apple::foundation::SwiftString;
 use rydshift::apple::host::{MainThread, Platform};
+#[cfg(feature = "appkit")]
+use rydshift::apple::hosted::HostedNsView;
+#[cfg(feature = "uikit")]
+use rydshift::apple::hosted::HostedUiView;
 use rydshift::apple::keyed::Keyed;
 use rydshift::apple::swiftui::{
     App, Button, HStack, HorizontalAlignment, Scene, SomeView, State, Text, TextField, Toggle,
@@ -17,6 +24,60 @@ use rydshift::apple::swiftui::{
 };
 use rydshift::apple::task::{sleep, spawn_local};
 use rydshift::apple::tasked::Tasked;
+#[cfg(feature = "uikit")]
+use rydshift::apple::uikit::UiLabel;
+
+#[cfg(not(any(feature = "appkit", feature = "uikit")))]
+compile_error!(
+    "the playground hosts a view of AppKit's or UIKit's: `features` in its rydshift.toml"
+);
+
+/// A label of AppKit's in SwiftUI's content, showing `count`: SwiftUI hands it to the update each
+/// time the count changes.
+#[cfg(feature = "appkit")]
+fn hosted(main: MainThread, platform: Platform, count: i32) -> HostedNsView {
+    let shown = format!("Hosted: {count}");
+    HostedNsView::new(
+        main,
+        Box::new(move || {
+            let label = NsTextField::with_label_with_string(main, "");
+            label
+                .as_ns_view()
+                .set_identifier(Some(&NsUserInterfaceItemIdentifier::new(
+                    platform, "hosted",
+                )));
+            label.as_ns_view()
+        }),
+        Box::new(move |view| {
+            if let Some(label) = NsTextField::downcast(&view.as_ns_object()) {
+                label.as_ns_control().set_string_value(&shown);
+            }
+        }),
+    )
+}
+
+/// A label of UIKit's in SwiftUI's content, showing `count`: SwiftUI hands it to the update each
+/// time the count changes.
+#[cfg(feature = "uikit")]
+fn hosted(main: MainThread, platform: Platform, count: i32) -> HostedUiView {
+    let _ = platform;
+    let shown = format!("Hosted: {count}");
+    HostedUiView::new(
+        main,
+        Box::new(move || {
+            let label = UiLabel::new(main);
+            label
+                .as_ui_view()
+                .set_accessibility_identifier(Some("hosted"));
+            label.as_ui_view()
+        }),
+        Box::new(move |view| {
+            if let Some(label) = UiLabel::downcast(&view.as_ns_object()) {
+                label.set_text(Some(&shown));
+            }
+        }),
+    )
+}
 
 /// Text, found by `identifier`.
 fn label(platform: Platform, text: &str, identifier: &str) -> SomeView {
@@ -240,6 +301,7 @@ impl View for Playground {
                 greeting,
                 self.rows.clone(),
                 self.waits.clone(),
+                hosted(main, platform, self.count.wrapped_value()),
             ),
         )
         .padding_f64(platform, 20.0)

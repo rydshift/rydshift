@@ -9,6 +9,7 @@ use serde::Deserialize;
 use super::back_end::{CAPABILITIES_ENV, PLUGIN_ENV, Plugin};
 use super::config::Config;
 use super::registry::Generator;
+use super::tool::platforms_written;
 use super::toolchain::Toolchain;
 use super::{
     ISLAND_ENV, ISLANDS_ENV, LINKS_ENV, MANIFESTS_ENV, OPT_IN_ENV, OUT_ENV, PACKAGE_ENV,
@@ -239,6 +240,13 @@ pub(super) fn build(
     let registry = registry::Registry::text()?;
     // What the crates are classified against is the back end's: its executable, and what it
     // says it does for this build.
+    // The package's features, which `cargo clean` does not take, so they are apart from the
+    // arguments every run takes.
+    let features = if config.features.is_empty() {
+        Vec::new()
+    } else {
+        vec!["--features".to_string(), config.features.join(",")]
+    };
     let stamp = freshness::analysis_stamp(
         &[&exe, plugin.path()],
         &[
@@ -248,6 +256,7 @@ pub(super) fn build(
             &translation_json,
             &registry,
             &purpose.setting(),
+            &features.join(" "),
         ],
     )?;
     freshness::refresh(&target_dir, host, &links, &stamp)?;
@@ -289,6 +298,7 @@ pub(super) fn build(
     check
         .arg("check")
         .args(&common)
+        .args(&features)
         .args(["--target", host])
         .env("RUSTC_WRAPPER", &exe)
         .env_remove("RUSTC_WORKSPACE_WRAPPER")
@@ -362,6 +372,8 @@ pub(super) fn build(
         back_end: &plugin,
         exe: &exe,
         common: &common,
+        features: &features,
+        platforms: &platforms_written(&capabilities.hosts),
         package: &package,
         target_dir: &target_dir,
         binaries: &binaries,

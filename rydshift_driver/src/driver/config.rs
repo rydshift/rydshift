@@ -20,6 +20,9 @@ struct Written {
     backend: Option<String>,
     #[serde(default)]
     islands: bool,
+    /// The package's features the build enables, as cargo's `--features` does.
+    #[serde(default)]
+    features: Vec<String>,
     #[serde(default)]
     island: IslandTable,
     /// `[translation]`, read into typed settings by `translation`: what it holds is keyed by
@@ -100,6 +103,7 @@ fn paths(written: &[String]) -> Result<Vec<ItemPath>, String> {
 pub(super) struct Config {
     pub back_end: Option<String>,
     pub islands: bool,
+    pub features: Vec<String>,
     pub forced: Forced,
     translation: toml::Table,
     /// The file the settings were read from, for a message.
@@ -112,6 +116,7 @@ impl Config {
         Ok(Config {
             back_end: written.backend,
             islands: written.islands,
+            features: written.features,
             forced: Forced {
                 functions: paths(&written.island.functions)?,
                 modules: paths(&written.island.modules)?,
@@ -178,6 +183,17 @@ mod tests {
             Ok(Config {
                 back_end: Some("typescript".to_owned()),
                 islands: true,
+                ..Config::default()
+            })
+        );
+    }
+
+    #[test]
+    fn config_names_the_features_the_build_enables() {
+        assert_eq!(
+            Config::parse("features = [\"appkit\", \"swiftui\"]\n"),
+            Ok(Config {
+                features: vec!["appkit".to_owned(), "swiftui".to_owned()],
                 ..Config::default()
             })
         );

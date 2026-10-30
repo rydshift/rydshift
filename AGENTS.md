@@ -259,7 +259,8 @@ code in the parity suite and the vanilla playground.
   what Swift awaits, which its first poll starts as a task; `spawnLocal`, which polls one on the
   main run loop; `completed`, which a task polls one in; and `Entries`, which the conformance
   runner drives an async entry with, turning the main run loop between polls) and a view that runs
-  one while it is shown (`Tasked.swift`). A SwiftPM package
+  one while it is shown (`Tasked.swift`), and one of AppKit's or UIKit's hosted in SwiftUI's
+  content (`Hosted.swift`). A SwiftPM package
   tested with Swift Testing (`pixi run test:mirror-swift`), one directory per `std` family as
   `mirror/typescript` has them. Its text is UTF-8 bytes (`Str`); `String`, `Vec` and `Box` are
   final classes (`RustString`, `Vec`, `Box`) that hold what they own alone, so a move shares the
@@ -381,7 +382,10 @@ code in the parity suite and the vanilla playground.
   Rust gives them, `RydshiftApple`'s `Keyed`, a `ForEach` of them, `src/apple/either.rs`, one
   of two views (`Either`, a `switch` of SwiftUI's builder), `src/apple/task.rs`, `Pending`, what
   Swift awaits as a Rust future, whose `Future` is the platform's own, `spawn_local` and `sleep`,
-  and `src/apple/tasked.rs`, SwiftUI's `task` over a closure that makes a Rust future. An Objective-C protocol is a handle of `any` of it
+  `src/apple/tasked.rs`, SwiftUI's `task` over a closure that makes a Rust future, and
+  `src/apple/hosted.rs`, a view of AppKit's or UIKit's in SwiftUI's content (`HostedNsView`,
+  `HostedUiView`: `RydshiftApple`'s, SwiftUI's `NSViewRepresentable` and `UIViewRepresentable`
+  over a closure that makes the view and one each update hands it). An Objective-C protocol is a handle of `any` of it
   (`AnyNsWindowDelegate`) and a trait (`NsWindowDelegate`) a type implements to conform to it
   through an adapter, which the handle's `new` makes; only the platform calls a requirement an
   impl leaves out (`resolve/host/apple/protocol.rs`). Its attributes are the `rydshift_tool` tool's, not `rydshift`'s, since a crate of
@@ -553,7 +557,12 @@ pixi run rydshift package --manifest-path <Cargo.toml> [-p <package>] [--backend
 `build` reads `rydshift.toml` beside the package manifest, then at the workspace root
 (`RYDSHIFT_CONFIG` overrides the path; `driver/config.rs`). `backend = "<name>"` names the back
 end, as `--backend` does, and a build that names none is an error. `islands = true` is the same as
-`--islands`. An `[island]` table sets items aside for the island whatever they need:
+`--islands`. `features = [..]` are the package's features the build enables, as cargo's
+`--features` does, so a build per platform says what its code is for. Every crate compiled for
+the target is given `cfg(rydshift)`, and `cfg(rydshift_platform = "web")` or `"apple"` for each
+platform the back end reaches (`driver/tool.rs`), which code that is for one platform matches
+on; an island's sessions are told of them by the build that runs its cargo
+(`RYDSHIFT_PLATFORMS`). An `[island]` table sets items aside for the island whatever they need:
 `functions` lists paths to functions and methods (`codec::tables::Table::lookup`), `modules`
 paths to modules whose every function and method goes, the modules in them too. Each path is
 read once into its crate and names (`island/path.rs`), handed to the wrapper as

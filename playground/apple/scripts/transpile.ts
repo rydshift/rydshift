@@ -6,7 +6,8 @@
  * Translates the app's Rust crate to Swift, writes the Swift package the app builds it from, each
  * crate a module of its own, and generates the app's Xcode project around them. The UIKit app is
  * translated for iOS and for Mac Catalyst, the SwiftUI app for the Mac as well, and one package
- * serves them only where the translations are the same.
+ * serves every platform: a file the translations write alike is written once, and one they write
+ * otherwise once for each, under the condition Swift compiles it on that platform by.
  *
  * usage: deno run -A scripts/transpile.ts <appkit | uikit | swiftui>
  */
@@ -16,11 +17,19 @@ import { fileURLToPath } from "node:url";
 const PLAYGROUND_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT_DIR = resolve(PLAYGROUND_DIR, "..", "..");
 
-/** Each app: its crate, and the configuration of each platform it is translated for. */
-const APPS: Readonly<Record<string, { readonly crate: string; readonly configs: readonly string[] }>> = {
-	appkit: { crate: "playground_appkit", configs: ["rydshift.toml"] },
-	uikit: { crate: "playground_uikit", configs: ["rydshift.ios.toml", "rydshift.maccatalyst.toml"] },
-	swiftui: { crate: "playground_swiftui", configs: ["rydshift.macos.toml", "rydshift.ios.toml", "rydshift.maccatalyst.toml"] },
+/** A platform an app is translated for: its configuration, and the condition Swift compiles what
+ * is written for it alone by. */
+type Platform = { readonly config: string; readonly condition: string };
+
+const MACOS: Platform = { config: "rydshift.macos.toml", condition: "os(macOS)" };
+const IOS: Platform = { config: "rydshift.ios.toml", condition: "os(iOS) && !targetEnvironment(macCatalyst)" };
+const CATALYST: Platform = { config: "rydshift.maccatalyst.toml", condition: "targetEnvironment(macCatalyst)" };
+
+/** Each app: its crate, and each platform it is translated for. */
+const APPS: Readonly<Record<string, { readonly crate: string; readonly platforms: readonly Platform[] }>> = {
+	appkit: { crate: "playground_appkit", platforms: [{ ...MACOS, config: "rydshift.toml" }] },
+	uikit: { crate: "playground_uikit", platforms: [IOS, CATALYST] },
+	swiftui: { crate: "playground_swiftui", platforms: [MACOS, IOS, CATALYST] },
 };
 
 const APP = Deno.args[0] ?? "";
@@ -120,6 +129,33 @@ async function translate(config: string, out: string): Promise<void> {
 	});
 }
 
+/** The files of `translations`, one of each platform's: what every platform writes alike as it is,
+ * and what they write otherwise as the text of each, under the condition of its platforms. */
+function merged(translations: readonly { readonly platform: Platform; readonly files: Map<string, string> }[]): Map<string, string> {
+	const paths = new Set(translations.flatMap(({ files }) => [...files.keys()]));
+	const files = new Map<string, string>();
+	for (const path of [...paths].sort()) {
+		// The platforms that write each text of the file, in the order the app names them.
+		const texts = new Map<string | null, Platform[]>();
+		for (const { platform, files: written } of translations) {
+			const text = written.get(path) ?? null;
+			texts.set(text, [...(texts.get(text) ?? []), platform]);
+		}
+		const [only] = texts.keys();
+		if (texts.size === 1 && only !== null && only !== undefined) {
+			files.set(path, only);
+			continue;
+		}
+		const branches = [...texts].filter((entry): entry is [string, Platform[]] => entry[0] !== null);
+		const conditioned = branches.map(([text, platforms], index) => {
+			const condition = platforms.map((platform) => `(${platform.condition})`).join(" || ");
+			return `${index === 0 ? "#if" : "#elseif"} ${condition}\n${text}`;
+		});
+		files.set(path, `${conditioned.join("")}#endif\n`);
+	}
+	return files;
+}
+
 async function main(): Promise<void> {
 	// A module the crate no longer has must not leave its file behind.
 	await emptied(GENERATED_DIR);
@@ -129,16 +165,15 @@ async function main(): Promise<void> {
 	const depsDir = join(GENERATED_DIR, "deps");
 
 	console.log("[1/3] Translating the crate...");
-	const [first, ...others] = app.configs;
-	if (first === undefined) throw new Error(`the ${APP} app is translated for no platform`);
-	await translate(first, crateDir);
-	const kept = await tree(crateDir);
-	for (const config of others) {
-		const elsewhere = join(ROOT_DIR, "target/apple-playground", APP, config);
-		await translate(config, elsewhere);
-		const translated = await tree(elsewhere);
-		const differing = [...new Set([...kept.keys(), ...translated.keys()])].sort().find((path) => kept.get(path) !== translated.get(path));
-		if (differing !== undefined) throw new Error(`the ${APP} app's translations for ${first} and ${config} differ at ${differing}, and one package serves both`);
+	const translations: { readonly platform: Platform; readonly files: Map<string, string> }[] = [];
+	for (const platform of app.platforms) {
+		const out = join(ROOT_DIR, "target/apple-playground", APP, platform.config);
+		await translate(platform.config, out);
+		translations.push({ platform, files: await tree(out) });
+	}
+	for (const [path, text] of merged(translations)) {
+		await Deno.mkdir(dirname(join(crateDir, path)), { recursive: true });
+		await Deno.writeTextFile(join(crateDir, path), text);
 	}
 
 	console.log("[2/3] Writing the package...");

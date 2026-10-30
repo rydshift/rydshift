@@ -7,13 +7,16 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::sync::Arc;
 
+use std::collections::BTreeSet;
+
 use rustc_driver::Compilation;
 use rustc_interface::interface::{Compiler, Config};
 use rustc_middle::ty::TyCtxt;
 use rustc_span::source_map::{FileLoader, RealFileLoader};
+use rydshift_ir::host::HostPlatform;
 use rydshift_ir::island::manifest::{Injection, Manifest, Unit, inject, manifest_file_name};
 
-use super::super::tool::{declare_tool, for_target};
+use super::super::tool::{PLATFORMS_ENV, declare_tool, for_target, platforms_of};
 use super::{DEPENDENCIES, read_manifest};
 use crate::resolve::classify::layout::layout_facts;
 
@@ -198,7 +201,14 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
     // A formatter lent to the island is made from the options the host hands over.
     args.push("-Zcrate-attr=feature(formatting_options)".to_string());
     // The island compiles the code the analysis read.
-    declare_tool(&mut args);
+    let platforms = match island_platforms() {
+        Ok(platforms) => platforms,
+        Err(message) => {
+            eprintln!("error: {message}");
+            return ExitCode::FAILURE;
+        }
+    };
+    declare_tool(&mut args, &platforms);
     let mut callbacks = Callbacks {
         loader: Some(Loader::new(&manifest)),
         manifest,
@@ -217,7 +227,14 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
 /// analysis read, so a crate for the target is told of the tool as the analysis told it.
 fn compiled_as_it_is(mut args: Vec<String>) -> ExitCode {
     if for_target(&args) {
-        declare_tool(&mut args);
+        let platforms = match island_platforms() {
+            Ok(platforms) => platforms,
+            Err(message) => {
+                eprintln!("error: {message}");
+                return ExitCode::FAILURE;
+            }
+        };
+        declare_tool(&mut args, &platforms);
     }
     let Some((rustc, rustc_args)) = args.split_first() else {
         eprintln!("error: the rustc wrapper was run without a compiler");
@@ -231,4 +248,15 @@ fn compiled_as_it_is(mut args: Vec<String>) -> ExitCode {
             ExitCode::FAILURE
         }
     }
+}
+
+/// The platforms the back end reaches, which the build that runs the island's cargo tells it of,
+/// so the island compiles the code the analysis read.
+fn island_platforms() -> Result<BTreeSet<HostPlatform>, String> {
+    let written = std::env::var(PLATFORMS_ENV).map_err(|error| {
+        format!(
+            "rydshift: an island's session is not told the platforms its back end reaches: {error}"
+        )
+    })?;
+    platforms_of(&written)
 }

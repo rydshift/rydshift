@@ -9,6 +9,7 @@ use rydshift_ir::island::manifest::{Manifest, held_target};
 
 use super::super::toolchain::Toolchain;
 use super::panics::{PanicFlags, build_std, panic_flags};
+use crate::driver::tool::PLATFORMS_ENV;
 use crate::driver::{ISLAND_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV};
 
 /// How cargo is run for the package being built.
@@ -21,6 +22,10 @@ pub(in crate::driver) struct Cargo<'build> {
     /// The arguments every cargo run of the build takes: the package, where it is, and the
     /// target directory.
     pub common: &'build [String],
+    /// The package's features, which every run but `cargo clean` takes.
+    pub features: &'build [String],
+    /// The platforms the back end reaches, as the island's sessions are told of them.
+    pub platforms: &'build str,
     pub package: &'build str,
     pub target_dir: &'build Path,
     /// The package's binary targets, by the names cargo knows them by.
@@ -89,7 +94,7 @@ fn build_island(
         .args(["--target", triple]);
     run(clean, "`cargo clean` for the island")?;
     let mut build = cargo.toolchain.cargo();
-    build.arg("rustc").args(cargo.common);
+    build.arg("rustc").args(cargo.common).args(cargo.features);
     let (artifact, file) = match built {
         Built::Library => {
             build.arg("--lib");
@@ -138,6 +143,7 @@ fn build_island(
         .env("RUSTC_WRAPPER", cargo.exe)
         .env_remove("RUSTC_WORKSPACE_WRAPPER")
         .env(PACKAGE_ENV, cargo.package)
+        .env(PLATFORMS_ENV, cargo.platforms)
         .env(ISLAND_ENV, manifests)
         .env_remove(OUT_ENV)
         .env_remove(MANIFESTS_ENV);

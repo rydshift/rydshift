@@ -20,6 +20,8 @@ pub mod either;
 #[cfg(feature = "foundation")]
 pub mod foundation;
 pub mod host;
+#[cfg(all(feature = "swiftui", any(feature = "appkit", feature = "uikit")))]
+pub mod hosted;
 #[cfg(feature = "swiftui")]
 pub mod keyed;
 #[cfg(feature = "foundation")]

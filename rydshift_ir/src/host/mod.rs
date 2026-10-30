@@ -21,6 +21,25 @@ pub enum HostPlatform {
 }
 
 impl HostPlatform {
+    /// Every platform, as the `rydshift_platform` cfg declares its values.
+    pub const ALL: [HostPlatform; 2] = [HostPlatform::Web, HostPlatform::Apple];
+
+    /// The value of the `rydshift_platform` cfg a crate compiled for a back end that reaches the
+    /// platform is given: `#[cfg(rydshift_platform = "apple")]`.
+    pub const fn cfg_value(self) -> &'static str {
+        match self {
+            Self::Web => "web",
+            Self::Apple => "apple",
+        }
+    }
+
+    /// The platform whose cfg value `value` is.
+    pub fn of_cfg_value(value: &str) -> Option<HostPlatform> {
+        Self::ALL
+            .into_iter()
+            .find(|platform| platform.cfg_value() == value)
+    }
+
     /// What a diagnostic calls the platform.
     pub const fn described(self) -> &'static str {
         match self {

@@ -8,7 +8,9 @@ use super::super::toolchain::Toolchain;
 use super::build::Cargo;
 use super::program::build_islands;
 use crate::driver::CrateKind;
+use crate::driver::back_end::capabilities;
 use crate::driver::dependencies::DependencyIslands;
+use crate::driver::tool::platforms_written;
 
 /// Where a file compiled alone has its island built; `rydshift/compile` in the user's cache
 /// directory when it is not set.
@@ -139,11 +141,14 @@ impl FileCrate {
             CrateKind::Library => Vec::new(),
             CrateKind::Binary => vec![self.crate_name.clone()],
         };
+        let platforms = platforms_written(&capabilities(back_end)?.hosts);
         let cargo = Cargo {
             toolchain,
             back_end,
             exe,
             common: &common,
+            features: &[],
+            platforms: &platforms,
             package: &self.crate_name,
             target_dir: &target_dir,
             binaries: &binaries,

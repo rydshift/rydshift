@@ -271,6 +271,20 @@ A UIKit app is started by `rydshift::apple::application::run(main, connect)`: UI
 app's delegates itself, of classes it is named, so they are `RydshiftApple`'s, and `connect` makes
 the window of each scene that connects, which the scene's delegate keeps.
 
+### Views of AppKit's and UIKit's in SwiftUI
+
+`rydshift::apple::hosted` puts a view of AppKit's or UIKit's in SwiftUI's content:
+`HostedNsView::new(main, make, update)` on the Mac and `HostedUiView` on iOS and Mac Catalyst,
+`RydshiftApple`'s `NSViewRepresentable` and `UIViewRepresentable` over two closures. SwiftUI calls
+`make` once it shows the view and `update` with it each time it updates the content it is in, as
+the Representable protocols do; a body that makes a new one each time hands the update what that
+body saw. A crate translated for the Mac and for iOS says which it is for with a feature of its
+own, which each platform's `rydshift.toml` enables (`features = ["appkit"]`), and the playground's
+script writes one package of every platform's translation, what differs under the platform's
+`#if`. Code for Apple's platforms, and not the web, matches on `cfg(rydshift_platform = "apple")`,
+which every crate a back end that reaches them compiles is given; a crate declares it to cargo
+beside `cfg(rydshift)` (`check-cfg = ['cfg(rydshift_platform, values("web", "apple"))']`).
+
 ### Futures
 
 What Swift awaits is a Rust future, `rydshift::apple::task::Pending<T>`, a struct with `pending`:
