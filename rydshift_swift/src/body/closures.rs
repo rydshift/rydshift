@@ -9,6 +9,7 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{LocalId, SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
+use super::owned::Layer;
 use super::parts::PartFlag;
 use super::{Dest, Lowering};
 use crate::drops::drop_each;
@@ -241,15 +242,20 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         let mut statements = Vec::new();
         let mut swift_params = Vec::new();
-        let mut owned = Vec::new();
+        let mut layers = Vec::new();
         for param in params {
-            let (name, bound) = self.param_binding(param)?;
-            swift_params.push((name, self.named_ty(&param.ty, param.span)?));
-            statements.extend(bound);
-            owned.push((param.local, self.local(param.local, param.span)?));
+            let bound = self.bound_param(param)?;
+            swift_params.push((bound.name, self.named_ty(&param.ty, param.span)?));
+            statements.extend(bound.statements);
+            layers.push(Layer::parameter(
+                param.local,
+                self.local(param.local, param.span)?,
+                param.span,
+            ));
+            layers.push(Layer::bindings(bound.bindings));
         }
         // What follows its value never runs: it returns, or never ends.
-        let _ = self.owning(owned, span, &mut statements, |lowering, inner| {
+        let _ = self.owning_layers(layers, span, &mut statements, |lowering, inner| {
             lowering.lower_into(body, &Dest::Return, inner)
         });
         Some(SwiftExpression::Closure {

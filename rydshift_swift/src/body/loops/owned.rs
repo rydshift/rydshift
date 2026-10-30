@@ -9,7 +9,8 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::TargetId;
 use rydshift_ir::types::Type;
 
-use super::{Iterated, Place, into_iterator_argument};
+use super::{BoundParam, Iterated, Place, into_iterator_argument};
+use crate::body::owned::Layer;
 use crate::body::{Dest, Lowering, Target};
 use crate::swift::Statement;
 
@@ -80,7 +81,11 @@ impl<'ir> Lowering<'ir, '_> {
                     depth: lowering.drop_depth(),
                 },
             );
-            let (bound, mut statements) = lowering.param_binding(item)?;
+            let BoundParam {
+                name: bound,
+                mut statements,
+                bindings,
+            } = lowering.bound_param(item)?;
             // An item no pattern binds is still the body's to drop.
             let name = if bound == "_" {
                 lowering.fresh("item")
@@ -92,8 +97,11 @@ impl<'ir> Lowering<'ir, '_> {
             } else {
                 name.clone()
             };
-            let _ = lowering.owning(
-                vec![(item.local, holder)],
+            let _ = lowering.owning_layers(
+                vec![
+                    Layer::parameter(item.local, holder, item.span),
+                    Layer::bindings(bindings),
+                ],
                 item.span,
                 &mut statements,
                 |lowering, inner| lowering.lower_into(body, &Dest::Discard, inner),

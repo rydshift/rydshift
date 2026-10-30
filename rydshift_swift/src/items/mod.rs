@@ -11,12 +11,11 @@ use rydshift_ir::generics::Generics;
 use rydshift_ir::item::{Code, Function};
 
 use crate::SwiftCodegen;
+use crate::body::owned::Layer;
 use crate::body::{Dest, Lowering};
 use crate::generics::erased;
 use crate::runtime::panic_type;
-use crate::swift::{
-    Declaration, Expression, Function as SwiftFunction, Param, Statement, Type as SwiftType,
-};
+use crate::swift::{Declaration, Function as SwiftFunction, Param, Type as SwiftType};
 use crate::types::parameter;
 
 /// Where a declaration of an item goes in its module's file.
@@ -175,24 +174,22 @@ impl<'ir> SwiftCodegen<'ir> {
         let mut lowering = Lowering::new(self, body, function.symbol);
         let mut swift_params = Vec::new();
         let mut statements = Vec::new();
+        // Each parameter, and what its pattern binds, is owned by the body.
+        let mut layers = Vec::new();
         for param in params {
-            if param.pattern.is_some() {
-                return self.unsupported(Some(param.span), "a parameter that is a pattern");
-            }
             let ty = self.swift_type(&param.ty, Some(param.span))?;
-            let bound = lowering.declare(param.local, param.span);
             // A parameter is a constant in Swift: one Rust changes is copied into a variable.
-            if lowering.variable(param.local) {
-                let variable = lowering.redeclare(param.local, &bound);
-                statements.push(Statement::Var {
-                    name: variable,
-                    ty: Some(ty.clone()),
-                    value: Some(Expression::name(&bound)),
-                });
-            }
+            let bound = lowering.bound_param(param)?;
+            statements.extend(bound.statements);
+            layers.push(Layer::parameter(
+                param.local,
+                lowering.local(param.local, param.span)?,
+                param.span,
+            ));
+            layers.push(Layer::bindings(bound.bindings));
             swift_params.push(Param {
                 label: None,
-                name: bound,
+                name: bound.name,
                 ty,
                 inout: false,
             });
@@ -214,17 +211,8 @@ impl<'ir> SwiftCodegen<'ir> {
             });
         }
         let output = self.swift_type(&function.output, span)?;
-        // The parameters are owned by the body, and dropped after its locals.
-        let owned = params
-            .iter()
-            .filter_map(|param| {
-                lowering
-                    .local(param.local, param.span)
-                    .map(|name| (param.local, name))
-            })
-            .collect();
         // What follows the body's value never runs: it returns, or never ends.
-        let _ = lowering.owning(owned, place, &mut statements, |lowering, inner| {
+        let _ = lowering.owning_layers(layers, place, &mut statements, |lowering, inner| {
             lowering.lower_into(&body.value, &Dest::Return, inner)
         });
         Some(Declaration::Function(SwiftFunction {

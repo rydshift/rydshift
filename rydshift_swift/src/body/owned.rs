@@ -5,6 +5,7 @@
 //! drops each local of the scopes it leaves before it leaves them; a local that may be moved out
 //! of, or left that way, has a flag that says whether it still holds its value.
 
+use rydshift_ir::body::MoveSite;
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
@@ -20,6 +21,31 @@ use crate::swift::{Catch, Expression as SwiftExpression, Literal, Statement, Typ
 enum Holding {
     Local { local: LocalId, ty: Type },
     Value(Vec<Statement>),
+}
+
+/// What one scope of `owning_layers` owns, and the span of the parameter whose pattern moves
+/// parts of them out, where they are a parameter's.
+pub(crate) struct Layer {
+    pub(crate) locals: Vec<(LocalId, String)>,
+    pub(crate) bound: Option<SpanId>,
+}
+
+impl Layer {
+    /// The parameter or loop item `local`, held in `name`, bound at `span`.
+    pub(crate) fn parameter(local: LocalId, name: String, span: SpanId) -> Layer {
+        Layer {
+            locals: vec![(local, name)],
+            bound: Some(span),
+        }
+    }
+
+    /// What a pattern binds.
+    pub(crate) fn bindings(locals: Vec<(LocalId, String)>) -> Layer {
+        Layer {
+            locals,
+            bound: None,
+        }
+    }
 }
 
 /// A local or a value of a scope that has drop glue.
@@ -92,6 +118,30 @@ impl<'ir> Lowering<'ir, '_> {
             });
         }
         self.own(owned, span, out, inner)
+    }
+
+    /// Lowers `inner` with each of `layers` owned by a scope inside the one before it: what a
+    /// parameter's pattern binds is dropped before what it leaves of the parameter, and each
+    /// parameter after those that follow it. Where a layer is a parameter whose pattern moves
+    /// parts out of it, those parts are taken as its scope begins.
+    pub(crate) fn owning_layers(
+        &mut self,
+        layers: Vec<Layer>,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+        inner: impl FnOnce(&mut Self, &mut Vec<Statement>) -> Option<()>,
+    ) -> Option<()> {
+        let mut layers = layers.into_iter();
+        let Some(first) = layers.next() else {
+            return inner(self, out);
+        };
+        let rest: Vec<_> = layers.collect();
+        self.owning(first.locals, span, out, move |lowering, owned| {
+            if let Some(bound) = first.bound {
+                lowering.mark_moved_parts(MoveSite::Evaluated(bound), bound, owned)?;
+            }
+            lowering.owning_layers(rest, span, owned, inner)
+        })
     }
 
     /// Lowers `inner` with `values`, each its Swift name and what drops it, owned by its scope as

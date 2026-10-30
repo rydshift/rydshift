@@ -156,7 +156,9 @@ code in the parity suite and the vanilla playground.
   an iterator's `next` gives: the impl's of an iterator of the crate's or a bound's, and
   otherwise the runtime's. One over values with glue (`loops/owned.rs`) steps an iterator the
   loop owns, which its scope drops once the loop ends, as a panic unwinds and on each way out,
-  and each item is owned by the body it runs. Every iterator of the standard library is the runtime's `Iter` of its
+  and each item is owned by the body it runs. What a parameter's, a closure parameter's or a
+  loop item's pattern binds is owned inside what owns the parameter, so it is dropped before what
+  the pattern leaves of it (`owned.rs`'s `owning_layers`). Every iterator of the standard library is the runtime's `Iter` of its
   items (`Peekable` its own class, and an integer range the runtime's `RustRange`, and `start..`
   its `RustRangeFrom`, which steps on as the crate checks overflow, each its own iterator), an
   object, so a `&mut` of one is the iterator; each adapter and consumer is a

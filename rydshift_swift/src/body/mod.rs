@@ -16,7 +16,7 @@ mod flow;
 mod literals;
 mod loops;
 pub(crate) mod operators;
-mod owned;
+pub(crate) mod owned;
 mod parts;
 pub(crate) mod patterns;
 mod reassigned;

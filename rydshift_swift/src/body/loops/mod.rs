@@ -10,7 +10,7 @@ use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::item::Param;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::symbol::{SpanId, TargetId};
+use rydshift_ir::symbol::{LocalId, SpanId, TargetId};
 use rydshift_ir::types::Type;
 
 use super::patterns::Matched;
@@ -18,6 +18,14 @@ use super::{Dest, Lowering, Target};
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::{changed_in_place, yielded};
+
+/// A parameter or a loop's item bound: the name Swift binds it to, what the code it binds it for
+/// begins with, and the locals with glue its pattern binds, with their Swift names.
+pub(crate) struct BoundParam {
+    pub(crate) name: String,
+    pub(crate) statements: Vec<Statement>,
+    pub(crate) bindings: Vec<(LocalId, String)>,
+}
 
 /// How a loop reaches each item of what it iterates.
 enum Iterated<'ir> {
@@ -333,7 +341,21 @@ impl<'ir> Lowering<'ir, '_> {
     /// The name a loop or a closure binds `item` to, and what its body begins with: a variable
     /// of it where Rust changes it, and the locals its pattern binds.
     pub(super) fn param_binding(&mut self, item: &'ir Param) -> Option<(String, Vec<Statement>)> {
+        let bound = self.bound_param(item)?;
+        if !bound.bindings.is_empty() {
+            return self.module.unsupported(
+                Some(item.span),
+                "a pattern of a loop's item or a closure's parameter that binds a value with a destructor",
+            );
+        }
+        Some((bound.name, bound.statements))
+    }
+
+    /// `param_binding`, and the locals with glue its pattern binds with their Swift names, which
+    /// the code it binds them for owns inside what owns the parameter.
+    pub(crate) fn bound_param(&mut self, item: &'ir Param) -> Option<BoundParam> {
         let mut statements = Vec::new();
+        let mut owned = Vec::new();
         let bound = self.declare(item.local, item.span);
         if self.variable(item.local) {
             let ty = self.ty(&item.ty, item.span)?;
@@ -355,15 +377,13 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 return None;
             }
-            let owned = self.bind(matched, item.span, &mut statements)?;
-            if !owned.is_empty() {
-                return self.module.unsupported(
-                    Some(item.span),
-                    "a pattern of a loop's item or a closure's parameter that binds a value with a destructor",
-                );
-            }
+            owned = self.bind(matched, item.span, &mut statements)?;
         }
-        Some((bound, statements))
+        Some(BoundParam {
+            name: bound,
+            statements,
+            bindings: owned,
+        })
     }
 
     /// A `&mut` of the iterator in `variable`, of `ty`, for its `next`.
