@@ -67,7 +67,13 @@ impl SwiftCodegen<'_> {
                     .map(|payload| self.swift_type(payload, Some(span)))
                     .collect::<Option<_>>()?)
                 .member("Default", Vec::new()),
-            Type::Std(StdType::Vec | StdType::BuildHasherDefault | StdType::VecDeque, _) => self
+            Type::Std(
+                StdType::Vec
+                | StdType::BuildHasherDefault
+                | StdType::VecDeque
+                | StdType::PhantomData,
+                _,
+            ) => self
                 .swift_type(ty, Some(span))?
                 .member("Default", Vec::new()),
             // Each is made of its parameter's default: what a pointer, a cell, a lock or a

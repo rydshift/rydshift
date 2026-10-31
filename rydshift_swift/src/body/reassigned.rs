@@ -40,6 +40,8 @@ fn local_path(target: &Expression) -> Option<(LocalId, Vec<PartStep>)> {
                 field: *index,
             },
         )
+    } else if let ExpressionKind::StdField { base, field } = &target.kind {
+        (base, PartStep::StdField(*field))
     } else {
         return None;
     };

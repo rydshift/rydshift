@@ -149,7 +149,8 @@ impl<'ir> Lowering<'ir, '_> {
         self.rest_binding(rest, lent, matched)
     }
 
-    /// Binds what the rest of a slice pattern stands for, `lent`, where it is bound.
+    /// Binds what the rest of a slice pattern stands for, `lent`, where it is bound: `name @ ..`
+    /// is a binding of the rest with nothing more asked of it.
     fn rest_binding(
         &mut self,
         rest: &'ir SliceRest,
@@ -159,6 +160,12 @@ impl<'ir> Lowering<'ir, '_> {
         match rest.pattern.as_ref() {
             Pattern::Wildcard => Some(()),
             Pattern::Binding { local, .. } => {
+                matched.bindings.push((*local, lent));
+                Some(())
+            }
+            Pattern::BindingAt { local, pattern, .. }
+                if matches!(pattern.as_ref(), Pattern::Wildcard) =>
+            {
                 matched.bindings.push((*local, lent));
                 Some(())
             }

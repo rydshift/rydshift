@@ -2,6 +2,7 @@
 
 pub(crate) mod adts;
 mod constants;
+mod consts;
 mod impls;
 pub(crate) mod objects;
 mod traits;
@@ -148,13 +149,25 @@ impl<'ir> SwiftCodegen<'ir> {
             }
             Member::TraitImpl { .. } | Member::TraitDefault(_) => Vec::new(),
         };
+        // A function of a module or of a type's own impl is handed the layouts its sorts read;
+        // a member of a witness is not, as a protocol's requirement takes no more.
+        let layouts = match member {
+            Member::Module | Member::Inherent(_) | Member::Platform(_) => {
+                self.needed_layouts(function.symbol)
+            }
+            Member::TraitImpl { .. } | Member::TraitDefault(_) => Vec::new(),
+        };
         let dropping = self.dropping.replace(dropped);
         let outer_projected = self.projected.replace(projected);
+        let outer_layouts = self.layouts.replace(layouts);
+        let outer_consts = self.consts.replace(Vec::new());
         let declared = self.declared_function(function, member);
         self.erased.replace(previous);
         self.bounds.replace(outer);
         self.dropping.replace(dropping);
         self.projected.replace(outer_projected);
+        self.layouts.replace(outer_layouts);
+        self.consts.replace(outer_consts);
         declared
     }
 
@@ -169,10 +182,8 @@ impl<'ir> SwiftCodegen<'ir> {
         };
         let Some(rust_name) = self
             .context
-            .krate
-            .symbols
-            .get(function.symbol)
-            .map(|symbol| symbol.name.clone())
+            .index
+            .item_name(self.context.krate, function.symbol)
         else {
             self.error_unplaced("rydshift: a function the symbol table does not name");
             return None;
@@ -207,6 +218,15 @@ impl<'ir> SwiftCodegen<'ir> {
             | Member::TraitDefault(_) => rust_name,
         };
         let mut lowering = Lowering::new(self, body, function.symbol);
+        let layouts = lowering.layout_params();
+        // A function of a module or of a type's own impl is handed the value of each const
+        // parameter, its impl's first; a member of a witness is handed none.
+        let consts = match member {
+            Member::Module => lowering.const_params(function.generics.params.iter(), place)?,
+            Member::Inherent(parent) | Member::Platform(parent) => lowering
+                .const_params(parent.params.iter().chain(&function.generics.params), place)?,
+            Member::TraitImpl { .. } | Member::TraitDefault(_) => Vec::new(),
+        };
         let mut swift_params = Vec::new();
         let mut statements = Vec::new();
         // Each parameter, and what its pattern binds, is owned by the body.
@@ -230,6 +250,8 @@ impl<'ir> SwiftCodegen<'ir> {
             });
         }
         swift_params.extend(witnesses.params);
+        swift_params.extend(consts);
+        swift_params.extend(layouts);
         for (param, name) in self.dropping.borrow().iter() {
             swift_params.push(Param {
                 label: None,

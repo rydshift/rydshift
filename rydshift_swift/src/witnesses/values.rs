@@ -1,0 +1,103 @@
+//! The witnesses of the standard library's impls of its small value types: `Reverse`, `Bound`,
+//! `PhantomData` and `Cow`, the runtime's of each, at the witnesses of what their impls' bounds
+//! hold.
+
+use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use super::Witnessed;
+use crate::SwiftCodegen;
+use crate::runtime::Runtime;
+use crate::swift::Type as SwiftType;
+
+/// A small value type of the standard library's whose impls the runtime has.
+pub(super) enum Valued {
+    Reverse,
+    Bound,
+    PhantomData,
+    Cow,
+}
+
+impl SwiftCodegen<'_> {
+    /// The witness of `witnessed` of `ty`, a value of `valued`, whose nested proofs `proof` holds.
+    pub(super) fn value_witness(
+        &self,
+        valued: Valued,
+        witnessed: Witnessed,
+        ty: &Type,
+        proof: &Proof,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let name = witnessed.name();
+        let unsupported = || {
+            self.unsupported(
+                Some(span),
+                &format!("the standard library's `{name}` of this type"),
+            )
+        };
+        // What each bound of the impl holds, by the impl's witness of it, in the order the impl
+        // lists them, which is the order the runtime's witness takes them in.
+        let held = || -> Option<Vec<SwiftType>> {
+            proof
+                .nested
+                .iter()
+                .map(|nested| {
+                    if nested.trait_ref.trait_id == TraitId::Std(StdTrait::ToOwned) {
+                        self.owned_witness(nested, span)
+                    } else {
+                        self.witness_type(nested, span)
+                    }
+                })
+                .collect()
+        };
+        let made = || Some(self.swift_type(ty, Some(span))?.member(name, held()?));
+        match valued {
+            // `Reverse` is what it holds, compared the other way round.
+            Valued::Reverse => match witnessed {
+                Witnessed::Format(FmtTrait::Debug)
+                | Witnessed::Clone
+                | Witnessed::Copy
+                | Witnessed::PartialEq
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
+                | Witnessed::Hash => made(),
+                Witnessed::Format(_) | Witnessed::Hasher => unsupported(),
+            },
+            Valued::Bound => match witnessed {
+                Witnessed::Format(FmtTrait::Debug)
+                | Witnessed::Clone
+                | Witnessed::Copy
+                | Witnessed::PartialEq
+                | Witnessed::Hash => made(),
+                Witnessed::Format(_)
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
+                | Witnessed::Hasher => unsupported(),
+            },
+            Valued::Cow => match witnessed {
+                Witnessed::Format(FmtTrait::Debug | FmtTrait::Display)
+                | Witnessed::Clone
+                | Witnessed::PartialEq
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
+                | Witnessed::Hash => made(),
+                Witnessed::Format(_) | Witnessed::Copy | Witnessed::Hasher => unsupported(),
+            },
+            // A marker holds nothing its impls read.
+            Valued::PhantomData => match witnessed {
+                Witnessed::Clone
+                | Witnessed::Copy
+                | Witnessed::PartialEq
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
+                | Witnessed::Hash => {
+                    Some(Runtime::PhantomData.ty(Vec::new()).member(name, Vec::new()))
+                }
+                Witnessed::Format(_) | Witnessed::Hasher => unsupported(),
+            },
+        }
+    }
+}

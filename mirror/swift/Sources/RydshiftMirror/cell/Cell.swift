@@ -66,16 +66,31 @@ public final class Cell<T> {
     }
 }
 
+/// The borrows of a `RefCell`, which a cell of a trait object made of its value shares.
+final class BorrowFlag {
+    var count = 0
+}
+
 /// `cell::RefCell<T>`: a value borrowed through a shared reference, its borrows counted as they are
 /// made and dropped: many shared at once, or one mutable.
 public final class RefCell<T> {
     public internal(set) var value: T
-    /// How many shared borrows there are, or -1 while there is a mutable one.
-    var borrows = 0
+    /// How many shared borrows there are, or -1 while there is a mutable one, which a cell of a
+    /// trait object made of this cell's value shares.
+    let flag: BorrowFlag
+    var borrows: Swift.Int {
+        get { flag.count }
+        set { flag.count = newValue }
+    }
 
     /// `RefCell::new`.
-    public init(_ value: T) {
+    public convenience init(_ value: T) {
+        self.init(value, flag: BorrowFlag())
+    }
+
+    init(_ value: T, flag: BorrowFlag) {
         self.value = value
+        self.flag = flag
     }
 
     /// `RefCell::borrow`.

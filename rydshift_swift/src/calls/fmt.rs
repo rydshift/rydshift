@@ -1,10 +1,12 @@
 //! `std::fmt`: templates, their arguments, and printing.
 
+mod formatter;
+
 use rydshift_ir::call::{Call, Proof};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::format::{Align, Count, DebugHex, Placeholder};
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::std_item::fmt::{FmtFunction, FormatterMethod, Written};
+use rydshift_ir::std_item::fmt::{FmtFunction, Written};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -217,34 +219,15 @@ impl<'ir> Lowering<'ir, '_> {
                         .tried(),
                 )
             }
-            FmtFunction::Formatter(FormatterMethod::WriteStr) => {
-                let mut values = self.operands(arguments.iter(), out)?.into_iter();
-                let (Some(formatter), Some(text)) = (values.next(), values.next()) else {
-                    self.module.error(
-                        span,
-                        "rydshift: a `write_str` without its formatter and text",
-                    );
-                    return None;
-                };
-                Some(formatter.member("writeStr").call(vec![text]).tried())
+            FmtFunction::Formatter(method) => self.formatter_method(method, arguments, span, out),
+            FmtFunction::Builder(builder, method) => {
+                self.builder_call(builder, method, call, arguments, span, out)
             }
-            FmtFunction::Formatter(FormatterMethod::DebugCLikeEnumWriteStr) => {
-                let mut values = self.operands(arguments.iter(), out)?.into_iter();
-                let (Some(formatter), Some(names), Some(start)) =
-                    (values.next(), values.next(), values.next())
-                else {
-                    self.module.error(
-                        span,
-                        "rydshift: a derived `Debug` of a fieldless enum without its formatter, names and start",
-                    );
-                    return None;
-                };
-                Some(
-                    formatter
-                        .member("debugCLikeEnumWriteStr")
-                        .call(vec![names, start])
-                        .tried(),
-                )
+            // Text the template is made of alone, which `format_args!` makes of one with no
+            // placeholders.
+            FmtFunction::ArgumentsAsStr => {
+                let template = self.one(arguments, span, out)?;
+                Some(template.member("asStr").call(Vec::new()))
             }
             FmtFunction::Format => {
                 let arguments = self.one(arguments, span, out)?;
@@ -256,28 +239,6 @@ impl<'ir> Lowering<'ir, '_> {
                         .tried(),
                 )
             }
-            FmtFunction::ArgumentsAsStr
-            | FmtFunction::Formatter(
-                FormatterMethod::Pad
-                | FormatterMethod::PadIntegral
-                | FormatterMethod::Alternate
-                | FormatterMethod::Width
-                | FormatterMethod::Precision
-                | FormatterMethod::Fill
-                | FormatterMethod::Align
-                | FormatterMethod::SignPlus
-                | FormatterMethod::SignMinus
-                | FormatterMethod::SignAwareZeroPad
-                | FormatterMethod::DebugStructFieldsFinish
-                | FormatterMethod::DebugStruct
-                | FormatterMethod::DebugTuple
-                | FormatterMethod::DebugList
-                | FormatterMethod::DebugSet
-                | FormatterMethod::DebugMap,
-            )
-            | FmtFunction::Builder(..) => self
-                .module
-                .unsupported(Some(span), &format!("`std::fmt`'s `{function:?}`")),
         }
     }
 

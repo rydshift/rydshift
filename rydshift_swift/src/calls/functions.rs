@@ -1,7 +1,8 @@
 //! Calls of the crate's functions, of its impls' methods and of its traits' methods. A call
 //! passes, after its arguments, the witness of each bound of the callee's own that its proofs
-//! select, then a function that drops a value of each type parameter whose values the callee may
-//! drop; a method of a trait impl is called on the impl's witness, which holds the impl's.
+//! select, then its const arguments and the layouts its site hands on, then a function that
+//! drops a value of each type parameter whose values the callee may drop; a method of a trait
+//! impl is called on the impl's witness, which holds the impl's.
 
 use rydshift_ir::call::{Call, MethodArguments, Proof, ProofSource};
 use rydshift_ir::expression::Expression;
@@ -29,11 +30,6 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        if !call.const_arguments.is_empty() {
-            return self
-                .module
-                .unsupported(Some(span), "a call of a function generic over constants");
-        }
         let context = self.module.context;
         let Some((owner, function)) = context.index.function(symbol) else {
             self.module.error(
@@ -179,6 +175,19 @@ impl<'ir> Lowering<'ir, '_> {
         self.built_arguments(&mut values, arguments, function, &bounds, span, out)?;
         self.lent_objects(&mut values, arguments, function, span, out)?;
         values.extend(witnesses);
+        // A function of a module or of a type's own impl is handed its const arguments and the
+        // layouts it needs; a member of a witness neither.
+        match owner {
+            Owner::Module | Owner::Inherent(_) => {
+                values.extend(self.const_arguments(&call.const_arguments, span, out)?);
+                values.extend(self.module.handed_layouts(
+                    call.layouts,
+                    &self.module.needed_layouts(symbol),
+                    span,
+                )?);
+            }
+            Owner::TraitImpl(_) | Owner::Trait(_) => {}
+        }
         values.extend(drops);
         Some(callee.call(values).tried())
     }
@@ -397,13 +406,7 @@ impl<'ir> Lowering<'ir, '_> {
 
     /// The name the crate gives `symbol`.
     fn symbol_name(&self, symbol: SymbolId, span: SpanId) -> Option<String> {
-        let name = self
-            .module
-            .context
-            .krate
-            .symbols
-            .get(symbol)
-            .map(|declared| declared.name.clone());
+        let name = self.module.symbol_name(symbol);
         if name.is_none() {
             self.module.error(
                 span,

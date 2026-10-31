@@ -13,7 +13,7 @@ use rydshift_ir::types::Type;
 use super::{DROP, Glue, drop_each};
 use crate::SwiftCodegen;
 use crate::body::references::mut_ref;
-use crate::generics::{drop_function, drop_function_type};
+use crate::generics::{drop_function, drop_function_type, type_params};
 use crate::index::Owner;
 use crate::runtime::panic_type;
 use crate::swift::{
@@ -25,9 +25,7 @@ use crate::types::substituted;
 fn own_type(adt: &Adt) -> Type {
     Type::Adt(
         adt.symbol,
-        adt.generics
-            .params
-            .iter()
+        type_params(&adt.generics)
             .map(|param| Type::Parameter(param.id.clone()))
             .collect(),
     )
@@ -66,7 +64,7 @@ impl SwiftCodegen<'_> {
         if adt.fields().is_none() {
             return Glue::Untranslated("the drop of a value an island keeps");
         }
-        if adt.generics.params.is_empty() {
+        if type_params(&adt.generics).next().is_none() {
             return glue;
         }
         if let Some(what) = self.untranslated_destructor(adt) {
@@ -117,7 +115,7 @@ impl SwiftCodegen<'_> {
                     .context
                     .index
                     .adt(*symbol)
-                    .is_some_and(|adt| !adt.generics.params.is_empty()))
+                    .is_some_and(|adt| type_params(&adt.generics).next().is_some()))
     }
 
     /// Why the destructor of `adt`, a generic type, is not called: its impl is handed the
@@ -171,7 +169,7 @@ impl SwiftCodegen<'_> {
         let Some(adt) = self.context.index.adt(symbol) else {
             return self.no_glue(span);
         };
-        if arguments.len() != adt.generics.params.len() {
+        if arguments.len() != type_params(&adt.generics).count() {
             self.error(
                 span,
                 "rydshift: the drop of a type without an argument of each of its parameters",
@@ -209,7 +207,7 @@ impl SwiftCodegen<'_> {
 
     fn type_drop_within(&self, adt: &Adt, span: SpanId) -> Option<Option<Declaration>> {
         let own = own_type(adt);
-        let runs = if adt.generics.params.is_empty() {
+        let runs = if type_params(&adt.generics).next().is_none() {
             self.has_glue(&own, span)?
         } else {
             self.glue(&own) == Glue::Runs

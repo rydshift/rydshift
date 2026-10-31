@@ -127,10 +127,12 @@ code in the parity suite and the vanilla playground.
   Rust's `crate::a::b` is Swift's `crate.a.b`: each module is a caseless enum its file declares
   in its parent, so nested modules' files are named by their path joined with dots, since a
   Swift module rejects two files of one name, and each module above one generated is generated,
-  empty where nothing of it is reached. Each crate is a Swift module of its own: a dependency's
-  files are under `deps/<directory>/`, its module named for the directory (`paths.rs`), and a
-  file imports the module of each crate it names (`index.rs`); the conformance check compiles
-  each dependency before the library, each after those it imports
+  empty where nothing of it is reached; an item of a module whose name an earlier one of it has,
+  as two declared in the bodies of different functions may, takes the first numbered form of its
+  name none of the module's has (`index.rs`). Each crate is a Swift module of its own: a
+  dependency's files are under `deps/<directory>/`, its module named for the directory
+  (`paths.rs`), and a file imports the module of each crate it names (`index.rs`); the conformance
+  check compiles each dependency before the library, each after those it imports
   (`conformance/dependencies.rs`). A struct is a Swift struct, and an enum a Swift enum whose
   variants' fields are reached through its accessors (`_Variant_field`, and
   `_variant` and `_discriminant` of a value, `items/adts.rs`). An impl of no trait extends its
@@ -141,7 +143,11 @@ code in the parity suite and the vanilla playground.
   default methods an extension of the protocol, in which the witness of the trait's own bound
   is `Self`), and the standard library's the runtime's (`DebugWitness`, `PartialOrdWitness`,
   and an operator's `AddWitness`, of what it takes on its right and gives, `ops/Operators.swift`,
-  a compound assignment's the `AddAssigning` of its operator). Each type parameter and associated
+  a compound assignment's the `AddAssigning` of its operator; a conversion's `FromWitness`,
+  `IntoWitness` and `FromStrWitness`, `convert/`; a view's `AsRefWitness`, `BorrowWitness` and
+  `DerefWitness`, `borrow/Views.swift`; and `IntoIteratorWitness`, `FromIteratorWitness`,
+  `SumWitness` and their kin, `iter/Iterables.swift` and `iter/Accumulations.swift`, each chosen
+  in `witnesses/conversions.rs`). Each type parameter and associated
   type of a trait is an associated type of its protocol, and so is the witness of each bound the
   trait or an associated type declares that is no marker (`Bound<index>`, `<Name>Bound<index>`,
   `witnesses/associated.rs`), which each impl's witness names from the impl's proofs, so a
@@ -150,7 +156,17 @@ code in the parity suite and the vanilla playground.
   static function of each witness, evaluated where it is read. A `dyn Trait` of the crate's is
   the struct `Dyn_<Trait>` beside its protocol (`items/objects/`), of a closure per method that
   calls the impl's witness on the value it was made of, the objects of its supertraits, and the
-  glue of what it holds, which its drop runs; its `Witness` is the impl generic code is handed.
+  glue of what it holds, which its drop runs, the `fmt` of a `Display` or `Debug` supertrait,
+  and a `self: Box<Self>` method handed the box it was made of; it is generic at the trait's
+  associated types the object fixes, and its `Witness` is the impl generic code is handed. An `Rc`
+  of one (`Rc<dyn T>`, `Rc<RefCell<dyn T>>`) is the runtime's `unsized`, which shares the counts
+  of the allocation it was made of and the borrows of its cell (`lang/Unsized.swift`). A const
+  parameter is none of Swift's: a type keeps none, and a function of a module or of a type's own
+  impl is handed the value of each of its impl's and its own after its witnesses
+  (`items/consts.rs`), then the layout of each a sort in it reads (`layouts.rs`, `layout<index>`),
+  which a call passes from its const arguments and its site; a member of a witness is handed
+  neither, and one that reads them is refused. `PhantomData`'s `Debug` writes the name of the type
+  it marks, which a caseless enum of the module gives (`witnesses/names.rs`).
   A trait impl is its witness, a caseless enum named for the impl (`impl_<index>`) that
   conforms to the protocol, generic at the impl's type parameters and the witnesses of its
   bounds (`items/impls.rs`), whose methods are named as the protocol names them
@@ -300,10 +316,13 @@ code in the parity suite and the vanilla playground.
   decisions of the program's (`decisions.rs`): `platform`, `macos` (the default), `ios` or
   `maccatalyst`; `isolation`, `nonisolated` (the default) or `main-actor`, under which every
   type, extension and static it writes is the main actor's and every conformance of a witness is
-  isolated to it, which a binding of the main actor needs; and `deployment`, the oldest version
-  of the platform the program runs on, by default the runtime's baseline (`ApplePlatform::baseline`,
-  macOS 15 and iOS 18): a call newer than it runs inside `if #available`, which its token proves,
-  and a detection it covers is `Some` without asking (`host/call.rs`). A binding the build's
+  isolated to it, which a binding of the main actor needs, and a value of a type parameter a call
+  through a bound the item is handed gives is made through the runtime's `Fresh`, as Swift holds
+  what a conformance that may be isolated gives apart from the caller's values; and `deployment`,
+  the oldest version of the platform the program runs on, by default the runtime's baseline
+  (`ApplePlatform::baseline`, macOS 15 and iOS 18): a call newer than it runs inside `if
+  #available`, which its token proves, and a detection it covers is `Some` without asking
+  (`host/call.rs`). A binding the build's
   platform never has is an error where it is called. How it reaches Apple's frameworks, and
   how an app is tested on each platform, is `docs/apple.md`.
   `conformance/` answers the conformance runner: it refuses a Swift older than 6.4, which
@@ -366,7 +385,9 @@ code in the parity suite and the vanilla playground.
   Rust's, its float seconds rounded on the float's bits and its `Debug` Rust's `fmt_decimal`, and
   its `Instant` and `SystemTime` read the clocks Rust's do, as Rust's Unix `Timespec`; its
   `Formatter` writes to a sink as
-  Rust's does, and a float
+  Rust's does, its builders (`fmt/Builders.swift`) too, and text is searched by a pattern as
+  Rust's `Pattern` searches it, a char, a set of chars, a closure or text each a searcher of
+  Rust's (`str/Pattern.swift`), which its splits and matches step (`str/Split.swift`), and a float
   as Rust's does (`num/float/`): the shortest digits from Swift's own, of two as near the one
   further from zero, and every rounding on the float's exact decimal expansion
   (`Decimal.swift`); its `char/UnicodeTables.swift` is generated beside

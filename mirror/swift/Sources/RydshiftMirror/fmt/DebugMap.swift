@@ -13,7 +13,13 @@ public final class DebugMap {
         result = try formatter.written("{")
     }
 
-    public func key(_ key: DynDebug) throws(Panic) {
+    @discardableResult
+    public func key(_ key: DynDebug) throws(Panic) -> DebugMap {
+        try keyed(key)
+        return self
+    }
+
+    func keyed(_ key: DynDebug) throws(Panic) {
         guard case .ok = result else { return }
         guard !hasKey else {
             try Panics.raise("attempted to begin a new map entry without completing the previous one")
@@ -50,7 +56,13 @@ public final class DebugMap {
         hasKey = true
     }
 
-    public func value(_ value: DynDebug) throws(Panic) {
+    @discardableResult
+    public func value(_ value: DynDebug) throws(Panic) -> DebugMap {
+        try valued(value)
+        return self
+    }
+
+    func valued(_ value: DynDebug) throws(Panic) {
         defer { hasFields = true }
         guard case .ok = result else { return }
         guard hasKey else { try Panics.raise("attempted to format a map value before its key") }
@@ -71,9 +83,40 @@ public final class DebugMap {
         hasKey = false
     }
 
-    public func entry(_ key: DynDebug, _ value: DynDebug) throws(Panic) {
-        try self.key(key)
-        try self.value(value)
+    @discardableResult
+    public func entry(_ key: DynDebug, _ value: DynDebug) throws(Panic) -> DebugMap {
+        try keyed(key)
+        try valued(value)
+        return self
+    }
+
+    /// `entries`: each item's key and value, written by `Key`'s and `Value`'s `Debug`.
+    @discardableResult
+    public func entries<Key: DebugWitness, Value: DebugWitness>(
+        _ items: Iter<(Key.Value, Value.Value)>, _ key: Key.Type, _ value: Value.Type
+    ) throws(Panic) -> DebugMap {
+        while let item = try items.next() {
+            try entry(
+                DynDebug { (inner: Formatter) throws(Panic) -> FmtResult in try Key.fmt(item.0, inner) },
+                DynDebug { (inner: Formatter) throws(Panic) -> FmtResult in try Value.fmt(item.1, inner) })
+        }
+        return self
+    }
+
+    /// `finish_non_exhaustive`: `..` where the entries end.
+    public func finishNonExhaustive() throws(Panic) -> FmtResult {
+        guard case .ok = result else { return result }
+        guard !hasKey else { try Panics.raise("attempted to finish a map with a partial entry") }
+        if !hasFields {
+            result = try formatter.written("..}")
+        } else if formatter.alternate {
+            let writer = formatter.wrapped(PadAdapter(formatter.sink))
+            result = try writer.written("..\n")
+            if case .ok = result { result = try formatter.written("}") }
+        } else {
+            result = try formatter.written(", ..}")
+        }
+        return result
     }
 
     public func finish() throws(Panic) -> FmtResult {

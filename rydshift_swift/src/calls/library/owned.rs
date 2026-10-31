@@ -1,0 +1,82 @@
+//! What a `Cow`'s methods are handed: the `ToOwned` of what it borrows, by the runtime's
+//! witness of the standard impl, and the drop of what owns one.
+
+use rydshift_ir::call::{Call, Proof, ProofSource, TraitId};
+use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use super::proved;
+use crate::SwiftCodegen;
+use crate::body::Lowering;
+use crate::runtime::Runtime;
+use crate::swift::{Expression as SwiftExpression, Type as SwiftType};
+
+impl<'ir> Lowering<'ir, '_> {
+    /// The `Cow` a method of it is called on, its first argument, and the type that owns what it
+    /// borrows.
+    pub(super) fn cow_parts(
+        &self,
+        arguments: &'ir [Expression],
+        span: SpanId,
+    ) -> Option<(&'ir Type, &'ir Type)> {
+        match arguments.first().map(|cow| cow.ty.peel_references()) {
+            Some(cow @ Type::Std(StdType::Cow, parts)) => {
+                let Some(owned) = parts.get(1) else {
+                    self.module.error(
+                        span,
+                        "rydshift: a `Cow` without the type that owns what it borrows",
+                    );
+                    return None;
+                };
+                Some((cow, owned))
+            }
+            Some(_) | None => self
+                .module
+                .unsupported(Some(span), "a method of a `Cow` of `str`"),
+        }
+    }
+
+    /// What a method of `Cow` is handed after the `Cow`: the `ToOwned` of what it borrows, which
+    /// its call proves, and the drop of `owned`, what owns one, where that has glue.
+    pub(super) fn owning_handed(
+        &self,
+        call: &Call,
+        owned: &Type,
+        span: SpanId,
+    ) -> Option<Vec<SwiftExpression>> {
+        let Some(proof) = proved(call, StdTrait::ToOwned) else {
+            self.module.error(
+                span,
+                "rydshift: a method of `Cow` without the `ToOwned` it owns by",
+            );
+            return None;
+        };
+        let mut handed = vec![SwiftExpression::Metatype(
+            self.module.owned_witness(proof, span)?,
+        )];
+        handed.extend(self.glue_drop(owned, span)?);
+        Some(handed)
+    }
+}
+
+impl SwiftCodegen<'_> {
+    /// The runtime's witness of `proof`, a standard impl of `ToOwned`, by the `Clone` it is bound
+    /// by: a slice's makes a vector of its elements' clones, and any other type's is a clone.
+    pub(crate) fn owned_witness(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
+        let clone = proof
+            .nested
+            .iter()
+            .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::Clone));
+        let (ProofSource::Standard, Some(clone)) = (&proof.source, clone) else {
+            return self.unsupported(Some(span), "this impl of `ToOwned`");
+        };
+        let cloning = self.witness_type(clone, span)?;
+        Some(if let Type::Slice(element) = &proof.trait_ref.self_ty {
+            Runtime::OwnedSlice.ty(vec![self.swift_type(element, Some(span))?, cloning])
+        } else {
+            Runtime::OwnedClone.ty(vec![cloning])
+        })
+    }
+}

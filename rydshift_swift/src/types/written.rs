@@ -242,6 +242,37 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Reverse, arguments) => {
                 Runtime::Reverse.ty(self.swift_types(arguments, span)?)
             }
+            Type::Std(StdType::DebugStruct, _) => Runtime::DebugStruct.ty(Vec::new()),
+            Type::Std(StdType::DebugTuple, _) => Runtime::DebugTuple.ty(Vec::new()),
+            Type::Std(StdType::DebugList | StdType::DebugSet, _) => {
+                Runtime::DebugList.ty(Vec::new())
+            }
+            Type::Std(StdType::DebugMap, _) => Runtime::DebugMap.ty(Vec::new()),
+            Type::Std(StdType::Bound, arguments) => {
+                Runtime::Bound.ty(self.swift_types(arguments, span)?)
+            }
+            // A marker of a type holds nothing of it.
+            Type::Std(StdType::PhantomData, _) => Runtime::PhantomData.ty(Vec::new()),
+            // A `Cow` borrows what its first argument is, and owns what its second is.
+            Type::Std(StdType::Cow, arguments) => match arguments.as_slice() {
+                [borrowed, owned] => Runtime::Cow.ty(vec![
+                    self.swift_type(
+                        &Type::Reference {
+                            mutable: false,
+                            pointee: Box::new(borrowed.clone()),
+                        },
+                        span,
+                    )?,
+                    self.swift_type(owned, span)?,
+                ]),
+                _ => {
+                    self.error_at(
+                        span,
+                        "rydshift: a `Cow` without the type that owns what it borrows",
+                    );
+                    return None;
+                }
+            },
             Type::Std(StdType::HashEntry(EntryVariant::Entry), arguments) => {
                 Runtime::HashEntry.ty(self.swift_types(arguments, span)?)
             }

@@ -1,13 +1,15 @@
 //! Locals a part of which moves out on its own. Each such part with glue has a flag that says the
 //! local still holds it, cleared where the part moves, and the local's drop drops what it still
-//! holds part by part, each part in the order Rust declares them, of the variant an enum is, as
-//! Rust's drop elaboration does.
+//! holds part by part, each part in the order Rust declares them, of the variant an enum is, and
+//! an array's elements as Rust's drop elaboration orders them. A box is what it holds.
 
 use rydshift_ir::adt::{AdtKind, Variant};
 use rydshift_ir::body::{MoveSite, PartStep, StdPayload};
+use rydshift_ir::constructor::TaggedVariant;
+use rydshift_ir::expression::StdField;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{LocalId, SpanId};
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{ArrayLength, Type};
 
 use super::Lowering;
 use super::expressions::tuple_field;
@@ -96,10 +98,15 @@ impl Lowering<'_, '_> {
         value: SwiftExpression,
         span: SpanId,
     ) -> Option<Vec<Statement>> {
+        if let Some(held) = box_held(ty) {
+            return self.part_drops(local, path, held, value.member("value"), span);
+        }
         let moves_inside = self.part_flags.keys().any(|(owner, flagged)| {
             *owner == local && flagged.len() > path.len() && flagged.starts_with(path)
         });
-        let drops = if moves_inside {
+        let drops = if moves_inside && let Type::Array { element, length } = ty {
+            self.element_drops(local, path, element, length, &value, span)?
+        } else if moves_inside {
             let mut cases = Vec::new();
             for case in self.parts(ty, &value, path.len(), span)? {
                 let mut each = Vec::new();
@@ -138,11 +145,80 @@ impl Lowering<'_, '_> {
         })
     }
 
+    /// The drop of what the array `value`, the part of `local` at `path`, still holds, in the
+    /// order Rust's drop elaboration gives: each run of elements no part of which moves, its
+    /// elements in order, and each element a part of which moves, from the last to the first.
+    fn element_drops(
+        &self,
+        local: LocalId,
+        path: &mut Vec<PartStep>,
+        element: &Type,
+        length: &ArrayLength,
+        value: &SwiftExpression,
+        span: SpanId,
+    ) -> Option<Vec<Statement>> {
+        let ArrayLength::Constant(length) = length else {
+            return self.module.unsupported(
+                Some(span),
+                "a part moved out of an array of a generic length",
+            );
+        };
+        let Ok(length) = usize::try_from(*length) else {
+            return self
+                .module
+                .unsupported(Some(span), "a part moved out of an array of this length");
+        };
+        let moved = self.body.moved_parts(local);
+        let depth = path.len();
+        let kept = |index: usize| {
+            moved.iter().any(|part| {
+                part.starts_with(path.as_slice())
+                    && part.get(depth) == Some(&PartStep::Element(index))
+            })
+        };
+        let mut runs = Vec::new();
+        let mut start = 0;
+        for index in 0..length {
+            if kept(index) {
+                runs.push(Run::Dropped(start..index));
+                runs.push(Run::Kept(index));
+                start = index.saturating_add(1);
+            }
+        }
+        runs.push(Run::Dropped(start..length));
+        let at = |index: usize| SwiftExpression::Subscript {
+            base: Box::new(value.clone()),
+            index: Box::new(SwiftExpression::index(index)),
+        };
+        let mut drops = Vec::new();
+        for run in runs.into_iter().rev() {
+            match run {
+                Run::Kept(index) => {
+                    path.push(PartStep::Element(index));
+                    drops.push(self.part_drops(local, path, element, at(index), span)?);
+                    path.pop();
+                }
+                Run::Dropped(elements) => {
+                    for index in elements {
+                        drops.push(self.module.drop_value(element, at(index), span)?);
+                    }
+                }
+            }
+        }
+        Some(drop_each(drops))
+    }
+
     /// The type of the part of a value of `ty` at `path`.
     fn part_type(&self, ty: &Type, path: &[PartStep], span: SpanId) -> Option<Type> {
         let Some((step, rest)) = path.split_first() else {
             return Some(ty.clone());
         };
+        if let Some(held) = box_held(ty) {
+            return self.part_type(held, path, span);
+        }
+        if let (Type::Array { element, .. }, PartStep::Element(_)) = (ty, step) {
+            return self.part_type(element, rest, span);
+        }
         let placeholder = SwiftExpression::name("_");
         let part = self
             .parts(ty, &placeholder, 0, span)?
@@ -159,9 +235,9 @@ impl Lowering<'_, '_> {
     }
 
     /// What `value`, of `ty`, is made of, `depth` parts down: a tuple's fields, or a struct's, or
-    /// an enum's variants, each with its fields, of one of the crate's or an option or a result.
-    /// A type of the crate's has no destructor of its own, since Rust moves nothing out of one
-    /// that has.
+    /// an enum's variants, each with its fields, of one of the crate's or of the standard
+    /// library's. A type of the crate's has no destructor of its own, since Rust moves nothing out
+    /// of one that has.
     fn parts(
         &self,
         ty: &Type,
@@ -216,6 +292,34 @@ impl Lowering<'_, '_> {
                 case(0, "ok", payload(StdPayload::Ok, arguments.first())),
                 case(1, "err", payload(StdPayload::Err, arguments.get(1))),
             ]),
+            Type::Std(StdType::Reverse, arguments) => Some(vec![Case {
+                variant: None,
+                fields: arguments
+                    .first()
+                    .map(|held| {
+                        (
+                            PartStep::StdField(StdField::ReverseValue),
+                            held.clone(),
+                            value.clone().member("_0"),
+                        )
+                    })
+                    .into_iter()
+                    .collect(),
+            }]),
+            // The runtime's enum of a bound or a `Cow` names its cases by Rust's variants, each
+            // that holds a value it drops holding it at one step.
+            Type::Std(tagged @ (StdType::Bound | StdType::Cow), arguments) => {
+                let held = arguments.get(TaggedVariant::held_argument(*tagged));
+                Some(
+                    TaggedVariant::holding(*tagged)
+                        .iter()
+                        .enumerate()
+                        .map(|(index, variant)| {
+                            case(index, variant.tag(), payload(StdPayload::Tagged, held))
+                        })
+                        .collect(),
+                )
+            }
             Type::Adt(symbol, arguments) => {
                 let Some((adt, fields)) = self
                     .module
@@ -286,6 +390,25 @@ impl Lowering<'_, '_> {
             | Type::Function { .. } => unsupported(),
         }
     }
+}
+
+/// What `ty` holds where it is a box of a value, which holds it at `value`: a box of a function
+/// is the function's `Owning`.
+fn box_held(ty: &Type) -> Option<&Type> {
+    if let Type::Std(StdType::Box, arguments) = ty {
+        arguments
+            .first()
+            .filter(|held| !matches!(held, Type::Function { .. }))
+    } else {
+        None
+    }
+}
+
+/// A stretch of an array's elements as its drop orders them: those no part of which moves,
+/// dropped together, or one a part of which moves.
+enum Run {
+    Dropped(std::ops::Range<usize>),
+    Kept(usize),
 }
 
 /// A variant of what a value is made of: the case that matches it and the names it binds, where

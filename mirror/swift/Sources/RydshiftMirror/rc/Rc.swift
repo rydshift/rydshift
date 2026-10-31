@@ -1,11 +1,28 @@
+/// How many `Rc`s and `Weak`s point to one value, which an `Rc` of a trait object made of it
+/// shares.
+final class RcCounts {
+    var strong: Swift.UInt = 1
+    var weak: Swift.UInt = 0
+}
+
 /// What the `Rc`s and `Weak`s of one value share: the value, and how many of each there are.
 public final class RcAllocation<T> {
     var value: T
-    var strong: Swift.UInt = 1
-    var weak: Swift.UInt = 0
+    let counts: RcCounts
 
-    init(_ value: T) {
+    var strong: Swift.UInt {
+        get { counts.strong }
+        set { counts.strong = newValue }
+    }
+
+    var weak: Swift.UInt {
+        get { counts.weak }
+        set { counts.weak = newValue }
+    }
+
+    init(_ value: T, counts: RcCounts = RcCounts()) {
         self.value = value
+        self.counts = counts
     }
 }
 
@@ -38,7 +55,7 @@ public final class Rc<T> {
     public static func weakCount(_ rc: Rc<T>) -> Swift.UInt { rc.allocation.weak }
 
     public static func ptrEq(_ left: Rc<T>, _ right: Rc<T>) -> Swift.Bool {
-        left.allocation === right.allocation
+        left.allocation.counts === right.allocation.counts
     }
 
     public static func downgrade(_ rc: Rc<T>) -> Weak<T> {

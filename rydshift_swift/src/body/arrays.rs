@@ -20,18 +20,18 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let ArrayLength::Constant(length) = length else {
-            return self
-                .module
-                .unsupported(Some(span), "an array repeat of a length a parameter gives");
-        };
         let int = SwiftType::named("Swift", &["Int"]);
-        let count = SwiftExpression::Typed {
-            literal: Literal::Integer {
-                magnitude: u128::from(*length),
-                negative: false,
+        let count = match length {
+            ArrayLength::Constant(length) => SwiftExpression::Typed {
+                literal: Literal::Integer {
+                    magnitude: u128::from(*length),
+                    negative: false,
+                },
+                ty: int.clone(),
             },
-            ty: int.clone(),
+            // A const parameter's `usize`, which Swift counts elements in an `Int` of.
+            ArrayLength::Parameter(id) => SwiftExpression::TypeName(int.clone())
+                .call(vec![self.module.const_value(id, span)?]),
         };
         let element = self.ty(&value.ty, span)?;
         match each {

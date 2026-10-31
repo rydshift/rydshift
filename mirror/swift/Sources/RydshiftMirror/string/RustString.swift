@@ -36,6 +36,11 @@ public final class RustString {
         Str(bytes: bytes[...])
     }
 
+    /// `as_mut_str`: a `&mut` of its text, whose writes are the string's.
+    public func lentStr() -> MutRef<Str> {
+        MutRef(get: { self.str }, set: { (written: Str) in self.bytes = Array(written.bytes) })
+    }
+
     /// `len`: how many bytes.
     public var len: Swift.UInt {
         Swift.UInt(bytes.count)
@@ -200,4 +205,31 @@ extension RustString: Comparable {
 
     public typealias PartialOrd = Ordered<RustString>
     public typealias Ord = Ordered<RustString>
+}
+
+extension RustString {
+    /// `String::with_capacity`: an empty string, whose capacity in bytes must fit an `isize`.
+    public static func withCapacity(_ capacity: Swift.UInt) throws(Panic) -> RustString {
+        guard capacity <= Swift.UInt(Swift.Int.max) else { try Panics.raise("capacity overflow") }
+        return RustString()
+    }
+
+    /// `split_off`: the text from the byte `at` on, taken off this string.
+    public func splitOff(_ at: Swift.UInt) throws(Panic) -> RustString {
+        guard str.isCharBoundary(at) else { try Panics.raise("assertion failed: self.is_char_boundary(at)") }
+        let start = Swift.Int(at)
+        let tail = RustString(bytes: Array(bytes[start...]))
+        bytes.removeSubrange(start...)
+        return tail
+    }
+
+    /// `String::as_bytes`.
+    public func asBytes() -> ArraySlice<UInt8> {
+        bytes[...]
+    }
+
+    /// `into_bytes`: the text's bytes, as a vector of its own.
+    public func intoBytes() -> Vec<UInt8> {
+        Vec(elements: bytes)
+    }
 }

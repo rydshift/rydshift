@@ -119,9 +119,17 @@ impl Printer {
                 output,
                 body,
             } => {
+                // A function a closure is handed may be stored, as a `MutRef`'s setter stores it.
                 let params: Vec<String> = params
                     .iter()
-                    .map(|(name, ty)| format!("{}: {}", identifier(name), type_text(ty)))
+                    .map(|(name, ty)| {
+                        let escaping = if matches!(ty, Type::Function { .. }) {
+                            "@escaping "
+                        } else {
+                            ""
+                        };
+                        format!("{}: {escaping}{}", identifier(name), type_text(ty))
+                    })
                     .collect();
                 self.closure(
                     &format!("({}){}", params.join(", "), throws_text(throws.as_ref())),

@@ -12,16 +12,24 @@ use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::Expression as SwiftExpression;
 use crate::types::{changed_in_place, substituted, yielded};
+use crate::witnesses::associated::associated_bound_member;
 
 /// The proof among `proofs`, or nested in one, that `ty` is an iterator.
-pub(super) fn iterator_proof<'proof>(proofs: &'proof [Proof], ty: &Type) -> Option<&'proof Proof> {
+fn iterator_proof<'proof>(proofs: &'proof [Proof], ty: &Type) -> Option<&'proof Proof> {
+    trait_proof(proofs, StdTrait::Iterator, ty)
+}
+
+/// The proof among `proofs`, or nested in one, that `ty` implements `trait_id`.
+pub(super) fn trait_proof<'proof>(
+    proofs: &'proof [Proof],
+    trait_id: StdTrait,
+    ty: &Type,
+) -> Option<&'proof Proof> {
     proofs.iter().find_map(|proof| {
-        if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)
-            && proof.trait_ref.self_ty == *ty
-        {
+        if proof.trait_ref.trait_id == TraitId::Std(trait_id) && proof.trait_ref.self_ty == *ty {
             Some(proof)
         } else {
-            iterator_proof(&proof.nested, ty)
+            trait_proof(&proof.nested, trait_id, ty)
         }
     })
 }
@@ -136,31 +144,129 @@ impl<'ir> Lowering<'ir, '_> {
         }
         if !matches!(
             proof.source,
-            ProofSource::Local(_) | ProofSource::EnclosingBound { .. }
+            ProofSource::Local(_)
+                | ProofSource::EnclosingBound { .. }
+                | ProofSource::AssociatedTypeBound { .. }
         ) {
             return self
                 .module
                 .unsupported(Some(span), "an iterator of this type");
         }
-        // The adapter that holds it would drop it, and its defaults the items they pass over,
-        // neither of which is generated.
+        // The defaults of its impl would pass over items without dropping them.
         let item_glue = match self.local_item(proof) {
             Some(item) => self.module.has_glue(&item, span)?,
             None => false,
         };
-        if self.module.has_glue(iterator, span)? || item_glue {
+        if item_glue {
             return self.module.unsupported(
                 Some(span),
                 "an iterator with a destructor handed to the standard library",
             );
         }
-        let witness = self.module.witness_type(proof, span)?;
-        let holder = if borrowed {
-            Runtime::Borrowed
-        } else {
-            Runtime::Stepped
+        // A bound that makes it double-ended steps it from the back too.
+        let double_ended =
+            trait_proof(proofs, StdTrait::DoubleEndedIterator, iterator).filter(|double_ended| {
+                matches!(
+                    double_ended.source,
+                    ProofSource::EnclosingBound { .. } | ProofSource::AssociatedTypeBound { .. }
+                )
+            });
+        if borrowed {
+            if double_ended.is_some() {
+                return self.module.unsupported(
+                    Some(span),
+                    "a `&mut` of an iterator a bound makes double-ended handed to the standard library",
+                );
+            }
+            let witness = self.module.witness_type(proof, span)?;
+            return Some(
+                SwiftExpression::TypeName(Runtime::Borrowed.ty(vec![witness])).call(vec![value]),
+            );
+        }
+        // What the adapter owns it drops as the adapter drops.
+        let dropped = self.module.has_glue(iterator, span)?;
+        let (holder, witness) = match double_ended {
+            Some(double_ended) => (
+                Runtime::SteppedBack,
+                self.module.witness_type(double_ended, span)?,
+            ),
+            None if dropped => (
+                Runtime::SteppedOwning,
+                self.module.witness_type(proof, span)?,
+            ),
+            None => {
+                let witness = self.module.witness_type(proof, span)?;
+                return Some(
+                    SwiftExpression::TypeName(Runtime::Stepped.ty(vec![witness])).call(vec![value]),
+                );
+            }
         };
-        Some(SwiftExpression::TypeName(holder.ty(vec![witness])).call(vec![value]))
+        Some(
+            SwiftExpression::TypeName(holder.ty(vec![witness]))
+                .call(vec![value, self.module.dropping_closure(iterator, span)?]),
+        )
+    }
+
+    /// `value`, of `ty`, which the standard library takes as `impl IntoIterator`, made the
+    /// iterator of the runtime's `iterator` by the `into_iter` of the impl `proof` selects: one a
+    /// bound hands in or the crate writes is the witness's, stepped by the impl of `Iterator` it
+    /// names and dropped as the iterator of the runtime's drops.
+    pub(crate) fn coerced_iterable(
+        &self,
+        value: SwiftExpression,
+        ty: &Type,
+        iterator: &Type,
+        proof: &Proof,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        if !matches!(
+            proof.source,
+            ProofSource::Local(_)
+                | ProofSource::EnclosingBound { .. }
+                | ProofSource::AssociatedTypeBound { .. }
+        ) {
+            return self.iterator_of(value, ty, std::slice::from_ref(proof), span);
+        }
+        let made = self
+            .module
+            .given_type(proof, StdAssociatedType::IntoIter, span)?;
+        let Some(item) = yielded(iterator) else {
+            self.module.error(
+                span,
+                "rydshift: a value made an iterator of other than the runtime's",
+            );
+            return None;
+        };
+        // The defaults of the impl it is stepped by would pass over items without dropping them.
+        if self.module.has_glue(&item, span)? {
+            return self.module.unsupported(
+                Some(span),
+                "an iterator with a destructor handed to the standard library",
+            );
+        }
+        // The IR types the iterator by what it was made of, so where only what it makes has glue,
+        // nothing would drop it.
+        if self.module.has_glue(&made, span)? && !self.module.has_glue(iterator, span)? {
+            return self.module.unsupported(
+                Some(span),
+                "an iterator with a destructor made of a value without one",
+            );
+        }
+        let witness = self.module.witness_type(proof, span)?;
+        let stepping = witness.clone().member(
+            &associated_bound_member(StdAssociatedType::IntoIter.as_str(), 0),
+            Vec::new(),
+        );
+        let iterator = SwiftExpression::TypeName(witness)
+            .member("intoIter")
+            .call(vec![value])
+            .tried();
+        Some(if self.module.has_glue(&made, span)? {
+            SwiftExpression::TypeName(Runtime::SteppedOwning.ty(vec![stepping]))
+                .call(vec![iterator, self.module.dropping_closure(&made, span)?])
+        } else {
+            SwiftExpression::TypeName(Runtime::Stepped.ty(vec![stepping])).call(vec![iterator])
+        })
     }
 
     /// `value`, of `ty`, made an iterator as its `IntoIterator` makes one: an iterator is its

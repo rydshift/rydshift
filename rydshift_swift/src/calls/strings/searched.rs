@@ -1,0 +1,215 @@
+//! `str`'s methods of a pattern, each the runtime's `Str`'s of its name, handed the pattern as a
+//! `StrPattern`: a `char`, text, any of an array or a slice of `char`s, or a closure of a `char`.
+
+use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use crate::body::Lowering;
+use crate::swift::{Expression as SwiftExpression, Statement};
+
+/// A method of `str` that searches by a pattern.
+#[derive(Clone, Copy)]
+pub(in crate::calls) enum Searched {
+    Split,
+    Rsplit,
+    SplitTerminator,
+    RsplitTerminator,
+    SplitInclusive,
+    Splitn,
+    Rsplitn,
+    Matches,
+    Rmatches,
+    MatchIndices,
+    RmatchIndices,
+    SplitOnce,
+    RsplitOnce,
+    Replace,
+    Replacen,
+    TrimMatches,
+    TrimStartMatches,
+    TrimEndMatches,
+}
+
+/// When a method's search runs: as the iterator it gives is stepped, or before it returns,
+/// which may panic where a closure does.
+#[derive(Clone, Copy)]
+enum Searching {
+    Stepped,
+    AtOnce,
+}
+
+impl Searched {
+    /// The runtime's name of the method, and when it searches.
+    fn method(self) -> (&'static str, Searching) {
+        match self {
+            Self::Split => ("split", Searching::Stepped),
+            Self::Rsplit => ("rsplit", Searching::Stepped),
+            Self::SplitTerminator => ("splitTerminator", Searching::Stepped),
+            Self::RsplitTerminator => ("rsplitTerminator", Searching::Stepped),
+            Self::SplitInclusive => ("splitInclusive", Searching::Stepped),
+            Self::Splitn => ("splitn", Searching::Stepped),
+            Self::Rsplitn => ("rsplitn", Searching::Stepped),
+            Self::Matches => ("matches", Searching::Stepped),
+            Self::Rmatches => ("rmatches", Searching::Stepped),
+            Self::MatchIndices => ("matchIndices", Searching::Stepped),
+            Self::RmatchIndices => ("rmatchIndices", Searching::Stepped),
+            Self::SplitOnce => ("splitOnce", Searching::AtOnce),
+            Self::RsplitOnce => ("rsplitOnce", Searching::AtOnce),
+            Self::Replace => ("replace", Searching::AtOnce),
+            Self::Replacen => ("replacen", Searching::AtOnce),
+            Self::TrimMatches => ("trimMatches", Searching::AtOnce),
+            Self::TrimStartMatches => ("trimStartMatches", Searching::AtOnce),
+            Self::TrimEndMatches => ("trimEndMatches", Searching::AtOnce),
+        }
+    }
+
+    /// Where the pattern is among the arguments, the text first: after the count of a `splitn`.
+    fn pattern_position(self) -> usize {
+        match self {
+            Self::Splitn | Self::Rsplitn => 2,
+            Self::Split
+            | Self::Rsplit
+            | Self::SplitTerminator
+            | Self::RsplitTerminator
+            | Self::SplitInclusive
+            | Self::Matches
+            | Self::Rmatches
+            | Self::MatchIndices
+            | Self::RmatchIndices
+            | Self::SplitOnce
+            | Self::RsplitOnce
+            | Self::Replace
+            | Self::Replacen
+            | Self::TrimMatches
+            | Self::TrimStartMatches
+            | Self::TrimEndMatches => 1,
+        }
+    }
+}
+
+/// How a pattern of its Rust type is made the runtime's `StrPattern`.
+#[derive(Clone, Copy)]
+enum PatternShape {
+    Char,
+    Text,
+    OwnedText,
+    CharArray,
+    CharSlice,
+    Closure,
+}
+
+impl PatternShape {
+    fn made(self, value: SwiftExpression) -> SwiftExpression {
+        let (case, held) = match self {
+            Self::Char => ("char", value),
+            Self::Text => ("text", value),
+            Self::OwnedText => ("text", value.member("str")),
+            Self::CharArray => ("chars", SwiftExpression::Whole(Box::new(value))),
+            Self::CharSlice => ("chars", value),
+            Self::Closure => ("predicate", value),
+        };
+        SwiftExpression::Implicit(case.to_owned()).call(vec![held])
+    }
+}
+
+impl<'ir> Lowering<'ir, '_> {
+    /// `searched` of the text `arguments` begin with, whose values are `values`.
+    pub(in crate::calls) fn searched(
+        &self,
+        searched: Searched,
+        values: Vec<SwiftExpression>,
+        arguments: &[Expression],
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let position = searched.pattern_position();
+        let Some(pattern) = arguments.get(position) else {
+            self.module.error(
+                span,
+                "rydshift: a method of text by a pattern without its pattern",
+            );
+            return None;
+        };
+        let shape = self.pattern_shape(&pattern.ty, span)?;
+        self.refuse_owning(arguments, span)?;
+        let mut values = values.into_iter();
+        let Some(text) = values.next() else {
+            self.module
+                .error(span, "rydshift: a method of text without the text");
+            return None;
+        };
+        let handed = values
+            .enumerate()
+            .map(|(index, value)| {
+                if index.checked_add(1) == Some(position) {
+                    shape.made(value)
+                } else {
+                    value
+                }
+            })
+            .collect();
+        let (name, searching) = searched.method();
+        let called = text.member(name).call(handed);
+        Some(match searching {
+            Searching::Stepped => called,
+            Searching::AtOnce => called.tried(),
+        })
+    }
+
+    /// `searched` of a call whose arguments are not yet evaluated.
+    pub(in crate::calls) fn text_search(
+        &mut self,
+        searched: Searched,
+        arguments: &'ir [Expression],
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let values = self.operands(arguments.iter(), out)?;
+        self.searched(searched, values, arguments, span)
+    }
+
+    /// How a pattern of `ty` is made the runtime's: a `&mut` of a closure, and a pattern of any
+    /// other type, is not translated.
+    fn pattern_shape(&self, ty: &Type, span: SpanId) -> Option<PatternShape> {
+        if let Type::Function { .. } = ty {
+            return Some(PatternShape::Closure);
+        }
+        if let Type::Reference {
+            mutable: false,
+            pointee,
+        } = ty
+            && let Type::Function { .. } = **pointee
+        {
+            return Some(PatternShape::Closure);
+        }
+        let shape = match ty.peel_references() {
+            Type::Char => PatternShape::Char,
+            Type::Str => PatternShape::Text,
+            Type::Std(StdType::String, _) => PatternShape::OwnedText,
+            Type::Array { element, .. } if **element == Type::Char => PatternShape::CharArray,
+            Type::Slice(element) if **element == Type::Char => PatternShape::CharSlice,
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Host(_) => {
+                return self
+                    .module
+                    .unsupported(Some(span), "a pattern of text of this type");
+            }
+        };
+        Some(shape)
+    }
+}

@@ -1,5 +1,7 @@
 //! `String` and `str`.
 
+pub(super) mod searched;
+
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
@@ -7,6 +9,7 @@ use rydshift_ir::std_item::string::StringFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use self::searched::Searched;
 use super::indexing::TextSlice;
 use super::vecs::slice_bounds;
 use crate::body::Lowering;
@@ -17,7 +20,7 @@ impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn string_call(
         &mut self,
         function: StringFunction,
-        _call: &'ir Call,
+        call: &'ir Call,
         arguments: &'ir [Expression],
         output: &Type,
         span: SpanId,
@@ -41,6 +44,10 @@ impl<'ir> Lowering<'ir, '_> {
         // A method of `str` is called with a `&str`, which a `String` derefs to before.
         Some(match function {
             StringFunction::New => Runtime::RustString.value().call(Vec::new()),
+            // `as_mut_str` lends the text to be written; `as_str` and `Deref` read it.
+            StringFunction::Deref if matches!(output, Type::Reference { mutable: true, .. }) => {
+                receiver()?.member("lentStr").call(Vec::new())
+            }
             StringFunction::Deref => receiver()?.member("str"),
             StringFunction::Len => receiver()?.member("len"),
             StringFunction::IsEmpty => receiver()?.member("isEmpty"),
@@ -137,7 +144,7 @@ impl<'ir> Lowering<'ir, '_> {
                         .error(span, "rydshift: text parsed as other than a `Result`");
                     return None;
                 };
-                return self.parsed(text, parts.first(), span);
+                return self.parsed_by(text, parts.first(), &call.proofs, span);
             }
             StringFunction::ToUppercase => receiver()?.member("toUppercase").call(Vec::new()),
             StringFunction::ToLowercase => receiver()?.member("toLowercase").call(Vec::new()),
@@ -147,19 +154,48 @@ impl<'ir> Lowering<'ir, '_> {
             StringFunction::ToAsciiLowercase => {
                 receiver()?.member("toAsciiLowercase").call(Vec::new())
             }
-            StringFunction::AsBytes
-            | StringFunction::Split
-            | StringFunction::SplitWhitespace
-            | StringFunction::TrimMatches
-            | StringFunction::Replace
-            | StringFunction::Repeat
-            | StringFunction::SplitOnce
-            | StringFunction::EqIgnoreAsciiCase
-            | StringFunction::Index
-            | StringFunction::Get
-            | StringFunction::SplitOff
-            | StringFunction::TrimStartMatches
-            | StringFunction::TrimEndMatches => {
+            StringFunction::AsBytes => receiver()?.member("bytes"),
+            StringFunction::SplitWhitespace => {
+                receiver()?.member("splitWhitespace").call(Vec::new())
+            }
+            // The text is repeated whole, its length checked as `slice::repeat` checks it.
+            StringFunction::Repeat => {
+                let text = receiver()?;
+                text.member("repeat").call(values.collect()).tried()
+            }
+            StringFunction::EqIgnoreAsciiCase => {
+                let text = receiver()?;
+                text.member("eqIgnoreAsciiCase").call(values.collect())
+            }
+            // An index that starts no `char` panics.
+            StringFunction::SplitOff => {
+                let text = receiver()?;
+                text.member("splitOff").call(values.collect()).tried()
+            }
+            StringFunction::Split => {
+                return self.searched(Searched::Split, values.collect(), arguments, span);
+            }
+            StringFunction::SplitOnce => {
+                return self.searched(Searched::SplitOnce, values.collect(), arguments, span);
+            }
+            StringFunction::Replace => {
+                return self.searched(Searched::Replace, values.collect(), arguments, span);
+            }
+            StringFunction::TrimMatches => {
+                return self.searched(Searched::TrimMatches, values.collect(), arguments, span);
+            }
+            StringFunction::TrimStartMatches => {
+                return self.searched(
+                    Searched::TrimStartMatches,
+                    values.collect(),
+                    arguments,
+                    span,
+                );
+            }
+            StringFunction::TrimEndMatches => {
+                return self.searched(Searched::TrimEndMatches, values.collect(), arguments, span);
+            }
+            StringFunction::Index | StringFunction::Get => {
                 return self.module.unsupported(
                     Some(span),
                     &format!("the standard library's `String::{function:?}`"),

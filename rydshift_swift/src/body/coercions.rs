@@ -86,11 +86,14 @@ impl<'ir> Lowering<'ir, '_> {
                 self.mutable_slice(array, pointee, span)
             }
             CoercionKind::FunctionTraitObject => self.function_object(operand, ty, span, out),
+            CoercionKind::IntoIterator { proof } => {
+                let value = self.value(operand, out)?;
+                self.coerced_iterable(value, &operand.ty, ty, proof, span)
+            }
             CoercionKind::Unsize
             | CoercionKind::ReifyFunctionPointer
             | CoercionKind::ClosureFunctionPointer
             | CoercionKind::UnsafeFunctionPointer
-            | CoercionKind::IntoIterator { .. }
             | CoercionKind::RangeBounds { .. } => {
                 self.module.unsupported(Some(span), "this coercion")
             }

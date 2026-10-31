@@ -14,7 +14,7 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::{Member, Placed};
 use crate::SwiftCodegen;
-use crate::generics::{Protocol, erased, own_bound};
+use crate::generics::{Protocol, erased, own_bound, type_params};
 use crate::index::witness_name;
 use crate::runtime::panic_type;
 use crate::swift::{Declaration, Expression, Function as SwiftFunction, Param, Type as SwiftType};
@@ -149,6 +149,11 @@ impl<'ir> SwiftCodegen<'ir> {
                 ty: self.partial_ord_witness(implementation, place)?,
             });
         }
+        // A witness of a trait of the standard library's names what its runtime protocol leaves
+        // to each impl.
+        members.extend(self.impl_scoped(&implementation.generics, || {
+            self.library_members(implementation, trait_id, place)
+        })?);
         if let Some(trait_item) = declared {
             members.extend(self.impl_scoped(&implementation.generics, || {
                 self.associated_members(implementation, trait_item, place)
@@ -211,12 +216,13 @@ impl<'ir> SwiftCodegen<'ir> {
             return self.unsupported(span, "an impl of a type that is not the crate's");
         };
         // An impl of a generic type adds to the type as Swift declares it, so it is of the type's
-        // own parameters, in their order.
+        // own type parameters, in their order, and of a const parameter of each of the type's,
+        // which its functions are handed.
         let Some(adt) = self.context.index.adt(*symbol) else {
             self.error_at(span, "rydshift: an impl of a type the crate does not have");
             return None;
         };
-        let declared = adt.generics.params.iter().map(|param| parameter(&param.id));
+        let declared = type_params(&adt.generics).map(|param| parameter(&param.id));
         let given = arguments.iter().map(|argument| {
             if let Type::Parameter(id) = argument {
                 Some(parameter(id))
@@ -224,11 +230,21 @@ impl<'ir> SwiftCodegen<'ir> {
                 None
             }
         });
-        let same = arguments.len() == adt.generics.params.len()
+        let same = arguments.len() == type_params(&adt.generics).count()
             && declared
                 .zip(given)
                 .all(|(declared, given)| given.as_deref() == Some(declared.as_str()));
-        if !same || implementation.generics.params.len() != arguments.len() {
+        let consts = |generics: &Generics| {
+            generics
+                .params
+                .iter()
+                .filter(|param| matches!(param.kind, GenericParamKind::Const(_)))
+                .count()
+        };
+        if !same
+            || type_params(&implementation.generics).count() != arguments.len()
+            || consts(&implementation.generics) != consts(&adt.generics)
+        {
             return self.unsupported(span, "an impl of a type at other than its own parameters");
         }
         let Some(path) = self

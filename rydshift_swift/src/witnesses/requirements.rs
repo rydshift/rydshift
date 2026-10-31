@@ -1,0 +1,165 @@
+//! What a `where` clause requires of the witness of a bound: that its `Value` is the bound's
+//! type, its trait's parameters the bound's arguments, and its associated types what the item's
+//! projection equalities fix them to.
+
+use rydshift_ir::call::TraitId;
+use rydshift_ir::generics::{GenericParamKind, ProjectionEquality, TraitRef};
+use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::traits::ViewTrait;
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+
+use super::associated::{bound_member, supertrait_bound};
+use super::conversions::Library;
+use crate::SwiftCodegen;
+use crate::swift::{Relation, Requirement, Type as SwiftType};
+use crate::types::parameter;
+
+impl SwiftCodegen<'_> {
+    /// What a `where` clause requires of `witness`, the witness of `bound`: that its `Value` is
+    /// the bound's type, its trait's parameters the bound's arguments, and its associated types
+    /// what `projections` fix them to.
+    pub(crate) fn bound_requirements(
+        &self,
+        witness: &SwiftType,
+        bound: &TraitRef,
+        projections: &[ProjectionEquality],
+        span: SpanId,
+    ) -> Option<Vec<Requirement>> {
+        let same = |name: &str, ty: &Type| -> Option<Requirement> {
+            Some(Requirement {
+                left: witness.clone().member(name, Vec::new()),
+                relation: Relation::Same,
+                right: self.swift_type(ty, Some(span))?,
+            })
+        };
+        let mut requirements = vec![same("Value", &bound.self_ty)?];
+        if matches!(
+            bound.trait_id,
+            TraitId::Std(StdTrait::PartialEq | StdTrait::PartialOrd)
+        ) {
+            requirements.push(same(
+                "Other",
+                bound.arguments.first().unwrap_or(&bound.self_ty),
+            )?);
+        }
+        // What an operator takes on its right, by default its own type.
+        if matches!(
+            bound.trait_id,
+            TraitId::Std(StdTrait::Binary(_) | StdTrait::Assign(_))
+        ) {
+            requirements.push(same(
+                "Rhs",
+                bound.arguments.first().unwrap_or(&bound.self_ty),
+            )?);
+        }
+        if let Some((name, argument)) = self.library_parameter(bound, span)? {
+            requirements.push(same(name, &argument)?);
+        }
+        // A mutable borrow's impl of `Borrow` borrows the same type.
+        if bound.trait_id == TraitId::Std(StdTrait::View(ViewTrait::BorrowMut))
+            && let Some(borrowed) = bound.arguments.first()
+        {
+            requirements.push(Requirement {
+                left: witness
+                    .clone()
+                    .member(&bound_member(0), Vec::new())
+                    .member("Borrowed", Vec::new()),
+                relation: Relation::Same,
+                right: self.swift_type(borrowed, Some(span))?,
+            });
+        }
+        if let TraitId::User(symbol) = bound.trait_id {
+            let Some(trait_item) = self.context.index.trait_item(symbol) else {
+                self.error(span, "rydshift: a bound by a trait the crate does not have");
+                return None;
+            };
+            let params =
+                trait_item.generics.params.iter().filter(|param| {
+                    !param.id.is_self && matches!(param.kind, GenericParamKind::Type)
+                });
+            for (param, argument) in params.zip(&bound.arguments) {
+                requirements.push(same(&parameter(&param.id), argument)?);
+            }
+        }
+        for equality in projections {
+            let Type::Projection {
+                trait_ref,
+                associated,
+            } = &equality.projection
+            else {
+                continue;
+            };
+            // A double-ended iterator's items are those of its impl of `Iterator`.
+            let (fixed, trait_id) = if **trait_ref == *bound {
+                (witness.clone(), bound.trait_id)
+            } else if supertrait_bound(bound.trait_id) == Some(trait_ref.trait_id)
+                && trait_ref.self_ty == bound.self_ty
+            {
+                (
+                    witness.clone().member(&bound_member(0), Vec::new()),
+                    trait_ref.trait_id,
+                )
+            } else {
+                continue;
+            };
+            let name = match (trait_id, associated) {
+                (
+                    TraitId::Std(StdTrait::Iterator),
+                    AssociatedTypeId::Std(StdAssociatedType::Item),
+                )
+                | (
+                    TraitId::Std(StdTrait::Future | StdTrait::Binary(_) | StdTrait::Unary(_)),
+                    AssociatedTypeId::Std(StdAssociatedType::Output),
+                )
+                | (
+                    TraitId::Std(StdTrait::IntoIterator),
+                    AssociatedTypeId::Std(StdAssociatedType::Item | StdAssociatedType::IntoIter),
+                )
+                | (
+                    TraitId::Std(StdTrait::Deref),
+                    AssociatedTypeId::Std(StdAssociatedType::Target),
+                )
+                | (
+                    TraitId::Std(StdTrait::FromStr),
+                    AssociatedTypeId::Std(StdAssociatedType::Err),
+                )
+                | (TraitId::User(_), AssociatedTypeId::User(_)) => self.associated_name(associated),
+                (TraitId::Std(_) | TraitId::User(_), AssociatedTypeId::Std(_))
+                | (TraitId::Std(_), AssociatedTypeId::User(_)) => None,
+            };
+            let Some(name) = name else {
+                return self.unsupported(
+                    Some(span),
+                    "a bound that fixes this associated type of the standard library's",
+                );
+            };
+            requirements.push(Requirement {
+                left: fixed.member(&name, Vec::new()),
+                relation: Relation::Same,
+                right: self.swift_type(&equality.value, Some(span))?,
+            });
+        }
+        Some(requirements)
+    }
+
+    /// The associated type the witness of `bound`, by a generic trait of the standard library's
+    /// whose runtime protocol names its parameter, has for it, and the type it is.
+    fn library_parameter(
+        &self,
+        bound: &TraitRef,
+        span: SpanId,
+    ) -> Option<Option<(&'static str, Type)>> {
+        let Some((name, lending)) = Library::of(bound.trait_id).and_then(Library::parameter) else {
+            return Some(None);
+        };
+        let Some(argument) = bound.arguments.first() else {
+            self.error(
+                span,
+                "rydshift: a bound by a generic trait of the standard library's without its argument",
+            );
+            return None;
+        };
+        Some(Some((name, lending.of(argument))))
+    }
+}

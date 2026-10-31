@@ -354,10 +354,7 @@ impl<'ir> Lowering<'ir, '_> {
                 let member = self.field_member(*symbol, *variant, *field, span)?;
                 Some(self.place(base, out)?.member(&member))
             }
-            Some(PlaceStep::StdField(_)) => self.module.unsupported(
-                Some(span),
-                "an assignment to a field of the standard library's",
-            ),
+            Some(PlaceStep::StdField(_)) => self.std_field_place(expression, out),
             Some(PlaceStep::Index { base, index }) => {
                 self.indexed(base, index, Access::Write, span, out)
             }

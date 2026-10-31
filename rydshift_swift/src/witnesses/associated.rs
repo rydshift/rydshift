@@ -5,17 +5,17 @@
 //! of the bound, as `Witness0.Bound2`.
 
 use rydshift_ir::call::{Proof, TraitId};
-use rydshift_ir::generics::{GenericParamKind, ProjectionEquality, TraitRef};
+use rydshift_ir::generics::TraitRef;
 use rydshift_ir::item::{AssociatedTypeDeclaration, Trait};
 use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use crate::SwiftCodegen;
 use crate::drops::Glue;
 use crate::generics::witness_parameter;
-use crate::swift::{Expression, Relation, Requirement, Statement, Type as SwiftType};
-use crate::types::parameter;
+use crate::swift::{Expression, Statement, Type as SwiftType};
 
 /// The associated type of a trait's protocol that is the witness of its bound at `index`.
 pub(crate) fn bound_member(index: usize) -> String {
@@ -33,6 +33,18 @@ pub(crate) fn associated_drop(name: &str) -> String {
     format!("_drop{name}")
 }
 
+/// The supertrait of the standard library's `trait_id` whose impl the runtime's protocol of it
+/// names as its first bound, `Bound0`.
+pub(crate) fn supertrait_bound(trait_id: TraitId) -> Option<TraitId> {
+    if trait_id == TraitId::Std(StdTrait::DoubleEndedIterator) {
+        Some(TraitId::Std(StdTrait::Iterator))
+    } else if trait_id == TraitId::Std(StdTrait::View(ViewTrait::BorrowMut)) {
+        Some(TraitId::Std(StdTrait::View(ViewTrait::Borrow)))
+    } else {
+        None
+    }
+}
+
 /// Whether the trait holds every value of the associated type `declaration` to `Copy`, which has
 /// no glue to run.
 pub(crate) fn copied(declaration: &AssociatedTypeDeclaration) -> bool {
@@ -43,27 +55,23 @@ pub(crate) fn copied(declaration: &AssociatedTypeDeclaration) -> bool {
 }
 
 impl<'ir> SwiftCodegen<'ir> {
-    /// The name the crate gives `symbol`.
+    /// The Swift name of `symbol`, which its module's other items leave it.
     pub(crate) fn symbol_name(&self, symbol: SymbolId) -> Option<String> {
-        self.context
-            .krate
-            .symbols
-            .get(symbol)
-            .map(|declared| declared.name.clone())
+        self.context.index.item_name(self.context.krate, symbol)
     }
 
     /// The name of the associated type `id` in its trait's protocol.
     pub(crate) fn associated_name(&self, id: &AssociatedTypeId) -> Option<String> {
         match id {
-            AssociatedTypeId::Std(StdAssociatedType::Item) => Some("Item".to_owned()),
-            AssociatedTypeId::Std(StdAssociatedType::Output) => Some("Output".to_owned()),
             AssociatedTypeId::Std(
-                StdAssociatedType::Err
-                | StdAssociatedType::Error
-                | StdAssociatedType::Hasher
+                associated @ (StdAssociatedType::Item
+                | StdAssociatedType::Output
                 | StdAssociatedType::IntoIter
-                | StdAssociatedType::Owned
-                | StdAssociatedType::Target,
+                | StdAssociatedType::Err
+                | StdAssociatedType::Target),
+            ) => Some(associated.as_str().to_owned()),
+            AssociatedTypeId::Std(
+                StdAssociatedType::Error | StdAssociatedType::Hasher | StdAssociatedType::Owned,
             ) => None,
             AssociatedTypeId::User(symbol) => self.symbol_name(*symbol),
         }
@@ -158,6 +166,22 @@ impl<'ir> SwiftCodegen<'ir> {
         supertraits: &[TraitId],
         span: SpanId,
     ) -> Option<SwiftType> {
+        // What `IntoIterator`'s `into_iter` makes is stepped by the iterator its witness names.
+        if source.trait_ref.trait_id == TraitId::Std(StdTrait::IntoIterator)
+            && *associated == AssociatedTypeId::Std(StdAssociatedType::IntoIter)
+            && bound_index == 0
+        {
+            let witness = self.witness_type(source, span)?.member(
+                &associated_bound_member(StdAssociatedType::IntoIter.as_str(), 0),
+                Vec::new(),
+            );
+            return self.through_supertraits(
+                witness,
+                TraitId::Std(StdTrait::Iterator),
+                supertraits,
+                span,
+            );
+        }
         let (Some(declaration), Some(name)) = (
             self.associated_declaration(source.trait_ref.trait_id, associated),
             self.associated_name(associated),
@@ -192,6 +216,14 @@ impl<'ir> SwiftCodegen<'ir> {
         let mut current = from;
         let mut remaining = steps;
         while let Some((step, rest)) = remaining.split_first() {
+            // A double-ended iterator's witness names its impl of `Iterator` as its first bound,
+            // and a mutable borrow's its impl of `Borrow`.
+            if supertrait_bound(current) == Some(*step) {
+                witness = witness.member(&bound_member(0), Vec::new());
+                current = *step;
+                remaining = rest;
+                continue;
+            }
             let TraitId::User(symbol) = current else {
                 return self.unsupported(
                     Some(span),
@@ -268,6 +300,31 @@ impl<'ir> SwiftCodegen<'ir> {
             .find_map(|(index, bound)| (bound == trait_ref).then_some(*index));
         if let Some(index) = index {
             return Some(self.bound_witness(index));
+        }
+        // A bound by `DoubleEndedIterator` proves its type an iterator through its first bound.
+        let refined = self.bounds.borrow().iter().find_map(|(index, bound)| {
+            (supertrait_bound(bound.trait_id) == Some(trait_ref.trait_id)
+                && bound.self_ty == trait_ref.self_ty)
+                .then_some(*index)
+        });
+        if let Some(index) = refined {
+            return Some(
+                self.bound_witness(index)
+                    .member(&bound_member(0), Vec::new()),
+            );
+        }
+        // What `into_iter` makes is an iterator by the impl the `IntoIterator` witness names.
+        if trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)
+            && let Type::Projection {
+                trait_ref: made,
+                associated: AssociatedTypeId::Std(StdAssociatedType::IntoIter),
+            } = &trait_ref.self_ty
+            && made.trait_id == TraitId::Std(StdTrait::IntoIterator)
+        {
+            return Some(self.projected_witness(made, span)?.member(
+                &associated_bound_member(StdAssociatedType::IntoIter.as_str(), 0),
+                Vec::new(),
+            ));
         }
         if let Type::Projection {
             trait_ref: inner,
@@ -349,90 +406,5 @@ impl<'ir> SwiftCodegen<'ir> {
                 .call(Vec::new())
                 .tried(),
         )
-    }
-
-    /// What a `where` clause requires of `witness`, the witness of `bound`: that its `Value` is
-    /// the bound's type, its trait's parameters the bound's arguments, and its associated types
-    /// what `projections` fix them to.
-    pub(crate) fn bound_requirements(
-        &self,
-        witness: &SwiftType,
-        bound: &TraitRef,
-        projections: &[ProjectionEquality],
-        span: SpanId,
-    ) -> Option<Vec<Requirement>> {
-        let same = |name: &str, ty: &Type| -> Option<Requirement> {
-            Some(Requirement {
-                left: witness.clone().member(name, Vec::new()),
-                relation: Relation::Same,
-                right: self.swift_type(ty, Some(span))?,
-            })
-        };
-        let mut requirements = vec![same("Value", &bound.self_ty)?];
-        if matches!(
-            bound.trait_id,
-            TraitId::Std(StdTrait::PartialEq | StdTrait::PartialOrd)
-        ) {
-            requirements.push(same(
-                "Other",
-                bound.arguments.first().unwrap_or(&bound.self_ty),
-            )?);
-        }
-        // What an operator takes on its right, by default its own type.
-        if matches!(
-            bound.trait_id,
-            TraitId::Std(StdTrait::Binary(_) | StdTrait::Assign(_))
-        ) {
-            requirements.push(same(
-                "Rhs",
-                bound.arguments.first().unwrap_or(&bound.self_ty),
-            )?);
-        }
-        if let TraitId::User(symbol) = bound.trait_id {
-            let Some(trait_item) = self.context.index.trait_item(symbol) else {
-                self.error(span, "rydshift: a bound by a trait the crate does not have");
-                return None;
-            };
-            let params =
-                trait_item.generics.params.iter().filter(|param| {
-                    !param.id.is_self && matches!(param.kind, GenericParamKind::Type)
-                });
-            for (param, argument) in params.zip(&bound.arguments) {
-                requirements.push(same(&parameter(&param.id), argument)?);
-            }
-        }
-        for equality in projections {
-            let Type::Projection {
-                trait_ref,
-                associated,
-            } = &equality.projection
-            else {
-                continue;
-            };
-            if **trait_ref != *bound {
-                continue;
-            }
-            let name = match (bound.trait_id, associated) {
-                (
-                    TraitId::Std(StdTrait::Iterator),
-                    AssociatedTypeId::Std(StdAssociatedType::Item),
-                )
-                | (
-                    TraitId::Std(StdTrait::Future | StdTrait::Binary(_) | StdTrait::Unary(_)),
-                    AssociatedTypeId::Std(StdAssociatedType::Output),
-                )
-                | (TraitId::User(_), AssociatedTypeId::User(_)) => self.associated_name(associated),
-                (TraitId::Std(_) | TraitId::User(_), AssociatedTypeId::Std(_))
-                | (TraitId::Std(_), AssociatedTypeId::User(_)) => None,
-            };
-            let Some(name) = name else {
-                return self.unsupported(
-                    Some(span),
-                    "a bound that fixes this associated type of the standard library's",
-                );
-            };
-            requirements.push(same(&name, &equality.value)?);
-        }
-        Some(requirements)
     }
 }

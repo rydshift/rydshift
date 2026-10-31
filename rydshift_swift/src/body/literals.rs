@@ -68,7 +68,7 @@ impl<'ir> Lowering<'ir, '_> {
                     .collect(),
             )),
             Literal::Std(constant) => self.std_constant(*constant, span),
-            Literal::ConstParameter(_) => self.module.unsupported(Some(span), "a const parameter"),
+            Literal::ConstParameter(id) => self.module.const_value(id, span),
         }
     }
 

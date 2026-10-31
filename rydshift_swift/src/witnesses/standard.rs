@@ -7,6 +7,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::shared::Shared;
+use super::values::Valued;
 use super::{Witnessed, runtime_type};
 use crate::SwiftCodegen;
 use crate::runtime::{MODULE, Runtime};
@@ -374,19 +375,18 @@ impl SwiftCodegen<'_> {
             Type::Std(..) if witnessed == Witnessed::Clone && types::yielded(ty).is_some() => {
                 return self.iterator_clone_witness(ty, proof, span);
             }
-            // `Reverse` is what it holds, compared the other way round.
-            Type::Std(StdType::Reverse, _) => match witnessed {
-                Witnessed::Format(FmtTrait::Debug)
-                | Witnessed::Clone
-                | Witnessed::Copy
-                | Witnessed::PartialEq
-                | Witnessed::PartialOrd
-                | Witnessed::Ord
-                | Witnessed::Hash => self
-                    .swift_type(ty, Some(span))?
-                    .member(name, vec![nested(0)?]),
-                Witnessed::Format(_) | Witnessed::Hasher => return unsupported(),
-            },
+            Type::Std(StdType::Reverse, _) => {
+                return self.value_witness(Valued::Reverse, witnessed, ty, proof, span);
+            }
+            Type::Std(StdType::Bound, _) => {
+                return self.value_witness(Valued::Bound, witnessed, ty, proof, span);
+            }
+            Type::Std(StdType::PhantomData, _) => {
+                return self.value_witness(Valued::PhantomData, witnessed, ty, proof, span);
+            }
+            Type::Std(StdType::Cow, _) => {
+                return self.value_witness(Valued::Cow, witnessed, ty, proof, span);
+            }
             Type::Std(StdType::Duration, _) => time_witness(Runtime::RustDuration)?,
             Type::Std(StdType::FmtError, _) => time_witness(Runtime::FmtError)?,
             Type::Std(StdType::Rc, _) => return shared(Shared::Rc),

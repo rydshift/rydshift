@@ -9,13 +9,13 @@ mod sources;
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::iter::IterFunction;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{ArrayLength, IntType, Type};
 
 use self::methods::Method;
-use self::receivers::iterator_proof;
+use self::receivers::trait_proof;
 use crate::body::Lowering;
 use crate::drops::drop_each;
 use crate::runtime::{Runtime, panic_type};
@@ -40,7 +40,9 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         let span = expression.span;
         let output = &expression.ty;
-        let mut values = self.operands(arguments.iter(), out)?.into_iter();
+        let mut values = self.operands(arguments.iter(), out)?;
+        self.called_through(&mut values, arguments, span, out)?;
+        let mut values = values.into_iter();
         if function == IterFunction::IntoIter {
             let (Some(value), Some(iterable)) = (values.next(), arguments.first()) else {
                 self.module
@@ -58,19 +60,29 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         // A bound hands in how an iterator of its own is stepped, which is called as it is.
-        if matches!(function, IterFunction::Next | IterFunction::SizeHint)
+        let stepped_by = if function == IterFunction::Next {
+            Some((StdTrait::Iterator, "next"))
+        } else if function == IterFunction::SizeHint {
+            Some((StdTrait::Iterator, "sizeHint"))
+        } else if function == IterFunction::NextBack {
+            Some((StdTrait::DoubleEndedIterator, "nextBack"))
+        } else {
+            None
+        };
+        if let Some((stepping, method)) = stepped_by
             && yielded(receiver.ty.peel_references()).is_none()
         {
-            let Some(proof) = iterator_proof(&call.proofs, receiver.ty.peel_references()) else {
+            let Some(proof) = trait_proof(&call.proofs, stepping, receiver.ty.peel_references())
+            else {
                 return self
                     .module
                     .unsupported(Some(span), "an iterator of this type");
             };
             let witness = self.module.witness_type(proof, span)?;
-            let (method, value) = if function == IterFunction::Next {
-                ("next", receiver_value)
+            let value = if function == IterFunction::SizeHint {
+                receiver_value.member("value")
             } else {
-                ("sizeHint", receiver_value.member("value"))
+                receiver_value
             };
             return Some(
                 SwiftExpression::TypeName(witness)
@@ -352,4 +364,76 @@ fn compares_iterators(function: IterFunction) -> bool {
 pub(super) fn gathers_vectors(output: &Type) -> bool {
     matches!(output, Type::Tuple(parts)
         if parts.len() == 2 && parts.iter().all(|part| matches!(part, Type::Std(StdType::Vec, _))))
+}
+
+impl<'ir> Lowering<'ir, '_> {
+    /// `values`, each a closure that calls through the reference where its argument is a `&mut`
+    /// of a closure: the runtime calls what it is handed, as Rust's `FnMut` of `&mut F` calls `F`.
+    pub(crate) fn called_through(
+        &mut self,
+        values: &mut [SwiftExpression],
+        arguments: &'ir [Expression],
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<()> {
+        for (value, argument) in values.iter_mut().zip(arguments) {
+            let Type::Reference {
+                mutable: true,
+                pointee,
+            } = &argument.ty
+            else {
+                continue;
+            };
+            // A closure, or a type parameter generic code takes as a function type.
+            let (params, output) = match &**pointee {
+                Type::Function { params, output, .. } => (params.clone(), (**output).clone()),
+                Type::Parameter(param) => {
+                    let erased = self.module.erased.borrow();
+                    let Some(erased) = erased.iter().find(|erased| erased.param == *param) else {
+                        continue;
+                    };
+                    (erased.params.clone(), erased.output.clone())
+                }
+                Type::Unit
+                | Type::Never
+                | Type::Bool
+                | Type::Char
+                | Type::Str
+                | Type::Int(_)
+                | Type::Float(_)
+                | Type::Projection { .. }
+                | Type::Reference { .. }
+                | Type::Tuple(_)
+                | Type::Array { .. }
+                | Type::Slice(_)
+                | Type::Adt(..)
+                | Type::Std(..)
+                | Type::TraitObject(_)
+                | Type::Host(_) => continue,
+            };
+            // The reference is made where Rust makes it, before the call.
+            let reference = if self.settled(value) {
+                value.clone()
+            } else {
+                self.spill(value.clone(), out)
+            };
+            let mut taken = Vec::new();
+            for param in &params {
+                taken.push((self.fresh("argument"), self.ty(param, span)?));
+            }
+            let handed = taken
+                .iter()
+                .map(|(name, _)| SwiftExpression::Name(name.clone()))
+                .collect();
+            *value = SwiftExpression::Closure {
+                params: taken,
+                throws: Some(panic_type()),
+                output: self.ty(&output, span)?,
+                body: vec![Statement::Return(Some(
+                    reference.member("value").call(handed).tried(),
+                ))],
+            };
+        }
+        Some(())
+    }
 }

@@ -1,0 +1,79 @@
+/// `slice::Windows`: every run of `size` elements of a slice, each starting one after the last, as
+/// Rust's steps them from either end. It knows how many are left, and is read by position wherever.
+public final class Windows<T>: Iter<ArraySlice<T>> {
+    var slice: ArraySlice<T>
+    let size: Swift.Int
+
+    init(_ slice: ArraySlice<T>, _ size: Swift.Int) {
+        self.slice = slice
+        self.size = size
+    }
+
+    /// The elements from the position `start` to `end` of what it has left.
+    func part(_ start: Swift.Int, _ end: Swift.Int) -> ArraySlice<T> {
+        slice[(slice.startIndex + start)..<(slice.startIndex + end)]
+    }
+
+    var left: Swift.UInt {
+        size > slice.count ? 0 : Swift.UInt(slice.count - size + 1)
+    }
+
+    override public func next() throws(Panic) -> ArraySlice<T>? {
+        guard size <= slice.count else { return nil }
+        let window = part(0, size)
+        slice = slice.dropFirst()
+        return window
+    }
+
+    override public func sizeHint() throws(Panic) -> SizeHint { (left, left) }
+    override public func len() throws(Panic) -> Swift.UInt { left }
+    override public func count() throws(Panic) -> Swift.UInt { left }
+
+    override public func nth(_ index: Swift.UInt) throws(Panic) -> ArraySlice<T>? {
+        guard index <= Swift.UInt(slice.count), size <= slice.count - Swift.Int(index) else {
+            slice = slice.prefix(0)
+            return nil
+        }
+        let start = Swift.Int(index)
+        let window = part(start, start + size)
+        slice = slice.dropFirst(start + 1)
+        return window
+    }
+
+    override public func last() throws(Panic) -> ArraySlice<T>? {
+        guard size <= slice.count else { return nil }
+        return part(slice.count - size, slice.count)
+    }
+
+    override public func nextBack() throws(Panic) -> ArraySlice<T>? {
+        try nthBack(0)
+    }
+
+    override public func nthBack(_ index: Swift.UInt) throws(Panic) -> ArraySlice<T>? {
+        guard index <= Swift.UInt(slice.count), size <= slice.count - Swift.Int(index) else {
+            slice = slice.prefix(0)
+            return nil
+        }
+        let end = slice.count - Swift.Int(index)
+        let window = part(end - size, end)
+        slice = slice.prefix(end - 1)
+        return window
+    }
+
+    override public var trustedLen: Swift.Bool { true }
+    override public var access: Access { .coercible }
+    override public var sideEffects: Swift.Bool { false }
+
+    override public func item(at index: Swift.UInt) throws(Panic) -> ArraySlice<T> {
+        let start = Swift.Int(index)
+        return part(start, start + size)
+    }
+}
+
+extension Slices {
+    /// `slice.windows(size)`, of a size that must not be zero.
+    public static func windows(_ slice: ArraySlice<T>, _ size: Swift.UInt) throws(Panic) -> Windows<T> {
+        guard size != 0 else { try Panics.raise("window size must be non-zero") }
+        return Windows(slice, Swift.Int(clamping: size))
+    }
+}

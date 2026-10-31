@@ -1,7 +1,7 @@
 //! The standard library's functions that the resolver has nothing to decide about, each the
 //! runtime's: a static or a method of one of its types.
 
-use rydshift_ir::call::{Call, TraitId};
+use rydshift_ir::call::{Call, Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::cell::CellFunction;
@@ -9,9 +9,13 @@ use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::strings::searched::Searched;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::types::changed_in_place;
+
+mod owned;
 
 /// How a function of the runtime is called: a static of one of its types, or a method of what it
 /// is called on, its first argument.
@@ -46,6 +50,43 @@ impl<'ir> Lowering<'ir, '_> {
             LibraryFunction::DefaultHasherNew => {
                 return Some(Runtime::DefaultHasher.value().call(Vec::new()));
             }
+            // What searches text by a pattern is made of the searcher its pattern is.
+            LibraryFunction::StrRsplit => {
+                return self.text_search(Searched::Rsplit, arguments, span, out);
+            }
+            LibraryFunction::StrSplitn => {
+                return self.text_search(Searched::Splitn, arguments, span, out);
+            }
+            LibraryFunction::StrRsplitn => {
+                return self.text_search(Searched::Rsplitn, arguments, span, out);
+            }
+            LibraryFunction::StrSplitTerminator => {
+                return self.text_search(Searched::SplitTerminator, arguments, span, out);
+            }
+            LibraryFunction::StrRsplitTerminator => {
+                return self.text_search(Searched::RsplitTerminator, arguments, span, out);
+            }
+            LibraryFunction::StrSplitInclusive => {
+                return self.text_search(Searched::SplitInclusive, arguments, span, out);
+            }
+            LibraryFunction::StrMatches => {
+                return self.text_search(Searched::Matches, arguments, span, out);
+            }
+            LibraryFunction::StrRmatches => {
+                return self.text_search(Searched::Rmatches, arguments, span, out);
+            }
+            LibraryFunction::StrMatchIndices => {
+                return self.text_search(Searched::MatchIndices, arguments, span, out);
+            }
+            LibraryFunction::StrRmatchIndices => {
+                return self.text_search(Searched::RmatchIndices, arguments, span, out);
+            }
+            LibraryFunction::StrRsplitOnce => {
+                return self.text_search(Searched::RsplitOnce, arguments, span, out);
+            }
+            LibraryFunction::StrReplacen => {
+                return self.text_search(Searched::Replacen, arguments, span, out);
+            }
             // A borrow of what a result holds is what it holds.
             LibraryFunction::ResultAsRef => return self.one(arguments, span, out),
             LibraryFunction::ResultIter => {
@@ -53,10 +94,102 @@ impl<'ir> Lowering<'ir, '_> {
                 let value = self.one(arguments, span, out)?;
                 return self.result_items(value, &result.ty, call, span);
             }
+            // `into_owned` and `to_mut` of a `Cow`, handed the `ToOwned` of what it borrows; a
+            // `&mut` of an object of the runtime's that `to_mut` gives is the object.
+            LibraryFunction::CowIntoOwned => {
+                let (_, owned) = self.cow_parts(arguments, span)?;
+                let handed = self.owning_handed(call, owned, span)?;
+                let cow = self.one(arguments, span, out)?;
+                return Some(cow.member("intoOwned").call(handed).tried());
+            }
+            LibraryFunction::CowToMut => {
+                let (cow_type, owned) = self.cow_parts(arguments, span)?;
+                let mut handed = vec![self.one(arguments, span, out)?];
+                handed.extend(self.owning_handed(call, owned, span)?);
+                let method = if changed_in_place(owned) {
+                    "toMutObject"
+                } else {
+                    "toMut"
+                };
+                return Some(
+                    SwiftExpression::TypeName(self.ty(cow_type, span)?)
+                        .member(method)
+                        .call(handed)
+                        .tried(),
+                );
+            }
+            // A borrow of what a bound holds is what it holds.
+            LibraryFunction::BoundAsRef => return self.one(arguments, span, out),
+            LibraryFunction::BoundMap => (Called::Method("map"), Panics::May),
+            LibraryFunction::BoundCloned => {
+                let Some(proof) = proved(call, StdTrait::Clone) else {
+                    self.module
+                        .error(span, "rydshift: `cloned` without the `Clone` it clones by");
+                    return None;
+                };
+                let witness = self.module.witness_type(proof, span)?;
+                let bound = self.one(arguments, span, out)?;
+                return Some(
+                    bound
+                        .member("cloned")
+                        .call(vec![SwiftExpression::Metatype(witness)])
+                        .tried(),
+                );
+            }
             LibraryFunction::OptionTranspose | LibraryFunction::ResultTranspose => {
                 (Called::Method("transpose"), Panics::Never)
             }
             LibraryFunction::StrIsCharBoundary => (Called::Method("isCharBoundary"), Panics::Never),
+            LibraryFunction::StrIsAscii => (Called::Method("isAscii"), Panics::Never),
+            LibraryFunction::StrSplitAt => (Called::Method("splitAt"), Panics::May),
+            LibraryFunction::StrSplitAtChecked => (Called::Method("splitAtChecked"), Panics::Never),
+            LibraryFunction::StrTrimLeft => (Called::Method("trimStart"), Panics::Never),
+            LibraryFunction::StrTrimRight => (Called::Method("trimEnd"), Panics::Never),
+            LibraryFunction::StringWithCapacity => (
+                Called::Made(Runtime::RustString, "withCapacity"),
+                Panics::May,
+            ),
+            LibraryFunction::StringAsBytes => (Called::Method("asBytes"), Panics::Never),
+            LibraryFunction::StringIntoBytes => (Called::Method("intoBytes"), Panics::Never),
+            LibraryFunction::CharFromU32 => (Called::Made(Runtime::Char, "fromU32"), Panics::Never),
+            LibraryFunction::CharLenUtf16 => {
+                (Called::Made(Runtime::Char, "lenUtf16"), Panics::Never)
+            }
+            LibraryFunction::CharIsDigit => (Called::Made(Runtime::Char, "isDigit"), Panics::May),
+            LibraryFunction::CharIsControl => {
+                (Called::Made(Runtime::Char, "isControl"), Panics::Never)
+            }
+            LibraryFunction::CharIsAscii => (Called::Made(Runtime::Char, "isAscii"), Panics::Never),
+            LibraryFunction::CharIsAsciiAlphanumeric => (
+                Called::Made(Runtime::Char, "isAsciiAlphanumeric"),
+                Panics::Never,
+            ),
+            LibraryFunction::CharIsAsciiOctdigit => (
+                Called::Made(Runtime::Char, "isAsciiOctdigit"),
+                Panics::Never,
+            ),
+            LibraryFunction::CharIsAsciiHexdigit => (
+                Called::Made(Runtime::Char, "isAsciiHexdigit"),
+                Panics::Never,
+            ),
+            LibraryFunction::CharIsAsciiGraphic => {
+                (Called::Made(Runtime::Char, "isAsciiGraphic"), Panics::Never)
+            }
+            LibraryFunction::CharIsAsciiWhitespace => (
+                Called::Made(Runtime::Char, "isAsciiWhitespace"),
+                Panics::Never,
+            ),
+            LibraryFunction::CharIsAsciiControl => {
+                (Called::Made(Runtime::Char, "isAsciiControl"), Panics::Never)
+            }
+            LibraryFunction::CharToAsciiUppercase => (
+                Called::Made(Runtime::Char, "toAsciiUppercase"),
+                Panics::Never,
+            ),
+            LibraryFunction::CharToAsciiLowercase => (
+                Called::Made(Runtime::Char, "toAsciiLowercase"),
+                Panics::Never,
+            ),
             LibraryFunction::ArcNew => {
                 return self.cell_call(CellFunction::RcNew, call, arguments, output, span, out);
             }
@@ -199,7 +332,6 @@ impl<'ir> Lowering<'ir, '_> {
             | LibraryFunction::ResultUnwrapErrUnchecked
             | LibraryFunction::ResultFlatten
             | LibraryFunction::ResultCopied
-            | LibraryFunction::StringWithCapacity
             | LibraryFunction::StringFromUtf8
             | LibraryFunction::StringFromUtf8Lossy
             | LibraryFunction::StrFromUtf8
@@ -208,56 +340,19 @@ impl<'ir> Lowering<'ir, '_> {
             | LibraryFunction::FromUtf8ErrorUtf8Error
             | LibraryFunction::FromUtf8ErrorIntoBytes
             | LibraryFunction::FromUtf8ErrorAsBytes
-            | LibraryFunction::CowIntoOwned
-            | LibraryFunction::CowToMut
-            | LibraryFunction::StringAsBytes
-            | LibraryFunction::StringIntoBytes
-            | LibraryFunction::StrRsplit
-            | LibraryFunction::StrRmatches
-            | LibraryFunction::StrRmatchIndices
-            | LibraryFunction::StrSplitn
-            | LibraryFunction::StrRsplitn
-            | LibraryFunction::StrSplitInclusive
             | LibraryFunction::StrSplitAsciiWhitespace
-            | LibraryFunction::StrSplitTerminator
-            | LibraryFunction::StrRsplitTerminator
-            | LibraryFunction::StrTrimLeft
-            | LibraryFunction::StrTrimRight
             | LibraryFunction::StrTrimAscii
             | LibraryFunction::StrTrimAsciiStart
             | LibraryFunction::StrTrimAsciiEnd
             | LibraryFunction::StrStripCircumfix
             | LibraryFunction::StrTrimPrefix
             | LibraryFunction::StrTrimSuffix
-            | LibraryFunction::StrRsplitOnce
-            | LibraryFunction::StrMatches
-            | LibraryFunction::StrMatchIndices
-            | LibraryFunction::StrIsAscii
-            | LibraryFunction::StrReplacen
             | LibraryFunction::StrEscapeDebug
             | LibraryFunction::StrFloorCharBoundary
             | LibraryFunction::StrCeilCharBoundary
-            | LibraryFunction::StrSplitAt
-            | LibraryFunction::StrSplitAtChecked
-            | LibraryFunction::CharIsControl
-            | LibraryFunction::CharIsDigit
-            | LibraryFunction::CharIsAscii
-            | LibraryFunction::CharIsAsciiAlphanumeric
-            | LibraryFunction::CharIsAsciiOctdigit
-            | LibraryFunction::CharIsAsciiHexdigit
-            | LibraryFunction::CharIsAsciiGraphic
-            | LibraryFunction::CharIsAsciiWhitespace
-            | LibraryFunction::CharIsAsciiControl
-            | LibraryFunction::CharToAsciiUppercase
-            | LibraryFunction::CharToAsciiLowercase
-            | LibraryFunction::CharLenUtf16
             | LibraryFunction::CharEscapeDebug
-            | LibraryFunction::CharFromU32
             | LibraryFunction::RandomStateNew
             | LibraryFunction::BuildHasherDefaultNew
-            | LibraryFunction::BoundMap
-            | LibraryFunction::BoundAsRef
-            | LibraryFunction::BoundCloned
             | LibraryFunction::SliceCopyFromSlice
             | LibraryFunction::VecFrom
             | LibraryFunction::ArrayLen
@@ -319,11 +414,7 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         self.refuse_owning(arguments, span)?;
-        let Some(proof) = call
-            .proofs
-            .iter()
-            .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::PartialOrd))
-        else {
+        let Some(proof) = proved(call, StdTrait::PartialOrd) else {
             self.module.error(
                 span,
                 "rydshift: a choice by a key without the key's `PartialOrd`",
@@ -350,4 +441,11 @@ impl<'ir> Lowering<'ir, '_> {
         }
         Some(())
     }
+}
+
+/// The proof of `bound` among those `call` is handed.
+fn proved(call: &Call, bound: StdTrait) -> Option<&Proof> {
+    call.proofs
+        .iter()
+        .find(|proof| proof.trait_ref.trait_id == TraitId::Std(bound))
 }

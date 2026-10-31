@@ -58,25 +58,36 @@ impl Lowering<'_, '_> {
                 } else {
                     &[]
                 };
+                // What the variant holds, which is all it may hold with glue: a borrowed `Cow`
+                // holds a borrow.
                 let payload = match constructor {
                     StdConstructor::OptionSome
                     | StdConstructor::ResultOk
-                    | StdConstructor::Tagged(TaggedVariant::PollReady) => arguments.first(),
-                    StdConstructor::ResultErr => arguments.get(1),
+                    | StdConstructor::Reverse
+                    | StdConstructor::Tagged(
+                        TaggedVariant::PollReady
+                        | TaggedVariant::BoundIncluded
+                        | TaggedVariant::BoundExcluded,
+                    ) => arguments.first(),
+                    StdConstructor::ResultErr | StdConstructor::Tagged(TaggedVariant::CowOwned) => {
+                        arguments.get(1)
+                    }
                     StdConstructor::OptionNone
-                    | StdConstructor::Tagged(TaggedVariant::PollPending)
+                    | StdConstructor::Tagged(
+                        TaggedVariant::PollPending
+                        | TaggedVariant::BoundUnbounded
+                        | TaggedVariant::CowBorrowed,
+                    )
                     | StdConstructor::OrderingLess
                     | StdConstructor::OrderingEqual
-                    | StdConstructor::OrderingGreater => None,
+                    | StdConstructor::OrderingGreater
+                    | StdConstructor::PhantomData => None,
                     StdConstructor::Alignment(_)
                     | StdConstructor::AssertEq
                     | StdConstructor::AssertNe
                     | StdConstructor::AssertMatch
-                    | StdConstructor::Reverse
                     | StdConstructor::RangeFull
-                    | StdConstructor::PhantomData
                     | StdConstructor::FmtError
-                    | StdConstructor::Tagged(_)
                     | StdConstructor::EntryOccupied(_)
                     | StdConstructor::EntryVacant(_) => return glue(),
                 };

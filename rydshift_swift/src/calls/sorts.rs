@@ -4,16 +4,14 @@
 use rydshift_ir::call::{Call, CallItem, StdTraitMethodName, TraitId, TraitMethodId};
 use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, ExpressionKind};
-use rydshift_ir::layout::{ArgumentLayout, LayoutSite};
+use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
 use crate::runtime::Runtime;
-use crate::swift::{
-    Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
-};
+use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
 
 /// A sort of a slice, by the runtime's method of its name.
@@ -134,7 +132,7 @@ impl<'ir> Lowering<'ir, '_> {
         // A cached sort sorts pairs of a key and a position, which is a `u32` where that pair is
         // smaller than one of a `usize`: it is handed the layout of each.
         if let Sorting::SortByCachedKey = sorting {
-            handed.push(self.handed_layout(call.layouts, 1, span)?);
+            handed.push(self.module.sorted_layout(call.layouts, 1, span)?);
         }
         let sorted = SwiftExpression::TypeName(Runtime::Sorts.ty(Vec::new()))
             .member(sorting.method())
@@ -210,69 +208,6 @@ impl<'ir> Lowering<'ir, '_> {
         layouts: Option<LayoutSite>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
-        self.handed_layout(layouts, 0, span)
-    }
-
-    /// The layout the site `layouts` hands a sort at `position`.
-    fn handed_layout(
-        &self,
-        layouts: Option<LayoutSite>,
-        position: usize,
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
-        let Some(site) = layouts else {
-            self.module
-                .error(span, "rydshift: a sort without the layout it sorts by");
-            return None;
-        };
-        let Some(handed) = self
-            .module
-            .context
-            .krate
-            .layouts_of(site.krate)
-            .and_then(|layouts| layouts.site(site.index))
-        else {
-            self.module
-                .error(span, "rydshift: a site of layouts its crate does not have");
-            return None;
-        };
-        let layout = match handed.get(position) {
-            Some(ArgumentLayout::Known(layout)) => layout,
-            Some(ArgumentLayout::Need(_) | ArgumentLayout::Unknown) => {
-                return self.module.unsupported(
-                    Some(span),
-                    "a sort in generic code, which is handed the layout it sorts by",
-                );
-            }
-            None => {
-                self.module
-                    .error(span, "rydshift: a sort without the layout it sorts by");
-                return None;
-            }
-        };
-        let flag = |value: bool| SwiftExpression::Literal(Literal::Bool(value));
-        Some(SwiftExpression::Call {
-            callee: Box::new(Runtime::SortLayout.value()),
-            arguments: vec![
-                Argument {
-                    label: Some("size".to_owned()),
-                    value: SwiftExpression::Typed {
-                        literal: Literal::Integer {
-                            magnitude: u128::from(layout.size),
-                            negative: false,
-                        },
-                        ty: SwiftType::named("Swift", &["Int"]),
-                    },
-                },
-                Argument {
-                    label: Some("copy".to_owned()),
-                    value: flag(layout.copy),
-                },
-                Argument {
-                    label: Some("freeze".to_owned()),
-                    value: flag(layout.freeze),
-                },
-            ],
-        })
+        self.module.sorted_layout(layouts, 0, span)
     }
 }

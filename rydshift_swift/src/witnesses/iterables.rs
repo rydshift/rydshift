@@ -1,0 +1,234 @@
+//! The witnesses of the standard library's impls of `IntoIterator`, `FromIterator`,
+//! `DoubleEndedIterator`, `Sum` and `Product`: the runtime's, by the collection, the iterator or
+//! the number they are of. Generic code hands no drop of an item to a witness of the runtime's,
+//! so one of items with a destructor is refused.
+
+use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::operator::BinaryOp;
+use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use super::conversions::Library;
+use super::runtime_type;
+use crate::SwiftCodegen;
+use crate::runtime::Runtime;
+use crate::swift::Type as SwiftType;
+use crate::types::yielded;
+
+impl SwiftCodegen<'_> {
+    /// The witness of the standard library's `IntoIterator` that `proof` selects: an iterator is
+    /// its own, and a vector, an array or an option gives up what it holds.
+    pub(super) fn witness_into_iterator(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
+        let ty = &proof.trait_ref.self_ty;
+        let swift = |part: &Type| self.swift_type(part, Some(span));
+        // A standard iterator is stepped as the class it is.
+        if let Some(item) = yielded(ty) {
+            let stepping = runtime_type(Runtime::IteratingAs, vec![swift(&item)?, swift(ty)?]);
+            return Some(runtime_type(Runtime::Iterable, vec![stepping]));
+        }
+        // Any other iterator is stepped by the impl its proof is handed.
+        if let Some(made) = proof.nested.iter().find(|nested| {
+            nested.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)
+                && nested.trait_ref.self_ty == *ty
+        }) {
+            return Some(runtime_type(
+                Runtime::Iterable,
+                vec![self.witness_type(made, span)?],
+            ));
+        }
+        let (namespace, element, reads) = match ty {
+            Type::Std(StdType::Vec, arguments) if let Some(element) = arguments.first() => {
+                (Runtime::Vec, element, true)
+            }
+            Type::Array { element, .. } => (Runtime::Arrays, element.as_ref(), true),
+            Type::Std(StdType::Option, arguments) if let Some(payload) = arguments.first() => {
+                (Runtime::Option, payload, false)
+            }
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Host(_) => {
+                return self.unsupported(
+                    Some(span),
+                    "the standard library's `IntoIterator` of this type handed on as a witness",
+                );
+            }
+        };
+        if self.has_glue(element, span)? {
+            return self.unsupported(
+                Some(span),
+                "the standard library's `IntoIterator` of values with a destructor handed on as a witness",
+            );
+        }
+        // What a vector or an array gives up is read by position where it is `Copy`.
+        let name = if reads && self.is_copy(element) {
+            "IntoIteratorCopy"
+        } else {
+            "IntoIterator"
+        };
+        Some(runtime_type(namespace, vec![swift(element)?]).member(name, Vec::new()))
+    }
+
+    /// The witness of the standard library's `FromIterator` that `proof` selects: a vector, or an
+    /// option or a result of one, or text.
+    pub(super) fn witness_from_iterator(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
+        let item = self.library_argument(proof, span)?;
+        let swift = |part: &Type| self.swift_type(part, Some(span));
+        let unsupported = || {
+            self.unsupported(
+                Some(span),
+                "the standard library's `FromIterator` of this type handed on as a witness",
+            )
+        };
+        if self.has_glue(item, span)? {
+            return self.unsupported(
+                Some(span),
+                "the standard library's `FromIterator` of values with a destructor handed on as a witness",
+            );
+        }
+        let vector = |collection: &Type| -> Option<Type> {
+            if let Type::Std(StdType::Vec, arguments) = collection {
+                arguments.first().cloned()
+            } else {
+                None
+            }
+        };
+        Some(match &proof.trait_ref.self_ty {
+            Type::Std(StdType::Vec, arguments) if let Some(element) = arguments.first() => {
+                runtime_type(Runtime::Vec, vec![swift(element)?]).member("FromIterator", Vec::new())
+            }
+            Type::Std(StdType::Option, parts)
+                if let Some(element) = parts.first().and_then(vector) =>
+            {
+                runtime_type(Runtime::Vec, vec![swift(&element)?]).member("FromOptions", Vec::new())
+            }
+            Type::Std(StdType::Result, parts)
+                if let [held, error] = parts.as_slice()
+                    && let Some(element) = vector(held) =>
+            {
+                runtime_type(Runtime::Vec, vec![swift(&element)?])
+                    .member("FromResults", vec![swift(error)?])
+            }
+            Type::Std(StdType::String, _) => {
+                let name = match item.peel_references() {
+                    Type::Char => "FromChars",
+                    Type::Str => "FromStrs",
+                    Type::Std(StdType::String, _) => "FromStrings",
+                    Type::Unit
+                    | Type::Never
+                    | Type::Bool
+                    | Type::Int(_)
+                    | Type::Float(_)
+                    | Type::Reference { .. }
+                    | Type::Tuple(_)
+                    | Type::Array { .. }
+                    | Type::Slice(_)
+                    | Type::Function { .. }
+                    | Type::TraitObject(_)
+                    | Type::Adt(..)
+                    | Type::Std(..)
+                    | Type::Parameter(_)
+                    | Type::Projection { .. }
+                    | Type::Host(_) => return unsupported(),
+                };
+                runtime_type(Runtime::RustString, Vec::new()).member(name, Vec::new())
+            }
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Host(_) => return unsupported(),
+        })
+    }
+
+    /// The witness of the standard library's `DoubleEndedIterator` of `ty`: a standard iterator,
+    /// stepped from the back as the class it is.
+    pub(super) fn double_ended_witness(&self, ty: &Type, span: SpanId) -> Option<SwiftType> {
+        let Some(item) = yielded(ty) else {
+            return self.unsupported(
+                Some(span),
+                "the standard library's `DoubleEndedIterator` of this type handed on as a witness",
+            );
+        };
+        Some(runtime_type(
+            Runtime::BackIteratingAs,
+            vec![
+                self.swift_type(&item, Some(span))?,
+                self.swift_type(ty, Some(span))?,
+            ],
+        ))
+    }
+
+    /// The witness of the standard library's `Sum` or `Product` that `proof` selects: a fold of a
+    /// number's by its operator, which checks for overflow as the crate does.
+    pub(super) fn accumulation_witness(
+        &self,
+        library: Library,
+        proof: &Proof,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let ty = &proof.trait_ref.self_ty;
+        let sums = library == Library::Sum;
+        let op = if sums { BinaryOp::Add } else { BinaryOp::Mul };
+        let accumulation = match (ty, sums) {
+            (Type::Int(_), true) => Runtime::IntegerSum,
+            (Type::Float(_), true) => Runtime::FloatSum,
+            (Type::Int(_) | Type::Float(_), false) => Runtime::NumberProduct,
+            (
+                Type::Unit
+                | Type::Never
+                | Type::Bool
+                | Type::Char
+                | Type::Str
+                | Type::Reference { .. }
+                | Type::Tuple(_)
+                | Type::Array { .. }
+                | Type::Slice(_)
+                | Type::Function { .. }
+                | Type::TraitObject(_)
+                | Type::Adt(..)
+                | Type::Std(..)
+                | Type::Parameter(_)
+                | Type::Projection { .. }
+                | Type::Host(_),
+                _,
+            ) => {
+                return self.unsupported(
+                    Some(span),
+                    &format!(
+                        "the standard library's `{library:?}` of this type handed on as a witness"
+                    ),
+                );
+            }
+        };
+        let operator = self.operator_witness(op, ty, None, span)?;
+        Some(runtime_type(accumulation, vec![operator]))
+    }
+}

@@ -70,6 +70,46 @@ extension Formatter {
         return try builder.finish()
     }
 
+    /// `Formatter::debug_struct_fields_finish`: `name` and each of `names` with the value at its
+    /// position, which must be as many.
+    public func debugStructFieldsFinish(_ name: Str, _ names: ArraySlice<Str>, _ values: ArraySlice<DynDebug>)
+        throws(Panic) -> FmtResult
+    {
+        guard names.count == values.count else {
+            try Panics.raise("assertion `left == right` failed\n  left: \(names.count)\n right: \(values.count)")
+        }
+        let builder = try DebugStruct(self, name)
+        for (field, value) in zip(names, values) {
+            try builder.field(field, value)
+        }
+        return try builder.finish()
+    }
+
+    /// `Formatter::debug_struct`, which writes `name` at once.
+    public func debugStruct(_ name: Str) throws(Panic) -> DebugStruct {
+        try DebugStruct(self, name)
+    }
+
+    /// `Formatter::debug_tuple`, which writes `name` at once.
+    public func debugTuple(_ name: Str) throws(Panic) -> DebugTuple {
+        try DebugTuple(self, name)
+    }
+
+    /// `Formatter::debug_list`.
+    public func debugList() throws(Panic) -> DebugList {
+        try DebugList(self, open: "[", close: "]")
+    }
+
+    /// `Formatter::debug_set`, written as a list between braces.
+    public func debugSet() throws(Panic) -> DebugList {
+        try DebugList(self, open: "{", close: "}")
+    }
+
+    /// `Formatter::debug_map`.
+    public func debugMap() throws(Panic) -> DebugMap {
+        try DebugMap(self)
+    }
+
     /// `Formatter::debug_tuple_fieldN_finish`: `name` and each field, as `debug_tuple` writes
     /// them.
     public static func debugTuple(_ formatter: Formatter, _ name: Str, _ fields: [DynDebug])
@@ -94,11 +134,13 @@ public final class DebugStruct {
         result = try formatter.writeStr(name)
     }
 
-    public func field(_ name: Str, _ value: DynDebug) throws(Panic) {
+    @discardableResult
+    public func field(_ name: Str, _ value: DynDebug) throws(Panic) -> DebugStruct {
         if case .ok = result {
             result = try written(name, value)
         }
         hasFields = true
+        return self
     }
 
     func written(_ name: Str, _ value: DynDebug) throws(Panic) -> FmtResult {
@@ -152,11 +194,13 @@ public final class DebugTuple {
         emptyName = name.bytes.isEmpty
     }
 
-    public func field(_ value: DynDebug) throws(Panic) {
+    @discardableResult
+    public func field(_ value: DynDebug) throws(Panic) -> DebugTuple {
         if case .ok = result {
             result = try written(value)
         }
         fields += 1
+        return self
     }
 
     func written(_ value: DynDebug) throws(Panic) -> FmtResult {
@@ -182,6 +226,21 @@ public final class DebugTuple {
         }
         return result
     }
+
+    /// `DebugTuple::finish_non_exhaustive`: `..` where the fields end.
+    public func finishNonExhaustive() throws(Panic) -> FmtResult {
+        guard case .ok = result else { return result }
+        if fields == 0 {
+            result = try formatter.written("(..)")
+        } else if formatter.alternate {
+            let writer = formatter.wrapped(PadAdapter(formatter.sink))
+            result = try writer.written("..\n")
+            if case .ok = result { result = try formatter.written(")") }
+        } else {
+            result = try formatter.written(", ..)")
+        }
+        return result
+    }
 }
 
 /// `fmt::DebugList` and `fmt::DebugSet`: entries between brackets, as Rust's `DebugInner` writes
@@ -198,11 +257,24 @@ public final class DebugList {
         result = try formatter.written(open)
     }
 
-    public func entry(_ value: DynDebug) throws(Panic) {
+    @discardableResult
+    public func entry(_ value: DynDebug) throws(Panic) -> DebugList {
         if case .ok = result {
             result = try written(value)
         }
         hasFields = true
+        return self
+    }
+
+    /// `entries`: each item, written by `Element`'s `Debug`.
+    @discardableResult
+    public func entries<Element: DebugWitness>(_ items: Iter<Element.Value>, _ element: Element.Type)
+        throws(Panic) -> DebugList
+    {
+        while let item = try items.next() {
+            try entry(DynDebug { (inner: Formatter) throws(Panic) -> FmtResult in try Element.fmt(item, inner) })
+        }
+        return self
     }
 
     func written(_ value: DynDebug) throws(Panic) -> FmtResult {
@@ -221,6 +293,24 @@ public final class DebugList {
             result = try formatter.written(close)
         }
         return result
+    }
+
+    /// `finish_non_exhaustive`: `..` where the entries end. A list's, unlike a set's, gives what
+    /// it wrote without keeping it, as Rust's `DebugList` does.
+    public func finishNonExhaustive() throws(Panic) -> FmtResult {
+        guard case .ok = result else { return result }
+        let ended: FmtResult
+        if !hasFields {
+            ended = try formatter.written(".." + close)
+        } else if formatter.alternate {
+            let writer = formatter.wrapped(PadAdapter(formatter.sink))
+            let dots = try writer.written("..\n")
+            if case .ok = dots { ended = try formatter.written(close) } else { ended = dots }
+        } else {
+            ended = try formatter.written(", .." + close)
+        }
+        if close != "]" { result = ended }
+        return ended
     }
 
     /// A list of `values`, each written by `Element`'s `Debug`.

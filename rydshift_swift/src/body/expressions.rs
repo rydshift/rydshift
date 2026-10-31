@@ -2,7 +2,7 @@
 
 use rydshift_ir::body::MoveSite;
 use rydshift_ir::expression::ClosureKind;
-use rydshift_ir::expression::{Expression, ExpressionKind, StdField};
+use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::format::Piece;
 use rydshift_ir::item::ConstantRead;
 use rydshift_ir::symbol::SpanId;
@@ -203,21 +203,7 @@ impl<'ir> Lowering<'ir, '_> {
                 self.mark_moved_parts(MoveSite::Evaluated(span), span, out)?;
                 Some(read)
             }
-            ExpressionKind::StdField {
-                base,
-                field: field @ (StdField::RangeStart | StdField::RangeEnd),
-            } => {
-                let member = if *field == StdField::RangeStart {
-                    "start"
-                } else {
-                    "end"
-                };
-                Some(self.value(base, out)?.member(member))
-            }
-            ExpressionKind::StdField {
-                base,
-                field: StdField::ReverseValue,
-            } => Some(self.value(base, out)?.member("_0")),
+            ExpressionKind::StdField { base, field } => self.std_field(base, *field, span, out),
             ExpressionKind::Index { base, index, .. } => {
                 self.indexed(base, index, Access::Read, span, out)
             }

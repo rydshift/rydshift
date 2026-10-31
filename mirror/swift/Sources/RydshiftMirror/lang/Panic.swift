@@ -39,8 +39,9 @@ public enum Panics {
     /// Whether panics are reported as Rust's default hook reports them: in a program's main
     /// thread. A library's caller sees them thrown.
     nonisolated(unsafe) static var reporting = false
-    /// How many panics are unwinding through destructors.
-    nonisolated(unsafe) static var unwinds = 0
+    /// How many panics are unwinding through destructors on this thread, or in this task, as
+    /// `thread::panicking` is the thread's own.
+    @TaskLocal static var unwinds = 0
 
     /// `thread::panicking`: whether what runs is a destructor a panic unwinds through, which is
     /// all a panic runs before it ends the thread, since nothing catches one.
@@ -97,12 +98,12 @@ public enum Panics {
     /// out of one of them ends the process, as Rust aborts on a panic in a destructor during
     /// cleanup.
     public static func unwinding(_ thrown: Panic, _ cleanup: () throws(Panic) -> Void) {
-        unwinds += 1
-        defer { unwinds -= 1 }
-        do {
-            try cleanup()
-        } catch let second {
-            abortInCleanup(thrown, second)
+        $unwinds.withValue(unwinds + 1) {
+            do throws(Panic) {
+                try cleanup()
+            } catch let second {
+                abortInCleanup(thrown, second)
+            }
         }
     }
 
@@ -113,17 +114,17 @@ public enum Panics {
     public static func unwound(_ thrown: Panic, _ cleanup: () throws(Panic) -> Void) -> Panic {
         // The drop of a suspended future is no panic.
         let unwinding = thrown.dropped ? 0 : 1
-        unwinds += unwinding
-        defer { unwinds -= unwinding }
-        do {
-            try cleanup()
-        } catch let second {
-            if !thrown.dropped {
-                abortInCleanup(thrown, second)
+        return $unwinds.withValue(unwinds + unwinding) { () -> Panic in
+            do throws(Panic) {
+                try cleanup()
+            } catch let second {
+                if !thrown.dropped {
+                    abortInCleanup(thrown, second)
+                }
+                return second
             }
-            return second
+            return thrown
         }
-        return thrown
     }
 
     static func abortInCleanup(_ first: Panic, _ second: Panic) -> Never {

@@ -1,6 +1,16 @@
 //@ backend: swift
 // What the Swift back end does not translate is an error at it.
-pub struct Scaled<const FACTOR: i8>; //~ ERROR rydshift: the Swift back end does not translate a type with a const parameter
+pub trait Width {
+    fn width(&self) -> usize;
+}
+
+pub struct Row<const N: usize>;
+
+impl<const N: usize> Width for Row<N> {
+    fn width(&self) -> usize {
+        N //~ ERROR rydshift: the Swift back end does not translate a const parameter outside a function of a module or of a type's own impl, which alone are handed one
+    }
+}
 
 pub struct Noisy;
 

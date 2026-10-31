@@ -1,0 +1,284 @@
+//! Values of the standard library's structs and enums: their fields, building them, and the
+//! patterns that take them apart.
+
+use rydshift_ir::body::MoveSite;
+use rydshift_ir::constructor::{StdConstructor, TaggedVariant};
+use rydshift_ir::expression::{Expression, ExpressionKind, StdField};
+use rydshift_ir::pattern::Pattern;
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use crate::body::Lowering;
+use crate::body::patterns::Matched;
+use crate::runtime::Runtime;
+use crate::swift::{Expression as SwiftExpression, Statement};
+
+impl<'ir> Lowering<'ir, '_> {
+    /// `base.field`, a field of a struct of the standard library's read as a value: a part of a
+    /// local that moves out on its own moves here.
+    pub(crate) fn std_field(
+        &mut self,
+        base: &'ir Expression,
+        field: StdField,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let read = self.value(base, out)?.member(std_field_member(field));
+        self.mark_moved_parts(MoveSite::Evaluated(span), span, out)?;
+        Some(read)
+    }
+
+    /// The place of `expression`, a field of a struct of the standard library's, as an
+    /// assignment's target.
+    pub(crate) fn std_field_place(
+        &mut self,
+        expression: &'ir Expression,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let ExpressionKind::StdField { base, field } = &expression.kind else {
+            self.module.error(
+                expression.span,
+                "rydshift: a field step of what is no field of the standard library's",
+            );
+            return None;
+        };
+        Some(self.place(base, out)?.member(std_field_member(*field)))
+    }
+
+    /// A value of a type of the standard library built by `constructor`.
+    pub(crate) fn construct_std(
+        &mut self,
+        constructor: &StdConstructor,
+        fields: &'ir [Expression],
+        ty: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let values = self.operands(fields.iter(), out)?;
+        let case = |name: &str, values: Vec<SwiftExpression>, lowering: &mut Self| {
+            let swift_type = lowering.ty(ty, span)?;
+            let case = SwiftExpression::TypeName(swift_type).member(name);
+            Some(if values.is_empty() {
+                case
+            } else {
+                case.call(values)
+            })
+        };
+        match constructor {
+            StdConstructor::OptionSome => case("some", values, self),
+            StdConstructor::OptionNone => case("none", values, self),
+            StdConstructor::ResultOk => case("ok", values, self),
+            StdConstructor::ResultErr => case("err", values, self),
+            StdConstructor::Tagged(TaggedVariant::PollReady) => case("ready", values, self),
+            StdConstructor::Tagged(TaggedVariant::PollPending) => case("pending", values, self),
+            // A bound and a `Cow` are the runtime's enums, whose cases are Rust's variants.
+            StdConstructor::Tagged(
+                variant @ (TaggedVariant::BoundIncluded
+                | TaggedVariant::BoundExcluded
+                | TaggedVariant::BoundUnbounded
+                | TaggedVariant::CowBorrowed
+                | TaggedVariant::CowOwned),
+            ) => case(variant.tag(), values, self),
+            StdConstructor::PhantomData => {
+                Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(Vec::new()))
+            }
+            StdConstructor::FmtError => Some(Runtime::FmtError.value().call(Vec::new())),
+            StdConstructor::OrderingLess
+            | StdConstructor::OrderingEqual
+            | StdConstructor::OrderingGreater => Some(
+                Runtime::Ordering
+                    .value()
+                    .member(ordering_case(constructor)?),
+            ),
+            // A failed comparison's kind is the comparison, as its message writes it.
+            StdConstructor::AssertEq => Some(comparison("==")),
+            StdConstructor::AssertNe => Some(comparison("!=")),
+            StdConstructor::AssertMatch => Some(comparison("matches")),
+            StdConstructor::Reverse => {
+                Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(values))
+            }
+            StdConstructor::Alignment(_)
+            | StdConstructor::RangeFull
+            | StdConstructor::EntryOccupied(_)
+            | StdConstructor::EntryVacant(_) => self
+                .module
+                .unsupported(Some(span), "this value of the standard library"),
+        }
+    }
+
+    /// What a pattern of a type of the standard library's asks of `place`, a value of `ty`.
+    pub(crate) fn std_pattern(
+        &mut self,
+        constructor: &StdConstructor,
+        fields: &'ir [(usize, Pattern)],
+        ty: &Type,
+        place: SwiftExpression,
+        span: SpanId,
+        matched: &mut Matched,
+    ) -> Option<()> {
+        let arguments = if let Type::Std(_, arguments) = ty.peel_references() {
+            arguments.clone()
+        } else {
+            Vec::new()
+        };
+        let nil = || SwiftExpression::Literal(crate::swift::Literal::Nil);
+        let (condition, payload, payload_type) = match constructor {
+            StdConstructor::OptionSome => (
+                Some(SwiftExpression::Binary {
+                    operator: "!=",
+                    lhs: Box::new(place.clone()),
+                    rhs: Box::new(nil()),
+                }),
+                Some(SwiftExpression::Forced(Box::new(place))),
+                arguments.first().cloned(),
+            ),
+            StdConstructor::OptionNone => (
+                Some(SwiftExpression::Binary {
+                    operator: "==",
+                    lhs: Box::new(place),
+                    rhs: Box::new(nil()),
+                }),
+                None,
+                None,
+            ),
+            StdConstructor::ResultOk => (
+                Some(place.clone().member("isOk")),
+                Some(place.member("okValue")),
+                arguments.first().cloned(),
+            ),
+            StdConstructor::ResultErr => (
+                Some(SwiftExpression::Prefix {
+                    operator: "!",
+                    operand: Box::new(place.clone().member("isOk")),
+                }),
+                Some(place.member("errValue")),
+                arguments.get(1).cloned(),
+            ),
+            // A poll, a bound and a `Cow` are the runtime's enums, which say what case each is
+            // and give what it holds; a borrowed `Cow` holds a borrow.
+            StdConstructor::Tagged(variant) => {
+                let (case, held) = tagged_members(*variant);
+                let held_type = match variant {
+                    TaggedVariant::CowBorrowed => {
+                        arguments.first().map(|borrowed| Type::Reference {
+                            mutable: false,
+                            pointee: Box::new(borrowed.clone()),
+                        })
+                    }
+                    TaggedVariant::CowOwned => arguments.get(1).cloned(),
+                    TaggedVariant::BoundIncluded
+                    | TaggedVariant::BoundExcluded
+                    | TaggedVariant::BoundUnbounded
+                    | TaggedVariant::PollReady
+                    | TaggedVariant::PollPending => arguments.first().cloned(),
+                };
+                (
+                    Some(place.clone().member(case)),
+                    held.map(|member| place.member(member)),
+                    held_type,
+                )
+            }
+            // `Reverse` is a struct of the value it holds.
+            StdConstructor::Reverse => (None, Some(place.member("_0")), arguments.first().cloned()),
+            StdConstructor::OrderingLess
+            | StdConstructor::OrderingEqual
+            | StdConstructor::OrderingGreater => (
+                Some(SwiftExpression::Binary {
+                    operator: "==",
+                    lhs: Box::new(place),
+                    rhs: Box::new(
+                        Runtime::Ordering
+                            .value()
+                            .member(ordering_case(constructor)?),
+                    ),
+                }),
+                None,
+                None,
+            ),
+            // A struct of no fields: its one value is every value of its type.
+            StdConstructor::FmtError | StdConstructor::PhantomData | StdConstructor::RangeFull => {
+                return Some(());
+            }
+            StdConstructor::Alignment(_)
+            | StdConstructor::AssertEq
+            | StdConstructor::AssertNe
+            | StdConstructor::AssertMatch
+            | StdConstructor::EntryOccupied(_)
+            | StdConstructor::EntryVacant(_) => {
+                return self
+                    .module
+                    .unsupported(Some(span), "a pattern of this type of the standard library");
+            }
+        };
+        if let Some(condition) = condition {
+            matched.condition(condition);
+        }
+        for (_, pattern) in fields {
+            let (Some(payload), Some(payload_type)) = (payload.clone(), payload_type.clone())
+            else {
+                self.module.error(
+                    span,
+                    "rydshift: a pattern of a payload its variant does not hold",
+                );
+                return None;
+            };
+            self.pattern(pattern, payload, &payload_type, span, matched)?;
+        }
+        Some(())
+    }
+}
+
+/// The member of the runtime's type that holds `field`: `Reverse`'s value, or a range's end.
+fn std_field_member(field: StdField) -> &'static str {
+    match field {
+        StdField::RangeStart => "start",
+        StdField::RangeEnd => "end",
+        StdField::ReverseValue => "_0",
+    }
+}
+
+/// The members of the runtime's enum of `variant`: whether a value is the variant, and what it
+/// holds where it holds a value.
+fn tagged_members(variant: TaggedVariant) -> (&'static str, Option<&'static str>) {
+    match variant {
+        TaggedVariant::PollReady => ("isReady", Some("readyValue")),
+        TaggedVariant::PollPending => ("isPending", None),
+        TaggedVariant::BoundIncluded => ("isIncluded", Some("includedValue")),
+        TaggedVariant::BoundExcluded => ("isExcluded", Some("excludedValue")),
+        TaggedVariant::BoundUnbounded => ("isUnbounded", None),
+        TaggedVariant::CowBorrowed => ("isBorrowed", Some("borrowedValue")),
+        TaggedVariant::CowOwned => ("isOwned", Some("ownedValue")),
+    }
+}
+
+/// `text`, the comparison of a failed `assert_eq!`, `assert_ne!` or `assert_matches!`.
+fn comparison(text: &str) -> SwiftExpression {
+    SwiftExpression::Typed {
+        literal: crate::swift::Literal::String(text.to_owned()),
+        ty: crate::swift::Type::named("Swift", &["StaticString"]),
+    }
+}
+
+/// The case of the runtime's `Ordering` that `constructor`, one of `Ordering`'s, is.
+fn ordering_case(constructor: &StdConstructor) -> Option<&'static str> {
+    match constructor {
+        StdConstructor::OrderingLess => Some("Less"),
+        StdConstructor::OrderingEqual => Some("Equal"),
+        StdConstructor::OrderingGreater => Some("Greater"),
+        StdConstructor::OptionSome
+        | StdConstructor::OptionNone
+        | StdConstructor::ResultOk
+        | StdConstructor::ResultErr
+        | StdConstructor::Alignment(_)
+        | StdConstructor::AssertEq
+        | StdConstructor::AssertNe
+        | StdConstructor::AssertMatch
+        | StdConstructor::Reverse
+        | StdConstructor::RangeFull
+        | StdConstructor::PhantomData
+        | StdConstructor::FmtError
+        | StdConstructor::Tagged(_)
+        | StdConstructor::EntryOccupied(_)
+        | StdConstructor::EntryVacant(_) => None,
+    }
+}

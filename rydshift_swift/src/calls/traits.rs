@@ -1,19 +1,31 @@
 //! Methods of the standard library's traits, called by name: `Index::index`, `From::from`,
 //! `ToString::to_string` and their kin, by the impl their proof selects.
 
-use rydshift_ir::call::{Call, ProofSource, StdTraitMethod, StdTraitMethodName, TraitId};
+use rydshift_ir::call::{Call, Proof, ProofSource, StdTraitMethod, StdTraitMethodName, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::collection::CollectionKind;
+use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{StdAssociatedType, Type};
 
 use super::indexing::Access;
 use crate::body::Lowering;
 use crate::items::method_name;
 use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Statement};
-use crate::types::changed_in_place;
+use crate::swift::{Cast, Expression as SwiftExpression, Statement};
+use crate::types::{changed_in_place, yielded};
+
+/// Whether the impl `proof` selects is one a bound hands in or the crate writes, whose methods
+/// its witness has.
+fn handed(proof: &Proof) -> bool {
+    matches!(
+        proof.source,
+        ProofSource::Local(_)
+            | ProofSource::EnclosingBound { .. }
+            | ProofSource::AssociatedTypeBound { .. }
+    )
+}
 
 /// Whether `ty`, a type behind any references, is text: a `str` or a `String`.
 fn text(ty: &Type) -> bool {
@@ -33,6 +45,9 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let self_type = call.type_arguments.first();
+        if let Some(called) = self.witnessed_call(method.method, call, arguments, span, out)? {
+            return Some(called);
+        }
         match method.method {
             StdTraitMethodName::Index | StdTraitMethodName::IndexMut => {
                 let [base, index] = arguments else {
@@ -263,6 +278,155 @@ impl<'ir> Lowering<'ir, '_> {
                 ),
             ),
         }
+    }
+
+    /// A call of `method` through the witness of the impl it is of, where it goes through one:
+    /// an impl a bound hands in or the crate writes, which the witness's method is, and a view
+    /// of the standard library's, which its runtime witness is. Nothing within where it does not.
+    fn witnessed_call(
+        &mut self,
+        method: StdTraitMethodName,
+        call: &'ir Call,
+        arguments: &'ir [Expression],
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<Option<SwiftExpression>> {
+        let Some(proof) = call.proofs.first() else {
+            return Some(None);
+        };
+        let name = match method {
+            StdTraitMethodName::From => "from",
+            StdTraitMethodName::Into => "into",
+            StdTraitMethodName::FromStr => "fromStr",
+            StdTraitMethodName::Deref => "deref",
+            StdTraitMethodName::IntoIterator => "intoIter",
+            StdTraitMethodName::View(ViewTrait::AsRef) => "asRef",
+            StdTraitMethodName::View(ViewTrait::AsMut) => "asMut",
+            StdTraitMethodName::View(ViewTrait::Borrow) => "borrow",
+            StdTraitMethodName::View(ViewTrait::BorrowMut) => "borrowMut",
+            StdTraitMethodName::FromIterator => "fromIter",
+            StdTraitMethodName::Sum => "sum",
+            StdTraitMethodName::Product => "product",
+            StdTraitMethodName::DerefMut
+            | StdTraitMethodName::IndexMut
+            | StdTraitMethodName::TryFrom
+            | StdTraitMethodName::TryInto
+            | StdTraitMethodName::Index
+            | StdTraitMethodName::Hash
+            | StdTraitMethodName::Format(_)
+            | StdTraitMethodName::ToString
+            | StdTraitMethodName::ToOwned
+            | StdTraitMethodName::Extend
+            | StdTraitMethodName::TypeId
+            | StdTraitMethodName::Source
+            | StdTraitMethodName::Hasher(_)
+            | StdTraitMethodName::RangeBounds(_) => return Some(None),
+        };
+        let (proof, name) = if handed(proof) {
+            (proof, name)
+        } else if let StdTraitMethodName::View(view) = method
+            && (!view.mutable() || !call.type_arguments.first().is_some_and(changed_in_place))
+        {
+            // A view of the standard library's is its runtime witness, which takes a mutable
+            // one's place as a `MutRef`: a `&mut` of an object of the runtime's is the object.
+            (proof, name)
+        } else if method == StdTraitMethodName::Into
+            && let Some(from) = proof.nested.iter().find(|nested| {
+                nested.trait_ref.trait_id == TraitId::Std(StdTrait::From) && handed(nested)
+            })
+        {
+            // The standard library's `Into` is the `From` it is bound by.
+            (from, "from")
+        } else {
+            return Some(None);
+        };
+        let mut values = self.operands(arguments.iter(), out)?;
+        // What makes a collection, a sum or a product is handed how what it takes is iterated.
+        if matches!(
+            method,
+            StdTraitMethodName::FromIterator
+                | StdTraitMethodName::Sum
+                | StdTraitMethodName::Product
+        ) {
+            let (Some(taken), Some(value)) = (call.proofs.get(1), values.pop()) else {
+                self.module.error(
+                    span,
+                    "rydshift: a collection, a sum or a product made by an impl without what it takes",
+                );
+                return None;
+            };
+            let value = self.iterated_by(value, taken, method, span)?;
+            values.push(value);
+            values.push(SwiftExpression::Metatype(
+                self.module.witness_type(taken, span)?,
+            ));
+        }
+        Some(Some(
+            self.witness(proof, span)?.member(name).call(values).tried(),
+        ))
+    }
+
+    /// `value`, what a collection, a sum or a product is made of, as the impl `taken` hands it:
+    /// refused where what is iterated has a destructor, which nothing the witness is handed runs.
+    fn iterated_by(
+        &self,
+        value: SwiftExpression,
+        taken: &Proof,
+        method: StdTraitMethodName,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let iterated = if method == StdTraitMethodName::FromIterator {
+            self.module
+                .given_type(taken, StdAssociatedType::IntoIter, span)?
+        } else {
+            taken.trait_ref.self_ty.clone()
+        };
+        // An iterator of the runtime's drops what it holds once it is gathered.
+        let gathered = method == StdTraitMethodName::FromIterator && yielded(&iterated).is_some();
+        if !gathered && self.module.has_glue(&iterated, span)? {
+            return self.module.unsupported(
+                Some(span),
+                "an iterator with a destructor handed to an impl a bound hands in or the crate writes",
+            );
+        }
+        // A standard iterator is stepped by the runtime's witness of an `Iter` of its items.
+        let held = &taken.trait_ref.self_ty;
+        if method != StdTraitMethodName::FromIterator
+            && let Some(item) = yielded(held)
+        {
+            let stepped = Runtime::Iter.ty(vec![self.module.swift_type(&item, Some(span))?]);
+            if self.module.swift_type(held, Some(span))? != stepped {
+                return Some(SwiftExpression::Cast {
+                    value: Box::new(value),
+                    ty: stepped,
+                    cast: Cast::Up,
+                });
+            }
+        }
+        Some(value)
+    }
+
+    /// `text` parsed as `target` by its `FromStr`, whose impl `proofs` holds first: through its
+    /// witness where a bound hands it in or the crate writes it, and as `str::parse` parses a
+    /// type of the standard library's otherwise.
+    pub(crate) fn parsed_by(
+        &self,
+        text: SwiftExpression,
+        target: Option<&Type>,
+        proofs: &[Proof],
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        if let Some(proof) = proofs.first()
+            && handed(proof)
+        {
+            return Some(
+                self.witness(proof, span)?
+                    .member("fromStr")
+                    .call(vec![text])
+                    .tried(),
+            );
+        }
+        self.parsed(text, target, span)
     }
 
     /// What a conversion converts from, its argument's type, and to, `target`.

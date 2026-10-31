@@ -4,10 +4,10 @@
 //! what is generated from the IR reaches its values through.
 
 use rydshift_ir::adt::{Adt, AdtKind, Field, Variant};
-use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::types::IntType;
 
 use crate::SwiftCodegen;
+use crate::generics::type_params;
 use crate::runtime::Runtime;
 use crate::swift::{
     Argument, Case, Declaration, Expression, Literal, Param, Statement, Type as SwiftType,
@@ -60,22 +60,11 @@ impl<'ir> SwiftCodegen<'ir> {
         let Some(fields) = adt.fields() else {
             return self.unsupported(span, "a type whose values stay in an island");
         };
-        let mut generics = Vec::new();
-        for param in &adt.generics.params {
-            match param.kind {
-                GenericParamKind::Type => generics.push(parameter(&param.id)),
-                GenericParamKind::Const(_) => {
-                    return self.unsupported(span, "a type with a const parameter");
-                }
-            }
-        }
-        let Some(name) = self
-            .context
-            .krate
-            .symbols
-            .get(adt.symbol)
-            .map(|symbol| symbol.name.clone())
-        else {
+        // A value carries nothing of a const parameter: the type's functions are handed it.
+        let generics: Vec<String> = type_params(&adt.generics)
+            .map(|param| parameter(&param.id))
+            .collect();
+        let Some(name) = self.context.index.item_name(self.context.krate, adt.symbol) else {
             self.error_unplaced("rydshift: a type the symbol table does not name");
             return None;
         };

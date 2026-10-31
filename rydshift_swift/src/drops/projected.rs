@@ -1,6 +1,6 @@
-//! What a bound by the standard library's `Iterator` or `Future` gives: generic code cannot know
-//! what dropping one does, so whoever names the type it gives hands generic code a function that
-//! drops one, as it does for a type parameter.
+//! What a bound by the standard library's `Iterator`, `Future` or `IntoIterator` gives: generic
+//! code cannot know what dropping one does, so whoever names the type it gives hands generic code
+//! a function that drops one, as it does for a type parameter.
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::generics::{ProjectionEquality, TraitRef};
@@ -14,13 +14,16 @@ use crate::runtime::panic_type;
 use crate::swift::{Expression, Param, Type as SwiftType};
 use crate::types::{runtime_future_output, substituted, yielded};
 
-/// The associated type a bound by `trait_id` gives values of, where it is one of the standard
-/// library's whose values generic code drops.
-fn given(trait_id: TraitId) -> Option<StdAssociatedType> {
+/// The associated types a bound by `trait_id` gives values of, where it is one of the standard
+/// library's whose values generic code drops: what `into_iter` makes, then what that gives.
+fn given(trait_id: TraitId) -> &'static [StdAssociatedType] {
     match trait_id {
-        TraitId::Std(StdTrait::Iterator) => Some(StdAssociatedType::Item),
-        TraitId::Std(StdTrait::Future) => Some(StdAssociatedType::Output),
-        TraitId::Std(_) | TraitId::User(_) => None,
+        TraitId::Std(StdTrait::Iterator) => &[StdAssociatedType::Item],
+        TraitId::Std(StdTrait::Future) => &[StdAssociatedType::Output],
+        TraitId::Std(StdTrait::IntoIterator) => {
+            &[StdAssociatedType::IntoIter, StdAssociatedType::Item]
+        }
+        TraitId::Std(_) | TraitId::User(_) => &[],
     }
 }
 
@@ -41,13 +44,16 @@ pub(crate) fn projected_bounds<'bound>(
 ) -> Vec<(usize, &'bound TraitRef, StdAssociatedType)> {
     bounds
         .enumerate()
-        .filter_map(|(index, bound)| {
-            let associated = given(bound.trait_id)?;
-            let fixed = projections
+        .filter(|(_, bound)| matches!(bound.self_ty, Type::Parameter(_)))
+        .flat_map(move |(index, bound)| {
+            given(bound.trait_id)
                 .iter()
-                .any(|equality| equality.projection == projection(bound, associated));
-            (matches!(bound.self_ty, Type::Parameter(_)) && !fixed)
-                .then_some((index, bound, associated))
+                .filter(move |associated| {
+                    !projections
+                        .iter()
+                        .any(|equality| equality.projection == projection(bound, **associated))
+                })
+                .map(move |associated| (index, bound, *associated))
         })
         .collect()
 }
@@ -55,6 +61,15 @@ pub(crate) fn projected_bounds<'bound>(
 /// The name of the function that drops what the bound of index `index` gives.
 fn projected_drop_name(index: usize, associated: StdAssociatedType) -> String {
     format!("drop{}{index}", associated.as_str())
+}
+
+/// The proof among what an impl of `IntoIterator` is handed that what its `into_iter` makes is
+/// an iterator.
+fn made_iterator(proof: &Proof) -> Option<&Proof> {
+    proof
+        .nested
+        .iter()
+        .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator))
 }
 
 impl SwiftCodegen<'_> {
@@ -108,14 +123,17 @@ impl SwiftCodegen<'_> {
         else {
             return None;
         };
-        if given(trait_ref.trait_id) != Some(*associated) {
+        if !given(trait_ref.trait_id).contains(associated) {
             return None;
         }
+        // An iterator of the runtime's is what its `into_iter` makes, and gives what it does.
         let known = match associated {
             StdAssociatedType::Output => runtime_future_output(&trait_ref.self_ty).cloned(),
             StdAssociatedType::Item => yielded(&trait_ref.self_ty),
+            StdAssociatedType::IntoIter => yielded(&trait_ref.self_ty)
+                .is_some()
+                .then(|| trait_ref.self_ty.clone()),
             StdAssociatedType::Target
-            | StdAssociatedType::IntoIter
             | StdAssociatedType::Err
             | StdAssociatedType::Error
             | StdAssociatedType::Hasher
@@ -180,6 +198,15 @@ impl SwiftCodegen<'_> {
         Some(functions)
     }
 
+    /// The bound at `index` of the item being generated.
+    fn enclosing_bound(&self, index: usize) -> Option<TraitRef> {
+        self.bounds
+            .borrow()
+            .iter()
+            .find(|(position, _)| *position == index)
+            .map(|(_, bound)| bound.clone())
+    }
+
     /// What drops a value of what the impl `proof` selects gives.
     fn given_drop(
         &self,
@@ -187,25 +214,34 @@ impl SwiftCodegen<'_> {
         associated: StdAssociatedType,
         span: SpanId,
     ) -> Option<Expression> {
-        let given = match &proof.source {
-            // This code's own bound: the function it was handed for it.
-            ProofSource::EnclosingBound { index, supertraits } if supertraits.is_empty() => {
-                let bound = self
-                    .bounds
-                    .borrow()
-                    .iter()
-                    .find(|(position, _)| position == index)
-                    .map(|(_, bound)| bound.clone());
-                if let Some(name) =
-                    bound.and_then(|bound| self.projected_drop(&projection(&bound, associated)))
-                {
-                    return Some(Expression::name(&name));
-                }
-                return self.unsupported(
-                    Some(span),
-                    "generic code handed what a bound of the standard library's gives, where nothing drops it",
-                );
+        // This code's own bound: the function it was handed for it.
+        if let ProofSource::EnclosingBound { index, supertraits } = &proof.source
+            && supertraits.is_empty()
+        {
+            if let Some(name) = self
+                .enclosing_bound(*index)
+                .and_then(|bound| self.projected_drop(&projection(&bound, associated)))
+            {
+                return Some(Expression::name(&name));
             }
+            return self.unsupported(
+                Some(span),
+                "generic code handed what a bound of the standard library's gives, where nothing drops it",
+            );
+        }
+        let given = self.given_type(proof, associated, span)?;
+        self.dropping_closure(&given, span)
+    }
+
+    /// The type of what the impl `proof` selects gives as `associated`: the type its impl of the
+    /// crate's names, or what the standard library's gives.
+    pub(crate) fn given_type(
+        &self,
+        proof: &Proof,
+        associated: StdAssociatedType,
+        span: SpanId,
+    ) -> Option<Type> {
+        match &proof.source {
             ProofSource::Local(implementation) => {
                 let Some(implementation) = self.context.index.implementation(*implementation)
                 else {
@@ -223,11 +259,37 @@ impl SwiftCodegen<'_> {
                     );
                     return None;
                 };
-                substituted(
+                Some(substituted(
                     &value.ty,
                     &implementation.generics.params,
                     &proof.type_arguments,
-                )
+                ))
+            }
+            // What an impl of `IntoIterator` makes is the iterator its proof is handed, which
+            // gives its items.
+            ProofSource::Standard | ProofSource::Builtin
+                if proof.trait_ref.trait_id == TraitId::Std(StdTrait::IntoIterator) =>
+            {
+                let Some(made) = made_iterator(proof) else {
+                    self.error(
+                        span,
+                        "rydshift: an `IntoIterator` proof without the proof of what it makes",
+                    );
+                    return None;
+                };
+                match associated {
+                    StdAssociatedType::IntoIter => Some(made.trait_ref.self_ty.clone()),
+                    StdAssociatedType::Item => self.given_type(made, StdAssociatedType::Item, span),
+                    StdAssociatedType::Output
+                    | StdAssociatedType::Target
+                    | StdAssociatedType::Err
+                    | StdAssociatedType::Error
+                    | StdAssociatedType::Hasher
+                    | StdAssociatedType::Owned => self.unsupported(
+                        Some(span),
+                        "generic code handed what this impl of the standard library's gives",
+                    ),
+                }
             }
             ProofSource::Standard | ProofSource::Builtin => {
                 let known = match associated {
@@ -248,19 +310,27 @@ impl SwiftCodegen<'_> {
                         "generic code handed what this impl of the standard library's gives",
                     );
                 };
-                known
+                Some(known)
+            }
+            // A bound this code is handed: what it gives, which the function it was handed drops.
+            ProofSource::EnclosingBound { index, supertraits } if supertraits.is_empty() => {
+                let Some(bound) = self.enclosing_bound(*index) else {
+                    self.error(
+                        span,
+                        "rydshift: a proof by a bound the item does not declare",
+                    );
+                    return None;
+                };
+                Some(projection(&bound, associated))
             }
             ProofSource::EnclosingBound { .. }
             | ProofSource::AssociatedTypeBound { .. }
             | ProofSource::Vtable { .. }
             | ProofSource::TypeName(_)
-            | ProofSource::HandedTypeName(_) => {
-                return self.unsupported(
-                    Some(span),
-                    "generic code handed what this impl of the standard library's gives",
-                );
-            }
-        };
-        self.dropping_closure(&given, span)
+            | ProofSource::HandedTypeName(_) => self.unsupported(
+                Some(span),
+                "generic code handed what this impl of the standard library's gives",
+            ),
+        }
     }
 }

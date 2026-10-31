@@ -29,7 +29,7 @@ mod traits;
 mod trees;
 mod vecs;
 
-use rydshift_ir::call::{Call, CallItem, Proof, TraitId, TraitMethodId};
+use rydshift_ir::call::{Call, CallItem, Proof, ProofSource, TraitId, TraitMethodId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::host::HostCall;
 use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
@@ -40,9 +40,12 @@ use rydshift_ir::std_item::option_result::OptionResultFunction;
 use rydshift_ir::std_item::ownership::Drops;
 use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::std_item::{StdItem, StdTrait, StdType};
+use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
+use crate::decisions;
+use crate::runtime::{Runtime, panic_type};
 use crate::swift::{Expression as SwiftExpression, Statement};
 
 impl<'ir> Lowering<'ir, '_> {
@@ -56,15 +59,24 @@ impl<'ir> Lowering<'ir, '_> {
         let span = expression.span;
         match &call.item {
             CallItem::Function(symbol) => self.function_call(*symbol, call, arguments, span, out),
-            CallItem::Std(item) => self.std_call(*item, call, arguments, expression, out),
+            CallItem::Std(item) => {
+                let made = self.std_call(*item, call, arguments, expression, out)?;
+                self.given_by_bound(made, call, &expression.ty, span)
+            }
             CallItem::TraitMethod {
                 method: TraitMethodId::Std(method),
                 ..
-            } => self.std_trait_method(*method, call, arguments, span, out),
+            } => {
+                let made = self.std_trait_method(*method, call, arguments, span, out)?;
+                self.given_by_bound(made, call, &expression.ty, span)
+            }
             CallItem::TraitMethod {
                 method: TraitMethodId::User(method),
                 ..
-            } => self.trait_method_call(*method, call, arguments, span, out),
+            } => {
+                let made = self.trait_method_call(*method, call, arguments, span, out)?;
+                self.given_by_bound(made, call, &expression.ty, span)
+            }
             CallItem::Host(host) => match host.as_ref() {
                 HostCall::Swift(swift) => {
                     self.swift_host_call(swift, &call.proofs, arguments, expression, out)
@@ -302,4 +314,44 @@ pub(crate) fn proof_of(proofs: &[Proof], by: StdTrait) -> Option<&Proof> {
     proofs
         .iter()
         .find(|proof| proof.trait_ref.trait_id == TraitId::Std(by))
+}
+
+impl<'ir> Lowering<'ir, '_> {
+    /// `made`, of `ty`, what a call through the witness of a bound the item is handed gives. On
+    /// the main actor it is made through the runtime's `Fresh`, as Swift holds what a conformance
+    /// that may be isolated gives apart from the caller's values, though one thread runs both.
+    fn given_by_bound(
+        &self,
+        made: SwiftExpression,
+        call: &Call,
+        ty: &Type,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let handed = call.proofs.first().is_some_and(|proof| {
+            matches!(
+                proof.source,
+                ProofSource::EnclosingBound { .. } | ProofSource::AssociatedTypeBound { .. }
+            )
+        });
+        let mut generic = Vec::new();
+        ty.collect_parameters(&mut generic);
+        if !handed
+            || generic.is_empty()
+            || self.module.context.program.isolation != decisions::Isolation::MainActor
+        {
+            return Some(made);
+        }
+        Some(
+            Runtime::Fresh
+                .value()
+                .member("made")
+                .call(vec![SwiftExpression::Closure {
+                    params: Vec::new(),
+                    throws: Some(panic_type()),
+                    output: self.ty(ty, span)?,
+                    body: vec![Statement::Return(Some(made))],
+                }])
+                .tried(),
+        )
+    }
 }

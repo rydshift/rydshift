@@ -1,0 +1,43 @@
+/// `ToOwned` of a type whose borrow is `Value` and which `Owned` owns: `to_owned`, and the
+/// `Borrow` of `Owned` as one, which `ToOwned` asks of what it makes.
+public protocol ToOwnedWitness {
+    associatedtype Value
+    associatedtype Owned
+    /// `to_owned` of `value`. Where a panic leaves part of an owned value made, `dropping`
+    /// drops that part, as the guard of Rust's `to_owned` leaves it to that value's drop.
+    static func toOwned(_ value: Value, _ dropping: ((Owned) throws(Panic) -> Void)?) throws(Panic) -> Owned
+    static func borrow(_ owned: Owned) -> Value
+}
+
+/// `impl<T: Clone> ToOwned for T`: a clone, which a borrow of is the value.
+public enum OwnedClone<Cloning: CloneWitness>: ToOwnedWitness {
+    public typealias Value = Cloning.Value
+    public typealias Owned = Cloning.Value
+
+    public static func toOwned(
+        _ value: Cloning.Value, _ dropping: ((Cloning.Value) throws(Panic) -> Void)?
+    ) throws(Panic) -> Cloning.Value {
+        try Cloning.clone(value)
+    }
+
+    public static func borrow(_ owned: Cloning.Value) -> Cloning.Value { owned }
+}
+
+/// `impl<T: Clone> ToOwned for [T]`: `to_vec`, a vector of each element's clone, which a borrow
+/// of is its elements.
+public enum OwnedSlice<T, Cloning: CloneWitness>: ToOwnedWitness where Cloning.Value == T {
+    public typealias Value = ArraySlice<T>
+    public typealias Owned = Vec<T>
+
+    /// A clone that panics drops those made before it, each as a vector of it drops it.
+    public static func toOwned(
+        _ value: ArraySlice<T>, _ dropping: ((Vec<T>) throws(Panic) -> Void)?
+    ) throws(Panic) -> Vec<T> {
+        guard let dropping else { return try Vec<T>.cloned(value, Cloning.self) }
+        return try Vec<T>.cloned(value, Cloning.self) { (element: T) throws(Panic) in
+            try dropping(Vec(elements: [element]))
+        }
+    }
+
+    public static func borrow(_ owned: Vec<T>) -> ArraySlice<T> { owned.elements[...] }
+}

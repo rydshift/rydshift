@@ -1,0 +1,83 @@
+/// `alloc::borrow::Cow` of anything but `str`: a borrow, `B`, which is what a borrow of the type
+/// it borrows is, or the value that owns one, `O`.
+public enum Cow<B, O> {
+    case Borrowed(B)
+    case Owned(O)
+
+    public var isBorrowed: Swift.Bool {
+        if case .Borrowed = self { return true }
+        return false
+    }
+
+    public var isOwned: Swift.Bool { !isBorrowed }
+
+    /// What a `Borrowed` holds, which a pattern reads once it matched one.
+    public var borrowedValue: B {
+        get {
+            guard case .Borrowed(let value) = self else {
+                fatalError("rydshift: the borrow of a `Borrowed` read from an `Owned`")
+            }
+            return value
+        }
+        set { self = .Borrowed(newValue) }
+    }
+
+    /// What an `Owned` holds, which a pattern reads once it matched one.
+    public var ownedValue: O {
+        get {
+            guard case .Owned(let value) = self else {
+                fatalError("rydshift: the value of an `Owned` read from a `Borrowed`")
+            }
+            return value
+        }
+        set { self = .Owned(newValue) }
+    }
+
+    /// `Deref`: what it borrows, or the borrow of what it owns.
+    public func deref<Owning: ToOwnedWitness>(_ owning: Owning.Type) -> B
+    where Owning.Value == B, Owning.Owned == O {
+        switch self {
+        case .Borrowed(let borrowed): return borrowed
+        case .Owned(let owned): return Owning.borrow(owned)
+        }
+    }
+
+    /// `into_owned`: what it owns, or `to_owned` of what it borrows.
+    public func intoOwned<Owning: ToOwnedWitness>(
+        _ owning: Owning.Type, _ dropping: ((O) throws(Panic) -> Void)? = nil
+    ) throws(Panic) -> O where Owning.Value == B, Owning.Owned == O {
+        switch self {
+        case .Borrowed(let borrowed): return try Owning.toOwned(borrowed, dropping)
+        case .Owned(let owned): return owned
+        }
+    }
+
+    /// `to_mut` of the `Cow` in `cow`: what it owns, made by `to_owned` of what it borrows first
+    /// where it borrows, the place of which is given.
+    public static func toMut<Owning: ToOwnedWitness>(
+        _ cow: MutRef<Cow<B, O>>, _ owning: Owning.Type, _ dropping: ((O) throws(Panic) -> Void)? = nil
+    ) throws(Panic) -> MutRef<O> where Owning.Value == B, Owning.Owned == O {
+        _ = try owned(cow, owning, dropping)
+        return MutRef(get: { cow.value.ownedValue }, set: { (written: O) in cow.value = .Owned(written) })
+    }
+
+    /// `to_mut` where what it owns is an object of the runtime's, which a `&mut` of is itself.
+    public static func toMutObject<Owning: ToOwnedWitness>(
+        _ cow: MutRef<Cow<B, O>>, _ owning: Owning.Type, _ dropping: ((O) throws(Panic) -> Void)? = nil
+    ) throws(Panic) -> O where Owning.Value == B, Owning.Owned == O {
+        try owned(cow, owning, dropping)
+    }
+
+    /// What the `Cow` in `cow` owns, which it holds owned from then on.
+    static func owned<Owning: ToOwnedWitness>(
+        _ cow: MutRef<Cow<B, O>>, _ owning: Owning.Type, _ dropping: ((O) throws(Panic) -> Void)?
+    ) throws(Panic) -> O where Owning.Value == B, Owning.Owned == O {
+        switch cow.value {
+        case .Owned(let owned): return owned
+        case .Borrowed(let borrowed):
+            let made = try Owning.toOwned(borrowed, dropping)
+            cow.value = .Owned(made)
+            return made
+        }
+    }
+}

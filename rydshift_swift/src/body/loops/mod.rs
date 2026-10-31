@@ -241,7 +241,10 @@ impl<'ir> Lowering<'ir, '_> {
         let span = taken.span;
         match (&proof.source, &taken.ty) {
             (ProofSource::Local(_), Type::Adt(..))
-            | (ProofSource::EnclosingBound { .. }, Type::Parameter(_)) => {
+            | (ProofSource::EnclosingBound { .. }, Type::Parameter(_))
+            // What the `into_iter` of an `IntoIterator` a bound hands in makes is stepped by the
+            // impl of `Iterator` its witness names.
+            | (ProofSource::AssociatedTypeBound { .. }, Type::Projection { .. }) => {
                 let value = self.value(taken, out)?;
                 let name = self.fresh("iterator");
                 let ty = self.ty(&taken.ty, span)?;
@@ -400,7 +403,8 @@ impl<'ir> Lowering<'ir, '_> {
     }
 }
 
-/// The argument of `IntoIterator::into_iter` that `iterable` calls, where it is that call.
+/// The argument of `IntoIterator::into_iter` that `iterable` calls, where it is that call and the
+/// argument is the iterator it makes, as an iterator's own `into_iter` makes it.
 fn into_iterator_argument(iterable: &Expression) -> Option<&Expression> {
     let ExpressionKind::Call { call, arguments } = &iterable.kind else {
         return None;
@@ -418,16 +422,17 @@ fn into_iterator_argument(iterable: &Expression) -> Option<&Expression> {
         return None;
     }
     match arguments.as_slice() {
-        [argument] => Some(argument),
+        [argument] if argument.ty == iterable.ty => Some(argument),
         _ => None,
     }
 }
 
 /// The elements of `value`, an array or a vector.
 fn elements(value: SwiftExpression, ty: &Type) -> SwiftExpression {
-    match ty {
-        Type::Std(StdType::Vec, _) => value.member("elements"),
-        _ => value,
+    if let Type::Std(StdType::Vec, _) = ty {
+        value.member("elements")
+    } else {
+        value
     }
 }
 

@@ -12,6 +12,7 @@ use rydshift_ir::host::swift::conformance::{BuilderTypes, ConformanceKind};
 use rydshift_ir::item::Trait;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
@@ -20,6 +21,15 @@ use crate::drops::Glue;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::{Expression, Generic, Param, Relation, Requirement, Type as SwiftType};
 use crate::types::parameter;
+
+/// The type parameters of `generics`, which Swift declares: a const parameter is none of Swift's
+/// (`items/consts.rs`).
+pub(crate) fn type_params(generics: &Generics) -> impl Iterator<Item = &GenericParam> {
+    generics
+        .params
+        .iter()
+        .filter(|param| matches!(param.kind, GenericParamKind::Type))
+}
 
 /// The type parameter of the witness of the bound at `index` among an item's.
 pub(crate) fn witness_parameter(index: usize) -> String {
@@ -228,6 +238,19 @@ impl SwiftCodegen<'_> {
             TraitId::Std(StdTrait::Binary(_) | StdTrait::Assign(_) | StdTrait::Unary(_)) => {
                 return self.operator_protocol(trait_id, span).map(Protocol::Of);
             }
+            TraitId::Std(StdTrait::From) => Runtime::FromWitness,
+            TraitId::Std(StdTrait::Into) => Runtime::IntoWitness,
+            TraitId::Std(StdTrait::FromStr) => Runtime::FromStrWitness,
+            TraitId::Std(StdTrait::View(ViewTrait::AsRef)) => Runtime::AsRefWitness,
+            TraitId::Std(StdTrait::View(ViewTrait::AsMut)) => Runtime::AsMutWitness,
+            TraitId::Std(StdTrait::View(ViewTrait::Borrow)) => Runtime::BorrowWitness,
+            TraitId::Std(StdTrait::View(ViewTrait::BorrowMut)) => Runtime::BorrowMutWitness,
+            TraitId::Std(StdTrait::Deref) => Runtime::DerefWitness,
+            TraitId::Std(StdTrait::IntoIterator) => Runtime::IntoIteratorWitness,
+            TraitId::Std(StdTrait::FromIterator) => Runtime::FromIteratorWitness,
+            TraitId::Std(StdTrait::DoubleEndedIterator) => Runtime::DoubleEndedIteratorWitness,
+            TraitId::Std(StdTrait::Sum) => Runtime::SumWitness,
+            TraitId::Std(StdTrait::Product) => Runtime::ProductWitness,
             TraitId::Std(_) => return Some(Protocol::Unwitnessed),
         };
         Some(Protocol::Of(runtime.ty(Vec::new())))
@@ -293,9 +316,7 @@ impl SwiftCodegen<'_> {
     /// parameters, as Swift's.
     pub(crate) fn type_parameters(&self, generics: &Generics) -> Witnesses {
         Witnesses {
-            generics: generics
-                .params
-                .iter()
+            generics: type_params(generics)
                 .filter(|param| !param.id.is_self)
                 .filter(|param| !self.is_erased(&param.id))
                 .map(|param| Generic {

@@ -1,25 +1,31 @@
-//! A trait object made of a box of, or a reference to, a value, a method called through one,
-//! and one made the object of a supertrait.
+//! A trait object made of a box of, or a reference to, a value, and the closures of its vtable,
+//! which call the impl the object was made with on that value.
 
-use rydshift_ir::call::{Proof, ProofSource, TraitId};
+use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{SpanId, SymbolId};
-use rydshift_ir::types::{TraitObject, Type};
+use rydshift_ir::types::{AssociatedTypeId, Type};
 
-use super::{ObjectMethod, Receiver};
+use super::counted::counted_of;
+use super::declaration::Signature;
+use super::object_behind;
+use super::shape::{Formatted, ObjectMethod, Receiver};
 use crate::body::Lowering;
 use crate::body::references::mut_ref;
 use crate::runtime::{Runtime, panic_type};
-use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
+use crate::swift::{
+    Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
+};
 use crate::types::changed_in_place;
 
 /// The pointer a trait object is made behind.
 #[derive(Clone, Copy)]
-enum Pointer {
+pub(super) enum Pointer {
     /// A box, or a pin of one, which owns the value and drops it.
     Boxed,
     Shared,
+    /// A `&mut`, or the place an `Rc` or a `RefCell` holds the value in.
     Mutable,
 }
 
@@ -36,16 +42,16 @@ fn unpinned(ty: &Type) -> &Type {
 
 /// What a trait object is made over: the value behind its pointer, of `concrete`, which `held`
 /// is, and `glue`, what drops it where the object owns it.
-struct Made<'made> {
-    concrete: &'made Type,
-    pointer: Pointer,
-    held: SwiftExpression,
-    glue: SwiftExpression,
+pub(super) struct Made<'made> {
+    pub(super) concrete: &'made Type,
+    pub(super) pointer: Pointer,
+    pub(super) held: SwiftExpression,
+    pub(super) glue: SwiftExpression,
 }
 
 /// The pointer `source` and `target` both are, with what `source` points to, where `target`
 /// points to a trait object itself.
-fn pointer_of<'ty>(source: &'ty Type, target: &Type) -> Option<(Pointer, &'ty Type)> {
+pub(super) fn pointer_of<'ty>(source: &'ty Type, target: &Type) -> Option<(Pointer, &'ty Type)> {
     if let (Type::Std(StdType::Box, held), Type::Std(StdType::Box, objects)) =
         (unpinned(source), unpinned(target))
         && matches!(objects.first(), Some(Type::TraitObject(_)))
@@ -104,9 +110,9 @@ fn unwritten(target: SwiftExpression, ty: SwiftType) -> SwiftExpression {
 }
 
 impl<'ir> Lowering<'ir, '_> {
-    /// `operand`, a box of or a reference to a value whose impl of a trait of the crate's
-    /// `proof` selects, as a trait object of the trait behind the same pointer. A box's object
-    /// drops the value as it drops; `owned` is the value's type.
+    /// `operand`, a box of, a reference to or an `Rc` of a value whose impl of a trait of the
+    /// crate's `proof` selects, as a trait object of the trait behind the same pointer. A box's
+    /// object drops the value as it drops; `owned` is the value's type.
     pub(crate) fn trait_object(
         &mut self,
         operand: &'ir Expression,
@@ -121,10 +127,15 @@ impl<'ir> Lowering<'ir, '_> {
                 .module
                 .unsupported(Some(span), "a trait object of this trait");
         };
+        if let Some(counted) = counted_of(&operand.ty, ty) {
+            let source = self.value(operand, out)?;
+            return self.counted_object(symbol, source, proof, &counted, owned, span);
+        }
+        let fixed = object_behind(ty).map_or(&[][..], |object| object.associated.as_slice());
         let Some((pointer, concrete)) = pointer_of(&operand.ty, ty) else {
             return self.module.unsupported(
                 Some(span),
-                "a trait object held other than right behind a box or a reference",
+                "a trait object held other than right behind a box, a reference or an `Rc`",
             );
         };
         if matches!(pointer, Pointer::Boxed) && matches!(concrete, Type::Function { .. }) {
@@ -132,16 +143,13 @@ impl<'ir> Lowering<'ir, '_> {
                 .module
                 .unsupported(Some(span), "a trait object of a boxed function");
         }
-        let mut dropping = None;
-        if matches!(pointer, Pointer::Boxed)
-            && let Some(owned) = owned
-            && self.module.has_glue(owned, span)?
-        {
-            dropping = Some(owned);
-        }
+        let owning = match (pointer, owned) {
+            (Pointer::Boxed, Some(owned)) if self.module.has_glue(owned, span)? => Some(owned),
+            (Pointer::Boxed | Pointer::Shared | Pointer::Mutable, _) => None,
+        };
         let value = self.value(operand, out)?;
         // An object that neither calls nor drops the value only evaluates it.
-        let held = if dropping.is_some() || self.module.object_reads(symbol) {
+        let held = if owning.is_some() || self.module.object_reads(symbol) {
             self.spill(value, out)
         } else {
             out.push(Statement::Assign {
@@ -150,28 +158,15 @@ impl<'ir> Lowering<'ir, '_> {
             });
             SwiftExpression::name("_")
         };
-        let dropped = match dropping {
-            Some(owned) => self
-                .module
-                .drop_value(owned, held.clone().member("value"), span)?,
-            None => Vec::new(),
-        };
-        let glue = self.spill(
-            SwiftExpression::Closure {
-                params: Vec::new(),
-                throws: Some(panic_type()),
-                output: SwiftType::unit(),
-                body: dropped,
-            },
-            out,
-        );
+        let glue = self.object_glue(owning, held.clone().member("value"), span)?;
+        let glue = self.spill(glue, out);
         let made = Made {
             concrete,
             pointer,
             held,
             glue,
         };
-        let object = self.object_value(symbol, proof, &made, span)?;
+        let object = self.object_value(symbol, proof, &made, fixed, span)?;
         match pointer {
             Pointer::Boxed => {
                 Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(vec![object]))
@@ -181,8 +176,28 @@ impl<'ir> Lowering<'ir, '_> {
         }
     }
 
+    /// The closure that drops `read`, the value a trait object was made of, of `owned` where the
+    /// object owns it.
+    pub(super) fn object_glue(
+        &self,
+        owned: Option<&Type>,
+        read: SwiftExpression,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let dropped = match owned {
+            Some(owned) => self.module.drop_value(owned, read, span)?,
+            None => Vec::new(),
+        };
+        Some(SwiftExpression::Closure {
+            params: Vec::new(),
+            throws: Some(panic_type()),
+            output: SwiftType::unit(),
+            body: dropped,
+        })
+    }
+
     /// `object`, a trait object, as the `&mut` of it `ty` is.
-    fn unwritten_reference(
+    pub(super) fn unwritten_reference(
         &mut self,
         object: SwiftExpression,
         ty: &Type,
@@ -203,53 +218,73 @@ impl<'ir> Lowering<'ir, '_> {
         Some(unwritten(object, self.ty(pointee, span)?))
     }
 
-    /// The object of the trait `symbol` made over `made`, whose impl `proof` selects.
-    fn object_value(
+    /// The object of the trait `symbol` made over `made`, whose impl `proof` selects, which fixes
+    /// the trait's associated types at `fixed`.
+    pub(super) fn object_value(
         &mut self,
         symbol: SymbolId,
         proof: &Proof,
         made: &Made<'_>,
+        fixed: &[(AssociatedTypeId, Type)],
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let shape = self.module.object_shape_at(symbol, Some(span))?;
         let witness = self.module.witness_type(proof, span)?;
         let mut parts = Vec::new();
         for method in &shape.methods {
-            let receiver = self.receiver(method.receiver, made, span)?;
-            parts.push(self.object_method(method, &witness, receiver, span)?);
+            let receiver = match method.receiver {
+                Receiver::Shared => Some(shared_receiver(made)),
+                Receiver::Mutable => Some(self.mutable_receiver(made, span)?),
+                Receiver::Boxed => match made.pointer {
+                    Pointer::Boxed => Some(made.held.clone()),
+                    Pointer::Shared | Pointer::Mutable => None,
+                },
+            };
+            let signature = self
+                .module
+                .vtable_signature(method, symbol, fixed, Some(span))?;
+            parts.push(self.object_method(method, &witness, receiver, signature));
         }
         for supertrait in &shape.supertraits {
-            let Some(inherited) = proof
-                .supertraits
-                .iter()
-                .find(|inherited| inherited.trait_ref.trait_id == TraitId::User(supertrait.symbol))
-            else {
-                self.module.error(
-                    span,
-                    "rydshift: a trait object without the impl of a supertrait of its trait",
-                );
-                return None;
-            };
-            parts.push(self.object_value(supertrait.symbol, inherited, made, span)?);
+            let inherited = self.supertrait_proof(proof, TraitId::User(supertrait.symbol), span)?;
+            parts.push(self.object_value(supertrait.symbol, inherited, made, &[], span)?);
+        }
+        for formatted in &shape.formats {
+            parts.push(self.object_format(*formatted, proof, made, span)?);
         }
         parts.push(made.glue.clone());
-        let object = self.module.object_type_of(symbol, Some(span))?;
+        let object = self.module.object_type_of(symbol, fixed, Some(span))?;
         Some(SwiftExpression::TypeName(object).call(parts))
     }
 
-    /// What a method of the vtable is handed as its receiver, of the value `made` is over.
-    fn receiver(
-        &mut self,
-        receiver: Receiver,
-        made: &Made<'_>,
+    /// The proof of the impl of the supertrait `trait_id` that `proof`'s impl stands on.
+    fn supertrait_proof<'proof>(
+        &self,
+        proof: &'proof Proof,
+        trait_id: TraitId,
         span: SpanId,
-    ) -> Option<SwiftExpression> {
+    ) -> Option<&'proof Proof> {
+        let found = proof
+            .supertraits
+            .iter()
+            .find(|inherited| inherited.trait_ref.trait_id == trait_id);
+        if found.is_none() {
+            self.module.error(
+                span,
+                "rydshift: a trait object without the impl of a supertrait of its trait",
+            );
+        }
+        found
+    }
+
+    /// What a method of the vtable that takes `&mut self` is handed, of the value `made` is
+    /// over.
+    fn mutable_receiver(&mut self, made: &Made<'_>, span: SpanId) -> Option<SwiftExpression> {
         let held = &made.held;
         let in_place = changed_in_place(made.concrete);
-        Some(match (made.pointer, receiver) {
-            (Pointer::Boxed, Receiver::Shared) => held.clone().member("value"),
-            (Pointer::Boxed, Receiver::Mutable) if in_place => held.clone().member("value"),
-            (Pointer::Boxed, Receiver::Mutable) => {
+        Some(match made.pointer {
+            Pointer::Boxed if in_place => held.clone().member("value"),
+            Pointer::Boxed => {
                 let written = self.fresh("written");
                 mut_ref(
                     held.clone().member("value"),
@@ -257,186 +292,89 @@ impl<'ir> Lowering<'ir, '_> {
                     written,
                 )
             }
-            (Pointer::Shared, Receiver::Shared) => held.clone(),
-            (Pointer::Shared, Receiver::Mutable) if in_place => held.clone(),
-            (Pointer::Shared, Receiver::Mutable) => {
-                unwritten(held.clone(), self.ty(made.concrete, span)?)
-            }
-            (Pointer::Mutable, Receiver::Shared | Receiver::Mutable) if in_place => held.clone(),
-            (Pointer::Mutable, Receiver::Shared) => held.clone().member("value"),
-            (Pointer::Mutable, Receiver::Mutable) => held.clone(),
+            Pointer::Shared if in_place => held.clone(),
+            Pointer::Shared => unwritten(held.clone(), self.ty(made.concrete, span)?),
+            Pointer::Mutable => held.clone(),
         })
     }
 
-    /// The closure of the vtable that calls `method` of `witness` on `receiver`.
+    /// The closure of the vtable that calls `method` of `witness` on `receiver`, of `signature`.
+    /// The receiver is none where Rust never calls it: a method that takes a box of its receiver,
+    /// of an object not made of a box.
     fn object_method(
         &mut self,
         method: &ObjectMethod<'_>,
         witness: &SwiftType,
-        receiver: SwiftExpression,
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
+        receiver: Option<SwiftExpression>,
+        signature: Signature,
+    ) -> SwiftExpression {
         let mut params = Vec::new();
-        let mut arguments = vec![receiver];
-        for ty in method.method.params.iter().skip(1) {
+        let mut arguments = Vec::new();
+        for ty in signature.params {
             let name = self.fresh("argument");
-            params.push((name.clone(), self.ty(ty, span)?));
+            params.push((name.clone(), ty));
             arguments.push(SwiftExpression::Name(name));
         }
-        let called = SwiftExpression::TypeName(witness.clone())
-            .member(&method.name)
-            .call(arguments)
-            .tried();
-        Some(SwiftExpression::Closure {
+        let body = match receiver {
+            Some(receiver) => {
+                arguments.insert(0, receiver);
+                Statement::Return(Some(
+                    SwiftExpression::TypeName(witness.clone())
+                        .member(&method.name)
+                        .call(arguments)
+                        .tried(),
+                ))
+            }
+            None => Statement::Expression(SwiftExpression::path("Swift", &["fatalError"]).call(
+                vec![SwiftExpression::Literal(Literal::String(
+                    "a method that takes a box of its receiver, called through a trait object not made of a box"
+                        .to_owned(),
+                ))],
+            )),
+        };
+        SwiftExpression::Closure {
             params,
             throws: Some(panic_type()),
-            output: self.ty(&method.method.output, span)?,
+            output: signature.output,
+            body: vec![body],
+        }
+    }
+
+    /// The closure of the vtable that formats the value `made` is over by the impl of
+    /// `formatted` that `proof`'s impl stands on.
+    fn object_format(
+        &mut self,
+        formatted: Formatted,
+        proof: &Proof,
+        made: &Made<'_>,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let inherited = self.supertrait_proof(proof, formatted.trait_id(), span)?;
+        let witness = self.module.witness_type(inherited, span)?;
+        let formatter = self.fresh("formatter");
+        let called = SwiftExpression::TypeName(witness)
+            .member("fmt")
+            .call(vec![
+                shared_receiver(made),
+                SwiftExpression::Name(formatter.clone()),
+            ])
+            .tried();
+        Some(SwiftExpression::Closure {
+            params: vec![(formatter, Runtime::Formatter.ty(Vec::new()))],
+            throws: Some(panic_type()),
+            output: Runtime::FmtResult.ty(Vec::new()),
             body: vec![Statement::Return(Some(called))],
         })
     }
+}
 
-    /// A call of the method `method` through a trait object, which `proof` proves by its vtable,
-    /// at its steps of supertraits from the object's own trait: the closure the object holds.
-    pub(crate) fn object_call(
-        &mut self,
-        method: SymbolId,
-        proof: &Proof,
-        arguments: &'ir [Expression],
-        span: SpanId,
-        out: &mut Vec<Statement>,
-    ) -> Option<SwiftExpression> {
-        let (
-            ProofSource::Vtable { supertraits: steps },
-            Type::TraitObject(object),
-            TraitId::User(called),
-        ) = (
-            &proof.source,
-            &proof.trait_ref.self_ty,
-            proof.trait_ref.trait_id,
-        )
-        else {
-            self.module.error(
-                span,
-                "rydshift: a call through a vtable of other than a trait object of the crate's",
-            );
-            return None;
-        };
-        let shape = self.module.object_shape_at(called, Some(span))?;
-        let Some(field) = shape
-            .methods
-            .iter()
-            .find(|held| held.method.symbol == method)
-            .map(ObjectMethod::field)
-        else {
-            return self.module.unsupported(
-                Some(span),
-                "a method called through a trait object that takes its receiver other than by reference",
-            );
-        };
-        let Some(Type::Reference { mutable, pointee }) = arguments.first().map(|first| &first.ty)
-        else {
-            return self.module.unsupported(
-                Some(span),
-                "a method called through a trait object that takes its receiver other than by reference",
-            );
-        };
-        let mut values = self.operands(arguments.iter(), out)?.into_iter();
-        let Some(reference) = values.next() else {
-            self.module.error(
-                span,
-                "rydshift: a call of a method of a trait object without its receiver",
-            );
-            return None;
-        };
-        let base = if *mutable && !changed_in_place(pointee) {
-            reference.member("value")
-        } else {
-            reference
-        };
-        let reached = self.supertrait_object(base, object, steps, span)?;
-        Some(reached.member(&field).call(values.collect()).tried())
-    }
-
-    /// The object of the supertrait `steps` reach from `object`'s trait, of `base`, a trait
-    /// object of it: each holds its supertraits'.
-    fn supertrait_object(
-        &self,
-        base: SwiftExpression,
-        object: &TraitObject,
-        steps: &[TraitId],
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
-        let TraitId::User(mut current) = object.trait_id else {
-            return self.module.unsupported(
-                Some(span),
-                "a trait object of a trait of the standard library's",
-            );
-        };
-        let mut reached = base;
-        for step in steps {
-            let TraitId::User(inherited) = *step else {
-                return self.module.unsupported(
-                    Some(span),
-                    "a trait object's supertrait of the standard library's",
-                );
-            };
-            let shape = self.module.object_shape_at(current, Some(span))?;
-            let Some(supertrait) = shape
-                .supertraits
-                .iter()
-                .find(|supertrait| supertrait.symbol == inherited)
-            else {
-                self.module
-                    .error(span, "rydshift: a supertrait a trait object does not hold");
-                return None;
-            };
-            reached = reached.member(&supertrait.field);
-            current = inherited;
-        }
-        Some(reached)
-    }
-
-    /// `operand`, a trait object behind a box or a reference, as the object of the supertrait
-    /// `proof` proves by its vtable, behind the same pointer: the one it holds, which drops the
-    /// value where it owns it.
-    pub(crate) fn upcast_object(
-        &mut self,
-        operand: &'ir Expression,
-        proof: &Proof,
-        ty: &Type,
-        span: SpanId,
-        out: &mut Vec<Statement>,
-    ) -> Option<SwiftExpression> {
-        let (ProofSource::Vtable { supertraits }, Type::TraitObject(object)) =
-            (&proof.source, &proof.trait_ref.self_ty)
-        else {
-            return self
-                .module
-                .unsupported(Some(span), "this upcast of a trait object");
-        };
-        let Some((pointer, pointee)) = pointer_of(&operand.ty, ty) else {
-            return self.module.unsupported(
-                Some(span),
-                "a trait object held other than right behind a box or a reference",
-            );
-        };
-        let value = self.value(operand, out)?;
-        match pointer {
-            Pointer::Boxed => {
-                let inner =
-                    self.supertrait_object(value.member("value"), object, supertraits, span)?;
-                Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(vec![inner]))
-            }
-            Pointer::Shared => self.supertrait_object(value, object, supertraits, span),
-            Pointer::Mutable => {
-                let base = if changed_in_place(pointee) {
-                    value
-                } else {
-                    value.member("value")
-                };
-                let inner = self.supertrait_object(base, object, supertraits, span)?;
-                self.unwritten_reference(inner, ty, span, out)
-            }
-        }
+/// What a method of the vtable that takes `&self` is handed, of the value `made` is over.
+fn shared_receiver(made: &Made<'_>) -> SwiftExpression {
+    let held = made.held.clone();
+    match made.pointer {
+        Pointer::Boxed => held.member("value"),
+        Pointer::Shared => held,
+        Pointer::Mutable if changed_in_place(made.concrete) => held,
+        Pointer::Mutable => held.member("value"),
     }
 }

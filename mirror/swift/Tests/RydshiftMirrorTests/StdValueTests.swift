@@ -1,0 +1,84 @@
+import Testing
+
+@testable import RydshiftMirror
+
+/// The name rustc writes of `u8`.
+enum U8Name: TypeName {
+    static func name() -> Str { Str("u8") }
+}
+
+/// A clone of an `Int32` that panics on 2.
+enum PanickingClone: CloneWitness {
+    typealias Value = Int32
+
+    static func clone(_ value: Int32) throws(Panic) -> Int32 {
+        if value == 2 { try Panics.raise("clone of 2") }
+        return value
+    }
+}
+
+typealias Ints = Cow<ArraySlice<Int32>, Vec<Int32>>
+typealias IntsOwned = OwnedSlice<Int32, Integer<Int32>.Clone>
+
+@Test func aBoundIsWrittenComparedAndHashedAsItsDerivesDo() throws {
+    typealias Written = Bound<Int32>.Debug<Integer<Int32>.Debug>
+    #expect(try debugged(.Included(3), Written.self) == "Included(3)")
+    #expect(try debugged(.Excluded(-1), Written.self) == "Excluded(-1)")
+    #expect(try debugged(.Unbounded, Written.self) == "Unbounded")
+    typealias Equal = Bound<Int32>.PartialEq<Integer<Int32>.PartialEq>
+    #expect(try Equal.eq(.Excluded(2), .Excluded(2)))
+    #expect(!(try Equal.eq(.Excluded(2), .Included(2))))
+    #expect(try Equal.eq(.Unbounded, .Unbounded))
+    typealias Hashed = Bound<UInt8>.Hash<Integer<UInt8>.Hash>
+    #expect(try recorded(.Included(5), Hashed.self) == ["[0, 0, 0, 0, 0, 0, 0, 0]", "[5]"])
+    #expect(try recorded(.Unbounded, Hashed.self) == ["[2, 0, 0, 0, 0, 0, 0, 0]"])
+}
+
+@Test func aBoundIsReadByThePatternsOfItsVariants() throws {
+    var bound = Bound<Int32>.Excluded(4)
+    #expect(bound.isExcluded && !bound.isIncluded && !bound.isUnbounded)
+    #expect(bound.excludedValue == 4)
+    bound.excludedValue = 6
+    let mapped = try bound.map { (value: Int32) throws(Panic) -> Int32 in value * 10 }
+    #expect(mapped.excludedValue == 60)
+    #expect(try Bound<Int32>.Unbounded.cloned(Integer<Int32>.Clone.self).isUnbounded)
+}
+
+@Test func phantomDataWritesTheNameOfWhatItMarks() throws {
+    #expect(try debugged(PhantomData(), PhantomData.Debug<U8Name>.self) == "PhantomData<u8>")
+    #expect(try PhantomData.Ord.cmp(PhantomData(), PhantomData()) == .Equal)
+    #expect(!(try PhantomData.PartialOrd.lt(PhantomData(), PhantomData())))
+    #expect(try recorded(PhantomData(), PhantomData.Hash.self).isEmpty)
+}
+
+@Test func toMutOfABorrowedCowOwnsAVectorOfClonesOnce() throws {
+    var cow = Ints.Borrowed([1, 2][...])
+    let place = MutRef<Ints>(get: { cow }, set: { (written: Ints) in cow = written })
+    let owned = try Ints.toMutObject(place, IntsOwned.self)
+    owned.elements.append(3)
+    #expect(cow.isOwned)
+    #expect(try Ints.toMutObject(place, IntsOwned.self) === owned)
+    #expect(cow.deref(IntsOwned.self) == [1, 2, 3])
+}
+
+@Test func intoOwnedClonesWhatItBorrowsAndDropsThoseMadeAsAClonePanics() throws {
+    #expect(try Ints.Borrowed([1, 2][...]).intoOwned(IntsOwned.self).elements == [1, 2])
+    var dropped: [Int32] = []
+    let message = panicMessage { () throws(Panic) in
+        _ = try Cow<ArraySlice<Int32>, Vec<Int32>>.Borrowed([1, 2, 3][...]).intoOwned(
+            OwnedSlice<Int32, PanickingClone>.self
+        ) { (vector: Vec<Int32>) throws(Panic) in dropped.append(contentsOf: vector.elements) }
+    }
+    #expect(message == "clone of 2")
+    #expect(dropped == [1])
+}
+
+@Test func aCowIsWrittenByWhatItHoldsAndComparedByWhatItDerefsTo() throws {
+    typealias Written = Ints.Debug<Slices<Int32>.Debug<Integer<Int32>.Debug>, IntsOwned, Vec<Int32>.Debug<Integer<Int32>.Debug>>
+    #expect(try debugged(.Borrowed([1][...]), Written.self) == "[1]")
+    #expect(try debugged(.Owned(Vec(elements: [2])), Written.self) == "[2]")
+    typealias Equal = Ints.PartialEq<Slices<Int32>.PartialEq<Integer<Int32>.PartialEq>, IntsOwned, IntsOwned>
+    #expect(try Equal.eq(.Borrowed([4, 5][...]), .Owned(Vec(elements: [4, 5]))))
+    let cloned = try Ints.Clone<IntsOwned>.clone(.Owned(Vec(elements: [7])))
+    #expect(cloned.ownedValue.elements == [7])
+}

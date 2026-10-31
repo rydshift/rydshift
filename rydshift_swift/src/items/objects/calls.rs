@@ -1,0 +1,187 @@
+//! A method called through a trait object, and a trait object made the object of a supertrait.
+
+use rydshift_ir::call::{Proof, ProofSource, TraitId};
+use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::symbol::{SpanId, SymbolId};
+use rydshift_ir::types::{TraitObject, Type};
+
+use super::made::{Pointer, pointer_of};
+use super::shape::ObjectMethod;
+use crate::body::Lowering;
+use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::types::changed_in_place;
+
+impl<'ir> Lowering<'ir, '_> {
+    /// A call of the method `method` through a trait object, which `proof` proves by its vtable,
+    /// at its steps of supertraits from the object's own trait: the closure the object holds,
+    /// reached through the reference or the box the call is handed as its receiver.
+    pub(crate) fn object_call(
+        &mut self,
+        method: SymbolId,
+        proof: &Proof,
+        arguments: &'ir [Expression],
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let (
+            ProofSource::Vtable { supertraits: steps },
+            Type::TraitObject(object),
+            TraitId::User(called),
+        ) = (
+            &proof.source,
+            &proof.trait_ref.self_ty,
+            proof.trait_ref.trait_id,
+        )
+        else {
+            self.module.error(
+                span,
+                "rydshift: a call through a vtable of other than a trait object of the crate's",
+            );
+            return None;
+        };
+        let shape = self.module.object_shape_at(called, Some(span))?;
+        let Some(field) = shape
+            .methods
+            .iter()
+            .find(|held| held.method.symbol == method)
+            .map(ObjectMethod::field)
+        else {
+            return self.module.unsupported(
+                Some(span),
+                "a method called through a trait object that takes its receiver other than by reference or in a box",
+            );
+        };
+        let receiver = arguments.first().map(|first| &first.ty);
+        let mut values = self.operands(arguments.iter(), out)?.into_iter();
+        let Some(reference) = values.next() else {
+            self.module.error(
+                span,
+                "rydshift: a call of a method of a trait object without its receiver",
+            );
+            return None;
+        };
+        let base = match receiver {
+            Some(Type::Reference { mutable, pointee })
+                if *mutable && !changed_in_place(pointee) =>
+            {
+                reference.member("value")
+            }
+            // A shared reference to the object, or the object's place itself, is the object.
+            Some(Type::Reference { .. } | Type::TraitObject(_)) => reference,
+            // The box is consumed: the method is handed the box the object was made of, and the
+            // object's glue is never run.
+            Some(Type::Std(StdType::Box, _)) => reference.member("value"),
+            Some(
+                Type::Unit
+                | Type::Never
+                | Type::Bool
+                | Type::Char
+                | Type::Str
+                | Type::Int(_)
+                | Type::Float(_)
+                | Type::Parameter(_)
+                | Type::Projection { .. }
+                | Type::Tuple(_)
+                | Type::Array { .. }
+                | Type::Slice(_)
+                | Type::Function { .. }
+                | Type::Adt(..)
+                | Type::Std(..)
+                | Type::Host(_),
+            )
+            | None => {
+                self.module.error(
+                    span,
+                    "rydshift: a call through a trait object of a receiver other than a reference or a box",
+                );
+                return None;
+            }
+        };
+        let reached = self.supertrait_object(base, object, steps, span)?;
+        Some(reached.member(&field).call(values.collect()).tried())
+    }
+
+    /// The object of the supertrait `steps` reach from `object`'s trait, of `base`, a trait
+    /// object of it: each holds its supertraits'.
+    fn supertrait_object(
+        &self,
+        base: SwiftExpression,
+        object: &TraitObject,
+        steps: &[TraitId],
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let TraitId::User(mut current) = object.trait_id else {
+            return self.module.unsupported(
+                Some(span),
+                "a trait object of a trait of the standard library's",
+            );
+        };
+        let mut reached = base;
+        for step in steps {
+            let TraitId::User(inherited) = *step else {
+                return self.module.unsupported(
+                    Some(span),
+                    "a trait object's supertrait of the standard library's",
+                );
+            };
+            let shape = self.module.object_shape_at(current, Some(span))?;
+            let Some(supertrait) = shape
+                .supertraits
+                .iter()
+                .find(|supertrait| supertrait.symbol == inherited)
+            else {
+                self.module
+                    .error(span, "rydshift: a supertrait a trait object does not hold");
+                return None;
+            };
+            reached = reached.member(&supertrait.field);
+            current = inherited;
+        }
+        Some(reached)
+    }
+
+    /// `operand`, a trait object behind a box or a reference, as the object of the supertrait
+    /// `proof` proves by its vtable, behind the same pointer: the one it holds, which drops the
+    /// value where it owns it.
+    pub(crate) fn upcast_object(
+        &mut self,
+        operand: &'ir Expression,
+        proof: &Proof,
+        ty: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let (ProofSource::Vtable { supertraits }, Type::TraitObject(object)) =
+            (&proof.source, &proof.trait_ref.self_ty)
+        else {
+            return self
+                .module
+                .unsupported(Some(span), "this upcast of a trait object");
+        };
+        let Some((pointer, pointee)) = pointer_of(&operand.ty, ty) else {
+            return self.module.unsupported(
+                Some(span),
+                "an upcast of a trait object held other than right behind a box or a reference",
+            );
+        };
+        let value = self.value(operand, out)?;
+        match pointer {
+            Pointer::Boxed => {
+                let inner =
+                    self.supertrait_object(value.member("value"), object, supertraits, span)?;
+                Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(vec![inner]))
+            }
+            Pointer::Shared => self.supertrait_object(value, object, supertraits, span),
+            Pointer::Mutable => {
+                let base = if changed_in_place(pointee) {
+                    value
+                } else {
+                    value.member("value")
+                };
+                let inner = self.supertrait_object(base, object, supertraits, span)?;
+                self.unwritten_reference(inner, ty, span, out)
+            }
+        }
+    }
+}

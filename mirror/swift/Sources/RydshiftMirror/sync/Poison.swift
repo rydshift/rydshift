@@ -78,7 +78,7 @@ extension DebugStruct {
     ) throws(Panic) where Held.Value == T {
         try Panics.withCleanup(
             { () throws(Panic) in
-                try field(Str("data"), DynDebug { (formatter: Formatter) throws(Panic) in try Held.fmt(guarded, formatter) })
+                _ = try field(Str("data"), DynDebug { (formatter: Formatter) throws(Panic) in try Held.fmt(guarded, formatter) })
             },
             { () throws(Panic) in release() })
     }

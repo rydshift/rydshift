@@ -40,6 +40,39 @@ pub(crate) struct CrateIndex<'ir> {
     /// Each method a trait of the crate declares, by its symbol.
     trait_methods: BTreeMap<SymbolId, &'ir TraitMethod>,
     traits: BTreeMap<SymbolId, &'ir Trait>,
+    /// The name of each item of a module whose name an earlier item of the same module already
+    /// has: two declared in the bodies of different functions are one namespace's in Swift.
+    renamed: BTreeMap<SymbolId, String>,
+}
+
+/// The names of the items of `module` that take another than their own, each the first numbered
+/// form of its name no item of the module has.
+fn renamed_items(krate: &Crate, module: &Module) -> BTreeMap<SymbolId, String> {
+    let named: Vec<(SymbolId, &str)> = module
+        .items
+        .iter()
+        .filter(|item| !matches!(item, Item::Impl(_)))
+        .filter_map(|item| {
+            let symbol = item.symbol();
+            Some((symbol, krate.symbols.get(symbol)?.name.as_str()))
+        })
+        .collect();
+    let mut taken: BTreeSet<String> = BTreeSet::new();
+    let declared: BTreeSet<&str> = named.iter().map(|(_, name)| *name).collect();
+    let mut renamed = BTreeMap::new();
+    for (symbol, name) in named {
+        if taken.insert(name.to_owned()) {
+            continue;
+        }
+        let unused = (2_u32..)
+            .map(|number| format!("{name}{number}"))
+            .find(|candidate| !declared.contains(candidate.as_str()) && !taken.contains(candidate));
+        if let Some(unused) = unused {
+            taken.insert(unused.clone());
+            renamed.insert(symbol, unused);
+        }
+    }
+    renamed
 }
 
 /// The namespace of a trait impl's methods, named for the impl.
@@ -112,6 +145,10 @@ impl<'ir> CrateIndex<'ir> {
                 })
                 .collect::<Result<_, String>>()?,
             named: RefCell::new(BTreeSet::new()),
+            renamed: krate
+                .all_modules()
+                .flat_map(|module| renamed_items(krate, module))
+                .collect(),
             adts,
             owners,
             functions,
@@ -146,8 +183,17 @@ impl<'ir> CrateIndex<'ir> {
     }
 
     /// The Swift path of the item `symbol` names: a type, a function, or a method of an impl.
+    /// The Swift name of `symbol`: its Rust name, or the one it takes where an earlier item of its
+    /// module has that.
+    pub(crate) fn item_name(&self, krate: &Crate, symbol: SymbolId) -> Option<String> {
+        match self.renamed.get(&symbol) {
+            Some(renamed) => Some(renamed.clone()),
+            None => Some(krate.symbols.get(symbol)?.name.clone()),
+        }
+    }
+
     pub(crate) fn path(&self, krate: &Crate, symbol: SymbolId) -> Option<Vec<String>> {
-        let name = krate.symbols.get(symbol)?.name.clone();
+        let name = self.item_name(krate, symbol)?;
         let mut path = match self.owners.get(&symbol) {
             // An impl of a type of the platform's is a namespace of its own, as a witness is.
             Some(Owner::Inherent(implementation))
@@ -172,7 +218,7 @@ impl<'ir> CrateIndex<'ir> {
             return None;
         };
         let mut path = self.namespace(krate, *symbol)?;
-        path.push(krate.symbols.get(*symbol)?.name.clone());
+        path.push(self.item_name(krate, *symbol)?);
         Some(path)
     }
 

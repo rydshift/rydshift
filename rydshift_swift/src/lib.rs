@@ -12,6 +12,7 @@ mod generics;
 mod host;
 mod index;
 mod items;
+mod layouts;
 mod paths;
 mod runtime;
 pub(crate) mod swift;
@@ -139,6 +140,15 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// What the bounds of the function being generated give, each with the parameter that drops
     /// one, which its caller hands it (`drops/projected.rs`).
     pub(crate) projected: RefCell<Vec<(rydshift_ir::types::Type, String)>>,
+    /// The const parameters the function being generated is handed, each with the parameter
+    /// that holds its value (`items/consts.rs`).
+    pub(crate) consts: RefCell<Vec<(rydshift_ir::generics::GenericParamId, String)>>,
+    /// The layouts the function being generated is handed, whether each must be
+    /// (`layouts.rs`).
+    pub(crate) layouts: RefCell<Vec<bool>>,
+    /// The names of types the module's witnesses format, each a type of its own
+    /// (`witnesses/names.rs`).
+    pub(crate) type_names: RefCell<Vec<String>>,
     /// The modules the file names beside the runtime: frameworks, and what stands between
     /// them and the runtime.
     pub(crate) imports: RefCell<BTreeSet<String>>,
@@ -155,6 +165,9 @@ impl<'ir> SwiftCodegen<'ir> {
             bounds: RefCell::new(Vec::new()),
             dropping: RefCell::new(Vec::new()),
             projected: RefCell::new(Vec::new()),
+            consts: RefCell::new(Vec::new()),
+            layouts: RefCell::new(Vec::new()),
+            type_names: RefCell::new(Vec::new()),
             imports: RefCell::new(BTreeSet::new()),
         }
     }
@@ -178,6 +191,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 }
             }
         }
+        members.extend(self.type_name_declarations());
         let namespace = paths::namespace(self.module);
         let declaration = match namespace.split_last() {
             Some((name, [])) => Declaration::Namespace {

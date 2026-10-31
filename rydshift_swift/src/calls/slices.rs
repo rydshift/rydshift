@@ -142,6 +142,12 @@ impl<'ir> Lowering<'ir, '_> {
                     None => slice.member("getMut").call(vec![index]),
                 })
             }
+            // A size of zero panics.
+            SliceFunction::Windows => {
+                let slices = slices()?;
+                let values = self.operands(arguments.iter(), out)?;
+                Some(slices.member("windows").call(values).tried())
+            }
             SliceFunction::Reverse => self.slice_method(arguments, "reverse", span, out),
             SliceFunction::Swap => Some(self.slice_method(arguments, "swap", span, out)?.tried()),
             SliceFunction::SplitAtMut => Some(
@@ -154,7 +160,6 @@ impl<'ir> Lowering<'ir, '_> {
             | SliceFunction::BinarySearchBy
             | SliceFunction::RotateLeft
             | SliceFunction::BinarySearch
-            | SliceFunction::Windows
             | SliceFunction::Chunks
             | SliceFunction::Concat
             | SliceFunction::Fill

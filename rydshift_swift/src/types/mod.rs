@@ -3,7 +3,7 @@
 mod written;
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParam, GenericParamId};
+use rydshift_ir::generics::{GenericParam, GenericParamId, GenericParamKind};
 use rydshift_ir::host::HostType;
 use rydshift_ir::host::swift::SwiftHostType;
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -64,8 +64,10 @@ pub(crate) fn substituted(ty: &Type, params: &[GenericParam], arguments: &[Type]
             .collect()
     };
     match ty {
+        // Arguments are of type parameters only: a const parameter is none of Swift's.
         Type::Parameter(id) => params
             .iter()
+            .filter(|param| matches!(param.kind, GenericParamKind::Type))
             .position(|param| param.id == *id)
             .and_then(|position| arguments.get(position))
             .cloned()
@@ -119,7 +121,12 @@ pub(crate) fn changed_in_place(ty: &Type) -> bool {
                 | StdType::Cell
                 | StdType::RefCell
                 | StdType::Mutex
-                | StdType::RwLock,
+                | StdType::RwLock
+                | StdType::DebugStruct
+                | StdType::DebugTuple
+                | StdType::DebugList
+                | StdType::DebugSet
+                | StdType::DebugMap,
             _
         )
     ) || yielded(ty).is_some()
@@ -167,9 +174,13 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         StdType::Chars | StdType::CharToLowercase | StdType::CharToUppercase => Some(Type::Char),
         StdType::CharIndices => Some(Type::Tuple(vec![Type::Int(IntType::Usize), Type::Char])),
         StdType::Bytes => Some(Type::Int(IntType::U8)),
-        StdType::Lines => Some(Type::Reference {
+        StdType::Lines | StdType::StrSplit | StdType::SplitWhitespace => Some(Type::Reference {
             mutable: false,
             pointee: Box::new(Type::Str),
+        }),
+        StdType::Windows => first.map(|element| Type::Reference {
+            mutable: false,
+            pointee: Box::new(Type::Slice(Box::new(element.clone()))),
         }),
         StdType::Range | StdType::RangeInclusive | StdType::RangeFrom => {
             first.filter(|bound| stepped(bound)).cloned()
@@ -234,10 +245,7 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::RangeView
         | StdType::Pin
         | StdType::VecSplice
-        | StdType::Windows
         | StdType::Chunks
-        | StdType::StrSplit
-        | StdType::SplitWhitespace
         | StdType::FmtError
         | StdType::Formatter
         | StdType::DebugStruct

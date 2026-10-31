@@ -5,12 +5,18 @@
 
 pub(crate) mod associated;
 mod collections;
+mod conversions;
 mod defaults;
+mod iterables;
 mod iterators;
+mod names;
 mod operators;
 mod primitives;
+mod requirements;
 mod shared;
 mod standard;
+mod values;
+mod views;
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::item::Impl;
@@ -18,6 +24,8 @@ use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
+
+use conversions::Library;
 
 use crate::SwiftCodegen;
 use crate::runtime::{MODULE, Runtime};
@@ -137,6 +145,9 @@ impl SwiftCodegen<'_> {
             {
                 self.build_hasher_witness(&proof.trait_ref.self_ty, proof, span)
             }
+            ProofSource::Standard if let Some(library) = Library::of(proof.trait_ref.trait_id) => {
+                self.library_witness(library, proof, span)
+            }
             ProofSource::Standard => {
                 let Some(witnessed) = Witnessed::of(proof.trait_ref.trait_id) else {
                     return self.unsupported(
@@ -195,13 +206,15 @@ impl SwiftCodegen<'_> {
                     ),
                 )
             }
-            // A trait object of the crate's is its own impl.
-            ProofSource::Vtable { .. } if matches!(proof.trait_ref.trait_id, TraitId::User(_)) => {
-                self.object_witness(proof, span)
-            }
-            ProofSource::Vtable { .. }
-            | ProofSource::TypeName(_)
-            | ProofSource::HandedTypeName(_) => {
+            // A trait object is its own impl, of its trait and of what its vtable formats.
+            ProofSource::Vtable { .. } => self.object_witness(proof, span),
+            // `PhantomData`'s `Debug` writes the name of the type it marks, which a type gives.
+            ProofSource::TypeName(name) => Some(
+                Runtime::PhantomData
+                    .ty(Vec::new())
+                    .member("Debug", vec![self.type_name_witness(name)]),
+            ),
+            ProofSource::HandedTypeName(_) => {
                 self.unsupported(Some(span), "an impl a generic item is handed")
             }
         }
@@ -224,7 +237,7 @@ impl SwiftCodegen<'_> {
             self.error(span, "rydshift: a trait impl the crate does not have");
             return None;
         };
-        let parameters = implementation.generics.params.len();
+        let parameters = crate::generics::type_params(&implementation.generics).count();
         let bounds = implementation
             .generics
             .bounds
