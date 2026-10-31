@@ -81,9 +81,11 @@ pub enum Declaration {
         name: String,
         members: Vec<Declaration>,
     },
-    /// `associatedtype name` of a protocol.
+    /// `associatedtype name: conforms where ..` of a protocol.
     AssociatedType {
         name: String,
+        conforms: Option<Type>,
+        requirements: Vec<Requirement>,
     },
     TypeAlias {
         name: String,

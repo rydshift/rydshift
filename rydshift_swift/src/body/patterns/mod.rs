@@ -1,7 +1,9 @@
 //! Patterns, matched against a place: what has to hold for one to match, and what it binds.
 
+mod alternatives;
 mod left;
 mod matching;
+mod slices;
 
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::operator::LogicalOp;
@@ -13,6 +15,8 @@ use super::Lowering;
 use super::adts::VariantOf;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement};
 use crate::types::changed_in_place;
+use alternatives::Alternative;
+use slices::Sliced;
 
 /// What matching a pattern asks of the place it is matched against, and binds once it holds.
 #[derive(Default)]
@@ -85,16 +89,15 @@ impl<'ir> Lowering<'ir, '_> {
                 self.pattern(pattern, place, ty, span, matched)
             }
             // What a shared reference refers to is the reference, and so is what a mutable one
-            // of an object of the runtime's does; a mutable one of anything else is a `MutRef`.
+            // of an object of the runtime's or of a slice does; a mutable one of anything else is
+            // a `MutRef`.
             Pattern::Deref {
                 pattern,
                 mutability,
                 pointee,
             } => {
                 let referred = match mutability {
-                    ReferenceMutability::Mutable if !changed_in_place(pointee) => {
-                        place.member("value")
-                    }
+                    ReferenceMutability::Mutable if !lends_itself(pointee) => place.member("value"),
                     ReferenceMutability::Mutable | ReferenceMutability::Shared => place,
                 };
                 self.pattern(pattern, referred, pointee, span, matched)
@@ -130,15 +133,15 @@ impl<'ir> Lowering<'ir, '_> {
                 for alternative in alternatives {
                     let mut inner = Matched::default();
                     self.pattern(alternative, place.clone(), ty, span, &mut inner)?;
-                    if !inner.bindings.is_empty() {
-                        return self
-                            .module
-                            .unsupported(Some(span), "an or-pattern that binds");
-                    }
-                    each.push(all(inner.conditions));
+                    each.push(Alternative {
+                        holds: all(inner.conditions),
+                        bindings: inner.bindings,
+                    });
                 }
+                self.alternatives_bound(alternatives, &each, span, matched)?;
                 if let Some(any) = each
                     .into_iter()
+                    .map(|alternative| alternative.holds)
                     .reduce(|left, right| infix("||", left, right))
                 {
                     matched.conditions.push(any);
@@ -185,7 +188,23 @@ impl<'ir> Lowering<'ir, '_> {
                 }
                 Some(())
             }
-            Pattern::Slice { .. } => self.module.unsupported(Some(span), "a slice pattern"),
+            Pattern::Slice {
+                kind,
+                prefix,
+                rest,
+                suffix,
+            } => self.slice_pattern(
+                Sliced {
+                    kind: *kind,
+                    prefix,
+                    rest: rest.as_ref(),
+                    suffix,
+                },
+                place,
+                ty,
+                span,
+                matched,
+            ),
             Pattern::Adt {
                 symbol,
                 variant,
@@ -212,7 +231,8 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// What `local` binds of `place` as `read` says: the value, which a shared reference is, or
-    /// by mutable reference the `MutRef` of the place, or the object of the runtime's it holds.
+    /// by mutable reference the `MutRef` of the place, or the object of the runtime's or the
+    /// `MutSlice` it holds.
     fn bound(
         &mut self,
         local: LocalId,
@@ -234,7 +254,7 @@ impl<'ir> Lowering<'ir, '_> {
                     );
                     return None;
                 };
-                if changed_in_place(pointee) {
+                if lends_itself(pointee) {
                     Some(place)
                 } else {
                     self.place_reference(place, pointee, span)
@@ -286,6 +306,12 @@ impl<'ir> Lowering<'ir, '_> {
     }
 }
 
+/// Whether a `&mut` of `pointee` is what it refers to: an object of the runtime's, which changes
+/// in place, or a slice, whose `MutSlice` is the place of its elements.
+pub(crate) fn lends_itself(pointee: &Type) -> bool {
+    changed_in_place(pointee) || matches!(pointee, Type::Slice(_))
+}
+
 /// Whether `expression` is a local, or a part of one, which a pattern moves parts out of while
 /// the rest stays the local's.
 pub(crate) fn is_local_place(expression: &Expression) -> bool {
@@ -298,7 +324,8 @@ pub(crate) fn is_local_place(expression: &Expression) -> bool {
 }
 
 /// Whether a local of `ty` binds a place to write it: a mutable reference of what is no object
-/// of the runtime's, which is its `MutRef`, where a `&mut` of an object is the object.
+/// of the runtime's, which is its `MutRef`, or of a slice, whose `MutSlice` a pattern lends only
+/// of a place, where a `&mut` of an object is the object.
 pub(crate) fn writes_through(ty: &Type) -> bool {
     matches!(ty, Type::Reference { mutable: true, pointee } if !changed_in_place(pointee))
 }

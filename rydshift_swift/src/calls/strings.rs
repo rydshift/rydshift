@@ -8,6 +8,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::indexing::TextSlice;
+use super::vecs::slice_bounds;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
@@ -104,6 +105,19 @@ impl<'ir> Lowering<'ir, '_> {
                 let text = receiver()?;
                 text.member("insertStr").call(values.collect()).tried()
             }
+            // A line is lent as the text of it.
+            StringFunction::Lines => receiver()?.member("lines").call(Vec::new()),
+            // The text of the range is given up at once, as its `char`s.
+            StringFunction::Drain => {
+                if !arguments
+                    .get(1)
+                    .is_some_and(|range| slice_bounds(&range.ty))
+                {
+                    return self.module.unsupported(Some(span), "a drain by this range");
+                }
+                let text = receiver()?;
+                text.member("drain").call(values.collect()).tried()
+            }
             StringFunction::Trim => receiver()?.member("trim").call(Vec::new()),
             StringFunction::TrimStart => receiver()?.member("trimStart").call(Vec::new()),
             StringFunction::TrimEnd => receiver()?.member("trimEnd").call(Vec::new()),
@@ -136,7 +150,6 @@ impl<'ir> Lowering<'ir, '_> {
             StringFunction::AsBytes
             | StringFunction::Split
             | StringFunction::SplitWhitespace
-            | StringFunction::Lines
             | StringFunction::TrimMatches
             | StringFunction::Replace
             | StringFunction::Repeat
@@ -145,7 +158,6 @@ impl<'ir> Lowering<'ir, '_> {
             | StringFunction::Index
             | StringFunction::Get
             | StringFunction::SplitOff
-            | StringFunction::Drain
             | StringFunction::TrimStartMatches
             | StringFunction::TrimEndMatches => {
                 return self.module.unsupported(

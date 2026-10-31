@@ -164,8 +164,11 @@ public struct RustDuration: Comparable, Sendable {
         public static func `default`() throws(Panic) -> RustDuration { .ZERO }
     }
 
-    /// `Add`, and `AddAssign`, which adds as it does.
-    public enum Add {
+    public enum Add: AddWitness {
+        public typealias Value = RustDuration
+        public typealias Rhs = RustDuration
+        public typealias Output = RustDuration
+
         public static func add(_ value: RustDuration, _ other: RustDuration) throws(Panic)
             -> RustDuration
         {
@@ -176,7 +179,11 @@ public struct RustDuration: Comparable, Sendable {
         }
     }
 
-    public enum Sub {
+    public enum Sub: SubWitness {
+        public typealias Value = RustDuration
+        public typealias Rhs = RustDuration
+        public typealias Output = RustDuration
+
         public static func sub(_ value: RustDuration, _ other: RustDuration) throws(Panic)
             -> RustDuration
         {
@@ -187,8 +194,12 @@ public struct RustDuration: Comparable, Sendable {
         }
     }
 
-    /// `Mul<u32>` of a duration, and `Mul<Duration>` of a `u32`, which multiplies the same.
-    public enum Mul {
+    /// `Mul<u32>`.
+    public enum Mul: MulWitness {
+        public typealias Value = RustDuration
+        public typealias Rhs = UInt32
+        public typealias Output = RustDuration
+
         public static func mul(_ value: RustDuration, _ scalar: UInt32) throws(Panic)
             -> RustDuration
         {
@@ -197,15 +208,27 @@ public struct RustDuration: Comparable, Sendable {
             }
             return product
         }
+    }
+
+    /// `Mul<Duration>` of a `u32`, which multiplies as `Mul<u32>` of the duration does.
+    public enum MulScalar: MulWitness {
+        public typealias Value = UInt32
+        public typealias Rhs = RustDuration
+        public typealias Output = RustDuration
 
         public static func mul(_ scalar: UInt32, _ value: RustDuration) throws(Panic)
             -> RustDuration
         {
-            try mul(value, scalar)
+            try Mul.mul(value, scalar)
         }
     }
 
-    public enum Div {
+    /// `Div<u32>`.
+    public enum Div: DivWitness {
+        public typealias Value = RustDuration
+        public typealias Rhs = UInt32
+        public typealias Output = RustDuration
+
         public static func div(_ value: RustDuration, _ scalar: UInt32) throws(Panic)
             -> RustDuration
         {
@@ -215,4 +238,10 @@ public struct RustDuration: Comparable, Sendable {
             return quotient
         }
     }
+
+    /// Each assigns what its operator gives, as Rust's impls do.
+    public typealias AddAssign = AddAssigning<Add>
+    public typealias SubAssign = SubAssigning<Sub>
+    public typealias MulAssign = MulAssigning<Mul>
+    public typealias DivAssign = DivAssigning<Div>
 }

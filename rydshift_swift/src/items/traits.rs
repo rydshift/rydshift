@@ -1,18 +1,54 @@
 //! A trait of the crate's is a protocol its impls' witnesses conform to: its `Value` is the
-//! trait's `Self`, and each method is a static requirement taking the receiver first. Its default
-//! methods are an extension of the protocol, in which the witness of the trait's own bound is
-//! `Self`, so a default method calls the methods of whichever impl it is the default of.
+//! trait's `Self`, and each method is a static requirement taking the receiver first. Each type
+//! parameter and associated type of the trait is an associated type of the protocol, beside the
+//! witness of each bound the trait or an associated type declares that is no marker
+//! (`witnesses/associated.rs`), and each associated constant is a static requirement that makes
+//! it. Its default methods and constants are an extension of the protocol, in which the witness of
+//! the trait's own bound is `Self`, so a default calls the methods of whichever impl it is the
+//! default of.
 
-use rydshift_ir::generics::Generics;
+use std::collections::BTreeSet;
+
+use rydshift_ir::generics::{GenericParamKind, Generics, ProjectionEquality, TraitRef};
 use rydshift_ir::host::HostProtocol;
 use rydshift_ir::host::swift::conformance::ConformanceKind;
-use rydshift_ir::item::{Trait, TraitMethod};
+use rydshift_ir::item::{AssociatedConstantDeclaration, Trait, TraitMethod};
+use rydshift_ir::symbol::SpanId;
 
 use super::{Member, Placed};
 use crate::SwiftCodegen;
 use crate::generics::{erased, own_bound};
 use crate::runtime::panic_type;
-use crate::swift::{Declaration, Function as SwiftFunction, Param};
+use crate::swift::{
+    Declaration, Function as SwiftFunction, Param, Relation, Requirement, Type as SwiftType,
+};
+use crate::types::parameter;
+use crate::witnesses::associated::{
+    associated_bound_member, associated_drop, bound_member, copied,
+};
+
+/// `associatedtype name where ..` of a protocol.
+fn associated_type(name: String, requirements: Vec<Requirement>) -> Declaration {
+    Declaration::AssociatedType {
+        name,
+        conforms: None,
+        requirements,
+    }
+}
+
+/// A static requirement `name` of a protocol, of `params`, giving `output`.
+fn static_requirement(name: String, params: Vec<Param>, output: SwiftType) -> Declaration {
+    Declaration::Function(SwiftFunction {
+        name,
+        is_static: true,
+        generics: Vec::new(),
+        params,
+        throws: Some(panic_type()),
+        output,
+        requirements: Vec::new(),
+        body: None,
+    })
+}
 
 impl<'ir> SwiftCodegen<'ir> {
     pub(crate) fn trait_protocol(&self, trait_item: &'ir Trait) -> Option<Vec<Placed>> {
@@ -21,41 +57,37 @@ impl<'ir> SwiftCodegen<'ir> {
             self.error_unplaced("rydshift: a trait with no place in the source");
             return None;
         };
-        if trait_item
-            .generics
-            .params
-            .iter()
-            .any(|param| !param.id.is_self)
-        {
-            return self.unsupported(span, "a generic trait");
-        }
-        if !trait_item.associated_types.is_empty() || !trait_item.associated_constants.is_empty() {
-            return self.unsupported(span, "a trait with associated types or constants");
-        }
-        if trait_item
-            .supertraits
-            .iter()
-            .any(|supertrait| self.witnessed(supertrait.trait_id))
-        {
-            return self.unsupported(span, "a trait with supertraits");
-        }
         let Some(own) = own_bound(trait_item) else {
             self.error(place, "rydshift: a trait without its bound of `Self`");
             return None;
         };
-        let Some(name) = self
-            .context
-            .krate
-            .symbols
-            .get(trait_item.symbol)
-            .map(|symbol| symbol.name.clone())
-        else {
+        let Some(name) = self.symbol_name(trait_item.symbol) else {
             self.error(place, "rydshift: a trait the symbol table does not name");
             return None;
         };
         // A trait that stands for a protocol of Swift's has only what makes an adapter, or
         // nothing where types conform to the protocol themselves.
         if let Some(HostProtocol::Swift(conformance)) = &trait_item.host {
+            if trait_item
+                .generics
+                .params
+                .iter()
+                .any(|param| !param.id.is_self)
+            {
+                return self.unsupported(span, "a generic trait");
+            }
+            if !trait_item.associated_types.is_empty()
+                || !trait_item.associated_constants.is_empty()
+            {
+                return self.unsupported(span, "a trait with associated types or constants");
+            }
+            if trait_item
+                .supertraits
+                .iter()
+                .any(|supertrait| self.witnessed(supertrait.trait_id))
+            {
+                return self.unsupported(span, "a trait with supertraits");
+            }
             return Some(match conformance.kind {
                 ConformanceKind::Adapter => vec![Placed::Member(self.adapter_protocol(
                     name,
@@ -65,11 +97,55 @@ impl<'ir> SwiftCodegen<'ir> {
                 ConformanceKind::Direct => Vec::new(),
             });
         }
-        let mut members = vec![Declaration::AssociatedType {
-            name: "Value".to_owned(),
-        }];
+        if trait_item
+            .generics
+            .params
+            .iter()
+            .any(|param| matches!(param.kind, GenericParamKind::Const(_)))
+        {
+            return self.unsupported(span, "a trait generic over constants");
+        }
+        // The protocol is generated where the trait's bounds are in scope, its own the witness
+        // that is `Self`.
+        let outer_bounds = self.bounds.replace(
+            trait_item
+                .generics
+                .bounds
+                .iter()
+                .cloned()
+                .enumerate()
+                .collect(),
+        );
+        let outer_erased = self.erased.replace(erased(&trait_item.generics));
+        let outer_own = self.self_bound.replace(Some(own));
+        let declared = self.protocol_declarations(trait_item, name, own, place);
+        self.bounds.replace(outer_bounds);
+        self.erased.replace(outer_erased);
+        self.self_bound.set(outer_own);
+        declared
+    }
+
+    /// The protocol of `trait_item`, named `name`, whose own bound is at `own`, and the extension
+    /// that holds its defaults.
+    fn protocol_declarations(
+        &self,
+        trait_item: &'ir Trait,
+        name: String,
+        own: usize,
+        place: SpanId,
+    ) -> Option<Vec<Placed>> {
+        let mut members = self.associated_declarations(trait_item, own, place)?;
         let mut defaults = Vec::new();
-        self.self_bound.set(Some(own));
+        for constant in &trait_item.associated_constants {
+            if let Some(requirement) = self.constant_requirement(constant, place) {
+                members.push(requirement);
+            }
+            if let Some(default) = &constant.default
+                && let Some(function) = self.associated_constant(default)
+            {
+                defaults.push(function);
+            }
+        }
         for method in &trait_item.methods {
             if let Some(requirement) = self.requirement(method, &trait_item.generics) {
                 members.push(requirement);
@@ -81,8 +157,8 @@ impl<'ir> SwiftCodegen<'ir> {
                 defaults.push(function);
             }
         }
-        self.self_bound.set(None);
         let mut placed = vec![Placed::Member(Declaration::Protocol { name, members })];
+        placed.extend(self.trait_object(trait_item));
         if !defaults.is_empty() {
             let Some(path) = self
                 .context
@@ -100,6 +176,158 @@ impl<'ir> SwiftCodegen<'ir> {
         Some(placed)
     }
 
+    /// The associated types of the protocol of `trait_item`: `Value`, which the trait's bounds by
+    /// protocols of Swift's constrain, each type parameter, each associated type with the
+    /// witnesses of its bounds and the requirement that drops a value of it, and the witness of
+    /// each of the trait's bounds but its own, at `own`.
+    fn associated_declarations(
+        &self,
+        trait_item: &'ir Trait,
+        own: usize,
+        place: SpanId,
+    ) -> Option<Vec<Declaration>> {
+        let mut value = Vec::new();
+        let mut types = Vec::new();
+        let mut drops = Vec::new();
+        let mut names = vec!["Value".to_owned()];
+        let defaulted = trait_item
+            .methods
+            .iter()
+            .any(|method| method.default.is_some())
+            || trait_item
+                .associated_constants
+                .iter()
+                .any(|constant| constant.default.is_some());
+        for param in trait_item
+            .generics
+            .params
+            .iter()
+            .filter(|param| !param.id.is_self)
+        {
+            if self.is_erased(&param.id) {
+                return self
+                    .unsupported(Some(place), "a trait generic over a type a closure meets");
+            }
+            // A default is handed nothing that drops a value of a type parameter of its trait's.
+            if defaulted && param.may_need_drop {
+                return self.unsupported(
+                    Some(place),
+                    "a generic trait whose defaults may drop a value of its type parameter",
+                );
+            }
+            names.push(parameter(&param.id));
+            types.push(associated_type(parameter(&param.id), Vec::new()));
+        }
+        for declaration in &trait_item.associated_types {
+            let Some(name) = self.associated_name(&declaration.id) else {
+                self.error(
+                    place,
+                    "rydshift: an associated type the symbol table does not name",
+                );
+                return None;
+            };
+            if declaration.default.is_some() {
+                return self.unsupported(Some(place), "an associated type with a default");
+            }
+            let mut requirements = Vec::new();
+            let mut witnesses = Vec::new();
+            for (position, bound) in declaration.bounds.iter().enumerate() {
+                if let Some(protocol) = self.direct_protocol(bound.trait_id) {
+                    requirements.push(Requirement {
+                        left: SwiftType::named(&name, &[]),
+                        relation: Relation::Conforms,
+                        right: self.framework_type(protocol, Some(place))?,
+                    });
+                } else if self.witnessed(bound.trait_id) {
+                    let member = associated_bound_member(&name, position);
+                    names.push(member.clone());
+                    witnesses.push(self.bound_declaration(member, bound, &[], place)?);
+                }
+            }
+            names.push(name.clone());
+            types.push(associated_type(name.clone(), requirements));
+            types.extend(witnesses);
+            if !copied(declaration) {
+                drops.push(static_requirement(
+                    associated_drop(&name),
+                    vec![Param {
+                        label: None,
+                        name: "param0".to_owned(),
+                        ty: SwiftType::named(&name, &[]),
+                        inout: false,
+                    }],
+                    SwiftType::unit(),
+                ));
+            }
+        }
+        for (position, bound) in trait_item.generics.bounds.iter().enumerate() {
+            if position == own {
+                continue;
+            }
+            if let Some(protocol) = self.direct_protocol(bound.trait_id) {
+                value.push(Requirement {
+                    left: self.swift_type(&bound.self_ty, Some(place))?,
+                    relation: Relation::Conforms,
+                    right: self.framework_type(protocol, Some(place))?,
+                });
+            } else if self.witnessed(bound.trait_id) {
+                let member = bound_member(position);
+                names.push(member.clone());
+                types.push(self.bound_declaration(
+                    member,
+                    bound,
+                    &trait_item.generics.projections,
+                    place,
+                )?);
+            }
+        }
+        let mut seen = BTreeSet::new();
+        if !names.iter().all(|name| seen.insert(name.as_str())) {
+            return self.unsupported(
+                Some(place),
+                "a trait with a type parameter or an associated type named as its protocol names its own",
+            );
+        }
+        let mut declarations = vec![associated_type("Value".to_owned(), value)];
+        declarations.extend(types);
+        declarations.extend(drops);
+        Some(declarations)
+    }
+
+    /// `associatedtype member`, the witness of `bound`, with what `projections` fix of it.
+    fn bound_declaration(
+        &self,
+        member: String,
+        bound: &TraitRef,
+        projections: &[ProjectionEquality],
+        place: SpanId,
+    ) -> Option<Declaration> {
+        let witness = SwiftType::named(&member, &[]);
+        Some(Declaration::AssociatedType {
+            conforms: Some(self.witness_protocol(bound.trait_id, place)?),
+            requirements: self.bound_requirements(&witness, bound, projections, place)?,
+            name: member,
+        })
+    }
+
+    /// The static requirement that makes the associated constant `constant`.
+    fn constant_requirement(
+        &self,
+        constant: &'ir AssociatedConstantDeclaration,
+        place: SpanId,
+    ) -> Option<Declaration> {
+        let span = self.symbol_span(constant.symbol).unwrap_or(place);
+        let Some(name) = self.symbol_name(constant.symbol) else {
+            self.error(span, "rydshift: a constant the symbol table does not name");
+            return None;
+        };
+        Some(static_requirement(
+            name,
+            Vec::new(),
+            self.swift_type(&constant.ty, Some(span))?,
+        ))
+    }
+
     /// The requirement of the trait's protocol `method` is: generic at the method's own type
     /// parameters and the witnesses of its bounds, numbered after the trait's as a default
     /// method numbers them, so an impl's method and the default both meet it.
@@ -107,8 +335,17 @@ impl<'ir> SwiftCodegen<'ir> {
         let mut functions = erased(parent);
         functions.extend(erased(&method.generics));
         let previous = self.erased.replace(functions);
+        let bounds = parent
+            .bounds
+            .iter()
+            .chain(&method.generics.bounds)
+            .cloned()
+            .enumerate()
+            .collect();
+        let outer = self.bounds.replace(bounds);
         let declared = self.declared_requirement(method, parent);
         self.erased.replace(previous);
+        self.bounds.replace(outer);
         declared
     }
 
@@ -124,13 +361,7 @@ impl<'ir> SwiftCodegen<'ir> {
         };
         let mut witnesses = self.type_parameters(&method.generics);
         self.bound_witnesses(&method.generics, parent.bounds.len(), place, &mut witnesses)?;
-        let Some(name) = self
-            .context
-            .krate
-            .symbols
-            .get(method.symbol)
-            .map(|symbol| symbol.name.clone())
-        else {
+        let Some(name) = self.symbol_name(method.symbol) else {
             self.error_unplaced("rydshift: a method the symbol table does not name");
             return None;
         };

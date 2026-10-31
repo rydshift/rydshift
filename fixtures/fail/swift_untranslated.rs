@@ -1,6 +1,6 @@
 //@ backend: swift
 // What the Swift back end does not translate is an error at it.
-pub fn cleared(_values: &mut [i32]) {} //~ ERROR rydshift: the Swift back end does not translate a mutable slice
+pub struct Scaled<const FACTOR: i8>; //~ ERROR rydshift: the Swift back end does not translate a type with a const parameter
 
 pub struct Noisy;
 

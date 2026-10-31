@@ -21,16 +21,12 @@ public enum Slices<T> {
     public static func range(_ slice: ArraySlice<T>, _ start: Swift.UInt, _ end: Swift.UInt)
         throws(Panic) -> ArraySlice<T>
     {
-        let length = Swift.UInt(slice.count)
-        guard start <= end, end <= length else { try failed(start, end, length) }
-        return part(slice, start, end)
+        part(slice, try SliceRange.range(start, end, slice.count))
     }
 
     /// `&slice[start..]`.
     public static func from(_ slice: ArraySlice<T>, _ start: Swift.UInt) throws(Panic) -> ArraySlice<T> {
-        let length = Swift.UInt(slice.count)
-        guard start <= length else { try failed(start, length, length) }
-        return part(slice, start, length)
+        part(slice, try SliceRange.from(start, slice.count))
     }
 
     /// `&slice[..end]`.
@@ -38,31 +34,48 @@ public enum Slices<T> {
         try range(slice, 0, end)
     }
 
-    /// `&slice[start..=end]`: the end is past the last position only below the length.
+    /// `&slice[start..=end]`.
     public static func through(_ slice: ArraySlice<T>, _ start: Swift.UInt, _ end: Swift.UInt)
         throws(Panic) -> ArraySlice<T>
     {
-        let length = Swift.UInt(slice.count)
-        if end < length && start <= end + 1 { return part(slice, start, end + 1) }
-        try failed(start, end, length)
+        part(slice, try SliceRange.inclusive(start, end, false, slice.count))
     }
 
-    static func part(_ slice: ArraySlice<T>, _ start: Swift.UInt, _ end: Swift.UInt) -> ArraySlice<T> {
-        slice[(slice.startIndex + Swift.Int(start))..<(slice.startIndex + Swift.Int(end))]
+    /// `&slice[range]`, of a range held as a value.
+    public static func within(_ slice: ArraySlice<T>, _ range: RustRange<Swift.UInt>) throws(Panic)
+        -> ArraySlice<T>
+    {
+        try Slices.range(slice, range.start, range.end)
     }
 
-    /// `slice_index_fail`: why `start..end` does not index a slice of `length`.
-    static func failed(_ start: Swift.UInt, _ end: Swift.UInt, _ length: Swift.UInt) throws(Panic) -> Never {
-        if start > length {
-            try Panics.raise("range start index \(start) out of range for slice of length \(length)")
-        }
-        if end > length {
-            try Panics.raise("range end index \(end) out of range for slice of length \(length)")
-        }
-        if start > end {
-            try Panics.raise("slice index starts at \(start) but ends at \(end)")
-        }
-        try Panics.raise("range end index \(end) out of range for slice of length \(length)")
+    /// `&slice[range]`, of an inclusive range held as a value, which names nothing once spent.
+    public static func inclusive(_ slice: ArraySlice<T>, _ range: RustRangeInclusive<Swift.UInt>)
+        throws(Panic) -> ArraySlice<T>
+    {
+        part(slice, try SliceRange.inclusive(range.start, range.end, range.exhausted, slice.count))
+    }
+
+    /// `&slice[(start, end)]`, of a pair of `Bound`s.
+    public static func bounded(_ slice: ArraySlice<T>, _ start: Bound<Swift.UInt>, _ end: Bound<Swift.UInt>)
+        throws(Panic) -> ArraySlice<T>
+    {
+        part(slice, try SliceRange.bounded(start, end, slice.count))
+    }
+
+    /// What the rest of a slice pattern borrows: the elements past the first `prefix` and before
+    /// the last `suffix`, which the pattern has checked there are.
+    public static func rest(_ slice: ArraySlice<T>, _ prefix: Swift.Int, _ suffix: Swift.Int) -> ArraySlice<T> {
+        part(slice, prefix..<(slice.count - suffix))
+    }
+
+    /// The rest of a slice pattern of a mutable slice, borrowed to read.
+    public static func rest(_ slice: MutSlice<T>, _ prefix: Swift.Int, _ suffix: Swift.Int) -> ArraySlice<T> {
+        rest(slice.shared, prefix, suffix)
+    }
+
+    /// The elements at `bounds`, positions counted from where `slice` begins.
+    static func part(_ slice: ArraySlice<T>, _ bounds: Swift.Range<Swift.Int>) -> ArraySlice<T> {
+        slice[(slice.startIndex + bounds.lowerBound)..<(slice.startIndex + bounds.upperBound)]
     }
 
     /// `slice.contains(needle)`: whether an element is equal to it, each compared as the

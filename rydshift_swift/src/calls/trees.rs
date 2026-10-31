@@ -1,5 +1,6 @@
 //! `BTreeMap`, `BTreeSet` and `BinaryHeap`: each is made with how its elements compare, and
-//! each method is the runtime's.
+//! each method is the runtime's. A tree is made with the drops of what it holds, which its
+//! methods drop it by; a heap's method that drops its values is handed their drop.
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
@@ -101,6 +102,13 @@ impl<'ir> Lowering<'ir, '_> {
             Some(_) | None => &[],
         };
         let objects = ordered == Ordered::Map && parts.get(1).is_some_and(changed_in_place);
+        // The drop of a heap's values, where they have glue, which the method is handed last.
+        let element_drop = |lowering: &Self| -> Option<Vec<SwiftExpression>> {
+            match parts.first() {
+                Some(element) => Some(lowering.glue_drop(element, span)?.into_iter().collect()),
+                None => Some(Vec::new()),
+            }
+        };
         let called =
             |name: &str, handed: Vec<SwiftExpression>| receiver.clone().member(name).call(handed);
         let keyed = |lowering: &Self, value: Option<SwiftExpression>| {
@@ -116,7 +124,9 @@ impl<'ir> Lowering<'ir, '_> {
             (Ordered::Map | Ordered::Set, CollectionOperation::Clear) => {
                 called("clear", Vec::new()).tried()
             }
-            (Ordered::Heap, CollectionOperation::Clear) => called("clear", Vec::new()),
+            (Ordered::Heap, CollectionOperation::Clear) => {
+                called("clear", element_drop(self)?).tried()
+            }
             (Ordered::Map | Ordered::Set | Ordered::Heap, CollectionOperation::Iter) => {
                 called("iter", Vec::new())
             }
@@ -159,8 +169,13 @@ impl<'ir> Lowering<'ir, '_> {
                 values.collect(),
             )
             .tried(),
-            (Ordered::Set | Ordered::Heap, CollectionOperation::Retain) => {
+            (Ordered::Set, CollectionOperation::Retain) => {
                 called("retain", values.collect()).tried()
+            }
+            (Ordered::Heap, CollectionOperation::Retain) => {
+                let mut handed: Vec<SwiftExpression> = values.collect();
+                handed.extend(element_drop(self)?);
+                called("retain", handed).tried()
             }
             (Ordered::Map | Ordered::Set | Ordered::Heap, CollectionOperation::Extend) => {
                 let (Some(iterable), Some(value)) = (arguments.get(1), values.next()) else {
@@ -209,11 +224,17 @@ impl<'ir> Lowering<'ir, '_> {
                 called("isDisjoint", values.collect()).tried()
             }
             (Ordered::Heap, CollectionOperation::Push) => called("push", values.collect()).tried(),
-            (Ordered::Heap, CollectionOperation::Pop) => called("pop", Vec::new()).tried(),
+            (Ordered::Heap, CollectionOperation::Pop) => called("pop", element_drop(self)?).tried(),
             (Ordered::Heap, CollectionOperation::Peek) => called("peek", Vec::new()),
-            (Ordered::Heap, CollectionOperation::Drain) => called("drain", Vec::new()),
+            (Ordered::Heap, CollectionOperation::Drain) => match parts.first() {
+                Some(element) => {
+                    self.module
+                        .items_dropped(called("drain", Vec::new()), element, span)?
+                }
+                None => called("drain", Vec::new()),
+            },
             (Ordered::Heap, CollectionOperation::IntoSortedVec) => {
-                called("intoSortedVec", Vec::new()).tried()
+                called("intoSortedVec", element_drop(self)?).tried()
             }
             (Ordered::Heap, CollectionOperation::IntoVec) => called("intoVec", Vec::new()),
             (
@@ -321,7 +342,30 @@ impl<'ir> Lowering<'ir, '_> {
                 let iterator = self.iterator_of(receiver, iterable, &call.proofs, span)?;
                 self.gathered_collection(iterator, output, &call.proofs, call.layouts, span)?
             }
-            CollectionFunction::IntoIter(_) => receiver.member("intoIter").call(Vec::new()),
+            // A tree's iterator drops what it holds with the tree's drops; a heap's is handed
+            // the drop of its values.
+            CollectionFunction::IntoIter(kind) => {
+                let given_up = receiver.member("intoIter").call(Vec::new());
+                match (
+                    kind,
+                    arguments.first().map(|heap| heap.ty.peel_references()),
+                ) {
+                    (CollectionKind::BinaryHeap, Some(Type::Std(_, parts)))
+                        if let Some(element) = parts.first() =>
+                    {
+                        self.module.items_dropped(given_up, element, span)?
+                    }
+                    (
+                        CollectionKind::BinaryHeap
+                        | CollectionKind::BTreeMap
+                        | CollectionKind::BTreeSet
+                        | CollectionKind::HashMap
+                        | CollectionKind::HashSet
+                        | CollectionKind::VecDeque,
+                        Some(_) | None,
+                    ) => given_up,
+                }
+            }
             CollectionFunction::Index(_) => {
                 let parts = match arguments.first().map(|map| map.ty.peel_references()) {
                     Some(Type::Std(_, parts)) => parts.as_slice(),

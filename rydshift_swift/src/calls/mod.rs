@@ -219,10 +219,46 @@ fn drops_given_up(item: StdItem) -> bool {
                 | CollectionOperation::Retain
                 | CollectionOperation::Drain
                 | CollectionOperation::Reserve,
+        }) | StdItem::CollectionMethod(CollectionCall {
+            kind: CollectionKind::BTreeMap | CollectionKind::BTreeSet,
+            operation: CollectionOperation::Insert
+                | CollectionOperation::Remove
+                | CollectionOperation::Entry
+                | CollectionOperation::Extend
+                | CollectionOperation::Clear
+                | CollectionOperation::Retain
+                | CollectionOperation::Append,
+        }) | StdItem::CollectionMethod(CollectionCall {
+            kind: CollectionKind::VecDeque,
+            operation: CollectionOperation::Clear
+                | CollectionOperation::Retain
+                | CollectionOperation::Truncate,
+        }) | StdItem::CollectionMethod(CollectionCall {
+            kind: CollectionKind::BinaryHeap,
+            operation: CollectionOperation::Clear | CollectionOperation::Retain,
         }) | StdItem::Collection(
-            CollectionFunction::OrInsert(CollectionKind::HashMap)
-                | CollectionFunction::Collect(CollectionKind::HashMap | CollectionKind::HashSet)
-                | CollectionFunction::From(CollectionKind::HashMap | CollectionKind::HashSet)
+            CollectionFunction::OrInsert(CollectionKind::HashMap | CollectionKind::BTreeMap)
+                | CollectionFunction::Collect(
+                    CollectionKind::HashMap
+                        | CollectionKind::HashSet
+                        | CollectionKind::BTreeMap
+                        | CollectionKind::BTreeSet
+                        | CollectionKind::VecDeque
+                        | CollectionKind::BinaryHeap
+                )
+                | CollectionFunction::From(
+                    CollectionKind::HashMap
+                        | CollectionKind::HashSet
+                        | CollectionKind::BTreeMap
+                        | CollectionKind::BTreeSet
+                        | CollectionKind::BinaryHeap
+                )
+                | CollectionFunction::IntoIter(
+                    CollectionKind::BTreeMap
+                        | CollectionKind::BTreeSet
+                        | CollectionKind::VecDeque
+                        | CollectionKind::BinaryHeap
+                )
         ) | StdItem::OptionResult(
             OptionResultFunction::ResultUnwrap
                 | OptionResultFunction::ResultExpect

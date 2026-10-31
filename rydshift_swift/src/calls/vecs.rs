@@ -2,14 +2,26 @@
 
 use rydshift_ir::call::{Call, TraitId};
 use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::collection::CollectionKind;
+use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
 use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{IntType, Type};
 
 use crate::body::Lowering;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
+
+/// Whether a value of `ty` is a range of `usize` the runtime's `SliceBounds` reads, as a `drain`
+/// takes one: `start..end`, `start..=end` or `start..`.
+pub(super) fn slice_bounds(ty: &Type) -> bool {
+    matches!(
+        ty,
+        Type::Std(StdType::Range | StdType::RangeInclusive | StdType::RangeFrom, bounds)
+            if matches!(bounds.as_slice(), [Type::Int(IntType::Usize)])
+    )
+}
 
 impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn vec_call(
@@ -17,10 +29,22 @@ impl<'ir> Lowering<'ir, '_> {
         function: VecFunction,
         call: &'ir Call,
         arguments: &'ir [Expression],
-        ty: &Type,
+        ty: &'ir Type,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        // `Extend::extend` of a collection is the collection's.
+        if function == VecFunction::Extend
+            && let Some(kind) = arguments
+                .first()
+                .and_then(|receiver| CollectionKind::of(&receiver.ty))
+        {
+            let method = CollectionCall {
+                kind,
+                operation: CollectionOperation::Extend,
+            };
+            return self.collection_method(method, call, arguments, ty, span, out);
+        }
         let made = |lowering: &mut Self| -> Option<SwiftExpression> {
             Some(SwiftExpression::TypeName(lowering.ty(ty, span)?))
         };
@@ -196,11 +220,58 @@ impl<'ir> Lowering<'ir, '_> {
                 let vector = receiver()?;
                 vector.member("retain").call(values.collect()).tried()
             }
+            // A vector extended by what it is handed, made an iterator, which it drops once done.
+            VecFunction::Extend => {
+                let is_vector = arguments.first().is_some_and(|receiver| {
+                    matches!(receiver.ty.peel_references(), Type::Std(StdType::Vec, _))
+                });
+                if !is_vector {
+                    return self
+                        .module
+                        .unsupported(Some(span), "the standard library's `Extend` of this type");
+                }
+                let vector = receiver()?;
+                let (Some(iterable), Some(value)) = (arguments.get(1), values.next()) else {
+                    self.module
+                        .error(span, "rydshift: an `extend` without what it extends by");
+                    return None;
+                };
+                let iterator = self.iterator_of(value, &iterable.ty, &call.proofs, span)?;
+                vector.member("extend").call(vec![iterator]).tried()
+            }
+            // The vector gives up the elements of the range at once.
+            VecFunction::Drain => {
+                let element = match arguments.first().map(|vector| vector.ty.peel_references()) {
+                    Some(Type::Std(StdType::Vec, elements)) => elements.first(),
+                    Some(_) | None => None,
+                };
+                let (Some(element), Some(range)) = (element, arguments.get(1)) else {
+                    return self.module.unsupported(Some(span), "a drain of this type");
+                };
+                if !slice_bounds(&range.ty) {
+                    return self.module.unsupported(Some(span), "a drain by this range");
+                }
+                let vector = receiver()?;
+                let drained = vector.member("drain").call(values.collect()).tried();
+                self.module.items_dropped(drained, element, span)?
+            }
+            // A clone of each element, pushed in order.
+            VecFunction::ExtendFromSlice => {
+                let Some(proof) = call.proofs.first() else {
+                    self.module.error(
+                        span,
+                        "rydshift: `extend_from_slice` without the `Clone` it clones by",
+                    );
+                    return None;
+                };
+                let witness = self.module.witness_type(proof, span)?;
+                let vector = receiver()?;
+                let mut handed: Vec<SwiftExpression> = values.collect();
+                handed.push(SwiftExpression::Metatype(witness));
+                vector.member("extendFromSlice").call(handed).tried()
+            }
             VecFunction::SwapRemove
-            | VecFunction::Drain
             | VecFunction::Splice
-            | VecFunction::Extend
-            | VecFunction::ExtendFromSlice
             | VecFunction::SplitOff
             | VecFunction::Resize
             | VecFunction::ResizeWith

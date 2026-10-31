@@ -1,4 +1,5 @@
-//! `VecDeque`: each method the runtime's.
+//! `VecDeque`: each method the runtime's. One that drops elements is handed their drop, where
+//! they have glue.
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
@@ -8,15 +9,16 @@ use rydshift_ir::std_item::collection_method::CollectionOperation;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::vecs::slice_bounds;
 use crate::body::Lowering;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
 
-/// Whether the deque `receiver` is of holds objects, which a `&mut` of is the object.
-fn holds_objects(receiver: Option<&Expression>) -> bool {
+/// The type of what the deque `receiver` is of holds.
+fn element_of(receiver: Option<&Expression>) -> Option<&Type> {
     match receiver.map(|deque| deque.ty.peel_references()) {
-        Some(Type::Std(StdType::VecDeque, parts)) => parts.first().is_some_and(changed_in_place),
-        Some(_) | None => false,
+        Some(Type::Std(StdType::VecDeque, parts)) => parts.first(),
+        Some(_) | None => None,
     }
 }
 
@@ -49,9 +51,19 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        let objects = holds_objects(arguments.first());
+        let element = element_of(arguments.first());
+        // A `&mut` of an element that is an object is the object.
+        let objects = element.is_some_and(changed_in_place);
         let called =
             |name: &str, handed: Vec<SwiftExpression>| receiver.clone().member(name).call(handed);
+        // What a method that drops elements is handed after its arguments: their drop.
+        let dropping =
+            |lowering: &Self, mut handed: Vec<SwiftExpression>| -> Option<Vec<SwiftExpression>> {
+                if let Some(element) = element {
+                    handed.extend(lowering.glue_drop(element, span)?);
+                }
+                Some(handed)
+            };
         Some(match operation {
             CollectionOperation::Len => receiver.member("len"),
             CollectionOperation::IsEmpty => receiver.member("isEmpty"),
@@ -69,9 +81,25 @@ impl<'ir> Lowering<'ir, '_> {
             CollectionOperation::IterMut => {
                 called(if objects { "iter" } else { "iterMut" }, Vec::new())
             }
-            CollectionOperation::Clear => called("clear", Vec::new()),
-            CollectionOperation::Truncate => called("truncate", values.collect()),
-            CollectionOperation::Retain => called("retain", values.collect()).tried(),
+            CollectionOperation::Clear => called("clear", dropping(self, Vec::new())?).tried(),
+            CollectionOperation::Truncate => {
+                called("truncate", dropping(self, values.collect())?).tried()
+            }
+            CollectionOperation::Retain => {
+                called("retain", dropping(self, values.collect())?).tried()
+            }
+            // The deque gives up the elements of the range at once.
+            CollectionOperation::Drain => {
+                let range = arguments.get(1).map(|range| &range.ty);
+                if !range.is_some_and(slice_bounds) {
+                    return self.module.unsupported(Some(span), "a drain by this range");
+                }
+                let drained = called("drain", values.collect()).tried();
+                match element {
+                    Some(element) => self.module.items_dropped(drained, element, span)?,
+                    None => drained,
+                }
+            }
             CollectionOperation::SplitOff => called("splitOff", values.collect()).tried(),
             CollectionOperation::Append => called("append", values.collect()),
             CollectionOperation::RotateLeft => called("rotateLeft", values.collect()).tried(),
@@ -115,7 +143,6 @@ impl<'ir> Lowering<'ir, '_> {
             | CollectionOperation::Keys
             | CollectionOperation::Values
             | CollectionOperation::ValuesMut
-            | CollectionOperation::Drain
             | CollectionOperation::Entry
             | CollectionOperation::Union
             | CollectionOperation::Intersection
@@ -168,7 +195,13 @@ impl<'ir> Lowering<'ir, '_> {
                 let iterator = self.iterator_of(receiver, iterable, &call.proofs, span)?;
                 self.gathered_collection(iterator, output, &call.proofs, call.layouts, span)?
             }
-            CollectionFunction::IntoIter(_) => receiver.member("intoIter").call(Vec::new()),
+            CollectionFunction::IntoIter(_) => {
+                let given_up = receiver.member("intoIter").call(Vec::new());
+                match element_of(arguments.first()) {
+                    Some(element) => self.module.items_dropped(given_up, element, span)?,
+                    None => given_up,
+                }
+            }
             CollectionFunction::Index(_) => receiver.member("index").call(values.collect()).tried(),
             CollectionFunction::OrInsert(_)
             | CollectionFunction::AndModify(_)

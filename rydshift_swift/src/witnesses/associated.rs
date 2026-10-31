@@ -1,0 +1,438 @@
+//! What a trait's protocol declares beside its methods, and how generic code reaches it. Each
+//! type parameter and associated type of the trait is an associated type of the protocol, and so
+//! is the witness of each bound the trait or one of its associated types declares that is no
+//! marker, which each impl's witness names: a bound's supertrait is reached through the witness
+//! of the bound, as `Witness0.Bound2`.
+
+use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::generics::{GenericParamKind, ProjectionEquality, TraitRef};
+use rydshift_ir::item::{AssociatedTypeDeclaration, Trait};
+use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::symbol::{SpanId, SymbolId};
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+
+use crate::SwiftCodegen;
+use crate::drops::Glue;
+use crate::generics::witness_parameter;
+use crate::swift::{Expression, Relation, Requirement, Statement, Type as SwiftType};
+use crate::types::parameter;
+
+/// The associated type of a trait's protocol that is the witness of its bound at `index`.
+pub(crate) fn bound_member(index: usize) -> String {
+    format!("Bound{index}")
+}
+
+/// The associated type of a trait's protocol that is the witness of the bound at `index` of its
+/// associated type `name`.
+pub(crate) fn associated_bound_member(name: &str, index: usize) -> String {
+    format!("{name}Bound{index}")
+}
+
+/// The requirement of a trait's protocol that drops a value of its associated type `name`.
+pub(crate) fn associated_drop(name: &str) -> String {
+    format!("_drop{name}")
+}
+
+/// Whether the trait holds every value of the associated type `declaration` to `Copy`, which has
+/// no glue to run.
+pub(crate) fn copied(declaration: &AssociatedTypeDeclaration) -> bool {
+    declaration
+        .bounds
+        .iter()
+        .any(|bound| bound.trait_id == TraitId::Std(StdTrait::Copy))
+}
+
+impl<'ir> SwiftCodegen<'ir> {
+    /// The name the crate gives `symbol`.
+    pub(crate) fn symbol_name(&self, symbol: SymbolId) -> Option<String> {
+        self.context
+            .krate
+            .symbols
+            .get(symbol)
+            .map(|declared| declared.name.clone())
+    }
+
+    /// The name of the associated type `id` in its trait's protocol.
+    pub(crate) fn associated_name(&self, id: &AssociatedTypeId) -> Option<String> {
+        match id {
+            AssociatedTypeId::Std(StdAssociatedType::Item) => Some("Item".to_owned()),
+            AssociatedTypeId::Std(StdAssociatedType::Output) => Some("Output".to_owned()),
+            AssociatedTypeId::Std(
+                StdAssociatedType::Err
+                | StdAssociatedType::Error
+                | StdAssociatedType::Hasher
+                | StdAssociatedType::IntoIter
+                | StdAssociatedType::Owned
+                | StdAssociatedType::Target,
+            ) => None,
+            AssociatedTypeId::User(symbol) => self.symbol_name(*symbol),
+        }
+    }
+
+    /// The declaration of the associated type `id` of the crate's trait `trait_id`.
+    fn associated_declaration(
+        &self,
+        trait_id: TraitId,
+        id: &AssociatedTypeId,
+    ) -> Option<&'ir AssociatedTypeDeclaration> {
+        let TraitId::User(symbol) = trait_id else {
+            return None;
+        };
+        self.context
+            .index
+            .trait_item(symbol)?
+            .associated_types
+            .iter()
+            .find(|declared| declared.id == *id)
+    }
+
+    /// The trait whose protocol is being generated: the trait of the bound of `Self`, while its
+    /// requirements or its defaults are.
+    fn trait_in_scope(&self) -> Option<&'ir Trait> {
+        let own = self.self_bound.get()?;
+        let trait_id = self
+            .bounds
+            .borrow()
+            .iter()
+            .find(|(index, _)| *index == own)
+            .map(|(_, bound)| bound.trait_id)?;
+        match trait_id {
+            TraitId::User(symbol) => self.context.index.trait_item(symbol),
+            TraitId::Std(_) => None,
+        }
+    }
+
+    /// The witness of the bound at `index` of the item being generated. In a trait's protocol its
+    /// own is `Self`, and each other the trait declares the associated type that witnesses it.
+    fn bound_witness(&self, index: usize) -> SwiftType {
+        if self.self_bound.get() == Some(index) {
+            return SwiftType::Conforming;
+        }
+        if self
+            .trait_in_scope()
+            .is_some_and(|trait_item| index < trait_item.generics.bounds.len())
+        {
+            return SwiftType::Conforming.member(&bound_member(index), Vec::new());
+        }
+        SwiftType::Named {
+            path: vec![witness_parameter(index)],
+            arguments: Vec::new(),
+        }
+    }
+
+    /// The witness a bound of the item being generated hands on, at `index`, through
+    /// `supertraits`.
+    pub(crate) fn enclosing_witness(
+        &self,
+        index: usize,
+        supertraits: &[TraitId],
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let witness = self.bound_witness(index);
+        if supertraits.is_empty() {
+            return Some(witness);
+        }
+        let from = self
+            .bounds
+            .borrow()
+            .iter()
+            .find(|(position, _)| *position == index)
+            .map(|(_, bound)| bound.trait_id);
+        let Some(from) = from else {
+            self.error(
+                span,
+                "rydshift: a proof by a bound the item does not declare",
+            );
+            return None;
+        };
+        self.through_supertraits(witness, from, supertraits, span)
+    }
+
+    /// The witness a bound declared on the associated type `associated` of the trait `source`
+    /// proves hands on, the bound at `bound_index`, through `supertraits`.
+    pub(crate) fn associated_bound_witness(
+        &self,
+        source: &Proof,
+        associated: &AssociatedTypeId,
+        bound_index: usize,
+        supertraits: &[TraitId],
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let (Some(declaration), Some(name)) = (
+            self.associated_declaration(source.trait_ref.trait_id, associated),
+            self.associated_name(associated),
+        ) else {
+            return self.unsupported(
+                Some(span),
+                "the bound of an associated type of the standard library's",
+            );
+        };
+        let Some(bound) = declaration.bounds.get(bound_index) else {
+            self.error(
+                span,
+                "rydshift: a proof by a bound its associated type does not declare",
+            );
+            return None;
+        };
+        let witness = self
+            .witness_type(source, span)?
+            .member(&associated_bound_member(&name, bound_index), Vec::new());
+        self.through_supertraits(witness, bound.trait_id, supertraits, span)
+    }
+
+    /// The witness of the supertrait `steps` reach from `witness`, a witness of `from`: each step
+    /// is the associated type the protocol of the trait before it names for the supertrait.
+    fn through_supertraits(
+        &self,
+        mut witness: SwiftType,
+        from: TraitId,
+        steps: &[TraitId],
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let mut current = from;
+        let mut remaining = steps;
+        while let Some((step, rest)) = remaining.split_first() {
+            let TraitId::User(symbol) = current else {
+                return self.unsupported(
+                    Some(span),
+                    "the impl of a supertrait of a trait of the standard library's that a bound hands on",
+                );
+            };
+            let Some(trait_item) = self.context.index.trait_item(symbol) else {
+                self.error(span, "rydshift: a bound by a trait the crate does not have");
+                return None;
+            };
+            // Beside a bound by a trait of the standard library's, a trait is bound by each of its
+            // supertraits that is witnessed, which coherence makes the impl the steps reach.
+            let standard = |trait_id: &TraitId| matches!(trait_id, TraitId::Std(_));
+            let (target, after): (&TraitId, &[TraitId]) =
+                if standard(step) && rest.iter().all(standard) {
+                    (rest.last().unwrap_or(step), &[])
+                } else {
+                    (step, rest)
+                };
+            let held: Vec<usize> = trait_item
+                .generics
+                .bounds
+                .iter()
+                .enumerate()
+                .filter(|(_, bound)| {
+                    bound.trait_id == *target
+                        && matches!(&bound.self_ty, Type::Parameter(id) if id.is_self)
+                })
+                .map(|(position, _)| position)
+                .collect();
+            let position = match held.as_slice() {
+                [position] => *position,
+                [] => {
+                    self.error(span, "rydshift: a supertrait its trait is not bound by");
+                    return None;
+                }
+                [_, _, ..] => {
+                    return self.unsupported(
+                        Some(span),
+                        "the impl of a supertrait its trait is bound by more than once",
+                    );
+                }
+            };
+            witness = witness.member(&bound_member(position), Vec::new());
+            current = *target;
+            remaining = after;
+        }
+        Some(witness)
+    }
+
+    /// The Swift type of the associated type `associated` of `trait_ref`: its witness's.
+    pub(crate) fn projection_type(
+        &self,
+        trait_ref: &TraitRef,
+        associated: &AssociatedTypeId,
+        span: Option<SpanId>,
+    ) -> Option<SwiftType> {
+        let Some(name) = self.associated_name(associated) else {
+            return self.unsupported(span, "an associated type of the standard library's");
+        };
+        Some(
+            self.projected_witness(trait_ref, span)?
+                .member(&name, Vec::new()),
+        )
+    }
+
+    /// The witness of the impl that proves `trait_ref`: a bound in scope, or one an associated
+    /// type of the trait of a bound in scope is declared with.
+    fn projected_witness(&self, trait_ref: &TraitRef, span: Option<SpanId>) -> Option<SwiftType> {
+        let index = self
+            .bounds
+            .borrow()
+            .iter()
+            .find_map(|(index, bound)| (bound == trait_ref).then_some(*index));
+        if let Some(index) = index {
+            return Some(self.bound_witness(index));
+        }
+        if let Type::Projection {
+            trait_ref: inner,
+            associated,
+        } = &trait_ref.self_ty
+            && let Some(declaration) = self.associated_declaration(inner.trait_id, associated)
+            && let Some(position) = declaration.bounds.iter().position(|bound| {
+                bound.trait_id == trait_ref.trait_id && bound.arguments == trait_ref.arguments
+            })
+            && let Some(name) = self.associated_name(associated)
+        {
+            return Some(
+                self.projected_witness(inner, span)?
+                    .member(&associated_bound_member(&name, position), Vec::new()),
+            );
+        }
+        self.unsupported(span, "an associated type of no bound in scope")
+    }
+
+    /// What dropping a value of the associated type `associated` of `trait_ref` runs: the drop
+    /// its witness declares, unless its trait holds it to `Copy`.
+    pub(crate) fn projection_glue(
+        &self,
+        trait_ref: &TraitRef,
+        associated: &AssociatedTypeId,
+    ) -> Glue {
+        match self.associated_declaration(trait_ref.trait_id, associated) {
+            Some(declaration) if copied(declaration) => Glue::Nothing,
+            Some(_) => Glue::Runs,
+            None => Glue::Untranslated("the drop of a value of an associated type"),
+        }
+    }
+
+    /// The drop of `value`, of the associated type `associated` of `trait_ref`, by the impl that
+    /// proves it.
+    pub(crate) fn projection_drop(
+        &self,
+        trait_ref: &TraitRef,
+        associated: &AssociatedTypeId,
+        value: Expression,
+        span: SpanId,
+    ) -> Option<Vec<Statement>> {
+        let Some(name) = self.associated_name(associated) else {
+            return self.unsupported(
+                Some(span),
+                "the drop of a value of an associated type of the standard library's",
+            );
+        };
+        let witness = self.projected_witness(trait_ref, Some(span))?;
+        Some(vec![Statement::Expression(
+            Expression::TypeName(witness)
+                .member(&associated_drop(&name))
+                .call(vec![value])
+                .tried(),
+        )])
+    }
+
+    /// The associated constant `symbol` of the impl `proof` selects, evaluated where it is read
+    /// as Rust evaluates it wherever it is used.
+    pub(crate) fn trait_constant(
+        &self,
+        symbol: SymbolId,
+        proof: &Proof,
+        span: SpanId,
+    ) -> Option<Expression> {
+        if let TraitId::Std(_) = proof.trait_ref.trait_id {
+            return self.unsupported(
+                Some(span),
+                "an associated constant of a trait of the standard library's",
+            );
+        }
+        let Some(name) = self.symbol_name(symbol) else {
+            self.error(span, "rydshift: a constant the symbol table does not name");
+            return None;
+        };
+        Some(
+            Expression::TypeName(self.witness_type(proof, span)?)
+                .member(&name)
+                .call(Vec::new())
+                .tried(),
+        )
+    }
+
+    /// What a `where` clause requires of `witness`, the witness of `bound`: that its `Value` is
+    /// the bound's type, its trait's parameters the bound's arguments, and its associated types
+    /// what `projections` fix them to.
+    pub(crate) fn bound_requirements(
+        &self,
+        witness: &SwiftType,
+        bound: &TraitRef,
+        projections: &[ProjectionEquality],
+        span: SpanId,
+    ) -> Option<Vec<Requirement>> {
+        let same = |name: &str, ty: &Type| -> Option<Requirement> {
+            Some(Requirement {
+                left: witness.clone().member(name, Vec::new()),
+                relation: Relation::Same,
+                right: self.swift_type(ty, Some(span))?,
+            })
+        };
+        let mut requirements = vec![same("Value", &bound.self_ty)?];
+        if matches!(
+            bound.trait_id,
+            TraitId::Std(StdTrait::PartialEq | StdTrait::PartialOrd)
+        ) {
+            requirements.push(same(
+                "Other",
+                bound.arguments.first().unwrap_or(&bound.self_ty),
+            )?);
+        }
+        // What an operator takes on its right, by default its own type.
+        if matches!(
+            bound.trait_id,
+            TraitId::Std(StdTrait::Binary(_) | StdTrait::Assign(_))
+        ) {
+            requirements.push(same(
+                "Rhs",
+                bound.arguments.first().unwrap_or(&bound.self_ty),
+            )?);
+        }
+        if let TraitId::User(symbol) = bound.trait_id {
+            let Some(trait_item) = self.context.index.trait_item(symbol) else {
+                self.error(span, "rydshift: a bound by a trait the crate does not have");
+                return None;
+            };
+            let params =
+                trait_item.generics.params.iter().filter(|param| {
+                    !param.id.is_self && matches!(param.kind, GenericParamKind::Type)
+                });
+            for (param, argument) in params.zip(&bound.arguments) {
+                requirements.push(same(&parameter(&param.id), argument)?);
+            }
+        }
+        for equality in projections {
+            let Type::Projection {
+                trait_ref,
+                associated,
+            } = &equality.projection
+            else {
+                continue;
+            };
+            if **trait_ref != *bound {
+                continue;
+            }
+            let name = match (bound.trait_id, associated) {
+                (
+                    TraitId::Std(StdTrait::Iterator),
+                    AssociatedTypeId::Std(StdAssociatedType::Item),
+                )
+                | (
+                    TraitId::Std(StdTrait::Future | StdTrait::Binary(_) | StdTrait::Unary(_)),
+                    AssociatedTypeId::Std(StdAssociatedType::Output),
+                )
+                | (TraitId::User(_), AssociatedTypeId::User(_)) => self.associated_name(associated),
+                (TraitId::Std(_) | TraitId::User(_), AssociatedTypeId::Std(_))
+                | (TraitId::Std(_), AssociatedTypeId::User(_)) => None,
+            };
+            let Some(name) = name else {
+                return self.unsupported(
+                    Some(span),
+                    "a bound that fixes this associated type of the standard library's",
+                );
+            };
+            requirements.push(same(&name, &equality.value)?);
+        }
+        Some(requirements)
+    }
+}

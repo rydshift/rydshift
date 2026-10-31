@@ -9,20 +9,32 @@ public enum RustResult<T, E> {
         return false
     }
 
-    /// What `Ok` holds, which a pattern reads once it has seen the value is `Ok`.
+    /// What `Ok` holds, which a pattern reads, and a mutable binding of it writes, once it has
+    /// seen the value is `Ok`.
     public var okValue: T {
-        guard case .ok(let value) = self else {
-            fatalError("rydshift: the value of an `Ok` read from an `Err`")
+        get {
+            guard case .ok(let value) = self else {
+                fatalError("rydshift: the value of an `Ok` read from an `Err`")
+            }
+            return value
         }
-        return value
+        set {
+            self = .ok(newValue)
+        }
     }
 
-    /// What `Err` holds, which a pattern reads once it has seen the value is `Err`.
+    /// What `Err` holds, which a pattern reads, and a mutable binding of it writes, once it has
+    /// seen the value is `Err`.
     public var errValue: E {
-        guard case .err(let error) = self else {
-            fatalError("rydshift: the error of an `Err` read from an `Ok`")
+        get {
+            guard case .err(let error) = self else {
+                fatalError("rydshift: the error of an `Err` read from an `Ok`")
+            }
+            return error
         }
-        return error
+        set {
+            self = .err(newValue)
+        }
     }
 }
 

@@ -237,6 +237,13 @@ impl<'ir> Lowering<'ir, '_> {
                     elements(value.member("places").call(Vec::new()), Reading::Coercible)
                 }
             }
+            (Type::Slice(element), Borrow::Mutable) => {
+                if changed_in_place(element) {
+                    elements(value.member("shared"), Reading::Coercible)
+                } else {
+                    elements(value.member("places").call(Vec::new()), Reading::Coercible)
+                }
+            }
             (Type::Std(StdType::Vec, _), Borrow::Shared) => {
                 elements(value.member("elements"), Reading::Coercible)
             }

@@ -10,6 +10,7 @@ use super::sorts::Sorting;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
+use crate::types::changed_in_place;
 
 impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn slice_call(
@@ -80,22 +81,82 @@ impl<'ir> Lowering<'ir, '_> {
             SliceFunction::SortUnstableByKey => {
                 self.slice_sort(Sorting::SortUnstableByKey, call, arguments, span, out)
             }
+            SliceFunction::SortByCachedKey => {
+                self.slice_sort(Sorting::SortByCachedKey, call, arguments, span, out)
+            }
+            SliceFunction::SelectNthUnstable => {
+                self.slice_sort(Sorting::SelectNthUnstable, call, arguments, span, out)
+            }
             SliceFunction::Join => self.slice_join(call, arguments, element, span, out),
+            // What a mutable slice lends of an element is its place, or the element where it is
+            // an object of the runtime's.
+            SliceFunction::IterMut => {
+                let slice = self.one(arguments, span, out)?;
+                let lent = if changed_in_place(element) {
+                    slice.member("shared")
+                } else {
+                    slice.member("places").call(Vec::new())
+                };
+                Some(
+                    SwiftExpression::TypeName(Runtime::Elements.ty(Vec::new())).call(vec![
+                        lent,
+                        SwiftExpression::Implicit("coercible".to_owned()),
+                    ]),
+                )
+            }
+            SliceFunction::FirstMut | SliceFunction::LastMut => {
+                let slice = self.one(arguments, span, out)?;
+                let (end, place) = if matches!(function, SliceFunction::FirstMut) {
+                    ("first", "firstMut")
+                } else {
+                    ("last", "lastMut")
+                };
+                Some(if changed_in_place(element) {
+                    slice.member("shared").member(end)
+                } else {
+                    slice.member(place).call(Vec::new())
+                })
+            }
+            SliceFunction::GetMut
+                if arguments
+                    .get(1)
+                    .is_some_and(|index| matches!(index.ty, Type::Int(_))) =>
+            {
+                let objects = if changed_in_place(element) {
+                    Some(slices()?)
+                } else {
+                    None
+                };
+                let mut values = self.operands(arguments.iter(), out)?.into_iter();
+                let (Some(slice), Some(index)) = (values.next(), values.next()) else {
+                    self.module.error(
+                        span,
+                        "rydshift: `get_mut` without the slice and the position",
+                    );
+                    return None;
+                };
+                Some(match objects {
+                    Some(slices) => slices
+                        .member("get")
+                        .call(vec![slice.member("shared"), index]),
+                    None => slice.member("getMut").call(vec![index]),
+                })
+            }
+            SliceFunction::Reverse => self.slice_method(arguments, "reverse", span, out),
+            SliceFunction::Swap => Some(self.slice_method(arguments, "swap", span, out)?.tried()),
+            SliceFunction::SplitAtMut => Some(
+                self.slice_method(arguments, "splitAtMut", span, out)?
+                    .tried(),
+            ),
             SliceFunction::Get
-            | SliceFunction::SplitAtMut
+            | SliceFunction::GetMut
             | SliceFunction::SplitAt
-            | SliceFunction::IterMut
             | SliceFunction::BinarySearchBy
             | SliceFunction::RotateLeft
             | SliceFunction::BinarySearch
             | SliceFunction::Windows
             | SliceFunction::Chunks
             | SliceFunction::Concat
-            | SliceFunction::Reverse
-            | SliceFunction::Swap
-            | SliceFunction::FirstMut
-            | SliceFunction::LastMut
-            | SliceFunction::GetMut
             | SliceFunction::Fill
             | SliceFunction::Repeat
             | SliceFunction::CloneFromSlice
@@ -104,8 +165,6 @@ impl<'ir> Lowering<'ir, '_> {
             | SliceFunction::BinarySearchByKey
             | SliceFunction::SplitFirstMut
             | SliceFunction::SplitLastMut
-            | SliceFunction::SortByCachedKey
-            | SliceFunction::SelectNthUnstable
             | SliceFunction::SelectNthUnstableBy
             | SliceFunction::SelectNthUnstableByKey
             | SliceFunction::IsSorted
@@ -115,5 +174,22 @@ impl<'ir> Lowering<'ir, '_> {
                 &format!("the standard library's `slice::{function:?}`"),
             ),
         }
+    }
+
+    /// The method `name` of the slice `arguments` begin with, handed the rest of them.
+    fn slice_method(
+        &mut self,
+        arguments: &'ir [Expression],
+        name: &str,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let mut values = self.operands(arguments.iter(), out)?.into_iter();
+        let Some(slice) = values.next() else {
+            self.module
+                .error(span, "rydshift: a method of a slice without the slice");
+            return None;
+        };
+        Some(slice.member(name).call(values.collect()))
     }
 }

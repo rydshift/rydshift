@@ -70,10 +70,11 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Vec | StdType::BuildHasherDefault | StdType::VecDeque, _) => self
                 .swift_type(ty, Some(span))?
                 .member("Default", Vec::new()),
-            // Each is made of its parameter's default: what a pointer, a cell or a lock holds,
-            // and both ends of a range.
+            // Each is made of its parameter's default: what a pointer, a cell, a lock or a
+            // `Reverse` holds, and both ends of a range.
             Type::Std(
                 StdType::Box
+                | StdType::Reverse
                 | StdType::Rc
                 | StdType::Cell
                 | StdType::RefCell

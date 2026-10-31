@@ -192,6 +192,11 @@ impl SwiftCodegen<'_> {
             span,
         };
         let heap = matches!(ty, Type::Std(StdType::BinaryHeap, _));
+        // A heap's clone is its vector's, which drops the clones made where one panics, and a
+        // witness, a type, cannot carry the drop.
+        if heap && matches!(witnessed, Witnessed::Clone) && self.has_glue(ty, span)? {
+            return self.unsupported(Some(span), "a clone of a heap of values with a destructor");
+        }
         let trait_id = match witnessed {
             Witnessed::Format(FmtTrait::Debug) => StdTrait::Fmt(FmtTrait::Debug),
             Witnessed::Clone => StdTrait::Clone,
@@ -215,7 +220,8 @@ impl SwiftCodegen<'_> {
     }
 
     /// The witness of `Default` for `ty`, a map or a set of the tree: an empty one, made with
-    /// how its keys order.
+    /// how its keys order. A tree is made with the drops of what it holds, which a witness, a
+    /// type, cannot carry.
     pub(super) fn tree_default_witness(
         &self,
         ty: &Type,
@@ -223,6 +229,12 @@ impl SwiftCodegen<'_> {
         proof: &Proof,
         span: SpanId,
     ) -> Option<SwiftType> {
+        if self.has_glue(ty, span)? {
+            return self.unsupported(
+                Some(span),
+                "the standard library's `Default` of a tree that holds values with a destructor",
+            );
+        }
         let parts = Parts {
             proof,
             arguments,

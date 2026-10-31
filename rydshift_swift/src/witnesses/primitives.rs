@@ -1,0 +1,59 @@
+//! The witnesses of the standard library's impls of its primitive types: the runtime's, of the
+//! type the runtime formats them by.
+
+use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use super::{Witnessed, runtime_type};
+use crate::SwiftCodegen;
+use crate::runtime::Runtime;
+use crate::swift::Type as SwiftType;
+
+impl SwiftCodegen<'_> {
+    /// The witness of `witnessed` for the primitive `ty`, whose formatting is the runtime's
+    /// `runtime`.
+    pub(super) fn primitive_witness(
+        &self,
+        runtime: Runtime,
+        ty: &Type,
+        witnessed: Witnessed,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        match witnessed {
+            Witnessed::Format(FmtTrait::Display | FmtTrait::Debug) => {
+                Some(runtime_type(runtime, Vec::new()).member(witnessed.name(), Vec::new()))
+            }
+            Witnessed::Clone | Witnessed::Copy => Some(runtime_type(
+                Runtime::Copied,
+                vec![self.swift_type(ty, Some(span))?],
+            )),
+            // Swift orders scalars by their values, as Rust orders `char`s.
+            Witnessed::PartialOrd | Witnessed::Ord if runtime == Runtime::Str => {
+                Some(runtime_type(runtime, Vec::new()).member(witnessed.name(), Vec::new()))
+            }
+            Witnessed::PartialOrd | Witnessed::Ord if runtime == Runtime::Char => Some(
+                runtime_type(Runtime::Ordered, vec![self.swift_type(ty, Some(span))?]),
+            ),
+            Witnessed::PartialOrd | Witnessed::Ord => self.unsupported(
+                Some(span),
+                &format!("the standard library's `{}` of this type", witnessed.name()),
+            ),
+            // A unit, which Swift does not compare, is equal to every other.
+            Witnessed::PartialEq if runtime == Runtime::Unit => {
+                Some(runtime_type(runtime, Vec::new()).member(witnessed.name(), Vec::new()))
+            }
+            Witnessed::PartialEq => Some(runtime_type(
+                Runtime::Primitive,
+                vec![self.swift_type(ty, Some(span))?],
+            )),
+            Witnessed::Hash => {
+                Some(runtime_type(runtime, Vec::new()).member(witnessed.name(), Vec::new()))
+            }
+            Witnessed::Format(_) | Witnessed::Hasher => self.unsupported(
+                Some(span),
+                &format!("the standard library's `{}` of this type", witnessed.name()),
+            ),
+        }
+    }
+}

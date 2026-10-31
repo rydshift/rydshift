@@ -28,13 +28,28 @@ public final class BTreeEntry<K, V> {
         return BTreeMap.place(kv)
     }
 
+    /// The drop of an entry no method consumed: the key a vacant one holds.
+    public func drop() throws(Panic) {
+        if kv == nil { try map.drops.dropKey(given) }
+    }
+
+    /// What `make` gives a vacant entry; a panic of it drops the key, as the entry unwinds.
+    func making(_ make: () throws(Panic) -> V) throws(Panic) -> V {
+        do {
+            return try make()
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in try map.drops.dropKey(given) }
+            throw panic
+        }
+    }
+
     public func orInsertWith(_ make: () throws(Panic) -> V) throws(Panic) -> MutRef<V> {
-        guard let kv else { return inserted(try make()) }
+        guard let kv else { return inserted(try making(make)) }
         return BTreeMap.place(kv)
     }
 
     public func orInsertWithKey(_ make: (K) throws(Panic) -> V) throws(Panic) -> MutRef<V> {
-        guard let kv else { return inserted(try make(given)) }
+        guard let kv else { return inserted(try making { () throws(Panic) in try make(given) }) }
         return BTreeMap.place(kv)
     }
 

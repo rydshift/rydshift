@@ -65,8 +65,12 @@ public struct Instant: Comparable, Sendable {
         }
     }
 
-    /// `Add<Duration>`, and `AddAssign`, which adds as it does.
-    public enum Add {
+    /// `Add<Duration>`.
+    public enum Add: AddWitness {
+        public typealias Value = Instant
+        public typealias Rhs = RustDuration
+        public typealias Output = Instant
+
         public static func add(_ value: Instant, _ duration: RustDuration) throws(Panic) -> Instant {
             guard let moved = value.checkedAdd(duration) else {
                 try Panics.raise("overflow when adding duration to instant")
@@ -75,19 +79,34 @@ public struct Instant: Comparable, Sendable {
         }
     }
 
-    /// `Sub<Duration>`, and `Sub<Instant>`, which is `duration_since`.
-    public enum Sub {
+    /// `Sub<Duration>`.
+    public enum Sub: SubWitness {
+        public typealias Value = Instant
+        public typealias Rhs = RustDuration
+        public typealias Output = Instant
+
         public static func sub(_ value: Instant, _ duration: RustDuration) throws(Panic) -> Instant {
             guard let moved = value.checkedSub(duration) else {
                 try Panics.raise("overflow when subtracting duration from instant")
             }
             return moved
         }
+    }
+
+    /// `Sub<Instant>`, which is `duration_since`.
+    public enum SubInstant: SubWitness {
+        public typealias Value = Instant
+        public typealias Rhs = Instant
+        public typealias Output = RustDuration
 
         public static func sub(_ value: Instant, _ earlier: Instant) throws(Panic) -> RustDuration {
             value.durationSince(earlier)
         }
     }
+
+    /// Each assigns what its operator gives, as Rust's impls do.
+    public typealias AddAssign = AddAssigning<Add>
+    public typealias SubAssign = SubAssigning<Sub>
 }
 
 /// `std::time::SystemTime`: a point of the system's clock, since the Unix epoch.
@@ -145,7 +164,12 @@ public struct SystemTime: Comparable, Sendable {
         }
     }
 
-    public enum Add {
+    /// `Add<Duration>`.
+    public enum Add: AddWitness {
+        public typealias Value = SystemTime
+        public typealias Rhs = RustDuration
+        public typealias Output = SystemTime
+
         public static func add(_ value: SystemTime, _ duration: RustDuration) throws(Panic) -> SystemTime {
             guard let moved = value.checkedAdd(duration) else {
                 try Panics.raise("overflow when adding duration to `SystemTime`")
@@ -154,7 +178,12 @@ public struct SystemTime: Comparable, Sendable {
         }
     }
 
-    public enum Sub {
+    /// `Sub<Duration>`.
+    public enum Sub: SubWitness {
+        public typealias Value = SystemTime
+        public typealias Rhs = RustDuration
+        public typealias Output = SystemTime
+
         public static func sub(_ value: SystemTime, _ duration: RustDuration) throws(Panic) -> SystemTime {
             guard let moved = value.checkedSub(duration) else {
                 try Panics.raise("overflow when subtracting duration from `SystemTime`")
@@ -162,6 +191,10 @@ public struct SystemTime: Comparable, Sendable {
             return moved
         }
     }
+
+    /// Each assigns what its operator gives, as Rust's impls do.
+    public typealias AddAssign = AddAssigning<Add>
+    public typealias SubAssign = SubAssigning<Sub>
 }
 
 /// `std::time::SystemTimeError`: how much later the second time was.

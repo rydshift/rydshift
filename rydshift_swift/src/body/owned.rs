@@ -136,8 +136,13 @@ impl<'ir> Lowering<'ir, '_> {
             return inner(self, out);
         };
         let rest: Vec<_> = layers.collect();
+        let held: Vec<LocalId> = first.locals.iter().map(|(local, _)| *local).collect();
         self.owning(first.locals, span, out, move |lowering, owned| {
+            // A pattern that binds the whole of what it is matched against moves it out.
             if let Some(bound) = first.bound {
+                for local in held {
+                    lowering.moved(local, bound, owned);
+                }
                 lowering.mark_moved_parts(MoveSite::Evaluated(bound), bound, owned)?;
             }
             lowering.owning_layers(rest, span, owned, inner)

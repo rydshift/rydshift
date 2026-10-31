@@ -3,10 +3,12 @@
 //! library's the runtime's; a generic one is at the types and the witnesses of what it is generic
 //! over, which the proof's type arguments and nested proofs select.
 
+pub(crate) mod associated;
 mod collections;
 mod defaults;
 mod iterators;
 mod operators;
+mod primitives;
 mod shared;
 mod standard;
 
@@ -18,7 +20,6 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::SwiftCodegen;
-use crate::generics::witness_parameter;
 use crate::runtime::{MODULE, Runtime};
 use crate::swift::Type as SwiftType;
 use crate::types;
@@ -117,6 +118,21 @@ impl SwiftCodegen<'_> {
                 )
             }
             ProofSource::Standard
+                if let TraitId::Std(StdTrait::Assign(op)) = proof.trait_ref.trait_id =>
+            {
+                self.assign_witness(
+                    op,
+                    &proof.trait_ref.self_ty,
+                    proof.trait_ref.arguments.first(),
+                    span,
+                )
+            }
+            ProofSource::Standard
+                if let TraitId::Std(StdTrait::Unary(op)) = proof.trait_ref.trait_id =>
+            {
+                self.unary_witness(op, &proof.trait_ref.self_ty, span)
+            }
+            ProofSource::Standard
                 if proof.trait_ref.trait_id == TraitId::Std(StdTrait::BuildHasher) =>
             {
                 self.build_hasher_witness(&proof.trait_ref.self_ty, proof, span)
@@ -145,19 +161,15 @@ impl SwiftCodegen<'_> {
                 }
                 self.standard_witness(witnessed, &proof.trait_ref.self_ty, proof, span)
             }
-            ProofSource::EnclosingBound { supertraits, .. } if !supertraits.is_empty() => {
-                self.unsupported(Some(span), "the impl of a supertrait a bound hands on")
+            ProofSource::EnclosingBound { index, supertraits } => {
+                self.enclosing_witness(*index, supertraits, span)
             }
-            ProofSource::EnclosingBound { index, .. } => {
-                Some(if self.self_bound.get() == Some(*index) {
-                    SwiftType::Conforming
-                } else {
-                    SwiftType::Named {
-                        path: vec![witness_parameter(*index)],
-                        arguments: Vec::new(),
-                    }
-                })
-            }
+            ProofSource::AssociatedTypeBound {
+                source,
+                associated,
+                bound_index,
+                supertraits,
+            } => self.associated_bound_witness(source, associated, *bound_index, supertraits, span),
             // An async block's future, one of what Swift awaits and a `dyn Future` are the
             // runtime's, polled by its own `poll`.
             ProofSource::Builtin | ProofSource::Vtable { .. }
@@ -183,8 +195,11 @@ impl SwiftCodegen<'_> {
                     ),
                 )
             }
-            ProofSource::AssociatedTypeBound { .. }
-            | ProofSource::Vtable { .. }
+            // A trait object of the crate's is its own impl.
+            ProofSource::Vtable { .. } if matches!(proof.trait_ref.trait_id, TraitId::User(_)) => {
+                self.object_witness(proof, span)
+            }
+            ProofSource::Vtable { .. }
             | ProofSource::TypeName(_)
             | ProofSource::HandedTypeName(_) => {
                 self.unsupported(Some(span), "an impl a generic item is handed")

@@ -58,6 +58,8 @@ impl<'ir> SwiftCodegen<'ir> {
             members: vec![
                 Declaration::AssociatedType {
                     name: "Value".to_owned(),
+                    conforms: None,
+                    requirements: Vec::new(),
                 },
                 Declaration::Function(SwiftFunction {
                     name: ADAPT.to_owned(),

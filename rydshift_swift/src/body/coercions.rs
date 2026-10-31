@@ -9,6 +9,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::Lowering;
+use crate::items::objects::object_behind;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement};
 use crate::types::runtime_future_output;
@@ -44,9 +45,25 @@ impl<'ir> Lowering<'ir, '_> {
                 proof,
                 ..
             } => self.future_object(operand, proof, ty, span, out),
+            CoercionKind::TraitObject {
+                trait_id: TraitId::User(_),
+                proof,
+                owned,
+            } => self.trait_object(operand, proof, owned.as_ref(), ty, span, out),
             CoercionKind::TraitObject { .. } => self
                 .module
                 .unsupported(Some(span), "a trait object of this trait"),
+            CoercionKind::TraitObjectUpcast { proof } => {
+                self.upcast_object(operand, proof, ty, span, out)
+            }
+            // An object of the same trait with other auto traits is the same object.
+            CoercionKind::Unsize
+                if let (Some(source), Some(target)) =
+                    (object_behind(&operand.ty), object_behind(ty))
+                    && source == target =>
+            {
+                self.value(operand, out)
+            }
             // A shared borrow of an array as a slice is a view of all of it.
             CoercionKind::Unsize
                 if matches!(
@@ -57,12 +74,22 @@ impl<'ir> Lowering<'ir, '_> {
                 let array = self.value(operand, out)?;
                 Some(SwiftExpression::Whole(Box::new(array)))
             }
+            // A mutable borrow of an array as a slice is a window of all of it.
+            CoercionKind::Unsize
+                if let Type::Reference {
+                    mutable: true,
+                    pointee,
+                } = &operand.ty
+                    && matches!(**pointee, Type::Array { .. }) =>
+            {
+                let array = self.value(operand, out)?;
+                self.mutable_slice(array, pointee, span)
+            }
             CoercionKind::FunctionTraitObject => self.function_object(operand, ty, span, out),
             CoercionKind::Unsize
             | CoercionKind::ReifyFunctionPointer
             | CoercionKind::ClosureFunctionPointer
             | CoercionKind::UnsafeFunctionPointer
-            | CoercionKind::TraitObjectUpcast { .. }
             | CoercionKind::IntoIterator { .. }
             | CoercionKind::RangeBounds { .. } => {
                 self.module.unsupported(Some(span), "this coercion")

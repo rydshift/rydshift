@@ -1,7 +1,9 @@
 //! Mutable references: a `&mut` of a place is the runtime's `MutRef`, which reads and writes the
 //! place by closures that capture the variable it is in. A shared reference is the value it
 //! refers to, and a mutable one of an object of the runtime's that changes in place is the
-//! object. What a box holds is its `value`, read and written through the box.
+//! object. A mutable one of a slice is the runtime's `MutSlice`, the place of its elements, and a
+//! shared one an `ArraySlice` of them. What a box holds is its `value`, read and written through
+//! the box.
 
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::std_item::StdType;
@@ -11,7 +13,7 @@ use rydshift_ir::types::Type;
 use super::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
-use crate::types::changed_in_place;
+use crate::types::{changed_in_place, replaceable};
 
 /// The reference `ty` is, mutable or not, with what it refers to.
 fn reference(ty: &Type) -> Option<(bool, &Type)> {
@@ -60,8 +62,50 @@ impl<'ir> Lowering<'ir, '_> {
         if changed_in_place(&place.ty) {
             return self.value(place, out);
         }
+        // A slice is lent mutably only through what lends it: a reference, an index or a deref.
+        if let Type::Slice(_) = place.ty {
+            return self
+                .module
+                .unsupported(Some(span), "a mutable borrow of this slice");
+        }
         let target = self.place(place, out)?;
         self.place_reference(target, &place.ty, span)
+    }
+
+    /// The `&mut [T]` of what `lent`, a `&mut` of `borrowed`, refers to: the runtime's `MutSlice`
+    /// of a vector's elements or of every element of an array, or the slice it is already.
+    pub(crate) fn mutable_slice(
+        &self,
+        lent: SwiftExpression,
+        borrowed: &Type,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let label = match borrowed {
+            Type::Std(StdType::Vec, _) => "vector",
+            Type::Array { .. } => "array",
+            Type::Slice(_) => return Some(lent),
+            Type::Std(..)
+            | Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Adt(..)
+            | Type::Host(_) => {
+                return self
+                    .module
+                    .unsupported(Some(span), "a mutable slice of this type");
+            }
+        };
+        Some(Runtime::MutSlice.value().call_labelled(label, lent))
     }
 
     /// The `MutRef` of the Swift place `target`, of `ty`: it reads and writes the place.
@@ -85,6 +129,8 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         match reference(&inner.ty) {
             Some((false, _)) => self.value(inner, out),
+            // What a mutable slice refers to is read as a shared borrow of its elements.
+            Some((true, Type::Slice(_))) => Some(self.value(inner, out)?.member("shared")),
             Some((true, pointee)) if changed_in_place(pointee) => self.value(inner, out),
             Some((true, _)) => Some(self.value(inner, out)?.member("value")),
             None if boxed_function(&inner.ty) => self
@@ -113,21 +159,7 @@ impl<'ir> Lowering<'ir, '_> {
         if !changed_in_place(pointee) {
             return Some(None);
         }
-        if !matches!(
-            pointee,
-            Type::Std(
-                StdType::Vec
-                    | StdType::String
-                    | StdType::Box
-                    | StdType::HashMap
-                    | StdType::HashSet
-                    | StdType::VecDeque
-                    | StdType::BTreeMap
-                    | StdType::BTreeSet
-                    | StdType::BinaryHeap,
-                _
-            )
-        ) {
+        if !replaceable(pointee) {
             return self.module.unsupported(
                 Some(span),
                 "an assignment through this object of the standard library",
@@ -159,6 +191,8 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         match reference(&inner.ty) {
+            // A mutable slice is the place of its elements.
+            Some((true, Type::Slice(_))) => self.referent(inner, out),
             Some((true, pointee)) if !changed_in_place(pointee) => {
                 Some(self.referent(inner, out)?.member("value"))
             }

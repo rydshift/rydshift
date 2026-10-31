@@ -11,7 +11,6 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::{changed_in_place, float, integer, parameter, runtime_future_output, stepped, yielded};
-use crate::generics::witness_parameter;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
 
 impl SwiftCodegen<'_> {
@@ -72,11 +71,12 @@ impl SwiftCodegen<'_> {
                         .collect::<Option<_>>()?,
                 ),
             },
+            // A mutable borrow of a slice is a window of the storage it borrows.
             Type::Reference {
                 mutable: true,
                 pointee,
-            } if matches!(**pointee, Type::Slice(_)) => {
-                return self.unsupported(span, "a mutable slice");
+            } if let Type::Slice(element) = &**pointee => {
+                Runtime::MutSlice.ty(vec![self.swift_type(element, span)?])
             }
             Type::Reference {
                 mutable: true,
@@ -233,8 +233,14 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::BinaryHeap, arguments) => {
                 Runtime::BinaryHeap.ty(self.swift_types(arguments, span)?)
             }
-            Type::Std(StdType::BTreeEntry(EntryVariant::Entry), arguments) => {
-                Runtime::BTreeEntry.ty(self.swift_types(arguments, span)?)
+            Type::Std(
+                StdType::BTreeEntry(
+                    EntryVariant::Entry | EntryVariant::Occupied | EntryVariant::Vacant,
+                ),
+                arguments,
+            ) => Runtime::BTreeEntry.ty(self.swift_types(arguments, span)?),
+            Type::Std(StdType::Reverse, arguments) => {
+                Runtime::Reverse.ty(self.swift_types(arguments, span)?)
             }
             Type::Std(StdType::HashEntry(EntryVariant::Entry), arguments) => {
                 Runtime::HashEntry.ty(self.swift_types(arguments, span)?)
@@ -288,7 +294,6 @@ impl SwiftCodegen<'_> {
                 Runtime::Iter.ty(vec![self.swift_type(&item, span)?])
             }
             Type::Std(StdType::FmtArgument, _) => Runtime::Argument.ty(Vec::new()),
-            // An associated type of a bound is its witness's, which declares it.
             // What the runtime's future gives is known where the future is.
             Type::Projection {
                 trait_ref,
@@ -298,32 +303,11 @@ impl SwiftCodegen<'_> {
             {
                 self.swift_type(output, span)?
             }
+            // An associated type of a bound is its witness's, which declares it.
             Type::Projection {
                 trait_ref,
                 associated,
-            } => {
-                let named = match associated {
-                    AssociatedTypeId::Std(StdAssociatedType::Output) => "Output",
-                    AssociatedTypeId::Std(StdAssociatedType::Item) => "Item",
-                    AssociatedTypeId::Std(_) | AssociatedTypeId::User(_) => {
-                        return self.unsupported(span, "an associated type");
-                    }
-                };
-                let index = self.bounds.borrow().iter().find_map(|(index, bound)| {
-                    (bound.trait_id == trait_ref.trait_id
-                        && bound.self_ty == trait_ref.self_ty
-                        && bound.arguments == trait_ref.arguments)
-                        .then_some(*index)
-                });
-                let Some(index) = index else {
-                    return self.unsupported(span, "an associated type of no bound in scope");
-                };
-                SwiftType::Named {
-                    path: vec![witness_parameter(index)],
-                    arguments: Vec::new(),
-                }
-                .member(named, Vec::new())
-            }
+            } => self.projection_type(trait_ref, associated, span)?,
             // A shared borrow of a slice is a view of what it borrows.
             Type::Slice(element) => SwiftType::Named {
                 path: vec!["Swift".to_owned(), "ArraySlice".to_owned()],
@@ -340,7 +324,7 @@ impl SwiftCodegen<'_> {
                 Runtime::Owning.ty(parts)
             }
             Type::Function { params, output, .. } => self.function_type(params, output, span)?,
-            Type::TraitObject(_) => return self.unsupported(span, "a trait object"),
+            Type::TraitObject(object) => self.trait_object_type(object, span)?,
             Type::Std(std_type, _) => {
                 return self.unsupported(span, &format!("the standard library's `{std_type:?}`"));
             }

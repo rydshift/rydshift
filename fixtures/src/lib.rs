@@ -226,6 +226,7 @@ pub mod iterator_clones;
 pub mod iterator_consumers;
 pub mod iterator_drops;
 pub mod partial_moves;
+pub mod projected_drops;
 pub mod trait_bounds;
 pub mod vec_slices;
 

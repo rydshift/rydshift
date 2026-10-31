@@ -105,6 +105,11 @@ impl<'ir> Lowering<'ir, '_> {
             Some(
                 CollectionKind::BTreeMap | CollectionKind::BTreeSet | CollectionKind::BinaryHeap,
             ) => self.ordered_function(function, call, arguments, output, span, out),
+            // `Reverse(value)`, as a function: the runtime's `Reverse` of the value.
+            None if function == CollectionFunction::ReverseNew => {
+                let values = self.operands(arguments.iter(), out)?;
+                Some(SwiftExpression::TypeName(self.ty(output, span)?).call(values))
+            }
             None => self.module.unsupported(
                 Some(span),
                 &format!("the standard library's `{function:?}`"),
@@ -242,6 +247,7 @@ impl<'ir> Lowering<'ir, '_> {
                 ("gathered", handed)
             }
             CollectionKind::VecDeque => ("gathered", vec![iterator]),
+            // A heap drops what it gathered where a comparison panics as it is built.
             CollectionKind::BinaryHeap => {
                 let mut handed = vec![iterator];
                 handed.extend(metatypes(self.handed_witnesses(
@@ -249,6 +255,9 @@ impl<'ir> Lowering<'ir, '_> {
                     &[StdTrait::PartialOrd],
                     span,
                 )?));
+                if let Some(element) = collection_parts(output).first() {
+                    handed.extend(self.glue_drop(element, span)?);
+                }
                 ("from", handed)
             }
         };

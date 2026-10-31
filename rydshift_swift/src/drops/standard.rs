@@ -1,6 +1,6 @@
 //! The glue of the standard library's types: a collection's, an option's, a result's and a box's
 //! is what they hold; a pointer's, a borrow's and a lock's guard's gives back what it holds; an
-//! iterator's is what it still holds of what it owns, and a hash map's vacant entry's its key.
+//! iterator's is what it still holds of what it owns, and a map's vacant entry's its key.
 
 use rydshift_ir::std_item::{EntryVariant, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -16,6 +16,21 @@ use crate::types::runtime_future_output;
 enum Held {
     /// A vector's elements, each dropped in order.
     Elements,
+    /// A deque's elements, front to back, as its two halves are dropped one after the other.
+    Ring,
+    /// A heap's elements, in the order its vector holds them.
+    Heap,
+    /// What a tree holds, which it drops with the drops it was made with, each child's subtree
+    /// before its node's own pairs, as `drop_tree` does.
+    Tree,
+    /// The key a vacant entry of a tree holds, which it drops with its map's drops.
+    TreeKey,
+    /// What a `Reverse` wraps.
+    Wrapped,
+    /// What an included or an excluded `Bound` holds.
+    Ends,
+    /// What an owned `Cow` owns; a borrowed one owns nothing.
+    Owned,
     /// What `Some` holds.
     Payload,
     /// What `Ok` or `Err` holds.
@@ -58,6 +73,13 @@ impl Held {
     fn of(std_type: StdType) -> Held {
         match std_type {
             StdType::Vec => Held::Elements,
+            StdType::VecDeque => Held::Ring,
+            StdType::BinaryHeap => Held::Heap,
+            StdType::BTreeMap | StdType::BTreeSet => Held::Tree,
+            StdType::BTreeEntry(EntryVariant::Entry | EntryVariant::Vacant) => Held::TreeKey,
+            StdType::Reverse => Held::Wrapped,
+            StdType::Bound => Held::Ends,
+            StdType::Cow => Held::Owned,
             StdType::Option => Held::Payload,
             StdType::Result => Held::Cases,
             StdType::Box => Held::Boxed,
@@ -78,6 +100,7 @@ impl Held {
             StdType::HashEntry(EntryVariant::Entry | EntryVariant::Vacant) => Held::VacantKey,
             StdType::MaybeUninit | StdType::ManuallyDrop => Held::Kept,
             StdType::HashEntry(EntryVariant::Occupied)
+            | StdType::BTreeEntry(EntryVariant::Occupied)
             | StdType::String
             | StdType::SliceIter
             | StdType::SliceIterMut
@@ -135,16 +158,8 @@ impl Held {
             | StdType::Range
             | StdType::RangeFrom
             | StdType::Poll
-            | StdType::Bound
-            | StdType::Cow
             | StdType::VecSplice
-            | StdType::BTreeMap
-            | StdType::BTreeSet
-            | StdType::VecDeque
-            | StdType::BinaryHeap
-            | StdType::Reverse
             | StdType::HashMapIntoIter
-            | StdType::BTreeEntry(_)
             | StdType::RangeTo
             | StdType::RangeToInclusive
             | StdType::Iterator => Held::Untranslated,
@@ -162,6 +177,11 @@ impl SwiftCodegen<'_> {
     ) -> Glue {
         match Held::of(std_type) {
             Held::Elements
+            | Held::Ring
+            | Held::Heap
+            | Held::Tree
+            | Held::Wrapped
+            | Held::Ends
             | Held::Payload
             | Held::Cases
             | Held::Boxed
@@ -177,7 +197,11 @@ impl SwiftCodegen<'_> {
             Held::Iterated => {
                 self.parts_glue(Type::owned_by_iterator(std_type, arguments), visiting)
             }
-            Held::VacantKey => self.parts_glue(arguments.get(..1).unwrap_or_default(), visiting),
+            Held::VacantKey | Held::TreeKey => {
+                self.parts_glue(arguments.get(..1).unwrap_or_default(), visiting)
+            }
+            // Its arguments are what it borrows, then what owns one.
+            Held::Owned => self.parts_glue(arguments.get(1..2).unwrap_or_default(), visiting),
             Held::Kept | Held::Borrowed => Glue::Nothing,
             Held::Untranslated => match self.parts_glue(arguments, visiting) {
                 Glue::Nothing => Glue::Nothing,
@@ -204,8 +228,41 @@ impl SwiftCodegen<'_> {
             )]
         };
         Some(match Held::of(std_type) {
-            Held::Elements => match first {
+            Held::Elements | Held::Ring => match first {
                 Some(element) => self.drop_all(element, value.member("elements"), span)?,
+                None => Vec::new(),
+            },
+            Held::Heap => match first {
+                Some(element) => self.drop_all(element, value.member("values"), span)?,
+                None => Vec::new(),
+            },
+            Held::Tree | Held::TreeKey => dropped(value),
+            Held::Wrapped => match first {
+                Some(wrapped) => self.drop_value(wrapped, value.member("_0"), span)?,
+                None => Vec::new(),
+            },
+            Held::Ends => match first {
+                Some(end) => {
+                    let mut drops = Vec::new();
+                    for case in ["Included", "Excluded"] {
+                        drops.push(Statement::IfCase {
+                            case: case.to_owned(),
+                            bindings: vec![Some("payload".to_owned())],
+                            value: value.clone(),
+                            then: self.drop_value(end, Expression::name("payload"), span)?,
+                        });
+                    }
+                    drops
+                }
+                None => Vec::new(),
+            },
+            Held::Owned => match arguments.get(1) {
+                Some(owned) => vec![Statement::IfCase {
+                    case: "Owned".to_owned(),
+                    bindings: vec![Some("payload".to_owned())],
+                    value,
+                    then: self.drop_value(owned, Expression::name("payload"), span)?,
+                }],
                 None => Vec::new(),
             },
             Held::Payload => match first {

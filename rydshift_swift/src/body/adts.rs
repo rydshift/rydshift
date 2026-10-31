@@ -228,8 +228,10 @@ impl<'ir> Lowering<'ir, '_> {
             StdConstructor::AssertEq => Some(comparison("==")),
             StdConstructor::AssertNe => Some(comparison("!=")),
             StdConstructor::AssertMatch => Some(comparison("matches")),
+            StdConstructor::Reverse => {
+                Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(values))
+            }
             StdConstructor::Alignment(_)
-            | StdConstructor::Reverse
             | StdConstructor::RangeFull
             | StdConstructor::PhantomData
             | StdConstructor::Tagged(_)

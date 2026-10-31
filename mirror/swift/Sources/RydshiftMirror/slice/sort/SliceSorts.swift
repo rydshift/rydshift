@@ -1,0 +1,67 @@
+/// The sorts and selection of a mutable slice: each sorts the elements the slice views, in their
+/// place, as the same sort of an array sorts its own.
+extension Sorts {
+    public static func sort<T, Ordered: PartialOrdWitness>(
+        _ values: MutSlice<T>, _ ordering: Ordered.Type, _ layout: SortLayout
+    ) throws(Panic) where Ordered.Value == T, Ordered.Other == T {
+        try values.lend { (held: inout [T]) throws(Panic) in try sort(&held, ordering, layout) }
+    }
+
+    public static func sortBy<T>(
+        _ values: MutSlice<T>, _ compare: @escaping (T, T) throws(Panic) -> Ordering,
+        _ layout: SortLayout
+    ) throws(Panic) {
+        try values.lend { (held: inout [T]) throws(Panic) in try sortBy(&held, compare, layout) }
+    }
+
+    public static func sortByKey<T, K, Ordered: PartialOrdWitness>(
+        _ values: MutSlice<T>, _ key: @escaping (T) throws(Panic) -> K, _ ordering: Ordered.Type,
+        _ layout: SortLayout
+    ) throws(Panic) where Ordered.Value == K, Ordered.Other == K {
+        try values.lend { (held: inout [T]) throws(Panic) in try sortByKey(&held, key, ordering, layout) }
+    }
+
+    public static func sortUnstable<T, Ordered: PartialOrdWitness>(
+        _ values: MutSlice<T>, _ ordering: Ordered.Type, _ layout: SortLayout
+    ) throws(Panic) where Ordered.Value == T, Ordered.Other == T {
+        try values.lend { (held: inout [T]) throws(Panic) in try sortUnstable(&held, ordering, layout) }
+    }
+
+    public static func sortUnstableBy<T>(
+        _ values: MutSlice<T>, _ compare: @escaping (T, T) throws(Panic) -> Ordering,
+        _ layout: SortLayout
+    ) throws(Panic) {
+        try values.lend { (held: inout [T]) throws(Panic) in try sortUnstableBy(&held, compare, layout) }
+    }
+
+    public static func sortUnstableByKey<T, K, Ordered: PartialOrdWitness>(
+        _ values: MutSlice<T>, _ key: @escaping (T) throws(Panic) -> K, _ ordering: Ordered.Type,
+        _ layout: SortLayout
+    ) throws(Panic) where Ordered.Value == K, Ordered.Other == K {
+        try values.lend { (held: inout [T]) throws(Panic) in
+            try sortUnstableByKey(&held, key, ordering, layout)
+        }
+    }
+
+    /// `select_nth_unstable`: what is before the element that belongs at `index`, its place, and
+    /// what is after it.
+    @discardableResult
+    public static func selectNthUnstable<T, Ordered: PartialOrdWitness>(
+        _ values: MutSlice<T>, _ index: Swift.UInt, _ ordering: Ordered.Type, _ layout: SortLayout
+    ) throws(Panic) -> (MutSlice<T>, MutRef<T>, MutSlice<T>) where Ordered.Value == T, Ordered.Other == T {
+        try values.lend { (held: inout [T]) throws(Panic) in
+            try selectNthUnstable(&held, index, ordering, layout)
+        }
+        let position = Swift.Int(index)
+        return (values.window(0..<position), values.place(position), values.window((position + 1)..<values.count))
+    }
+
+    public static func sortByCachedKey<T, K, Ordered: PartialOrdWitness>(
+        _ values: MutSlice<T>, _ key: (T) throws(Panic) -> K, _ ordering: Ordered.Type, _ narrow: SortLayout,
+        _ wide: SortLayout, _ dropKey: (K) -> Void = { (_: K) in }
+    ) throws(Panic) where Ordered.Value == K, Ordered.Other == K {
+        try values.lend { (held: inout [T]) throws(Panic) in
+            try sortByCachedKey(&held, key, ordering, narrow, wide, dropKey)
+        }
+    }
+}

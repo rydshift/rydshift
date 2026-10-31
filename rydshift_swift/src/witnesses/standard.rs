@@ -374,6 +374,19 @@ impl SwiftCodegen<'_> {
             Type::Std(..) if witnessed == Witnessed::Clone && types::yielded(ty).is_some() => {
                 return self.iterator_clone_witness(ty, proof, span);
             }
+            // `Reverse` is what it holds, compared the other way round.
+            Type::Std(StdType::Reverse, _) => match witnessed {
+                Witnessed::Format(FmtTrait::Debug)
+                | Witnessed::Clone
+                | Witnessed::Copy
+                | Witnessed::PartialEq
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
+                | Witnessed::Hash => self
+                    .swift_type(ty, Some(span))?
+                    .member(name, vec![nested(0)?]),
+                Witnessed::Format(_) | Witnessed::Hasher => return unsupported(),
+            },
             Type::Std(StdType::Duration, _) => time_witness(Runtime::RustDuration)?,
             Type::Std(StdType::FmtError, _) => time_witness(Runtime::FmtError)?,
             Type::Std(StdType::Rc, _) => return shared(Shared::Rc),
@@ -430,52 +443,6 @@ impl SwiftCodegen<'_> {
             | Type::Std(..)
             | Type::Host(_) => return unsupported(),
         })
-    }
-
-    /// The witness of `witnessed` for the primitive `ty`, whose formatting is the runtime's
-    /// `runtime`.
-    fn primitive_witness(
-        &self,
-        runtime: Runtime,
-        ty: &Type,
-        witnessed: Witnessed,
-        span: SpanId,
-    ) -> Option<SwiftType> {
-        match witnessed {
-            Witnessed::Format(FmtTrait::Display | FmtTrait::Debug) => {
-                Some(runtime_type(runtime, Vec::new()).member(witnessed.name(), Vec::new()))
-            }
-            Witnessed::Clone | Witnessed::Copy => Some(runtime_type(
-                Runtime::Copied,
-                vec![self.swift_type(ty, Some(span))?],
-            )),
-            // Swift orders scalars by their values, as Rust orders `char`s.
-            Witnessed::PartialOrd | Witnessed::Ord if runtime == Runtime::Str => {
-                Some(runtime_type(runtime, Vec::new()).member(witnessed.name(), Vec::new()))
-            }
-            Witnessed::PartialOrd | Witnessed::Ord if runtime == Runtime::Char => Some(
-                runtime_type(Runtime::Ordered, vec![self.swift_type(ty, Some(span))?]),
-            ),
-            Witnessed::PartialOrd | Witnessed::Ord => self.unsupported(
-                Some(span),
-                &format!("the standard library's `{}` of this type", witnessed.name()),
-            ),
-            // A unit, which Swift does not compare, is equal to every other.
-            Witnessed::PartialEq if runtime == Runtime::Unit => {
-                Some(runtime_type(runtime, Vec::new()).member(witnessed.name(), Vec::new()))
-            }
-            Witnessed::PartialEq => Some(runtime_type(
-                Runtime::Primitive,
-                vec![self.swift_type(ty, Some(span))?],
-            )),
-            Witnessed::Hash => {
-                Some(runtime_type(runtime, Vec::new()).member(witnessed.name(), Vec::new()))
-            }
-            Witnessed::Format(_) | Witnessed::Hasher => self.unsupported(
-                Some(span),
-                &format!("the standard library's `{}` of this type", witnessed.name()),
-            ),
-        }
     }
 }
 

@@ -124,7 +124,7 @@ impl<'ir> Lowering<'ir, '_> {
             ExpressionKind::Function(call) => self.function_value(call, span),
             ExpressionKind::Item(symbol) => self.named_function(*symbol, span),
             ExpressionKind::TraitFunction { method, proof, own } => {
-                self.trait_function_value(*method, proof, own, span)
+                self.trait_function_value(*method, proof, own, &expression.ty, span)
             }
             ExpressionKind::Constructor {
                 symbol, variant, ..
@@ -151,9 +151,11 @@ impl<'ir> Lowering<'ir, '_> {
                     ConstantRead::Shared | ConstantRead::Copied => path,
                 })
             }
-            ExpressionKind::Constant { proof: Some(_), .. } => self
-                .module
-                .unsupported(Some(span), "a constant of a trait's impl"),
+            ExpressionKind::Constant {
+                symbol,
+                proof: Some(proof),
+                ..
+            } => self.module.trait_constant(*symbol, proof, span),
             ExpressionKind::Cast(operand) => self.cast(operand, &expression.ty, span, out),
             ExpressionKind::Coerce { kind, operand } => {
                 self.coerce(kind, operand, &expression.ty, span, out)
@@ -213,11 +215,9 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(self.value(base, out)?.member(member))
             }
             ExpressionKind::StdField {
+                base,
                 field: StdField::ReverseValue,
-                ..
-            } => self
-                .module
-                .unsupported(Some(span), "a field of the standard library's"),
+            } => Some(self.value(base, out)?.member("_0")),
             ExpressionKind::Index { base, index, .. } => {
                 self.indexed(base, index, Access::Read, span, out)
             }

@@ -158,6 +158,9 @@ public final class BTreeMap<K, V> {
         try drops.dropPairs(taken)
     }
 
+    /// The map's drop, which drops its pairs as `clear` does.
+    public func drop() throws(Panic) { try clear() }
+
     /// Forgets every pair without dropping one, for what moves them elsewhere.
     func forget() {
         root = nil
@@ -173,11 +176,13 @@ public final class BTreeMap<K, V> {
         Listed(handles.map { (kv: TreeHandle<K, V>) in (kv.key, BTreeMap.place(kv)) })
     }
 
-    /// The map turned into an iterator of its pairs, which leaves it empty.
-    public func intoIter() -> Listed<(K, V)> {
-        let taken = pairs
+    /// The map turned into an iterator of its pairs, which leaves it empty and drops the pairs
+    /// it still holds as it drops.
+    public func intoIter() -> TreeIntoIter<(K, V)> {
+        let taken = TreeIntoIter(pairs)
         forget()
-        return Listed(taken)
+        guard drops.key != nil || drops.value != nil else { return taken }
+        return taken.dropping { (pair: (K, V)) throws(Panic) in try self.drops.dropPair(pair.0, pair.1) }
     }
 
     /// Removes the pairs `keep` says not to keep, front to back, as `extract_if` over the whole
@@ -205,11 +210,15 @@ public final class BTreeMap<K, V> {
         try extracting { (kv: TreeHandle<K, V>) throws(Panic) in try keep(kv.key, kv.value) }
     }
 
-    /// Inserts each pair in turn; one whose key is there replaces its value, which is dropped.
+    /// Inserts each pair in turn by a `for_each`; one whose key is there replaces its value,
+    /// which is dropped. The iterator is dropped once it is done, and as a panic unwinds.
     public func extend(_ items: Iter<(K, V)>) throws(Panic) {
-        while let pair = try items.next() {
-            if let previous = try insert(pair.0, pair.1) { try drops.dropValue(previous) }
+        try items.owning { () throws(Panic) in
+            try items.forEach { (pair: (K, V)) throws(Panic) in
+                if let previous = try insert(pair.0, pair.1) { try drops.dropValue(previous) }
+            }
         }
+        try items.drop()
     }
 
     /// The pairs in the bounds. Ends that are both excluded and equal, by `PartialEq::eq`, panic,

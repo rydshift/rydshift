@@ -121,6 +121,25 @@ pub(crate) fn operator_method(op: BinaryOp) -> &'static str {
     }
 }
 
+/// The method of the compound assignment trait of `op`, as its witness names it: `addAssign`.
+pub(crate) fn assign_method(op: BinaryOp) -> String {
+    format!("{}Assign", operator_method(op))
+}
+
+/// The method of the trait `op` is, as its witness names it.
+pub(crate) fn unary_method(op: UnaryOp) -> &'static str {
+    match op {
+        UnaryOp::Neg => "neg",
+        UnaryOp::Not => "not",
+    }
+}
+
+/// Whether an operator of operands of `types` is the method of the witness of the impl `proof`
+/// selects: an impl of the crate's, or one of an operand Swift's own operators do not compute.
+pub(crate) fn by_witness<'ty>(proof: &Proof, mut types: impl Iterator<Item = &'ty Type>) -> bool {
+    matches!(proof.source, ProofSource::Local(_)) || types.any(|ty| Primitive::of(ty).is_none())
+}
+
 fn prefix(operator: &'static str, operand: SwiftExpression) -> SwiftExpression {
     SwiftExpression::Prefix {
         operator,
@@ -155,10 +174,8 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let primitive = Primitive::of(&lhs.ty).filter(|_| Primitive::of(&rhs.ty).is_some());
-        // An impl of the crate's, or of an operand that is no primitive, is its witness's method.
-        let by_witness = proof
-            .filter(|proof| primitive.is_none() || matches!(proof.source, ProofSource::Local(_)));
-        if let Some(proof) = by_witness {
+        let witnessed = proof.filter(|proof| by_witness(proof, [&lhs.ty, &rhs.ty].into_iter()));
+        if let Some(proof) = witnessed {
             let witness = self.witness(proof, span)?;
             let values = self.operands([lhs, rhs].into_iter(), out)?;
             return Some(witness.member(operator_method(op)).call(values).tried());
@@ -270,6 +287,23 @@ impl<'ir> Lowering<'ir, '_> {
             Arithmetic::BitOr => infix("|", left, right),
             Arithmetic::BitXor => infix("^", left, right),
         }
+    }
+
+    /// `op operand` of a call of `Neg::neg` or `Not::not`, by the impl `proof` selects.
+    pub(crate) fn unary_by(
+        &mut self,
+        op: UnaryOp,
+        operand: &'ir Expression,
+        proof: &'ir Proof,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        if !by_witness(proof, std::iter::once(&operand.ty)) {
+            return self.unary(op, operand, span, out);
+        }
+        let witness = self.witness(proof, span)?;
+        let value = self.value(operand, out)?;
+        Some(witness.member(unary_method(op)).call(vec![value]).tried())
     }
 
     pub(crate) fn unary(

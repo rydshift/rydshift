@@ -3,6 +3,7 @@
 pub(crate) mod adts;
 mod constants;
 mod impls;
+pub(crate) mod objects;
 mod traits;
 
 pub(crate) use adts::{DISCRIMINANT, VARIANT, accessor, field_name};
@@ -122,11 +123,38 @@ impl<'ir> SwiftCodegen<'ir> {
                 .collect(),
             Member::TraitImpl { .. } | Member::TraitDefault(_) => Vec::new(),
         };
+        // And so is each a function that drops what a bound by `Iterator` or `Future` gives.
+        let projected = match member {
+            Member::Module
+            | Member::Inherent(_)
+            | Member::Platform(_)
+            | Member::TraitImpl {
+                trait_id: TraitId::Std(StdTrait::Drop),
+                ..
+            } => {
+                let projections: Vec<_> = parent
+                    .into_iter()
+                    .flat_map(|generics| &generics.projections)
+                    .chain(&function.generics.projections)
+                    .cloned()
+                    .collect();
+                self.projected_drops(
+                    parent
+                        .into_iter()
+                        .flat_map(|generics| &generics.bounds)
+                        .chain(&function.generics.bounds),
+                    &projections,
+                )
+            }
+            Member::TraitImpl { .. } | Member::TraitDefault(_) => Vec::new(),
+        };
         let dropping = self.dropping.replace(dropped);
+        let outer_projected = self.projected.replace(projected);
         let declared = self.declared_function(function, member);
         self.erased.replace(previous);
         self.bounds.replace(outer);
         self.dropping.replace(dropping);
+        self.projected.replace(outer_projected);
         declared
     }
 
@@ -210,6 +238,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 inout: false,
             });
         }
+        swift_params.extend(self.projected_drop_params(place)?);
         let output = self.swift_type(&function.output, span)?;
         // What follows the body's value never runs: it returns, or never ends.
         let _ = lowering.owning_layers(layers, place, &mut statements, |lowering, inner| {

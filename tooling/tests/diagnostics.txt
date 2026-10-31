@@ -525,3 +525,27 @@ internal: rydshift: a hash map without the type of its values
 internal: rydshift: a hash table without the type of its state
 internal: rydshift: the drop of a type without an argument of each of its parameters
 internal: rydshift: a destructor's impl of a parameter its type does not take
+internal: rydshift: a unary operator with other than one operand
+internal: rydshift: an impl of an operator without its `Output`
+internal: rydshift: a trait object without the impl of a supertrait of its trait
+internal: rydshift: a call through a vtable of other than a trait object of the crate's
+internal: rydshift: a call of a method of a trait object without its receiver
+internal: rydshift: a supertrait a trait object does not hold
+internal: rydshift: a `&mut` of a trait object of other than a reference
+internal: rydshift: a proof by a bound the item does not declare
+internal: rydshift: a proof by a bound its associated type does not declare
+internal: rydshift: a supertrait its trait is not bound by
+internal: rydshift: an associated type the symbol table does not name
+internal: rydshift: a trait impl without an associated type its trait declares
+internal: rydshift: a trait impl without the proof of a bound its associated type declares
+internal: rydshift: a trait impl without the proof of a bound its trait declares
+internal: rydshift: `extend_from_slice` without the `Clone` it clones by
+internal: rydshift: a slice pattern of what is no array or slice of its kind
+internal: rydshift: a bound of a range without its value
+internal: rydshift: a mutable slice of what is no mutable reference
+internal: rydshift: `get_mut` without the slice and the position
+internal: rydshift: a method of a slice without the slice
+internal: rydshift: a selection without the position it selects
+internal: rydshift: an alternative of an or-pattern that does not bind what the others bind
+internal: rydshift: the drop of what a bound gives with no function that drops it
+internal: rydshift: a method of a trait as a value of no function's type

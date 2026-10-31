@@ -45,11 +45,17 @@ public final class BTreeSet<T> {
     public func clear() throws(Panic) { try map.clear() }
     public func iter() -> Listed<T> { map.keys() }
 
-    public func intoIter() -> Listed<T> {
-        let values = map.keys()
+    /// The set turned into an iterator of its elements, which leaves it empty and drops the
+    /// elements it still holds as it drops.
+    public func intoIter() -> TreeIntoIter<T> {
+        let values = TreeIntoIter(map.pairs.map { (pair: (T, ())) in pair.0 })
         map.forget()
-        return values
+        guard let dropKey = map.drops.key else { return values }
+        return values.dropping(dropKey)
     }
+
+    /// The set's drop, which drops its elements as `clear` does.
+    public func drop() throws(Panic) { try map.drop() }
 
     public func retain(_ keep: (T) throws(Panic) -> Swift.Bool) throws(Panic) {
         try map.retainObjects { (value: T, _: ()) throws(Panic) in try keep(value) }
@@ -66,8 +72,13 @@ public final class BTreeSet<T> {
         return Listed(values, counted: false)
     }
 
+    /// Inserts each value in turn by a `for_each`; one equal to an element is dropped. The
+    /// iterator is dropped once it is done, and as a panic unwinds.
     public func extend(_ values: Iter<T>) throws(Panic) {
-        while let value = try values.next() { _ = try insert(value) }
+        try values.owning { () throws(Panic) in
+            try values.forEach { (value: T) throws(Panic) in _ = try insert(value) }
+        }
+        try values.drop()
     }
 
     public func first() -> T? { map.firstKeyValue()?.0 }

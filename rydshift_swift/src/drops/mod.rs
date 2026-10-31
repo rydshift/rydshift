@@ -3,11 +3,12 @@
 //! the type's `_drop` runs; a tuple's, an array's and a collection's is each part's, in order.
 //! Once one panics, the rest run as the panic unwinds (`drop_each`, and the runtime's `dropAll`).
 
+use rydshift_ir::call::TraitId;
 use rydshift_ir::host::HostType;
 use rydshift_ir::host::swift::SwiftHostType;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{Captures, Type};
+use rydshift_ir::types::{AssociatedTypeId, Captures, Type};
 
 use crate::SwiftCodegen;
 use crate::runtime::{Runtime, panic_type};
@@ -16,6 +17,7 @@ use crate::swift::{Catch, Expression, Statement, Type as SwiftType};
 use crate::types::runtime_future_output;
 
 mod adts;
+mod projected;
 mod shared;
 mod standard;
 
@@ -86,11 +88,33 @@ impl SwiftCodegen<'_> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
-            | Type::Slice(_)
-            | Type::Projection { .. } => Glue::Nothing,
-            // A `dyn Future` drops what its future holds; no other trait object owns its value.
-            Type::TraitObject(_) => {
-                if runtime_future_output(ty).is_some() {
+            | Type::Slice(_) => Glue::Nothing,
+            // What a bound by the standard library gives is dropped by the function generic code
+            // is handed for it.
+            Type::Projection {
+                associated: AssociatedTypeId::Std(_),
+                ..
+            } => {
+                if self.projected_drop(ty).is_some() {
+                    Glue::Runs
+                } else if let Some(known) = self.known_projection(ty) {
+                    self.glue_within(&known, visiting)
+                } else {
+                    Glue::Untranslated(
+                        "the drop of what a bound by the standard library gives, in code handed nothing that drops it",
+                    )
+                }
+            }
+            Type::Projection {
+                trait_ref,
+                associated,
+            } => self.projection_glue(trait_ref, associated),
+            // A `dyn Future` drops what its future holds, and a trait object of the crate's the
+            // value it was made of.
+            Type::TraitObject(object) => {
+                if runtime_future_output(ty).is_some()
+                    || matches!(object.trait_id, TraitId::User(_))
+                {
                     Glue::Runs
                 } else {
                     Glue::Nothing
@@ -211,6 +235,34 @@ impl SwiftCodegen<'_> {
             Type::Function { .. } => vec![Statement::Expression(
                 value.member("drop").call(Vec::new()).tried(),
             )],
+            // A trait object of the crate's runs the glue it was made with.
+            Type::TraitObject(object) if matches!(object.trait_id, TraitId::User(_)) => {
+                vec![Statement::Expression(
+                    value.member("drop").call(Vec::new()).tried(),
+                )]
+            }
+            Type::Projection {
+                associated: AssociatedTypeId::Std(_),
+                ..
+            } => {
+                if let Some(function) = self.projected_drop(ty) {
+                    vec![Statement::Expression(
+                        Expression::name(&function).call(vec![value]).tried(),
+                    )]
+                } else if let Some(known) = self.known_projection(ty) {
+                    self.drop_value(&known, value, span)?
+                } else {
+                    self.error(
+                        span,
+                        "rydshift: the drop of what a bound gives with no function that drops it",
+                    );
+                    return None;
+                }
+            }
+            Type::Projection {
+                trait_ref,
+                associated,
+            } => self.projection_drop(trait_ref, associated, value, span)?,
             Type::Unit
             | Type::Never
             | Type::Bool
@@ -220,7 +272,6 @@ impl SwiftCodegen<'_> {
             | Type::Float(_)
             | Type::Reference { .. }
             | Type::Slice(_)
-            | Type::Projection { .. }
             | Type::TraitObject(_)
             | Type::Host(_) => return self.no_glue(span),
         })

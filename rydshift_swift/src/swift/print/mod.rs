@@ -163,8 +163,20 @@ impl Printer {
                 self.members(members);
                 self.line("}");
             }
-            Declaration::AssociatedType { name } => {
-                self.line(&format!("associatedtype {}", identifier(name)));
+            Declaration::AssociatedType {
+                name,
+                conforms,
+                requirements,
+            } => {
+                let conforms = conforms
+                    .as_ref()
+                    .map(|protocol| format!(": {}", type_text(protocol)))
+                    .unwrap_or_default();
+                self.line(&format!(
+                    "associatedtype {}{conforms}{}",
+                    identifier(name),
+                    requirements_text(requirements)
+                ));
             }
             Declaration::TypeAlias { name, ty } => {
                 self.line(&format!(

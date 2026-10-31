@@ -14,6 +14,7 @@ use crate::runtime::Runtime;
 use crate::swift::{
     Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
 };
+use crate::types::changed_in_place;
 
 /// A sort of a slice, by the runtime's method of its name.
 #[derive(Clone, Copy)]
@@ -24,6 +25,8 @@ pub(super) enum Sorting {
     SortUnstable,
     SortUnstableBy,
     SortUnstableByKey,
+    SortByCachedKey,
+    SelectNthUnstable,
 }
 
 /// What a sort compares by: the elements' `PartialOrd`, a closure's ordering of two, or the
@@ -43,14 +46,18 @@ impl Sorting {
             Sorting::SortUnstable => "sortUnstable",
             Sorting::SortUnstableBy => "sortUnstableBy",
             Sorting::SortUnstableByKey => "sortUnstableByKey",
+            Sorting::SortByCachedKey => "sortByCachedKey",
+            Sorting::SelectNthUnstable => "selectNthUnstable",
         }
     }
 
     fn compares(self) -> Compares {
         match self {
-            Sorting::Sort | Sorting::SortUnstable => Compares::Order,
+            Sorting::Sort | Sorting::SortUnstable | Sorting::SelectNthUnstable => Compares::Order,
             Sorting::SortBy | Sorting::SortUnstableBy => Compares::Closure,
-            Sorting::SortByKey | Sorting::SortUnstableByKey => Compares::Key,
+            Sorting::SortByKey | Sorting::SortUnstableByKey | Sorting::SortByCachedKey => {
+                Compares::Key
+            }
         }
     }
 }
@@ -69,11 +76,17 @@ impl<'ir> Lowering<'ir, '_> {
                 .error(span, "rydshift: a sort without the slice it sorts");
             return None;
         };
-        let elements = self.borrowed_elements(receiver, span, out)?;
-        let mut handed = vec![SwiftExpression::Prefix {
-            operator: "&",
-            operand: Box::new(elements),
-        }];
+        let mut handed = vec![self.sorted_elements(receiver, sorting, out)?];
+        if let Sorting::SelectNthUnstable = sorting {
+            let Some(position) = rest.first() else {
+                self.module.error(
+                    span,
+                    "rydshift: a selection without the position it selects",
+                );
+                return None;
+            };
+            handed.push(self.value(position, out)?);
+        }
         let compares = sorting.compares();
         if let Compares::Closure | Compares::Key = compares {
             let Some(closure) = rest.first() else {
@@ -103,28 +116,63 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 return None;
             };
+            // The keys a cached sort makes are dropped by the runtime, which is handed no glue.
+            if let Sorting::SortByCachedKey = sorting
+                && self.module.has_glue(&proof.trait_ref.self_ty, span)?
+            {
+                return self.module.unsupported(
+                    Some(span),
+                    "a key with a destructor that a sort makes once of each element",
+                );
+            }
             // Rust's sorts compare by `PartialOrd::lt`, which the resolver hands them the impl of.
             handed.push(SwiftExpression::Metatype(
                 self.module.witness_type(proof, span)?,
             ));
         }
         handed.push(self.sort_layout(call.layouts, span)?);
-        Some(
-            SwiftExpression::TypeName(Runtime::Sorts.ty(Vec::new()))
-                .member(sorting.method())
-                .call(handed)
-                .tried(),
-        )
+        // A cached sort sorts pairs of a key and a position, which is a `u32` where that pair is
+        // smaller than one of a `usize`: it is handed the layout of each.
+        if let Sorting::SortByCachedKey = sorting {
+            handed.push(self.handed_layout(call.layouts, 1, span)?);
+        }
+        let sorted = SwiftExpression::TypeName(Runtime::Sorts.ty(Vec::new()))
+            .member(sorting.method())
+            .call(handed)
+            .tried();
+        // A selection gives the element it put in place as a `&mut`: the element where it is an
+        // object of the runtime's.
+        if let Sorting::SelectNthUnstable = sorting
+            && let Type::Slice(element) = receiver.ty.peel_references()
+            && changed_in_place(element)
+        {
+            let selected = self.spill(sorted, out);
+            return Some(SwiftExpression::Tuple(vec![
+                selected.clone().member("0"),
+                selected.clone().member("1").member("value"),
+                selected.member("2"),
+            ]));
+        }
+        Some(sorted)
     }
 
-    /// The elements a `&mut [T]` borrows, as a Swift place an `inout` takes: a vector's, which
-    /// its `DerefMut` lends, or an array's, which the borrow is unsized from.
-    fn borrowed_elements(
+    /// The elements a sort is handed: those a vector's `DerefMut` lends, or those of an array the
+    /// borrow is unsized from, as the Swift place an `inout` takes; any other `&mut [T]`, and the
+    /// slice a selection gives parts of back, is the runtime's `MutSlice`, which the sorts sort
+    /// where its elements are.
+    fn sorted_elements(
         &mut self,
         receiver: &'ir Expression,
-        span: SpanId,
+        sorting: Sorting,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        if let Sorting::SelectNthUnstable = sorting {
+            return self.value(receiver, out);
+        }
+        let inout = |place: SwiftExpression| SwiftExpression::Prefix {
+            operator: "&",
+            operand: Box::new(place),
+        };
         if let ExpressionKind::Borrow {
             mutable: true,
             place,
@@ -139,7 +187,7 @@ impl<'ir> Lowering<'ir, '_> {
             && let [vector] = arguments.as_slice()
             && matches!(vector.ty.peel_references(), Type::Std(StdType::Vec, _))
         {
-            return Some(self.value(vector, out)?.member("elements"));
+            return Some(inout(self.value(vector, out)?.member("elements")));
         }
         if let ExpressionKind::Coerce {
             kind: CoercionKind::Unsize,
@@ -151,15 +199,25 @@ impl<'ir> Lowering<'ir, '_> {
             } = &operand.kind
             && matches!(place.ty, Type::Array { .. })
         {
-            return self.place(place, out);
+            return Some(inout(self.place(place, out)?));
         }
-        self.module.unsupported(Some(span), "a mutable slice")
+        self.value(receiver, out)
     }
 
     /// The layout of what a sort sorts, which the site `layouts` hands it first.
     pub(super) fn sort_layout(
         &self,
         layouts: Option<LayoutSite>,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        self.handed_layout(layouts, 0, span)
+    }
+
+    /// The layout the site `layouts` hands a sort at `position`.
+    fn handed_layout(
+        &self,
+        layouts: Option<LayoutSite>,
+        position: usize,
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let Some(site) = layouts else {
@@ -178,7 +236,7 @@ impl<'ir> Lowering<'ir, '_> {
                 .error(span, "rydshift: a site of layouts its crate does not have");
             return None;
         };
-        let layout = match handed.first() {
+        let layout = match handed.get(position) {
             Some(ArgumentLayout::Known(layout)) => layout,
             Some(ArgumentLayout::Need(_) | ArgumentLayout::Unknown) => {
                 return self.module.unsupported(

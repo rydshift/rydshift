@@ -1,21 +1,27 @@
 //! Impls: an impl of no trait adds its functions to its type, and a trait impl is a witness of
 //! its trait, generic at the type parameters and the witnesses of the bounds the impl declares,
-//! whose methods are the impl's.
+//! whose methods are the impl's. It names what its trait's protocol leaves to each impl: the
+//! trait's arguments, its associated types and constants, and the witnesses of the trait's bounds.
 
 use rydshift_ir::call::TraitId;
+use rydshift_ir::generics::{GenericParamKind, Generics};
 use rydshift_ir::host::HostProtocol;
 use rydshift_ir::host::swift::conformance::{ConformanceKind, SwiftConformance};
-use rydshift_ir::item::Impl;
+use rydshift_ir::item::{Impl, Trait};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::{Member, Placed};
 use crate::SwiftCodegen;
-use crate::generics::Protocol;
+use crate::generics::{Protocol, erased, own_bound};
 use crate::index::witness_name;
-use crate::swift::{Declaration, Type as SwiftType};
+use crate::runtime::panic_type;
+use crate::swift::{Declaration, Expression, Function as SwiftFunction, Param, Type as SwiftType};
 use crate::types::parameter;
+use crate::witnesses::associated::{
+    associated_bound_member, associated_drop, bound_member, copied,
+};
 
 impl<'ir> SwiftCodegen<'ir> {
     pub(crate) fn implementation(&self, implementation: &'ir Impl) -> Option<Vec<Placed>> {
@@ -37,21 +43,23 @@ impl<'ir> SwiftCodegen<'ir> {
         {
             return Some(Vec::new());
         }
-        if let Some(constant) = implementation.associated_constants.first() {
+        let trait_item = match trait_id {
+            TraitId::User(symbol) => self.context.index.trait_item(symbol),
+            TraitId::Std(_) => None,
+        };
+        let conformance = trait_item.and_then(|trait_item| trait_item.host.as_ref());
+        // The protocol of a trait of the crate's has associated types and constants each impl
+        // names; that of a trait standing for a protocol of Swift's has none.
+        let declared = trait_item.filter(|trait_item| trait_item.host.is_none());
+        if declared.is_none()
+            && let Some(constant) = implementation.associated_constants.first()
+        {
             return self.unsupported(
                 self.symbol_span(constant.symbol).or(span),
                 "an associated constant of a trait impl",
             );
         }
         let mut members = Vec::new();
-        let conformance = match trait_id {
-            TraitId::User(symbol) => self
-                .context
-                .index
-                .trait_item(symbol)
-                .and_then(|trait_item| trait_item.host.as_ref()),
-            TraitId::Std(_) => None,
-        };
         // A type that conforms to a protocol of Swift's itself is no witness of the trait.
         let conforms = match (conformance, self.protocol(trait_id, place)?) {
             (
@@ -107,12 +115,44 @@ impl<'ir> SwiftCodegen<'ir> {
                 ty: self.swift_type(&output.ty, span)?,
             });
         }
+        // An operator's witness names what it takes on its right and what it gives.
+        if let TraitId::Std(StdTrait::Binary(_) | StdTrait::Assign(_)) = trait_id {
+            let rhs = implementation
+                .trait_ref
+                .as_ref()
+                .and_then(|trait_ref| trait_ref.arguments.first())
+                .unwrap_or(&implementation.self_ty);
+            members.push(Declaration::TypeAlias {
+                name: "Rhs".to_owned(),
+                ty: self.swift_type(rhs, span)?,
+            });
+        }
+        if let TraitId::Std(StdTrait::Binary(_) | StdTrait::Unary(_)) = trait_id {
+            let Some(output) = implementation.associated_types.iter().find(|associated| {
+                associated.id == AssociatedTypeId::Std(StdAssociatedType::Output)
+            }) else {
+                self.error(
+                    place,
+                    "rydshift: an impl of an operator without its `Output`",
+                );
+                return None;
+            };
+            members.push(Declaration::TypeAlias {
+                name: "Output".to_owned(),
+                ty: self.swift_type(&output.ty, span)?,
+            });
+        }
         // An `Ord` impl's defaults compare by the crate's `PartialOrd` of the same type.
         if trait_id == TraitId::Std(StdTrait::Ord) {
             members.push(Declaration::TypeAlias {
                 name: "Comparing".to_owned(),
                 ty: self.partial_ord_witness(implementation, place)?,
             });
+        }
+        if let Some(trait_item) = declared {
+            members.extend(self.impl_scoped(&implementation.generics, || {
+                self.associated_members(implementation, trait_item, place)
+            })?);
         }
         for function in &implementation.functions {
             members.push(self.function(
@@ -137,7 +177,9 @@ impl<'ir> SwiftCodegen<'ir> {
             }
         }
         let mut witnesses = self.type_parameters(&implementation.generics);
-        self.bound_witnesses(&implementation.generics, 0, place, &mut witnesses)?;
+        self.impl_scoped(&implementation.generics, || {
+            self.bound_witnesses(&implementation.generics, 0, place, &mut witnesses)
+        })?;
         placed.push(Placed::Member(Declaration::Witness {
             name: witness_name(implementation.symbol),
             generics: witnesses.generics,
@@ -211,6 +253,180 @@ impl<'ir> SwiftCodegen<'ir> {
             path,
             members,
         })])
+    }
+}
+
+impl<'ir> SwiftCodegen<'ir> {
+    /// What `make` makes where the bounds of `generics`, an impl's, are in scope, as they are in
+    /// its witness, and nothing drops a value of its type parameters.
+    fn impl_scoped<Made>(&self, generics: &'ir Generics, make: impl FnOnce() -> Made) -> Made {
+        let bounds = self
+            .bounds
+            .replace(generics.bounds.iter().cloned().enumerate().collect());
+        let functions = self.erased.replace(erased(generics));
+        let dropping = self.dropping.replace(Vec::new());
+        let made = make();
+        self.bounds.replace(bounds);
+        self.erased.replace(functions);
+        self.dropping.replace(dropping);
+        made
+    }
+
+    /// What the witness of `implementation`, an impl of the crate's `trait_item`, names of its
+    /// protocol: the impl's arguments to the trait's type parameters, its associated types with
+    /// the witnesses of their bounds and their drops, the witness of each of the trait's bounds
+    /// but its own, and its associated constants.
+    fn associated_members(
+        &self,
+        implementation: &'ir Impl,
+        trait_item: &'ir Trait,
+        place: SpanId,
+    ) -> Option<Vec<Declaration>> {
+        let own_params: Vec<String> = implementation
+            .generics
+            .params
+            .iter()
+            .map(|param| parameter(&param.id))
+            .collect();
+        let mut members = Vec::new();
+        let arguments = implementation
+            .trait_ref
+            .as_ref()
+            .map(|trait_ref| trait_ref.arguments.as_slice())
+            .unwrap_or_default();
+        let params = trait_item
+            .generics
+            .params
+            .iter()
+            .filter(|param| !param.id.is_self && matches!(param.kind, GenericParamKind::Type));
+        for (param, argument) in params.zip(arguments) {
+            members.extend(self.associated_alias(
+                parameter(&param.id),
+                argument,
+                &own_params,
+                place,
+            )?);
+        }
+        for declaration in &trait_item.associated_types {
+            let (Some(name), Some(value)) = (
+                self.associated_name(&declaration.id),
+                implementation
+                    .associated_types
+                    .iter()
+                    .find(|value| value.id == declaration.id),
+            ) else {
+                self.error(
+                    place,
+                    "rydshift: a trait impl without an associated type its trait declares",
+                );
+                return None;
+            };
+            members.extend(self.associated_alias(name.clone(), &value.ty, &own_params, place)?);
+            for (position, bound) in declaration.bounds.iter().enumerate() {
+                if !self.witnessed(bound.trait_id) {
+                    continue;
+                }
+                let Some(proof) = value.proofs.get(position) else {
+                    self.error(
+                        place,
+                        "rydshift: a trait impl without the proof of a bound its associated type declares",
+                    );
+                    return None;
+                };
+                members.push(Declaration::TypeAlias {
+                    name: associated_bound_member(&name, position),
+                    ty: self.witness_type(proof, place)?,
+                });
+            }
+            if !copied(declaration) {
+                members.push(self.associated_drop_function(&name, &value.ty, place)?);
+            }
+        }
+        if implementation.trait_bounds.len() != trait_item.generics.bounds.len() {
+            return self.unsupported(
+                Some(place),
+                "an impl of a trait bounded on a type that is none of its parameters",
+            );
+        }
+        let own = own_bound(trait_item);
+        for ((position, bound), proof) in trait_item
+            .generics
+            .bounds
+            .iter()
+            .enumerate()
+            .zip(&implementation.trait_bounds)
+        {
+            if Some(position) == own || !self.witnessed(bound.trait_id) {
+                continue;
+            }
+            let Some(proof) = proof else {
+                self.error(
+                    place,
+                    "rydshift: a trait impl without the proof of a bound its trait declares",
+                );
+                return None;
+            };
+            members.push(Declaration::TypeAlias {
+                name: bound_member(position),
+                ty: self.witness_type(proof, place)?,
+            });
+        }
+        for constant in &implementation.associated_constants {
+            members.push(self.associated_constant(constant)?);
+        }
+        Some(members)
+    }
+
+    /// `typealias name = ty` of a witness, or nothing where `ty` is the witness's type parameter
+    /// of that name, which is the associated type itself.
+    fn associated_alias(
+        &self,
+        name: String,
+        ty: &Type,
+        own_params: &[String],
+        place: SpanId,
+    ) -> Option<Option<Declaration>> {
+        if let Type::Parameter(id) = ty
+            && parameter(id) == name
+            && !self.is_erased(id)
+        {
+            return Some(None);
+        }
+        if own_params.contains(&name) {
+            return self.unsupported(
+                Some(place),
+                "an impl with a type parameter named as an associated type of its trait",
+            );
+        }
+        Some(Some(Declaration::TypeAlias {
+            ty: self.swift_type(ty, Some(place))?,
+            name,
+        }))
+    }
+
+    /// The witness's drop of a value of its associated type `name`, which is `ty`.
+    fn associated_drop_function(
+        &self,
+        name: &str,
+        ty: &Type,
+        place: SpanId,
+    ) -> Option<Declaration> {
+        let dropped = "dropped".to_owned();
+        Some(Declaration::Function(SwiftFunction {
+            name: associated_drop(name),
+            is_static: true,
+            generics: Vec::new(),
+            params: vec![Param {
+                label: None,
+                name: dropped.clone(),
+                ty: self.swift_type(ty, Some(place))?,
+                inout: false,
+            }],
+            throws: Some(panic_type()),
+            output: SwiftType::unit(),
+            requirements: Vec::new(),
+            body: Some(self.drop_value(ty, Expression::Name(dropped), place)?),
+        }))
     }
 }
 

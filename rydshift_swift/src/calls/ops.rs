@@ -4,13 +4,14 @@
 use rydshift_ir::call::{Call, Proof, TraitId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::operator::BinaryOp;
-use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::cmp::CmpFunction;
 use rydshift_ir::std_item::ops::OpsFunction;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
-use crate::body::operators::operator_method;
+use crate::body::operators::{assign_method, by_witness, operator_method};
 use crate::items::DISCRIMINANT;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::timed;
@@ -90,11 +91,33 @@ impl<'ir> Lowering<'ir, '_> {
                     self.assign_operated(op, place, value, span, out)?;
                     return Some(SwiftExpression::Tuple(Vec::new()));
                 }
+                let proof = self.operator_proof(call, StdTrait::Assign(op), span)?;
+                // `String += &str` pushes the text onto the string.
+                let string = matches!(place.ty, Type::Std(StdType::String, _));
+                if !string && by_witness(proof, [&place.ty, &value.ty].into_iter()) {
+                    // The impl's method is handed the place borrowed, then the value.
+                    let witness = self.witness(proof, span)?;
+                    let values = self.operands(arguments.iter(), out)?;
+                    out.push(Statement::Expression(
+                        witness.member(&assign_method(op)).call(values).tried(),
+                    ));
+                    return Some(SwiftExpression::Tuple(Vec::new()));
+                }
                 self.compound_assign(op, place, value, span, out)?;
                 Some(SwiftExpression::Tuple(Vec::new()))
             }
-            OpsFunction::Unary(_)
-            | OpsFunction::Index
+            OpsFunction::Unary(op) => {
+                let proof = self.operator_proof(call, StdTrait::Unary(op), span)?;
+                let [operand] = arguments else {
+                    self.module.error(
+                        span,
+                        "rydshift: a unary operator with other than one operand",
+                    );
+                    return None;
+                };
+                self.unary_by(op, operand, proof, span, out)
+            }
+            OpsFunction::Index
             | OpsFunction::IndexMut
             | OpsFunction::DerefMut
             | OpsFunction::AsRef => self.module.unsupported(

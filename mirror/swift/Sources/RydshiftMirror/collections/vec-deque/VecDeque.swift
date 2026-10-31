@@ -25,11 +25,10 @@ public final class VecDeque<T> {
         self.init(ring: elements.map { (element: T) -> T? in element }, count: elements.count)
     }
 
-    /// A deque of each item of `items`.
+    /// `FromIterator`: the items gathered into a vector, as `Vec`'s `FromIterator` gathers them,
+    /// which becomes the deque.
     public static func gathered(_ items: Iter<T>) throws(Panic) -> VecDeque<T> {
-        let deque = VecDeque<T>()
-        try deque.extend(items)
-        return deque
+        VecDeque(elements: try items.collectVec().elements)
     }
 
     /// Where the element `index` from the front is in the ring.
@@ -133,15 +132,31 @@ public final class VecDeque<T> {
         return false
     }
 
-    public func truncate(_ length: Swift.UInt) {
+    /// `truncate`: the deque shortened first, then what it cut off dropped front to back, by
+    /// `dropElement` where the elements have glue; once one panics, the rest are dropped as the
+    /// panic unwinds, as Rust's `Dropper` of the back half goes on.
+    public func truncate(_ length: Swift.UInt, _ dropElement: ((T) throws(Panic) -> Void)? = nil) throws(Panic) {
         guard length < count else { return }
+        let cut = (Swift.Int(length)..<count).map(element)
         for index in Swift.Int(length)..<count { ring[slot(index)] = nil }
         count = Swift.Int(length)
+        guard let dropElement else { return }
+        try Panics.dropAll(cut, dropElement)
     }
 
-    public func clear() {
-        truncate(0)
+    public func clear(_ dropElement: ((T) throws(Panic) -> Void)? = nil) throws(Panic) {
+        try truncate(0, dropElement)
         head = 0
+    }
+
+    /// `drain`: the elements the range names, which the deque gives up at once.
+    public func drain<Bounds: SliceBounds>(_ range: Bounds) throws(Panic) -> Elements<T> {
+        let positions = try range.positions(count)
+        var kept = elements
+        let taken = Array(kept[positions])
+        kept.removeSubrange(positions)
+        replaceAll(kept)
+        return Elements(taken, .sequential)
     }
 
     func swapAt(_ first: Swift.Int, _ second: Swift.Int) {
@@ -149,9 +164,11 @@ public final class VecDeque<T> {
     }
 
     /// Rust's: the elements kept are swapped toward the front past the first one rejected, and
-    /// those rejected are cut off once every element is tested. A panic of `keep` leaves the
-    /// deque as the swaps have left it.
-    public func retain(_ keep: (T) throws(Panic) -> Swift.Bool) throws(Panic) {
+    /// those rejected are cut off and dropped once every element is tested. A panic of `keep`
+    /// leaves the deque as the swaps have left it.
+    public func retain(_ keep: (T) throws(Panic) -> Swift.Bool, _ dropElement: ((T) throws(Panic) -> Void)? = nil)
+        throws(Panic)
+    {
         var kept = 0
         var current = 0
         while current < count {
@@ -167,25 +184,32 @@ public final class VecDeque<T> {
             }
             current += 1
         }
-        if current != kept { truncate(Swift.UInt(kept)) }
+        if current != kept { try truncate(Swift.UInt(kept), dropElement) }
     }
 
     public func extend(_ items: Iter<T>) throws(Panic) {
-        while let item = try items.next() { pushBack(item) }
+        try extending(items) { (item: T) in pushBack(item) }
     }
 
     /// The elements from `at` on, moved into a deque of their own.
     public func splitOff(_ at: Swift.UInt) throws(Panic) -> VecDeque<T> {
         guard at <= count else { try Panics.raise("`at` out of bounds") }
         let split = VecDeque(elements: (Swift.Int(at)..<count).map(element))
-        truncate(at)
+        try truncate(at)
         return split
     }
 
     /// Moves every element of `other` to the back, leaving `other` empty.
     public func append(_ other: VecDeque<T>) {
         for element in other.elements { pushBack(element) }
-        other.clear()
+        other.forget()
+    }
+
+    /// Forgets every element without dropping one, for what moved them elsewhere.
+    func forget() {
+        ring = []
+        head = 0
+        count = 0
     }
 
     public func rotateLeft(_ middle: Swift.UInt) throws(Panic) {

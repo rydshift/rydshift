@@ -132,7 +132,7 @@ func panicMessage(_ body: () throws(Panic) -> Void) -> Swift.String? {
     #expect(start.since(Timespec(seconds: 6, nanos: 0)) == .err(try duration(0, 999_999_900)))
     let earlier = Instant(time: start)
     let later = try Instant.Add.add(earlier, .SECOND)
-    #expect(try Instant.Sub.sub(later, earlier) == .SECOND)
+    #expect(try Instant.SubInstant.sub(later, earlier) == .SECOND)
     #expect(earlier.durationSince(later) == .ZERO)
     #expect(panicMessage { () throws(Panic) in _ = try SystemTime.Add.add(SystemTime(time: Timespec(seconds: .max, nanos: 0)), .SECOND) } == "overflow when adding duration to `SystemTime`")
 }

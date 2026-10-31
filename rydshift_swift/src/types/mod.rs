@@ -167,6 +167,10 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         StdType::Chars | StdType::CharToLowercase | StdType::CharToUppercase => Some(Type::Char),
         StdType::CharIndices => Some(Type::Tuple(vec![Type::Int(IntType::Usize), Type::Char])),
         StdType::Bytes => Some(Type::Int(IntType::U8)),
+        StdType::Lines => Some(Type::Reference {
+            mutable: false,
+            pointee: Box::new(Type::Str),
+        }),
         StdType::Range | StdType::RangeInclusive | StdType::RangeFrom => {
             first.filter(|bound| stepped(bound)).cloned()
         }
@@ -234,7 +238,6 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::Chunks
         | StdType::StrSplit
         | StdType::SplitWhitespace
-        | StdType::Lines
         | StdType::FmtError
         | StdType::Formatter
         | StdType::DebugStruct
@@ -300,4 +303,24 @@ pub(crate) fn runtime_future_output(ty: &Type) -> Option<&Type> {
         | Type::TraitObject(_)
         | Type::Function { .. } => None,
     }
+}
+
+/// Whether an object of the runtime's of `ty` takes another's contents in place (`replace`), as
+/// an assignment through a `&mut` of it does.
+pub(crate) fn replaceable(ty: &Type) -> bool {
+    matches!(
+        ty,
+        Type::Std(
+            StdType::Vec
+                | StdType::String
+                | StdType::Box
+                | StdType::HashMap
+                | StdType::HashSet
+                | StdType::VecDeque
+                | StdType::BTreeMap
+                | StdType::BTreeSet
+                | StdType::BinaryHeap,
+            _
+        )
+    )
 }

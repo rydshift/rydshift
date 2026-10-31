@@ -1,19 +1,148 @@
-//! The witnesses of the standard library's impls of the operator traits: the runtime's, of a
-//! span or a point of time, each a caseless enum of the operator's method.
+//! The witnesses of the standard library's impls of the operator traits, and the protocols they
+//! conform to: the runtime's, of a number, a `bool`, a string, a span or a point of time, each a
+//! caseless enum of the operator's method named for its trait in the namespace of its type.
 
-use rydshift_ir::operator::BinaryOp;
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::call::TraitId;
+use rydshift_ir::operator::{BinaryOp, UnaryOp};
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
 use super::runtime_type;
 use crate::SwiftCodegen;
-use crate::runtime::Runtime;
+use crate::runtime::{MODULE, Runtime};
 use crate::swift::Type as SwiftType;
+use crate::types;
+
+/// A trait of the standard library's that overloads an operator.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum Operation {
+    /// `Add`, `BitAnd`: a value of two.
+    Binary(BinaryOp),
+    /// `AddAssign`: the binary operator's value written to the place on its left.
+    Assign(BinaryOp),
+    /// `Neg` or `Not`.
+    Unary(UnaryOp),
+}
+
+impl Operation {
+    fn of(trait_id: TraitId) -> Option<Operation> {
+        if let TraitId::Std(StdTrait::Binary(op)) = trait_id {
+            return Some(Operation::Binary(op));
+        }
+        if let TraitId::Std(StdTrait::Assign(op)) = trait_id {
+            return Some(Operation::Assign(op));
+        }
+        if let TraitId::Std(StdTrait::Unary(op)) = trait_id {
+            return Some(Operation::Unary(op));
+        }
+        None
+    }
+
+    /// The trait's name, which names its witness in the namespace of a type and, followed by
+    /// `Witness`, its protocol. A comparison has no trait of its own here.
+    fn name(self) -> Option<String> {
+        match self {
+            Operation::Binary(op) => binary_name(op).map(str::to_owned),
+            Operation::Assign(op) => binary_name(op).map(|name| format!("{name}Assign")),
+            Operation::Unary(UnaryOp::Neg) => Some("Neg".to_owned()),
+            Operation::Unary(UnaryOp::Not) => Some("Not".to_owned()),
+        }
+    }
+
+    /// The binary operator the trait computes, itself or to assign it.
+    fn binary(self) -> Option<BinaryOp> {
+        match self {
+            Operation::Binary(op) | Operation::Assign(op) => Some(op),
+            Operation::Unary(UnaryOp::Neg | UnaryOp::Not) => None,
+        }
+    }
+
+    /// Whether an integer's impl computes otherwise in a build without overflow checks.
+    fn overflows(self) -> bool {
+        match self {
+            Operation::Binary(op) | Operation::Assign(op) => matches!(
+                op,
+                BinaryOp::Add | BinaryOp::Sub | BinaryOp::Mul | BinaryOp::Shl | BinaryOp::Shr
+            ),
+            Operation::Unary(UnaryOp::Neg) => true,
+            Operation::Unary(UnaryOp::Not) => false,
+        }
+    }
+
+    /// Whether the standard library has an impl of the trait for a float.
+    fn of_floats(self) -> bool {
+        match self {
+            Operation::Binary(op) | Operation::Assign(op) => matches!(
+                op,
+                BinaryOp::Add | BinaryOp::Sub | BinaryOp::Mul | BinaryOp::Div | BinaryOp::Rem
+            ),
+            Operation::Unary(UnaryOp::Neg) => true,
+            Operation::Unary(UnaryOp::Not) => false,
+        }
+    }
+
+    /// Whether the standard library has an impl of the trait for `bool`.
+    fn of_bools(self) -> bool {
+        match self {
+            Operation::Binary(op) | Operation::Assign(op) => {
+                matches!(op, BinaryOp::BitAnd | BinaryOp::BitOr | BinaryOp::BitXor)
+            }
+            Operation::Unary(UnaryOp::Not) => true,
+            Operation::Unary(UnaryOp::Neg) => false,
+        }
+    }
+}
+
+/// The name of the trait that overloads `op`.
+fn binary_name(op: BinaryOp) -> Option<&'static str> {
+    Some(match op {
+        BinaryOp::Add => "Add",
+        BinaryOp::Sub => "Sub",
+        BinaryOp::Mul => "Mul",
+        BinaryOp::Div => "Div",
+        BinaryOp::Rem => "Rem",
+        BinaryOp::BitAnd => "BitAnd",
+        BinaryOp::BitOr => "BitOr",
+        BinaryOp::BitXor => "BitXor",
+        BinaryOp::Shl => "Shl",
+        BinaryOp::Shr => "Shr",
+        BinaryOp::Eq | BinaryOp::Ne | BinaryOp::Lt | BinaryOp::Le | BinaryOp::Gt | BinaryOp::Ge => {
+            return None;
+        }
+    })
+}
+
+/// `ty` without the shared references around it, which Swift holds as what they refer to.
+fn referred(ty: &Type) -> &Type {
+    if let Type::Reference {
+        mutable: false,
+        pointee,
+    } = ty
+    {
+        referred(pointee)
+    } else {
+        ty
+    }
+}
 
 impl SwiftCodegen<'_> {
+    /// The protocol the witnesses of the operator's trait `trait_id` conform to: `AddWitness`.
+    pub(crate) fn operator_protocol(&self, trait_id: TraitId, span: SpanId) -> Option<SwiftType> {
+        let Some(name) = Operation::of(trait_id).and_then(Operation::name) else {
+            return self.unsupported(
+                Some(span),
+                &format!("a bound by the standard library's `{trait_id:?}`"),
+            );
+        };
+        Some(SwiftType::Named {
+            path: vec![MODULE.to_owned(), format!("{name}Witness")],
+            arguments: Vec::new(),
+        })
+    }
+
     /// The witness of the impl of `op` the standard library has for `ty` with `other` on its
-    /// right: `RustDuration.Add` of `Duration + Duration`.
+    /// right: `Integer<Swift.Int32>.Add`, `RustDuration.Add` of `Duration + Duration`.
     pub(crate) fn operator_witness(
         &self,
         op: BinaryOp,
@@ -21,45 +150,92 @@ impl SwiftCodegen<'_> {
         other: Option<&Type>,
         span: SpanId,
     ) -> Option<SwiftType> {
-        let named = match op {
-            BinaryOp::Add => "Add",
-            BinaryOp::Sub => "Sub",
-            BinaryOp::Mul => "Mul",
-            BinaryOp::Div => "Div",
-            BinaryOp::Rem
-            | BinaryOp::BitAnd
-            | BinaryOp::BitOr
-            | BinaryOp::BitXor
-            | BinaryOp::Shl
-            | BinaryOp::Shr
-            | BinaryOp::Eq
-            | BinaryOp::Ne
-            | BinaryOp::Lt
-            | BinaryOp::Le
-            | BinaryOp::Gt
-            | BinaryOp::Ge => {
-                return self.unsupported(Some(span), &format!("the standard library's `{op:?}`"));
-            }
+        self.operation_witness(Operation::Binary(op), ty, other, span)
+    }
+
+    /// The witness of the impl of `op`'s compound assignment the standard library has for `ty`
+    /// with `other` on its right: `Integer<Swift.Int32>.AddAssign`.
+    pub(crate) fn assign_witness(
+        &self,
+        op: BinaryOp,
+        ty: &Type,
+        other: Option<&Type>,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        self.operation_witness(Operation::Assign(op), ty, other, span)
+    }
+
+    /// The witness of the impl of `op` the standard library has for `ty`: `Integer<Swift.Int32>.Neg`.
+    pub(crate) fn unary_witness(&self, op: UnaryOp, ty: &Type, span: SpanId) -> Option<SwiftType> {
+        self.operation_witness(Operation::Unary(op), ty, None, span)
+    }
+
+    fn operation_witness(
+        &self,
+        operation: Operation,
+        ty: &Type,
+        other: Option<&Type>,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let Some(name) = operation.name() else {
+            return self.unsupported(
+                Some(span),
+                &format!("the standard library's `{operation:?}`"),
+            );
         };
-        let duration = |ty: &Type| matches!(ty, Type::Std(StdType::Duration, _));
-        let point = match ty {
-            Type::Std(StdType::Duration, _) => Some(Runtime::RustDuration),
-            Type::Std(StdType::Instant, _) if matches!(op, BinaryOp::Add | BinaryOp::Sub) => {
-                Some(Runtime::Instant)
-            }
-            Type::Std(StdType::SystemTime, _) if matches!(op, BinaryOp::Add | BinaryOp::Sub) => {
-                Some(Runtime::SystemTime)
-            }
+        let ty = referred(ty);
+        let other = other.map(referred);
+        let unsupported = || {
+            self.unsupported(
+                Some(span),
+                &format!("the standard library's `{name}` of this type"),
+            )
+        };
+        let duration = |operand: &Type| matches!(operand, Type::Std(StdType::Duration, _));
+        let instant = |operand: &Type| matches!(operand, Type::Std(StdType::Instant, _));
+        let among = |kinds: &[BinaryOp]| operation.binary().is_some_and(|op| kinds.contains(&op));
+        let namespace = match ty {
             // `u32 * Duration` multiplies as `Duration * u32` does.
-            Type::Int(IntType::U32) if op == BinaryOp::Mul && other.is_some_and(duration) => {
-                Some(Runtime::RustDuration)
+            Type::Int(IntType::U32)
+                if operation == Operation::Binary(BinaryOp::Mul) && other.is_some_and(duration) =>
+            {
+                return Some(
+                    runtime_type(Runtime::RustDuration, Vec::new()).member("MulScalar", Vec::new()),
+                );
+            }
+            Type::Int(int) => return self.integer_witness(operation, *int, other, &name, span),
+            Type::Float(float) if operation.of_floats() => {
+                runtime_type(Runtime::Floating, vec![types::float(*float)])
+            }
+            Type::Bool if operation.of_bools() => runtime_type(Runtime::Boolean, Vec::new()),
+            Type::Std(StdType::Duration, _)
+                if among(&[BinaryOp::Add, BinaryOp::Sub, BinaryOp::Mul, BinaryOp::Div]) =>
+            {
+                runtime_type(Runtime::RustDuration, Vec::new())
+            }
+            // `Instant - Instant` is the duration between them.
+            Type::Std(StdType::Instant, _)
+                if operation == Operation::Binary(BinaryOp::Sub) && other.is_some_and(instant) =>
+            {
+                return Some(
+                    runtime_type(Runtime::Instant, Vec::new()).member("SubInstant", Vec::new()),
+                );
+            }
+            Type::Std(StdType::Instant, _) if among(&[BinaryOp::Add, BinaryOp::Sub]) => {
+                runtime_type(Runtime::Instant, Vec::new())
+            }
+            Type::Std(StdType::SystemTime, _) if among(&[BinaryOp::Add, BinaryOp::Sub]) => {
+                runtime_type(Runtime::SystemTime, Vec::new())
+            }
+            // `String + &str`, which pushes the text onto the string.
+            Type::Std(StdType::String, _) if among(&[BinaryOp::Add]) => {
+                runtime_type(Runtime::RustString, Vec::new())
             }
             Type::Unit
             | Type::Never
             | Type::Bool
             | Type::Char
             | Type::Str
-            | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
             | Type::Slice(_)
@@ -71,14 +247,59 @@ impl SwiftCodegen<'_> {
             | Type::Projection { .. }
             | Type::Function { .. }
             | Type::TraitObject(_)
-            | Type::Host(_) => None,
+            | Type::Host(_) => return unsupported(),
         };
-        match point {
-            Some(runtime) => Some(runtime_type(runtime, Vec::new()).member(named, Vec::new())),
-            None => self.unsupported(
+        Some(namespace.member(&name, Vec::new()))
+    }
+
+    /// The witness of an integer's impl of `operation`, named `name`: one that wraps where the
+    /// build has no overflow checks and the two differ, and a shift's at the integer it shifts by.
+    fn integer_witness(
+        &self,
+        operation: Operation,
+        int: IntType,
+        other: Option<&Type>,
+        name: &str,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let named = if operation.overflows() && !self.witness_checks(span)? {
+            format!("Wrapping{name}")
+        } else {
+            name.to_owned()
+        };
+        let arguments = if matches!(operation.binary(), Some(BinaryOp::Shl | BinaryOp::Shr)) {
+            let Some(Type::Int(amount)) = other else {
+                return self.unsupported(
+                    Some(span),
+                    &format!("the standard library's `{name}` of this type"),
+                );
+            };
+            vec![types::integer(*amount)]
+        } else {
+            Vec::new()
+        };
+        Some(runtime_type(Runtime::Integer, vec![types::integer(int)]).member(&named, arguments))
+    }
+
+    /// Whether an integer's operator handed on as a witness checks for overflow: as the crate
+    /// does, where every item of the module does alike, since a witness is chosen without the
+    /// item it is in.
+    fn witness_checks(&self, span: SpanId) -> Option<bool> {
+        let krate = self.context.krate;
+        let checks = krate.decisions.crate_wide().overflow.checks();
+        let differs = krate.decisions.items().any(|(symbol, decided)| {
+            decided.overflow.checks() != checks
+                && krate
+                    .symbols
+                    .get(symbol)
+                    .is_none_or(|item| item.module == self.module.id)
+        });
+        if differs {
+            return self.unsupported(
                 Some(span),
-                &format!("the standard library's `{named}` of this type"),
-            ),
+                "an integer's operator handed on as a witness in a module whose items differ in whether they check for overflow",
+            );
         }
+        Some(checks)
     }
 }

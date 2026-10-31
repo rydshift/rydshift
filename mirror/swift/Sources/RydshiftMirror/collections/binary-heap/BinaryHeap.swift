@@ -28,14 +28,30 @@ public final class BinaryHeap<T> {
             { (value: T, other: T) throws(Panic) in try Ordered.lt(value, other) })
     }
 
-    /// `From<Vec<T>>` and `FromIterator`: the values as they come, then rebuilt.
-    public static func from<Ordered: PartialOrdWitness>(_ items: Iter<T>, _ ordered: Ordered.Type) throws(Panic)
-        -> BinaryHeap<T>
-    where Ordered.Value == T, Ordered.Other == T {
+    /// `From<Vec<T>>` and `FromIterator`: the values gathered into a vector as `Vec`'s
+    /// `FromIterator` gathers them, then rebuilt. A comparison that panics drops the heap's
+    /// values as it unwinds, by `dropElement` where they have glue.
+    public static func from<Ordered: PartialOrdWitness>(
+        _ items: Iter<T>, _ ordered: Ordered.Type, _ dropElement: ((T) throws(Panic) -> Void)? = nil
+    ) throws(Panic) -> BinaryHeap<T> where Ordered.Value == T, Ordered.Other == T {
         let heap = new(ordered)
-        while let item = try items.next() { heap.values.append(item) }
-        try heap.rebuild()
+        heap.values = try items.collectVec().elements
+        try heap.dropping(dropElement) { () throws(Panic) in try heap.rebuild() }
         return heap
+    }
+
+    /// Runs `body`; a panic of it drops the values the heap holds, as the heap the method
+    /// consumed unwinds.
+    func dropping(_ dropElement: ((T) throws(Panic) -> Void)?, _ body: () throws(Panic) -> Void) throws(Panic) {
+        do {
+            try body()
+        } catch let panic {
+            if let dropElement {
+                let left = values
+                Panics.unwinding(panic) { () throws(Panic) in try Panics.dropAll(left, dropElement) }
+            }
+            throw panic
+        }
     }
 
     /// Runs `step` on the element at `position` taken out, which `step` moves a hole through;
@@ -122,12 +138,21 @@ public final class BinaryHeap<T> {
         try siftUp(0, values.count - 1)
     }
 
-    /// The greatest value, its place taken by the last.
-    public func pop() throws(Panic) -> T? {
+    /// The greatest value, its place taken by the last. A comparison that panics drops the
+    /// greatest, by `dropElement` where it has glue, as the closure that holds it unwinds.
+    public func pop(_ dropElement: ((T) throws(Panic) -> Void)? = nil) throws(Panic) -> T? {
         guard var item = values.popLast() else { return nil }
         if !values.isEmpty {
             swap(&item, &values[0])
-            try siftDownToBottom(0)
+            do {
+                try siftDownToBottom(0)
+            } catch let panic {
+                if let dropElement {
+                    let popped = item
+                    Panics.unwinding(panic) { () throws(Panic) in try dropElement(popped) }
+                }
+                throw panic
+            }
         }
         return item
     }
@@ -136,7 +161,14 @@ public final class BinaryHeap<T> {
     public var len: Swift.UInt { Swift.UInt(values.count) }
     public var isEmpty: Swift.Bool { values.isEmpty }
     public func iter() -> Elements<T> { Elements(values, .coercible) }
-    public func clear() { values.removeAll(keepingCapacity: true) }
+    /// `clear`, a drain dropped at once: each value dropped in the order the heap holds them;
+    /// once one panics, the rest are dropped as the panic unwinds.
+    public func clear(_ dropElement: ((T) throws(Panic) -> Void)? = nil) throws(Panic) {
+        let taken = values
+        values.removeAll(keepingCapacity: true)
+        guard let dropElement else { return }
+        try Panics.dropAll(taken, dropElement)
+    }
 
     public func drain() -> Elements<T> {
         let taken = values
@@ -158,9 +190,12 @@ public final class BinaryHeap<T> {
         try rebuildTail(from)
     }
 
-    /// `retain`: the vector's, then the heap rebuilt from the first value removed, however it
-    /// ends. A panic of `keep` keeps the values it has not asked about.
-    public func retain(_ keep: (T) throws(Panic) -> Swift.Bool) throws(Panic) {
+    /// `retain`: the vector's, which drops each value it removes as it removes it, by
+    /// `dropElement` where they have glue, then the heap rebuilt from the first value removed,
+    /// however it ends. A panic of `keep` or of a drop keeps the values not yet asked about.
+    public func retain(_ keep: (T) throws(Panic) -> Swift.Bool, _ dropElement: ((T) throws(Panic) -> Void)? = nil)
+        throws(Panic)
+    {
         try rebuilding({ (firstRemoved: inout Swift.Int) throws(Panic) in
             var kept = 0
             var asked = 0
@@ -168,21 +203,23 @@ public final class BinaryHeap<T> {
             while asked < values.count {
                 let value = values[asked]
                 let keeps = try keep(value)
+                asked += 1
                 if keeps {
                     values[kept] = value
                     kept += 1
-                } else if asked < firstRemoved {
-                    firstRemoved = asked
+                    continue
                 }
-                asked += 1
+                if asked - 1 < firstRemoved { firstRemoved = asked - 1 }
+                try dropElement?(value)
             }
         }, from: values.count)
     }
 
-    /// `extend`: the values appended, then the heap rebuilt from where they start.
+    /// `extend`: the values appended as a vector's `extend` appends them, then the heap rebuilt
+    /// from where they start, however it ends.
     public func extend(_ items: Iter<T>) throws(Panic) {
         try rebuilding({ (_: inout Swift.Int) throws(Panic) in
-            while let item = try items.next() { values.append(item) }
+            try extending(items) { (item: T) in values.append(item) }
         }, from: values.count)
     }
 
@@ -195,13 +232,16 @@ public final class BinaryHeap<T> {
         try rebuildTail(start)
     }
 
-    /// `into_sorted_vec`: the greatest swapped to the end, again and again.
-    public func intoSortedVec() throws(Panic) -> Vec<T> {
-        var end = values.count - 1
-        while end > 0 {
-            values.swapAt(0, end)
-            try siftDownRange(0, end)
-            end -= 1
+    /// `into_sorted_vec`: the greatest swapped to the end, again and again. A comparison that
+    /// panics drops the heap's values as the heap it consumed unwinds.
+    public func intoSortedVec(_ dropElement: ((T) throws(Panic) -> Void)? = nil) throws(Panic) -> Vec<T> {
+        try dropping(dropElement) { () throws(Panic) in
+            var end = values.count - 1
+            while end > 0 {
+                values.swapAt(0, end)
+                try siftDownRange(0, end)
+                end -= 1
+            }
         }
         let sorted = values
         values.removeAll()

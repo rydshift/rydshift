@@ -101,9 +101,11 @@ impl SwiftCodegen<'_> {
             .collect();
         following.push(marker);
         let outer = self.dropping.replace(self.type_dropping(adt));
+        let projected = self.projected.replace(Vec::new());
         let fields = declared_fields(adt);
         let glue = destructor_glue(adt).and(self.parts_glue(&fields, &mut following));
         self.dropping.replace(outer);
+        self.projected.replace(projected);
         glue
     }
 
@@ -198,8 +200,10 @@ impl SwiftCodegen<'_> {
     /// refused where it is dropped.
     pub(crate) fn type_drop(&self, adt: &Adt, span: SpanId) -> Option<Option<Declaration>> {
         let outer = self.dropping.replace(self.type_dropping(adt));
+        let projected = self.projected.replace(Vec::new());
         let declared = self.type_drop_within(adt, span);
         self.dropping.replace(outer);
+        self.projected.replace(projected);
         declared
     }
 

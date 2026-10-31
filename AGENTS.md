@@ -139,7 +139,18 @@ code in the parity suite and the vanilla playground.
   (`body/references.rs`). A trait is a protocol whose `Value` is its `Self` and whose methods
   are static requirements taking the receiver first: the crate's own (`items/traits.rs`, its
   default methods an extension of the protocol, in which the witness of the trait's own bound
-  is `Self`), and the standard library's the runtime's (`DebugWitness`, `PartialOrdWitness`).
+  is `Self`), and the standard library's the runtime's (`DebugWitness`, `PartialOrdWitness`,
+  and an operator's `AddWitness`, of what it takes on its right and gives, `ops/Operators.swift`,
+  a compound assignment's the `AddAssigning` of its operator). Each type parameter and associated
+  type of a trait is an associated type of its protocol, and so is the witness of each bound the
+  trait or an associated type declares that is no marker (`Bound<index>`, `<Name>Bound<index>`,
+  `witnesses/associated.rs`), which each impl's witness names from the impl's proofs, so a
+  supertrait a bound hands on is reached through them (`Witness0.Bound2`); a value of an
+  associated type is dropped by its witness's `_drop<Name>`, and an associated constant is a
+  static function of each witness, evaluated where it is read. A `dyn Trait` of the crate's is
+  the struct `Dyn_<Trait>` beside its protocol (`items/objects/`), of a closure per method that
+  calls the impl's witness on the value it was made of, the objects of its supertraits, and the
+  glue of what it holds, which its drop runs; its `Witness` is the impl generic code is handed.
   A trait impl is its witness, a caseless enum named for the impl (`impl_<index>`) that
   conforms to the protocol, generic at the impl's type parameters and the witnesses of its
   bounds (`items/impls.rs`), whose methods are named as the protocol names them
@@ -172,16 +183,20 @@ code in the parity suite and the vanilla playground.
   the witnesses of what its impl's bounds clone, each iterator it adapts held as an `Iter` of its
   items, which `IterClone` narrows to the class it is; a closure it calls is itself where it holds
   nothing a clone copies, and is refused otherwise. `cycle` is the runtime's `CycleIter`, which
-  runs the iterator, then clone after clone of the one it cloned as it was made. An iterator of items with glue is made with their drop
-  (`Iter.dropping`), which the runtime's methods run wherever Rust's drop an item they pass over,
-  reject or replace, and an owning one runs on what it still holds as it drops; each adapter's drop
+  runs the iterator, then clone after clone of the one it cloned as it was made. An iterator of
+  items with glue is made with their drop (`Iter.dropping`), which the runtime's methods run
+  wherever Rust's drop an item they pass over, reject or replace, and an owning one runs on what
+  it still holds as it drops; each adapter's drop
   is what it adapts', and a method that consumes an iterator with glue drops it once it is done,
   and as it panics (`calls/iterators/mod.rs`). A shared borrow of a slice is a Swift
   `ArraySlice` of what it borrows, which counts from where it begins, so the runtime's `Slices`
   reads it by position and slices it at a range as Rust's `Index` checks one
-  (`calls/indexing.rs`); a mutable one is not translated yet, but for what a sort is handed: the
-  elements of the vector or the array it borrows, in place, which the runtime's `Sorts` sorts by
-  the layout of what they are (`calls/sorts.rs`). A `&mut` of a value that is not changed in place
+  (`calls/indexing.rs`); a mutable one is the runtime's `MutSlice`, a window of the vector, the
+  array place or the slice it borrows, which it reads and writes in place (`slice/MutSlice.swift`,
+  `body/references.rs`), and which a sort is handed as the elements it views, sorted by the
+  runtime's `Sorts` by the layout of what they are (`calls/sorts.rs`); a slice pattern tests its
+  length and reads its elements by position, its rest a slice of the same kind
+  (`patterns/slices.rs`). A `&mut` of a value that is not changed in place
   is formatted, compared and hashed by its value's impls, through the runtime's `MutRef`'s
   witnesses. A type's drop glue (`drops/`) is its `_drop`
   for a struct or an enum (`drops/adts.rs`), its destructor then its fields, a generic type's
@@ -192,8 +207,8 @@ code in the parity suite and the vanilla playground.
   a value with glue inside the library is refused, but for an unwrap or an expect of a `Result`,
   handed the drop of the part it gives up as it panics, `vec![value; n]`, which drops the
   value where no element takes it and the clones made so far as a clone panics, the methods of
-  an iterator that drops its items itself, and those of a hash map or set that drop what it
-  holds, handed the runtime's `EntryDrops` of its keys and values (`calls/hash_drops.rs`), which
+  an iterator that drops its items itself, those of a B-tree, a deque or a heap that drop what
+  it holds, each where Rust's does, and those of a hash map or set that drop what it holds, handed the runtime's `EntryDrops` of its keys and values (`calls/hash_drops.rs`), which
   drop them where hashbrown's do: an insert the key it is given where an equal one is held, and
   the value then the key as a hash or a comparison panics; a removal the key it held; an entry
   the key it is given where it is occupied, and a vacant one its key as it drops or as its value
@@ -214,7 +229,12 @@ code in the parity suite and the vanilla playground.
   or of a type's own impl is handed, after its witnesses, a function that drops a value of each
   type parameter whose values it may drop (`dropT`), which its drops call, and so is a
   destructor, by its type's `_drop`; any other trait's method is handed none, and a parameter of
-  a protocol of Swift's needs none. A temporary with glue is
+  a protocol of Swift's needs none. It is handed the same for what each bound by `Iterator` or
+  `Future` of a type parameter gives (`dropItem0`, `dropOutput1`, `drops/projected.rs`), which a
+  call makes of the type its proof's impl gives, or hands on from its own; where the type the
+  bound is of is known, what it gives is dropped as that type. A `&mut` of an object of the
+  runtime's handed to generic code is a `MutRef` whose writes the object takes in place
+  (`replace(with:)`), as an assignment through one does. A temporary with glue is
   held in an optional declared before the scope it names, whose code is a `do` that drops those
   made so far as a panic unwinds; they are dropped in reverse once the scope ends, and a jump
   out of it drops those of the scopes it leaves (`body/temporaries.rs`). An assignment to a place

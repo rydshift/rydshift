@@ -42,11 +42,10 @@ impl<'ir> Lowering<'ir, '_> {
                     );
                     return None;
                 };
-                let element = self.indexed(base, index, Access::Read, span, out)?;
-                if method.method == StdTraitMethodName::Index {
-                    return Some(element);
+                if method.method == StdTraitMethodName::IndexMut {
+                    return self.index_mut(base, index, span, out);
                 }
-                self.borrowed_place(element, &base.ty, span)
+                self.indexed(base, index, Access::Read, span, out)
             }
             StdTraitMethodName::From | StdTraitMethodName::Into => {
                 // `From`'s `Self` is what it makes, and `Into`'s what it is called on.
@@ -188,6 +187,13 @@ impl<'ir> Lowering<'ir, '_> {
             StdTraitMethodName::Deref if matches!(self_type, Some(Type::Std(StdType::Vec, _))) => {
                 let vector = self.one(arguments, span, out)?;
                 Some(SwiftExpression::Whole(Box::new(vector.member("elements"))))
+            }
+            // A mutable borrow of a vector as a slice is a window of all its elements.
+            StdTraitMethodName::DerefMut
+                if let Some(vector @ Type::Std(StdType::Vec, _)) = self_type =>
+            {
+                let lent = self.one(arguments, span, out)?;
+                self.mutable_slice(lent, vector, span)
             }
             StdTraitMethodName::IntoIterator => {
                 let value = self.one(arguments, span, out)?;

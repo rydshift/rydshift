@@ -70,6 +70,16 @@ pub(crate) struct Erased {
     pub(crate) output: Type,
 }
 
+/// Whether `param` is taken as a function type by the item `bounds` are of: a bound of it by a
+/// trait a closure meets erases it, as `erased` reads them.
+fn erased_by<'bound>(
+    param: &GenericParam,
+    mut bounds: impl Iterator<Item = &'bound TraitRef>,
+) -> bool {
+    bounds
+        .any(|bound| bound.self_ty == Type::Parameter(param.id.clone()) && callable(bound.trait_id))
+}
+
 /// The type parameters of `generics` bound by a trait a closure meets.
 pub(crate) fn erased(generics: &Generics) -> Vec<Erased> {
     let mut erased: Vec<Erased> = Vec::new();
@@ -104,12 +114,19 @@ pub(crate) fn erased(generics: &Generics) -> Vec<Erased> {
     erased
 }
 
-/// The position among the bounds of `trait_item` of its own, `Self: Trait`, by which its default
-/// methods call the impl they are the defaults of.
+/// The position among the bounds of `trait_item` of its own, `Self: Trait<..>` at its own type
+/// parameters, by which its default methods call the impl they are the defaults of.
 pub(crate) fn own_bound(trait_item: &Trait) -> Option<usize> {
+    let own: Vec<Type> = trait_item
+        .generics
+        .params
+        .iter()
+        .filter(|param| !param.id.is_self && matches!(param.kind, GenericParamKind::Type))
+        .map(|param| Type::Parameter(param.id.clone()))
+        .collect();
     trait_item.generics.bounds.iter().position(|bound| {
         bound.trait_id == TraitId::User(trait_item.symbol)
-            && bound.arguments.is_empty()
+            && bound.arguments == own
             && matches!(&bound.self_ty, Type::Parameter(id) if id.is_self)
     })
 }
@@ -208,6 +225,9 @@ impl SwiftCodegen<'_> {
             TraitId::Std(StdTrait::Hash) => Runtime::HashWitness,
             TraitId::Std(StdTrait::Hasher) => Runtime::HasherWitness,
             TraitId::Std(StdTrait::BuildHasher) => Runtime::BuildHasherWitness,
+            TraitId::Std(StdTrait::Binary(_) | StdTrait::Assign(_) | StdTrait::Unary(_)) => {
+                return self.operator_protocol(trait_id, span).map(Protocol::Of);
+            }
             TraitId::Std(_) => return Some(Protocol::Unwitnessed),
         };
         Some(Protocol::Of(runtime.ty(Vec::new())))
@@ -241,38 +261,12 @@ impl SwiftCodegen<'_> {
                 path: vec![name.clone()],
                 arguments: Vec::new(),
             };
-            witnesses.requirements.push(Requirement {
-                left: witness.clone().member("Value", Vec::new()),
-                relation: Relation::Same,
-                right: self.swift_type(&bound.self_ty, Some(span))?,
-            });
-            if matches!(
-                bound.trait_id,
-                TraitId::Std(StdTrait::PartialEq | StdTrait::PartialOrd)
-            ) {
-                let other = bound.arguments.first().unwrap_or(&bound.self_ty);
-                witnesses.requirements.push(Requirement {
-                    left: witness.clone().member("Other", Vec::new()),
-                    relation: Relation::Same,
-                    right: self.swift_type(other, Some(span))?,
-                });
-            }
-            // An iterator's items are what the item's projections say they are.
-            if bound.trait_id == TraitId::Std(StdTrait::Iterator)
-                && let Some(item) = generics.projections.iter().find(|equality| {
-                    matches!(
-                        &equality.projection,
-                        Type::Projection { trait_ref, associated: AssociatedTypeId::Std(StdAssociatedType::Item) }
-                            if trait_ref.self_ty == bound.self_ty
-                    )
-                })
-            {
-                witnesses.requirements.push(Requirement {
-                    left: witness.clone().member("Item", Vec::new()),
-                    relation: Relation::Same,
-                    right: self.swift_type(&item.value, Some(span))?,
-                });
-            }
+            witnesses.requirements.extend(self.bound_requirements(
+                &witness,
+                bound,
+                &generics.projections,
+                span,
+            )?);
             witnesses.generics.push(Generic {
                 name: name.clone(),
                 conforms: Some(protocol),
@@ -345,9 +339,9 @@ impl SwiftCodegen<'_> {
     fn drops_values<'bound>(
         &self,
         param: &GenericParam,
-        bounds: impl Iterator<Item = &'bound TraitRef>,
+        bounds: impl Iterator<Item = &'bound TraitRef> + Clone,
     ) -> bool {
-        self.holds_droppable(param, bounds) && !self.is_erased(&param.id)
+        self.holds_droppable(param, bounds.clone()) && !erased_by(param, bounds)
     }
 
     /// Whether a value of `param`, held to `bounds`, may have glue that generic code runs.
@@ -381,7 +375,7 @@ impl SwiftCodegen<'_> {
             if !self.drops_values(param, bounds.clone()) {
                 // A parameter taken as a function type is handed no drop function.
                 if param.may_need_drop
-                    && self.is_erased(&param.id)
+                    && erased_by(param, bounds.clone())
                     && self.glue(argument) != Glue::Nothing
                 {
                     return self.unsupported(
