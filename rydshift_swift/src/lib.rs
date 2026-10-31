@@ -129,8 +129,9 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// The index of the bound of a trait by itself, while one of its default methods is
     /// generated: its witness is the protocol's `Self`.
     pub(crate) self_bound: Cell<Option<usize>>,
-    /// The type parameters of the item being generated that it takes as function types.
-    pub(crate) erased: RefCell<Vec<generics::Erased>>,
+    /// The type parameters of the item being generated that it takes as functions, each a Swift
+    /// function or the runtime's `Owning` (`generics/callables.rs`).
+    pub(crate) erased: RefCell<Vec<generics::callables::Erased>>,
     /// The bounds of the item being generated, by the index its witness is named by, which a
     /// projection of one of them reads its witness's associated type through.
     pub(crate) bounds: RefCell<Vec<(usize, rydshift_ir::generics::TraitRef)>>,

@@ -8,6 +8,12 @@ public final class CharIndices: Iter<(Swift.UInt, Unicode.Scalar)> {
         chars = Chars(text)
     }
 
+    /// A clone's: as far through the text as `original`.
+    init(as original: CharIndices) {
+        frontOffset = original.frontOffset
+        chars = Chars(as: original.chars)
+    }
+
     public typealias Item = (Swift.UInt, Unicode.Scalar)
 
     /// As Rust's: the front moves on by the bytes the character took.
@@ -42,5 +48,14 @@ public final class CharIndices: Iter<(Swift.UInt, Unicode.Scalar)> {
     /// the text once none is left.
     public func offset() -> Swift.UInt {
         frontOffset
+    }
+
+    /// `CharIndices` derives `Clone`: its offset, and a clone of the `Chars` it steps.
+    public enum Clone: CloneWitness {
+        public typealias Value = CharIndices
+
+        public static func clone(_ value: CharIndices) throws(Panic) -> CharIndices {
+            CharIndices(as: value).dropsAs(value)
+        }
     }
 }

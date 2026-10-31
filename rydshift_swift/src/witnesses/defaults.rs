@@ -71,7 +71,8 @@ impl SwiftCodegen<'_> {
                 StdType::Vec
                 | StdType::BuildHasherDefault
                 | StdType::VecDeque
-                | StdType::PhantomData,
+                | StdType::PhantomData
+                | StdType::RangeFull,
                 _,
             ) => self
                 .swift_type(ty, Some(span))?
@@ -166,7 +167,7 @@ impl SwiftCodegen<'_> {
     }
 
     /// The runtime's type of the group of control bytes the target's tables read.
-    fn table_group_kind(&self) -> SwiftType {
+    pub(super) fn table_group_kind(&self) -> SwiftType {
         let kind = match self.context.krate.table_group {
             TableGroup::Wide => "Wide",
             TableGroup::Neon => "Neon",
@@ -178,7 +179,7 @@ impl SwiftCodegen<'_> {
 
     /// The runtime's type of the size of the entries of the table `proof` makes, which decides
     /// how many buckets a small one starts with, as hashbrown's `capacity_to_buckets` reads it.
-    fn table_items_kind(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
+    pub(super) fn table_items_kind(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
         let missing = "rydshift: a hash map built without the layout it grows by";
         let Some(site) = proof.layouts else {
             self.error(span, missing);

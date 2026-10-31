@@ -172,8 +172,9 @@ code in the parity suite and the vanilla playground.
   A trait impl is its witness, a caseless enum named for the impl (`impl_<index>`) that
   conforms to the protocol, generic at the impl's type parameters and the witnesses of its
   bounds (`items/impls.rs`), whose methods are named as the protocol names them
-  (`partialCmp`). Generic code is handed the witness of each bound that is no marker
-  (`generics.rs`): a type parameter `Witness<index>` that conforms to the bound's protocol,
+  (`partialCmp`). Generic code is handed the witness of each bound on a type parameter or a
+  projection that is no marker, as a bound on any other type is proved where it is written
+  (`generics.rs`'s `witnessed`): a type parameter `Witness<index>` that conforms to the bound's protocol,
   whose `Value` is the bound's type, and a parameter of its metatype after the function's own,
   which a call passes the witness its proof selects (`witnesses/`): the crate's impl's, at
   the proof's types and nested proofs, or the runtime's, a generic one at the witnesses its
@@ -190,7 +191,12 @@ code in the parity suite and the vanilla playground.
   the pattern leaves of it (`owned.rs`'s `owning_layers`). Every iterator of the standard library is the runtime's `Iter` of its
   items (`Peekable` its own class, and an integer range the runtime's `RustRange`, and `start..`
   its `RustRangeFrom`, which steps on as the crate checks overflow, each its own iterator), an
-  object, so a `&mut` of one is the iterator; each adapter and consumer is a
+  object, so a `&mut` of one is the iterator; a range of anything else is a value of the
+  runtime's that holds its ends (`ValueRange`, `ValueRangeInclusive`, `ValueRangeFrom`), and
+  `..end`, `..=end` and `..` are `RustRangeTo`, `RustRangeToInclusive` and `RustRangeFull`
+  (`ops/RangeValues.swift`, `ops/RangeTo.swift`), each with the impls Rust derives for it, which
+  index slices, vectors and text, drain them and bound a B-tree's `range` as Rust's do
+  (`calls/ranges.rs`, `calls/indexing/ranges.rs`, `calls/trees/range.rs`); each adapter and consumer is a
   method of it (`calls/iterators/`). An iterator of the crate's, or one a bound hands in, is
   stepped by its witness of the runtime's `IteratorWitness` where the standard library holds it
   (`Stepped`, and `Borrowed` behind a `&mut`), a `&mut` of a standard one that a method takes by
@@ -224,7 +230,10 @@ code in the parity suite and the vanilla playground.
   library's is classed by what it holds (`drops/standard.rs`), and a standard function that drops
   a value with glue inside the library is refused, but for an unwrap or an expect of a `Result`,
   handed the drop of the part it gives up as it panics, `vec![value; n]`, which drops the
-  value where no element takes it and the clones made so far as a clone panics, the methods of
+  value where no element takes it and the clones made so far as a clone panics, a vector's
+  `truncate`, `clear`, `retain`, `dedup` and their kin, `resize` and `drain`, handed the drop of
+  its elements, which drop what they remove as they remove it, as Rust's do, a tuple's clone,
+  which drops the clones it made, last first, as a later one panics (`calls/clone.rs`), the methods of
   an iterator that drops its items itself, those of a B-tree, a deque or a heap that drop what
   it holds, each where Rust's does, and those of a hash map or set that drop what it holds, handed the runtime's `EntryDrops` of its keys and values (`calls/hash_drops.rs`), which
   drop them where hashbrown's do: an insert the key it is given where an equal one is held, and
@@ -234,7 +243,11 @@ code in the parity suite and the vanilla playground.
   undropped once one panics; a `reserve`'s rehash in place what a hash that panics leaves
   unplaced; an `extend`, and a map gathered from an iterator, the value an equal key held and the
   iterator once it is done. A hash map's or set's drop is its state's, then its entries' in the
-  order it iterates, the rest undropped once one panics, as hashbrown's. A local with glue
+  order it iterates, the rest undropped once one panics, as hashbrown's. An entry's
+  `Occupied` and `Vacant` are the entry itself, which a pattern tells apart (`isOccupied`), and
+  their methods the runtime entry's (`calls/entries.rs`). `?` reads the shape of what it is
+  applied to from its type, a `Result`, an `Option` or a `Poll` of either, and gives back the
+  residual the function returns (`body/coercions/tries.rs`). A local with glue
   (`body/owned.rs`) owns what follows it in its scope: a `do throws(Panic)` whose `catch` drops
   it through the runtime's `Panics.unwinding`, after which it is dropped where the scope ends,
   and a `return`, `break` or `continue` drops it before it leaves. A local that may move out has
@@ -263,15 +276,22 @@ code in the parity suite and the vanilla playground.
   (`patterns/derefs.rs`). An assignment to a place
   with glue drops what the place still holds, then writes it, which a destructor that panics
   writes too as it unwinds, and the value made for it drops where a panic finds the place; a local or a part of one that moved out holds its value again once
-  written (`body/reassigned.rs`). What is not generated yet (a trait's method handed a temporary
-  with glue, the drop of a generic type whose `Drop` impl has a bound that hands a witness,
-  which no value keeps, and generic code handed a closure with glue) is an error at its span. A closure that owns a value with
+  written (`body/reassigned.rs`). A struct whose `Drop` impl has a bound that hands a witness
+  keeps its destructor, a closure made where the value is, from the proofs the IR records there,
+  that calls the impl's witness (`_destructor`, `drops/kept.rs`); an enum's is refused. A bound
+  by `FromStr`, `TryFrom` or `TryInto` hands the drop of the error it gives through its witness
+  (`_dropErr`, `_dropError`). What is not generated yet (a trait's method handed a temporary
+  with glue, and a closure with glue the standard library would call) is an error at its span.
+  A closure that owns a value with
   glue, and a `dyn Fn…`, is the runtime's `Owning`, generic at what it takes and gives
   (`lang/Owning.swift`: Swift does not compile a closure that throws `Panic` held as a value of a
   generic type): its drop drops each capture it still holds, under a flag a move in its body
   clears, and a call that consumes it drops what it still holds once the call ends
   (`body/closures.rs`); a box of, or a reference to, a function coerced to a `dyn Fn…` wraps it in
-  one with nothing to drop (`body/coercions.rs`). A function of the crate's taken as a value is
+  one with nothing to drop (`body/coercions.rs`). A type parameter bound by `Fn…` that may need
+  drop is an `Owning` too (`generics/callables.rs`), which the callee owns and drops: a call hands
+  a closure with glue as itself, and any other, or a borrow of one, as an `Owning` with nothing to
+  drop that calls it (`generics/handed.rs`). A function of the crate's taken as a value is
   the function, a method of a trait the member of the witness its proof selects
   (`calls/functions.rs`), and a constructor a closure that builds the variant (`body/adts.rs`). Every function and closure throws a `Panic`, and integer arithmetic that Rust checks is the runtime's `Integer<T>`.
   An async block or `async fn` is the runtime's `Future.stepping` of its body (`body/suspend.rs`),

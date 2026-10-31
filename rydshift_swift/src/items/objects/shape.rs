@@ -204,7 +204,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let generic = method.generics.params.iter().any(|param| !param.id.is_self);
         let handed = method.generics.bounds.iter().any(|bound| {
             (bound.trait_id == TraitId::Std(StdTrait::Sized) && is_self(&bound.self_ty))
-                || self.witnessed(bound.trait_id)
+                || self.witnessed(bound)
                 || self.direct_protocol(bound.trait_id).is_some()
         });
         let (receiver, rest) = method.params.split_first()?;
@@ -262,7 +262,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let mut supertraits = Vec::new();
         let mut formats = Vec::new();
         for (index, supertrait) in trait_item.supertraits.iter().enumerate() {
-            if !self.witnessed(supertrait.trait_id) {
+            if !self.witnessed(supertrait) {
                 continue;
             }
             if let Some(formatted) = Formatted::of(supertrait.trait_id) {
@@ -293,7 +293,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 .enumerate()
                 .all(|(position, bound)| {
                     Some(position) == own
-                        || (!self.witnessed(bound.trait_id)
+                        || (!self.witnessed(bound)
                             && self.direct_protocol(bound.trait_id).is_none())
                 });
         let mut methods = Vec::new();

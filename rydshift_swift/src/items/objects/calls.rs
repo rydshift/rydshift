@@ -159,7 +159,15 @@ impl<'ir> Lowering<'ir, '_> {
                 .module
                 .unsupported(Some(span), "this upcast of a trait object");
         };
-        let Some((pointer, pointee)) = pointer_of(&operand.ty, ty) else {
+        // An object a pointer reaches, borrowed again, is the object, as a shared borrow of it is.
+        let reborrowed = matches!(operand.ty, Type::TraitObject(_))
+            && matches!(ty, Type::Reference { mutable: false, .. });
+        let pointed = if reborrowed {
+            Some((Pointer::Shared, &operand.ty))
+        } else {
+            pointer_of(&operand.ty, ty)
+        };
+        let Some((pointer, pointee)) = pointed else {
             return self.module.unsupported(
                 Some(span),
                 "an upcast of a trait object held other than right behind a box or a reference",

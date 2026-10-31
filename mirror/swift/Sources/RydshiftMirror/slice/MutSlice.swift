@@ -156,6 +156,26 @@ public struct MutSlice<T> {
         count > 0 ? place(count - 1) : nil
     }
 
+    /// `split_first_mut`: the place of the first element, and the elements after it.
+    public func splitFirstMut() -> (MutRef<T>, MutSlice<T>)? {
+        count > 0 ? (place(0), window(1..<count)) : nil
+    }
+
+    /// `split_first_mut` of objects of the runtime's, which a `&mut` of is the object.
+    public func splitFirstObject() -> (T, MutSlice<T>)? {
+        count > 0 ? (self[0], window(1..<count)) : nil
+    }
+
+    /// `split_last_mut`: the place of the last element, and the elements before it.
+    public func splitLastMut() -> (MutRef<T>, MutSlice<T>)? {
+        count > 0 ? (place(count - 1), window(0..<(count - 1))) : nil
+    }
+
+    /// `split_last_mut` of objects of the runtime's.
+    public func splitLastObject() -> (T, MutSlice<T>)? {
+        count > 0 ? (self[count - 1], window(0..<(count - 1))) : nil
+    }
+
     /// `get_mut` of a position.
     public func getMut(_ index: Swift.UInt) -> MutRef<T>? {
         index < Swift.UInt(count) ? place(Swift.Int(index)) : nil

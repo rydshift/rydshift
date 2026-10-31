@@ -5,7 +5,8 @@ use rydshift_ir::body::MoveSite;
 use rydshift_ir::constructor::{StdConstructor, TaggedVariant};
 use rydshift_ir::expression::{Expression, ExpressionKind, StdField};
 use rydshift_ir::pattern::Pattern;
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::collection::CollectionKind;
+use rydshift_ir::std_item::{EntryVariant, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -106,13 +107,14 @@ impl<'ir> Lowering<'ir, '_> {
             StdConstructor::AssertEq => Some(comparison("==")),
             StdConstructor::AssertNe => Some(comparison("!=")),
             StdConstructor::AssertMatch => Some(comparison("matches")),
-            StdConstructor::Reverse => {
+            StdConstructor::Reverse | StdConstructor::RangeFull => {
                 Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(values))
             }
-            StdConstructor::Alignment(_)
-            | StdConstructor::RangeFull
-            | StdConstructor::EntryOccupied(_)
-            | StdConstructor::EntryVacant(_) => self
+            // An entry's variant holds the entry itself, which the runtime's entry is.
+            StdConstructor::EntryOccupied(_) | StdConstructor::EntryVacant(_) => {
+                values.into_iter().next()
+            }
+            StdConstructor::Alignment(_) => self
                 .module
                 .unsupported(Some(span), "this value of the standard library"),
         }
@@ -190,6 +192,20 @@ impl<'ir> Lowering<'ir, '_> {
                     held_type,
                 )
             }
+            // An entry's variant holds the entry itself, which says whether it holds a pair.
+            StdConstructor::EntryOccupied(map) => (
+                Some(place.clone().member("isOccupied")),
+                Some(place),
+                entry_held(*map, EntryVariant::Occupied, &arguments),
+            ),
+            StdConstructor::EntryVacant(map) => (
+                Some(SwiftExpression::Prefix {
+                    operator: "!",
+                    operand: Box::new(place.clone().member("isOccupied")),
+                }),
+                Some(place),
+                entry_held(*map, EntryVariant::Vacant, &arguments),
+            ),
             // `Reverse` is a struct of the value it holds.
             StdConstructor::Reverse => (None, Some(place.member("_0")), arguments.first().cloned()),
             StdConstructor::OrderingLess
@@ -214,9 +230,7 @@ impl<'ir> Lowering<'ir, '_> {
             StdConstructor::Alignment(_)
             | StdConstructor::AssertEq
             | StdConstructor::AssertNe
-            | StdConstructor::AssertMatch
-            | StdConstructor::EntryOccupied(_)
-            | StdConstructor::EntryVacant(_) => {
+            | StdConstructor::AssertMatch => {
                 return self
                     .module
                     .unsupported(Some(span), "a pattern of this type of the standard library");
@@ -238,6 +252,24 @@ impl<'ir> Lowering<'ir, '_> {
         }
         Some(())
     }
+}
+
+/// The type of the entry that the variant `variant` of an entry of a map of `map`, of the type
+/// arguments `arguments`, holds: the entry itself, as that variant's entry type.
+pub(in crate::body) fn entry_held(
+    map: CollectionKind,
+    variant: EntryVariant,
+    arguments: &[Type],
+) -> Option<Type> {
+    let entry = match map {
+        CollectionKind::HashMap => StdType::HashEntry(variant),
+        CollectionKind::BTreeMap => StdType::BTreeEntry(variant),
+        CollectionKind::HashSet
+        | CollectionKind::BTreeSet
+        | CollectionKind::VecDeque
+        | CollectionKind::BinaryHeap => return None,
+    };
+    Some(Type::Std(entry, arguments.to_vec()))
 }
 
 /// The member of the runtime's type that holds `field`: `Reverse`'s value, or a range's end.

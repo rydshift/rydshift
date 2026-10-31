@@ -229,6 +229,7 @@ pub mod partial_moves;
 pub mod projected_drops;
 pub mod trait_bounds;
 pub mod vec_slices;
+pub mod wide_derives;
 
 // Names a program chooses that the generated code also has a use for
 pub mod name_collisions;

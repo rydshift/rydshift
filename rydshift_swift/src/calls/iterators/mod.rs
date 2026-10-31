@@ -71,6 +71,8 @@ impl<'ir> Lowering<'ir, '_> {
         };
         if let Some((stepping, method)) = stepped_by
             && yielded(receiver.ty.peel_references()).is_none()
+            && !matches!(receiver.ty.peel_references(), Type::Std(StdType::Box, parts)
+                if parts.first().and_then(yielded).is_some())
         {
             let Some(proof) = trait_proof(&call.proofs, stepping, receiver.ty.peel_references())
             else {
@@ -430,7 +432,13 @@ impl<'ir> Lowering<'ir, '_> {
                 throws: Some(panic_type()),
                 output: self.ty(&output, span)?,
                 body: vec![Statement::Return(Some(
-                    reference.member("value").call(handed).tried(),
+                    if self.module.is_owning(pointee) {
+                        reference.member("value").member("call")
+                    } else {
+                        reference.member("value")
+                    }
+                    .call(handed)
+                    .tried(),
                 ))],
             };
         }

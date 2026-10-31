@@ -1,38 +1,19 @@
-//! Coercions, and `?`.
+//! Coercions, and `?` (`tries.rs`).
 
-use rydshift_ir::call::{Proof, ProofSource, TraitId};
+mod tries;
+
+use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::coercion::CoercionKind;
-use rydshift_ir::expression::{Expression, TryType};
+use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Captures, Type};
 
 use super::Lowering;
-use crate::items::objects::errors::boxes_error;
 use crate::items::objects::object_behind;
 use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
+use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::runtime_future_output;
-
-/// Whether `proof` is of `From<T> for T`, which gives its value back.
-fn identity(proof: &Proof) -> bool {
-    matches!(proof.source, ProofSource::Standard)
-        && proof.trait_ref.arguments.first() == Some(&proof.trait_ref.self_ty)
-}
-
-/// How `?` converts the error it returns.
-enum Converted<'proof> {
-    /// It returns the error as it is.
-    Kept,
-    /// By the `From::from` of the crate's impl, of this witness.
-    Witness(SwiftType),
-    /// Into a `Box<dyn Error>`, from the error type `source`, by the standard library's `From`,
-    /// whose proof is `proof`.
-    BoxedError {
-        source: &'proof Type,
-        proof: &'proof Proof,
-    },
-}
 
 impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn coerce(
@@ -99,6 +80,11 @@ impl<'ir> Lowering<'ir, '_> {
                 let value = self.value(operand, out)?;
                 self.coerced_iterable(value, &operand.ty, ty, proof, span)
             }
+            // A function, and a closure that captures nothing, is the function its pointer calls,
+            // which owns nothing.
+            CoercionKind::ReifyFunctionPointer | CoercionKind::ClosureFunctionPointer if !matches!(&operand.ty, Type::Function { captures, .. } if self.module.owns(captures)) => {
+                self.value(operand, out)
+            }
             CoercionKind::Unsize
             | CoercionKind::ReifyFunctionPointer
             | CoercionKind::ClosureFunctionPointer
@@ -159,8 +145,16 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         let value = self.value(operand, out)?;
         let (held, function) = match (&operand.ty, ty) {
-            // A box of a function is its `Owning` already.
-            (Type::Std(StdType::Box, _), Type::Std(StdType::Box, _)) => return Some(value),
+            // A box of a function is its `Owning` already, and so is a `dyn Fn…` a reference
+            // reaches, which a shared borrow of it is.
+            (Type::Std(StdType::Box, _), Type::Std(StdType::Box, _))
+            | (
+                Type::Function {
+                    captures: Captures::Unknown,
+                    ..
+                },
+                Type::Reference { mutable: false, .. },
+            ) => return Some(value),
             (
                 Type::Reference {
                     mutable: false,
@@ -179,8 +173,7 @@ impl<'ir> Lowering<'ir, '_> {
                     pointee: target,
                 },
             ) => {
-                if matches!(&**pointee, Type::Function { captures, .. } if self.module.owns(captures))
-                {
+                if self.module.is_owning(pointee) {
                     return Some(value);
                 }
                 let held = self.fresh("function");
@@ -203,97 +196,12 @@ impl<'ir> Lowering<'ir, '_> {
                     .unsupported(Some(span), "this coercion to a `dyn Fn`");
             }
         };
-        let owning =
-            matches!(held, Some(Type::Function { captures, .. }) if self.module.owns(captures));
+        let owning = held.is_some_and(|held| self.module.is_owning(held));
         let object = if owning {
             function
         } else {
             crate::runtime::owning_of(function)
         };
         Some(object)
-    }
-
-    /// `operand?`: the value an `Ok` or a `Some` holds, after a `return` of the failure.
-    pub(crate) fn try_value(
-        &mut self,
-        operand: &'ir Expression,
-        returns: TryType,
-        conversion: Option<&Proof>,
-        span: SpanId,
-        out: &mut Vec<Statement>,
-    ) -> Option<SwiftExpression> {
-        // The error is converted by `From::from` of the impl the proof selects: the crate's, or
-        // the standard library's that boxes an error or text as a `dyn Error`.
-        let converted = match conversion {
-            Some(proof) if identity(proof) => Converted::Kept,
-            Some(proof) if matches!(proof.source, ProofSource::Local(_)) => {
-                Converted::Witness(self.module.witness_type(proof, span)?)
-            }
-            Some(proof)
-                if matches!(proof.source, ProofSource::Standard)
-                    && boxes_error(&proof.trait_ref.self_ty)
-                    && let Some(source) = proof.trait_ref.arguments.first() =>
-            {
-                Converted::BoxedError { source, proof }
-            }
-            Some(_) => {
-                return self
-                    .module
-                    .unsupported(Some(span), "`?` that converts the error");
-            }
-            None => Converted::Kept,
-        };
-        let value = self.value(operand, out)?;
-        let tried = self.spill_typed(value, &operand.ty, span, out)?;
-        match returns {
-            TryType::Result => {
-                let mut then = Vec::new();
-                let failure = tried.clone().member("errValue");
-                let failure = match converted {
-                    Converted::Kept => failure,
-                    Converted::Witness(witness) => SwiftExpression::TypeName(witness)
-                        .member("from")
-                        .call(vec![failure])
-                        .tried(),
-                    Converted::BoxedError { source, proof } => self.boxed_error(
-                        failure,
-                        source,
-                        std::slice::from_ref(proof),
-                        span,
-                        &mut then,
-                    )?,
-                };
-                self.returning_settled(
-                    SwiftExpression::Implicit("err".to_owned()).call(vec![failure]),
-                    &mut then,
-                )?;
-                out.push(Statement::If {
-                    condition: SwiftExpression::Prefix {
-                        operator: "!",
-                        operand: Box::new(tried.clone().member("isOk")),
-                    },
-                    then,
-                    otherwise: None,
-                });
-                Some(tried.member("okValue"))
-            }
-            TryType::Option => {
-                let mut then = Vec::new();
-                self.returning_settled(SwiftExpression::Literal(Literal::Nil), &mut then)?;
-                out.push(Statement::If {
-                    condition: SwiftExpression::Binary {
-                        operator: "==",
-                        lhs: Box::new(tried.clone()),
-                        rhs: Box::new(SwiftExpression::Literal(Literal::Nil)),
-                    },
-                    then,
-                    otherwise: None,
-                });
-                Some(SwiftExpression::Forced(Box::new(tried)))
-            }
-            TryType::PollResult | TryType::PollOptionResult => {
-                self.module.unsupported(Some(span), "`?` of a `Poll`")
-            }
-        }
     }
 }

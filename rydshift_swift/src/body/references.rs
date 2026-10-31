@@ -26,10 +26,6 @@ fn reference(ty: &Type) -> Option<(bool, &Type)> {
 
 /// Whether `ty` is a box of a function, which is the function's `Owning` and holds nothing at
 /// `value`.
-fn boxed_function(ty: &Type) -> bool {
-    matches!(ty, Type::Std(StdType::Box, held) if matches!(held.first(), Some(Type::Function { .. })))
-}
-
 /// Whether `ty` is a box, the runtime's object that holds its value at `value`.
 fn boxed(ty: &Type) -> bool {
     matches!(ty, Type::Std(StdType::Box, _))
@@ -45,6 +41,12 @@ fn without_copy(expression: &Expression) -> &Expression {
 }
 
 impl<'ir> Lowering<'ir, '_> {
+    /// Whether `ty` is a box of a function, which is the function's `Owning` and holds no `value`.
+    fn boxed_function(&self, ty: &Type) -> bool {
+        matches!(ty, Type::Std(StdType::Box, held)
+            if held.first().is_some_and(|held| self.module.callable_signature(held).is_some()))
+    }
+
     /// `&mut place`.
     pub(crate) fn mutable_borrow(
         &mut self,
@@ -133,7 +135,7 @@ impl<'ir> Lowering<'ir, '_> {
             Some((true, Type::Slice(_))) => Some(self.value(inner, out)?.member("shared")),
             Some((true, pointee)) if changed_in_place(pointee) => self.value(inner, out),
             Some((true, _)) => Some(self.value(inner, out)?.member("value")),
-            None if boxed_function(&inner.ty) => self
+            None if self.boxed_function(&inner.ty) => self
                 .module
                 .unsupported(Some(span), "a function moved out of its box"),
             None if boxed(&inner.ty) => Some(self.value(inner, out)?.member("value")),
@@ -202,7 +204,7 @@ impl<'ir> Lowering<'ir, '_> {
                     .error(span, "rydshift: a write through a shared reference");
                 None
             }
-            None if boxed_function(&inner.ty) => self
+            None if self.boxed_function(&inner.ty) => self
                 .module
                 .unsupported(Some(span), "a function moved out of its box"),
             None if boxed(&inner.ty) => Some(self.referent(inner, out)?.member("value")),

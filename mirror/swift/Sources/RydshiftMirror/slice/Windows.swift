@@ -77,3 +77,14 @@ extension Slices {
         return Windows(slice, Swift.Int(clamping: size))
     }
 }
+
+extension Windows {
+    /// `Windows` derives `Clone`: the runs it has left of the slice it borrows.
+    public enum Clone: CloneWitness {
+        public typealias Value = Windows<T>
+
+        public static func clone(_ value: Windows<T>) throws(Panic) -> Windows<T> {
+            Windows(value.slice, value.size).dropsAs(value)
+        }
+    }
+}

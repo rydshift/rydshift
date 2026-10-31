@@ -47,3 +47,51 @@ enum PanickingEq: PartialEqWitness {
     let absent: RustResult<Int32?, Swift.String> = .ok(nil)
     #expect(absent.transpose() == nil)
 }
+
+/// A drop that records each value, and panics on `failing`.
+private final class RemovedDrops {
+    var dropped: [Int32] = []
+    let failing: Int32?
+
+    init(failing: Int32? = nil) {
+        self.failing = failing
+    }
+
+    func drop(_ value: Int32) throws(Panic) {
+        dropped.append(value)
+        if value == failing { try Panics.raise("drop \(value)") }
+    }
+}
+
+@Test func retainAndDedupDropWhatTheyRemoveAsTheyRemoveIt() throws {
+    let log = RemovedDrops()
+    let values = Vec(elements: [Int32(1), 2, 3, 4])
+    try values.retain({ (value: Int32) throws(Panic) in value % 2 == 1 }, log.drop)
+    #expect(values.elements == [1, 3])
+    #expect(log.dropped == [2, 4])
+    let repeated = Vec(elements: [Int32(5), 5, 6, 6, 6])
+    try repeated.dedup(Integer<Int32>.PartialEq.self, log.drop)
+    #expect(repeated.elements == [5, 6])
+    #expect(log.dropped == [2, 4, 5, 6, 6])
+}
+
+@Test func aDropThatPanicsInRetainLeavesWhatWasNotTested() throws {
+    let log = RemovedDrops(failing: 2)
+    let values = Vec(elements: [Int32(1), 2, 3, 4])
+    _ = panicMessage { () throws(Panic) in
+        try values.retain({ (value: Int32) throws(Panic) in value != 2 && value != 4 }, log.drop)
+    }
+    #expect(values.elements == [1, 3, 4])
+    #expect(log.dropped == [2])
+}
+
+@Test func truncateDropsTheCutInOrderPastAPanic() throws {
+    let log = RemovedDrops(failing: 3)
+    let values = Vec(elements: [Int32(1), 2, 3, 4])
+    _ = panicMessage { () throws(Panic) in try values.truncate(1, log.drop) }
+    #expect(values.elements == [1])
+    #expect(log.dropped == [2, 3, 4])
+    try values.clear(log.drop)
+    #expect(values.elements.isEmpty)
+    #expect(log.dropped == [2, 3, 4, 1])
+}

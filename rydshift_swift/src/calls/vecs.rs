@@ -14,13 +14,20 @@ use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
 
 /// Whether a value of `ty` is a range of `usize` the runtime's `SliceBounds` reads, as a `drain`
-/// takes one: `start..end`, `start..=end` or `start..`.
+/// takes one: any range of the standard library's, `..` among them.
 pub(super) fn slice_bounds(ty: &Type) -> bool {
-    matches!(
-        ty,
-        Type::Std(StdType::Range | StdType::RangeInclusive | StdType::RangeFrom, bounds)
-            if matches!(bounds.as_slice(), [Type::Int(IntType::Usize)])
-    )
+    matches!(ty, Type::Std(StdType::RangeFull, _))
+        || matches!(
+            ty,
+            Type::Std(
+                StdType::Range
+                    | StdType::RangeInclusive
+                    | StdType::RangeFrom
+                    | StdType::RangeTo
+                    | StdType::RangeToInclusive,
+                bounds
+            ) if matches!(bounds.as_slice(), [Type::Int(IntType::Usize)])
+        )
 }
 
 impl<'ir> Lowering<'ir, '_> {
@@ -47,6 +54,24 @@ impl<'ir> Lowering<'ir, '_> {
         }
         let made = |lowering: &mut Self| -> Option<SwiftExpression> {
             Some(SwiftExpression::TypeName(lowering.ty(ty, span)?))
+        };
+        // What drops an element a method removes, where the elements have glue.
+        let element_drop = match arguments.first().map(|vector| vector.ty.peel_references()) {
+            Some(Type::Std(StdType::Vec, elements))
+                if matches!(
+                    function,
+                    VecFunction::Truncate
+                        | VecFunction::Clear
+                        | VecFunction::Retain
+                        | VecFunction::RetainMut
+                        | VecFunction::Dedup
+                        | VecFunction::DedupBy
+                        | VecFunction::DedupByKey
+                ) && let Some(element) = elements.first() =>
+            {
+                self.glue_drop(element, span)?
+            }
+            Some(_) | None => None,
         };
         let mut values = self.operands(arguments.iter(), out)?.into_iter();
         let mut receiver = || {
@@ -86,7 +111,10 @@ impl<'ir> Lowering<'ir, '_> {
                 vector.member("push").call(values.collect())
             }
             VecFunction::Pop => receiver()?.member("pop").call(Vec::new()),
-            VecFunction::Clear => receiver()?.member("clear").call(Vec::new()),
+            VecFunction::Clear => match element_drop {
+                Some(dropping) => receiver()?.member("clear").call(vec![dropping]).tried(),
+                None => receiver()?.member("clear").call(Vec::new()),
+            },
             // `first` is a slice's.
             VecFunction::First => receiver()?.member("first"),
             VecFunction::Insert => {
@@ -99,7 +127,13 @@ impl<'ir> Lowering<'ir, '_> {
             }
             VecFunction::Truncate => {
                 let vector = receiver()?;
-                vector.member("truncate").call(values.collect())
+                match element_drop {
+                    Some(dropping) => vector
+                        .member("truncate")
+                        .call(values.chain([dropping]).collect())
+                        .tried(),
+                    None => vector.member("truncate").call(values.collect()),
+                }
             }
             // `to_vec` is a slice's: a vector of each element's clone, those made dropped where a
             // later one panics.
@@ -133,8 +167,13 @@ impl<'ir> Lowering<'ir, '_> {
             VecFunction::BoxNew => {
                 let value = receiver()?;
                 match arguments.first().map(|argument| &argument.ty) {
-                    Some(Type::Function { captures, .. }) if self.module.owns(captures) => value,
-                    Some(Type::Function { .. }) => crate::runtime::owning_of(value),
+                    Some(held) if self.module.callable_signature(held).is_some() => {
+                        if self.module.is_owning(held) {
+                            value
+                        } else {
+                            crate::runtime::owning_of(value)
+                        }
+                    }
                     _ => made(self)?.call(vec![value]),
                 }
             }
@@ -171,17 +210,18 @@ impl<'ir> Lowering<'ir, '_> {
             }
             // An element an object of the runtime's is what a `&mut` of it is.
             VecFunction::RetainMut => {
-                self.refuse_owning(arguments, span)?;
                 let changed = arguments.first().is_some_and(|vector| {
                     matches!(vector.ty.peel_references(), Type::Std(StdType::Vec, elements)
                         if elements.first().is_some_and(changed_in_place))
                 });
                 let vector = receiver()?;
                 let method = if changed { "retain" } else { "retainMut" };
-                vector.member(method).call(values.collect()).tried()
+                vector
+                    .member(method)
+                    .call(values.chain(element_drop).collect())
+                    .tried()
             }
             VecFunction::Dedup | VecFunction::DedupByKey => {
-                self.refuse_owning(arguments, span)?;
                 // The runtime hands `dedup_by_key`'s closure a `MutRef` of each element's place.
                 let objects = arguments.first().is_some_and(|vector| {
                     matches!(vector.ty.peel_references(), Type::Std(StdType::Vec, elements)
@@ -213,12 +253,15 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 let mut handed: Vec<SwiftExpression> = values.collect();
                 handed.push(SwiftExpression::Metatype(witness));
+                handed.extend(element_drop);
                 vector.member(method).call(handed).tried()
             }
             VecFunction::Retain => {
-                self.refuse_owning(arguments, span)?;
                 let vector = receiver()?;
-                vector.member("retain").call(values.collect()).tried()
+                vector
+                    .member("retain")
+                    .call(values.chain(element_drop).collect())
+                    .tried()
             }
             // A vector extended by what it is handed, made an iterator, which it drops once done.
             VecFunction::Extend => {
@@ -281,14 +324,16 @@ impl<'ir> Lowering<'ir, '_> {
             // A `&mut` of an element is its place, or the element where it is an object of the
             // runtime's.
             VecFunction::DedupBy => {
-                self.refuse_owning(arguments, span)?;
                 let objects = arguments.first().is_some_and(|vector| {
                     matches!(vector.ty.peel_references(), Type::Std(StdType::Vec, elements)
                         if elements.first().is_some_and(changed_in_place))
                 });
                 let vector = receiver()?;
                 let method = if objects { "dedupByValue" } else { "dedupBy" };
-                vector.member(method).call(values.collect()).tried()
+                vector
+                    .member(method)
+                    .call(values.chain(element_drop).collect())
+                    .tried()
             }
             // Replacements nothing runs to give are put in at once, where the splice's drop puts
             // them: the elements of an array or of a vector.
@@ -329,11 +374,31 @@ impl<'ir> Lowering<'ir, '_> {
                     .call(vec![bounds, replacing])
                     .tried()
             }
-            VecFunction::Resize | VecFunction::ResizeWith => {
-                return self.module.unsupported(
-                    Some(span),
-                    &format!("the standard library's `Vec::{function:?}`"),
-                );
+            // Clones of the value pushed in order, then the value; or the tail cut and dropped,
+            // then the value. A value with glue is dropped as Rust's drops it.
+            VecFunction::Resize => {
+                let Some(value) = arguments.get(2) else {
+                    self.module
+                        .error(span, "rydshift: `resize` without the value it fills with");
+                    return None;
+                };
+                let dropping = self.glue_drop(&value.ty, span)?;
+                let Some(proof) = call.proofs.first() else {
+                    self.module
+                        .error(span, "rydshift: `resize` without the `Clone` it clones by");
+                    return None;
+                };
+                let witness = self.module.witness_type(proof, span)?;
+                let vector = receiver()?;
+                let mut handed: Vec<SwiftExpression> = values.collect();
+                handed.push(SwiftExpression::Metatype(witness));
+                handed.extend(dropping);
+                vector.member("resize").call(handed).tried()
+            }
+            VecFunction::ResizeWith => {
+                return self
+                    .module
+                    .unsupported(Some(span), "the standard library's `Vec::ResizeWith`");
             }
         })
     }

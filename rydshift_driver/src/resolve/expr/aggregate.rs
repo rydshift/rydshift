@@ -13,7 +13,7 @@ use rydshift_ir::std_item::{StdItem, StdType};
 use rydshift_ir::types::ArrayLength;
 
 use super::super::body::BodyResolver;
-use super::super::paths::{is_text_cow, is_transparent_wrapper, std_path};
+use super::super::paths::{is_transparent_wrapper, std_path};
 use super::helpers::{UpdateBase, adt_base};
 
 /// Why a field of a value cannot be read.
@@ -158,17 +158,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     && let [wrapped] = &*adt.fields =>
             {
                 return self.expr(wrapped.expr);
-            }
-            // A `Cow` of `str` is its text, borrowed or owned alike.
-            ExprKind::Adt(adt)
-                if is_text_cow(self.resolver.tcx, expr.ty)
-                    && let [text] = &*adt.fields =>
-            {
-                let text = self.expr(text.expr);
-                return Expression {
-                    ty: self.ty(expr.ty, span),
-                    ..text
-                };
             }
             ExprKind::Adt(adt) => {
                 let std_type = StdType::parse(&std_path(self.resolver.tcx, adt.adt_def.did()));

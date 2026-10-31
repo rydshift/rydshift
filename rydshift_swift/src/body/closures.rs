@@ -5,7 +5,6 @@
 use rydshift_ir::call::{Call, CallItem};
 use rydshift_ir::expression::{CallReceiver, Capture, Expression, ExpressionKind};
 use rydshift_ir::item::Param;
-use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{LocalId, SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
@@ -312,11 +311,9 @@ impl<'ir> Lowering<'ir, '_> {
         } else {
             function
         };
-        // A box of a function is its `Owning`, called as Rust's `impl Fn for Box<F>` calls it.
-        let callee_ty = called.ty.peel_references();
-        let owning = matches!(callee_ty, Type::Std(StdType::Box, _))
-            || matches!(callee_ty, Type::Function { captures, .. } if self.module.owns(captures));
-        if !owning {
+        // A box of a function is its `Owning`, called as Rust's `impl Fn for Box<F>` calls it,
+        // and so is a closure that owns a value with glue, and a parameter taken as one.
+        if !self.module.is_owning(called.ty.peel_references()) {
             return Some(function.call(values.collect()).tried());
         }
         let arguments: Vec<SwiftExpression> = values.collect();

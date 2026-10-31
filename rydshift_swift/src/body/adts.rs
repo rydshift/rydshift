@@ -1,9 +1,10 @@
 //! Values of structs and enums, of the crate's and of the standard library's (`standard.rs`):
 //! building them, reading their fields, and the patterns that take them apart.
 
-mod standard;
+pub(super) mod standard;
 
 use rydshift_ir::adt::{AdtKind, Variant};
+use rydshift_ir::call::Proof;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::pattern::Pattern;
 use rydshift_ir::symbol::{SpanId, SymbolId};
@@ -17,12 +18,14 @@ use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as S
 use crate::types::substituted;
 
 /// The value of `declared`, a variant of a type of `kind` written `swift_type`, made of `fields`,
-/// each its index among the variant's and its value, in their declared order.
+/// each its index among the variant's and its value, in their declared order, then what it
+/// `kept` for its destructor.
 fn built(
     kind: AdtKind,
     declared: &Variant,
     swift_type: SwiftType,
     fields: Vec<(usize, SwiftExpression)>,
+    kept: Option<Argument>,
 ) -> SwiftExpression {
     let arguments: Vec<Argument> = fields
         .into_iter()
@@ -33,6 +36,7 @@ fn built(
                 .and_then(|field| field.name.clone()),
             value,
         })
+        .chain(kept)
         .collect();
     let callee = match kind {
         AdtKind::Struct => SwiftExpression::TypeName(swift_type),
@@ -82,19 +86,21 @@ impl<'ir> Lowering<'ir, '_> {
         found
     }
 
-    /// A value of the variant `variant` of the type `symbol`, of the type `ty`, its fields
-    /// evaluated in Rust's order; with `base`, the rest of it taken from that value.
+    /// `made`, a value of the variant `variant` of the type `symbol`, its fields evaluated in
+    /// Rust's order; with `base`, the rest of it taken from that value.
     pub(crate) fn construct(
         &mut self,
         VariantOf { symbol, variant }: VariantOf,
         fields: &'ir [(usize, Expression)],
         base: Option<&'ir Expression>,
-        ty: &Type,
-        span: SpanId,
+        destructor: &'ir [Proof],
+        made: &'ir Expression,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        let span = made.span;
         let (kind, declared) = self.declared_variant(VariantOf { symbol, variant }, span)?;
-        let swift_type = self.ty(ty, span)?;
+        let kept = self.module.kept_destructor(&made.ty, destructor, span)?;
+        let swift_type = self.ty(&made.ty, span)?;
         let mut values = self.operands(fields.iter().map(|(_, value)| value), out)?;
         // Swift builds a value from its fields in their declared order, and Rust evaluates them
         // in the order they are written: each is held first, where those differ.
@@ -129,7 +135,7 @@ impl<'ir> Lowering<'ir, '_> {
         let mut ordered: Vec<(usize, SwiftExpression)> =
             fields.iter().map(|(index, _)| *index).zip(values).collect();
         ordered.sort_by_key(|(index, _)| *index);
-        Some(built(kind, declared, swift_type, ordered))
+        Some(built(kind, declared, swift_type, ordered, kept))
     }
 
     /// The constructor of the variant `variant` of the type `symbol` as a value of `ty`, a
@@ -137,6 +143,7 @@ impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn constructor_value(
         &mut self,
         variant: VariantOf,
+        destructor: &[Proof],
         ty: &Type,
         span: SpanId,
     ) -> Option<SwiftExpression> {
@@ -155,6 +162,7 @@ impl<'ir> Lowering<'ir, '_> {
             taken.push((name.clone(), self.ty(param, span)?));
             fields.push((index, SwiftExpression::Name(name)));
         }
+        let kept = self.module.kept_destructor(output, destructor, span)?;
         let output = self.ty(output, span)?;
         Some(SwiftExpression::Closure {
             params: taken,
@@ -164,6 +172,7 @@ impl<'ir> Lowering<'ir, '_> {
                 declared,
                 output.clone(),
                 fields,
+                kept,
             )))],
             output,
         })

@@ -17,7 +17,8 @@ use rydshift_ir::symbol::SpanId;
 
 use super::{Member, Placed};
 use crate::SwiftCodegen;
-use crate::generics::{erased, own_bound};
+use crate::generics::callables::{ErasedOf, erased};
+use crate::generics::own_bound;
 use crate::runtime::panic_type;
 use crate::swift::{
     Declaration, Function as SwiftFunction, Param, Relation, Requirement, Type as SwiftType,
@@ -84,7 +85,7 @@ impl<'ir> SwiftCodegen<'ir> {
             if trait_item
                 .supertraits
                 .iter()
-                .any(|supertrait| self.witnessed(supertrait.trait_id))
+                .any(|supertrait| self.witnessed(supertrait))
             {
                 return self.unsupported(span, "a trait with supertraits");
             }
@@ -116,7 +117,9 @@ impl<'ir> SwiftCodegen<'ir> {
                 .enumerate()
                 .collect(),
         );
-        let outer_erased = self.erased.replace(erased(&trait_item.generics));
+        let outer_erased = self
+            .erased
+            .replace(erased(&trait_item.generics, ErasedOf::Parent));
         let outer_own = self.self_bound.replace(Some(own));
         let declared = self.protocol_declarations(trait_item, name, own, place);
         self.bounds.replace(outer_bounds);
@@ -238,7 +241,7 @@ impl<'ir> SwiftCodegen<'ir> {
                         relation: Relation::Conforms,
                         right: self.framework_type(protocol, Some(place))?,
                     });
-                } else if self.witnessed(bound.trait_id) {
+                } else if self.witnessed(bound) {
                     let member = associated_bound_member(&name, position);
                     names.push(member.clone());
                     witnesses.push(self.bound_declaration(member, bound, &[], place)?);
@@ -270,7 +273,7 @@ impl<'ir> SwiftCodegen<'ir> {
                     relation: Relation::Conforms,
                     right: self.framework_type(protocol, Some(place))?,
                 });
-            } else if self.witnessed(bound.trait_id) {
+            } else if self.witnessed(bound) {
                 let member = bound_member(position);
                 names.push(member.clone());
                 types.push(self.bound_declaration(
@@ -332,8 +335,8 @@ impl<'ir> SwiftCodegen<'ir> {
     /// parameters and the witnesses of its bounds, numbered after the trait's as a default
     /// method numbers them, so an impl's method and the default both meet it.
     fn requirement(&self, method: &'ir TraitMethod, parent: &'ir Generics) -> Option<Declaration> {
-        let mut functions = erased(parent);
-        functions.extend(erased(&method.generics));
+        let mut functions = erased(parent, ErasedOf::Parent);
+        functions.extend(erased(&method.generics, ErasedOf::Function));
         let previous = self.erased.replace(functions);
         let bounds = parent
             .bounds

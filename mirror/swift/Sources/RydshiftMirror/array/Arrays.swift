@@ -55,3 +55,51 @@ public enum Arrays<T> {
         }
     }
 }
+
+extension Arrays {
+    /// `PartialOrd` of arrays, each comparison the slices' own.
+    public enum PartialOrd<Element: PartialOrdWitness>: PartialOrdWitness
+    where Element.Value == T, Element.Other == T {
+        public typealias Value = [T]
+        public typealias Other = [T]
+        typealias Sliced = Slices<T>.PartialOrd<Element>
+
+        public static func partialCmp(_ value: [T], _ other: [T]) throws(Panic) -> Ordering? {
+            try Sliced.partialCmp(value[...], other[...])
+        }
+
+        public static func chainingLess(_ value: [T], _ other: [T]) throws(Panic) -> Swift.Bool? {
+            try Sliced.chainingLess(value[...], other[...])
+        }
+
+        public static func chainingGreater(_ value: [T], _ other: [T]) throws(Panic) -> Swift.Bool? {
+            try Sliced.chainingGreater(value[...], other[...])
+        }
+
+        public static func lt(_ value: [T], _ other: [T]) throws(Panic) -> Swift.Bool {
+            try Sliced.lt(value[...], other[...])
+        }
+
+        public static func le(_ value: [T], _ other: [T]) throws(Panic) -> Swift.Bool {
+            try Sliced.le(value[...], other[...])
+        }
+
+        public static func gt(_ value: [T], _ other: [T]) throws(Panic) -> Swift.Bool {
+            try Sliced.gt(value[...], other[...])
+        }
+
+        public static func ge(_ value: [T], _ other: [T]) throws(Panic) -> Swift.Bool {
+            try Sliced.ge(value[...], other[...])
+        }
+    }
+
+    /// `Ord` of arrays: the slices' `cmp`, and every other method Rust's default of it.
+    public enum Ord<Element: OrdWitness>: OrdWitness where Element.Value == T {
+        public typealias Value = [T]
+        public typealias Comparing = PartialOrd<Element.Comparing>
+
+        public static func cmp(_ value: [T], _ other: [T]) throws(Panic) -> Ordering {
+            try Slices<T>.Ord<Element>.cmp(value[...], other[...])
+        }
+    }
+}

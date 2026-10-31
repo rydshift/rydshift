@@ -14,6 +14,15 @@ use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::changed_in_place;
 
+/// What a binary search compares each element by: its `Ord`, a closure's ordering of it, or the
+/// `Ord` of a key a closure makes of it.
+#[derive(Clone, Copy)]
+enum Searched {
+    Order,
+    Closure,
+    Key,
+}
+
 impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn slice_call(
         &mut self,
@@ -89,6 +98,21 @@ impl<'ir> Lowering<'ir, '_> {
             SliceFunction::SelectNthUnstable => {
                 self.slice_sort(Sorting::SelectNthUnstable, call, arguments, span, out)
             }
+            SliceFunction::SelectNthUnstableBy => {
+                self.slice_sort(Sorting::SelectNthUnstableBy, call, arguments, span, out)
+            }
+            SliceFunction::SelectNthUnstableByKey => {
+                self.slice_sort(Sorting::SelectNthUnstableByKey, call, arguments, span, out)
+            }
+            SliceFunction::BinarySearch => {
+                self.binary_search(Searched::Order, call, arguments, element, span, out)
+            }
+            SliceFunction::BinarySearchBy => {
+                self.binary_search(Searched::Closure, call, arguments, element, span, out)
+            }
+            SliceFunction::BinarySearchByKey => {
+                self.binary_search(Searched::Key, call, arguments, element, span, out)
+            }
             SliceFunction::Join => self.slice_join(call, arguments, element, span, out),
             // What a mutable slice lends of an element is its place, or the element where it is
             // an object of the runtime's.
@@ -105,6 +129,19 @@ impl<'ir> Lowering<'ir, '_> {
                         SwiftExpression::Implicit("coercible".to_owned()),
                     ]),
                 )
+            }
+            // The place of the end element, or the element where it is an object of the
+            // runtime's, and a mutable slice of the rest.
+            SliceFunction::SplitFirstMut | SliceFunction::SplitLastMut => {
+                let slice = self.one(arguments, span, out)?;
+                let first = function == SliceFunction::SplitFirstMut;
+                let method = match (first, changed_in_place(element)) {
+                    (true, false) => "splitFirstMut",
+                    (true, true) => "splitFirstObject",
+                    (false, false) => "splitLastMut",
+                    (false, true) => "splitLastObject",
+                };
+                Some(slice.member(method).call(Vec::new()))
             }
             SliceFunction::FirstMut | SliceFunction::LastMut => {
                 let slice = self.one(arguments, span, out)?;
@@ -165,19 +202,12 @@ impl<'ir> Lowering<'ir, '_> {
             SliceFunction::Get
             | SliceFunction::GetMut
             | SliceFunction::SplitAt
-            | SliceFunction::BinarySearchBy
             | SliceFunction::RotateLeft
-            | SliceFunction::BinarySearch
             | SliceFunction::Fill
             | SliceFunction::Repeat
             | SliceFunction::CloneFromSlice
             | SliceFunction::StartsWith
             | SliceFunction::EndsWith
-            | SliceFunction::BinarySearchByKey
-            | SliceFunction::SplitFirstMut
-            | SliceFunction::SplitLastMut
-            | SliceFunction::SelectNthUnstableBy
-            | SliceFunction::SelectNthUnstableByKey
             | SliceFunction::IsSorted
             | SliceFunction::IsSortedBy
             | SliceFunction::IsSortedByKey => self.module.unsupported(
@@ -185,6 +215,54 @@ impl<'ir> Lowering<'ir, '_> {
                 &format!("the standard library's `slice::{function:?}`"),
             ),
         }
+    }
+
+    /// Rust's binary search of a slice of `element`s, by their `Ord`, a closure's ordering of
+    /// each, or the `Ord` of a key a closure makes of each, which is dropped once compared.
+    fn binary_search(
+        &mut self,
+        searched: Searched,
+        call: &'ir Call,
+        arguments: &'ir [Expression],
+        element: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let method = match searched {
+            Searched::Order => "binarySearch",
+            Searched::Closure => "binarySearchBy",
+            Searched::Key => "binarySearchByKey",
+        };
+        let witness = if let Searched::Closure = searched {
+            None
+        } else {
+            let Some(proof) = proof_of(&call.proofs, StdTrait::Ord) else {
+                self.module.error(
+                    span,
+                    "rydshift: a binary search without the `Ord` it compares by",
+                );
+                return None;
+            };
+            if let Searched::Key = searched
+                && self.module.has_glue(&proof.trait_ref.self_ty, span)?
+            {
+                return self
+                    .module
+                    .unsupported(Some(span), "a binary search by a key that has a destructor");
+            }
+            Some(SwiftExpression::Metatype(
+                self.module.witness_type(proof, span)?,
+            ))
+        };
+        let slices = Runtime::Slices.ty(vec![self.ty(element, span)?]);
+        let mut values = self.operands(arguments.iter(), out)?;
+        values.extend(witness);
+        Some(
+            SwiftExpression::TypeName(slices)
+                .member(method)
+                .call(values)
+                .tried(),
+        )
     }
 
     /// `[V]::concat()` of a slice whose parts are `part`: text into a `String`, joined by no

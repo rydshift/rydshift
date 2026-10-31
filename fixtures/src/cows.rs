@@ -103,5 +103,13 @@ pub fn main() {
         owning.to_mut();
         println!("owning {}", owning.kind());
     }
+    let words: Vec<Cow<'_, str>> = ["a", "bc"].into_iter().map(Cow::Borrowed).collect();
+    let made: Vec<Cow<'_, str>> = vec![String::from("def")]
+        .into_iter()
+        .map(Cow::Owned)
+        .collect();
+    let text: Cow<'_, str> = Cow::Borrowed("ghij");
+    let lengths: usize = words.iter().chain(&made).map(|word| word.len()).sum();
+    println!("{words:?} {made:?} {text} {lengths}");
     println!("end");
 }

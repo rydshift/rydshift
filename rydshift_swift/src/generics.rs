@@ -4,6 +4,9 @@
 //! metatype, which a call passes the witness its proof selects. Its index among the item's
 //! bounds, the impl's before the function's own, names it: `Witness<index>`.
 
+pub(crate) mod callables;
+pub(crate) mod handed;
+
 use rydshift_ir::call::{Call, Proof, TraitId};
 use rydshift_ir::generics::{GenericParam, GenericParamId, GenericParamKind, Generics, TraitRef};
 use rydshift_ir::host::HostProtocol;
@@ -14,8 +17,9 @@ use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use rydshift_ir::types::Type;
 
+use self::callables::{callable, erased_by};
 use crate::SwiftCodegen;
 use crate::drops::Glue;
 use crate::runtime::{Runtime, panic_type};
@@ -62,68 +66,6 @@ fn runtime_bound(trait_id: TraitId) -> bool {
     }
 }
 
-/// Whether `trait_id` is one of the traits a closure meets: generic code takes a type parameter
-/// bound by one as the function type the bound spells out, and is handed no witness of it.
-pub(crate) fn callable(trait_id: TraitId) -> bool {
-    matches!(
-        trait_id,
-        TraitId::Std(StdTrait::Fn | StdTrait::FnMut | StdTrait::FnOnce)
-    )
-}
-
-/// A type parameter generic code takes as a function type: the parameters and the output its
-/// bound by a trait a closure meets spells out.
-#[derive(Clone)]
-pub(crate) struct Erased {
-    pub(crate) param: GenericParamId,
-    pub(crate) params: Vec<Type>,
-    pub(crate) output: Type,
-}
-
-/// Whether `param` is taken as a function type by the item `bounds` are of: a bound of it by a
-/// trait a closure meets erases it, as `erased` reads them.
-fn erased_by<'bound>(
-    param: &GenericParam,
-    mut bounds: impl Iterator<Item = &'bound TraitRef>,
-) -> bool {
-    bounds
-        .any(|bound| bound.self_ty == Type::Parameter(param.id.clone()) && callable(bound.trait_id))
-}
-
-/// The type parameters of `generics` bound by a trait a closure meets.
-pub(crate) fn erased(generics: &Generics) -> Vec<Erased> {
-    let mut erased: Vec<Erased> = Vec::new();
-    for bound in &generics.bounds {
-        let Type::Parameter(param) = &bound.self_ty else {
-            continue;
-        };
-        if !callable(bound.trait_id) || erased.iter().any(|known| known.param == *param) {
-            continue;
-        }
-        let params = match bound.arguments.first() {
-            Some(Type::Tuple(parts)) => parts.clone(),
-            Some(_) | None => Vec::new(),
-        };
-        let output = generics
-            .projections
-            .iter()
-            .find(|equality| {
-                matches!(
-                    &equality.projection,
-                    Type::Projection { trait_ref, associated: AssociatedTypeId::Std(StdAssociatedType::Output) }
-                        if trait_ref.self_ty == bound.self_ty
-                )
-            })
-            .map_or(Type::Unit, |equality| equality.value.clone());
-        erased.push(Erased {
-            param: param.clone(),
-            params,
-            output,
-        });
-    }
-    erased
-}
-
 /// The position among the bounds of `trait_item` of its own, `Self: Trait<..>` at its own type
 /// parameters, by which its default methods call the impl they are the defaults of.
 pub(crate) fn own_bound(trait_item: &Trait) -> Option<usize> {
@@ -159,11 +101,14 @@ pub(crate) struct Witnesses {
 }
 
 impl SwiftCodegen<'_> {
-    /// Whether generic code is handed a witness of a bound by `trait_id`: not of a marker, of a
-    /// trait a closure meets, or of one that stands for a protocol Swift's own types conform to,
-    /// which bounds Swift's generic code as itself.
-    pub(crate) fn witnessed(&self, trait_id: TraitId) -> bool {
-        runtime_bound(trait_id) && self.direct_protocol(trait_id).is_none()
+    /// Whether generic code is handed a witness of `bound`: one on a type parameter or a
+    /// projection, as a bound on any other type is proved where it is written, and not by a
+    /// marker, a trait a closure meets, or one that stands for a protocol Swift's own types
+    /// conform to, which bounds Swift's generic code as itself.
+    pub(crate) fn witnessed(&self, bound: &TraitRef) -> bool {
+        matches!(bound.self_ty, Type::Parameter(_) | Type::Projection { .. })
+            && runtime_bound(bound.trait_id)
+            && self.direct_protocol(bound.trait_id).is_none()
     }
 
     /// What the builder makes of content of `ty`, a type parameter one of `bounds` holds to a
@@ -286,7 +231,7 @@ impl SwiftCodegen<'_> {
                 });
                 continue;
             }
-            if !self.witnessed(bound.trait_id) {
+            if !self.witnessed(bound) {
                 continue;
             }
             let protocol = self.witness_protocol(bound.trait_id, span)?;
@@ -316,14 +261,6 @@ impl SwiftCodegen<'_> {
         Some(())
     }
 
-    /// Whether the item being generated takes `param` as a function type.
-    pub(crate) fn is_erased(&self, param: &GenericParamId) -> bool {
-        self.erased
-            .borrow()
-            .iter()
-            .any(|erased| erased.param == *param)
-    }
-
     /// What an item with `generics` declares before the witnesses of its bounds: its type
     /// parameters, as Swift's.
     pub(crate) fn type_parameters(&self, generics: &Generics) -> Witnesses {
@@ -342,9 +279,9 @@ impl SwiftCodegen<'_> {
     }
 
     /// The type parameters of `params` whose values generic code of them may drop, which it is
-    /// handed a function that drops one of: not those it takes as function types, which are
-    /// refused glue, nor those `bounds` hold to a protocol a type conforms to itself, which no
-    /// type with glue conforms to.
+    /// handed a function that drops one of: not those it takes as function types, which drop
+    /// what they hold themselves or are refused glue, nor those `bounds` hold to a protocol a type
+    /// conforms to itself, which no type with glue conforms to.
     pub(crate) fn dropped_params<'param, 'bound>(
         &self,
         params: impl Iterator<Item = &'param GenericParam>,
@@ -394,11 +331,13 @@ impl SwiftCodegen<'_> {
     }
 
     /// The drop functions a call hands generic code, one for each of `params` whose values it may
-    /// drop, of the type `arguments` has at its place: each drops a value of that type.
+    /// drop, of the type `arguments` has at its place: each drops a value of that type. A
+    /// parameter of `owning` is the runtime's `Owning`, which drops what it holds itself.
     pub(crate) fn drop_functions<'param, 'bound>(
         &self,
         params: impl Iterator<Item = &'param GenericParam>,
         bounds: impl Iterator<Item = &'bound TraitRef> + Clone,
+        owning: &[GenericParamId],
         arguments: &[Type],
         span: SpanId,
     ) -> Option<Vec<Expression>> {
@@ -406,9 +345,10 @@ impl SwiftCodegen<'_> {
         let mut functions = Vec::new();
         for (param, argument) in types.zip(arguments) {
             if !self.drops_values(param, bounds.clone()) {
-                // A parameter taken as a function type is handed no drop function.
+                // A parameter of an impl taken as a function type is handed no drop function.
                 if param.may_need_drop
                     && erased_by(param, bounds.clone())
+                    && !owning.contains(&param.id)
                     && self.glue(argument) != Glue::Nothing
                 {
                     return self.unsupported(
@@ -437,9 +377,24 @@ impl SwiftCodegen<'_> {
         arguments: &[Type],
         span: SpanId,
     ) -> Option<()> {
+        self.refuse_glue_but_owning(params, &[], arguments, span)
+    }
+
+    /// Reports generic code handed glue as `refuse_handed_glue` does, but for a parameter of
+    /// `owning`, which is the runtime's `Owning` and drops what it holds itself.
+    pub(crate) fn refuse_glue_but_owning<'param>(
+        &self,
+        params: impl Iterator<Item = &'param GenericParam>,
+        owning: &[GenericParamId],
+        arguments: &[Type],
+        span: SpanId,
+    ) -> Option<()> {
         let types = params.filter(|param| matches!(param.kind, GenericParamKind::Type));
         for (param, argument) in types.zip(arguments) {
-            if param.may_need_drop && self.glue(argument) != Glue::Nothing {
+            if param.may_need_drop
+                && !owning.contains(&param.id)
+                && self.glue(argument) != Glue::Nothing
+            {
                 return self
                     .unsupported(Some(span), "generic code handed a type with a destructor");
             }
@@ -469,11 +424,7 @@ impl SwiftCodegen<'_> {
             .iter()
             .filter(|proof| !callable(proof.trait_ref.trait_id))
             .collect();
-        if bounds
-            .filter(|bound| self.witnessed(bound.trait_id))
-            .count()
-            != proofs.len()
-        {
+        if bounds.filter(|bound| self.witnessed(bound)).count() != proofs.len() {
             self.error(
                 span,
                 "rydshift: a call with other than a proof of each of its bounds",

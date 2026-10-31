@@ -8,13 +8,10 @@ use rydshift_ir::std_item::collection::CollectionFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::entries::{KEY, VALUE};
 use crate::body::Lowering;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
-
-/// Where an entry's type names its key, and its value.
-const KEY: usize = 0;
-const VALUE: usize = 1;
 
 impl<'ir> Lowering<'ir, '_> {
     /// A function of a hash map or set, or of a map's entry.
@@ -156,8 +153,10 @@ impl<'ir> Lowering<'ir, '_> {
             | CollectionFunction::OccupiedInsert(_)
             | CollectionFunction::OccupiedRemove(_)
             | CollectionFunction::OccupiedRemoveEntry(_)
-            | CollectionFunction::VacantIntoKey(_)
-            | CollectionFunction::CollectOption(_)
+            | CollectionFunction::VacantIntoKey(_) => {
+                self.entry_variant_function(function, receiver, values.collect(), arguments, span)?
+            }
+            CollectionFunction::CollectOption(_)
             | CollectionFunction::CollectResult(_)
             | CollectionFunction::ReverseNew => return unsupported(self),
         })

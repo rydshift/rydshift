@@ -34,4 +34,33 @@ public final class RustRangeFrom<T: RustStep>: Iter<T> {
             RustRangeFrom(value.start, value.checks)
         }
     }
+
+    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == T {
+        public typealias Value = RustRangeFrom<T>
+
+        public static func fmt(_ value: RustRangeFrom<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            if case .err(let error) = try Element.fmt(value.start, formatter) { return .err(error) }
+            return try formatter.written(Array("..".utf8))
+        }
+    }
+
+    /// The derived `PartialEq`: the starts.
+    public enum PartialEq: PartialEqWitness {
+        public typealias Value = RustRangeFrom<T>
+        public typealias Other = RustRangeFrom<T>
+
+        public static func eq(_ value: RustRangeFrom<T>, _ other: RustRangeFrom<T>) throws(Panic) -> Swift.Bool {
+            value.start == other.start
+        }
+    }
+
+    public enum Hash<Held: HashWitness>: HashWitness where Held.Value == T {
+        public typealias Value = RustRangeFrom<T>
+
+        public static func hash<State, Hashing: HasherWitness>(
+            _ value: RustRangeFrom<T>, _ state: MutRef<State>, _ hashing: Hashing.Type
+        ) throws(Panic) where Hashing.Value == State {
+            try Held.hash(value.start, state, hashing)
+        }
+    }
 }

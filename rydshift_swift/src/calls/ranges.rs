@@ -1,5 +1,7 @@
-//! Ranges of integers, which are the runtime's, and their own iterators.
+//! Ranges: of integers or `char`s the runtime's, each its own iterator, and of anything else
+//! values, whose ends are compared by the impl of `PartialOrd` a call is handed.
 
+use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::operator::Overflow;
 use rydshift_ir::std_item::StdType;
@@ -7,15 +9,56 @@ use rydshift_ir::std_item::range::RangeFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Statement};
-use crate::types::stepped;
+use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
+use crate::types::{stepped, yielded};
+
+impl SwiftCodegen<'_> {
+    /// The runtime's witness of `RangeBounds<bounded>` of `range`, a range of the standard
+    /// library's: a borrow of what an end holds is the value, so a range of `&T` bounds a `T`.
+    pub(crate) fn std_range_bounds(
+        &self,
+        range: &Type,
+        bounded: &Type,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        if let Type::Std(StdType::RangeFull, _) = range {
+            return Some(
+                Runtime::RustRangeFull
+                    .ty(Vec::new())
+                    .member("RangeBounds", vec![self.swift_type(bounded, Some(span))?]),
+            );
+        }
+        if let Type::Std(
+            StdType::Range
+            | StdType::RangeInclusive
+            | StdType::RangeFrom
+            | StdType::RangeTo
+            | StdType::RangeToInclusive,
+            ends,
+        ) = range
+            && let [end] = ends.as_slice()
+            && end.peel_references() == bounded.peel_references()
+        {
+            return Some(
+                self.swift_type(range, Some(span))?
+                    .member("RangeBounds", Vec::new()),
+            );
+        }
+        self.unsupported(
+            Some(span),
+            "the standard library's `RangeBounds` of this type",
+        )
+    }
+}
 
 impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn range_call(
         &mut self,
         function: RangeFunction,
+        call: &'ir Call,
         arguments: &'ir [Expression],
         output: &Type,
         span: SpanId,
@@ -27,10 +70,14 @@ impl<'ir> Lowering<'ir, '_> {
                 .error(span, "rydshift: a range's function without its range");
             return None;
         };
+        // A range of integers or `char`s is the runtime's iterator, which compares its own ends.
+        let steps = arguments
+            .first()
+            .is_some_and(|receiver| yielded(receiver.ty.peel_references()).is_some());
         Some(match function {
-            // `start..=end` is made by `RangeInclusive::new`.
-            RangeFunction::Inclusive => SwiftExpression::TypeName(self.ty(output, span)?)
-                .call(std::iter::once(first).chain(values).collect()),
+            RangeFunction::Contains(_) | RangeFunction::IsEmpty(_) if !steps => {
+                return self.compared(function, call, arguments, first, values.next(), span);
+            }
             RangeFunction::Contains(_) => first.member("contains").call(values.collect()),
             RangeFunction::IsEmpty(_) => first.member("isEmpty"),
             RangeFunction::Start => first.member("start"),
@@ -51,12 +98,77 @@ impl<'ir> Lowering<'ir, '_> {
                 SwiftExpression::TypeName(self.ty(output, span)?)
                     .call(vec![first, Runtime::OverflowChecks.value().member(checks)])
             }
-            RangeFunction::From | RangeFunction::To | RangeFunction::ToInclusive => {
-                return self.module.unsupported(
-                    Some(span),
-                    &format!("the standard library's `{function:?}` range"),
-                );
-            }
+            // `start..=end` is made by `RangeInclusive::new`, and the others by their ends.
+            RangeFunction::Inclusive
+            | RangeFunction::From
+            | RangeFunction::To
+            | RangeFunction::ToInclusive => SwiftExpression::TypeName(self.ty(output, span)?)
+                .call(std::iter::once(first).chain(values).collect()),
         })
+    }
+
+    /// `contains` or `is_empty` of `range`, of values the runtime does not step, by the impl of
+    /// `PartialOrd` of its ends the call is handed: an item of another type is refused.
+    fn compared(
+        &self,
+        function: RangeFunction,
+        call: &Call,
+        arguments: &[Expression],
+        range: SwiftExpression,
+        item: Option<SwiftExpression>,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let ranged = arguments
+            .first()
+            .map(|receiver| receiver.ty.peel_references());
+        let (Some(ranged), Some(proof)) = (ranged, call.proofs.first()) else {
+            self.module.error(
+                span,
+                "rydshift: a range compared without its ends or the `PartialOrd` of them",
+            );
+            return None;
+        };
+        let compared = SwiftExpression::Metatype(self.module.witness_type(proof, span)?);
+        match function {
+            RangeFunction::IsEmpty(_) => Some(range.member("isEmpty").call(vec![compared]).tried()),
+            RangeFunction::Contains(_) => {
+                let end = if let Type::Std(_, ends) = ranged {
+                    ends.first()
+                } else {
+                    None
+                };
+                let (Some(item), Some(given), Some(end)) = (item, arguments.get(1), end) else {
+                    self.module
+                        .error(span, "rydshift: `contains` of a range without its item");
+                    return None;
+                };
+                if given.ty.peel_references() != end.peel_references() {
+                    return self.module.unsupported(
+                        Some(span),
+                        "`contains` of a range of an item of another type than its ends",
+                    );
+                }
+                let bounds = self.module.std_range_bounds(ranged, end, span)?;
+                Some(
+                    SwiftExpression::TypeName(bounds)
+                        .member("contains")
+                        .call(vec![range, item, compared.clone(), compared])
+                        .tried(),
+                )
+            }
+            RangeFunction::Inclusive
+            | RangeFunction::From
+            | RangeFunction::To
+            | RangeFunction::ToInclusive
+            | RangeFunction::Start
+            | RangeFunction::End
+            | RangeFunction::IntoInner => {
+                self.module.error(
+                    span,
+                    "rydshift: a range's function that compares nothing compared its ends",
+                );
+                None
+            }
+        }
     }
 }

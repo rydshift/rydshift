@@ -125,6 +125,13 @@ public final class RepeatN<Item>: Iter<Item> {
         self.clone = clone
     }
 
+    /// A clone's: `value`, as many times as `original` has left.
+    init(holding value: Item?, as original: RepeatN<Item>) {
+        self.value = value
+        remaining = original.remaining
+        clone = original.clone
+    }
+
     /// The value, which it no longer holds.
     private func taken() -> Item? {
         let held = value

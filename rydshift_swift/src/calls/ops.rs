@@ -173,9 +173,7 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(witness.member(method).call(values).tried())
             }
             Comparison::Ordering(method, handed) => {
-                if let Handed::Closure = handed {
-                    self.refuse_owning(arguments, span)?;
-                }
+                if let Handed::Closure = handed {}
                 let mut values = self.operands(arguments.iter(), out)?.into_iter();
                 let Some(ordering) = values.next() else {
                     self.module.error(

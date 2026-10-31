@@ -16,7 +16,8 @@ use rydshift_ir::std_item::StdTrait;
 use crate::SwiftCodegen;
 use crate::body::owned::Layer;
 use crate::body::{Dest, Lowering};
-use crate::generics::{drop_function, drop_function_type, erased};
+use crate::generics::callables::{ErasedOf, erased};
+use crate::generics::{drop_function, drop_function_type};
 use crate::runtime::panic_type;
 use crate::swift::{Declaration, Function as SwiftFunction, Param};
 
@@ -86,8 +87,10 @@ impl<'ir> SwiftCodegen<'ir> {
             | Member::TraitImpl { parent, .. }
             | Member::TraitDefault(parent) => Some(parent),
         };
-        let mut functions = parent.map(erased).unwrap_or_default();
-        functions.extend(erased(&function.generics));
+        let mut functions = parent
+            .map(|generics| erased(generics, ErasedOf::Parent))
+            .unwrap_or_default();
+        functions.extend(erased(&function.generics, ErasedOf::Function));
         let previous = self.erased.replace(functions);
         // Each bound's witness is named by its index, the parent's bounds first.
         let bounds = parent

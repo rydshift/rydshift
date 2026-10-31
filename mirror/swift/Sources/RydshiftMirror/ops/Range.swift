@@ -112,6 +112,18 @@ public final class RustRange<T: RustStep>: Iter<T> {
         }
     }
 
+    /// The derived `Hash`: the start, then the end.
+    public enum Hash<Held: HashWitness>: HashWitness where Held.Value == T {
+        public typealias Value = RustRange<T>
+
+        public static func hash<State, Hashing: HasherWitness>(
+            _ value: RustRange<T>, _ state: MutRef<State>, _ hashing: Hashing.Type
+        ) throws(Panic) where Hashing.Value == State {
+            try Held.hash(value.start, state, hashing)
+            try Held.hash(value.end, state, hashing)
+        }
+    }
+
     /// The derived `Default`: each end its bound's default, the start first.
     public enum Default<Bound: DefaultWitness>: DefaultWitness where Bound.Value == T {
         public typealias Value = RustRange<T>
@@ -268,6 +280,31 @@ public final class RustRangeInclusive<T: RustStep>: Iter<T> {
             let copy = RustRangeInclusive(value.start, value.end)
             copy.exhausted = value.exhausted
             return copy
+        }
+    }
+
+    /// The derived `PartialEq`: the ends, then whether each is exhausted.
+    public enum PartialEq: PartialEqWitness {
+        public typealias Value = RustRangeInclusive<T>
+        public typealias Other = RustRangeInclusive<T>
+
+        public static func eq(_ value: RustRangeInclusive<T>, _ other: RustRangeInclusive<T>) throws(Panic)
+            -> Swift.Bool
+        {
+            value.start == other.start && value.end == other.end && value.exhausted == other.exhausted
+        }
+    }
+
+    /// The derived `Hash`: the start, the end, then whether it is exhausted, as a `bool` hashes.
+    public enum Hash<Held: HashWitness>: HashWitness where Held.Value == T {
+        public typealias Value = RustRangeInclusive<T>
+
+        public static func hash<State, Hashing: HasherWitness>(
+            _ value: RustRangeInclusive<T>, _ state: MutRef<State>, _ hashing: Hashing.Type
+        ) throws(Panic) where Hashing.Value == State {
+            try Held.hash(value.start, state, hashing)
+            try Held.hash(value.end, state, hashing)
+            try Hashing.writeU8(state, value.exhausted ? 1 : 0)
         }
     }
 }

@@ -24,6 +24,15 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
         self.holds = holds
     }
 
+    /// A clone's: `source` and the inner iterators, each made and read as by `original`.
+    init(_ source: FuseIter<Source>, _ front: Iter<Item>?, _ back: Iter<Item>?, as original: FlattenIter<Source, Item>) {
+        self.source = source
+        into = original.into
+        holds = original.holds
+        self.front = front
+        self.back = back
+    }
+
     var oneShot: Swift.Bool {
         if case .atMostOne = holds { return true }
         return false

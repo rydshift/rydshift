@@ -9,12 +9,15 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use self::gathered::Table;
 use super::conversions::Library;
 use super::runtime_type;
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
 use crate::swift::Type as SwiftType;
 use crate::types::yielded;
+
+mod gathered;
 
 impl SwiftCodegen<'_> {
     /// The witness of the standard library's `IntoIterator` that `proof` selects: an iterator is
@@ -84,7 +87,7 @@ impl SwiftCodegen<'_> {
     }
 
     /// The witness of the standard library's `FromIterator` that `proof` selects: a vector, or an
-    /// option or a result of one, or text.
+    /// option or a result of one, text, or a deque, a tree or a hash table.
     pub(super) fn witness_from_iterator(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
         let item = self.library_argument(proof, span)?;
         let swift = |part: &Type| self.swift_type(part, Some(span));
@@ -146,6 +149,30 @@ impl SwiftCodegen<'_> {
                     | Type::Host(_) => return unsupported(),
                 };
                 runtime_type(Runtime::RustString, Vec::new()).member(name, Vec::new())
+            }
+            Type::Std(StdType::VecDeque, _) => self
+                .swift_type(&proof.trait_ref.self_ty, Some(span))?
+                .member("FromIterator", Vec::new()),
+            Type::Std(StdType::BTreeSet | StdType::BTreeMap, parts) => {
+                return self.tree_from_iterator(&proof.trait_ref.self_ty, parts, proof, span);
+            }
+            Type::Std(StdType::HashSet, parts) => {
+                return self.table_from_iterator(
+                    Table::Set,
+                    &proof.trait_ref.self_ty,
+                    parts,
+                    proof,
+                    span,
+                );
+            }
+            Type::Std(StdType::HashMap, parts) => {
+                return self.table_from_iterator(
+                    Table::Map,
+                    &proof.trait_ref.self_ty,
+                    parts,
+                    proof,
+                    span,
+                );
             }
             Type::Unit
             | Type::Never

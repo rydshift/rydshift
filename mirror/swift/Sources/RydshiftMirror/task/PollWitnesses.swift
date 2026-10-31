@@ -1,0 +1,88 @@
+// `Poll`'s impls, as its derives write them: `Ready` the variant of discriminant zero and
+// `Pending` of one, compared and hashed by them before what `Ready` holds.
+
+extension Poll {
+    /// The discriminant its derives read, an `isize`.
+    var discriminant: Swift.Int {
+        isReady ? 0 : 1
+    }
+
+    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == T {
+        public typealias Value = Poll<T>
+
+        public static func fmt(_ value: Poll<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            switch value {
+            case .ready(let held):
+                return try Formatter.debugTuple(
+                    formatter, Str("Ready"),
+                    [DynDebug { (inner: Formatter) throws(Panic) in try Held.fmt(held, inner) }])
+            case .pending:
+                return try formatter.writeStr(Str("Pending"))
+            }
+        }
+    }
+
+    public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == T {
+        public typealias Value = Poll<T>
+
+        public static func clone(_ value: Poll<T>) throws(Panic) -> Poll<T> {
+            switch value {
+            case .ready(let held): return .ready(try Held.clone(held))
+            case .pending: return .pending
+            }
+        }
+    }
+
+    public enum Copy<Held: CopyWitness>: CopyWitness where Held.Value == T {
+        public typealias Value = Poll<T>
+    }
+
+    /// The discriminants equal, and then what both hold.
+    public enum PartialEq<Held: PartialEqWitness>: PartialEqWitness where Held.Value == T {
+        public typealias Value = Poll<T>
+        public typealias Other = Poll<Held.Other>
+
+        public static func eq(_ value: Poll<T>, _ other: Poll<Held.Other>) throws(Panic) -> Swift.Bool {
+            guard value.discriminant == other.discriminant else { return false }
+            guard case .ready(let held) = value, case .ready(let compared) = other else { return true }
+            return try Held.eq(held, compared)
+        }
+    }
+
+    /// What both hold where both are `Ready`, and otherwise their discriminants.
+    public enum PartialOrd<Held: PartialOrdWitness>: PartialOrdWitness where Held.Value == T {
+        public typealias Value = Poll<T>
+        public typealias Other = Poll<Held.Other>
+
+        public static func partialCmp(_ value: Poll<T>, _ other: Poll<Held.Other>) throws(Panic) -> Ordering? {
+            guard case .ready(let held) = value, case .ready(let compared) = other else {
+                return Ordering.of(value.discriminant, other.discriminant)
+            }
+            return try Held.partialCmp(held, compared)
+        }
+    }
+
+    public enum Ord<Held: OrdWitness>: OrdWitness where Held.Value == T {
+        public typealias Value = Poll<T>
+        public typealias Comparing = PartialOrd<Held.Comparing>
+
+        public static func cmp(_ value: Poll<T>, _ other: Poll<T>) throws(Panic) -> Ordering {
+            guard case .ready(let held) = value, case .ready(let compared) = other else {
+                return Ordering.of(value.discriminant, other.discriminant)
+            }
+            return try Held.cmp(held, compared)
+        }
+    }
+
+    /// The discriminant, then what `Ready` holds.
+    public enum Hash<Held: HashWitness>: HashWitness where Held.Value == T {
+        public typealias Value = Poll<T>
+
+        public static func hash<State, Hashing: HasherWitness>(
+            _ value: Poll<T>, _ state: MutRef<State>, _ hashing: Hashing.Type
+        ) throws(Panic) where Hashing.Value == State {
+            try Hashing.writeIsize(state, value.discriminant)
+            if case .ready(let held) = value { try Held.hash(held, state, hashing) }
+        }
+    }
+}

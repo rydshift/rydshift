@@ -230,7 +230,7 @@ impl<'ir> Lowering<'ir, '_> {
             // A box of a function is the function's `Owning`, which holds no `value`.
             Type::Std(StdType::Box | StdType::Rc, parts)
                 if let Some(inner) = parts.first()
-                    && !matches!(inner, Type::Function { .. }) =>
+                    && self.module.callable_signature(inner).is_none() =>
             {
                 (inner.clone(), bound.member("value"), Panics::Never)
             }

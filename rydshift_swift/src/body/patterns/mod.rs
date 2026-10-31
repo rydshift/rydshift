@@ -9,6 +9,7 @@ mod slices;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::operator::LogicalOp;
 use rydshift_ir::pattern::{BindingRead, Pattern, ReferenceMutability};
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
@@ -108,6 +109,17 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         matched: &mut Matched,
     ) -> Option<()> {
+        // A pattern on what a box holds tests the value the box, an object of the runtime's,
+        // holds; a binding of the whole binds the box.
+        if let Type::Std(StdType::Box, held) = ty
+            && let Some(held) = held.first()
+            && !matches!(
+                pattern,
+                Pattern::Wildcard | Pattern::Binding { .. } | Pattern::BindingAt { .. }
+            )
+        {
+            return self.pattern(pattern, place.member("value"), held, span, matched);
+        }
         match pattern {
             Pattern::Wildcard => Some(()),
             Pattern::Binding { local, read } => {

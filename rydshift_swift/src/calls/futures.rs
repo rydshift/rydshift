@@ -83,7 +83,6 @@ impl<'ir> Lowering<'ir, '_> {
             FutureFunction::PollIsPending => operand()?.member("isPending"),
             // What is ready is mapped; what is pending stays so.
             FutureFunction::PollMap => {
-                self.refuse_owning(arguments, span)?;
                 let (poll, mapper) = (operand()?, operand()?);
                 poll.member("map").call(vec![mapper]).tried()
             }

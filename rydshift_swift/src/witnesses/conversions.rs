@@ -239,9 +239,17 @@ impl SwiftCodegen<'_> {
             | Library::Extend
             | Library::Error
             | Library::Any => Vec::new(),
-            Library::FromStr => alias("Err", &associated(StdAssociatedType::Err)?.ty)?,
-            Library::TryFrom | Library::TryInto => {
-                alias("Error", &associated(StdAssociatedType::Error)?.ty)?
+            // What its error is, and the member generic code drops one through.
+            Library::FromStr | Library::TryFrom | Library::TryInto => {
+                let given = if library == Library::FromStr {
+                    StdAssociatedType::Err
+                } else {
+                    StdAssociatedType::Error
+                };
+                let error = &associated(given)?.ty;
+                let mut made = alias(given.as_str(), error)?;
+                made.push(self.given_drop_member(implementation, given, error, place)?);
+                made
             }
             Library::Deref => alias("Target", &associated(StdAssociatedType::Target)?.ty)?,
             Library::Index => alias("Output", &associated(StdAssociatedType::Output)?.ty)?,

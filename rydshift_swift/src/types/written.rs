@@ -3,6 +3,7 @@
 use crate::SwiftCodegen;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::Type as SwiftType;
+use rydshift_ir::adt::AdtKind;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::host::HostType;
 use rydshift_ir::std_item::fmt::FmtTrait;
@@ -111,7 +112,7 @@ impl SwiftCodegen<'_> {
                     .find(|erased| erased.param == *id)
                     .cloned();
                 match erased {
-                    Some(erased) => self.function_type(&erased.params, &erased.output, span)?,
+                    Some(erased) => self.erased_type(&erased, span)?,
                     None => SwiftType::Named {
                         path: vec![parameter(id)],
                         arguments: Vec::new(),
@@ -149,10 +150,12 @@ impl SwiftCodegen<'_> {
             // A box of a function is the runtime's `Owning`, an object as a box is: Swift does not
             // compile a closure that throws `Panic` held in a value of a generic class.
             Type::Std(StdType::Box, arguments)
-                if let Some(Type::Function { params, output, .. }) = arguments.first() =>
+                if let Some((params, output)) = arguments
+                    .first()
+                    .and_then(|held| self.callable_signature(held)) =>
             {
-                let mut parts = self.swift_types(params, span)?;
-                parts.push(self.swift_type(output, span)?);
+                let mut parts = self.swift_types(&params, span)?;
+                parts.push(self.swift_type(&output, span)?);
                 Runtime::Owning.ty(parts)
             }
             // A box's second parameter is its allocator, which only an unstable feature names.
@@ -240,6 +243,24 @@ impl SwiftCodegen<'_> {
                 ),
                 arguments,
             ) => Runtime::BTreeEntry.ty(self.swift_types(arguments, span)?),
+            Type::Std(StdType::Utf8Error, _) => Runtime::Utf8Error.ty(Vec::new()),
+            Type::Std(StdType::FromUtf8Error, _) => Runtime::FromUtf8Error.ty(Vec::new()),
+            // A discriminant holds the enum's, of the type its `repr` names.
+            Type::Std(StdType::Discriminant, arguments) => {
+                let Some(fields) = (match arguments.as_slice() {
+                    [Type::Adt(symbol, _)] => self
+                        .context
+                        .index
+                        .adt(*symbol)
+                        .and_then(|adt| adt.fields())
+                        .filter(|fields| fields.kind == AdtKind::Enum),
+                    _ => None,
+                }) else {
+                    return self
+                        .unsupported(span, "a discriminant of other than an enum of the crate's");
+                };
+                Runtime::Discriminant.ty(vec![integer(fields.discriminant)])
+            }
             Type::Std(StdType::Reverse, arguments) => {
                 Runtime::Reverse.ty(self.swift_types(arguments, span)?)
             }
@@ -274,9 +295,12 @@ impl SwiftCodegen<'_> {
                     return None;
                 }
             },
-            Type::Std(StdType::HashEntry(EntryVariant::Entry), arguments) => {
-                Runtime::HashEntry.ty(self.swift_types(arguments, span)?)
-            }
+            Type::Std(
+                StdType::HashEntry(
+                    EntryVariant::Entry | EntryVariant::Occupied | EntryVariant::Vacant,
+                ),
+                arguments,
+            ) => Runtime::HashEntry.ty(self.swift_types(arguments, span)?),
             Type::TraitObject(object)
                 if object.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Debug)) =>
             {
@@ -293,6 +317,16 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::FmtArguments, _) => Runtime::Arguments.ty(Vec::new()),
             // A failed comparison's kind is the comparison, as its message writes it.
             Type::Std(StdType::AssertKind, _) => SwiftType::named("Swift", &["StaticString"]),
+            // A range of integers or `char`s is the runtime's iterator, and of anything else a
+            // value. Generic code cannot tell which a parameter's would be.
+            Type::Std(StdType::Range | StdType::RangeInclusive | StdType::RangeFrom, arguments)
+                if let [Type::Parameter(_) | Type::Projection { .. }] = arguments.as_slice() =>
+            {
+                return self.unsupported(
+                    span,
+                    "a range of a type parameter, which the runtime holds otherwise for integers and `char`s",
+                );
+            }
             Type::Std(StdType::Range, arguments)
                 if let [bound] = arguments.as_slice()
                     && stepped(bound) =>
@@ -311,6 +345,22 @@ impl SwiftCodegen<'_> {
             {
                 Runtime::RustRangeInclusive.ty(vec![self.swift_type(bound, span)?])
             }
+            Type::Std(StdType::Range, arguments) => {
+                Runtime::ValueRange.ty(self.swift_types(arguments, span)?)
+            }
+            Type::Std(StdType::RangeInclusive, arguments) => {
+                Runtime::ValueRangeInclusive.ty(self.swift_types(arguments, span)?)
+            }
+            Type::Std(StdType::RangeFrom, arguments) => {
+                Runtime::ValueRangeFrom.ty(self.swift_types(arguments, span)?)
+            }
+            Type::Std(StdType::RangeTo, arguments) => {
+                Runtime::RustRangeTo.ty(self.swift_types(arguments, span)?)
+            }
+            Type::Std(StdType::RangeToInclusive, arguments) => {
+                Runtime::RustRangeToInclusive.ty(self.swift_types(arguments, span)?)
+            }
+            Type::Std(StdType::RangeFull, _) => Runtime::RustRangeFull.ty(Vec::new()),
             // `ToUppercase` and `ToLowercase` are Rust's `array::IntoIter` of the `char`s.
             Type::Std(StdType::CharToLowercase | StdType::CharToUppercase, _) => {
                 Runtime::Elements.ty(vec![self.swift_type(&Type::Char, span)?])

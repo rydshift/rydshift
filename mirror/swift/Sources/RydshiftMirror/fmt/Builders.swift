@@ -85,6 +85,15 @@ extension Formatter {
         return try builder.finish()
     }
 
+    /// `Formatter::debug_tuple_fields_finish`: `name` and each of `values`.
+    public func debugTupleFieldsFinish(_ name: Str, _ values: ArraySlice<DynDebug>) throws(Panic) -> FmtResult {
+        let builder = try DebugTuple(self, name)
+        for value in values {
+            try builder.field(value)
+        }
+        return try builder.finish()
+    }
+
     /// `Formatter::debug_struct`, which writes `name` at once.
     public func debugStruct(_ name: Str) throws(Panic) -> DebugStruct {
         try DebugStruct(self, name)

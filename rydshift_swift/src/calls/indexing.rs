@@ -246,30 +246,13 @@ impl<'ir> Lowering<'ir, '_> {
                 .module
                 .unsupported(Some(span), "an index of text by this range");
         };
-        // `..` is the whole text.
-        let (member, bounds): (Option<&str>, Vec<&'ir Expression>) = match range {
-            Range::Between(start, end) => (Some("range"), vec![start, end]),
-            Range::Through(start, end) => (Some("through"), vec![start, end]),
-            Range::From(start) => (Some("from"), vec![start]),
-            Range::To(end) => (Some("to"), vec![end]),
-            Range::ToThrough(end) => (Some("through"), vec![end]),
-            Range::Full => (None, Vec::new()),
-            Range::Spanning(_) | Range::SpanningThrough(_) | Range::Bounded(..) => {
-                return self
-                    .module
-                    .unsupported(Some(span), "an index of text by this range");
-            }
-        };
         let owned = matches!(base.ty.peel_references(), Type::Std(StdType::String, _));
-        let mut values = self
-            .operands(std::iter::once(base).chain(bounds), out)?
-            .into_iter();
-        let Some(text) = values.next() else {
-            self.module.error(span, "rydshift: an index with no base");
-            return None;
+        let of_text = |text: SwiftExpression| {
+            if owned { text.member("str") } else { text }
         };
-        let text = if owned { text.member("str") } else { text };
-        let Some(member) = member else {
+        // `..` is the whole text.
+        let Some((member, bounds)) = range.member() else {
+            let text = of_text(self.whole(base, &range, span, out)?);
             return Some(match slice {
                 TextSlice::Index => text,
                 TextSlice::Get => {
@@ -279,9 +262,22 @@ impl<'ir> Lowering<'ir, '_> {
                 }
             });
         };
+        let mut values = self
+            .operands(std::iter::once(base).chain(bounds), out)?
+            .into_iter();
+        let Some(text) = values.next() else {
+            self.module.error(span, "rydshift: an index with no base");
+            return None;
+        };
+        let Some(arguments) = range.arguments(values) else {
+            self.module
+                .error(span, "rydshift: an end of a range without its value");
+            return None;
+        };
+        let text = of_text(text);
         Some(match slice {
-            TextSlice::Index => text.member(member).call(values.collect()).tried(),
-            TextSlice::Get => text.member(&got(member)).call(values.collect()),
+            TextSlice::Index => text.member(member).call(arguments).tried(),
+            TextSlice::Get => text.member(&got(member)).call(arguments),
         })
     }
 

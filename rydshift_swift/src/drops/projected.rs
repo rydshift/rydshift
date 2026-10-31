@@ -1,18 +1,21 @@
 //! What a bound by the standard library's `Iterator`, `Future` or `IntoIterator` gives: generic
 //! code cannot know what dropping one does, so whoever names the type it gives hands generic code
-//! a function that drops one, as it does for a type parameter.
+//! a function that drops one, as it does for a type parameter. The error of a bound by `FromStr`,
+//! `TryFrom` or `TryInto` is dropped by the bound's witness, whose protocol has its drop.
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::generics::{ProjectionEquality, TraitRef};
+use rydshift_ir::item::Impl;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use crate::SwiftCodegen;
-use crate::generics::callable;
+use crate::generics::callables::callable;
 use crate::runtime::panic_type;
-use crate::swift::{Expression, Param, Type as SwiftType};
+use crate::swift::{Declaration, Expression, Function as SwiftFunction, Param, Type as SwiftType};
 use crate::types::{runtime_future_output, substituted, yielded};
+use crate::witnesses::associated::associated_drop;
 
 /// The associated types a bound by `trait_id` gives values of, where it is one of the standard
 /// library's whose values generic code drops: what `into_iter` makes, then what that gives.
@@ -72,7 +75,74 @@ fn made_iterator(proof: &Proof) -> Option<&Proof> {
         .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator))
 }
 
+/// Whether the runtime's protocol of `trait_id` drops what an impl gives as `associated`.
+fn dropped_by_witness(trait_id: TraitId, associated: StdAssociatedType) -> bool {
+    matches!(
+        (trait_id, associated),
+        (TraitId::Std(StdTrait::FromStr), StdAssociatedType::Err)
+            | (
+                TraitId::Std(StdTrait::TryFrom | StdTrait::TryInto),
+                StdAssociatedType::Error
+            )
+    )
+}
+
 impl SwiftCodegen<'_> {
+    /// Whether what `trait_ref`, a bound of the item being generated, gives as `associated` is
+    /// dropped by the bound's witness.
+    pub(crate) fn witness_drops(
+        &self,
+        trait_ref: &TraitRef,
+        associated: StdAssociatedType,
+    ) -> bool {
+        dropped_by_witness(trait_ref.trait_id, associated)
+            && self
+                .bounds
+                .borrow()
+                .iter()
+                .any(|(_, bound)| bound == trait_ref)
+    }
+
+    /// The member of the witness of `implementation` that drops `ty`, what it gives as
+    /// `associated`, where its trait's protocol has one. The witness is handed nothing that drops a
+    /// value of the impl's type parameters.
+    pub(crate) fn given_drop_member(
+        &self,
+        implementation: &Impl,
+        associated: StdAssociatedType,
+        ty: &Type,
+        place: SpanId,
+    ) -> Option<Declaration> {
+        let mut named = Vec::new();
+        ty.collect_parameters(&mut named);
+        if implementation
+            .generics
+            .params
+            .iter()
+            .any(|param| param.may_need_drop && named.contains(&param.id))
+        {
+            return self.unsupported(
+                Some(place),
+                "the drop of what an impl of the crate's gives that is of its type parameters",
+            );
+        }
+        Some(Declaration::Function(SwiftFunction {
+            name: associated_drop(associated.as_str()),
+            is_static: true,
+            generics: Vec::new(),
+            params: vec![Param {
+                label: None,
+                name: "value".to_owned(),
+                ty: self.swift_type(ty, Some(place))?,
+                inout: false,
+            }],
+            throws: Some(panic_type()),
+            output: SwiftType::unit(),
+            requirements: Vec::new(),
+            body: Some(self.drop_value(ty, Expression::name("value"), place)?),
+        }))
+    }
+
     /// The drop functions of what `bounds` give, by the projection each drops, as an item binds
     /// them for its body.
     pub(crate) fn projected_drops<'bound>(
@@ -173,7 +243,7 @@ impl SwiftCodegen<'_> {
         let witnessed: Vec<usize> = bounds
             .clone()
             .enumerate()
-            .filter(|(_, bound)| self.witnessed(bound.trait_id))
+            .filter(|(_, bound)| self.witnessed(bound))
             .map(|(index, _)| index)
             .collect();
         let proofs: Vec<&Proof> = proofs

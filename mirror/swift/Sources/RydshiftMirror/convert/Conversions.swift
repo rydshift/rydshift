@@ -16,11 +16,13 @@ public protocol IntoWitness {
     static func into(_ value: Value) throws(Panic) -> Target
 }
 
-/// `FromStr` of `Value`, whose `Err` is what text that does not parse gives.
+/// `FromStr` of `Value`, whose `Err` is what text that does not parse gives, which generic code
+/// drops through `_dropErr`.
 public protocol FromStrWitness {
     associatedtype Value
     associatedtype Err
     static func fromStr(_ text: Str) throws(Panic) -> RustResult<Value, Err>
+    static func _dropErr(_ err: Err) throws(Panic)
 }
 
 /// `impl<T> From<T> for T`: the value itself.
@@ -108,6 +110,9 @@ extension Integer {
         public typealias Value = T
         public typealias Err = ParseIntError
 
+        /// Its error owns nothing with a destructor.
+        public static func _dropErr(_ err: ParseIntError) throws(Panic) {}
+
         public static func fromStr(_ text: Str) throws(Panic) -> RustResult<T, ParseIntError> {
             Integer<T>.fromStr(text)
         }
@@ -119,6 +124,9 @@ extension Floating where T: RustFloat {
     public enum FromStr: FromStrWitness {
         public typealias Value = T
         public typealias Err = ParseFloatError
+
+        /// Its error owns nothing with a destructor.
+        public static func _dropErr(_ err: ParseFloatError) throws(Panic) {}
 
         public static func fromStr(_ text: Str) throws(Panic) -> RustResult<T, ParseFloatError> {
             Floating<T>.fromStr(text)
@@ -132,6 +140,9 @@ extension Boolean {
         public typealias Value = Swift.Bool
         public typealias Err = ParseBoolError
 
+        /// Its error owns nothing with a destructor.
+        public static func _dropErr(_ err: ParseBoolError) throws(Panic) {}
+
         public static func fromStr(_ text: Str) throws(Panic) -> RustResult<Swift.Bool, ParseBoolError> {
             Boolean.fromStr(text)
         }
@@ -144,6 +155,9 @@ extension Char {
         public typealias Value = Unicode.Scalar
         public typealias Err = ParseCharError
 
+        /// Its error owns nothing with a destructor.
+        public static func _dropErr(_ err: ParseCharError) throws(Panic) {}
+
         public static func fromStr(_ text: Str) throws(Panic) -> RustResult<Unicode.Scalar, ParseCharError> {
             Char.fromStr(text)
         }
@@ -155,6 +169,9 @@ extension RustString {
     public enum FromStr: FromStrWitness {
         public typealias Value = RustString
         public typealias Err = Swift.Never
+
+        /// Its error owns nothing with a destructor.
+        public static func _dropErr(_ err: Swift.Never) throws(Panic) {}
 
         public static func fromStr(_ text: Str) throws(Panic) -> RustResult<RustString, Swift.Never> {
             .ok(RustString(text))

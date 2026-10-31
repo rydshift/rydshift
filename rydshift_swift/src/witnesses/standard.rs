@@ -6,6 +6,7 @@ use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use self::plain::Plain;
 use super::shared::Shared;
 use super::values::Valued;
 use super::{Witnessed, runtime_type};
@@ -13,6 +14,8 @@ use crate::SwiftCodegen;
 use crate::runtime::{MODULE, Runtime};
 use crate::swift::Type as SwiftType;
 use crate::types;
+
+mod plain;
 
 impl SwiftCodegen<'_> {
     /// The witness of the impl of `witnessed` the standard library has for `ty`, whose nested
@@ -43,29 +46,8 @@ impl SwiftCodegen<'_> {
         };
         let primitive =
             |runtime: Runtime| runtime_type(runtime, Vec::new()).member(name, Vec::new());
-        // An error a conversion or a parse reports: `Copy` is asked only of those Rust's are.
-        let error_witness = |runtime: Runtime| match witnessed {
-            Witnessed::Format(FmtTrait::Debug | FmtTrait::Display)
-            | Witnessed::Clone
-            | Witnessed::Copy
-            | Witnessed::PartialEq => Some(primitive(runtime)),
-            Witnessed::Format(_)
-            | Witnessed::PartialOrd
-            | Witnessed::Ord
-            | Witnessed::Hash
-            | Witnessed::Hasher => unsupported(),
-        };
-        // A span or a point of time, or `fmt::Error`: a value its derives compare and hash.
-        let time_witness = |runtime: Runtime| match witnessed {
-            Witnessed::Format(FmtTrait::Debug)
-            | Witnessed::Clone
-            | Witnessed::Copy
-            | Witnessed::PartialEq
-            | Witnessed::PartialOrd
-            | Witnessed::Ord
-            | Witnessed::Hash => Some(primitive(runtime)),
-            Witnessed::Format(_) | Witnessed::Hasher => unsupported(),
-        };
+        // A plain value's.
+        let plain = |plain: Plain| self.plain_witness(plain, witnessed, ty, proof, span);
         // A pointer's, a cell's or a lock's, over what it holds.
         let shared = |kind: Shared| self.shared_witness(kind, witnessed, ty, proof, span);
         Some(match ty {
@@ -292,15 +274,12 @@ impl SwiftCodegen<'_> {
                 | Witnessed::Clone
                 | Witnessed::Copy
                 | Witnessed::PartialEq
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
                 | Witnessed::Hash => Runtime::Arrays
                     .ty(vec![self.swift_type(element, Some(span))?])
                     .member(sequence_witness(witnessed, proof), vec![nested(0)?]),
-                Witnessed::Format(_)
-                | Witnessed::PartialOrd
-                | Witnessed::Ord
-                | Witnessed::Hasher => {
-                    return unsupported();
-                }
+                Witnessed::Format(_) | Witnessed::Hasher => return unsupported(),
             },
             Type::Std(StdType::Option, arguments) => match witnessed {
                 Witnessed::Format(FmtTrait::Debug)
@@ -335,6 +314,16 @@ impl SwiftCodegen<'_> {
                     return unsupported();
                 }
             },
+            // A tuple's clone drops the clones it made as a later field's panics, which no
+            // witness can be handed the drops of.
+            Type::Tuple(fields)
+                if witnessed == Witnessed::Clone && self.drops_partial_clones(fields, span)? =>
+            {
+                return self.unsupported(
+                    Some(span),
+                    "a clone of a tuple whose fields have a destructor handed on as a witness",
+                );
+            }
             Type::Tuple(fields) if fields.len() > 1 => {
                 let runtime = match witnessed {
                     Witnessed::Format(FmtTrait::Debug) => Runtime::TupleDebug,
@@ -352,22 +341,43 @@ impl SwiftCodegen<'_> {
                 }
                 runtime_type(runtime, witnesses)
             }
-            Type::Std(StdType::Range | StdType::RangeInclusive, bounds)
-                if matches!(bounds.as_slice(), [Type::Int(_)]) =>
-            {
+            // A range's impls are those Rust derives over its ends; one the runtime steps
+            // clones and compares its integers or `char`s as they are.
+            Type::Std(StdType::RangeFull, _) => match witnessed {
+                Witnessed::Format(FmtTrait::Debug)
+                | Witnessed::Clone
+                | Witnessed::Copy
+                | Witnessed::PartialEq
+                | Witnessed::Hash => primitive(Runtime::RustRangeFull),
+                Witnessed::Format(_)
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
+                | Witnessed::Hasher => return unsupported(),
+            },
+            Type::Std(
+                std_type @ (StdType::Range
+                | StdType::RangeInclusive
+                | StdType::RangeFrom
+                | StdType::RangeTo
+                | StdType::RangeToInclusive),
+                _,
+            ) => {
                 let range = self.swift_type(ty, Some(span))?;
+                let steps = types::yielded(ty).is_some();
+                let copied = matches!(std_type, StdType::RangeTo | StdType::RangeToInclusive);
                 match witnessed {
-                    Witnessed::Format(FmtTrait::Debug) => range.member(name, vec![nested(0)?]),
-                    Witnessed::Clone => range.member(name, Vec::new()),
-                    Witnessed::PartialEq if matches!(ty, Type::Std(StdType::Range, _)) => {
+                    Witnessed::Clone | Witnessed::PartialEq if steps => {
                         range.member(name, Vec::new())
                     }
-                    Witnessed::Format(_)
+                    Witnessed::Copy if copied => range.member(name, vec![nested(0)?]),
+                    Witnessed::Format(FmtTrait::Debug)
+                    | Witnessed::Clone
                     | Witnessed::PartialEq
+                    | Witnessed::Hash => range.member(name, vec![nested(0)?]),
+                    Witnessed::Format(_)
                     | Witnessed::Copy
                     | Witnessed::PartialOrd
                     | Witnessed::Ord
-                    | Witnessed::Hash
                     | Witnessed::Hasher => return unsupported(),
                 }
             }
@@ -387,19 +397,9 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Cow, _) => {
                 return self.value_witness(Valued::Cow, witnessed, ty, proof, span);
             }
-            Type::Std(StdType::Duration, _) => time_witness(Runtime::RustDuration)?,
-            // A `TypeId` is compared alone: its order, hash and text are the compiler's hash's.
-            Type::Std(StdType::TypeId, _) => match witnessed {
-                Witnessed::Clone | Witnessed::Copy | Witnessed::PartialEq => {
-                    primitive(Runtime::TypeId)
-                }
-                Witnessed::Format(_)
-                | Witnessed::PartialOrd
-                | Witnessed::Ord
-                | Witnessed::Hash
-                | Witnessed::Hasher => return unsupported(),
-            },
-            Type::Std(StdType::FmtError, _) => time_witness(Runtime::FmtError)?,
+            Type::Std(StdType::Duration, _) => return plain(Plain::Timed(Runtime::RustDuration)),
+            Type::Std(StdType::TypeId, _) => return plain(Plain::TypeId),
+            Type::Std(StdType::FmtError, _) => return plain(Plain::Timed(Runtime::FmtError)),
             Type::Std(StdType::Rc, _) => return shared(Shared::Rc),
             Type::Std(StdType::Weak, _) => return shared(Shared::Weak),
             Type::Std(StdType::Cell, _) => return shared(Shared::Cell),
@@ -415,36 +415,34 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::PoisonError | StdType::TryLockError, _) => {
                 return shared(Shared::LockError);
             }
-            Type::Std(StdType::Instant, _) => time_witness(Runtime::Instant)?,
-            Type::Std(StdType::SystemTime, _) => time_witness(Runtime::SystemTime)?,
-            Type::Std(StdType::SystemTimeError, _) => match witnessed {
-                Witnessed::Format(FmtTrait::Debug | FmtTrait::Display) | Witnessed::Clone => {
-                    primitive(Runtime::SystemTimeError)
-                }
-                Witnessed::Format(_)
-                | Witnessed::Copy
-                | Witnessed::PartialEq
-                | Witnessed::PartialOrd
-                | Witnessed::Ord
-                | Witnessed::Hash
-                | Witnessed::Hasher => return unsupported(),
-            },
-            Type::Std(StdType::TryFromIntError, _) => error_witness(Runtime::TryFromIntError)?,
-            Type::Std(StdType::CharTryFromError, _) => error_witness(Runtime::CharTryFromError)?,
-            Type::Std(StdType::ParseIntError, _) => error_witness(Runtime::ParseIntError)?,
-            Type::Std(StdType::ParseFloatError, _) => error_witness(Runtime::ParseFloatError)?,
-            Type::Std(StdType::ParseBoolError, _) => error_witness(Runtime::ParseBoolError)?,
-            Type::Std(StdType::ParseCharError, _) => error_witness(Runtime::ParseCharError)?,
-            Type::Std(StdType::Ordering, _) => match witnessed {
-                Witnessed::Format(FmtTrait::Debug)
-                | Witnessed::Clone
-                | Witnessed::Copy
-                | Witnessed::PartialEq
-                | Witnessed::PartialOrd
-                | Witnessed::Ord
-                | Witnessed::Hash => primitive(Runtime::Ordering),
-                Witnessed::Format(_) | Witnessed::Hasher => return unsupported(),
-            },
+            Type::Std(StdType::Instant, _) => return plain(Plain::Timed(Runtime::Instant)),
+            Type::Std(StdType::SystemTime, _) => return plain(Plain::Timed(Runtime::SystemTime)),
+            Type::Std(StdType::SystemTimeError, _) => return plain(Plain::SystemTimeError),
+            Type::Std(StdType::TryFromIntError, _) => {
+                return plain(Plain::Error(Runtime::TryFromIntError));
+            }
+            Type::Std(StdType::CharTryFromError, _) => {
+                return plain(Plain::Error(Runtime::CharTryFromError));
+            }
+            Type::Std(StdType::ParseIntError, _) => {
+                return plain(Plain::Error(Runtime::ParseIntError));
+            }
+            Type::Std(StdType::ParseFloatError, _) => {
+                return plain(Plain::Error(Runtime::ParseFloatError));
+            }
+            Type::Std(StdType::ParseBoolError, _) => {
+                return plain(Plain::Error(Runtime::ParseBoolError));
+            }
+            Type::Std(StdType::ParseCharError, _) => {
+                return plain(Plain::Error(Runtime::ParseCharError));
+            }
+            Type::Std(StdType::Utf8Error, _) => return plain(Plain::Error(Runtime::Utf8Error)),
+            Type::Std(StdType::FromUtf8Error, _) => {
+                return plain(Plain::Error(Runtime::FromUtf8Error));
+            }
+            Type::Std(StdType::Ordering, _) => return plain(Plain::Ordering),
+            Type::Std(StdType::Discriminant, _) => return plain(Plain::Discriminant),
+            Type::Std(StdType::Poll, _) => return plain(Plain::Poll),
             Type::Never
             | Type::Parameter(_)
             | Type::Projection { .. }

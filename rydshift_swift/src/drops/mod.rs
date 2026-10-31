@@ -12,19 +12,24 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, Captures, Type};
 
 use crate::SwiftCodegen;
-use crate::generics::callable;
+use crate::generics::callables::callable;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::throws::may_throw;
 use crate::swift::{Catch, Expression, Statement, Type as SwiftType};
 use crate::types::runtime_future_output;
 
 mod adts;
+mod kept;
 mod projected;
 mod shared;
 mod standard;
 
 /// The member of a type with glue that drops a value of it.
 pub(crate) const DROP: &str = "_drop";
+
+/// The member of a value of a struct that keeps its destructor, made where the value was built
+/// (`kept.rs`).
+pub(crate) const KEPT_DESTRUCTOR: &str = "_destructor";
 
 /// What dropping a value of a type runs.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -64,7 +69,8 @@ impl SwiftCodegen<'_> {
     }
 
     /// What dropping a value of `ty` runs. A type parameter's is the function its item is handed
-    /// that drops one, where the item may drop its values, and nothing otherwise.
+    /// that drops one, where the item may drop its values, or its `Owning`'s drop, where the item
+    /// takes it as one, and nothing otherwise.
     pub(crate) fn glue(&self, ty: &Type) -> Glue {
         self.glue_within(ty, &mut Vec::new())
     }
@@ -92,15 +98,17 @@ impl SwiftCodegen<'_> {
             | Type::Reference { .. }
             | Type::Slice(_) => Glue::Nothing,
             // What a bound by the standard library gives is dropped by the function generic code
-            // is handed for it.
+            // is handed for it, or by the witness of the bound.
             Type::Projection {
-                associated: AssociatedTypeId::Std(_),
-                ..
+                trait_ref,
+                associated: AssociatedTypeId::Std(associated),
             } => {
                 if self.projected_drop(ty).is_some() {
                     Glue::Runs
                 } else if let Some(known) = self.known_projection(ty) {
                     self.glue_within(&known, visiting)
+                } else if self.witness_drops(trait_ref, *associated) {
+                    Glue::Runs
                 } else {
                     Glue::Untranslated(
                         "the drop of what a bound by the standard library gives, in code handed nothing that drops it",
@@ -120,12 +128,14 @@ impl SwiftCodegen<'_> {
                     Glue::Nothing
                 }
             }
+            // A parameter taken as the runtime's `Owning` drops what it holds itself.
             Type::Parameter(param) => {
-                if self
-                    .dropping
-                    .borrow()
-                    .iter()
-                    .any(|(dropped, _)| dropped == param)
+                if self.owning_erased(param)
+                    || self
+                        .dropping
+                        .borrow()
+                        .iter()
+                        .any(|(dropped, _)| dropped == param)
                 {
                     Glue::Runs
                 } else {
@@ -211,6 +221,10 @@ impl SwiftCodegen<'_> {
             Type::Std(std_type, arguments) => {
                 self.std_drop(ty, *std_type, arguments, value, span)?
             }
+            // A parameter taken as the runtime's `Owning` drops what it holds.
+            Type::Parameter(param) if self.owning_erased(param) => vec![Statement::Expression(
+                value.member("drop").call(Vec::new()).tried(),
+            )],
             // A value of a type parameter is dropped by the function the item is handed.
             Type::Parameter(param) => {
                 let dropping = self.dropping.borrow();
@@ -242,8 +256,8 @@ impl SwiftCodegen<'_> {
                 )]
             }
             Type::Projection {
-                associated: AssociatedTypeId::Std(_),
-                ..
+                trait_ref,
+                associated: id @ AssociatedTypeId::Std(associated),
             } => {
                 if let Some(function) = self.projected_drop(ty) {
                     vec![Statement::Expression(
@@ -251,6 +265,8 @@ impl SwiftCodegen<'_> {
                     )]
                 } else if let Some(known) = self.known_projection(ty) {
                     self.drop_value(&known, value, span)?
+                } else if self.witness_drops(trait_ref, *associated) {
+                    self.projection_drop(trait_ref, id, value, span)?
                 } else {
                     self.error(
                         span,

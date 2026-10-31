@@ -60,7 +60,6 @@ impl<'ir> Lowering<'ir, '_> {
         if function == CellFunction::WeakNew {
             return Some(made(self, Some(output))?.call(Vec::new()));
         }
-        self.refuse_owning(arguments, span)?;
         let values: Vec<SwiftExpression> = self.operands(arguments.iter(), out)?;
         let mut rest = values.clone().into_iter();
         let Some(receiver) = rest.next() else {

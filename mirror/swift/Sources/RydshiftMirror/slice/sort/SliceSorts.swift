@@ -49,8 +49,34 @@ extension Sorts {
     public static func selectNthUnstable<T, Ordered: PartialOrdWitness>(
         _ values: MutSlice<T>, _ index: Swift.UInt, _ ordering: Ordered.Type, _ layout: SortLayout
     ) throws(Panic) -> (MutSlice<T>, MutRef<T>, MutSlice<T>) where Ordered.Value == T, Ordered.Other == T {
+        try selected(values, index, ordered(ordering), layout)
+    }
+
+    /// `select_nth_unstable_by`: by the closure giving `Less`.
+    @discardableResult
+    public static func selectNthUnstableBy<T>(
+        _ values: MutSlice<T>, _ index: Swift.UInt, _ compare: @escaping (T, T) throws(Panic) -> Ordering,
+        _ layout: SortLayout
+    ) throws(Panic) -> (MutSlice<T>, MutRef<T>, MutSlice<T>) {
+        try selected(values, index, byOrdering(compare), layout)
+    }
+
+    /// `select_nth_unstable_by_key`: by `lt` of two keys, made for every comparison.
+    @discardableResult
+    public static func selectNthUnstableByKey<T, K, Ordered: PartialOrdWitness>(
+        _ values: MutSlice<T>, _ index: Swift.UInt, _ key: @escaping (T) throws(Panic) -> K,
+        _ ordering: Ordered.Type, _ layout: SortLayout
+    ) throws(Panic) -> (MutSlice<T>, MutRef<T>, MutSlice<T>) where Ordered.Value == K, Ordered.Other == K {
+        try selected(values, index, byKey(key, ordering), layout)
+    }
+
+    /// The elements the slice views partitioned at `index` by `isLess`, in their place: what is
+    /// before it, its place, and what is after it.
+    static func selected<T>(
+        _ values: MutSlice<T>, _ index: Swift.UInt, _ isLess: IsLess<T>, _ layout: SortLayout
+    ) throws(Panic) -> (MutSlice<T>, MutRef<T>, MutSlice<T>) {
         try values.lend { (held: inout [T]) throws(Panic) in
-            try selectNthUnstable(&held, index, ordering, layout)
+            try partitionAtIndex(&held, 0, held.count, Swift.Int(clamping: index), isLess, layout)
         }
         let position = Swift.Int(index)
         return (values.window(0..<position), values.place(position), values.window((position + 1)..<values.count))

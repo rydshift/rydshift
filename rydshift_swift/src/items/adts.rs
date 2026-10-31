@@ -7,6 +7,7 @@ use rydshift_ir::adt::{Adt, AdtKind, Field, Variant};
 use rydshift_ir::types::IntType;
 
 use crate::SwiftCodegen;
+use crate::drops::KEPT_DESTRUCTOR;
 use crate::generics::type_params;
 use crate::runtime::Runtime;
 use crate::swift::{
@@ -74,7 +75,7 @@ impl<'ir> SwiftCodegen<'ir> {
                     self.error_at(span, "rydshift: a struct with no variant");
                     return None;
                 };
-                self.structure(name, generics, variant, span)?
+                self.structure(adt, name, generics, variant, span)?
             }
             AdtKind::Enum => {
                 self.enumeration(name, generics, fields.discriminant, &fields.variants, span)?
@@ -91,8 +92,11 @@ impl<'ir> SwiftCodegen<'ir> {
         Some(declaration)
     }
 
+    /// A struct of the fields of `variant`, and the destructor a value keeps where its `Drop` impl
+    /// is handed witnesses, which its initializer takes last.
     fn structure(
         &self,
+        adt: &'ir Adt,
         name: String,
         generics: Vec<String>,
         variant: &'ir Variant,
@@ -117,6 +121,25 @@ impl<'ir> SwiftCodegen<'ir> {
             body.push(Statement::Assign {
                 target: Expression::SelfValue.member(&field_name),
                 value: Expression::Name(field_name),
+            });
+        }
+        if let Some(implementation) = self.kept_destructor_impl(adt)
+            && let Some(place) = span
+        {
+            let ty = self.kept_destructor_type(adt, implementation, place)?;
+            members.push(Declaration::Stored {
+                name: KEPT_DESTRUCTOR.to_owned(),
+                ty: ty.clone(),
+            });
+            params.push(Param {
+                label: Some(KEPT_DESTRUCTOR.to_owned()),
+                name: KEPT_DESTRUCTOR.to_owned(),
+                ty,
+                inout: false,
+            });
+            body.push(Statement::Assign {
+                target: Expression::SelfValue.member(KEPT_DESTRUCTOR),
+                value: Expression::name(KEPT_DESTRUCTOR),
             });
         }
         members.push(Declaration::Initializer { params, body });

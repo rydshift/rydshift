@@ -2,9 +2,12 @@
 //! passes, after its arguments, the witness of each bound of the callee's own that its proofs
 //! select, then its const arguments and the layouts its site hands on, then a function that
 //! drops a value of each type parameter whose values the callee may drop; a method of a trait
-//! impl is called on the impl's witness, which holds the impl's.
+//! impl is called on the impl's witness, which holds the impl's. An argument the callee takes as
+//! the runtime's `Owning` is handed as one (`generics/handed.rs`).
 
-use rydshift_ir::call::{Call, MethodArguments, Proof, ProofSource};
+use std::borrow::Cow;
+
+use rydshift_ir::call::{Call, CallItem, MethodArguments, Proof, ProofSource, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::host::swift::conformance::BuilderTypes;
@@ -13,6 +16,8 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
+use crate::generics::callables::owning_params;
+use crate::generics::handed::Callee;
 use crate::generics::own_bound;
 use crate::index::Owner;
 use crate::items::method_name;
@@ -68,9 +73,13 @@ impl<'ir> Lowering<'ir, '_> {
                     .chain(&function.generics.projections)
                     .cloned()
                     .collect();
-                let mut drops =
-                    self.module
-                        .drop_functions(params(), bounds(), &call.type_arguments, span)?;
+                let mut drops = self.module.drop_functions(
+                    params(),
+                    bounds(),
+                    &owning_params(&function.generics),
+                    &call.type_arguments,
+                    span,
+                )?;
                 drops.extend(self.module.projected_drop_functions(
                     bounds(),
                     &projections,
@@ -80,8 +89,12 @@ impl<'ir> Lowering<'ir, '_> {
                 drops
             }
             Owner::TraitImpl(_) | Owner::Trait(_) => {
-                self.module
-                    .refuse_handed_glue(params(), &call.type_arguments, span)?;
+                self.module.refuse_glue_but_owning(
+                    params(),
+                    &owning_params(&function.generics),
+                    &call.type_arguments,
+                    span,
+                )?;
                 Vec::new()
             }
         };
@@ -116,7 +129,7 @@ impl<'ir> Lowering<'ir, '_> {
                     .generics
                     .bounds
                     .iter()
-                    .filter(|bound| self.module.witnessed(bound.trait_id))
+                    .filter(|bound| self.module.witnessed(bound))
                     .count();
                 let own = call.proofs.get(parent..).unwrap_or_default();
                 let witness = self.module.impl_witness(
@@ -141,7 +154,7 @@ impl<'ir> Lowering<'ir, '_> {
                         .bounds
                         .iter()
                         .take(own)
-                        .filter(|bound| self.module.witnessed(bound.trait_id))
+                        .filter(|bound| self.module.witnessed(bound))
                         .count()
                 });
                 let Some(proof) = position.and_then(|position| call.proofs.get(position)) else {
@@ -156,7 +169,7 @@ impl<'ir> Lowering<'ir, '_> {
                     .generics
                     .bounds
                     .iter()
-                    .filter(|bound| self.module.witnessed(bound.trait_id))
+                    .filter(|bound| self.module.witnessed(bound))
                     .count();
                 let own = call.proofs.get(parent..).unwrap_or_default();
                 (
@@ -174,6 +187,20 @@ impl<'ir> Lowering<'ir, '_> {
             .collect();
         self.built_arguments(&mut values, arguments, function, &bounds, span, out)?;
         self.lent_objects(&mut values, arguments, function, span, out)?;
+        let signature = Callee {
+            parent,
+            own: &function.generics,
+            params: function.parameter_types(),
+            output: &function.output,
+        };
+        self.handed_callables(
+            &mut values,
+            arguments,
+            &signature,
+            &call.type_arguments,
+            span,
+            out,
+        )?;
         values.extend(witnesses);
         // A function of a module or of a type's own impl is handed its const arguments and the
         // layouts it needs; a member of a witness neither.
@@ -335,6 +362,38 @@ impl<'ir> Lowering<'ir, '_> {
         let name = self.symbol_name(method, span)?;
         let witness = self.module.witness_type(proof, span)?;
         let mut values = self.operands(arguments.iter(), out)?;
+        let parent = match &call.item {
+            CallItem::TraitMethod {
+                trait_id: TraitId::User(trait_symbol),
+                ..
+            } => self
+                .module
+                .context
+                .index
+                .trait_item(*trait_symbol)
+                .map(|trait_item| &trait_item.generics),
+            CallItem::TraitMethod {
+                trait_id: TraitId::Std(_),
+                ..
+            }
+            | CallItem::Function(_)
+            | CallItem::Std(_)
+            | CallItem::Host(_) => None,
+        };
+        let signature = Callee {
+            parent,
+            own: &declared.generics,
+            params: declared.params.iter().map(Cow::Borrowed).collect(),
+            output: &declared.output,
+        };
+        self.handed_callables(
+            &mut values,
+            arguments,
+            &signature,
+            &call.type_arguments,
+            span,
+            out,
+        )?;
         values.extend(
             self.module
                 .proof_witnesses(declared.generics.bounds.iter(), own, span)?,

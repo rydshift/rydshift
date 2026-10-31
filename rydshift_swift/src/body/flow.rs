@@ -337,6 +337,18 @@ impl<'ir> Lowering<'ir, '_> {
             {
                 self.constant_path(symbol, span)
             }
+            // A value borrowed where it is made, as `&mut Some(..)` is, lives in a variable of its
+            // own until the statement ends, which only one without glue can do unseen.
+            None if !self.module.has_glue(&expression.ty, span)? => {
+                let held = self.value(expression, out)?;
+                let name = self.fresh("borrowed");
+                out.push(Statement::Var {
+                    name: name.clone(),
+                    ty: Some(self.ty(&expression.ty, span)?),
+                    value: Some(held),
+                });
+                Some(SwiftExpression::Name(name))
+            }
             None => {
                 self.module
                     .error(span, "rydshift: an assignment to a value that is no place");

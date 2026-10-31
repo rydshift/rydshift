@@ -4,8 +4,9 @@ use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
 use rydshift_ir::adt::AdtKind;
 use rydshift_ir::call::Proof;
-use rydshift_ir::constructor::StdConstructor;
+use rydshift_ir::constructor::{StdConstructor, TaggedVariant};
 use rydshift_ir::expression::{Expression, RepeatedValue};
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{ArrayLength, IntType, Type};
 
@@ -207,6 +208,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         constructor: &StdConstructor,
         fields: &[Expression],
+        ty: &Type,
         span: SpanId,
     ) -> JsExpression<'a> {
         let js = &self.js;
@@ -262,6 +264,15 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_member(RuntimeValue::FmtError, FmtMethod::Error.as_str()),
                 [],
             ),
+            // A `Cow` of `str` is its text, borrowed or owned alike.
+            StdConstructor::Tagged(TaggedVariant::CowBorrowed | TaggedVariant::CowOwned)
+                if matches!(ty, Type::Std(StdType::String, _)) =>
+            {
+                match values.into_iter().next() {
+                    Some(text) => text,
+                    None => self.rejected(span, "rydshift: a tagged variant without its value"),
+                }
+            }
             StdConstructor::Tagged(variant) => {
                 let tag = (AdtField::Tag.as_str().to_string(), js.string(variant.tag()));
                 if !variant.holds() {

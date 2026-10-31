@@ -14,7 +14,8 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::{Member, Placed};
 use crate::SwiftCodegen;
-use crate::generics::{Protocol, erased, own_bound, type_params};
+use crate::generics::callables::{ErasedOf, erased};
+use crate::generics::{Protocol, own_bound, type_params};
 use crate::index::witness_name;
 use crate::runtime::panic_type;
 use crate::swift::{Declaration, Expression, Function as SwiftFunction, Param, Type as SwiftType};
@@ -279,7 +280,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let bounds = self
             .bounds
             .replace(generics.bounds.iter().cloned().enumerate().collect());
-        let functions = self.erased.replace(erased(generics));
+        let functions = self.erased.replace(erased(generics, ErasedOf::Parent));
         let dropping = self.dropping.replace(Vec::new());
         let made = make();
         self.bounds.replace(bounds);
@@ -339,7 +340,7 @@ impl<'ir> SwiftCodegen<'ir> {
             };
             members.extend(self.associated_alias(name.clone(), &value.ty, &own_params, place)?);
             for (position, bound) in declaration.bounds.iter().enumerate() {
-                if !self.witnessed(bound.trait_id) {
+                if !self.witnessed(bound) {
                     continue;
                 }
                 let Some(proof) = value.proofs.get(position) else {
@@ -372,7 +373,7 @@ impl<'ir> SwiftCodegen<'ir> {
             .enumerate()
             .zip(&implementation.trait_bounds)
         {
-            if Some(position) == own || !self.witnessed(bound.trait_id) {
+            if Some(position) == own || !self.witnessed(bound) {
                 continue;
             }
             let Some(proof) = proof else {

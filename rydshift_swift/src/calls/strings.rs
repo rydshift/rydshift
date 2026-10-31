@@ -99,7 +99,6 @@ impl<'ir> Lowering<'ir, '_> {
             StringFunction::Pop => receiver()?.member("pop").call(Vec::new()),
             // The closure is handed each `char` in order.
             StringFunction::Retain => {
-                self.refuse_owning(arguments, span)?;
                 let text = receiver()?;
                 text.member("retain").call(values.collect()).tried()
             }
@@ -228,7 +227,6 @@ impl<'ir> Lowering<'ir, '_> {
             // A closure is handed each `char` the search reaches, and may panic. A `&mut` of one
             // is the runtime's `MutRef`, which the runtime's searches do not take.
             Type::Function { .. } if matches!(argument.ty, Type::Function { .. }) => {
-                self.refuse_owning(arguments, span)?;
                 return Some(text.member(name).call(vec![pattern]).tried());
             }
             Type::Unit

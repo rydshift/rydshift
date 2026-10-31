@@ -117,6 +117,11 @@ public final class Vec<T> {
         elements.removeAll(keepingCapacity: true)
     }
 
+    /// `Vec::clear` of elements with glue: each dropped in order, as `truncate(0)` drops them.
+    public func clear(_ dropping: (T) throws(Panic) -> Void) throws(Panic) {
+        try truncate(0, dropping)
+    }
+
 
     /// The position of `index` in the elements, which indexing panics where it is out of
     /// bounds, as Rust's does.
@@ -140,70 +145,87 @@ public final class Vec<T> {
         return elements.remove(at: Swift.Int(index))
     }
 
-    /// `Vec::retain`: each element tested in order, those rejected removed. A panic of `keep`
-    /// leaves the element it was testing and those after it, behind those it kept.
-    public func retain(_ keep: (T) throws(Panic) -> Swift.Bool) throws(Panic) {
+    /// `Vec::retain`: each element tested in order, those rejected removed, and dropped by
+    /// `dropping` as they are. A panic of `keep` or of a drop leaves the elements not yet tested
+    /// behind those it kept.
+    public func retain(
+        _ keep: (T) throws(Panic) -> Swift.Bool, _ dropping: ((T) throws(Panic) -> Void)? = nil
+    ) throws(Panic) {
         var kept = 0
         var tested = 0
         defer { elements.removeSubrange(kept..<tested) }
         while tested < elements.count {
             let element = elements[tested]
             let keeps = try keep(element)
-            if keeps {
-                if kept != tested { elements[kept] = element }
-                kept += 1
-            }
             tested += 1
+            if keeps {
+                if kept != tested - 1 { elements[kept] = element }
+                kept += 1
+            } else if let dropping {
+                try dropping(element)
+            }
         }
     }
 
     /// `Vec::retain_mut`: `retain`, each element handed as a reference to its place, which `keep`
     /// may change before it decides.
-    public func retainMut(_ keep: (MutRef<T>) throws(Panic) -> Swift.Bool) throws(Panic) {
+    public func retainMut(
+        _ keep: (MutRef<T>) throws(Panic) -> Swift.Bool, _ dropping: ((T) throws(Panic) -> Void)? = nil
+    ) throws(Panic) {
         var kept = 0
         var tested = 0
         defer { elements.removeSubrange(kept..<tested) }
         while tested < elements.count {
             let place = tested
             let keeps = try keep(MutRef(get: { self.elements[place] }, set: { self.elements[place] = $0 }))
-            if keeps {
-                if kept != tested { elements[kept] = elements[tested] }
-                kept += 1
-            }
             tested += 1
+            if keeps {
+                if kept != place { elements[kept] = elements[place] }
+                kept += 1
+            } else if let dropping {
+                try dropping(elements[place])
+            }
         }
     }
 
     /// `Vec::dedup`: each element compared, `eq`, with the last one kept before it, and removed
     /// where they are equal, as `dedup_by` compares.
-    public func dedup<Equal: PartialEqWitness>(_ equal: Equal.Type) throws(Panic)
-    where Equal.Value == T, Equal.Other == T {
-        try dedupByValue { (current: T, previous: T) throws(Panic) in try Equal.eq(current, previous) }
+    public func dedup<Equal: PartialEqWitness>(
+        _ equal: Equal.Type, _ dropping: ((T) throws(Panic) -> Void)? = nil
+    ) throws(Panic) where Equal.Value == T, Equal.Other == T {
+        try dedupByValue({ (current: T, previous: T) throws(Panic) in try Equal.eq(current, previous) }, dropping)
     }
 
     /// `Vec::dedup_by_key`: the key of each element, then of the last one kept, compared by `eq`.
     /// Each element is handed to `key` as a reference to its place.
     public func dedupByKey<K, Equal: PartialEqWitness>(
-        _ key: (MutRef<T>) throws(Panic) -> K, _ equal: Equal.Type
+        _ key: (MutRef<T>) throws(Panic) -> K, _ equal: Equal.Type,
+        _ dropping: ((T) throws(Panic) -> Void)? = nil
     ) throws(Panic) where Equal.Value == K, Equal.Other == K {
-        try dedupBy { (current: MutRef<T>, previous: MutRef<T>) throws(Panic) in
+        try dedupBy({ (current: MutRef<T>, previous: MutRef<T>) throws(Panic) in
             let currentKey = try key(current)
             return try Equal.eq(currentKey, try key(previous))
-        }
+        }, dropping)
     }
 
     /// `dedup_by` of objects of the runtime's, or of values compared as they are, where a
     /// `&mut` of one is the object.
-    public func dedupByValue(_ sameBucket: (T, T) throws(Panic) -> Swift.Bool) throws(Panic) {
-        try dedupBy { (current: MutRef<T>, previous: MutRef<T>) throws(Panic) in
+    public func dedupByValue(
+        _ sameBucket: (T, T) throws(Panic) -> Swift.Bool, _ dropping: ((T) throws(Panic) -> Void)? = nil
+    ) throws(Panic) {
+        try dedupBy({ (current: MutRef<T>, previous: MutRef<T>) throws(Panic) in
             try sameBucket(current.value, previous.value)
-        }
+        }, dropping)
     }
 
     /// `Vec::dedup_by`: each element, and the last one kept before it, handed to `sameBucket` as
-    /// references to their places, and the first removed where it says so. A panic of
-    /// `sameBucket` leaves the element it was handed and those after it, behind those kept.
-    public func dedupBy(_ sameBucket: (MutRef<T>, MutRef<T>) throws(Panic) -> Swift.Bool) throws(Panic) {
+    /// references to their places, and the first removed where it says so, dropped by `dropping`
+    /// as it is. A panic of `sameBucket` or of a drop leaves the elements not yet read behind
+    /// those kept.
+    public func dedupBy(
+        _ sameBucket: (MutRef<T>, MutRef<T>) throws(Panic) -> Swift.Bool,
+        _ dropping: ((T) throws(Panic) -> Void)? = nil
+    ) throws(Panic) {
         guard elements.count > 1 else { return }
         var written = 1
         var read = 1
@@ -213,11 +235,13 @@ public final class Vec<T> {
             let same = try sameBucket(
                 MutRef(get: { self.elements[current] }, set: { self.elements[current] = $0 }),
                 MutRef(get: { self.elements[previous] }, set: { self.elements[previous] = $0 }))
-            if !same {
-                if written != read { elements[written] = elements[read] }
-                written += 1
-            }
             read += 1
+            if !same {
+                if written != current { elements[written] = elements[current] }
+                written += 1
+            } else if let dropping {
+                try dropping(elements[current])
+            }
         }
     }
 
@@ -247,6 +271,47 @@ public final class Vec<T> {
         if length < len {
             elements.removeLast(elements.count - Swift.Int(length))
         }
+    }
+
+    /// `Vec::truncate` of elements with glue: the vector shortened first, then each cut element
+    /// dropped in order, the rest still dropped as one panics.
+    public func truncate(_ length: Swift.UInt, _ dropping: (T) throws(Panic) -> Void) throws(Panic) {
+        guard length < len else { return }
+        let cut = Swift.Array(elements[Swift.Int(length)...])
+        elements.removeLast(cut.count)
+        try Panics.dropAll(cut, dropping)
+    }
+
+    /// `Vec::resize`: growing, clones of `value` pushed in order, then `value`, as `extend_with`
+    /// moves it in last; otherwise the elements past `length` cut off, then `value` unused.
+    /// `dropping` is the elements' glue, where they have any: the cut elements are dropped in
+    /// order, then `value`, and a clone that panics drops `value`, leaving the clones made.
+    public func resize<Cloned: CloneWitness>(
+        _ length: Swift.UInt, _ value: T, _ witness: Cloned.Type,
+        _ dropping: ((T) throws(Panic) -> Void)? = nil
+    ) throws(Panic) where Cloned.Value == T {
+        guard length > len else {
+            let cut = Swift.Array(elements[Swift.Int(length)...])
+            elements.removeLast(cut.count)
+            guard let dropping else { return }
+            try Panics.withCleanup(
+                { () throws(Panic) in try Panics.dropAll(cut, dropping) },
+                { () throws(Panic) in try dropping(value) })
+            return
+        }
+        let added = length - len
+        elements.reserveCapacity(Swift.Int(clamping: length))
+        for _ in 1..<added {
+            do {
+                elements.append(try Cloned.clone(value))
+            } catch let panic {
+                if let dropping {
+                    Panics.unwinding(panic) { () throws(Panic) in try dropping(value) }
+                }
+                throw panic
+            }
+        }
+        elements.append(value)
     }
 }
 

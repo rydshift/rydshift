@@ -132,7 +132,6 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         let shape = self.pattern_shape(&pattern.ty, span)?;
-        self.refuse_owning(arguments, span)?;
         let mut values = values.into_iter();
         let Some(text) = values.next() else {
             self.module

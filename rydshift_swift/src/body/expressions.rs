@@ -15,7 +15,6 @@ use crate::drops::drop_each;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::throws::{expression_throws, may_leave, may_throw};
 use crate::swift::{Catch, Expression as SwiftExpression, Literal as SwiftLiteral, Statement};
-use crate::types::yielded;
 
 /// Whether an expression of `ty` has a value to hold, which `()` and `!` do not.
 pub(super) fn holds_value(ty: &Type) -> bool {
@@ -127,12 +126,15 @@ impl<'ir> Lowering<'ir, '_> {
                 self.trait_function_value(*method, proof, own, &expression.ty, span)
             }
             ExpressionKind::Constructor {
-                symbol, variant, ..
+                symbol,
+                variant,
+                destructor,
             } => self.constructor_value(
                 VariantOf {
                     symbol: *symbol,
                     variant: *variant,
                 },
+                destructor,
                 &expression.ty,
                 span,
             ),
@@ -207,17 +209,18 @@ impl<'ir> Lowering<'ir, '_> {
             ExpressionKind::Index { base, index, .. } => {
                 self.indexed(base, index, Access::Read, span, out)
             }
-            // A range of integers is the runtime's, which is its own iterator.
-            ExpressionKind::Range { start, end } if yielded(&expression.ty).is_some() => {
+            // A range of integers or `char`s is the runtime's iterator, and of anything else a
+            // value; each is made of its ends.
+            ExpressionKind::Range { start, end } => {
                 let ends = self.operands([start.as_ref(), end.as_ref()].into_iter(), out)?;
                 Some(SwiftExpression::TypeName(self.ty(&expression.ty, span)?).call(ends))
             }
-            ExpressionKind::Range { .. } => self.module.unsupported(Some(span), "a range"),
             ExpressionKind::Adt {
                 symbol,
                 variant,
                 fields,
                 base,
+                destructor,
                 ..
             } => self.construct(
                 VariantOf {
@@ -226,8 +229,8 @@ impl<'ir> Lowering<'ir, '_> {
                 },
                 fields,
                 base.as_deref(),
-                &expression.ty,
-                span,
+                destructor,
+                expression,
                 out,
             ),
             ExpressionKind::StdAdt {
@@ -361,7 +364,7 @@ pub(super) fn single(ty: &Type) -> bool {
 }
 
 /// The field `index` of a tuple, which is `_0` of the runtime's `Tuple1` for a tuple of one.
-pub(super) fn tuple_field(base: SwiftExpression, index: usize, single: bool) -> SwiftExpression {
+pub(crate) fn tuple_field(base: SwiftExpression, index: usize, single: bool) -> SwiftExpression {
     if single {
         base.member("_0")
     } else {

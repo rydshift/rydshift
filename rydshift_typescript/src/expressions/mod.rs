@@ -393,7 +393,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ExpressionKind::StdAdt {
                 constructor,
                 fields,
-            } => self.std_adt_literal(constructor, fields, expression.span),
+            } => self.std_adt_literal(constructor, fields, &expression.ty, expression.span),
             ExpressionKind::Range { start, end } => self.range(start, end),
             ExpressionKind::Index {
                 base,

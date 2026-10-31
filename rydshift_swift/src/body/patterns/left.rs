@@ -3,10 +3,12 @@
 
 use rydshift_ir::constructor::{StdConstructor, TaggedVariant};
 use rydshift_ir::pattern::{BindingRead, Pattern};
+use rydshift_ir::std_item::EntryVariant;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
+use crate::body::adts::standard::entry_held;
 
 impl Lowering<'_, '_> {
     /// Whether matching `pattern` against a value of `ty` leaves a part of it with glue that the
@@ -59,7 +61,7 @@ impl Lowering<'_, '_> {
                     &[]
                 };
                 // What the variant holds, which is all it may hold with glue: a borrowed `Cow`
-                // holds a borrow.
+                // holds a borrow, and an entry's variant the entry, as its variant's type.
                 let payload = match constructor {
                     StdConstructor::OptionSome
                     | StdConstructor::ResultOk
@@ -68,9 +70,15 @@ impl Lowering<'_, '_> {
                         TaggedVariant::PollReady
                         | TaggedVariant::BoundIncluded
                         | TaggedVariant::BoundExcluded,
-                    ) => arguments.first(),
+                    ) => arguments.first().cloned(),
                     StdConstructor::ResultErr | StdConstructor::Tagged(TaggedVariant::CowOwned) => {
-                        arguments.get(1)
+                        arguments.get(1).cloned()
+                    }
+                    StdConstructor::EntryOccupied(map) => {
+                        entry_held(*map, EntryVariant::Occupied, arguments)
+                    }
+                    StdConstructor::EntryVacant(map) => {
+                        entry_held(*map, EntryVariant::Vacant, arguments)
                     }
                     StdConstructor::OptionNone
                     | StdConstructor::Tagged(
@@ -87,13 +95,11 @@ impl Lowering<'_, '_> {
                     | StdConstructor::AssertNe
                     | StdConstructor::AssertMatch
                     | StdConstructor::RangeFull
-                    | StdConstructor::FmtError
-                    | StdConstructor::EntryOccupied(_)
-                    | StdConstructor::EntryVacant(_) => return glue(),
+                    | StdConstructor::FmtError => return glue(),
                 };
                 match (payload, fields.first()) {
-                    (Some(payload), Some((_, field))) => self.leaves_glue(field, payload, span)?,
-                    (Some(payload), None) => self.module.has_glue(payload, span)?,
+                    (Some(payload), Some((_, field))) => self.leaves_glue(field, &payload, span)?,
+                    (Some(payload), None) => self.module.has_glue(&payload, span)?,
                     (None, _) => false,
                 }
             }

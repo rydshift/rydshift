@@ -87,3 +87,14 @@ extension Slices {
         return Chunks(slice, Swift.Int(clamping: size))
     }
 }
+
+extension Chunks {
+    /// `Chunks`' `Clone`: the runs it has left of the slice it borrows.
+    public enum Clone: CloneWitness {
+        public typealias Value = Chunks<T>
+
+        public static func clone(_ value: Chunks<T>) throws(Panic) -> Chunks<T> {
+            Chunks(value.slice, value.size).dropsAs(value)
+        }
+    }
+}

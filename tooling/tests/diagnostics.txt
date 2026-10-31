@@ -539,7 +539,6 @@ internal: rydshift: a trait impl without the proof of a bound its associated typ
 internal: rydshift: a trait impl without the proof of a bound its trait declares
 internal: rydshift: `extend_from_slice` without the `Clone` it clones by
 internal: rydshift: a slice pattern of what is no array or slice of its kind
-internal: rydshift: a bound of a range without its value
 internal: rydshift: a mutable slice of what is no mutable reference
 internal: rydshift: `get_mut` without the slice and the position
 internal: rydshift: a method of a slice without the slice
@@ -578,3 +577,16 @@ internal: rydshift: a value handed to a scope that is not open
 internal: rydshift: a deref pattern lends a local its body does not declare
 internal: rydshift: a part moved through an or-pattern no pattern matched
 internal: rydshift: a part moved through an alternative its or-pattern does not have
+internal: rydshift: a function of a map taken for a method of an occupied or a vacant entry
+internal: rydshift: a range compared without its ends or the `PartialOrd` of them
+internal: rydshift: `contains` of a range without its item
+internal: rydshift: a range's function that compares nothing compared its ends
+internal: rydshift: a range of a tree without its range or what compares its ends
+internal: rydshift: an end of a range without its value
+internal: rydshift: an index with other than a base and a range
+internal: rydshift: a binary search without the `Ord` it compares by
+internal: rydshift: `resize` without the value it fills with
+internal: rydshift: `resize` without the `Clone` it clones by
+internal: rydshift: a borrow of a closure handed as other than a borrow
+internal: rydshift: a value whose destructor is handed witnesses built without their proofs
+internal: rydshift: a clone without the value it clones

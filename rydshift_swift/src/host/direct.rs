@@ -65,7 +65,7 @@ impl<'ir> SwiftCodegen<'ir> {
             };
         let mut handed = Vec::new();
         for bound in &implementation.generics.bounds {
-            if !self.witnessed(bound.trait_id) {
+            if !self.witnessed(bound) {
                 continue;
             }
             let plain = match bound.trait_id {

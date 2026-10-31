@@ -84,3 +84,54 @@ public final class HashEntry<K, V> {
         return self
     }
 }
+
+/// The entry of either of `Entry`'s variants: an `OccupiedEntry` and a `VacantEntry` are the
+/// entry itself, which a pattern tells apart.
+extension HashEntry {
+    /// Whether the entry holds a pair: `Entry::Occupied`.
+    public var isOccupied: Swift.Bool { index != nil }
+
+    /// The bucket of an occupied entry, which only an occupied entry's methods read.
+    var bucket: Swift.Int {
+        guard let index else { preconditionFailure("a vacant entry holds no pair") }
+        return index
+    }
+
+    /// `OccupiedEntry::get`.
+    public func get() -> V { table.item(bucket).value }
+
+    /// `OccupiedEntry::get_mut` and `into_mut`.
+    public func getMut() -> MutRef<V> { valuePlace(table, bucket) }
+
+    /// `OccupiedEntry::insert`: the value replaced, given back.
+    public func insert(_ value: V) -> V {
+        let held = table.item(bucket)
+        table.slots[bucket] = (held.key, value)
+        return held.value
+    }
+
+    /// `OccupiedEntry::remove_entry`: the pair, taken out of the table.
+    public func removeEntry() -> (K, V) {
+        let removed = table.erase(bucket)
+        return (removed.key, removed.value)
+    }
+
+    /// `OccupiedEntry::remove`: the value, taken out with its key, which `dropKey` drops.
+    public func remove(_ dropKey: ((K) throws(Panic) -> Void)? = nil) throws(Panic) -> V {
+        let (key, value) = removeEntry()
+        try dropKey?(key)
+        return value
+    }
+
+    /// `insert_entry`: a vacant entry inserts `value`; an occupied one holds it in place of its
+    /// value, which `dropValue` drops.
+    public func insertEntry(_ value: V, _ dropValue: ((V) throws(Panic) -> Void)? = nil) throws(Panic) -> HashEntry<K, V> {
+        if index == nil {
+            _ = inserted(value)
+        } else {
+            let replaced = insert(value)
+            try dropValue?(replaced)
+        }
+        return self
+    }
+}

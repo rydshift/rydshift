@@ -247,7 +247,7 @@ impl SwiftCodegen<'_> {
             .generics
             .bounds
             .iter()
-            .filter(|bound| self.witnessed(bound.trait_id))
+            .filter(|bound| self.witnessed(bound))
             .count();
         let (Some(types), Some(witnesses)) =
             (type_arguments.get(..parameters), proofs.get(..bounds))

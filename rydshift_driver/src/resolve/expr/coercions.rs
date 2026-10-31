@@ -1,5 +1,6 @@
 //! Coercions to trait objects.
 
+use rustc_middle::thir::{ExprId, ExprKind};
 use rustc_middle::ty::{TraitRef as RustTraitRef, Ty, TyKind};
 use rustc_span::Span;
 use rydshift_ir::coercion::CoercionKind;
@@ -9,6 +10,23 @@ use super::super::body::BodyResolver;
 use super::super::paths::std_path;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
+    /// Whether `id` is an element of an array: a macro that hands objects of a standard trait
+    /// as a slice of them, as the derived `Debug` of more than five fields does, keeps them.
+    pub(super) fn array_element(&self, id: ExprId) -> bool {
+        self.thir.exprs.iter().any(|expr| {
+            let ExprKind::Array { fields } = &expr.kind else {
+                return false;
+            };
+            fields.iter().any(|field| {
+                let mut element = *field;
+                while let ExprKind::Scope { value, .. } = &self.thir[element].kind {
+                    element = *value;
+                }
+                element == id
+            })
+        })
+    }
+
     pub(super) fn standard_trait_object_target(&self, ty: Ty<'tcx>) -> bool {
         match ty.kind() {
             TyKind::Dynamic(predicates, ..) => predicates
@@ -199,9 +217,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             };
         }
         if !self.resolver.is_user(principal.def_id) {
-            if span.from_expansion() {
-                return CoercionKind::Unsize;
-            }
             // An object of an iterator trait is the iterator, which a wrapper of the runtime's
             // would hold as it is: such a wrapper of one of the program's could not wrap it.
             if iterating(principal.def_id) && !self.transparently_held(target) {

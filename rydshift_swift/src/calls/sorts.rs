@@ -25,6 +25,8 @@ pub(super) enum Sorting {
     SortUnstableByKey,
     SortByCachedKey,
     SelectNthUnstable,
+    SelectNthUnstableBy,
+    SelectNthUnstableByKey,
 }
 
 /// What a sort compares by: the elements' `PartialOrd`, a closure's ordering of two, or the
@@ -46,16 +48,37 @@ impl Sorting {
             Sorting::SortUnstableByKey => "sortUnstableByKey",
             Sorting::SortByCachedKey => "sortByCachedKey",
             Sorting::SelectNthUnstable => "selectNthUnstable",
+            Sorting::SelectNthUnstableBy => "selectNthUnstableBy",
+            Sorting::SelectNthUnstableByKey => "selectNthUnstableByKey",
+        }
+    }
+
+    /// Whether it is a selection, handed the position it selects and giving parts of the slice.
+    fn selects(self) -> bool {
+        match self {
+            Sorting::SelectNthUnstable
+            | Sorting::SelectNthUnstableBy
+            | Sorting::SelectNthUnstableByKey => true,
+            Sorting::Sort
+            | Sorting::SortBy
+            | Sorting::SortByKey
+            | Sorting::SortUnstable
+            | Sorting::SortUnstableBy
+            | Sorting::SortUnstableByKey
+            | Sorting::SortByCachedKey => false,
         }
     }
 
     fn compares(self) -> Compares {
         match self {
             Sorting::Sort | Sorting::SortUnstable | Sorting::SelectNthUnstable => Compares::Order,
-            Sorting::SortBy | Sorting::SortUnstableBy => Compares::Closure,
-            Sorting::SortByKey | Sorting::SortUnstableByKey | Sorting::SortByCachedKey => {
-                Compares::Key
+            Sorting::SortBy | Sorting::SortUnstableBy | Sorting::SelectNthUnstableBy => {
+                Compares::Closure
             }
+            Sorting::SortByKey
+            | Sorting::SortUnstableByKey
+            | Sorting::SortByCachedKey
+            | Sorting::SelectNthUnstableByKey => Compares::Key,
         }
     }
 }
@@ -75,8 +98,9 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         let mut handed = vec![self.sorted_elements(receiver, sorting, out)?];
-        if let Sorting::SelectNthUnstable = sorting {
-            let Some(position) = rest.first() else {
+        let mut rest = rest.iter();
+        if sorting.selects() {
+            let Some(position) = rest.next() else {
                 self.module.error(
                     span,
                     "rydshift: a selection without the position it selects",
@@ -87,19 +111,11 @@ impl<'ir> Lowering<'ir, '_> {
         }
         let compares = sorting.compares();
         if let Compares::Closure | Compares::Key = compares {
-            let Some(closure) = rest.first() else {
+            let Some(closure) = rest.next() else {
                 self.module
                     .error(span, "rydshift: a sort without what it compares by");
                 return None;
             };
-            if let Type::Function { captures, .. } = &closure.ty
-                && self.module.owns(captures)
-            {
-                return self.module.unsupported(
-                    Some(span),
-                    "a closure that owns a value with a destructor handed to a sort",
-                );
-            }
             handed.push(self.value(closure, out)?);
         }
         let mut key_drop = None;
@@ -115,9 +131,16 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 return None;
             };
-            // The keys a cached sort makes are dropped by the runtime, handed their glue.
+            // The keys a cached sort makes are dropped by the runtime, handed their glue; those
+            // another sort makes for each comparison are dropped by no one.
             if let Sorting::SortByCachedKey = sorting {
                 key_drop = self.glue_drop(&proof.trait_ref.self_ty, span)?;
+            } else if let Compares::Key = compares
+                && self.module.has_glue(&proof.trait_ref.self_ty, span)?
+            {
+                return self
+                    .module
+                    .unsupported(Some(span), "a sort by a key that has a destructor");
             }
             // Rust's sorts compare by `PartialOrd::lt`, which the resolver hands them the impl of.
             handed.push(SwiftExpression::Metatype(
@@ -137,7 +160,7 @@ impl<'ir> Lowering<'ir, '_> {
             .tried();
         // A selection gives the element it put in place as a `&mut`: the element where it is an
         // object of the runtime's.
-        if let Sorting::SelectNthUnstable = sorting
+        if sorting.selects()
             && let Type::Slice(element) = receiver.ty.peel_references()
             && changed_in_place(element)
         {
@@ -161,7 +184,7 @@ impl<'ir> Lowering<'ir, '_> {
         sorting: Sorting,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        if let Sorting::SelectNthUnstable = sorting {
+        if sorting.selects() {
             return self.value(receiver, out);
         }
         let inout = |place: SwiftExpression| SwiftExpression::Prefix {

@@ -10,7 +10,7 @@ use rydshift_ir::item::Impl;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
-use super::{DROP, Glue, drop_each};
+use super::{DROP, Glue, KEPT_DESTRUCTOR, drop_each};
 use crate::SwiftCodegen;
 use crate::body::references::mut_ref;
 use crate::generics::{drop_function, drop_function_type, type_params};
@@ -118,28 +118,32 @@ impl SwiftCodegen<'_> {
                     .is_some_and(|adt| type_params(&adt.generics).next().is_some()))
     }
 
-    /// Why the destructor of `adt`, a generic type, is not called: its impl is handed the
-    /// witnesses of its bounds, which a value of the type does not keep.
+    /// Why the destructor of `adt`, a generic type, is not called: its impl is handed what no
+    /// witness carries, or the witnesses of its bounds, which only a struct's value keeps.
     fn untranslated_destructor(&self, adt: &Adt) -> Option<&'static str> {
         let destructor = adt.destructor?;
         let Some(implementation) = self.destructor_impl(destructor) else {
             return Some("the drop of a type whose destructor is in no impl of the crate's");
         };
-        implementation
-            .generics
-            .bounds
-            .iter()
-            .any(
-                |bound| !matches!(bound.trait_id, TraitId::Std(std_trait) if std_trait.is_marker()),
-            )
-            .then_some(
+        let bounds = &implementation.generics.bounds;
+        let unwitnessed = bounds.iter().any(|bound| {
+            !matches!(bound.trait_id, TraitId::Std(std_trait) if std_trait.is_marker())
+                && !self.witnessed(bound)
+        });
+        if unwitnessed {
+            return Some(
                 "the drop of a generic type whose `Drop` impl has a bound by a trait that is no \
                  marker",
-            )
+            );
+        }
+        let witnessed = bounds.iter().any(|bound| self.witnessed(bound));
+        (witnessed && self.kept_destructor_impl(adt).is_none()).then_some(
+            "the drop of a generic enum whose `Drop` impl has a bound by a trait that is no marker",
+        )
     }
 
     /// The impl of `Drop` whose method `destructor` is.
-    fn destructor_impl(&self, destructor: SymbolId) -> Option<&Impl> {
+    pub(super) fn destructor_impl(&self, destructor: SymbolId) -> Option<&Impl> {
         match self.context.index.function(destructor)? {
             (Owner::TraitImpl(implementation), _) => Some(implementation),
             (Owner::Module | Owner::Inherent(_) | Owner::Trait(_), _) => None,
@@ -311,9 +315,9 @@ impl SwiftCodegen<'_> {
     }
 
     /// The call of `destructor`, the `drop` of `adt`'s `Drop` impl, on `place`, a variable of the
-    /// value: the method of the impl's witness at the type's parameters, handed the value's place
-    /// and the function that drops a value of each of the impl's parameters whose values it may
-    /// drop.
+    /// value: the method of the impl's witness at the type's parameters, or the destructor the
+    /// value keeps, handed the value's place and the function that drops a value of each of the
+    /// impl's parameters whose values it may drop.
     fn destructor_call(
         &self,
         adt: &Adt,
@@ -332,37 +336,35 @@ impl SwiftCodegen<'_> {
             self.error(span, "rydshift: a destructor the crate does not have");
             return None;
         };
-        let Type::Adt(_, declared) = &implementation.self_ty else {
-            self.error(span, "rydshift: a destructor the crate does not have");
-            return None;
-        };
         // The impl may name the type's parameters in another order than the type does.
         let of_type = |param: &GenericParamId| -> Option<Type> {
-            let Some(own) = declared
-                .iter()
-                .position(|ty| *ty == Type::Parameter(param.clone()))
-                .and_then(|position| adt.generics.params.get(position))
-            else {
-                self.error(
-                    span,
-                    "rydshift: a destructor's impl of a parameter its type does not take",
-                );
-                return None;
-            };
-            Some(Type::Parameter(own.id.clone()))
+            Some(Type::Parameter(self.destructor_param(
+                adt,
+                implementation,
+                param,
+                span,
+            )?))
         };
-        let mut arguments = Vec::new();
-        for param in implementation
-            .generics
-            .params
-            .iter()
-            .filter(|param| !param.id.is_self)
-        {
-            arguments.push(self.swift_type(&of_type(&param.id)?, Some(span))?);
-        }
-        let mut handed = vec![mut_ref(place, SwiftType::Conforming, "written".to_owned())];
+        let mut dropping = Vec::new();
         for param in self.type_dropped_params(&implementation.generics) {
-            handed.push(self.dropping_closure(&of_type(&param.id)?, span)?);
+            dropping.push(self.dropping_closure(&of_type(&param.id)?, span)?);
+        }
+        let mut handed = vec![mut_ref(
+            place.clone(),
+            SwiftType::Conforming,
+            "written".to_owned(),
+        )];
+        handed.extend(dropping);
+        // A value of a struct whose impl is handed witnesses keeps the destructor made where it
+        // was built.
+        if self.kept_destructor_impl(adt).is_some() {
+            return Some(Statement::Expression(
+                place.member(KEPT_DESTRUCTOR).call(handed).tried(),
+            ));
+        }
+        let mut arguments = Vec::new();
+        for param in type_params(&implementation.generics).filter(|param| !param.id.is_self) {
+            arguments.push(self.swift_type(&of_type(&param.id)?, Some(span))?);
         }
         Some(Statement::Expression(
             Expression::TypeName(SwiftType::Named {

@@ -240,7 +240,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             ExprKind::Cast { source } => ExpressionKind::Cast(Box::new(self.expr(*source))),
             ExprKind::PointerCoercion { cast, source, .. } => match cast {
                 PointerCoercion::Unsize
-                    if span.from_expansion() && self.standard_trait_object_target(expr.ty) =>
+                    if span.from_expansion()
+                        && self.standard_trait_object_target(expr.ty)
+                        && !self.array_element(id) =>
                 {
                     return self.expr(*source);
                 }

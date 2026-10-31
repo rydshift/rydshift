@@ -7,11 +7,13 @@ use rydshift_ir::adt::{AdtKind, Variant};
 use rydshift_ir::body::{MoveSite, PartStep, StdPayload};
 use rydshift_ir::constructor::TaggedVariant;
 use rydshift_ir::expression::StdField;
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::collection::CollectionKind;
+use rydshift_ir::std_item::{EntryVariant, StdType};
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::{ArrayLength, Type};
 
 use super::Lowering;
+use super::adts::standard::entry_held;
 use super::expressions::tuple_field;
 use crate::drops::drop_each;
 use crate::items::adts::field_name;
@@ -23,6 +25,17 @@ use crate::types::substituted;
 pub(super) type PartFlag = ((LocalId, Vec<PartStep>), String);
 
 impl Lowering<'_, '_> {
+    /// What a box holds at its `value`: a box of a function is the function's `Owning`.
+    fn box_held<'ty>(&self, ty: &'ty Type) -> Option<&'ty Type> {
+        if let Type::Std(StdType::Box, arguments) = ty {
+            arguments
+                .first()
+                .filter(|held| self.module.callable_signature(held).is_none())
+        } else {
+            None
+        }
+    }
+
     /// Declares in `out` a flag of each part of `local`, of `ty`, that moves out on its own and
     /// has glue, which says the local still holds it, and gives the flags by their parts.
     pub(super) fn declare_part_flags(
@@ -102,7 +115,7 @@ impl Lowering<'_, '_> {
         value: SwiftExpression,
         span: SpanId,
     ) -> Option<Vec<Statement>> {
-        if let Some(held) = box_held(ty) {
+        if let Some(held) = self.box_held(ty) {
             return self.part_drops(local, path, held, value.member("value"), span);
         }
         let moves_inside = self.part_flags.keys().any(|(owner, flagged)| {
@@ -217,7 +230,7 @@ impl Lowering<'_, '_> {
         let Some((step, rest)) = path.split_first() else {
             return Some(ty.clone());
         };
-        if let Some(held) = box_held(ty) {
+        if let Some(held) = self.box_held(ty) {
             return self.part_type(held, path, span);
         }
         if let (Type::Array { element, .. }, PartStep::Element(_)) = (ty, step) {
@@ -324,6 +337,14 @@ impl Lowering<'_, '_> {
                         .collect(),
                 )
             }
+            // An entry's variants hold the entry itself, whose drop drops the key only where it
+            // is vacant.
+            Type::Std(StdType::HashEntry(EntryVariant::Entry), arguments) => {
+                Some(entry_parts(CollectionKind::HashMap, arguments, value))
+            }
+            Type::Std(StdType::BTreeEntry(EntryVariant::Entry), arguments) => {
+                Some(entry_parts(CollectionKind::BTreeMap, arguments, value))
+            }
             Type::Adt(symbol, arguments) => {
                 let Some((adt, fields)) = self
                     .module
@@ -398,21 +419,32 @@ impl Lowering<'_, '_> {
 
 /// What `ty` holds where it is a box of a value, which holds it at `value`: a box of a function
 /// is the function's `Owning`.
-fn box_held(ty: &Type) -> Option<&Type> {
-    if let Type::Std(StdType::Box, arguments) = ty {
-        arguments
-            .first()
-            .filter(|held| !matches!(held, Type::Function { .. }))
-    } else {
-        None
-    }
-}
-
 /// A stretch of an array's elements as its drop orders them: those no part of which moves,
 /// dropped together, or one a part of which moves.
 enum Run {
     Dropped(std::ops::Range<usize>),
     Kept(usize),
+}
+
+/// The parts of an entry: the entry each variant holds, read as the entry itself.
+fn entry_parts(map: CollectionKind, arguments: &[Type], value: &SwiftExpression) -> Vec<Case> {
+    let fields = [
+        (StdPayload::Vacant, EntryVariant::Vacant),
+        (StdPayload::Occupied, EntryVariant::Occupied),
+    ]
+    .into_iter()
+    .filter_map(|(payload, variant)| {
+        Some((
+            PartStep::Payload(payload),
+            entry_held(map, variant, arguments)?,
+            value.clone(),
+        ))
+    })
+    .collect();
+    vec![Case {
+        variant: None,
+        fields,
+    }]
 }
 
 /// A variant of what a value is made of: the case that matches it and the names it binds, where

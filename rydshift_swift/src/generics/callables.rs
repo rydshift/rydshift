@@ -1,0 +1,207 @@
+//! Type parameters bound by a trait a closure meets, which generic code takes as functions. A
+//! function's own, whose values may have glue, is the runtime's `Owning`, which drops what the
+//! closure it was made of owns; an impl's or a trait's is a Swift function, as the types that hold
+//! its values name it.
+
+use rydshift_ir::call::TraitId;
+use rydshift_ir::generics::{GenericParam, GenericParamId, Generics, TraitRef};
+use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+
+use crate::SwiftCodegen;
+use crate::runtime::Runtime;
+use crate::swift::Type as SwiftType;
+
+/// Whether `trait_id` is one of the traits a closure meets: generic code takes a type parameter
+/// bound by one as the function type the bound spells out, and is handed no witness of it.
+pub(crate) fn callable(trait_id: TraitId) -> bool {
+    matches!(
+        trait_id,
+        TraitId::Std(StdTrait::Fn | StdTrait::FnMut | StdTrait::FnOnce)
+    )
+}
+
+/// Whose type parameters are taken as functions.
+#[derive(Clone, Copy)]
+pub(crate) enum ErasedOf {
+    /// An impl's or a trait's: the types that hold their values name them as Swift functions.
+    Parent,
+    /// A function's own, which a call hands as the function's signature takes it.
+    Function,
+}
+
+/// What a value of a type parameter generic code takes as a function is.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) enum ErasedAs {
+    /// A Swift function.
+    Function,
+    /// The runtime's `Owning`, which drops what the closure it was made of owns.
+    Owning,
+}
+
+/// A type parameter generic code takes as a function: the parameters and the output its bound by
+/// a trait a closure meets spells out, and what its values are.
+#[derive(Clone)]
+pub(crate) struct Erased {
+    pub(crate) param: GenericParamId,
+    pub(crate) params: Vec<Type>,
+    pub(crate) output: Type,
+    pub(crate) held: ErasedAs,
+}
+
+/// Whether `param` is taken as a function by the item `bounds` are of: a bound of it by a trait a
+/// closure meets erases it, as `erased` reads them.
+pub(super) fn erased_by<'bound>(
+    param: &GenericParam,
+    mut bounds: impl Iterator<Item = &'bound TraitRef>,
+) -> bool {
+    bounds
+        .any(|bound| bound.self_ty == Type::Parameter(param.id.clone()) && callable(bound.trait_id))
+}
+
+/// The type parameters of `generics`, of `of`, bound by a trait a closure meets.
+pub(crate) fn erased(generics: &Generics, of: ErasedOf) -> Vec<Erased> {
+    let mut erased: Vec<Erased> = Vec::new();
+    for bound in &generics.bounds {
+        let Type::Parameter(param) = &bound.self_ty else {
+            continue;
+        };
+        if !callable(bound.trait_id) || erased.iter().any(|known| known.param == *param) {
+            continue;
+        }
+        let params = match bound.arguments.first() {
+            Some(Type::Tuple(parts)) => parts.clone(),
+            Some(_) | None => Vec::new(),
+        };
+        let output = generics
+            .projections
+            .iter()
+            .find(|equality| {
+                matches!(
+                    &equality.projection,
+                    Type::Projection { trait_ref, associated: AssociatedTypeId::Std(StdAssociatedType::Output) }
+                        if trait_ref.self_ty == bound.self_ty
+                )
+            })
+            .map_or(Type::Unit, |equality| equality.value.clone());
+        let droppable = generics
+            .params
+            .iter()
+            .any(|declared| declared.id == *param && declared.may_need_drop);
+        let held = match of {
+            ErasedOf::Function if droppable => ErasedAs::Owning,
+            ErasedOf::Function | ErasedOf::Parent => ErasedAs::Function,
+        };
+        erased.push(Erased {
+            param: param.clone(),
+            params,
+            output,
+            held,
+        });
+    }
+    erased
+}
+
+/// The type parameters of a function's own `generics` it takes as the runtime's `Owning`.
+pub(crate) fn owning_params(generics: &Generics) -> Vec<GenericParamId> {
+    erased(generics, ErasedOf::Function)
+        .into_iter()
+        .filter(|erased| erased.held == ErasedAs::Owning)
+        .map(|erased| erased.param)
+        .collect()
+}
+
+impl SwiftCodegen<'_> {
+    /// What the item being generated takes `param` as, where it takes it as a function.
+    fn erased_as(&self, param: &GenericParamId) -> Option<ErasedAs> {
+        self.erased
+            .borrow()
+            .iter()
+            .find(|erased| erased.param == *param)
+            .map(|erased| erased.held)
+    }
+
+    /// Whether the item being generated takes `param` as a function.
+    pub(crate) fn is_erased(&self, param: &GenericParamId) -> bool {
+        self.erased_as(param).is_some()
+    }
+
+    /// Whether the item being generated takes `param` as the runtime's `Owning`.
+    pub(crate) fn owning_erased(&self, param: &GenericParamId) -> bool {
+        self.erased_as(param) == Some(ErasedAs::Owning)
+    }
+
+    /// The Swift type of a value of the type parameter `erased`.
+    pub(crate) fn erased_type(&self, erased: &Erased, span: Option<SpanId>) -> Option<SwiftType> {
+        match erased.held {
+            ErasedAs::Function => self.function_type(&erased.params, &erased.output, span),
+            ErasedAs::Owning => {
+                let mut parts = Vec::new();
+                for param in &erased.params {
+                    parts.push(self.swift_type(param, span)?);
+                }
+                parts.push(self.swift_type(&erased.output, span)?);
+                Some(Runtime::Owning.ty(parts))
+            }
+        }
+    }
+
+    /// What a value of `ty` takes and gives where it is a function value: a closure, a function,
+    /// a `dyn Fn…`, or a type parameter the item being generated takes as a function.
+    pub(crate) fn callable_signature(&self, ty: &Type) -> Option<(Vec<Type>, Type)> {
+        match ty {
+            Type::Function { params, output, .. } => Some((params.clone(), (**output).clone())),
+            Type::Parameter(param) => self
+                .erased
+                .borrow()
+                .iter()
+                .find(|erased| erased.param == *param)
+                .map(|erased| (erased.params.clone(), erased.output.clone())),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Projection { .. }
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::TraitObject(_)
+            | Type::Host(_) => None,
+        }
+    }
+
+    /// Whether a value of `ty` is the runtime's `Owning`: a closure that owns a value with glue,
+    /// a box of a function, or a type parameter the item being generated takes as one.
+    pub(crate) fn is_owning(&self, ty: &Type) -> bool {
+        match ty {
+            Type::Function { captures, .. } => self.owns(captures),
+            Type::Parameter(param) => self.owning_erased(param),
+            Type::Std(StdType::Box, held) => held
+                .first()
+                .is_some_and(|held| self.callable_signature(held).is_some()),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Projection { .. }
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::TraitObject(_)
+            | Type::Host(_) => false,
+        }
+    }
+}

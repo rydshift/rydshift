@@ -29,6 +29,7 @@ impl<'ir> Lowering<'ir, '_> {
             FormatterMethod::Pad => Reached::Written("pad"),
             FormatterMethod::PadIntegral => Reached::Written("padIntegral"),
             FormatterMethod::DebugStructFieldsFinish => Reached::Written("debugStructFieldsFinish"),
+            FormatterMethod::DebugTupleFieldsFinish => Reached::Written("debugTupleFieldsFinish"),
             FormatterMethod::DebugStruct => Reached::Written("debugStruct"),
             FormatterMethod::DebugTuple => Reached::Written("debugTuple"),
             FormatterMethod::DebugList => Reached::Written("debugList"),

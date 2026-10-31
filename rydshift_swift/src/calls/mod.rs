@@ -7,6 +7,7 @@ mod clone;
 mod collections;
 mod deques;
 mod discarded;
+mod entries;
 pub(crate) mod fmt;
 mod functions;
 mod futures;
@@ -107,6 +108,19 @@ impl<'ir> Lowering<'ir, '_> {
         {
             return self.discarding_call(discarding, call, arguments, &expression.ty, span, out);
         }
+        // A closure that owns a value with glue, which the library would call and drop where it
+        // lets go of it: only boxing one and `std::mem`'s moves of one are translated.
+        if !matches!(item, StdItem::Vec(VecFunction::BoxNew) | StdItem::Mem(_))
+            && arguments.iter().any(|argument| {
+                matches!(argument.ty, Type::Function { .. } | Type::Parameter(_))
+                    && self.module.is_owning(&argument.ty)
+            })
+        {
+            return self.module.unsupported(
+                Some(span),
+                "a closure that owns a value with a destructor handed to the standard library",
+            );
+        }
         if !drops_given_up(item) && self.drops_glue(item, call, arguments, expression)? {
             return self.module.unsupported(
                 Some(span),
@@ -143,7 +157,7 @@ impl<'ir> Lowering<'ir, '_> {
             StdItem::Mem(function) => self.mem_call(function, call, arguments, span, out),
             StdItem::Char(function) => self.char_call(function, arguments, out),
             StdItem::Range(function) => {
-                self.range_call(function, arguments, &expression.ty, span, out)
+                self.range_call(function, call, arguments, &expression.ty, span, out)
             }
             StdItem::Library(function) => {
                 self.library_call(function, call, arguments, &expression.ty, span, out)
@@ -182,11 +196,19 @@ impl Lowering<'_, '_> {
             .map(|receiver| receiver.ty.peel_references());
         match item.drops() {
             Drops::Nothing => Some(false),
+            // What a function drops may be behind a `&mut` it is handed, as a vector's `truncate`
+            // drops the elements it cuts.
             Drops::Anything => {
                 let types = call
                     .type_arguments
                     .iter()
-                    .chain(arguments.iter().map(|argument| &argument.ty))
+                    .chain(arguments.iter().map(|argument| match &argument.ty {
+                        Type::Reference {
+                            mutable: true,
+                            pointee,
+                        } => pointee,
+                        ty => ty,
+                    }))
                     .chain(std::iter::once(&expression.ty));
                 for ty in types {
                     if self.module.has_glue(ty, span)? {
@@ -257,6 +279,9 @@ fn drops_given_up(item: StdItem) -> bool {
             operation: CollectionOperation::Clear | CollectionOperation::Retain,
         }) | StdItem::Collection(
             CollectionFunction::OrInsert(CollectionKind::HashMap | CollectionKind::BTreeMap)
+                | CollectionFunction::InsertEntry(
+                    CollectionKind::HashMap | CollectionKind::BTreeMap
+                )
                 | CollectionFunction::Collect(
                     CollectionKind::HashMap
                         | CollectionKind::HashSet
@@ -312,7 +337,18 @@ fn drops_given_up(item: StdItem) -> bool {
                 | IterFunction::CollectVec
                 | IterFunction::CollectOptionVec
                 | IterFunction::CollectResultVec
-        ) | StdItem::Vec(VecFunction::FromElem)
+        ) | StdItem::Vec(
+            VecFunction::FromElem
+                | VecFunction::Drain
+                | VecFunction::Resize
+                | VecFunction::Truncate
+                | VecFunction::Clear
+                | VecFunction::Retain
+                | VecFunction::RetainMut
+                | VecFunction::Dedup
+                | VecFunction::DedupBy
+                | VecFunction::DedupByKey
+        )
     )
 }
 

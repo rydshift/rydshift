@@ -12,7 +12,7 @@ mod branches;
 mod casts;
 mod closures;
 mod coercions;
-mod expressions;
+pub(crate) mod expressions;
 mod flow;
 mod literals;
 mod loops;

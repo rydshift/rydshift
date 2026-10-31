@@ -10,6 +10,8 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
+use crate::items::adts::DISCRIMINANT;
+use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
 
@@ -97,7 +99,16 @@ impl<'ir> Lowering<'ir, '_> {
                 }
                 Some(unit)
             }
-            MemFunction::ManuallyDrop | MemFunction::Discriminant => self
+            // An enum of the crate's holds its discriminant, which `Discriminant` wraps.
+            MemFunction::Discriminant => {
+                let value = self.one(arguments, span, out)?;
+                Some(
+                    Runtime::Discriminant
+                        .value()
+                        .call(vec![value.member(DISCRIMINANT)]),
+                )
+            }
+            MemFunction::ManuallyDrop => self
                 .module
                 .unsupported(Some(span), &format!("`std::mem`'s `{function:?}`")),
         }

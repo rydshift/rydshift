@@ -1,6 +1,7 @@
 //! The slice of an array, a vector or a slice at a range, checked as Rust's `Index` of the range
 //! checks it: borrowed to read, an `ArraySlice` the runtime's `Slices` cuts, and borrowed to
-//! change, the runtime's `MutSlice` of the elements in their place.
+//! change, the runtime's `MutSlice` of the elements in their place. Text is cut at the same
+//! ranges, by the runtime's members of the same names.
 
 use rydshift_ir::call::CallItem;
 use rydshift_ir::coercion::CoercionKind;
@@ -76,7 +77,7 @@ impl<'ir> End<'ir> {
     }
 }
 
-/// The range a slice is indexed by.
+/// The range a slice or text is indexed by.
 pub(super) enum Range<'ir> {
     /// `start..end`.
     Between(&'ir Expression, &'ir Expression),
@@ -96,6 +97,20 @@ pub(super) enum Range<'ir> {
     SpanningThrough(&'ir Expression),
     /// `(start, end)`, a pair of `Bound`s written in place.
     Bounded(End<'ir>, End<'ir>),
+    /// A `RangeFrom`, a `RangeTo` or a `RangeToInclusive` held as a value, whose one end is read.
+    Held(&'ir Expression, Shape),
+    /// A `RangeFull` held as a value, which is evaluated and names the whole.
+    HeldFull(&'ir Expression),
+}
+
+/// Which end a range with one end has.
+pub(super) enum Shape {
+    /// `start..`.
+    From,
+    /// `..end`.
+    To,
+    /// `..=end`.
+    ToThrough,
 }
 
 impl<'ir> Range<'ir> {
@@ -127,7 +142,19 @@ impl<'ir> Range<'ir> {
         {
             return Some(Range::SpanningThrough(index));
         }
-        None
+        if let Type::Std(StdType::RangeFull, _) = &index.ty {
+            return Some(Range::HeldFull(index));
+        }
+        let (shape, arguments) = if let Type::Std(StdType::RangeFrom, arguments) = &index.ty {
+            (Shape::From, arguments)
+        } else if let Type::Std(StdType::RangeTo, arguments) = &index.ty {
+            (Shape::To, arguments)
+        } else if let Type::Std(StdType::RangeToInclusive, arguments) = &index.ty {
+            (Shape::ToThrough, arguments)
+        } else {
+            return None;
+        };
+        matches!(arguments.as_slice(), [Type::Int(_)]).then_some(Range::Held(index, shape))
     }
 
     /// The range `index` writes in place, where it does.
@@ -180,15 +207,14 @@ impl<'ir> Range<'ir> {
         }
     }
 
-    /// The runtime's name of the slice at the range, and what the range holds that is
-    /// evaluated, in order; none for `..`, which is the whole.
-    fn member(&self) -> Option<(&'static str, Vec<&'ir Expression>)> {
+    /// The runtime's name of the slice or the text at the range, and what the range holds that
+    /// is evaluated, in order; none for `..`, which is the whole.
+    pub(super) fn member(&self) -> Option<(&'static str, Vec<&'ir Expression>)> {
         Some(match self {
             Range::Between(start, end) => ("range", vec![*start, *end]),
             Range::Through(start, end) => ("through", vec![*start, *end]),
             Range::From(start) => ("from", vec![*start]),
             Range::To(end) => ("to", vec![*end]),
-            // `..=end` is `0..=end`.
             Range::ToThrough(end) => ("through", vec![*end]),
             Range::Spanning(range) => ("within", vec![*range]),
             Range::SpanningThrough(range) => ("inclusive", vec![*range]),
@@ -196,7 +222,40 @@ impl<'ir> Range<'ir> {
                 "bounded",
                 start.value().into_iter().chain(end.value()).collect(),
             ),
-            Range::Full => return None,
+            Range::Held(range, Shape::From) => ("from", vec![*range]),
+            Range::Held(range, Shape::To) => ("to", vec![*range]),
+            Range::Held(range, Shape::ToThrough) => ("through", vec![*range]),
+            Range::Full | Range::HeldFull(_) => return None,
+        })
+    }
+
+    /// What the runtime's member is handed of `values`, what `member` says is evaluated: a
+    /// pair's ends as bounds, a held range's end read from it, and `..=end` as `0..=end`.
+    pub(super) fn arguments(
+        &self,
+        mut values: impl Iterator<Item = SwiftExpression>,
+    ) -> Option<Vec<SwiftExpression>> {
+        let zero = || SwiftExpression::Typed {
+            literal: Literal::Integer {
+                magnitude: 0,
+                negative: false,
+            },
+            ty: SwiftType::named("Swift", &["UInt"]),
+        };
+        Some(match self {
+            Range::Bounded(start, end) => vec![start.bound(&mut values)?, end.bound(&mut values)?],
+            Range::ToThrough(_) => vec![zero(), values.next()?],
+            Range::Held(_, Shape::From) => vec![values.next()?.member("start")],
+            Range::Held(_, Shape::To) => vec![values.next()?.member("end")],
+            Range::Held(_, Shape::ToThrough) => vec![zero(), values.next()?.member("end")],
+            Range::Between(..)
+            | Range::Through(..)
+            | Range::From(_)
+            | Range::To(_)
+            | Range::Full
+            | Range::HeldFull(_)
+            | Range::Spanning(_)
+            | Range::SpanningThrough(_) => values.collect(),
         })
     }
 }
@@ -221,7 +280,7 @@ impl<'ir> Lowering<'ir, '_> {
                 .unsupported(Some(span), "an index by this range");
         };
         let Some((member, bounds)) = range.member() else {
-            let held = self.value(base, out)?;
+            let held = self.whole(base, &range, span, out)?;
             return self.lent_slice(held, indexed, &base.ty, lent, span);
         };
         let mut values = self
@@ -231,32 +290,10 @@ impl<'ir> Lowering<'ir, '_> {
             self.module.error(span, "rydshift: an index with no base");
             return None;
         };
-        let arguments = match &range {
-            Range::Bounded(start, end) => {
-                let (Some(start), Some(end)) = (start.bound(&mut values), end.bound(&mut values))
-                else {
-                    self.module
-                        .error(span, "rydshift: a bound of a range without its value");
-                    return None;
-                };
-                vec![start, end]
-            }
-            Range::ToThrough(_) => std::iter::once(SwiftExpression::Typed {
-                literal: Literal::Integer {
-                    magnitude: 0,
-                    negative: false,
-                },
-                ty: SwiftType::named("Swift", &["UInt"]),
-            })
-            .chain(values)
-            .collect(),
-            Range::Between(..)
-            | Range::Through(..)
-            | Range::From(_)
-            | Range::To(_)
-            | Range::Full
-            | Range::Spanning(_)
-            | Range::SpanningThrough(_) => values.collect(),
+        let Some(arguments) = range.arguments(values) else {
+            self.module
+                .error(span, "rydshift: an end of a range without its value");
+            return None;
         };
         let slice = self.lent_slice(held, indexed, &base.ty, lent, span)?;
         Some(match lent {
@@ -268,6 +305,38 @@ impl<'ir> Lowering<'ir, '_> {
             }
             Lent::Mutable => slice.member(member).call(arguments).tried(),
         })
+    }
+
+    /// The value of `base`, indexed by `range`, the whole of it: a `..` held as a value is
+    /// evaluated after it, and gives nothing the index reads.
+    pub(super) fn whole(
+        &mut self,
+        base: &'ir Expression,
+        range: &Range<'ir>,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let Range::HeldFull(full) = range else {
+            return self.value(base, out);
+        };
+        let mut values = self.operands([base, *full].into_iter(), out)?.into_iter();
+        let (Some(held), Some(full)) = (values.next(), values.next()) else {
+            self.module.error(
+                span,
+                "rydshift: an index with other than a base and a range",
+            );
+            return None;
+        };
+        let held = if self.settled(&held) {
+            held
+        } else {
+            self.spill(held, out)
+        };
+        out.push(Statement::Assign {
+            target: SwiftExpression::name("_"),
+            value: full,
+        });
+        Some(held)
     }
 
     /// The elements `held`, the value of `base`, as a slice borrowed as `lent` says.

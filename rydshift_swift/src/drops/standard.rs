@@ -324,7 +324,9 @@ impl SwiftCodegen<'_> {
                 drops
             }
             // A box of a function is the function's `Owning`.
-            Held::Boxed if matches!(first, Some(Type::Function { .. })) => dropped(value),
+            Held::Boxed if first.is_some_and(|held| self.callable_signature(held).is_some()) => {
+                dropped(value)
+            }
             // What the box holds is dropped, and Swift frees the box once nothing holds it.
             Held::Boxed => match first {
                 Some(held) => self.drop_value(held, value.member("value"), span)?,

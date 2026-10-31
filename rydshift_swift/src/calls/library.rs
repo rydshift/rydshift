@@ -185,8 +185,19 @@ impl<'ir> Lowering<'ir, '_> {
                 Called::Made(Runtime::RustString, "withCapacity"),
                 Panics::May,
             ),
-            LibraryFunction::StringAsBytes => (Called::Method("asBytes"), Panics::Never),
-            LibraryFunction::StringIntoBytes => (Called::Method("intoBytes"), Panics::Never),
+            LibraryFunction::StringAsBytes | LibraryFunction::FromUtf8ErrorAsBytes => {
+                (Called::Method("asBytes"), Panics::Never)
+            }
+            LibraryFunction::StringFromUtf8 => {
+                (Called::Made(Runtime::RustString, "fromUtf8"), Panics::Never)
+            }
+            LibraryFunction::StrFromUtf8 => (Called::Made(Runtime::Str, "fromUtf8"), Panics::Never),
+            LibraryFunction::Utf8ErrorValidUpTo => (Called::Method("validUpTo"), Panics::Never),
+            LibraryFunction::Utf8ErrorErrorLen => (Called::Method("errorLen"), Panics::Never),
+            LibraryFunction::FromUtf8ErrorUtf8Error => (Called::Method("utf8Error"), Panics::Never),
+            LibraryFunction::StringIntoBytes | LibraryFunction::FromUtf8ErrorIntoBytes => {
+                (Called::Method("intoBytes"), Panics::Never)
+            }
             LibraryFunction::CharFromU32 => (Called::Made(Runtime::Char, "fromU32"), Panics::Never),
             LibraryFunction::CharLenUtf16 => {
                 (Called::Made(Runtime::Char, "lenUtf16"), Panics::Never)
@@ -241,7 +252,6 @@ impl<'ir> Lowering<'ir, '_> {
             LibraryFunction::ArcPtrEq => (Called::Made(Runtime::Rc, "ptrEq"), Panics::Never),
             LibraryFunction::WeakUpgrade => (Called::Made(Runtime::Weak, "upgrade"), Panics::Never),
             LibraryFunction::MutexNew | LibraryFunction::RwLockNew => {
-                self.refuse_owning(arguments, span)?;
                 let values = self.operands(arguments.iter(), out)?;
                 return Some(SwiftExpression::TypeName(self.ty(output, span)?).call(values));
             }
@@ -367,14 +377,7 @@ impl<'ir> Lowering<'ir, '_> {
             | LibraryFunction::ResultUnwrapUnchecked
             | LibraryFunction::ResultUnwrapErrUnchecked
             | LibraryFunction::ResultFlatten
-            | LibraryFunction::StringFromUtf8
             | LibraryFunction::StringFromUtf8Lossy
-            | LibraryFunction::StrFromUtf8
-            | LibraryFunction::Utf8ErrorValidUpTo
-            | LibraryFunction::Utf8ErrorErrorLen
-            | LibraryFunction::FromUtf8ErrorUtf8Error
-            | LibraryFunction::FromUtf8ErrorIntoBytes
-            | LibraryFunction::FromUtf8ErrorAsBytes
             | LibraryFunction::StrSplitAsciiWhitespace
             | LibraryFunction::StrTrimAscii
             | LibraryFunction::StrTrimAsciiStart
@@ -416,7 +419,6 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        self.refuse_owning(arguments, span)?;
         let mut values = self.operands(arguments.iter(), out)?.into_iter();
         let call = match called {
             Called::Made(runtime, name) => runtime.value().member(name).call(values.collect()),
@@ -447,7 +449,6 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        self.refuse_owning(arguments, span)?;
         let Some(proof) = proved(call, StdTrait::PartialOrd) else {
             self.module.error(
                 span,
@@ -459,21 +460,6 @@ impl<'ir> Lowering<'ir, '_> {
         let mut values = self.operands(arguments.iter(), out)?;
         values.push(SwiftExpression::Metatype(witness));
         Some(Runtime::Cmp.value().member(name).call(values).tried())
-    }
-
-    /// Nothing where no argument is a closure that owns a value with a destructor, which the
-    /// runtime's functions take only as plain Swift closures.
-    pub(super) fn refuse_owning(&self, arguments: &[Expression], span: SpanId) -> Option<()> {
-        let owning = arguments.iter().any(|argument| {
-            matches!(&argument.ty, Type::Function { captures, .. } if self.module.owns(captures))
-        });
-        if owning {
-            return self.module.unsupported(
-                Some(span),
-                "a closure that owns a value with a destructor handed to the standard library",
-            );
-        }
-        Some(())
     }
 }
 

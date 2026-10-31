@@ -12,6 +12,50 @@ public enum Boolean {
 
     public typealias Debug = Display
 
+    /// `false` before `true`, each comparison the primitive's own; its `min` and `max` are the
+    /// defaults', which choose the same values.
+    public enum Ord: PartialOrdWitness, OrdWitness {
+        public typealias Value = Swift.Bool
+        public typealias Other = Swift.Bool
+        public typealias Comparing = Ord
+
+        static func rank(_ value: Swift.Bool) -> UInt8 { value ? 1 : 0 }
+
+        public static func partialCmp(_ value: Swift.Bool, _ other: Swift.Bool) throws(Panic) -> Ordering? {
+            Ordering.of(rank(value), rank(other))
+        }
+
+        public static func cmp(_ value: Swift.Bool, _ other: Swift.Bool) throws(Panic) -> Ordering {
+            Ordering.of(rank(value), rank(other))
+        }
+
+        public static func lt(_ value: Swift.Bool, _ other: Swift.Bool) throws(Panic) -> Swift.Bool {
+            rank(value) < rank(other)
+        }
+
+        public static func le(_ value: Swift.Bool, _ other: Swift.Bool) throws(Panic) -> Swift.Bool {
+            rank(value) <= rank(other)
+        }
+
+        public static func gt(_ value: Swift.Bool, _ other: Swift.Bool) throws(Panic) -> Swift.Bool {
+            rank(value) > rank(other)
+        }
+
+        public static func ge(_ value: Swift.Bool, _ other: Swift.Bool) throws(Panic) -> Swift.Bool {
+            rank(value) >= rank(other)
+        }
+
+        public static func chainingLess(_ value: Swift.Bool, _ other: Swift.Bool) throws(Panic) -> Swift.Bool? {
+            value == other ? nil : rank(value) < rank(other)
+        }
+
+        public static func chainingGreater(_ value: Swift.Bool, _ other: Swift.Bool) throws(Panic) -> Swift.Bool? {
+            value == other ? nil : rank(value) > rank(other)
+        }
+    }
+
+    public typealias PartialOrd = Ord
+
     public enum Default: DefaultWitness {
         public typealias Value = Swift.Bool
 

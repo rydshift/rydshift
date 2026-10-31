@@ -309,3 +309,49 @@ extension Successors {
         }
     }
 }
+
+extension FlattenIter {
+    /// `Flatten<I>` and `FlatMap<I, U, F>` clone their `FlattenCompat`, which derives `Clone`: the
+    /// fused source, then the inner iterator at the front, then the one at the back.
+    public enum Clone<SourceClone: CloneWitness, InnerClone: CloneWitness>: CloneWitness
+    where SourceClone.Value == Iter<Source>, InnerClone.Value == Iter<Item> {
+        public typealias Value = FlattenIter<Source, Item>
+
+        public static func clone(_ value: FlattenIter<Source, Item>) throws(Panic) -> FlattenIter<Source, Item> {
+            let source = try FuseIter<Source>.Clone<SourceClone>.clone(value.source)
+            let front = try source.whileHeld { () throws(Panic) -> Iter<Item>? in
+                guard let held = value.front else { return nil }
+                return try InnerClone.clone(held)
+            }
+            let back: Iter<Item>?
+            do {
+                if let held = value.back {
+                    back = try InnerClone.clone(held)
+                } else {
+                    back = nil
+                }
+            } catch let panic {
+                Panics.unwinding(panic) { () throws(Panic) in
+                    try Panics.withCleanup({ () throws(Panic) in try front?.drop() }) { () throws(Panic) in
+                        try source.drop()
+                    }
+                }
+                throw panic
+            }
+            return FlattenIter(source, front, back, as: value).dropsAs(value)
+        }
+    }
+}
+
+extension RepeatN {
+    /// `RepeatN<A>` derives `Clone`: a clone of its value while it holds one, as many times left.
+    public enum Clone<ValueClone: CloneWitness>: CloneWitness where ValueClone.Value == Item {
+        public typealias Value = RepeatN<Item>
+
+        public static func clone(_ value: RepeatN<Item>) throws(Panic) -> RepeatN<Item> {
+            var held: Item? = nil
+            if let kept = value.value { held = try ValueClone.clone(kept) }
+            return RepeatN(holding: held, as: value).dropsAs(value)
+        }
+    }
+}

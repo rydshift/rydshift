@@ -79,3 +79,72 @@ extension RustRangeFrom {
         public static func endBound(_ range: RustRangeFrom<T>) throws(Panic) -> Bound<T> { .Unbounded }
     }
 }
+
+extension ValueRange {
+    public enum RangeBounds: RangeBoundsWitness {
+        public typealias Value = ValueRange<T>
+        public typealias Bounded = T
+
+        public static func startBound(_ range: ValueRange<T>) throws(Panic) -> Bound<T> { .Included(range.start) }
+        public static func endBound(_ range: ValueRange<T>) throws(Panic) -> Bound<T> { .Excluded(range.end) }
+    }
+}
+
+extension ValueRangeInclusive {
+    /// Only an iterator exhausts a range, so its end is always held.
+    public enum RangeBounds: RangeBoundsWitness {
+        public typealias Value = ValueRangeInclusive<T>
+        public typealias Bounded = T
+
+        public static func startBound(_ range: ValueRangeInclusive<T>) throws(Panic) -> Bound<T> {
+            .Included(range.start)
+        }
+
+        public static func endBound(_ range: ValueRangeInclusive<T>) throws(Panic) -> Bound<T> {
+            .Included(range.end)
+        }
+    }
+}
+
+extension ValueRangeFrom {
+    public enum RangeBounds: RangeBoundsWitness {
+        public typealias Value = ValueRangeFrom<T>
+        public typealias Bounded = T
+
+        public static func startBound(_ range: ValueRangeFrom<T>) throws(Panic) -> Bound<T> { .Included(range.start) }
+        public static func endBound(_ range: ValueRangeFrom<T>) throws(Panic) -> Bound<T> { .Unbounded }
+    }
+}
+
+extension RustRangeTo {
+    /// `..end`: with no start, up to and without its end.
+    public enum RangeBounds: RangeBoundsWitness {
+        public typealias Value = RustRangeTo<T>
+        public typealias Bounded = T
+
+        public static func startBound(_ range: RustRangeTo<T>) throws(Panic) -> Bound<T> { .Unbounded }
+        public static func endBound(_ range: RustRangeTo<T>) throws(Panic) -> Bound<T> { .Excluded(range.end) }
+    }
+}
+
+extension RustRangeToInclusive {
+    /// `..=end`: with no start, up to and with its end.
+    public enum RangeBounds: RangeBoundsWitness {
+        public typealias Value = RustRangeToInclusive<T>
+        public typealias Bounded = T
+
+        public static func startBound(_ range: RustRangeToInclusive<T>) throws(Panic) -> Bound<T> { .Unbounded }
+        public static func endBound(_ range: RustRangeToInclusive<T>) throws(Panic) -> Bound<T> { .Included(range.end) }
+    }
+}
+
+extension RustRangeFull {
+    /// `..`: `RangeBounds<T>` for every `T`, with neither end.
+    public enum RangeBounds<T>: RangeBoundsWitness {
+        public typealias Value = RustRangeFull
+        public typealias Bounded = T
+
+        public static func startBound(_ range: RustRangeFull) throws(Panic) -> Bound<T> { .Unbounded }
+        public static func endBound(_ range: RustRangeFull) throws(Panic) -> Bound<T> { .Unbounded }
+    }
+}

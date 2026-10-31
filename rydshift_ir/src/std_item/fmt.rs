@@ -47,6 +47,7 @@ named_methods! {
         SignMinus = "sign_minus",
         SignAwareZeroPad = "sign_aware_zero_pad",
         DebugStructFieldsFinish = "debug_struct_fields_finish",
+        DebugTupleFieldsFinish = "debug_tuple_fields_finish",
         DebugStruct = "debug_struct",
         DebugTuple = "debug_tuple",
         DebugList = "debug_list",

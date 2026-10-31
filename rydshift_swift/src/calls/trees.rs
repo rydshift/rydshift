@@ -1,6 +1,9 @@
 //! `BTreeMap`, `BTreeSet` and `BinaryHeap`: each is made with how its elements compare, and
 //! each method is the runtime's. A tree is made with the drops of what it holds, which its
-//! methods drop it by; a heap's method that drops its values is handed their drop.
+//! methods drop it by; a heap's method that drops its values is handed their drop. A tree's
+//! `range` is searched between the ends of a range (`range.rs`).
+
+mod range;
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
@@ -85,6 +88,9 @@ impl<'ir> Lowering<'ir, '_> {
                     .member("new")
                     .call(handed),
             );
+        }
+        if operation == CollectionOperation::Range && ordered != Ordered::Heap {
+            return self.tree_range(values, call, arguments, output, span, out);
         }
         let mut values = values.into_iter();
         let Some(receiver) = values.next() else {
@@ -408,8 +414,10 @@ impl<'ir> Lowering<'ir, '_> {
             | CollectionFunction::OccupiedInsert(_)
             | CollectionFunction::OccupiedRemove(_)
             | CollectionFunction::OccupiedRemoveEntry(_)
-            | CollectionFunction::VacantIntoKey(_)
-            | CollectionFunction::CollectOption(_)
+            | CollectionFunction::VacantIntoKey(_) => {
+                self.entry_variant_function(function, receiver, values.collect(), arguments, span)?
+            }
+            CollectionFunction::CollectOption(_)
             | CollectionFunction::CollectResult(_)
             | CollectionFunction::ReverseNew => return unsupported(self),
         })

@@ -2,20 +2,22 @@
 // whose `tryFrom` is the impl's, and so is `TryInto`. Each names Rust's parameter of its trait
 // as what it converts from or to, and `Error` as what a value that does not convert gives.
 
-/// `TryFrom<Source>` of `Value`.
+/// `TryFrom<Source>` of `Value`, whose `Error` generic code drops through `_dropError`.
 public protocol TryFromWitness {
     associatedtype Value
     associatedtype Source
     associatedtype Error
     static func tryFrom(_ value: Source) throws(Panic) -> RustResult<Value, Error>
+    static func _dropError(_ error: Error) throws(Panic)
 }
 
-/// `TryInto<Target>` of `Value`.
+/// `TryInto<Target>` of `Value`, whose `Error` generic code drops through `_dropError`.
 public protocol TryIntoWitness {
     associatedtype Value
     associatedtype Target
     associatedtype Error
     static func tryInto(_ value: Value) throws(Panic) -> RustResult<Target, Error>
+    static func _dropError(_ error: Error) throws(Panic)
 }
 
 /// `impl<T, U: Into<T>> TryFrom<U> for T`: what `U`'s `Into` makes, which never fails.
@@ -28,6 +30,9 @@ public enum TryFromByInto<Converting: IntoWitness>: TryFromWitness {
         let made = try Converting.into(value)
         return .ok(made)
     }
+
+    /// It never fails, so it has no error to drop.
+    public static func _dropError(_ error: Swift.Never) throws(Panic) {}
 }
 
 /// `impl<T, U: TryFrom<T>> TryInto<U> for T`: what `U`'s `TryFrom` makes of the value.
@@ -39,6 +44,11 @@ public enum TryIntoByTryFrom<Made: TryFromWitness>: TryIntoWitness {
     public static func tryInto(_ value: Made.Source) throws(Panic) -> RustResult<Made.Value, Made.Error> {
         try Made.tryFrom(value)
     }
+
+    /// Its error is the `TryFrom`'s, which drops it.
+    public static func _dropError(_ error: Made.Error) throws(Panic) {
+        try Made._dropError(error)
+    }
 }
 
 /// `TryFrom` of an integer for another: the value where it fits, as `Integer.tryFrom` reads it.
@@ -49,6 +59,9 @@ public enum IntegerTryFrom<Source: BinaryInteger, Target: FixedWidthInteger>: Tr
     public static func tryFrom(_ value: Source) throws(Panic) -> RustResult<Target, TryFromIntError> {
         Integer<Target>.tryFrom(value)
     }
+
+    /// Its error owns nothing with a destructor.
+    public static func _dropError(_ error: TryFromIntError) throws(Panic) {}
 }
 
 /// `TryFrom<u32> for char`: the character of that scalar value, where it is one.
@@ -60,4 +73,7 @@ public enum CharTryFrom: TryFromWitness {
     public static func tryFrom(_ value: Swift.UInt32) throws(Panic) -> RustResult<Unicode.Scalar, CharTryFromError> {
         Char.tryFrom(value)
     }
+
+    /// Its error owns nothing with a destructor.
+    public static func _dropError(_ error: CharTryFromError) throws(Panic) {}
 }

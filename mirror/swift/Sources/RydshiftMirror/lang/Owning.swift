@@ -4,7 +4,8 @@
 /// and gives rather than at the function's type: Swift does not compile a closure that throws
 /// `Panic` held as a value of a generic type.
 public final class Owning<each Argument, Output> {
-    let function: (repeat each Argument) throws(Panic) -> Output
+    /// The function it calls, which a `&mut` of a function's place is written with.
+    public let function: (repeat each Argument) throws(Panic) -> Output
     var glue: (() throws(Panic) -> Void)?
 
     public init(

@@ -100,6 +100,25 @@ impl SwiftCodegen<'_> {
         if matches!(ty, Type::Std(StdType::Chars, _)) {
             return Some(runtime_type(Runtime::Chars, Vec::new()).member("Clone", Vec::new()));
         }
+        if matches!(ty, Type::Std(StdType::CharIndices, _)) {
+            return Some(
+                runtime_type(Runtime::CharIndices, Vec::new()).member("Clone", Vec::new()),
+            );
+        }
+        // What a slice's runs hold of it is lent again.
+        if let Type::Std(kind @ (StdType::Windows | StdType::Chunks), arguments) = ty
+            && let Some(element) = arguments.first()
+        {
+            let runtime = if *kind == StdType::Windows {
+                Runtime::Windows
+            } else {
+                Runtime::Chunks
+            };
+            return Some(
+                runtime_type(runtime, vec![self.swift_type(element, Some(span))?])
+                    .member("Clone", Vec::new()),
+            );
+        }
         // A range is its own iterator.
         if matches!(
             ty,
@@ -236,6 +255,28 @@ impl SwiftCodegen<'_> {
                 Some(runtime_type(Runtime::Elements, vec![item]).member("Clone", Vec::new()))
             }
             StdIterator::Repeat => class(Runtime::Repeat, vec![item], vec![value(0)?]),
+            StdIterator::RepeatN => class(Runtime::RepeatN, vec![item], vec![value(0)?]),
+            StdIterator::Flatten => class(
+                Runtime::FlattenIter,
+                vec![source(0)?, item],
+                vec![held(0)?, held(1)?],
+            ),
+            // The source of a `flat_map` is what it adapts mapped by its closure, which gives
+            // what each inner iterator is made of.
+            StdIterator::FlatMap => {
+                shared(1)?;
+                let mapped = self.swift_type(&part(2)?.trait_ref.self_ty, Some(span))?;
+                let map = runtime_type(Runtime::MapIter, vec![source(0)?, mapped.clone()])
+                    .member("Clone", vec![held(0)?]);
+                class(
+                    Runtime::FlattenIter,
+                    vec![mapped.clone(), item],
+                    vec![
+                        runtime_type(Runtime::IterClone, vec![mapped, map]),
+                        held(3)?,
+                    ],
+                )
+            }
             StdIterator::FromFn => {
                 shared(0)?;
                 class(Runtime::FromFn, vec![item], Vec::new())
@@ -247,9 +288,6 @@ impl SwiftCodegen<'_> {
             StdIterator::Owning(Owner::Result | Owner::VecDeque | Owner::BinaryHeap)
             | StdIterator::Borrowing(_)
             | StdIterator::Scan
-            | StdIterator::FlatMap
-            | StdIterator::Flatten
-            | StdIterator::RepeatN
             | StdIterator::BTreeSetRange
             | StdIterator::StrPieces
             | StdIterator::HashSetDifference

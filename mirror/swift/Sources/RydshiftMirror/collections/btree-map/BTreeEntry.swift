@@ -3,8 +3,8 @@
 public final class BTreeEntry<K, V> {
     let map: BTreeMap<K, V>
     let given: K
-    /// The pair of an occupied entry.
-    let kv: TreeHandle<K, V>?
+    /// The pair of an occupied entry, which a vacant one's `insert_entry` makes.
+    var kv: TreeHandle<K, V>?
     /// Where a vacant entry inserts; nil where the map has no tree yet.
     let edge: TreeHandle<K, V>?
 
@@ -66,6 +66,58 @@ public final class BTreeEntry<K, V> {
     /// `and_modify` of a value that is an object, which a `&mut` of is the object.
     public func andModifyObject(_ modify: (V) throws(Panic) -> Void) throws(Panic) -> BTreeEntry<K, V> {
         if let kv { try modify(kv.value) }
+        return self
+    }
+}
+
+/// The entry of either of `Entry`'s variants: an `OccupiedEntry` and a `VacantEntry` are the
+/// entry itself, which a pattern tells apart.
+extension BTreeEntry {
+    /// Whether the entry holds a pair: `Entry::Occupied`.
+    public var isOccupied: Swift.Bool { kv != nil }
+
+    /// The pair of an occupied entry, which only an occupied entry's methods read.
+    var pair: TreeHandle<K, V> {
+        guard let kv else { preconditionFailure("a vacant entry holds no pair") }
+        return kv
+    }
+
+    /// `OccupiedEntry::get`.
+    public func get() -> V { pair.value }
+
+    /// `OccupiedEntry::get_mut` and `into_mut`.
+    public func getMut() -> MutRef<V> { BTreeMap.place(pair) }
+
+    /// `OccupiedEntry::insert`: the value replaced, given back.
+    public func insert(_ value: V) -> V {
+        let held = pair
+        let previous = held.value
+        held.node.values[held.index] = value
+        return previous
+    }
+
+    /// `OccupiedEntry::remove_entry`: the pair, taken out of the tree.
+    public func removeEntry() -> (K, V) {
+        let removed = map.remove(at: pair)
+        return (removed.key, removed.value)
+    }
+
+    /// `OccupiedEntry::remove`: the value, taken out with its key, which the map drops.
+    public func remove() throws(Panic) -> V {
+        let (key, value) = removeEntry()
+        try map.drops.dropKey(key)
+        return value
+    }
+
+    /// `insert_entry`: a vacant entry inserts `value`; an occupied one holds it in place of its
+    /// value, which the map drops.
+    public func insertEntry(_ value: V) throws(Panic) -> BTreeEntry<K, V> {
+        if kv == nil {
+            kv = map.insert(at: edge, given, value)
+        } else {
+            let replaced = insert(value)
+            try map.drops.dropValue(replaced)
+        }
         return self
     }
 }
