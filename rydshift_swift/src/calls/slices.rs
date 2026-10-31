@@ -3,9 +3,11 @@
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::slice::SliceFunction;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::proof_of;
 use super::sorts::Sorting;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
@@ -143,11 +145,17 @@ impl<'ir> Lowering<'ir, '_> {
                 })
             }
             // A size of zero panics.
-            SliceFunction::Windows => {
+            SliceFunction::Windows | SliceFunction::Chunks => {
                 let slices = slices()?;
                 let values = self.operands(arguments.iter(), out)?;
-                Some(slices.member("windows").call(values).tried())
+                let method = if function == SliceFunction::Windows {
+                    "windows"
+                } else {
+                    "chunks"
+                };
+                Some(slices.member(method).call(values).tried())
             }
+            SliceFunction::Concat => self.slice_concat(call, arguments, element, span, out),
             SliceFunction::Reverse => self.slice_method(arguments, "reverse", span, out),
             SliceFunction::Swap => Some(self.slice_method(arguments, "swap", span, out)?.tried()),
             SliceFunction::SplitAtMut => Some(
@@ -160,8 +168,6 @@ impl<'ir> Lowering<'ir, '_> {
             | SliceFunction::BinarySearchBy
             | SliceFunction::RotateLeft
             | SliceFunction::BinarySearch
-            | SliceFunction::Chunks
-            | SliceFunction::Concat
             | SliceFunction::Fill
             | SliceFunction::Repeat
             | SliceFunction::CloneFromSlice
@@ -181,6 +187,59 @@ impl<'ir> Lowering<'ir, '_> {
         }
     }
 
+    /// `[V]::concat()` of a slice whose parts are `part`: text into a `String`, joined by no
+    /// text, and vectors, arrays or slices into a `Vec` of their elements' clones.
+    fn slice_concat(
+        &mut self,
+        call: &'ir Call,
+        arguments: &'ir [Expression],
+        part: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let text = matches!(part, Type::Std(StdType::String, _))
+            || matches!(part, Type::Reference { mutable: false, pointee } if **pointee == Type::Str);
+        if text {
+            let parts = self.one(arguments, span, out)?;
+            return Some(
+                Runtime::Str
+                    .value()
+                    .member("concat")
+                    .call(vec![parts])
+                    .tried(),
+            );
+        }
+        let Some(element) = concatenated_element(part) else {
+            return self
+                .module
+                .unsupported(Some(span), "`concat` of parts of this type");
+        };
+        let clone = proof_of(&call.proofs, StdTrait::Clone).or_else(|| {
+            call.proofs
+                .iter()
+                .find_map(|proof| proof_of(&proof.nested, StdTrait::Clone))
+        });
+        let Some(clone) = clone else {
+            self.module
+                .error(span, "rydshift: `concat` without the `Clone` it clones by");
+            return None;
+        };
+        let witness = self.module.witness_type(clone, span)?;
+        let dropping = self.glue_drop(element, span)?;
+        let slices = Runtime::Slices.ty(vec![self.ty(part, span)?]);
+        let mut handed = vec![
+            self.one(arguments, span, out)?,
+            SwiftExpression::Metatype(witness),
+        ];
+        handed.extend(dropping);
+        Some(
+            SwiftExpression::TypeName(slices)
+                .member("concat")
+                .call(handed)
+                .tried(),
+        )
+    }
+
     /// The method `name` of the slice `arguments` begin with, handed the rest of them.
     fn slice_method(
         &mut self,
@@ -197,4 +256,24 @@ impl<'ir> Lowering<'ir, '_> {
         };
         Some(slice.member(name).call(values.collect()))
     }
+}
+
+/// The elements of a part a slice of it is concatenated into a `Vec` from: a vector, an array or
+/// a shared slice.
+fn concatenated_element(part: &Type) -> Option<&Type> {
+    if let Type::Std(StdType::Vec, arguments) = part {
+        return arguments.first();
+    }
+    if let Type::Array { element, .. } = part {
+        return Some(element.as_ref());
+    }
+    if let Type::Reference {
+        mutable: false,
+        pointee,
+    } = part
+        && let Type::Slice(element) = pointee.as_ref()
+    {
+        return Some(element.as_ref());
+    }
+    None
 }

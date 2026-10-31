@@ -157,6 +157,10 @@ pub(super) fn stepped(ty: &Type) -> bool {
 /// What `ty` yields, where it is an iterator of the standard library's: an adapter, a source, a
 /// slice's or a string's, or a range of integers, which is its own.
 pub(crate) fn yielded(ty: &Type) -> Option<Type> {
+    // A `dyn Iterator` is the runtime's iterator of its items.
+    if let Type::TraitObject(object) = ty {
+        return object.iterator_item().cloned();
+    }
     let Type::Std(std_type, arguments) = ty else {
         return None;
     };
@@ -178,10 +182,15 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
             mutable: false,
             pointee: Box::new(Type::Str),
         }),
-        StdType::Windows => first.map(|element| Type::Reference {
+        StdType::Windows | StdType::Chunks => first.map(|element| Type::Reference {
             mutable: false,
             pointee: Box::new(Type::Slice(Box::new(element.clone()))),
         }),
+        StdType::OptionIter => first.map(|payload| Type::Reference {
+            mutable: false,
+            pointee: Box::new(payload.clone()),
+        }),
+        StdType::VecSplice => first.cloned(),
         StdType::Range | StdType::RangeInclusive | StdType::RangeFrom => {
             first.filter(|bound| stepped(bound)).cloned()
         }
@@ -196,7 +205,6 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::Result
         | StdType::String
         | StdType::Vec
-        | StdType::OptionIter
         | StdType::Box
         | StdType::Rc
         | StdType::Weak
@@ -244,8 +252,6 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::Cow
         | StdType::RangeView
         | StdType::Pin
-        | StdType::VecSplice
-        | StdType::Chunks
         | StdType::FmtError
         | StdType::Formatter
         | StdType::DebugStruct

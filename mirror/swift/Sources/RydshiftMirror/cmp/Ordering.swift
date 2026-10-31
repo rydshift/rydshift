@@ -34,6 +34,13 @@ public enum Ordering: Swift.Int8 {
         self == .Equal ? other : self
     }
 
+    /// `Ordering::then_with`: what `other` gives where `self` is `Equal`, which runs only then.
+    @inlinable
+    public func thenWith(_ other: () throws(Panic) -> Ordering) throws(Panic) -> Ordering {
+        if self == .Equal { return try other() }
+        return self
+    }
+
     @inlinable
     public func reverse() -> Ordering {
         switch self {

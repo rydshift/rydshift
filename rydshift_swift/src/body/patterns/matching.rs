@@ -1,14 +1,15 @@
 //! What takes a value apart by a pattern: a `let` with an `else`, a `match`, and an `if let`.
 
-use rydshift_ir::body::{Block, MoveSite};
+use rydshift_ir::body::{Block, MoveSite, UnsupportedMoveKind};
 use rydshift_ir::expression::{Expression, ExpressionKind, MatchArm};
 use rydshift_ir::operator::LogicalOp;
 use rydshift_ir::pattern::{BindingRead, Pattern};
-use rydshift_ir::symbol::{LocalId, SpanId};
+use rydshift_ir::symbol::{LocalId, ScopeId, SpanId};
 use rydshift_ir::types::Type;
 
-use super::{Matched, all, binds_in_place, contains_let, is_local_place, not, writes_through};
+use super::{Matched, binds_in_place, contains_let, is_local_place, not, tested, writes_through};
 use crate::body::{Dest, Lowering};
+use crate::drops::drop_each;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
 
@@ -27,6 +28,26 @@ impl<'ir> Lowering<'ir, '_> {
             body.local(local)
                 .is_some_and(|declared| writes_through(&declared.ty))
         };
+        // What moves out of anything but a local or a temporary would be dropped with it.
+        if self
+            .body
+            .unsupported_move_at(scrutinee.span)
+            .is_some_and(|kind| {
+                matches!(
+                    kind,
+                    UnsupportedMoveKind::Partial(_) | UnsupportedMoveKind::Place
+                )
+            })
+            && self.module.has_glue(&scrutinee.ty, span)?
+        {
+            if matches!(held(scrutinee).kind, ExpressionKind::Temporary { .. }) {
+                return self.taken_from_temporary(span);
+            }
+            return self.module.unsupported(
+                Some(span),
+                "a pattern that moves a part with a destructor out of this place",
+            );
+        }
         if patterns.any(|pattern| binds_in_place(pattern, &writes)) {
             return self.place(scrutinee, out);
         }
@@ -34,27 +55,28 @@ impl<'ir> Lowering<'ir, '_> {
         self.spill_typed(value, &scrutinee.ty, span, out)
     }
 
-    /// `let pattern = initializer else { otherwise };`: the pattern's bindings, once it matched,
-    /// and where it does not, the `else`, which never ends where it began; what it binds with glue
-    /// is given, for what follows to own.
+    /// `let pattern = initializer else { otherwise };`, whose temporaries name `scope`: the
+    /// pattern's bindings, once it matched, and where it does not, the `else`, which never ends
+    /// where it began; what it binds with glue is given, for what follows to own.
     pub(crate) fn destructure(
         &mut self,
         pattern: &'ir Pattern,
         initializer: &'ir Expression,
         otherwise: Option<&'ir Block>,
+        scope: Option<ScopeId>,
         out: &mut Vec<Statement>,
     ) -> Option<Vec<(LocalId, String)>> {
         let span = initializer.span;
-        // What a pattern leaves of a local stays the local's; what it leaves of a temporary
-        // would be dropped as the statement ends, which nothing here does.
-        if !is_local_place(initializer) && self.leaves_glue(pattern, &initializer.ty, span)? {
+        // What a pattern leaves of a local stays the local's, and of a temporary its scope's;
+        // what it leaves of any other value would be dropped as the statement ends.
+        if !keeps_rest(initializer) && self.leaves_glue(pattern, &initializer.ty, span)? {
             return self.taken_from_temporary(span);
         }
         let place = self.matched(initializer, std::iter::once(pattern), span, out)?;
         let mut matched = Matched::default();
         self.pattern(pattern, place, &initializer.ty, span, &mut matched)?;
-        let conditions = std::mem::take(&mut matched.conditions);
-        if !conditions.is_empty() {
+        let mut diverging = Vec::new();
+        if matched.refutable() {
             let Some(otherwise) = otherwise else {
                 self.module.error(
                     span,
@@ -62,7 +84,13 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 return None;
             };
-            let mut diverging = Vec::new();
+            // The `else` runs once the temporaries of the `let` are dropped, those it extends too.
+            let mut leaving = match scope {
+                Some(scope) => self.drops_of(scope)?,
+                None => Vec::new(),
+            };
+            leaving.extend(self.extended_drops());
+            diverging.extend(drop_each(leaving));
             if self
                 .block(otherwise, &Dest::Discard, &mut diverging)
                 .is_some()
@@ -73,12 +101,8 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 return None;
             }
-            out.push(Statement::If {
-                condition: not(all(conditions)),
-                then: diverging,
-                otherwise: None,
-            });
         }
+        tested(&mut matched, &diverging, out);
         let bound = self.bind(matched, span, out)?;
         // The parts it binds move out of the local once it has matched.
         self.mark_moved_parts(MoveSite::Evaluated(span), span, out)?;
@@ -124,18 +148,12 @@ impl<'ir> Lowering<'ir, '_> {
                 arm.body.span,
                 &mut matched,
             )?;
-            let conditions = std::mem::take(&mut matched.conditions);
-            covered = conditions.is_empty() && arm.guard.is_none();
-            if !conditions.is_empty() {
-                arm_statements.push(Statement::If {
-                    condition: not(all(conditions)),
-                    then: vec![Statement::Break(Some(arm_label.clone()))],
-                    otherwise: None,
-                });
-            }
+            covered = !matched.refutable() && arm.guard.is_none();
+            let failed = [Statement::Break(Some(arm_label.clone()))];
+            tested(&mut matched, &failed, &mut arm_statements);
             let bound = self.bind(matched, arm.body.span, &mut arm_statements)?;
             if !bound.is_empty()
-                && !is_local_place(scrutinee)
+                && !keeps_rest(scrutinee)
                 && self.leaves_glue(&arm.pattern, &scrutinee.ty, scrutinee.span)?
             {
                 return self.taken_from_temporary(scrutinee.span);
@@ -220,9 +238,11 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// An `if` whose condition binds: each part of it tested in a block that a part that fails
-    /// leaves for the `else`, in a block the `then` leaves.
+    /// leaves for the `else`, in a block the `then` leaves. The condition's temporaries that name
+    /// `scope` are dropped once `then` ends, or before the `else`.
     pub(crate) fn lower_if_let(
         &mut self,
+        scope: Option<ScopeId>,
         condition: &'ir Expression,
         then: &'ir Expression,
         otherwise: Option<&'ir Expression>,
@@ -230,30 +250,36 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<()> {
         let done = self.label();
-        let tested = self.label();
+        let failed = self.label();
+        self.open_temporaries(scope);
         let mut tests = Vec::new();
-        let mut then_flows = false;
+        let mut entered = None;
         let mut bound = Vec::new();
         if self
-            .test(condition, &tested, &mut bound, &mut tests)
+            .test(condition, &failed, &mut bound, &mut tests)
             .is_some()
         {
             // What the condition binds with glue moves out as `then` is entered, which owns it.
             let span = then.span;
-            let entered = self.owning(bound, span, &mut tests, |lowering, inner| {
+            entered = self.owning(bound, span, &mut tests, |lowering, inner| {
                 lowering.mark_moved_parts(MoveSite::Matched(span), span, inner)?;
                 lowering.lower_into(then, dest, inner)
             });
-            if entered.is_some() {
-                then_flows = true;
-                tests.push(Statement::Break(Some(done.clone())));
-            }
         }
+        let then_drops = self.innermost_drops();
+        let frame = self.close_temporaries(condition.span)?;
+        let then_flows = entered.is_some();
+        if then_flows {
+            tests.extend(drop_each(then_drops?));
+            tests.push(Statement::Break(Some(done.clone())));
+        }
+        let ended = self.frame_drops(&frame)?;
         let mut statements = vec![Statement::Do {
-            label: Some(tested),
+            label: Some(failed),
             body: tests,
             catch: None,
         }];
+        statements.extend(drop_each(ended.clone()));
         let otherwise_flows = match otherwise {
             Some(otherwise) => self.lower_into(otherwise, dest, &mut statements),
             None => self.deliver(
@@ -263,11 +289,12 @@ impl<'ir> Lowering<'ir, '_> {
                 &mut statements,
             ),
         };
-        out.push(Statement::Do {
+        let body = vec![Statement::Do {
             label: Some(done),
             body: statements,
             catch: None,
-        });
+        }];
+        self.guarded_by(&frame, &ended, body, out)?;
         (then_flows || otherwise_flows.is_some()).then_some(())
     }
 
@@ -295,17 +322,14 @@ impl<'ir> Lowering<'ir, '_> {
             let place = self.matched(scrutinee, patterns, condition.span, out)?;
             let mut matched = Matched::default();
             self.pattern(pattern, place, &scrutinee.ty, condition.span, &mut matched)?;
-            let conditions = std::mem::take(&mut matched.conditions);
-            if !conditions.is_empty() {
-                out.push(Statement::If {
-                    condition: not(all(conditions)),
-                    then: vec![Statement::Break(Some(failed.to_owned()))],
-                    otherwise: None,
-                });
-            }
+            tested(
+                &mut matched,
+                &[Statement::Break(Some(failed.to_owned()))],
+                out,
+            );
             let binds = self.bind(matched, condition.span, out)?;
             if !binds.is_empty()
-                && !is_local_place(scrutinee)
+                && !keeps_rest(scrutinee)
                 && self.leaves_glue(pattern, &scrutinee.ty, scrutinee.span)?
             {
                 return self.taken_from_temporary(scrutinee.span);
@@ -330,4 +354,18 @@ impl<'ir> Lowering<'ir, '_> {
             "a pattern that takes apart a temporary with a destructor",
         )
     }
+}
+
+/// The value `scrutinee` holds, past the scope of its temporaries.
+fn held(scrutinee: &Expression) -> &Expression {
+    if let ExpressionKind::Scope { value, .. } = &scrutinee.kind {
+        return value;
+    }
+    scrutinee
+}
+
+/// Whether what a pattern leaves of `scrutinee` is dropped as Rust drops it: by a local, of which
+/// it is a part, or by the scope of a temporary.
+fn keeps_rest(scrutinee: &Expression) -> bool {
+    is_local_place(scrutinee) || matches!(held(scrutinee).kind, ExpressionKind::Temporary { .. })
 }

@@ -4,21 +4,25 @@
 //! the same value, the `fmt` of each supertrait of `std::fmt`'s, and what drops that value where
 //! the object owns it. Where the vtable holds every method, its `Witness` is the impl of the
 //! trait for the trait object, and its `Display` or `Debug` that of each formatting supertrait.
+//! A trait object of a trait of the standard library's is the runtime's (`standard.rs`).
 
 mod calls;
 mod counted;
 mod declaration;
+pub(crate) mod errors;
+mod iterators;
 mod made;
 mod shape;
+mod standard;
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::item::Trait;
-use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{AssociatedTypeId, TraitObject, Type};
 
 use self::shape::Formatted;
+use self::standard::Standard;
 use super::Placed;
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
@@ -63,16 +67,24 @@ impl<'ir> SwiftCodegen<'ir> {
         Some(SwiftType::Named { path, arguments })
     }
 
-    /// The Swift type of `object`, a trait object.
+    /// The Swift type of `object`, a trait object: the struct of a trait of the crate's, the
+    /// runtime's iterator of an iterator trait's items, or the runtime's object of another trait
+    /// of the standard library's.
     pub(crate) fn trait_object_type(
         &self,
         object: &TraitObject,
         span: Option<SpanId>,
     ) -> Option<SwiftType> {
-        let TraitId::User(symbol) = object.trait_id else {
-            return self.unsupported(span, "a trait object");
-        };
-        self.object_type_of(symbol, &object.associated, span)
+        match object.trait_id {
+            TraitId::User(symbol) => self.object_type_of(symbol, &object.associated, span),
+            TraitId::Std(_) if let Some(item) = object.iterator_item() => {
+                Some(Runtime::Iter.ty(vec![self.swift_type(item, span)?]))
+            }
+            TraitId::Std(std_trait) => match Standard::of(std_trait) {
+                Some(standard) => Some(standard.runtime().ty(Vec::new())),
+                None => self.unsupported(span, "a trait object"),
+            },
+        }
     }
 
     /// The witness of an impl for a trait object that `proof` proves by the object's vtable: the
@@ -98,11 +110,25 @@ impl<'ir> SwiftCodegen<'ir> {
                         .member(WITNESS, Vec::new()),
                 )
             }
-            // A `dyn Debug` is the runtime's, which is its own `Debug`.
-            (
-                TraitId::Std(StdTrait::Fmt(FmtTrait::Debug)),
-                TraitId::Std(StdTrait::Fmt(FmtTrait::Debug)),
-            ) => Some(Runtime::DynDebug.ty(Vec::new()).member("Debug", Vec::new())),
+            // A `dyn Error` is its own `Error`.
+            (TraitId::Std(StdTrait::Error), TraitId::Std(StdTrait::Error))
+                if supertraits.is_empty() =>
+            {
+                Some(Runtime::DynError.ty(Vec::new()).member("Error", Vec::new()))
+            }
+            // An object of the runtime's is its own `Display` or `Debug`, where it has it.
+            (TraitId::Std(_), TraitId::Std(owner))
+                if let Some(formatted) = Formatted::of(proof.trait_ref.trait_id)
+                    && let Some(standard) = Standard::of(owner)
+                    && standard.formats().contains(&formatted) =>
+            {
+                Some(
+                    standard
+                        .runtime()
+                        .ty(Vec::new())
+                        .member(formatted.witness(), Vec::new()),
+                )
+            }
             (TraitId::Std(_), TraitId::User(owner))
                 if let Some(formatted) = Formatted::of(proof.trait_ref.trait_id) =>
             {

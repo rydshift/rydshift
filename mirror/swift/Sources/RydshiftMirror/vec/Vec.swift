@@ -178,7 +178,7 @@ public final class Vec<T> {
     /// where they are equal, as `dedup_by` compares.
     public func dedup<Equal: PartialEqWitness>(_ equal: Equal.Type) throws(Panic)
     where Equal.Value == T, Equal.Other == T {
-        try dedupBy { (current: T, previous: T) throws(Panic) in try Equal.eq(current, previous) }
+        try dedupByValue { (current: T, previous: T) throws(Panic) in try Equal.eq(current, previous) }
     }
 
     /// `Vec::dedup_by_key`: the key of each element, then of the last one kept, compared by `eq`.
@@ -186,15 +186,16 @@ public final class Vec<T> {
     public func dedupByKey<K, Equal: PartialEqWitness>(
         _ key: (MutRef<T>) throws(Panic) -> K, _ equal: Equal.Type
     ) throws(Panic) where Equal.Value == K, Equal.Other == K {
-        try dedupPlaces { (current: MutRef<T>, previous: MutRef<T>) throws(Panic) in
+        try dedupBy { (current: MutRef<T>, previous: MutRef<T>) throws(Panic) in
             let currentKey = try key(current)
             return try Equal.eq(currentKey, try key(previous))
         }
     }
 
-    /// `dedup_by` of values, where a reference to one is the value.
-    func dedupBy(_ sameBucket: (T, T) throws(Panic) -> Swift.Bool) throws(Panic) {
-        try dedupPlaces { (current: MutRef<T>, previous: MutRef<T>) throws(Panic) in
+    /// `dedup_by` of objects of the runtime's, or of values compared as they are, where a
+    /// `&mut` of one is the object.
+    public func dedupByValue(_ sameBucket: (T, T) throws(Panic) -> Swift.Bool) throws(Panic) {
+        try dedupBy { (current: MutRef<T>, previous: MutRef<T>) throws(Panic) in
             try sameBucket(current.value, previous.value)
         }
     }
@@ -202,7 +203,7 @@ public final class Vec<T> {
     /// `Vec::dedup_by`: each element, and the last one kept before it, handed to `sameBucket` as
     /// references to their places, and the first removed where it says so. A panic of
     /// `sameBucket` leaves the element it was handed and those after it, behind those kept.
-    func dedupPlaces(_ sameBucket: (MutRef<T>, MutRef<T>) throws(Panic) -> Swift.Bool) throws(Panic) {
+    public func dedupBy(_ sameBucket: (MutRef<T>, MutRef<T>) throws(Panic) -> Swift.Bool) throws(Panic) {
         guard elements.count > 1 else { return }
         var written = 1
         var read = 1
@@ -218,6 +219,27 @@ public final class Vec<T> {
             }
             read += 1
         }
+    }
+
+    /// `Vec::swap_remove`: the element at `index`, the last one moved into its place.
+    public func swapRemove(_ index: Swift.UInt) throws(Panic) -> T {
+        guard index < len else {
+            try Panics.raise("swap_remove index (is \(index)) should be < len (is \(len))")
+        }
+        let position = Swift.Int(index)
+        elements.swapAt(position, elements.count - 1)
+        return elements.removeLast()
+    }
+
+    /// `Vec::split_off`: the elements from `at` on, as a vector of their own.
+    public func splitOff(_ at: Swift.UInt) throws(Panic) -> Vec<T> {
+        guard at <= len else {
+            try Panics.raise("`at` split index (is \(at)) should be <= len (is \(len))")
+        }
+        let position = Swift.Int(at)
+        let rest = Vec(elements: Array(elements[position...]))
+        elements.removeSubrange(position...)
+        return rest
     }
 
     /// `Vec::truncate`.

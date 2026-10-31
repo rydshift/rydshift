@@ -31,6 +31,11 @@ public final class RustString {
         self.init(bytes: Array(text.bytes))
     }
 
+    /// `String::from` of a `char`: its UTF-8.
+    public convenience init(char character: Unicode.Scalar) {
+        self.init(bytes: Char.utf8(character))
+    }
+
     /// `as_str`, and `Deref`: the text, borrowed.
     public var str: Str {
         Str(bytes: bytes[...])

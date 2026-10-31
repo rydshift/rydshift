@@ -5,6 +5,7 @@ use rydshift_ir::body::MoveSite;
 use rydshift_ir::constructor::{StdConstructor, TaggedVariant};
 use rydshift_ir::expression::{Expression, ExpressionKind, StdField};
 use rydshift_ir::pattern::Pattern;
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -71,6 +72,17 @@ impl<'ir> Lowering<'ir, '_> {
             StdConstructor::ResultErr => case("err", values, self),
             StdConstructor::Tagged(TaggedVariant::PollReady) => case("ready", values, self),
             StdConstructor::Tagged(TaggedVariant::PollPending) => case("pending", values, self),
+            // A `Cow` of `str` is its text: a borrowed one a string of what it borrows.
+            StdConstructor::Tagged(TaggedVariant::CowBorrowed)
+                if matches!(ty, Type::Std(StdType::String, _)) =>
+            {
+                Some(Runtime::RustString.value().call(values))
+            }
+            StdConstructor::Tagged(TaggedVariant::CowOwned)
+                if matches!(ty, Type::Std(StdType::String, _)) =>
+            {
+                values.into_iter().next()
+            }
             // A bound and a `Cow` are the runtime's enums, whose cases are Rust's variants.
             StdConstructor::Tagged(
                 variant @ (TaggedVariant::BoundIncluded

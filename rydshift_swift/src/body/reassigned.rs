@@ -10,7 +10,7 @@ use rydshift_ir::symbol::{LocalId, SpanId};
 use super::Lowering;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::throws::may_throw;
-use crate::swift::{Catch, Expression as SwiftExpression, Literal, Statement};
+use crate::swift::{Catch, Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
 
 /// The local a place is in, and the path of the part of it the place is: `None` for a place
 /// behind a reference or in a collection.
@@ -75,7 +75,14 @@ impl<'ir> Lowering<'ir, '_> {
             )?);
             return Some(());
         }
-        let place = self.place(target, out)?;
+        // The value is made before its place; a panic as the place is found drops it.
+        let value = if self.settled(&value) {
+            value
+        } else {
+            self.spill(value, out)
+        };
+        let mut placing = Vec::new();
+        let place = self.place(target, &mut placing)?;
         let (dropped, written) = match local_path(target) {
             Some((local, mut path)) => {
                 let mut dropped =
@@ -101,15 +108,26 @@ impl<'ir> Lowering<'ir, '_> {
                 Vec::new(),
             ),
         };
+        // A local declared without its value is given one whole as the optional that holds it.
+        let unset = if let ExpressionKind::Local(local) = &target.kind {
+            self.locals
+                .get(local)
+                .filter(|name| self.unset.contains(*name))
+                .map(|name| SwiftExpression::Name(name.clone()))
+        } else {
+            None
+        };
+        let destination = unset.unwrap_or(place);
         let write: Vec<Statement> = std::iter::once(Statement::Assign {
-            target: place,
-            value,
+            target: destination,
+            value: value.clone(),
         })
         .chain(written)
         .collect();
+        let mut assigned = Vec::new();
         if may_throw(&dropped) {
             let panic = self.fresh("panic");
-            out.push(Statement::Do {
+            assigned.push(Statement::Do {
                 label: None,
                 body: dropped,
                 catch: Some(Catch {
@@ -125,9 +143,58 @@ impl<'ir> Lowering<'ir, '_> {
                 }),
             });
         } else {
-            out.extend(dropped);
+            assigned.extend(dropped);
         }
-        out.extend(write);
+        assigned.extend(write);
+        if !may_throw(&placing) {
+            out.extend(placing);
+            out.extend(assigned);
+            return Some(());
+        }
+        // Until the value is written, a panic drops it: once its place is found it is written
+        // whatever the old value's drop does.
+        let held = self.fresh("held");
+        let panic = self.fresh("panic");
+        out.push(Statement::Var {
+            name: held.clone(),
+            ty: Some(SwiftType::named("Swift", &["Bool"])),
+            value: Some(SwiftExpression::Literal(Literal::Bool(true))),
+        });
+        let dropped_value = self.module.drop_value(&target.ty, value, span)?;
+        out.push(Statement::Do {
+            label: None,
+            body: placing
+                .into_iter()
+                .chain(std::iter::once(Statement::Assign {
+                    target: SwiftExpression::name(&held),
+                    value: SwiftExpression::Literal(Literal::Bool(false)),
+                }))
+                .chain(assigned)
+                .collect(),
+            catch: Some(Catch {
+                name: panic.clone(),
+                thrown: panic_type(),
+                body: vec![
+                    Statement::Expression(Runtime::Panics.value().member("unwinding").call(vec![
+                        SwiftExpression::Name(panic.clone()),
+                        SwiftExpression::Closure {
+                            params: Vec::new(),
+                            throws: Some(panic_type()),
+                            output: SwiftType::unit(),
+                            body: vec![Statement::If {
+                                condition: Runtime::Live
+                                    .value()
+                                    .member("holds")
+                                    .call(vec![SwiftExpression::name(&held)]),
+                                then: dropped_value,
+                                otherwise: None,
+                            }],
+                        },
+                    ])),
+                    Statement::Throw(SwiftExpression::Name(panic)),
+                ],
+            }),
+        });
         Some(())
     }
 

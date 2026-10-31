@@ -8,6 +8,7 @@
 mod adts;
 mod arrays;
 mod blocks;
+mod branches;
 mod casts;
 mod closures;
 mod coercions;
@@ -22,12 +23,14 @@ pub(crate) mod patterns;
 mod reassigned;
 pub(crate) mod references;
 mod resume;
+mod returns;
 mod suspend;
 mod temporaries;
 
 use std::collections::{BTreeMap, BTreeSet};
 
 use rydshift_ir::body::{Body, PartStep};
+use rydshift_ir::pattern::AlternativesId;
 use rydshift_ir::symbol::{LocalId, SpanId, SymbolId, TargetId};
 use rydshift_ir::types::Type;
 
@@ -87,6 +90,15 @@ pub(crate) struct Lowering<'ir, 'module> {
     part_flags: BTreeMap<(LocalId, Vec<PartStep>), String>,
     /// The scopes open where lowering is, each with the temporaries with glue made in it.
     temporaries: Vec<temporaries::TemporaryScopeFrame>,
+    /// The scope of each `let` being lowered, which owns what it extends to the rest of its
+    /// block, by its place among `drops`: the innermost last.
+    letting: Vec<usize>,
+    /// The Swift names of the locals with glue declared without their value: optionals until
+    /// they are given one, each read unwrapped.
+    unset: BTreeSet<String>,
+    /// Whether each alternative of each or-pattern matched holds, in order: the first that holds
+    /// is the one that matched, which says what moved out through it.
+    alternatives: BTreeMap<AlternativesId, Vec<SwiftExpression>>,
 }
 
 impl<'ir, 'module> Lowering<'ir, 'module> {
@@ -106,6 +118,9 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             depth: 0,
             part_flags: BTreeMap::new(),
             temporaries: Vec::new(),
+            letting: Vec::new(),
+            unset: BTreeSet::new(),
+            alternatives: BTreeMap::new(),
         }
     }
 
@@ -239,6 +254,15 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             );
         }
         name
+    }
+
+    /// How the local the Swift name `name` holds is read: unwrapped, where it was declared
+    /// without its value.
+    pub(crate) fn local_read(&self, name: String) -> SwiftExpression {
+        if self.unset.contains(&name) {
+            return SwiftExpression::Forced(Box::new(SwiftExpression::Name(name)));
+        }
+        SwiftExpression::Name(name)
     }
 
     /// The Swift type of `ty`, reported at `span` when it has none.

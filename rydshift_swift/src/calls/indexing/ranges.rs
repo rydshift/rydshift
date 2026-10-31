@@ -3,6 +3,7 @@
 //! change, the runtime's `MutSlice` of the elements in their place.
 
 use rydshift_ir::call::CallItem;
+use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::constructor::{StdConstructor, TaggedVariant};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::std_item::range::RangeFunction;
@@ -105,6 +106,15 @@ impl<'ir> Range<'ir> {
             return Range::of(value);
         }
         if let Some(range) = Range::written(index) {
+            return Some(range);
+        }
+        // A pair of bounds made a range view indexes as the pair does: the view gives its ends.
+        if let ExpressionKind::Coerce {
+            kind: CoercionKind::RangeBounds { .. },
+            operand,
+        } = &index.kind
+            && let Some(range @ Range::Bounded(..)) = Range::of(operand)
+        {
             return Some(range);
         }
         if let Type::Std(StdType::Range, arguments) = &index.ty

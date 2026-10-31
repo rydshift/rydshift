@@ -81,7 +81,13 @@ impl<'ir> Lowering<'ir, '_> {
                 .call(vec![operand()?]),
             FutureFunction::PollIsReady => operand()?.member("isReady"),
             FutureFunction::PollIsPending => operand()?.member("isPending"),
-            FutureFunction::PollMap | FutureFunction::PollMapOk | FutureFunction::PollMapErr => {
+            // What is ready is mapped; what is pending stays so.
+            FutureFunction::PollMap => {
+                self.refuse_owning(arguments, span)?;
+                let (poll, mapper) = (operand()?, operand()?);
+                poll.member("map").call(vec![mapper]).tried()
+            }
+            FutureFunction::PollMapOk | FutureFunction::PollMapErr => {
                 return self.module.unsupported(
                     Some(span),
                     &format!("the standard library's `{function:?}`"),

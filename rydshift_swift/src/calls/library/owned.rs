@@ -11,7 +11,7 @@ use super::proved;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Type as SwiftType};
+use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
 impl<'ir> Lowering<'ir, '_> {
     /// The `Cow` a method of it is called on, its first argument, and the type that owns what it
@@ -58,6 +58,41 @@ impl<'ir> Lowering<'ir, '_> {
         )];
         handed.extend(self.glue_drop(owned, span)?);
         Some(handed)
+    }
+}
+
+impl<'ir> Lowering<'ir, '_> {
+    /// `Deref::deref` of a `Cow`: what it borrows, or the borrow of what it owns, by the
+    /// `ToOwned` of what it borrows, which its impl's proof is handed.
+    pub(in crate::calls) fn cow_deref(
+        &mut self,
+        call: &'ir Call,
+        arguments: &'ir [Expression],
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        self.cow_parts(arguments, span)?;
+        let owning = proved(call, StdTrait::ToOwned).or_else(|| {
+            call.proofs.iter().find_map(|proof| {
+                proof
+                    .nested
+                    .iter()
+                    .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::ToOwned))
+            })
+        });
+        let Some(owning) = owning else {
+            self.module.error(
+                span,
+                "rydshift: a method of `Cow` without the `ToOwned` it owns by",
+            );
+            return None;
+        };
+        let witness = self.module.owned_witness(owning, span)?;
+        let cow = self.one(arguments, span, out)?;
+        Some(
+            cow.member("deref")
+                .call(vec![SwiftExpression::Metatype(witness)]),
+        )
     }
 }
 

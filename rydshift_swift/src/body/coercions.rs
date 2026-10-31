@@ -3,21 +3,35 @@
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, TryType};
-use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::Lowering;
+use crate::items::objects::errors::boxes_error;
 use crate::items::objects::object_behind;
 use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Literal, Statement};
+use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
 use crate::types::runtime_future_output;
 
 /// Whether `proof` is of `From<T> for T`, which gives its value back.
 fn identity(proof: &Proof) -> bool {
     matches!(proof.source, ProofSource::Standard)
         && proof.trait_ref.arguments.first() == Some(&proof.trait_ref.self_ty)
+}
+
+/// How `?` converts the error it returns.
+enum Converted<'proof> {
+    /// It returns the error as it is.
+    Kept,
+    /// By the `From::from` of the crate's impl, of this witness.
+    Witness(SwiftType),
+    /// Into a `Box<dyn Error>`, from the error type `source`, by the standard library's `From`,
+    /// whose proof is `proof`.
+    BoxedError {
+        source: &'proof Type,
+        proof: &'proof Proof,
+    },
 }
 
 impl<'ir> Lowering<'ir, '_> {
@@ -31,28 +45,23 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         match kind {
             CoercionKind::TraitObject {
-                trait_id: TraitId::Std(StdTrait::Fmt(FmtTrait::Debug)),
-                proof,
-                ..
-            } => {
-                let witness = self.witness(proof, span)?;
-                let value = self.value(operand, out)?;
-                let ty = &proof.trait_ref.self_ty;
-                self.written_by(Runtime::DynDebug, &witness, value, ty, span, out)
-            }
-            CoercionKind::TraitObject {
                 trait_id: TraitId::Std(StdTrait::Future),
                 proof,
                 ..
             } => self.future_object(operand, proof, ty, span, out),
             CoercionKind::TraitObject {
-                trait_id: TraitId::User(_),
+                trait_id:
+                    TraitId::Std(
+                        StdTrait::Iterator
+                        | StdTrait::DoubleEndedIterator
+                        | StdTrait::ExactSizeIterator,
+                    ),
                 proof,
-                owned,
-            } => self.trait_object(operand, proof, owned.as_ref(), ty, span, out),
-            CoercionKind::TraitObject { .. } => self
-                .module
-                .unsupported(Some(span), "a trait object of this trait"),
+                ..
+            } => self.iterator_object(operand, proof, ty, span, out),
+            CoercionKind::TraitObject { proof, owned, .. } => {
+                self.trait_object(operand, proof, owned.as_ref(), ty, span, out)
+            }
             CoercionKind::TraitObjectUpcast { proof } => {
                 self.upcast_object(operand, proof, ty, span, out)
             }
@@ -213,18 +222,26 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        // The error is converted by `From::from` of the impl the proof selects: the crate's.
+        // The error is converted by `From::from` of the impl the proof selects: the crate's, or
+        // the standard library's that boxes an error or text as a `dyn Error`.
         let converted = match conversion {
-            Some(proof) if identity(proof) => None,
-            Some(proof) if matches!(proof.source, ProofSource::Local(_)) => Some(
-                SwiftExpression::TypeName(self.module.witness_type(proof, span)?),
-            ),
+            Some(proof) if identity(proof) => Converted::Kept,
+            Some(proof) if matches!(proof.source, ProofSource::Local(_)) => {
+                Converted::Witness(self.module.witness_type(proof, span)?)
+            }
+            Some(proof)
+                if matches!(proof.source, ProofSource::Standard)
+                    && boxes_error(&proof.trait_ref.self_ty)
+                    && let Some(source) = proof.trait_ref.arguments.first() =>
+            {
+                Converted::BoxedError { source, proof }
+            }
             Some(_) => {
                 return self
                     .module
                     .unsupported(Some(span), "`?` that converts the error");
             }
-            None => None,
+            None => Converted::Kept,
         };
         let value = self.value(operand, out)?;
         let tried = self.spill_typed(value, &operand.ty, span, out)?;
@@ -233,8 +250,18 @@ impl<'ir> Lowering<'ir, '_> {
                 let mut then = Vec::new();
                 let failure = tried.clone().member("errValue");
                 let failure = match converted {
-                    Some(witness) => witness.member("from").call(vec![failure]).tried(),
-                    None => failure,
+                    Converted::Kept => failure,
+                    Converted::Witness(witness) => SwiftExpression::TypeName(witness)
+                        .member("from")
+                        .call(vec![failure])
+                        .tried(),
+                    Converted::BoxedError { source, proof } => self.boxed_error(
+                        failure,
+                        source,
+                        std::slice::from_ref(proof),
+                        span,
+                        &mut then,
+                    )?,
                 };
                 self.returning_settled(
                     SwiftExpression::Implicit("err".to_owned()).call(vec![failure]),

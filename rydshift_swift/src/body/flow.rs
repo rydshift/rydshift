@@ -24,13 +24,11 @@ impl<'ir> Lowering<'ir, '_> {
             ExpressionKind::Block(block) => self.block(block, dest, out),
             ExpressionKind::Scope { scope, value } => self.scoped(*scope, value, dest, out),
             ExpressionKind::If {
+                scope,
                 condition,
                 then,
                 otherwise,
-                ..
-            } if super::patterns::contains_let(condition) => {
-                self.lower_if_let(condition, then, otherwise.as_deref(), dest, out)
-            }
+            } => self.lower_if(*scope, condition, then, otherwise.as_deref(), dest, out),
             ExpressionKind::Match { scrutinee, arms } => {
                 self.lower_match(scrutinee, arms, dest, out)
             }
@@ -43,32 +41,6 @@ impl<'ir> Lowering<'ir, '_> {
             } => {
                 self.for_loop(*id, item, iterable, body, iterator.as_ref(), out)?;
                 self.deliver(SwiftExpression::Tuple(Vec::new()), &Type::Unit, dest, out)
-            }
-            ExpressionKind::If {
-                condition,
-                then,
-                otherwise,
-                ..
-            } => {
-                let condition = self.value(condition, out)?;
-                let mut then_statements = Vec::new();
-                let then_flows = self.lower_into(then, dest, &mut then_statements);
-                let mut otherwise_statements = Vec::new();
-                let otherwise_flows = match otherwise {
-                    Some(otherwise) => self.lower_into(otherwise, dest, &mut otherwise_statements),
-                    None => self.deliver(
-                        SwiftExpression::Tuple(Vec::new()),
-                        &Type::Unit,
-                        dest,
-                        &mut otherwise_statements,
-                    ),
-                };
-                out.push(Statement::If {
-                    condition,
-                    then: then_statements,
-                    otherwise: (!otherwise_statements.is_empty()).then_some(otherwise_statements),
-                });
-                then_flows.or(otherwise_flows)
             }
             ExpressionKind::Loop { id, body, .. } => {
                 let label = self.label();
@@ -170,7 +142,7 @@ impl<'ir> Lowering<'ir, '_> {
                 let value = if self.settled(&value) {
                     value
                 } else {
-                    self.spill(value, out)
+                    self.spill_typed(value, &target.ty, span, out)?
                 };
                 if self.module.has_glue(&target.ty, span)? {
                     self.assign_dropping(target, value, span, out)?;
@@ -334,7 +306,7 @@ impl<'ir> Lowering<'ir, '_> {
             return Some(SwiftExpression::Name(name));
         }
         match expression.place_step() {
-            Some(PlaceStep::Local(local)) => self.local(local, span).map(SwiftExpression::Name),
+            Some(PlaceStep::Local(local)) => Some(self.local_read(self.local(local, span)?)),
             Some(PlaceStep::Field(base)) => {
                 if let ExpressionKind::TupleField { index, .. } = &expression.kind {
                     let single = single(&base.ty);

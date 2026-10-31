@@ -1,6 +1,7 @@
 //! Patterns, matched against a place: what has to hold for one to match, and what it binds.
 
 mod alternatives;
+mod derefs;
 mod left;
 mod matching;
 mod slices;
@@ -16,27 +17,62 @@ use super::adts::VariantOf;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement};
 use crate::types::changed_in_place;
 use alternatives::Alternative;
+use derefs::DerefCall;
 use slices::Sliced;
 
 /// What matching a pattern asks of the place it is matched against, and binds once it holds.
 #[derive(Default)]
 pub(crate) struct Matched {
-    /// Each holds when the pattern matches; none reads anything but the place.
+    /// What is tested before each deref the pattern runs, with the deref, in the order they run.
+    stages: Vec<Stage>,
+    /// Each holds when the pattern matches; none reads anything but the place and what the
+    /// derefs before gave.
     conditions: Vec<SwiftExpression>,
     /// Each local the pattern binds, with what it binds it to.
     bindings: Vec<(LocalId, SwiftExpression)>,
 }
 
+/// The conditions tested before a deref of a deref pattern, and the deref, which runs once they
+/// hold.
+struct Stage {
+    conditions: Vec<SwiftExpression>,
+    derefed: Vec<Statement>,
+}
+
 impl Matched {
     /// Whether the pattern asks anything of the value, so that it may not match.
     pub(crate) fn refutable(&self) -> bool {
-        !self.conditions.is_empty()
+        !self.conditions.is_empty() || self.stages.iter().any(|stage| !stage.conditions.is_empty())
     }
 
     /// Asks that `condition` holds.
     pub(crate) fn condition(&mut self, condition: SwiftExpression) {
         self.conditions.push(condition);
     }
+
+    /// Whether matching reads the place: it tests or binds it.
+    fn reads(&self) -> bool {
+        !self.stages.is_empty() || !self.conditions.is_empty() || !self.bindings.is_empty()
+    }
+}
+
+/// What tests `matched`, each test that fails running `failed`, and each deref once the tests
+/// before it hold, which leaves its bindings to bind.
+pub(crate) fn tested(matched: &mut Matched, failed: &[Statement], out: &mut Vec<Statement>) {
+    let test = |conditions: Vec<SwiftExpression>, out: &mut Vec<Statement>| {
+        if !conditions.is_empty() {
+            out.push(Statement::If {
+                condition: not(all(conditions)),
+                then: failed.to_vec(),
+                otherwise: None,
+            });
+        }
+    };
+    for stage in std::mem::take(&mut matched.stages) {
+        test(stage.conditions, out);
+        out.extend(stage.derefed);
+    }
+    test(std::mem::take(&mut matched.conditions), out);
 }
 
 fn infix(operator: &'static str, lhs: SwiftExpression, rhs: SwiftExpression) -> SwiftExpression {
@@ -128,17 +164,29 @@ impl<'ir> Lowering<'ir, '_> {
                 }
                 Some(())
             }
-            Pattern::Or { alternatives, .. } => {
+            Pattern::Or { id, alternatives } => {
                 let mut each = Vec::new();
                 for alternative in alternatives {
                     let mut inner = Matched::default();
                     self.pattern(alternative, place.clone(), ty, span, &mut inner)?;
+                    if !inner.stages.is_empty() {
+                        return self.module.unsupported(
+                            Some(span),
+                            "a deref pattern in an alternative of an or-pattern",
+                        );
+                    }
                     each.push(Alternative {
                         holds: all(inner.conditions),
                         bindings: inner.bindings,
                     });
                 }
-                self.alternatives_bound(alternatives, &each, span, matched)?;
+                self.alternatives.insert(
+                    *id,
+                    each.iter()
+                        .map(|alternative| alternative.holds.clone())
+                        .collect(),
+                );
+                self.alternatives_bound(&each, span, matched)?;
                 if let Some(any) = each
                     .into_iter()
                     .map(|alternative| alternative.holds)
@@ -226,7 +274,25 @@ impl<'ir> Lowering<'ir, '_> {
                 fields,
                 ty,
             } => self.std_pattern(constructor, fields, ty, place, span, matched),
-            Pattern::DerefCall { .. } => self.module.unsupported(Some(span), "a deref pattern"),
+            Pattern::DerefCall {
+                operand,
+                call,
+                mutability,
+                target,
+                pattern,
+            } => self.deref_call(
+                DerefCall {
+                    operand: *operand,
+                    call,
+                    mutability: *mutability,
+                    target,
+                    pattern,
+                },
+                place,
+                ty,
+                span,
+                matched,
+            ),
         }
     }
 
@@ -358,8 +424,17 @@ pub(crate) fn binds_in_place(pattern: &Pattern, writes: &impl Fn(LocalId) -> boo
             prefix.iter().chain(suffix).any(within)
                 || rest.as_ref().is_some_and(|rest| within(&rest.pattern))
         }
+        // What `deref_mut` gives a reference into is the place it is lent.
+        Pattern::DerefCall {
+            mutability: ReferenceMutability::Mutable,
+            pattern,
+            ..
+        } => within(pattern),
         Pattern::Deref { .. }
-        | Pattern::DerefCall { .. }
+        | Pattern::DerefCall {
+            mutability: ReferenceMutability::Shared,
+            ..
+        }
         | Pattern::Wildcard
         | Pattern::Literal { .. }
         | Pattern::Range { .. } => false,

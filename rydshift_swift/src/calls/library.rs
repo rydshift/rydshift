@@ -3,9 +3,9 @@
 
 use rydshift_ir::call::{Call, Proof, TraitId};
 use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::cell::CellFunction;
 use rydshift_ir::std_item::library::LibraryFunction;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -87,8 +87,44 @@ impl<'ir> Lowering<'ir, '_> {
             LibraryFunction::StrReplacen => {
                 return self.text_search(Searched::Replacen, arguments, span, out);
             }
-            // A borrow of what a result holds is what it holds.
+            // A borrow of what a result holds is what it holds, and a copy of a shared one Swift's
+            // own.
             LibraryFunction::ResultAsRef => return self.one(arguments, span, out),
+            LibraryFunction::ResultCopied => {
+                let shared = matches!(
+                    arguments.first().map(|result| &result.ty),
+                    Some(Type::Std(StdType::Result, parts))
+                        if matches!(parts.first(), Some(Type::Reference { mutable: false, .. }))
+                );
+                if !shared {
+                    return self
+                        .module
+                        .unsupported(Some(span), "`copied` of a result of this type");
+                }
+                return self.one(arguments, span, out);
+            }
+            // Each element mapped in order, by Swift's own `map`; what a panic leaves is dropped
+            // by Rust's guard, which no element here has glue for.
+            LibraryFunction::ArrayMap => {
+                let (
+                    Some(Type::Array { element, .. }),
+                    Type::Array {
+                        element: mapped, ..
+                    },
+                ) = (arguments.first().map(|array| &array.ty), output)
+                else {
+                    return self
+                        .module
+                        .unsupported(Some(span), "`map` of an array of this type");
+                };
+                if self.module.has_glue(element, span)? || self.module.has_glue(mapped, span)? {
+                    return self.module.unsupported(
+                        Some(span),
+                        "`map` of an array whose elements have a destructor",
+                    );
+                }
+                (Called::Method("map"), Panics::May)
+            }
             LibraryFunction::ResultIter => {
                 let result = arguments.first()?;
                 let value = self.one(arguments, span, out)?;
@@ -331,7 +367,6 @@ impl<'ir> Lowering<'ir, '_> {
             | LibraryFunction::ResultUnwrapUnchecked
             | LibraryFunction::ResultUnwrapErrUnchecked
             | LibraryFunction::ResultFlatten
-            | LibraryFunction::ResultCopied
             | LibraryFunction::StringFromUtf8
             | LibraryFunction::StringFromUtf8Lossy
             | LibraryFunction::StrFromUtf8
@@ -363,8 +398,7 @@ impl<'ir> Lowering<'ir, '_> {
             | LibraryFunction::SliceRotateRight
             | LibraryFunction::SliceChunksExact
             | LibraryFunction::SliceSplitFirst
-            | LibraryFunction::SliceSplitLast
-            | LibraryFunction::ArrayMap => {
+            | LibraryFunction::SliceSplitLast => {
                 return self.module.unsupported(
                     Some(span),
                     &format!("the standard library's `{function:?}`"),

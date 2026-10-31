@@ -1,0 +1,75 @@
+//! The witnesses of the standard library's impls of `Any`, a type's identity, and of `Error`.
+
+use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use super::runtime_type;
+use crate::SwiftCodegen;
+use crate::items::objects::errors::sourceless;
+use crate::runtime::Runtime;
+use crate::swift::Type as SwiftType;
+
+impl SwiftCodegen<'_> {
+    /// The witness of the standard library's `Any` of `held`, a type the program names: its
+    /// identity is the text the IR writes of it, which names each type of the program apart, and
+    /// which a caseless enum of the module gives.
+    pub(super) fn any_witness(&self, held: &Type, span: SpanId) -> Option<SwiftType> {
+        Some(runtime_type(
+            Runtime::Identified,
+            vec![
+                self.swift_type(held, Some(span))?,
+                self.type_name_witness(&format!("{held:?}")),
+            ],
+        ))
+    }
+
+    /// The witness of the standard library's `Error` that `proof` selects: a shared reference's,
+    /// which is the impl of what it refers to, or an error of the standard library's with no
+    /// `source`, by the impls of its supertraits.
+    pub(super) fn error_witness(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
+        let held = &proof.trait_ref.self_ty;
+        let unsupported = || {
+            self.unsupported(
+                Some(span),
+                "the standard library's `Error` of this type handed on as a witness",
+            )
+        };
+        if let Type::Reference { mutable: false, .. } = held {
+            let Some(referred) = proof
+                .nested
+                .iter()
+                .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::Error))
+            else {
+                return unsupported();
+            };
+            return self.witness_type(referred, span);
+        }
+        if !sourceless(held) {
+            return unsupported();
+        }
+        let supertrait = |format: FmtTrait| {
+            proof.supertraits.iter().find(|supertrait| {
+                supertrait.trait_ref.trait_id == TraitId::Std(StdTrait::Fmt(format))
+            })
+        };
+        let (Some(debug), Some(display)) =
+            (supertrait(FmtTrait::Debug), supertrait(FmtTrait::Display))
+        else {
+            self.error(
+                span,
+                "rydshift: an impl of `Error` without the proofs of its supertraits",
+            );
+            return None;
+        };
+        Some(runtime_type(
+            Runtime::Sourceless,
+            vec![
+                self.witness_type(debug, span)?,
+                self.witness_type(display, span)?,
+            ],
+        ))
+    }
+}

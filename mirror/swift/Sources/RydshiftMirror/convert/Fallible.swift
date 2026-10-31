@@ -1,0 +1,63 @@
+// The fallible conversion traits as witnesses: an impl of `TryFrom<T>` for `Value` is a type
+// whose `tryFrom` is the impl's, and so is `TryInto`. Each names Rust's parameter of its trait
+// as what it converts from or to, and `Error` as what a value that does not convert gives.
+
+/// `TryFrom<Source>` of `Value`.
+public protocol TryFromWitness {
+    associatedtype Value
+    associatedtype Source
+    associatedtype Error
+    static func tryFrom(_ value: Source) throws(Panic) -> RustResult<Value, Error>
+}
+
+/// `TryInto<Target>` of `Value`.
+public protocol TryIntoWitness {
+    associatedtype Value
+    associatedtype Target
+    associatedtype Error
+    static func tryInto(_ value: Value) throws(Panic) -> RustResult<Target, Error>
+}
+
+/// `impl<T, U: Into<T>> TryFrom<U> for T`: what `U`'s `Into` makes, which never fails.
+public enum TryFromByInto<Converting: IntoWitness>: TryFromWitness {
+    public typealias Value = Converting.Target
+    public typealias Source = Converting.Value
+    public typealias Error = Swift.Never
+
+    public static func tryFrom(_ value: Converting.Value) throws(Panic) -> RustResult<Converting.Target, Swift.Never> {
+        let made = try Converting.into(value)
+        return .ok(made)
+    }
+}
+
+/// `impl<T, U: TryFrom<T>> TryInto<U> for T`: what `U`'s `TryFrom` makes of the value.
+public enum TryIntoByTryFrom<Made: TryFromWitness>: TryIntoWitness {
+    public typealias Value = Made.Source
+    public typealias Target = Made.Value
+    public typealias Error = Made.Error
+
+    public static func tryInto(_ value: Made.Source) throws(Panic) -> RustResult<Made.Value, Made.Error> {
+        try Made.tryFrom(value)
+    }
+}
+
+/// `TryFrom` of an integer for another: the value where it fits, as `Integer.tryFrom` reads it.
+public enum IntegerTryFrom<Source: BinaryInteger, Target: FixedWidthInteger>: TryFromWitness {
+    public typealias Value = Target
+    public typealias Error = TryFromIntError
+
+    public static func tryFrom(_ value: Source) throws(Panic) -> RustResult<Target, TryFromIntError> {
+        Integer<Target>.tryFrom(value)
+    }
+}
+
+/// `TryFrom<u32> for char`: the character of that scalar value, where it is one.
+public enum CharTryFrom: TryFromWitness {
+    public typealias Value = Unicode.Scalar
+    public typealias Source = Swift.UInt32
+    public typealias Error = CharTryFromError
+
+    public static func tryFrom(_ value: Swift.UInt32) throws(Panic) -> RustResult<Unicode.Scalar, CharTryFromError> {
+        Char.tryFrom(value)
+    }
+}

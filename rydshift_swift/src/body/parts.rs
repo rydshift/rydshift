@@ -64,15 +64,19 @@ impl Lowering<'_, '_> {
             else {
                 continue;
             };
-            if !moved.through.is_empty() {
-                return self.module.unsupported(
-                    Some(span),
-                    "a part with a destructor that moves out through one alternative of an or-pattern",
-                );
-            }
-            out.push(Statement::Assign {
+            let cleared = Statement::Assign {
                 target: SwiftExpression::Name(flag),
                 value: SwiftExpression::Literal(Literal::Bool(false)),
+            };
+            if moved.through.is_empty() {
+                out.push(cleared);
+                continue;
+            }
+            // It moved only where the alternatives it moves through are those that matched.
+            out.push(Statement::If {
+                condition: self.chosen_through(&moved.through, span)?,
+                then: vec![cleared],
+                otherwise: None,
             });
         }
         Some(())

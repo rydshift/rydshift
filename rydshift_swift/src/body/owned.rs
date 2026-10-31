@@ -3,7 +3,8 @@
 //! declaration in its scope is a `do`, whose `catch` drops the local as a panic unwinds through
 //! it, and after which it is dropped where the scope ends. A `return`, a `break` or a `continue`
 //! drops each local of the scopes it leaves before it leaves them; a local that may be moved out
-//! of, or left that way, has a flag that says whether it still holds its value.
+//! of, or left that way, or that is declared without its value, has a flag that says whether it
+//! holds its value.
 
 use rydshift_ir::body::MoveSite;
 use rydshift_ir::symbol::{LocalId, SpanId};
@@ -16,11 +17,25 @@ use crate::swift::throws::may_throw;
 use crate::swift::{Catch, Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
 
 /// What a scope owns that has drop glue: a local of the body's, or a value only the translation
-/// holds, such as what a `for` loop iterates, with what drops it.
+/// holds, such as what a `for` loop iterates, with what declares what holds it and what drops it.
 #[derive(Clone)]
 enum Holding {
-    Local { local: LocalId, ty: Type },
-    Value(Vec<Statement>),
+    Local {
+        local: LocalId,
+        ty: Type,
+    },
+    Value {
+        declared: Vec<Statement>,
+        dropped: Vec<Statement>,
+    },
+}
+
+/// Whether what a scope owns holds its value as the scope begins: a local declared without its
+/// value holds none until it is given one.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Initially {
+    Holding,
+    Empty,
 }
 
 /// What one scope of `owning_layers` owns, and the span of the parameter whose pattern moves
@@ -59,6 +74,7 @@ pub(super) struct Owned {
     /// Whether anything reads the flag: a move clears it, and a way out of the scope drops the
     /// local through it.
     flagged: bool,
+    initially: Initially,
 }
 
 /// The locals one scope owns.
@@ -109,12 +125,19 @@ impl<'ir> Lowering<'ir, '_> {
             let parts = self.declare_part_flags(local, &ty, declared_span, out)?;
             self.part_flags.extend(parts);
             let flag = self.fresh(&format!("live_{name}"));
+            // One declared without its value holds it once its flag says so.
+            let initially = if self.unset.contains(&name) {
+                Initially::Empty
+            } else {
+                Initially::Holding
+            };
             owned.push(Owned {
                 holding: Holding::Local { local, ty },
                 name,
                 span: declared_span,
                 flag,
-                flagged: false,
+                flagged: initially == Initially::Empty,
+                initially,
             });
         }
         self.own(owned, span, out, inner)
@@ -162,26 +185,73 @@ impl<'ir> Lowering<'ir, '_> {
         for (name, dropped) in values {
             let flag = self.fresh(&format!("live_{name}"));
             owned.push(Owned {
-                holding: Holding::Value(dropped),
+                holding: Holding::Value {
+                    declared: Vec::new(),
+                    dropped,
+                },
                 name,
                 span,
                 flag,
                 flagged: false,
+                initially: Initially::Holding,
             });
         }
         self.own(owned, span, out, inner)
     }
 
+    /// Hands the scope at `scope`, which `own_scope` opened, a value it owns from here on: held
+    /// in `name`, which `declared` declares before the scope's code, and dropped by `dropped`.
+    pub(super) fn own_extended(
+        &mut self,
+        scope: usize,
+        name: String,
+        declared: Vec<Statement>,
+        dropped: Vec<Statement>,
+        span: SpanId,
+    ) -> Option<()> {
+        let flag = self.fresh(&format!("live_{name}"));
+        let Some(owning) = self.drops.get_mut(scope) else {
+            self.module
+                .error(span, "rydshift: a value handed to a scope that is not open");
+            return None;
+        };
+        owning.owned.push(Owned {
+            holding: Holding::Value { declared, dropped },
+            name,
+            span,
+            flag,
+            flagged: false,
+            initially: Initially::Holding,
+        });
+        Some(())
+    }
+
+    /// The drops of what the innermost `let` being lowered has extended to the rest of its block
+    /// so far, the last made first.
+    pub(super) fn extended_drops(&self) -> Vec<Vec<Statement>> {
+        let extended = self
+            .letting
+            .last()
+            .and_then(|scope| self.drops.get(*scope))
+            .map(|scope| scope.owned.as_slice())
+            .unwrap_or_default();
+        extended
+            .iter()
+            .rev()
+            .filter_map(|owned| match &owned.holding {
+                Holding::Value { dropped, .. } => Some(dropped.clone()),
+                Holding::Local { .. } => None,
+            })
+            .collect()
+    }
+
     /// The drop of what `owned` holds.
     fn holding_drop(&self, owned: &Owned) -> Option<Vec<Statement>> {
         match &owned.holding {
-            Holding::Local { local, ty } => self.local_drop(
-                *local,
-                ty,
-                SwiftExpression::Name(owned.name.clone()),
-                owned.span,
-            ),
-            Holding::Value(dropped) => Some(dropped.clone()),
+            Holding::Local { local, ty } => {
+                self.local_drop(*local, ty, self.local_read(owned.name.clone()), owned.span)
+            }
+            Holding::Value { dropped, .. } => Some(dropped.clone()),
         }
     }
 
@@ -195,6 +265,18 @@ impl<'ir> Lowering<'ir, '_> {
         if owned.is_empty() {
             return inner(self, out);
         }
+        self.own_scope(owned, span, out, inner)
+    }
+
+    /// Lowers `inner` in a scope that owns `owned`, and whatever `own_extended` hands it while
+    /// `inner` is lowered: a scope that ends owning nothing is its code alone.
+    pub(super) fn own_scope(
+        &mut self,
+        owned: Vec<Owned>,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+        inner: impl FnOnce(&mut Self, &mut Vec<Statement>) -> Option<()>,
+    ) -> Option<()> {
         self.drops.push(DropScope { owned });
         let mut body = Vec::new();
         let flows = inner(self, &mut body);
@@ -205,11 +287,22 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
+        if scope.owned.is_empty() {
+            out.extend(body);
+            return flows;
+        }
+        for owned in &scope.owned {
+            if let Holding::Value { declared, .. } = &owned.holding {
+                out.extend(declared.iter().cloned());
+            }
+        }
         for owned in scope.owned.iter().filter(|owned| owned.flagged) {
             out.push(Statement::Var {
                 name: owned.flag.clone(),
                 ty: Some(SwiftType::named("Swift", &["Bool"])),
-                value: Some(SwiftExpression::Literal(Literal::Bool(true))),
+                value: Some(SwiftExpression::Literal(Literal::Bool(
+                    owned.initially == Initially::Holding,
+                ))),
             });
         }
         let mut unwound = Vec::new();
@@ -267,6 +360,7 @@ impl<'ir> Lowering<'ir, '_> {
                     span: owned.span,
                     flag: owned.flag.clone(),
                     flagged: true,
+                    initially: owned.initially,
                 });
             }
             for owned in pending {
@@ -287,27 +381,26 @@ impl<'ir> Lowering<'ir, '_> {
         Some(statements)
     }
 
-    /// The flag that says `local` still holds its value, where it may move out: one a scope owns,
-    /// which is then declared, or one a closure took.
+    /// The flag that says `local` still holds its value, where it may move out or be given its
+    /// value late: one a scope owns, which is then declared, or one a closure took.
     pub(super) fn local_flag(&mut self, local: LocalId) -> Option<String> {
-        if self
+        let moves = self
             .body
             .local(local)
-            .is_none_or(|declared| declared.usage.moves.is_empty())
-        {
-            return None;
-        }
+            .is_some_and(|declared| !declared.usage.moves.is_empty());
         let owned = self
             .drops
             .iter_mut()
             .flat_map(|scope| scope.owned.iter_mut())
             .find(|owned| matches!(owned.holding, Holding::Local { local: held, .. } if held == local));
         match owned {
-            Some(owned) => {
+            Some(owned) if moves || owned.initially == Initially::Empty => {
                 owned.flagged = true;
                 Some(owned.flag.clone())
             }
-            None => self.captured.get(&local).cloned(),
+            Some(_) => None,
+            None if moves => self.captured.get(&local).cloned(),
+            None => None,
         }
     }
 
@@ -342,51 +435,6 @@ impl<'ir> Lowering<'ir, '_> {
                 value: SwiftExpression::Literal(Literal::Bool(false)),
             });
         }
-    }
-
-    /// `return value`, after what the function's scopes own is dropped: the value is computed
-    /// first, as Rust computes it before it drops anything.
-    pub(super) fn returning(
-        &mut self,
-        value: Option<(SwiftExpression, &Type)>,
-        out: &mut Vec<Statement>,
-    ) -> Option<()> {
-        let exits = self.exits(Depth::FUNCTION)?;
-        if exits.is_empty() {
-            out.push(Statement::Return(value.map(|(value, _)| value)));
-            return Some(());
-        }
-        let value = match value {
-            Some((value, ty)) => {
-                let ty = self.module.swift_type(ty, None)?;
-                let result = self.fresh("result");
-                out.push(Statement::Let {
-                    name: result.clone(),
-                    ty: Some(ty),
-                    value: Some(value),
-                });
-                Some(SwiftExpression::Name(result))
-            }
-            None => None,
-        };
-        out.extend(exits);
-        out.push(Statement::Return(value));
-        Some(())
-    }
-}
-
-impl Lowering<'_, '_> {
-    /// `return value`, of a value that reads nothing a scope owns, after what the function's
-    /// scopes own is dropped.
-    pub(super) fn returning_settled(
-        &mut self,
-        value: SwiftExpression,
-        out: &mut Vec<Statement>,
-    ) -> Option<()> {
-        let exits = self.exits(Depth::FUNCTION)?;
-        out.extend(exits);
-        out.push(Statement::Return(Some(value)));
-        Some(())
     }
 }
 

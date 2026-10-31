@@ -6,11 +6,13 @@
 use rydshift_ir::call::TraitId;
 use rydshift_ir::host::HostType;
 use rydshift_ir::host::swift::SwiftHostType;
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, Captures, Type};
 
 use crate::SwiftCodegen;
+use crate::generics::callable;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::throws::may_throw;
 use crate::swift::{Catch, Expression, Statement, Type as SwiftType};
@@ -112,9 +114,7 @@ impl SwiftCodegen<'_> {
             // A `dyn Future` drops what its future holds, and a trait object of the crate's the
             // value it was made of.
             Type::TraitObject(object) => {
-                if runtime_future_output(ty).is_some()
-                    || matches!(object.trait_id, TraitId::User(_))
-                {
+                if runtime_future_output(ty).is_some() || object_holds(object.trait_id) {
                     Glue::Runs
                 } else {
                     Glue::Nothing
@@ -236,7 +236,7 @@ impl SwiftCodegen<'_> {
                 value.member("drop").call(Vec::new()).tried(),
             )],
             // A trait object of the crate's runs the glue it was made with.
-            Type::TraitObject(object) if matches!(object.trait_id, TraitId::User(_)) => {
+            Type::TraitObject(object) if object_holds(object.trait_id) => {
                 vec![Statement::Expression(
                     value.member("drop").call(Vec::new()).tried(),
                 )]
@@ -373,4 +373,11 @@ pub(crate) fn drop_each(drops: Vec<Vec<Statement>>) -> Vec<Statement> {
         });
     }
     statements
+}
+
+/// Whether a trait object of `trait_id` drops the value it was made of: one of the crate's, or the
+/// runtime's of a standard trait, but a `dyn Debug`, which never holds one with glue, and a
+/// closure's, whose drop is its own (`body/closures.rs`).
+fn object_holds(trait_id: TraitId) -> bool {
+    trait_id != TraitId::Std(StdTrait::Fmt(FmtTrait::Debug)) && !callable(trait_id)
 }

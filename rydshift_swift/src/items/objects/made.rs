@@ -11,6 +11,7 @@ use super::counted::counted_of;
 use super::declaration::Signature;
 use super::object_behind;
 use super::shape::{Formatted, ObjectMethod, Receiver};
+use super::standard::Principal;
 use crate::body::Lowering;
 use crate::body::references::mut_ref;
 use crate::runtime::{Runtime, panic_type};
@@ -47,6 +48,16 @@ pub(super) struct Made<'made> {
     pub(super) pointer: Pointer,
     pub(super) held: SwiftExpression,
     pub(super) glue: SwiftExpression,
+}
+
+/// What a trait object is made of: `value`, of `pointer_type`, the pointer to a value of
+/// `concrete`, which the object owns, as `owned`, where the pointer is a box.
+pub(super) struct Making<'ty> {
+    pub(super) pointer: Pointer,
+    pub(super) pointer_type: &'ty Type,
+    pub(super) concrete: &'ty Type,
+    pub(super) owned: Option<&'ty Type>,
+    pub(super) value: SwiftExpression,
 }
 
 /// The pointer `source` and `target` both are, with what `source` points to, where `target`
@@ -110,9 +121,9 @@ fn unwritten(target: SwiftExpression, ty: SwiftType) -> SwiftExpression {
 }
 
 impl<'ir> Lowering<'ir, '_> {
-    /// `operand`, a box of, a reference to or an `Rc` of a value whose impl of a trait of the
-    /// crate's `proof` selects, as a trait object of the trait behind the same pointer. A box's
-    /// object drops the value as it drops; `owned` is the value's type.
+    /// `operand`, a box of, a reference to or an `Rc` of a value whose impl of the trait of a
+    /// trait object `proof` selects, as the trait object behind the same pointer. A box's object
+    /// drops the value as it drops; `owned` is the value's type.
     pub(crate) fn trait_object(
         &mut self,
         operand: &'ir Expression,
@@ -122,16 +133,15 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let TraitId::User(symbol) = proof.trait_ref.trait_id else {
+        let Some(principal) = Principal::of(proof.trait_ref.trait_id) else {
             return self
                 .module
                 .unsupported(Some(span), "a trait object of this trait");
         };
         if let Some(counted) = counted_of(&operand.ty, ty) {
             let source = self.value(operand, out)?;
-            return self.counted_object(symbol, source, proof, &counted, owned, span);
+            return self.counted_object(principal, source, proof, &counted, owned, span);
         }
-        let fixed = object_behind(ty).map_or(&[][..], |object| object.associated.as_slice());
         let Some((pointer, concrete)) = pointer_of(&operand.ty, ty) else {
             return self.module.unsupported(
                 Some(span),
@@ -143,14 +153,47 @@ impl<'ir> Lowering<'ir, '_> {
                 .module
                 .unsupported(Some(span), "a trait object of a boxed function");
         }
+        let value = self.value(operand, out)?;
+        let making = Making {
+            pointer,
+            pointer_type: &operand.ty,
+            concrete,
+            owned,
+            value,
+        };
+        self.made_trait_object(principal, proof, making, ty, span, out)
+    }
+
+    /// The trait object of `ty` of `principal` that `making` says, whose impl `proof` selects.
+    pub(super) fn made_trait_object(
+        &mut self,
+        principal: Principal,
+        proof: &Proof,
+        making: Making<'_>,
+        ty: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let Making {
+            pointer,
+            pointer_type,
+            concrete,
+            owned,
+            value,
+        } = making;
         let owning = match (pointer, owned) {
             (Pointer::Boxed, Some(owned)) if self.module.has_glue(owned, span)? => Some(owned),
             (Pointer::Boxed | Pointer::Shared | Pointer::Mutable, _) => None,
         };
-        let value = self.value(operand, out)?;
+        if owning.is_some() && !principal.drops() {
+            return self.module.unsupported(
+                Some(span),
+                "a `dyn Debug` that owns a value with a destructor",
+            );
+        }
         // An object that neither calls nor drops the value only evaluates it.
-        let held = if owning.is_some() || self.module.object_reads(symbol) {
-            self.spill(value, out)
+        let held = if owning.is_some() || principal.reads(self.module) {
+            self.spill_typed(value, pointer_type, span, out)?
         } else {
             out.push(Statement::Assign {
                 target: SwiftExpression::name("_"),
@@ -159,14 +202,20 @@ impl<'ir> Lowering<'ir, '_> {
             SwiftExpression::name("_")
         };
         let glue = self.object_glue(owning, held.clone().member("value"), span)?;
-        let glue = self.spill(glue, out);
+        // What holds no glue is never handed any.
+        let glue = if principal.drops() {
+            self.spill(glue, out)
+        } else {
+            glue
+        };
+        let fixed = object_behind(ty).map_or(&[][..], |object| object.associated.as_slice());
         let made = Made {
             concrete,
             pointer,
             held,
             glue,
         };
-        let object = self.object_value(symbol, proof, &made, fixed, span)?;
+        let object = self.made_object(principal, proof, &made, fixed, span)?;
         match pointer {
             Pointer::Boxed => {
                 Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(vec![object]))
@@ -258,7 +307,7 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// The proof of the impl of the supertrait `trait_id` that `proof`'s impl stands on.
-    fn supertrait_proof<'proof>(
+    pub(super) fn supertrait_proof<'proof>(
         &self,
         proof: &'proof Proof,
         trait_id: TraitId,
@@ -342,7 +391,7 @@ impl<'ir> Lowering<'ir, '_> {
 
     /// The closure of the vtable that formats the value `made` is over by the impl of
     /// `formatted` that `proof`'s impl stands on.
-    fn object_format(
+    pub(super) fn object_format(
         &mut self,
         formatted: Formatted,
         proof: &Proof,
@@ -351,25 +400,31 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         let inherited = self.supertrait_proof(proof, formatted.trait_id(), span)?;
         let witness = self.module.witness_type(inherited, span)?;
+        Some(self.format_closure(witness, shared_receiver(made)))
+    }
+
+    /// The closure that formats `receiver` by the `fmt` of `witness`.
+    pub(super) fn format_closure(
+        &mut self,
+        witness: SwiftType,
+        receiver: SwiftExpression,
+    ) -> SwiftExpression {
         let formatter = self.fresh("formatter");
         let called = SwiftExpression::TypeName(witness)
             .member("fmt")
-            .call(vec![
-                shared_receiver(made),
-                SwiftExpression::Name(formatter.clone()),
-            ])
+            .call(vec![receiver, SwiftExpression::Name(formatter.clone())])
             .tried();
-        Some(SwiftExpression::Closure {
+        SwiftExpression::Closure {
             params: vec![(formatter, Runtime::Formatter.ty(Vec::new()))],
             throws: Some(panic_type()),
             output: Runtime::FmtResult.ty(Vec::new()),
             body: vec![Statement::Return(Some(called))],
-        })
+        }
     }
 }
 
 /// What a method of the vtable that takes `&self` is handed, of the value `made` is over.
-fn shared_receiver(made: &Made<'_>) -> SwiftExpression {
+pub(super) fn shared_receiver(made: &Made<'_>) -> SwiftExpression {
     let held = made.held.clone();
     match made.pointer {
         Pointer::Boxed => held.member("value"),

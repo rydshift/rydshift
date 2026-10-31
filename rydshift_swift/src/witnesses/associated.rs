@@ -8,6 +8,7 @@ use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::item::{AssociatedTypeDeclaration, Trait};
 use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
@@ -33,16 +34,32 @@ pub(crate) fn associated_drop(name: &str) -> String {
     format!("_drop{name}")
 }
 
-/// The supertrait of the standard library's `trait_id` whose impl the runtime's protocol of it
-/// names as its first bound, `Bound0`.
-pub(crate) fn supertrait_bound(trait_id: TraitId) -> Option<TraitId> {
-    if trait_id == TraitId::Std(StdTrait::DoubleEndedIterator) {
-        Some(TraitId::Std(StdTrait::Iterator))
-    } else if trait_id == TraitId::Std(StdTrait::View(ViewTrait::BorrowMut)) {
-        Some(TraitId::Std(StdTrait::View(ViewTrait::Borrow)))
-    } else {
-        None
+/// The supertraits of the standard library's `trait_id` whose impls the runtime's protocol of it
+/// names as its bounds, `Bound0` first.
+pub(crate) fn supertrait_bounds(trait_id: TraitId) -> &'static [TraitId] {
+    match trait_id {
+        TraitId::Std(StdTrait::DoubleEndedIterator | StdTrait::ExactSizeIterator) => {
+            &[TraitId::Std(StdTrait::Iterator)]
+        }
+        TraitId::Std(StdTrait::View(ViewTrait::BorrowMut)) => {
+            &[TraitId::Std(StdTrait::View(ViewTrait::Borrow))]
+        }
+        TraitId::Std(StdTrait::DerefMut) => &[TraitId::Std(StdTrait::Deref)],
+        TraitId::Std(StdTrait::IndexMut) => &[TraitId::Std(StdTrait::Index)],
+        TraitId::Std(StdTrait::Error) => &[
+            TraitId::Std(StdTrait::Fmt(FmtTrait::Debug)),
+            TraitId::Std(StdTrait::Fmt(FmtTrait::Display)),
+        ],
+        TraitId::Std(_) | TraitId::User(_) => &[],
     }
+}
+
+/// The bound of the runtime's protocol of `trait_id` that is the witness of its supertrait
+/// `supertrait`, where it names one.
+pub(crate) fn supertrait_position(trait_id: TraitId, supertrait: TraitId) -> Option<usize> {
+    supertrait_bounds(trait_id)
+        .iter()
+        .position(|known| *known == supertrait)
 }
 
 /// Whether the trait holds every value of the associated type `declaration` to `Copy`, which has
@@ -68,11 +85,11 @@ impl<'ir> SwiftCodegen<'ir> {
                 | StdAssociatedType::Output
                 | StdAssociatedType::IntoIter
                 | StdAssociatedType::Err
+                | StdAssociatedType::Error
+                | StdAssociatedType::Owned
                 | StdAssociatedType::Target),
             ) => Some(associated.as_str().to_owned()),
-            AssociatedTypeId::Std(
-                StdAssociatedType::Error | StdAssociatedType::Hasher | StdAssociatedType::Owned,
-            ) => None,
+            AssociatedTypeId::Std(StdAssociatedType::Hasher) => None,
             AssociatedTypeId::User(symbol) => self.symbol_name(*symbol),
         }
     }
@@ -216,10 +233,10 @@ impl<'ir> SwiftCodegen<'ir> {
         let mut current = from;
         let mut remaining = steps;
         while let Some((step, rest)) = remaining.split_first() {
-            // A double-ended iterator's witness names its impl of `Iterator` as its first bound,
-            // and a mutable borrow's its impl of `Borrow`.
-            if supertrait_bound(current) == Some(*step) {
-                witness = witness.member(&bound_member(0), Vec::new());
+            // A double-ended iterator's witness names its impl of `Iterator` as a bound, a
+            // mutable borrow's its impl of `Borrow`, and an error's its `Debug` and `Display`.
+            if let Some(position) = supertrait_position(current, *step) {
+                witness = witness.member(&bound_member(position), Vec::new());
                 current = *step;
                 remaining = rest;
                 continue;
@@ -301,16 +318,15 @@ impl<'ir> SwiftCodegen<'ir> {
         if let Some(index) = index {
             return Some(self.bound_witness(index));
         }
-        // A bound by `DoubleEndedIterator` proves its type an iterator through its first bound.
+        // A bound by `DoubleEndedIterator` proves its type an iterator through a bound of its own.
         let refined = self.bounds.borrow().iter().find_map(|(index, bound)| {
-            (supertrait_bound(bound.trait_id) == Some(trait_ref.trait_id)
-                && bound.self_ty == trait_ref.self_ty)
-                .then_some(*index)
+            let position = supertrait_position(bound.trait_id, trait_ref.trait_id)?;
+            (bound.self_ty == trait_ref.self_ty).then_some((*index, position))
         });
-        if let Some(index) = refined {
+        if let Some((index, position)) = refined {
             return Some(
                 self.bound_witness(index)
-                    .member(&bound_member(0), Vec::new()),
+                    .member(&bound_member(position), Vec::new()),
             );
         }
         // What `into_iter` makes is an iterator by the impl the `IntoIterator` witness names.

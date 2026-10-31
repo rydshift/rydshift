@@ -172,7 +172,10 @@ impl<'ir> Lowering<'ir, '_> {
                 let values = self.operands(arguments.iter(), out)?;
                 Some(witness.member(method).call(values).tried())
             }
-            Comparison::Ordering(method) => {
+            Comparison::Ordering(method, handed) => {
+                if let Handed::Closure = handed {
+                    self.refuse_owning(arguments, span)?;
+                }
                 let mut values = self.operands(arguments.iter(), out)?.into_iter();
                 let Some(ordering) = values.next() else {
                     self.module.error(
@@ -181,16 +184,16 @@ impl<'ir> Lowering<'ir, '_> {
                     );
                     return None;
                 };
-                Some(ordering.member(method).call(values.collect()))
+                let called = ordering.member(method).call(values.collect());
+                Some(match handed {
+                    Handed::Values => called,
+                    Handed::Closure => called.tried(),
+                })
             }
             Comparison::Discriminant => {
                 let value = self.one(arguments, span, out)?;
                 Some(value.member(DISCRIMINANT))
             }
-            Comparison::Unsupported => self.module.unsupported(
-                Some(span),
-                &format!("the standard library's `{function:?}`"),
-            ),
         }
     }
 }
@@ -202,10 +205,17 @@ enum Comparison {
     /// As this method of the witness of `trait_id` its proof selects.
     Witness(&'static str, StdTrait),
     /// As this method of the runtime's `Ordering`, on the first argument.
-    Ordering(&'static str),
+    Ordering(&'static str, Handed),
     /// As the discriminant an enum's derived comparisons read.
     Discriminant,
-    Unsupported,
+}
+
+/// What a method of `Ordering` is handed after it: values, or a closure it may run, which may
+/// panic.
+#[derive(Clone, Copy)]
+enum Handed {
+    Values,
+    Closure,
 }
 
 impl Comparison {
@@ -222,16 +232,16 @@ impl Comparison {
             CmpFunction::Max | CmpFunction::MaxMethod => Comparison::Witness("max", StdTrait::Ord),
             CmpFunction::Min | CmpFunction::MinMethod => Comparison::Witness("min", StdTrait::Ord),
             CmpFunction::Clamp => Comparison::Witness("clamp", StdTrait::Ord),
-            CmpFunction::OrderingThen => Comparison::Ordering("then"),
-            CmpFunction::OrderingReverse => Comparison::Ordering("reverse"),
-            CmpFunction::OrderingIsLt => Comparison::Ordering("isLt"),
-            CmpFunction::OrderingIsLe => Comparison::Ordering("isLe"),
-            CmpFunction::OrderingIsGt => Comparison::Ordering("isGt"),
-            CmpFunction::OrderingIsGe => Comparison::Ordering("isGe"),
-            CmpFunction::OrderingIsEq => Comparison::Ordering("isEq"),
-            CmpFunction::OrderingIsNe => Comparison::Ordering("isNe"),
+            CmpFunction::OrderingThen => Comparison::Ordering("then", Handed::Values),
+            CmpFunction::OrderingReverse => Comparison::Ordering("reverse", Handed::Values),
+            CmpFunction::OrderingIsLt => Comparison::Ordering("isLt", Handed::Values),
+            CmpFunction::OrderingIsLe => Comparison::Ordering("isLe", Handed::Values),
+            CmpFunction::OrderingIsGt => Comparison::Ordering("isGt", Handed::Values),
+            CmpFunction::OrderingIsGe => Comparison::Ordering("isGe", Handed::Values),
+            CmpFunction::OrderingIsEq => Comparison::Ordering("isEq", Handed::Values),
+            CmpFunction::OrderingIsNe => Comparison::Ordering("isNe", Handed::Values),
             CmpFunction::DiscriminantValue => Comparison::Discriminant,
-            CmpFunction::OrderingThenWith => Comparison::Unsupported,
+            CmpFunction::OrderingThenWith => Comparison::Ordering("thenWith", Handed::Closure),
         }
     }
 }

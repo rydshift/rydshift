@@ -1,7 +1,7 @@
 //! The witnesses of the standard library's impls of `IntoIterator`, `FromIterator`,
-//! `DoubleEndedIterator`, `Sum` and `Product`: the runtime's, by the collection, the iterator or
-//! the number they are of. Generic code hands no drop of an item to a witness of the runtime's,
-//! so one of items with a destructor is refused.
+//! `DoubleEndedIterator`, `ExactSizeIterator`, `Sum`, `Product` and `Extend`: the runtime's, by
+//! the collection, the iterator or the number they are of. Generic code hands no drop of an item
+//! to a witness of the runtime's, so one of items with a destructor is refused.
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::operator::BinaryOp;
@@ -184,6 +184,69 @@ impl SwiftCodegen<'_> {
                 self.swift_type(ty, Some(span))?,
             ],
         ))
+    }
+
+    /// The witness of the standard library's `ExactSizeIterator` of `ty`: a standard iterator,
+    /// asked its length as the class it is.
+    pub(super) fn exact_size_witness(&self, ty: &Type, span: SpanId) -> Option<SwiftType> {
+        let Some(item) = yielded(ty) else {
+            return self.unsupported(
+                Some(span),
+                "the standard library's `ExactSizeIterator` of this type handed on as a witness",
+            );
+        };
+        Some(runtime_type(
+            Runtime::ExactIteratingAs,
+            vec![
+                self.swift_type(&item, Some(span))?,
+                self.swift_type(ty, Some(span))?,
+            ],
+        ))
+    }
+
+    /// The witness of the standard library's `Extend` that `proof` selects: a vector's, of its
+    /// elements or of borrows of `Copy` ones, which Swift holds as the elements.
+    pub(super) fn extend_witness(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
+        let taken = self.library_argument(proof, span)?;
+        let element = match &proof.trait_ref.self_ty {
+            Type::Std(StdType::Vec, arguments) => arguments
+                .first()
+                .filter(|element| *element == taken || taken.peel_references() == *element),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Host(_) => None,
+        };
+        let Some(element) = element else {
+            return self.unsupported(
+                Some(span),
+                "the standard library's `Extend` of this type handed on as a witness",
+            );
+        };
+        if self.has_glue(element, span)? {
+            return self.unsupported(
+                Some(span),
+                "the standard library's `Extend` of values with a destructor handed on as a witness",
+            );
+        }
+        Some(
+            runtime_type(Runtime::Vec, vec![self.swift_type(element, Some(span))?])
+                .member("Extend", Vec::new()),
+        )
     }
 
     /// The witness of the standard library's `Sum` or `Product` that `proof` selects: a fold of a

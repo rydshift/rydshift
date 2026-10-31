@@ -1,6 +1,6 @@
 //! The witnesses of the standard library's impls of the traits generic code converts, borrows and
 //! iterates through: the runtime's, by the types they are of. This module chooses the module of
-//! each and has those of `From`, `Into` and `FromStr`.
+//! each and has those of `From`, `Into`, `TryFrom`, `TryInto` and `FromStr`.
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::item::Impl;
@@ -9,7 +9,7 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, IntType, StdAssociatedType, Type};
 
-use super::associated::{associated_bound_member, bound_member, supertrait_bound};
+use super::associated::{associated_bound_member, bound_member, supertrait_bounds};
 use super::runtime_type;
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
@@ -21,14 +21,26 @@ use crate::types::{float, integer, parameter};
 pub(super) enum Library {
     From,
     Into,
+    TryFrom,
+    TryInto,
     FromStr,
+    ToString,
+    ToOwned,
     View(ViewTrait),
     Deref,
+    DerefMut,
+    Index,
+    IndexMut,
     IntoIterator,
     FromIterator,
     DoubleEndedIterator,
+    ExactSizeIterator,
     Sum,
     Product,
+    Extend,
+    RangeBounds,
+    Error,
+    Any,
 }
 
 impl Library {
@@ -42,13 +54,25 @@ impl Library {
         [
             (StdTrait::From, Library::From),
             (StdTrait::Into, Library::Into),
+            (StdTrait::TryFrom, Library::TryFrom),
+            (StdTrait::TryInto, Library::TryInto),
             (StdTrait::FromStr, Library::FromStr),
+            (StdTrait::ToString, Library::ToString),
+            (StdTrait::ToOwned, Library::ToOwned),
             (StdTrait::Deref, Library::Deref),
+            (StdTrait::DerefMut, Library::DerefMut),
+            (StdTrait::Index, Library::Index),
+            (StdTrait::IndexMut, Library::IndexMut),
             (StdTrait::IntoIterator, Library::IntoIterator),
             (StdTrait::FromIterator, Library::FromIterator),
             (StdTrait::DoubleEndedIterator, Library::DoubleEndedIterator),
+            (StdTrait::ExactSizeIterator, Library::ExactSizeIterator),
             (StdTrait::Sum, Library::Sum),
             (StdTrait::Product, Library::Product),
+            (StdTrait::Extend, Library::Extend),
+            (StdTrait::RangeBounds, Library::RangeBounds),
+            (StdTrait::Error, Library::Error),
+            (StdTrait::Any, Library::Any),
         ]
         .into_iter()
         .find(|(known, _)| *known == std_trait)
@@ -56,22 +80,35 @@ impl Library {
     }
 
     /// The associated type the runtime's protocol names the trait's parameter as, where it names
-    /// it, and whether it is a `&mut` of the parameter: what `From` converts from, what `Into`,
-    /// `AsRef` and `Borrow` give, what `AsMut` and `BorrowMut` lend, and what `FromIterator`,
-    /// `Sum` and `Product` take the items of.
+    /// it, and whether it is a `&mut` of the parameter: what `From` and `TryFrom` convert from,
+    /// what `Into`, `TryInto`, `AsRef` and `Borrow` give, what `AsMut` and `BorrowMut` lend, what
+    /// `Index` takes, what `FromIterator`, `Sum`, `Product` and `Extend` take the items of, and
+    /// what `RangeBounds` bounds.
     pub(super) fn parameter(self) -> Option<(&'static str, Lending)> {
         match self {
-            Library::From => Some(("Source", Lending::Value)),
-            Library::Into | Library::View(ViewTrait::AsRef) => Some(("Target", Lending::Value)),
+            Library::From | Library::TryFrom => Some(("Source", Lending::Value)),
+            Library::Into | Library::TryInto | Library::View(ViewTrait::AsRef) => {
+                Some(("Target", Lending::Value))
+            }
             Library::View(ViewTrait::Borrow) => Some(("Borrowed", Lending::Value)),
             Library::View(ViewTrait::AsMut | ViewTrait::BorrowMut) => {
                 Some(("Lent", Lending::Mutable))
             }
-            Library::FromIterator | Library::Sum | Library::Product => Some(("A", Lending::Value)),
+            Library::Index | Library::IndexMut => Some(("Idx", Lending::Value)),
+            Library::FromIterator | Library::Sum | Library::Product | Library::Extend => {
+                Some(("A", Lending::Value))
+            }
+            Library::RangeBounds => Some(("Bounded", Lending::Value)),
             Library::FromStr
+            | Library::ToString
+            | Library::ToOwned
             | Library::Deref
+            | Library::DerefMut
             | Library::IntoIterator
-            | Library::DoubleEndedIterator => None,
+            | Library::DoubleEndedIterator
+            | Library::ExactSizeIterator
+            | Library::Error
+            | Library::Any => None,
         }
     }
 }
@@ -107,25 +144,35 @@ impl SwiftCodegen<'_> {
         proof: &Proof,
         span: SpanId,
     ) -> Option<SwiftType> {
+        let held = &proof.trait_ref.self_ty;
         match library {
             Library::From => self.witness_from(proof, span),
             Library::Into => self.witness_into(proof, span),
-            Library::FromStr => self.witness_from_str(&proof.trait_ref.self_ty, span),
+            Library::TryFrom => self.witness_try_from(proof, span),
+            Library::TryInto => self.witness_try_into(proof, span),
+            Library::FromStr => self.witness_from_str(held, span),
+            Library::ToString => self.witness_to_string(proof, span),
+            Library::ToOwned => self.witness_to_owned(proof, span),
             Library::View(view) => self.view_witness(view, proof, span),
-            Library::Deref => self.deref_witness(&proof.trait_ref.self_ty, span),
+            Library::Deref => self.deref_witness(held, span),
+            Library::DerefMut => self.deref_mut_witness(held, span),
+            Library::Index | Library::IndexMut => self.witness_index(library, proof, span),
             Library::IntoIterator => self.witness_into_iterator(proof, span),
             Library::FromIterator => self.witness_from_iterator(proof, span),
-            Library::DoubleEndedIterator => {
-                self.double_ended_witness(&proof.trait_ref.self_ty, span)
-            }
+            Library::DoubleEndedIterator => self.double_ended_witness(held, span),
+            Library::ExactSizeIterator => self.exact_size_witness(held, span),
             Library::Sum | Library::Product => self.accumulation_witness(library, proof, span),
+            Library::Extend => self.extend_witness(proof, span),
+            Library::RangeBounds => self.range_bounds_witness(proof, span),
+            Library::Error => self.error_witness(proof, span),
+            Library::Any => self.any_witness(held, span),
         }
     }
 
     /// What the witness of `implementation`, the crate's impl of the trait `trait_id`, names of
     /// the runtime's protocol of a trait of the standard library's beside its `Value`: the trait's
-    /// argument and associated types, and the witness of the `Iterator` that an `IntoIterator`
-    /// makes or that a `DoubleEndedIterator` is.
+    /// argument and associated types, what it lends, the witness of the `Iterator` that an
+    /// `IntoIterator` makes, and the witness of each supertrait.
     pub(crate) fn library_members(
         &self,
         implementation: &Impl,
@@ -173,25 +220,6 @@ impl SwiftCodegen<'_> {
             }
             found
         };
-        // The witness of the impl of the supertrait the protocol names as its first bound.
-        let supertrait = || -> Option<Declaration> {
-            let proved = implementation
-                .trait_bounds
-                .iter()
-                .flatten()
-                .find(|proof| supertrait_bound(trait_id) == Some(proof.trait_ref.trait_id));
-            let Some(proved) = proved else {
-                self.error(
-                    place,
-                    "rydshift: a trait impl without the proof of a bound its trait declares",
-                );
-                return None;
-            };
-            Some(Declaration::TypeAlias {
-                name: bound_member(0),
-                ty: self.witness_type(proved, place)?,
-            })
-        };
         let mut members = match library.parameter() {
             Some((name, lending)) => alias(name, &lending.of(argument()?))?,
             None => Vec::new(),
@@ -199,15 +227,42 @@ impl SwiftCodegen<'_> {
         members.extend(match library {
             Library::From
             | Library::Into
-            | Library::View(ViewTrait::AsRef | ViewTrait::Borrow | ViewTrait::AsMut)
+            | Library::ToString
+            | Library::View(
+                ViewTrait::AsRef | ViewTrait::Borrow | ViewTrait::AsMut | ViewTrait::BorrowMut,
+            )
             | Library::FromIterator
+            | Library::DoubleEndedIterator
+            | Library::ExactSizeIterator
             | Library::Sum
-            | Library::Product => Vec::new(),
-            Library::View(ViewTrait::BorrowMut) | Library::DoubleEndedIterator => {
-                vec![supertrait()?]
-            }
+            | Library::Product
+            | Library::Extend
+            | Library::Error
+            | Library::Any => Vec::new(),
             Library::FromStr => alias("Err", &associated(StdAssociatedType::Err)?.ty)?,
+            Library::TryFrom | Library::TryInto => {
+                alias("Error", &associated(StdAssociatedType::Error)?.ty)?
+            }
             Library::Deref => alias("Target", &associated(StdAssociatedType::Target)?.ty)?,
+            Library::Index => alias("Output", &associated(StdAssociatedType::Output)?.ty)?,
+            Library::DerefMut | Library::IndexMut => vec![self.lent_member(implementation, place)?],
+            // The runtime's protocol takes what a panic leaves of a value it was making, which no
+            // impl of the crate's is handed.
+            Library::ToOwned => {
+                return self.unsupported(Some(place), "an impl of `ToOwned` of the crate's");
+            }
+            // `contains` is the trait's own, which an impl that writes its own would not be.
+            Library::RangeBounds => {
+                if implementation.functions.iter().any(|function| {
+                    self.symbol_name(function.symbol).as_deref() == Some("contains")
+                }) {
+                    return self.unsupported(
+                        Some(place),
+                        "an impl of `RangeBounds` that writes its own `contains`",
+                    );
+                }
+                Vec::new()
+            }
             Library::IntoIterator => {
                 let made = associated(StdAssociatedType::IntoIter)?;
                 let Some(stepped) = made.proofs.first() else {
@@ -226,6 +281,25 @@ impl SwiftCodegen<'_> {
                 made_members
             }
         });
+        // The witness of the impl of each supertrait the protocol names as a bound.
+        for (position, supertrait) in supertrait_bounds(trait_id).iter().enumerate() {
+            let proved = implementation
+                .trait_bounds
+                .iter()
+                .flatten()
+                .find(|proof| proof.trait_ref.trait_id == *supertrait);
+            let Some(proved) = proved else {
+                self.error(
+                    place,
+                    "rydshift: a trait impl without the proof of a bound its trait declares",
+                );
+                return None;
+            };
+            members.push(Declaration::TypeAlias {
+                name: bound_member(position),
+                ty: self.witness_type(proved, place)?,
+            });
+        }
         Some(members)
     }
 
@@ -302,6 +376,54 @@ impl SwiftCodegen<'_> {
         };
         Some(runtime_type(
             Runtime::IntoByFrom,
+            vec![self.witness_type(from, span)?],
+        ))
+    }
+
+    /// The witness of the standard library's `TryFrom` that `proof` selects: what the `Into` it
+    /// is bound by makes, which never fails, or one integer as another, or a `u32` as a `char`.
+    fn witness_try_from(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
+        if let Some(into) = proof
+            .nested
+            .iter()
+            .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::Into))
+        {
+            return Some(runtime_type(
+                Runtime::TryFromByInto,
+                vec![self.witness_type(into, span)?],
+            ));
+        }
+        let pair = (
+            self.library_argument(proof, span)?,
+            &proof.trait_ref.self_ty,
+        );
+        Some(if let (Type::Int(from), Type::Int(to)) = pair {
+            runtime_type(Runtime::IntegerTryFrom, vec![integer(*from), integer(*to)])
+        } else if let (Type::Int(IntType::U32), Type::Char) = pair {
+            runtime_type(Runtime::CharTryFrom, Vec::new())
+        } else {
+            return self.unsupported(
+                Some(span),
+                "the standard library's `TryFrom` of this type handed on as a witness",
+            );
+        })
+    }
+
+    /// The witness of the standard library's `TryInto` that `proof` selects: what the `TryFrom`
+    /// it is bound by makes.
+    fn witness_try_into(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
+        let Some(from) = proof
+            .nested
+            .iter()
+            .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::TryFrom))
+        else {
+            return self.unsupported(
+                Some(span),
+                "the standard library's `TryInto` of this type handed on as a witness",
+            );
+        };
+        Some(runtime_type(
+            Runtime::TryIntoByTryFrom,
             vec![self.witness_type(from, span)?],
         ))
     }

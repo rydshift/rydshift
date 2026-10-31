@@ -1,4 +1,4 @@
-/// `join` of a slice of text by text, as `Join<&str> for [S]` joins it.
+/// `join` of a slice of text by text, as `Join<&str> for [S]` joins it, and `concat`.
 extension Str {
     /// `[&str]::join`.
     public static func join(_ parts: ArraySlice<Str>, _ separator: Str) throws(Panic) -> RustString {
@@ -10,6 +10,16 @@ extension Str {
         -> RustString
     {
         try joined(parts.map { (part: RustString) in part.bytes[...] }, separator)
+    }
+
+    /// `[&str]::concat`, which joins the parts by no text.
+    public static func concat(_ parts: ArraySlice<Str>) throws(Panic) -> RustString {
+        try join(parts, Str(bytes: []))
+    }
+
+    /// `[String]::concat`.
+    public static func concat(_ parts: ArraySlice<RustString>) throws(Panic) -> RustString {
+        try join(parts, Str(bytes: []))
     }
 
     /// `join_generic_copy`: the joined length, which panics where it passes `usize::MAX` and as

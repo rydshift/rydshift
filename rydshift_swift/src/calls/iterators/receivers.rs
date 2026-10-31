@@ -120,6 +120,13 @@ impl<'ir> Lowering<'ir, '_> {
         if yielded(iterator).is_some() {
             return Some(value);
         }
+        // A box of one forwards to it what Rust's `impl Iterator for Box<I>` forwards, and steps
+        // it by `next` for the rest, which reaches its closures in the same order.
+        if let Type::Std(StdType::Box, parts) = iterator
+            && parts.first().and_then(yielded).is_some()
+        {
+            return Some(value.member("value"));
+        }
         let Some(proof) = iterator_proof(proofs, iterator) else {
             return self
                 .module
@@ -163,19 +170,23 @@ impl<'ir> Lowering<'ir, '_> {
                 "an iterator with a destructor handed to the standard library",
             );
         }
-        // A bound that makes it double-ended steps it from the back too.
-        let double_ended =
-            trait_proof(proofs, StdTrait::DoubleEndedIterator, iterator).filter(|double_ended| {
+        // A bound that makes it double-ended steps it from the back too, and one that says its
+        // length asks it of its impl.
+        let extension = |trait_id: StdTrait| {
+            trait_proof(proofs, trait_id, iterator).filter(|extended| {
                 matches!(
-                    double_ended.source,
+                    extended.source,
                     ProofSource::EnclosingBound { .. } | ProofSource::AssociatedTypeBound { .. }
                 )
-            });
+            })
+        };
+        let double_ended = extension(StdTrait::DoubleEndedIterator);
+        let exact = extension(StdTrait::ExactSizeIterator);
         if borrowed {
-            if double_ended.is_some() {
+            if double_ended.is_some() || exact.is_some() {
                 return self.module.unsupported(
                     Some(span),
-                    "a `&mut` of an iterator a bound makes double-ended handed to the standard library",
+                    "a `&mut` of an iterator a bound makes double-ended or of a known length handed to the standard library",
                 );
             }
             let witness = self.module.witness_type(proof, span)?;
@@ -185,26 +196,34 @@ impl<'ir> Lowering<'ir, '_> {
         }
         // What the adapter owns it drops as the adapter drops.
         let dropped = self.module.has_glue(iterator, span)?;
-        let (holder, witness) = match double_ended {
-            Some(double_ended) => (
+        let (holder, witness) = match (double_ended, exact) {
+            (Some(_), Some(_)) => {
+                return self.module.unsupported(
+                    Some(span),
+                    "an iterator a bound makes both double-ended and of a known length handed to the standard library",
+                );
+            }
+            (Some(double_ended), None) => (
                 Runtime::SteppedBack,
                 self.module.witness_type(double_ended, span)?,
             ),
-            None if dropped => (
+            (None, Some(exact)) => (
+                Runtime::SteppedExact,
+                self.module.witness_type(exact, span)?,
+            ),
+            (None, None) if dropped => (
                 Runtime::SteppedOwning,
                 self.module.witness_type(proof, span)?,
             ),
-            None => {
-                let witness = self.module.witness_type(proof, span)?;
-                return Some(
-                    SwiftExpression::TypeName(Runtime::Stepped.ty(vec![witness])).call(vec![value]),
-                );
-            }
+            (None, None) => (Runtime::Stepped, self.module.witness_type(proof, span)?),
         };
-        Some(
-            SwiftExpression::TypeName(holder.ty(vec![witness]))
-                .call(vec![value, self.module.dropping_closure(iterator, span)?]),
-        )
+        let mut handed = vec![value];
+        // `SteppedBack` is always handed what drops what it steps, and `SteppedExact` where that
+        // has glue.
+        if dropped || holder == Runtime::SteppedBack {
+            handed.push(self.module.dropping_closure(iterator, span)?);
+        }
+        Some(SwiftExpression::TypeName(holder.ty(vec![witness])).call(handed))
     }
 
     /// `value`, of `ty`, which the standard library takes as `impl IntoIterator`, made the

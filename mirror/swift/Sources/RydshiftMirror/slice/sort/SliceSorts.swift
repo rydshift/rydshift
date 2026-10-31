@@ -58,7 +58,7 @@ extension Sorts {
 
     public static func sortByCachedKey<T, K, Ordered: PartialOrdWitness>(
         _ values: MutSlice<T>, _ key: (T) throws(Panic) -> K, _ ordering: Ordered.Type, _ narrow: SortLayout,
-        _ wide: SortLayout, _ dropKey: (K) -> Void = { (_: K) in }
+        _ wide: SortLayout, _ dropKey: ((K) throws(Panic) -> Void)? = nil
     ) throws(Panic) where Ordered.Value == K, Ordered.Other == K {
         try values.lend { (held: inout [T]) throws(Panic) in
             try sortByCachedKey(&held, key, ordering, narrow, wide, dropKey)

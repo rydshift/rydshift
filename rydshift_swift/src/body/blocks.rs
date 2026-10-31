@@ -3,11 +3,30 @@
 use rydshift_ir::body::{Block, Statement as IrStatement};
 use rydshift_ir::expression::{Expression, ExpressionKind, TemporaryScope};
 use rydshift_ir::pattern::{BindingRead, Pattern};
-use rydshift_ir::symbol::LocalId;
+use rydshift_ir::symbol::{LocalId, ScopeId};
 use rydshift_ir::types::Type;
 
+use super::temporaries::hoisted;
 use super::{Dest, Lowering};
-use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::drops::drop_each;
+use crate::swift::throws::may_throw;
+use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
+
+/// What a statement binds with glue, with the Swift names that hold it, which what follows it
+/// owns, and what that begins with: the drops of the temporaries of a `let`, which end with it.
+struct Bound {
+    locals: Vec<(LocalId, String)>,
+    ending: Vec<Statement>,
+}
+
+impl Bound {
+    fn of(locals: Vec<(LocalId, String)>) -> Bound {
+        Bound {
+            locals,
+            ending: Vec::new(),
+        }
+    }
+}
 
 impl<'ir> Lowering<'ir, '_> {
     /// The statements of `block`, then its value where `dest` says.
@@ -24,7 +43,8 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// `statements`, then `tail` where `dest` says. What a `let` binds that has drop glue is
-    /// owned by what follows it.
+    /// owned by what follows it, and what it extends to the rest of the block by its own scope,
+    /// from where it is made.
     fn statements(
         &mut self,
         statements: &'ir [IrStatement],
@@ -39,7 +59,35 @@ impl<'ir> Lowering<'ir, '_> {
             };
         };
         let before = self.extended.len();
+        if let IrStatement::Let {
+            initializer: Some(initializer),
+            ..
+        } = first
+        {
+            return self.own_scope(Vec::new(), initializer.span, out, |lowering, scoped| {
+                lowering
+                    .letting
+                    .push(lowering.drops.len().saturating_sub(1));
+                let bound = lowering.statement(first, scoped);
+                lowering.letting.pop();
+                lowering.after_statement(bound?, before, rest, tail, dest, scoped)
+            });
+        }
         let bound = self.statement(first, out)?;
+        self.after_statement(bound, before, rest, tail, dest, out)
+    }
+
+    /// `rest` and `tail`, after a statement that bound `bound`, and that declared the locals of
+    /// `self.extended` from `before` on.
+    fn after_statement(
+        &mut self,
+        bound: Bound,
+        before: usize,
+        rest: &'ir [IrStatement],
+        tail: Option<&'ir Expression>,
+        dest: &Dest,
+        out: &mut Vec<Statement>,
+    ) -> Option<()> {
         // What a `super let` declared in a block of the statement is this block's from the
         // statement on, declared before what the statement binds; one of this block's own is the
         // block around it's.
@@ -50,8 +98,9 @@ impl<'ir> Lowering<'ir, '_> {
         self.extended.extend(own);
         let mut owned: Vec<(LocalId, String)> =
             deeper.into_iter().map(|(_, local)| local).collect();
-        owned.extend(bound);
+        owned.extend(bound.locals);
         let Some((local, _)) = owned.first() else {
+            out.extend(bound.ending);
             return self.statements(rest, tail, dest, out);
         };
         let Some(declared) = self.body.local(*local) else {
@@ -60,18 +109,19 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         let span = declared.span;
+        let ending = bound.ending;
         self.owning(owned, span, out, |lowering, inner| {
+            inner.extend(ending);
             lowering.statements(rest, tail, dest, inner)
         })
     }
 
-    /// `statement`, and the locals with glue a `let` of it binds with their Swift names, which
-    /// what follows it owns.
+    /// `statement`, and the locals with glue a `let` of it binds with their Swift names.
     fn statement(
         &mut self,
         statement: &'ir IrStatement,
         out: &mut Vec<Statement>,
-    ) -> Option<Vec<(LocalId, String)>> {
+    ) -> Option<Bound> {
         match statement {
             // What the statement declares are its temporaries, which end with it as Rust's do. A
             // scope of their own also keeps Swift's type-checking of a long body linear.
@@ -87,51 +137,119 @@ impl<'ir> Lowering<'ir, '_> {
                 } else {
                     out.extend(body);
                 }
-                reached.map(|()| Vec::new())
+                reached.map(|()| Bound::of(Vec::new()))
+            }
+            IrStatement::Let {
+                pattern,
+                initializer: Some(initializer),
+                otherwise,
+            } if let ExpressionKind::Scope { scope, value } = &initializer.kind => {
+                self.scoped_let(*scope, pattern, value, otherwise.as_ref(), out)
             }
             IrStatement::Let {
                 pattern,
                 initializer,
                 otherwise,
-            } => match (pattern, initializer, otherwise) {
-                (Pattern::Binding { .. }, _, None) => {
-                    self.binding(pattern, initializer.as_deref(), out)
-                }
-                // `let _ = value;` of what has no glue only evaluates the value.
-                (Pattern::Wildcard, Some(initializer), None)
-                    if !self.module.has_glue(&initializer.ty, initializer.span)? =>
-                {
-                    self.lower_into(initializer, &Dest::Discard, out)?;
-                    Some(Vec::new())
-                }
-                (_, Some(initializer), _) => {
-                    self.destructure(pattern, initializer, otherwise.as_ref(), out)
-                }
-                // `let _: T;`, which a derive writes to check a type, does nothing.
-                (Pattern::Wildcard, None, None) => Some(Vec::new()),
-                (_, None, _) => {
-                    self.module
-                        .error_unplaced("rydshift: a `let` of a pattern with no value to match");
-                    None
-                }
-            },
+            } => self
+                .let_statement(
+                    pattern,
+                    initializer.as_deref(),
+                    otherwise.as_ref(),
+                    None,
+                    out,
+                )
+                .map(Bound::of),
         }
     }
 
+    /// `let pattern = value;`, whose temporaries that name `scope` are dropped once it has bound
+    /// what it binds: first thing in the scope that owns that.
+    fn scoped_let(
+        &mut self,
+        scope: ScopeId,
+        pattern: &'ir Pattern,
+        value: &'ir Expression,
+        otherwise: Option<&'ir Block>,
+        out: &mut Vec<Statement>,
+    ) -> Option<Bound> {
+        self.open_temporaries(Some(scope));
+        let mut body = Vec::new();
+        let bound = self.let_statement(pattern, Some(value), otherwise, Some(scope), &mut body);
+        let frame = self.close_temporaries(value.span)?;
+        let ended = self.frame_drops(&frame)?;
+        let body = if may_throw(&body) && !ended.is_empty() {
+            let (declarations, body) = hoisted(body);
+            out.extend(declarations);
+            body
+        } else {
+            body
+        };
+        self.guarded_by(&frame, &ended, body, out)?;
+        Some(Bound {
+            locals: bound?,
+            ending: drop_each(ended),
+        })
+    }
+
+    /// `let pattern = initializer else { otherwise };`, whose temporaries name `scope`, and the
+    /// locals with glue it binds.
+    fn let_statement(
+        &mut self,
+        pattern: &'ir Pattern,
+        initializer: Option<&'ir Expression>,
+        otherwise: Option<&'ir Block>,
+        scope: Option<ScopeId>,
+        out: &mut Vec<Statement>,
+    ) -> Option<Vec<(LocalId, String)>> {
+        match (pattern, initializer, otherwise) {
+            (Pattern::Binding { .. }, _, None) => self.binding(pattern, initializer, out),
+            (Pattern::Wildcard, Some(initializer), None) => {
+                self.ignored(initializer, out)?;
+                Some(Vec::new())
+            }
+            (_, Some(initializer), _) => {
+                self.destructure(pattern, initializer, otherwise, scope, out)
+            }
+            // `let _: T;`, which a derive writes to check a type, does nothing.
+            (Pattern::Wildcard, None, None) => Some(Vec::new()),
+            (_, None, _) => {
+                self.module
+                    .error_unplaced("rydshift: a `let` of a pattern with no value to match");
+                None
+            }
+        }
+    }
+
+    /// `let _ = initializer;`: a place is not read, and a temporary is dropped where its scope
+    /// ends, as is a value a statement discards.
+    fn ignored(&mut self, initializer: &'ir Expression, out: &mut Vec<Statement>) -> Option<()> {
+        let held = if let ExpressionKind::Scope { value, .. } = &initializer.kind {
+            value
+        } else {
+            initializer
+        };
+        if matches!(held.kind, ExpressionKind::Temporary { .. })
+            && self.module.has_glue(&initializer.ty, initializer.span)?
+        {
+            return self.discarded(initializer, out);
+        }
+        self.lower_into(initializer, &Dest::Discard, out)
+    }
+
     /// An expression evaluated for its effects: a value it gives with drop glue is dropped
-    /// where the statement ends.
+    /// where the statement ends, before the temporaries made computing it.
     fn discarded(&mut self, expression: &'ir Expression, out: &mut Vec<Statement>) -> Option<()> {
         if !self.module.has_glue(&expression.ty, expression.span)? {
             return self.lower_into(expression, &Dest::Discard, out);
         }
-        // A statement's value is a temporary its scope drops when it has been computed, which
-        // is all the scope computes.
-        let expression = if let ExpressionKind::Scope { value: scoped, .. } = &expression.kind {
-            if let ExpressionKind::Temporary { value, .. } = &scoped.kind {
-                value
-            } else {
-                scoped
-            }
+        if let ExpressionKind::Scope { scope, value } = &expression.kind {
+            return self.within_scope(*scope, expression.span, out, |lowering, body| {
+                lowering.discarded(value, body)
+            });
+        }
+        // The statement's value is the last temporary its scope holds, dropped once computed.
+        let expression = if let ExpressionKind::Temporary { value, .. } = &expression.kind {
+            value
         } else {
             expression
         };
@@ -182,14 +300,24 @@ impl<'ir> Lowering<'ir, '_> {
             Some(initializer) => Some(self.value(initializer, out)?),
             None => None,
         };
-        let swift_type = self.ty(ty, span)?;
         let owns = self.module.has_glue(ty, span)?;
+        // One with glue declared without its value is an optional that holds nothing until it is
+        // given one, which a flag of the scope that owns it says it holds.
         if owns && value.is_none() {
-            return self.module.unsupported(
-                Some(span),
-                "a local with a destructor declared without its value",
-            );
+            let held = self.named_ty(ty, span)?;
+            let name = self.declare(*local, span);
+            self.unset.insert(name.clone());
+            out.push(Statement::Var {
+                name: name.clone(),
+                ty: Some(SwiftType::Named {
+                    path: vec!["Swift".to_owned(), "Optional".to_owned()],
+                    arguments: vec![held],
+                }),
+                value: Some(SwiftExpression::Literal(Literal::Nil)),
+            });
+            return Some(vec![(*local, name)]);
         }
+        let swift_type = self.ty(ty, span)?;
         // A local nothing names and nothing drops is its value evaluated, which Swift binds to
         // no name.
         if !owns && !self.mentioned(*local) {

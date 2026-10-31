@@ -270,12 +270,66 @@ impl<'ir> Lowering<'ir, '_> {
                 handed.push(SwiftExpression::Metatype(witness));
                 vector.member("extendFromSlice").call(handed).tried()
             }
-            VecFunction::SwapRemove
-            | VecFunction::Splice
-            | VecFunction::SplitOff
-            | VecFunction::Resize
-            | VecFunction::ResizeWith
-            | VecFunction::DedupBy => {
+            VecFunction::SwapRemove => {
+                let vector = receiver()?;
+                vector.member("swapRemove").call(values.collect()).tried()
+            }
+            VecFunction::SplitOff => {
+                let vector = receiver()?;
+                vector.member("splitOff").call(values.collect()).tried()
+            }
+            // A `&mut` of an element is its place, or the element where it is an object of the
+            // runtime's.
+            VecFunction::DedupBy => {
+                self.refuse_owning(arguments, span)?;
+                let objects = arguments.first().is_some_and(|vector| {
+                    matches!(vector.ty.peel_references(), Type::Std(StdType::Vec, elements)
+                        if elements.first().is_some_and(changed_in_place))
+                });
+                let vector = receiver()?;
+                let method = if objects { "dedupByValue" } else { "dedupBy" };
+                vector.member(method).call(values.collect()).tried()
+            }
+            // Replacements nothing runs to give are put in at once, where the splice's drop puts
+            // them: the elements of an array or of a vector.
+            VecFunction::Splice => {
+                let (Some(range), Some(replacements)) = (arguments.get(1), arguments.get(2)) else {
+                    self.module.error(
+                        span,
+                        "rydshift: a splice without its range and replacements",
+                    );
+                    return None;
+                };
+                if !slice_bounds(&range.ty) {
+                    return self
+                        .module
+                        .unsupported(Some(span), "a splice by this range");
+                }
+                let from_vector = matches!(replacements.ty, Type::Std(StdType::Vec, _));
+                if !from_vector && !matches!(replacements.ty, Type::Array { .. }) {
+                    return self
+                        .module
+                        .unsupported(Some(span), "a splice of replacements of this type");
+                }
+                let vector = receiver()?;
+                let (Some(bounds), Some(replacing)) = (values.next(), values.next()) else {
+                    self.module.error(
+                        span,
+                        "rydshift: a splice without its range and replacements",
+                    );
+                    return None;
+                };
+                let replacing = if from_vector {
+                    replacing.member("elements")
+                } else {
+                    replacing
+                };
+                vector
+                    .member("splice")
+                    .call(vec![bounds, replacing])
+                    .tried()
+            }
+            VecFunction::Resize | VecFunction::ResizeWith => {
                 return self.module.unsupported(
                     Some(span),
                     &format!("the standard library's `Vec::{function:?}`"),

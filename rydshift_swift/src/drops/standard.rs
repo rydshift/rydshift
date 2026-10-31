@@ -1,12 +1,14 @@
-//! The glue of the standard library's types: a collection's, an option's, a result's and a box's
-//! is what they hold; a pointer's, a borrow's and a lock's guard's gives back what it holds; an
-//! iterator's is what it still holds of what it owns, and a map's vacant entry's its key.
+//! The glue of the standard library's types: a collection's, an option's, a range's or a box's is
+//! what it holds; a pointer's, a borrow's or a guard's gives back what it holds; an iterator's is
+//! what it still holds of what it owns, and a map's vacant entry's its key.
 
-use rydshift_ir::std_item::{EntryVariant, StdType};
+use rydshift_ir::call::TraitId;
+use rydshift_ir::generics::TraitRef;
+use rydshift_ir::std_item::{EntryVariant, StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
-use super::Glue;
+use super::{Glue, drop_each};
 use crate::SwiftCodegen;
 use crate::swift::{Expression, Statement};
 use crate::types::runtime_future_output;
@@ -29,6 +31,10 @@ enum Held {
     Wrapped,
     /// What an included or an excluded `Bound` holds.
     Ends,
+    /// A range's ends, these fields of it, each dropped in order.
+    Span(&'static [&'static str]),
+    /// What a `Ready` holds.
+    Ready,
     /// What an owned `Cow` owns; a borrowed one owns nothing.
     Owned,
     /// What `Some` holds.
@@ -58,6 +64,9 @@ enum Held {
     Suspended,
     /// What an iterator still holds of what its type says it owns, which the runtime's drops.
     Iterated,
+    /// What an iterator the IR names no further still holds: a drain's, a tree's, or one a value
+    /// was made by its `IntoIterator`, which holds what that made of the value.
+    Made,
     /// The key a vacant entry of a hash map holds; an occupied one dropped its key as it was made.
     VacantKey,
     /// Nothing: neither `MaybeUninit` nor `ManuallyDrop` drops what it holds.
@@ -79,6 +88,10 @@ impl Held {
             StdType::BTreeEntry(EntryVariant::Entry | EntryVariant::Vacant) => Held::TreeKey,
             StdType::Reverse => Held::Wrapped,
             StdType::Bound => Held::Ends,
+            StdType::Range | StdType::RangeInclusive => Held::Span(&["start", "end"]),
+            StdType::RangeFrom => Held::Span(&["start"]),
+            StdType::RangeTo | StdType::RangeToInclusive => Held::Span(&["end"]),
+            StdType::Poll => Held::Ready,
             StdType::Cow => Held::Owned,
             StdType::Option => Held::Payload,
             StdType::Result => Held::Cases,
@@ -97,6 +110,7 @@ impl Held {
             | StdType::RwLockWriteGuard => Held::Guard,
             StdType::Future => Held::Suspended,
             StdType::Iterated(_) | StdType::Peekable => Held::Iterated,
+            StdType::Iterator => Held::Made,
             StdType::HashEntry(EntryVariant::Entry | EntryVariant::Vacant) => Held::VacantKey,
             StdType::MaybeUninit | StdType::ManuallyDrop => Held::Kept,
             StdType::HashEntry(EntryVariant::Occupied)
@@ -154,15 +168,7 @@ impl Held {
             | StdType::BTreeMapRange
             | StdType::TypeId
             | StdType::Discriminant => Held::Borrowed,
-            StdType::RangeInclusive
-            | StdType::Range
-            | StdType::RangeFrom
-            | StdType::Poll
-            | StdType::VecSplice
-            | StdType::HashMapIntoIter
-            | StdType::RangeTo
-            | StdType::RangeToInclusive
-            | StdType::Iterator => Held::Untranslated,
+            StdType::VecSplice | StdType::HashMapIntoIter => Held::Untranslated,
         }
     }
 }
@@ -182,6 +188,8 @@ impl SwiftCodegen<'_> {
             | Held::Tree
             | Held::Wrapped
             | Held::Ends
+            | Held::Span(_)
+            | Held::Ready
             | Held::Payload
             | Held::Cases
             | Held::Boxed
@@ -197,6 +205,11 @@ impl SwiftCodegen<'_> {
             Held::Iterated => {
                 self.parts_glue(Type::owned_by_iterator(std_type, arguments), visiting)
             }
+            Held::Made => Type::owned_by_iterator(std_type, arguments)
+                .iter()
+                .fold(Glue::Nothing, |glue, made_of| {
+                    glue.and(self.made_glue(made_of, visiting))
+                }),
             Held::VacantKey | Held::TreeKey => {
                 self.parts_glue(arguments.get(..1).unwrap_or_default(), visiting)
             }
@@ -256,6 +269,25 @@ impl SwiftCodegen<'_> {
                 }
                 None => Vec::new(),
             },
+            Held::Span(ends) => match first {
+                Some(end) => {
+                    let mut drops = Vec::new();
+                    for field in ends {
+                        drops.push(self.drop_value(end, value.clone().member(field), span)?);
+                    }
+                    drop_each(drops)
+                }
+                None => Vec::new(),
+            },
+            Held::Ready => match first {
+                Some(payload) => vec![Statement::IfCase {
+                    case: "ready".to_owned(),
+                    bindings: vec![Some("payload".to_owned())],
+                    value,
+                    then: self.drop_value(payload, Expression::name("payload"), span)?,
+                }],
+                None => Vec::new(),
+            },
             Held::Owned => match arguments.get(1) {
                 Some(owned) => vec![Statement::IfCase {
                     case: "Owned".to_owned(),
@@ -313,7 +345,7 @@ impl SwiftCodegen<'_> {
             Held::Guard => vec![Statement::Expression(value.member("drop").call(Vec::new()))],
             // A future suspended unwinds its body from where it stopped.
             Held::Suspended if runtime_future_output(ty).is_some() => dropped(value),
-            Held::Iterated => dropped(value),
+            Held::Iterated | Held::Made => dropped(value),
             Held::VacantKey => match first {
                 Some(key) => vec![Statement::Expression(
                     value
@@ -327,5 +359,26 @@ impl SwiftCodegen<'_> {
                 return self.no_glue(span);
             }
         })
+    }
+
+    /// What an iterator made of a value of `made_of` by its `IntoIterator` drops: the glue of what
+    /// that makes, where it is known or this code is handed its drop, and otherwise the value's,
+    /// as an iterator, or a collection's iterator that drops what it gives up, holds it.
+    fn made_glue(&self, made_of: &Type, visiting: &mut Vec<Type>) -> Glue {
+        let made = Type::Projection {
+            trait_ref: Box::new(TraitRef {
+                trait_id: TraitId::Std(StdTrait::IntoIterator),
+                self_ty: made_of.clone(),
+                arguments: Vec::new(),
+            }),
+            associated: AssociatedTypeId::Std(StdAssociatedType::IntoIter),
+        };
+        if self.projected_drop(&made).is_some() {
+            return Glue::Runs;
+        }
+        match self.known_projection(&made) {
+            Some(known) if known != *made_of => self.glue_within(&known, visiting),
+            Some(_) | None => self.glue_within(made_of, visiting),
+        }
     }
 }

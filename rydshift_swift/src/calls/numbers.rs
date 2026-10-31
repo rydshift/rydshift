@@ -74,8 +74,8 @@ impl<'ir> Lowering<'ir, '_> {
         }
     }
 
-    /// `value`, of `source`, as `target` by the standard library's `From`: a `String` of text,
-    /// or a primitive of another, which never loses a value.
+    /// `value`, of `source`, as `target` by the standard library's `From`: a `String` of text or
+    /// of a `char`, a `Vec` of an array, or a primitive of another, which never loses a value.
     pub(crate) fn converted(
         &self,
         value: SwiftExpression,
@@ -92,6 +92,14 @@ impl<'ir> Lowering<'ir, '_> {
         {
             let ty = self.module.swift_type(target, Some(span))?;
             return Some(SwiftExpression::TypeName(ty).call(vec![value]));
+        }
+        // An array's elements move into the vector, and a `char` is written as its UTF-8.
+        if let (Type::Array { .. }, Type::Std(StdType::Vec, _)) = (source, target) {
+            let ty = self.module.swift_type(target, Some(span))?;
+            return Some(SwiftExpression::TypeName(ty).call_labelled("elements", value));
+        }
+        if let (Type::Char, Type::Std(StdType::String, _)) = (source, target) {
+            return Some(Runtime::RustString.value().call_labelled("char", value));
         }
         if let (Type::Bool, Type::Int(int)) = pair {
             return Some(

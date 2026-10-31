@@ -251,6 +251,18 @@ impl SwiftCodegen<'_> {
             TraitId::Std(StdTrait::DoubleEndedIterator) => Runtime::DoubleEndedIteratorWitness,
             TraitId::Std(StdTrait::Sum) => Runtime::SumWitness,
             TraitId::Std(StdTrait::Product) => Runtime::ProductWitness,
+            TraitId::Std(StdTrait::TryFrom) => Runtime::TryFromWitness,
+            TraitId::Std(StdTrait::TryInto) => Runtime::TryIntoWitness,
+            TraitId::Std(StdTrait::ToString) => Runtime::ToStringWitness,
+            TraitId::Std(StdTrait::ToOwned) => Runtime::ToOwnedWitness,
+            TraitId::Std(StdTrait::Index) => Runtime::IndexWitness,
+            TraitId::Std(StdTrait::IndexMut) => Runtime::IndexMutWitness,
+            TraitId::Std(StdTrait::DerefMut) => Runtime::DerefMutWitness,
+            TraitId::Std(StdTrait::ExactSizeIterator) => Runtime::ExactSizeIteratorWitness,
+            TraitId::Std(StdTrait::Extend) => Runtime::ExtendWitness,
+            TraitId::Std(StdTrait::RangeBounds) => Runtime::RangeBoundsWitness,
+            TraitId::Std(StdTrait::Error) => Runtime::ErrorWitness,
+            TraitId::Std(StdTrait::Any) => Runtime::AnyWitness,
             TraitId::Std(_) => return Some(Protocol::Unwitnessed),
         };
         Some(Protocol::Of(runtime.ty(Vec::new())))

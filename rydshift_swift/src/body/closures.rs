@@ -158,6 +158,8 @@ impl<'ir> Lowering<'ir, '_> {
             .map(|(local, name)| (*local, self.rename(*local, name.clone())))
             .collect();
         let drops = std::mem::take(&mut self.drops);
+        let temporaries = std::mem::take(&mut self.temporaries);
+        let letting = std::mem::take(&mut self.letting);
         let targets = std::mem::take(&mut self.targets);
         let captured = std::mem::replace(
             &mut self.captured,
@@ -174,6 +176,8 @@ impl<'ir> Lowering<'ir, '_> {
         );
         let lowered = lower(self);
         self.drops = drops;
+        self.temporaries = temporaries;
+        self.letting = letting;
         self.targets = targets;
         self.captured = captured;
         self.suspending = outer;

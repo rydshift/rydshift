@@ -102,6 +102,7 @@ impl<'ir> Lowering<'ir, '_> {
             }
             handed.push(self.value(closure, out)?);
         }
+        let mut key_drop = None;
         if let Compares::Order | Compares::Key = compares {
             let Some(proof) = call
                 .proofs
@@ -114,14 +115,9 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 return None;
             };
-            // The keys a cached sort makes are dropped by the runtime, which is handed no glue.
-            if let Sorting::SortByCachedKey = sorting
-                && self.module.has_glue(&proof.trait_ref.self_ty, span)?
-            {
-                return self.module.unsupported(
-                    Some(span),
-                    "a key with a destructor that a sort makes once of each element",
-                );
+            // The keys a cached sort makes are dropped by the runtime, handed their glue.
+            if let Sorting::SortByCachedKey = sorting {
+                key_drop = self.glue_drop(&proof.trait_ref.self_ty, span)?;
             }
             // Rust's sorts compare by `PartialOrd::lt`, which the resolver hands them the impl of.
             handed.push(SwiftExpression::Metatype(
@@ -133,6 +129,7 @@ impl<'ir> Lowering<'ir, '_> {
         // smaller than one of a `usize`: it is handed the layout of each.
         if let Sorting::SortByCachedKey = sorting {
             handed.push(self.module.sorted_layout(call.layouts, 1, span)?);
+            handed.extend(key_drop);
         }
         let sorted = SwiftExpression::TypeName(Runtime::Sorts.ty(Vec::new()))
             .member(sorting.method())

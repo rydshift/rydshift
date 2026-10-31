@@ -9,8 +9,9 @@ use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
-use super::associated::{bound_member, supertrait_bound};
+use super::associated::{bound_member, supertrait_position};
 use super::conversions::Library;
+use super::places::LENT;
 use crate::SwiftCodegen;
 use crate::swift::{Relation, Requirement, Type as SwiftType};
 use crate::types::parameter;
@@ -56,6 +57,10 @@ impl SwiftCodegen<'_> {
         if let Some((name, argument)) = self.library_parameter(bound, span)? {
             requirements.push(same(name, &argument)?);
         }
+        // What `DerefMut` and `IndexMut` lend is a `&mut` of what the bound fixes them to borrow.
+        if let Some(place) = self.lent_place(bound, projections, span)? {
+            requirements.push(same(LENT, &place)?);
+        }
         // A mutable borrow's impl of `Borrow` borrows the same type.
         if bound.trait_id == TraitId::Std(StdTrait::View(ViewTrait::BorrowMut))
             && let Some(borrowed) = bound.arguments.first()
@@ -93,11 +98,11 @@ impl SwiftCodegen<'_> {
             // A double-ended iterator's items are those of its impl of `Iterator`.
             let (fixed, trait_id) = if **trait_ref == *bound {
                 (witness.clone(), bound.trait_id)
-            } else if supertrait_bound(bound.trait_id) == Some(trait_ref.trait_id)
+            } else if let Some(position) = supertrait_position(bound.trait_id, trait_ref.trait_id)
                 && trait_ref.self_ty == bound.self_ty
             {
                 (
-                    witness.clone().member(&bound_member(0), Vec::new()),
+                    witness.clone().member(&bound_member(position), Vec::new()),
                     trait_ref.trait_id,
                 )
             } else {
@@ -123,6 +128,18 @@ impl SwiftCodegen<'_> {
                 | (
                     TraitId::Std(StdTrait::FromStr),
                     AssociatedTypeId::Std(StdAssociatedType::Err),
+                )
+                | (
+                    TraitId::Std(StdTrait::TryFrom | StdTrait::TryInto),
+                    AssociatedTypeId::Std(StdAssociatedType::Error),
+                )
+                | (
+                    TraitId::Std(StdTrait::ToOwned),
+                    AssociatedTypeId::Std(StdAssociatedType::Owned),
+                )
+                | (
+                    TraitId::Std(StdTrait::Index),
+                    AssociatedTypeId::Std(StdAssociatedType::Output),
                 )
                 | (TraitId::User(_), AssociatedTypeId::User(_)) => self.associated_name(associated),
                 (TraitId::Std(_) | TraitId::User(_), AssociatedTypeId::Std(_))

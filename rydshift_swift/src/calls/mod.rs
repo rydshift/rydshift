@@ -2,9 +2,11 @@
 
 mod cells;
 mod chars;
+mod chosen;
 mod clone;
 mod collections;
 mod deques;
+mod discarded;
 pub(crate) mod fmt;
 mod functions;
 mod futures;
@@ -43,6 +45,7 @@ use rydshift_ir::std_item::{StdItem, StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use self::discarded::Discarding;
 use crate::body::Lowering;
 use crate::decisions;
 use crate::runtime::{Runtime, panic_type};
@@ -98,6 +101,12 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let span = expression.span;
+        // What drops the value it does not give, as Rust's does, where that has glue.
+        if let Some(discarding) = Discarding::of(item)
+            && self.drops_glue(item, call, arguments, expression)?
+        {
+            return self.discarding_call(discarding, call, arguments, &expression.ty, span, out);
+        }
         if !drops_given_up(item) && self.drops_glue(item, call, arguments, expression)? {
             return self.module.unsupported(
                 Some(span),
@@ -152,9 +161,7 @@ impl<'ir> Lowering<'ir, '_> {
             StdItem::Cell(function) => {
                 self.cell_call(function, call, arguments, &expression.ty, span, out)
             }
-            StdItem::Any(_) => self
-                .module
-                .unsupported(Some(span), &format!("the standard library's `{item:?}`")),
+            StdItem::Any(function) => self.any_call(function, call, span),
         }
     }
 }

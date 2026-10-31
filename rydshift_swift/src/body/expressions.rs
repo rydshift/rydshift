@@ -35,7 +35,7 @@ impl<'ir> Lowering<'ir, '_> {
             ExpressionKind::Local(local) => {
                 let name = self.local(*local, span)?;
                 self.moved(*local, span, out);
-                Some(SwiftExpression::Name(name))
+                Some(self.local_read(name))
             }
             ExpressionKind::Copy { operand, .. } => self.value(operand, out),
             // A shared reference is the value it refers to.

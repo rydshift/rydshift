@@ -157,6 +157,8 @@ code in the parity suite and the vanilla playground.
   the struct `Dyn_<Trait>` beside its protocol (`items/objects/`), of a closure per method that
   calls the impl's witness on the value it was made of, the objects of its supertraits, and the
   glue of what it holds, which its drop runs, the `fmt` of a `Display` or `Debug` supertrait,
+  and one of the standard library's trait is the runtime's (`DynDisplay`, `DynError`, `DynAuto`,
+  `items/objects/standard.rs`, and a `dyn Iterator` the runtime's `Iter` of its items),
   and a `self: Box<Self>` method handed the box it was made of; it is generic at the trait's
   associated types the object fixes, and its `Witness` is the impl generic code is handed. An `Rc`
   of one (`Rc<dyn T>`, `Rc<RefCell<dyn T>>`) is the runtime's `unsized`, which shares the counts
@@ -253,13 +255,17 @@ code in the parity suite and the vanilla playground.
   (`replace(with:)`), as an assignment through one does. A temporary with glue is
   held in an optional declared before the scope it names, whose code is a `do` that drops those
   made so far as a panic unwinds; they are dropped in reverse once the scope ends, and a jump
-  out of it drops those of the scopes it leaves (`body/temporaries.rs`). An assignment to a place
+  out of it drops those of the scopes it leaves (`body/temporaries.rs`); one a `let` extends is
+  owned by the `let`'s scope from where it is made, one whose parts move out drops the rest part
+  by part, and those of an `if` live through its `then` and are dropped before its `else`
+  (`body/branches.rs`). A local with glue declared without its value is an optional whose flag
+  starts false. A deref pattern runs its `deref` once the tests before it hold
+  (`patterns/derefs.rs`). An assignment to a place
   with glue drops what the place still holds, then writes it, which a destructor that panics
-  writes too as it unwinds; a local or a part of one that moved out holds its value again once
-  written (`body/reassigned.rs`). What is not generated yet (a temporary that lives to its
-  block's end or that a value moves out of, a trait's method handed one, the drop of a generic
-  type whose `Drop` impl has a bound that hands a witness, which no value keeps) is an error at
-  its span. A closure that owns a value with
+  writes too as it unwinds, and the value made for it drops where a panic finds the place; a local or a part of one that moved out holds its value again once
+  written (`body/reassigned.rs`). What is not generated yet (a trait's method handed a temporary
+  with glue, the drop of a generic type whose `Drop` impl has a bound that hands a witness,
+  which no value keeps, and generic code handed a closure with glue) is an error at its span. A closure that owns a value with
   glue, and a `dyn Fn…`, is the runtime's `Owning`, generic at what it takes and gives
   (`lang/Owning.swift`: Swift does not compile a closure that throws `Panic` held as a value of a
   generic type): its drop drops each capture it still holds, under a flag a move in its body

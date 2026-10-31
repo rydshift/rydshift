@@ -99,54 +99,51 @@ impl<'ir> Lowering<'ir, '_> {
                 SwiftExpression::index(sliced.prefix.len().saturating_add(suffix)),
             ));
         }
-        let front = sliced
-            .prefix
-            .iter()
-            .enumerate()
-            .map(|(index, pattern)| (Position::Front(index), pattern));
-        let back = sliced
-            .suffix
-            .iter()
-            .enumerate()
-            .map(|(index, pattern)| (Position::Back(suffix.saturating_sub(index)), pattern));
-        for (position, pattern) in front.chain(back) {
-            let element_place = held.element(&place, position);
+        // What it binds is bound in the order the pattern writes it, which Rust drops in reverse:
+        // the front, the rest, then the back.
+        for (index, pattern) in sliced.prefix.iter().enumerate() {
+            let element_place = held.element(&place, Position::Front(index));
             self.pattern(pattern, element_place, element, span, matched)?;
         }
-        let Some(rest) = sliced.rest else {
-            return Some(());
-        };
-        let start = SwiftExpression::index(sliced.prefix.len());
-        let lent = match (held, &rest.view) {
-            // A copy of the elements between, or a borrow of them: an array, which Rust's
-            // `&[T; N]` is.
-            (Held::Array { length }, SliceRestView::Shared(_)) => {
-                let between = infix(
-                    "..<",
-                    start,
-                    SwiftExpression::index(length.saturating_sub(suffix)),
-                );
-                SwiftExpression::TypeName(SwiftType::named("Swift", &["Array"]))
-                    .call(vec![subscript(place, between)])
-            }
-            (Held::Array { .. }, SliceRestView::Mutable(_)) => {
-                let array = self.place_reference(place, ty, span)?;
-                Runtime::MutSlice.value().member("arrayRest").call(vec![
-                    array,
-                    start,
-                    SwiftExpression::index(suffix),
-                ])
-            }
-            (Held::Elements, SliceRestView::Shared(_)) => {
-                SwiftExpression::TypeName(Runtime::Slices.ty(vec![self.ty(element, span)?]))
+        if let Some(rest) = sliced.rest {
+            let start = SwiftExpression::index(sliced.prefix.len());
+            let lent = match (held, &rest.view) {
+                // A copy of the elements between, or a borrow of them: an array, which Rust's
+                // `&[T; N]` is.
+                (Held::Array { length }, SliceRestView::Shared(_)) => {
+                    let between = infix(
+                        "..<",
+                        start,
+                        SwiftExpression::index(length.saturating_sub(suffix)),
+                    );
+                    SwiftExpression::TypeName(SwiftType::named("Swift", &["Array"]))
+                        .call(vec![subscript(place.clone(), between)])
+                }
+                (Held::Array { .. }, SliceRestView::Mutable(_)) => {
+                    let array = self.place_reference(place.clone(), ty, span)?;
+                    Runtime::MutSlice.value().member("arrayRest").call(vec![
+                        array,
+                        start,
+                        SwiftExpression::index(suffix),
+                    ])
+                }
+                (Held::Elements, SliceRestView::Shared(_)) => {
+                    SwiftExpression::TypeName(Runtime::Slices.ty(vec![self.ty(element, span)?]))
+                        .member("rest")
+                        .call(vec![place.clone(), start, SwiftExpression::index(suffix)])
+                }
+                (Held::Elements, SliceRestView::Mutable(_)) => place
+                    .clone()
                     .member("rest")
-                    .call(vec![place, start, SwiftExpression::index(suffix)])
-            }
-            (Held::Elements, SliceRestView::Mutable(_)) => place
-                .member("rest")
-                .call(vec![start, SwiftExpression::index(suffix)]),
-        };
-        self.rest_binding(rest, lent, matched)
+                    .call(vec![start, SwiftExpression::index(suffix)]),
+            };
+            self.rest_binding(rest, lent, matched)?;
+        }
+        for (index, pattern) in sliced.suffix.iter().enumerate() {
+            let element_place = held.element(&place, Position::Back(suffix.saturating_sub(index)));
+            self.pattern(pattern, element_place, element, span, matched)?;
+        }
+        Some(())
     }
 
     /// Binds what the rest of a slice pattern stands for, `lent`, where it is bound: `name @ ..`

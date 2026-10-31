@@ -13,7 +13,7 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::{LocalId, SpanId, TargetId};
 use rydshift_ir::types::Type;
 
-use super::patterns::Matched;
+use super::patterns::{Matched, tested};
 use super::{Dest, Lowering, Target};
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
@@ -380,6 +380,7 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 return None;
             }
+            tested(&mut matched, &[], &mut statements);
             owned = self.bind(matched, item.span, &mut statements)?;
         }
         Some(BoundParam {

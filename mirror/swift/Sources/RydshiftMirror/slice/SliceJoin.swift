@@ -47,3 +47,35 @@ extension Slices {
         return Vec(elements: elements)
     }
 }
+
+/// `concat` of a slice of vectors, arrays or slices into a vector, as `Concat<T>` for `[V]` makes
+/// it: each part's elements cloned in order by their `Clone`, as `extend_from_slice` clones
+/// them. `dropping` is the elements' glue, where they have any: a clone that panics drops those
+/// made before it, in order, with the vector they were pushed onto.
+extension Slices {
+    /// `[Vec<T>]::concat`.
+    public static func concat<Element, Cloned: CloneWitness>(
+        _ parts: ArraySlice<Vec<Element>>, _ witness: Cloned.Type,
+        _ dropping: ((Element) throws(Panic) -> Void)? = nil
+    ) throws(Panic) -> Vec<Element> where T == Vec<Element>, Cloned.Value == Element {
+        try Vec<Element>.cloned(
+            parts.flatMap { (part: Vec<Element>) in part.elements }, witness, dropping)
+    }
+
+    /// `[[T; N]]::concat`.
+    public static func concat<Element, Cloned: CloneWitness>(
+        _ parts: ArraySlice<[Element]>, _ witness: Cloned.Type,
+        _ dropping: ((Element) throws(Panic) -> Void)? = nil
+    ) throws(Panic) -> Vec<Element> where T == [Element], Cloned.Value == Element {
+        try Vec<Element>.cloned(parts.flatMap { (part: [Element]) in part }, witness, dropping)
+    }
+
+    /// `[&[T]]::concat`.
+    public static func concat<Element, Cloned: CloneWitness>(
+        _ parts: ArraySlice<ArraySlice<Element>>, _ witness: Cloned.Type,
+        _ dropping: ((Element) throws(Panic) -> Void)? = nil
+    ) throws(Panic) -> Vec<Element> where T == ArraySlice<Element>, Cloned.Value == Element {
+        try Vec<Element>.cloned(
+            parts.flatMap { (part: ArraySlice<Element>) in part }, witness, dropping)
+    }
+}

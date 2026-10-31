@@ -69,11 +69,12 @@ public enum Sorts {
     }
 
     /// `sort_by_cached_key`: every key made once, in order, beside its position; the pairs sorted
-    /// unstably, `layout` being the pair's; the slice permuted to match. The keys are dropped with
-    /// the pairs, by `dropKey`, in the order the pairs are in when the sort ends or panics.
+    /// unstably, `layout` being the pair's; the slice permuted to match. `dropKey` is the keys'
+    /// glue, where they have any: they are dropped with the vector of pairs, in the order the
+    /// pairs are in once the sort ends, and as a key or a comparison panics.
     public static func sortByCachedKey<T, K, Ordered: PartialOrdWitness>(
         _ values: inout [T], _ key: (T) throws(Panic) -> K, _ ordering: Ordered.Type, _ narrow: SortLayout,
-        _ wide: SortLayout, _ dropKey: (K) -> Void = { (_: K) in }
+        _ wide: SortLayout, _ dropKey: ((K) throws(Panic) -> Void)? = nil
     ) throws(Panic) where Ordered.Value == K, Ordered.Other == K {
         let length = values.count
         if length < 2 { return }
@@ -81,19 +82,28 @@ public enum Sorts {
         let layout = narrow.size < wide.size ? narrow : wide
         var indices: [(K, Swift.Int)] = []
         indices.reserveCapacity(length)
-        defer { for pair in indices { dropKey(pair.0) } }
-        for index in 0..<length { indices.append((try key(values[index]), index)) }
-        // A pair's `lt` chains the key's `partial_cmp`, then compares the positions.
-        try unstableSort(&indices, 0, length, { (left: (K, Swift.Int), right: (K, Swift.Int)) throws(Panic) in
-            let order = try Ordered.partialCmp(left.0, right.0)
-            return order == .Equal ? left.1 < right.1 : order == .Less
-        }, layout)
+        func dropKeys(_ pairs: [(K, Swift.Int)]) throws(Panic) {
+            guard let dropKey else { return }
+            try Panics.dropAll(pairs.map { (pair: (K, Swift.Int)) in pair.0 }, dropKey)
+        }
+        do {
+            for index in 0..<length { indices.append((try key(values[index]), index)) }
+            // A pair's `lt` chains the key's `partial_cmp`, then compares the positions.
+            try unstableSort(&indices, 0, length, { (left: (K, Swift.Int), right: (K, Swift.Int)) throws(Panic) in
+                let order = try Ordered.partialCmp(left.0, right.0)
+                return order == .Equal ? left.1 < right.1 : order == .Less
+            }, layout)
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in try dropKeys(indices) }
+            throw panic
+        }
         for index in 0..<length {
             var source = indices[index].1
             while source < index { source = indices[source].1 }
             indices[index].1 = source
             values.swapAt(index, source)
         }
+        try dropKeys(indices)
     }
 
     static let isSortedChunk = 33

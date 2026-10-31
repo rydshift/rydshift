@@ -170,6 +170,7 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::CharTryFromError, _) => Runtime::CharTryFromError.ty(Vec::new()),
             Type::Std(StdType::Ordering, _) => Runtime::Ordering.ty(Vec::new()),
             Type::Std(StdType::Duration, _) => Runtime::RustDuration.ty(Vec::new()),
+            Type::Std(StdType::TypeId, _) => Runtime::TypeId.ty(Vec::new()),
             Type::Std(StdType::Rc, arguments) => Runtime::Rc.ty(self.swift_types(arguments, span)?),
             Type::Std(StdType::Weak, arguments) => {
                 Runtime::Weak.ty(self.swift_types(arguments, span)?)

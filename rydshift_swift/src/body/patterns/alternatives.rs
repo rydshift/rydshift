@@ -1,11 +1,11 @@
 //! Or-patterns that bind: each local is bound to what the first alternative that matches binds
-//! it to. One that moves a value with a destructor out is refused, as what moved would be what the
-//! alternative that matched moved.
+//! it to. What moves out through one alternative moves where that alternative is the first that
+//! holds.
 
-use rydshift_ir::pattern::{BindingRead, Pattern};
+use rydshift_ir::pattern::AlternativesId;
 use rydshift_ir::symbol::{LocalId, SpanId};
 
-use super::Matched;
+use super::{Matched, all, not};
 use crate::body::Lowering;
 use crate::swift::{Expression as SwiftExpression, Statement};
 
@@ -16,11 +16,10 @@ pub(crate) struct Alternative {
 }
 
 impl Lowering<'_, '_> {
-    /// Binds each local `each`, the alternatives of `alternatives`, bind: to what the first of them
+    /// Binds each local `each`, the alternatives of an or-pattern, bind: to what the first of them
     /// that matches binds it to, in a closure called where it is bound.
     pub(crate) fn alternatives_bound(
         &mut self,
-        alternatives: &[Pattern],
         each: &[Alternative],
         span: SpanId,
         matched: &mut Matched,
@@ -30,14 +29,6 @@ impl Lowering<'_, '_> {
         };
         if last.bindings.is_empty() {
             return Some(());
-        }
-        for alternative in alternatives {
-            if self.moves_glue(alternative, span)? {
-                return self.module.unsupported(
-                    Some(span),
-                    "an or-pattern that moves a value with a destructor out",
-                );
-            }
         }
         for (local, _) in &last.bindings {
             let Some(declared) = self.body.local(*local) else {
@@ -89,59 +80,32 @@ impl Lowering<'_, '_> {
         None
     }
 
-    /// Whether `pattern` moves a value with a destructor out of what it matches.
-    fn moves_glue(&self, pattern: &Pattern, span: SpanId) -> Option<bool> {
-        let parts: Vec<&Pattern> = match pattern {
-            Pattern::Binding { local, read } => return self.moved_with_glue(*local, read, span),
-            Pattern::BindingAt {
-                local,
-                read,
-                pattern,
-            } => {
-                if self.moved_with_glue(*local, read, span)? {
-                    return Some(true);
-                }
-                vec![pattern.as_ref()]
-            }
-            Pattern::Or { alternatives, .. } => alternatives.iter().collect(),
-            Pattern::Tuple(fields)
-            | Pattern::Adt { fields, .. }
-            | Pattern::StdAdt { fields, .. } => fields.iter().map(|(_, field)| field).collect(),
-            Pattern::Slice {
-                prefix,
-                rest,
-                suffix,
-                ..
-            } => prefix
-                .iter()
-                .chain(suffix)
-                .chain(rest.iter().map(|rest| rest.pattern.as_ref()))
-                .collect(),
-            Pattern::Deref { pattern, .. } | Pattern::DerefCall { pattern, .. } => {
-                vec![pattern.as_ref()]
-            }
-            Pattern::Wildcard | Pattern::Literal { .. } | Pattern::Range { .. } => Vec::new(),
-        };
-        for part in parts {
-            if self.moves_glue(part, span)? {
-                return Some(true);
-            }
+    /// Whether each of `through`, an alternative of an or-pattern by its index, is the first of
+    /// its or-pattern that holds, so that what moves through them all moved.
+    pub(crate) fn chosen_through(
+        &self,
+        through: &[(AlternativesId, usize)],
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let mut chosen = Vec::new();
+        for (id, index) in through {
+            let Some(holds) = self.alternatives.get(id) else {
+                self.module.error(
+                    span,
+                    "rydshift: a part moved through an or-pattern no pattern matched",
+                );
+                return None;
+            };
+            let Some(matched) = holds.get(*index) else {
+                self.module.error(
+                    span,
+                    "rydshift: a part moved through an alternative its or-pattern does not have",
+                );
+                return None;
+            };
+            chosen.extend(holds.iter().take(*index).cloned().map(not));
+            chosen.push(matched.clone());
         }
-        Some(false)
-    }
-
-    /// Whether `local`, bound as `read` says, moves a value with a destructor out.
-    fn moved_with_glue(&self, local: LocalId, read: &BindingRead, span: SpanId) -> Option<bool> {
-        if !matches!(read, BindingRead::Move) {
-            return Some(false);
-        }
-        let Some(declared) = self.body.local(local) else {
-            self.module.error(
-                span,
-                "rydshift: a pattern binds a local its body does not declare",
-            );
-            return None;
-        };
-        self.module.has_glue(&declared.ty, declared.span)
+        Some(all(chosen))
     }
 }

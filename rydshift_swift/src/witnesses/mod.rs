@@ -4,14 +4,19 @@
 //! over, which the proof's type arguments and nested proofs select.
 
 pub(crate) mod associated;
+pub(crate) mod calls;
 mod collections;
 mod conversions;
 mod defaults;
+mod identity;
 mod iterables;
 mod iterators;
 mod names;
 mod operators;
+mod owning;
+mod places;
 mod primitives;
+mod ranges;
 mod requirements;
 mod shared;
 mod standard;

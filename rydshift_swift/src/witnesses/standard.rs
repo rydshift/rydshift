@@ -388,6 +388,17 @@ impl SwiftCodegen<'_> {
                 return self.value_witness(Valued::Cow, witnessed, ty, proof, span);
             }
             Type::Std(StdType::Duration, _) => time_witness(Runtime::RustDuration)?,
+            // A `TypeId` is compared alone: its order, hash and text are the compiler's hash's.
+            Type::Std(StdType::TypeId, _) => match witnessed {
+                Witnessed::Clone | Witnessed::Copy | Witnessed::PartialEq => {
+                    primitive(Runtime::TypeId)
+                }
+                Witnessed::Format(_)
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
+                | Witnessed::Hash
+                | Witnessed::Hasher => return unsupported(),
+            },
             Type::Std(StdType::FmtError, _) => time_witness(Runtime::FmtError)?,
             Type::Std(StdType::Rc, _) => return shared(Shared::Rc),
             Type::Std(StdType::Weak, _) => return shared(Shared::Weak),

@@ -5,10 +5,11 @@
 
 use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::symbol::{SpanId, SymbolId};
+use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{TraitObject, Type};
 
 use super::made::{Made, Pointer};
+use super::standard::Principal;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
@@ -60,18 +61,23 @@ pub(super) fn counted_of<'ty>(source: &'ty Type, target: &'ty Type) -> Option<Co
 }
 
 impl Lowering<'_, '_> {
-    /// `source`, an `Rc` of a value whose impl of the trait `symbol` `proof` selects, or of a
-    /// `RefCell` of one, as the `Rc` of a trait object `counted` says. The object drops the value,
-    /// of `owned`, where the last `Rc` of it does.
+    /// `source`, an `Rc` of a value whose impl of `principal` `proof` selects, or of a `RefCell`
+    /// of one, as the `Rc` of a trait object `counted` says. The object drops the value, of
+    /// `owned`, where the last `Rc` of it does.
     pub(super) fn counted_object(
         &mut self,
-        symbol: SymbolId,
+        principal: Principal,
         source: SwiftExpression,
         proof: &Proof,
         counted: &Counted<'_>,
         owned: Option<&Type>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
+        if !principal.drops() {
+            return self
+                .module
+                .unsupported(Some(span), "an `Rc` of a `dyn Debug`");
+        }
         let (concrete, object) = match counted {
             Counted::Value { concrete, object }
             | Counted::Cell {
@@ -94,7 +100,7 @@ impl Lowering<'_, '_> {
             held,
             glue,
         };
-        let made_object = self.object_value(symbol, proof, &made, &object.associated, span)?;
+        let made_object = self.made_object(principal, proof, &made, &object.associated, span)?;
         body.push(Statement::Return(Some(made_object)));
         let making = SwiftExpression::Closure {
             params: vec![(place, Runtime::MutRef.ty(vec![self.ty(concrete, span)?]))],
