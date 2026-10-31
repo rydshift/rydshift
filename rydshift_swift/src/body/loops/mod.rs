@@ -214,12 +214,15 @@ impl<'ir> Lowering<'ir, '_> {
                 let vector = self.spill(value, out);
                 Some(Iterated::Places(vector))
             }
-            // An iterator of the runtime's, an option's, a collection's, and what an iterator of
-            // the crate's gives through an adapter, are stepped by the runtime.
+            // An iterator of the runtime's, an option's, a collection's, the places of an array a
+            // `&mut` lends, and what an iterator of the crate's gives through an adapter, are
+            // stepped by the runtime.
             (_, ty)
                 if yielded(ty.peel_references()).is_some()
                     || CollectionKind::of(ty).is_some()
-                    || matches!(ty.peel_references(), Type::Std(StdType::Option, _)) =>
+                    || matches!(ty.peel_references(), Type::Std(StdType::Option, _))
+                    || matches!(ty, Type::Reference { mutable: true, pointee }
+                        if matches!(**pointee, Type::Array { .. })) =>
             {
                 let value = self.value(iterable, out)?;
                 let iterator = self.iterator_of(value, ty, &[], span)?;

@@ -4,12 +4,15 @@
 //! the same value, the `fmt` of each supertrait of `std::fmt`'s, and what drops that value where
 //! the object owns it. Where the vtable holds every method, its `Witness` is the impl of the
 //! trait for the trait object, and its `Display` or `Debug` that of each formatting supertrait.
-//! A trait object of a trait of the standard library's is the runtime's (`standard.rs`).
+//! A trait object of a trait of the standard library's is the runtime's (`standard.rs`). A struct
+//! of the crate's whose last field holds a trait object is made again around it (`fields.rs`).
 
+mod any;
 mod calls;
 mod counted;
 mod declaration;
 pub(crate) mod errors;
+mod fields;
 mod iterators;
 mod made;
 mod shape;

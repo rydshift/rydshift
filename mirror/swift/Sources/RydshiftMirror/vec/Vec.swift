@@ -313,6 +313,22 @@ public final class Vec<T> {
         }
         elements.append(value)
     }
+
+    /// `Vec::resize_with`: growing, what `make` gives pushed in order, each in place before the
+    /// next is made; otherwise the elements past `length` cut off and dropped in order by
+    /// `dropping`, the rest still dropped as one panics.
+    public func resizeWith(
+        _ length: Swift.UInt, _ make: () throws(Panic) -> T, _ dropping: ((T) throws(Panic) -> Void)? = nil
+    ) throws(Panic) {
+        guard length > len else {
+            if let dropping { try truncate(length, dropping) } else { truncate(length) }
+            return
+        }
+        for _ in 0..<(length - len) {
+            let made = try make()
+            elements.append(made)
+        }
+    }
 }
 
 /// Indexing by a position, which panics with Rust's message where the position is past the end.

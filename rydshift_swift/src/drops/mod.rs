@@ -17,8 +17,10 @@ use crate::runtime::{Runtime, panic_type};
 use crate::swift::throws::may_throw;
 use crate::swift::{Catch, Expression, Statement, Type as SwiftType};
 use crate::types::runtime_future_output;
+use glues::HeldGlue;
 
 mod adts;
+pub(crate) mod glues;
 mod kept;
 mod projected;
 mod shared;
@@ -139,7 +141,18 @@ impl SwiftCodegen<'_> {
                 {
                     Glue::Runs
                 } else {
-                    Glue::Nothing
+                    match self
+                        .held_glues
+                        .borrow()
+                        .iter()
+                        .find(|(dropped, _)| dropped == param)
+                    {
+                        Some((_, HeldGlue::Kind(_) | HeldGlue::Witness)) => Glue::Runs,
+                        Some((_, HeldGlue::Unhanded)) => Glue::Untranslated(
+                            "the drop of `Self` in a default of a trait whose defaults take no `Self` by value",
+                        ),
+                        None => Glue::Nothing,
+                    }
                 }
             }
             // A future of what Swift awaits cancels its task; any other value of the platform's
@@ -225,8 +238,20 @@ impl SwiftCodegen<'_> {
             Type::Parameter(param) if self.owning_erased(param) => vec![Statement::Expression(
                 value.member("drop").call(Vec::new()).tried(),
             )],
-            // A value of a type parameter is dropped by the function the item is handed.
+            // A value of a type parameter is dropped by the function the item is handed, or, in a
+            // witness, by the glue it is handed.
             Type::Parameter(param) => {
+                let glue = self
+                    .held_glues
+                    .borrow()
+                    .iter()
+                    .find(|(dropped, _)| dropped == param)
+                    .and_then(|(_, glue)| glue.callee());
+                if let Some(callee) = glue {
+                    return Some(vec![Statement::Expression(
+                        callee.call(vec![value]).tried(),
+                    )]);
+                }
                 let dropping = self.dropping.borrow();
                 let Some((_, function)) = dropping.iter().find(|(dropped, _)| dropped == param)
                 else {

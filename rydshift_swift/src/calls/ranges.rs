@@ -36,7 +36,8 @@ impl SwiftCodegen<'_> {
             | StdType::RangeInclusive
             | StdType::RangeFrom
             | StdType::RangeTo
-            | StdType::RangeToInclusive,
+            | StdType::RangeToInclusive
+            | StdType::RangeView,
             ends,
         ) = range
             && let [end] = ends.as_slice()

@@ -119,7 +119,7 @@ impl SwiftCodegen<'_> {
     }
 
     /// Why the destructor of `adt`, a generic type, is not called: its impl is handed what no
-    /// witness carries, or the witnesses of its bounds, which only a struct's value keeps.
+    /// witness carries.
     fn untranslated_destructor(&self, adt: &Adt) -> Option<&'static str> {
         let destructor = adt.destructor?;
         let Some(implementation) = self.destructor_impl(destructor) else {
@@ -130,15 +130,8 @@ impl SwiftCodegen<'_> {
             !matches!(bound.trait_id, TraitId::Std(std_trait) if std_trait.is_marker())
                 && !self.witnessed(bound)
         });
-        if unwitnessed {
-            return Some(
-                "the drop of a generic type whose `Drop` impl has a bound by a trait that is no \
-                 marker",
-            );
-        }
-        let witnessed = bounds.iter().any(|bound| self.witnessed(bound));
-        (witnessed && self.kept_destructor_impl(adt).is_none()).then_some(
-            "the drop of a generic enum whose `Drop` impl has a bound by a trait that is no marker",
+        unwitnessed.then_some(
+            "the drop of a generic type whose `Drop` impl has a bound by a trait that is no marker",
         )
     }
 
@@ -273,6 +266,10 @@ impl SwiftCodegen<'_> {
                         let dropped = self.drop_value(&field.ty, Expression::name(&name), span)?;
                         bindings.push((!dropped.is_empty()).then(|| name.clone()));
                         parts.push(dropped);
+                    }
+                    // The destructor a case keeps follows its fields.
+                    if self.kept_destructor_impl(adt).is_some() {
+                        bindings.push(None);
                     }
                     let then = drop_each(parts);
                     if !then.is_empty() {

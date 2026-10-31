@@ -1,0 +1,104 @@
+//! The defaults of a trait handed more than their arguments: the constants the trait is generic
+//! over, or layouts. Its protocol declares such a default beside the requirement it meets, and the
+//! witness of each impl that takes it meets the requirement with a member that calls it, handing it
+//! the constants the impl gives the trait and the layouts the impl's record hands it.
+
+use rydshift_ir::generics::GenericParamKind;
+use rydshift_ir::item::{Code, Impl, Trait};
+use rydshift_ir::layout::ArgumentLayout;
+use rydshift_ir::symbol::SpanId;
+
+use super::laid_default;
+use crate::SwiftCodegen;
+use crate::body::Lowering;
+use crate::generics::own_bound;
+use crate::swift::{Declaration, Expression, Statement, Type as SwiftType};
+
+impl<'ir> SwiftCodegen<'ir> {
+    /// The member of the witness of `implementation` that meets each requirement of
+    /// `trait_item` whose default the impl takes where the default is handed more than its
+    /// arguments: it calls the default with the constants the impl gives the trait and the
+    /// layouts the impl's record hands it.
+    pub(super) fn laid_defaults(
+        &self,
+        implementation: &'ir Impl,
+        trait_item: &'ir Trait,
+        place: SpanId,
+    ) -> Option<Vec<Declaration>> {
+        let constant = trait_item
+            .generics
+            .params
+            .iter()
+            .any(|param| matches!(param.kind, GenericParamKind::Const(_)));
+        let mut members = Vec::new();
+        for method in &trait_item.methods {
+            let Some(default) = &method.default else {
+                continue;
+            };
+            let Code::Body { body, .. } = &default.code else {
+                continue;
+            };
+            let needs = self.needed_layouts(default.symbol);
+            let Some(name) = self.symbol_name(method.symbol) else {
+                self.error(place, "rydshift: a method the symbol table does not name");
+                return None;
+            };
+            let written = implementation.functions.iter().any(|function| {
+                self.symbol_name(function.symbol).as_deref() == Some(name.as_str())
+            });
+            if (needs.is_empty() && !constant) || written {
+                continue;
+            }
+            let handed: &[ArgumentLayout] = if needs.is_empty() {
+                &[]
+            } else {
+                let Some(handed) = self.member_layouts(implementation.symbol, default.symbol)
+                else {
+                    self.error(
+                        place,
+                        "rydshift: an impl that takes a default handed layouts without what its record hands it",
+                    );
+                    return None;
+                };
+                handed
+            };
+            let layouts = self.handed_from(handed, &needs, place)?;
+            let mut statements = Vec::new();
+            let consts = Lowering::new(self, body, default.symbol).const_arguments(
+                &implementation.trait_consts,
+                place,
+                &mut statements,
+            )?;
+            let Some(own) = own_bound(trait_item) else {
+                self.error(place, "rydshift: a trait without its bound of `Self`");
+                return None;
+            };
+            let requirement = self.trait_scoped(trait_item, own, || {
+                self.requirement(method, &trait_item.generics)
+            })?;
+            let Declaration::Function(mut requirement) = requirement else {
+                self.error(
+                    place,
+                    "rydshift: a requirement of a trait that is no function",
+                );
+                return None;
+            };
+            let arguments = requirement
+                .params
+                .iter()
+                .map(|param| Expression::Name(param.name.clone()))
+                .chain(consts)
+                .chain(layouts)
+                .collect();
+            statements.push(Statement::Return(Some(
+                Expression::TypeName(SwiftType::Conforming)
+                    .member(&laid_default(&name))
+                    .call(arguments)
+                    .tried(),
+            )));
+            requirement.body = Some(statements);
+            members.push(Declaration::Function(requirement));
+        }
+        Some(members)
+    }
+}

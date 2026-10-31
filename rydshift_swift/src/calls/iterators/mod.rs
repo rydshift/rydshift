@@ -2,8 +2,11 @@
 //! of the runtime's `Iter` on the iterator it is called on; and what `collect`, `sum` and
 //! `product` gather.
 
+mod coerced;
 mod collect;
+mod given_up;
 mod methods;
+mod owning;
 mod receivers;
 mod sources;
 
@@ -17,9 +20,8 @@ use rydshift_ir::types::{ArrayLength, IntType, Type};
 use self::methods::Method;
 use self::receivers::trait_proof;
 use crate::body::Lowering;
-use crate::drops::drop_each;
 use crate::runtime::{Runtime, panic_type};
-use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
+use crate::swift::{Expression as SwiftExpression, Literal, Statement};
 use crate::types::{integer, yielded};
 
 /// How a method of the runtime's `Iter` is called: whether it may panic, and so is tried.
@@ -42,6 +44,14 @@ impl<'ir> Lowering<'ir, '_> {
         let output = &expression.ty;
         let mut values = self.operands(arguments.iter(), out)?;
         self.called_through(&mut values, arguments, span, out)?;
+        let owned = self.owned_closures(&mut values, arguments, span, out)?;
+        // What drops an iterator is what its type says it holds, which a closure is not.
+        if !owned.is_empty() && yielded(output).is_some() && !self.module.has_glue(output, span)? {
+            return self.module.unsupported(
+                Some(span),
+                "an iterator that holds a closure that owns a value with a destructor, of a type that says it holds none",
+            );
+        }
         let mut values = values.into_iter();
         if function == IterFunction::IntoIter {
             let (Some(value), Some(iterable)) = (values.next(), arguments.first()) else {
@@ -52,7 +62,7 @@ impl<'ir> Lowering<'ir, '_> {
             return self.iterator_of(value, &iterable.ty, &call.proofs, span);
         }
         if let Some(source) = self.iter_source(function, call, output, &mut values, span) {
-            return source;
+            return source.map(|made| held_by(made, owned));
         }
         let (Some(receiver_value), Some(receiver)) = (values.next(), arguments.first()) else {
             self.module
@@ -119,6 +129,14 @@ impl<'ir> Lowering<'ir, '_> {
         if consumes {
             iterator = self.spill(iterator, out);
         }
+        // Where a consumer drops the closure it is handed beside what it consumes of the iterator
+        // is its own, which the runtime's methods do not follow.
+        if consumes && !owned.is_empty() {
+            return self.module.unsupported(
+                Some(span),
+                "a closure that owns a value with a destructor handed to a method that consumes an iterator with one",
+            );
+        }
         let mut rest = rest.into_iter();
         let mut dropped = Vec::new();
         let other = if compares_iterators(function) {
@@ -144,6 +162,13 @@ impl<'ir> Lowering<'ir, '_> {
         if consumes {
             dropped.push(iterator.clone());
         }
+        // An adapter holds the closure it calls until it drops; a consumer drops it once it ends.
+        let owned = if yielded(output).is_some() {
+            owned
+        } else {
+            dropped.extend(owned);
+            Vec::new()
+        };
         let made = self.iter_method(
             Method {
                 function,
@@ -159,47 +184,15 @@ impl<'ir> Lowering<'ir, '_> {
         )?;
         // An adapter of items with a destructor drops those it passes over.
         let made = match yielded(output) {
-            Some(item) => self.module.items_dropped(made, &item, span)?,
+            Some(item) => self
+                .module
+                .items_dropped(held_by(made, owned), &item, span)?,
             None => made,
         };
         if dropped.is_empty() {
             return Some(made);
         }
         self.dropping_after_made(made, dropped, output, span)
-    }
-
-    /// `made`, then the drop of each of `dropped` once it is made, and as it panics.
-    fn dropping_after_made(
-        &self,
-        made: SwiftExpression,
-        dropped: Vec<SwiftExpression>,
-        output: &Type,
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
-        let drops = dropped
-            .into_iter()
-            .map(|iterator| {
-                vec![Statement::Expression(
-                    iterator.member("drop").call(Vec::new()).tried(),
-                )]
-            })
-            .collect();
-        let closure = |output: SwiftType, body: Vec<Statement>| SwiftExpression::Closure {
-            params: Vec::new(),
-            throws: Some(panic_type()),
-            output,
-            body,
-        };
-        Some(
-            Runtime::Panics
-                .value()
-                .member("withCleanup")
-                .call(vec![
-                    closure(self.ty(output, span)?, vec![Statement::Return(Some(made))]),
-                    closure(SwiftType::unit(), drop_each(drops)),
-                ])
-                .tried(),
-        )
     }
 
     /// The second iterable a method takes, made an iterator: `value`.
@@ -243,9 +236,11 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         let name = self.fresh("inner");
-        let made = self.iterator_of(
+        let made = self.flattened_iterator(
             SwiftExpression::Name(name.clone()),
             inner,
+            &item,
+            output,
             &call.proofs,
             span,
         )?;
@@ -313,6 +308,14 @@ impl Lowering<'_, '_> {
             | Type::Host(_) => holds.member("many"),
         }
     }
+}
+
+/// `made`, an iterator of the runtime's, holding each of `owned`, the closures it calls, which it
+/// drops as it drops.
+fn held_by(made: SwiftExpression, owned: Vec<SwiftExpression>) -> SwiftExpression {
+    owned.into_iter().fold(made, |made, closure| {
+        made.member("holding").call(vec![closure])
+    })
 }
 
 /// Whether the method takes the iterator by value, where every other takes it through a `&mut`

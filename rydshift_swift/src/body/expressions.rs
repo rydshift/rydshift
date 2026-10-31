@@ -5,16 +5,13 @@ use rydshift_ir::expression::ClosureKind;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::format::Piece;
 use rydshift_ir::item::ConstantRead;
-use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::adts::VariantOf;
 use super::{Dest, Lowering};
 use crate::calls::indexing::Access;
-use crate::drops::drop_each;
-use crate::runtime::{Runtime, panic_type};
-use crate::swift::throws::{expression_throws, may_leave, may_throw};
-use crate::swift::{Catch, Expression as SwiftExpression, Literal as SwiftLiteral, Statement};
+use crate::runtime::Runtime;
+use crate::swift::{Expression as SwiftExpression, Literal as SwiftLiteral, Statement};
 
 /// Whether an expression of `ty` has a value to hold, which `()` and `!` do not.
 pub(super) fn holds_value(ty: &Type) -> bool {
@@ -265,95 +262,6 @@ impl<'ir> Lowering<'ir, '_> {
             &Dest::Assign(SwiftExpression::Name(name.clone())),
             out,
         )?;
-        Some(SwiftExpression::Name(name))
-    }
-
-    /// The values of `operands`, in Rust's order: one whose evaluation needs statements has
-    /// each before it held first, so those statements cannot change them.
-    pub(crate) fn operands(
-        &mut self,
-        operands: impl Iterator<Item = &'ir Expression>,
-        out: &mut Vec<Statement>,
-    ) -> Option<Vec<SwiftExpression>> {
-        let mut values: Vec<SwiftExpression> = Vec::new();
-        // Each operand before that owns a value with a destructor, by its position.
-        let mut owned: Vec<(usize, &'ir Type, SpanId)> = Vec::new();
-        for operand in operands {
-            let mut needed = Vec::new();
-            let mut value = self.value(operand, &mut needed);
-            // A later operand that panics, in its statements or its value, drops what the ones
-            // before it own as the panic unwinds, as Rust drops the temporaries of an expression
-            // it leaves.
-            let unwinds = !owned.is_empty()
-                && (may_throw(&needed) || value.as_ref().is_some_and(expression_throws));
-            if !needed.is_empty() || unwinds {
-                for earlier in &mut values {
-                    if !self.settled(earlier) {
-                        *earlier = self.spill(earlier.clone(), out);
-                    }
-                }
-            }
-            // An operand that leaves early drops what the ones before it own, which is not
-            // generated.
-            if !owned.is_empty() && may_leave(&needed) {
-                return self.module.unsupported(
-                    Some(operand.span),
-                    "an operand that leaves early while one before it holds a value with a destructor",
-                );
-            }
-            if unwinds {
-                value = Some(self.unwinding_owned(value?, operand, needed, &values, &owned, out)?);
-            } else {
-                out.extend(needed);
-            }
-            if self.module.has_glue(&operand.ty, operand.span)? {
-                owned.push((values.len(), &operand.ty, operand.span));
-            }
-            values.push(value?);
-        }
-        Some(values)
-    }
-
-    /// `value`, `operand`'s, which `needed` computes, held in a variable of its own: `needed` runs
-    /// where a panic drops each of `owned`, the operands of `values` before it that own a value.
-    fn unwinding_owned(
-        &mut self,
-        value: SwiftExpression,
-        operand: &'ir Expression,
-        mut needed: Vec<Statement>,
-        values: &[SwiftExpression],
-        owned: &[(usize, &'ir Type, SpanId)],
-        out: &mut Vec<Statement>,
-    ) -> Option<SwiftExpression> {
-        let name = self.fresh("value");
-        out.push(Statement::Var {
-            name: name.clone(),
-            ty: Some(self.named_ty(&operand.ty, operand.span)?),
-            value: None,
-        });
-        needed.push(Statement::Assign {
-            target: SwiftExpression::Name(name.clone()),
-            value,
-        });
-        let mut dropped = Vec::new();
-        for (index, ty, span) in owned.iter().rev() {
-            let Some(earlier) = values.get(*index) else {
-                self.module
-                    .error(*span, "rydshift: an operand owned before it was held");
-                return None;
-            };
-            dropped.push(self.module.drop_value(ty, earlier.clone(), *span)?);
-        }
-        let panic = self.fresh("panic");
-        out.push(Statement::Do {
-            label: None,
-            body: needed,
-            catch: Some(Catch {
-                name: panic.clone(),
-                thrown: panic_type(),
-                body: self.unwinding_catch(&panic, drop_each(dropped)),
-            }),
-        });
         Some(SwiftExpression::Name(name))
     }
 }

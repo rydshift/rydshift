@@ -87,6 +87,11 @@ public final class FromFn<Item>: Iter<Item> {
         self.producer = producer
     }
 
+    /// The drop: the closure, where it owns a value with a destructor.
+    override public func drop() throws(Panic) {
+        try dropClosure()
+    }
+
     override public func next() throws(Panic) -> Item? { try producer() }
 }
 
@@ -205,6 +210,15 @@ public final class Successors<Item>: Iter<Item> {
     override public func sizeHint() throws(Panic) -> SizeHint {
         pending == nil ? (0, 0) : (1, nil)
     }
+
+    /// The drop: the value it holds, then the closure, as its Rust type's fields drop.
+    override public func drop() throws(Panic) {
+        let left = pending
+        pending = nil
+        try Panics.withCleanup({ () throws(Panic) in if let left { try discard(left) } }) { () throws(Panic) in
+            try dropClosure()
+        }
+    }
 }
 
 extension Iter {
@@ -234,7 +248,8 @@ extension Iter {
 }
 
 /// The items of a collection's iterator, taken when it was made, front to back: those of a hash
-/// table in the order it iterates, of a tree in order. Its hint is exact where the Rust type's is.
+/// table in the order it iterates, of a tree in order. Its hint is exact where the Rust type's is,
+/// and what a hash table gives up it drops as hashbrown's does.
 public final class Listed<Item>: Iter<Item> {
     let items: [Item]
     let counted: Swift.Bool
@@ -263,5 +278,13 @@ public final class Listed<Item>: Iter<Item> {
         guard counted else { return (0, nil) }
         let left = Swift.UInt(back - front)
         return (left, left)
+    }
+
+    /// The drop of what a hash table gives up: the items it still holds, in order, the rest
+    /// undropped once one panics, as hashbrown's `RawIntoIter` drops them.
+    override public func drop() throws(Panic) {
+        let left = items[front..<back]
+        front = back
+        for item in left { try discard(item) }
     }
 }

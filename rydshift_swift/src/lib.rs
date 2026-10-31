@@ -144,9 +144,18 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// The const parameters the function being generated is handed, each with the parameter
     /// that holds its value (`items/consts.rs`).
     pub(crate) consts: RefCell<Vec<(rydshift_ir::generics::GenericParamId, String)>>,
-    /// The layouts the function being generated is handed, whether each must be
-    /// (`layouts.rs`).
-    pub(crate) layouts: RefCell<Vec<bool>>,
+    /// The type parameters of the code being generated whose values it drops without a function
+    /// it is handed, each with what drops one (`drops/glues.rs`).
+    pub(crate) held_glues: RefCell<
+        Vec<(
+            rydshift_ir::generics::GenericParamId,
+            drops::glues::HeldGlue,
+        )>,
+    >,
+    /// The glue of each type the module hands a witness, with the enum that drops a value of it.
+    pub(crate) drop_glues: RefCell<Vec<(rydshift_ir::types::Type, Declaration)>>,
+    /// What the layouts the code being generated hands on are read in (`layouts.rs`).
+    pub(crate) layouts: RefCell<layouts::LayoutScope>,
     /// The names of types the module's witnesses format, each a type of its own
     /// (`witnesses/names.rs`).
     pub(crate) type_names: RefCell<Vec<String>>,
@@ -167,7 +176,9 @@ impl<'ir> SwiftCodegen<'ir> {
             dropping: RefCell::new(Vec::new()),
             projected: RefCell::new(Vec::new()),
             consts: RefCell::new(Vec::new()),
-            layouts: RefCell::new(Vec::new()),
+            held_glues: RefCell::new(Vec::new()),
+            drop_glues: RefCell::new(Vec::new()),
+            layouts: RefCell::new(layouts::LayoutScope::None),
             type_names: RefCell::new(Vec::new()),
             imports: RefCell::new(BTreeSet::new()),
         }
@@ -192,6 +203,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 }
             }
         }
+        members.extend(self.drop_glue_declarations());
         members.extend(self.type_name_declarations());
         let namespace = paths::namespace(self.module);
         let declaration = match namespace.split_last() {

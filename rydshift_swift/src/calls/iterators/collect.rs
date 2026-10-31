@@ -1,18 +1,18 @@
 //! What an iterator's items are gathered into: a collection by its `FromIterator`, and a number
 //! by its `Sum` or its `Product`.
 
-use rydshift_ir::call::Call;
+use rydshift_ir::call::{Call, TraitId};
 use rydshift_ir::operator::Overflow;
-use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::iter::IterFunction;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::receivers::iterable_item;
 use crate::body::Lowering;
-use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Literal};
+use crate::runtime::{Runtime, panic_type};
+use crate::swift::{Expression as SwiftExpression, Literal, Statement};
 use crate::types::{float, integer};
 
 /// What a gathering stops at: nothing, a `None`, or an `Err`.
@@ -103,6 +103,44 @@ impl<'ir> Lowering<'ir, '_> {
                 }
             }
         };
+        // A collection of `std::collections` gathered from what each item holds, by the impl of
+        // `FromIterator` the impl of the option's or the result's is handed.
+        if let (Stops::AtNone | Stops::AtErr, Some(call), Some(payload)) =
+            (stops, built, gathered_item)
+            && CollectionKind::of(collection).is_some()
+            && let Some(inner) = call.proofs.first().and_then(|proof| {
+                proof.nested.iter().find(|nested| {
+                    nested.trait_ref.trait_id == TraitId::Std(StdTrait::FromIterator)
+                })
+            })
+        {
+            let payloads = "payloads";
+            let collected = self.gathered_collection(
+                SwiftExpression::name(payloads),
+                collection,
+                &inner.nested,
+                inner.layouts.or(call.layouts),
+                span,
+            )?;
+            let gather = SwiftExpression::Closure {
+                params: vec![(
+                    payloads.to_owned(),
+                    Runtime::Iter.ty(vec![self.ty(payload, span)?]),
+                )],
+                throws: Some(panic_type()),
+                output: self.ty(collection, span)?,
+                body: vec![Statement::Return(Some(collected))],
+            };
+            let abandon = self
+                .glue_drop(collection, span)?
+                .unwrap_or(SwiftExpression::Literal(Literal::Nil));
+            let method = if let Stops::AtNone = stops {
+                "collectOption"
+            } else {
+                "collectResult"
+            };
+            return Some(iterator.member(method).call(vec![gather, abandon]).tried());
+        }
         let name = match collection {
             Type::Std(StdType::Vec, _) => "Vec",
             Type::Unit => "Unit",

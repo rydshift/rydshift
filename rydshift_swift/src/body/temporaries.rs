@@ -3,7 +3,8 @@
 //! before the scope's code, which is a `do` whose `catch` drops those made so far as a panic
 //! unwinds through it; a `return`, a `break` or a `continue` drops those of the scopes it leaves.
 //! One a `let` extends to the rest of its block is owned by the scope of the `let` from where it
-//! is made, as a local is.
+//! is made, as a local is. The operands of an expression a later one waits for are held the same
+//! way while it is lowered, in a frame of their own (`operands.rs`).
 
 use rydshift_ir::expression::{Expression, TemporaryScope};
 use rydshift_ir::symbol::{LocalId, ScopeId, SpanId};
@@ -15,23 +16,33 @@ use crate::runtime::panic_type;
 use crate::swift::throws::may_throw;
 use crate::swift::{Catch, Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
 
-/// A temporary with glue, held in the optional named `name` while it holds its value, as the
-/// local `local`, with the declarations of the flags of the parts that move out of it.
+/// What a held value is dropped as: a temporary, as the local it is, or an operand a later one
+/// waits for, as a value of its type.
+#[derive(Clone, Copy)]
+enum HeldAs {
+    Local(LocalId),
+    Operand,
+}
+
+/// A value with glue, held in the optional named `name` while it holds its value, with the
+/// declarations of the flags of the parts that move out of it.
 #[derive(Clone)]
 pub(super) struct Held {
     name: String,
     ty: Type,
     span: SpanId,
-    local: LocalId,
+    held_as: HeldAs,
     flags: Vec<Statement>,
 }
 
 /// The temporaries with glue of one scope, and how deep the scopes that own locals were where
-/// it opened. A frame of no scope holds none, and stands where one may.
+/// it opened, and whether a jump left it. A frame of no scope holds no temporaries, and stands
+/// where one may, or holds operands.
 pub(super) struct TemporaryScopeFrame {
     scope: Option<ScopeId>,
     depth: usize,
     held: Vec<Held>,
+    left: bool,
 }
 
 impl<'ir> Lowering<'ir, '_> {
@@ -41,7 +52,71 @@ impl<'ir> Lowering<'ir, '_> {
             scope,
             depth: self.drops.len(),
             held: Vec::new(),
+            left: false,
         });
+    }
+
+    /// Opens a frame that holds `operands` while a later operand is lowered: each the optional
+    /// an operand is held in, of its type, made at its span.
+    pub(super) fn open_operands(&mut self, operands: Vec<(String, Type, SpanId)>) {
+        let held = operands
+            .into_iter()
+            .map(|(name, ty, span)| Held {
+                name,
+                ty,
+                span,
+                held_as: HeldAs::Operand,
+                flags: Vec::new(),
+            })
+            .collect();
+        self.temporaries.push(TemporaryScopeFrame {
+            scope: None,
+            depth: self.drops.len(),
+            held,
+            left: false,
+        });
+    }
+
+    /// Closes the frame `open_operands` opened, and gives whether a jump left it.
+    pub(super) fn close_operands(&mut self, span: SpanId) -> Option<bool> {
+        Some(self.close_temporaries(span)?.left)
+    }
+
+    /// How many values with glue the open frames hold.
+    pub(super) fn held_count(&self) -> usize {
+        self.temporaries.iter().map(|frame| frame.held.len()).sum()
+    }
+
+    /// The optional `name` that holds an operand of `ty`, made at `span`, from `value`, its
+    /// value.
+    pub(super) fn operand_holder(
+        &self,
+        name: &str,
+        ty: &Type,
+        span: SpanId,
+        value: SwiftExpression,
+    ) -> Option<Statement> {
+        Some(Statement::Var {
+            name: name.to_owned(),
+            ty: Some(optional(self.named_ty(ty, span)?)),
+            value: Some(some(value)),
+        })
+    }
+
+    /// The drop of the operand of `ty` the optional `name` holds, where it still holds it.
+    pub(super) fn operand_drop(
+        &mut self,
+        name: &str,
+        ty: &Type,
+        span: SpanId,
+    ) -> Option<Vec<Statement>> {
+        self.held_drop(&Held {
+            name: name.to_owned(),
+            ty: ty.clone(),
+            span,
+            held_as: HeldAs::Operand,
+            flags: Vec::new(),
+        })
     }
 
     /// Closes the innermost frame of temporaries.
@@ -237,7 +312,7 @@ impl<'ir> Lowering<'ir, '_> {
             name: name.clone(),
             ty: value.ty.clone(),
             span,
-            local,
+            held_as: HeldAs::Local(local),
             flags,
         });
         Some(SwiftExpression::Forced(Box::new(SwiftExpression::Name(
@@ -273,7 +348,7 @@ impl<'ir> Lowering<'ir, '_> {
             name: name.clone(),
             ty: value.ty.clone(),
             span,
-            local,
+            held_as: HeldAs::Local(local),
             flags: Vec::new(),
         };
         let declared = self.held_declaration(&held)?;
@@ -288,10 +363,7 @@ impl<'ir> Lowering<'ir, '_> {
     fn held_declaration(&self, held: &Held) -> Option<Statement> {
         Some(Statement::Var {
             name: held.name.clone(),
-            ty: Some(SwiftType::Named {
-                path: vec!["Swift".to_owned(), "Optional".to_owned()],
-                arguments: vec![self.named_ty(&held.ty, held.span)?],
-            }),
+            ty: Some(optional(self.named_ty(&held.ty, held.span)?)),
             value: Some(SwiftExpression::Literal(Literal::Nil)),
         })
     }
@@ -300,12 +372,11 @@ impl<'ir> Lowering<'ir, '_> {
     /// does.
     fn held_drop(&mut self, held: &Held) -> Option<Vec<Statement>> {
         let binding = self.fresh("dropped");
-        let dropped = self.local_drop(
-            held.local,
-            &held.ty,
-            SwiftExpression::name(&binding),
-            held.span,
-        )?;
+        let read = SwiftExpression::name(&binding);
+        let dropped = match held.held_as {
+            HeldAs::Local(local) => self.local_drop(local, &held.ty, read, held.span)?,
+            HeldAs::Operand => self.module.drop_value(&held.ty, read, held.span)?,
+        };
         Some(vec![Statement::IfCase {
             case: "some".to_owned(),
             bindings: vec![Some(binding)],
@@ -321,20 +392,23 @@ impl<'ir> Lowering<'ir, '_> {
 
     /// What a jump drops of the temporaries made in the scopes opened since `opened` were, that
     /// opened inside `level` scopes that own locals: the innermost first, each in the reverse of
-    /// the order it was made in.
+    /// the order it was made in. Each such frame is noted as left.
     pub(super) fn temporaries_leaving(
         &mut self,
         opened: usize,
         level: usize,
     ) -> Option<Vec<Vec<Statement>>> {
-        let leaving: Vec<Held> = self
+        let mut leaving = Vec::new();
+        for frame in self
             .temporaries
-            .iter()
+            .iter_mut()
             .skip(opened)
             .filter(|frame| frame.depth == level)
             .rev()
-            .flat_map(|frame| frame.held.iter().rev().cloned())
-            .collect();
+        {
+            frame.left = true;
+            leaving.extend(frame.held.iter().rev().cloned());
+        }
         leaving
             .iter()
             .map(|temporary| self.held_drop(temporary))
@@ -384,6 +458,14 @@ pub(super) fn hoisted(body: Vec<Statement>) -> (Vec<Statement>, Vec<Statement>) 
         }
     }
     (declarations, statements)
+}
+
+/// Swift's optional of `ty`.
+fn optional(ty: SwiftType) -> SwiftType {
+    SwiftType::Named {
+        path: vec!["Swift".to_owned(), "Optional".to_owned()],
+        arguments: vec![ty],
+    }
 }
 
 /// `.some(made)`: what a temporary holds is written as the optional's case, so Swift infers what

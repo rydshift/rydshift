@@ -20,7 +20,7 @@ use crate::types::substituted;
 /// The value of `declared`, a variant of a type of `kind` written `swift_type`, made of `fields`,
 /// each its index among the variant's and its value, in their declared order, then what it
 /// `kept` for its destructor.
-fn built(
+pub(crate) fn built(
     kind: AdtKind,
     declared: &Variant,
     swift_type: SwiftType,

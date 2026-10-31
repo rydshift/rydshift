@@ -113,6 +113,20 @@ impl<'ir> Lowering<'ir, '_> {
                 SwiftExpression::TypeName(integer(*int)).call(vec![value.member("value")]),
             );
         }
+        if let (Type::Int(IntType::U8), Type::Std(StdType::ExitCode, _)) = pair {
+            let ty = self.module.swift_type(target, Some(span))?;
+            return Some(
+                SwiftExpression::TypeName(ty)
+                    .member("from")
+                    .call(vec![value]),
+            );
+        }
+        if let Type::Std(StdType::Cow, _) = target
+            && let Some((case, held)) = cow_of(source, value)
+        {
+            let ty = self.module.swift_type(target, Some(span))?;
+            return Some(SwiftExpression::TypeName(ty).member(case).call(vec![held]));
+        }
         self.module
             .unsupported(Some(span), "this conversion of the standard library's")
     }
@@ -159,6 +173,7 @@ impl Lowering<'_, '_> {
             Some(Type::Float(float_type)) => Runtime::Floating.ty(vec![float(*float_type)]),
             Some(Type::Bool) => Runtime::Boolean.ty(Vec::new()),
             Some(Type::Char) => Runtime::Char.ty(Vec::new()),
+            Some(Type::Std(StdType::String, _)) => Runtime::RustString.ty(Vec::new()),
             Some(
                 Type::Unit
                 | Type::Never
@@ -186,6 +201,59 @@ impl Lowering<'_, '_> {
                 .member("fromStr")
                 .call(vec![text]),
         )
+    }
+}
+
+/// The variant of a `Cow` of a slice that `From` makes of `value`, of `source`, and what it holds:
+/// a borrow of a slice, of an array or of a vector borrows its elements, and a vector is owned.
+fn cow_of(source: &Type, value: SwiftExpression) -> Option<(&'static str, SwiftExpression)> {
+    match source {
+        Type::Std(StdType::Vec, _) => Some(("Owned", value)),
+        Type::Reference {
+            mutable: false,
+            pointee,
+        } => match pointee.as_ref() {
+            Type::Slice(_) => Some(("Borrowed", value)),
+            Type::Array { .. } => Some(("Borrowed", SwiftExpression::Whole(Box::new(value)))),
+            Type::Std(StdType::Vec, _) => Some((
+                "Borrowed",
+                SwiftExpression::Whole(Box::new(value.member("elements"))),
+            )),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Host(_) => None,
+        },
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Reference { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Adt(..)
+        | Type::Std(..)
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Host(_) => None,
     }
 }
 

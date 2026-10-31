@@ -48,13 +48,37 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
         let held = slot == .front ? front : back
         guard let iterator = held else { return nil }
         if let value = try step(iterator) { return value }
-        if slot == .front { front = nil } else { back = nil }
+        try clear(slot)
         return nil
     }
 
-    /// The drop: what it adapts, as its Rust type's fields drop.
+    /// `None` written to `slot`, which drops the inner iterator it held.
+    private func clear(_ slot: End) throws(Panic) {
+        let held = slot == .front ? front : back
+        if slot == .front { front = nil } else { back = nil }
+        try held?.drop()
+    }
+
+    /// `Option::insert` of `iterator` into `slot`, which drops the inner iterator it held.
+    private func insert(_ slot: End, _ iterator: Iter<Item>) throws(Panic) -> Iter<Item> {
+        let held = slot == .front ? front : back
+        if slot == .front { front = iterator } else { back = iterator }
+        try held?.drop()
+        return iterator
+    }
+
+    /// What `step` gives of `iterator`, which it consumes: dropped once `step` ends, and as it
+    /// panics.
+    private func consumed<Accumulated>(
+        _ iterator: Iter<Item>, _ step: (Iter<Item>) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        try Panics.withCleanup({ () throws(Panic) in try step(iterator) }) { () throws(Panic) in try iterator.drop() }
+    }
+
+    /// The drop: what it adapts and the closure it calls, then the inner iterators, as its Rust
+    /// type's fields drop.
     override public func drop() throws(Panic) {
-        try Panics.withCleanup({ () throws(Panic) in try source.drop() }) { () throws(Panic) in
+        try Panics.withCleanup({ () throws(Panic) in try dropAdapted(source) }) { () throws(Panic) in
             try Panics.withCleanup({ () throws(Panic) in try front?.drop() }) { () throws(Panic) in try back?.drop() }
         }
     }
@@ -133,24 +157,22 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
             case .stop(let stop): return .stop(stop)
             }
         }
-        front = nil
+        try clear(.front)
         let flow = try source.tryFold(accumulated) { (accumulated: Accumulated, item: Source) throws(Panic) in
-            let iterator = try into(item)
-            front = iterator
-            return try step(accumulated, iterator)
+            try step(accumulated, try insert(.front, try into(item)))
         }
         switch flow {
         case .proceed(let folded): accumulated = folded
         case .stop(let stop): return .stop(stop)
         }
-        front = nil
+        try clear(.front)
         if let iterator = back {
             switch try step(accumulated, iterator) {
             case .proceed(let folded): accumulated = folded
             case .stop(let stop): return .stop(stop)
             }
         }
-        back = nil
+        try clear(.back)
         return .proceed(accumulated)
     }
 
@@ -165,37 +187,42 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
             case .stop(let stop): return .stop(stop)
             }
         }
-        back = nil
+        try clear(.back)
         let flow = try source.tryRfold(accumulated) { (accumulated: Accumulated, item: Source) throws(Panic) in
-            let iterator = try into(item)
-            back = iterator
-            return try step(accumulated, iterator)
+            try step(accumulated, try insert(.back, try into(item)))
         }
         switch flow {
         case .proceed(let folded): accumulated = folded
         case .stop(let stop): return .stop(stop)
         }
-        back = nil
+        try clear(.back)
         if let iterator = front {
             switch try step(accumulated, iterator) {
             case .proceed(let folded): accumulated = folded
             case .stop(let stop): return .stop(stop)
             }
         }
-        front = nil
+        try clear(.front)
         return .proceed(accumulated)
     }
 
-    /// `iter_fold`: `step` of each inner iterator, the one at the front first.
+    /// `iter_fold`: `step` of each inner iterator, the one at the front first, each consumed by
+    /// it and let go of as it is taken.
     private func innerFold<Accumulated>(
         _ initial: Accumulated, _ step: (Accumulated, Iter<Item>) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         var accumulated = initial
-        if let iterator = front { accumulated = try step(accumulated, iterator) }
-        accumulated = try source.fold(accumulated) { (accumulated: Accumulated, item: Source) throws(Panic) in
-            try step(accumulated, try into(item))
+        if let iterator = front {
+            front = nil
+            accumulated = try consumed(iterator) { (held: Iter<Item>) throws(Panic) in try step(accumulated, held) }
         }
-        if let iterator = back { accumulated = try step(accumulated, iterator) }
+        accumulated = try source.fold(accumulated) { (accumulated: Accumulated, item: Source) throws(Panic) in
+            try consumed(try into(item)) { (held: Iter<Item>) throws(Panic) in try step(accumulated, held) }
+        }
+        if let iterator = back {
+            back = nil
+            accumulated = try consumed(iterator) { (held: Iter<Item>) throws(Panic) in try step(accumulated, held) }
+        }
         return accumulated
     }
 
@@ -203,11 +230,17 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
         _ initial: Accumulated, _ step: (Accumulated, Iter<Item>) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         var accumulated = initial
-        if let iterator = back { accumulated = try step(accumulated, iterator) }
-        accumulated = try source.rfold(accumulated) { (accumulated: Accumulated, item: Source) throws(Panic) in
-            try step(accumulated, try into(item))
+        if let iterator = back {
+            back = nil
+            accumulated = try consumed(iterator) { (held: Iter<Item>) throws(Panic) in try step(accumulated, held) }
         }
-        if let iterator = front { accumulated = try step(accumulated, iterator) }
+        accumulated = try source.rfold(accumulated) { (accumulated: Accumulated, item: Source) throws(Panic) in
+            try consumed(try into(item)) { (held: Iter<Item>) throws(Panic) in try step(accumulated, held) }
+        }
+        if let iterator = front {
+            front = nil
+            accumulated = try consumed(iterator) { (held: Iter<Item>) throws(Panic) in try step(accumulated, held) }
+        }
         return accumulated
     }
 

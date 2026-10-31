@@ -12,6 +12,7 @@ use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
 use crate::body::patterns::Matched;
+use crate::calls::fmt::alignment_case;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
 
@@ -114,9 +115,9 @@ impl<'ir> Lowering<'ir, '_> {
             StdConstructor::EntryOccupied(_) | StdConstructor::EntryVacant(_) => {
                 values.into_iter().next()
             }
-            StdConstructor::Alignment(_) => self
-                .module
-                .unsupported(Some(span), "this value of the standard library"),
+            StdConstructor::Alignment(align) => {
+                Some(Runtime::Alignment.value().member(alignment_case(*align)))
+            }
         }
     }
 
@@ -227,10 +228,16 @@ impl<'ir> Lowering<'ir, '_> {
             StdConstructor::FmtError | StdConstructor::PhantomData | StdConstructor::RangeFull => {
                 return Some(());
             }
-            StdConstructor::Alignment(_)
-            | StdConstructor::AssertEq
-            | StdConstructor::AssertNe
-            | StdConstructor::AssertMatch => {
+            StdConstructor::Alignment(align) => (
+                Some(SwiftExpression::Binary {
+                    operator: "==",
+                    lhs: Box::new(place),
+                    rhs: Box::new(Runtime::Alignment.value().member(alignment_case(*align))),
+                }),
+                None,
+                None,
+            ),
+            StdConstructor::AssertEq | StdConstructor::AssertNe | StdConstructor::AssertMatch => {
                 return self
                     .module
                     .unsupported(Some(span), "a pattern of this type of the standard library");
@@ -273,7 +280,7 @@ pub(in crate::body) fn entry_held(
 }
 
 /// The member of the runtime's type that holds `field`: `Reverse`'s value, or a range's end.
-fn std_field_member(field: StdField) -> &'static str {
+pub(in crate::body) fn std_field_member(field: StdField) -> &'static str {
     match field {
         StdField::RangeStart => "start",
         StdField::RangeEnd => "end",

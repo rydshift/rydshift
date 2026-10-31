@@ -443,6 +443,18 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Ordering, _) => return plain(Plain::Ordering),
             Type::Std(StdType::Discriminant, _) => return plain(Plain::Discriminant),
             Type::Std(StdType::Poll, _) => return plain(Plain::Poll),
+            Type::Std(StdType::ExitCode, _) => return plain(Plain::Error(Runtime::ExitCode)),
+            // A `ManuallyDrop` is the value it holds, written inside its name.
+            Type::Std(StdType::ManuallyDrop, held)
+                if witnessed == Witnessed::Format(FmtTrait::Debug)
+                    && let Some(inner) = held.first() =>
+            {
+                runtime_type(
+                    Runtime::ManuallyDrop,
+                    vec![self.swift_type(inner, Some(span))?],
+                )
+                .member(name, vec![nested(0)?])
+            }
             Type::Never
             | Type::Parameter(_)
             | Type::Projection { .. }

@@ -10,7 +10,7 @@ use rydshift_ir::types::{AssociatedTypeId, Type};
 use super::counted::counted_of;
 use super::declaration::Signature;
 use super::object_behind;
-use super::shape::{Formatted, ObjectMethod, Receiver};
+use super::shape::{Formatted, Inherited, ObjectMethod, Receiver};
 use super::standard::Principal;
 use crate::body::Lowering;
 use crate::body::references::mut_ref;
@@ -122,8 +122,9 @@ fn unwritten(target: SwiftExpression, ty: SwiftType) -> SwiftExpression {
 
 impl<'ir> Lowering<'ir, '_> {
     /// `operand`, a box of, a reference to or an `Rc` of a value whose impl of the trait of a
-    /// trait object `proof` selects, as the trait object behind the same pointer. A box's object
-    /// drops the value as it drops; `owned` is the value's type.
+    /// trait object `proof` selects, as the trait object behind the same pointer, or of a struct
+    /// whose last field holds one (`fields.rs`). A box's object drops the value as it drops;
+    /// `owned` is the value's type.
     pub(crate) fn trait_object(
         &mut self,
         operand: &'ir Expression,
@@ -143,10 +144,7 @@ impl<'ir> Lowering<'ir, '_> {
             return self.counted_object(principal, source, proof, &counted, owned, span);
         }
         let Some((pointer, concrete)) = pointer_of(&operand.ty, ty) else {
-            return self.module.unsupported(
-                Some(span),
-                "a trait object held other than right behind a box, a reference or an `Rc`",
-            );
+            return self.fielded_object(principal, operand, proof, ty, span, out);
         };
         if matches!(pointer, Pointer::Boxed) && matches!(concrete, Type::Function { .. }) {
             return self
@@ -295,8 +293,11 @@ impl<'ir> Lowering<'ir, '_> {
             parts.push(self.object_method(method, &witness, receiver, signature));
         }
         for supertrait in &shape.supertraits {
-            let inherited = self.supertrait_proof(proof, TraitId::User(supertrait.symbol), span)?;
-            parts.push(self.object_value(supertrait.symbol, inherited, made, &[], span)?);
+            let inherited = self.supertrait_proof(proof, supertrait.trait_id(), span)?;
+            parts.push(match supertrait.inherited {
+                Inherited::User(symbol) => self.object_value(symbol, inherited, made, &[], span)?,
+                Inherited::Any => self.any_value(inherited, made, span)?,
+            });
         }
         for formatted in &shape.formats {
             parts.push(self.object_format(*formatted, proof, made, span)?);

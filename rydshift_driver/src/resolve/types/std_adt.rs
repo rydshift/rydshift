@@ -227,33 +227,81 @@ impl<'tcx> Resolver<'tcx> {
     }
 
     /// The types of the values a standard iterator owns: those of its type arguments that are
-    /// dropped with it. An iterator it adapts counts for what that one owns, and a closure
-    /// for nothing, since what a closure captures is dropped where it was made.
+    /// dropped with it. An iterator it adapts counts for what that one owns, and so does the one
+    /// a flattening adapter makes of each item; a closure counts for nothing, since what a
+    /// closure captures is dropped where it was made.
     fn owned_by_iterator(&self, ty: Ty<'tcx>, span: Span, owned: &mut Vec<Type>) {
         let tcx = self.tcx;
         let typing_env = self.typing_env();
         if !ty.needs_drop(tcx, typing_env) {
             return;
         }
-        let TyKind::Adt(_, args) = ty.kind() else {
+        let TyKind::Adt(adt, args) = ty.kind() else {
             return;
         };
-        for argument in args.types() {
-            match argument.kind() {
-                TyKind::Closure(..) | TyKind::FnDef(..) | TyKind::FnPtr(..) => {}
-                TyKind::Adt(inner, _)
-                    if !self.is_user(inner.did())
-                        && StdType::parse(&std_path(tcx, inner.did()))
-                            .is_none_or(|std_type| std_type == StdType::Peekable) =>
-                {
-                    self.owned_by_iterator(argument, span, owned);
-                }
-                _ if argument.needs_drop(tcx, typing_env) => {
-                    owned.push(self.resolve_type(argument, span));
-                }
-                _ => {}
+        // A flattening adapter holds the iterator each item is made into, never the item: the
+        // `U` of `FlatMap<I, U, F>`, and `Flatten`'s item, is what that iterator is made of.
+        let iterator = StdIterator::parse(&std_path(tcx, adt.did()));
+        let flattened = if iterator == Some(StdIterator::FlatMap) {
+            args.types().nth(1)
+        } else if iterator == Some(StdIterator::Flatten) {
+            args.types()
+                .next()
+                .and_then(|source| self.iterator_item(source))
+        } else {
+            None
+        };
+        if let Some(iterable) = flattened {
+            match self.made_iterator(iterable) {
+                Some(inner) => self.owned_by_iterator_part(inner, span, owned),
+                None => self.error(
+                    span,
+                    "rydshift: a flattening iterator of what is no `IntoIterator`",
+                ),
             }
         }
+        for argument in args.types() {
+            if flattened == Some(argument) {
+                continue;
+            }
+            self.owned_by_iterator_part(argument, span, owned);
+        }
+    }
+
+    /// What an iterator owns of `argument`, one of its type arguments.
+    fn owned_by_iterator_part(&self, argument: Ty<'tcx>, span: Span, owned: &mut Vec<Type>) {
+        let tcx = self.tcx;
+        match argument.kind() {
+            TyKind::Closure(..) | TyKind::FnDef(..) | TyKind::FnPtr(..) => {}
+            TyKind::Adt(inner, _)
+                if !self.is_user(inner.did())
+                    && StdType::parse(&std_path(tcx, inner.did()))
+                        .is_none_or(|std_type| std_type == StdType::Peekable) =>
+            {
+                self.owned_by_iterator(argument, span, owned);
+            }
+            _ if argument.needs_drop(tcx, self.typing_env()) => {
+                owned.push(self.resolve_type(argument, span));
+            }
+            _ => {}
+        }
+    }
+
+    /// `<iterable as IntoIterator>::IntoIter`: the iterator `iterable` is made into.
+    fn made_iterator(&self, iterable: Ty<'tcx>) -> Option<Ty<'tcx>> {
+        let tcx = self.tcx;
+        let into_iterator = std_trait_def(tcx, StdTrait::IntoIterator)?;
+        let made = tcx
+            .associated_item_def_ids(into_iterator)
+            .iter()
+            .copied()
+            .find(|item| {
+                StdAssociatedType::parse(tcx.item_name(*item).as_str())
+                    == Some(StdAssociatedType::IntoIter)
+            })?;
+        let projection = Ty::new_projection(tcx, IsRigid::No, made, [iterable]);
+        tcx.try_normalize_erasing_regions(self.typing_env(), Unnormalized::new_wip(projection))
+            .ok()
     }
 
     /// `<borrowed as ToOwned>::Owned`: the type that owns a `borrowed`.

@@ -11,13 +11,21 @@ public enum Sorts {
         { (left: T, right: T) throws(Panic) in try compare(left, right) == .Less }
     }
 
-    /// `|a, b| f(a).lt(&f(b))`: the left key made first.
+    /// `|a, b| f(a).lt(&f(b))`: the left key made first. Where keys have a destructor, `dropKey`
+    /// drops the right one, then the left, once they are compared, and as a key or the comparison
+    /// panics, as the closure's temporaries are dropped.
     static func byKey<T, K, Ordered: PartialOrdWitness>(
-        _ key: @escaping (T) throws(Panic) -> K, _ ordering: Ordered.Type
+        _ key: @escaping (T) throws(Panic) -> K, _ ordering: Ordered.Type,
+        _ dropKey: ((K) throws(Panic) -> Void)?
     ) -> IsLess<T> where Ordered.Value == K, Ordered.Other == K {
         { (left: T, right: T) throws(Panic) in
             let leftKey = try key(left)
-            return try Ordered.lt(leftKey, try key(right))
+            return try Panics.withCleanup({ () throws(Panic) -> Swift.Bool in
+                let rightKey = try key(right)
+                return try Panics.withCleanup({ () throws(Panic) -> Swift.Bool in try Ordered.lt(leftKey, rightKey) }) {
+                    () throws(Panic) in try dropKey?(rightKey)
+                }
+            }) { () throws(Panic) in try dropKey?(leftKey) }
         }
     }
 
@@ -36,9 +44,9 @@ public enum Sorts {
 
     public static func sortByKey<T, K, Ordered: PartialOrdWitness>(
         _ values: inout [T], _ key: @escaping (T) throws(Panic) -> K, _ ordering: Ordered.Type,
-        _ layout: SortLayout
+        _ layout: SortLayout, _ dropKey: ((K) throws(Panic) -> Void)? = nil
     ) throws(Panic) where Ordered.Value == K, Ordered.Other == K {
-        try stableSort(&values, 0, values.count, byKey(key, ordering), layout)
+        try stableSort(&values, 0, values.count, byKey(key, ordering, dropKey), layout)
     }
 
     public static func sortUnstable<T, Ordered: PartialOrdWitness>(
@@ -56,9 +64,9 @@ public enum Sorts {
 
     public static func sortUnstableByKey<T, K, Ordered: PartialOrdWitness>(
         _ values: inout [T], _ key: @escaping (T) throws(Panic) -> K, _ ordering: Ordered.Type,
-        _ layout: SortLayout
+        _ layout: SortLayout, _ dropKey: ((K) throws(Panic) -> Void)? = nil
     ) throws(Panic) where Ordered.Value == K, Ordered.Other == K {
-        try unstableSort(&values, 0, values.count, byKey(key, ordering), layout)
+        try unstableSort(&values, 0, values.count, byKey(key, ordering, dropKey), layout)
     }
 
     /// `select_nth_unstable`: the element that belongs at `index` put there.
@@ -71,13 +79,19 @@ public enum Sorts {
     /// `sort_by_cached_key`: every key made once, in order, beside its position; the pairs sorted
     /// unstably, `layout` being the pair's; the slice permuted to match. `dropKey` is the keys'
     /// glue, where they have any: they are dropped with the vector of pairs, in the order the
-    /// pairs are in once the sort ends, and as a key or a comparison panics.
+    /// pairs are in once the sort ends, and as a key or a comparison panics. `dropKeyer` drops
+    /// the closure, where it owns a value with a destructor: once every key is made, or as one
+    /// panics, before the keys, as the iterator that made them is dropped.
     public static func sortByCachedKey<T, K, Ordered: PartialOrdWitness>(
         _ values: inout [T], _ key: (T) throws(Panic) -> K, _ ordering: Ordered.Type, _ narrow: SortLayout,
-        _ wide: SortLayout, _ dropKey: ((K) throws(Panic) -> Void)? = nil
+        _ wide: SortLayout, _ dropKey: ((K) throws(Panic) -> Void)? = nil,
+        _ dropKeyer: (() throws(Panic) -> Void)? = nil
     ) throws(Panic) where Ordered.Value == K, Ordered.Other == K {
         let length = values.count
-        if length < 2 { return }
+        if length < 2 {
+            try dropKeyer?()
+            return
+        }
         // A key and a `u32` position, where that pair is smaller than a key and a `usize` one.
         let layout = narrow.size < wide.size ? narrow : wide
         var indices: [(K, Swift.Int)] = []
@@ -87,7 +101,9 @@ public enum Sorts {
             try Panics.dropAll(pairs.map { (pair: (K, Swift.Int)) in pair.0 }, dropKey)
         }
         do {
-            for index in 0..<length { indices.append((try key(values[index]), index)) }
+            try Panics.withCleanup({ () throws(Panic) in
+                for index in 0..<length { indices.append((try key(values[index]), index)) }
+            }) { () throws(Panic) in try dropKeyer?() }
             // A pair's `lt` chains the key's `partial_cmp`, then compares the positions.
             try unstableSort(&indices, 0, length, { (left: (K, Swift.Int), right: (K, Swift.Int)) throws(Panic) in
                 let order = try Ordered.partialCmp(left.0, right.0)

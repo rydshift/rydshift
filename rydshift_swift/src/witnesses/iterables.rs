@@ -3,7 +3,8 @@
 //! the collection, the iterator or the number they are of. Generic code hands no drop of an item
 //! to a witness of the runtime's, so one of items with a destructor is refused.
 
-use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::call::{Proof, ProofSource, TraitId};
+use rydshift_ir::generics::TraitRef;
 use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -126,6 +127,15 @@ impl SwiftCodegen<'_> {
                 runtime_type(Runtime::Vec, vec![swift(&element)?])
                     .member("FromResults", vec![swift(error)?])
             }
+            // Any other option or result is gathered by the impl of what it holds.
+            Type::Std(StdType::Option, parts) if let Some(held) = parts.first() => {
+                runtime_type(Runtime::Option, vec![swift(held)?])
+                    .member("FromIterator", vec![self.held_from_iterator(proof, span)?])
+            }
+            Type::Std(StdType::Result, parts) if let [held, error] = parts.as_slice() => {
+                runtime_type(Runtime::RustResult, vec![swift(held)?, swift(error)?])
+                    .member("FromIterator", vec![self.held_from_iterator(proof, span)?])
+            }
             Type::Std(StdType::String, _) => {
                 let name = match item.peel_references() {
                     Type::Char => "FromChars",
@@ -193,6 +203,53 @@ impl SwiftCodegen<'_> {
             | Type::Projection { .. }
             | Type::Host(_) => return unsupported(),
         })
+    }
+
+    /// The witness of `FromIterator` of what an option or a result `proof` gathers into holds:
+    /// the proof it is handed, or, where the standard library's impl of what it holds is the
+    /// one selected, that impl's, whose own proofs the option's or the result's are.
+    fn held_from_iterator(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
+        if let Some(held) = proof
+            .nested
+            .iter()
+            .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::FromIterator))
+        {
+            return self.witness_type(held, span);
+        }
+        let (
+            Type::Std(StdType::Option | StdType::Result, holders),
+            Some(Type::Std(StdType::Option | StdType::Result, items)),
+            ProofSource::Standard | ProofSource::Builtin,
+        ) = (
+            &proof.trait_ref.self_ty,
+            proof.trait_ref.arguments.first(),
+            &proof.source,
+        )
+        else {
+            self.error(
+                span,
+                "rydshift: an option or a result gathered without the impl of what it holds",
+            );
+            return None;
+        };
+        let (Some(held), Some(item)) = (holders.first(), items.first()) else {
+            self.error(span, "rydshift: a collection without its parameters");
+            return None;
+        };
+        let gathered = Proof {
+            trait_ref: TraitRef {
+                trait_id: TraitId::Std(StdTrait::FromIterator),
+                self_ty: held.clone(),
+                arguments: vec![item.clone()],
+            },
+            source: proof.source.clone(),
+            type_arguments: Vec::new(),
+            const_arguments: Vec::new(),
+            nested: proof.nested.clone(),
+            supertraits: Vec::new(),
+            layouts: proof.layouts,
+        };
+        self.witness_type(&gathered, span)
     }
 
     /// The witness of the standard library's `DoubleEndedIterator` of `ty`: a standard iterator,

@@ -1,13 +1,14 @@
 //! The witnesses of `Clone` of the standard library's iterators: the runtime's, of the class
 //! each iterator's Rust type makes it, at the witnesses of what the bounds of its impl clone
 //! (`StdIterator::clone_parts`). Swift holds most of them as an `Iter` of their items, which the
-//! runtime's `IterClone` narrows to the class it is.
+//! runtime's `IterClone` narrows to the class it is; one of the crate's, or one a bound hands in,
+//! that an adapter holds is cloned by its own impl, through the runtime's `SteppedClone`.
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{Cloning, Type};
+use rydshift_ir::types::{AssociatedTypeId, Cloning, StdAssociatedType, Type};
 
 use super::runtime_type;
 use crate::SwiftCodegen;
@@ -38,23 +39,54 @@ impl SwiftCodegen<'_> {
     /// The witness of `Clone` of the iterator `proof` is of, as a standard adapter holds it: an
     /// `Iter` of its items.
     pub(crate) fn held_iterator_clone(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
-        let ty = &proof.trait_ref.self_ty;
-        let class = self.class_clone(ty, proof, span)?;
-        Some(runtime_type(
-            Runtime::IterClone,
-            vec![self.iterated(ty, span)?, class],
-        ))
+        let item = self.iterated(&proof.trait_ref.self_ty, span)?;
+        self.held_clone_of(proof, item, span)
     }
 
-    /// What the standard iterator `ty` gives, as Swift holds it.
+    /// The witness of `Clone` of the iterator `proof` is of, which gives `item`s, as a standard
+    /// adapter holds it: one of the crate's, or one a bound hands in, is its value cloned by the
+    /// impl `proof` selects, held as the original is.
+    pub(crate) fn held_clone_of(
+        &self,
+        proof: &Proof,
+        item: SwiftType,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let ty = &proof.trait_ref.self_ty;
+        if types::yielded(ty).is_none() {
+            return Some(runtime_type(
+                Runtime::SteppedClone,
+                vec![item, self.witness_type(proof, span)?],
+            ));
+        }
+        let class = self.class_clone(ty, proof, span)?;
+        Some(runtime_type(Runtime::IterClone, vec![item, class]))
+    }
+
+    /// What the iterator `ty` gives, as Swift holds it: a standard iterator, or one of the
+    /// crate's whose impl of `Iterator` is not generic.
     fn iterated(&self, ty: &Type, span: SpanId) -> Option<SwiftType> {
-        let Some(item) = types::yielded(ty) else {
+        let Some(item) = types::yielded(ty).or_else(|| self.program_item(ty)) else {
             return self.unsupported(
                 Some(span),
                 "a clone of an iterator of the crate's, or of one a bound hands in, that the standard library holds",
             );
         };
         self.swift_type(&item, Some(span))
+    }
+
+    /// What the crate's impl of `Iterator` for exactly `ty` gives, where it is not generic.
+    fn program_item(&self, ty: &Type) -> Option<Type> {
+        let implementation = self
+            .context
+            .index
+            .impl_of(TraitId::Std(StdTrait::Iterator), ty)
+            .filter(|implementation| implementation.generics.params.is_empty())?;
+        implementation
+            .associated_types
+            .iter()
+            .find(|associated| associated.id == AssociatedTypeId::Std(StdAssociatedType::Item))
+            .map(|associated| associated.ty.clone())
     }
 
     /// The witness of `Clone` of the runtime's class the standard iterator `ty` is.
@@ -285,9 +317,18 @@ impl SwiftCodegen<'_> {
                 shared(1)?;
                 class(Runtime::Successors, vec![item], vec![value(0)?])
             }
+            // The state a scan holds is cloned by its own impl.
+            StdIterator::Scan => {
+                shared(2)?;
+                let state = self.swift_type(&part(1)?.trait_ref.self_ty, Some(span))?;
+                class(
+                    Runtime::ScanIter,
+                    vec![source(0)?, state, item],
+                    vec![held(0)?, value(1)?],
+                )
+            }
             StdIterator::Owning(Owner::Result | Owner::VecDeque | Owner::BinaryHeap)
             | StdIterator::Borrowing(_)
-            | StdIterator::Scan
             | StdIterator::BTreeSetRange
             | StdIterator::StrPieces
             | StdIterator::HashSetDifference

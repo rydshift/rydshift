@@ -2,6 +2,7 @@
 //! objects of its supertraits, and the formatting of those of the standard library's.
 
 use rydshift_ir::call::TraitId;
+use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::item::TraitMethod;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -36,10 +37,27 @@ impl ObjectMethod<'_> {
     }
 }
 
+/// A supertrait whose object a trait object holds: one of the crate's, whose struct it is, or
+/// `Any`, whose object is the runtime's `DynAny`.
+#[derive(Clone, Copy)]
+pub(crate) enum Inherited {
+    User(SymbolId),
+    Any,
+}
+
 /// A supertrait whose object a trait object holds.
 pub(crate) struct ObjectSupertrait {
-    pub(crate) symbol: SymbolId,
+    pub(crate) inherited: Inherited,
     pub(crate) field: String,
+}
+
+impl ObjectSupertrait {
+    pub(crate) fn trait_id(&self) -> TraitId {
+        match self.inherited {
+            Inherited::User(symbol) => TraitId::User(symbol),
+            Inherited::Any => TraitId::Std(StdTrait::Any),
+        }
+    }
 }
 
 /// A trait of `std::fmt` a trait object's trait has as a supertrait, whose `fmt` the object
@@ -226,13 +244,15 @@ impl<'ir> SwiftCodegen<'ir> {
         if trait_item.host.is_some() {
             return Err("a trait object of a trait that stands for a protocol of Swift's");
         }
+        // A trait object names none of its trait's arguments, and no type keeps a constant: the
+        // object of a trait generic over constants alone is one type, whichever it is of.
         if trait_item
             .generics
             .params
             .iter()
-            .any(|param| !param.id.is_self)
+            .any(|param| !param.id.is_self && matches!(param.kind, GenericParamKind::Type))
         {
-            return Err("a trait object of a generic trait");
+            return Err("a trait object of a trait generic over types");
         }
         if !trait_item.associated_constants.is_empty() {
             return Err("a trait object of a trait with associated constants");
@@ -269,6 +289,13 @@ impl<'ir> SwiftCodegen<'ir> {
                 formats.push(formatted);
                 continue;
             }
+            if supertrait.trait_id == TraitId::Std(StdTrait::Any) {
+                supertraits.push(ObjectSupertrait {
+                    inherited: Inherited::Any,
+                    field: format!("super_{index}"),
+                });
+                continue;
+            }
             let TraitId::User(inherited) = supertrait.trait_id else {
                 return Err(
                     "a trait object of a trait with a supertrait of the standard library's",
@@ -278,7 +305,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 return Err("a trait object of a trait whose supertrait has associated types");
             }
             supertraits.push(ObjectSupertrait {
-                symbol: inherited,
+                inherited: Inherited::User(inherited),
                 field: format!("super_{index}"),
             });
         }
@@ -343,7 +370,10 @@ impl<'ir> SwiftCodegen<'ir> {
                 || shape
                     .supertraits
                     .iter()
-                    .any(|supertrait| self.object_reads(supertrait.symbol))
+                    .any(|supertrait| match supertrait.inherited {
+                        Inherited::User(symbol) => self.object_reads(symbol),
+                        Inherited::Any => true,
+                    })
         })
     }
 }

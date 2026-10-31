@@ -108,9 +108,8 @@ impl<'ir> Lowering<'ir, '_> {
                         .call(vec![value.member(DISCRIMINANT)]),
                 )
             }
-            MemFunction::ManuallyDrop => self
-                .module
-                .unsupported(Some(span), &format!("`std::mem`'s `{function:?}`")),
+            // A `ManuallyDrop` is the value it holds, whose glue its type keeps from running.
+            MemFunction::ManuallyDrop => self.one(arguments, span, out),
         }
     }
 

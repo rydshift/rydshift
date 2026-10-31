@@ -18,6 +18,10 @@ public protocol SortLayoutKind {
     static var layout: SortLayout { get }
 }
 
+/// The layout of a type generic code is handed, as a type: what its sorts read, and the type's
+/// name, which `PhantomData`'s `Debug` writes.
+public protocol TypeLayoutKind: SortLayoutKind, TypeName {}
+
 /// A size in bytes as a type, its bits written from the highest.
 public protocol SortSizeKind {
     static var size: Swift.Int { get }
@@ -33,6 +37,13 @@ extension SortLayout {
         public static var layout: SortLayout {
             SortLayout(size: Size.size, copy: Copying.isSet, freeze: Freezing.isSet)
         }
+    }
+
+    /// The layout `Laid` gives of the type `Naming` names.
+    public enum Named<Laid: SortLayoutKind, Naming: TypeName>: TypeLayoutKind {
+        public static var layout: SortLayout { Laid.layout }
+
+        public static func name() -> Str { Naming.name() }
     }
 
     public enum Zero: SortSizeKind {

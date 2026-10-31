@@ -13,7 +13,7 @@ use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::{ArrayLength, Type};
 
 use super::Lowering;
-use super::adts::standard::entry_held;
+use super::adts::standard::{entry_held, std_field_member};
 use super::expressions::tuple_field;
 use crate::drops::drop_each;
 use crate::items::adts::field_name;
@@ -309,20 +309,28 @@ impl Lowering<'_, '_> {
                 case(0, "ok", payload(StdPayload::Ok, arguments.first())),
                 case(1, "err", payload(StdPayload::Err, arguments.get(1))),
             ]),
-            Type::Std(StdType::Reverse, arguments) => Some(vec![Case {
-                variant: None,
-                fields: arguments
-                    .first()
-                    .map(|held| {
-                        (
-                            PartStep::StdField(StdField::ReverseValue),
-                            held.clone(),
-                            value.clone().member("_0"),
-                        )
-                    })
-                    .into_iter()
-                    .collect(),
-            }]),
+            Type::Std(StdType::Reverse, arguments) => Some(vec![std_fields(
+                &[StdField::ReverseValue],
+                arguments,
+                value,
+            )]),
+            // A range's ends are its fields, in the order Rust declares them.
+            Type::Std(StdType::Range, arguments) => Some(vec![std_fields(
+                &[StdField::RangeStart, StdField::RangeEnd],
+                arguments,
+                value,
+            )]),
+            Type::Std(StdType::RangeFrom, arguments) => {
+                Some(vec![std_fields(&[StdField::RangeStart], arguments, value)])
+            }
+            Type::Std(StdType::RangeTo | StdType::RangeToInclusive, arguments) => {
+                Some(vec![std_fields(&[StdField::RangeEnd], arguments, value)])
+            }
+            // The runtime's `Poll` names its cases in lower case.
+            Type::Std(StdType::Poll, arguments) => Some(vec![
+                case(0, "ready", payload(StdPayload::Tagged, arguments.first())),
+                case(1, "pending", Vec::new()),
+            ]),
             // The runtime's enum of a bound or a `Cow` names its cases by Rust's variants, each
             // that holds a value it drops holding it at one step.
             Type::Std(tagged @ (StdType::Bound | StdType::Cow), arguments) => {
@@ -417,13 +425,32 @@ impl Lowering<'_, '_> {
     }
 }
 
-/// What `ty` holds where it is a box of a value, which holds it at `value`: a box of a function
-/// is the function's `Owning`.
 /// A stretch of an array's elements as its drop orders them: those no part of which moves,
 /// dropped together, or one a part of which moves.
 enum Run {
     Dropped(std::ops::Range<usize>),
     Kept(usize),
+}
+
+/// The fields `fields` of a struct of the standard library's, `value`, each of the type its one
+/// argument is, read at its member.
+fn std_fields(fields: &[StdField], arguments: &[Type], value: &SwiftExpression) -> Case {
+    Case {
+        variant: None,
+        fields: arguments
+            .first()
+            .into_iter()
+            .flat_map(|held| {
+                fields.iter().map(move |field| {
+                    (
+                        PartStep::StdField(*field),
+                        held.clone(),
+                        value.clone().member(std_field_member(*field)),
+                    )
+                })
+            })
+            .collect(),
+    }
 }
 
 /// The parts of an entry: the entry each variant holds, read as the entry itself.

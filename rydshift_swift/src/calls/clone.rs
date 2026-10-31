@@ -12,6 +12,7 @@ use crate::body::Lowering;
 use crate::body::expressions::tuple_field;
 use crate::runtime::panic_type;
 use crate::swift::{Catch, Expression as SwiftExpression, Statement};
+use crate::types::changed_in_place;
 
 impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn clone_call(
@@ -32,9 +33,7 @@ impl<'ir> Lowering<'ir, '_> {
         let method = match function {
             CloneFunction::Clone => "clone",
             CloneFunction::Default => "default",
-            CloneFunction::CloneFrom => {
-                return self.module.unsupported(Some(span), "`clone_from`");
-            }
+            CloneFunction::CloneFrom => return self.clone_from(proof, arguments, span, out),
         };
         if function == CloneFunction::Default {
             let witness = self.witness(proof, span)?;
@@ -80,6 +79,92 @@ impl<'ir> Lowering<'ir, '_> {
         let witness = self.witness(proof, span)?;
         let values = self.operands(arguments.iter(), out)?;
         Some(witness.member(method).call(values).tried())
+    }
+
+    /// `clone_from`'s default, `*self = source.clone()`: the clone made, then written to the
+    /// place, which an object of the runtime's takes in place. A target with glue never reaches
+    /// here: the drop of what it held is refused before.
+    fn clone_from(
+        &mut self,
+        proof: &'ir Proof,
+        arguments: &'ir [Expression],
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        if !self.module.clones_from_by_default(proof) {
+            return self
+                .module
+                .unsupported(Some(span), "`clone_from` of this type");
+        }
+        let [target, source] = arguments else {
+            self.module.error(
+                span,
+                "rydshift: `clone_from` without its place and what it clones",
+            );
+            return None;
+        };
+        let Type::Reference {
+            mutable: true,
+            pointee,
+        } = &target.ty
+        else {
+            self.module.error(
+                span,
+                "rydshift: `clone_from` without its place and what it clones",
+            );
+            return None;
+        };
+        let object = changed_in_place(pointee);
+        // These take what replaces them in place; a deque's own `clone_from` keeps where its
+        // ring starts, which a clone does not.
+        if object
+            && !matches!(
+                **pointee,
+                Type::Std(
+                    StdType::Vec
+                        | StdType::String
+                        | StdType::Box
+                        | StdType::HashMap
+                        | StdType::HashSet
+                        | StdType::BTreeMap
+                        | StdType::BTreeSet,
+                    _
+                )
+            )
+        {
+            return self
+                .module
+                .unsupported(Some(span), "`clone_from` of this type");
+        }
+        let witness = self.witness(proof, span)?;
+        let mut values = self
+            .operands([target, source].into_iter(), out)?
+            .into_iter();
+        let (Some(place), Some(cloned)) = (values.next(), values.next()) else {
+            self.module.error(
+                span,
+                "rydshift: `clone_from` without its place and what it clones",
+            );
+            return None;
+        };
+        let place = if self.settled(&place) {
+            place
+        } else {
+            self.spill(place, out)
+        };
+        let clone = witness.member("clone").call(vec![cloned]).tried();
+        out.push(if object {
+            Statement::Assign {
+                target: SwiftExpression::name("_"),
+                value: place.member("replace").call_labelled("with", clone),
+            }
+        } else {
+            Statement::Assign {
+                target: place.member("value"),
+                value: clone,
+            }
+        });
+        Some(SwiftExpression::Tuple(Vec::new()))
     }
 
     /// The clone of a tuple whose fields have glue: each field's clone held in turn, and those
@@ -168,6 +253,35 @@ impl<'ir> Lowering<'ir, '_> {
 }
 
 impl SwiftCodegen<'_> {
+    /// Whether `clone_from` by the impl `proof` selects is its default, `*self = source.clone()`:
+    /// an impl of the crate's that writes none, or the standard library's of a type it holds
+    /// nothing of the crate's in, whose own `clone_from` does nothing a program can tell apart.
+    fn clones_from_by_default(&self, proof: &Proof) -> bool {
+        match &proof.source {
+            ProofSource::Local(symbol) => {
+                let context = self.context;
+                context
+                    .index
+                    .implementation(*symbol)
+                    .is_some_and(|implementation| {
+                        !implementation.functions.iter().any(|function| {
+                            context
+                                .index
+                                .item_name(context.krate, function.symbol)
+                                .as_deref()
+                                == Some("clone_from")
+                        })
+                    })
+            }
+            ProofSource::Standard | ProofSource::Builtin => standard_only(&proof.trait_ref.self_ty),
+            ProofSource::EnclosingBound { .. }
+            | ProofSource::AssociatedTypeBound { .. }
+            | ProofSource::Vtable { .. }
+            | ProofSource::TypeName(_)
+            | ProofSource::HandedTypeName(_) => false,
+        }
+    }
+
     /// Whether a clone of a tuple of `fields` drops a clone it made as a later field's panics.
     pub(crate) fn drops_partial_clones(&self, fields: &[Type], span: SpanId) -> Option<bool> {
         let Some((_, made_before)) = fields.split_last() else {
@@ -179,5 +293,29 @@ impl SwiftCodegen<'_> {
             }
         }
         Some(false)
+    }
+}
+
+/// Whether `ty` holds nothing but the standard library's types and primitives, whose `Clone`
+/// runs no code of the crate's.
+fn standard_only(ty: &Type) -> bool {
+    match ty {
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_) => true,
+        Type::Reference { pointee, .. } => standard_only(pointee),
+        Type::Tuple(fields) => fields.iter().all(standard_only),
+        Type::Array { element, .. } | Type::Slice(element) => standard_only(element),
+        Type::Std(_, arguments) => arguments.iter().all(standard_only),
+        Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Adt(..)
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Host(_) => false,
     }
 }

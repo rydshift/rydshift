@@ -1,11 +1,11 @@
 //! What a bound by the standard library's `Iterator`, `Future` or `IntoIterator` gives: generic
 //! code cannot know what dropping one does, so whoever names the type it gives hands generic code
 //! a function that drops one, as it does for a type parameter. The error of a bound by `FromStr`,
-//! `TryFrom` or `TryInto` is dropped by the bound's witness, whose protocol has its drop.
+//! `TryFrom` or `TryInto`, and what an operator gives, is dropped by the bound's witness, whose
+//! protocol has its drop.
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::generics::{ProjectionEquality, TraitRef};
-use rydshift_ir::item::Impl;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
@@ -84,6 +84,10 @@ fn dropped_by_witness(trait_id: TraitId, associated: StdAssociatedType) -> bool 
                 TraitId::Std(StdTrait::TryFrom | StdTrait::TryInto),
                 StdAssociatedType::Error
             )
+            | (
+                TraitId::Std(StdTrait::Binary(_) | StdTrait::Unary(_)),
+                StdAssociatedType::Output
+            )
     )
 }
 
@@ -103,29 +107,15 @@ impl SwiftCodegen<'_> {
                 .any(|(_, bound)| bound == trait_ref)
     }
 
-    /// The member of the witness of `implementation` that drops `ty`, what it gives as
-    /// `associated`, where its trait's protocol has one. The witness is handed nothing that drops a
-    /// value of the impl's type parameters.
+    /// The member of the witness of an impl that drops `ty`, what it gives as `associated`, where
+    /// its trait's protocol has one: a value of the impl's type parameters in it is dropped by the
+    /// glue the witness is handed.
     pub(crate) fn given_drop_member(
         &self,
-        implementation: &Impl,
         associated: StdAssociatedType,
         ty: &Type,
         place: SpanId,
     ) -> Option<Declaration> {
-        let mut named = Vec::new();
-        ty.collect_parameters(&mut named);
-        if implementation
-            .generics
-            .params
-            .iter()
-            .any(|param| param.may_need_drop && named.contains(&param.id))
-        {
-            return self.unsupported(
-                Some(place),
-                "the drop of what an impl of the crate's gives that is of its type parameters",
-            );
-        }
         Some(Declaration::Function(SwiftFunction {
             name: associated_drop(associated.as_str()),
             is_static: true,

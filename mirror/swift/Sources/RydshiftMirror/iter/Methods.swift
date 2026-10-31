@@ -24,10 +24,8 @@ extension Iter {
     /// `scan`: the closure is handed the state, which it may change, and each item.
     public func scan<State, Mapped>(
         _ state: State, _ step: @escaping (MutRef<State>, Item) throws(Panic) -> Mapped?
-    ) -> MapWhileIter<Item, Mapped> {
-        var held = state
-        let place = MutRef(get: { held }, set: { written in held = written })
-        return MapWhileIter(self) { (item: Item) throws(Panic) in try step(place, item) }
+    ) -> ScanIter<Item, State, Mapped> {
+        ScanIter(self, state, step)
     }
 
     public func enumerate() -> EnumerateIter<Item> {

@@ -237,4 +237,9 @@ extension RustString {
     public func intoBytes() -> Vec<UInt8> {
         Vec(elements: bytes)
     }
+
+    /// `FromStr` of `String`, whose error is `Infallible`: a string of the text.
+    public static func fromStr(_ text: Str) -> RustResult<RustString, Never> {
+        .ok(RustString(text))
+    }
 }

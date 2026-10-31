@@ -1,7 +1,7 @@
 //! A trait object of a trait of the standard library's is the runtime's: `DynDebug` writes the
 //! value it was made of, `DynDisplay` writes it, `DynError` writes it both ways and gives its
-//! source, and `DynAuto`, an object of auto traits alone, only holds it. Each but `DynDebug`
-//! drops the value where it owns it.
+//! source, `DynAny` tells it apart by its type (`any.rs`), and `DynAuto`, an object of auto
+//! traits alone, only holds it. Each but `DynDebug` drops the value where it owns it.
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::StdTrait;
@@ -22,6 +22,7 @@ pub(super) enum Standard {
     Debug,
     Display,
     Error,
+    Any,
     /// An object of auto traits alone, which Rust names by the first of them.
     Auto,
 }
@@ -34,6 +35,8 @@ impl Standard {
             Some(Standard::Display)
         } else if trait_id == StdTrait::Error {
             Some(Standard::Error)
+        } else if trait_id == StdTrait::Any {
+            Some(Standard::Any)
         } else if trait_id.is_marker() {
             Some(Standard::Auto)
         } else {
@@ -47,6 +50,7 @@ impl Standard {
             Standard::Debug => Runtime::DynDebug,
             Standard::Display => Runtime::DynDisplay,
             Standard::Error => Runtime::DynError,
+            Standard::Any => Runtime::DynAny,
             Standard::Auto => Runtime::DynAuto,
         }
     }
@@ -56,14 +60,14 @@ impl Standard {
     fn drops(self) -> bool {
         match self {
             Standard::Debug => false,
-            Standard::Display | Standard::Error | Standard::Auto => true,
+            Standard::Display | Standard::Error | Standard::Any | Standard::Auto => true,
         }
     }
 
-    /// Whether the object calls a method of the value it was made of.
+    /// Whether the object calls a method of the value it was made of, or reads it.
     fn reads(self) -> bool {
         match self {
-            Standard::Debug | Standard::Display | Standard::Error => true,
+            Standard::Debug | Standard::Display | Standard::Error | Standard::Any => true,
             Standard::Auto => false,
         }
     }
@@ -75,7 +79,7 @@ impl Standard {
             Standard::Debug => &[Formatted::Debug],
             Standard::Display => &[Formatted::Display],
             Standard::Error => &[Formatted::Display, Formatted::Debug],
-            Standard::Auto => &[],
+            Standard::Any | Standard::Auto => &[],
         }
     }
 }
@@ -104,7 +108,7 @@ impl Principal {
         }
     }
 
-    /// Whether the object calls a method of the value it was made of.
+    /// Whether the object calls a method of the value it was made of, or reads it.
     pub(super) fn reads(self, module: &SwiftCodegen<'_>) -> bool {
         match self {
             Principal::User(symbol) => module.object_reads(symbol),
@@ -140,6 +144,9 @@ impl<'ir> Lowering<'ir, '_> {
         made: &Made<'_>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
+        if standard == Standard::Any {
+            return self.any_value(proof, made, span);
+        }
         let mut parts = Vec::new();
         for formatted in standard.formats() {
             if proof.trait_ref.trait_id == formatted.trait_id() {

@@ -11,9 +11,9 @@ public final class TakeWhileIter<Item>: Iter<Item> {
         self.predicate = predicate
     }
 
-    /// The drop: what it adapts, as its Rust type's fields drop.
+    /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
     override public func drop() throws(Panic) {
-        try source.drop()
+        try dropAdapted(source)
     }
 
     override public func next() throws(Panic) -> Item? {
@@ -62,9 +62,9 @@ public final class SkipWhileIter<Item>: Iter<Item> {
         self.predicate = predicate
     }
 
-    /// The drop: what it adapts, as its Rust type's fields drop.
+    /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
     override public func drop() throws(Panic) {
-        try source.drop()
+        try dropAdapted(source)
     }
 
     override public func next() throws(Panic) -> Item? {

@@ -1,8 +1,9 @@
 //! Const parameters, which Swift has no generics of: a type keeps none, so a value of it carries
 //! nothing of them, and a function of a module or of a type's own impl is handed the value of
 //! each of its impl's and its own, after the witnesses of its bounds, which a call passes from
-//! its const arguments. A member of a witness is handed none, as a protocol's requirement takes
-//! no more, so one that reads its impl's is refused.
+//! its const arguments, and a default of a trait generic over constants the trait's, which the
+//! impl that takes it hands it. A member of a witness is handed none, as a protocol's requirement
+//! takes no more, so one that reads its impl's is refused.
 
 use rydshift_ir::call::ConstArgument;
 use rydshift_ir::generics::{GenericParam, GenericParamId, GenericParamKind};

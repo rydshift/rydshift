@@ -10,9 +10,9 @@ public final class MapIter<Source, Item>: Iter<Item> {
         self.mapper = mapper
     }
 
-    /// The drop: what it adapts, as its Rust type's fields drop.
+    /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
     override public func drop() throws(Panic) {
-        try source.drop()
+        try dropAdapted(source)
     }
 
     override public func next() throws(Panic) -> Item? {
@@ -74,9 +74,9 @@ public final class FilterIter<Item>: Iter<Item> {
         self.predicate = predicate
     }
 
-    /// The drop: what it adapts, as its Rust type's fields drop.
+    /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
     override public func drop() throws(Panic) {
-        try source.drop()
+        try dropAdapted(source)
     }
 
     override public func next() throws(Panic) -> Item? { try source.find(predicate) }
@@ -135,9 +135,9 @@ public final class FilterMapIter<Source, Item>: Iter<Item> {
         self.mapper = mapper
     }
 
-    /// The drop: what it adapts, as its Rust type's fields drop.
+    /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
     override public func drop() throws(Panic) {
-        try source.drop()
+        try dropAdapted(source)
     }
 
     override public func next() throws(Panic) -> Item? { try source.findMap(mapper) }
@@ -190,7 +190,7 @@ public final class FilterMapIter<Source, Item>: Iter<Item> {
     }
 }
 
-/// `map_while`, and `scan`, whose closure holds the state.
+/// `map_while`, and what `scan` steps, through a closure handed its state.
 public final class MapWhileIter<Source, Item>: Iter<Item> {
     let source: Iter<Source>
     let mapper: (Source) throws(Panic) -> Item?
@@ -200,9 +200,9 @@ public final class MapWhileIter<Source, Item>: Iter<Item> {
         self.mapper = mapper
     }
 
-    /// The drop: what it adapts, as its Rust type's fields drop.
+    /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
     override public func drop() throws(Panic) {
-        try source.drop()
+        try dropAdapted(source)
     }
 
     override public func next() throws(Panic) -> Item? {
@@ -228,6 +228,15 @@ public final class MapWhileIter<Source, Item>: Iter<Item> {
         case .stop(let inner): return inner
         }
     }
+
+    /// As Rust's: a `try_fold` that cannot stop.
+    override public func fold<Accumulated>(
+        _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        folded(try tryFold(initial) { (accumulated: Accumulated, item: Item) throws(Panic) -> Flow<Accumulated, Never> in
+            .proceed(try folder(accumulated, item))
+        })
+    }
 }
 
 public final class InspectIter<Item>: Iter<Item> {
@@ -239,9 +248,9 @@ public final class InspectIter<Item>: Iter<Item> {
         self.inspector = inspector
     }
 
-    /// The drop: what it adapts, as its Rust type's fields drop.
+    /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
     override public func drop() throws(Panic) {
-        try source.drop()
+        try dropAdapted(source)
     }
 
     override public func next() throws(Panic) -> Item? {

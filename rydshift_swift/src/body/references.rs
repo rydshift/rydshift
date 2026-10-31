@@ -24,8 +24,6 @@ fn reference(ty: &Type) -> Option<(bool, &Type)> {
     }
 }
 
-/// Whether `ty` is a box of a function, which is the function's `Owning` and holds nothing at
-/// `value`.
 /// Whether `ty` is a box, the runtime's object that holds its value at `value`.
 fn boxed(ty: &Type) -> bool {
     matches!(ty, Type::Std(StdType::Box, _))
@@ -139,6 +137,8 @@ impl<'ir> Lowering<'ir, '_> {
                 .module
                 .unsupported(Some(span), "a function moved out of its box"),
             None if boxed(&inner.ty) => Some(self.value(inner, out)?.member("value")),
+            // A borrow of a trait object is the object, which a dereference of it is too.
+            None if matches!(inner.ty, Type::TraitObject(_)) => self.value(inner, out),
             None => self.module.unsupported(Some(span), "this dereference"),
         }
     }

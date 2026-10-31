@@ -91,6 +91,17 @@ fn got(member: &str) -> String {
 }
 
 impl<'ir> Lowering<'ir, '_> {
+    /// `get` of a slice by a range: the slice at it, or none where indexing by it panics.
+    pub(crate) fn slice_got(
+        &mut self,
+        base: &'ir Expression,
+        index: &'ir Expression,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        self.sliced(base, index, Lent::Got, span, out)
+    }
+
     /// The element of `base` at `index`, or the slice of it at `index`, a range.
     pub(crate) fn indexed(
         &mut self,

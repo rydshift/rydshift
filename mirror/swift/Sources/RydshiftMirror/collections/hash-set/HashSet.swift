@@ -100,6 +100,13 @@ public final class HashSet<T, S> {
     public func iter() -> Listed<T> { map.keys() }
     public func intoIter() -> Listed<T> { map.keys() }
 
+    /// The set turned into an iterator of its values, its state dropped once it is made.
+    public func intoIter(droppingState dropState: (S) throws(Panic) -> Void) throws(Panic) -> Listed<T> {
+        let values = intoIter()
+        try dropState(map.state)
+        return values
+    }
+
     public func drain() -> TableDrain<T> {
         map.drained { (entry: (key: T, value: ())) in entry.key }
     }

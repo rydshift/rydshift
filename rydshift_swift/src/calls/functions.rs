@@ -7,7 +7,7 @@
 
 use std::borrow::Cow;
 
-use rydshift_ir::call::{Call, CallItem, MethodArguments, Proof, ProofSource, TraitId};
+use rydshift_ir::call::{Call, CallItem, ProofSource, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::host::swift::conformance::BuilderTypes;
@@ -18,12 +18,12 @@ use rydshift_ir::types::Type;
 use crate::body::Lowering;
 use crate::generics::callables::owning_params;
 use crate::generics::handed::Callee;
-use crate::generics::own_bound;
+use crate::generics::{own_bound, type_params};
 use crate::index::Owner;
 use crate::items::method_name;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
-use crate::types::{changed_in_place, replaceable};
+use crate::types::{changed_in_place, replaceable, substituted};
 
 impl<'ir> Lowering<'ir, '_> {
     /// A call of the crate's function `symbol`.
@@ -58,7 +58,9 @@ impl<'ir> Lowering<'ir, '_> {
                 .chain(&function.generics.params)
         };
         // A function of a module or of a type's own impl is handed a function that drops a value
-        // of each type parameter whose values it may drop; a trait's method drops none.
+        // of each type parameter whose values it may drop; a method of an impl's witness drops one
+        // of the impl's by the glue the witness is handed, and a trait's method drops none of its
+        // own.
         let drops = match owner {
             Owner::Module | Owner::Inherent(_) => {
                 let bounds = || {
@@ -88,7 +90,17 @@ impl<'ir> Lowering<'ir, '_> {
                 )?);
                 drops
             }
-            Owner::TraitImpl(_) | Owner::Trait(_) => {
+            Owner::TraitImpl(implementation) => {
+                let held = type_params(&implementation.generics).count();
+                self.module.refuse_glue_but_owning(
+                    function.generics.params.iter(),
+                    &owning_params(&function.generics),
+                    call.type_arguments.get(held..).unwrap_or_default(),
+                    span,
+                )?;
+                Vec::new()
+            }
+            Owner::Trait(_) => {
                 self.module.refuse_glue_but_owning(
                     params(),
                     &owning_params(&function.generics),
@@ -100,12 +112,26 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let (callee, witnesses) = match owner {
             Owner::Module | Owner::Inherent(_) => {
-                let Some(callee) = context
+                let qualified = context
                     .index
                     .path(context.krate, symbol)
                     .as_deref()
-                    .and_then(SwiftExpression::qualified)
-                else {
+                    .and_then(SwiftExpression::qualified);
+                // A function of an impl of a type at some of its arguments is the type's at them.
+                let callee = match owner {
+                    Owner::Inherent(implementation) if self.module.specializes(implementation) => {
+                        let ty = substituted(
+                            &implementation.self_ty,
+                            &implementation.generics.params,
+                            &call.type_arguments,
+                        );
+                        Some(SwiftExpression::TypeName(self.ty(&ty, span)?).member(&name))
+                    }
+                    Owner::Module | Owner::Inherent(_) | Owner::TraitImpl(_) | Owner::Trait(_) => {
+                        qualified
+                    }
+                };
+                let Some(callee) = callee else {
                     self.module
                         .error(span, "rydshift: a function with no path to it");
                     return None;
@@ -132,10 +158,17 @@ impl<'ir> Lowering<'ir, '_> {
                     .filter(|bound| self.module.witnessed(bound))
                     .count();
                 let own = call.proofs.get(parent..).unwrap_or_default();
-                let witness = self.module.impl_witness(
+                let layouts = self.module.called_witness_layouts(
+                    implementation.symbol,
+                    symbol,
+                    call.layouts,
+                    span,
+                )?;
+                let witness = self.module.laid_witness(
                     implementation,
                     &call.type_arguments,
                     &call.proofs,
+                    layouts,
                     span,
                 )?;
                 let member = method_name(&name, trait_ref.trait_id);
@@ -406,65 +439,8 @@ impl<'ir> Lowering<'ir, '_> {
         )
     }
 
-    /// The method `method` of a trait of the crate's as a value of `ty`: a closure that calls the
-    /// member of the witness of the impl `proof` selects, which Swift isolates where it is written,
-    /// as it does not a member of a witness whose conformance may be isolated. One with generics
-    /// of its own would need its bounds' witnesses.
-    pub(crate) fn trait_function_value(
-        &mut self,
-        method: SymbolId,
-        proof: &Proof,
-        own: &MethodArguments,
-        ty: &Type,
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
-        let Some(declared) = self.module.context.index.trait_method(method) else {
-            self.module.error(
-                span,
-                "rydshift: a method of a trait as a value without its declaration",
-            );
-            return None;
-        };
-        let generic = declared
-            .generics
-            .params
-            .iter()
-            .any(|param| !param.id.is_self)
-            || !declared.generics.bounds.is_empty()
-            || !own.proofs.is_empty();
-        if generic {
-            return self
-                .module
-                .unsupported(Some(span), "a generic method of a trait as a value");
-        }
-        let Type::Function { params, output, .. } = ty else {
-            self.module.error(
-                span,
-                "rydshift: a method of a trait as a value of no function's type",
-            );
-            return None;
-        };
-        let name = self.symbol_name(method, span)?;
-        let member =
-            SwiftExpression::TypeName(self.module.witness_type(proof, span)?).member(&name);
-        let mut taken = Vec::new();
-        for param in params {
-            taken.push((self.fresh("argument"), self.ty(param, span)?));
-        }
-        let arguments = taken
-            .iter()
-            .map(|(name, _)| SwiftExpression::Name(name.clone()))
-            .collect();
-        Some(SwiftExpression::Closure {
-            params: taken,
-            throws: Some(panic_type()),
-            output: self.ty(output, span)?,
-            body: vec![Statement::Return(Some(member.call(arguments).tried()))],
-        })
-    }
-
     /// The name the crate gives `symbol`.
-    fn symbol_name(&self, symbol: SymbolId, span: SpanId) -> Option<String> {
+    pub(crate) fn symbol_name(&self, symbol: SymbolId, span: SpanId) -> Option<String> {
         let name = self.module.symbol_name(symbol);
         if name.is_none() {
             self.module.error(

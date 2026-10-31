@@ -117,31 +117,81 @@ extension Iter {
         try reduce { (best: Item, item: Item) throws(Panic) in try Compared.min(best, item) }
     }
 
-    /// `max_by_key`: `max` of each item beside its key, which compares by the key's `<`.
+    /// `max_by_key`: `max` of each item beside its key, Rust's `KeyAndValue`, which keeps the best
+    /// so far unless the next one's key is not `lt` its own. `dropKey` drops a key, where keys
+    /// have a destructor.
     public func maxByKey<Compared: OrdWitness>(
-        _ key: @escaping (Item) throws(Panic) -> Compared.Value, _ compared: Compared.Type
+        _ key: (Item) throws(Panic) -> Compared.Value, _ compared: Compared.Type,
+        _ dropKey: ((Compared.Value) throws(Panic) -> Void)? = nil
     ) throws(Panic) -> Item? {
-        let keyed = map { (item: Item) throws(Panic) in (try self.guarding(item) { () throws(Panic) in try key(item) }, item) }
-        return try keyed.reduce { (best: (Compared.Value, Item), item: (Compared.Value, Item)) throws(Panic) in
-            let keepsBest = try weighed(best.1, item.1) { (_: Item, _: Item) throws(Panic) in
-                try Compared.Comparing.lt(item.0, best.0) ? .Greater : .Less
-            } == .Greater
-            let kept = try chosen(best.1, item.1, keepsBest: keepsBest)
-            return (keepsBest ? best.0 : item.0, kept)
-        }?.1
+        try bestByKey(key, dropKey) { (best: Compared.Value, next: Compared.Value) throws(Panic) in
+            try Compared.Comparing.lt(next, best)
+        }
     }
 
+    /// `min_by_key`: `min` of each item beside its key, which keeps the best so far unless the
+    /// next one's key is `lt` its own.
     public func minByKey<Compared: OrdWitness>(
-        _ key: @escaping (Item) throws(Panic) -> Compared.Value, _ compared: Compared.Type
+        _ key: (Item) throws(Panic) -> Compared.Value, _ compared: Compared.Type,
+        _ dropKey: ((Compared.Value) throws(Panic) -> Void)? = nil
     ) throws(Panic) -> Item? {
-        let keyed = map { (item: Item) throws(Panic) in (try self.guarding(item) { () throws(Panic) in try key(item) }, item) }
-        return try keyed.reduce { (best: (Compared.Value, Item), item: (Compared.Value, Item)) throws(Panic) in
-            let keepsBest = try weighed(best.1, item.1) { (_: Item, _: Item) throws(Panic) in
-                try Compared.Comparing.lt(item.0, best.0) ? .Greater : .Less
-            } != .Greater
-            let kept = try chosen(best.1, item.1, keepsBest: keepsBest)
-            return (keepsBest ? best.0 : item.0, kept)
-        }?.1
+        try bestByKey(key, dropKey) { (best: Compared.Value, next: Compared.Value) throws(Panic) in
+            !(try Compared.Comparing.lt(next, best))
+        }
+    }
+
+    /// `map(key).max()` or `.min()` over Rust's `KeyAndValue`: the first item beside its key, then
+    /// `Ord::max` or `Ord::min` of the best so far and each next one, as `keepsBest` judges their
+    /// keys. A pair drops its key, then its item: the one not kept once it is judged, both as the
+    /// judgement or the next key panics, and the key of the one given once it is chosen.
+    func bestByKey<Key>(
+        _ key: (Item) throws(Panic) -> Key, _ dropKey: ((Key) throws(Panic) -> Void)?,
+        _ keepsBest: (Key, Key) throws(Panic) -> Swift.Bool
+    ) throws(Panic) -> Item? {
+        func dropPair(_ pair: (Key, Item)) throws(Panic) {
+            try Panics.withCleanup({ () throws(Panic) in try dropKey?(pair.0) }) { () throws(Panic) in
+                try discard(pair.1)
+            }
+        }
+        func keyed(_ item: Item) throws(Panic) -> (Key, Item) {
+            (try guarding(item) { () throws(Panic) in try key(item) }, item)
+        }
+        guard let first = try next() else { return nil }
+        let best = try fold(try keyed(first)) { (best: (Key, Item), item: Item) throws(Panic) -> (Key, Item) in
+            let next: (Key, Item)
+            do throws(Panic) {
+                next = try keyed(item)
+            } catch let panic {
+                Panics.unwinding(panic) { () throws(Panic) in try dropPair(best) }
+                throw panic
+            }
+            let keeps: Swift.Bool
+            do throws(Panic) {
+                keeps = try keepsBest(best.0, next.0)
+            } catch let panic {
+                Panics.unwinding(panic) { () throws(Panic) in
+                    try Panics.withCleanup({ () throws(Panic) in try dropPair(next) }) { () throws(Panic) in
+                        try dropPair(best)
+                    }
+                }
+                throw panic
+            }
+            let (kept, other) = keeps ? (best, next) : (next, best)
+            do throws(Panic) {
+                try dropPair(other)
+            } catch let panic {
+                Panics.unwinding(panic) { () throws(Panic) in try dropPair(kept) }
+                throw panic
+            }
+            return kept
+        }
+        do throws(Panic) {
+            try dropKey?(best.0)
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in try discard(best.1) }
+            throw panic
+        }
+        return best.1
     }
 
     /// `partition` into two vectors: those `predicate` holds of, then the rest.
@@ -228,9 +278,14 @@ extension Iter {
         try isSortedBy { (last: Item, current: Item) throws(Panic) in try Compared.le(last, current) }
     }
 
+    /// `is_sorted_by_key`: `is_sorted` of the keys, each dropped by `dropKey` where the check
+    /// lets go of it, where keys have a destructor.
     public func isSortedByKey<Compared: PartialOrdWitness>(
-        _ key: @escaping (Item) throws(Panic) -> Compared.Value, _ compared: Compared.Type
+        _ key: @escaping (Item) throws(Panic) -> Compared.Value, _ compared: Compared.Type,
+        _ dropKey: ((Compared.Value) throws(Panic) -> Void)? = nil
     ) throws(Panic) -> Swift.Bool where Compared.Other == Compared.Value {
-        try map(key).isSorted(compared)
+        let keys = map(key)
+        if let dropKey { keys.dropItem = dropKey }
+        return try keys.isSorted(compared)
     }
 }

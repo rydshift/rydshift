@@ -4,9 +4,8 @@
 
 use rydshift_ir::call::{Call, Proof, ProofSource, RangeBoundsMethod, StdTraitMethodName, TraitId};
 use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::any::AnyFunction;
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::traits::ViewTrait;
-use rydshift_ir::std_item::{StdItem, StdTrait};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::StdAssociatedType;
 
@@ -244,6 +243,9 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        if let ProofSource::Vtable { .. } = proof.source {
+            return self.object_type_id(proof, arguments, span, out);
+        }
         for value in self.operands(arguments.iter(), out)? {
             out.push(Statement::Assign {
                 target: SwiftExpression::name("_"),
@@ -256,32 +258,5 @@ impl<'ir> Lowering<'ir, '_> {
     /// The identity of the type `proof` proves `Any` of, which its witness gives.
     fn identity(&self, proof: &Proof, span: SpanId) -> Option<SwiftExpression> {
         Some(self.witness(proof, span)?.member("typeId").call(Vec::new()))
-    }
-
-    /// A function of `Any` and `TypeId`: `TypeId::of`, the identity of its type argument, whose
-    /// `Any` the call proves. What tells a `dyn Any` apart by it is refused.
-    pub(crate) fn any_call(
-        &self,
-        function: AnyFunction,
-        call: &Call,
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
-        match function {
-            AnyFunction::TypeOf => {
-                let Some(proof) = call.proofs.first() else {
-                    self.module
-                        .error(span, "rydshift: `TypeId::of` without the `Any` of its type");
-                    return None;
-                };
-                self.identity(proof, span)
-            }
-            AnyFunction::Is
-            | AnyFunction::DowncastRef
-            | AnyFunction::DowncastMut
-            | AnyFunction::BoxDowncast => self.module.unsupported(
-                Some(span),
-                &format!("the standard library's `{:?}`", StdItem::Any(function)),
-            ),
-        }
     }
 }

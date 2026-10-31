@@ -1,0 +1,150 @@
+//! Impls of no trait: one adds its functions to its type, an extension of it, and one of a type
+//! of the platform's is a namespace of its own. One of a type at some types its own parameters
+//! are not adds to every instance of the type, whose functions a call names at those types.
+
+use rydshift_ir::generics::{GenericParamKind, Generics};
+use rydshift_ir::item::{Impl, Item};
+use rydshift_ir::symbol::SymbolId;
+use rydshift_ir::types::Type;
+
+use super::{Member, Placed};
+use crate::SwiftCodegen;
+use crate::generics::type_params;
+use crate::index::witness_name;
+use crate::swift::Declaration;
+use crate::types::parameter;
+
+impl<'ir> SwiftCodegen<'ir> {
+    pub(super) fn inherent_impl(&self, implementation: &'ir Impl) -> Option<Vec<Placed>> {
+        let span = self.symbol_span(implementation.symbol);
+        // The platform's type is not extended: what the crate adds to it is a namespace of its
+        // own, which nothing of the framework's can collide with.
+        if let Type::Host(_) = &implementation.self_ty {
+            let mut members = Vec::new();
+            for function in &implementation.functions {
+                members.push(self.function(function, Member::Platform(&implementation.generics))?);
+            }
+            for constant in &implementation.associated_constants {
+                members.push(self.constant(constant)?);
+            }
+            return Some(vec![Placed::Member(Declaration::Namespace {
+                name: witness_name(implementation.symbol),
+                members,
+            })]);
+        }
+        let Type::Adt(symbol, arguments) = &implementation.self_ty else {
+            return self.unsupported(span, "an impl of a type that is not the crate's");
+        };
+        // An impl of a generic type adds to the type as Swift declares it, so it is of the type's
+        // own type parameters, each in its place, or of types of none, and of a const parameter
+        // of each of the type's, which its functions are handed.
+        let Some(adt) = self.context.index.adt(*symbol) else {
+            self.error_at(span, "rydshift: an impl of a type the crate does not have");
+            return None;
+        };
+        let declared = type_params(&adt.generics).map(|param| parameter(&param.id));
+        let placed = arguments.iter().zip(declared).all(|(argument, declared)| {
+            let mut named = Vec::new();
+            argument.collect_parameters(&mut named);
+            if let Type::Parameter(id) = argument {
+                parameter(id) == declared
+            } else {
+                named.is_empty()
+            }
+        });
+        let own = arguments
+            .iter()
+            .filter(|argument| matches!(argument, Type::Parameter(_)))
+            .count();
+        let consts = |generics: &Generics| {
+            generics
+                .params
+                .iter()
+                .filter(|param| matches!(param.kind, GenericParamKind::Const(_)))
+                .count()
+        };
+        if !placed
+            || arguments.len() != type_params(&adt.generics).count()
+            || type_params(&implementation.generics).count() != own
+            || consts(&implementation.generics) != consts(&adt.generics)
+        {
+            return self.unsupported(span, "an impl of a type at other than its own parameters");
+        }
+        // An impl of the type at some types adds to every instance of it, which a call names at
+        // those types, and nothing else of its can be named.
+        if self.specializes(implementation) {
+            if !implementation.associated_constants.is_empty() {
+                return self.unsupported(
+                    span,
+                    "an associated constant of an impl of a type at some of its arguments",
+                );
+            }
+            if self.shares_a_name(implementation, *symbol) {
+                return self.unsupported(
+                    span,
+                    "an impl of a type at some of its arguments with a function another impl of it names",
+                );
+            }
+        }
+        let Some(path) = self
+            .context
+            .index
+            .type_path(self.context.krate, &implementation.self_ty)
+        else {
+            self.error_at(
+                span,
+                "rydshift: an impl of a type the Swift back end cannot name",
+            );
+            return None;
+        };
+        let mut members = Vec::new();
+        for function in &implementation.functions {
+            members.push(self.function(function, Member::Inherent(&implementation.generics))?);
+        }
+        for constant in &implementation.associated_constants {
+            members.push(self.constant(constant)?);
+        }
+        Some(vec![Placed::FileScope(Declaration::Extension {
+            path,
+            members,
+        })])
+    }
+
+    /// Whether `implementation`, an impl of no trait, is of its type at some types its own
+    /// parameters are not: its functions are called on the type at the types the call names.
+    pub(crate) fn specializes(&self, implementation: &Impl) -> bool {
+        implementation.trait_ref.is_none()
+            && matches!(&implementation.self_ty, Type::Adt(_, arguments)
+                if arguments.iter().any(|argument| !matches!(argument, Type::Parameter(_))))
+    }
+
+    /// Whether a function of `implementation`, an impl of the type `adt`, is named as one of
+    /// another impl of no trait of the type, which Swift could not tell apart.
+    fn shares_a_name(&self, implementation: &Impl, adt: SymbolId) -> bool {
+        let names = |of: &Impl| -> Vec<Option<String>> {
+            of.functions
+                .iter()
+                .map(|function| self.symbol_name(function.symbol))
+                .collect()
+        };
+        let own = names(implementation);
+        self.context
+            .krate
+            .all_modules()
+            .flat_map(|module| &module.items)
+            .filter_map(|item| match item {
+                Item::Impl(other) => Some(other),
+                Item::Function(_)
+                | Item::Adt(_)
+                | Item::TypeAlias(_)
+                | Item::Constant(_)
+                | Item::Trait(_) => None,
+            })
+            .filter(|other| {
+                other.symbol != implementation.symbol
+                    && other.trait_ref.is_none()
+                    && matches!(&other.self_ty, Type::Adt(symbol, _) if *symbol == adt)
+            })
+            .any(|other| names(other).iter().any(|name| own.contains(name)))
+    }
+}

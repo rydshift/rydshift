@@ -24,7 +24,8 @@ pub(super) fn slice_bounds(ty: &Type) -> bool {
                     | StdType::RangeInclusive
                     | StdType::RangeFrom
                     | StdType::RangeTo
-                    | StdType::RangeToInclusive,
+                    | StdType::RangeToInclusive
+                    | StdType::RangeView,
                 bounds
             ) if matches!(bounds.as_slice(), [Type::Int(IntType::Usize)])
         )
@@ -67,6 +68,7 @@ impl<'ir> Lowering<'ir, '_> {
                         | VecFunction::Dedup
                         | VecFunction::DedupBy
                         | VecFunction::DedupByKey
+                        | VecFunction::ResizeWith
                 ) && let Some(element) = elements.first() =>
             {
                 self.glue_drop(element, span)?
@@ -395,10 +397,13 @@ impl<'ir> Lowering<'ir, '_> {
                 handed.extend(dropping);
                 vector.member("resize").call(handed).tried()
             }
+            // What the closure gives pushed in order, or the tail cut and dropped in order.
             VecFunction::ResizeWith => {
-                return self
-                    .module
-                    .unsupported(Some(span), "the standard library's `Vec::ResizeWith`");
+                let vector = receiver()?;
+                vector
+                    .member("resizeWith")
+                    .call(values.chain(element_drop).collect())
+                    .tried()
             }
         })
     }

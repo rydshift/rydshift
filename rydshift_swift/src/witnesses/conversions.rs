@@ -248,7 +248,7 @@ impl SwiftCodegen<'_> {
                 };
                 let error = &associated(given)?.ty;
                 let mut made = alias(given.as_str(), error)?;
-                made.push(self.given_drop_member(implementation, given, error, place)?);
+                made.push(self.given_drop_member(given, error, place)?);
                 made
             }
             Library::Deref => alias("Target", &associated(StdAssociatedType::Target)?.ty)?,

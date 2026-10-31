@@ -1,6 +1,7 @@
 // `FromIterator` of the collections of `std::collections`, as witnesses generic code is handed:
 // each built as a call that collects into it builds it, with what it orders or hashes its items
-// by, and the layout it sorts by or grows by, as types.
+// by, and the layout it sorts by or grows by, as types; and of an option or a result of what
+// another such witness builds.
 
 extension VecDeque {
     /// `FromIterator<T>` of a deque: a vector of the items, as a ring.
@@ -96,6 +97,41 @@ extension HashMap {
             return try HashMap<K, V, S>.gathered(
                 items, { () throws(Panic) -> S in state }, Hashing.self, Comparing.self, Building.self,
                 Items.itemSize, Group.group)
+        }
+    }
+}
+
+extension Option {
+    /// `FromIterator<Option<A>>` of `Option<V>`, where `Inner` is `V`'s `FromIterator<A>`: what
+    /// `Inner` builds of the payloads, until one is a `None`. Generic code is handed it only for
+    /// items without a destructor, so what it built drops nothing.
+    public enum FromIterator<Inner: FromIteratorWitness>: FromIteratorWitness where Inner.Value == T {
+        public typealias Value = T?
+        public typealias A = Inner.A?
+
+        public static func fromIter<Given, Witness0: IntoIteratorWitness>(_ iterable: Given, _ witness0: Witness0.Type)
+            throws(Panic) -> T? where Witness0.Value == Given, Witness0.Item == Inner.A?
+        {
+            try madeIterator(iterable, witness0).collectOption({ (payloads: Iter<Inner.A>) throws(Panic) -> T in
+                try Inner.fromIter(payloads, Iterable<Iterating<Inner.A>>.self)
+            }, nil)
+        }
+    }
+}
+
+extension RustResult {
+    /// `FromIterator<Result<A, E>>` of `Result<V, E>`: what `Inner` builds of what is `Ok`, until
+    /// one is an `Err`.
+    public enum FromIterator<Inner: FromIteratorWitness>: FromIteratorWitness where Inner.Value == T {
+        public typealias Value = RustResult<T, E>
+        public typealias A = RustResult<Inner.A, E>
+
+        public static func fromIter<Given, Witness0: IntoIteratorWitness>(_ iterable: Given, _ witness0: Witness0.Type)
+            throws(Panic) -> RustResult<T, E> where Witness0.Value == Given, Witness0.Item == RustResult<Inner.A, E>
+        {
+            try madeIterator(iterable, witness0).collectResult({ (payloads: Iter<Inner.A>) throws(Panic) -> T in
+                try Inner.fromIter(payloads, Iterable<Iterating<Inner.A>>.self)
+            }, nil)
         }
     }
 }

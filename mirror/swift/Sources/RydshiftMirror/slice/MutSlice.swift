@@ -208,6 +208,17 @@ public struct MutSlice<T> {
         }
     }
 
+    /// `rotate_left`: the first `middle` elements moved after the rest, each keeping its order.
+    public func rotateLeft(_ middle: Swift.UInt) throws(Panic) {
+        guard middle <= Swift.UInt(count) else { try Panics.raise("assertion failed: mid <= self.len()") }
+        let split = start + Swift.Int(middle)
+        let bounds = start..<(start + count)
+        update { (held: inout [T]) in
+            let rotated = Swift.Array(held[split..<bounds.upperBound]) + Swift.Array(held[bounds.lowerBound..<split])
+            held.replaceSubrange(bounds, with: rotated)
+        }
+    }
+
     /// The `&mut [T; N]` the rest of an array's pattern lends: the elements of the array `array`
     /// reaches past the first `prefix` and before the last `suffix`, written back in their place.
     public static func arrayRest(_ array: MutRef<[T]>, _ prefix: Swift.Int, _ suffix: Swift.Int) -> MutRef<[T]> {

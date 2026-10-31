@@ -42,6 +42,27 @@ public class Iter<Item> {
         try dropItem?(item)
     }
 
+    /// The drop of the closure an adapter or a source calls, where it owns a value with a
+    /// destructor.
+    var closureDrop: (() throws(Panic) -> Void)?
+
+    /// The iterator, holding `closure`, which it drops as its Rust type's fields drop it.
+    public func holding<each Argument, Output>(_ closure: Owning<repeat each Argument, Output>) -> Self {
+        closureDrop = { () throws(Panic) in try closure.drop() }
+        return self
+    }
+
+    /// Drops the closure it holds.
+    func dropClosure() throws(Panic) {
+        try closureDrop?()
+    }
+
+    /// Drops `source`, then the closure it holds, which drops as a panic of `source`'s unwinds:
+    /// an adapter's fields, the iterator it adapts first.
+    func dropAdapted<Source>(_ source: Iter<Source>) throws(Panic) {
+        try Panics.withCleanup({ () throws(Panic) in try source.drop() }) { () throws(Panic) in try dropClosure() }
+    }
+
     /// `Iterator::next`, which every subclass has.
     public func next() throws(Panic) -> Item? {
         fatalError("an iterator of the runtime without its own `next`")

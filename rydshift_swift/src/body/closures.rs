@@ -348,19 +348,34 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// The function `call` names as a value: a function of the crate's that is not generic.
-    pub(crate) fn function_value(&mut self, call: &Call, span: SpanId) -> Option<SwiftExpression> {
+    pub(crate) fn function_value(
+        &mut self,
+        call: &'ir Call,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
         let CallItem::Function(symbol) = call.item else {
             return self
                 .module
                 .unsupported(Some(span), "a function of the standard library as a value");
         };
-        self.named_function(symbol, span)
+        self.function_of(symbol, Some(call), span)
     }
 
     /// The function of the crate's `symbol` as a value, where it is not generic.
     pub(crate) fn named_function(
         &mut self,
         symbol: SymbolId,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        self.function_of(symbol, None, span)
+    }
+
+    /// The function of the crate's `symbol` as a value: its path, or, where it or its impl is
+    /// generic, a closure that hands it what `call` chooses.
+    fn function_of(
+        &mut self,
+        symbol: SymbolId,
+        call: Option<&'ir Call>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let context = self.module.context;
@@ -378,6 +393,13 @@ impl<'ir> Lowering<'ir, '_> {
                 .iter()
                 .any(|param| !param.id.is_self);
         match owner {
+            // An impl at other than its type's parameters is an extension Swift names at them.
+            Owner::Inherent(implementation) if self.module.specializes(implementation) => {
+                self.module.unsupported(
+                    Some(span),
+                    "a function of an impl at given types as a value",
+                )
+            }
             Owner::Module | Owner::Inherent(_) if !generic => {
                 let Some(path) = context.index.path(context.krate, symbol) else {
                     self.module
@@ -385,6 +407,9 @@ impl<'ir> Lowering<'ir, '_> {
                     return None;
                 };
                 SwiftExpression::qualified(&path)
+            }
+            Owner::Module | Owner::Inherent(_) if let Some(call) = call => {
+                self.generic_function_value(symbol, call, span)
             }
             Owner::Module | Owner::Inherent(_) | Owner::TraitImpl(_) | Owner::Trait(_) => self
                 .module

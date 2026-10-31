@@ -569,7 +569,6 @@ internal: rydshift: a call of `Error::source` with other than its receiver
 internal: rydshift: an impl of `DerefMut` or `IndexMut` without what it lends
 internal: rydshift: an impl of `Error` without the proofs of its supertraits
 internal: rydshift: `contains` without its comparisons
-internal: rydshift: `TypeId::of` without the `Any` of its type
 internal: rydshift: a call of `ToOwned` without its impl
 internal: rydshift: a call of `Error::source` without its impl
 internal: rydshift: a temporary's scope closed while it was made
@@ -590,3 +589,22 @@ internal: rydshift: `resize` without the `Clone` it clones by
 internal: rydshift: a borrow of a closure handed as other than a borrow
 internal: rydshift: a value whose destructor is handed witnesses built without their proofs
 internal: rydshift: a clone without the value it clones
+internal: rydshift: `get` without the slice and the range
+internal: rydshift: `map_ok` or `map_err` of what is no poll
+internal: rydshift: a call of a formatting trait without its impl
+internal: rydshift: `clone_from` without its place and what it clones
+internal: rydshift: a choice of two values without the values
+internal: rydshift: a function of `Any` without the `Any` of its type
+internal: rydshift: a downcast without its trait object
+internal: rydshift: the identity of a trait object's type of an impl other than its vtable
+internal: rydshift: a closure handed to the library without its value
+internal: rydshift: a closure that owns a value without what it takes
+internal: rydshift: a collection given up without the type of what it holds
+internal: rydshift: a cycle without the type of its items
+internal: rydshift: an option or a result gathered without the impl of what it holds
+internal: rydshift: a flattening iterator of what is no `IntoIterator`
+internal: rydshift: the witness of an impl named without the layouts its record is handed
+internal: rydshift: a proof that hands other than each layout its impl's record needs
+internal: rydshift: a type's name handed on by a site that has none
+internal: rydshift: an impl that takes a default handed layouts without what its record hands it
+internal: rydshift: a requirement of a trait that is no function

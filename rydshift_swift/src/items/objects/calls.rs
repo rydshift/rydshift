@@ -7,7 +7,7 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{TraitObject, Type};
 
 use super::made::{Pointer, pointer_of};
-use super::shape::ObjectMethod;
+use super::shape::{Inherited, ObjectMethod};
 use crate::body::Lowering;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
@@ -61,17 +61,29 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        let base = match receiver {
+        let base = self.object_base(receiver, reference, span)?;
+        let reached = self.supertrait_object(base, object, steps, span)?;
+        Some(reached.member(&field).call(values.collect()).tried())
+    }
+
+    /// The trait object `reference`, a call's receiver of `receiver`, refers to: a shared
+    /// reference to it, or its place, is the object, a `&mut` of it the runtime's `MutRef` of it
+    /// where it does not change in place, and a box holds it. A box is consumed: the method is
+    /// handed the box the object was made of, and the object's glue is never run.
+    pub(super) fn object_base(
+        &self,
+        receiver: Option<&Type>,
+        reference: SwiftExpression,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        match receiver {
             Some(Type::Reference { mutable, pointee })
                 if *mutable && !changed_in_place(pointee) =>
             {
-                reference.member("value")
+                Some(reference.member("value"))
             }
-            // A shared reference to the object, or the object's place itself, is the object.
-            Some(Type::Reference { .. } | Type::TraitObject(_)) => reference,
-            // The box is consumed: the method is handed the box the object was made of, and the
-            // object's glue is never run.
-            Some(Type::Std(StdType::Box, _)) => reference.member("value"),
+            Some(Type::Reference { .. } | Type::TraitObject(_)) => Some(reference),
+            Some(Type::Std(StdType::Box, _)) => Some(reference.member("value")),
             Some(
                 Type::Unit
                 | Type::Never
@@ -95,48 +107,55 @@ impl<'ir> Lowering<'ir, '_> {
                     span,
                     "rydshift: a call through a trait object of a receiver other than a reference or a box",
                 );
-                return None;
+                None
             }
-        };
-        let reached = self.supertrait_object(base, object, steps, span)?;
-        Some(reached.member(&field).call(values.collect()).tried())
+        }
     }
 
     /// The object of the supertrait `steps` reach from `object`'s trait, of `base`, a trait
     /// object of it: each holds its supertraits'.
-    fn supertrait_object(
+    pub(super) fn supertrait_object(
         &self,
         base: SwiftExpression,
         object: &TraitObject,
         steps: &[TraitId],
         span: SpanId,
     ) -> Option<SwiftExpression> {
-        let TraitId::User(mut current) = object.trait_id else {
+        let TraitId::User(own) = object.trait_id else {
             return self.module.unsupported(
                 Some(span),
                 "a trait object of a trait of the standard library's",
             );
         };
+        let mut current = Some(own);
         let mut reached = base;
         for step in steps {
-            let TraitId::User(inherited) = *step else {
-                return self.module.unsupported(
-                    Some(span),
-                    "a trait object's supertrait of the standard library's",
-                );
+            let held = match current {
+                Some(symbol) => self
+                    .module
+                    .object_shape_at(symbol, Some(span))?
+                    .supertraits
+                    .into_iter()
+                    .find(|supertrait| supertrait.trait_id() == *step),
+                // `Any` has no supertraits.
+                None => None,
             };
-            let shape = self.module.object_shape_at(current, Some(span))?;
-            let Some(supertrait) = shape
-                .supertraits
-                .iter()
-                .find(|supertrait| supertrait.symbol == inherited)
-            else {
+            let Some(supertrait) = held else {
+                if let TraitId::Std(_) = step {
+                    return self.module.unsupported(
+                        Some(span),
+                        "a trait object's supertrait of the standard library's",
+                    );
+                }
                 self.module
                     .error(span, "rydshift: a supertrait a trait object does not hold");
                 return None;
             };
             reached = reached.member(&supertrait.field);
-            current = inherited;
+            current = match supertrait.inherited {
+                Inherited::User(inherited) => Some(inherited),
+                Inherited::Any => None,
+            };
         }
         Some(reached)
     }

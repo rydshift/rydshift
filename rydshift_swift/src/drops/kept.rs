@@ -1,9 +1,9 @@
-//! The destructor a value of a generic struct keeps, where its `Drop` impl is bounded by a trait
-//! that is no marker: the impl's witness is generic at the witnesses of its bounds, which are
-//! known only where a value is built, from the proofs the value records there. The value keeps a
-//! closure made there, which calls the impl's `drop` at them, and its `_drop` calls that.
+//! The destructor a value of a generic struct or enum keeps, where its `Drop` impl is bounded by a
+//! trait that is no marker: the impl's witness is generic at the witnesses of its bounds, which
+//! are known only where a value is built, from the proofs the value records there. The value keeps
+//! a closure made there, which calls the impl's `drop` at them, and its `_drop` calls that.
 
-use rydshift_ir::adt::{Adt, AdtKind};
+use rydshift_ir::adt::Adt;
 use rydshift_ir::call::Proof;
 use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::item::Impl;
@@ -19,19 +19,16 @@ use crate::swift::{Argument, Expression, Statement, Type as SwiftType};
 use crate::types::substituted;
 
 impl SwiftCodegen<'_> {
-    /// The `Drop` impl of `adt`, where a value of it keeps its destructor: a struct whose impl is
+    /// The `Drop` impl of `adt`, where a value of it keeps its destructor: one whose impl is
     /// handed the witness of a bound.
     pub(crate) fn kept_destructor_impl(&self, adt: &Adt) -> Option<&Impl> {
         let implementation = self.destructor_impl(adt.destructor?)?;
-        let is_struct = adt
-            .fields()
-            .is_some_and(|fields| fields.kind == AdtKind::Struct);
         let witnessed = implementation
             .generics
             .bounds
             .iter()
             .any(|bound| self.witnessed(bound));
-        (is_struct && witnessed).then_some(implementation)
+        witnessed.then_some(implementation)
     }
 
     /// The parameter of `adt` the parameter `param` of its destructor's impl, `implementation`,

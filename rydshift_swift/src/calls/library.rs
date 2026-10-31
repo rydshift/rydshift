@@ -9,12 +9,14 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use self::choices::Chooser;
 use super::strings::searched::Searched;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
 
+mod choices;
 mod owned;
 
 /// How a function of the runtime is called: a static of one of its types, or a method of what it
@@ -269,13 +271,40 @@ impl<'ir> Lowering<'ir, '_> {
             LibraryFunction::CellSwap => (Called::Method("swap"), Panics::Never),
             LibraryFunction::RefClone => (Called::Made(Runtime::Ref, "clone"), Panics::Never),
             LibraryFunction::RefMap => (Called::Made(Runtime::Ref, "map"), Panics::May),
-            LibraryFunction::CmpMaxBy => (Called::Made(Runtime::Cmp, "maxBy"), Panics::May),
-            LibraryFunction::CmpMinBy => (Called::Made(Runtime::Cmp, "minBy"), Panics::May),
+            LibraryFunction::CmpMaxBy => {
+                return self.chosen_by(Chooser::MaxBy, call, arguments, span, out);
+            }
+            LibraryFunction::CmpMinBy => {
+                return self.chosen_by(Chooser::MinBy, call, arguments, span, out);
+            }
             LibraryFunction::CmpMaxByKey => {
-                return self.chosen_by_key("maxByKey", call, arguments, span, out);
+                return self.chosen_by(Chooser::MaxByKey, call, arguments, span, out);
             }
             LibraryFunction::CmpMinByKey => {
-                return self.chosen_by_key("minByKey", call, arguments, span, out);
+                return self.chosen_by(Chooser::MinByKey, call, arguments, span, out);
+            }
+            LibraryFunction::StringFromUtf8Lossy => (
+                Called::Made(Runtime::RustString, "fromUtf8Lossy"),
+                Panics::Never,
+            ),
+            LibraryFunction::StrEscapeDebug => (Called::Method("escapeDebug"), Panics::Never),
+            // A size of zero panics.
+            LibraryFunction::SliceChunksExact => {
+                let Some(Type::Slice(element)) =
+                    arguments.first().map(|slice| slice.ty.peel_references())
+                else {
+                    return self
+                        .module
+                        .unsupported(Some(span), "`chunks_exact` of this type");
+                };
+                let slices = Runtime::Slices.ty(vec![self.ty(element, span)?]);
+                let values = self.operands(arguments.iter(), out)?;
+                return Some(
+                    SwiftExpression::TypeName(slices)
+                        .member("chunksExact")
+                        .call(values)
+                        .tried(),
+                );
             }
             LibraryFunction::DurationNew => {
                 (Called::Made(Runtime::RustDuration, "new"), Panics::May)
@@ -377,7 +406,6 @@ impl<'ir> Lowering<'ir, '_> {
             | LibraryFunction::ResultUnwrapUnchecked
             | LibraryFunction::ResultUnwrapErrUnchecked
             | LibraryFunction::ResultFlatten
-            | LibraryFunction::StringFromUtf8Lossy
             | LibraryFunction::StrSplitAsciiWhitespace
             | LibraryFunction::StrTrimAscii
             | LibraryFunction::StrTrimAsciiStart
@@ -385,7 +413,6 @@ impl<'ir> Lowering<'ir, '_> {
             | LibraryFunction::StrStripCircumfix
             | LibraryFunction::StrTrimPrefix
             | LibraryFunction::StrTrimSuffix
-            | LibraryFunction::StrEscapeDebug
             | LibraryFunction::StrFloorCharBoundary
             | LibraryFunction::StrCeilCharBoundary
             | LibraryFunction::CharEscapeDebug
@@ -399,7 +426,6 @@ impl<'ir> Lowering<'ir, '_> {
             | LibraryFunction::VecLast
             | LibraryFunction::SliceFillWith
             | LibraryFunction::SliceRotateRight
-            | LibraryFunction::SliceChunksExact
             | LibraryFunction::SliceSplitFirst
             | LibraryFunction::SliceSplitLast => {
                 return self.module.unsupported(
@@ -437,29 +463,6 @@ impl<'ir> Lowering<'ir, '_> {
             Panics::May => call.tried(),
             Panics::Never => call,
         })
-    }
-
-    /// `max_by_key` or `min_by_key`, by the runtime's `Cmp`, handed the `PartialOrd` its `<` of
-    /// two keys is.
-    fn chosen_by_key(
-        &mut self,
-        name: &'static str,
-        call: &'ir Call,
-        arguments: &'ir [Expression],
-        span: SpanId,
-        out: &mut Vec<Statement>,
-    ) -> Option<SwiftExpression> {
-        let Some(proof) = proved(call, StdTrait::PartialOrd) else {
-            self.module.error(
-                span,
-                "rydshift: a choice by a key without the key's `PartialOrd`",
-            );
-            return None;
-        };
-        let witness = self.module.witness_type(proof, span)?;
-        let mut values = self.operands(arguments.iter(), out)?;
-        values.push(SwiftExpression::Metatype(witness));
-        Some(Runtime::Cmp.value().member(name).call(values).tried())
     }
 }
 

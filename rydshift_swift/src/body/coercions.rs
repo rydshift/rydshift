@@ -76,6 +76,7 @@ impl<'ir> Lowering<'ir, '_> {
                 self.mutable_slice(array, pointee, span)
             }
             CoercionKind::FunctionTraitObject => self.function_object(operand, ty, span, out),
+            CoercionKind::RangeBounds { proof } => self.range_view(operand, proof, ty, span, out),
             CoercionKind::IntoIterator { proof } => {
                 let value = self.value(operand, out)?;
                 self.coerced_iterable(value, &operand.ty, ty, proof, span)
@@ -88,11 +89,36 @@ impl<'ir> Lowering<'ir, '_> {
             CoercionKind::Unsize
             | CoercionKind::ReifyFunctionPointer
             | CoercionKind::ClosureFunctionPointer
-            | CoercionKind::UnsafeFunctionPointer
-            | CoercionKind::RangeBounds { .. } => {
+            | CoercionKind::UnsafeFunctionPointer => {
                 self.module.unsupported(Some(span), "this coercion")
             }
         }
+    }
+
+    /// `operand`, which the standard library takes as `impl RangeBounds`, as the runtime's
+    /// `RangeView`, which asks the impl `proof` selects for each end when the library reads it,
+    /// as Rust's does. The library drops what it takes once it has read its ends, which a range
+    /// with a destructor would have to be dropped there for.
+    fn range_view(
+        &mut self,
+        operand: &'ir Expression,
+        proof: &Proof,
+        ty: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        if self.module.has_glue(&operand.ty, span)? {
+            return self.module.unsupported(
+                Some(span),
+                "a range with a destructor the standard library takes as `impl RangeBounds`",
+            );
+        }
+        let witness = self.module.witness_type(proof, span)?;
+        let value = self.value(operand, out)?;
+        Some(
+            SwiftExpression::TypeName(self.ty(ty, span)?)
+                .call(vec![value, SwiftExpression::Metatype(witness)]),
+        )
     }
 
     /// A box of a future, pinned or not, as one of a `dyn Future`, which is the runtime's future of

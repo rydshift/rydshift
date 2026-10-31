@@ -105,7 +105,14 @@ impl SwiftCodegen<'_> {
                     self.error(span, "rydshift: a trait impl the crate does not have");
                     return None;
                 };
-                self.impl_witness(implementation, &proof.type_arguments, &proof.nested, span)
+                let layouts = self.witness_layouts(implementation.symbol, proof.layouts, span)?;
+                self.laid_witness(
+                    implementation,
+                    &proof.type_arguments,
+                    &proof.nested,
+                    layouts,
+                    span,
+                )
             }
             // A standard iterator is stepped by its own `next`.
             ProofSource::Standard
@@ -149,6 +156,14 @@ impl SwiftCodegen<'_> {
                 if proof.trait_ref.trait_id == TraitId::Std(StdTrait::BuildHasher) =>
             {
                 self.build_hasher_witness(&proof.trait_ref.self_ty, proof, span)
+            }
+            // `future::ready`'s future is the runtime's, polled by its own `poll`.
+            ProofSource::Standard
+                if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Future)
+                    && let Some(output) =
+                        types::runtime_future_output(&proof.trait_ref.self_ty) =>
+            {
+                Some(Runtime::Polled.ty(vec![self.swift_type(output, Some(span))?]))
             }
             ProofSource::Standard if let Some(library) = Library::of(proof.trait_ref.trait_id) => {
                 self.library_witness(library, proof, span)
@@ -219,19 +234,35 @@ impl SwiftCodegen<'_> {
                     .ty(Vec::new())
                     .member("Debug", vec![self.type_name_witness(name)]),
             ),
-            ProofSource::HandedTypeName(_) => {
-                self.unsupported(Some(span), "an impl a generic item is handed")
-            }
+            ProofSource::HandedTypeName(site) => Some(
+                Runtime::PhantomData
+                    .ty(Vec::new())
+                    .member("Debug", vec![self.handed_type_name(*site, span)?]),
+            ),
         }
     }
 
     /// The witness generated for the impl `implementation` of the crate's, at `type_arguments`
-    /// and the witnesses `proofs` select for its bounds.
+    /// and the witnesses `proofs` select for its bounds, where its record is handed no layouts.
     pub(crate) fn impl_witness(
         &self,
         implementation: &Impl,
         type_arguments: &[Type],
         proofs: &[Proof],
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let layouts = self.witness_layouts(implementation.symbol, None, span)?;
+        self.laid_witness(implementation, type_arguments, proofs, layouts, span)
+    }
+
+    /// The witness generated for the impl `implementation` as `impl_witness` names it, at the
+    /// layouts `layouts` its record is handed.
+    pub(crate) fn laid_witness(
+        &self,
+        implementation: &Impl,
+        type_arguments: &[Type],
+        proofs: &[Proof],
+        layouts: Vec<SwiftType>,
         span: SpanId,
     ) -> Option<SwiftType> {
         let Some(path) = self
@@ -258,7 +289,7 @@ impl SwiftCodegen<'_> {
             );
             return None;
         };
-        self.refuse_handed_glue(implementation.generics.params.iter(), types, span)?;
+        let glues = self.handed_glues(implementation, types, span)?;
         let mut arguments = Vec::new();
         for ty in types {
             arguments.push(self.swift_type(ty, Some(span))?);
@@ -266,6 +297,8 @@ impl SwiftCodegen<'_> {
         for witness in witnesses {
             arguments.push(self.witness_type(witness, span)?);
         }
+        arguments.extend(layouts);
+        arguments.extend(glues);
         Some(SwiftType::Named { path, arguments })
     }
 }

@@ -12,7 +12,7 @@ use super::{Panics, gathers_vectors};
 use crate::body::Lowering;
 use crate::calls::proof_of;
 use crate::swift::{Argument, Expression as SwiftExpression};
-use crate::types::changed_in_place;
+use crate::types::{changed_in_place, yielded};
 
 /// A method of an iterator: which, the iterator it is called on, the second it walks beside it,
 /// what it is handed, and the expressions those came from.
@@ -170,9 +170,21 @@ impl<'ir> Lowering<'ir, '_> {
                 call_method("min", vec![witness(self, StdTrait::Ord)?], Panics::May)
             }
             IterFunction::MaxByKey | IterFunction::MinByKey => {
-                self.refuse_dropped_keys(others, span)?;
+                let key_drop = self.key_drop(call, StdTrait::Ord, span)?;
+                // Rust's drops the closure inside the method, before the key of the item it gives.
+                if key_drop.is_some()
+                    && others
+                        .first()
+                        .is_some_and(|key| self.module.is_owning(&key.ty))
+                {
+                    return self.module.unsupported(
+                        Some(span),
+                        "a key with a destructor made by a closure that owns a value with one",
+                    );
+                }
                 let mut handed = rest;
                 handed.push(witness(self, StdTrait::Ord)?);
+                handed.extend(key_drop);
                 let name = if function == IterFunction::MaxByKey {
                     "maxByKey"
                 } else {
@@ -205,9 +217,10 @@ impl<'ir> Lowering<'ir, '_> {
                 Panics::May,
             ),
             IterFunction::IsSortedByKey => {
-                self.refuse_dropped_keys(others, span)?;
+                let key_drop = self.key_drop(call, StdTrait::PartialOrd, span)?;
                 let mut handed = rest;
                 handed.push(witness(self, StdTrait::PartialOrd)?);
+                handed.extend(key_drop);
                 call_method("isSortedByKey", handed, Panics::May)
             }
             IterFunction::Eq => compare(self, "eq", StdTrait::PartialEq)?,
@@ -254,7 +267,15 @@ impl<'ir> Lowering<'ir, '_> {
                     );
                     return None;
                 };
-                let cloning = self.module.held_iterator_clone(proof, span)?;
+                // What it gives names the items of one a bound hands in.
+                let Some(item) = yielded(output) else {
+                    self.module
+                        .error(span, "rydshift: a cycle without the type of its items");
+                    return None;
+                };
+                let cloning = self
+                    .module
+                    .held_clone_of(proof, self.ty(&item, span)?, span)?;
                 call_method(
                     "cycle",
                     vec![SwiftExpression::Metatype(cloning)],
@@ -283,15 +304,16 @@ impl<'ir> Lowering<'ir, '_> {
         })
     }
 
-    /// Refuses a choice or a check by a key with a destructor, which the runtime does not drop.
-    fn refuse_dropped_keys(&self, others: &[Expression], span: SpanId) -> Option<()> {
-        if let Some(Type::Function { output, .. }) = others.first().map(|key| &key.ty)
-            && self.module.has_glue(output, span)?
-        {
-            return self
-                .module
-                .unsupported(Some(span), "a key with a destructor made of each item");
-        }
-        Some(())
+    /// The drop of each key a choice or a check by a key makes, which `by`, the trait it compares
+    /// keys by, is proven of: `None` within where keys have no glue.
+    fn key_drop(&self, call: &Call, by: StdTrait, span: SpanId) -> Option<Option<SwiftExpression>> {
+        let Some(proof) = proof_of(&call.proofs, by) else {
+            self.module.error(
+                span,
+                "rydshift: an iterator method without the impl it handles its items by",
+            );
+            return None;
+        };
+        self.glue_drop(&proof.trait_ref.self_ty, span)
     }
 }

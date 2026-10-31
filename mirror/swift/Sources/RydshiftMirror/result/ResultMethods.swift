@@ -179,3 +179,19 @@ extension RustResult {
         }
     }
 }
+
+extension MutRef {
+    /// `Result::as_mut`: the place of what it holds, `Ok`'s or `Err`'s.
+    public func asMut<Held, Failure>() -> RustResult<MutRef<Held>, MutRef<Failure>>
+    where T == RustResult<Held, Failure> {
+        switch value {
+        case .ok:
+            return .ok(
+                MutRef<Held>(get: { self.value.okValue }, set: { (written: Held) in self.value = .ok(written) }))
+        case .err:
+            return .err(
+                MutRef<Failure>(
+                    get: { self.value.errValue }, set: { (written: Failure) in self.value = .err(written) }))
+        }
+    }
+}

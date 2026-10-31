@@ -17,11 +17,13 @@ use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
 
-/// How the slice at a range is borrowed: to read, or to change.
+/// How the slice at a range is borrowed: to read, to change, or to read by `get`, which gives
+/// none where indexing panics.
 #[derive(Clone, Copy)]
 pub(super) enum Lent {
     Shared,
     Mutable,
+    Got,
 }
 
 /// An end of a pair of `Bound`s written in place.
@@ -281,7 +283,11 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let Some((member, bounds)) = range.member() else {
             let held = self.whole(base, &range, span, out)?;
-            return self.lent_slice(held, indexed, &base.ty, lent, span);
+            let slice = self.lent_slice(held, indexed, &base.ty, lent, span)?;
+            return Some(match lent {
+                Lent::Got => SwiftExpression::Implicit("some".to_owned()).call(vec![slice]),
+                Lent::Shared | Lent::Mutable => slice,
+            });
         };
         let mut values = self
             .operands(std::iter::once(base).chain(bounds), out)?
@@ -304,6 +310,11 @@ impl<'ir> Lowering<'ir, '_> {
                     .tried()
             }
             Lent::Mutable => slice.member(member).call(arguments).tried(),
+            Lent::Got => {
+                SwiftExpression::TypeName(Runtime::Slices.ty(vec![self.ty(element, span)?]))
+                    .member(&super::got(member))
+                    .call(std::iter::once(slice).chain(arguments).collect())
+            }
         })
     }
 
@@ -349,7 +360,7 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
     ) -> Option<SwiftExpression> {
         match lent {
-            Lent::Shared => Some(indexed.slice(held)),
+            Lent::Shared | Lent::Got => Some(indexed.slice(held)),
             Lent::Mutable => {
                 let Type::Reference {
                     mutable: true,

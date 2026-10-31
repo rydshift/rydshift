@@ -59,3 +59,49 @@ extension Poll {
         }
     }
 }
+
+/// `map_ok` and `map_err` of a poll of a result, and of a poll of an option of one: what a ready
+/// `Ok` or `Err` holds mapped, and anything else as it is.
+extension Poll {
+    public func mapOk<O, E, Mapped>(_ mapper: (O) throws(Panic) -> Mapped) throws(Panic)
+        -> Poll<RustResult<Mapped, E>> where T == RustResult<O, E>
+    {
+        switch self {
+        case .ready(.ok(let value)): return .ready(.ok(try mapper(value)))
+        case .ready(.err(let error)): return .ready(.err(error))
+        case .pending: return .pending
+        }
+    }
+
+    public func mapErr<O, E, Mapped>(_ mapper: (E) throws(Panic) -> Mapped) throws(Panic)
+        -> Poll<RustResult<O, Mapped>> where T == RustResult<O, E>
+    {
+        switch self {
+        case .ready(.ok(let value)): return .ready(.ok(value))
+        case .ready(.err(let error)): return .ready(.err(try mapper(error)))
+        case .pending: return .pending
+        }
+    }
+
+    public func mapSomeOk<O, E, Mapped>(_ mapper: (O) throws(Panic) -> Mapped) throws(Panic)
+        -> Poll<RustResult<Mapped, E>?> where T == RustResult<O, E>?
+    {
+        switch self {
+        case .ready(.some(.ok(let value))): return .ready(.ok(try mapper(value)))
+        case .ready(.some(.err(let error))): return .ready(.err(error))
+        case .ready(.none): return .ready(nil)
+        case .pending: return .pending
+        }
+    }
+
+    public func mapSomeErr<O, E, Mapped>(_ mapper: (E) throws(Panic) -> Mapped) throws(Panic)
+        -> Poll<RustResult<O, Mapped>?> where T == RustResult<O, E>?
+    {
+        switch self {
+        case .ready(.some(.ok(let value))): return .ready(.ok(value))
+        case .ready(.some(.err(let error))): return .ready(.err(try mapper(error)))
+        case .ready(.none): return .ready(nil)
+        case .pending: return .pending
+        }
+    }
+}

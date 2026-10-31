@@ -42,11 +42,7 @@ impl<'ir> Lowering<'ir, '_> {
             FormatterMethod::SignPlus => Reached::Property("signPlus"),
             FormatterMethod::SignMinus => Reached::Property("signMinus"),
             FormatterMethod::SignAwareZeroPad => Reached::Property("zeroPad"),
-            // What it gives is an `Option<fmt::Alignment>`, which a program matches by its
-            // variants.
-            FormatterMethod::Align => {
-                return self.module.unsupported(Some(span), "`Formatter::align`");
-            }
+            FormatterMethod::Align => Reached::Property("align"),
         };
         let mut values = self.operands(arguments.iter(), out)?.into_iter();
         let Some(formatter) = values.next() else {

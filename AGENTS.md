@@ -158,7 +158,10 @@ code in the parity suite and the vanilla playground.
   calls the impl's witness on the value it was made of, the objects of its supertraits, and the
   glue of what it holds, which its drop runs, the `fmt` of a `Display` or `Debug` supertrait,
   and one of the standard library's trait is the runtime's (`DynDisplay`, `DynError`, `DynAuto`,
-  `items/objects/standard.rs`, and a `dyn Iterator` the runtime's `Iter` of its items),
+  `items/objects/standard.rs`, a `dyn Any` the runtime's `DynAny`, which an `Any` supertrait is
+  held as and downcasts by the identity of its type, `items/objects/any.rs`, and a `dyn Iterator`
+  the runtime's `Iter` of its items); one held in the last field of a struct of the crate's makes
+  the struct again around it (`items/objects/fields.rs`),
   and a `self: Box<Self>` method handed the box it was made of; it is generic at the trait's
   associated types the object fixes, and its `Witness` is the impl generic code is handed. An `Rc`
   of one (`Rc<dyn T>`, `Rc<RefCell<dyn T>>`) is the runtime's `unsized`, which shares the counts
@@ -166,8 +169,14 @@ code in the parity suite and the vanilla playground.
   parameter is none of Swift's: a type keeps none, and a function of a module or of a type's own
   impl is handed the value of each of its impl's and its own after its witnesses
   (`items/consts.rs`), then the layout of each a sort in it reads (`layouts.rs`, `layout<index>`),
-  which a call passes from its const arguments and its site; a member of a witness is handed
-  neither, and one that reads them is refused. `PhantomData`'s `Debug` writes the name of the type
+  which a call passes from its const arguments and its site. A layout is a type too
+  (`SortLayout.Named`, of the runtime's `TypeLayoutKind`), and a trait impl's witness is generic at
+  each one its record is handed, which a proof's site gives, and at the drop glue of each type
+  parameter whose values it may drop (`DropGlue`, `drops/glues.rs`), as a protocol's requirement
+  takes no more than its own; a const parameter of an impl a witness would have to hold is refused.
+  A function generic code is handed as a value is a closure that hands it what the call chose
+  (`generics/values.rs`), and an inherent impl at given types extends the type
+  (`items/inherent.rs`). `PhantomData`'s `Debug` writes the name of the type
   it marks, which a caseless enum of the module gives (`witnesses/names.rs`).
   A trait impl is its witness, a caseless enum named for the impl (`impl_<index>`) that
   conforms to the protocol, generic at the impl's type parameters and the witnesses of its
@@ -291,7 +300,12 @@ code in the parity suite and the vanilla playground.
   one with nothing to drop (`body/coercions.rs`). A type parameter bound by `Fn…` that may need
   drop is an `Owning` too (`generics/callables.rs`), which the callee owns and drops: a call hands
   a closure with glue as itself, and any other, or a borrow of one, as an `Owning` with nothing to
-  drop that calls it (`generics/handed.rs`). A function of the crate's taken as a value is
+  drop that calls it (`generics/handed.rs`). An iterator of the standard library's holds one it
+  is handed (`Iter.holding`) and drops it after what it adapts, as Rust's adapters do, and a
+  consumer or a sort drops it once it ends (`calls/iterators/owning.rs`). Operands evaluated
+  before one that leaves early are held in optionals the jump drops (`body/operands.rs`). A value
+  the standard library takes as `impl RangeBounds` that is no range of the runtime's is its
+  `RangeView`, asked its ends as Rust's are (`ops/RangeView.swift`). A function of the crate's taken as a value is
   the function, a method of a trait the member of the witness its proof selects
   (`calls/functions.rs`), and a constructor a closure that builds the variant (`body/adts.rs`). Every function and closure throws a `Panic`, and integer arithmetic that Rust checks is the runtime's `Integer<T>`.
   An async block or `async fn` is the runtime's `Future.stepping` of its body (`body/suspend.rs`),

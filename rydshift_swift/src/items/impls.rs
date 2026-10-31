@@ -1,10 +1,11 @@
-//! Impls: an impl of no trait adds its functions to its type, and a trait impl is a witness of
-//! its trait, generic at the type parameters and the witnesses of the bounds the impl declares,
-//! whose methods are the impl's. It names what its trait's protocol leaves to each impl: the
+//! Impls: an impl of no trait adds its functions to its type (`inherent.rs`), and a trait impl is
+//! a witness of its trait, generic at the type parameters and the witnesses of the bounds the impl
+//! declares, the layouts its record is handed and the glue of each type parameter whose values it
+//! drops, whose methods are the impl's. It names what its trait's protocol leaves to each impl: the
 //! trait's arguments, its associated types and constants, and the witnesses of the trait's bounds.
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParamKind, Generics};
+use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::host::HostProtocol;
 use rydshift_ir::host::swift::conformance::{ConformanceKind, SwiftConformance};
 use rydshift_ir::item::{Impl, Trait};
@@ -14,9 +15,11 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::{Member, Placed};
 use crate::SwiftCodegen;
+use crate::drops::glues::{VALUE, drops_self};
 use crate::generics::callables::{ErasedOf, erased};
-use crate::generics::{Protocol, own_bound, type_params};
+use crate::generics::{Protocol, own_bound};
 use crate::index::witness_name;
+use crate::layouts::LayoutScope;
 use crate::runtime::panic_type;
 use crate::swift::{Declaration, Expression, Function as SwiftFunction, Param, Type as SwiftType};
 use crate::types::parameter;
@@ -73,6 +76,84 @@ impl<'ir> SwiftCodegen<'ir> {
             | (_, Protocol::Unwitnessed) => Vec::new(),
             (_, Protocol::Of(protocol)) => vec![protocol],
         };
+        // What the witness names of its protocol is written where the impl's bounds are in scope,
+        // which the types it names may project through.
+        members.extend(self.impl_scoped(implementation, || {
+            self.named_types(implementation, trait_id, place)
+        })?);
+        // A witness of a trait of the standard library's names what its runtime protocol leaves
+        // to each impl.
+        members.extend(self.impl_scoped(implementation, || {
+            self.library_members(implementation, trait_id, place)
+        })?);
+        if let Some(trait_item) = declared {
+            members.extend(self.impl_scoped(implementation, || {
+                self.associated_members(implementation, trait_item, place)
+            })?);
+        }
+        for function in &implementation.functions {
+            members.push(self.function(
+                function,
+                Member::TraitImpl {
+                    implementation: implementation.symbol,
+                    parent: &implementation.generics,
+                    trait_id,
+                },
+            )?);
+        }
+        // Each default handed constants or layouts the impl takes is reached through a member that
+        // hands it those the impl gives its trait and its record holds.
+        if let Some(trait_item) = declared {
+            members.extend(self.impl_scoped(implementation, || {
+                self.laid_defaults(implementation, trait_item, place)
+            })?);
+        }
+        // An impl of a trait that stands for a protocol of Swift's has its adapter, or makes its
+        // type conform.
+        let mut placed = Vec::new();
+        if let Some(HostProtocol::Swift(conformance)) = conformance {
+            match conformance.kind {
+                ConformanceKind::Adapter => {
+                    members.extend(self.adapter_members(implementation, conformance, place)?);
+                }
+                ConformanceKind::Direct => {
+                    placed.push(self.direct_conformance(implementation, conformance, place)?);
+                }
+            }
+        }
+        let mut witnesses = self.type_parameters(&implementation.generics);
+        self.impl_scoped(implementation, || {
+            self.bound_witnesses(&implementation.generics, 0, place, &mut witnesses)
+        })?;
+        witnesses
+            .generics
+            .extend(self.witness_layout_generics(implementation.symbol));
+        let (glues, glued) = self.witness_drop_generics(implementation);
+        witnesses.generics.extend(glues);
+        witnesses.requirements.extend(glued);
+        placed.push(Placed::Member(Declaration::Witness {
+            name: witness_name(implementation.symbol),
+            generics: witnesses.generics,
+            conforms,
+            requirements: witnesses.requirements,
+            members,
+        }));
+        Some(placed)
+    }
+}
+
+impl<'ir> SwiftCodegen<'ir> {
+    /// What the witness of `implementation`, an impl of `trait_id`, names of its trait's protocol
+    /// beside its methods: its `Value`, and the types a protocol of the standard library's leaves
+    /// to each impl, with the drop of what an operator gives.
+    fn named_types(
+        &self,
+        implementation: &'ir Impl,
+        trait_id: TraitId,
+        place: SpanId,
+    ) -> Option<Vec<Declaration>> {
+        let span = Some(place);
+        let mut members = Vec::new();
         members.push(Declaration::TypeAlias {
             name: "Value".to_owned(),
             ty: self.swift_type(&implementation.self_ty, span)?,
@@ -142,6 +223,8 @@ impl<'ir> SwiftCodegen<'ir> {
                 name: "Output".to_owned(),
                 ty: self.swift_type(&output.ty, span)?,
             });
+            // Generic code drops what the operator gives through its witness.
+            members.push(self.given_drop_member(StdAssociatedType::Output, &output.ty, place)?);
         }
         // An `Ord` impl's defaults compare by the crate's `PartialOrd` of the same type.
         if trait_id == TraitId::Std(StdTrait::Ord) {
@@ -150,142 +233,28 @@ impl<'ir> SwiftCodegen<'ir> {
                 ty: self.partial_ord_witness(implementation, place)?,
             });
         }
-        // A witness of a trait of the standard library's names what its runtime protocol leaves
-        // to each impl.
-        members.extend(self.impl_scoped(&implementation.generics, || {
-            self.library_members(implementation, trait_id, place)
-        })?);
-        if let Some(trait_item) = declared {
-            members.extend(self.impl_scoped(&implementation.generics, || {
-                self.associated_members(implementation, trait_item, place)
-            })?);
-        }
-        for function in &implementation.functions {
-            members.push(self.function(
-                function,
-                Member::TraitImpl {
-                    parent: &implementation.generics,
-                    trait_id,
-                },
-            )?);
-        }
-        // An impl of a trait that stands for a protocol of Swift's has its adapter, or makes its
-        // type conform.
-        let mut placed = Vec::new();
-        if let Some(HostProtocol::Swift(conformance)) = conformance {
-            match conformance.kind {
-                ConformanceKind::Adapter => {
-                    members.extend(self.adapter_members(implementation, conformance, place)?);
-                }
-                ConformanceKind::Direct => {
-                    placed.push(self.direct_conformance(implementation, conformance, place)?);
-                }
-            }
-        }
-        let mut witnesses = self.type_parameters(&implementation.generics);
-        self.impl_scoped(&implementation.generics, || {
-            self.bound_witnesses(&implementation.generics, 0, place, &mut witnesses)
-        })?;
-        placed.push(Placed::Member(Declaration::Witness {
-            name: witness_name(implementation.symbol),
-            generics: witnesses.generics,
-            conforms,
-            requirements: witnesses.requirements,
-            members,
-        }));
-        Some(placed)
+        Some(members)
     }
 
-    fn inherent_impl(&self, implementation: &'ir Impl) -> Option<Vec<Placed>> {
-        let span = self.symbol_span(implementation.symbol);
-        // The platform's type is not extended: what the crate adds to it is a namespace of its
-        // own, which nothing of the framework's can collide with.
-        if let Type::Host(_) = &implementation.self_ty {
-            let mut members = Vec::new();
-            for function in &implementation.functions {
-                members.push(self.function(function, Member::Platform(&implementation.generics))?);
-            }
-            for constant in &implementation.associated_constants {
-                members.push(self.constant(constant)?);
-            }
-            return Some(vec![Placed::Member(Declaration::Namespace {
-                name: witness_name(implementation.symbol),
-                members,
-            })]);
-        }
-        let Type::Adt(symbol, arguments) = &implementation.self_ty else {
-            return self.unsupported(span, "an impl of a type that is not the crate's");
-        };
-        // An impl of a generic type adds to the type as Swift declares it, so it is of the type's
-        // own type parameters, in their order, and of a const parameter of each of the type's,
-        // which its functions are handed.
-        let Some(adt) = self.context.index.adt(*symbol) else {
-            self.error_at(span, "rydshift: an impl of a type the crate does not have");
-            return None;
-        };
-        let declared = type_params(&adt.generics).map(|param| parameter(&param.id));
-        let given = arguments.iter().map(|argument| {
-            if let Type::Parameter(id) = argument {
-                Some(parameter(id))
-            } else {
-                None
-            }
-        });
-        let same = arguments.len() == type_params(&adt.generics).count()
-            && declared
-                .zip(given)
-                .all(|(declared, given)| given.as_deref() == Some(declared.as_str()));
-        let consts = |generics: &Generics| {
-            generics
-                .params
-                .iter()
-                .filter(|param| matches!(param.kind, GenericParamKind::Const(_)))
-                .count()
-        };
-        if !same
-            || type_params(&implementation.generics).count() != arguments.len()
-            || consts(&implementation.generics) != consts(&adt.generics)
-        {
-            return self.unsupported(span, "an impl of a type at other than its own parameters");
-        }
-        let Some(path) = self
-            .context
-            .index
-            .type_path(self.context.krate, &implementation.self_ty)
-        else {
-            self.error_at(
-                span,
-                "rydshift: an impl of a type the Swift back end cannot name",
-            );
-            return None;
-        };
-        let mut members = Vec::new();
-        for function in &implementation.functions {
-            members.push(self.function(function, Member::Inherent(&implementation.generics))?);
-        }
-        for constant in &implementation.associated_constants {
-            members.push(self.constant(constant)?);
-        }
-        Some(vec![Placed::FileScope(Declaration::Extension {
-            path,
-            members,
-        })])
-    }
-}
-
-impl<'ir> SwiftCodegen<'ir> {
-    /// What `make` makes where the bounds of `generics`, an impl's, are in scope, as they are in
-    /// its witness, and nothing drops a value of its type parameters.
-    fn impl_scoped<Made>(&self, generics: &'ir Generics, make: impl FnOnce() -> Made) -> Made {
+    /// What `make` makes where the bounds of `implementation` are in scope, as they are in its
+    /// witness, with the layouts and the glues the witness is generic at.
+    fn impl_scoped<Made>(&self, implementation: &'ir Impl, make: impl FnOnce() -> Made) -> Made {
+        let generics = &implementation.generics;
         let bounds = self
             .bounds
             .replace(generics.bounds.iter().cloned().enumerate().collect());
         let functions = self.erased.replace(erased(generics, ErasedOf::Parent));
         let dropping = self.dropping.replace(Vec::new());
+        let layouts = self.layouts.replace(LayoutScope::Witness(
+            self.witness_needs(implementation.symbol),
+        ));
+        let glues = self.held_glues.replace(self.witness_glues(implementation));
         let made = make();
         self.bounds.replace(bounds);
         self.erased.replace(functions);
         self.dropping.replace(dropping);
+        self.layouts.replace(layouts);
+        self.held_glues.replace(glues);
         made
     }
 
@@ -390,6 +359,9 @@ impl<'ir> SwiftCodegen<'ir> {
         }
         for constant in &implementation.associated_constants {
             members.push(self.associated_constant(constant)?);
+        }
+        if drops_self(trait_item) {
+            members.push(self.associated_drop_function(VALUE, &implementation.self_ty, place)?);
         }
         Some(members)
     }

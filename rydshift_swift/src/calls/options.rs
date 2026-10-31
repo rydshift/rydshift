@@ -177,9 +177,20 @@ impl<'ir> Lowering<'ir, '_> {
                 vec![witness(self, StdTrait::Default)?],
                 Panics::May,
             )?,
-            OptionResultFunction::OptionIterMut
-            | OptionResultFunction::ResultAsMut
-            | OptionResultFunction::ResultIterMut => {
+            // The place of what the result holds; a `&mut` of an object of the runtime's would be
+            // the object.
+            OptionResultFunction::ResultAsMut => {
+                if let Type::Std(StdType::Result, parts) = held.ty.peel_references()
+                    && parts.iter().any(changed_in_place)
+                {
+                    return self.module.unsupported(
+                        Some(span),
+                        "`as_mut` of a result that holds an object of the runtime's",
+                    );
+                }
+                method("asMut", rest, Panics::Never)
+            }
+            OptionResultFunction::OptionIterMut | OptionResultFunction::ResultIterMut => {
                 return self.module.unsupported(
                     Some(span),
                     &format!("the standard library's `{function:?}`"),
@@ -191,7 +202,8 @@ impl<'ir> Lowering<'ir, '_> {
     /// `as_deref` of `option`, of `ty`: an option of what its payload dereferences to, as the
     /// payload's `Deref` does. A reference is what it refers to, a `String` its text and a vector
     /// its elements; a box and an `Rc` hold their value; a type of the crate's dereferences
-    /// through its own impl, which `proofs` selects.
+    /// through its own impl, which `proofs` selects, and a type parameter through the witness of
+    /// its bound, whose `Target` is what it gives.
     fn dereferenced_payload(
         &mut self,
         option: SwiftExpression,
@@ -209,7 +221,7 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let name = self.fresh("held");
         let bound = SwiftExpression::Name(name.clone());
-        let (target, dereferenced, panics) = match held {
+        let (output, dereferenced, panics) = match held {
             // A shared reference is the value, and a `&mut` of an object of the runtime's the
             // object, either of which is what a shared one of it is.
             Type::Reference { mutable: false, .. } => return Some(option),
@@ -220,10 +232,18 @@ impl<'ir> Lowering<'ir, '_> {
             Type::Reference {
                 mutable: true,
                 pointee,
-            } => ((**pointee).clone(), bound.member("value"), Panics::Never),
-            Type::Std(StdType::String, _) => (Type::Str, bound.member("str"), Panics::Never),
+            } => (
+                self.named_ty(pointee, span)?,
+                bound.member("value"),
+                Panics::Never,
+            ),
+            Type::Std(StdType::String, _) => (
+                self.named_ty(&Type::Str, span)?,
+                bound.member("str"),
+                Panics::Never,
+            ),
             Type::Std(StdType::Vec, elements) if let Some(element) = elements.first() => (
-                Type::Slice(Box::new(element.clone())),
+                self.named_ty(&Type::Slice(Box::new(element.clone())), span)?,
                 SwiftExpression::Whole(Box::new(bound.member("elements"))),
                 Panics::Never,
             ),
@@ -232,16 +252,28 @@ impl<'ir> Lowering<'ir, '_> {
                 if let Some(inner) = parts.first()
                     && self.module.callable_signature(inner).is_none() =>
             {
-                (inner.clone(), bound.member("value"), Panics::Never)
+                (
+                    self.named_ty(inner, span)?,
+                    bound.member("value"),
+                    Panics::Never,
+                )
             }
             Type::Adt(..) => {
                 let (target, witness) = self.deref_impl(proofs, span)?;
-                let member = method_name("deref", TraitId::Std(StdTrait::Deref));
-                let called = SwiftExpression::TypeName(witness)
-                    .member(&member)
-                    .call(vec![bound])
-                    .tried();
-                (target, called, Panics::May)
+                let called = deref_call(witness, bound);
+                (self.named_ty(&target, span)?, called, Panics::May)
+            }
+            Type::Parameter(_) => {
+                let Some(proof) = proof_of(proofs, StdTrait::Deref) else {
+                    self.module.error(
+                        span,
+                        "rydshift: a method of an option or a result without the impl it calls",
+                    );
+                    return None;
+                };
+                let witness = self.module.witness_type(proof, span)?;
+                let target = witness.clone().member("Target", Vec::new());
+                (target, deref_call(witness, bound), Panics::May)
             }
             Type::Unit
             | Type::Never
@@ -256,12 +288,10 @@ impl<'ir> Lowering<'ir, '_> {
             | Type::Function { .. }
             | Type::TraitObject(_)
             | Type::Std(..)
-            | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Host(_) => return refused(self),
         };
         let params = vec![(name, self.named_ty(held, span)?)];
-        let output = self.named_ty(&target, span)?;
         let throws = match panics {
             Panics::Never => None,
             Panics::May => Some(panic_type()),
@@ -315,8 +345,9 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// `as_deref_mut` of `option`, a `&mut` of an option of `ty`: an option of a `&mut` of
-    /// what the box it holds holds, which is the object where that is one of the runtime's. A
-    /// box is an object, so a write through it reaches the option's.
+    /// what the box it holds holds, which is the object where that is one of the runtime's, or
+    /// of the elements of the vector it holds. A box and a vector are objects, so a write through
+    /// one reaches the option's.
     fn mutably_dereferenced_payload(
         &mut self,
         option: SwiftExpression,
@@ -335,27 +366,52 @@ impl<'ir> Lowering<'ir, '_> {
         else {
             return refused(self);
         };
-        let Some(boxed @ Type::Std(StdType::Box, parts)) = payload(pointee) else {
-            return refused(self);
-        };
-        let Some(inner) = parts
-            .first()
-            .filter(|inner| !matches!(inner, Type::Function { .. }))
-        else {
+        let Some(held) = payload(pointee) else {
             return refused(self);
         };
         let name = self.fresh("held");
-        let contents = SwiftExpression::Name(name.clone()).member("value");
-        let lent = if changed_in_place(inner) {
-            contents
-        } else {
-            self.place_reference(contents, inner, span)?
+        let bound = SwiftExpression::Name(name.clone());
+        let (target, lent) = match held {
+            Type::Std(StdType::Vec, elements) if let Some(element) = elements.first() => (
+                Type::Slice(Box::new(element.clone())),
+                self.mutable_slice(bound, held, span)?,
+            ),
+            Type::Std(StdType::Box, parts)
+                if let Some(inner) = parts.first()
+                    && !matches!(inner, Type::Function { .. }) =>
+            {
+                let contents = bound.member("value");
+                let lent = if changed_in_place(inner) {
+                    contents
+                } else {
+                    self.place_reference(contents, inner, span)?
+                };
+                (inner.clone(), lent)
+            }
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Host(_) => return refused(self),
         };
-        let params = vec![(name, self.named_ty(boxed, span)?)];
+        let params = vec![(name, self.named_ty(held, span)?)];
         let output = self.named_ty(
             &Type::Reference {
                 mutable: true,
-                pointee: Box::new(inner.clone()),
+                pointee: Box::new(target),
             },
             span,
         )?;
@@ -391,6 +447,14 @@ impl<'ir> Lowering<'ir, '_> {
         let option = Type::Std(StdType::Option, parts.iter().take(1).cloned().collect());
         self.iterator_of(ok, &option, &call.proofs, span)
     }
+}
+
+/// `Deref::deref` of `value` by `witness`, the impl's or a bound's.
+fn deref_call(witness: SwiftType, value: SwiftExpression) -> SwiftExpression {
+    SwiftExpression::TypeName(witness)
+        .member(&method_name("deref", TraitId::Std(StdTrait::Deref)))
+        .call(vec![value])
+        .tried()
 }
 
 /// What an option of `ty`, behind any references, holds.

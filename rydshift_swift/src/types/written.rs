@@ -243,6 +243,13 @@ impl SwiftCodegen<'_> {
                 ),
                 arguments,
             ) => Runtime::BTreeEntry.ty(self.swift_types(arguments, span)?),
+            // A `ManuallyDrop` is the value it holds, which nothing drops unless the program does.
+            Type::Std(StdType::ManuallyDrop, held) => match held.first() {
+                Some(inner) => self.swift_type(inner, span)?,
+                None => return self.unsupported(span, "a `ManuallyDrop` of nothing"),
+            },
+            Type::Std(StdType::ExitCode, _) => Runtime::ExitCode.ty(Vec::new()),
+            Type::Std(StdType::Alignment, _) => Runtime::Alignment.ty(Vec::new()),
             Type::Std(StdType::Utf8Error, _) => Runtime::Utf8Error.ty(Vec::new()),
             Type::Std(StdType::FromUtf8Error, _) => Runtime::FromUtf8Error.ty(Vec::new()),
             // A discriminant holds the enum's, of the type its `repr` names.
@@ -272,6 +279,9 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::DebugMap, _) => Runtime::DebugMap.ty(Vec::new()),
             Type::Std(StdType::Bound, arguments) => {
                 Runtime::Bound.ty(self.swift_types(arguments, span)?)
+            }
+            Type::Std(StdType::RangeView, arguments) => {
+                Runtime::RangeView.ty(self.swift_types(arguments, span)?)
             }
             // A marker of a type holds nothing of it.
             Type::Std(StdType::PhantomData, _) => Runtime::PhantomData.ty(Vec::new()),

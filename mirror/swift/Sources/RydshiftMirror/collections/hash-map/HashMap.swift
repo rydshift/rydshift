@@ -285,6 +285,14 @@ public final class HashMap<K, V, S> {
         iter()
     }
 
+    /// The map turned into an iterator of its entries, its state dropped by `dropState` once the
+    /// iterator is made, as hashbrown's `into_iter` lets go of it.
+    public func intoIter(droppingState dropState: (S) throws(Panic) -> Void) throws(Panic) -> Listed<(K, V)> {
+        let entries = intoIter()
+        try dropState(state)
+        return entries
+    }
+
     /// Takes every entry out, in the order the map iterates; the map keeps its room.
     public func drain() -> TableDrain<(K, V)> {
         drained { (entry: (key: K, value: V)) in (entry.key, entry.value) }

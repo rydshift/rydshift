@@ -7,7 +7,7 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{AssociatedTypeId, TraitObject, Type};
 
 use super::WITNESS;
-use super::shape::{Formatted, ObjectMethod, ObjectShape, Receiver, fixing};
+use super::shape::{Formatted, Inherited, ObjectMethod, ObjectShape, Receiver, fixing};
 use crate::SwiftCodegen;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::{
@@ -95,10 +95,11 @@ impl<'ir> SwiftCodegen<'ir> {
             ));
         }
         for supertrait in &shape.supertraits {
-            fields.push((
-                supertrait.field.clone(),
-                self.object_type_of(supertrait.symbol, &[], span)?,
-            ));
+            let ty = match supertrait.inherited {
+                Inherited::User(symbol) => self.object_type_of(symbol, &[], span)?,
+                Inherited::Any => Runtime::DynAny.ty(Vec::new()),
+            };
+            fields.push((supertrait.field.clone(), ty));
         }
         for formatted in &shape.formats {
             fields.push((formatted.field(), format_type()));

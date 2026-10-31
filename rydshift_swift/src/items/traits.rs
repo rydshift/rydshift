@@ -5,7 +5,10 @@
 //! (`witnesses/associated.rs`), and each associated constant is a static requirement that makes
 //! it. Its default methods and constants are an extension of the protocol, in which the witness of
 //! the trait's own bound is `Self`, so a default calls the methods of whichever impl it is the
-//! default of.
+//! default of. A default handed the trait's constants or layouts is declared beside the
+//! requirement it meets, which each impl that takes it writes, handing it what it gives the trait
+//! and what its record holds (`defaults.rs`); where a default holds a value of `Self`, each
+//! witness drops one (`_dropValue`).
 
 use std::collections::BTreeSet;
 
@@ -17,6 +20,7 @@ use rydshift_ir::symbol::SpanId;
 
 use super::{Member, Placed};
 use crate::SwiftCodegen;
+use crate::drops::glues::{VALUE, drops_self};
 use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::own_bound;
 use crate::runtime::panic_type;
@@ -98,16 +102,19 @@ impl<'ir> SwiftCodegen<'ir> {
                 ConformanceKind::Direct => Vec::new(),
             });
         }
-        if trait_item
-            .generics
-            .params
-            .iter()
-            .any(|param| matches!(param.kind, GenericParamKind::Const(_)))
-        {
-            return self.unsupported(span, "a trait generic over constants");
-        }
-        // The protocol is generated where the trait's bounds are in scope, its own the witness
-        // that is `Self`.
+        self.trait_scoped(trait_item, own, || {
+            self.protocol_declarations(trait_item, name, own, place)
+        })
+    }
+
+    /// What `make` makes where the bounds of `trait_item` are in scope, as they are in its
+    /// protocol: its own, at `own`, the witness that is `Self`.
+    pub(super) fn trait_scoped<Made>(
+        &self,
+        trait_item: &'ir Trait,
+        own: usize,
+        make: impl FnOnce() -> Made,
+    ) -> Made {
         let outer_bounds = self.bounds.replace(
             trait_item
                 .generics
@@ -121,11 +128,11 @@ impl<'ir> SwiftCodegen<'ir> {
             .erased
             .replace(erased(&trait_item.generics, ErasedOf::Parent));
         let outer_own = self.self_bound.replace(Some(own));
-        let declared = self.protocol_declarations(trait_item, name, own, place);
+        let made = make();
         self.bounds.replace(outer_bounds);
         self.erased.replace(outer_erased);
         self.self_bound.set(outer_own);
-        declared
+        made
     }
 
     /// The protocol of `trait_item`, named `name`, whose own bound is at `own`, and the extension
@@ -154,8 +161,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 members.push(requirement);
             }
             if let Some(default) = &method.default
-                && let Some(function) =
-                    self.function(default, Member::TraitDefault(&trait_item.generics))
+                && let Some(function) = self.function(default, Member::TraitDefault(trait_item))
             {
                 defaults.push(function);
             }
@@ -205,7 +211,7 @@ impl<'ir> SwiftCodegen<'ir> {
             .generics
             .params
             .iter()
-            .filter(|param| !param.id.is_self)
+            .filter(|param| !param.id.is_self && matches!(param.kind, GenericParamKind::Type))
         {
             if self.is_erased(&param.id) {
                 return self
@@ -291,7 +297,20 @@ impl<'ir> SwiftCodegen<'ir> {
                 "a trait with a type parameter or an associated type named as its protocol names its own",
             );
         }
-        let mut declarations = vec![associated_type("Value".to_owned(), value)];
+        // Each impl's witness drops a value of `Self` that a default holds.
+        if drops_self(trait_item) {
+            drops.push(static_requirement(
+                associated_drop(VALUE),
+                vec![Param {
+                    label: None,
+                    name: "param0".to_owned(),
+                    ty: SwiftType::named(VALUE, &[]),
+                    inout: false,
+                }],
+                SwiftType::unit(),
+            ));
+        }
+        let mut declarations = vec![associated_type(VALUE.to_owned(), value)];
         declarations.extend(types);
         declarations.extend(drops);
         Some(declarations)
@@ -334,7 +353,11 @@ impl<'ir> SwiftCodegen<'ir> {
     /// The requirement of the trait's protocol `method` is: generic at the method's own type
     /// parameters and the witnesses of its bounds, numbered after the trait's as a default
     /// method numbers them, so an impl's method and the default both meet it.
-    fn requirement(&self, method: &'ir TraitMethod, parent: &'ir Generics) -> Option<Declaration> {
+    pub(super) fn requirement(
+        &self,
+        method: &'ir TraitMethod,
+        parent: &'ir Generics,
+    ) -> Option<Declaration> {
         let mut functions = erased(parent, ErasedOf::Parent);
         functions.extend(erased(&method.generics, ErasedOf::Function));
         let previous = self.erased.replace(functions);

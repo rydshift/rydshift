@@ -1,0 +1,210 @@
+//! The operands of an expression, evaluated in Rust's order. What one that owns a value with a
+//! destructor holds is dropped where a later one panics or leaves early, the last made first and
+//! ahead of the locals, as Rust drops the temporaries of an expression it leaves. Where a later
+//! one may leave early, each such operand is held from there on in an optional, which a jump's
+//! drop and a panic's empty, so neither drops it twice.
+
+use rydshift_ir::expression::Expression;
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use super::Lowering;
+use crate::drops::drop_each;
+use crate::runtime::panic_type;
+use crate::swift::throws::{expression_throws, may_leave, may_throw};
+use crate::swift::{Catch, Expression as SwiftExpression, Statement};
+
+/// Where an operand that owns a value is: the name of the optional it would be held in, until a
+/// later operand may leave early, and that optional from then on.
+enum Holding {
+    Unheld(String),
+    Held(String),
+}
+
+impl Holding {
+    fn name(&self) -> &str {
+        match self {
+            Holding::Unheld(name) | Holding::Held(name) => name,
+        }
+    }
+}
+
+/// Whether an operand may leave early through a jump that drops those before it.
+#[derive(Clone, Copy)]
+enum Exit {
+    Ends,
+    Leaves,
+}
+
+/// An operand that owns a value with a destructor: its place among the values, its type, its
+/// span, and where it is.
+struct OwningOperand<'ir> {
+    position: usize,
+    ty: &'ir Type,
+    span: SpanId,
+    holding: Holding,
+}
+
+impl<'ir> Lowering<'ir, '_> {
+    /// The values of `operands`, in Rust's order: one whose evaluation needs statements has
+    /// each before it held first, so those statements cannot change them.
+    pub(crate) fn operands(
+        &mut self,
+        operands: impl Iterator<Item = &'ir Expression>,
+        out: &mut Vec<Statement>,
+    ) -> Option<Vec<SwiftExpression>> {
+        let mut values: Vec<SwiftExpression> = Vec::new();
+        let mut owned: Vec<OwningOperand<'ir>> = Vec::new();
+        // How many values the open scopes held where the first operand that owns one was made.
+        let mut held_before = 0;
+        for operand in operands {
+            let waiting = !owned.is_empty();
+            if waiting {
+                self.open_operands(
+                    owned
+                        .iter()
+                        .map(|earlier| {
+                            (
+                                earlier.holding.name().to_owned(),
+                                earlier.ty.clone(),
+                                earlier.span,
+                            )
+                        })
+                        .collect(),
+                );
+            }
+            let mut needed = Vec::new();
+            let mut value = self.value(operand, &mut needed);
+            let exit = if waiting && self.close_operands(operand.span)? {
+                Exit::Leaves
+            } else {
+                Exit::Ends
+            };
+            // A later operand that panics, in its statements or its value, drops what the ones
+            // before it own as the panic unwinds, as Rust drops the temporaries of an expression
+            // it leaves.
+            let unwinds =
+                waiting && (may_throw(&needed) || value.as_ref().is_some_and(expression_throws));
+            // An async body suspends where it may leave; a temporary made since the first
+            // operand that owns a value would be dropped after it, where Rust drops it first.
+            if (waiting && self.suspending && may_leave(&needed))
+                || (matches!(exit, Exit::Leaves) && self.held_count() > held_before)
+            {
+                return self.module.unsupported(
+                    Some(operand.span),
+                    "an operand that leaves early while one before it holds a value with a destructor",
+                );
+            }
+            if !needed.is_empty() || unwinds {
+                self.hold_earlier(&mut values, &mut owned, exit, out)?;
+            }
+            if unwinds {
+                value = Some(self.unwinding_owned(value?, operand, needed, &values, &owned, out)?);
+            } else {
+                out.extend(needed);
+            }
+            // An operand of a trait object's type is a borrow of one, which the resolver makes
+            // the object itself, and owns nothing.
+            if !matches!(operand.ty, Type::TraitObject(_))
+                && self.module.has_glue(&operand.ty, operand.span)?
+            {
+                if owned.is_empty() {
+                    held_before = self.held_count();
+                }
+                let holder = self.fresh("operand");
+                owned.push(OwningOperand {
+                    position: values.len(),
+                    ty: &operand.ty,
+                    span: operand.span,
+                    holding: Holding::Unheld(holder),
+                });
+            }
+            values.push(value?);
+        }
+        Some(values)
+    }
+
+    /// Holds each of `values` before an operand that needs statements, in order: one that owns
+    /// a value in its optional where the operand may leave early by `exit`, and leaves it there,
+    /// and any other that could change in a constant of its own.
+    fn hold_earlier(
+        &mut self,
+        values: &mut [SwiftExpression],
+        owned: &mut [OwningOperand<'ir>],
+        exit: Exit,
+        out: &mut Vec<Statement>,
+    ) -> Option<()> {
+        for (position, earlier) in values.iter_mut().enumerate() {
+            let entry = owned.iter_mut().find(|entry| entry.position == position);
+            if let Some(entry) = entry
+                && (matches!(exit, Exit::Leaves) || matches!(entry.holding, Holding::Held(_)))
+            {
+                if let Holding::Unheld(name) = &entry.holding {
+                    let name = name.clone();
+                    out.push(self.operand_holder(&name, entry.ty, entry.span, earlier.clone())?);
+                    *earlier =
+                        SwiftExpression::Forced(Box::new(SwiftExpression::Name(name.clone())));
+                    entry.holding = Holding::Held(name);
+                }
+            } else if !self.settled(earlier) {
+                *earlier = self.spill(earlier.clone(), out);
+            }
+        }
+        Some(())
+    }
+
+    /// `value`, `operand`'s, which `needed` computes, held in a variable of its own: `needed` runs
+    /// where a panic drops each of `owned`, the operands of `values` before it that own a value.
+    fn unwinding_owned(
+        &mut self,
+        value: SwiftExpression,
+        operand: &'ir Expression,
+        mut needed: Vec<Statement>,
+        values: &[SwiftExpression],
+        owned: &[OwningOperand<'ir>],
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let name = self.fresh("value");
+        out.push(Statement::Var {
+            name: name.clone(),
+            ty: Some(self.named_ty(&operand.ty, operand.span)?),
+            value: None,
+        });
+        needed.push(Statement::Assign {
+            target: SwiftExpression::Name(name.clone()),
+            value,
+        });
+        let mut dropped = Vec::new();
+        for earlier in owned.iter().rev() {
+            match &earlier.holding {
+                Holding::Held(holder) => {
+                    dropped.push(self.operand_drop(holder, earlier.ty, earlier.span)?);
+                }
+                Holding::Unheld(_) => {
+                    let Some(read) = values.get(earlier.position) else {
+                        self.module.error(
+                            earlier.span,
+                            "rydshift: an operand owned before it was held",
+                        );
+                        return None;
+                    };
+                    dropped.push(
+                        self.module
+                            .drop_value(earlier.ty, read.clone(), earlier.span)?,
+                    );
+                }
+            }
+        }
+        let panic = self.fresh("panic");
+        out.push(Statement::Do {
+            label: None,
+            body: needed,
+            catch: Some(Catch {
+                name: panic.clone(),
+                thrown: panic_type(),
+                body: self.unwinding_catch(&panic, drop_each(dropped)),
+            }),
+        });
+        Some(SwiftExpression::Name(name))
+    }
+}

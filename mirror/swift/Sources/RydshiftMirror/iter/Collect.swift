@@ -168,6 +168,34 @@ extension Iter {
         return .ok(vector)
     }
 
+    /// `try_process` into what `gather` builds of the payloads, a collection of
+    /// `std::collections`: `None` at the first `None`, what it built dropped by `abandon` once the
+    /// iterator is where it stopped.
+    public func collectOption<Payload, Gathered>(
+        _ gather: (Iter<Payload>) throws(Panic) -> Gathered, _ abandon: ((Gathered) throws(Panic) -> Void)?
+    ) throws(Panic) -> Gathered? where Item == Payload? {
+        let shunt = Shunt(self, optionBranch, someOf)
+        let gathered = try gather(shunt)
+        guard shunt.residual == nil else {
+            try abandon?(gathered)
+            return nil
+        }
+        return gathered
+    }
+
+    /// `try_process` into what `gather` builds of what is `Ok`, until one is an `Err`.
+    public func collectResult<Payload, Failure, Gathered>(
+        _ gather: (Iter<Payload>) throws(Panic) -> Gathered, _ abandon: ((Gathered) throws(Panic) -> Void)?
+    ) throws(Panic) -> RustResult<Gathered, Failure> where Item == RustResult<Payload, Failure> {
+        let shunt = Shunt(self, resultBranch, okOf)
+        let gathered = try gather(shunt)
+        if let failure = shunt.residual {
+            try abandon?(gathered)
+            return .err(failure)
+        }
+        return .ok(gathered)
+    }
+
     public func collectOptionUnit() throws(Panic) -> Void? where Item == Void? {
         let shunt = Shunt(self, optionBranch, someOf)
         try shunt.collectUnit()

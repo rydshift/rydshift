@@ -1,7 +1,9 @@
 //! Structs and enums: a struct is a Swift struct of its fields, an enum a Swift enum whose
 //! cases hold each variant's fields. An enum has, beside its cases, which variant a value is
 //! (`_variant`) and each field of each variant, to read and to write (`_Variant_field`), which
-//! what is generated from the IR reaches its values through.
+//! what is generated from the IR reaches its values through. A value whose `Drop` impl is handed
+//! witnesses keeps the destructor made where it was built: a struct's last field, and an enum's
+//! after each case's fields, which `_destructor` reads.
 
 use rydshift_ir::adt::{Adt, AdtKind, Field, Variant};
 use rydshift_ir::types::IntType;
@@ -35,21 +37,22 @@ pub(crate) fn accessor(variant: &Variant, index: usize) -> String {
     format!("_{}_{}", variant.name, field.trim_start_matches('_'))
 }
 
-/// `case .name(field: value, ...)`: a value of a variant, each field labelled as its case is.
+/// `case .name(field: value, ...)`: a value of a variant, each field labelled as its case is, and
+/// the destructor it keeps after them, where `values` holds one.
 fn case_value(variant: &Variant, values: Vec<Expression>) -> Expression {
-    if variant.fields.is_empty() {
+    if values.is_empty() {
         return Expression::Implicit(variant.name.clone());
     }
+    let labels = variant
+        .fields
+        .iter()
+        .map(|field| field.name.clone())
+        .chain(std::iter::once(Some(KEPT_DESTRUCTOR.to_owned())));
     Expression::Call {
         callee: Box::new(Expression::Implicit(variant.name.clone())),
-        arguments: variant
-            .fields
-            .iter()
+        arguments: labels
             .zip(values)
-            .map(|(field, value)| Argument {
-                label: field.name.clone(),
-                value,
-            })
+            .map(|(label, value)| Argument { label, value })
             .collect(),
     }
 }
@@ -78,7 +81,18 @@ impl<'ir> SwiftCodegen<'ir> {
                 self.structure(adt, name, generics, variant, span)?
             }
             AdtKind::Enum => {
-                self.enumeration(name, generics, fields.discriminant, &fields.variants, span)?
+                let kept = match (self.kept_destructor_impl(adt), span) {
+                    (Some(implementation), Some(place)) => {
+                        Some(self.kept_destructor_type(adt, implementation, place)?)
+                    }
+                    (Some(_) | None, _) => None,
+                };
+                let shape = EnumShape {
+                    discriminant: fields.discriminant,
+                    variants: &fields.variants,
+                    kept,
+                };
+                self.enumeration(name, generics, shape, span)?
             }
         };
         // A type with drop glue has a `_drop` that runs it.
@@ -150,24 +164,47 @@ impl<'ir> SwiftCodegen<'ir> {
         })
     }
 
+    /// An enum of `shape`'s variants: a case of each, and what reads which a value is and each
+    /// field of it, and the destructor it keeps, where it keeps one.
     fn enumeration(
         &self,
         name: String,
         generics: Vec<String>,
-        discriminant: IntType,
-        variants: &'ir [Variant],
+        shape: EnumShape<'ir>,
         span: Option<rydshift_ir::symbol::SpanId>,
     ) -> Option<Declaration> {
+        let EnumShape {
+            discriminant,
+            variants,
+            kept,
+        } = shape;
         let mut cases = Vec::new();
         let mut members = Vec::new();
         let mut which = Vec::new();
         let mut discriminants = Vec::new();
+        let mut destructors = Vec::new();
         for (position, variant) in variants.iter().enumerate() {
             let mut fields = Vec::new();
+            let held = variant
+                .fields
+                .len()
+                .saturating_add(usize::from(kept.is_some()));
             for (index, field) in variant.fields.iter().enumerate() {
                 let ty = self.swift_type(&field.ty, span)?;
                 fields.push((field.name.clone(), ty.clone()));
-                members.push(self.field_accessor(variant, index, ty));
+                members.push(field_accessor(variant, index, ty, held));
+            }
+            // Each case holds the destructor its value keeps, after its fields.
+            if let Some(kept) = &kept {
+                fields.push((Some(KEPT_DESTRUCTOR.to_owned()), kept.clone()));
+                let mut bindings: Vec<Option<String>> = vec![None; variant.fields.len()];
+                bindings.push(Some("destructor".to_owned()));
+                destructors.push(Statement::IfCase {
+                    case: variant.name.clone(),
+                    bindings,
+                    value: Expression::SelfValue,
+                    then: vec![Statement::Return(Some(Expression::name("destructor")))],
+                });
             }
             cases.push(Case {
                 name: variant.name.clone(),
@@ -194,6 +231,15 @@ impl<'ir> SwiftCodegen<'ir> {
         }
         which.push(unmatched());
         discriminants.push(unmatched());
+        if let Some(kept) = kept {
+            destructors.push(unmatched());
+            members.push(Declaration::Computed {
+                name: KEPT_DESTRUCTOR.to_owned(),
+                ty: kept,
+                get: destructors,
+                set: None,
+            });
+        }
         members.insert(
             0,
             Declaration::Computed {
@@ -219,48 +265,56 @@ impl<'ir> SwiftCodegen<'ir> {
             members,
         })
     }
+}
 
-    /// The property that reads and writes the field `index` of `variant`, of a value Rust has
-    /// seen is of the variant.
-    fn field_accessor(&self, variant: &'ir Variant, index: usize, ty: SwiftType) -> Declaration {
-        let count = variant.fields.len();
-        let read: Vec<Option<String>> = (0..count)
-            .map(|position| (position == index).then(|| "field".to_owned()))
-            .collect();
-        let kept: Vec<Option<String>> = (0..count)
-            .map(|position| (position != index).then(|| format!("field{position}")))
-            .collect();
-        let values: Vec<Expression> = (0..count)
-            .map(|position| {
-                if position == index {
-                    Expression::name("newValue")
-                } else {
-                    Expression::Name(format!("field{position}"))
-                }
-            })
-            .collect();
-        Declaration::Computed {
-            name: accessor(variant, index),
-            ty,
-            get: vec![
-                Statement::IfCase {
-                    case: variant.name.clone(),
-                    bindings: read,
-                    value: Expression::SelfValue,
-                    then: vec![Statement::Return(Some(Expression::name("field")))],
-                },
-                unmatched(),
-            ],
-            set: Some(vec![Statement::IfCase {
+/// What an enum is made of: its variants, the type of its discriminant, and the type of the
+/// destructor each value keeps, where its `Drop` impl is handed witnesses.
+struct EnumShape<'ir> {
+    discriminant: IntType,
+    variants: &'ir [Variant],
+    kept: Option<SwiftType>,
+}
+
+/// The property that reads and writes the field `index` of `variant`, of a value Rust has seen
+/// is of the variant, whose case holds `held` values: its fields, and the destructor it keeps
+/// after them, which a write keeps as it is.
+fn field_accessor(variant: &Variant, index: usize, ty: SwiftType, held: usize) -> Declaration {
+    let read: Vec<Option<String>> = (0..held)
+        .map(|position| (position == index).then(|| "field".to_owned()))
+        .collect();
+    let kept: Vec<Option<String>> = (0..held)
+        .map(|position| (position != index).then(|| format!("field{position}")))
+        .collect();
+    let values: Vec<Expression> = (0..held)
+        .map(|position| {
+            if position == index {
+                Expression::name("newValue")
+            } else {
+                Expression::Name(format!("field{position}"))
+            }
+        })
+        .collect();
+    Declaration::Computed {
+        name: accessor(variant, index),
+        ty,
+        get: vec![
+            Statement::IfCase {
                 case: variant.name.clone(),
-                bindings: kept,
+                bindings: read,
                 value: Expression::SelfValue,
-                then: vec![Statement::Assign {
-                    target: Expression::SelfValue,
-                    value: case_value(variant, values),
-                }],
-            }]),
-        }
+                then: vec![Statement::Return(Some(Expression::name("field")))],
+            },
+            unmatched(),
+        ],
+        set: Some(vec![Statement::IfCase {
+            case: variant.name.clone(),
+            bindings: kept,
+            value: Expression::SelfValue,
+            then: vec![Statement::Assign {
+                target: Expression::SelfValue,
+                value: case_value(variant, values),
+            }],
+        }]),
     }
 }
 

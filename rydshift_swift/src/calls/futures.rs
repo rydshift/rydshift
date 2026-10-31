@@ -4,6 +4,7 @@
 
 use rydshift_ir::call::{Call, ProofSource};
 use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::future::FutureFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -86,11 +87,27 @@ impl<'ir> Lowering<'ir, '_> {
                 let (poll, mapper) = (operand()?, operand()?);
                 poll.member("map").call(vec![mapper]).tried()
             }
+            // What a ready `Ok` or `Err` holds is mapped, of a poll of a result or of an option
+            // of one, which `map_ok` and `map_err` are each of.
             FutureFunction::PollMapOk | FutureFunction::PollMapErr => {
-                return self.module.unsupported(
-                    Some(span),
-                    &format!("the standard library's `{function:?}`"),
-                );
+                let of_option = match arguments.first().map(|poll| &poll.ty) {
+                    Some(Type::Std(StdType::Poll, ready)) => {
+                        matches!(ready.first(), Some(Type::Std(StdType::Option, _)))
+                    }
+                    Some(_) | None => {
+                        self.module
+                            .error(span, "rydshift: `map_ok` or `map_err` of what is no poll");
+                        return None;
+                    }
+                };
+                let (of_result, of_some) = if function == FutureFunction::PollMapOk {
+                    ("mapOk", "mapSomeOk")
+                } else {
+                    ("mapErr", "mapSomeErr")
+                };
+                let method = if of_option { of_some } else { of_result };
+                let (poll, mapper) = (operand()?, operand()?);
+                poll.member(method).call(vec![mapper]).tried()
             }
         })
     }

@@ -39,8 +39,10 @@ use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
 use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
 use rydshift_ir::std_item::hint::HintFunction;
 use rydshift_ir::std_item::iter::IterFunction;
+use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
 use rydshift_ir::std_item::ownership::Drops;
+use rydshift_ir::std_item::slice::SliceFunction;
 use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::std_item::{StdItem, StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -109,13 +111,26 @@ impl<'ir> Lowering<'ir, '_> {
             return self.discarding_call(discarding, call, arguments, &expression.ty, span, out);
         }
         // A closure that owns a value with glue, which the library would call and drop where it
-        // lets go of it: only boxing one and `std::mem`'s moves of one are translated.
-        if !matches!(item, StdItem::Vec(VecFunction::BoxNew) | StdItem::Mem(_))
-            && arguments.iter().any(|argument| {
-                matches!(argument.ty, Type::Function { .. } | Type::Parameter(_))
-                    && self.module.is_owning(&argument.ty)
-            })
-        {
+        // lets go of it: boxing one, `std::mem`'s moves of one, and what the iterators' methods
+        // and the slices' sorts are handed, which drop it where Rust's do, are translated.
+        if !matches!(
+            item,
+            StdItem::Vec(VecFunction::BoxNew)
+                | StdItem::Mem(_)
+                | StdItem::Iter(_)
+                | StdItem::Slice(
+                    SliceFunction::SortBy
+                        | SliceFunction::SortByKey
+                        | SliceFunction::SortUnstableBy
+                        | SliceFunction::SortUnstableByKey
+                        | SliceFunction::SortByCachedKey
+                        | SliceFunction::SelectNthUnstableBy
+                        | SliceFunction::SelectNthUnstableByKey
+                )
+        ) && arguments.iter().any(|argument| {
+            matches!(argument.ty, Type::Function { .. } | Type::Parameter(_))
+                && self.module.is_owning(&argument.ty)
+        }) {
             return self.module.unsupported(
                 Some(span),
                 "a closure that owns a value with a destructor handed to the standard library",
@@ -175,7 +190,7 @@ impl<'ir> Lowering<'ir, '_> {
             StdItem::Cell(function) => {
                 self.cell_call(function, call, arguments, &expression.ty, span, out)
             }
-            StdItem::Any(function) => self.any_call(function, call, span),
+            StdItem::Any(function) => self.any_function(function, call, arguments, span, out),
         }
     }
 }
@@ -348,6 +363,12 @@ fn drops_given_up(item: StdItem) -> bool {
                 | VecFunction::Dedup
                 | VecFunction::DedupBy
                 | VecFunction::DedupByKey
+                | VecFunction::ResizeWith
+        ) | StdItem::Library(
+            LibraryFunction::CmpMaxBy
+                | LibraryFunction::CmpMinBy
+                | LibraryFunction::CmpMaxByKey
+                | LibraryFunction::CmpMinByKey
         )
     )
 }

@@ -12,7 +12,6 @@ use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::Expression as SwiftExpression;
 use crate::types::{changed_in_place, substituted, yielded};
-use crate::witnesses::associated::associated_bound_member;
 
 /// The proof among `proofs`, or nested in one, that `ty` is an iterator.
 fn iterator_proof<'proof>(proofs: &'proof [Proof], ty: &Type) -> Option<&'proof Proof> {
@@ -226,68 +225,6 @@ impl<'ir> Lowering<'ir, '_> {
         Some(SwiftExpression::TypeName(holder.ty(vec![witness])).call(handed))
     }
 
-    /// `value`, of `ty`, which the standard library takes as `impl IntoIterator`, made the
-    /// iterator of the runtime's `iterator` by the `into_iter` of the impl `proof` selects: one a
-    /// bound hands in or the crate writes is the witness's, stepped by the impl of `Iterator` it
-    /// names and dropped as the iterator of the runtime's drops.
-    pub(crate) fn coerced_iterable(
-        &self,
-        value: SwiftExpression,
-        ty: &Type,
-        iterator: &Type,
-        proof: &Proof,
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
-        if !matches!(
-            proof.source,
-            ProofSource::Local(_)
-                | ProofSource::EnclosingBound { .. }
-                | ProofSource::AssociatedTypeBound { .. }
-        ) {
-            return self.iterator_of(value, ty, std::slice::from_ref(proof), span);
-        }
-        let made = self
-            .module
-            .given_type(proof, StdAssociatedType::IntoIter, span)?;
-        let Some(item) = yielded(iterator) else {
-            self.module.error(
-                span,
-                "rydshift: a value made an iterator of other than the runtime's",
-            );
-            return None;
-        };
-        // The defaults of the impl it is stepped by would pass over items without dropping them.
-        if self.module.has_glue(&item, span)? {
-            return self.module.unsupported(
-                Some(span),
-                "an iterator with a destructor handed to the standard library",
-            );
-        }
-        // The IR types the iterator by what it was made of, so where only what it makes has glue,
-        // nothing would drop it.
-        if self.module.has_glue(&made, span)? && !self.module.has_glue(iterator, span)? {
-            return self.module.unsupported(
-                Some(span),
-                "an iterator with a destructor made of a value without one",
-            );
-        }
-        let witness = self.module.witness_type(proof, span)?;
-        let stepping = witness.clone().member(
-            &associated_bound_member(StdAssociatedType::IntoIter.as_str(), 0),
-            Vec::new(),
-        );
-        let iterator = SwiftExpression::TypeName(witness)
-            .member("intoIter")
-            .call(vec![value])
-            .tried();
-        Some(if self.module.has_glue(&made, span)? {
-            SwiftExpression::TypeName(Runtime::SteppedOwning.ty(vec![stepping]))
-                .call(vec![iterator, self.module.dropping_closure(&made, span)?])
-        } else {
-            SwiftExpression::TypeName(Runtime::Stepped.ty(vec![stepping])).call(vec![iterator])
-        })
-    }
-
     /// `value`, of `ty`, made an iterator as its `IntoIterator` makes one: an iterator is its
     /// own, a collection gives up its elements, or lends them where it is borrowed. One that gives
     /// up items with a destructor drops those the standard library drops.
@@ -362,11 +299,14 @@ impl<'ir> Lowering<'ir, '_> {
                     elements(value.member("places").call(Vec::new()), Reading::Coercible)
                 }
             }
-            (Type::Slice(element), Borrow::Mutable) => {
+            // What a `&mut` of a slice or an array lends is the place of each element, through
+            // the runtime's `MutSlice` of them.
+            (Type::Slice(element) | Type::Array { element, .. }, Borrow::Mutable) => {
+                let slice = self.mutable_slice(value, held, span)?;
                 if changed_in_place(element) {
-                    elements(value.member("shared"), Reading::Coercible)
+                    elements(slice.member("shared"), Reading::Coercible)
                 } else {
-                    elements(value.member("places").call(Vec::new()), Reading::Coercible)
+                    elements(slice.member("places").call(Vec::new()), Reading::Coercible)
                 }
             }
             (Type::Std(StdType::Vec, _), Borrow::Shared) => {
@@ -387,12 +327,10 @@ impl<'ir> Lowering<'ir, '_> {
             // values, or the values themselves where they are objects; or gives them up.
             // Each collection drops what it has not given up its own way.
             (Type::Std(_, _), Borrow::Owned)
-                if CollectionKind::of(held).is_some() && self.module.has_glue(held, span)? =>
+                if let Some(kind) = CollectionKind::of(held)
+                    && self.module.has_glue(held, span)? =>
             {
-                return self.module.unsupported(
-                    Some(span),
-                    "a collection given up by its iterator that holds values with a destructor",
-                );
+                return self.given_up(value, held, kind, span);
             }
             (Type::Std(_, arguments), Borrow::Shared | Borrow::Mutable | Borrow::Owned)
                 if let Some(kind) = CollectionKind::of(held) =>
@@ -426,7 +364,6 @@ impl<'ir> Lowering<'ir, '_> {
                 | Type::Float(_)
                 | Type::Reference { .. }
                 | Type::Tuple(_)
-                | Type::Array { .. }
                 | Type::Slice(_)
                 | Type::Function { .. }
                 | Type::TraitObject(_)

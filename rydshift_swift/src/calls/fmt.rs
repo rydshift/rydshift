@@ -16,6 +16,15 @@ use crate::swift::{
     Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
 };
 
+/// The case of the runtime's `Alignment` that `align` is.
+pub(crate) fn alignment_case(align: Align) -> &'static str {
+    match align {
+        Align::Left => "left",
+        Align::Right => "right",
+        Align::Center => "center",
+    }
+}
+
 /// A placeholder of a template as the runtime's `Placeholder`.
 pub(crate) fn placeholder(placeholder: &Placeholder) -> SwiftExpression {
     let labelled = |label: &str, value| Argument {
@@ -35,16 +44,11 @@ pub(crate) fn placeholder(placeholder: &Placeholder) -> SwiftExpression {
             }
         }))
     };
-    let align = optional(placeholder.align.map(|align| {
-        SwiftExpression::Implicit(
-            match align {
-                Align::Left => "left",
-                Align::Right => "right",
-                Align::Center => "center",
-            }
-            .to_owned(),
-        )
-    }));
+    let align = optional(
+        placeholder
+            .align
+            .map(|align| SwiftExpression::Implicit(alignment_case(align).to_owned())),
+    );
     let debug_hex = optional(placeholder.debug_hex.map(|hex| {
         SwiftExpression::Implicit(
             match hex {
@@ -240,6 +244,27 @@ impl<'ir> Lowering<'ir, '_> {
                 )
             }
         }
+    }
+
+    /// `fmt` of a formatting trait called as a function: the witness of the impl its proof
+    /// selects, handed the value and the formatter.
+    pub(crate) fn formatted(
+        &mut self,
+        call: &'ir Call,
+        arguments: &'ir [Expression],
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let Some(proof) = call.proofs.first() else {
+            self.module.error(
+                span,
+                "rydshift: a call of a formatting trait without its impl",
+            );
+            return None;
+        };
+        let witness = self.witness(proof, span)?;
+        let values = self.operands(arguments.iter(), out)?;
+        Some(witness.member("fmt").call(values).tried())
     }
 
     /// The runtime's `Argument` that writes `value` by the implementation `witness`, which

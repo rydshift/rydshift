@@ -158,6 +158,23 @@ impl<'ir> Lowering<'ir, '_> {
             {
                 Some(self.one(arguments, span, out)?.member("value"))
             }
+            // A `ManuallyDrop` is the value it holds.
+            StdTraitMethodName::Deref
+                if matches!(self_type, Some(Type::Std(StdType::ManuallyDrop, _))) =>
+            {
+                self.one(arguments, span, out)
+            }
+            StdTraitMethodName::DerefMut
+                if let Some(Type::Std(StdType::ManuallyDrop, held)) = self_type =>
+            {
+                let lent = self.one(arguments, span, out)?;
+                Some(if held.first().is_some_and(changed_in_place) {
+                    lent.member("value")
+                } else {
+                    lent
+                })
+            }
+            StdTraitMethodName::Format(_) => self.formatted(call, arguments, span, out),
             StdTraitMethodName::Deref | StdTraitMethodName::DerefMut
                 if matches!(self_type, Some(Type::Std(StdType::String, _))) =>
             {
@@ -311,7 +328,6 @@ impl<'ir> Lowering<'ir, '_> {
             StdTraitMethodName::Deref
             | StdTraitMethodName::DerefMut
             | StdTraitMethodName::FromIterator
-            | StdTraitMethodName::Format(_)
             | StdTraitMethodName::View(_)
             | StdTraitMethodName::Sum
             | StdTraitMethodName::Product

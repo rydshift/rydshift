@@ -3,21 +3,25 @@
 pub(crate) mod adts;
 mod constants;
 mod consts;
+mod defaults;
 mod impls;
+mod inherent;
 pub(crate) mod objects;
 mod traits;
 
 pub(crate) use adts::{DISCRIMINANT, VARIANT, accessor, field_name};
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::Generics;
-use rydshift_ir::item::{Code, Function};
+use rydshift_ir::item::{Code, Function, Trait};
 use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::symbol::SymbolId;
 
 use crate::SwiftCodegen;
 use crate::body::owned::Layer;
 use crate::body::{Dest, Lowering};
 use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::{drop_function, drop_function_type};
+use crate::layouts::LayoutScope;
 use crate::runtime::panic_type;
 use crate::swift::{Declaration, Function as SwiftFunction, Param};
 
@@ -42,11 +46,18 @@ pub(crate) enum Member<'ir> {
     /// The witness of a trait impl, which holds the impl's: it is handed only its own, and
     /// is named as the trait's protocol names it.
     TraitImpl {
+        implementation: SymbolId,
         parent: &'ir Generics,
         trait_id: TraitId,
     },
     /// The extension of a trait's protocol, whose `Self` witnesses the trait.
-    TraitDefault(&'ir Generics),
+    TraitDefault(&'ir Trait),
+}
+
+/// The name a trait's protocol declares the default `name` under where it is handed layouts,
+/// which the impls that take it hand it from their records.
+pub(crate) fn laid_default(name: &str) -> String {
+    format!("_laid_{name}")
 }
 
 /// The name of a method of an impl as its witness declares it: a method of a trait of the standard
@@ -84,8 +95,8 @@ impl<'ir> SwiftCodegen<'ir> {
             Member::Module => None,
             Member::Inherent(parent)
             | Member::Platform(parent)
-            | Member::TraitImpl { parent, .. }
-            | Member::TraitDefault(parent) => Some(parent),
+            | Member::TraitImpl { parent, .. } => Some(parent),
+            Member::TraitDefault(trait_item) => Some(&trait_item.generics),
         };
         let mut functions = parent
             .map(|generics| erased(generics, ErasedOf::Parent))
@@ -152,14 +163,48 @@ impl<'ir> SwiftCodegen<'ir> {
             }
             Member::TraitImpl { .. } | Member::TraitDefault(_) => Vec::new(),
         };
-        // A function of a module or of a type's own impl is handed the layouts its sorts read;
-        // a member of a witness is not, as a protocol's requirement takes no more.
+        // A function of a module, of a type's own impl or of a trait's defaults is handed the
+        // layouts its sorts read; a member of a witness reads those its record hands it of the
+        // witness's, as a protocol's requirement takes no more, and a destructor reads none.
         let layouts = match member {
-            Member::Module | Member::Inherent(_) | Member::Platform(_) => {
-                self.needed_layouts(function.symbol)
+            Member::Module
+            | Member::Inherent(_)
+            | Member::Platform(_)
+            | Member::TraitDefault(_) => {
+                LayoutScope::Function(self.needed_layouts(function.symbol))
             }
-            Member::TraitImpl { .. } | Member::TraitDefault(_) => Vec::new(),
+            Member::TraitImpl {
+                trait_id: TraitId::Std(StdTrait::Drop),
+                ..
+            } => LayoutScope::None,
+            Member::TraitImpl { implementation, .. } => LayoutScope::Member {
+                site: self
+                    .member_layouts(implementation, function.symbol)
+                    .unwrap_or_default()
+                    .to_vec(),
+                witness: self.witness_needs(implementation),
+            },
         };
+        // A member of a witness drops a value of the impl's type parameters by the glue the
+        // witness is handed of it, and a default its `Self` by the witness it is the default of.
+        let glues = match member {
+            Member::TraitImpl {
+                implementation,
+                trait_id,
+                ..
+            } if trait_id != TraitId::Std(StdTrait::Drop) => self
+                .context
+                .index
+                .implementation(implementation)
+                .map(|implementation| self.witness_glues(implementation))
+                .unwrap_or_default(),
+            Member::TraitDefault(trait_item) => self.default_glues(trait_item),
+            Member::Module
+            | Member::Inherent(_)
+            | Member::Platform(_)
+            | Member::TraitImpl { .. } => Vec::new(),
+        };
+        let outer_glues = self.held_glues.replace(glues);
         let dropping = self.dropping.replace(dropped);
         let outer_projected = self.projected.replace(projected);
         let outer_layouts = self.layouts.replace(layouts);
@@ -170,6 +215,7 @@ impl<'ir> SwiftCodegen<'ir> {
         self.dropping.replace(dropping);
         self.projected.replace(outer_projected);
         self.layouts.replace(outer_layouts);
+        self.held_glues.replace(outer_glues);
         self.consts.replace(outer_consts);
         declared
     }
@@ -209,26 +255,37 @@ impl<'ir> SwiftCodegen<'ir> {
                 self.bound_witnesses(parent, 0, place, &mut witnesses)?;
                 Some(parent)
             }
-            Member::TraitImpl { parent, .. } | Member::TraitDefault(parent) => Some(parent),
+            Member::TraitImpl { parent, .. } => Some(parent),
+            Member::TraitDefault(trait_item) => Some(&trait_item.generics),
         };
         let offset = parent.map_or(0, |parent| parent.bounds.len());
         self.bound_witnesses(&function.generics, offset, place, &mut witnesses)?;
-        let name = match member {
-            Member::TraitImpl { trait_id, .. } => method_name(&rust_name, trait_id),
-            Member::Module
-            | Member::Inherent(_)
-            | Member::Platform(_)
-            | Member::TraitDefault(_) => rust_name,
-        };
         let mut lowering = Lowering::new(self, body, function.symbol);
-        let layouts = lowering.layout_params();
+        let (layout_generics, layouts) = lowering.layout_params();
+        witnesses.generics.extend(layout_generics);
         // A function of a module or of a type's own impl is handed the value of each const
-        // parameter, its impl's first; a member of a witness is handed none.
+        // parameter, its impl's first, and a default of a trait generic over constants the
+        // trait's; a member of a witness is handed none.
         let consts = match member {
             Member::Module => lowering.const_params(function.generics.params.iter(), place)?,
             Member::Inherent(parent) | Member::Platform(parent) => lowering
                 .const_params(parent.params.iter().chain(&function.generics.params), place)?,
-            Member::TraitImpl { .. } | Member::TraitDefault(_) => Vec::new(),
+            Member::TraitDefault(trait_item) => {
+                lowering.const_params(trait_item.generics.params.iter(), place)?
+            }
+            Member::TraitImpl { .. } => Vec::new(),
+        };
+        // A default handed layouts or constants is reached through the member each impl that
+        // takes it writes.
+        let name = match member {
+            Member::TraitImpl { trait_id, .. } => method_name(&rust_name, trait_id),
+            Member::TraitDefault(_) if !layouts.is_empty() || !consts.is_empty() => {
+                laid_default(&rust_name)
+            }
+            Member::Module
+            | Member::Inherent(_)
+            | Member::Platform(_)
+            | Member::TraitDefault(_) => rust_name,
         };
         let mut swift_params = Vec::new();
         let mut statements = Vec::new();

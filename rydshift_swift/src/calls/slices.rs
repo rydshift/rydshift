@@ -64,6 +64,21 @@ impl<'ir> Lowering<'ir, '_> {
                 let values = self.operands(arguments.iter(), out)?;
                 Some(slices.member("get").call(values))
             }
+            // The elements at a range, or none where indexing by it panics.
+            SliceFunction::Get => {
+                let [slice, range] = arguments else {
+                    self.module
+                        .error(span, "rydshift: `get` without the slice and the range");
+                    return None;
+                };
+                self.slice_got(slice, range, span, out)
+            }
+            // A middle past the end panics.
+            SliceFunction::SplitAt => {
+                let slices = slices()?;
+                let values = self.operands(arguments.iter(), out)?;
+                Some(slices.member("splitAt").call(values).tried())
+            }
             SliceFunction::Contains => {
                 let Some(proof) = call.proofs.first() else {
                     self.module.error(
@@ -199,10 +214,12 @@ impl<'ir> Lowering<'ir, '_> {
                 self.slice_method(arguments, "splitAtMut", span, out)?
                     .tried(),
             ),
-            SliceFunction::Get
-            | SliceFunction::GetMut
-            | SliceFunction::SplitAt
-            | SliceFunction::RotateLeft
+            // A middle past the end fails Rust's assertion.
+            SliceFunction::RotateLeft => Some(
+                self.slice_method(arguments, "rotateLeft", span, out)?
+                    .tried(),
+            ),
+            SliceFunction::GetMut
             | SliceFunction::Fill
             | SliceFunction::Repeat
             | SliceFunction::CloneFromSlice
