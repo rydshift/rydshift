@@ -6,6 +6,7 @@
 
 mod check;
 mod dependencies;
+mod islands;
 mod platform;
 mod run;
 mod toolchain;
@@ -63,6 +64,10 @@ fn description() -> Description {
             }])
             .collect(),
         identity: false,
+        decisions: crate::decisions::declared()
+            .into_iter()
+            .map(|declared| declared.key)
+            .collect(),
         reaches: crate::capabilities::hosts(),
     }
 }
@@ -99,7 +104,7 @@ impl Conformance for SwiftConformance {
     }
 
     fn identical(&self, _arguments: &Arguments) -> Result<Option<String>, String> {
-        Err("the Swift back end has no build with islands to compare".to_owned())
+        Err("the Swift back end does not compare its builds with and without islands".to_owned())
     }
 }
 

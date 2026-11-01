@@ -17,6 +17,10 @@ pub(crate) const EXTENSION: &str = "swift";
 /// The directory the dependencies a build generates are in, each in one of its own.
 pub(crate) const DEPS: &str = "deps";
 
+/// The file that makes a directory of the output a crate's C module, through which its code
+/// calls into an island.
+pub(crate) const ISLAND_MODULE_MAP: &str = "module.modulemap";
+
 /// The Swift module a crate's code is in: the package's is named as its crate, and a dependency's
 /// for its directory (`either-1.15.0` is `either_1_15_0`), so two versions of one crate are two
 /// modules. A published translation is named from its registry specifier.
@@ -70,21 +74,46 @@ pub(crate) fn module_file(krate: &Crate, module: &Module) -> PathBuf {
         }
     };
     let name = match module.path.as_slice() {
-        [] => match &krate.kind {
-            CrateKind::Library => return directory.join(format!("lib.{EXTENSION}")),
-            CrateKind::Binary { .. } => {
-                return PathBuf::from("bin").join(format!("{}.{EXTENSION}", krate.name));
-            }
-        },
+        [] => return root_file(krate),
         [top] if RESERVED.contains(&top.trim_end_matches('_')) => format!("{top}_"),
         path => path.join("."),
     };
     directory.join(format!("{name}.{EXTENSION}"))
 }
 
-/// Where the island of a crate goes: a static library the Swift build links.
+/// The file a crate's root module is written to.
+fn root_file(krate: &Crate) -> PathBuf {
+    match &krate.kind {
+        CrateKind::Library => match &krate.origin {
+            Origin::Dependency { directory } => PathBuf::from(DEPS)
+                .join(directory)
+                .join(format!("lib.{EXTENSION}")),
+            Origin::Package | Origin::Published { .. } => PathBuf::from(format!("lib.{EXTENSION}")),
+        },
+        CrateKind::Binary { .. } => {
+            PathBuf::from("bin").join(format!("{}.{EXTENSION}", krate.name))
+        }
+    }
+}
+
+/// Where the island of a crate goes, beside its root file: a static library the Swift program
+/// links. A dependency's island functions are in the program's island, and it has none.
 pub(crate) fn island_file(krate: &Crate) -> PathBuf {
-    PathBuf::from(format!("lib{}.a", krate.name))
+    root_file(krate).with_file_name(format!("{}.island.a", krate.name))
+}
+
+/// The directory of the C module that declares what a crate's generated code calls of its
+/// island, beside its root file.
+pub(crate) fn island_header_directory(krate: &Crate) -> PathBuf {
+    root_file(krate).with_file_name(format!("{}.island", krate.name))
+}
+
+/// The C module a crate's generated code imports the exports of its island from.
+pub(crate) fn island_module(krate: &Crate) -> Result<String, String> {
+    Ok(format!(
+        "RydshiftIsland_{}",
+        swift_module(&krate.name, &krate.origin)?
+    ))
 }
 
 /// The Swift path of a module's namespace: `crate.a.b`.

@@ -203,8 +203,9 @@ fn shared_state(
         .collect()
 }
 
-/// Island code that calls the platform. An island is WebAssembly, where there is no browser: a
-/// binding there would run what it runs in a native build, where there is no platform either.
+/// Island code that calls the platform. An island is Rust compiled by rustc, which no
+/// platform's bindings reach: a binding there would run what it runs in a native build, where
+/// there is no platform either.
 fn platform_calls(
     classification: &Classification,
     set_aside: &BTreeSet<SymbolId>,
@@ -221,7 +222,7 @@ fn platform_calls(
                 span: call.span,
                 module: symbol.module,
                 message: format!(
-                    "rydshift: `{}` is compiled into the island, where there is no browser, and it calls `{}`",
+                    "rydshift: `{}` is compiled into the island, which no platform's bindings reach, and it calls `{}`",
                     symbol.name, call.binding
                 ),
                 help: None,

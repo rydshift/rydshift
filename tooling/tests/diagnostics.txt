@@ -14,7 +14,9 @@ environment: rydshift: cannot run rustup, which installs the driver's toolchain:
 environment: rydshift: cannot run the back end at {}: {error}
 environment: rydshift: cannot run the driver at {}: {error}
 environment: rydshift: cannot write {}: {error}
+environment: rydshift: cargo compiles the binary `{}` of an island as no `bin`
 environment: rydshift: cargo compiles the dependency `{crate_name}` without its version: {error}
+environment: rydshift: the Swift back end hosts islands on macOS on x86_64 and aarch64, and this is {os} on {arch}
 environment: rydshift: no plugin of the back end `{name}` is installed: install it with `cargo rydshift install <crate>`
 environment: rydshift: the back end `{}` {} is built against rydshift_ir {}, and the driver against {IR_VERSION}
 environment: rydshift: the back end at {} cannot be waited on: {error}
@@ -42,6 +44,7 @@ environment: rydshift: there is no cache directory to build the island of {} in:
 environment: rydshift: there is no home directory to keep the driver in: set RYDSHIFT_HOME
 environment: rydshift: {} cannot be on the library path: {error}
 
+internal: rydshift: a 128-bit integer was selected to cross to an island as one value of the machine
 internal: rydshift: Box write without a value
 internal: rydshift: Clone call without an argument type
 internal: rydshift: Clone call without an argument value
@@ -337,7 +340,6 @@ internal: rydshift: str::parse into a type with no FromStr
 internal: rydshift: str::parse without a Result output
 internal: rydshift: the IR of the crate {:016x}, which a crate links, was not kept
 internal: rydshift: the IR of the crate {:016x}, which the build reaches, was not kept; this is a bug in rydshift
-internal: rydshift: the Swift back end hosts no islands
 internal: rydshift: the `else` of a `let` that ends where it began
 internal: rydshift: the back end answered a request for {asked} with something else
 internal: rydshift: the back end at {} answered what is not an answer: {error}

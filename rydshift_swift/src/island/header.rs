@@ -1,0 +1,284 @@
+//! The C module a crate's generated Swift calls its island through: a module map and a header
+//! that declares each export the crate's code calls under a C name, bound to the export's
+//! symbol. It declares only: the symbols are the program's island's, which the program links.
+
+use rydshift_ir::adt::{Opaque, Representation};
+use rydshift_ir::backend::OutputFile;
+use rydshift_ir::island::home::{Convention, Island, IslandHome, Scalar};
+use rydshift_ir::island::manifest::{Unit, crate_key, export_name};
+use rydshift_ir::item::{Code, Function, Item};
+use rydshift_ir::types::{FloatType, IntType, Type};
+use rydshift_ir::{Crate, CrateKind};
+
+use crate::paths::{ISLAND_MODULE_MAP, island_header_directory, island_module};
+
+/// The header of the C module, beside its module map.
+const HEADER: &str = "island.h";
+
+/// The support entries of each crate key, each with the C type it gives and its parameters, as
+/// the island's support exports them (`rydshift_ir`'s `shim.rs`). What the support gives may be
+/// null, which the runtime reads as a failure.
+const ENTRIES: [(&str, &str, &str); 8] = [
+    ("outcome", "uint32_t", "void"),
+    ("message", "const uint8_t *_Nullable", "void"),
+    ("message_length", "uintptr_t", "void"),
+    ("input", "uint8_t *_Nullable", "uintptr_t length"),
+    ("output", "const uint8_t *_Nullable", "void"),
+    ("output_length", "uintptr_t", "void"),
+    ("write_out", "void", "void"),
+    ("flush_out", "void", "void"),
+];
+
+/// The C name of `export`: an export's name has colons, so it is no C identifier.
+pub(crate) fn c_function(export: &str) -> String {
+    export
+        .chars()
+        .map(|character| {
+            if character.is_ascii_alphanumeric() {
+                character
+            } else {
+                '_'
+            }
+        })
+        .collect()
+}
+
+/// The symbol `export` is defined as in the island: Mach-O prefixes a C symbol with `_`.
+pub(crate) fn symbol(export: &str) -> String {
+    format!("_{export}")
+}
+
+/// The key the program's island knows the crate by, which names the support entries its
+/// generated code calls.
+pub(crate) fn island_key(krate: &Crate) -> String {
+    let unit = match krate.kind {
+        CrateKind::Library => Unit::Library,
+        CrateKind::Binary { .. } => Unit::Binary,
+    };
+    crate_key(unit, &krate.name)
+}
+
+/// The files of the crate's C module, where its generated code calls into an island. A
+/// declaration nothing calls links nothing, so every export of the crate is declared, whichever
+/// of its items are generated.
+pub(crate) fn header_files(krate: &Crate) -> Result<Vec<OutputFile>, String> {
+    match &krate.island {
+        IslandHome::None => return Ok(Vec::new()),
+        IslandHome::Own | IslandHome::Program(_) => {}
+    }
+    let mut declarations = Vec::new();
+    for item in krate.modules.iter().flat_map(|module| &module.items) {
+        match item {
+            Item::Function(function) => declare(function, &mut declarations)?,
+            Item::Impl(implementation) => {
+                for function in &implementation.functions {
+                    declare(function, &mut declarations)?;
+                }
+            }
+            Item::Trait(trait_item) => {
+                for function in trait_item
+                    .methods
+                    .iter()
+                    .filter_map(|method| method.default.as_ref())
+                {
+                    declare(function, &mut declarations)?;
+                }
+            }
+            Item::Adt(adt) => {
+                if let Representation::Opaque(Opaque { drop: Some(export) }) = &adt.representation {
+                    declarations.push(declaration("void", export, "uintptr_t address"));
+                }
+            }
+            Item::TypeAlias(_) | Item::Constant(_) => {}
+        }
+    }
+    if declarations.is_empty() {
+        return Ok(Vec::new());
+    }
+    let key = island_key(krate);
+    let entries = ENTRIES
+        .iter()
+        .map(|(name, output, params)| declaration(output, &export_name(&key, name), params));
+    let mut header = format!(
+        "// What the generated Swift of `{key}` calls of the program's island, each export under a C name.\n#pragma once\n\n#include <stdbool.h>\n#include <stdint.h>\n\n"
+    );
+    for line in entries.chain(declarations) {
+        header.push_str(&line);
+        header.push('\n');
+    }
+    let directory = island_header_directory(krate);
+    Ok(vec![
+        OutputFile {
+            path: directory.join(ISLAND_MODULE_MAP),
+            code: format!(
+                "module {} {{\n    header \"{HEADER}\"\n    export *\n}}\n",
+                island_module(krate)?
+            ),
+        },
+        OutputFile {
+            path: directory.join(HEADER),
+            code: header,
+        },
+    ])
+}
+
+/// Declares `function` when it is reached through an export.
+fn declare(function: &Function, declarations: &mut Vec<String>) -> Result<(), String> {
+    if let Code::Island(island) = &function.code {
+        declarations.push(island_declaration(island, &function.output)?);
+    }
+    Ok(())
+}
+
+/// The declaration of the export of an island function that gives `output`. One whose values
+/// cross as bytes takes and gives nothing: they cross through the support's buffers.
+fn island_declaration(island: &Island, output: &Type) -> Result<String, String> {
+    match island.convention {
+        Convention::Bytes => Ok(declaration("void", &island.export, "void")),
+        Convention::Direct => {
+            let params = island
+                .params
+                .iter()
+                .enumerate()
+                .map(|(index, param)| Ok(format!("{} argument{index}", direct_type(&param.ty)?)))
+                .collect::<Result<Vec<String>, String>>()?;
+            let given = match output {
+                Type::Unit => "void",
+                given => direct_type(given)?,
+            };
+            let params = if params.is_empty() {
+                "void".to_owned()
+            } else {
+                params.join(", ")
+            };
+            Ok(declaration(given, &island.export, &params))
+        }
+    }
+}
+
+/// A C function bound to the symbol of `export`.
+fn declaration(output: &str, export: &str, params: &str) -> String {
+    format!(
+        "{output} {}({params}) __asm__(\"{}\");",
+        c_function(export),
+        symbol(export)
+    )
+}
+
+/// The C type a value of `ty` crosses as when it is one value of the machine, which Swift
+/// imports as the type the back end gives `ty`.
+fn direct_type(ty: &Type) -> Result<&'static str, String> {
+    let Some(scalar) = Scalar::of(ty) else {
+        return Err(
+            "rydshift: a value that is not one value of the machine was selected to cross to an island as one"
+                .to_owned(),
+        );
+    };
+    Ok(match scalar {
+        Scalar::Bool => "bool",
+        Scalar::Char => "uint32_t",
+        Scalar::Int(IntType::I8) => "int8_t",
+        Scalar::Int(IntType::I16) => "int16_t",
+        Scalar::Int(IntType::I32) => "int32_t",
+        Scalar::Int(IntType::I64) => "int64_t",
+        Scalar::Int(IntType::Isize) => "intptr_t",
+        Scalar::Int(IntType::U8) => "uint8_t",
+        Scalar::Int(IntType::U16) => "uint16_t",
+        Scalar::Int(IntType::U32) => "uint32_t",
+        Scalar::Int(IntType::U64) => "uint64_t",
+        Scalar::Int(IntType::Usize) => "uintptr_t",
+        Scalar::Float(FloatType::F32) => "float",
+        Scalar::Float(FloatType::F64) => "double",
+        Scalar::Int(IntType::I128 | IntType::U128) => {
+            return Err(
+                "rydshift: a 128-bit integer was selected to cross to an island as one value of the machine"
+                    .to_owned(),
+            );
+        }
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use rydshift_ir::island::home::{Convention, Island, IslandParam};
+    use rydshift_ir::island::shim::entry_exports;
+    use rydshift_ir::types::{IntType, Type};
+
+    use super::{ENTRIES, c_function, export_name, island_declaration};
+
+    #[test]
+    fn an_export_is_named_in_c_by_its_letters_and_digits() {
+        assert_eq!(
+            c_function("rydshift:lib:fixtures_islands:island:3"),
+            "rydshift_lib_fixtures_islands_island_3"
+        );
+    }
+
+    #[test]
+    fn the_entries_declared_are_those_the_support_exports() {
+        let declared: Vec<String> = ENTRIES
+            .iter()
+            .map(|(name, _, _)| export_name("lib:codec", name))
+            .collect();
+        assert_eq!(declared, entry_exports("lib:codec"));
+    }
+
+    #[test]
+    fn a_direct_export_takes_and_gives_its_values_as_c_types() {
+        let island = Island {
+            export: "rydshift:lib:c:island:3".to_owned(),
+            convention: Convention::Direct,
+            params: vec![IslandParam {
+                name: "count".to_owned(),
+                ty: Type::Int(IntType::I32),
+            }],
+        };
+        assert_eq!(
+            island_declaration(&island, &Type::Int(IntType::Usize)),
+            Ok(
+                "uintptr_t rydshift_lib_c_island_3(int32_t argument0) __asm__(\"_rydshift:lib:c:island:3\");"
+                    .to_owned()
+            )
+        );
+        let nothing = Island {
+            params: Vec::new(),
+            ..island
+        };
+        assert_eq!(
+            island_declaration(&nothing, &Type::Unit),
+            Ok(
+                "void rydshift_lib_c_island_3(void) __asm__(\"_rydshift:lib:c:island:3\");"
+                    .to_owned()
+            )
+        );
+    }
+
+    #[test]
+    fn a_bytes_export_takes_and_gives_nothing() {
+        let island = Island {
+            export: "rydshift:bin:tool:island:0".to_owned(),
+            convention: Convention::Bytes,
+            params: vec![IslandParam {
+                name: "text".to_owned(),
+                ty: Type::Str,
+            }],
+        };
+        assert_eq!(
+            island_declaration(&island, &Type::Str),
+            Ok(
+                "void rydshift_bin_tool_island_0(void) __asm__(\"_rydshift:bin:tool:island:0\");"
+                    .to_owned()
+            )
+        );
+    }
+
+    #[test]
+    fn a_wide_integer_never_crosses_as_one_value() {
+        let island = Island {
+            export: "rydshift:lib:c:island:1".to_owned(),
+            convention: Convention::Direct,
+            params: Vec::new(),
+        };
+        assert!(island_declaration(&island, &Type::Int(IntType::U128)).is_err());
+    }
+}

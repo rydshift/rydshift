@@ -1,0 +1,34 @@
+/// How a value that is more than one value of the machine crosses to an island: as bytes. A
+/// codec is a value, so what a type's codec needs beyond its parts' codecs, an array's length,
+/// is handed to it as one.
+public struct IslandCodec<Value> {
+    let encoding: (Value, inout IslandWriter) throws(Panic) -> Void
+    let decoding: (inout IslandReader) throws(Panic) -> Value
+
+    public init(
+        encode: @escaping (Value, inout IslandWriter) throws(Panic) -> Void,
+        decode: @escaping (inout IslandReader) throws(Panic) -> Value
+    ) {
+        encoding = encode
+        decoding = decode
+    }
+
+    public func encode(_ value: Value, _ writer: inout IslandWriter) throws(Panic) {
+        try encoding(value, &writer)
+    }
+
+    public func decode(_ reader: inout IslandReader) throws(Panic) -> Value {
+        try decoding(&reader)
+    }
+}
+
+/// A value that stays in an island, held by the island's `usize` address of the box it was
+/// moved into (`mirror/island/src/wire/handle.rs`). Its type's drop glue hands it back to the
+/// island once, through `Island.release`, where Rust drops the value.
+public struct IslandHandle: Equatable, Sendable {
+    public let address: Swift.UInt
+
+    public init(address: Swift.UInt) {
+        self.address = address
+    }
+}

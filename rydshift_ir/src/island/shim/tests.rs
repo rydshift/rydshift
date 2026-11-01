@@ -338,7 +338,7 @@ fn a_value_the_host_lets_go_of_is_dropped_in_the_island() {
 fn what_the_host_reaches_of_the_support_is_exported_under_the_crate_s_key() {
     assert_eq!(
         entries_module("bin:tool"),
-        "mod __rydshift_entries { #[unsafe(export_name = \"rydshift:bin:tool:outcome\")] pub extern \"C\" fn outcome() -> u32 { crate::__rydshift_support::outcome() } #[unsafe(export_name = \"rydshift:bin:tool:message\")] pub extern \"C\" fn message() -> *const u8 { crate::__rydshift_support::message() } #[unsafe(export_name = \"rydshift:bin:tool:message_length\")] pub extern \"C\" fn message_length() -> usize { crate::__rydshift_support::message_length() } #[unsafe(export_name = \"rydshift:bin:tool:input\")] pub extern \"C\" fn input(length: usize) -> *mut u8 { crate::__rydshift_support::input(length) } #[unsafe(export_name = \"rydshift:bin:tool:output\")] pub extern \"C\" fn output() -> *const u8 { crate::__rydshift_support::output() } #[unsafe(export_name = \"rydshift:bin:tool:output_length\")] pub extern \"C\" fn output_length() -> usize { crate::__rydshift_support::output_length() } }"
+        "mod __rydshift_entries { #[unsafe(export_name = \"rydshift:bin:tool:outcome\")] pub extern \"C\" fn outcome() -> u32 { crate::__rydshift_support::outcome() } #[unsafe(export_name = \"rydshift:bin:tool:message\")] pub extern \"C\" fn message() -> *const u8 { crate::__rydshift_support::message() } #[unsafe(export_name = \"rydshift:bin:tool:message_length\")] pub extern \"C\" fn message_length() -> usize { crate::__rydshift_support::message_length() } #[unsafe(export_name = \"rydshift:bin:tool:input\")] pub extern \"C\" fn input(length: usize) -> *mut u8 { crate::__rydshift_support::input(length) } #[unsafe(export_name = \"rydshift:bin:tool:output\")] pub extern \"C\" fn output() -> *const u8 { crate::__rydshift_support::output() } #[unsafe(export_name = \"rydshift:bin:tool:output_length\")] pub extern \"C\" fn output_length() -> usize { crate::__rydshift_support::output_length() } #[unsafe(export_name = \"rydshift:bin:tool:write_out\")] pub extern \"C\" fn write_out() -> () { crate::__rydshift_support::write_out() } #[unsafe(export_name = \"rydshift:bin:tool:flush_out\")] pub extern \"C\" fn flush_out() -> () { crate::__rydshift_support::flush_out() } }"
     );
     assert_eq!(
         entry_exports("lib:tool"),
@@ -349,6 +349,8 @@ fn what_the_host_reaches_of_the_support_is_exported_under_the_crate_s_key() {
             "rydshift:lib:tool:input",
             "rydshift:lib:tool:output",
             "rydshift:lib:tool:output_length",
+            "rydshift:lib:tool:write_out",
+            "rydshift:lib:tool:flush_out",
         ]
     );
 }

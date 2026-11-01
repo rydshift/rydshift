@@ -14,6 +14,42 @@ public protocol DisplayWitness {
     static func fmt(_ value: Value, _ formatter: Formatter) throws(Panic) -> FmtResult
 }
 
+/// `fmt::Octal`.
+public protocol OctalWitness {
+    associatedtype Value
+    static func fmt(_ value: Value, _ formatter: Formatter) throws(Panic) -> FmtResult
+}
+
+/// `fmt::LowerHex`.
+public protocol LowerHexWitness {
+    associatedtype Value
+    static func fmt(_ value: Value, _ formatter: Formatter) throws(Panic) -> FmtResult
+}
+
+/// `fmt::UpperHex`.
+public protocol UpperHexWitness {
+    associatedtype Value
+    static func fmt(_ value: Value, _ formatter: Formatter) throws(Panic) -> FmtResult
+}
+
+/// `fmt::Binary`.
+public protocol BinaryWitness {
+    associatedtype Value
+    static func fmt(_ value: Value, _ formatter: Formatter) throws(Panic) -> FmtResult
+}
+
+/// `fmt::LowerExp`.
+public protocol LowerExpWitness {
+    associatedtype Value
+    static func fmt(_ value: Value, _ formatter: Formatter) throws(Panic) -> FmtResult
+}
+
+/// `fmt::UpperExp`.
+public protocol UpperExpWitness {
+    associatedtype Value
+    static func fmt(_ value: Value, _ formatter: Formatter) throws(Panic) -> FmtResult
+}
+
 /// `Clone`.
 public protocol CloneWitness {
     associatedtype Value

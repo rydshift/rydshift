@@ -1,0 +1,41 @@
+/// The bytes a call hands an island, written from the front in the order the island's half of
+/// the codec reads them (`mirror/island/src/wire/mod.rs`): a number is its bytes, least
+/// significant first; a length is a `u32` before what it counts.
+public struct IslandWriter {
+    private(set) var bytes: [UInt8] = []
+
+    public init() {}
+
+    /// A writer that holds `bytes` already.
+    init(bytes: [UInt8]) {
+        self.bytes = bytes
+    }
+
+    /// The bytes of an integer, least significant first.
+    mutating func number<Number: FixedWidthInteger>(_ value: Number) {
+        bytes.append(contentsOf: littleEndian(value))
+    }
+
+    /// A `bool`, one byte of 0 or 1.
+    mutating func bool(_ value: Swift.Bool) {
+        bytes.append(value ? 1 : 0)
+    }
+
+    /// The length of a text or a sequence, which goes before it.
+    mutating func length(_ count: Swift.Int) throws(Panic) {
+        guard let length = UInt32(exactly: count) else {
+            try Panics.raise("a length of \(count) is too long to cross to an island")
+        }
+        number(length)
+    }
+
+    /// Bytes as they are, which their length already went before.
+    mutating func raw(_ written: ArraySlice<UInt8>) {
+        bytes.append(contentsOf: written)
+    }
+
+    /// The number of an enum's variant, which goes before the variant's fields.
+    public mutating func variant(_ index: UInt32) {
+        number(index)
+    }
+}

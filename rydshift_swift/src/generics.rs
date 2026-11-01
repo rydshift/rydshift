@@ -171,6 +171,12 @@ impl SwiftCodegen<'_> {
             }
             TraitId::Std(StdTrait::Fmt(FmtTrait::Debug)) => Runtime::DebugWitness,
             TraitId::Std(StdTrait::Fmt(FmtTrait::Display)) => Runtime::DisplayWitness,
+            TraitId::Std(StdTrait::Fmt(FmtTrait::Octal)) => Runtime::OctalWitness,
+            TraitId::Std(StdTrait::Fmt(FmtTrait::LowerHex)) => Runtime::LowerHexWitness,
+            TraitId::Std(StdTrait::Fmt(FmtTrait::UpperHex)) => Runtime::UpperHexWitness,
+            TraitId::Std(StdTrait::Fmt(FmtTrait::Binary)) => Runtime::BinaryWitness,
+            TraitId::Std(StdTrait::Fmt(FmtTrait::LowerExp)) => Runtime::LowerExpWitness,
+            TraitId::Std(StdTrait::Fmt(FmtTrait::UpperExp)) => Runtime::UpperExpWitness,
             TraitId::Std(StdTrait::Clone) => Runtime::CloneWitness,
             TraitId::Std(StdTrait::Copy) => Runtime::CopyWitness,
             TraitId::Std(StdTrait::PartialEq) => Runtime::PartialEqWitness,

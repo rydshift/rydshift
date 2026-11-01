@@ -9,6 +9,7 @@ use std::process::Command;
 use rydshift_ir::plugin::conformance::{Arguments, CheckReport, required};
 
 use super::dependencies::dependencies;
+use super::islands::{Islands, binary_archive, library_archive, link};
 use super::platform::Checked;
 use super::toolchain::{runtime, swiftc};
 use super::{build_directory, description};
@@ -197,10 +198,12 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
     std::fs::create_dir_all(&modules_directory)
         .map_err(|error| format!("cannot make {}: {error}", modules_directory.display()))?;
     let mut report = CheckReport::default();
+    let islands = Islands::of(out)?;
     // Each dependency is a module of its own, which the library imports and its programs link.
     let mut linked = Vec::new();
     for dependency in dependencies(out, &arguments.packages)? {
         let mut command = swiftc(&runtime, deployment);
+        islands.include(&mut command);
         command
             .args([
                 "-parse-as-library",
@@ -238,6 +241,7 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
     // errors are its own and the others still run.
     while !library.is_empty() {
         let mut command = swiftc(&runtime, deployment);
+        islands.include(&mut command);
         command
             .args([
                 "-parse-as-library",
@@ -287,6 +291,8 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
         std::fs::write(&source, entries_source(krate, &cases))
             .map_err(|error| format!("cannot write {}: {error}", source.display()))?;
         let mut command = swiftc(&runtime, deployment);
+        islands.include(&mut command);
+        link(&mut command, None, &library_archive(out, krate));
         command
             .args(["-parse-as-library", "-module-name", "conformance_entries"])
             .arg("-I")
@@ -311,6 +317,12 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
                 .map_err(|error| format!("cannot make {}: {error}", parent.display()))?;
         }
         let mut command = swiftc(&runtime, deployment);
+        islands.include(&mut command);
+        link(
+            &mut command,
+            Some(&binary_archive(out, binary)),
+            &library_archive(out, krate),
+        );
         command
             .args(["-parse-as-library", "-module-name", binary])
             .arg("-I")

@@ -152,6 +152,35 @@ fn generate_dispatch(workspace_root: &Path, output_path: &Path) -> io::Result<()
                 ),
             ));
         }
+        // A back end's decision a suite names is one its settings set: otherwise a back end that
+        // does not declare it is spared the suite for nothing.
+        let settings_path = workspace_root.join(suite.directory).join("rydshift.toml");
+        let settings = if suite.decides.is_empty() {
+            String::new()
+        } else {
+            fs::read_to_string(&settings_path).map_err(|error| {
+                io::Error::new(
+                    error.kind(),
+                    format!("failed to read {}: {error}", settings_path.display()),
+                )
+            })?
+        };
+        if let Some(key) = suite.decides.iter().find(|key| {
+            !settings.lines().any(|line| {
+                line.trim()
+                    .strip_prefix(**key)
+                    .is_some_and(|rest| rest.trim_start().starts_with('='))
+            })
+        }) {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                format!(
+                    "`{}` names the decision `{key}`, which {} does not set",
+                    suite.package,
+                    settings_path.display()
+                ),
+            ));
+        }
         generated.push_str(&suite_dispatch(suite, workspace_root, &mut owners)?);
     }
     generated.push_str("];\n");

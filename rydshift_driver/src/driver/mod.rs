@@ -51,6 +51,9 @@ const MANIFESTS_ENV: &str = "RYDSHIFT_ISLAND_MANIFESTS";
 /// Where the manifests of the islands the wrapper compiles are; set for the cargo run that
 /// builds one.
 const ISLAND_ENV: &str = "RYDSHIFT_ISLAND";
+/// The binary whose island is a crate type cargo cannot be asked for, as JSON; set for the
+/// cargo run that builds its island, whose session compiles the binary as that type.
+const BINARY_ENV: &str = "RYDSHIFT_ISLAND_BINARY";
 /// What `[island]` sets aside, for the wrapper, as JSON.
 const ISLANDS_ENV: &str = "RYDSHIFT_ISLANDS";
 /// What `[translation]` decides, for the wrapper, as JSON.

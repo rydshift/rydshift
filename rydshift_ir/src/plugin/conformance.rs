@@ -27,6 +27,9 @@ pub struct Description {
     /// Whether a build opted in to islands, of a package with nothing that needs one, is to be
     /// held to the build that did not.
     pub identity: bool,
+    /// The decisions it declares of its own, by key: a suite built with another back end's is
+    /// not built.
+    pub decisions: BTreeSet<String>,
     /// The platforms whose bindings the output calls: a suite of another's is not built.
     pub reaches: BTreeSet<HostPlatform>,
 }

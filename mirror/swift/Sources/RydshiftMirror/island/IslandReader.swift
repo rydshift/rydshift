@@ -1,0 +1,57 @@
+/// The bytes an island answered a call with, read from the front. They are a copy of the
+/// island's, which it keeps only until the next call into it.
+public struct IslandReader {
+    let bytes: [UInt8]
+    var at = 0
+
+    init(bytes: [UInt8]) {
+        self.bytes = bytes
+    }
+
+    /// Steps over `count` bytes and gives them.
+    mutating func take(_ count: Swift.Int) throws(Panic) -> ArraySlice<UInt8> {
+        guard count >= 0, count <= bytes.count - at else {
+            try Panics.raise("the island's answer ends inside a value")
+        }
+        let start = at
+        at += count
+        return bytes[start..<at]
+    }
+
+    /// An integer of its bytes, least significant first.
+    mutating func number<Number: FixedWidthInteger>(_ type: Number.Type) throws(Panic) -> Number {
+        Integer<Number>.fromLeBytes(Array(try take(Number.bitWidth / 8)))
+    }
+
+    /// The length of a text or a sequence, which goes before it.
+    mutating func length() throws(Panic) -> Swift.Int {
+        let length = try number(UInt32.self)
+        guard let count = Swift.Int(exactly: length) else {
+            try Panics.raise("the island's answer ends inside a value")
+        }
+        return count
+    }
+
+    /// The byte that says which case of an `Option` or a `Result` follows.
+    mutating func tag(of named: Swift.String) throws(Panic) -> Swift.Bool {
+        let tag = try number(UInt8.self)
+        switch tag {
+        case 0: return false
+        case 1: return true
+        default: try Panics.raise("the byte \(tag) of the island's answer names no case of \(named)")
+        }
+    }
+
+    /// The number of an enum's variant, which goes before the variant's fields.
+    public mutating func variant() throws(Panic) -> UInt32 {
+        try number(UInt32.self)
+    }
+
+    /// That every byte was read: an answer is the values asked for and nothing more.
+    public func finish() throws(Panic) {
+        let left = bytes.count - at
+        if left != 0 {
+            try Panics.raise("\(left) bytes are left after the last value of the island's answer")
+        }
+    }
+}

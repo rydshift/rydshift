@@ -1,0 +1,291 @@
+#if canImport(Darwin)
+    import Darwin
+#elseif canImport(Glibc)
+    import Glibc
+#endif
+import Testing
+
+@testable import RydshiftMirror
+
+/// A line of `mirror/island/corpus.txt`: a name, a type and the bytes in hexadecimal.
+private struct IslandCorpusLine {
+    let name: Swift.String
+    let type: Swift.String
+    let hex: Swift.String
+}
+
+/// Why the corpus could not be read.
+private struct IslandCorpusFault: Error {
+    let reason: Swift.String
+}
+
+/// The corpus both halves of the codec are held to, beside this runtime in the repository.
+private func islandCorpus() throws -> [IslandCorpusLine] {
+    let here: Swift.String = #filePath
+    var components = here.split(separator: "/", omittingEmptySubsequences: false)
+    // This file, its test directory, `Tests` and the package's directory.
+    components.removeLast(4)
+    let path = (components + ["island", "corpus.txt"]).joined(separator: "/")
+    guard let file = fopen(path, "rb") else { throw IslandCorpusFault(reason: "cannot open \(path)") }
+    var bytes: [UInt8] = []
+    var chunk = [UInt8](repeating: 0, count: 4096)
+    while true {
+        let read = chunk.withUnsafeMutableBytes { (buffer: UnsafeMutableRawBufferPointer) in
+            fread(buffer.baseAddress, 1, buffer.count, file)
+        }
+        if read == 0 { break }
+        bytes.append(contentsOf: chunk[..<read])
+    }
+    let failed = ferror(file) != 0
+    guard fclose(file) == 0, !failed else { throw IslandCorpusFault(reason: "cannot read \(path)") }
+    var lines: [IslandCorpusLine] = []
+    for line in Swift.String(decoding: bytes, as: UTF8.self).split(separator: "\n") where !line.hasPrefix("#") {
+        let fields = line.split(separator: " ")
+        guard fields.count == 3 else { throw IslandCorpusFault(reason: "a line is not three fields: \(line)") }
+        lines.append(
+            IslandCorpusLine(name: Swift.String(fields[0]), type: Swift.String(fields[1]), hex: Swift.String(fields[2])))
+    }
+    return lines
+}
+
+/// `bytes` in hexadecimal, or `-` for none, as the corpus writes them.
+private func islandHexOf(_ bytes: [UInt8]) -> Swift.String {
+    if bytes.isEmpty { return "-" }
+    return bytes.map { (byte: UInt8) in
+        let digits = Swift.String(byte, radix: 16)
+        return byte < 0x10 ? "0" + digits : digits
+    }.joined()
+}
+
+/// The bytes `hex` writes, or none where it is not hexadecimal.
+private func islandBytesOf(_ hex: Swift.String) -> [UInt8]? {
+    if hex == "-" { return [] }
+    let digits = Array(hex)
+    guard digits.count.isMultiple(of: 2) else { return nil }
+    var bytes: [UInt8] = []
+    for start in stride(from: 0, to: digits.count, by: 2) {
+        guard let byte = UInt8(Swift.String(digits[start..<start + 2]), radix: 16) else { return nil }
+        bytes.append(byte)
+    }
+    return bytes
+}
+
+private func islandEncoded<Value>(_ codec: IslandCodec<Value>, _ value: Value) throws(Panic) -> [UInt8] {
+    var writer = IslandWriter()
+    try codec.encode(value, &writer)
+    return writer.bytes
+}
+
+/// The one value `bytes` are, with none left over.
+private func islandDecoded<Value>(_ codec: IslandCodec<Value>, _ bytes: [UInt8]) throws(Panic) -> Value {
+    var reader = IslandReader(bytes: bytes)
+    let value = try codec.decode(&reader)
+    try reader.finish()
+    return value
+}
+
+/// Whether what was read is `expected`.
+private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swift.Bool {
+    { (read: Value) in read == expected }
+}
+
+@Test func everyLineOfTheIslandCorpusCrossesAsItsBytes() throws {
+    let corpus = try islandCorpus()
+    var checked: [Swift.String] = []
+    /// Checks the corpus line `name` against `value`, both ways.
+    func crosses<Value>(
+        _ name: Swift.String, _ type: Swift.String, _ codec: IslandCodec<Value>, _ value: Value,
+        _ matches: (Value) -> Swift.Bool
+    ) throws {
+        let line = try #require(
+            corpus.first { (line: IslandCorpusLine) in line.name == name && line.type == type },
+            "the corpus has no `\(name)` of type `\(type)`")
+        let bytes = try #require(islandBytesOf(line.hex), "`\(name)` is not hexadecimal")
+        let written = try islandEncoded(codec, value)
+        #expect(islandHexOf(written) == line.hex, "`\(name)` as bytes")
+        let read = try islandDecoded(codec, bytes)
+        #expect(matches(read), "`\(name)` from bytes")
+        // The bytes of what was read say more than its equality does: a zero keeps its sign.
+        let rewritten = try islandEncoded(codec, read)
+        #expect(islandHexOf(rewritten) == line.hex, "`\(name)` read and written again")
+        checked.append(name)
+    }
+    try crosses("byte", "u8", IslandCodecs.u8, 255, islandEqual(255))
+    try crosses("negative", "i32", IslandCodecs.i32, -2, islandEqual(-2))
+    try crosses("short", "i16", IslandCodecs.i16, Int16.min, islandEqual(Int16.min))
+    try crosses("wide", "u64", IslandCodecs.u64, UInt64(1) << 63, islandEqual(UInt64(1) << 63))
+    try crosses("signed_wide", "i64", IslandCodecs.i64, Int64.min, islandEqual(Int64.min))
+    try crosses("widest", "u128", IslandCodecs.u128, UInt128.max - 1, islandEqual(UInt128.max - 1))
+    try crosses("lowest", "i128", IslandCodecs.i128, Int128.min, islandEqual(Int128.min))
+    try crosses("single", "f32", IslandCodecs.f32, 1.5, islandEqual(1.5))
+    try crosses("negative_zero", "f64", IslandCodecs.f64, -0.0) { (read: Swift.Double) in
+        read == 0 && read.sign == .minus
+    }
+    try crosses(
+        "smallest", "f64", IslandCodecs.f64, Swift.Double.leastNonzeroMagnitude,
+        islandEqual(Swift.Double.leastNonzeroMagnitude))
+    try crosses("truth", "bool", IslandCodecs.bool, true, islandEqual(true))
+    try crosses("falsehood", "bool", IslandCodecs.bool, false, islandEqual(false))
+    try crosses("letter", "char", IslandCodecs.char, "\u{1F600}", islandEqual("\u{1F600}"))
+    try crosses("null_letter", "char", IslandCodecs.char, "\0", islandEqual("\0"))
+    try crosses("text", "text", IslandCodecs.text, str("h\u{E9}llo \u{1F600}"), islandEqual(str("h\u{E9}llo \u{1F600}")))
+    try crosses("empty_text", "text", IslandCodecs.text, str(""), islandEqual(str("")))
+    try crosses("bytes", "vec_u8", IslandCodecs.vec(IslandCodecs.u8), Vec(elements: [1, 2, 3])) {
+        (read: Vec<UInt8>) in read.elements == [1, 2, 3]
+    }
+    try crosses("no_bytes", "vec_u8", IslandCodecs.vec(IslandCodecs.u8), Vec(elements: [])) {
+        (read: Vec<UInt8>) in read.elements.isEmpty
+    }
+    try crosses(
+        "nested", "vec_vec_u16", IslandCodecs.vec(IslandCodecs.vec(IslandCodecs.u16)),
+        Vec(elements: [Vec(elements: [1]), Vec(elements: []), Vec(elements: [2, 3])])
+    ) { (read: Vec<Vec<UInt16>>) in
+        read.elements.map { (inner: Vec<UInt16>) in inner.elements } == [[1], [], [2, 3]]
+    }
+    try crosses("pair", "tuple_i8_text", IslandCodecs.tuple(IslandCodecs.i8, IslandCodecs.text), (Int8(-1), str("a"))) {
+        (read: (Int8, Str)) in read.0 == -1 && read.1 == str("a")
+    }
+    try crosses(
+        "triple", "array_u16_3", IslandCodecs.array(IslandCodecs.u16, length: 3), [1, 2, 3], islandEqual([1, 2, 3]))
+    try crosses("some", "option_u32", IslandCodecs.option(IslandCodecs.u32), 7, islandEqual(7))
+    try crosses("none", "option_u32", IslandCodecs.option(IslandCodecs.u32), nil, islandEqual(nil))
+    let nested = IslandCodecs.option(IslandCodecs.option(IslandCodecs.bool))
+    try crosses("some_none", "option_option_bool", nested, .some(.none), islandEqual(.some(.none)))
+    try crosses("some_some", "option_option_bool", nested, .some(.some(true)), islandEqual(.some(.some(true))))
+    let outcome = IslandCodecs.result(IslandCodecs.u8, IslandCodecs.string)
+    try crosses("ok", "result_u8_text", outcome, .ok(9)) { (read: RustResult<UInt8, RustString>) in
+        if case .ok(9) = read { return true }
+        return false
+    }
+    try crosses("err", "result_u8_text", outcome, .err(RustString(str("no")))) {
+        (read: RustResult<UInt8, RustString>) in
+        if case .err(let failure) = read { return failure.bytes == Array("no".utf8) }
+        return false
+    }
+    try crosses("unit", "unit", IslandCodecs.unit, ()) { (read: Void) in true }
+    try crosses(
+        "texts", "vec_text", IslandCodecs.vec(IslandCodecs.string),
+        Vec(elements: [RustString(str("")), RustString(str("\u{20AC}"))])
+    ) { (read: Vec<RustString>) in
+        read.elements.map { (text: RustString) in text.bytes } == [[], Array("\u{20AC}".utf8)]
+    }
+    #expect(checked == corpus.map { (line: IslandCorpusLine) in line.name }, "a line of the corpus is checked by no half")
+}
+
+@Test func islandWideIntegersKeepEveryBit() throws {
+    let signed: [Int128] = [0, 1, -1, Int128(1) << 64, -(Int128(1) << 64), Int128.max, Int128.min]
+    for value in signed {
+        #expect(try islandDecoded(IslandCodecs.i128, try islandEncoded(IslandCodecs.i128, value)) == value)
+    }
+    let unsigned: [UInt128] = [0, 1, UInt128(UInt64.max), UInt128(1) << 64, UInt128.max]
+    for value in unsigned {
+        #expect(try islandDecoded(IslandCodecs.u128, try islandEncoded(IslandCodecs.u128, value)) == value)
+    }
+}
+
+@Test func islandBytesGrowAsTheyAreWritten() throws {
+    let long = str(Swift.String(repeating: "\u{1F600}", count: 5000))
+    #expect(try islandDecoded(IslandCodecs.text, try islandEncoded(IslandCodecs.text, long)) == long)
+    let many = (0..<70_000).map { (index: Swift.Int) in UInt16(truncatingIfNeeded: index) }
+    let codec = IslandCodecs.vec(IslandCodecs.u16)
+    #expect(try islandDecoded(codec, try islandEncoded(codec, Vec(elements: many))).elements == many)
+    // A byte order mark is a character like any other in a Rust string.
+    let marked = str("\u{FEFF}marked")
+    #expect(try islandDecoded(IslandCodecs.text, try islandEncoded(IslandCodecs.text, marked)) == marked)
+}
+
+@Test func islandVariantsAreNumbered() throws {
+    var writer = Island.begin()
+    writer.variant(3)
+    writer.variant(UInt32.max)
+    var reader = IslandReader(bytes: writer.bytes)
+    let first = try reader.variant()
+    let second = try reader.variant()
+    #expect(first == 3)
+    #expect(second == UInt32.max)
+    try reader.finish()
+}
+
+@Test func islandHandlesCrossAsTheIslandsAddress() throws {
+    let handle = IslandHandle(address: 0x0102)
+    #expect(islandHexOf(try islandEncoded(IslandCodecs.handle, handle)) == "0201000000000000")
+    #expect(try islandDecoded(IslandCodecs.handle, [2, 1, 0, 0, 0, 0, 0, 0]) == handle)
+}
+
+@Test func islandAnswersThatEndEarlyOrRunOnAreRefused() {
+    let ended = "the island's answer ends inside a value"
+    #expect(panicked { () throws(Panic) in try islandDecoded(IslandCodecs.u32, [1, 2, 3]) } == ended)
+    #expect(panicked { () throws(Panic) in try islandDecoded(IslandCodecs.u8, []) } == ended)
+    #expect(panicked { () throws(Panic) in try islandDecoded(IslandCodecs.i128, [UInt8](repeating: 0, count: 15)) } == ended)
+    #expect(panicked { () throws(Panic) in try islandDecoded(IslandCodecs.text, [5, 0, 0, 0, 0x61, 0x62, 0x63]) } == ended)
+    #expect(
+        panicked { () throws(Panic) in try islandDecoded(IslandCodecs.vec(IslandCodecs.u8), [0xFF, 0xFF, 0xFF, 0xFF, 1]) }
+            == ended)
+    #expect(
+        panicked { () throws(Panic) in try islandDecoded(IslandCodecs.array(IslandCodecs.u16, length: 2), [1, 0, 2]) }
+            == ended)
+    #expect(
+        panicked { () throws(Panic) in try islandDecoded(IslandCodecs.u8, [1, 2]) }
+            == "1 bytes are left after the last value of the island's answer")
+    #expect(
+        panicked { () throws(Panic) in try islandDecoded(IslandCodecs.unit, [0, 0, 0]) }
+            == "3 bytes are left after the last value of the island's answer")
+}
+
+@Test func islandBytesThatAreNoValueOfTheTypeAreRefused() {
+    #expect(
+        panicked { () throws(Panic) in try islandDecoded(IslandCodecs.bool, [2]) }
+            == "the byte 2 of the island's answer is not a bool")
+    #expect(
+        panicked { () throws(Panic) in try islandDecoded(IslandCodecs.char, [0, 0xD8, 0, 0]) }
+            == "0xd800 in the island's answer is not a char")
+    #expect(
+        panicked { () throws(Panic) in try islandDecoded(IslandCodecs.char, [0, 0, 0x11, 0]) }
+            == "0x110000 in the island's answer is not a char")
+    #expect(
+        panicked { () throws(Panic) in try islandDecoded(IslandCodecs.text, [2, 0, 0, 0, 0xC3, 0x28]) }
+            == "the island's answer holds text that is not UTF-8")
+    #expect(
+        panicked { () throws(Panic) in try islandDecoded(IslandCodecs.option(IslandCodecs.u8), [2, 0]) }
+            == "the byte 2 of the island's answer names no case of an Option")
+    #expect(
+        panicked { () throws(Panic) in
+            try islandDecoded(IslandCodecs.result(IslandCodecs.u8, IslandCodecs.u8), [7, 0])
+        } == "the byte 7 of the island's answer names no case of a Result")
+    #expect(
+        panicked { () throws(Panic) in try islandEncoded(IslandCodecs.array(IslandCodecs.u8, length: 3), [1, 2]) }
+            == "an array of 2 elements crosses where one of 3 does")
+}
+
+@Test func islandFormattersCrossAsTheirOptions() throws {
+    #expect(islandHexOf(try islandEncoded(Island.formatter, Formatter(ByteSink()))) == "20000000" + "00000000000000")
+    let formatter = Formatter(ByteSink())
+    formatter.fill = "*"
+    formatter.align = .center
+    formatter.signPlus = true
+    formatter.alternate = true
+    formatter.zeroPad = true
+    formatter.width = 5
+    formatter.precision = 0x0102
+    formatter.debugHex = .upper
+    #expect(
+        islandHexOf(try islandEncoded(Island.formatter, formatter))
+            == "2a000000" + "03" + "01" + "01" + "01" + "010500" + "010201" + "02")
+    formatter.width = 70_000
+    #expect(
+        panicked { () throws(Panic) in try islandEncoded(Island.formatter, formatter) }
+            == "a width or a precision of 70000 is more than a formatter can be told")
+    #expect(
+        panicked { () throws(Panic) in try islandDecoded(Island.formatter, []) }
+            == "a formatter lent to an island does not come back from it")
+}
+
+@Test func islandFormattedTextIsWrittenWhereTheFormatterWrites() throws {
+    let sink = ByteSink()
+    try Island.formatted(Formatter(sink), str("value"))
+    #expect(sink.bytes == Array("value".utf8))
+    // Inside `{:#?}` each line is indented as a nested value's.
+    let padded = ByteSink()
+    try Island.formatted(Formatter(PadAdapter(padded)), str("x {\n    y\n}"))
+    #expect(Swift.String(decoding: padded.bytes, as: UTF8.self) == "    x {\n        y\n    }")
+}

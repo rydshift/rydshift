@@ -1,0 +1,17 @@
+[package]
+name = "fixtures_decided"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+
+# A fixture is a program whose panics, indexing, unwrapping and `dbg!` are what it tests.
+[lints.clippy]
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"
+
+# rydshift compiles every crate it analyses with `--cfg rydshift`, under which a scope's
+# translation is an attribute (`#[cfg_attr(rydshift, rydshift_tool::translate(..))]`).
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(rydshift)"] }

@@ -1,6 +1,7 @@
 //! The entry of a binary's root file, `@main`, and how what `main` gives ends the process.
 
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::translation::Panics;
 use rydshift_ir::{CrateKind, Termination};
 
 use crate::SwiftCodegen;
@@ -39,6 +40,24 @@ impl SwiftCodegen<'_> {
                     .tried(),
             ))],
         };
+        // A profile that aborts on a panic is the program's: it is set before anything runs.
+        let strategy = match self.context.krate.program.panics {
+            Panics::Throw => None,
+            Panics::Abort => Some("abortOnPanic"),
+            Panics::ImmediateAbort => Some("abortImmediatelyOnPanic"),
+        };
+        let mut body: Vec<Statement> = strategy
+            .map(|setting| {
+                Statement::Expression(Runtime::Panics.value().member(setting).call(Vec::new()))
+            })
+            .into_iter()
+            .collect();
+        body.push(Statement::Expression(
+            Runtime::Process
+                .value()
+                .member("runReporting")
+                .call(vec![run, report]),
+        ));
         Some(Some(Declaration::Entry(Function {
             name: "main".to_owned(),
             is_static: true,
@@ -47,12 +66,7 @@ impl SwiftCodegen<'_> {
             throws: None,
             output: SwiftType::unit(),
             requirements: Vec::new(),
-            body: Some(vec![Statement::Expression(
-                Runtime::Process
-                    .value()
-                    .member("runReporting")
-                    .call(vec![run, report]),
-            )]),
+            body: Some(body),
         })))
     }
 

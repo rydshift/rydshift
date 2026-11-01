@@ -12,6 +12,7 @@ mod entry;
 mod generics;
 mod host;
 mod index;
+mod island;
 mod items;
 mod layouts;
 mod package;
@@ -54,8 +55,8 @@ impl Codegen for Swift {
         capabilities::capabilities(self.islands)
     }
 
-    fn check_island(&self, _island: &BuiltIsland<'_>) -> Result<(), String> {
-        Err("rydshift: the Swift back end hosts no islands".to_owned())
+    fn check_island(&self, island: &BuiltIsland<'_>) -> Result<(), String> {
+        island::check::check_island(island)
     }
 
     fn package(&self, package: &Package<'_>) -> Result<Described, String> {
@@ -97,12 +98,13 @@ impl Codegen for Swift {
             .iter()
             .flat_map(|path| (0..=path.len()).filter_map(|length| path.get(..length)))
             .collect();
-        let files = krate
+        let mut files: Vec<OutputFile> = krate
             .modules
             .iter()
             .filter(|module| declared.contains(module.path.as_slice()))
             .filter_map(|module| SwiftCodegen::new(&context, module).generate())
             .collect();
+        files.extend(island::header::header_files(&krate)?);
         Ok(GeneratedCrate {
             files,
             island_file: paths::island_file(&krate),

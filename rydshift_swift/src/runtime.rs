@@ -1,5 +1,6 @@
 //! What generated code names of the `RydshiftMirror` runtime.
 
+pub(crate) mod island;
 mod names;
 
 use crate::swift::{Argument, Expression, Literal, Type};
@@ -35,6 +36,12 @@ pub(crate) enum Runtime {
     DefaultHasher,
     DefaultWitness,
     DisplayWitness,
+    OctalWitness,
+    LowerHexWitness,
+    UpperHexWitness,
+    BinaryWitness,
+    LowerExpWitness,
+    UpperExpWitness,
     Discriminant,
     DynDebug,
     Elements,
@@ -247,6 +254,13 @@ pub(crate) enum Runtime {
     ConstValue,
     GluedIterable,
     Process,
+    Island,
+    IslandCodec,
+    IslandCodecs,
+    IslandEntries,
+    IslandHandle,
+    IslandReader,
+    IslandWriter,
 }
 
 impl Runtime {

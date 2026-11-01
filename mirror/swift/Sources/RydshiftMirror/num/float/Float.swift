@@ -64,7 +64,7 @@ public enum Floating<T: BinaryFloatingPoint & LosslessStringConvertible> {
         }
     }
 
-    public enum LowerExp: DisplayWitness {
+    public enum LowerExp: LowerExpWitness {
         public typealias Value = T
 
         public static func fmt(_ value: T, _ formatter: Formatter) throws(Panic) -> FmtResult {
@@ -72,7 +72,7 @@ public enum Floating<T: BinaryFloatingPoint & LosslessStringConvertible> {
         }
     }
 
-    public enum UpperExp: DisplayWitness {
+    public enum UpperExp: UpperExpWitness {
         public typealias Value = T
 
         public static func fmt(_ value: T, _ formatter: Formatter) throws(Panic) -> FmtResult {

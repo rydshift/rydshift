@@ -1,6 +1,7 @@
 //! Building a crate's island: the rustc session that compiles the crate with its exports
 //! written in, and the cargo run around it.
 
+mod binary;
 pub(in crate::driver) mod build;
 pub(in crate::driver) mod file;
 mod panics;

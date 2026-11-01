@@ -2,7 +2,9 @@
 
 use std::collections::BTreeSet;
 
-use rydshift_ir::backend::{Capabilities, IslandSupport, OptInHint};
+use rydshift_ir::backend::{
+    Capabilities, CrateType, IslandArtifact, IslandHost, IslandSupport, IslandTarget, OptInHint,
+};
 use rydshift_ir::host::HostPlatform;
 use rydshift_ir::plugin::{IR_VERSION, Islands};
 
@@ -14,30 +16,60 @@ pub(crate) fn hosts() -> BTreeSet<HostPlatform> {
     BTreeSet::from([HostPlatform::Apple])
 }
 
-/// Swift has values, references and calls; what Rust does with memory itself is not yet
-/// translated, and the back end hosts no islands, so every need is an error.
+/// Swift has values, references and calls, and nothing of memory: every need is set aside, as
+/// an island rustc compiles for the machine the program runs on when the build opted in.
 pub(super) fn capabilities(islands: Islands) -> Result<Capabilities, String> {
-    match islands {
-        Islands::Enabled => Err(
-            "rydshift: the Swift back end hosts no islands: build without `--islands`, and \
-             without `islands = true` in rydshift.toml"
-                .to_owned(),
-        ),
-        Islands::Disabled => Ok(Capabilities {
-            name: "swift".to_owned(),
-            version: env!("CARGO_PKG_VERSION").to_owned(),
-            ir_version: IR_VERSION.to_owned(),
-            conventions: CONVENTIONS,
-            expresses: BTreeSet::new(),
-            islands: IslandSupport::OptIn(OptInHint {
-                error: "rydshift: the Swift back end cannot translate this Rust ({need}): \
-                        simplify the code or its dependencies"
+    Ok(Capabilities {
+        name: "swift".to_owned(),
+        version: env!("CARGO_PKG_VERSION").to_owned(),
+        ir_version: IR_VERSION.to_owned(),
+        conventions: CONVENTIONS,
+        expresses: BTreeSet::new(),
+        islands: match islands {
+            Islands::Enabled => {
+                let target = native_target()?;
+                IslandSupport::Enabled(Box::new(IslandHost {
+                    // A native island runs threads as any native code does.
+                    threaded: target.clone(),
+                    target,
+                }))
+            }
+            Islands::Disabled => IslandSupport::OptIn(OptInHint {
+                error: "rydshift: the Swift back end cannot translate this Rust ({need}): opt in \
+                        to islands, or simplify the code or its dependencies"
                     .to_owned(),
-                help: "an island, which rustc compiles, is not hosted by the Swift back end"
-                    .to_owned(),
+                help: "set `islands = true` in rydshift.toml, or pass `--islands`".to_owned(),
             }),
-            hosts: hosts(),
-            decisions: declared(),
-        }),
-    }
+        },
+        hosts: hosts(),
+        decisions: declared(),
+    })
+}
+
+/// An island compiled for the Mac the program is built on, as a static library the Swift
+/// program links and calls through the C ABI. Its standard library is the target's own, which
+/// unwinds. A binary's island is compiled as a static library too: Swift's `@main` runs it.
+pub(crate) fn native_target() -> Result<IslandTarget, String> {
+    let triple = match (std::env::consts::OS, std::env::consts::ARCH) {
+        ("macos", "x86_64") => "x86_64-apple-darwin",
+        ("macos", "aarch64") => "aarch64-apple-darwin",
+        (os, arch) => {
+            return Err(format!(
+                "rydshift: the Swift back end hosts islands on macOS on x86_64 and aarch64, and this is {os} on {arch}"
+            ));
+        }
+    };
+    let archive = IslandArtifact {
+        crate_type: Some(CrateType::Staticlib),
+        flags: Vec::new(),
+        prefix: "lib".to_owned(),
+        suffix: ".a".to_owned(),
+    };
+    Ok(IslandTarget {
+        triple: triple.to_owned(),
+        pointer_width: 64,
+        build_std: false,
+        library: archive.clone(),
+        binary: archive,
+    })
 }

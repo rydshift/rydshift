@@ -45,13 +45,15 @@ pub fn wire_files(root: &Path) -> Vec<SourceFile> {
 
 /// What the host reaches of the support: the name of each function, which is also the name
 /// of its export after the crate's key, its parameters and what it gives back.
-const ENTRIES: [(&str, &str, &str); 6] = [
+const ENTRIES: [(&str, &str, &str); 8] = [
     ("outcome", "", "u32"),
     ("message", "", "*const u8"),
     ("message_length", "", "usize"),
     ("input", "length: usize", "*mut u8"),
     ("output", "", "*const u8"),
     ("output_length", "", "usize"),
+    ("write_out", "", "()"),
+    ("flush_out", "", "()"),
 ];
 
 /// The exports of the support of the crate that the island of a program knows as `key`.

@@ -58,6 +58,10 @@ fn description() -> Description {
             },
         ],
         identity: true,
+        decisions: crate::decisions::declared()
+            .into_iter()
+            .map(|declared| declared.key)
+            .collect(),
         reaches: crate::capabilities::hosts(),
     }
 }

@@ -54,13 +54,14 @@ static HOOK: Once = Once::new();
 /// Prints nothing of a panic on the thread an island function runs on: the program that
 /// called it reports the one that reaches it, once, and one the island catches itself never
 /// reaches it. A thread the island spawned reports its panics as Rust does, through `report`.
-/// An island compiled to abort ends where the panic is once this returns, so the host learns
-/// of the panic here, from the outcome it reads when the island stops.
+/// An island compiled to abort ends where the panic is once this returns. In WebAssembly only
+/// the island stops, and its host learns of the panic from the outcome it reads then; a native
+/// island ends the process with it, so it reports the panic itself, as Rust does.
 fn hook(
     report: Box<dyn Fn(&PanicHookInfo<'_>) + Sync + Send>,
 ) -> impl Fn(&PanicHookInfo<'_>) + Sync + Send + 'static {
     move |info| {
-        if !CALLED.get() {
+        if !CALLED.get() || (cfg!(panic = "abort") && !cfg!(target_family = "wasm")) {
             report(info);
         } else if cfg!(panic = "abort") {
             OUTCOME.with(|slot| slot.replace(Outcome::Panicked(message_of(info.payload()))));
@@ -107,7 +108,14 @@ pub fn guarded<T: Default>(body: impl FnOnce() -> T) -> T {
             Outcome::Panicked(message_of(payload.as_ref())),
         ),
     };
-    let outcome = match (flush(), ended) {
+    // A native island shares the program's standard output (`write_out`), whose line buffer
+    // holds a line until it ends, as Rust's does; a WebAssembly island's host writes its own.
+    let flushed = if cfg!(target_family = "wasm") {
+        flush()
+    } else {
+        Ok(())
+    };
+    let outcome = match (flushed, ended) {
         (Ok(()), ended) => ended,
         (Err(failure), Outcome::Panicked(message)) => {
             Outcome::Failed(format!("{failure}, after it panicked: {message}"))
@@ -136,6 +144,27 @@ pub fn answered<Failure: Display>(body: impl FnOnce(&[u8], &mut Vec<u8>) -> Resu
     if let Some(failure) = failed {
         OUTCOME.with(|slot| slot.replace(Outcome::Failed(failure)));
     }
+}
+
+/// Writes the bytes the host put where `input` said to standard output, behind what of a line
+/// waits there: a program whose island is native writes all of its standard output through
+/// the island's, so the two keep one line buffer, as one Rust program has. A stream that
+/// refuses them is what `print!` panics with.
+pub fn write_out() {
+    let input = INPUT.take();
+    let outcome = match std::io::stdout().write_all(&input) {
+        Ok(()) => Outcome::Returned,
+        Err(error) => Outcome::Panicked(format!("failed printing to stdout: {error}")),
+    };
+    INPUT.set(input);
+    OUTCOME.with(|slot| slot.replace(outcome));
+}
+
+/// Writes what of a line waits on standard output, as a Rust program's does once it ends; it
+/// ignores a stream that refuses it then.
+pub fn flush_out() {
+    let _ = std::io::stdout().flush();
+    OUTCOME.with(|slot| slot.replace(Outcome::Returned));
 }
 
 /// Makes room for the `length` bytes of the next call's arguments and says where: the host

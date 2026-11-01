@@ -1,11 +1,12 @@
 //! Fixture discovery, selection, runtime building, and compilation.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitStatus};
 
 use super::arguments::{Config, RunnerError};
+use super::binaries::list_binaries;
 use super::fixture_modules::fixture_modules;
 use super::landed::landing_package;
 use super::process::{
@@ -95,6 +96,24 @@ pub(super) fn declared_modules(
         .into_iter()
         .map(|module| (module, Vec::new()))
         .collect())
+}
+
+/// Whether `modules` and `binaries` are every module and binary of `suite`.
+fn holds_whole(
+    root: &Path,
+    suite: &Suite,
+    modules: &[String],
+    binaries: &[String],
+) -> Result<bool, RunnerError> {
+    let declared: Vec<String> = if suite.run == Run::Binaries {
+        Vec::new()
+    } else {
+        declared_modules(root, suite)?.into_keys().collect()
+    };
+    let held: BTreeSet<&String> = modules.iter().collect();
+    Ok(declared.len() == held.len()
+        && declared.iter().all(|module| held.contains(module))
+        && list_binaries(root, suite)? == binaries)
 }
 
 /// The private modules of a suite, which its fixture modules share: `mod name;` of its root.
@@ -193,8 +212,11 @@ pub(super) fn compile_fixtures(
     remove_directory(output_directory)?;
     let package_directory = PathBuf::from(suite.directory);
     // A back end still landing builds a package of only what it is held to: one module it
-    // cannot translate leaves the whole crate unwritten.
-    let manifest = if tools.back_end.landed.is_listed() {
+    // cannot translate leaves the whole crate unwritten. Held to all of the suite, it builds
+    // the suite itself, whose own workspace may say how it is built.
+    let manifest = if tools.back_end.landed.is_listed()
+        && !holds_whole(&tools.root, suite, modules, binaries)?
+    {
         landing_package(
             &tools.back_end.output(&tools.root, "landing"),
             &tools.root,

@@ -1,0 +1,106 @@
+//! What generated code names of the runtime's island declarations: the members of `Island`,
+//! of a codec, a writer and a reader, and the codecs `IslandCodecs` gives.
+
+use rydshift_ir::island::home::Scalar;
+
+/// The label of each support entry `IslandEntries` is made of, in the order the island's
+/// support declares them (`rydshift_ir`'s `shim.rs`).
+pub(crate) const ENTRY_LABELS: [&str; 8] = [
+    "outcome",
+    "message",
+    "messageLength",
+    "input",
+    "output",
+    "outputLength",
+    "writeOut",
+    "flushOut",
+];
+
+/// A member of `Island`, of an `IslandCodec`, or of an `IslandWriter` or `IslandReader`.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) enum IslandMember {
+    /// `Island.call`: a call whose values each cross as themselves.
+    Call,
+    /// `Island.begin`: the writer of a call's arguments.
+    Begin,
+    /// `Island.send`: a call whose values cross as bytes.
+    Send,
+    /// `Island.sendChanging`: one that writes back what it lent to be changed.
+    SendChanging,
+    /// `Island.release`: the drop of a value that stays in the island.
+    Release,
+    /// `Island.formatter`: the codec of a formatter lent to the island.
+    Formatter,
+    /// `Island.formatted`: what the island wrote to the formatter it was lent.
+    Formatted,
+    Encode,
+    Decode,
+    /// `IslandWriter.variant` and `IslandReader.variant`: the number of an enum's variant.
+    Variant,
+    /// `IslandReader.finish`: that the answer holds nothing more.
+    Finish,
+}
+
+impl IslandMember {
+    pub(crate) const fn as_str(self) -> &'static str {
+        match self {
+            IslandMember::Call => "call",
+            IslandMember::Begin => "begin",
+            IslandMember::Send => "send",
+            IslandMember::SendChanging => "sendChanging",
+            IslandMember::Release => "release",
+            IslandMember::Formatter => "formatter",
+            IslandMember::Formatted => "formatted",
+            IslandMember::Encode => "encode",
+            IslandMember::Decode => "decode",
+            IslandMember::Variant => "variant",
+            IslandMember::Finish => "finish",
+        }
+    }
+}
+
+/// A codec of `IslandCodecs`: a value, or a function of the codecs of the parts.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) enum Codec {
+    Scalar(Scalar),
+    Unit,
+    /// `&str`, the runtime's `Str`.
+    Text,
+    /// `String`, the runtime's `RustString`.
+    String,
+    FmtError,
+    Vec,
+    Slice,
+    Array,
+    Option,
+    Result,
+    Box,
+    /// A tuple of one field, the runtime's `Tuple1`.
+    Tuple1,
+    /// A tuple of two fields or more.
+    Tuple,
+    /// A value that stays in the island, by its address.
+    Handle,
+}
+
+impl Codec {
+    /// Its name: a scalar's is its type's as Rust names it.
+    pub(crate) fn as_str(self) -> &'static str {
+        match self {
+            Codec::Scalar(scalar) => scalar.rust_name(),
+            Codec::Unit => "unit",
+            Codec::Text => "text",
+            Codec::String => "string",
+            Codec::FmtError => "fmtError",
+            Codec::Vec => "vec",
+            Codec::Slice => "slice",
+            Codec::Array => "array",
+            Codec::Option => "option",
+            Codec::Result => "result",
+            Codec::Box => "box",
+            Codec::Tuple1 => "tuple1",
+            Codec::Tuple => "tuple",
+            Codec::Handle => "handle",
+        }
+    }
+}

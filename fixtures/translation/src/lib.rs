@@ -7,7 +7,5 @@ pub mod bounds;
 pub mod by_attribute;
 pub mod by_item;
 pub mod by_table;
-pub mod single;
-pub mod template;
 #[cfg_attr(rydshift, rydshift_tool::translate(integers = "unchecked"))]
 pub mod unchecked;

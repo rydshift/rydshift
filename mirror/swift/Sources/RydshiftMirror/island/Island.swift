@@ -1,0 +1,123 @@
+/// Calls into an island: Rust compiled natively for the program's own target and linked into
+/// it, reached through the C functions its exports are. A panic in the island has unwound
+/// inside it by the time an export returns, and is thrown here as the program's own.
+public enum Island {
+    /// Calls an export whose values cross as themselves, and gives what it gave back.
+    public static func call<Answer>(_ entries: IslandEntries, _ export: () -> Answer) throws(Panic) -> Answer {
+        try Io.route(entries)
+        let answer = export()
+        try ended(entries, try outcome(entries))
+        return answer
+    }
+
+    /// What the arguments of a call that crosses as bytes are written into.
+    public static func begin() -> IslandWriter {
+        IslandWriter()
+    }
+
+    /// Calls an export with the bytes written into `writer` as its arguments, and gives the bytes
+    /// of its answer to read.
+    public static func send(
+        _ entries: IslandEntries, _ writer: IslandWriter, _ export: () -> Void
+    ) throws(Panic) -> IslandReader {
+        // Routed before the arguments are handed: what waits on standard output crosses through
+        // the same buffer.
+        try Io.route(entries)
+        try hand(entries, writer)
+        try call(entries, export)
+        return try answer(entries)
+    }
+
+    /// A call whose function is lent places to change. The island writes them back before its
+    /// answer, and `changed` reads them into the places that were lent, also when the call
+    /// panicked: what the function changed before it panicked stays changed.
+    public static func sendChanging(
+        _ entries: IslandEntries, _ writer: IslandWriter, _ export: () -> Void,
+        _ changed: (inout IslandReader) throws(Panic) -> Void
+    ) throws(Panic) -> IslandReader {
+        try Io.route(entries)
+        try hand(entries, writer)
+        export()
+        switch try outcome(entries) {
+        case .returned:
+            var reader = try answer(entries)
+            try changed(&reader)
+            return reader
+        case .panicked:
+            // Both are copied before `changed` runs, which may call into the island again.
+            let panic = try message(entries)
+            var written = try answer(entries)
+            try changed(&written)
+            try Panics.raise(bytes: panic)
+        case .failed:
+            try raised(entries)
+        }
+    }
+
+    /// Drops a value the program held in the island, through the drop export of its type, as a
+    /// direct call: a destructor that panics in the island panics here.
+    public static func release(
+        _ entries: IslandEntries, _ handle: IslandHandle, _ drop: @convention(c) (Swift.UInt) -> Void
+    ) throws(Panic) {
+        try call(entries) { drop(handle.address) }
+    }
+
+    /// How the last call into the island ended.
+    static func outcome(_ entries: IslandEntries) throws(Panic) -> IslandOutcome {
+        let number = entries.outcome()
+        guard let outcome = IslandOutcome(number) else {
+            try Panics.raise("the island reported an outcome it has no name for: \(number)")
+        }
+        return outcome
+    }
+
+    /// Throws the panic or the failure a call ended in.
+    static func ended(_ entries: IslandEntries, _ outcome: IslandOutcome) throws(Panic) {
+        switch outcome {
+        case .returned:
+            return
+        case .panicked, .failed:
+            try raised(entries)
+        }
+    }
+
+    /// Throws the message the island left of a call that did not return: a panic's is the panic,
+    /// and a failure's says what the island could not do.
+    static func raised(_ entries: IslandEntries) throws(Panic) -> Never {
+        try Panics.raise(bytes: try message(entries))
+    }
+
+    /// The message the island left of its last call, which it keeps until the next one.
+    static func message(_ entries: IslandEntries) throws(Panic) -> [UInt8] {
+        try copied(entries.message(), entries.messageLength(), "a message")
+    }
+
+    /// The bytes the island answered its last call with, which it keeps until the next one.
+    static func answer(_ entries: IslandEntries) throws(Panic) -> IslandReader {
+        IslandReader(bytes: try copied(entries.output(), entries.outputLength(), "an answer"))
+    }
+
+    /// The `length` bytes at `start` in the island's memory.
+    static func copied(
+        _ start: UnsafePointer<UInt8>?, _ length: Swift.UInt, _ what: Swift.String
+    ) throws(Panic) -> [UInt8] {
+        if length == 0 { return [] }
+        guard let start, let count = Swift.Int(exactly: length) else {
+            try Panics.raise("the island gave no place for \(what) of \(length) bytes")
+        }
+        return Array(UnsafeBufferPointer(start: start, count: count))
+    }
+
+    /// Writes the bytes of a call's arguments where the island makes room for them.
+    static func hand(_ entries: IslandEntries, _ writer: IslandWriter) throws(Panic) {
+        guard let start = entries.input(Swift.UInt(writer.bytes.count)) else {
+            try Panics.raise(
+                "the island has no room for the \(writer.bytes.count) bytes of a call's arguments")
+        }
+        writer.bytes.withUnsafeBufferPointer { (buffer: UnsafeBufferPointer<UInt8>) in
+            if let base = buffer.baseAddress {
+                start.update(from: base, count: buffer.count)
+            }
+        }
+    }
+}

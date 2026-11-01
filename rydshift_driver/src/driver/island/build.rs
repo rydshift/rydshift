@@ -8,9 +8,10 @@ use rydshift_ir::backend::{BuiltIsland, Codegen};
 use rydshift_ir::island::manifest::{Manifest, held_target};
 
 use super::super::toolchain::Toolchain;
+use super::binary::BinaryArtifact;
 use super::panics::{PanicFlags, build_std, panic_flags};
 use crate::driver::tool::PLATFORMS_ENV;
-use crate::driver::{ISLAND_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV};
+use crate::driver::{BINARY_ENV, ISLAND_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV};
 
 /// How cargo is run for the package being built.
 pub(in crate::driver) struct Cargo<'build> {
@@ -105,12 +106,34 @@ fn build_island(
             (&target.binary, target.binary.file_name(binary))
         }
     };
-    if let Some(crate_type) = artifact.crate_type {
-        build.args(["--crate-type", crate_type.as_str()]);
+    let path = cargo.target_dir.join(triple).join("debug").join(file);
+    match (built, artifact.crate_type) {
+        (Built::Library, Some(crate_type)) => {
+            build
+                .args(["--crate-type", crate_type.as_str()])
+                .env_remove(BINARY_ENV);
+        }
+        // Cargo takes a crate type for a library alone, so the binary's session is told it.
+        (Built::Binary(_), Some(crate_type)) => {
+            if let Some(directory) = path.parent() {
+                std::fs::create_dir_all(directory)
+                    .map_err(|error| format!("cannot create {}: {error}", directory.display()))?;
+            }
+            let binary = serde_json::to_string(&BinaryArtifact {
+                crate_name: name.clone(),
+                crate_type,
+                path: path.clone(),
+            })
+            .map_err(|error| format!("cannot pass on the island of `{name}`: {error}"))?;
+            build.env(BINARY_ENV, binary);
+        }
+        (Built::Library | Built::Binary(_), None) => {
+            build.env_remove(BINARY_ENV);
+        }
     }
     build.args(["--target", triple]);
-    if target.build_std {
-        build.arg(build_std(manifest.panics));
+    if let Some(standard) = build_std(manifest.panics, target) {
+        build.arg(standard);
     }
     build.args([
         // The island is compiled by LLVM whatever the profile's code generator is, carries no
@@ -148,7 +171,6 @@ fn build_island(
         .env_remove(OUT_ENV)
         .env_remove(MANIFESTS_ENV);
     run(build, &format!("the build of the island of `{name}`"))?;
-    let path = cargo.target_dir.join(triple).join("debug").join(file);
     let bytes =
         std::fs::read(&path).map_err(|error| format!("cannot read {}: {error}", path.display()))?;
     cargo.back_end.check_island(&BuiltIsland {

@@ -1,0 +1,53 @@
+/// What the support of one crate key exports beside the crate's own functions
+/// (`mirror/island/src/support.rs`): how the last call on this thread ended, its message, and
+/// the bytes of a call's arguments and of its answer, and the island's standard output, which
+/// the program writes through once it calls into the island (`Io.route`).
+public struct IslandEntries {
+    public let outcome: @convention(c) () -> UInt32
+    public let message: @convention(c) () -> UnsafePointer<UInt8>?
+    public let messageLength: @convention(c) () -> Swift.UInt
+    public let input: @convention(c) (Swift.UInt) -> UnsafeMutablePointer<UInt8>?
+    public let output: @convention(c) () -> UnsafePointer<UInt8>?
+    public let outputLength: @convention(c) () -> Swift.UInt
+    public let writeOut: @convention(c) () -> Void
+    public let flushOut: @convention(c) () -> Void
+
+    public init(
+        outcome: @escaping @convention(c) () -> UInt32,
+        message: @escaping @convention(c) () -> UnsafePointer<UInt8>?,
+        messageLength: @escaping @convention(c) () -> Swift.UInt,
+        input: @escaping @convention(c) (Swift.UInt) -> UnsafeMutablePointer<UInt8>?,
+        output: @escaping @convention(c) () -> UnsafePointer<UInt8>?,
+        outputLength: @escaping @convention(c) () -> Swift.UInt,
+        writeOut: @escaping @convention(c) () -> Void,
+        flushOut: @escaping @convention(c) () -> Void
+    ) {
+        self.outcome = outcome
+        self.message = message
+        self.messageLength = messageLength
+        self.input = input
+        self.output = output
+        self.outputLength = outputLength
+        self.writeOut = writeOut
+        self.flushOut = flushOut
+    }
+}
+
+/// How the last call into the island ended, as its support's `outcome` numbers it.
+enum IslandOutcome {
+    /// What the export gave back is its value.
+    case returned
+    /// The message is the panic's.
+    case panicked
+    /// The island could not do what the call needs of it; the message says what.
+    case failed
+
+    init?(_ number: UInt32) {
+        switch number {
+        case 0: self = .returned
+        case 1: self = .panicked
+        case 2: self = .failed
+        default: return nil
+        }
+    }
+}

@@ -11,6 +11,26 @@ public enum Io {
     nonisolated(unsafe) static var waiting: [UInt8] = []
     /// How much Rust's line writer holds before it writes what it holds.
     static let capacity = 1024
+    /// The island the program writes its standard output through once it calls into one: the
+    /// two are one Rust program, with one line buffer, the island's.
+    nonisolated(unsafe) static var island: IslandEntries?
+
+    /// Writes the program's standard output through `entries`' island from now on, handing it
+    /// what of a line waits here.
+    static func route(_ entries: IslandEntries) throws(Panic) {
+        if island != nil { return }
+        island = entries
+        let rest = waiting
+        waiting = []
+        if !rest.isEmpty { try written(rest, through: entries) }
+    }
+
+    /// Writes `bytes` to the island's standard output, behind what of a line waits there.
+    static func written(_ bytes: [UInt8], through entries: IslandEntries) throws(Panic) {
+        try Island.hand(entries, IslandWriter(bytes: bytes))
+        entries.writeOut()
+        try Island.ended(entries, try Island.outcome(entries))
+    }
 
     /// Writes all of `bytes` to the file `descriptor`; false when the stream refused them.
     static func writeAll(_ descriptor: Int32, _ bytes: [UInt8]) -> Bool {
@@ -51,6 +71,10 @@ public enum Io {
     /// Writes whatever of a line waits on standard output, as the process ends: Rust's cleanup
     /// ignores a stream that refuses it then.
     public static func flushStdout() {
+        if let island {
+            island.flushOut()
+            return
+        }
         let rest = waiting
         waiting = []
         _ = writeAll(1, rest)
@@ -59,7 +83,9 @@ public enum Io {
     /// `print!`: the text `arguments` write, on standard output.
     public static func print(_ arguments: Arguments) throws(Panic) {
         let (bytes, failed) = try arguments.written()
-        if !writeStdout(bytes) {
+        if let island {
+            try written(bytes, through: island)
+        } else if !writeStdout(bytes) {
             try Panics.raise("failed printing to stdout: \(Errno.description(errno))")
         }
         if failed { try Panics.raise(streamDidNot) }

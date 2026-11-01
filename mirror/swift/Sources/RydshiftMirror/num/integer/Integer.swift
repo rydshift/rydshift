@@ -133,28 +133,36 @@ public enum Integer<T: FixedWidthInteger> {
         }
     }
 
-    public enum LowerHex {
+    public enum LowerHex: LowerHexWitness {
+        public typealias Value = T
+
         public static func fmt(_ value: T, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try formatter.padIntegral(
                 true, Array("0x".utf8), digits(value, radix: 16, uppercase: false))
         }
     }
 
-    public enum UpperHex {
+    public enum UpperHex: UpperHexWitness {
+        public typealias Value = T
+
         public static func fmt(_ value: T, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try formatter.padIntegral(
                 true, Array("0x".utf8), digits(value, radix: 16, uppercase: true))
         }
     }
 
-    public enum Octal {
+    public enum Octal: OctalWitness {
+        public typealias Value = T
+
         public static func fmt(_ value: T, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try formatter.padIntegral(
                 true, Array("0o".utf8), digits(value, radix: 8, uppercase: false))
         }
     }
 
-    public enum Binary {
+    public enum Binary: BinaryWitness {
+        public typealias Value = T
+
         public static func fmt(_ value: T, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try formatter.padIntegral(
                 true, Array("0b".utf8), digits(value, radix: 2, uppercase: false))

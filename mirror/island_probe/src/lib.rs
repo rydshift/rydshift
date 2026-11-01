@@ -43,6 +43,16 @@ mod entries {
     pub extern "C" fn output_length() -> usize {
         super::support::output_length()
     }
+
+    #[unsafe(export_name = "rydshift:probe:write_out")]
+    pub extern "C" fn write_out() {
+        super::support::write_out();
+    }
+
+    #[unsafe(export_name = "rydshift:probe:flush_out")]
+    pub extern "C" fn flush_out() {
+        super::support::flush_out();
+    }
 }
 
 use std::cell::Cell;

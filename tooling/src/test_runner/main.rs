@@ -89,10 +89,15 @@ fn run_back_end(tools: &Tools, config: &Config, entries: &Entries) -> Result<boo
             .collect()
     };
     for suite in SUITES {
-        // A suite of a platform's bindings is built only by a back end that reaches it.
+        // A suite of a platform's bindings is built only by a back end that reaches it, and one
+        // of a back end's own decisions only by a back end that declares them.
         if suite
             .platform
             .is_some_and(|platform| !tools.back_end.description.reaches.contains(&platform))
+            || suite
+                .decides
+                .iter()
+                .any(|key| !tools.back_end.description.decisions.contains(*key))
         {
             continue;
         }

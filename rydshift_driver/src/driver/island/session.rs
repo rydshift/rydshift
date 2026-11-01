@@ -16,7 +16,9 @@ use rustc_span::source_map::{FileLoader, RealFileLoader};
 use rydshift_ir::host::HostPlatform;
 use rydshift_ir::island::manifest::{Injection, Manifest, Unit, inject, manifest_file_name};
 
+use super::super::BINARY_ENV;
 use super::super::tool::{PLATFORMS_ENV, declare_tool, for_target, platforms_of};
+use super::binary::BinaryArtifact;
 use super::{DEPENDENCIES, read_manifest};
 use crate::resolve::classify::layout::layout_facts;
 
@@ -30,7 +32,10 @@ struct Loader {
 }
 
 impl Loader {
-    fn new(manifest: &Manifest) -> Self {
+    /// The loader of the crate `manifest` describes, whose root rustc is given as `given`. The
+    /// analysis knows the root by its resolved path, and rustc looks for the modules a root
+    /// declares beside the path it is given, which is another where the root is a symbolic link.
+    fn new(manifest: &Manifest, given: Option<&Path>) -> Self {
         let mut injections: BTreeMap<PathBuf, Vec<Injection>> = BTreeMap::new();
         for injection in &manifest.injections {
             injections
@@ -38,10 +43,25 @@ impl Loader {
                 .or_default()
                 .push(injection.clone());
         }
+        let beside = given
+            .and_then(Path::parent)
+            .and_then(|directory| std::fs::canonicalize(directory).ok());
         let files = manifest
             .files
             .iter()
-            .map(|file| (file.path.clone(), file.source.clone()))
+            .map(|file| {
+                let path = match (
+                    &beside,
+                    manifest
+                        .root
+                        .parent()
+                        .and_then(|directory| file.path.strip_prefix(directory).ok()),
+                ) {
+                    (Some(beside), Some(relative)) => beside.join(relative),
+                    (None, _) | (_, None) => file.path.clone(),
+                };
+                (path, file.source.clone())
+            })
             .collect();
         Loader { injections, files }
     }
@@ -173,8 +193,14 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
         Some("bin") => Unit::Binary,
         _ => Unit::Library,
     };
-    let crate_name = value_of(rustc_args, "--crate-name").unwrap_or_default();
-    let name = manifest_file_name(unit, crate_name);
+    let crate_name = value_of(rustc_args, "--crate-name")
+        .unwrap_or_default()
+        .to_owned();
+    let name = manifest_file_name(unit, &crate_name);
+    if let Err(message) = rewrite_binary(&mut args, unit, &crate_name) {
+        eprintln!("error: {message}");
+        return ExitCode::FAILURE;
+    }
     // A crate of the package's manifest, or else a dependency's.
     let Some(path) = [
         manifests.join(&name),
@@ -210,7 +236,7 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
     };
     declare_tool(&mut args, &platforms);
     let mut callbacks = Callbacks {
-        loader: Some(Loader::new(&manifest)),
+        loader: Some(Loader::new(&manifest, given_root(&args, &manifest.root))),
         manifest,
         failed: false,
     };
@@ -221,6 +247,28 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
         return ExitCode::FAILURE;
     }
     code
+}
+
+/// The crate's root as rustc is given it among `args`: the file that resolves to `root`.
+fn given_root<'args>(args: &'args [String], root: &Path) -> Option<&'args Path> {
+    args.iter()
+        .map(Path::new)
+        .filter(|path| path.extension().is_some_and(|extension| extension == "rs"))
+        .find(|path| std::fs::canonicalize(path).is_ok_and(|resolved| resolved == root))
+}
+
+/// Compiles the binary the build asks of as the crate type of its island, into the file the
+/// build reads: `args` are the rustc arguments of the crate `crate_name`, of `unit`.
+fn rewrite_binary(args: &mut Vec<String>, unit: Unit, crate_name: &str) -> Result<(), String> {
+    let Some(written) = std::env::var_os(BINARY_ENV) else {
+        return Ok(());
+    };
+    let binary: BinaryArtifact = serde_json::from_str(&written.to_string_lossy())
+        .map_err(|error| format!("cannot read the island of a binary: {error}"))?;
+    match unit {
+        Unit::Binary if binary.crate_name == crate_name => binary.rewrite(args),
+        Unit::Binary | Unit::Library => Ok(()),
+    }
 }
 
 /// Runs rustc on `args` as cargo asked, with nothing written into the crate: the code the

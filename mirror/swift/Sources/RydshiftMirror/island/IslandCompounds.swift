@@ -1,0 +1,178 @@
+/// The codecs of values of several parts, over the codecs of their parts. Text is its length in
+/// bytes and its UTF-8; a sequence its length and its elements; an array its elements alone,
+/// since its length is its type; an `Option` or a `Result` a byte for the case, then the value.
+extension IslandCodecs {
+    /// `&str`, which an export lends the function it calls.
+    public static var text: IslandCodec<Str> {
+        IslandCodec(
+            encode: { (value: Str, writer: inout IslandWriter) throws(Panic) in
+                try writer.length(value.bytes.count)
+                writer.raw(value.bytes)
+            },
+            decode: { (reader: inout IslandReader) throws(Panic) -> Str in
+                Str(bytes: try IslandCodecs.utf8(&reader)[...])
+            })
+    }
+
+    /// `String`.
+    public static var string: IslandCodec<RustString> {
+        IslandCodec(
+            encode: { (value: RustString, writer: inout IslandWriter) throws(Panic) in
+                try writer.length(value.bytes.count)
+                writer.raw(value.bytes[...])
+            },
+            decode: { (reader: inout IslandReader) throws(Panic) -> RustString in
+                RustString(bytes: try IslandCodecs.utf8(&reader))
+            })
+    }
+
+    /// The bytes of a text in the island's answer, which are UTF-8 as Rust's `str::from_utf8`
+    /// reads it, or a fault of the answer.
+    static func utf8(_ reader: inout IslandReader) throws(Panic) -> [UInt8] {
+        let length = try reader.length()
+        let bytes = Array(try reader.take(length))
+        if Str.utf8Error(bytes[...]) != nil {
+            try Panics.raise("the island's answer holds text that is not UTF-8")
+        }
+        return bytes
+    }
+
+    /// `Vec<T>`.
+    public static func vec<Element>(_ element: IslandCodec<Element>) -> IslandCodec<Vec<Element>> {
+        IslandCodec(
+            encode: { (value: Vec<Element>, writer: inout IslandWriter) throws(Panic) in
+                try IslandCodecs.sequence(value.elements[...], element, &writer)
+            },
+            decode: { (reader: inout IslandReader) throws(Panic) -> Vec<Element> in
+                let length = try reader.length()
+                return Vec(elements: try IslandCodecs.repeated(element, length, &reader))
+            })
+    }
+
+    /// `&[T]`, which an export lends the function it calls, and which an answer may borrow.
+    public static func slice<Element>(_ element: IslandCodec<Element>) -> IslandCodec<ArraySlice<Element>> {
+        IslandCodec(
+            encode: { (value: ArraySlice<Element>, writer: inout IslandWriter) throws(Panic) in
+                try IslandCodecs.sequence(value, element, &writer)
+            },
+            decode: { (reader: inout IslandReader) throws(Panic) -> ArraySlice<Element> in
+                let length = try reader.length()
+                return ArraySlice(try IslandCodecs.repeated(element, length, &reader))
+            })
+    }
+
+    /// `[T; length]`.
+    public static func array<Element>(_ element: IslandCodec<Element>, length: Swift.Int) -> IslandCodec<[Element]> {
+        IslandCodec(
+            encode: { (value: [Element], writer: inout IslandWriter) throws(Panic) in
+                guard value.count == length else {
+                    try Panics.raise("an array of \(value.count) elements crosses where one of \(length) does")
+                }
+                for item in value {
+                    try element.encode(item, &writer)
+                }
+            },
+            decode: { (reader: inout IslandReader) throws(Panic) -> [Element] in
+                try IslandCodecs.repeated(element, length, &reader)
+            })
+    }
+
+    /// The length of `elements`, then each of them.
+    static func sequence<Element>(
+        _ elements: ArraySlice<Element>, _ element: IslandCodec<Element>, _ writer: inout IslandWriter
+    ) throws(Panic) {
+        try writer.length(elements.count)
+        for item in elements {
+            try element.encode(item, &writer)
+        }
+    }
+
+    /// `count` elements read one after another.
+    static func repeated<Element>(
+        _ element: IslandCodec<Element>, _ count: Swift.Int, _ reader: inout IslandReader
+    ) throws(Panic) -> [Element] {
+        guard count >= 0 else {
+            try Panics.raise("an array of \(count) elements cannot cross to an island")
+        }
+        var elements: [Element] = []
+        // The count is what the bytes say, and is not trusted with an allocation: no more is set
+        // aside ahead than the bytes left could hold if an element were one byte.
+        elements.reserveCapacity(min(count, reader.bytes.count - reader.at))
+        for _ in 0..<count {
+            elements.append(try element.decode(&reader))
+        }
+        return elements
+    }
+
+    public static func option<Payload>(_ payload: IslandCodec<Payload>) -> IslandCodec<Payload?> {
+        IslandCodec(
+            encode: { (value: Payload?, writer: inout IslandWriter) throws(Panic) in
+                guard let held = value else {
+                    writer.number(UInt8(0))
+                    return
+                }
+                writer.number(UInt8(1))
+                try payload.encode(held, &writer)
+            },
+            decode: { (reader: inout IslandReader) throws(Panic) -> Payload? in
+                guard try reader.tag(of: "an Option") else { return .none }
+                return .some(try payload.decode(&reader))
+            })
+    }
+
+    public static func result<Held, Failure>(
+        _ ok: IslandCodec<Held>, _ err: IslandCodec<Failure>
+    ) -> IslandCodec<RustResult<Held, Failure>> {
+        IslandCodec(
+            encode: { (value: RustResult<Held, Failure>, writer: inout IslandWriter) throws(Panic) in
+                switch value {
+                case .ok(let held):
+                    writer.number(UInt8(0))
+                    try ok.encode(held, &writer)
+                case .err(let failure):
+                    writer.number(UInt8(1))
+                    try err.encode(failure, &writer)
+                }
+            },
+            decode: { (reader: inout IslandReader) throws(Panic) -> RustResult<Held, Failure> in
+                guard try reader.tag(of: "a Result") else { return .ok(try ok.decode(&reader)) }
+                return .err(try err.decode(&reader))
+            })
+    }
+
+    /// `Box<T>`, which crosses as what it holds.
+    public static func box<Inner>(_ inner: IslandCodec<Inner>) -> IslandCodec<Box<Inner>> {
+        IslandCodec(
+            encode: { (value: Box<Inner>, writer: inout IslandWriter) throws(Panic) in
+                try inner.encode(value.value, &writer)
+            },
+            decode: { (reader: inout IslandReader) throws(Panic) -> Box<Inner> in
+                Box(try inner.decode(&reader))
+            })
+    }
+
+    /// A tuple of one field, which Swift holds as the runtime's `Tuple1`.
+    public static func tuple1<Field>(_ field: IslandCodec<Field>) -> IslandCodec<Tuple1<Field>> {
+        IslandCodec(
+            encode: { (value: Tuple1<Field>, writer: inout IslandWriter) throws(Panic) in
+                try field.encode(value._0, &writer)
+            },
+            decode: { (reader: inout IslandReader) throws(Panic) -> Tuple1<Field> in
+                Tuple1(try field.decode(&reader))
+            })
+    }
+
+    /// A tuple of two fields or more, its fields in order.
+    public static func tuple<each Part>(_ part: repeat IslandCodec<each Part>) -> IslandCodec<(repeat each Part)> {
+        let parts = (repeat each part)
+        return IslandCodec(
+            encode: { (value: (repeat each Part), writer: inout IslandWriter) throws(Panic) in
+                for (field, codec) in repeat (each value, each parts) {
+                    try codec.encode(field, &writer)
+                }
+            },
+            decode: { (reader: inout IslandReader) throws(Panic) -> (repeat each Part) in
+                (repeat try (each parts).decode(&reader))
+            })
+    }
+}

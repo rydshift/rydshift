@@ -20,15 +20,16 @@ func rendered(_ formatter: Formatter, _ sink: ByteSink, _ write: () throws(Panic
     return String(decoding: sink.bytes, as: UTF8.self)
 }
 
-/// What `Shown`, a `Display` or an exponent's witness, writes of `value` into a formatter
-/// `configure` sets the options of.
-func shown<Shown: DisplayWitness>(
-    _ value: Shown.Value, _ witness: Shown.Type, _ configure: (Formatter) -> Void = { formatter in }
+/// What `format`, the `fmt` of a `Display` or an exponent's witness, writes of `value` into a
+/// formatter `configure` sets the options of.
+func shown<Value>(
+    _ value: Value, _ format: (Value, Formatter) throws(Panic) -> FmtResult,
+    _ configure: (Formatter) -> Void = { formatter in }
 ) -> String {
     let sink = ByteSink()
     let formatter = Formatter(sink)
     configure(formatter)
-    return rendered(formatter, sink) { () throws(Panic) in try Shown.fmt(value, formatter) }
+    return rendered(formatter, sink) { () throws(Panic) in try format(value, formatter) }
 }
 
 /// What `Debugged` writes of `value`.
@@ -43,30 +44,37 @@ func debugged<Debugged: DebugWitness>(_ value: Debugged.Value, _ witness: Debugg
 func written<T: BinaryFloatingPoint & LosslessStringConvertible>(
     _ value: T, width: Int, digits: Int
 ) -> String {
-    typealias Display = Floating<T>.Display
-    typealias Exponent = Floating<T>.LowerExp
+    let display = { (value: T, formatter: Formatter) throws(Panic) -> FmtResult in
+        try Floating<T>.Display.fmt(value, formatter)
+    }
+    let exponent = { (value: T, formatter: Formatter) throws(Panic) -> FmtResult in
+        try Floating<T>.LowerExp.fmt(value, formatter)
+    }
+    let upperExponent = { (value: T, formatter: Formatter) throws(Panic) -> FmtResult in
+        try Floating<T>.UpperExp.fmt(value, formatter)
+    }
     return [
-        shown(value, Display.self),
+        shown(value, display),
         debugged(value, Floating<T>.Debug.self),
-        shown(value, Exponent.self),
-        shown(value, Floating<T>.UpperExp.self),
-        shown(value, Display.self) { formatter in formatter.precision = 0 },
-        shown(value, Display.self) { formatter in formatter.precision = 1 },
-        shown(value, Display.self) { formatter in formatter.precision = 3 },
-        shown(value, Display.self) { formatter in formatter.precision = digits },
-        shown(value, Exponent.self) { formatter in formatter.precision = 2 },
-        shown(value, Exponent.self) { formatter in formatter.precision = 0 },
-        shown(value, Display.self) { formatter in formatter.signPlus = true },
-        shown(value, Display.self) { formatter in
+        shown(value, exponent),
+        shown(value, upperExponent),
+        shown(value, display) { formatter in formatter.precision = 0 },
+        shown(value, display) { formatter in formatter.precision = 1 },
+        shown(value, display) { formatter in formatter.precision = 3 },
+        shown(value, display) { formatter in formatter.precision = digits },
+        shown(value, exponent) { formatter in formatter.precision = 2 },
+        shown(value, exponent) { formatter in formatter.precision = 0 },
+        shown(value, display) { formatter in formatter.signPlus = true },
+        shown(value, display) { formatter in
             formatter.width = width
             formatter.align = .right
         },
-        shown(value, Display.self) { formatter in
+        shown(value, display) { formatter in
             formatter.width = width
             formatter.align = .left
             formatter.precision = 4
         },
-        shown(value, Display.self) { formatter in
+        shown(value, display) { formatter in
             formatter.width = width
             formatter.zeroPad = true
             formatter.precision = 3

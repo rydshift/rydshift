@@ -1,9 +1,10 @@
 //! The glue of a struct or an enum of the crate's: its `_drop`, which runs its destructor on a
 //! variable of the value, then the glue of each field of its variant. A generic type's `_drop` is
 //! handed, as generic code is, a function that drops a value of each type parameter whose values
-//! it may drop, and hands its destructor those of the destructor's impl.
+//! it may drop, and hands its destructor those of the destructor's impl. A value that stays in
+//! an island is the island's to drop, which its `_drop` asks of it.
 
-use rydshift_ir::adt::{Adt, AdtKind};
+use rydshift_ir::adt::{Adt, AdtKind, Opaque, Representation};
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::item::Impl;
@@ -15,6 +16,7 @@ use crate::SwiftCodegen;
 use crate::body::references::mut_ref;
 use crate::generics::{drop_function, drop_function_type, type_params};
 use crate::index::Owner;
+use crate::island::wire::HANDLE;
 use crate::runtime::panic_type;
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Param, Statement, Type as SwiftType,
@@ -51,8 +53,17 @@ fn destructor_glue(adt: &Adt) -> Glue {
 }
 
 impl SwiftCodegen<'_> {
-    /// What dropping a value of `adt` at `arguments` runs.
+    /// What dropping a value of `adt` at `arguments` runs. A value that stays in an island is
+    /// dropped there, through the export that releases it, which a type has where some island
+    /// function gives a value of it.
     pub(super) fn adt_glue(&self, adt: &Adt, arguments: &[Type], visiting: &mut Vec<Type>) -> Glue {
+        if let Representation::Opaque(opaque) = &adt.representation {
+            return if opaque.drop.is_some() {
+                Glue::Runs
+            } else {
+                Glue::Nothing
+            };
+        }
         let fields: Vec<Type> = declared_fields(adt)
             .iter()
             .map(|field| substituted(field, &adt.generics.params, arguments))
@@ -60,9 +71,6 @@ impl SwiftCodegen<'_> {
         let glue = destructor_glue(adt).and(self.parts_glue(&fields, visiting));
         if glue != Glue::Runs {
             return glue;
-        }
-        if adt.fields().is_none() {
-            return Glue::Untranslated("the drop of a value an island keeps");
         }
         if type_params(&adt.generics).next().is_none() {
             return glue;
@@ -219,9 +227,9 @@ impl SwiftCodegen<'_> {
     /// glue of each field of its variant. It takes the value, then the function that drops a value
     /// of each type parameter whose values it may drop.
     fn adt_drop(&self, adt: &Adt, span: SpanId) -> Option<Declaration> {
-        let Some(fields) = adt.fields() else {
-            self.error(span, "rydshift: drop glue of a value an island keeps");
-            return None;
+        let fields = match &adt.representation {
+            Representation::Fields(fields) => fields,
+            Representation::Opaque(opaque) => return self.released(opaque, span),
         };
         let self_type = SwiftType::Conforming;
         let mut statements = Vec::new();
@@ -308,6 +316,31 @@ impl SwiftCodegen<'_> {
             output: SwiftType::unit(),
             requirements: Vec::new(),
             body: Some(statements),
+        }))
+    }
+
+    /// The `_drop` of a type whose values stay in an island: the island drops the value whose
+    /// handle it is handed, through the type's drop export.
+    fn released(&self, opaque: &Opaque, span: SpanId) -> Option<Declaration> {
+        let Some(export) = &opaque.drop else {
+            self.error(span, "rydshift: drop glue of a value an island keeps");
+            return None;
+        };
+        let release = self.island_release(export, Expression::name("value").member(HANDLE))?;
+        Some(Declaration::Function(SwiftFunction {
+            name: DROP.to_owned(),
+            is_static: true,
+            generics: Vec::new(),
+            params: vec![Param {
+                label: None,
+                name: "value".to_owned(),
+                ty: SwiftType::Conforming,
+                inout: false,
+            }],
+            throws: Some(panic_type()),
+            output: SwiftType::unit(),
+            requirements: Vec::new(),
+            body: Some(vec![release]),
         }))
     }
 

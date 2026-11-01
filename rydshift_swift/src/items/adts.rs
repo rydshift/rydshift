@@ -3,14 +3,16 @@
 //! (`_variant`) and each field of each variant, to read and to write (`_Variant_field`), which
 //! what is generated from the IR reaches its values through. A value whose `Drop` impl is handed
 //! witnesses keeps the destructor made where it was built: a struct's last field, and an enum's
-//! after each case's fields, which `_destructor` reads.
+//! after each case's fields, which `_destructor` reads. A value that stays in an island is a
+//! struct of its handle.
 
-use rydshift_ir::adt::{Adt, AdtKind, Field, Variant};
+use rydshift_ir::adt::{Adt, AdtKind, Field, Representation, Variant};
 use rydshift_ir::types::IntType;
 
 use crate::SwiftCodegen;
 use crate::drops::KEPT_DESTRUCTOR;
 use crate::generics::type_params;
+use crate::island::wire::HANDLE;
 use crate::runtime::Runtime;
 use crate::swift::{
     Argument, Case, Declaration, Expression, Literal, Param, Statement, Type as SwiftType,
@@ -61,9 +63,6 @@ impl<'ir> SwiftCodegen<'ir> {
     /// A struct or an enum of the module.
     pub(crate) fn adt(&self, adt: &'ir Adt) -> Option<Declaration> {
         let span = self.symbol_span(adt.symbol);
-        let Some(fields) = adt.fields() else {
-            return self.unsupported(span, "a type whose values stay in an island");
-        };
         // A value carries nothing of a const parameter: the type's functions are handed it.
         let generics: Vec<String> = type_params(&adt.generics)
             .map(|param| parameter(&param.id))
@@ -72,36 +71,40 @@ impl<'ir> SwiftCodegen<'ir> {
             self.error_unplaced("rydshift: a type the symbol table does not name");
             return None;
         };
-        let mut declaration = match fields.kind {
-            AdtKind::Struct => {
-                let Some(variant) = fields.variants.first() else {
-                    self.error_at(span, "rydshift: a struct with no variant");
-                    return None;
-                };
-                self.structure(adt, name, generics, variant, span)?
-            }
-            AdtKind::Enum => {
-                let kept = match (self.kept_destructor_impl(adt), span) {
-                    (Some(implementation), Some(place)) => {
-                        Some(self.kept_destructor_type(adt, implementation, place)?)
-                    }
-                    (Some(_) | None, _) => None,
-                };
-                let shape = EnumShape {
-                    discriminant: fields.discriminant,
-                    variants: &fields.variants,
-                    kept,
-                };
-                self.enumeration(name, generics, shape, span)?
-            }
+        let mut declaration = match &adt.representation {
+            Representation::Opaque(_) => held(name, generics),
+            Representation::Fields(fields) => match fields.kind {
+                AdtKind::Struct => {
+                    let Some(variant) = fields.variants.first() else {
+                        self.error_at(span, "rydshift: a struct with no variant");
+                        return None;
+                    };
+                    self.structure(adt, name, generics, variant, span)?
+                }
+                AdtKind::Enum => {
+                    let kept = match (self.kept_destructor_impl(adt), span) {
+                        (Some(implementation), Some(place)) => {
+                            Some(self.kept_destructor_type(adt, implementation, place)?)
+                        }
+                        (Some(_) | None, _) => None,
+                    };
+                    let shape = EnumShape {
+                        discriminant: fields.discriminant,
+                        variants: &fields.variants,
+                        kept,
+                    };
+                    self.enumeration(name, generics, shape, span)?
+                }
+            },
         };
-        // A type with drop glue has a `_drop` that runs it.
+        // A type with drop glue has a `_drop` that runs it, and one whose values cross to the
+        // crate's island as bytes a codec.
         if let Some(place) = span
-            && let Some(dropped) = self.type_drop(adt, place)?
             && let Declaration::Struct { members, .. } | Declaration::Enum { members, .. } =
                 &mut declaration
         {
-            members.push(dropped);
+            members.extend(self.type_drop(adt, place)?);
+            members.extend(self.island_codec_member(adt, place)?);
         }
         Some(declaration)
     }
@@ -264,6 +267,33 @@ impl<'ir> SwiftCodegen<'ir> {
             cases,
             members,
         })
+    }
+}
+
+/// A type whose values stay in an island: a struct of the handle generated code holds each by.
+fn held(name: String, generics: Vec<String>) -> Declaration {
+    let ty = Runtime::IslandHandle.ty(Vec::new());
+    Declaration::Struct {
+        name,
+        generics,
+        members: vec![
+            Declaration::Stored {
+                name: HANDLE.to_owned(),
+                ty: ty.clone(),
+            },
+            Declaration::Initializer {
+                params: vec![Param {
+                    label: Some(HANDLE.to_owned()),
+                    name: HANDLE.to_owned(),
+                    ty,
+                    inout: false,
+                }],
+                body: vec![Statement::Assign {
+                    target: Expression::SelfValue.member(HANDLE),
+                    value: Expression::name(HANDLE),
+                }],
+            },
+        ],
     }
 }
 

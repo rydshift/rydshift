@@ -348,8 +348,20 @@ code in the parity suite and the vanilla playground.
   A local is a Swift variable where Rust changes it as itself (`assigned.rs`). A binary's root
   file declares the program's `@main` (`entry.rs`), which runs `main` through the runtime's
   `Process` and ends the process by what it gives, as Rust's `Termination` impls do. An inherent
-  impl of a dependency generates only the functions the package reaches of it. It hosts no
-  islands, and a build opted in to them is refused.
+  impl of a dependency generates only the functions the package reaches of it. Its islands are
+  native (`island/`): rustc compiles the crate for the Mac the program is built on as a static
+  library, a library's `<crate>.island.a` beside its root file and a binary's
+  `bin/<name>.island.a`, which holds its library's and its dependencies' island functions too;
+  generated code calls each export through the C ABI. Each crate whose code calls into an
+  island has a C module, `RydshiftIsland_<module>`, in `<crate>.island/` beside its root file
+  (`island/header.rs`: a module map, and a header that binds each export's C name to its
+  Mach-O symbol), which the file imports. A value that is one value of the machine crosses as
+  its C type, and anything more through the byte codec (`island/binding.rs`, `island/wire.rs`,
+  the codec of each struct and enum that crosses its `_islandCodec()`); a type whose values
+  stay in the island is a struct of its `IslandHandle`, whose glue releases it through its drop
+  export. A built island is checked by its archive's symbol table (`island/archive.rs`,
+  `island/check.rs`), and the conformance check links the archive of each program it compiles
+  (`conformance/islands.rs`).
   It reaches Apple's platforms (`host/`): a type of a framework is its path, each file imports the
   frameworks it names, Foundation and `RydshiftApple`, and a framework the build's platform does
   not have is an error where it is named; a call is Swift's own, each operand held in Rust's order
@@ -452,7 +464,12 @@ code in the parity suite and the vanilla playground.
   as Rust's does (`num/float/`): the shortest digits from Swift's own, of two as near the one
   further from zero, and every rounding on the float's exact decimal expansion
   (`Decimal.swift`); its `char/UnicodeTables.swift` is generated beside
-  `mirror/typescript`'s (`pixi run generate:unicode`).
+  `mirror/typescript`'s (`pixi run generate:unicode`). Its `island/` calls an island linked into
+  the program: `Island.call`, `send` and `sendChanging` call an export through the C functions
+  of its crate key's support (`IslandEntries`), flush what waits on standard output first, and
+  throw a panic the island caught as the program's own; `IslandCodecs` is the host's half of
+  `mirror/island/src/wire/`, held to `corpus.txt` (`IslandWireTests`), and a formatter crosses
+  as its options (`Island.formatter`, `Island.formatted`).
 - `mirror/typescript/`: `@rydshift/mirror`, the runtime the generated code
   imports. Published on npm; `pixi run build:mirror` builds its `dist/`. Its float
   functions (`src/num/libm/`) are a port of Rust's `libm`; nothing in it is itself
@@ -658,7 +675,11 @@ code in the parity suite and the vanilla playground.
   natively with overflow checks and translated with `integers = "wrapping"`, which a module
   table, a module attribute and item attributes set back to `checked`: an overflow panics on
   both sides only where its scope is read. Its `bounds` module is translated with `bounds = "unchecked"` by its
-  table, every index in it in range, and one item sets `checked` back.
+  table, every index in it in range, and one item sets `checked` back. `decided/`
+  (`fixtures_decided`) sets decisions a back end declares of its own (TypeScript's `formatting`
+  and `f32`) for a module by its table: a suite names the back end's decisions its settings set
+  (`Suite::decides`), and only a back end that declares them all (`Description::decisions`)
+  builds it, as `bigint/`, `numbers/` and `strings/` are TypeScript's `holding` and `strings`.
   `edition2021/` (`fixtures_edition2021`) is of edition 2021, whose temporaries outlive
   2024's: a block's tail expression's outlive its locals, an `if let` scrutinee's its `else`.
   `dependent/` (`fixtures_dependent`) reaches into `dependency/` and `dependency_base/`, one of
@@ -806,12 +827,16 @@ The runner builds `fixtures` a second time under `holding = "bigint"`, again wit
 conformance description lists (`rydshift_typescript/src/conformance/mod.rs`).
 
 With the opt-in, a library with functions set aside is compiled a second time, by rustc for
-`wasm32-wasip1`, or `wasm32-wasip1-threads` when anything set aside runs threads (an island
-that holds several crates' is compiled for threads when any of theirs is), into `<dir>/<crate>.wasm`; the generated `<dir>/<crate>.island.ts` loads it
-and every module with a binding imports that. The second run is `cargo rustc --lib
---crate-type cdylib -Zbuild-std=std,panic_unwind` with `-C panic=unwind`, through the same
-wrapper: the first build of a target directory compiles the standard library and needs the
-network for its dependencies. An island is always optimized (`opt-level = 3`), the standard
+the target its back end describes (`IslandHost`), or its threaded one when anything set aside
+runs threads (an island that holds several crates' is compiled for threads when any of theirs
+is). For TypeScript that is `wasm32-wasip1`, or `wasm32-wasip1-threads`, into
+`<dir>/<crate>.wasm`; the generated `<dir>/<crate>.island.ts` loads it and every module with a
+binding imports that. Its second run is `cargo rustc --lib --crate-type cdylib
+-Zbuild-std=std,panic_unwind` with `-C panic=unwind`, through the same wrapper: the first
+build of a target directory compiles the standard library and needs the network for its
+dependencies. For Swift it is the host's own target, a static library whose standard library is
+the toolchain's, built only where a profile aborts immediately, as every crate linked with one
+must be. An island is always optimized (`opt-level = 3`), the standard
 library compiled for it too, with the overflow checks and debug assertions of the profile the
 crate was analysed with: run time is worth more than build time. The flag joins `CARGO_ENCODED_RUSTFLAGS` or `RUSTFLAGS` when
 the build has one, and is a `build.rustflags` configuration otherwise. The result is
@@ -834,7 +859,12 @@ the library's exports written into it: a binary's island is the program's. Its r
 claims it (`Island.claim`) before it imports anything else, and a library's loader
 (`Island.load`) takes the claimed island in place of its own, so a program has one copy of
 each static. Every export is named by its crate's key (`rydshift:lib:<crate>:island:<id>`,
-`rydshift:bin:<crate>:outcome`), so a library's and a binary's do not collide.
+`rydshift:bin:<crate>:outcome`), so a library's and a binary's do not collide. A binary whose
+island is a crate type cargo takes only for a library (Swift's static library) is compiled by
+`cargo rustc --bin <name>` with its session told the type and the file
+(`RYDSHIFT_ISLAND_BINARY`, `island/binary.rs`), which compiles that binary's crate as the type
+with `--emit=link=<file>`: its Rust `main` is then a function nothing calls, and the program's
+`@main` runs the translated one.
 
 `rydshift compile` analyses the file in process; when something in it needs an island, it
 writes a package around the file under `RYDSHIFT_COMPILE_DIR` (by default

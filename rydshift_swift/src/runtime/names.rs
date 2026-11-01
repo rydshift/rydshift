@@ -43,6 +43,12 @@ impl Runtime {
             Runtime::DefaultHasher => "DefaultHasher",
             Runtime::DefaultWitness => "DefaultWitness",
             Runtime::DisplayWitness => "DisplayWitness",
+            Runtime::OctalWitness => "OctalWitness",
+            Runtime::LowerHexWitness => "LowerHexWitness",
+            Runtime::UpperHexWitness => "UpperHexWitness",
+            Runtime::BinaryWitness => "BinaryWitness",
+            Runtime::LowerExpWitness => "LowerExpWitness",
+            Runtime::UpperExpWitness => "UpperExpWitness",
             Runtime::DynDebug => "DynDebug",
             Runtime::Elements => "Elements",
             Runtime::EntryDrops => "EntryDrops",
@@ -242,6 +248,13 @@ impl Runtime {
             Runtime::ConstValue => "ConstValue",
             Runtime::GluedIterable => "GluedIterable",
             Runtime::Process => "Process",
+            Runtime::Island => "Island",
+            Runtime::IslandCodec => "IslandCodec",
+            Runtime::IslandCodecs => "IslandCodecs",
+            Runtime::IslandEntries => "IslandEntries",
+            Runtime::IslandHandle => "IslandHandle",
+            Runtime::IslandReader => "IslandReader",
+            Runtime::IslandWriter => "IslandWriter",
         }
     }
 }

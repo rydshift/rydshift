@@ -1,6 +1,7 @@
+//@ backend: typescript
 //@ flags: --islands
-// An island is WebAssembly, where there is no browser: a host binding there would run what it
-// runs in a native build, where there is no platform either. Island code that calls one is an
+// An island is Rust compiled by rustc, which no platform's bindings reach: a host binding there
+// would run what it runs in a native build, where there is no platform either. Island code that calls one is an
 // error where it does; translated code calls the platform as it is.
 
 pub enum Absent {}
@@ -32,7 +33,7 @@ pub fn checksum(bytes: &[u8]) -> u32 {
         sum = sum.wrapping_add(u32::from(unsafe { *start.add(offset) }));
     }
     if let Some(console) = console() {
-        //~^ ERROR rydshift: `checksum` is compiled into the island, where there is no browser, and it calls `console`
+        //~^ ERROR rydshift: `checksum` is compiled into the island, which no platform's bindings reach, and it calls `console`
         console.log("summed");
     }
     sum

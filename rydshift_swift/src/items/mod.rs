@@ -255,8 +255,9 @@ impl<'ir> SwiftCodegen<'ir> {
         member: Member<'ir>,
     ) -> Option<Declaration> {
         let span = self.symbol_span(function.symbol);
-        let Code::Body { params, body } = &function.code else {
-            return self.unsupported(span, "an island function");
+        let (params, body) = match &function.code {
+            Code::Body { params, body } => (params, body),
+            Code::Island(island) => return self.island_binding(function, island, member),
         };
         let Some(rust_name) = self
             .context

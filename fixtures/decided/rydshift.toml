@@ -1,0 +1,10 @@
+# Decisions a back end declares of its own, each set for one module by its table: only a back
+# end that declares them builds the suite.
+
+# Formatting written as template literals, for one module.
+[translation.modules."fixtures_decided::template"]
+formatting = "template"
+
+# An `f32` computed as the `f64` a number is, for one module.
+[translation.modules."fixtures_decided::single"]
+f32 = "f64"

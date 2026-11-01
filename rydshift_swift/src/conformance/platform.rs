@@ -9,6 +9,7 @@ use rydshift_ir::plugin::conformance::{Arguments, CheckReport, required};
 
 use super::SUPPORT;
 use super::check::{Owner, attribute, compiled, owner, swift_files};
+use super::islands::Islands;
 use super::toolchain::printed;
 
 /// The oldest version of iOS, and of Mac Catalyst, the runtime supports.
@@ -186,6 +187,9 @@ pub(super) fn check(arguments: &Arguments, platform: Checked) -> Result<CheckRep
         .join(format!("runtime-{}", platform.name()));
     runtime_modules(root, platform, &sdk, &modules)?;
     let mut report = CheckReport::default();
+    // Each crate's C module, which its code imports its island's functions from: a type-check
+    // reads the declarations alone, and nothing is linked.
+    let islands = Islands::of(out)?;
     // Each dependency's module, which the library is checked against.
     let dependency_modules =
         super::build_directory(out).join(format!("Modules-{}", platform.name()));
@@ -193,6 +197,7 @@ pub(super) fn check(arguments: &Arguments, platform: Checked) -> Result<CheckRep
         .map_err(|error| format!("cannot make {}: {error}", dependency_modules.display()))?;
     for dependency in super::dependencies::dependencies(out, &arguments.packages)? {
         let mut command = swiftc(platform, deployment, &sdk, &modules);
+        islands.include(&mut command);
         command
             .arg("-I")
             .arg(&dependency_modules)
@@ -217,6 +222,7 @@ pub(super) fn check(arguments: &Arguments, platform: Checked) -> Result<CheckRep
         .collect();
     while !library.is_empty() {
         let mut command = swiftc(platform, deployment, &sdk, &modules);
+        islands.include(&mut command);
         command
             .arg("-I")
             .arg(&dependency_modules)

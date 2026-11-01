@@ -14,6 +14,9 @@ pub struct Suite {
     /// The platform whose bindings it calls, which a back end that does not reach it does not
     /// build.
     pub platform: Option<HostPlatform>,
+    /// The decisions of a back end's own its settings set, which a back end that does not
+    /// declare them all does not build.
+    pub decides: &'static [&'static str],
 }
 
 /// What is done with a suite's entries once its modules compile and type-check.
@@ -38,13 +41,15 @@ pub const SUITES: &[Suite] = &[
         directory: "fixtures",
         run: Run::Compared,
         platform: None,
+        decides: &[],
     },
-    // Functions set aside for an island; its `rydshift.toml` opts in to WebAssembly.
+    // Functions set aside for an island; its `rydshift.toml` opts in to islands.
     Suite {
         package: "fixtures_islands",
         directory: "fixtures/islands",
         run: Run::Compared,
         platform: None,
+        decides: &[],
     },
     // Functions that run threads, set aside for an island whose threads share its memory.
     Suite {
@@ -52,6 +57,7 @@ pub const SUITES: &[Suite] = &[
         directory: "fixtures/threads",
         run: Run::Compared,
         platform: None,
+        decides: &[],
     },
     // `isize` and `usize` as bigints, which hold their values past 2^53.
     Suite {
@@ -59,6 +65,7 @@ pub const SUITES: &[Suite] = &[
         directory: "fixtures/bigint",
         run: Run::Compared,
         platform: None,
+        decides: &["holding"],
     },
     // Every integer a number, its operators JavaScript's own, and none of them overflowing.
     Suite {
@@ -66,6 +73,7 @@ pub const SUITES: &[Suite] = &[
         directory: "fixtures/numbers",
         run: Run::Compared,
         platform: None,
+        decides: &["holding"],
     },
     // Text measured in UTF-16 code units, which are Rust's bytes wherever it is ASCII.
     Suite {
@@ -73,6 +81,15 @@ pub const SUITES: &[Suite] = &[
         directory: "fixtures/strings",
         run: Run::Compared,
         platform: None,
+        decides: &["strings"],
+    },
+    // A back end's own decisions, set for a module by its table and for an item by its attribute.
+    Suite {
+        package: "fixtures_decided",
+        directory: "fixtures/decided",
+        run: Run::Compared,
+        platform: None,
+        decides: &["formatting", "f32"],
     },
     // What `[translation]`, its module tables and `#[rydshift_tool::translate(..)]` decide.
     Suite {
@@ -80,6 +97,7 @@ pub const SUITES: &[Suite] = &[
         directory: "fixtures/translation",
         run: Run::Compared,
         platform: None,
+        decides: &[],
     },
     // A profile that aborts on a panic, which the translation follows, an island too.
     Suite {
@@ -87,6 +105,7 @@ pub const SUITES: &[Suite] = &[
         directory: "fixtures/abort",
         run: Run::Binaries,
         platform: None,
+        decides: &[],
     },
     // Compiled without overflow checks, as a release build is.
     Suite {
@@ -94,6 +113,7 @@ pub const SUITES: &[Suite] = &[
         directory: "fixtures/wrapping",
         run: Run::Compared,
         platform: None,
+        decides: &[],
     },
     // Edition 2021, whose temporaries are dropped later than 2024's.
     Suite {
@@ -101,6 +121,7 @@ pub const SUITES: &[Suite] = &[
         directory: "fixtures/edition2021",
         run: Run::Compared,
         platform: None,
+        decides: &[],
     },
     // Reaches into two crates it depends on, one of which depends on the other.
     Suite {
@@ -108,6 +129,7 @@ pub const SUITES: &[Suite] = &[
         directory: "fixtures/dependent",
         run: Run::Compared,
         platform: None,
+        decides: &[],
     },
     // The browser's bindings, in a spread of what a page does with them.
     Suite {
@@ -115,6 +137,7 @@ pub const SUITES: &[Suite] = &[
         directory: "fixtures/browser",
         run: Run::Never,
         platform: Some(HostPlatform::Web),
+        decides: &[],
     },
     // Apple's bindings, as `rydshift::apple` generates them, over what Foundation does on every
     // platform.
@@ -123,6 +146,7 @@ pub const SUITES: &[Suite] = &[
         directory: "fixtures/apple",
         run: Run::Expected,
         platform: Some(HostPlatform::Apple),
+        decides: &[],
     },
     // AppKit's, on the Mac.
     Suite {
@@ -130,6 +154,7 @@ pub const SUITES: &[Suite] = &[
         directory: "fixtures/appkit",
         run: Run::Expected,
         platform: Some(HostPlatform::Apple),
+        decides: &[],
     },
     // SwiftUI's views, over bindings of SwiftUI written by hand.
     Suite {
@@ -137,5 +162,6 @@ pub const SUITES: &[Suite] = &[
         directory: "fixtures/swiftui",
         run: Run::Expected,
         platform: Some(HostPlatform::Apple),
+        decides: &[],
     },
 ];

@@ -1,0 +1,229 @@
+//! The codec of each value that crosses to an island as bytes, as an expression: one of the
+//! runtime's `IslandCodecs` for a value the runtime holds, and for a struct or an enum of the
+//! crate's, its type's `_islandCodec()`, which writes its codec out in place over the codecs of
+//! its fields. A type that holds itself through a box reaches its own codec only as a value is
+//! written or read, so making one never recurses.
+
+mod records;
+
+use std::collections::BTreeSet;
+
+use rydshift_ir::island::home::Scalar;
+use rydshift_ir::item::{Code, Function, Item};
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::symbol::{SpanId, SymbolId};
+use rydshift_ir::types::{ArrayLength, Type};
+
+use crate::SwiftCodegen;
+use crate::runtime::Runtime;
+use crate::runtime::island::{Codec, IslandMember};
+use crate::swift::{Argument, Expression, Statement};
+
+/// The field of a value that stays in an island: the handle it is held by.
+pub(crate) const HANDLE: &str = "_handle";
+
+/// The static function of a type of the crate's that gives its codec.
+const CODEC: &str = "_islandCodec";
+
+/// `IslandCodecs.<codec>`.
+pub(crate) fn codecs(codec: Codec) -> Expression {
+    Runtime::IslandCodecs.value().member(codec.as_str())
+}
+
+/// `&name`: a variable handed to be changed.
+pub(crate) fn inout(name: &str) -> Expression {
+    Expression::Prefix {
+        operator: "&",
+        operand: Box::new(Expression::name(name)),
+    }
+}
+
+/// `try codec.encode(value, &writer)`.
+pub(crate) fn encoded(codec: Expression, value: Expression, writer: &str) -> Statement {
+    Statement::Expression(
+        codec
+            .member(IslandMember::Encode.as_str())
+            .call(vec![value, inout(writer)])
+            .tried(),
+    )
+}
+
+/// `try codec.decode(&reader)`.
+pub(crate) fn decoded(codec: Expression, reader: &str) -> Expression {
+    codec
+        .member(IslandMember::Decode.as_str())
+        .call(vec![inout(reader)])
+        .tried()
+}
+
+impl SwiftCodegen<'_> {
+    /// Reports that a value of `what` crosses to an island where it has no codec.
+    fn uncrossed<T>(&self, span: SpanId, what: &str) -> Option<T> {
+        self.error(
+            span,
+            format!("rydshift: {what} was selected to cross to an island, and has no codec"),
+        );
+        None
+    }
+
+    /// The codec of a value of type `ty`, whose `Value` is the Swift type the back end gives it.
+    pub(crate) fn island_codec(&self, ty: &Type, span: SpanId) -> Option<Expression> {
+        if let Some(scalar) = Scalar::of(ty) {
+            return Some(codecs(Codec::Scalar(scalar)));
+        }
+        let applied = |codec: Codec, parts: &[Type]| -> Option<Expression> {
+            let parts = parts
+                .iter()
+                .map(|part| self.island_codec(part, span))
+                .collect::<Option<Vec<_>>>()?;
+            Some(codecs(codec).call(parts))
+        };
+        match ty {
+            Type::Unit => Some(codecs(Codec::Unit)),
+            Type::Str => Some(codecs(Codec::Text)),
+            Type::Std(StdType::String, _) => Some(codecs(Codec::String)),
+            Type::Std(StdType::FmtError, _) => Some(codecs(Codec::FmtError)),
+            // What is borrowed crosses as what it borrows, which a shared borrow is in Swift.
+            Type::Reference {
+                mutable: false,
+                pointee,
+            } => self.island_codec(pointee, span),
+            Type::Slice(element) => applied(Codec::Slice, std::slice::from_ref(&**element)),
+            Type::Std(StdType::Vec, arguments) => match arguments.first() {
+                Some(element) => applied(Codec::Vec, std::slice::from_ref(element)),
+                None => self.uncrossed(span, "a vector of nothing"),
+            },
+            Type::Std(StdType::Box, arguments) => match arguments.first() {
+                Some(inner) => applied(Codec::Box, std::slice::from_ref(inner)),
+                None => self.uncrossed(span, "a box of nothing"),
+            },
+            Type::Std(StdType::Option, arguments) => match arguments.first() {
+                Some(payload) => applied(Codec::Option, std::slice::from_ref(payload)),
+                None => self.uncrossed(span, "an option of nothing"),
+            },
+            Type::Std(StdType::Result, arguments) => match arguments.as_slice() {
+                [_, _] => applied(Codec::Result, arguments),
+                _ => self.uncrossed(span, "a result of other than two types"),
+            },
+            Type::Array {
+                element,
+                length: ArrayLength::Constant(length),
+            } => match usize::try_from(*length) {
+                Ok(length) => Some(codecs(Codec::Array).call_with(vec![
+                    Argument::unlabelled(self.island_codec(element, span)?),
+                    Argument {
+                        label: Some("length".to_owned()),
+                        value: Expression::index(length),
+                    },
+                ])),
+                Err(_) => self.uncrossed(span, "an array longer than memory"),
+            },
+            Type::Tuple(fields) => match fields.as_slice() {
+                [] => Some(codecs(Codec::Unit)),
+                [_] => applied(Codec::Tuple1, fields),
+                _ => applied(Codec::Tuple, fields),
+            },
+            Type::Adt(symbol, arguments)
+                if arguments.is_empty() && symbol.krate == self.context.krate.key =>
+            {
+                Some(
+                    Expression::TypeName(self.swift_type(ty, Some(span))?)
+                        .member(CODEC)
+                        .call(Vec::new()),
+                )
+            }
+            Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Reference { mutable: true, .. }
+            | Type::Array {
+                length: ArrayLength::Parameter(_),
+                ..
+            }
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Adt(_, _)
+            | Type::Std(_, _)
+            | Type::Host(_) => self.uncrossed(span, "a value of a type with no bytes to cross as"),
+        }
+    }
+
+    /// Whether values of `symbol`, a type of the crate's, cross to its island as bytes: the
+    /// signature of an island function of the crate names it, or a field of a type that does.
+    fn crosses(&self, symbol: SymbolId) -> bool {
+        let mut found = BTreeSet::new();
+        let mut signature = |function: &Function| {
+            if let Code::Island(island) = &function.code {
+                for param in &island.params {
+                    self.crossing_types(&param.ty, &mut found);
+                }
+                self.crossing_types(&function.output, &mut found);
+            }
+        };
+        for item in self
+            .context
+            .krate
+            .modules
+            .iter()
+            .flat_map(|module| &module.items)
+        {
+            match item {
+                Item::Function(function) => signature(function),
+                Item::Impl(implementation) => {
+                    implementation.functions.iter().for_each(&mut signature);
+                }
+                Item::Trait(trait_item) => trait_item
+                    .methods
+                    .iter()
+                    .filter_map(|method| method.default.as_ref())
+                    .for_each(&mut signature),
+                Item::Adt(_) | Item::TypeAlias(_) | Item::Constant(_) => {}
+            }
+        }
+        found.contains(&symbol)
+    }
+
+    /// Adds to `found` each type of the crate's a value of `ty` is made of.
+    fn crossing_types(&self, ty: &Type, found: &mut BTreeSet<SymbolId>) {
+        match ty {
+            Type::Adt(symbol, arguments) => {
+                for argument in arguments {
+                    self.crossing_types(argument, found);
+                }
+                if found.insert(*symbol)
+                    && let Some(fields) =
+                        self.context.index.adt(*symbol).and_then(|adt| adt.fields())
+                {
+                    for field in fields.variants.iter().flat_map(|variant| &variant.fields) {
+                        self.crossing_types(&field.ty, found);
+                    }
+                }
+            }
+            Type::Reference { pointee, .. } => self.crossing_types(pointee, found),
+            Type::Array { element, .. } | Type::Slice(element) => {
+                self.crossing_types(element, found);
+            }
+            Type::Tuple(parts) | Type::Std(_, parts) => {
+                for part in parts {
+                    self.crossing_types(part, found);
+                }
+            }
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Host(_) => {}
+        }
+    }
+}
