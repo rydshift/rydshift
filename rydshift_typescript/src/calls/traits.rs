@@ -342,6 +342,7 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::Atomic
         | StdType::AtomicOrdering
         | StdType::IoError
+        | StdType::AccessError
         | StdType::PanicHookInfo
         | StdType::PanicLocation => return None,
     })

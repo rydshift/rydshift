@@ -296,6 +296,7 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::Atomic
         | StdType::AtomicOrdering
         | StdType::IoError
+        | StdType::AccessError
         | StdType::PanicHookInfo
         | StdType::PanicLocation => None,
     }

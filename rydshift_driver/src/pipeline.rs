@@ -17,7 +17,7 @@ use std::path::PathBuf;
 use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::TyCtxt;
 use rustc_span::ErrorGuaranteed;
-use rydshift_ir::backend::{Capabilities, Codegen, Diagnostics, Items, OutputFile};
+use rydshift_ir::backend::{Capabilities, Codegen, Diagnostics, IslandMemory, Items, OutputFile};
 use rydshift_ir::island::classification::{Classification, Hosting};
 use rydshift_ir::island::home::{IslandHome, has_island_functions, reaches_island_functions};
 use rydshift_ir::island::manifest::{IslandBuild, Manifest, Unit};
@@ -105,8 +105,9 @@ impl<'tcx> Analyzed<'tcx> {
 
     /// Names every item and finds what each needs that an output language may not express.
     /// Nothing is resolved yet.
-    /// What `forced` names is set aside whatever it needs.
-    pub fn classify(self, forced: &Forced) -> Classified<'tcx> {
+    /// What `forced` names is set aside whatever it needs. `memory` is whether the build's
+    /// islands share the program's memory, where it has them.
+    pub fn classify(self, forced: &Forced, memory: Option<IslandMemory>) -> Classified<'tcx> {
         let (resolver, modules) = declare_crate(
             self.tcx,
             self.linked,
@@ -114,7 +115,7 @@ impl<'tcx> Analyzed<'tcx> {
             self.absent,
             self.translation,
         );
-        let classification = classify(&resolver, &modules, forced);
+        let classification = classify(&resolver, &modules, forced, memory);
         Classified {
             resolver,
             modules,

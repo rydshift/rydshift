@@ -35,6 +35,7 @@ impl StdType {
             "std::thread::thread::Thread" => Self::Thread,
             "std::thread::id::ThreadId" => Self::ThreadId,
             "std::thread::local::LocalKey" => Self::LocalKey,
+            "std::thread::local::AccessError" => Self::AccessError,
             "std::sync::poison::condvar::Condvar" => Self::Condvar,
             "std::sync::WaitTimeoutResult" => Self::WaitTimeoutResult,
             "std::sync::barrier::Barrier" => Self::Barrier,

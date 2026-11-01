@@ -1,15 +1,17 @@
 //! The function generated for an island function: it hands its arguments to the export of the
 //! island it is reached through, which the crate's C module declares, and gives back what the
 //! export answers. A value that is one value of the machine crosses as itself, as the C type
-//! Swift imports as its type; anything more crosses as bytes, each value written and read by the
-//! codec of its type (`wire.rs`). What crosses into the island is the island's: the binding
-//! drops none of its parameters.
+//! Swift imports as its type, and a slice of them or text as where its elements are and how many
+//! (`slices.rs`); anything more crosses as bytes, each value written and read by the codec of its
+//! type (`wire.rs`). What crosses into the island is the island's: the binding drops none of its
+//! parameters.
 
 mod lent;
+mod slices;
 
 use std::collections::BTreeSet;
 
-use rydshift_ir::island::home::{Convention, Island, Scalar};
+use rydshift_ir::island::home::{Convention, DirectParam, Island, Scalar};
 use rydshift_ir::island::shim::entry_exports;
 use rydshift_ir::item::Function;
 use rydshift_ir::symbol::SpanId;
@@ -26,6 +28,8 @@ use crate::swift::{
     Argument, Declaration, Expression, Function as SwiftFunction, Literal, Param, Statement,
     Type as SwiftType,
 };
+use crate::types::{float, integer};
+use slices::{MUTABLE_POINTER, SHARED_POINTER};
 
 /// The names a binding declares, each declared once.
 #[derive(Default)]
@@ -55,22 +59,37 @@ fn param_name(name: &str, index: usize) -> String {
     }
 }
 
-/// A closure of no parameters that calls the export `export` with `arguments`, giving what it
-/// gives, of the Swift type `given`.
-fn export_call(export: &str, arguments: Vec<Expression>, given: SwiftType) -> Expression {
-    let called = Expression::Name(c_function(export)).call(arguments);
+/// A closure of `params` that makes `called` and gives what it gives, of the Swift type `given`.
+fn closure_of(
+    params: Vec<(String, SwiftType)>,
+    called: Expression,
+    given: SwiftType,
+) -> Expression {
     let body = if given == SwiftType::unit() {
         Statement::Expression(called)
     } else {
         Statement::Return(Some(called))
     };
     Expression::Closure {
-        params: Vec::new(),
+        params,
         throws: None,
         output: given,
         body: vec![body],
     }
 }
+
+/// A closure of no parameters that calls the export `export` of a call in bytes, which takes and
+/// gives nothing.
+fn export_call(export: &str) -> Expression {
+    closure_of(
+        Vec::new(),
+        Expression::Name(c_function(export)).call(Vec::new()),
+        SwiftType::unit(),
+    )
+}
+
+/// The error of a value selected to cross as itself that cannot.
+const NOT_DIRECT: &str = "rydshift: a value that is not one value of the machine was selected to cross to an island as one";
 
 /// `Island.<member>`.
 fn island_member(member: IslandMember) -> Expression {
@@ -187,29 +206,34 @@ impl SwiftCodegen<'_> {
     /// gives it, but for a `char`, which crosses as its scalar value.
     fn direct_type(&self, ty: &Type, place: SpanId) -> Option<SwiftType> {
         match Scalar::of(ty) {
-            Some(Scalar::Char) => Some(SwiftType::named("Swift", &["UInt32"])),
-            Some(Scalar::Int(IntType::I128 | IntType::U128)) => {
+            Some(scalar) => self.scalar_type(scalar, place),
+            None => {
+                self.error(place, NOT_DIRECT);
+                None
+            }
+        }
+    }
+
+    /// The Swift type a value of the machine crosses as, which Swift imports its C type as.
+    fn scalar_type(&self, scalar: Scalar, place: SpanId) -> Option<SwiftType> {
+        match scalar {
+            Scalar::Bool => Some(SwiftType::named("Swift", &["Bool"])),
+            Scalar::Char => Some(SwiftType::named("Swift", &["UInt32"])),
+            Scalar::Int(IntType::I128 | IntType::U128) => {
                 self.error(
                     place,
                     "rydshift: a 128-bit integer was selected to cross to an island as one value of the machine",
                 );
                 None
             }
-            Some(Scalar::Bool | Scalar::Int(_) | Scalar::Float(_)) => {
-                self.swift_type(ty, Some(place))
-            }
-            None => {
-                self.error(
-                    place,
-                    "rydshift: a value that is not one value of the machine was selected to cross to an island as one",
-                );
-                None
-            }
+            Scalar::Int(int) => Some(integer(int)),
+            Scalar::Float(float_type) => Some(float(float_type)),
         }
     }
 
     /// A call whose values each cross as themselves: `Island.call` runs the export and gives
-    /// what it gave, once the island says it returned.
+    /// what it gave, once the island says it returned. A slice is lent around the export's call,
+    /// each by a closure handed where its elements are, the first outermost.
     fn direct_call(
         &self,
         function: &Function,
@@ -219,24 +243,64 @@ impl SwiftCodegen<'_> {
         place: SpanId,
     ) -> Option<Vec<Statement>> {
         let mut values = Vec::new();
+        let mut lent = Vec::new();
         for (ty, name) in arguments {
-            self.direct_type(ty, place)?;
-            let value = Expression::name(name);
-            values.push(if Scalar::of(ty) == Some(Scalar::Char) {
-                value.member("value")
-            } else {
-                value
-            });
+            let Some(param) = DirectParam::of(ty) else {
+                self.error(place, NOT_DIRECT);
+                return None;
+            };
+            let (member, pointer, element) = match param {
+                DirectParam::Scalar(scalar) => {
+                    self.scalar_type(scalar, place)?;
+                    let value = Expression::name(name);
+                    values.push(if scalar == Scalar::Char {
+                        value.member("value")
+                    } else {
+                        value
+                    });
+                    continue;
+                }
+                DirectParam::Slice(Scalar::Char) => {
+                    (IslandMember::LendChars, SHARED_POINTER, Scalar::Char)
+                }
+                DirectParam::Slice(element) => (IslandMember::LendSlice, SHARED_POINTER, element),
+                DirectParam::SliceMut(Scalar::Char) => {
+                    (IslandMember::LendMutChars, MUTABLE_POINTER, Scalar::Char)
+                }
+                DirectParam::SliceMut(element) => {
+                    (IslandMember::LendMutSlice, MUTABLE_POINTER, element)
+                }
+                DirectParam::Text => (
+                    IslandMember::LendText,
+                    SHARED_POINTER,
+                    Scalar::Int(IntType::U8),
+                ),
+            };
+            let lending = self.lent_slice(
+                member,
+                pointer,
+                element,
+                Expression::name(name),
+                names,
+                place,
+            )?;
+            values.push(Expression::name(&lending.start));
+            values.push(Expression::name(&lending.length));
+            lent.push(lending);
         }
         let given = if function.output == Type::Unit {
             SwiftType::unit()
         } else {
             self.direct_type(&function.output, place)?
         };
+        let called = lent.into_iter().rev().fold(
+            Expression::Name(c_function(&island.export)).call(values),
+            |called, lending| lending.around(called, given.clone()),
+        );
         let called = island_member(IslandMember::Call)
             .call(vec![
                 self.island_entries(),
-                export_call(&island.export, values, given),
+                closure_of(Vec::new(), called, given),
             ])
             .tried();
         if function.output == Type::Unit {
@@ -309,7 +373,7 @@ impl SwiftCodegen<'_> {
             }
         }];
         body.extend(written);
-        let export = export_call(&island.export, Vec::new(), SwiftType::unit());
+        let export = export_call(&island.export);
         let mut sent = vec![self.island_entries(), Expression::name(&writer), export];
         let send = if written_back.is_empty() {
             IslandMember::Send

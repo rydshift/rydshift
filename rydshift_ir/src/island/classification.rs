@@ -5,7 +5,7 @@ use std::fmt;
 use std::path::PathBuf;
 
 use super::manifest::{ForeignImport, LayoutFact, Position, Unit};
-use crate::island::home::{Convention, Scalar};
+use crate::island::home::{Convention, DirectParam, Scalar};
 use crate::need::NeedSite;
 use crate::symbol::{ModuleId, SpanId, SymbolId};
 use crate::translation::Panics;
@@ -134,9 +134,10 @@ pub struct Candidate {
 /// How the values of a function cross to an island and back.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub enum Crossing {
-    /// Each is one value of the machine: the export takes and gives them as they are.
+    /// Each is one value of the machine, or, where the island shares the program's memory, a
+    /// slice of them or text it borrows: the export takes and gives them as they are.
     Direct {
-        params: Vec<Scalar>,
+        params: Vec<DirectParam>,
         output: Option<Scalar>,
     },
     /// The arguments are bytes the export reads, and so is its answer. Each parameter is

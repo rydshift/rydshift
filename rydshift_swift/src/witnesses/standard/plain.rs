@@ -104,7 +104,19 @@ impl Plain {
             (StdType::Discriminant, Plain::Discriminant),
             (StdType::Poll, Plain::Poll),
             (StdType::ExitCode, Plain::Error(Runtime::ExitCode)),
-            (StdType::ThreadId, library(Runtime::ThreadId, copied)),
+            (
+                StdType::ThreadId,
+                library(
+                    Runtime::ThreadId,
+                    &[
+                        DEBUG,
+                        Witnessed::Clone,
+                        Witnessed::Copy,
+                        Witnessed::PartialEq,
+                        Witnessed::Hash,
+                    ],
+                ),
+            ),
             (
                 StdType::Thread,
                 library(Runtime::RustThread, &[DEBUG, Witnessed::Clone]),
@@ -153,6 +165,10 @@ impl Plain {
             (
                 StdType::IoError,
                 library(Runtime::IoError, &[DEBUG, DISPLAY]),
+            ),
+            (
+                StdType::AccessError,
+                library(Runtime::AccessError, &[DEBUG, DISPLAY]),
             ),
         ]
         .into_iter()

@@ -375,9 +375,12 @@ code in the parity suite and the vanilla playground.
   island has a C module, `RydshiftIsland_<module>`, in `<crate>.island/` beside its root file
   (`island/header.rs`: a module map, and a header that binds each export's C name to its
   Mach-O symbol), which the file imports. A value that is one value of the machine crosses as
-  its C type, and anything more through the byte codec (`island/binding.rs`, `island/wire.rs`,
-  the codec of each struct and enum that crosses its `_islandCodec()`); a type whose values
-  stay in the island is a struct of its `IslandHandle`, whose glue releases it through its drop
+  its C type, and a slice of them or a `&str`, where every value of the function crosses as
+  itself, as where its elements start and how many there are: the island borrows them where the
+  program holds them, and changes a `&mut [T]`'s in place (`island/binding/slices.rs`, the
+  runtime's `Island.lendSlice` and its kin). Anything more crosses through the byte codec
+  (`island/binding.rs`, `island/wire.rs`, the codec of each struct and enum that crosses its
+  `_islandCodec()`); a type whose values stay in the island is a struct of its `IslandHandle`, whose glue releases it through its drop
   export. A built island is checked by its archive's symbol table (`island/archive.rs`,
   `island/check.rs`), and the conformance check links the archive of each program it compiles
   (`conformance/islands.rs`).
@@ -498,7 +501,10 @@ code in the parity suite and the vanilla playground.
   `mirror/typescript`'s (`pixi run generate:unicode`). Its `island/` calls an island linked into
   the program: `Island.call`, `send` and `sendChanging` call an export through the C functions
   of its crate key's support (`IslandEntries`), flush what waits on standard output first, and
-  throw a panic the island caught as the program's own; `IslandCodecs` is the host's half of
+  throw a panic the island caught as the program's own; `Island.lendSlice` and its kin
+  (`IslandSlices.swift`) hand an export where a slice's elements are, a `MutSlice`'s those of what
+  holds them in a program of one thread and otherwise a copy written back under their lock;
+  `IslandCodecs` is the host's half of
   `mirror/island/src/wire/`, held to `corpus.txt` (`IslandWireTests`), and a formatter crosses
   as its options (`Island.formatter`, `Island.formatted`).
 - `mirror/typescript/`: `@rydshift/mirror`, the runtime the generated code
@@ -1097,14 +1103,20 @@ pixi run npm run test:e2e   # build, then the browser spec
   through an export when it is a function of a module or a method of an impl, not generic,
   not `async`, in a module that is source the export can be written into, and takes and
   gives values that cross. One value of the machine each way crosses as itself (`bool`,
-  `char`, integers to 64 bits, floats). Otherwise everything crosses as bytes: those, 128-bit
-  integers, `String`, `Vec`, arrays, tuples to eight fields, `Option`, `Result`, `Box`, and
+  `char`, integers to 64 bits, floats). Where the island shares the program's memory
+  (`IslandHost::memory`: the Swift back end's, linked into the program), a `&[T]` or `&mut [T]`
+  of those but 128-bit integers, and a `&str`, cross as where their elements start and how many
+  there are, in a function all of whose values cross as themselves: the export borrows the
+  program's own elements (`shim.rs`), and what it changes is changed in place, also before a
+  panic. A WebAssembly island has a memory of its own, so a slice crosses to it as bytes, and so
+  does every value of a function that has any other. Otherwise everything crosses as bytes:
+  those, 128-bit integers, `String`, `Vec`, arrays, tuples to eight fields, `Option`, `Result`, `Box`, and
   a struct or an enum of the crate that is not generic, has no destructor and is made of
   the same. A parameter may borrow: `&T`, `&str`, `&[T]`, and those under options and
   tuples; the export holds what is borrowed and lends it for the call, so a borrow for
   `'static` does not cross. A parameter may be
-  `&mut T` or `&mut [T]` itself: what it borrows is written back when the call ends, also
-  when it ends in a panic, and read into the place that was lent before the panic goes on
+  `&mut T` or `&mut [T]` itself: crossing as bytes, what it borrows is written back when the
+  call ends, also when it ends in a panic, and read into the place that was lent before the panic goes on
   (`Island.sendChanging`). A struct, an enum or a union with a need of its own keeps its
   values in the island when it is not `Copy`, not generic and declared in a module: the
   generated code holds each by a handle (`Representation::Opaque`, `Island.handle`), and the

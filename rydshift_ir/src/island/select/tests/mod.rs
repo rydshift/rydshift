@@ -5,12 +5,13 @@ use std::path::PathBuf;
 
 use super::{Export, Rejection, select};
 use crate::backend::{
-    Capabilities, CrateType, IslandArtifact, IslandHost, IslandSupport, IslandTarget, OptInHint,
+    Capabilities, CrateType, IslandArtifact, IslandHost, IslandMemory, IslandSupport, IslandTarget,
+    OptInHint,
 };
 use crate::island::classification::{
     Candidate, Classification, Crossing, Home, Hosting, ItemNeeds, Owner, Place, Safety, Session,
 };
-use crate::island::home::{Convention, Scalar};
+use crate::island::home::{Convention, DirectParam, Scalar};
 use crate::island::manifest::{Position, Unit};
 use crate::need::{Need, NeedSite};
 use crate::symbol::{CrateKey, ModuleId, SpanId, Symbol, SymbolId, SymbolTable};
@@ -135,6 +136,7 @@ pub(super) fn enabled() -> Capabilities {
         islands: IslandSupport::Enabled(Box::new(IslandHost {
             target: target("wasm32-wasip1"),
             threaded: target("wasm32-wasip1-threads"),
+            memory: IslandMemory::Apart,
         })),
     }
 }
@@ -211,7 +213,7 @@ pub(super) fn ids(ids: &[usize]) -> BTreeSet<SymbolId> {
 /// A function of one scalar that gives a `bool`, each crossing as itself.
 pub(super) fn takes(scalar: Scalar) -> Crossing {
     Crossing::Direct {
-        params: vec![scalar],
+        params: vec![DirectParam::Scalar(scalar)],
         output: Some(Scalar::Bool),
     }
 }

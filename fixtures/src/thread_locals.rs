@@ -35,6 +35,9 @@ pub fn main() {
     println!("after update {}", COUNTER.get());
     println!("take gave {}", COUNTER.take());
     println!("after take {}", COUNTER.get());
+    let tried: Result<u32, std::thread::AccessError> =
+        COUNTER.try_with(|counter| counter.get() + 1);
+    println!("try_with gave {tried:?}");
     let doubled = COUNTER.with(|counter| {
         counter.set(counter.get() + 4);
         counter.get() * 2

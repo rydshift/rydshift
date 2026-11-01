@@ -384,6 +384,7 @@ impl Type {
             | StdType::Atomic
             | StdType::AtomicOrdering
             | StdType::IoError
+            | StdType::AccessError
             | StdType::PanicHookInfo
             | StdType::PanicLocation => 0,
         };

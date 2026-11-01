@@ -29,6 +29,16 @@ pub(crate) enum IslandMember {
     SendChanging,
     /// `Island.release`: the drop of a value that stays in the island.
     Release,
+    /// `Island.lendSlice`: a `&[T]` lent as where its elements are, which the island shares.
+    LendSlice,
+    /// `Island.lendChars`: a `&[char]`, its elements as their scalar values.
+    LendChars,
+    /// `Island.lendText`: a `&str`, as where its bytes are.
+    LendText,
+    /// `Island.lendMutSlice`: a `&mut [T]`, which the island changes in place.
+    LendMutSlice,
+    /// `Island.lendMutChars`: a `&mut [char]`, the same.
+    LendMutChars,
     /// `Island.formatter`: the codec of a formatter lent to the island.
     Formatter,
     /// `Island.formatted`: what the island wrote to the formatter it was lent.
@@ -49,6 +59,11 @@ impl IslandMember {
             IslandMember::Send => "send",
             IslandMember::SendChanging => "sendChanging",
             IslandMember::Release => "release",
+            IslandMember::LendSlice => "lendSlice",
+            IslandMember::LendChars => "lendChars",
+            IslandMember::LendText => "lendText",
+            IslandMember::LendMutSlice => "lendMutSlice",
+            IslandMember::LendMutChars => "lendMutChars",
             IslandMember::Formatter => "formatter",
             IslandMember::Formatted => "formatted",
             IslandMember::Encode => "encode",

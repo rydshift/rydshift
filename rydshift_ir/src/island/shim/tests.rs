@@ -9,7 +9,7 @@ use super::{
 use crate::island::classification::{
     Access, Crossing, Fields, Given, Home, Lend, Place, Record, RecordShape, Safety,
 };
-use crate::island::home::Scalar;
+use crate::island::home::{DirectParam, Scalar};
 use crate::island::manifest::Position;
 use crate::types::{FloatType, IntType};
 
@@ -58,7 +58,10 @@ fn export(name: &str, crossing: &Crossing, home: &Home) -> String {
 #[test]
 fn an_export_runs_its_function_guarded_and_names_it_through_the_module_above() {
     let crossing = Crossing::Direct {
-        params: vec![Scalar::Int(IntType::U8), Scalar::Float(FloatType::F64)],
+        params: vec![
+            DirectParam::Scalar(Scalar::Int(IntType::U8)),
+            DirectParam::Scalar(Scalar::Float(FloatType::F64)),
+        ],
         output: Some(Scalar::Bool),
     };
     assert_eq!(
@@ -78,7 +81,7 @@ fn a_function_that_returns_nothing_and_an_unsafe_one() {
         output: None,
     };
     let letter = Crossing::Direct {
-        params: vec![Scalar::Char],
+        params: vec![DirectParam::Scalar(Scalar::Char)],
         output: None,
     };
     let pulse = home("super::pulse", Safety::Safe);
@@ -100,6 +103,34 @@ fn a_function_that_returns_nothing_and_an_unsafe_one() {
     assert_eq!(
         exports_module(&functions, &[], &[]),
         "mod __rydshift_exports { use super::*; #[unsafe(export_name = \"__rydshift_island_1\")] pub extern \"C\" fn island_1() { crate::__rydshift_support::guarded(|| super::pulse()) } #[unsafe(export_name = \"__rydshift_island_2\")] pub extern \"C\" fn island_2(argument0: char) { crate::__rydshift_support::guarded(|| unsafe { super::r#match(argument0) }) } }"
+    );
+}
+
+#[test]
+fn a_slice_is_taken_as_where_its_elements_start_and_how_many_there_are() {
+    let crossing = Crossing::Direct {
+        params: vec![
+            DirectParam::Slice(Scalar::Int(IntType::U8)),
+            DirectParam::Scalar(Scalar::Char),
+            DirectParam::SliceMut(Scalar::Char),
+            DirectParam::Text,
+        ],
+        output: Some(Scalar::Int(IntType::Usize)),
+    };
+    let held = "each a value of its type laid out as Rust lays it out";
+    assert_eq!(
+        export(
+            "__rydshift_island_5",
+            &crossing,
+            &home("super::measure", Safety::Unsafe)
+        ),
+        format!(
+            "mod __rydshift_exports {{ use super::*; #[unsafe(export_name = \"__rydshift_island_5\")] pub extern \"C\" fn island_5(argument0_start: *const u8, argument0_length: usize, argument1: char, argument2_start: *mut char, argument2_length: usize, argument3_start: *const u8, argument3_length: usize) -> usize {{ crate::__rydshift_support::guarded(|| {{ \
+             let argument0: &[u8] = if argument0_length == 0 {{ ::core::default::Default::default() }} else {{ /* SAFETY: the host hands where argument0_length elements it holds start, {held}, and changes none of them until the call returns. */ unsafe {{ ::core::slice::from_raw_parts(argument0_start, argument0_length) }} }}; \
+             let argument2: &mut [char] = if argument2_length == 0 {{ ::core::default::Default::default() }} else {{ /* SAFETY: the host hands where argument2_length elements it holds start, {held}, and reaches none of them otherwise until the call returns. */ unsafe {{ ::core::slice::from_raw_parts_mut(argument2_start, argument2_length) }} }}; \
+             let argument3: &str = if argument3_length == 0 {{ ::core::default::Default::default() }} else {{ /* SAFETY: the host hands where the argument3_length bytes of its text start, which are UTF-8 as its text is by construction, and changes none of them until the call returns. */ unsafe {{ ::core::str::from_utf8_unchecked(::core::slice::from_raw_parts(argument3_start, argument3_length)) }} }}; \
+             unsafe {{ super::measure(argument0, argument1, argument2, argument3) }} }}) }} }}"
+        )
     );
 }
 

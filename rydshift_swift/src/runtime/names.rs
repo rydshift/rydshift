@@ -279,6 +279,7 @@ impl Runtime {
             Runtime::RustAtomic => "RustAtomic",
             Runtime::AtomicOrdering => "AtomicOrdering",
             Runtime::IoError => "IoError",
+            Runtime::AccessError => "AccessError",
         }
     }
 }

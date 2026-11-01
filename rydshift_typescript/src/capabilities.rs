@@ -3,7 +3,8 @@
 use std::collections::BTreeSet;
 
 use rydshift_ir::backend::{
-    Capabilities, CrateType, IslandArtifact, IslandHost, IslandSupport, IslandTarget, OptInHint,
+    Capabilities, CrateType, IslandArtifact, IslandHost, IslandMemory, IslandSupport, IslandTarget,
+    OptInHint,
 };
 use rydshift_ir::host::HostPlatform;
 use rydshift_ir::plugin::{IR_VERSION, Islands};
@@ -30,6 +31,8 @@ pub(super) fn capabilities(islands: Islands) -> Capabilities {
                 target: wasm_target("wasm32-wasip1"),
                 // The same, with atomics and a memory every thread shares.
                 threaded: wasm_target("wasm32-wasip1-threads"),
+                // A WebAssembly module has a memory of its own, which values are copied into.
+                memory: IslandMemory::Apart,
             })),
             Islands::Disabled => IslandSupport::OptIn(OptInHint {
                 error: "rydshift: Rust code too complex to compile without wasm ({need}): opt in to wasm, or simplify the code or its dependencies".to_owned(),

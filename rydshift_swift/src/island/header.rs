@@ -4,7 +4,7 @@
 
 use rydshift_ir::adt::{Opaque, Representation};
 use rydshift_ir::backend::OutputFile;
-use rydshift_ir::island::home::{Convention, Island, IslandHome, Scalar};
+use rydshift_ir::island::home::{Convention, DirectParam, Island, IslandHome, Scalar};
 use rydshift_ir::island::manifest::{Unit, crate_key, export_name};
 use rydshift_ir::item::{Code, Function, Item};
 use rydshift_ir::types::{FloatType, IntType, Type};
@@ -140,7 +140,7 @@ fn island_declaration(island: &Island, output: &Type) -> Result<String, String> 
                 .params
                 .iter()
                 .enumerate()
-                .map(|(index, param)| Ok(format!("{} argument{index}", direct_type(&param.ty)?)))
+                .map(|(index, param)| direct_param(index, &param.ty))
                 .collect::<Result<Vec<String>, String>>()?;
             let given = match output {
                 Type::Unit => "void",
@@ -156,6 +156,23 @@ fn island_declaration(island: &Island, output: &Type) -> Result<String, String> 
     }
 }
 
+/// The C parameters of the parameter at `index` of a direct export, of type `ty`: a slice is
+/// where its elements start, which a host may leave null for none, and how many there are.
+fn direct_param(index: usize, ty: &Type) -> Result<String, String> {
+    let slice = |constant: &str, element: &str| {
+        format!(
+            "{constant}{element} *_Nullable argument{index}_start, uintptr_t argument{index}_length"
+        )
+    };
+    match DirectParam::of(ty) {
+        Some(DirectParam::Scalar(scalar)) => Ok(format!("{} argument{index}", c_type(scalar)?)),
+        Some(DirectParam::Slice(scalar)) => Ok(slice("const ", c_type(scalar)?)),
+        Some(DirectParam::SliceMut(scalar)) => Ok(slice("", c_type(scalar)?)),
+        Some(DirectParam::Text) => Ok(slice("const ", "uint8_t")),
+        None => Err(not_direct()),
+    }
+}
+
 /// A C function bound to the symbol of `export`.
 fn declaration(output: &str, export: &str, params: &str) -> String {
     format!(
@@ -165,15 +182,21 @@ fn declaration(output: &str, export: &str, params: &str) -> String {
     )
 }
 
+/// The error of a value selected to cross as itself that cannot.
+fn not_direct() -> String {
+    "rydshift: a value that is not one value of the machine was selected to cross to an island as one"
+        .to_owned()
+}
+
 /// The C type a value of `ty` crosses as when it is one value of the machine, which Swift
 /// imports as the type the back end gives `ty`.
 fn direct_type(ty: &Type) -> Result<&'static str, String> {
-    let Some(scalar) = Scalar::of(ty) else {
-        return Err(
-            "rydshift: a value that is not one value of the machine was selected to cross to an island as one"
-                .to_owned(),
-        );
-    };
+    c_type(Scalar::of(ty).ok_or_else(not_direct)?)
+}
+
+/// The C type of a value of the machine, or of each element of a slice of them: a `char` is its
+/// scalar value, as Rust holds it.
+fn c_type(scalar: Scalar) -> Result<&'static str, String> {
     Ok(match scalar {
         Scalar::Bool => "bool",
         Scalar::Char => "uint32_t",
@@ -248,6 +271,48 @@ mod tests {
             island_declaration(&nothing, &Type::Unit),
             Ok(
                 "void rydshift_lib_c_island_3(void) __asm__(\"_rydshift:lib:c:island:3\");"
+                    .to_owned()
+            )
+        );
+    }
+
+    #[test]
+    fn a_slice_is_where_its_elements_start_and_how_many_there_are() {
+        let param = |name: &str, ty: Type| IslandParam {
+            name: name.to_owned(),
+            ty,
+        };
+        let island = Island {
+            export: "rydshift:lib:c:island:4".to_owned(),
+            convention: Convention::Direct,
+            params: vec![
+                param(
+                    "bytes",
+                    Type::Reference {
+                        mutable: false,
+                        pointee: Box::new(Type::Slice(Box::new(Type::Int(IntType::U8)))),
+                    },
+                ),
+                param(
+                    "letters",
+                    Type::Reference {
+                        mutable: true,
+                        pointee: Box::new(Type::Slice(Box::new(Type::Char))),
+                    },
+                ),
+                param(
+                    "text",
+                    Type::Reference {
+                        mutable: false,
+                        pointee: Box::new(Type::Str),
+                    },
+                ),
+            ],
+        };
+        assert_eq!(
+            island_declaration(&island, &Type::Bool),
+            Ok(
+                "bool rydshift_lib_c_island_4(const uint8_t *_Nullable argument0_start, uintptr_t argument0_length, uint32_t *_Nullable argument1_start, uintptr_t argument1_length, const uint8_t *_Nullable argument2_start, uintptr_t argument2_length) __asm__(\"_rydshift:lib:c:island:4\");"
                     .to_owned()
             )
         );

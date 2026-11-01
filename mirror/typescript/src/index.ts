@@ -171,7 +171,7 @@ export {
 	RwLockWriteGuard,
 	TryLockError,
 } from "./sync/index.ts";
-export { LocalKey, Thread } from "./thread/index.ts";
+export { AccessError, LocalKey, Thread } from "./thread/index.ts";
 
 export { Context, Future, Poll, Waker } from "./future/index.ts";
 export { Browser, host } from "./browser/index.ts";

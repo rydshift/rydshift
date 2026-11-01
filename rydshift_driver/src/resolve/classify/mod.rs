@@ -16,6 +16,7 @@ use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{LOCAL_CRATE, LocalDefId};
 use rustc_middle::ty::{Ty, TypingEnv};
 use rustc_span::Span;
+use rydshift_ir::backend::IslandMemory;
 use rydshift_ir::island::classification::{
     Classification, ItemNeeds, Owner, PlatformCall, Reach, Session,
 };
@@ -246,11 +247,13 @@ impl<'tcx> Found<'_, 'tcx> {
 }
 
 /// Finds the needs of every item of the crate, and what `forced` sets aside by name. Symbols
-/// must already be declared.
+/// must already be declared. `memory` is whether the build's islands share the program's
+/// memory, where it has them.
 pub fn classify(
     resolver: &Resolver<'_>,
     modules: &[LocalDefId],
     forced: &Forced,
+    memory: Option<IslandMemory>,
 ) -> Classification {
     let tcx = resolver.tcx;
     let forced = forced_items(resolver, forced);
@@ -400,7 +403,7 @@ pub fn classify(
             Some((*symbol, found.reach(def.as_local()?, named)))
         })
         .collect();
-    let mut crosser = Crosser::new(resolver, &shared, &handles);
+    let mut crosser = Crosser::new(resolver, &shared, &handles, memory);
     let candidates = resolver
         .symbol_ids
         .borrow()

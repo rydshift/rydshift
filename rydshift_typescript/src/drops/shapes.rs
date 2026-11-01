@@ -151,6 +151,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::Atomic
         | StdType::AtomicOrdering
         | StdType::IoError
+        | StdType::AccessError
         | StdType::PanicHookInfo
         | StdType::PanicLocation => StdDrop::Nothing,
         StdType::PoisonError => StdDrop::Poisoned,

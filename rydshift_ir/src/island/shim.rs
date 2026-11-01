@@ -9,7 +9,7 @@ use super::classification::{
     Access, Crossing, Fields, Given, Home, Lend, Record, RecordShape, Safety,
 };
 use super::manifest::{SourceFile, export_name};
-use crate::island::home::Scalar;
+use crate::island::home::{DirectParam, Scalar};
 
 /// The module the support source is written into, at the root of the crate.
 const SUPPORT_MODULE: &str = "__rydshift_support";
@@ -108,23 +108,82 @@ fn call(home: &Home, arguments: &[String]) -> String {
     }
 }
 
-/// The export of a function whose values each cross as themselves.
-fn direct_export(exported: &Exported<'_>, params: &[Scalar], output: Option<Scalar>) -> String {
-    let declared: Vec<String> = params
-        .iter()
-        .enumerate()
-        .map(|(index, scalar)| format!("argument{index}: {}", scalar.rust_name()))
-        .collect();
+/// A parameter of a direct export as the export declares it, and the statement that makes
+/// what the function is handed of it, where that is more than the parameter.
+fn direct_param(index: usize, param: DirectParam) -> (String, Option<String>) {
+    let argument = format!("argument{index}");
+    let (start, length) = (format!("{argument}_start"), format!("{argument}_length"));
+    // A host may hand no place for no elements, and `from_raw_parts` takes only a real one.
+    let borrowed = |pointer: &str, borrow: &str, made: String| {
+        (
+            format!("{start}: {pointer}, {length}: usize"),
+            Some(format!(
+                "let {argument}: {borrow} = if {length} == 0 {{ ::core::default::Default::default() }} else {{ {made} }}; "
+            )),
+        )
+    };
+    let elements = |function: &str, kept: &str| {
+        format!(
+            "/* SAFETY: the host hands where {length} elements it holds start, each a value of its type laid out as Rust lays it out, and {kept} until the call returns. */ unsafe {{ ::core::slice::{function}({start}, {length}) }}"
+        )
+    };
+    match param {
+        DirectParam::Scalar(scalar) => (format!("{argument}: {}", scalar.rust_name()), None),
+        DirectParam::Slice(scalar) => {
+            let element = scalar.rust_name();
+            borrowed(
+                &format!("*const {element}"),
+                &format!("&[{element}]"),
+                elements("from_raw_parts", "changes none of them"),
+            )
+        }
+        DirectParam::SliceMut(scalar) => {
+            let element = scalar.rust_name();
+            borrowed(
+                &format!("*mut {element}"),
+                &format!("&mut [{element}]"),
+                elements("from_raw_parts_mut", "reaches none of them otherwise"),
+            )
+        }
+        DirectParam::Text => borrowed(
+            "*const u8",
+            "&str",
+            format!(
+                "/* SAFETY: the host hands where the {length} bytes of its text start, which are UTF-8 as its text is by construction, and changes none of them until the call returns. */ unsafe {{ ::core::str::from_utf8_unchecked(::core::slice::from_raw_parts({start}, {length})) }}"
+            ),
+        ),
+    }
+}
+
+/// The export of a function whose values each cross as themselves, a slice as where its
+/// elements are and how many.
+fn direct_export(
+    exported: &Exported<'_>,
+    params: &[DirectParam],
+    output: Option<Scalar>,
+) -> String {
+    let mut declared = Vec::new();
+    let mut made = String::new();
+    for (index, param) in params.iter().enumerate() {
+        let (declaration, making) = direct_param(index, *param);
+        declared.push(declaration);
+        made.push_str(&making.unwrap_or_default());
+    }
     let arguments: Vec<String> = (0..params.len())
         .map(|index| format!("argument{index}"))
         .collect();
     let output = output.map_or_else(String::new, |scalar| format!(" -> {}", scalar.rust_name()));
+    let call = call(exported.home, &arguments);
+    let body = if made.is_empty() {
+        call
+    } else {
+        format!("{{ {made}{call} }}")
+    };
     format!(
-        "#[unsafe(export_name = \"{export}\")] pub extern \"C\" fn {function}({declared}){output} {{ crate::{SUPPORT_MODULE}::guarded(|| {call}) }}",
+        "#[unsafe(export_name = \"{export}\")] pub extern \"C\" fn {function}({declared}){output} {{ crate::{SUPPORT_MODULE}::guarded(|| {body}) }}",
         export = exported.export,
         function = exported.function,
         declared = declared.join(", "),
-        call = call(exported.home, &arguments),
     )
 }
 

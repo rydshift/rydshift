@@ -32,6 +32,7 @@ pub(super) fn threaded(std_type: StdType) -> Option<Runtime> {
         (StdType::Atomic, Runtime::RustAtomic),
         (StdType::AtomicOrdering, Runtime::AtomicOrdering),
         (StdType::IoError, Runtime::IoError),
+        (StdType::AccessError, Runtime::AccessError),
     ]
     .into_iter()
     .find(|(known, _)| *known == std_type)

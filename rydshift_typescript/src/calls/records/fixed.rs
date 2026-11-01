@@ -226,6 +226,7 @@ pub(crate) fn fixed_namespace(ty: &Type, holding: IntegerHolding) -> Option<Runt
         Type::Std(StdType::FromUtf8Error, _) => RuntimeValue::FromUtf8Error,
         Type::Std(StdType::ParseFloatError, _) => RuntimeValue::ParseFloatError,
         Type::Std(StdType::ParseBoolError, _) => RuntimeValue::ParseBoolError,
+        Type::Std(StdType::AccessError, _) => RuntimeValue::AccessError,
         Type::Std(StdType::ParseCharError, _) => RuntimeValue::ParseCharError,
         Type::Never => RuntimeValue::Never,
         Type::Std(StdType::TryFromIntError, _) => RuntimeValue::TryFromIntError,

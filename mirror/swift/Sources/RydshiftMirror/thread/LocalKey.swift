@@ -51,6 +51,40 @@ public final class LocalKey<Value>: @unchecked Sendable {
             { () throws(Panic) -> Result in try body.call(held) },
             { () throws(Panic) in try body.drop() })
     }
+
+    /// `try_with`: `Err` only for a key read as its thread destroys its values, which a key of a
+    /// value with no destructor, the only one translated, never is.
+    public func tryWith<Result>(_ body: (Value) throws(Panic) -> Result) throws(Panic)
+        -> RustResult<Result, AccessError>
+    {
+        .ok(try with(body))
+    }
+
+    public func tryWith<Result>(_ body: Owning<Value, Result>) throws(Panic)
+        -> RustResult<Result, AccessError>
+    {
+        .ok(try with(body))
+    }
+}
+
+/// `thread::AccessError`: a key read as its thread destroys its values.
+public struct AccessError: Sendable {
+    /// `AccessError`, as a struct's builder with no fields writes it.
+    public enum Debug: DebugWitness {
+        public typealias Value = AccessError
+
+        public static func fmt(_ value: AccessError, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try formatter.writeStr(Str("AccessError"))
+        }
+    }
+
+    public enum Display: DisplayWitness {
+        public typealias Value = AccessError
+
+        public static func fmt(_ value: AccessError, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try formatter.pad(Str("already destroyed"))
+        }
+    }
 }
 
 // What a key of a `Cell` gives and takes, as Rust's `LocalKey<Cell<T>>` does.

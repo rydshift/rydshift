@@ -254,6 +254,8 @@ pub enum StdType {
     ThreadId,
     /// `thread::LocalKey`, a `thread_local!`: each thread's own value of its type argument.
     LocalKey,
+    /// `thread::AccessError`, what `try_with` gives of a key its thread has destroyed.
+    AccessError,
     Condvar,
     WaitTimeoutResult,
     Barrier,

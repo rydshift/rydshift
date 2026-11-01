@@ -191,6 +191,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_type(RuntimeType::ParseFloatError)
             }
             Type::Std(StdType::ParseBoolError, _) => self.runtime_type(RuntimeType::ParseBoolError),
+            Type::Std(StdType::AccessError, _) => self.runtime_type(RuntimeType::AccessError),
             Type::Std(StdType::ParseCharError, _) => self.runtime_type(RuntimeType::ParseCharError),
             Type::Std(StdType::Ordering, _) => self.runtime_type(RuntimeType::Ordering),
             Type::Std(StdType::Alignment, _) => self.runtime_type(RuntimeType::Alignment),
@@ -358,6 +359,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdType::Atomic
                     | StdType::AtomicOrdering
                     | StdType::IoError
+                    | StdType::AccessError
                     | StdType::PanicHookInfo
                     | StdType::PanicLocation => return js.ty_never(),
                 };

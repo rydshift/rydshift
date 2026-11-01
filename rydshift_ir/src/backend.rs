@@ -89,6 +89,16 @@ pub enum IslandSupport {
     Enabled(Box<IslandHost>),
 }
 
+impl IslandSupport {
+    /// Whether the islands it hosts share the program's memory, where the build has them.
+    pub fn memory(&self) -> Option<IslandMemory> {
+        match self {
+            IslandSupport::OptIn(_) => None,
+            IslandSupport::Enabled(host) => Some(host.memory),
+        }
+    }
+}
+
 /// What hosts a back end's islands: what rustc compiles them for, and how.
 #[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
 #[serde(deny_unknown_fields)]
@@ -98,6 +108,20 @@ pub struct IslandHost {
     /// What rustc compiles an island that runs threads for: one whose memory every thread
     /// shares.
     pub threaded: IslandTarget,
+    /// Whether its islands share the program's memory, which decides how a slice crosses. It is
+    /// the host's, as what crosses is decided before it is known whether an island runs threads.
+    pub memory: IslandMemory,
+}
+
+/// Whether an island shares the memory of the program that calls it.
+#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum IslandMemory {
+    /// It is the program's: a slice it borrows is handed as where its elements are, and a
+    /// mutable one is changed where the program holds it.
+    Shared,
+    /// It has a memory of its own, which every value but one of the machine crosses into as
+    /// bytes.
+    Apart,
 }
 
 /// What a back end says about a need it could set aside when the build has not opted in.

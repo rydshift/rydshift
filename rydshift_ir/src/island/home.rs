@@ -114,10 +114,43 @@ impl Scalar {
     }
 }
 
+/// How the export of a function whose values cross as themselves takes one parameter.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum DirectParam {
+    /// One value of the machine.
+    Scalar(Scalar),
+    /// `&[S]`, handed as where its elements start and how many there are: only an island that
+    /// shares the program's memory takes one so.
+    Slice(Scalar),
+    /// `&mut [S]`, handed the same way, which the function changes where the program holds it.
+    SliceMut(Scalar),
+    /// `&str`, handed as where its UTF-8 bytes start and how many there are.
+    Text,
+}
+
+impl DirectParam {
+    /// How a parameter of type `ty` is taken, when it can be taken as itself.
+    pub fn of(ty: &Type) -> Option<DirectParam> {
+        let Type::Reference { mutable, pointee } = ty else {
+            return Scalar::of(ty).map(DirectParam::Scalar);
+        };
+        if let Type::Slice(element) = &**pointee {
+            let scalar = Scalar::of(element)?;
+            return Some(if *mutable {
+                DirectParam::SliceMut(scalar)
+            } else {
+                DirectParam::Slice(scalar)
+            });
+        }
+        (**pointee == Type::Str && !*mutable).then_some(DirectParam::Text)
+    }
+}
+
 /// How the values of a call into an island cross.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Convention {
-    /// Each is one value of the machine: the export takes and gives them as they are.
+    /// Each is one value of the machine, or a slice of them or text the island borrows where
+    /// the program holds it (`DirectParam`): the export takes and gives them as they are.
     Direct,
     /// The arguments are written as bytes for the export to read, and so is its answer.
     Bytes,

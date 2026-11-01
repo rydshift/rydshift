@@ -3,7 +3,8 @@
 use std::collections::BTreeSet;
 
 use rydshift_ir::backend::{
-    Capabilities, CrateType, IslandArtifact, IslandHost, IslandSupport, IslandTarget, OptInHint,
+    Capabilities, CrateType, IslandArtifact, IslandHost, IslandMemory, IslandSupport, IslandTarget,
+    OptInHint,
 };
 use rydshift_ir::host::HostPlatform;
 use rydshift_ir::need::Need;
@@ -34,6 +35,8 @@ pub(super) fn capabilities(islands: Islands) -> Result<Capabilities, String> {
                     // A native island runs threads as any native code does.
                     threaded: target.clone(),
                     target,
+                    // Linked into the program, it borrows a slice where the program holds it.
+                    memory: IslandMemory::Shared,
                 }))
             }
             Islands::Disabled => IslandSupport::OptIn(OptInHint {

@@ -285,6 +285,7 @@ pub(crate) enum Runtime {
     RustAtomic,
     AtomicOrdering,
     IoError,
+    AccessError,
 }
 
 impl Runtime {

@@ -24,6 +24,17 @@ public struct ThreadId: Hashable, Sendable {
     public typealias Copy = Copied<ThreadId>
     public typealias PartialEq = Primitive<ThreadId>
 
+    /// As its derive writes it: the number, a `u64`.
+    public enum Hash: HashWitness {
+        public typealias Value = ThreadId
+
+        public static func hash<State, Hashing: HasherWitness>(
+            _ value: ThreadId, _ state: MutRef<State>, _ hashing: Hashing.Type
+        ) throws(Panic) where Hashing.Value == State {
+            try Hashing.writeU64(state, value.value)
+        }
+    }
+
     /// Rust's derive: `ThreadId(1)`.
     public enum Debug: DebugWitness {
         public typealias Value = ThreadId

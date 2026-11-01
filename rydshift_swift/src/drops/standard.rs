@@ -190,6 +190,7 @@ impl Held {
             | StdType::Atomic
             | StdType::AtomicOrdering
             | StdType::IoError
+            | StdType::AccessError
             | StdType::PanicHookInfo
             | StdType::PanicLocation => Held::Borrowed,
             StdType::HashMapIntoIter | StdType::SendError | StdType::TrySendError => {

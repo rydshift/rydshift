@@ -17,7 +17,8 @@ import {
 } from "../cell/cell.ts";
 import { ok } from "../result/result.ts";
 import type { Result } from "../result/index.ts";
-import type { Default } from "../lang/traits.ts";
+import type { Debug, Default, Display } from "../lang/traits.ts";
+import { pad as padFormatter, writeStrFormatter } from "../fmt/fmt.ts";
 
 /**
  * `std::thread::LocalKey<T>`: a `thread_local!`. The runtime has one thread, so the key holds
@@ -49,8 +50,21 @@ export function withKey<T, R>(key: LocalKey<T>, body: (value: T) => R): R {
 	return body(valueOf(key));
 }
 
-/** `try_with`: a thread's value is never destroyed while the program can still read it. */
-export function tryWith<T, R>(key: LocalKey<T>, body: (value: T) => R): Result<R, never> {
+/** `thread::AccessError`: a key read as its thread destroys its values. */
+export class AccessError {}
+
+/** `AccessError`, as a struct's builder with no fields writes it. */
+export const DebugAccessError: Debug<AccessError> = {
+	fmt: (_value, formatter) => writeStrFormatter(formatter, "AccessError"),
+};
+
+export const DisplayAccessError: Display<AccessError> = {
+	fmt: (_value, formatter) => padFormatter(formatter, "already destroyed"),
+};
+
+/** `try_with`: `Err` only for a key read as its thread destroys its values, which a key of a
+ * value with no destructor, the only one translated, never is. */
+export function tryWith<T, R>(key: LocalKey<T>, body: (value: T) => R): Result<R, AccessError> {
 	return ok(body(valueOf(key)));
 }
 

@@ -17,6 +17,7 @@ pub mod island_output;
 pub mod island_panics;
 pub mod island_program;
 pub mod island_scalars;
+pub mod island_slices;
 pub mod island_structs;
 pub mod island_text;
 pub mod island_tuples_arrays;

@@ -190,6 +190,7 @@ impl Untranslated {
             StdType::PanicHookInfo | StdType::PanicLocation => Self::PanicHooks,
             StdType::IoError => Self::IoErrors,
             StdType::LocalKey
+            | StdType::AccessError
             | StdType::Option
             | StdType::Result
             | StdType::String

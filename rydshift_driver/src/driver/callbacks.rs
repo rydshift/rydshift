@@ -129,7 +129,10 @@ impl Callbacks {
             Role::Dependency { .. } => &no_islands,
         };
         let capabilities = back_end::capabilities(&self.back_end)?;
-        let resolved = analyzed.classify(forced).select(&capabilities).resolve();
+        let resolved = analyzed
+            .classify(forced, capabilities.islands.memory())
+            .select(&capabilities)
+            .resolve();
         // A library is handed on to the crates that link it, which are analysed after it.
         if let Some(links) = &self.links
             && tcx.entry_fn(()).is_none()

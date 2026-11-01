@@ -69,9 +69,6 @@ impl<'ir> Lowering<'ir, '_> {
             ThreadFunction::ThreadIdAsU64 => {
                 return self.module.unsupported(Some(span), "`ThreadId::as_u64`");
             }
-            ThreadFunction::LocalKeyTryWith => {
-                return self.module.unsupported(Some(span), "`LocalKey::try_with`");
-            }
             ThreadFunction::BuilderNew => {
                 SwiftExpression::TypeName(Runtime::ThreadBuilder.ty(Vec::new())).call(Vec::new())
             }
@@ -112,6 +109,7 @@ impl<'ir> Lowering<'ir, '_> {
             ThreadFunction::ThreadId => receiver(self)?.member("id"),
             ThreadFunction::ThreadUnpark => method(self, "unpark", rest)?,
             ThreadFunction::LocalKeyWith => method(self, "with", rest)?.tried(),
+            ThreadFunction::LocalKeyTryWith => method(self, "tryWith", rest)?.tried(),
             ThreadFunction::LocalKeySet => method(self, "set", rest)?.tried(),
             ThreadFunction::LocalKeyReplace => method(self, "replace", rest)?.tried(),
             ThreadFunction::LocalKeyGet => method(self, "get", rest)?.tried(),
