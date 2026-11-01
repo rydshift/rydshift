@@ -44,6 +44,15 @@ environment: rydshift: there is no cache directory to build the island of {} in:
 environment: rydshift: there is no home directory to keep the driver in: set RYDSHIFT_HOME
 environment: rydshift: {} cannot be on the library path: {error}
 
+internal: rydshift: a method of `std::thread` without its receiver
+internal: rydshift: a `take` of a thread's own cell without the `Default` it makes
+internal: rydshift: a `panic_any` without the `Any` of its payload
+internal: rydshift: a `thread_local!` whose type is no `LocalKey`
+internal: rydshift: a `thread_local!` without the type of its value
+internal: rydshift: a channel without the type of its messages
+internal: rydshift: a receiver's iterator without the type of its messages
+internal: rydshift: an atomic's method without the type it holds
+internal: rydshift: a method of a thread's own cell on a key of no `Cell` or `RefCell`
 internal: rydshift: a 128-bit integer was selected to cross to an island as one value of the machine
 internal: rydshift: Box write without a value
 internal: rydshift: Clone call without an argument type

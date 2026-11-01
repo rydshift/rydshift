@@ -48,9 +48,9 @@ impl Resolver<'_> {
         self.failure.set(Some(self.tcx.dcx().err(message.into())));
     }
 
-    /// Reports a need met while resolving. Classification finds every need before anything
-    /// is resolved and the item that has it is set aside or rejected then, so meeting one
-    /// here is a defect of the classifier, and is said as one.
+    /// Reports a need the back end does not express, met while resolving. Classification finds
+    /// every need before anything is resolved and the item that has it is set aside or rejected
+    /// then, so meeting one here is a defect of the classifier, and is said as one.
     pub fn need(&self, span: Span, need: Need) {
         self.error(
             span,

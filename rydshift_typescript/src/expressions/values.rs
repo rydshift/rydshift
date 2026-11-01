@@ -19,6 +19,7 @@ use super::super::runtime::javascript::{AdtField, ArrayMember, JavaScriptGlobal}
 use super::super::runtime::ordering::OrderingMember;
 use super::super::runtime::records::AssertKind;
 use super::super::runtime::{RangeMethod, RuntimeValue};
+use super::super::untranslated::Untranslated;
 use super::super::{TsCodegen, index_number};
 use super::construction::AdtLiteral;
 
@@ -240,12 +241,16 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdConstructor::Tagged(_)
                     | StdConstructor::Alignment(_)
                     | StdConstructor::EntryOccupied(_)
-                    | StdConstructor::EntryVacant(_) => {
+                    | StdConstructor::EntryVacant(_)
+                    | StdConstructor::AtomicOrdering(_) => {
                         return self
                             .rejected(span, "rydshift: non-Ordering constructor used as Ordering");
                     }
                 };
                 self.runtime_member(RuntimeValue::Ordering, member.as_str())
+            }
+            StdConstructor::AtomicOrdering(_) => {
+                self.reject_untranslated(Untranslated::Atomics, span)
             }
             StdConstructor::Alignment(align) => js.string(AlignmentName::of(*align).as_str()),
             StdConstructor::AssertEq => js.string(AssertKind::Eq.as_str()),

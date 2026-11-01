@@ -1,5 +1,6 @@
 //! Rust's types as Swift writes them.
 
+mod threads;
 mod written;
 
 use rydshift_ir::call::TraitId;
@@ -122,6 +123,7 @@ pub(crate) fn changed_in_place(ty: &Type) -> bool {
                 | StdType::RefCell
                 | StdType::Mutex
                 | StdType::RwLock
+                | StdType::Atomic
                 | StdType::DebugStruct
                 | StdType::DebugTuple
                 | StdType::DebugList
@@ -271,7 +273,31 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::RangeTo
         | StdType::RangeToInclusive
         | StdType::TypeId
-        | StdType::Discriminant => None,
+        | StdType::Discriminant
+        | StdType::JoinHandle
+        | StdType::ScopedJoinHandle
+        | StdType::ThreadScope
+        | StdType::ThreadBuilder
+        | StdType::Thread
+        | StdType::ThreadId
+        | StdType::LocalKey
+        | StdType::Condvar
+        | StdType::WaitTimeoutResult
+        | StdType::Barrier
+        | StdType::BarrierWaitResult
+        | StdType::Sender
+        | StdType::SyncSender
+        | StdType::Receiver
+        | StdType::SendError
+        | StdType::TrySendError
+        | StdType::RecvError
+        | StdType::TryRecvError
+        | StdType::RecvTimeoutError
+        | StdType::Atomic
+        | StdType::AtomicOrdering
+        | StdType::IoError
+        | StdType::PanicHookInfo
+        | StdType::PanicLocation => None,
     }
 }
 

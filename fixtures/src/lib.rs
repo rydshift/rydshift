@@ -309,5 +309,6 @@ pub mod text_case_mapping;
 pub mod text_literal_patterns;
 pub mod text_slicing_panics;
 pub mod text_utf8_conversion;
+pub mod thread_locals;
 pub mod trait_self_bounds;
 pub mod usize_limits;

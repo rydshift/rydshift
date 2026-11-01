@@ -1,9 +1,12 @@
-/// `sync::RwLock<T>`, in a program of one thread: shared reads or one write, each held by its
-/// guard until it drops, and Rust's poison flag, which only a write guard sets.
+/// `sync::RwLock<T>`: shared reads or one write, each held by its guard until it drops, which
+/// another thread waits for, and Rust's poison flag, which only a write guard sets.
 public final class RwLock<T> {
     public internal(set) var value: T
-    var readers = 0
-    var writing = false
+    /// What every thread that reads or writes it waits on: who reads it, who writes it, and its
+    /// poison flag, under it.
+    let monitor = Monitor()
+    var readers: [ThreadId: Swift.Int] = [:]
+    var writer: ThreadId?
     var poison = PoisonFlag()
 
     /// `RwLock::new`.
@@ -11,34 +14,77 @@ public final class RwLock<T> {
         self.value = value
     }
 
-    /// `RwLock::read`. Rust's never returns while the thread writes, and may panic, as this does:
-    /// a program of one thread that waits for the write to end never ends.
+    /// `RwLock::read`: waits while another thread writes. Rust's never returns while the calling
+    /// thread writes, and may panic, as this does.
     public func read() throws(Panic) -> RustResult<RwLockReadGuard<T>, PoisonError<RwLockReadGuard<T>>> {
-        if writing { try Panics.raise("rydshift: RwLock::read would deadlock") }
-        return reading()
+        let caller = Threads.current().id
+        let held = monitor.locked { () -> Swift.Bool in
+            if writer == caller { return true }
+            while writer != nil { monitor.wait() }
+            readers[caller, default: 0] += 1
+            return false
+        }
+        if held { try Panics.raise("rydshift: RwLock::read would deadlock") }
+        return reading(caller)
     }
 
     /// `RwLock::try_read`.
     func tryRead() -> RustResult<RwLockReadGuard<T>, TryLockError<RwLockReadGuard<T>>> {
-        if writing { return .err(.wouldBlock) }
-        switch reading() {
+        let caller = Threads.current().id
+        let taken = monitor.locked { () -> Swift.Bool in
+            if writer != nil { return false }
+            readers[caller, default: 0] += 1
+            return true
+        }
+        if !taken { return .err(.wouldBlock) }
+        switch reading(caller) {
         case .ok(let guarded): return .ok(guarded)
         case .err(let poisoned): return .err(.poisoned(poisoned))
         }
     }
 
-    func reading() -> RustResult<RwLockReadGuard<T>, PoisonError<RwLockReadGuard<T>>> {
-        readers += 1
-        let guarded = RwLockReadGuard(owner: self)
-        return poison.failed ? .err(PoisonError(guarded)) : .ok(guarded)
+    func reading(_ caller: ThreadId) -> RustResult<RwLockReadGuard<T>, PoisonError<RwLockReadGuard<T>>> {
+        let guarded = RwLockReadGuard(owner: self, reader: caller)
+        return isPoisoned ? .err(PoisonError(guarded)) : .ok(guarded)
     }
 
-    /// `RwLock::write`, which, as `read`, panics where Rust's never returns.
+    /// `RwLock::write`: waits while another thread reads or writes, and, as `read`, panics
+    /// where Rust's never returns.
     public func write() throws(Panic) -> RustResult<RwLockWriteGuard<T>, PoisonError<RwLockWriteGuard<T>>> {
-        if writing || readers != 0 { try Panics.raise("rydshift: RwLock::write would deadlock") }
-        writing = true
+        let caller = Threads.current().id
+        let held = monitor.locked { () -> Swift.Bool in
+            if writer == caller || readers[caller] != nil { return true }
+            while writer != nil || !readers.isEmpty { monitor.wait() }
+            writer = caller
+            return false
+        }
+        if held { try Panics.raise("rydshift: RwLock::write would deadlock") }
         let guarded = RwLockWriteGuard(owner: self, panicking: Panics.panicking)
-        return poison.failed ? .err(PoisonError(guarded)) : .ok(guarded)
+        return isPoisoned ? .err(PoisonError(guarded)) : .ok(guarded)
+    }
+
+    /// `RwLock::is_poisoned`.
+    public var isPoisoned: Swift.Bool {
+        monitor.locked { poison.failed }
+    }
+
+    /// One read by `reader` given back.
+    func endRead(_ reader: ThreadId) {
+        monitor.locked {
+            let left = (readers[reader] ?? 1) - 1
+            readers[reader] = left == 0 ? nil : left
+            monitor.notifyAll()
+        }
+    }
+
+    /// The write given back as `released` drops, the lock poisoned where a panic began to unwind
+    /// since the guard was given.
+    func endWrite(_ released: RwLockWriteGuard<T>) {
+        monitor.locked {
+            poison.done(released.panicking)
+            writer = nil
+            monitor.notifyAll()
+        }
     }
 
     /// `Debug`: a struct of what it holds, read with `try_read`, or of `<locked>` while it is
@@ -59,7 +105,7 @@ public final class RwLock<T> {
             }
             try builder.field(
                 Str("poisoned"),
-                DynDebug { (formatter: Formatter) throws(Panic) in try Boolean.Display.fmt(value.poison.failed, formatter) })
+                DynDebug { (formatter: Formatter) throws(Panic) in try Boolean.Display.fmt(value.isPoisoned, formatter) })
             return try builder.finishNonExhaustive()
         }
     }
@@ -75,13 +121,15 @@ public final class RwLock<T> {
 /// `sync::RwLockReadGuard<T>`: a shared read of an `RwLock`, which its drop gives back.
 public struct RwLockReadGuard<T> {
     let owner: RwLock<T>
+    /// The thread that reads, which is the one that drops it: a guard is not `Send`.
+    let reader: ThreadId
 
     /// What it reads, which `Deref` reads.
     public var value: T { owner.value }
 
     /// The drop: one reader fewer.
     public func drop() {
-        owner.readers -= 1
+        owner.endRead(reader)
     }
 
     public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == T {
@@ -119,8 +167,7 @@ public struct RwLockWriteGuard<T> {
     /// The drop: the lock poisoned where a panic began to unwind since it was given, and then no
     /// longer written.
     public func drop() {
-        owner.poison.done(panicking)
-        owner.writing = false
+        owner.endWrite(self)
     }
 
     public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == T {

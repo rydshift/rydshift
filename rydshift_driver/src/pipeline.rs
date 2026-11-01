@@ -152,6 +152,7 @@ impl<'tcx> Classified<'tcx> {
                 .reaching(Reach {
                     backend: capabilities.name.clone(),
                     hosts: capabilities.hosts.clone(),
+                    expresses: capabilities.expresses.clone(),
                 }),
             modules: self.modules,
             island: selection.build,

@@ -16,6 +16,7 @@ mod iterator_arguments;
 mod iterator_functions;
 mod iterator_records;
 mod iterators;
+mod locals;
 mod memory;
 mod numeric;
 pub(super) mod option_result;

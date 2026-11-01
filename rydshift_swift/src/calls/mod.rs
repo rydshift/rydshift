@@ -1,5 +1,6 @@
 //! Calls: of the crate's functions, and of the standard library's, by family.
 
+mod atomics;
 mod cells;
 mod chars;
 mod chosen;
@@ -27,9 +28,12 @@ mod ranges;
 mod slices;
 mod sorts;
 mod strings;
+mod sync;
+mod threads;
 mod time;
 mod traits;
 mod trees;
+mod unwind;
 mod vecs;
 
 use rydshift_ir::call::{Call, CallItem, Proof, ProofSource, TraitId, TraitMethodId};
@@ -43,6 +47,9 @@ use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
 use rydshift_ir::std_item::ownership::Drops;
 use rydshift_ir::std_item::slice::SliceFunction;
+use rydshift_ir::std_item::sync::SyncFunction;
+use rydshift_ir::std_item::thread::ThreadFunction;
+use rydshift_ir::std_item::unwind::UnwindFunction;
 use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::std_item::{StdItem, StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -111,13 +118,23 @@ impl<'ir> Lowering<'ir, '_> {
             return self.discarding_call(discarding, call, arguments, &expression.ty, span, out);
         }
         // A closure that owns a value with glue, which the library would call and drop where it
-        // lets go of it: boxing one, `std::mem`'s moves of one, and what the iterators' methods
-        // and the slices' sorts are handed, which drop it where Rust's do, are translated.
+        // lets go of it: boxing one, `std::mem`'s moves of one, what the iterators' methods and
+        // the slices' sorts are handed, and what a thread, a scope, a thread's own value or a
+        // catch runs, which drop it where Rust's do, are translated.
         if !matches!(
             item,
             StdItem::Vec(VecFunction::BoxNew)
                 | StdItem::Mem(_)
                 | StdItem::Iter(_)
+                | StdItem::Thread(
+                    ThreadFunction::Spawn
+                        | ThreadFunction::Scope
+                        | ThreadFunction::ScopeSpawn
+                        | ThreadFunction::BuilderSpawn
+                        | ThreadFunction::BuilderSpawnScoped
+                        | ThreadFunction::LocalKeyWith
+                )
+                | StdItem::Unwind(UnwindFunction::CatchUnwind)
                 | StdItem::Collection(CollectionFunction::OrInsertWith(CollectionKind::HashMap))
                 | StdItem::Slice(
                     SliceFunction::SortBy
@@ -192,6 +209,14 @@ impl<'ir> Lowering<'ir, '_> {
                 self.cell_call(function, call, arguments, &expression.ty, span, out)
             }
             StdItem::Any(function) => self.any_function(function, call, arguments, span, out),
+            StdItem::Thread(function) => {
+                self.thread_call(function, call, arguments, &expression.ty, span, out)
+            }
+            StdItem::Unwind(function) => self.unwind_call(function, call, arguments, span, out),
+            StdItem::Sync(function) => {
+                self.sync_call(function, arguments, &expression.ty, span, out)
+            }
+            StdItem::Atomic(function) => self.atomic_call(function, call, arguments, span, out),
         }
     }
 }
@@ -261,8 +286,9 @@ impl Lowering<'_, '_> {
 
 /// Whether the back end runs the glue of what `item` drops inside the library: the part of a
 /// result an unwrap or an expect gives up as it panics, the items an iterator's method passes
-/// over, which the iterator drops (`Iter.dropping`), and what a hash map or set drops, which its
-/// method is handed the drops of (`hash_drops.rs`).
+/// over, which the iterator drops (`Iter.dropping`), what a hash map or set drops, which its
+/// method is handed the drops of (`hash_drops.rs`), and the hook `set_hook` replaces, the
+/// `Owning` the runtime drops.
 fn drops_given_up(item: StdItem) -> bool {
     matches!(
         item,
@@ -375,7 +401,8 @@ fn drops_given_up(item: StdItem) -> bool {
                 | LibraryFunction::CmpMinBy
                 | LibraryFunction::CmpMaxByKey
                 | LibraryFunction::CmpMinByKey
-        )
+        ) | StdItem::Unwind(UnwindFunction::SetHook)
+            | StdItem::Sync(SyncFunction::Channel | SyncFunction::SyncChannel)
     )
 }
 

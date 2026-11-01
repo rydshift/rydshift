@@ -29,6 +29,7 @@ parsed_items! {
         MutexLock = "std::sync::poison::mutex::Mutex::lock",
         MutexTryLock = "std::sync::poison::mutex::Mutex::try_lock",
         MutexIntoInner = "std::sync::poison::mutex::Mutex::into_inner",
+        MutexIsPoisoned = "std::sync::poison::mutex::Mutex::is_poisoned",
         RwLockNew = "std::sync::poison::rwlock::RwLock::new",
         RwLockRead = "std::sync::poison::rwlock::RwLock::read",
         RwLockWrite = "std::sync::poison::rwlock::RwLock::write",
@@ -176,6 +177,9 @@ parsed_items! {
         SliceFillWith = "core::slice::slice::fill_with",
         SliceRotateRight = "core::slice::slice::rotate_right",
         SliceChunksExact = "core::slice::slice::chunks_exact",
+        /// Windows of `size` elements that each change in place, the last shorter where the
+        /// length is not a multiple.
+        SliceChunksMut = "core::slice::slice::chunks_mut",
         SliceSplitFirst = "core::slice::slice::split_first",
         SliceSplitLast = "core::slice::slice::split_last",
         ArrayMap = "core::array::array::map",

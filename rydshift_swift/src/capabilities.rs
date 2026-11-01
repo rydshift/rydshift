@@ -6,6 +6,7 @@ use rydshift_ir::backend::{
     Capabilities, CrateType, IslandArtifact, IslandHost, IslandSupport, IslandTarget, OptInHint,
 };
 use rydshift_ir::host::HostPlatform;
+use rydshift_ir::need::Need;
 use rydshift_ir::plugin::{IR_VERSION, Islands};
 
 use super::CONVENTIONS;
@@ -16,15 +17,16 @@ pub(crate) fn hosts() -> BTreeSet<HostPlatform> {
     BTreeSet::from([HostPlatform::Apple])
 }
 
-/// Swift has values, references and calls, and nothing of memory: every need is set aside, as
-/// an island rustc compiles for the machine the program runs on when the build opted in.
+/// Swift has values, references, calls and threads of its own, and nothing of memory: every
+/// other need is set aside, as an island rustc compiles for the machine the program runs on when
+/// the build opted in.
 pub(super) fn capabilities(islands: Islands) -> Result<Capabilities, String> {
     Ok(Capabilities {
         name: "swift".to_owned(),
         version: env!("CARGO_PKG_VERSION").to_owned(),
         ir_version: IR_VERSION.to_owned(),
         conventions: CONVENTIONS,
-        expresses: BTreeSet::new(),
+        expresses: BTreeSet::from([Need::Threads]),
         islands: match islands {
             Islands::Enabled => {
                 let target = native_target()?;

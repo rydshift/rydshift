@@ -58,8 +58,14 @@ code in the parity suite and the vanilla playground.
       decision about what the Rust means is made here: which impl a call selects, what
       a pattern moves, what a closure or a future owns. `classify/` runs first, before
       anything is resolved: it reads each item's needs (`rydshift_ir`'s `need.rs`) off rustc's
-      types and THIR. `deferred.rs` keeps what cannot be translated in a dependency with the
-      item it is in. `host/` reads each platform's attribute, `#[rydshift_tool::web(..)]` and
+      types and THIR. Selection tells the resolver which needs the back end expresses
+      (`host::Reach`, from its `Capabilities`), and a call of the standard library with one of
+      those is resolved as any other is (`calls/mod.rs`). `thread_local.rs` reads a
+      `thread_local!`: the constant of its `LocalKey` is one `ConstantKind::ThreadLocal`,
+      valued by the item the standard library's expansion writes the initializer into, each
+      use of it a read of that constant; the rest of the expansion is no item of the IR and
+      is not classified, and the key holds state. `deferred.rs` keeps what cannot be
+      translated in a dependency with the item it is in. `host/` reads each platform's attribute, `#[rydshift_tool::web(..)]` and
       `#[rydshift_tool::apple(..)]` (`attribute/`: every attribute of the crate once, whether its
       item is used or not, and a vocabulary per platform), checks that the back end reaches the
       platform where a binding is used (`Reach`, from its `Capabilities`), and for each platform
@@ -348,8 +354,21 @@ code in the parity suite and the vanilla playground.
   A local is a Swift variable where Rust changes it as itself (`assigned.rs`). A binary's root
   file declares the program's `@main` (`entry.rs`), which runs `main` through the runtime's
   `Process` and ends the process by what it gives, as Rust's `Termination` impls do. An inherent
-  impl of a dependency generates only the functions the package reaches of it. Its islands are
-  native (`island/`): rustc compiles the crate for the Mac the program is built on as a static
+  impl of a dependency generates only the functions the package reaches of it. Threads are
+  Swift's own (`capabilities.rs` expresses `Need::Threads`): `std::thread` is the runtime's
+  `Threads`, its handles, scopes and builders (`calls/threads.rs`, `types/threads.rs`), a
+  thread's closure, or a scope's, the `Owning` it is where it owns a value with glue, which the
+  runtime drops once it returns, and handed the glue of what it gives, which the runtime runs
+  where nothing joins it, and the `io::Error` a builder's spawn gives where the system refuses
+  the thread the runtime's `IoError` of its code, written as Rust's `Repr` writes one
+  (`io/IoError.swift`), which `thread::spawn` panics with as Rust's `expect` does; once a thread
+  has started, every `MutSlice` reads and writes its elements under one lock
+  (`slice/SharedElements.swift`), as threads may be lent disjoint parts of one vector and a
+  Swift array is not written from two at once; a `thread_local!` is a static of the runtime's `LocalKey` over its
+  initializer (`items/constants.rs`), refused where its value has glue; `catch_unwind`,
+  `resume_unwind`, `panic_any` and the panic hook are the runtime's (`calls/unwind.rs`), and a
+  panic's location is refused, as the generated code does not know it. A program of the main
+  actor starts no thread. Its islands are native (`island/`): rustc compiles the crate for the Mac the program is built on as a static
   library, a library's `<crate>.island.a` beside its root file and a binary's
   `bin/<name>.island.a`, which holds its library's and its dependencies' island functions too;
   generated code calls each export through the C ABI. Each crate whose code calls into an
@@ -450,11 +469,23 @@ code in the parity suite and the vanilla playground.
   and its `Poll`, `Waker` and `Context` are Rust's (`task/`); its `Rc` (`rc/`) is an object over
   an allocation that counts its strong and weak references, and `Cell` and `RefCell` (`cell/`)
   objects, a `RefCell`'s borrows counted by the guards it gives, `Ref` and `RefMut`, which read
-  and give back their borrow through closures, so a mapped one keeps the cell's; its `Mutex` and
-  `RwLock` (`sync/`) are objects a guard holds until it drops, a lock taken again where the program
-  holds it a panic, as Rust allows of what never returns there, and poisoned as Rust's are, by a
-  write guard given while no panic unwound that drops as one does (`Panics.panicking`, true inside
-  the runtime's unwinding cleanup); its `Duration` (`time/`) is
+  and give back their borrow through closures, so a mapped one keeps the cell's, its counts
+  atomic, as `Arc` is the same pointer; its `Mutex` and `RwLock` (`sync/`) are objects a guard
+  holds until it drops, which another thread waits for, a lock taken again where the thread holds
+  it a panic, as Rust allows of what never returns there, and poisoned as Rust's are, by a write
+  guard given while no panic unwound that drops as one does (`Panics.panicking`, the thread's, true
+  inside the runtime's unwinding cleanup and the hook); its threads (`thread/`) run over pthread,
+  each with the runtime's state of it (`ThreadState`: its `RustThread`, named and numbered as
+  Rust's, the main thread's id the first, and its `thread_local!` values), joined through the
+  packet the thread hands its outcome to, whose holder that lets go of it last drops what the
+  thread gave, and a `ThreadScope` waits for its threads, then panics where one panicked with
+  nothing to join it; a panic carries Rust's payload (`PanicPayload`: the `&'static str` of a
+  literal message, which `PanicMessage` tells from one that interpolates, the `String` of a
+  formatted one, or a value), and runs the hook on its thread as it begins
+  (`thread/PanicHook.swift`: Rust's default writes the report naming the thread in a binary, and
+  the note on backtraces after the first panic), which a binary's `main` does not report again;
+  standard output is a reentrant lock around its line buffer, and standard error one around the
+  stream, as Rust's `Stdout` and `Stderr` are (`io/Io.swift`); its `Duration` (`time/`) is
   Rust's, its float seconds rounded on the float's bits and its `Debug` Rust's `fmt_decimal`, and
   its `Instant` and `SystemTime` read the clocks Rust's do, as Rust's Unix `Timespec`; its
   `Formatter` writes to a sink as
@@ -688,7 +719,8 @@ code in the parity suite and the vanilla playground.
   the host. `either_two/` is a crate named `either` of a later major version than the one from
   crates.io `fixtures_dependent` also uses: two crates of one name in one build. `islands_dependency/` is a dependency of `fixtures_islands` with functions
   set aside for an island. `threads/` (`fixtures_threads`) opts in to islands and runs
-  threads, so its island is compiled for them, apart from `fixtures_islands`, whose island
+  threads: a back end that expresses them (Swift) translates them, and for one that does not
+  (TypeScript) its island is compiled for threads, apart from `fixtures_islands`, whose island
   is not.
   `abort/` (`fixtures_abort`) is a workspace of its own whose profile aborts on a panic, which
   no package of the main workspace can ask for alone: it has binaries only, which the runner
@@ -1058,8 +1090,9 @@ pixi run npm run test:e2e   # build, then the browser spec
   nothing outside that body can name it. A set-aside item is never resolved, so nothing
   else in it is reported. Where the back end has no islands for the build, a set-aside
   item is an error, reported once per need per item and worded by the back end (for
-  TypeScript, by whether the build opted in to islands). A need met during resolution
-  is a defect of the classifier and is reported as one.
+  TypeScript, by whether the build opted in to islands). A need the back end expresses is
+  resolved as any construct is; any other met during resolution is a defect of the
+  classifier and is reported as one.
 - **An island function is exactly the function.** The outermost set-aside item is reached
   through an export when it is a function of a module or a method of an impl, not generic,
   not `async`, in a module that is source the export can be written into, and takes and
@@ -1093,8 +1126,8 @@ pixi run npm run test:e2e   # build, then the browser spec
   can reach the item: a private function, method of a type's own impl, constant or static
   that only set-aside items name is compiled into the island with them and needs no export
   (`Reach`), and so is any item, set aside or not, that only set-aside items name: code only
-  an island uses is never translated. A static that holds state (`mut`, thread-local, or not
-  `Freeze`) and that both sides reach is an error, since each would hold its own copy. A
+  an island uses is never translated. A static that holds state (`mut`, thread-local, the key of a
+  `thread_local!`, or not `Freeze`) and that both sides reach is an error, since each would hold its own copy. A
   set-aside item is never silently absent otherwise. `usize` and `isize` do not cross while the island's pointers are not as
   wide as the ones the crate was analysed with. A layout query whose answer in the island
   is not the answer of the analysis stops the island's build at the query: both sessions

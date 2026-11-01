@@ -106,8 +106,7 @@ private enum FusedHash: HashWitness {
         _ value: FusedKey, _ state: MutRef<State>, _ hashing: Hashing.Type
     ) throws(Panic) where Hashing.Value == State {
         if value.fuse?.lit == true {
-            let message: Swift.String = "hash of \(value.key) panics"
-            try Panics.raise(message)
+            try Panics.raise("hash of \(value.key) panics")
         }
         try Integer<UInt32>.Hash.hash(value.key, state, hashing)
     }
@@ -134,8 +133,7 @@ private final class DropLog {
     func dropValue(_ value: Int32) throws(Panic) {
         dropped.append("value \(value)")
         if value == panicking {
-            let message: Swift.String = "drop of \(value) panics"
-            try Panics.raise(message)
+            try Panics.raise("drop of \(value) panics")
         }
     }
 

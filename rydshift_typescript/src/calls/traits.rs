@@ -319,6 +319,30 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::HashEntry(_)
         | StdType::BTreeEntry(_)
         | StdType::Peekable
-        | StdType::Iterator => return None,
+        | StdType::Iterator
+        | StdType::JoinHandle
+        | StdType::ScopedJoinHandle
+        | StdType::ThreadScope
+        | StdType::ThreadBuilder
+        | StdType::Thread
+        | StdType::ThreadId
+        | StdType::LocalKey
+        | StdType::Condvar
+        | StdType::WaitTimeoutResult
+        | StdType::Barrier
+        | StdType::BarrierWaitResult
+        | StdType::Sender
+        | StdType::SyncSender
+        | StdType::Receiver
+        | StdType::SendError
+        | StdType::TrySendError
+        | StdType::RecvError
+        | StdType::TryRecvError
+        | StdType::RecvTimeoutError
+        | StdType::Atomic
+        | StdType::AtomicOrdering
+        | StdType::IoError
+        | StdType::PanicHookInfo
+        | StdType::PanicLocation => return None,
     })
 }

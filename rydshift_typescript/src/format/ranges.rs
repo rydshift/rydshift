@@ -174,7 +174,11 @@ impl<'a> TsCodegen<'_, 'a> {
             )
             | StdItem::Slice(_)
             | StdItem::String(_)
-            | StdItem::Vec(_) => {
+            | StdItem::Vec(_)
+            | StdItem::Thread(_)
+            | StdItem::Sync(_)
+            | StdItem::Atomic(_)
+            | StdItem::Unwind(_) => {
                 return self.rejected(span, "rydshift: non-range item used as a range comparison");
             }
         };
@@ -222,7 +226,11 @@ impl<'a> TsCodegen<'_, 'a> {
             )
             | StdItem::Slice(_)
             | StdItem::String(_)
-            | StdItem::Vec(_) => {
+            | StdItem::Vec(_)
+            | StdItem::Thread(_)
+            | StdItem::Sync(_)
+            | StdItem::Atomic(_)
+            | StdItem::Unwind(_) => {
                 return self.rejected(span, "rydshift: non-range item used as a range edge");
             }
         };

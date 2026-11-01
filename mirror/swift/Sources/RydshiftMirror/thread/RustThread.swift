@@ -1,0 +1,169 @@
+#if canImport(Darwin)
+    import Darwin
+#elseif canImport(Glibc)
+    import Glibc
+#endif
+import Synchronization
+
+/// `thread::ThreadId`: the number of a thread, one more than the last made. The main thread's is
+/// the first, as Rust's runtime makes it before the program runs.
+public struct ThreadId: Hashable, Sendable {
+    let value: Swift.UInt64
+
+    /// The last number given, which the main thread's is.
+    private static let last = Atomic<Swift.UInt64>(1)
+
+    static let main = ThreadId(value: 1)
+
+    /// `ThreadId::new`: the next number.
+    static func next() -> ThreadId {
+        ThreadId(value: last.wrappingAdd(1, ordering: .relaxed).newValue)
+    }
+
+    public typealias Clone = Copied<ThreadId>
+    public typealias Copy = Copied<ThreadId>
+    public typealias PartialEq = Primitive<ThreadId>
+
+    /// Rust's derive: `ThreadId(1)`.
+    public enum Debug: DebugWitness {
+        public typealias Value = ThreadId
+
+        public static func fmt(_ value: ThreadId, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try formatter.debugTuple(Str("ThreadId"))
+                .field(DynDebug { (inner: Formatter) throws(Panic) in
+                    try Integer<Swift.UInt64>.Debug.fmt(value.value, inner)
+                })
+                .finish()
+        }
+    }
+}
+
+/// `thread::Thread`: a handle of a thread, its id and its name, which the thread parks on.
+public final class RustThread: @unchecked Sendable {
+    // Shared across threads safely: its id and name never change, and its parker is a monitor's.
+    public let id: ThreadId
+    let named: Str?
+    let parker = Parker()
+
+    init(id: ThreadId, named: Str?) {
+        self.id = id
+        self.named = named
+    }
+
+    /// `Thread::name`: the name it was built with, and `main` for the main thread.
+    public var name: Str? {
+        if let named { return named }
+        return id == ThreadId.main ? Str("main") : nil
+    }
+
+    /// `Thread::unpark`: a thread parked on it goes on, and one that parks next does not wait.
+    public func unpark() {
+        parker.unpark()
+    }
+
+    /// A handle shares the thread, as Rust's `Thread` is an `Arc` of it.
+    public typealias Clone = Copied<RustThread>
+
+    /// `Thread { id: ThreadId(1), name: Some("main"), .. }`.
+    public enum Debug: DebugWitness {
+        public typealias Value = RustThread
+
+        public static func fmt(_ value: RustThread, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            let name = value.name
+            return try formatter.debugStruct(Str("Thread"))
+                .field(
+                    Str("id"),
+                    DynDebug { (inner: Formatter) throws(Panic) in try ThreadId.Debug.fmt(value.id, inner) }
+                )
+                .field(
+                    Str("name"),
+                    DynDebug { (inner: Formatter) throws(Panic) in
+                        guard let name else { return try inner.writeStr(Str("None")) }
+                        return try inner.debugTuple(Str("Some"))
+                            .field(DynDebug { (text: Formatter) throws(Panic) in try Str.Debug.fmt(name, text) })
+                            .finish()
+                    }
+                )
+                .finishNonExhaustive()
+        }
+    }
+}
+
+/// What a thread parks on: Rust's parker, a token `unpark` leaves and `park` takes, waiting
+/// while there is none.
+final class Parker: @unchecked Sendable {
+    // Shared across threads safely: the token is read and written under the monitor.
+    private let monitor = Monitor()
+    private var token = false
+
+    func park() {
+        monitor.locked {
+            while !token { monitor.wait() }
+            token = false
+        }
+    }
+
+    /// `park`, for no longer than `duration`, as `park_timeout` waits.
+    func park(for duration: RustDuration) {
+        monitor.locked {
+            if !token {
+                let (seconds, nanoseconds) = Threads.waited(duration)
+                _ = monitor.wait(seconds: seconds, nanoseconds: nanoseconds)
+            }
+            token = false
+        }
+    }
+
+    func unpark() {
+        monitor.locked {
+            token = true
+            monitor.notifyAll()
+        }
+    }
+}
+
+/// What the runtime keeps of each thread: its handle, its `thread_local!` values, and whether it
+/// runs the panic hook.
+final class ThreadState: @unchecked Sendable {
+    // Shared across threads safely: only its own thread reads or writes `locals` and `inHook`,
+    // and the handle never changes.
+    let thread: RustThread
+    var locals: [ObjectIdentifier: AnyObject] = [:]
+    var inHook = false
+
+    init(_ thread: RustThread) {
+        self.thread = thread
+    }
+
+    /// The main thread's, which the process's main thread is.
+    static let main = ThreadState(RustThread(id: ThreadId.main, named: nil))
+
+    /// Where each thread finds its own: what a thread the runtime started is handed as it starts,
+    /// and what any other makes the first time it asks.
+    static let key: pthread_key_t = {
+        var key = pthread_key_t()
+        pthread_key_create(&key, nil)
+        return key
+    }()
+
+    /// The calling thread's. One the runtime did not start is a thread of no name with an id of
+    /// its own, which it keeps for as long as it runs, as Rust gives one.
+    static var current: ThreadState {
+        if let held = pthread_getspecific(key) {
+            return Unmanaged<ThreadState>.fromOpaque(held).takeUnretainedValue()
+        }
+        let state =
+            pthread_main_np() != 0 ? main : ThreadState(RustThread(id: ThreadId.next(), named: nil))
+        pthread_setspecific(key, Unmanaged.passRetained(state).toOpaque())
+        return state
+    }
+
+    /// Makes `state` the calling thread's while `body` runs, as a thread the runtime starts is.
+    static func entered(_ state: ThreadState, _ body: () -> Void) {
+        let held = Unmanaged.passRetained(state)
+        pthread_setspecific(key, held.toOpaque())
+        body()
+        pthread_setspecific(key, nil)
+        held.release()
+    }
+}

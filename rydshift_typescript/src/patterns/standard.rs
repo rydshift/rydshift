@@ -56,7 +56,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdConstructor::AssertMatch
                 | StdConstructor::RangeFull
                 | StdConstructor::PhantomData
-                | StdConstructor::FmtError => continue,
+                | StdConstructor::FmtError
+                | StdConstructor::AtomicOrdering(_) => continue,
             };
             conditions.push(self.pattern_place_condition(pattern, &payload));
         }
@@ -103,7 +104,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdConstructor::Tagged(_)
                     | StdConstructor::Alignment(_)
                     | StdConstructor::EntryOccupied(_)
-                    | StdConstructor::EntryVacant(_) => return js.bool(false),
+                    | StdConstructor::EntryVacant(_)
+                    | StdConstructor::AtomicOrdering(_) => return js.bool(false),
                 };
                 js.binary(
                     place.read(self),
@@ -141,6 +143,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 BinaryOperator::StrictEquality,
                 js.string(variant.tag()),
             ),
+            // No value of an atomic ordering exists in a build that is written: each place one is
+            // made or declared is rejected (`untranslated.rs`), so this test is never emitted.
+            StdConstructor::AtomicOrdering(_) => js.bool(false),
         }
     }
 

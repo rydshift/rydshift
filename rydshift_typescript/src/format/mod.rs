@@ -37,6 +37,7 @@ use super::runtime::ordering::TraitMethod;
 use super::runtime::process::ProcessMethod;
 use super::runtime::vec::VecMethod;
 use super::runtime::{CharMethod, DurationMethod, RuntimeValue, StrMethod};
+use super::untranslated::Untranslated;
 use helpers::wrapper_method;
 
 /// A call of a standard item: the item, the proof of each bound it is called with, and the
@@ -57,6 +58,9 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> JsExpression<'a> {
         let item = call.item;
+        if let Some(family) = Untranslated::of_item(item) {
+            return self.reject_untranslated(family, span);
+        }
         let js = &self.js;
         // A function that can drop a value it is given is generated for values with drop glue
         // only where the runtime is handed that glue.
@@ -311,6 +315,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.iter_call(function, impls, arguments, output, span, values)
             }
             StdItem::Mem(function) => self.memory_call(function, impls, arguments, span, values),
+            StdItem::Thread(function) => self.thread_call(function, impls, arguments, values, span),
+            StdItem::Sync(function) => {
+                self.reject_untranslated(Untranslated::of_sync(function), span)
+            }
+            StdItem::Atomic(_) => self.reject_untranslated(Untranslated::Atomics, span),
+            StdItem::Unwind(function) => {
+                self.reject_untranslated(Untranslated::of_unwind(function), span)
+            }
             StdItem::Num(NumFunction::From) => {
                 let (Some(argument), Some(value)) = (arguments.first(), values.next()) else {
                     return self.rejected(span, "rydshift: From conversion without an argument");

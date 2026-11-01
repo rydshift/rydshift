@@ -7,7 +7,7 @@ extension Optional {
     }
 
     public func expect(_ message: Str) throws(Panic) -> Wrapped {
-        guard let payload = self else { try Panics.raise(message) }
+        guard let payload = self else { try Panics.raise(displayed: message) }
         return payload
     }
 

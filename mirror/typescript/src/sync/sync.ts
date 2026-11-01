@@ -181,6 +181,11 @@ export function lock<T>(self: Mutex<T>): Result<MutexGuard<T>, PoisonError<Mutex
 	return acquired(self);
 }
 
+/** `Mutex::is_poisoned`: whether a panic poisoned the lock. */
+export function isPoisoned<T>(self: Mutex<T>): boolean {
+	return self.poisoned;
+}
+
 export function tryLock<T>(self: Mutex<T>): Result<MutexGuard<T>, TryLockError<MutexGuard<T>>> {
 	if (self.locked) return err({ tag: "WouldBlock" });
 	const taken = acquired(self);

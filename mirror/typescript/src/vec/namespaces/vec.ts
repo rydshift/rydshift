@@ -59,6 +59,7 @@ export {
 	intoIter,
 	splitAt,
 	splitAtMut,
+	chunksMut,
 	splitFirst,
 	splitLast,
 	splitFirstMut,

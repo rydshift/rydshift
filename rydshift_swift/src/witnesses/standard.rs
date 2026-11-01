@@ -1,8 +1,8 @@
 //! The witnesses of the standard library's impls: the runtime's, by the type they are of.
 
-use rydshift_ir::call::Proof;
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -110,7 +110,13 @@ impl SwiftCodegen<'_> {
             Type::Str => self.primitive_witness(Runtime::Str, ty, witnessed, span)?,
             Type::Unit => self.primitive_witness(Runtime::Unit, ty, witnessed, span)?,
             Type::Never => return plain(Plain::Never),
-            Type::TraitObject(_) => match witnessed {
+            Type::TraitObject(object) => match witnessed {
+                // `dyn Any`'s writes nothing of the value.
+                Witnessed::Format(FmtTrait::Debug)
+                    if object.trait_id == TraitId::Std(StdTrait::Any) =>
+                {
+                    primitive(Runtime::DynAny)
+                }
                 Witnessed::Format(FmtTrait::Debug) => primitive(Runtime::DynDebug),
                 Witnessed::Format(_)
                 | Witnessed::Clone
@@ -399,9 +405,9 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Cow, _) => {
                 return self.value_witness(Valued::Cow, witnessed, ty, proof, span);
             }
-            Type::Std(StdType::Duration, _) => return plain(Plain::Timed(Runtime::RustDuration)),
-            Type::Std(StdType::TypeId, _) => return plain(Plain::TypeId),
-            Type::Std(StdType::FmtError, _) => return plain(Plain::Timed(Runtime::FmtError)),
+            // A plain value's: of time, an error's, an ordering's, a thread's and what threads
+            // wait on and hand each other.
+            Type::Std(std_type, _) if let Some(kind) = Plain::of(*std_type) => return plain(kind),
             Type::Std(StdType::Rc, _) => return shared(Shared::Rc),
             Type::Std(StdType::Weak, _) => return shared(Shared::Weak),
             Type::Std(StdType::Cell, _) if witnessed == Witnessed::PartialOrd => {
@@ -429,35 +435,6 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::PoisonError | StdType::TryLockError, _) => {
                 return shared(Shared::LockError);
             }
-            Type::Std(StdType::Instant, _) => return plain(Plain::Timed(Runtime::Instant)),
-            Type::Std(StdType::SystemTime, _) => return plain(Plain::Timed(Runtime::SystemTime)),
-            Type::Std(StdType::SystemTimeError, _) => return plain(Plain::SystemTimeError),
-            Type::Std(StdType::TryFromIntError, _) => {
-                return plain(Plain::Error(Runtime::TryFromIntError));
-            }
-            Type::Std(StdType::CharTryFromError, _) => {
-                return plain(Plain::Error(Runtime::CharTryFromError));
-            }
-            Type::Std(StdType::ParseIntError, _) => {
-                return plain(Plain::Error(Runtime::ParseIntError));
-            }
-            Type::Std(StdType::ParseFloatError, _) => {
-                return plain(Plain::Error(Runtime::ParseFloatError));
-            }
-            Type::Std(StdType::ParseBoolError, _) => {
-                return plain(Plain::Error(Runtime::ParseBoolError));
-            }
-            Type::Std(StdType::ParseCharError, _) => {
-                return plain(Plain::Error(Runtime::ParseCharError));
-            }
-            Type::Std(StdType::Utf8Error, _) => return plain(Plain::Error(Runtime::Utf8Error)),
-            Type::Std(StdType::FromUtf8Error, _) => {
-                return plain(Plain::Error(Runtime::FromUtf8Error));
-            }
-            Type::Std(StdType::Ordering, _) => return plain(Plain::Ordering),
-            Type::Std(StdType::Discriminant, _) => return plain(Plain::Discriminant),
-            Type::Std(StdType::Poll, _) => return plain(Plain::Poll),
-            Type::Std(StdType::ExitCode, _) => return plain(Plain::Error(Runtime::ExitCode)),
             // A `ManuallyDrop` is the value it holds, written inside its name.
             Type::Std(StdType::ManuallyDrop, held)
                 if witnessed == Witnessed::Format(FmtTrait::Debug)

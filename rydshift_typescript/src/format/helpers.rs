@@ -152,6 +152,10 @@ pub(super) fn wrapper_method(item: StdItem) -> bool {
         | StdItem::Range(_)
         | StdItem::Slice(_)
         | StdItem::String(_)
-        | StdItem::Vec(_) => false,
+        | StdItem::Vec(_)
+        | StdItem::Thread(_)
+        | StdItem::Sync(_)
+        | StdItem::Atomic(_)
+        | StdItem::Unwind(_) => false,
     }
 }

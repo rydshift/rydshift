@@ -26,6 +26,7 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 
 use super::Resolver;
 use super::items::free_items;
+use super::thread_local::ThreadLocalPart;
 use crossing::Crosser;
 use forced::forced_items;
 use foreign::foreign_imports;
@@ -121,10 +122,16 @@ impl<'tcx> Found<'_, 'tcx> {
         }
     }
 
-    /// Whether `def` is a static that holds state: one that is `mut`, one of each thread, or
-    /// one whose value can change behind a shared reference.
+    /// Whether `def` is a static that holds state: one that is `mut`, one of each thread, the
+    /// key of a `thread_local!`, or one whose value can change behind a shared reference.
     fn holds_state(&self, def: LocalDefId) -> bool {
         let tcx = self.resolver.tcx;
+        if matches!(
+            self.resolver.thread_local_part(def),
+            Some(ThreadLocalPart::Key { .. })
+        ) {
+            return true;
+        }
         let DefKind::Static { mutability, .. } = tcx.def_kind(def) else {
             return false;
         };
@@ -272,6 +279,14 @@ pub fn classify(
                 .opt_parent(root)
                 .is_some_and(|parent| resolver.is_pending_impl(parent))
         {
+            continue;
+        }
+        // Of a `thread_local!`, only the initializer is the program's: the rest is the standard
+        // library's storage of each thread's value.
+        if matches!(
+            resolver.thread_local_part(def),
+            Some(ThreadLocalPart::Key { .. } | ThreadLocalPart::Expansion)
+        ) {
             continue;
         }
         let scanned = scan_body(tcx, def);

@@ -13,6 +13,7 @@ use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{GenericArgsRef, Ty, Unnormalized};
 use rustc_span::Span;
 use rydshift_ir::host::HostPlatform;
+use rydshift_ir::need::Need;
 use rydshift_ir::types::Type;
 
 use super::Resolver;
@@ -129,8 +130,10 @@ impl<'tcx> Resolver<'tcx> {
     }
 }
 
-/// The back end's platforms, by its name.
+/// What the back end reaches, by its name: the platforms whose bindings it calls, and the needs
+/// its language expresses, which are resolved as any other construct is.
 pub struct Reach {
     pub backend: String,
     pub hosts: BTreeSet<HostPlatform>,
+    pub expresses: BTreeSet<Need>,
 }

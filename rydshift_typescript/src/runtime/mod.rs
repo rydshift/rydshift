@@ -76,6 +76,7 @@ runtime_names! {
         Io => "Io",
         Process => "Process",
         Thread => "Thread",
+        LocalKey => "LocalKey",
         Island => "Island",
         Kernels => "Kernels",
         ToLowercase => "ToLowercase",
@@ -190,6 +191,7 @@ runtime_names! {
         RwLock => "RwLock",
         RwLockReadGuard => "RwLockReadGuard",
         RwLockWriteGuard => "RwLockWriteGuard",
+        LocalKey => "LocalKey",
         PoisonError => "PoisonError",
         TryLockError => "TryLockError",
         Instant => "Instant",
@@ -410,6 +412,7 @@ pub mod iterator;
 pub mod javascript;
 pub mod kernels;
 pub mod library;
+pub mod locals;
 pub mod ordering;
 pub mod poll;
 pub mod process;

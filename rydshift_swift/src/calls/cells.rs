@@ -15,8 +15,9 @@ use crate::body::Lowering;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
 
-/// The type a `Rc`, a `Cell`, a `RefCell` or a guard of `ty` holds.
-fn held(ty: &Type) -> Option<&Type> {
+/// The type a `Rc`, a `Cell`, a `RefCell`, a guard, a thread's handle or a thread's own key of
+/// `ty` holds: its first type argument.
+pub(super) fn held(ty: &Type) -> Option<&Type> {
     if let Type::Std(_, arguments) = ty.peel_references() {
         arguments.first()
     } else {

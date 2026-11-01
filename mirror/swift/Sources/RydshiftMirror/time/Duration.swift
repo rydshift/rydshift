@@ -130,14 +130,14 @@ public struct RustDuration: Comparable, Sendable {
     public static func fromSecsF64(_ secs: Double) throws(Panic) -> RustDuration {
         switch tryFromSecsF64(secs) {
         case .ok(let duration): return duration
-        case .err(let error): try Panics.raise(error.message)
+        case .err(let error): try Panics.raise("\(error.message)")
         }
     }
 
     public static func fromSecsF32(_ secs: Float) throws(Panic) -> RustDuration {
         switch tryFromSecsF32(secs) {
         case .ok(let duration): return duration
-        case .err(let error): try Panics.raise(error.message)
+        case .err(let error): try Panics.raise("\(error.message)")
         }
     }
 

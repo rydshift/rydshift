@@ -22,6 +22,7 @@ pub mod resolution;
 mod selection;
 pub mod spans;
 mod target;
+mod thread_local;
 mod translation;
 mod types;
 
@@ -42,6 +43,7 @@ use rydshift_ir::island::home::has_island_functions;
 use rydshift_ir::island::select::Export;
 use rydshift_ir::item::Item;
 use rydshift_ir::link::{Failure, ItemKey, ItemPath, Library, PortableNeed};
+use rydshift_ir::need::Need;
 use rydshift_ir::pattern::AlternativesId;
 use rydshift_ir::symbol::{CrateKey, ModuleId, SpanId, SymbolId, SymbolTable};
 use rydshift_ir::translation::{Settings, Translation};
@@ -90,7 +92,8 @@ pub struct Resolver<'tcx> {
     linked_needs: FxHashMap<SymbolId, Vec<PortableNeed>>,
     /// Those rebuilt here, or what of them cannot be.
     rebuilt_needs: RefCell<FxHashMap<DefId, Result<Vec<LayoutNeed<'tcx>>, String>>>,
-    /// The platforms whose bindings the back end reaches, which selection says.
+    /// The platforms whose bindings the back end reaches and the needs it expresses, which
+    /// selection says.
     reach: host::Reach,
     /// What a platform's attribute says of each item read so far.
     host_items: RefCell<FxHashMap<DefId, Option<host::HostItem>>>,
@@ -153,10 +156,15 @@ impl<'tcx> Resolver<'tcx> {
         self
     }
 
-    /// The resolver, told which platforms the back end reaches.
+    /// The resolver, told which platforms the back end reaches and which needs it expresses.
     pub fn reaching(mut self, reach: host::Reach) -> Self {
         self.reach = reach;
         self
+    }
+
+    /// Whether the back end's language expresses `need`, so that what has it is resolved.
+    pub(in crate::resolve) fn expresses(&self, need: Need) -> bool {
+        self.reach.expresses.contains(&need)
     }
 
     /// When `def_id` is a type whose values stay in the island: the export that drops one,
@@ -332,6 +340,7 @@ pub fn declare_crate(
         reach: host::Reach {
             backend: String::new(),
             hosts: BTreeSet::new(),
+            expresses: BTreeSet::new(),
         },
         islands: BTreeMap::new(),
         opaque: BTreeMap::new(),

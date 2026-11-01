@@ -1,10 +1,14 @@
 //! Constants and statics, static members of their module's namespace. Rust evaluates each as it
 //! compiles, so making it the first time it is read has no effect a program can see. A constant
 //! that is a new value at each use is a function that makes it; any other, and a static, is made
-//! once, and a `static mut` is read and written where it is. An associated constant of a trait is
-//! a function of each impl's witness, and of the protocol's extension where the trait gives it.
+//! once, and a `static mut` is read and written where it is. A `thread_local!` is the runtime's
+//! `LocalKey`, which makes each thread's value with its initializer the first time the thread
+//! reads it. An associated constant of a trait is a function of each impl's witness, and of the
+//! protocol's extension where the trait gives it.
 
 use rydshift_ir::item::{Constant, ConstantKind, ConstantRead};
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::types::Type;
 
 use crate::SwiftCodegen;
 use crate::body::{Dest, Lowering};
@@ -15,11 +19,15 @@ use crate::swift::{
 
 impl<'ir> SwiftCodegen<'ir> {
     pub(crate) fn constant(&self, constant: &'ir Constant) -> Option<Declaration> {
+        let read = match constant.kind {
+            ConstantKind::ThreadLocal => return self.thread_local(constant),
+            ConstantKind::Const(read) => Some(read),
+            ConstantKind::Static { .. } => None,
+        };
         let (name, ty, body) = self.constant_value(constant)?;
-        Some(match constant.kind {
-            ConstantKind::Const(ConstantRead::Fresh) => constant_function(name, ty, body),
-            ConstantKind::Const(ConstantRead::Shared | ConstantRead::Copied)
-            | ConstantKind::Static { .. } => Declaration::Static {
+        Some(match read {
+            Some(ConstantRead::Fresh) => constant_function(name, ty, body),
+            Some(ConstantRead::Shared | ConstantRead::Copied) | None => Declaration::Static {
                 name,
                 value: Runtime::Panics.value().member("evaluated").call(vec![
                     Expression::Closure {
@@ -31,6 +39,42 @@ impl<'ir> SwiftCodegen<'ir> {
                 ]),
                 ty,
             },
+        })
+    }
+
+    /// A `thread_local!`: the runtime's `LocalKey`, a static of the module, of the initializer of
+    /// each thread's value. A value with a destructor is refused: Rust drops it as the thread
+    /// ends, the main thread's as the process exits.
+    fn thread_local(&self, constant: &'ir Constant) -> Option<Declaration> {
+        let span = self.symbol_span(constant.symbol);
+        let Type::Std(StdType::LocalKey, arguments) = &constant.ty else {
+            self.error_at(
+                span,
+                "rydshift: a `thread_local!` whose type is no `LocalKey`",
+            );
+            return None;
+        };
+        let Some(held) = arguments.first() else {
+            self.error_at(
+                span,
+                "rydshift: a `thread_local!` without the type of its value",
+            );
+            return None;
+        };
+        if self.has_glue(held, constant.body.value.span)? {
+            return self.unsupported(span, "a `thread_local!` whose value has a destructor");
+        }
+        let output = self.swift_type(held, span)?;
+        let (name, ty, body) = self.constant_value(constant)?;
+        Some(Declaration::Static {
+            name,
+            value: Runtime::LocalKey.value().call(vec![Expression::Closure {
+                params: Vec::new(),
+                throws: Some(panic_type()),
+                output,
+                body,
+            }]),
+            ty,
         })
     }
 

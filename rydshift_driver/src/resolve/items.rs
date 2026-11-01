@@ -13,16 +13,25 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 use super::Resolver;
 use super::body::BodyResolver;
 use super::host::{AppleItem, HostItem, WebItem};
+use super::thread_local::ThreadLocalPart;
 use adts::resolve_adt;
 use declarations::{declare_impl_symbol, declare_symbol};
 use traits::{resolve_impl, resolve_trait};
 
+/// The items of `module`. What a `thread_local!` writes in the body of its key is the key's,
+/// and none of it is an item of the IR.
 pub(super) fn free_items(resolver: &Resolver<'_>, module: LocalDefId) -> Vec<LocalDefId> {
     resolver
         .tcx
         .hir_module_items(LocalModId::new_unchecked(module))
         .free_items()
         .map(|item| item.owner_id.def_id)
+        .filter(|item| {
+            !matches!(
+                resolver.thread_local_part(*item),
+                Some(ThreadLocalPart::Initializer | ThreadLocalPart::Expansion)
+            )
+        })
         .collect()
 }
 
@@ -144,10 +153,16 @@ fn resolve_constant(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Const
     if resolver.is_set_aside(def_id.to_def_id()) {
         return None;
     }
-    let (thir, root) = tcx.thir_body(def_id).ok()?;
+    // The key of a `thread_local!` is valued by its initializer, which each thread runs.
+    let thread_local = match resolver.thread_local_part(def_id) {
+        Some(ThreadLocalPart::Key { initializer }) => Some(initializer),
+        Some(ThreadLocalPart::Initializer | ThreadLocalPart::Expansion) | None => None,
+    };
+    let valued_by = thread_local.unwrap_or(def_id);
+    let (thir, root) = tcx.thir_body(valued_by).ok()?;
     let thir = thir.borrow();
-    let _owner = resolver.enter(def_id.to_def_id());
-    let mut body = BodyResolver::new(resolver, &thir, def_id.to_def_id());
+    let _owner = resolver.enter(valued_by.to_def_id());
+    let mut body = BodyResolver::new(resolver, &thir, valued_by.to_def_id());
     let value = body.expr(root);
     let body = body.finish(&[], value);
     let rust_ty = tcx
@@ -156,6 +171,7 @@ fn resolve_constant(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Const
         .skip_normalization();
     let ty = resolver.resolve_type(rust_ty, tcx.def_span(def_id));
     let kind = match tcx.def_kind(def_id) {
+        DefKind::Const if thread_local.is_some() => ConstantKind::ThreadLocal,
         DefKind::Const | DefKind::AssocConst => {
             ConstantKind::Const(constant_read(resolver, rust_ty, &ty))
         }
@@ -237,7 +253,7 @@ pub(super) fn constant_read<'tcx>(
                 | Type::Float(_)
                 | Type::Reference { .. }
                 | Type::Function { .. }
-                | Type::Std(StdType::String, _)
+                | Type::Std(StdType::String | StdType::LocalKey, _)
         )
     {
         ConstantRead::Shared

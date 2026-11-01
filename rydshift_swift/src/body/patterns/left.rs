@@ -89,7 +89,8 @@ impl Lowering<'_, '_> {
                     | StdConstructor::OrderingLess
                     | StdConstructor::OrderingEqual
                     | StdConstructor::OrderingGreater
-                    | StdConstructor::PhantomData => None,
+                    | StdConstructor::PhantomData
+                    | StdConstructor::AtomicOrdering(_) => None,
                     StdConstructor::Alignment(_)
                     | StdConstructor::AssertEq
                     | StdConstructor::AssertNe

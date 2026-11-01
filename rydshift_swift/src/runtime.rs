@@ -261,6 +261,30 @@ pub(crate) enum Runtime {
     IslandHandle,
     IslandReader,
     IslandWriter,
+    Threads,
+    JoinHandle,
+    ScopedJoinHandle,
+    ThreadScope,
+    ThreadBuilder,
+    RustThread,
+    ThreadId,
+    LocalKey,
+    PanicHookInfo,
+    Condvar,
+    WaitTimeoutResult,
+    Barrier,
+    BarrierWaitResult,
+    Sender,
+    SyncSender,
+    Receiver,
+    SendError,
+    TrySendError,
+    RecvError,
+    TryRecvError,
+    RecvTimeoutError,
+    RustAtomic,
+    AtomicOrdering,
+    IoError,
 }
 
 impl Runtime {
@@ -295,4 +319,29 @@ pub(crate) fn owning_of(function: Expression) -> Expression {
             value: Expression::Literal(Literal::Nil),
         },
     ])
+}
+
+#[cfg(test)]
+mod tests {
+    use rydshift_ir::std_item::StdType;
+    use rydshift_ir::types::Type;
+
+    /// The runtime tells a panic's `&str` and `String` payloads apart by the identities the back
+    /// end gives those types, the IR's text of each, which it writes out.
+    #[test]
+    fn the_runtime_names_the_payload_types_as_the_back_end_does() {
+        let panics = include_str!("../../mirror/swift/Sources/RydshiftMirror/lang/Panic.swift");
+        let literal = Type::Reference {
+            mutable: false,
+            pointee: Box::new(Type::Str),
+        };
+        let formatted = Type::Std(StdType::String, Vec::new());
+        for payload in [literal, formatted] {
+            let identity = format!("TypeId(Str(\"{payload:?}\"))");
+            assert!(
+                panics.contains(&identity),
+                "{identity} is not in Panic.swift"
+            );
+        }
+    }
 }

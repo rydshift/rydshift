@@ -235,7 +235,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::VecDeque
                 | StdType::BinaryHeap
                 | StdType::Reverse
-                | StdType::Rc),
+                | StdType::Rc
+                | StdType::LocalKey),
                 arguments,
             ) => {
                 let runtime = match kind {
@@ -245,6 +246,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     StdType::BinaryHeap => RuntimeType::BinaryHeap,
                     StdType::Reverse => RuntimeType::Reverse,
                     StdType::Rc => RuntimeType::Rc,
+                    StdType::LocalKey => RuntimeType::LocalKey,
                     StdType::Option
                     | StdType::Result
                     | StdType::String
@@ -334,7 +336,30 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdType::RangeToInclusive
                     | StdType::RangeFrom
                     | StdType::Peekable
-                    | StdType::Iterator => return js.ty_never(),
+                    | StdType::Iterator
+                    | StdType::JoinHandle
+                    | StdType::ScopedJoinHandle
+                    | StdType::ThreadScope
+                    | StdType::ThreadBuilder
+                    | StdType::Thread
+                    | StdType::ThreadId
+                    | StdType::Condvar
+                    | StdType::WaitTimeoutResult
+                    | StdType::Barrier
+                    | StdType::BarrierWaitResult
+                    | StdType::Sender
+                    | StdType::SyncSender
+                    | StdType::Receiver
+                    | StdType::SendError
+                    | StdType::TrySendError
+                    | StdType::RecvError
+                    | StdType::TryRecvError
+                    | StdType::RecvTimeoutError
+                    | StdType::Atomic
+                    | StdType::AtomicOrdering
+                    | StdType::IoError
+                    | StdType::PanicHookInfo
+                    | StdType::PanicLocation => return js.ty_never(),
                 };
                 let element = arguments
                     .first()
@@ -397,6 +422,33 @@ impl<'a> TsCodegen<'_, 'a> {
                     .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
                 self.runtime_type_with_arguments(RuntimeType::Peekable, vec![element])
             }
+            // The back end rejects each of these where an item declares it or a call makes it.
+            Type::Std(
+                StdType::JoinHandle
+                | StdType::ScopedJoinHandle
+                | StdType::ThreadScope
+                | StdType::ThreadBuilder
+                | StdType::Thread
+                | StdType::ThreadId
+                | StdType::Condvar
+                | StdType::WaitTimeoutResult
+                | StdType::Barrier
+                | StdType::BarrierWaitResult
+                | StdType::Sender
+                | StdType::SyncSender
+                | StdType::Receiver
+                | StdType::SendError
+                | StdType::TrySendError
+                | StdType::RecvError
+                | StdType::TryRecvError
+                | StdType::RecvTimeoutError
+                | StdType::Atomic
+                | StdType::AtomicOrdering
+                | StdType::IoError
+                | StdType::PanicHookInfo
+                | StdType::PanicLocation,
+                _,
+            ) => js.ty_never(),
             Type::Unit
             | Type::Never
             | Type::Bool

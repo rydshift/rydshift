@@ -15,6 +15,7 @@ mod slices;
 mod std_methods;
 mod std_traits;
 mod templates;
+mod threads;
 mod values;
 
 use rustc_hir::def_id::DefId;
@@ -164,7 +165,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             }
         } else {
             let path = external_path.unwrap_or_else(|| std_key(self.resolver.tcx, def_id));
-            if let Some(need) = Need::of_std_function(&path) {
+            // What the back end expresses is resolved as any call is; any other need was set
+            // aside or rejected before resolution.
+            if let Some(need) = Need::of_std_function(&path)
+                && !self.resolver.expresses(need)
+            {
                 self.resolver.need(span, need);
                 return self.unsupported_value(site);
             }

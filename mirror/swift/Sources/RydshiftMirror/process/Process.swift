@@ -30,7 +30,8 @@ public enum Process {
                 status = try report(main())
             }
         } catch let panic {
-            Io.writeStderr(Panics.report(panic.message))
+            // One no hook saw began where no Rust frame was, and is reported where it ends.
+            if !panic.reported { PanicHook.run(panic) }
             Io.exit(panicStatus)
         }
         Io.exit(status)
@@ -103,7 +104,10 @@ public enum Process {
     /// platform calls, which no Rust frame is under to unwind into.
     public static func endWith(_ panic: Panic) -> Never {
         guard let panicFile = entryPanicFile else {
-            Io.writeStderr(Panics.report(panic.message))
+            // A panic is reported once: by the hook of a binary as it began, and otherwise here.
+            if !panic.reported || !Panics.reporting {
+                Io.writeStderr(Panics.report(panic.message, PanicHook.threadName))
+            }
             Io.exit(panicStatus)
         }
         Io.flushStdout()

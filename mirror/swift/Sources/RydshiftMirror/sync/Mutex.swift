@@ -1,8 +1,10 @@
-/// `sync::Mutex<T>`, in a program of one thread: a lock its guard holds until it drops, and
+/// `sync::Mutex<T>`: a lock its guard holds until it drops, which another thread waits for, and
 /// Rust's poison flag.
 public final class Mutex<T> {
     public internal(set) var value: T
-    var locked = false
+    /// What every thread that locks it waits on: who holds it, and its poison flag, under it.
+    let monitor = Monitor()
+    var holder: ThreadId?
     var poison = PoisonFlag()
 
     /// `Mutex::new`.
@@ -10,42 +12,93 @@ public final class Mutex<T> {
         self.value = value
     }
 
-    /// `Mutex::lock`. Rust's never returns where the thread holds the lock, and may panic, as
-    /// this does: a program of one thread that waits for it never ends.
+    /// `Mutex::lock`: waits while another thread holds it. Rust's never returns where the
+    /// calling thread holds it, and may panic, as this does.
     public func lock() throws(Panic) -> RustResult<MutexGuard<T>, PoisonError<MutexGuard<T>>> {
-        if locked { try Panics.raise("rydshift: re-entrant Mutex::lock would deadlock") }
-        return acquired()
+        let caller = Threads.current().id
+        let held = monitor.locked { () -> Swift.Bool in
+            if holder == caller { return true }
+            while holder != nil { monitor.wait() }
+            holder = caller
+            return false
+        }
+        if held { try Panics.raise("rydshift: re-entrant Mutex::lock would deadlock") }
+        return guarded()
     }
 
     /// `Mutex::try_lock`.
     public func tryLock() -> RustResult<MutexGuard<T>, TryLockError<MutexGuard<T>>> {
-        if locked { return .err(.wouldBlock) }
-        switch acquired() {
+        let caller = Threads.current().id
+        let taken = monitor.locked { () -> Swift.Bool in
+            if holder != nil { return false }
+            holder = caller
+            return true
+        }
+        if !taken { return .err(.wouldBlock) }
+        switch guarded() {
         case .ok(let guarded): return .ok(guarded)
         case .err(let poisoned): return .err(.poisoned(poisoned))
         }
     }
 
-    func acquired() -> RustResult<MutexGuard<T>, PoisonError<MutexGuard<T>>> {
-        locked = true
+    /// The guard of the lock the calling thread now holds.
+    func guarded() -> RustResult<MutexGuard<T>, PoisonError<MutexGuard<T>>> {
         let guarded = MutexGuard(owner: self, panicking: Panics.panicking)
-        return poison.failed ? .err(PoisonError(guarded)) : .ok(guarded)
+        return isPoisoned ? .err(PoisonError(guarded)) : .ok(guarded)
+    }
+
+    /// `Mutex::is_poisoned`.
+    public var isPoisoned: Swift.Bool {
+        monitor.locked { poison.failed }
+    }
+
+    /// `Mutex::clear_poison`.
+    public func clearPoison() {
+        monitor.locked { poison.failed = false }
+    }
+
+    /// Gives the lock up as `released` drops, poisoning it where a panic began to unwind since
+    /// the guard was given.
+    func unlock(_ released: MutexGuard<T>) {
+        monitor.locked {
+            poison.done(released.panicking)
+            holder = nil
+            monitor.notifyAll()
+        }
+    }
+
+    /// Gives the lock up while a condition variable's waiter waits, the guard kept, its poison
+    /// untouched.
+    func unlockForWait() {
+        monitor.locked {
+            holder = nil
+            monitor.notifyAll()
+        }
+    }
+
+    /// Takes the lock again once a condition variable's waiter is woken.
+    func relockAfterWait() {
+        let caller = Threads.current().id
+        monitor.locked {
+            while holder != nil { monitor.wait() }
+            holder = caller
+        }
     }
 
     /// `Mutex::into_inner`.
     public func intoInner() -> RustResult<T, PoisonError<T>> {
-        poison.failed ? .err(PoisonError(value)) : .ok(value)
+        isPoisoned ? .err(PoisonError(value)) : .ok(value)
     }
 
     /// `Mutex::get_mut`.
     public func getMut() -> RustResult<MutRef<T>, PoisonError<MutRef<T>>> {
         let place = MutRef(get: { self.value }, set: { self.value = $0 })
-        return poison.failed ? .err(PoisonError(place)) : .ok(place)
+        return isPoisoned ? .err(PoisonError(place)) : .ok(place)
     }
 
     /// `get_mut` of a value an object of the runtime's, which its `&mut` is.
     public func getMutObject() -> RustResult<T, PoisonError<T>> {
-        poison.failed ? .err(PoisonError(value)) : .ok(value)
+        isPoisoned ? .err(PoisonError(value)) : .ok(value)
     }
 
     /// `Debug`: a struct of what it holds, taken with `try_lock`, or of `"<locked>"` while it is
@@ -66,7 +119,7 @@ public final class Mutex<T> {
             }
             try builder.field(
                 Str("poisoned"),
-                DynDebug { (formatter: Formatter) throws(Panic) in try Boolean.Display.fmt(value.poison.failed, formatter) })
+                DynDebug { (formatter: Formatter) throws(Panic) in try Boolean.Display.fmt(value.isPoisoned, formatter) })
             return try builder.finishNonExhaustive()
         }
     }
@@ -97,8 +150,7 @@ public struct MutexGuard<T> {
     /// The drop: the mutex poisoned where a panic began to unwind since it was given, and then
     /// unlocked.
     public func drop() {
-        owner.poison.done(panicking)
-        owner.locked = false
+        owner.unlock(self)
     }
 
     public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == T {

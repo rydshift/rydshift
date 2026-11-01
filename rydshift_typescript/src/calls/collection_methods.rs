@@ -307,6 +307,10 @@ pub(crate) fn hands_drop_glue(item: StdItem) -> bool {
         | StdItem::Panic(_)
         | StdItem::Range(_)
         | StdItem::Slice(_)
-        | StdItem::String(_) => false,
+        | StdItem::String(_)
+        | StdItem::Thread(_)
+        | StdItem::Sync(_)
+        | StdItem::Atomic(_)
+        | StdItem::Unwind(_) => false,
     }
 }

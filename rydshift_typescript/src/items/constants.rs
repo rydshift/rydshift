@@ -2,11 +2,15 @@
 
 use oxc_ast::ast::{BinaryOperator, Expression, Statement};
 use rydshift_ir::item::{Constant, ConstantKind, ConstantRead};
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{SpanId, SymbolId};
+use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::js::{Function as JsFunction, Visibility};
+use super::super::runtime::RuntimeValue;
 use super::super::runtime::javascript::ReferenceField;
+use super::super::runtime::locals::LocalKeyMember;
 
 impl<'ir, 'a> TsCodegen<'ir, 'a> {
     /// A constant or a static as the function that gives its value. A function declaration is
@@ -14,7 +18,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     /// imports finds it whole: Rust has no order of loading. A constant that is a new value at
     /// each use is computed by each call; any other, and a static, is computed once and kept in
     /// a cell that likewise exists before anything runs. A `static mut` gives that cell, which
-    /// is read and written in place.
+    /// is read and written in place. A `thread_local!` is kept the same way, as its key.
     pub fn constant_declaration(&self, constant: &'ir Constant) -> Vec<Statement<'a>> {
         self.within_item(constant.symbol, || self.constant_statements(constant))
     }
@@ -35,6 +39,12 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 constant.body.value.span,
                 "rydshift: constant value is missing",
             ),
+        };
+        let (computed, value) = match constant.kind {
+            ConstantKind::ThreadLocal => {
+                (Vec::new(), self.thread_local_key(constant, computed, value))
+            }
+            ConstantKind::Const(_) | ConstantKind::Static { .. } => (computed, value),
         };
         let visibility = if exported {
             Visibility::Exported
@@ -98,6 +108,30 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             },
         ));
         statements
+    }
+
+    /// A `thread_local!`'s key: the runtime's `LocalKey` of the initializer, which makes the
+    /// thread's value the first time it is read.
+    fn thread_local_key(
+        &self,
+        constant: &'ir Constant,
+        computed: Vec<Statement<'a>>,
+        value: Expression<'a>,
+    ) -> Expression<'a> {
+        let js = &self.js;
+        let output = if let Type::Std(StdType::LocalKey, held) = &constant.ty
+            && let Some(held) = held.first()
+        {
+            Some(self.compile_type(held))
+        } else {
+            None
+        };
+        let mut initializer = computed;
+        initializer.push(js.ret(Some(value)));
+        js.call(
+            self.runtime_member(RuntimeValue::LocalKey, LocalKeyMember::New.as_str()),
+            [js.arrow(Vec::new(), output, initializer)],
+        )
     }
 
     /// What the function of a static gives: its value, or the cell a `static mut` is held in.

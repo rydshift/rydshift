@@ -93,17 +93,17 @@ extension RustDuration {
     /// `Sum` of durations, as Rust's `sum_durations!` adds them: the seconds, and the
     /// nanoseconds apart, each step that overflows the seconds a panic.
     static func summed(_ next: () throws(Panic) -> RustDuration?) throws(Panic) -> RustDuration {
-        let message = "sum over duration iterator should not overflow u64::MAX"
+        let message = Str("sum over duration iterator should not overflow u64::MAX")
         var secs: UInt64 = 0
         var nanos: UInt64 = 0
         while let entry = try next() {
             let (added, overflow) = secs.addingReportingOverflow(entry.secs)
-            if overflow { try Panics.raise(message) }
+            if overflow { try Panics.raise(displayed: message) }
             secs = added
             let (more, past) = nanos.addingReportingOverflow(UInt64(entry.nanos))
             if past {
                 let (carried, overflow) = secs.addingReportingOverflow(nanos / UInt64(nanosPerSecond))
-                if overflow { try Panics.raise(message) }
+                if overflow { try Panics.raise(displayed: message) }
                 secs = carried
                 nanos = nanos % UInt64(nanosPerSecond) + UInt64(entry.nanos)
             } else {
@@ -111,7 +111,7 @@ extension RustDuration {
             }
         }
         let (carried, overflow) = secs.addingReportingOverflow(nanos / UInt64(nanosPerSecond))
-        if overflow { try Panics.raise(message) }
+        if overflow { try Panics.raise(displayed: message) }
         return try new(carried, UInt32(nanos % UInt64(nanosPerSecond)))
     }
 }

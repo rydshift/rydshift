@@ -1,0 +1,153 @@
+//! Each type of the standard library by the definition path that names it.
+
+use super::{EntryVariant, StdType};
+
+impl StdType {
+    /// The type a definition path names.
+    pub fn parse(path: &str) -> Option<Self> {
+        Some(match path {
+            "core::option::Option" => Self::Option,
+            "core::result::Result" => Self::Result,
+            "alloc::string::String" => Self::String,
+            "core::any::TypeId" => Self::TypeId,
+            "core::mem::Discriminant" => Self::Discriminant,
+            "alloc::vec::Vec" => Self::Vec,
+            "core::slice::iter::Iter" => Self::SliceIter,
+            "core::slice::iter::IterMut" => Self::SliceIterMut,
+            "core::option::Iter" => Self::OptionIter,
+            "core::ops::range::RangeInclusive" => Self::RangeInclusive,
+            "core::ops::range::Range" => Self::Range,
+            "core::ops::range::RangeFrom" => Self::RangeFrom,
+            "alloc::boxed::Box" => Self::Box,
+            "alloc::rcs::rc::Rc" | "alloc::rcs::arc::Arc" => Self::Rc,
+            "alloc::rcs::rc::Weak" | "alloc::rcs::arc::Weak" => Self::Weak,
+            "std::sync::poison::mutex::Mutex" => Self::Mutex,
+            "std::sync::poison::mutex::MutexGuard" => Self::MutexGuard,
+            "std::sync::poison::rwlock::RwLock" => Self::RwLock,
+            "std::sync::poison::rwlock::RwLockReadGuard" => Self::RwLockReadGuard,
+            "std::sync::poison::rwlock::RwLockWriteGuard" => Self::RwLockWriteGuard,
+            "std::sync::poison::PoisonError" => Self::PoisonError,
+            "std::sync::poison::TryLockError" => Self::TryLockError,
+            "std::thread::join_handle::JoinHandle" => Self::JoinHandle,
+            "std::thread::scoped::ScopedJoinHandle" => Self::ScopedJoinHandle,
+            "std::thread::scoped::Scope" => Self::ThreadScope,
+            "std::thread::builder::Builder" => Self::ThreadBuilder,
+            "std::thread::thread::Thread" => Self::Thread,
+            "std::thread::id::ThreadId" => Self::ThreadId,
+            "std::thread::local::LocalKey" => Self::LocalKey,
+            "std::sync::poison::condvar::Condvar" => Self::Condvar,
+            "std::sync::WaitTimeoutResult" => Self::WaitTimeoutResult,
+            "std::sync::barrier::Barrier" => Self::Barrier,
+            "std::sync::barrier::BarrierWaitResult" => Self::BarrierWaitResult,
+            "std::sync::mpsc::Sender" => Self::Sender,
+            "std::sync::mpsc::SyncSender" => Self::SyncSender,
+            "std::sync::mpsc::Receiver" => Self::Receiver,
+            "std::sync::mpsc::SendError" => Self::SendError,
+            "std::sync::mpsc::TrySendError" => Self::TrySendError,
+            "std::sync::mpsc::RecvError" => Self::RecvError,
+            "std::sync::mpsc::TryRecvError" => Self::TryRecvError,
+            "std::sync::mpsc::RecvTimeoutError" => Self::RecvTimeoutError,
+            "core::sync::atomic::Atomic" => Self::Atomic,
+            "core::sync::atomic::Ordering" => Self::AtomicOrdering,
+            "core::io::error::Error" => Self::IoError,
+            "std::panic::PanicHookInfo" => Self::PanicHookInfo,
+            "core::panic::location::Location" => Self::PanicLocation,
+            "std::time::Instant" => Self::Instant,
+            "std::time::SystemTime" => Self::SystemTime,
+            "std::time::SystemTimeError" => Self::SystemTimeError,
+            "std::hash::random::DefaultHasher" => Self::DefaultHasher,
+            "std::hash::random::RandomState" => Self::RandomState,
+            "core::hash::BuildHasherDefault" => Self::BuildHasherDefault,
+            "core::cell::Cell" => Self::Cell,
+            "core::cell::RefCell" => Self::RefCell,
+            "core::cell::Ref" => Self::Ref,
+            "core::cell::RefMut" => Self::RefMut,
+            "core::mem::maybe_uninit::MaybeUninit" => Self::MaybeUninit,
+            "core::mem::manually_drop::ManuallyDrop" => Self::ManuallyDrop,
+            "std::process::ExitCode" => Self::ExitCode,
+            "core::fmt::Arguments" => Self::FmtArguments,
+            "core::fmt::rt::Argument" => Self::FmtArgument,
+            "core::num::error::ParseIntError" => Self::ParseIntError,
+            "core::str::error::Utf8Error" => Self::Utf8Error,
+            "alloc::string::FromUtf8Error" => Self::FromUtf8Error,
+            "core::num::error::TryFromIntError" => Self::TryFromIntError,
+            "core::char::convert::CharTryFromError" => Self::CharTryFromError,
+            "core::time::Duration" => Self::Duration,
+            "core::num::float_parse::ParseFloatError" => Self::ParseFloatError,
+            "core::str::error::ParseBoolError" => Self::ParseBoolError,
+            "core::char::convert::ParseCharError" => Self::ParseCharError,
+            "core::cmp::Ordering" => Self::Ordering,
+            "core::fmt::Alignment" | "core::fmt::rt::Alignment" => Self::Alignment,
+            "core::panicking::AssertKind" => Self::AssertKind,
+            "core::str::iter::Chars" => Self::Chars,
+            "core::char::ToLowercase" => Self::CharToLowercase,
+            "core::char::ToUppercase" => Self::CharToUppercase,
+            "core::ops::range::RangeFull" => Self::RangeFull,
+            "core::marker::PhantomData" => Self::PhantomData,
+            "core::future::ResumeTy" | "core::task::wake::Context" => Self::Context,
+            "core::task::wake::Waker" => Self::Waker,
+            "core::task::poll::Poll" => Self::Poll,
+            "core::ops::range::Bound" => Self::Bound,
+            "alloc::borrow::Cow" => Self::Cow,
+            "core::pin::Pin" => Self::Pin,
+            "alloc::vec::splice::Splice" => Self::VecSplice,
+            "core::slice::iter::Windows" => Self::Windows,
+            "core::slice::iter::Chunks" => Self::Chunks,
+            "core::str::iter::CharIndices" => Self::CharIndices,
+            "core::str::iter::Bytes" => Self::Bytes,
+            "core::str::iter::Split" => Self::StrSplit,
+            "core::str::iter::SplitWhitespace" => Self::SplitWhitespace,
+            "core::str::iter::Lines" => Self::Lines,
+            "core::fmt::Error" => Self::FmtError,
+            "core::fmt::Formatter" => Self::Formatter,
+            "core::fmt::builders::DebugStruct" => Self::DebugStruct,
+            "core::fmt::builders::DebugTuple" => Self::DebugTuple,
+            "core::fmt::builders::DebugList" => Self::DebugList,
+            "core::fmt::builders::DebugSet" => Self::DebugSet,
+            "core::fmt::builders::DebugMap" => Self::DebugMap,
+            "std::collections::HashMap" | "std::collections::hash::map::HashMap" => Self::HashMap,
+            "std::collections::HashSet" | "std::collections::hash::set::HashSet" => Self::HashSet,
+            "std::collections::BTreeMap" | "alloc::collections::btree::map::BTreeMap" => {
+                Self::BTreeMap
+            }
+            "std::collections::BTreeSet" | "alloc::collections::btree::set::BTreeSet" => {
+                Self::BTreeSet
+            }
+            "std::collections::VecDeque" | "alloc::collections::vec_deque::VecDeque" => {
+                Self::VecDeque
+            }
+            "std::collections::BinaryHeap" | "alloc::collections::binary_heap::BinaryHeap" => {
+                Self::BinaryHeap
+            }
+            "core::cmp::Reverse" => Self::Reverse,
+            "std::collections::hash::map::IntoIter"
+            | "alloc::collections::btree::map::IntoIter" => Self::HashMapIntoIter,
+            "std::collections::hash::map::Iter" | "alloc::collections::btree::map::Iter" => {
+                Self::HashMapIter
+            }
+            "std::collections::hash::map::Values"
+            | "std::collections::hash::map::IntoValues"
+            | "alloc::collections::btree::map::Values"
+            | "alloc::collections::btree::map::IntoValues" => Self::MapValues,
+            "std::collections::hash::map::Keys"
+            | "std::collections::hash::map::IntoKeys"
+            | "alloc::collections::btree::map::Keys"
+            | "alloc::collections::btree::map::IntoKeys" => Self::MapKeys,
+            "alloc::collections::btree::map::Range" => Self::BTreeMapRange,
+            "std::collections::hash::map::Entry" => Self::HashEntry(EntryVariant::Entry),
+            "std::collections::hash::map::OccupiedEntry" => Self::HashEntry(EntryVariant::Occupied),
+            "std::collections::hash::map::VacantEntry" => Self::HashEntry(EntryVariant::Vacant),
+            "alloc::collections::btree::map::entry::Entry" => Self::BTreeEntry(EntryVariant::Entry),
+            "alloc::collections::btree::map::entry::OccupiedEntry" => {
+                Self::BTreeEntry(EntryVariant::Occupied)
+            }
+            "alloc::collections::btree::map::entry::VacantEntry" => {
+                Self::BTreeEntry(EntryVariant::Vacant)
+            }
+            "core::ops::range::RangeTo" => Self::RangeTo,
+            "core::ops::range::RangeToInclusive" => Self::RangeToInclusive,
+            "core::iter::adapters::peekable::Peekable" => Self::Peekable,
+            _ => return None,
+        })
+    }
+}

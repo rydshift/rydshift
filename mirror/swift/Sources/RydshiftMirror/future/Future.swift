@@ -115,7 +115,7 @@ public final class Future<Output> {
     /// `Future::poll`: the body stepped to where it next suspends, or to its end.
     public func poll(_ context: Context) throws(Panic) -> Poll<Output> {
         if finished {
-            try Panics.raise(bytes: exhausted)
+            try Panics.raise(bytes: exhausted, .literal)
         }
         started = true
         let polled: Poll<Output>

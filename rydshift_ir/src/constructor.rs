@@ -29,6 +29,18 @@ pub enum StdConstructor {
     EntryOccupied(CollectionKind),
     /// `Entry::Vacant`: the entry itself, which holds the key it was made with.
     EntryVacant(CollectionKind),
+    /// A variant of `sync::atomic::Ordering`.
+    AtomicOrdering(MemoryOrdering),
+}
+
+/// How an atomic access is ordered among the others: a variant of `sync::atomic::Ordering`.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum MemoryOrdering {
+    Relaxed,
+    Release,
+    Acquire,
+    AcqRel,
+    SeqCst,
 }
 
 impl StdConstructor {
@@ -52,6 +64,16 @@ impl StdConstructor {
                 "Less" => Some(Self::OrderingLess),
                 "Equal" => Some(Self::OrderingEqual),
                 "Greater" => Some(Self::OrderingGreater),
+                _ => None,
+            };
+        }
+        if ty == StdType::AtomicOrdering {
+            return match variant {
+                "Relaxed" => Some(Self::AtomicOrdering(MemoryOrdering::Relaxed)),
+                "Release" => Some(Self::AtomicOrdering(MemoryOrdering::Release)),
+                "Acquire" => Some(Self::AtomicOrdering(MemoryOrdering::Acquire)),
+                "AcqRel" => Some(Self::AtomicOrdering(MemoryOrdering::AcqRel)),
+                "SeqCst" => Some(Self::AtomicOrdering(MemoryOrdering::SeqCst)),
                 _ => None,
             };
         }
@@ -178,5 +200,21 @@ impl TaggedVariant {
     /// a `Cow`, the first of any other.
     pub fn held_argument(ty: StdType) -> usize {
         usize::from(ty == StdType::Cow)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{MemoryOrdering, StdConstructor};
+    use crate::std_item::StdType;
+
+    #[test]
+    fn an_atomic_ordering_is_known_by_its_variant() {
+        assert_eq!(
+            StdConstructor::parse(StdType::AtomicOrdering, "SeqCst"),
+            Some(StdConstructor::AtomicOrdering(MemoryOrdering::SeqCst))
+        );
+        assert_eq!(StdConstructor::parse(StdType::Ordering, "Relaxed"), None);
+        assert_eq!(StdConstructor::parse(StdType::AtomicOrdering, "Less"), None);
     }
 }

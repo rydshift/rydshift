@@ -9,6 +9,7 @@ use super::cmp::CmpFunction;
 use super::collection::{CollectionFunction, CollectionKind};
 use super::iter::IterFunction;
 use super::option_result::OptionResultFunction;
+use super::sync::SyncFunction;
 use super::vec::VecFunction;
 
 /// What a standard function can drop inside the library.
@@ -49,6 +50,10 @@ impl StdItem {
             Self::Vec(function) => Drops::unless(function.keeps_values()),
             Self::Library(function) => Drops::unless(function.keeps_values()),
             Self::CollectionMethod(call) => Drops::unless(call.keeps_values()),
+            Self::Thread(function) => Drops::unless(function.keeps_values()),
+            // The receiver a channel is made with drops the messages it still holds as it goes.
+            Self::Sync(SyncFunction::Channel | SyncFunction::SyncChannel) => Drops::Anything,
+            Self::Unwind(function) => Drops::unless(function.keeps_values()),
             // The target drops what it held.
             Self::Clone(CloneFunction::CloneFrom) => Drops::Anything,
             // These work on references, on values without drop glue, or move what they take.
@@ -65,7 +70,30 @@ impl StdItem {
             | Self::Panic(_)
             | Self::Range(_)
             | Self::Slice(_)
-            | Self::String(_) => Drops::Nothing,
+            | Self::String(_)
+            | Self::Sync(
+                SyncFunction::CondvarNew
+                | SyncFunction::CondvarWait
+                | SyncFunction::CondvarWaitWhile
+                | SyncFunction::CondvarWaitTimeout
+                | SyncFunction::CondvarWaitTimeoutMs
+                | SyncFunction::CondvarWaitTimeoutWhile
+                | SyncFunction::CondvarNotifyOne
+                | SyncFunction::CondvarNotifyAll
+                | SyncFunction::WaitTimeoutResultTimedOut
+                | SyncFunction::BarrierNew
+                | SyncFunction::BarrierWait
+                | SyncFunction::BarrierWaitResultIsLeader
+                | SyncFunction::SenderSend
+                | SyncFunction::SyncSenderSend
+                | SyncFunction::SyncSenderTrySend
+                | SyncFunction::ReceiverRecv
+                | SyncFunction::ReceiverTryRecv
+                | SyncFunction::ReceiverRecvTimeout
+                | SyncFunction::ReceiverIter
+                | SyncFunction::ReceiverTryIter,
+            )
+            | Self::Atomic(_) => Drops::Nothing,
         }
     }
 }

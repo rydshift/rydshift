@@ -73,6 +73,10 @@ impl Discarding {
             | StdItem::String(_)
             | StdItem::Vec(_)
             | StdItem::Library(_)
+            | StdItem::Thread(_)
+            | StdItem::Sync(_)
+            | StdItem::Atomic(_)
+            | StdItem::Unwind(_)
             | StdItem::CollectionMethod(_) => None,
         }
     }

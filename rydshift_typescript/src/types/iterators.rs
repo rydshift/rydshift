@@ -125,7 +125,31 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::HashEntry(_)
             | StdType::BTreeEntry(_)
             | StdType::RangeTo
-            | StdType::RangeToInclusive => return None,
+            | StdType::RangeToInclusive
+            | StdType::JoinHandle
+            | StdType::ScopedJoinHandle
+            | StdType::ThreadScope
+            | StdType::ThreadBuilder
+            | StdType::Thread
+            | StdType::ThreadId
+            | StdType::LocalKey
+            | StdType::Condvar
+            | StdType::WaitTimeoutResult
+            | StdType::Barrier
+            | StdType::BarrierWaitResult
+            | StdType::Sender
+            | StdType::SyncSender
+            | StdType::Receiver
+            | StdType::SendError
+            | StdType::TrySendError
+            | StdType::RecvError
+            | StdType::TryRecvError
+            | StdType::RecvTimeoutError
+            | StdType::Atomic
+            | StdType::AtomicOrdering
+            | StdType::IoError
+            | StdType::PanicHookInfo
+            | StdType::PanicLocation => return None,
         })
     }
 
@@ -230,7 +254,31 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::HashEntry(_)
             | StdType::BTreeEntry(_)
             | StdType::RangeTo
-            | StdType::RangeToInclusive => RuntimeType::Iter,
+            | StdType::RangeToInclusive
+            | StdType::JoinHandle
+            | StdType::ScopedJoinHandle
+            | StdType::ThreadScope
+            | StdType::ThreadBuilder
+            | StdType::Thread
+            | StdType::ThreadId
+            | StdType::LocalKey
+            | StdType::Condvar
+            | StdType::WaitTimeoutResult
+            | StdType::Barrier
+            | StdType::BarrierWaitResult
+            | StdType::Sender
+            | StdType::SyncSender
+            | StdType::Receiver
+            | StdType::SendError
+            | StdType::TrySendError
+            | StdType::RecvError
+            | StdType::TryRecvError
+            | StdType::RecvTimeoutError
+            | StdType::Atomic
+            | StdType::AtomicOrdering
+            | StdType::IoError
+            | StdType::PanicHookInfo
+            | StdType::PanicLocation => RuntimeType::Iter,
             StdType::Peekable => RuntimeType::Peekable,
         };
         self.runtime_type_with_arguments(class, vec![item])

@@ -11,6 +11,7 @@ use rydshift_ir::std_item::{EntryVariant, StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::threads::threaded;
 use super::{changed_in_place, float, integer, parameter, runtime_future_output, stepped, yielded};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
 
@@ -386,6 +387,10 @@ impl SwiftCodegen<'_> {
                 Runtime::Iter.ty(vec![self.swift_type(&item, span)?])
             }
             Type::Std(StdType::FmtArgument, _) => Runtime::Argument.ty(Vec::new()),
+            // A thread's, what threads wait on and hand each other, and the panic hook's.
+            Type::Std(std_type, arguments) if let Some(runtime) = threaded(*std_type) => {
+                runtime.ty(self.swift_types(arguments.get(..1).unwrap_or_default(), span)?)
+            }
             // What the runtime's future gives is known where the future is.
             Type::Projection {
                 trait_ref,

@@ -64,8 +64,11 @@ fn native_panics(stderr: &[u8]) -> Vec<String> {
 /// a thread of an island does, through Rust's own hook.
 fn generated_panics(stderr: &[u8], header: &str) -> Vec<String> {
     let header = header.trim_matches('\n');
+    // A spawned thread's report is headed by its own name, as Rust's is.
     messages(&text(stderr), |line| {
-        line == header || line.contains(" panicked at ")
+        line == header
+            || line.contains(" panicked at ")
+            || (line.starts_with("thread '") && line.ends_with("' panicked:"))
     })
 }
 
@@ -101,6 +104,10 @@ fn generated_panic(stderr: &[u8], header: &str) -> Result<String, String> {
     let Some((_, message)) = output.split_once(header) else {
         return Err(format!("generated exit 101 had no panic header: {output}"));
     };
+    // The note Rust writes after a process's first panic is no part of its message.
+    let message = message
+        .split_once(&format!("\n{BACKTRACE_NOTE}"))
+        .map_or(message, |(before, _)| before);
     Ok(message.strip_suffix('\n').unwrap_or(message).to_owned())
 }
 

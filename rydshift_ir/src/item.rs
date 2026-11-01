@@ -43,7 +43,12 @@ pub struct Constant {
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ConstantKind {
     Const(ConstantRead),
-    Static { mutable: bool },
+    Static {
+        mutable: bool,
+    },
+    /// A `thread_local!`: its type is the `LocalKey` of each thread's value, and its body is the
+    /// initializer that makes a thread's value the first time the thread reads it.
+    ThreadLocal,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]

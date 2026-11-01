@@ -127,7 +127,32 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::SystemTimeError
         | StdType::DefaultHasher
         | StdType::RandomState
-        | StdType::BuildHasherDefault => StdDrop::Nothing,
+        | StdType::BuildHasherDefault
+        | StdType::LocalKey => StdDrop::Nothing,
+        // No value of these is generated: the back end rejects each where it is made.
+        StdType::JoinHandle
+        | StdType::ScopedJoinHandle
+        | StdType::ThreadScope
+        | StdType::ThreadBuilder
+        | StdType::Thread
+        | StdType::ThreadId
+        | StdType::Condvar
+        | StdType::WaitTimeoutResult
+        | StdType::Barrier
+        | StdType::BarrierWaitResult
+        | StdType::Sender
+        | StdType::SyncSender
+        | StdType::Receiver
+        | StdType::SendError
+        | StdType::TrySendError
+        | StdType::RecvError
+        | StdType::TryRecvError
+        | StdType::RecvTimeoutError
+        | StdType::Atomic
+        | StdType::AtomicOrdering
+        | StdType::IoError
+        | StdType::PanicHookInfo
+        | StdType::PanicLocation => StdDrop::Nothing,
         StdType::PoisonError => StdDrop::Poisoned,
         StdType::TryLockError => StdDrop::TryLocked,
         StdType::RangeInclusive

@@ -1,8 +1,10 @@
 //! The witnesses of the standard library's impls of its plain values: spans and points of time,
-//! the errors of conversions and parses, an `Ordering`, a `TypeId`, a `Discriminant`, a `Poll`
-//! and what has no values, each the runtime's of the type it is.
+//! the errors of conversions and parses, an `Ordering`, a `TypeId`, a `Discriminant`, a `Poll`,
+//! what has no values, and a thread's and what threads wait on and hand each other, each the
+//! runtime's of the type it is.
 
 use rydshift_ir::call::Proof;
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -30,6 +32,133 @@ pub(super) enum Plain {
     /// `!` or `Infallible`, which no value has, so no impl of it is asked of one: Swift's `Never`
     /// copies, compares and orders as itself.
     Never,
+    /// A type of `std::thread`'s or of `std::sync`'s that has the impls `has` lists, each a
+    /// witness of the runtime's type; one `generic` at what it holds names its arguments.
+    Library {
+        runtime: Runtime,
+        generic: bool,
+        has: &'static [Witnessed],
+    },
+}
+
+const DEBUG: Witnessed = Witnessed::Format(FmtTrait::Debug);
+const DISPLAY: Witnessed = Witnessed::Format(FmtTrait::Display);
+
+impl Plain {
+    /// The plain value of `std_type`, where it is one.
+    pub(super) fn of(std_type: StdType) -> Option<Plain> {
+        let library = |runtime: Runtime, has: &'static [Witnessed]| Plain::Library {
+            runtime,
+            generic: false,
+            has,
+        };
+        let generic = |runtime: Runtime, has: &'static [Witnessed]| Plain::Library {
+            runtime,
+            generic: true,
+            has,
+        };
+        let copied = &[
+            DEBUG,
+            Witnessed::Clone,
+            Witnessed::Copy,
+            Witnessed::PartialEq,
+        ];
+        let failure = &[
+            DEBUG,
+            DISPLAY,
+            Witnessed::Clone,
+            Witnessed::Copy,
+            Witnessed::PartialEq,
+        ];
+        [
+            (StdType::Duration, Plain::Timed(Runtime::RustDuration)),
+            (StdType::TypeId, Plain::TypeId),
+            (StdType::FmtError, Plain::Timed(Runtime::FmtError)),
+            (StdType::Instant, Plain::Timed(Runtime::Instant)),
+            (StdType::SystemTime, Plain::Timed(Runtime::SystemTime)),
+            (StdType::SystemTimeError, Plain::SystemTimeError),
+            (
+                StdType::TryFromIntError,
+                Plain::Error(Runtime::TryFromIntError),
+            ),
+            (
+                StdType::CharTryFromError,
+                Plain::Error(Runtime::CharTryFromError),
+            ),
+            (StdType::ParseIntError, Plain::Error(Runtime::ParseIntError)),
+            (
+                StdType::ParseFloatError,
+                Plain::Error(Runtime::ParseFloatError),
+            ),
+            (
+                StdType::ParseBoolError,
+                Plain::Error(Runtime::ParseBoolError),
+            ),
+            (
+                StdType::ParseCharError,
+                Plain::Error(Runtime::ParseCharError),
+            ),
+            (StdType::Utf8Error, Plain::Error(Runtime::Utf8Error)),
+            (StdType::FromUtf8Error, Plain::Error(Runtime::FromUtf8Error)),
+            (StdType::Ordering, Plain::Ordering),
+            (StdType::Discriminant, Plain::Discriminant),
+            (StdType::Poll, Plain::Poll),
+            (StdType::ExitCode, Plain::Error(Runtime::ExitCode)),
+            (StdType::ThreadId, library(Runtime::ThreadId, copied)),
+            (
+                StdType::Thread,
+                library(Runtime::RustThread, &[DEBUG, Witnessed::Clone]),
+            ),
+            (StdType::Condvar, library(Runtime::Condvar, &[DEBUG])),
+            (
+                StdType::WaitTimeoutResult,
+                library(Runtime::WaitTimeoutResult, copied),
+            ),
+            (StdType::Barrier, library(Runtime::Barrier, &[DEBUG])),
+            (
+                StdType::BarrierWaitResult,
+                library(Runtime::BarrierWaitResult, &[DEBUG]),
+            ),
+            (
+                StdType::Sender,
+                generic(Runtime::Sender, &[DEBUG, Witnessed::Clone]),
+            ),
+            (
+                StdType::SyncSender,
+                generic(Runtime::SyncSender, &[DEBUG, Witnessed::Clone]),
+            ),
+            (StdType::Receiver, generic(Runtime::Receiver, &[DEBUG])),
+            (
+                StdType::SendError,
+                generic(Runtime::SendError, &[DEBUG, DISPLAY]),
+            ),
+            (
+                StdType::TrySendError,
+                generic(Runtime::TrySendError, &[DEBUG, DISPLAY]),
+            ),
+            (StdType::RecvError, library(Runtime::RecvError, failure)),
+            (
+                StdType::TryRecvError,
+                library(Runtime::TryRecvError, failure),
+            ),
+            (
+                StdType::RecvTimeoutError,
+                library(Runtime::RecvTimeoutError, failure),
+            ),
+            (StdType::Atomic, generic(Runtime::RustAtomic, &[DEBUG])),
+            (
+                StdType::AtomicOrdering,
+                library(Runtime::AtomicOrdering, copied),
+            ),
+            (
+                StdType::IoError,
+                library(Runtime::IoError, &[DEBUG, DISPLAY]),
+            ),
+        ]
+        .into_iter()
+        .find(|(known, _)| *known == std_type)
+        .map(|(_, plain)| plain)
+    }
 }
 
 impl SwiftCodegen<'_> {
@@ -130,6 +259,20 @@ impl SwiftCodegen<'_> {
                         Some(runtime_type(Runtime::Ordered, vec![never()?]))
                     }
                     Witnessed::Format(_) | Witnessed::Hash | Witnessed::Hasher => unsupported(),
+                }
+            }
+            Plain::Library {
+                runtime,
+                generic,
+                has,
+            } => {
+                if !has.contains(&witnessed) {
+                    return unsupported();
+                }
+                if generic {
+                    Some(self.swift_type(ty, Some(span))?.member(name, Vec::new()))
+                } else {
+                    own(runtime)
                 }
             }
             Plain::Poll => match witnessed {

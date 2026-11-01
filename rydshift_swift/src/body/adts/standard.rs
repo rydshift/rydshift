@@ -2,7 +2,7 @@
 //! patterns that take them apart.
 
 use rydshift_ir::body::MoveSite;
-use rydshift_ir::constructor::{StdConstructor, TaggedVariant};
+use rydshift_ir::constructor::{MemoryOrdering, StdConstructor, TaggedVariant};
 use rydshift_ir::expression::{Expression, ExpressionKind, StdField};
 use rydshift_ir::pattern::Pattern;
 use rydshift_ir::std_item::collection::CollectionKind;
@@ -118,6 +118,11 @@ impl<'ir> Lowering<'ir, '_> {
             StdConstructor::Alignment(align) => {
                 Some(Runtime::Alignment.value().member(alignment_case(*align)))
             }
+            StdConstructor::AtomicOrdering(ordering) => Some(
+                Runtime::AtomicOrdering
+                    .value()
+                    .member(memory_ordering_case(*ordering)),
+            ),
         }
     }
 
@@ -237,6 +242,19 @@ impl<'ir> Lowering<'ir, '_> {
                 None,
                 None,
             ),
+            StdConstructor::AtomicOrdering(ordering) => (
+                Some(SwiftExpression::Binary {
+                    operator: "==",
+                    lhs: Box::new(place),
+                    rhs: Box::new(
+                        Runtime::AtomicOrdering
+                            .value()
+                            .member(memory_ordering_case(*ordering)),
+                    ),
+                }),
+                None,
+                None,
+            ),
             StdConstructor::AssertEq | StdConstructor::AssertNe | StdConstructor::AssertMatch => {
                 return self
                     .module
@@ -330,6 +348,18 @@ fn ordering_case(constructor: &StdConstructor) -> Option<&'static str> {
         | StdConstructor::FmtError
         | StdConstructor::Tagged(_)
         | StdConstructor::EntryOccupied(_)
-        | StdConstructor::EntryVacant(_) => None,
+        | StdConstructor::EntryVacant(_)
+        | StdConstructor::AtomicOrdering(_) => None,
+    }
+}
+
+/// The case of the runtime's `AtomicOrdering` that `ordering` is, named as Rust's variant.
+fn memory_ordering_case(ordering: MemoryOrdering) -> &'static str {
+    match ordering {
+        MemoryOrdering::Relaxed => "Relaxed",
+        MemoryOrdering::Release => "Release",
+        MemoryOrdering::Acquire => "Acquire",
+        MemoryOrdering::AcqRel => "AcqRel",
+        MemoryOrdering::SeqCst => "SeqCst",
     }
 }

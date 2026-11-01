@@ -86,7 +86,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdItem::Panic(_)
             | StdItem::Range(_)
             | StdItem::String(_)
-            | StdItem::Vec(_) => return None,
+            | StdItem::Vec(_)
+            | StdItem::Thread(_)
+            | StdItem::Sync(_)
+            | StdItem::Atomic(_)
+            | StdItem::Unwind(_) => return None,
         };
         Some(
             self.resolver

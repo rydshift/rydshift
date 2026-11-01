@@ -30,33 +30,43 @@ public struct MutSlice<T> {
 
     /// Every element of what holds them.
     var elements: [T] {
-        switch storage {
-        case .vector(let vector): vector.elements
-        case .array(let array): array.value
+        SharedElements.guarded { () -> [T] in
+            switch storage {
+            case .vector(let vector): vector.elements
+            case .array(let array): array.value
+            }
         }
     }
 
     /// Runs `change` on the elements of what holds them, which a vector changes in place; an
-    /// array's place holds what `change` left once it ends, however it ends.
+    /// array's place holds what `change` left once it ends, however it ends. `change` runs no code
+    /// of the program's, as it may run under the elements' lock.
     func update<Changed, Failure: Error>(
         _ change: (inout [T]) throws(Failure) -> Changed
     ) throws(Failure) -> Changed {
-        switch storage {
-        case .vector(let vector):
-            return try change(&vector.elements)
-        case .array(let array):
-            var held = array.value
-            defer { array.value = held }
-            return try change(&held)
+        try SharedElements.guarded { () throws(Failure) -> Changed in
+            switch storage {
+            case .vector(let vector):
+                return try change(&vector.elements)
+            case .array(let array):
+                var held = array.value
+                defer { array.value = held }
+                return try change(&held)
+            }
         }
     }
 
-    /// Runs `change` on its own elements as an array, which they are once it ends, however it
-    /// ends: the elements of what holds them where it views them all, and otherwise a copy.
+    /// Runs `change`, which may run the program's code, on its own elements as an array, which
+    /// they are once it ends, however it ends: the elements of what holds them where it views
+    /// them all in a program of one thread, and otherwise a copy, written back under the lock.
     func lend<Changed, Failure: Error>(
         _ change: (inout [T]) throws(Failure) -> Changed
     ) throws(Failure) -> Changed {
-        if start == 0 && count == elements.count { return try update(change) }
+        if start == 0 && count == elements.count
+            && !SharedElements.threaded.load(ordering: .acquiring)
+        {
+            return try update(change)
+        }
         var held = Swift.Array(shared)
         defer {
             let bounds = start..<(start + count)

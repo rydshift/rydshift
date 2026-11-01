@@ -94,6 +94,17 @@ public struct DynAny {
     }
 }
 
+extension DynAny {
+    /// `impl Debug for dyn Any`, which writes nothing of the value.
+    public enum Debug: DebugWitness {
+        public typealias Value = DynAny
+
+        public static func fmt(_ value: DynAny, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try formatter.debugStruct(Str("Any")).finishNonExhaustive()
+        }
+    }
+}
+
 extension Box where T == DynAny {
     /// `Box::<dyn Any>::downcast::<Held>`: a box of the value where it is a `Held`, which the
     /// object no longer drops, or the box itself.

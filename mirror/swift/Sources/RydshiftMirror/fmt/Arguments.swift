@@ -141,6 +141,14 @@ public struct Arguments {
     func text() throws(Panic) -> [UInt8] {
         try written().bytes
     }
+
+    /// Whether they format nothing, which makes Rust's `Arguments::as_str` a `&'static str`.
+    var literal: Bool {
+        !template.contains { (piece: Piece) in
+            if case .placeholder = piece { return true }
+            return false
+        }
+    }
 }
 
 /// What `format!` and printing panic with when an implementation fails on its own.

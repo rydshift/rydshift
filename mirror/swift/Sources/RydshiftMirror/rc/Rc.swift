@@ -1,8 +1,10 @@
+import Synchronization
+
 /// How many `Rc`s and `Weak`s point to one value, which an `Rc` of a trait object made of it
-/// shares.
-final class RcCounts {
-    var strong: Swift.UInt = 1
-    var weak: Swift.UInt = 0
+/// shares: atomic, as `Arc`'s are, since `Arc` is the same pointer and threads share one.
+final class RcCounts: Sendable {
+    let strong = Atomic<Swift.UInt>(1)
+    let weak = Atomic<Swift.UInt>(0)
 }
 
 /// What the `Rc`s and `Weak`s of one value share: the value, and how many of each there are.
@@ -10,14 +12,38 @@ public final class RcAllocation<T> {
     var value: T
     let counts: RcCounts
 
-    var strong: Swift.UInt {
-        get { counts.strong }
-        set { counts.strong = newValue }
+    var strong: Swift.UInt { counts.strong.load(ordering: .acquiring) }
+
+    var weak: Swift.UInt { counts.weak.load(ordering: .acquiring) }
+
+    /// One strong reference more, as `Arc::clone` counts it.
+    func retainStrong() {
+        _ = counts.strong.wrappingAdd(1, ordering: .relaxed)
     }
 
-    var weak: Swift.UInt {
-        get { counts.weak }
-        set { counts.weak = newValue }
+    /// One strong reference fewer, and how many are left, as `Arc`'s drop counts it.
+    func releaseStrong() -> Swift.UInt {
+        counts.strong.wrappingSubtract(1, ordering: .acquiringAndReleasing).newValue
+    }
+
+    func retainWeak() {
+        _ = counts.weak.wrappingAdd(1, ordering: .relaxed)
+    }
+
+    func releaseWeak() {
+        _ = counts.weak.wrappingSubtract(1, ordering: .acquiringAndReleasing)
+    }
+
+    /// One strong reference more where one is left, as `Weak::upgrade` makes one.
+    func upgraded() -> Swift.Bool {
+        var current = counts.strong.load(ordering: .relaxed)
+        while current != 0 {
+            let (exchanged, original) = counts.strong.compareExchange(
+                expected: current, desired: current + 1, ordering: .acquiring)
+            if exchanged { return true }
+            current = original
+        }
+        return false
     }
 
     init(_ value: T, counts: RcCounts = RcCounts()) {
@@ -46,8 +72,7 @@ public final class Rc<T> {
     /// The drop: one strong reference fewer, and the value dropped with `dropValue` once none is
     /// left.
     public func release(_ dropValue: (T) throws(Panic) -> Void = { (_: T) in }) throws(Panic) {
-        allocation.strong -= 1
-        if allocation.strong == 0 { try dropValue(allocation.value) }
+        if allocation.releaseStrong() == 0 { try dropValue(allocation.value) }
     }
 
     public static func strongCount(_ rc: Rc<T>) -> Swift.UInt { rc.allocation.strong }
@@ -59,7 +84,7 @@ public final class Rc<T> {
     }
 
     public static func downgrade(_ rc: Rc<T>) -> Weak<T> {
-        rc.allocation.weak += 1
+        rc.allocation.retainWeak()
         return Weak(allocation: rc.allocation)
     }
 
@@ -99,10 +124,10 @@ public final class Rc<T> {
         let previous = rc.allocation
         if previous.strong != 1 {
             let cloned = try Cloned.clone(previous.value)
-            previous.strong -= 1
+            _ = previous.releaseStrong()
             rc.allocation = RcAllocation(cloned)
         } else if previous.weak != 0 {
-            previous.strong = 0
+            previous.counts.strong.store(0, ordering: .releasing)
             rc.allocation = RcAllocation(previous.value)
         }
     }
@@ -110,8 +135,7 @@ public final class Rc<T> {
     /// `Rc::into_inner`: the value, where this was its last strong reference, and otherwise none,
     /// the reference dropped.
     public static func intoInner(_ rc: Rc<T>) -> T? {
-        rc.allocation.strong -= 1
-        return rc.allocation.strong == 0 ? rc.allocation.value : nil
+        rc.allocation.releaseStrong() == 0 ? rc.allocation.value : nil
     }
 
     /// `Rc::clone`: one more strong reference to the same allocation.
@@ -119,7 +143,7 @@ public final class Rc<T> {
         public typealias Value = Rc<T>
 
         public static func clone(_ value: Rc<T>) throws(Panic) -> Rc<T> {
-            value.allocation.strong += 1
+            value.allocation.retainStrong()
             return Rc(allocation: value.allocation)
         }
     }
@@ -237,14 +261,13 @@ public struct Weak<T> {
     }
 
     public static func upgrade(_ weak: Weak<T>) -> Rc<T>? {
-        guard let allocation = weak.allocation, allocation.strong > 0 else { return nil }
-        allocation.strong += 1
+        guard let allocation = weak.allocation, allocation.upgraded() else { return nil }
         return Rc(allocation: allocation)
     }
 
     /// The drop: one weak reference fewer.
     public func release() {
-        if let allocation { allocation.weak -= 1 }
+        if let allocation { allocation.releaseWeak() }
     }
 
     public enum Clone: CloneWitness {
@@ -252,7 +275,7 @@ public struct Weak<T> {
 
         public static func clone(_ value: Weak<T>) throws(Panic) -> Weak<T> {
             guard let allocation = value.allocation else { return value }
-            allocation.weak += 1
+            allocation.retainWeak()
             return Weak(allocation: allocation)
         }
     }

@@ -60,6 +60,11 @@ enum Held {
     Weak,
     /// A guard's borrow or lock, given back.
     Guard,
+    /// A thread's handle let go of, which drops what the thread gives where nothing joined it.
+    Joined,
+    /// A channel's sender or receiver, whose drop disconnects it, and drops what a receiver's
+    /// channel still holds.
+    Channel,
     /// What a future's body holds across a suspension, which its type names after what it gives.
     Suspended,
     /// What an iterator still holds of what its type says it owns, which the runtime's drops.
@@ -109,6 +114,8 @@ impl Held {
             | StdType::RwLockReadGuard
             | StdType::RwLockWriteGuard => Held::Guard,
             StdType::Future => Held::Suspended,
+            StdType::JoinHandle | StdType::ScopedJoinHandle => Held::Joined,
+            StdType::Sender | StdType::SyncSender | StdType::Receiver => Held::Channel,
             StdType::Iterated(_) | StdType::Peekable | StdType::VecSplice => Held::Iterated,
             StdType::Iterator => Held::Made,
             StdType::HashEntry(EntryVariant::Entry | EntryVariant::Vacant) => Held::VacantKey,
@@ -167,8 +174,27 @@ impl Held {
             | StdType::MapKeys
             | StdType::BTreeMapRange
             | StdType::TypeId
-            | StdType::Discriminant => Held::Borrowed,
-            StdType::HashMapIntoIter => Held::Untranslated,
+            | StdType::Discriminant
+            | StdType::ThreadScope
+            | StdType::ThreadBuilder
+            | StdType::Thread
+            | StdType::ThreadId
+            | StdType::LocalKey
+            | StdType::Condvar
+            | StdType::WaitTimeoutResult
+            | StdType::Barrier
+            | StdType::BarrierWaitResult
+            | StdType::RecvError
+            | StdType::TryRecvError
+            | StdType::RecvTimeoutError
+            | StdType::Atomic
+            | StdType::AtomicOrdering
+            | StdType::IoError
+            | StdType::PanicHookInfo
+            | StdType::PanicLocation => Held::Borrowed,
+            StdType::HashMapIntoIter | StdType::SendError | StdType::TrySendError => {
+                Held::Untranslated
+            }
         }
     }
 }
@@ -197,7 +223,9 @@ impl SwiftCodegen<'_> {
             | Held::Contents
             | Held::Table
             | Held::Poisoned
-            | Held::TryLocked => self.parts_glue(arguments, visiting),
+            | Held::TryLocked
+            | Held::Joined => self.parts_glue(arguments, visiting),
+            Held::Channel => Glue::Runs.and(self.parts_glue(arguments, visiting)),
             Held::Counted | Held::Weak | Held::Guard => {
                 Glue::Runs.and(self.parts_glue(arguments, visiting))
             }
@@ -344,7 +372,10 @@ impl SwiftCodegen<'_> {
             Held::Weak => vec![Statement::Expression(
                 value.member("release").call(Vec::new()),
             )],
-            Held::Guard => vec![Statement::Expression(value.member("drop").call(Vec::new()))],
+            Held::Guard | Held::Joined => {
+                vec![Statement::Expression(value.member("drop").call(Vec::new()))]
+            }
+            Held::Channel => dropped(value),
             // A future suspended unwinds its body from where it stopped.
             Held::Suspended if runtime_future_output(ty).is_some() => dropped(value),
             Held::Iterated | Held::Made => dropped(value),

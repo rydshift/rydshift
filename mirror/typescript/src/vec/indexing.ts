@@ -330,3 +330,15 @@ export function cloneFromSlice<T>(
     set(values, index, clone.clone(checked(sourceValues, index)));
   }
 }
+
+/** `chunks_mut`: windows of `size` elements that each change the slice in place, the last
+ * shorter where the length is not a multiple. */
+export function chunksMut<T>(values: T[] | SliceMut<T>, size: number): ArrayIter<SliceMut<T>> {
+  if (size === 0) panic("chunk size must be non-zero");
+  const result: SliceMut<T>[] = [];
+  const total = length(values);
+  for (let start = 0; start < total; start += size) {
+    result.push(sliceMut(values, start, Math.min(start + size, total)));
+  }
+  return of(result);
+}

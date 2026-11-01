@@ -329,6 +329,14 @@ impl<'ir> Lowering<'ir, '_> {
                 SwiftExpression::TypeName(Runtime::Elements.ty(Vec::new()))
                     .call_labelled("optional", value)
             }
+            // A channel's receiver gives what is sent until every sender is gone: by its own
+            // iterator where it is given up, which drops it, and by one that borrows it otherwise.
+            (Type::Std(StdType::Receiver, _), Borrow::Owned) => {
+                value.member("intoIter").call(Vec::new())
+            }
+            (Type::Std(StdType::Receiver, _), Borrow::Shared) => {
+                value.member("iter").call(Vec::new())
+            }
             // A collection of `std::collections` lends its elements, or a map the places of its
             // values, or the values themselves where they are objects; or gives them up.
             // Each collection drops what it has not given up its own way.

@@ -144,6 +144,32 @@ impl<'tcx> Resolver<'tcx> {
                     StdType::RangeTo => 1,
                     StdType::RangeToInclusive => 1,
                     StdType::Peekable | StdType::Iterator | StdType::Iterated(_) => 1,
+                    // What a thread gives, what a channel carries, what an atomic holds and
+                    // what each thread's own value is.
+                    StdType::JoinHandle
+                    | StdType::ScopedJoinHandle
+                    | StdType::LocalKey
+                    | StdType::Sender
+                    | StdType::SyncSender
+                    | StdType::Receiver
+                    | StdType::SendError
+                    | StdType::TrySendError
+                    | StdType::Atomic => 1,
+                    StdType::ThreadScope
+                    | StdType::ThreadBuilder
+                    | StdType::Thread
+                    | StdType::ThreadId
+                    | StdType::Condvar
+                    | StdType::WaitTimeoutResult
+                    | StdType::Barrier
+                    | StdType::BarrierWaitResult
+                    | StdType::RecvError
+                    | StdType::TryRecvError
+                    | StdType::RecvTimeoutError
+                    | StdType::AtomicOrdering
+                    | StdType::IoError
+                    | StdType::PanicHookInfo
+                    | StdType::PanicLocation => 0,
                 };
                 Type::Std(
                     std_type,

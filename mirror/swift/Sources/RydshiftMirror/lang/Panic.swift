@@ -1,50 +1,126 @@
 /// A Rust panic as it unwinds: what `panic!`, and every check of the standard library that
-/// fails, throws. Its message is the text the panic was given, as UTF-8.
+/// fails, throws. Its message is the text the panic was given, as UTF-8, or `Box<dyn Any>` for a
+/// payload that is no text.
 public struct Panic: Error {
     public let message: [UInt8]
     /// Whether it is what a future dropped while suspended unwinds its body with, which no
     /// program sees.
     public let dropped: Swift.Bool
+    /// What Rust's payload is: the `&'static str` or the `String` of its message, or a value.
+    public let payload: PanicPayload
+    /// Whether the hook has run for it: where it began, or never, for what `resume_unwind`
+    /// throws again.
+    let reported: Swift.Bool
 
+    /// A panic the hook has not seen, of a message formatted as a `String`.
     public init(_ message: Swift.String) {
-        self.message = Array(message.utf8)
-        self.dropped = false
+        self.init(bytes: Array(message.utf8))
     }
 
     public init(bytes: [UInt8]) {
         self.message = bytes
         self.dropped = false
+        self.payload = .formatted
+        self.reported = false
+    }
+
+    /// A panic of `message` and `payload`, which the hook reports as it is raised.
+    init(raised message: [UInt8], _ payload: PanicPayload) {
+        self.message = message
+        self.dropped = false
+        self.payload = payload
+        self.reported = true
     }
 
     private init(droppedFuture: ()) {
         self.message = []
         self.dropped = true
+        self.payload = .formatted
+        self.reported = true
     }
 
     /// What a future dropped while suspended unwinds its body with from where it stopped.
     public static let droppedFuture = Panic(droppedFuture: ())
+
+    /// The payload as Rust's `Box<dyn Any + Send>` holds it, which a join or `catch_unwind` gives
+    /// and the hook is handed.
+    public var payloadObject: DynAny {
+        switch payload {
+        case .literal:
+            return DynAny(TypeId.staticStr, shared: Str(bytes: message[...]), {})
+        case .formatted:
+            return DynAny(TypeId.string, shared: RustString(bytes: message), {})
+        case .value(let value):
+            return value.object
+        }
+    }
+}
+
+/// What a panic carries, as Rust's payload is chosen: the message of a `panic!` that formats
+/// nothing is its `&'static str`, one that formats is a `String`, and `panic_any` carries any
+/// value.
+public enum PanicPayload: Sendable {
+    case literal
+    case formatted
+    case value(PanicValue)
+}
+
+/// The value `panic_any` panicked with, `Send` as Rust's payload is, so a join on another thread
+/// takes it.
+public final class PanicValue: @unchecked Sendable {
+    // Shared across threads safely: Rust's payload is `Send`, and only one thread holds a panic.
+    let object: DynAny
+
+    init(_ object: DynAny) {
+        self.object = object
+    }
+}
+
+extension TypeId {
+    /// The identities the back end gives `&str` and `String`, which a panic's text is told apart
+    /// by: the IR's text of each type.
+    static var staticStr: TypeId { TypeId(Str("Reference { mutable: false, pointee: Str }")) }
+    static var string: TypeId { TypeId(Str("Std(String, [])")) }
+}
+
+/// A panic's message as the runtime writes it: a literal is Rust's `&'static str` payload, and
+/// one that interpolates its `String`, as `panic!` makes each.
+public struct PanicMessage: ExpressibleByStringInterpolation {
+    let text: Swift.String
+    let payload: PanicPayload
+
+    public init(stringLiteral value: Swift.String) {
+        text = value
+        payload = .literal
+    }
+
+    public init(stringInterpolation: DefaultStringInterpolation) {
+        text = Swift.String(stringInterpolation: stringInterpolation)
+        payload = .formatted
+    }
 }
 
 /// What a panic does, as the program's `panic` strategy says.
 enum PanicStrategy {
     case unwind
-    /// Reported as Rust's default hook reports it, then the process aborts where it is.
+    /// Reported by the hook, then the process aborts where it is.
     case abort
     /// The process aborts where it is, and nothing reports it.
     case immediateAbort
 }
 
 public enum Panics {
+    // Written once as the program starts, before it runs a thread.
     nonisolated(unsafe) static var strategy = PanicStrategy.unwind
-    /// Whether panics are reported as Rust's default hook reports them: in a program's main
-    /// thread. A library's caller sees them thrown.
+    /// Whether Rust's default hook writes its report: in a program's binary. A library's caller
+    /// sees panics thrown, and an entry the conformance runner calls reports nothing.
     nonisolated(unsafe) static var reporting = false
-    /// How many panics are unwinding through destructors on this thread, or in this task, as
-    /// `thread::panicking` is the thread's own.
+    /// How many panics are unwinding through destructors on this thread, as `thread::panicking`
+    /// is the thread's own: a task-local outside a task is the thread's.
     @TaskLocal static var unwinds = 0
 
-    /// `thread::panicking`: whether what runs is a destructor a panic unwinds through, which is
-    /// all a panic runs before it ends the thread, since nothing catches one.
+    /// `thread::panicking`: whether what runs is a destructor a panic unwinds through, or the
+    /// panic hook, which is all a panic runs before something catches it.
     public static var panicking: Swift.Bool { unwinds > 0 }
 
     /// The program's main thread reports its panics.
@@ -62,36 +138,49 @@ public enum Panics {
         strategy = .immediateAbort
     }
 
-    /// Panics with `message`.
-    public static func raise(_ message: Swift.String) throws(Panic) -> Never {
-        try raise(bytes: Array(message.utf8))
+    /// Panics with `message`, its payload as the runtime wrote it.
+    public static func raise(_ message: PanicMessage) throws(Panic) -> Never {
+        try raise(bytes: Array(message.text.utf8), message.payload)
     }
 
-    /// Panics with `message`, as `core::panicking::panic` does.
+    /// Panics with `message`, as `core::panicking::panic` does: a `&'static str`.
     public static func raise(_ message: Str) throws(Panic) -> Never {
-        try raise(bytes: Array(message.bytes))
+        try raise(bytes: Array(message.bytes), .literal)
     }
 
-    /// Panics with the text `arguments` write.
+    /// Panics with `message` displayed, as `Option::expect` does: a `String`.
+    public static func raise(displayed message: Str) throws(Panic) -> Never {
+        try raise(bytes: Array(message.bytes), .formatted)
+    }
+
+    /// Panics with the text `arguments` write: a `&'static str` where they format nothing, as
+    /// `Arguments::as_str` gives one.
     public static func raise(_ arguments: Arguments) throws(Panic) -> Never {
-        try raise(bytes: arguments.text())
+        try raise(bytes: arguments.text(), arguments.literal ? .literal : .formatted)
     }
 
-    public static func raise(bytes message: [UInt8]) throws(Panic) -> Never {
+    /// Panics with `message`: the hook reports it where it begins, then it unwinds, or the process
+    /// aborts as the strategy says.
+    public static func raise(bytes message: [UInt8], _ payload: PanicPayload = .formatted) throws(Panic)
+        -> Never
+    {
+        let panic = Panic(raised: message, payload)
         switch strategy {
         case .unwind:
-            throw Panic(bytes: message)
+            PanicHook.run(panic)
+            throw panic
         case .abort:
-            Io.writeStderr(report(message))
+            PanicHook.run(panic)
             Io.abort()
         case .immediateAbort:
             Io.abort()
         }
     }
 
-    /// The report of a panic, as the program's main thread writes it.
-    public static func report(_ message: [UInt8]) -> [UInt8] {
-        Array("\nthread 'main' panicked:\n".utf8) + message + [0x0A]
+    /// The report of a panic as Rust's default hook writes it, but for where it began, which the
+    /// generated code does not know: a line naming the thread, then the message.
+    static func report(_ message: [UInt8], _ thread: [UInt8]) -> [UInt8] {
+        Array("\nthread '".utf8) + thread + Array("' panicked:\n".utf8) + message + [0x0A]
     }
 
     /// Runs `cleanup`, the destructors a scope runs while `thrown` unwinds through it. A panic
@@ -101,8 +190,8 @@ public enum Panics {
         $unwinds.withValue(unwinds + 1) {
             do throws(Panic) {
                 try cleanup()
-            } catch let second {
-                abortInCleanup(thrown, second)
+            } catch {
+                abortInCleanup()
             }
         }
     }
@@ -119,7 +208,7 @@ public enum Panics {
                 try cleanup()
             } catch let second {
                 if !thrown.dropped {
-                    abortInCleanup(thrown, second)
+                    abortInCleanup()
                 }
                 return second
             }
@@ -127,12 +216,10 @@ public enum Panics {
         }
     }
 
-    static func abortInCleanup(_ first: Panic, _ second: Panic) -> Never {
-        if reporting {
-            Io.writeStderr(
-                report(first.message) + report(second.message)
-                    + report(Array("panic in a destructor during cleanup".utf8)))
-        }
+    /// The hook reported both panics as each began; Rust panics a third time, which cannot
+    /// unwind, and aborts.
+    static func abortInCleanup() -> Never {
+        PanicHook.run(Panic(raised: Array("panic in a destructor during cleanup".utf8), .literal))
         Io.writeStderr(Array("thread caused non-unwinding panic. aborting.\n".utf8))
         Io.abort()
     }

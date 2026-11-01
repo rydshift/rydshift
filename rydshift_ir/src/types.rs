@@ -361,7 +361,31 @@ impl Type {
             | StdType::RangeTo
             | StdType::RangeToInclusive
             | StdType::Peekable
-            | StdType::Iterator => 0,
+            | StdType::Iterator
+            | StdType::JoinHandle
+            | StdType::ScopedJoinHandle
+            | StdType::ThreadScope
+            | StdType::ThreadBuilder
+            | StdType::Thread
+            | StdType::ThreadId
+            | StdType::LocalKey
+            | StdType::Condvar
+            | StdType::WaitTimeoutResult
+            | StdType::Barrier
+            | StdType::BarrierWaitResult
+            | StdType::Sender
+            | StdType::SyncSender
+            | StdType::Receiver
+            | StdType::SendError
+            | StdType::TrySendError
+            | StdType::RecvError
+            | StdType::TryRecvError
+            | StdType::RecvTimeoutError
+            | StdType::Atomic
+            | StdType::AtomicOrdering
+            | StdType::IoError
+            | StdType::PanicHookInfo
+            | StdType::PanicLocation => 0,
         };
         arguments.get(named.saturating_add(1)..).unwrap_or_default()
     }

@@ -366,6 +366,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 .map(|self_ty| self.prove(StdTrait::Fmt(FmtTrait::Debug), self_ty, &[], span))
                 .collect(),
             StdItem::Slice(function) => self.slice_impls(function, generic_args, site, span),
+            StdItem::Thread(function) => self.thread_impls(function, generic_args, span),
+            // Their bounds are markers, and the closures they take are called as they are.
+            StdItem::Sync(_) | StdItem::Atomic(_) => Vec::new(),
+            StdItem::Unwind(function) => self.unwind_impls(function, generic_args, span),
             StdItem::OptionResult(
                 OptionResultFunction::BoolThenSome
                 | OptionResultFunction::BoolThen

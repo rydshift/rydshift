@@ -268,6 +268,11 @@ impl<'ir> Lowering<'ir, '_> {
             }
             LibraryFunction::MutexLock => (Called::Method("lock"), Panics::May),
             LibraryFunction::MutexTryLock => (Called::Method("tryLock"), Panics::Never),
+            LibraryFunction::MutexIsPoisoned => {
+                return Some(self.one(arguments, span, out)?.member("isPoisoned"));
+            }
+            // A size of zero panics.
+            LibraryFunction::SliceChunksMut => (Called::Method("chunksMut"), Panics::May),
             LibraryFunction::MutexIntoInner | LibraryFunction::PoisonErrorIntoInner => {
                 (Called::Method("intoInner"), Panics::Never)
             }

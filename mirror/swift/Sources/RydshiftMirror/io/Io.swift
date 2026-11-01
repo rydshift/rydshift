@@ -5,24 +5,33 @@
 #endif
 
 /// The process's standard streams, as Rust's `std::io` writes them: standard output through a
-/// line buffer, standard error as it is written.
+/// line buffer, standard error as it is written, each behind a reentrant lock a `print!` holds
+/// while it writes, so what two threads print is never mixed.
 public enum Io {
-    /// What of a line waits on standard output, as Rust's `LineWriter` holds it.
+    /// Rust's `Stdout`: a reentrant lock around its line buffer and where it writes.
+    static let stdoutLock = Monitor(.reentrant)
+    /// Rust's `Stderr`: a reentrant lock around the stream.
+    static let stderrLock = Monitor(.reentrant)
+    /// What of a line waits on standard output, as Rust's `LineWriter` holds it. Read and written
+    /// only under `stdoutLock`.
     nonisolated(unsafe) static var waiting: [UInt8] = []
     /// How much Rust's line writer holds before it writes what it holds.
     static let capacity = 1024
     /// The island the program writes its standard output through once it calls into one: the
-    /// two are one Rust program, with one line buffer, the island's.
+    /// two are one Rust program, with one line buffer, the island's. Read and written only under
+    /// `stdoutLock`.
     nonisolated(unsafe) static var island: IslandEntries?
 
     /// Writes the program's standard output through `entries`' island from now on, handing it
     /// what of a line waits here.
     static func route(_ entries: IslandEntries) throws(Panic) {
-        if island != nil { return }
-        island = entries
-        let rest = waiting
-        waiting = []
-        if !rest.isEmpty { try written(rest, through: entries) }
+        try stdoutLock.locked { () throws(Panic) in
+            if island != nil { return }
+            island = entries
+            let rest = waiting
+            waiting = []
+            if !rest.isEmpty { try written(rest, through: entries) }
+        }
     }
 
     /// Writes `bytes` to the island's standard output, behind what of a line waits there.
@@ -69,8 +78,11 @@ public enum Io {
     }
 
     /// Writes whatever of a line waits on standard output, as the process ends: Rust's cleanup
-    /// ignores a stream that refuses it then.
+    /// ignores a stream that refuses it then, and leaves the line where another thread holds the
+    /// lock, as it takes it only where it is free.
     public static func flushStdout() {
+        guard stdoutLock.tryLock() else { return }
+        defer { stdoutLock.unlock() }
         if let island {
             island.flushOut()
             return
@@ -82,22 +94,26 @@ public enum Io {
 
     /// `print!`: the text `arguments` write, on standard output.
     public static func print(_ arguments: Arguments) throws(Panic) {
-        let (bytes, failed) = try arguments.written()
-        if let island {
-            try written(bytes, through: island)
-        } else if !writeStdout(bytes) {
-            try Panics.raise("failed printing to stdout: \(Errno.description(errno))")
+        try stdoutLock.locked { () throws(Panic) in
+            let (bytes, failed) = try arguments.written()
+            if let island {
+                try written(bytes, through: island)
+            } else if !writeStdout(bytes) {
+                try Panics.raise("failed printing to stdout: \(Errno.description(errno))")
+            }
+            if failed { try Panics.raise(bytes: Array(streamDidNot.utf8), .literal) }
         }
-        if failed { try Panics.raise(streamDidNot) }
     }
 
     /// `eprint!`: the text `arguments` write, on standard error.
     public static func eprint(_ arguments: Arguments) throws(Panic) {
-        let (bytes, failed) = try arguments.written()
-        if !writeAll(2, bytes) {
-            try Panics.raise("failed printing to stderr: \(Errno.description(errno))")
+        try stderrLock.locked { () throws(Panic) in
+            let (bytes, failed) = try arguments.written()
+            if !writeAll(2, bytes) {
+                try Panics.raise("failed printing to stderr: \(Errno.description(errno))")
+            }
+            if failed { try Panics.raise(bytes: Array(streamDidNot.utf8), .literal) }
         }
-        if failed { try Panics.raise(streamDidNot) }
     }
 
     /// `std::process::exit`: writes what waits on standard output and ends the process.
