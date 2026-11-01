@@ -10,7 +10,7 @@ use super::item::{ConstantRead, Param};
 use super::operator::{BinaryOp, LogicalOp, UnaryOp};
 use super::pattern::Pattern;
 use super::std_item::StdType;
-use super::symbol::{LocalId, ScopeId, SpanId, SymbolId, TargetId};
+use super::symbol::{CallerLocation, LocalId, ScopeId, SpanId, SymbolId, TargetId};
 use super::types::Type;
 
 /// An expression, with the type of the value it produces.
@@ -245,6 +245,7 @@ pub enum ExpressionKind {
     Unary {
         op: UnaryOp,
         operand: Box<Expression>,
+        caller: Option<CallerLocation>,
     },
     Cast(Box<Expression>),
     Coerce {
@@ -263,6 +264,7 @@ pub enum ExpressionKind {
         rhs: Box<Expression>,
         /// The implementation of this operator, when the operator is a trait.
         proof: Option<super::call::Proof>,
+        caller: Option<CallerLocation>,
     },
     Logical {
         op: LogicalOp,
@@ -365,6 +367,7 @@ pub enum ExpressionKind {
         op: BinaryOp,
         target: Box<Expression>,
         value: Box<Expression>,
+        caller: Option<CallerLocation>,
     },
     Return(Option<Box<Expression>>),
     Borrow {
@@ -409,6 +412,7 @@ pub enum ExpressionKind {
         proof: super::call::Proof,
         /// The `IndexMut` implementation, when the base type has one.
         mutable: Option<Box<super::call::Proof>>,
+        caller: Option<CallerLocation>,
     },
     /// `base.index` on a tuple.
     TupleField {

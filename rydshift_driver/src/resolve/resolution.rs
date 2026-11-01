@@ -114,8 +114,13 @@ pub fn resolve_crate<'tcx>(
         .filter(|(_, symbol)| failed.contains(symbol))
         .map(|(def_id, _)| item_path(tcx, *def_id))
         .collect();
+    let failure = resolver.failure.get();
+    let program = resolver.program();
+    let integer_sites = resolver.integer_sites.take().into_iter().collect();
+    let spans = resolver.spans.into_inner();
+    let source_files = spans.source_files().to_vec();
     Resolution {
-        failure: resolver.failure.get(),
+        failure,
         keys,
         failures,
         absent,
@@ -123,12 +128,13 @@ pub fn resolve_crate<'tcx>(
         krate: Crate {
             name: tcx.crate_name(LOCAL_CRATE).to_string(),
             key: local_crate_key(tcx),
+            source_files,
             origin,
             island: IslandHome::None,
             kind,
             decisions,
-            program: resolver.program(),
-            integer_sites: resolver.integer_sites.take().into_iter().collect(),
+            program,
+            integer_sites,
             target_family: if tcx
                 .sess
                 .target
@@ -146,6 +152,6 @@ pub fn resolve_crate<'tcx>(
             symbols: resolver.symbols.into_inner(),
             layouts: settled.layouts,
         },
-        spans: resolver.spans.into_inner(),
+        spans,
     }
 }

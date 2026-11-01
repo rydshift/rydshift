@@ -15,7 +15,8 @@ use crate::generics::type_params;
 use crate::island::wire::HANDLE;
 use crate::runtime::Runtime;
 use crate::swift::{
-    Argument, Case, Declaration, Expression, Literal, Param, Statement, Type as SwiftType,
+    Argument, Case, Declaration, Expression, Literal, Param, Requirement, Statement,
+    Type as SwiftType,
 };
 use crate::types::{integer, parameter};
 
@@ -67,25 +68,29 @@ impl<'ir> SwiftCodegen<'ir> {
         let generics: Vec<String> = type_params(&adt.generics)
             .map(|param| parameter(&param.id))
             .collect();
+        let mut requirements = Vec::new();
+        if let Some(place) = span {
+            for bound in &adt.generics.bounds {
+                requirements.extend(self.atomic_requirements(bound, place)?);
+            }
+        }
         let Some(name) = self.context.index.item_name(self.context.krate, adt.symbol) else {
             self.error_unplaced("rydshift: a type the symbol table does not name");
             return None;
         };
         let mut declaration = match &adt.representation {
-            Representation::Opaque(_) => held(name, generics),
+            Representation::Opaque(_) => held(name, generics, requirements),
             Representation::Fields(fields) => match fields.kind {
                 AdtKind::Struct => {
                     let Some(variant) = fields.variants.first() else {
                         self.error_at(span, "rydshift: a struct with no variant");
                         return None;
                     };
-                    self.structure(adt, name, generics, variant, span)?
+                    self.structure(adt, name, generics, requirements, variant, span)?
                 }
                 AdtKind::Enum => {
                     let kept = match (self.kept_destructor_impl(adt), span) {
-                        (Some(implementation), Some(place)) => {
-                            Some(self.kept_destructor_type(adt, implementation, place)?)
-                        }
+                        (Some(_), Some(place)) => Some(self.kept_destructor_type(adt, place)?),
                         (Some(_) | None, _) => None,
                     };
                     let shape = EnumShape {
@@ -93,7 +98,7 @@ impl<'ir> SwiftCodegen<'ir> {
                         variants: &fields.variants,
                         kept,
                     };
-                    self.enumeration(name, generics, shape, span)?
+                    self.enumeration(name, generics, requirements, shape, span)?
                 }
             },
         };
@@ -119,6 +124,7 @@ impl<'ir> SwiftCodegen<'ir> {
         adt: &'ir Adt,
         name: String,
         generics: Vec<String>,
+        requirements: Vec<Requirement>,
         variant: &'ir Variant,
         span: Option<rydshift_ir::symbol::SpanId>,
     ) -> Option<Declaration> {
@@ -143,10 +149,10 @@ impl<'ir> SwiftCodegen<'ir> {
                 value: Expression::Name(field_name),
             });
         }
-        if let Some(implementation) = self.kept_destructor_impl(adt)
+        if self.kept_destructor_impl(adt).is_some()
             && let Some(place) = span
         {
-            let ty = self.kept_destructor_type(adt, implementation, place)?;
+            let ty = self.kept_destructor_type(adt, place)?;
             members.push(Declaration::Stored {
                 name: KEPT_DESTRUCTOR.to_owned(),
                 ty: ty.clone(),
@@ -166,6 +172,7 @@ impl<'ir> SwiftCodegen<'ir> {
         Some(Declaration::Struct {
             name,
             generics,
+            requirements,
             members,
         })
     }
@@ -176,6 +183,7 @@ impl<'ir> SwiftCodegen<'ir> {
         &self,
         name: String,
         generics: Vec<String>,
+        requirements: Vec<Requirement>,
         shape: EnumShape<'ir>,
         span: Option<rydshift_ir::symbol::SpanId>,
     ) -> Option<Declaration> {
@@ -267,6 +275,7 @@ impl<'ir> SwiftCodegen<'ir> {
         Some(Declaration::Enum {
             name,
             generics,
+            requirements,
             cases,
             members,
         })
@@ -274,11 +283,12 @@ impl<'ir> SwiftCodegen<'ir> {
 }
 
 /// A type whose values stay in an island: a struct of the handle generated code holds each by.
-fn held(name: String, generics: Vec<String>) -> Declaration {
+fn held(name: String, generics: Vec<String>, requirements: Vec<Requirement>) -> Declaration {
     let ty = Runtime::IslandHandle.ty(Vec::new());
     Declaration::Struct {
         name,
         generics,
+        requirements,
         members: vec![
             Declaration::Stored {
                 name: HANDLE.to_owned(),

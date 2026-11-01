@@ -56,6 +56,7 @@ pub(super) fn non_zero_function(
             const_arguments: Vec::new(),
             proofs: Vec::new(),
             layouts: None,
+            caller: None,
         },
         arguments,
     }
@@ -224,6 +225,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         lhs: Box::new(as_integer(lhs)),
                         rhs: Box::new(as_integer(rhs)),
                         proof: None,
+                        caller: None,
                     },
                 };
                 non_zero_function(NonZeroFunction::Proven, vec![ored])
@@ -233,6 +235,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 lhs: Box::new(lhs),
                 rhs: Box::new(as_integer(rhs)),
                 proof: None,
+                caller: None,
             },
             (NonZeroOperation::Negated, Some(value), None) => {
                 let Some(integer) = held_integer(&output).cloned() else {
@@ -246,6 +249,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     kind: ExpressionKind::Unary {
                         op: UnaryOp::Neg,
                         operand: Box::new(as_integer(value)),
+                        caller: None,
                     },
                 };
                 non_zero_function(NonZeroFunction::Proven, vec![negated])
@@ -282,6 +286,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     op,
                     target: Box::new(place),
                     value: Box::new(as_integer(value)),
+                    caller: None,
                 }
             }
             (

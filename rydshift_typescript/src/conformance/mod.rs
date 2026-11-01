@@ -12,8 +12,8 @@ use std::path::Path;
 use std::process::ExitCode;
 
 use rydshift_ir::plugin::conformance::{
-    Arguments, CheckReport, Conformance, Description, EntryNames, Layout, Strategy, StrategyRun,
-    answer,
+    Arguments, CheckReport, Conformance, Description, EntryNames, Layout, PanicLocations, Strategy,
+    StrategyRun, answer,
 };
 
 /// The fixture driver, which runs one entry of a module and writes the message of a panic that
@@ -32,6 +32,7 @@ fn description() -> Description {
             extension: "ts".to_owned(),
             reserved: ["index", "bin", "deps"].map(str::to_owned).to_vec(),
         },
+        locations: PanicLocations::Omitted,
         panic_header: "\nthread 'main' panicked:\n".to_owned(),
         entries: EntryNames::Camel,
         strategies: vec![

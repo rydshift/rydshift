@@ -82,6 +82,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | UnwindFunction::HookInfoPayload
             | UnwindFunction::HookInfoPayloadAsStr
             | UnwindFunction::HookInfoLocation
+            | UnwindFunction::LocationCaller
             | UnwindFunction::LocationFile
             | UnwindFunction::LocationLine
             | UnwindFunction::LocationColumn => Vec::new(),

@@ -135,6 +135,8 @@ impl PackageId {
 pub struct Library {
     pub key: CrateKey,
     pub name: String,
+    /// The files its panic locations name, in the order they were interned.
+    pub source_files: Vec<String>,
     pub origin: Origin,
     /// What its items are translated with.
     pub decisions: Decisions,
@@ -197,6 +199,7 @@ pub struct LinkedParts {
 pub struct LibraryRef<'ir> {
     pub key: CrateKey,
     pub name: &'ir str,
+    pub source_files: &'ir [String],
     pub origin: &'ir Origin,
     pub decisions: &'ir Decisions,
     pub program: &'ir Program,

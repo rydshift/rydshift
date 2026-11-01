@@ -25,6 +25,7 @@ impl<'ir> Lowering<'ir, '_> {
         let lowered: fn(SwiftExpression) -> SwiftExpression = match function {
             // Where a panic began is not known to the generated code.
             UnwindFunction::HookInfoLocation
+            | UnwindFunction::LocationCaller
             | UnwindFunction::LocationFile
             | UnwindFunction::LocationLine
             | UnwindFunction::LocationColumn => {

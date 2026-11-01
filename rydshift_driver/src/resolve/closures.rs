@@ -2,6 +2,7 @@
 
 use rustc_hir::def_id::DefId;
 use rustc_middle::hir::place::{Place, ProjectionKind};
+use rustc_middle::middle::codegen_fn_attrs::CodegenFnAttrFlags;
 use rustc_middle::thir::{ClosureExpr, ExprId, ExprKind, LocalVarId};
 use rustc_middle::ty::{Ty, UpvarArgs, UpvarCapture};
 use rustc_span::Span;
@@ -27,6 +28,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let thir = thir.borrow();
         let _owner = self.resolver.enter(constant);
         let mut inner = BodyResolver::new(self.resolver, &thir, constant);
+        inner.tracked = self.tracked;
         inner.locals.clone_from(&self.locals);
         inner.temporary_scopes.clone_from(&self.temporary_scopes);
         let value = inner.expr(root);
@@ -37,6 +39,18 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
 
     pub fn closure(&mut self, id: ExprId, closure: &ClosureExpr<'tcx>) -> Expression {
         let span = self.thir[id].span;
+        if self
+            .resolver
+            .tcx
+            .codegen_fn_attrs(closure.closure_id)
+            .flags
+            .contains(CodegenFnAttrFlags::TRACK_CALLER)
+        {
+            self.resolver.error(
+                span,
+                "rydshift: #[track_caller] on a closure is not supported",
+            );
+        }
         let Ok((thir, root)) = self.resolver.tcx.thir_body(closure.closure_id) else {
             return self.unresolved(id, "a closure body");
         };

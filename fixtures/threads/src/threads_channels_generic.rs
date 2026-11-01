@@ -35,6 +35,11 @@ fn counted<I: IntoIterator>(items: I) -> usize {
     items.into_iter().count()
 }
 
+/// Counts messages of its own type parameter through generic `IntoIterator` code.
+fn receiver_counted<T: Send + 'static>(receiver: Receiver<T>) -> usize {
+    counted(receiver)
+}
+
 /// `values` sent through a channel from a thread of their own, and received in the order sent.
 fn pipe<T: Send + Debug + 'static>(values: Vec<T>) -> Vec<T> {
     let (sender, receiver) = mpsc::channel();
@@ -178,6 +183,12 @@ pub fn louds_counted() {
     .join()
     .unwrap();
     println!("counted {}", counted(receiver));
+
+    let (sender, receiver) = mpsc::channel();
+    sender.send(Loud(4)).unwrap();
+    sender.send(Loud(5)).unwrap();
+    drop(sender);
+    println!("generic receiver counted {}", receiver_counted(receiver));
 }
 
 /// A receiver of messages with a destructor that generic code takes one message of and drops,

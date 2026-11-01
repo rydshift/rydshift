@@ -217,6 +217,7 @@ impl Crates<'_> {
             linked.push(parts.linked);
         }
         let name = own.name.clone();
+        let source_files = own.source_files.clone();
         let origin = own.origin.clone();
         let decisions = own.decisions.clone();
         let program = own.program.clone();
@@ -229,6 +230,7 @@ impl Crates<'_> {
         let krate = Crate {
             name,
             key,
+            source_files,
             origin,
             island: IslandHome::None,
             kind: CrateKind::Library,

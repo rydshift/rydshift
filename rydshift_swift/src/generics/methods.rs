@@ -1,5 +1,5 @@
 //! The type parameters of a method of a trait of the crate's own, whose values its protocol's
-//! requirement is handed a function that drops one of, after the witnesses of its own bounds: a
+//! requirement is handed the glue type of, after the witnesses of its own bounds: a
 //! requirement is generic at its own parameters, as a function of a module is, so each impl's
 //! method and the default are handed them alike, and every call hands them.
 
@@ -44,7 +44,7 @@ impl<'ir> SwiftCodegen<'ir> {
     }
 
     /// The own type parameters of `own`, the generics of a method of `trait_item`, its
-    /// requirement is handed a function that drops a value of.
+    /// requirement is handed the glue type of.
     pub(crate) fn method_dropped<'param>(
         &self,
         trait_item: &Trait,
@@ -60,8 +60,7 @@ impl<'ir> SwiftCodegen<'ir> {
     }
 
     /// The type parameters of `function`, a method of `implementation`, its witness is handed a
-    /// function that drops a value of: those in the places of the ones the requirement it meets
-    /// is handed one for.
+    /// glue type of: those in the places of the ones the requirement it meets is handed one for.
     pub(crate) fn impl_method_dropped<'param>(
         &self,
         implementation: &Impl,
@@ -78,10 +77,10 @@ impl<'ir> SwiftCodegen<'ir> {
             .collect()
     }
 
-    /// The drop functions a call of a method of `trait_item`, whose own generics are `own`, hands
+    /// The glue types a call of a method of `trait_item`, whose own generics are `own`, hands
     /// at `arguments`, its own type arguments. A trait that stands for a protocol of Swift's is
     /// handed none, nor a type with glue.
-    pub(crate) fn method_drop_functions(
+    pub(crate) fn method_drop_glues(
         &self,
         trait_item: &Trait,
         own: &Generics,
@@ -97,7 +96,7 @@ impl<'ir> SwiftCodegen<'ir> {
             )?;
             return Some(Vec::new());
         }
-        self.drop_functions(
+        self.drop_glue_arguments(
             own_type_params(own),
             trait_item.generics.bounds.iter().chain(&own.bounds),
             &owning_params(own),

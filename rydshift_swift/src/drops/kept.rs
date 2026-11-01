@@ -13,7 +13,7 @@ use rydshift_ir::types::Type;
 use super::KEPT_DESTRUCTOR;
 use crate::SwiftCodegen;
 use crate::generics::callables::callable;
-use crate::generics::{drop_function_type, type_params};
+use crate::generics::type_params;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::{Argument, Expression, Statement, Type as SwiftType};
 use crate::types::substituted;
@@ -59,31 +59,17 @@ impl SwiftCodegen<'_> {
     }
 
     /// The type of the destructor a value of `adt`, whose impl is `implementation`, keeps: a
-    /// function of a `&mut` of the value and of the function that drops a value of each of the
-    /// impl's parameters whose values it may drop, at the type's own parameters.
-    pub(crate) fn kept_destructor_type(
-        &self,
-        adt: &Adt,
-        implementation: &Impl,
-        span: SpanId,
-    ) -> Option<SwiftType> {
+    /// function of a `&mut` of the value. The closure captures the glue types its impl needs where
+    /// the value is built.
+    pub(crate) fn kept_destructor_type(&self, adt: &Adt, span: SpanId) -> Option<SwiftType> {
         let own = Type::Adt(
             adt.symbol,
             type_params(&adt.generics)
                 .map(|param| Type::Parameter(param.id.clone()))
                 .collect(),
         );
-        let mut params = vec![Runtime::MutRef.ty(vec![self.swift_type(&own, Some(span))?])];
-        for param in self.type_dropped_params(&implementation.generics) {
-            params.push(drop_function_type(&self.destructor_param(
-                adt,
-                implementation,
-                &param.id,
-                span,
-            )?));
-        }
         Some(SwiftType::Function {
-            params,
+            params: vec![Runtime::MutRef.ty(vec![self.swift_type(&own, Some(span))?])],
             throws: Some(Box::new(panic_type())),
             output: Box::new(SwiftType::unit()),
         })
@@ -152,26 +138,15 @@ impl SwiftCodegen<'_> {
         for proof in selected {
             witness_arguments.push(self.witness_type(proof, span)?);
         }
-        let mut params = vec![(
+        let params = vec![(
             "place".to_owned(),
             Runtime::MutRef.ty(vec![self.swift_type(ty, Some(span))?]),
         )];
         let mut handed = vec![Expression::name("place")];
-        for (position, param) in self
-            .type_dropped_params(&implementation.generics)
-            .into_iter()
-            .enumerate()
-        {
-            let name = format!("drop{position}");
-            params.push((
-                name.clone(),
-                SwiftType::Function {
-                    params: vec![self.swift_type(&at_value(&param.id)?, Some(span))?],
-                    throws: Some(Box::new(panic_type())),
-                    output: Box::new(SwiftType::unit()),
-                },
+        for param in self.type_dropped_params(&implementation.generics) {
+            handed.push(Expression::Metatype(
+                self.drop_glue_type(&at_value(&param.id)?, span)?,
             ));
-            handed.push(Expression::Name(name));
         }
         let call = Expression::TypeName(SwiftType::Named {
             path: witness.to_vec(),

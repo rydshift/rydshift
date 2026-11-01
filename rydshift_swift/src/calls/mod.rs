@@ -366,6 +366,8 @@ fn drops_given_up(item: StdItem) -> bool {
                 | IterFunction::Last
                 | IterFunction::Nth
                 | IterFunction::NthBack
+                | IterFunction::Max
+                | IterFunction::Min
                 | IterFunction::MaxBy
                 | IterFunction::MinBy
                 | IterFunction::MaxByKey

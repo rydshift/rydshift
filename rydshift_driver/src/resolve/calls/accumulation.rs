@@ -151,6 +151,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             const_arguments: Vec::new(),
             proofs: vec![proof, taken_proof],
             layouts: None,
+            caller: None,
         })
     }
 }

@@ -15,8 +15,8 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use rydshift_ir::plugin::conformance::{
-    Arguments, CheckReport, Conformance, Description, EntryNames, Layout, Strategy, StrategyRun,
-    answer,
+    Arguments, CheckReport, Conformance, Description, EntryNames, Layout, PanicLocations, Strategy,
+    StrategyRun, answer,
 };
 
 use crate::paths::{EXTENSION, RESERVED};
@@ -31,6 +31,7 @@ fn description() -> Description {
             extension: EXTENSION.to_owned(),
             reserved: RESERVED.map(str::to_owned).to_vec(),
         },
+        locations: PanicLocations::Omitted,
         panic_header: "\nthread 'main' panicked:\n".to_owned(),
         entries: EntryNames::Snake,
         strategies: ["ios", "maccatalyst"]

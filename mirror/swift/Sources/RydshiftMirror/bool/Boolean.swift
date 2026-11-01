@@ -86,4 +86,22 @@ public enum Unit {
 
         public static func eq(_ value: (), _ other: ()) throws(Panic) -> Swift.Bool { true }
     }
+
+    /// Rust's `Ord` of `()`: every unit is equal to every other.
+    public enum Ord: PartialOrdWitness, OrdWitness {
+        public typealias Value = ()
+        public typealias Other = ()
+        public typealias Comparing = Ord
+
+        public static func partialCmp(_ value: (), _ other: ()) throws(Panic) -> Ordering? { .Equal }
+        public static func cmp(_ value: (), _ other: ()) throws(Panic) -> Ordering { .Equal }
+        public static func lt(_ value: (), _ other: ()) throws(Panic) -> Swift.Bool { false }
+        public static func le(_ value: (), _ other: ()) throws(Panic) -> Swift.Bool { true }
+        public static func gt(_ value: (), _ other: ()) throws(Panic) -> Swift.Bool { false }
+        public static func ge(_ value: (), _ other: ()) throws(Panic) -> Swift.Bool { true }
+        public static func chainingLess(_ value: (), _ other: ()) throws(Panic) -> Swift.Bool? { nil }
+        public static func chainingGreater(_ value: (), _ other: ()) throws(Panic) -> Swift.Bool? { nil }
+    }
+
+    public typealias PartialOrd = Ord
 }

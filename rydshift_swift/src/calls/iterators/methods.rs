@@ -3,8 +3,8 @@
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::iter::IterFunction;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -163,11 +163,30 @@ impl<'ir> Lowering<'ir, '_> {
             IterFunction::Rposition => call_method("rposition", rest, Panics::May),
             IterFunction::MaxBy => call_method("maxBy", rest, Panics::May),
             IterFunction::MinBy => call_method("minBy", rest, Panics::May),
-            IterFunction::Max => {
-                call_method("max", vec![witness(self, StdTrait::Ord)?], Panics::May)
-            }
-            IterFunction::Min => {
-                call_method("min", vec![witness(self, StdTrait::Ord)?], Panics::May)
+            IterFunction::Max | IterFunction::Min => {
+                let compared = witness(self, StdTrait::Ord)?;
+                // `Ord::max` and `Ord::min` take both items and drop the one they do not give.
+                let item = match output {
+                    Type::Std(StdType::Option, payload) => payload.first(),
+                    _ => None,
+                };
+                let glue = match item {
+                    Some(item) if self.module.has_glue(item, span)? => Some(
+                        SwiftExpression::Metatype(self.module.drop_glue_type(item, span)?),
+                    ),
+                    Some(_) | None => None,
+                };
+                let name = match (function == IterFunction::Max, glue.is_some()) {
+                    (true, true) => "maxDropping",
+                    (true, false) => "max",
+                    (false, true) => "minDropping",
+                    (false, false) => "min",
+                };
+                call_method(
+                    name,
+                    std::iter::once(compared).chain(glue).collect(),
+                    Panics::May,
+                )
             }
             IterFunction::MaxByKey | IterFunction::MinByKey => {
                 let key_drop = self.key_drop(call, StdTrait::Ord, span)?;

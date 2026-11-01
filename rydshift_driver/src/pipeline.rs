@@ -240,6 +240,7 @@ impl Resolved<'_> {
         LibraryRef {
             key: self.krate.key,
             name: &self.krate.name,
+            source_files: &self.krate.source_files,
             origin: &self.krate.origin,
             decisions: &self.krate.decisions,
             program: &self.krate.program,

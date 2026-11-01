@@ -62,11 +62,19 @@ pub enum ConstantRead {
 pub struct Function {
     pub symbol: SymbolId,
     pub kind: FunctionKind,
+    pub caller: CallerKind,
     pub generics: Generics,
     pub output: Type,
     pub code: Code,
     /// Whether code outside this crate can call the function.
     pub reachable: bool,
+}
+
+/// Whether a function receives its own caller's location.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum CallerKind {
+    Own,
+    Tracked,
 }
 
 /// What Rust declared a function as.
@@ -129,6 +137,7 @@ pub struct Trait {
 #[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct TraitMethod {
     pub symbol: SymbolId,
+    pub caller: CallerKind,
     pub generics: Generics,
     pub params: Vec<Type>,
     pub output: Type,

@@ -27,13 +27,14 @@ mod translation;
 mod types;
 
 use std::cell::{Cell, Ref, RefCell};
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 use deferred::{Deferred, Errors};
 use layouts::{LayoutDemands, LayoutNeed};
 use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{CRATE_DEF_ID, DefId, LOCAL_CRATE, LocalDefId};
+use rustc_middle::middle::codegen_fn_attrs::CodegenFnAttrFlags;
 use rustc_middle::ty::{TyCtxt, TypingEnv};
 use rustc_span::{ErrorGuaranteed, Span};
 use rydshift_ir::adt::Representation;
@@ -45,7 +46,7 @@ use rydshift_ir::item::Item;
 use rydshift_ir::link::{Failure, ItemKey, ItemPath, Library, PortableNeed};
 use rydshift_ir::need::Need;
 use rydshift_ir::pattern::AlternativesId;
-use rydshift_ir::symbol::{CrateKey, ModuleId, SpanId, SymbolId, SymbolTable};
+use rydshift_ir::symbol::{CrateKey, ModuleId, PanicLocation, SpanId, SymbolId, SymbolTable};
 use rydshift_ir::translation::{Settings, Translation};
 use rydshift_ir::{Linked, Origin};
 use spans::SpanTable;
@@ -104,6 +105,8 @@ pub struct Resolver<'tcx> {
     /// Where each standard function called so far has integers of its own that the program
     /// holds otherwise than the runtime.
     integer_sites: RefCell<FxHashMap<StdCallee, IntegerSites>>,
+    /// Trait impls already checked for track-caller methods a witness cannot represent.
+    checked_tracked_impls: RefCell<HashSet<DefId>>,
 }
 
 /// Restores the item that was being resolved before the one it was made for.
@@ -197,6 +200,41 @@ impl<'tcx> Resolver<'tcx> {
 
     pub fn span(&self, span: Span) -> SpanId {
         self.spans.borrow_mut().add(span)
+    }
+
+    pub(in crate::resolve) fn caller_location(&self, span: Span) -> PanicLocation {
+        self.spans.borrow_mut().caller_location(self.tcx, span)
+    }
+
+    pub(in crate::resolve) fn check_tracked_impl(&self, impl_id: DefId) {
+        if !self.checked_tracked_impls.borrow_mut().insert(impl_id) {
+            return;
+        }
+        for method in self.tcx.associated_item_def_ids(impl_id) {
+            let item = self.tcx.associated_item(*method);
+            if !item.is_fn() {
+                continue;
+            }
+            let Some(declaration) = item.trait_item_def_id() else {
+                continue;
+            };
+            let implementation_tracked = self
+                .tcx
+                .body_codegen_attrs(*method)
+                .flags
+                .contains(CodegenFnAttrFlags::TRACK_CALLER);
+            let declaration_tracked = self
+                .tcx
+                .body_codegen_attrs(declaration)
+                .flags
+                .contains(CodegenFnAttrFlags::TRACK_CALLER);
+            if implementation_tracked && !declaration_tracked {
+                self.error(
+                    self.tcx.def_span(*method),
+                    "rydshift: a #[track_caller] impl method of a non-track-caller trait method cannot be called through a witness or trait object",
+                );
+            }
+        }
     }
 
     /// The item `def_id` is: one of the crate's, or one of a crate it links.
@@ -368,6 +406,7 @@ pub fn declare_crate(
         translation,
         attribute_settings: RefCell::default(),
         integer_sites: RefCell::default(),
+        checked_tracked_impls: RefCell::default(),
     };
     for module in &module_defs {
         resolver.current.set(resolver.module_of(*module));

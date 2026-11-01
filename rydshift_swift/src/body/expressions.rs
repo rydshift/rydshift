@@ -56,8 +56,9 @@ impl<'ir> Lowering<'ir, '_> {
                 lhs,
                 rhs,
                 proof,
+                ..
             } => self.binary(*op, lhs, rhs, proof.as_ref(), span, out),
-            ExpressionKind::Unary { op, operand } => self.unary(*op, operand, span, out),
+            ExpressionKind::Unary { op, operand, .. } => self.unary(*op, operand, span, out),
             ExpressionKind::Logical { op, lhs, rhs } => self.logical(*op, lhs, rhs, out),
             ExpressionKind::Call { call, arguments } => self.call(call, arguments, expression, out),
             ExpressionKind::Tuple(parts) => {

@@ -21,9 +21,9 @@ use rydshift_ir::symbol::SpanId;
 
 use super::{Member, Placed};
 use crate::SwiftCodegen;
-use crate::drops::glues::{VALUE, drops_self};
+use crate::drops::glues::{VALUE, drop_glue_parameter, drops_self};
 use crate::generics::callables::{ErasedOf, erased};
-use crate::generics::{drop_function, drop_function_type, own_bound};
+use crate::generics::{drop_glue_value_name, own_bound};
 use crate::runtime::panic_type;
 use crate::swift::{
     Declaration, Function as SwiftFunction, Param, Relation, Requirement, Type as SwiftType,
@@ -167,7 +167,9 @@ impl<'ir> SwiftCodegen<'ir> {
                 defaults.push(function);
             }
         }
+        let glue = drops_self(trait_item).then(|| SwiftCodegen::default_glue_declaration(&name));
         let mut placed = vec![Placed::Member(Declaration::Protocol { name, members })];
+        placed.extend(glue.map(Placed::Member));
         placed.extend(self.trait_object(trait_item));
         if !defaults.is_empty() {
             let Some(path) = self
@@ -242,6 +244,7 @@ impl<'ir> SwiftCodegen<'ir> {
             let mut requirements = Vec::new();
             let mut witnesses = Vec::new();
             for (position, bound) in declaration.bounds.iter().enumerate() {
+                requirements.extend(self.atomic_requirements(bound, place)?);
                 if let Some(protocol) = self.direct_protocol(bound.trait_id) {
                     requirements.push(Requirement {
                         left: SwiftType::named(&name, &[]),
@@ -392,6 +395,10 @@ impl<'ir> SwiftCodegen<'ir> {
         };
         let mut witnesses = self.type_parameters(&method.generics);
         self.bound_witnesses(&method.generics, parent.bounds.len(), place, &mut witnesses)?;
+        let dropped = self.method_dropped(trait_item, &method.generics);
+        for param in &dropped {
+            witnesses.add_drop_glue(&param.id);
+        }
         let Some(name) = self.symbol_name(method.symbol) else {
             self.error_unplaced("rydshift: a method the symbol table does not name");
             return None;
@@ -406,11 +413,11 @@ impl<'ir> SwiftCodegen<'ir> {
             });
         }
         params.extend(witnesses.params);
-        for param in self.method_dropped(trait_item, &method.generics) {
+        for param in dropped {
             params.push(Param {
                 label: None,
-                name: drop_function(&param.id),
-                ty: drop_function_type(&param.id),
+                name: drop_glue_value_name(&param.id),
+                ty: SwiftType::Metatype(Box::new(drop_glue_parameter(&param.id))),
                 inout: false,
             });
         }

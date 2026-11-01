@@ -7,7 +7,8 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use super::arguments::RunnerError;
-use super::compare::{EntryReport, compare_binary};
+use super::compare::EntryReport;
+use super::compare::binary::compare_binary;
 use super::fixtures::CompileFailure;
 use super::process::{BUILD_TIMEOUT, BackEnd, RUN_TIMEOUT, require_success, run_command};
 use super::reports::Verdict;
@@ -135,5 +136,6 @@ pub(super) fn run_binary(
         &native,
         &generated,
         &description.panic_header,
+        description.locations,
     ))
 }

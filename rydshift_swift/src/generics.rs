@@ -24,7 +24,8 @@ use rydshift_ir::types::Type;
 use self::callables::{callable, erased_by};
 use crate::SwiftCodegen;
 use crate::drops::Glue;
-use crate::runtime::{Runtime, panic_type};
+use crate::drops::glues::{drop_glue_generic, drop_glue_name};
+use crate::runtime::Runtime;
 use crate::swift::{Expression, Generic, Param, Relation, Requirement, Type as SwiftType};
 use crate::types::parameter;
 
@@ -42,21 +43,9 @@ pub(crate) fn witness_parameter(index: usize) -> String {
     format!("Witness{index}")
 }
 
-/// The parameter of generic code that drops a value of the type parameter `param`.
-pub(crate) fn drop_function(param: &GenericParamId) -> String {
+/// The metatype parameter of generic code that drops a value of `param`.
+pub(crate) fn drop_glue_value_name(param: &GenericParamId) -> String {
     format!("drop{}", parameter(param))
-}
-
-/// The type of the function that drops a value of the type parameter `param`.
-pub(crate) fn drop_function_type(param: &GenericParamId) -> SwiftType {
-    SwiftType::Function {
-        params: vec![SwiftType::Named {
-            path: vec![parameter(param)],
-            arguments: Vec::new(),
-        }],
-        throws: Some(Box::new(panic_type())),
-        output: Box::new(SwiftType::unit()),
-    }
 }
 
 /// Whether a bound by `trait_id` hands on a proof: it is a trait of the crate's, or one of the
@@ -100,6 +89,19 @@ pub(crate) struct Witnesses {
     pub(crate) requirements: Vec<Requirement>,
     /// The parameters of the witnesses' metatypes, after the function's own.
     pub(crate) params: Vec<Param>,
+}
+
+impl Witnesses {
+    /// Declares the glue type of `param`, once, and constrains it to values of the parameter.
+    pub(crate) fn add_drop_glue(&mut self, param: &GenericParamId) {
+        let name = drop_glue_name(param);
+        if self.generics.iter().any(|generic| generic.name == name) {
+            return;
+        }
+        let (generic, requirement) = drop_glue_generic(param);
+        self.generics.push(generic);
+        self.requirements.push(requirement);
+    }
 }
 
 impl SwiftCodegen<'_> {
@@ -290,7 +292,7 @@ impl SwiftCodegen<'_> {
     }
 
     /// The type parameters of `params` whose values generic code of them may drop, which it is
-    /// handed a function that drops one of: not those it takes as function types, which drop
+    /// handed a glue type for: not those it takes as function types, which drop
     /// what they hold themselves or are refused glue, nor those `bounds` hold to a protocol a type
     /// conforms to itself, which no type with glue conforms to.
     pub(crate) fn dropped_params<'param, 'bound>(
@@ -304,7 +306,7 @@ impl SwiftCodegen<'_> {
     }
 
     /// The type parameters of a type whose values its `_drop` may drop, which it is handed a
-    /// function that drops one of. A type takes none as a function type.
+    /// glue type for. A type takes none as a function type.
     pub(crate) fn type_dropped_params<'param>(
         &self,
         generics: &'param Generics,
@@ -316,7 +318,7 @@ impl SwiftCodegen<'_> {
             .collect()
     }
 
-    /// Whether generic code is handed a function that drops a value of `param`, held to `bounds`.
+    /// Whether generic code is handed a glue type for values of `param`, held to `bounds`.
     fn drops_values<'bound>(
         &self,
         param: &GenericParam,
@@ -341,10 +343,10 @@ impl SwiftCodegen<'_> {
             && !conforming
     }
 
-    /// The drop functions a call hands generic code, one for each of `params` whose values it may
-    /// drop, of the type `arguments` has at its place: each drops a value of that type. A
-    /// parameter of `owning` is the runtime's `Owning`, which drops what it holds itself.
-    pub(crate) fn drop_functions<'param, 'bound>(
+    /// The glue types a call hands generic code, one for each of `params` whose values it may
+    /// drop, at the type `arguments` has at its place. A parameter of `owning` is the runtime's
+    /// `Owning`, which drops what it holds itself.
+    pub(crate) fn drop_glue_arguments<'param, 'bound>(
         &self,
         params: impl Iterator<Item = &'param GenericParam>,
         bounds: impl Iterator<Item = &'bound TraitRef> + Clone,
@@ -353,10 +355,10 @@ impl SwiftCodegen<'_> {
         span: SpanId,
     ) -> Option<Vec<Expression>> {
         let types = params.filter(|param| matches!(param.kind, GenericParamKind::Type));
-        let mut functions = Vec::new();
+        let mut glues = Vec::new();
         for (param, argument) in types.zip(arguments) {
             if !self.drops_values(param, bounds.clone()) {
-                // A parameter of an impl taken as a function type is handed no drop function.
+                // A parameter of an impl taken as a function type is handed no glue type.
                 if param.may_need_drop
                     && erased_by(param, bounds.clone())
                     && !owning.contains(&param.id)
@@ -369,15 +371,9 @@ impl SwiftCodegen<'_> {
                 }
                 continue;
             }
-            let held = "dropped".to_owned();
-            functions.push(Expression::Closure {
-                params: vec![(held.clone(), self.swift_type(argument, Some(span))?)],
-                throws: Some(panic_type()),
-                output: SwiftType::unit(),
-                body: self.drop_value(argument, Expression::Name(held), span)?,
-            });
+            glues.push(Expression::Metatype(self.drop_glue_type(argument, span)?));
         }
-        Some(functions)
+        Some(glues)
     }
 
     /// Reports generic code handed, for a type parameter of `params` that may need to drop its

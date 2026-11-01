@@ -9,7 +9,9 @@ use rydshift_ir::constructor::StdConstructor;
 use rydshift_ir::expression::{ClosureKind, Expression, ExpressionKind, Literal};
 use rydshift_ir::item::Param;
 use rydshift_ir::operator::BinaryOp;
+use rydshift_ir::operator::Overflow;
 use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::translation::Bounds;
 use rydshift_ir::types::Type;
 
 use super::super::body::BodyResolver;
@@ -44,7 +46,11 @@ pub(super) fn index_expression(
     body: &mut BodyResolver<'_, '_>,
     lhs: ExprId,
     index: ExprId,
+    span: Span,
 ) -> ExpressionKind {
+    let caller = (body.resolver.decided_for(body.owner.expect_local()).bounds == Bounds::Checked
+        && built_in_index(body, body.thir[lhs].ty))
+    .then(|| body.caller(span));
     let proof = body.prove(
         StdTrait::Index,
         body.thir[lhs].ty,
@@ -64,6 +70,60 @@ pub(super) fn index_expression(
         index: Box::new(index),
         proof,
         mutable: mutable.map(Box::new),
+        caller,
+    }
+}
+
+pub(super) fn binary_panics(op: BinaryOp, ty: Ty<'_>, overflow: Overflow) -> bool {
+    if !matches!(ty.kind(), TyKind::Int(_) | TyKind::Uint(_)) {
+        return false;
+    }
+    match op {
+        BinaryOp::Add | BinaryOp::Sub | BinaryOp::Mul | BinaryOp::Shl | BinaryOp::Shr => {
+            overflow.checks()
+        }
+        BinaryOp::Div | BinaryOp::Rem => overflow != Overflow::Unchecked,
+        BinaryOp::BitAnd
+        | BinaryOp::BitOr
+        | BinaryOp::BitXor
+        | BinaryOp::Eq
+        | BinaryOp::Ne
+        | BinaryOp::Lt
+        | BinaryOp::Le
+        | BinaryOp::Gt
+        | BinaryOp::Ge => false,
+    }
+}
+
+fn built_in_index(body: &BodyResolver<'_, '_>, ty: Ty<'_>) -> bool {
+    match ty.peel_refs().kind() {
+        TyKind::Array(..) | TyKind::Slice(_) | TyKind::Str => true,
+        TyKind::Adt(adt, _) => !body.resolver.is_user(adt.did()),
+        TyKind::Bool
+        | TyKind::Char
+        | TyKind::Int(_)
+        | TyKind::Uint(_)
+        | TyKind::Float(_)
+        | TyKind::Pat(..)
+        | TyKind::Foreign(_)
+        | TyKind::RawPtr(..)
+        | TyKind::Ref(..)
+        | TyKind::FnDef(..)
+        | TyKind::FnPtr(..)
+        | TyKind::UnsafeBinder(_)
+        | TyKind::Dynamic(..)
+        | TyKind::Closure(..)
+        | TyKind::CoroutineClosure(..)
+        | TyKind::Coroutine(..)
+        | TyKind::CoroutineWitness(..)
+        | TyKind::Never
+        | TyKind::Tuple(_)
+        | TyKind::Alias(..)
+        | TyKind::Param(_)
+        | TyKind::Bound(..)
+        | TyKind::Placeholder(_)
+        | TyKind::Infer(_)
+        | TyKind::Error(_) => false,
     }
 }
 

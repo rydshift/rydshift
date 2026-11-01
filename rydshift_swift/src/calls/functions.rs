@@ -77,14 +77,14 @@ impl<'ir> Lowering<'ir, '_> {
                     .chain(&function.generics.projections)
                     .cloned()
                     .collect();
-                let mut drops = self.module.drop_functions(
+                let mut drops = self.module.drop_glue_arguments(
                     params(),
                     bounds(),
                     &owning_params(&function.generics),
                     &call.type_arguments,
                     span,
                 )?;
-                drops.extend(self.module.projected_drop_functions(
+                drops.extend(self.module.projected_drop_glues(
                     bounds(),
                     &projections,
                     &call.proofs,
@@ -98,12 +98,10 @@ impl<'ir> Lowering<'ir, '_> {
                 let held = type_params(&implementation.generics).count();
                 let own = call.type_arguments.get(held..).unwrap_or_default();
                 match self.module.declared_method(implementation, function) {
-                    Some((trait_item, method)) => self.module.method_drop_functions(
-                        trait_item,
-                        &method.generics,
-                        own,
-                        span,
-                    )?,
+                    Some((trait_item, method)) => {
+                        self.module
+                            .method_drop_glues(trait_item, &method.generics, own, span)?
+                    }
                     None => {
                         self.module.refuse_glue_but_owning(
                             function.generics.params.iter(),
@@ -125,7 +123,7 @@ impl<'ir> Lowering<'ir, '_> {
                     call.type_arguments.get(..held).unwrap_or_default(),
                     span,
                 )?;
-                self.module.method_drop_functions(
+                self.module.method_drop_glues(
                     trait_item,
                     &function.generics,
                     call.type_arguments.get(held..).unwrap_or_default(),
@@ -452,7 +450,7 @@ impl<'ir> Lowering<'ir, '_> {
         // The trait's type arguments come first, then the method's own, whose drops it is handed.
         if let Some(trait_item) = trait_item {
             let held = type_params(&trait_item.generics).count();
-            values.extend(self.module.method_drop_functions(
+            values.extend(self.module.method_drop_glues(
                 trait_item,
                 &declared.generics,
                 call.type_arguments.get(held..).unwrap_or_default(),

@@ -54,9 +54,17 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         args: GenericArgsRef<'tcx>,
     ) -> Vec<(Clause<'tcx>, RustTraitRef<'tcx>, Span)> {
         let tcx = self.resolver.tcx;
-        tcx.explicit_item_bounds(associated_def)
+        let declared = tcx
+            .explicit_item_bounds(associated_def)
             .iter_instantiated_copied(tcx, args)
             .map(|clause| clause.skip_normalization())
+            .filter(|(clause, _span)| clause.as_trait_clause().is_some())
+            .collect();
+        // A bound by a trait with no record of its own holds those of its supertraits, as
+        // `AtomicPrimitive` holds `Copy`'s, as a function's bounds do.
+        self.resolver
+            .with_implied_records(declared, true)
+            .into_iter()
             .filter_map(|(clause, span)| {
                 let trait_clause = clause.as_trait_clause()?;
                 let trait_ref = tcx

@@ -181,6 +181,10 @@ impl<'tcx> Resolver<'tcx> {
         self.decided(&self.translation.build)
     }
 
+    pub(in crate::resolve) fn decided_for(&self, def: LocalDefId) -> Decided {
+        self.decided(&self.settings_at(def))
+    }
+
     /// What `def` is translated with, where it is not `crate_wide`, what the rest of the crate
     /// is translated with.
     pub(in crate::resolve) fn decided_at(

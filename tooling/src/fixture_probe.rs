@@ -1,5 +1,6 @@
 use std::future::Future;
 use std::path::Path;
+use std::sync::{Arc, Mutex};
 use std::task::{Context, Poll, Waker};
 
 use mirror_island::support::message_of;
@@ -30,14 +31,27 @@ fn usage() {
     eprintln!("usage: fixture-probe --list | <package> <module> <entry> [<panic-file>]");
 }
 
-/// Runs an entry, and sends the message of a panic that ends it to `path` in place of
+/// Runs an entry, and sends the location and message of a panic that ends it to `path` in place of
 /// stderr, so whoever runs the probe reads the message itself and not a rendering of it
 /// between the program's own output. A panic the entry catches itself ends nothing and is
 /// not reported.
 fn run_reporting_to(run: fn(), path: &Path) {
-    std::panic::set_hook(Box::new(|_| {}));
+    let location = Arc::new(Mutex::new(None));
+    let recorded = Arc::clone(&location);
+    std::panic::set_hook(Box::new(move |info| {
+        let Some(at) = info.location() else { return };
+        if let Ok(mut held) = recorded.lock() {
+            *held = Some(format!("{}:{}:{}", at.file(), at.line(), at.column()));
+        }
+    }));
     if let Err(payload) = std::panic::catch_unwind(run) {
-        if let Err(error) = std::fs::write(path, message_of(payload.as_ref())) {
+        let message = message_of(payload.as_ref());
+        let report = location
+            .lock()
+            .ok()
+            .and_then(|held| held.clone())
+            .map_or(message.clone(), |at| format!("{at}\n{message}"));
+        if let Err(error) = std::fs::write(path, report) {
             eprintln!("fixture-probe: cannot write {}: {error}", path.display());
         }
         std::panic::resume_unwind(payload);

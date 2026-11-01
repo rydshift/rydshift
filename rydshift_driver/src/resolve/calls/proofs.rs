@@ -34,7 +34,21 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     arguments: generic_args,
                 },
             )),
+            caller: self.call_caller(def_id, generic_args, span),
         }
+    }
+
+    /// A function value, whose track-caller shim reports the function's definition.
+    pub(in crate::resolve) fn reified_function_call(
+        &self,
+        symbol: SymbolId,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+        span: rustc_span::Span,
+    ) -> Call {
+        let mut call = self.function_call(symbol, def_id, generic_args, span);
+        call.caller = self.reified_caller(def_id, generic_args);
+        call
     }
 
     /// What a trait method is handed for the generics it declares itself.

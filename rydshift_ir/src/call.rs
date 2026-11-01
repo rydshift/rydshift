@@ -6,7 +6,7 @@ use super::std_item::fmt::FmtTrait;
 use super::std_item::hasher::HasherMethod;
 use super::std_item::traits::ViewTrait;
 use super::std_item::{StdItem, StdTrait};
-use super::symbol::SymbolId;
+use super::symbol::{CallerLocation, SymbolId};
 use super::types::{AssociatedTypeId, Type};
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
@@ -18,6 +18,8 @@ pub struct Call {
     /// The layouts the callee is handed: what a standard sort sorts, or what a function of a
     /// crate needs.
     pub layouts: Option<LayoutSite>,
+    /// The caller location handed to a `#[track_caller]` callee.
+    pub caller: Option<CallerLocation>,
 }
 
 /// What a trait method used as a value is handed for the generics it declares itself.

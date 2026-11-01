@@ -181,6 +181,7 @@ impl<'tcx> Resolver<'tcx> {
             StdTrait::parse(&super::paths::std_path(self.tcx, trait_id)),
             Some(
                 StdTrait::Clone
+                    | StdTrait::Copy
                     | StdTrait::PartialEq
                     | StdTrait::PartialOrd
                     | StdTrait::Fmt(_)

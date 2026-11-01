@@ -150,6 +150,7 @@ pub fn main() {
     println!("{:?}", partly.nth(3));
     drop(partly);
     println!("{}", louds(vec![Loud(1), Loud(2), Loud(3)]));
+    println!("{}", louds([Loud(4), Loud(5), Loud(6)]));
     println!("{:?}", Shelf { books: vec![1, 2] }.into_iter().eq([2, 1]));
 }
 

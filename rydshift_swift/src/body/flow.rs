@@ -166,7 +166,9 @@ impl<'ir> Lowering<'ir, '_> {
                 out.push(written);
                 self.deliver(SwiftExpression::Tuple(Vec::new()), &Type::Unit, dest, out)
             }
-            ExpressionKind::AssignOp { op, target, value } => {
+            ExpressionKind::AssignOp {
+                op, target, value, ..
+            } => {
                 self.compound_assign(*op, target, value, span, out)?;
                 self.deliver(SwiftExpression::Tuple(Vec::new()), &Type::Unit, dest, out)
             }

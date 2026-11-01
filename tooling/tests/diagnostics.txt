@@ -361,6 +361,9 @@ internal: rydshift: the back end says a pointer is {} bits on `{}`, where rustc 
 internal: rydshift: the back end's input was not opened
 internal: rydshift: the build named no plugin in {PLUGIN_ENV}
 internal: rydshift: the discriminant of this type is not an integer
+internal: rydshift: the drop glue of a type parameter is not declared
+internal: rydshift: the drop of a type parameter with no glue that drops one
+internal: rydshift: the drop of what a bound gives with no glue that drops it
 internal: rydshift: the entry function is not an item
 internal: rydshift: the operator proof is unavailable
 internal: rydshift: the pattern of a `for` loop's item may not match
@@ -512,7 +515,6 @@ internal: rydshift: a write of the platform's is awaited
 internal: rydshift: a future handed to the platform without the proof of its `Future`
 internal: rydshift: a Rust future crosses to the platform only as a binding's argument
 internal: rydshift: a statement owns a local its body does not declare
-internal: rydshift: the drop of a type parameter with no function that drops one
 internal: rydshift: a box of nothing
 internal: rydshift: a failed comparison without its sides, its message and their `Debug`
 internal: rydshift: a failed comparison's operands were lost
@@ -558,7 +560,6 @@ internal: rydshift: `get_mut` without the slice and the position
 internal: rydshift: a method of a slice without the slice
 internal: rydshift: a selection without the position it selects
 internal: rydshift: an alternative of an or-pattern that does not bind what the others bind
-internal: rydshift: the drop of what a bound gives with no function that drops it
 internal: rydshift: a method of a trait as a value of no function's type
 internal: rydshift: a call that hands other than each layout its callee needs
 internal: rydshift: a layout that may be missing handed where one must be

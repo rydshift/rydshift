@@ -17,6 +17,7 @@ parsed_items! {
         HookInfoPayload = "std::panic::PanicHookInfo::payload",
         HookInfoPayloadAsStr = "std::panic::PanicHookInfo::payload_as_str",
         HookInfoLocation = "std::panic::PanicHookInfo::location",
+        LocationCaller = "core::panic::location::Location::caller",
         LocationFile = "core::panic::location::Location::file",
         LocationLine = "core::panic::location::Location::line",
         LocationColumn = "core::panic::location::Location::column",
@@ -35,6 +36,7 @@ impl UnwindFunction {
             | Self::HookInfoPayload
             | Self::HookInfoPayloadAsStr
             | Self::HookInfoLocation
+            | Self::LocationCaller
             | Self::LocationFile
             | Self::LocationLine
             | Self::LocationColumn => true,

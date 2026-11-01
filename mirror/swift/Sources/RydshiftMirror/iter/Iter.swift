@@ -192,6 +192,10 @@ public class Iter<Item> {
         return accumulated
     }
 
+    public func forEach(_ visitor: (Item) throws(Panic) -> Void) throws(Panic) {
+        try fold(()) { (_: Void, item: Item) throws(Panic) in try visitor(item) }
+    }
+
     public func rfold<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {

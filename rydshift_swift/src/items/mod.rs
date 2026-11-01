@@ -22,11 +22,12 @@ use rydshift_ir::symbol::SymbolId;
 use crate::SwiftCodegen;
 use crate::body::owned::Layer;
 use crate::body::{Dest, Lowering};
+use crate::drops::glues::drop_glue_parameter;
 use crate::generics::callables::{ErasedOf, erased};
-use crate::generics::{drop_function, drop_function_type};
+use crate::generics::drop_glue_value_name;
 use crate::layouts::LayoutScope;
 use crate::runtime::panic_type;
-use crate::swift::{Declaration, Function as SwiftFunction, Param};
+use crate::swift::{Declaration, Function as SwiftFunction, Param, Type as SwiftType};
 
 /// Where a declaration of an item goes in its module's file.
 pub(crate) enum Placed {
@@ -115,7 +116,7 @@ impl<'ir> SwiftCodegen<'ir> {
             .enumerate()
             .collect();
         let outer = self.bounds.replace(bounds);
-        // A function of a module or of a type's own impl is handed a function that drops a value
+        // A function of a module or of a type's own impl is handed the glue type of each type
         // of each type parameter whose values it may drop, and so is a destructor, by its type's
         // `_drop`; a method of a trait of the crate's of each of its own its requirement takes one
         // for, and any other trait's method of none.
@@ -138,7 +139,7 @@ impl<'ir> SwiftCodegen<'ir> {
                         .chain(&function.generics.bounds),
                 )
                 .into_iter()
-                .map(|param| (param.id.clone(), drop_function(&param.id)))
+                .map(|param| (param.id.clone(), drop_glue_value_name(&param.id)))
                 .collect(),
             Member::TraitImpl { implementation, .. } => self
                 .context
@@ -147,15 +148,15 @@ impl<'ir> SwiftCodegen<'ir> {
                 .map(|implementation| self.impl_method_dropped(implementation, function))
                 .unwrap_or_default()
                 .into_iter()
-                .map(|param| (param.id.clone(), drop_function(&param.id)))
+                .map(|param| (param.id.clone(), drop_glue_value_name(&param.id)))
                 .collect(),
             Member::TraitDefault(trait_item) => self
                 .method_dropped(trait_item, &function.generics)
                 .into_iter()
-                .map(|param| (param.id.clone(), drop_function(&param.id)))
+                .map(|param| (param.id.clone(), drop_glue_value_name(&param.id)))
                 .collect(),
         };
-        // And so is each a function that drops what a bound by `Iterator` or `Future` gives.
+        // And so is each handed the glue type of what a bound by `Iterator` or `Future` gives.
         let projected = match member {
             Member::Module
             | Member::Inherent(_)
@@ -303,6 +304,10 @@ impl<'ir> SwiftCodegen<'ir> {
         };
         let offset = parent.map_or(0, |parent| parent.bounds.len());
         self.bound_witnesses(&function.generics, offset, place, &mut witnesses)?;
+        for (param, _) in self.dropping.borrow().iter() {
+            witnesses.add_drop_glue(param);
+        }
+        self.projected_drop_generics(&mut witnesses, place)?;
         let mut lowering = Lowering::new(self, body, function.symbol);
         let (layout_generics, layouts) = lowering.layout_params();
         witnesses.generics.extend(layout_generics);
@@ -359,11 +364,11 @@ impl<'ir> SwiftCodegen<'ir> {
             swift_params.push(Param {
                 label: None,
                 name: name.clone(),
-                ty: drop_function_type(param),
+                ty: SwiftType::Metatype(Box::new(drop_glue_parameter(param))),
                 inout: false,
             });
         }
-        swift_params.extend(self.projected_drop_params(place)?);
+        swift_params.extend(self.projected_drop_params());
         let output = self.swift_type(&function.output, span)?;
         // What follows the body's value never runs: it returns, or never ends.
         let _ = lowering.owning_layers(layers, place, &mut statements, |lowering, inner| {

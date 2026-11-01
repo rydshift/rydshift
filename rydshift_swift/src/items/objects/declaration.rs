@@ -151,6 +151,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 .iter()
                 .map(|associated| associated.name.clone())
                 .collect(),
+            requirements: Vec::new(),
             members,
         })
     }

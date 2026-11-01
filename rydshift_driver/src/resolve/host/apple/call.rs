@@ -38,6 +38,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let inputs = signature.inputs().to_vec();
         let site = CallSite {
             span,
+            fn_span: span,
             output: signature.output(),
             operands: inputs.clone(),
             underlying: inputs,
@@ -96,6 +97,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     const_arguments: Vec::new(),
                     proofs: Vec::new(),
                     layouts: None,
+                    caller: self.call_caller(def_id, generic_args, site.fn_span),
                 },
                 arguments: self.resolved_operands(operands),
             },

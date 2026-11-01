@@ -79,6 +79,10 @@ code in the parity suite and the vanilla playground.
       the main actor's), or hopped there from another (`apple/conversion.rs`). Classification skips a platform type's fields
       and a binding's body: neither is translated.
 - `rydshift_ir/`: the Rydshift IR, the contract a back end implements, and island selection.
+  Every site that may panic carries where Rust reports the panic (`symbol.rs`: `PanicLocation`,
+  `CallerLocation`, `Crate::source_files`; `Call::caller` where the callee is `#[track_caller]`,
+  and the `caller` of a checked operator or index), which the driver computes as rustc's
+  `span_as_caller_location` does (`resolve/spans.rs`).
   Stable Rust: it knows neither rustc nor any output language, and depends on `serde` and on
   the text of `mirror/island`'s sources.
     - `src/`: the IR at the crate's root. Owned data, independent of rustc and of any output
@@ -188,7 +192,8 @@ code in the parity suite and the vanilla playground.
   a caseless enum of the module per constant a proof names, `items/consts.rs`); a destructor's is
   refused. A trait method's own type parameters whose values it may drop are handed their drops
   after its witnesses, by requirement, impl and default alike (`generics/methods.rs`), generic code
-  asks an `Ord` it is handed for its `maxDropping`, `minDropping` and `clampDropping`, a bound by
+  asks an `Ord` it is handed for its `maxDropping`, `minDropping` and `clampDropping`, handed the
+  glue of what they drop, as an iterator's `max` and `min` of items with glue do, a bound by
   `IntoIterator` drops what it makes through `_dropIntoIter` (`GluedIterable` for an iterator of
   the crate's), and an impl that takes a runtime object where its trait takes a `&mut` of a type
   parameter meets the requirement with an overload that reads the `MutRef` (`items/lent.rs`).
@@ -228,7 +233,9 @@ code in the parity suite and the vanilla playground.
   stepped by its witness of the runtime's `IteratorWitness` where the standard library holds it
   (`Stepped`, and `Borrowed` behind a `&mut`), a crate impl's witness an `IteratorImplWitness`,
   whose `_dropItem` and `_dropValue` let Rust's default `nth`, `count` and `last` drop what they
-  pass over and the iterator they take, the holders forwarding `count` and `last` to it, a `&mut` of a standard one that a method takes by
+  pass over and the iterator they take, the holders forwarding `count`, `last`, `fold`,
+  `try_fold` and `for_each` to it, so the runtime's consumers call an impl's own where Rust's do,
+  a `&mut` of a standard one that a method takes by
   value is the runtime's `ByRef`, as Rust's `impl Iterator for &mut I`, and what is only
   `IntoIterator` is made one as its impl makes it (`receivers.rs`); `collect`, `sum` and `product` gather into the standard
   library's types (`collect.rs`). A standard iterator's `Clone` is the runtime's witness of the
@@ -253,8 +260,7 @@ code in the parity suite and the vanilla playground.
   is formatted, compared and hashed by its value's impls, through the runtime's `MutRef`'s
   witnesses. A type's drop glue (`drops/`) is its `_drop`
   for a struct or an enum (`drops/adts.rs`), its destructor then its fields, a generic type's
-  handed a function that drops a value of each type parameter, as generic code is, which it hands
-  its destructor, and each part's for a tuple, an array
+  handed the drop glue of each type parameter, as generic code is, which it hands its destructor, and each part's for a tuple, an array
   or a collection, the rest running as a panic unwinds once one panics; a type of the standard
   library's is classed by what it holds (`drops/standard.rs`), and a standard function that drops
   a value with glue inside the library is refused, but for an unwrap or an expect of a `Result`,
@@ -286,13 +292,18 @@ code in the parity suite and the vanilla playground.
   it is an enum (`body/parts.rs`); what a
   pattern binds with glue is owned by the code it guards, and one that takes apart a temporary
   is refused where it leaves a part with glue behind (`patterns/left.rs`). A function of a module
-  or of a type's own impl is handed, after its witnesses, a function that drops a value of each
-  type parameter whose values it may drop (`dropT`), which its drops call, and so is a
-  destructor, by its type's `_drop`; any other trait's method is handed none, and a parameter of
-  a protocol of Swift's needs none. It is handed the same for what each bound by `Iterator` or
-  `Future` of a type parameter gives (`dropItem0`, `dropOutput1`, `drops/projected.rs`), which a
-  call makes of the type its proof's impl gives, or hands on from its own; where the type the
-  bound is of is known, what it gives is dropped as that type. A `&mut` of an object of the
+  or of a type's own impl is handed, after its witnesses, the drop glue of each type parameter
+  whose values it may drop, as a witness is: a type parameter of the runtime's `DropGlue`
+  (`DropT: DropGlue`, `DropT.Value == T`) and its metatype (`_ dropT: DropT.Type`), which its drops
+  call (`DropT.drop(value)`), so it can hand its own glue on to a witness it names; and so is a
+  destructor, by its type's `_drop`. In a trait's default, `Self` drops through the trait's glue
+  enum beside its protocol (`<Trait>_Glue<Self>`, which calls the witness's `_dropValue`); any
+  other trait's method is handed none, and a parameter of a protocol of Swift's needs none. It is
+  handed the same for what each bound by `Iterator` or `Future` of a type parameter gives
+  (`DropItem0`, `DropOutput1`, `drops/projected.rs`), which a call makes of the type its proof's
+  impl gives, or hands on from its own; where the type the bound is of is known, what it gives is
+  dropped as that type. A type's glue as a type is `drop_glue_type` (`drops/glues.rs`): a type
+  parameter's, the runtime's `NoGlue`, or a glue enum of the module. A `&mut` of an object of the
   runtime's handed to generic code is a `MutRef` whose writes the object takes in place
   (`replace(with:)`), as an assignment through one does. A temporary with glue is
   held in an optional declared before the scope it names, whose code is a `do` that drops those
@@ -667,7 +678,10 @@ code in the parity suite and the vanilla playground.
   ended and where it left them; `sorts.ts` replays every case through the runtime. Its binary
   `float_text_oracle` writes what each placeholder `text.ts` checks writes of the same floats
   (`src/oracle/float_text.rs`, which the kernel's export shares), for the Swift runtime's
-  `FloatText` (`mirror/swift/Oracles/`) to replay. Native,
+  `FloatText` (`mirror/swift/Oracles/`) to replay. Its binary `location_oracle` makes each panic
+  of the standard library's that is not `#[track_caller]` (overflow in `Sum` and `pow`, capacity
+  overflow, a sort's order violation, a panic in cleanup, a failed spawn) and writes where Rust
+  reports it, which depends on the machine that builds (`rust-src` installed or not). Native,
   since what a sort does follows the layout of the host the program stands in for, and a panic
   must unwind to show what it leaves. Its binary `btree_oracle` runs sequences of operations on
   `BTreeMap` and `BTreeSet`, with the same comparisons, and writes what each gave, which keys
@@ -1020,8 +1034,10 @@ The runner is the conformance runner: it checks every back end in the tree, or t
 names, one after another, and knows nothing of an output language. What it must know of one it
 asks the back end's plugin (`rydshift-<name> conformance <command>`, `rydshift_ir`'s
 `plugin/conformance.rs`): `describe` says how the output is laid out, how an entry is named, the
-header a generated panic writes, the platforms whose bindings the output calls (a suite of
-another platform's, `Suite::platform`, is not built for it) and which suites are built again with
+header a generated panic writes, whether a panic's location is reported (`PanicLocations`: where
+it is, the runner holds the location and the header to Rust's, the OS thread id apart), the
+platforms whose bindings the output calls (a suite of another platform's, `Suite::platform`, is not
+built for it) and which suites are built again with
 which settings, each run or only checked (`StrategyRun`: Swift's builds for iOS and Mac Catalyst
 are checked); `prepare`
 readies what the output runs on; `check` checks a build's output; `run-entry` and `run-binary`

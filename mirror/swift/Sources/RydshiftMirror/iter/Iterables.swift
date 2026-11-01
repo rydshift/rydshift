@@ -69,6 +69,33 @@ public enum IteratingAs<Item, Source: Iter<Item>>: IteratorWitness {
     public static func last(_ iterator: Source) throws(Panic) -> Item? {
         try Panics.withCleanup({ () throws(Panic) in try iterator.last() }) { () throws(Panic) in try iterator.drop() }
     }
+    public static func fold<Accumulated>(
+        _ iterator: Source, _ initial: Accumulated,
+        _ folder: Owning<Accumulated, Item, Accumulated>
+    ) throws(Panic) -> Accumulated {
+        try Panics.withCleanup({ () throws(Panic) -> Accumulated in
+            try iterator.fold(initial) { (accumulated: Accumulated, item: Item) throws(Panic) -> Accumulated in
+                try folder.call(accumulated, item)
+            }
+        }) { () throws(Panic) in
+            try iterator.drop()
+        }
+    }
+
+    public static func tryFold<Accumulated, Stop>(
+        _ iterator: MutRef<Source>, _ initial: Accumulated,
+        _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        try iterator.value.tryFold(initial, folder)
+    }
+
+    public static func forEach(_ iterator: Source, _ visitor: Owning<Item, Void>) throws(Panic) {
+        try Panics.withCleanup({ () throws(Panic) in
+            try iterator.forEach { (item: Item) throws(Panic) in try visitor.call(item) }
+        }) { () throws(Panic) in
+            try iterator.drop()
+        }
+    }
 }
 
 /// What a `&mut` of a standard iterator of the class `Source` is to a bound by `Iterator`, Rust's
@@ -95,6 +122,28 @@ public enum IteratingThrough<Item, Source: Iter<Item>>: IteratorWitness {
 
     public static func last(_ iterator: Source) throws(Panic) -> Item? {
         try iterator.byRef().last()
+    }
+    public static func fold<Accumulated>(
+        _ iterator: Source, _ initial: Accumulated,
+        _ folder: Owning<Accumulated, Item, Accumulated>
+    ) throws(Panic) -> Accumulated {
+        folded(try iterator.tryFold(initial) {
+            (accumulated: Accumulated, item: Item) throws(Panic) -> Flow<Accumulated, Never> in
+            .proceed(try folder.call(accumulated, item))
+        })
+    }
+
+    public static func tryFold<Accumulated, Stop>(
+        _ iterator: MutRef<Source>, _ initial: Accumulated,
+        _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        try iterator.value.tryFold(initial, folder)
+    }
+
+    public static func forEach(_ iterator: Source, _ visitor: Owning<Item, Void>) throws(Panic) {
+        _ = try fold(iterator, (), Owning({ (_: Void, item: Item) throws(Panic) -> Void in
+            try visitor.call(item)
+        }, drop: nil))
     }
 }
 
@@ -209,6 +258,21 @@ extension Arrays {
             Elements(value, .positional)
         }
     }
+
+    /// `IntoIterator` of an array whose elements have glue: what remains is dropped when its
+    /// `IntoIter` is dropped by generic code.
+    public enum IntoIteratorDropping<Glue: DropGlue>: IntoIteratorWitness where Glue.Value == T {
+        public typealias Value = [T]
+        public typealias Item = T
+        public typealias IntoIter = Iter<T>
+        public typealias IntoIterBound0 = Iterating<T>
+
+        public static func intoIter(_ value: [T]) throws(Panic) -> Iter<T> {
+            Elements(value, .sequential).dropping { (element: T) throws(Panic) in
+                try Glue.drop(element)
+            }
+        }
+    }
 }
 
 extension Option {
@@ -261,6 +325,31 @@ public final class SteppedOwning<Witness: IteratorWitness>: Iter<Witness.Item> {
         taken = true
         return try Witness.last(iterator)
     }
+    override public func fold<Accumulated>(
+        _ initial: Accumulated,
+        _ folder: (Accumulated, Witness.Item) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        taken = true
+        return try withoutActuallyEscaping(folder) {
+            (escaped: @escaping (Accumulated, Witness.Item) throws(Panic) -> Accumulated) throws(Panic) -> Accumulated in
+            try Witness.fold(iterator, initial, Owning(escaped, drop: nil))
+        }
+    }
+
+    override public func tryFold<Accumulated, Stop>(
+        _ initial: Accumulated,
+        _ folder: (Accumulated, Witness.Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        try Witness.tryFold(place, initial, folder)
+    }
+
+    override public func forEach(_ visitor: (Witness.Item) throws(Panic) -> Void) throws(Panic) {
+        taken = true
+        try withoutActuallyEscaping(visitor) {
+            (escaped: @escaping (Witness.Item) throws(Panic) -> Void) throws(Panic) -> Void in
+            try Witness.forEach(iterator, Owning(escaped, drop: nil))
+        }
+    }
 }
 
 /// A double-ended iterator a bound hands in that an adapter of the standard library owns: stepped
@@ -306,5 +395,30 @@ public final class SteppedBack<Witness: DoubleEndedIteratorWitness>: Iter<Witnes
 
     override public func nthBack(_ index: Swift.UInt) throws(Panic) -> Witness.Bound0.Item? {
         try Witness.nthBack(place, index)
+    }
+    override public func fold<Accumulated>(
+        _ initial: Accumulated,
+        _ folder: (Accumulated, Witness.Bound0.Item) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        taken = true
+        return try withoutActuallyEscaping(folder) {
+            (escaped: @escaping (Accumulated, Witness.Bound0.Item) throws(Panic) -> Accumulated) throws(Panic) -> Accumulated in
+            try Witness.Bound0.fold(iterator, initial, Owning(escaped, drop: nil))
+        }
+    }
+
+    override public func tryFold<Accumulated, Stop>(
+        _ initial: Accumulated,
+        _ folder: (Accumulated, Witness.Bound0.Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        try Witness.Bound0.tryFold(place, initial, folder)
+    }
+
+    override public func forEach(_ visitor: (Witness.Bound0.Item) throws(Panic) -> Void) throws(Panic) {
+        taken = true
+        try withoutActuallyEscaping(visitor) {
+            (escaped: @escaping (Witness.Bound0.Item) throws(Panic) -> Void) throws(Panic) -> Void in
+            try Witness.Bound0.forEach(iterator, Owning(escaped, drop: nil))
+        }
     }
 }

@@ -32,19 +32,18 @@ func madeIterator<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: W
 {
     let made = try Witness0.intoIter(iterable)
     if let iterator = made as? Iter<Witness0.Item> { return iterator }
-    return Stepped<Witness0.IntoIterBound0>(made)
+    return SteppedOwning<Witness0.IntoIterBound0>(made, Witness0._dropIntoIter)
 }
 
-/// `fold(initial, combine)` of `iterator`, stepped by `next` of its impl.
+/// `fold(initial, combine)` of `iterator`, dispatched through its impl.
 func foldStepped<I, Witness0: IteratorWitness, Total>(
     _ iterator: I, _ witness0: Witness0.Type, _ initial: Total,
     _ combine: (Total, Witness0.Item) throws(Panic) -> Total
 ) throws(Panic) -> Total where Witness0.Value == I {
-    var held = iterator
-    let place = MutRef(get: { held }, set: { (written: I) in held = written })
-    var total = initial
-    while let item = try Witness0.next(place) { total = try combine(total, item) }
-    return total
+    try withoutActuallyEscaping(combine) {
+        (escaped: @escaping (Total, Witness0.Item) throws(Panic) -> Total) throws(Panic) -> Total in
+        try Witness0.fold(iterator, initial, Owning(escaped, drop: nil))
+    }
 }
 
 extension Vec {

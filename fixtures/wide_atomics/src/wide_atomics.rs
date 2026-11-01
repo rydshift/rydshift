@@ -156,6 +156,55 @@ fn bumped<T: AtomicPrimitive + Debug>(
     println!("bumped {:?}", load(atomic));
 }
 
+struct Counter<T: AtomicPrimitive> {
+    value: Atomic<T>,
+}
+
+enum AtomicPair<T: AtomicPrimitive> {
+    Split { first: Atomic<T>, second: Atomic<T> },
+}
+
+trait HoldsAtomic {
+    type Held: AtomicPrimitive + Debug;
+}
+
+struct Unsigned;
+
+impl HoldsAtomic for Unsigned {
+    type Held = u32;
+}
+
+struct Signed;
+
+impl HoldsAtomic for Signed {
+    type Held = i64;
+}
+
+fn threaded_holder<Holder: HoldsAtomic>(
+    counter: &Counter<Holder::Held>,
+    pair: &AtomicPair<Holder::Held>,
+    threads: u32,
+    bump: impl Fn(&Atomic<Holder::Held>) + Sync,
+    load: impl Fn(&Atomic<Holder::Held>) -> Holder::Held,
+) {
+    let AtomicPair::Split { first, second } = pair;
+    thread::scope(|scope| {
+        for _ in 0..threads {
+            scope.spawn(|| {
+                bump(&counter.value);
+                bump(first);
+                bump(second);
+            });
+        }
+    });
+    println!(
+        "holder {:?} {:?} {:?}",
+        load(&counter.value),
+        load(first),
+        load(second)
+    );
+}
+
 pub fn main() {
     unsigned_operations();
     signed_operations();
@@ -177,5 +226,37 @@ pub fn main() {
             atomic.fetch_sub(2, Ordering::Relaxed);
         },
         |atomic| atomic.load(Ordering::Acquire),
+    );
+    let unsigned_counter = Counter {
+        value: AtomicU32::new(1),
+    };
+    let unsigned_pair = AtomicPair::Split {
+        first: AtomicU32::new(10),
+        second: AtomicU32::new(100),
+    };
+    threaded_holder::<Unsigned>(
+        &unsigned_counter,
+        &unsigned_pair,
+        4,
+        |atomic| {
+            atomic.fetch_add(2, Ordering::Relaxed);
+        },
+        |atomic| atomic.load(Ordering::Acquire),
+    );
+    let signed_counter = Counter {
+        value: AtomicI64::new(-1),
+    };
+    let signed_pair = AtomicPair::Split {
+        first: AtomicI64::new(-10),
+        second: AtomicI64::new(-100),
+    };
+    threaded_holder::<Signed>(
+        &signed_counter,
+        &signed_pair,
+        3,
+        |atomic| {
+            atomic.fetch_sub(3, Ordering::SeqCst);
+        },
+        |atomic| atomic.load(Ordering::SeqCst),
     );
 }

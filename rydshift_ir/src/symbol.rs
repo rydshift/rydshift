@@ -51,6 +51,28 @@ pub struct SpanId {
     pub index: usize,
 }
 
+/// A file a crate's panic locations name, as `Location::file` gives it: an index into
+/// `Crate::source_files`.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub struct SourceFileId(pub u32);
+
+/// What `core::panic::Location` holds.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub struct PanicLocation {
+    pub file: SourceFileId,
+    pub line: u32,
+    pub column: u32,
+}
+
+/// The location a site that may panic reports.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum CallerLocation {
+    /// This one.
+    At(PanicLocation),
+    /// The caller's of the `#[track_caller]` function the site is in.
+    Inherited,
+}
+
 /// A position in a source file, kept for a span of another session's crate.
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
 pub struct Location {
@@ -120,5 +142,30 @@ impl SymbolTable {
     /// The items of the table's own crate, in the order they were named.
     pub fn own(&self) -> &[Symbol] {
         self.crates.get(&self.own).map_or(&[], Vec::as_slice)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{CallerLocation, PanicLocation, SourceFileId};
+    use crate::item::CallerKind;
+
+    #[test]
+    fn panic_locations_round_trip_through_json() -> Result<(), serde_json::Error> {
+        let locations = (
+            [
+                CallerLocation::At(PanicLocation {
+                    file: SourceFileId(3),
+                    line: 27,
+                    column: 9,
+                }),
+                CallerLocation::Inherited,
+            ],
+            [CallerKind::Own, CallerKind::Tracked],
+        );
+        let encoded = serde_json::to_vec(&locations)?;
+        let decoded: ([CallerLocation; 2], [CallerKind; 2]) = serde_json::from_slice(&encoded)?;
+        assert_eq!(decoded, locations);
+        Ok(())
     }
 }

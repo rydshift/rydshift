@@ -61,17 +61,21 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .collect();
         let site = CallSite {
             span,
+            fn_span: self.resolver.tcx.def_span(def_id),
             output,
             operands: inputs.clone(),
             underlying: inputs,
             thir: None,
         };
-        let body = self.call_item(
+        let mut body = self.call_item(
             &site,
             def_id,
             generic_args,
             CallOperands::Resolved(operands),
         );
+        if let ExpressionKind::Call { call, .. } = &mut body.kind {
+            call.caller = self.reified_caller(def_id, generic_args);
+        }
         ExpressionKind::Closure {
             kind: ClosureKind::Function,
             params,

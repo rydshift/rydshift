@@ -197,6 +197,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                                     const_arguments: Vec::new(),
                                     proofs: Vec::new(),
                                     layouts: None,
+                                    caller: None,
                                 },
                                 arguments: adt
                                     .fields

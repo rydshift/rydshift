@@ -407,7 +407,7 @@ impl SwiftCodegen<'_> {
             }),
             associated: AssociatedTypeId::Std(StdAssociatedType::IntoIter),
         };
-        if self.projected_drop(&made).is_some() {
+        if self.projected_drop_glue(&made).is_some() {
             return Glue::Runs;
         }
         match self.known_projection(&made) {

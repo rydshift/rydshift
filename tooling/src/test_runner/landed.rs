@@ -83,9 +83,9 @@ impl Landed {
 }
 
 /// The package a back end held to only some of `suite` builds in its place: the suite's own
-/// manifest, and a `lib.rs` that declares only `modules` and the private modules they share,
-/// whose sources, and those of `binaries`, are the suite's own through links. It is a member of a workspace of its own
-/// at the suite's path, so what a module writes of its file names it as the suite's does.
+/// manifest, and a `lib.rs` that declares only `modules` and the private modules they share.
+/// Their sources, those of `binaries`, and path dependencies are the suite's own through links.
+/// Each is a member at its path from the root, so both builds name its source files alike.
 pub(super) fn landing_package(
     workspace: &Path,
     root: &Path,
@@ -114,22 +114,30 @@ pub(super) fn landing_package(
     let root_text = fs::read_to_string(&root_manifest).map_err(|error| {
         RunnerError::io(format!("failed to read {}", root_manifest.display()), error)
     })?;
-    write(
-        &workspace.join("Cargo.toml"),
-        &format!(
-            "[workspace]\nmembers = [{:?}]\nresolver = \"3\"\n{}",
-            suite.directory,
-            profiles_of(&root_text)
-        ),
-    )?;
     let manifest = original.join("Cargo.toml");
     let text = fs::read_to_string(&manifest).map_err(|error| {
         RunnerError::io(format!("failed to read {}", manifest.display()), error)
     })?;
-    write(
-        &package.join("Cargo.toml"),
-        &dependencies_from(&text, &original),
+    let mut members = BTreeSet::from([suite.directory.to_owned()]);
+    let mut linked_dependencies = BTreeSet::new();
+    link_dependencies(
+        workspace,
+        root,
+        &original,
+        &text,
+        &mut members,
+        &mut linked_dependencies,
     )?;
+    write(
+        &workspace.join("Cargo.toml"),
+        &format!(
+            "[workspace]\nmembers = {:?}\nresolver = \"3\"\n{}{}",
+            members.iter().collect::<Vec<_>>(),
+            inherited_workspace_tables(&root_text),
+            profiles_of(&root_text)
+        ),
+    )?;
+    write(&package.join("Cargo.toml"), &text)?;
     let library = original.join("src/lib.rs");
     let declared = fs::read_to_string(&library)
         .map_err(|error| RunnerError::io(format!("failed to read {}", library.display()), error))?;
@@ -199,33 +207,99 @@ fn profiles_of(manifest: &str) -> String {
     kept
 }
 
-/// `manifest` with each dependency at a path named from `original`, where the package is, so a
-/// copy elsewhere depends on the same packages. Each is a member of its own workspace there.
-fn dependencies_from(manifest: &str, original: &Path) -> String {
+/// Workspace tables a linked member inherits from the root workspace.
+fn inherited_workspace_tables(manifest: &str) -> String {
+    let mut kept = String::new();
+    let mut inherited = false;
+    for line in manifest.lines() {
+        let trimmed = line.trim_start();
+        if trimmed.starts_with('[') {
+            inherited = trimmed.starts_with("[workspace.");
+        }
+        if inherited {
+            kept.push_str(line);
+            kept.push('\n');
+        }
+    }
+    kept
+}
+
+/// Links every relative path dependency into the landing workspace at its path from the root.
+fn link_dependencies(
+    workspace: &Path,
+    root: &Path,
+    package: &Path,
+    manifest: &str,
+    members: &mut BTreeSet<String>,
+    linked: &mut BTreeSet<PathBuf>,
+) -> Result<(), RunnerError> {
+    for dependency in dependency_paths(manifest) {
+        let source = package.join(dependency);
+        let source = fs::canonicalize(&source).map_err(|error| {
+            RunnerError::io(format!("failed to resolve {}", source.display()), error)
+        })?;
+        let relative = source.strip_prefix(root).map_err(|_| {
+            RunnerError::Message(format!(
+                "path dependency {} is outside the workspace",
+                source.display()
+            ))
+        })?;
+        if !linked.insert(relative.to_path_buf()) {
+            continue;
+        }
+        members.insert(relative.to_string_lossy().into_owned());
+        let link = workspace.join(relative);
+        if let Some(parent) = link.parent() {
+            fs::create_dir_all(parent).map_err(|error| {
+                RunnerError::io(format!("failed to create {}", parent.display()), error)
+            })?;
+        }
+        match fs::symlink_metadata(&link) {
+            Ok(metadata) if metadata.file_type().is_symlink() => {
+                fs::remove_file(&link).map_err(|error| {
+                    RunnerError::io(format!("failed to remove {}", link.display()), error)
+                })?;
+            }
+            Ok(_) => remove_directory(&link)?,
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+            Err(error) => {
+                return Err(RunnerError::io(
+                    format!("failed to inspect {}", link.display()),
+                    error,
+                ));
+            }
+        }
+        std::os::unix::fs::symlink(&source, &link).map_err(|error| {
+            RunnerError::io(
+                format!("failed to link {} to {}", link.display(), source.display()),
+                error,
+            )
+        })?;
+        let dependency_manifest = source.join("Cargo.toml");
+        let dependency_text = fs::read_to_string(&dependency_manifest).map_err(|error| {
+            RunnerError::io(
+                format!("failed to read {}", dependency_manifest.display()),
+                error,
+            )
+        })?;
+        link_dependencies(workspace, root, &source, &dependency_text, members, linked)?;
+    }
+    Ok(())
+}
+
+/// The relative paths in dependency inline tables of `manifest`.
+fn dependency_paths(manifest: &str) -> Vec<&Path> {
     manifest
         .lines()
-        .map(|line| {
-            // The path of an inline table, wherever among its keys it is.
-            let Some((before, rest)) = line
+        .filter_map(|line| {
+            let (_, rest) = line
                 .split_once(" path = \"")
-                .filter(|(before, _)| before.contains('{'))
-            else {
-                return line.to_owned();
-            };
-            let Some((path, after)) = rest.split_once('"') else {
-                return line.to_owned();
-            };
-            if Path::new(path).is_absolute() {
-                return line.to_owned();
-            }
-            format!(
-                "{before} path = \"{}\"{after}",
-                original.join(path).display()
-            )
+                .filter(|(before, _)| before.contains('{'))?;
+            let (path, _) = rest.split_once('"')?;
+            let path = Path::new(path);
+            (!path.is_absolute()).then_some(path)
         })
-        .collect::<Vec<_>>()
-        .join("\n")
-        + "\n"
+        .collect()
 }
 
 #[cfg(test)]
@@ -234,7 +308,7 @@ mod tests {
 
     use std::path::Path;
 
-    use super::{Landed, dependencies_from, profiles_of};
+    use super::{Landed, dependency_paths, inherited_workspace_tables, profiles_of};
 
     #[test]
     fn a_workspace_hands_on_its_profiles_alone() {
@@ -246,11 +320,20 @@ mod tests {
     }
 
     #[test]
-    fn a_dependency_at_a_path_is_named_from_where_the_package_is() {
+    fn linked_members_inherit_the_root_workspace_tables() {
+        let manifest = "[workspace]\nmembers = [\"a\"]\n\n[workspace.lints.rust]\nunsafe_code = \"deny\"\n\n[profile.dev]\nopt-level = 1\n";
+        assert_eq!(
+            inherited_workspace_tables(manifest),
+            "[workspace.lints.rust]\nunsafe_code = \"deny\"\n\n"
+        );
+    }
+
+    #[test]
+    fn relative_path_dependencies_are_found() {
         let manifest = "[dependencies]\nrydshift = { path = \"../../rydshift\", features = [\"apple\"] }\nfixed = { path = \"/abs\" }\nserde = \"1\"\neither = { package = \"either\", path = \"../either_two\" }\n";
         assert_eq!(
-            dependencies_from(manifest, Path::new("/root/fixtures/apple")),
-            "[dependencies]\nrydshift = { path = \"/root/fixtures/apple/../../rydshift\", features = [\"apple\"] }\nfixed = { path = \"/abs\" }\nserde = \"1\"\neither = { package = \"either\", path = \"/root/fixtures/apple/../either_two\" }\n"
+            dependency_paths(manifest),
+            [Path::new("../../rydshift"), Path::new("../either_two")]
         );
     }
 

@@ -2,11 +2,12 @@
 
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId, LocalModId};
+use rustc_middle::middle::codegen_fn_attrs::CodegenFnAttrFlags;
 use rustc_middle::ty::{Ty as RustTy, TypingEnv, Unnormalized};
 use rydshift_ir::host::web::{RuntimeOperation, WebOperation};
 use rydshift_ir::island::home::{Island, IslandParam};
 use rydshift_ir::item::{
-    Code, Constant, ConstantKind, ConstantRead, Function, FunctionKind, Item, TypeAlias,
+    CallerKind, Code, Constant, ConstantKind, ConstantRead, Function, FunctionKind, Item, TypeAlias,
 };
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
@@ -210,6 +211,7 @@ fn resolve_generic_constant(resolver: &Resolver<'_>, def_id: LocalDefId) -> Opti
     Some(Function {
         symbol,
         kind: FunctionKind::Constant,
+        caller: CallerKind::Own,
         generics: resolver.generics(def_id.to_def_id()),
         output,
         code: Code::Body {
@@ -264,6 +266,22 @@ pub(super) fn constant_read<'tcx>(
 
 fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Function> {
     let tcx = resolver.tcx;
+    let caller = if tcx
+        .body_codegen_attrs(def_id.to_def_id())
+        .flags
+        .contains(CodegenFnAttrFlags::TRACK_CALLER)
+    {
+        if tcx.asyncness(def_id).is_async() {
+            resolver.error(
+                tcx.def_span(def_id),
+                "rydshift: #[track_caller] on an async function is not supported",
+            );
+            return None;
+        }
+        CallerKind::Tracked
+    } else {
+        CallerKind::Own
+    };
     if let Some(export) = resolver.island(def_id.to_def_id()) {
         // Its body is rustc's to compile. What the IR keeps is what crosses to reach it.
         let _owner = resolver.enter(def_id.to_def_id());
@@ -285,6 +303,7 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
         return Some(Function {
             symbol: resolver.symbol_of(def_id.to_def_id())?,
             kind: FunctionKind::Function,
+            caller,
             generics: resolver.generics(def_id.to_def_id()),
             output: resolver.resolve_type(signature.output(), span),
             code: Code::Island(Island {
@@ -345,6 +364,7 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
     Some(Function {
         symbol,
         kind: FunctionKind::Function,
+        caller,
         generics: resolver.generics(def_id.to_def_id()),
         output,
         code: Code::Body { params, body },

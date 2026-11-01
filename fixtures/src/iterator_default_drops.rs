@@ -85,6 +85,76 @@ struct Fragiles {
     given: u32,
 }
 
+/// An iterator whose own `fold` announces every consumer that dispatches through it.
+struct Folded {
+    left: u32,
+}
+
+impl Iterator for Folded {
+    type Item = ();
+
+    fn next(&mut self) -> Option<()> {
+        if self.left == 0 {
+            return None;
+        }
+        self.left -= 1;
+        Some(())
+    }
+
+    #[expect(
+        clippy::while_let_on_iterator,
+        reason = "the impl's own `fold` steps its own `next`, which a `for` loop would not call"
+    )]
+    fn fold<Accumulated, Folder>(mut self, initial: Accumulated, mut folder: Folder) -> Accumulated
+    where
+        Folder: FnMut(Accumulated, Self::Item) -> Accumulated,
+    {
+        println!("own fold at {}", self.left);
+        let mut accumulated = initial;
+        while let Some(item) = self.next() {
+            accumulated = folder(accumulated, item);
+        }
+        accumulated
+    }
+}
+
+impl Drop for Folded {
+    fn drop(&mut self) {
+        println!("drop folded at {}", self.left);
+    }
+}
+
+struct Falling(u32);
+
+impl Drop for Falling {
+    fn drop(&mut self) {
+        println!("drop falling {}", self.0);
+    }
+}
+
+struct Fallings {
+    given: u32,
+    end: u32,
+}
+
+impl Iterator for Fallings {
+    type Item = Falling;
+
+    fn next(&mut self) -> Option<Falling> {
+        if self.given == self.end {
+            return None;
+        }
+        self.given += 1;
+        Some(Falling(self.given))
+    }
+}
+
+impl Drop for Fallings {
+    fn drop(&mut self) {
+        println!("drop fallings at {}", self.given);
+    }
+}
+
 impl Iterator for Fragiles {
     type Item = Fragile;
 
@@ -123,6 +193,36 @@ fn counted_all<J: IntoIterator>(items: J) -> usize {
 
 fn lasted_all<J: IntoIterator>(items: J) -> Option<J::Item> {
     items.into_iter().last()
+}
+
+fn sum_folded<Items: Iterator<Item = ()>>(items: Items) {
+    // `Map` folds through what it adapts, so the impl's own `fold` runs.
+    let total: u32 = items.map(|()| 1).sum();
+    println!("sum {total}");
+}
+
+fn collect_folded<Items: Iterator<Item = ()>>(items: Items) {
+    let collected: () = items.collect();
+    println!("collect {collected:?}");
+}
+
+fn for_each_folded<Items: Iterator<Item = ()>>(items: Items) {
+    items.for_each(|()| println!("visit"));
+}
+
+fn max_folded<Items: Iterator<Item = ()>>(items: Items) {
+    println!("max {:?}", items.max());
+}
+
+fn sum_falling<Items: Iterator<Item = Falling>>(items: Items) {
+    let total: u32 = items.map(|item| item.0).sum();
+    println!("falling sum {total}");
+}
+
+fn collect_falling<Items: Iterator<Item = Falling>>(items: Items) {
+    let collected: Vec<Falling> = items.collect();
+    println!("falling collected {}", collected.len());
+    drop(collected);
 }
 
 /// What `loud` holds, or 0 where there is none.
@@ -177,6 +277,16 @@ pub fn main() {
     let last = lasted(Some(Loud(20)).into_iter());
     println!("last {}", held(last.as_ref()));
     drop(last);
+
+    println!("own fold consumers");
+    sum_folded(Folded { left: 3 });
+    collect_folded(Folded { left: 3 });
+    for_each_folded(Folded { left: 3 });
+    max_folded(Folded { left: 3 });
+
+    println!("generic falling consumers");
+    sum_falling(Fallings { given: 0, end: 3 });
+    collect_falling(Fallings { given: 0, end: 3 });
     println!("done");
 }
 

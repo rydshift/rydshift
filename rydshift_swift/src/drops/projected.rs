@@ -1,6 +1,6 @@
 //! What a bound by the standard library's `Iterator`, `Future` or `IntoIterator` gives: generic
 //! code cannot know what dropping one does, so whoever names the type it gives hands generic code
-//! a function that drops one, as it does for a type parameter. The error of a bound by `FromStr`,
+//! its glue type, as it does for a type parameter. The error of a bound by `FromStr`,
 //! `TryFrom` or `TryInto`, what an operator gives and what `IntoIterator` makes, is dropped by the
 //! bound's witness, whose protocol has its drop.
 
@@ -11,9 +11,13 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use crate::SwiftCodegen;
+use crate::generics::Witnesses;
 use crate::generics::callables::callable;
-use crate::runtime::panic_type;
-use crate::swift::{Declaration, Expression, Function as SwiftFunction, Param, Type as SwiftType};
+use crate::runtime::{Runtime, panic_type};
+use crate::swift::{
+    Declaration, Expression, Function as SwiftFunction, Generic, Param, Relation, Requirement,
+    Type as SwiftType,
+};
 use crate::types::{runtime_future_output, substituted, yielded};
 use crate::witnesses::associated::associated_drop;
 
@@ -39,7 +43,7 @@ fn projection(bound: &TraitRef, associated: StdAssociatedType) -> Type {
 }
 
 /// The bounds among `bounds`, by their index, whose values of what they give generic code is
-/// handed a function that drops: those of a type parameter whose projection no equality fixes,
+/// handed a glue type for: those of a type parameter whose projection no equality fixes,
 /// which the resolver would have written as the type it is fixed to.
 pub(crate) fn projected_bounds<'bound>(
     bounds: impl Iterator<Item = &'bound TraitRef>,
@@ -61,9 +65,14 @@ pub(crate) fn projected_bounds<'bound>(
         .collect()
 }
 
-/// The name of the function that drops what the bound of index `index` gives.
-fn projected_drop_name(index: usize, associated: StdAssociatedType) -> String {
+/// The name of the metatype parameter that drops what the bound of index `index` gives.
+fn projected_drop_parameter(index: usize, associated: StdAssociatedType) -> String {
     format!("drop{}{index}", associated.as_str())
+}
+
+/// The name of the glue type that drops what the bound of `index` gives.
+fn projected_glue_name(index: usize, associated: StdAssociatedType) -> String {
+    format!("Drop{}{index}", associated.as_str())
 }
 
 /// The proof among what an impl of `IntoIterator` is handed that what its `into_iter` makes is
@@ -137,41 +146,56 @@ impl SwiftCodegen<'_> {
         }))
     }
 
-    /// The drop functions of what `bounds` give, by the projection each drops, as an item binds
+    /// The glue types of what `bounds` give, by the projection each drops, as an item binds
     /// them for its body.
     pub(crate) fn projected_drops<'bound>(
         &self,
         bounds: impl Iterator<Item = &'bound TraitRef>,
         projections: &[ProjectionEquality],
-    ) -> Vec<(Type, String)> {
+    ) -> Vec<(Type, String, String)> {
         projected_bounds(bounds, projections)
             .into_iter()
             .map(|(index, bound, associated)| {
                 (
                     projection(bound, associated),
-                    projected_drop_name(index, associated),
+                    projected_drop_parameter(index, associated),
+                    projected_glue_name(index, associated),
                 )
             })
             .collect()
     }
 
-    /// The parameters of the drop functions the item being generated is handed for what its
+    /// Declares the glue type of each projection the current item is handed.
+    pub(crate) fn projected_drop_generics(
+        &self,
+        witnesses: &mut Witnesses,
+        span: SpanId,
+    ) -> Option<()> {
+        for (projected, _, glue) in self.projected.borrow().iter() {
+            witnesses.generics.push(Generic {
+                name: glue.clone(),
+                conforms: Some(Runtime::DropGlue.ty(Vec::new())),
+            });
+            witnesses.requirements.push(Requirement {
+                left: SwiftType::named(glue, &[]).member("Value", Vec::new()),
+                relation: Relation::Same,
+                right: self.swift_type(projected, Some(span))?,
+            });
+        }
+        Some(())
+    }
+
+    /// The glue metatype parameters the item being generated is handed for what its
     /// bounds give.
-    pub(crate) fn projected_drop_params(&self, span: SpanId) -> Option<Vec<Param>> {
+    pub(crate) fn projected_drop_params(&self) -> Vec<Param> {
         self.projected
             .borrow()
             .iter()
-            .map(|(projected, name)| {
-                Some(Param {
-                    label: None,
-                    name: name.clone(),
-                    ty: SwiftType::Function {
-                        params: vec![self.swift_type(projected, Some(span))?],
-                        throws: Some(Box::new(panic_type())),
-                        output: Box::new(SwiftType::unit()),
-                    },
-                    inout: false,
-                })
+            .map(|(_, name, glue)| Param {
+                label: None,
+                name: name.clone(),
+                ty: SwiftType::Metatype(Box::new(SwiftType::named(glue, &[]))),
+                inout: false,
             })
             .collect()
     }
@@ -214,19 +238,19 @@ impl SwiftCodegen<'_> {
         })
     }
 
-    /// The function this code is handed that drops a value of `projected`, where it is handed one.
-    pub(crate) fn projected_drop(&self, projected: &Type) -> Option<String> {
+    /// The glue type this code is handed for `projected`.
+    pub(crate) fn projected_drop_glue(&self, projected: &Type) -> Option<SwiftType> {
         self.projected
             .borrow()
             .iter()
-            .find(|(held, _)| held == projected)
-            .map(|(_, name)| name.clone())
+            .find(|(held, _, _)| held == projected)
+            .map(|(_, _, glue)| SwiftType::named(glue, &[]))
     }
 
-    /// The drop functions a call of an item with `bounds` and `projections` hands it, one for what
-    /// each bound it is handed one for gives, by the call's `proofs`: the drop of the type the
-    /// proof's impl gives, or the function this code was handed for its own bound.
-    pub(crate) fn projected_drop_functions<'bound>(
+    /// The glue types a call of an item with `bounds` and `projections` hands it, one for what
+    /// each bound gives, by the call's `proofs`: the glue of the type the proof's impl gives, or
+    /// the glue type this code was handed for its own bound.
+    pub(crate) fn projected_drop_glues<'bound>(
         &self,
         bounds: impl Iterator<Item = &'bound TraitRef> + Clone,
         projections: &[ProjectionEquality],
@@ -244,7 +268,7 @@ impl SwiftCodegen<'_> {
             .iter()
             .filter(|proof| !callable(proof.trait_ref.trait_id))
             .collect();
-        let mut functions = Vec::new();
+        let mut glues = Vec::new();
         for (index, _, associated) in projected_bounds(bounds, projections) {
             let Some(proof) = witnessed
                 .iter()
@@ -257,9 +281,9 @@ impl SwiftCodegen<'_> {
                 );
                 return None;
             };
-            functions.push(self.given_drop(proof, associated, span)?);
+            glues.push(self.given_drop(proof, associated, span)?);
         }
-        Some(functions)
+        Some(glues)
     }
 
     /// The bound at `index` of the item being generated.
@@ -278,15 +302,15 @@ impl SwiftCodegen<'_> {
         associated: StdAssociatedType,
         span: SpanId,
     ) -> Option<Expression> {
-        // This code's own bound: the function it was handed for it.
+        // This code's own bound: the glue type it was handed for it.
         if let ProofSource::EnclosingBound { index, supertraits } = &proof.source
             && supertraits.is_empty()
         {
-            if let Some(name) = self
-                .enclosing_bound(*index)
-                .and_then(|bound| self.projected_drop(&projection(&bound, associated)))
-            {
-                return Some(Expression::name(&name));
+            if let Some(bound) = self.enclosing_bound(*index) {
+                let projected = projection(&bound, associated);
+                if let Some(glue) = self.projected_drop_glue(&projected) {
+                    return Some(Expression::Metatype(glue));
+                }
             }
             return self.unsupported(
                 Some(span),
@@ -294,7 +318,7 @@ impl SwiftCodegen<'_> {
             );
         }
         let given = self.given_type(proof, associated, span)?;
-        self.dropping_closure(&given, span)
+        Some(Expression::Metatype(self.drop_glue_type(&given, span)?))
     }
 
     /// The type of what the impl `proof` selects gives as `associated`: the type its impl of the

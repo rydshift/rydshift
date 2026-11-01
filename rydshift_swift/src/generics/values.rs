@@ -117,7 +117,7 @@ impl<'ir> Lowering<'ir, '_> {
             &self.module.needed_layouts(symbol),
             span,
         )?);
-        values.extend(self.module.drop_functions(
+        values.extend(self.module.drop_glue_arguments(
             params.iter(),
             bounds(),
             &owning_params(&function.generics),
@@ -130,7 +130,7 @@ impl<'ir> Lowering<'ir, '_> {
             .chain(&function.generics.projections)
             .cloned()
             .collect();
-        values.extend(self.module.projected_drop_functions(
+        values.extend(self.module.projected_drop_glues(
             bounds(),
             &projections,
             &call.proofs,
@@ -227,7 +227,7 @@ impl<'ir> Lowering<'ir, '_> {
         )?);
         // The trait's type arguments come first, then the method's own.
         let held = type_params(&trait_item.generics).count();
-        arguments.extend(self.module.method_drop_functions(
+        arguments.extend(self.module.method_drop_glues(
             trait_item,
             &declared.generics,
             own.type_arguments.get(held..).unwrap_or_default(),

@@ -138,6 +138,8 @@ pub enum TableGroup {
 pub struct Crate {
     pub name: String,
     pub key: CrateKey,
+    /// The files its panic locations name, in the order they were interned.
+    pub source_files: Vec<String>,
     /// Where the crate's generated code goes.
     pub origin: Origin,
     /// Where the island its generated code calls into is.

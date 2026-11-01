@@ -362,6 +362,7 @@ pub(super) fn expression_symbols(expression: &Expression, symbols: &mut dyn Refe
             index,
             proof,
             mutable,
+            ..
         } => {
             expression_symbols(base, symbols);
             expression_symbols(index, symbols);

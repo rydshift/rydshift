@@ -55,6 +55,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 index,
                 proof: _,
                 mutable,
+                ..
             } => {
                 if let Some(proof) = mutable.as_deref()
                     && matches!(
@@ -182,6 +183,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 index,
                 proof: _,
                 mutable,
+                ..
             } => {
                 if let Some(proof) = mutable.as_deref()
                     && matches!(

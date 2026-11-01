@@ -13,6 +13,14 @@ public protocol IteratorWitness {
     static func nth(_ iterator: MutRef<Value>, _ index: Swift.UInt) throws(Panic) -> Item?
     static func count(_ iterator: Value) throws(Panic) -> Swift.UInt
     static func last(_ iterator: Value) throws(Panic) -> Item?
+    static func fold<Accumulated>(
+        _ iterator: Value, _ initial: Accumulated, _ folder: Owning<Accumulated, Item, Accumulated>
+    ) throws(Panic) -> Accumulated
+    static func tryFold<Accumulated, Stop>(
+        _ iterator: MutRef<Value>, _ initial: Accumulated,
+        _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop>
+    static func forEach(_ iterator: Value, _ visitor: Owning<Item, Void>) throws(Panic)
 }
 
 extension IteratorWitness {
@@ -43,21 +51,49 @@ extension IteratorImplWitness {
 
     /// `fold(0, |count, _| count + 1)`: each item dropped once it is counted.
     public static func count(_ iterator: Value) throws(Panic) -> Swift.UInt {
-        try consumingFold(iterator, 0) { (counted: Swift.UInt, item: Item) throws(Panic) in
+        try fold(iterator, 0, Owning({ (counted: Swift.UInt, item: Item) throws(Panic) in
             try Panics.withCleanup({ () throws(Panic) in try Integer<Swift.UInt>.add(counted, 1) }) {
                 () throws(Panic) in try _dropItem(item)
             }
-        }
+        }, drop: nil))
     }
 
     /// `fold(None, |_, x| Some(x))`: each item it holds dropped once it takes the next. Where that
     /// drop panics, the next is not dropped, as Rust drops nothing a function gives once a drop
     /// after it panics.
     public static func last(_ iterator: Value) throws(Panic) -> Item? {
-        try consumingFold(iterator, nil) { (previous: Item?, item: Item) throws(Panic) in
+        try fold(iterator, nil, Owning({ (previous: Item?, item: Item) throws(Panic) in
             if let previous { try _dropItem(previous) }
             return item
+        }, drop: nil))
+    }
+
+    public static func fold<Accumulated>(
+        _ iterator: Value, _ initial: Accumulated, _ folder: Owning<Accumulated, Item, Accumulated>
+    ) throws(Panic) -> Accumulated {
+        try consumingFold(iterator, initial) { (accumulated: Accumulated, item: Item) throws(Panic) in
+            try folder.call(accumulated, item)
         }
+    }
+
+    public static func tryFold<Accumulated, Stop>(
+        _ iterator: MutRef<Value>, _ initial: Accumulated,
+        _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        var accumulated = initial
+        while let item = try next(iterator) {
+            switch try folder(accumulated, item) {
+            case .proceed(let folded): accumulated = folded
+            case .stop(let stop): return .stop(stop)
+            }
+        }
+        return .proceed(accumulated)
+    }
+
+    public static func forEach(_ iterator: Value, _ visitor: Owning<Item, Void>) throws(Panic) {
+        _ = try fold(iterator, (), Owning({ (_: Void, item: Item) throws(Panic) in
+            try visitor.call(item)
+        }, drop: nil))
     }
 
     /// Rust's default `fold`, which owns `iterator`: dropped once `next` gives nothing, and as
@@ -97,6 +133,25 @@ public final class Stepped<Witness: IteratorWitness>: Iter<Witness.Item> {
     override public func nth(_ index: Swift.UInt) throws(Panic) -> Witness.Item? { try Witness.nth(place, index) }
     override public func count() throws(Panic) -> Swift.UInt { try Witness.count(iterator) }
     override public func last() throws(Panic) -> Witness.Item? { try Witness.last(iterator) }
+    override public func fold<Accumulated>(
+        _ initial: Accumulated, _ folder: (Accumulated, Witness.Item) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        try withoutActuallyEscaping(folder) {
+            (escaped: @escaping (Accumulated, Witness.Item) throws(Panic) -> Accumulated) throws(Panic) -> Accumulated in
+            try Witness.fold(iterator, initial, Owning(escaped, drop: nil))
+        }
+    }
+    override public func tryFold<Accumulated, Stop>(
+        _ initial: Accumulated, _ folder: (Accumulated, Witness.Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        try Witness.tryFold(place, initial, folder)
+    }
+    override public func forEach(_ visitor: (Witness.Item) throws(Panic) -> Void) throws(Panic) {
+        try withoutActuallyEscaping(visitor) {
+            (escaped: @escaping (Witness.Item) throws(Panic) -> Void) throws(Panic) -> Void in
+            try Witness.forEach(iterator, Owning(escaped, drop: nil))
+        }
+    }
 }
 
 /// An iterator of the program's behind a `&mut`, stepped in the place it borrows, as Rust's
@@ -112,6 +167,19 @@ public final class Borrowed<Witness: IteratorWitness>: Iter<Witness.Item> {
     override public func next() throws(Panic) -> Witness.Item? { try Witness.next(place) }
     override public func sizeHint() throws(Panic) -> SizeHint { try Witness.sizeHint(place.value) }
     override public func nth(_ index: Swift.UInt) throws(Panic) -> Witness.Item? { try Witness.nth(place, index) }
+    override public func fold<Accumulated>(
+        _ initial: Accumulated, _ folder: (Accumulated, Witness.Item) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        folded(try Witness.tryFold(place, initial) {
+            (accumulated: Accumulated, item: Witness.Item) throws(Panic) -> Flow<Accumulated, Never> in
+            .proceed(try folder(accumulated, item))
+        })
+    }
+    override public func tryFold<Accumulated, Stop>(
+        _ initial: Accumulated, _ folder: (Accumulated, Witness.Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        try Witness.tryFold(place, initial, folder)
+    }
 }
 
 /// What a standard iterator is to a bound by `Iterator`: the iterator, stepped by its own methods.

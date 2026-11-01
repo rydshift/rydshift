@@ -7,7 +7,7 @@ use rydshift_ir::expression::{Expression, ExpressionKind, MatchArm};
 
 use super::super::body::BodyResolver;
 use super::super::for_loops::for_loop_parts;
-use super::helpers::binary_op;
+use super::helpers::{binary_op, binary_panics};
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     pub(super) fn control_expression(&mut self, id: ExprId, copied_place: bool) -> Expression {
@@ -93,6 +93,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     op,
                     target: Box::new(self.expr(*lhs)),
                     value: Box::new(self.expr(*rhs)),
+                    caller: binary_panics(
+                        op,
+                        thir[*lhs].ty,
+                        self.resolver
+                            .decided_for(self.owner.expect_local())
+                            .overflow,
+                    )
+                    .then(|| self.caller(span)),
                 },
                 None => return self.unresolved(id, "this operator"),
             },

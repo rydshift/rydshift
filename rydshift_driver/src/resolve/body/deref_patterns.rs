@@ -51,6 +51,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let operand = self.declare(None, "derefed", operand_type.clone(), false, pattern.span);
         let site = CallSite {
             span: pattern.span,
+            fn_span: pattern.span,
             output: Ty::new_ref(tcx, tcx.lifetimes.re_erased, subpattern.ty, mutability),
             operands: vec![operand_ty],
             underlying: vec![operand_ty],

@@ -48,6 +48,7 @@ impl<'a> TsCodegen<'_, 'a> {
             index,
             proof: _,
             mutable,
+            ..
         } = &place.kind
         {
             return self.mutable_index_reference(mutable.as_deref(), base, index, place.span);
@@ -245,6 +246,7 @@ impl<'a> TsCodegen<'_, 'a> {
             index,
             proof: _,
             mutable,
+            ..
         } = &target.kind
         {
             let reference =

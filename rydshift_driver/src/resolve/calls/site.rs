@@ -11,6 +11,8 @@ use super::super::body::BodyResolver;
 /// Where a call is, what it gives, and the types of what it is handed.
 pub(in crate::resolve) struct CallSite<'tcx> {
     pub span: Span,
+    /// The span of the function operand, which rustc uses as a tracked caller's location.
+    pub fn_span: Span,
     /// The type the call gives.
     pub output: Ty<'tcx>,
     /// The type of each operand, as it is handed over.
@@ -30,9 +32,15 @@ pub(in crate::resolve) enum CallOperands<'a> {
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     /// The site of the call `id`, handed `args`.
-    pub(in crate::resolve) fn thir_call_site(&self, id: ExprId, args: &[ExprId]) -> CallSite<'tcx> {
+    pub(in crate::resolve) fn thir_call_site(
+        &self,
+        id: ExprId,
+        args: &[ExprId],
+        fn_span: Span,
+    ) -> CallSite<'tcx> {
         CallSite {
             span: self.thir[id].span,
+            fn_span,
             output: self.thir[id].ty,
             operands: args
                 .iter()

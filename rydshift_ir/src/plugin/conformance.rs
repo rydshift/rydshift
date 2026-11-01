@@ -19,6 +19,8 @@ use crate::need::Need;
 #[serde(deny_unknown_fields)]
 pub struct Description {
     pub layout: Layout,
+    /// Whether panic reports include their source locations.
+    pub locations: PanicLocations,
     /// What the output prints before the message of a panic that ends its process.
     pub panic_header: String,
     /// How an entry of a fixture module is named in the output.
@@ -35,6 +37,13 @@ pub struct Description {
     pub reaches: BTreeSet<HostPlatform>,
     /// The needs it expresses: a suite of what only those that express it can build is not built.
     pub expresses: BTreeSet<Need>,
+}
+
+/// Whether a back end reports the source location of a panic.
+#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum PanicLocations {
+    Reported,
+    Omitted,
 }
 
 /// Where a crate's modules are written.

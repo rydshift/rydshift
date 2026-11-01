@@ -91,22 +91,27 @@ extension Cmp {
 /// given back is dropped once the choice is made, the last parameter first, and every value as a
 /// comparison panics, as Rust drops its parameters in reverse.
 extension OrdWitness {
-    public static func maxDropping(
-        _ value: Value, _ other: Value, _ dropValue: @escaping (Value) throws(Panic) -> Void
-    ) throws(Panic) -> Value {
-        try Cmp.chosen(value, other, dropValue) { () throws(Panic) in try Comparing.lt(other, value) }
+    public static func maxDropping<Glue: DropGlue>(
+        _ value: Value, _ other: Value, _ dropValue: Glue.Type
+    ) throws(Panic) -> Value where Glue.Value == Value {
+        try Cmp.chosen(value, other, { (dropped: Value) throws(Panic) in
+            try dropValue.drop(dropped)
+        }) { () throws(Panic) in try Comparing.lt(other, value) }
     }
 
-    public static func minDropping(
-        _ value: Value, _ other: Value, _ dropValue: @escaping (Value) throws(Panic) -> Void
-    ) throws(Panic) -> Value {
-        try Cmp.chosen(value, other, dropValue) { () throws(Panic) in try !Comparing.lt(other, value) }
+    public static func minDropping<Glue: DropGlue>(
+        _ value: Value, _ other: Value, _ dropValue: Glue.Type
+    ) throws(Panic) -> Value where Glue.Value == Value {
+        try Cmp.chosen(value, other, { (dropped: Value) throws(Panic) in
+            try dropValue.drop(dropped)
+        }) { () throws(Panic) in try !Comparing.lt(other, value) }
     }
 
     /// `assert!(min <= max)`, then `self < min` and `self > max`.
-    public static func clampDropping(
-        _ value: Value, _ low: Value, _ high: Value, _ dropValue: @escaping (Value) throws(Panic) -> Void
-    ) throws(Panic) -> Value {
+    public static func clampDropping<Glue: DropGlue>(
+        _ value: Value, _ low: Value, _ high: Value, _ dropValue: Glue.Type
+    ) throws(Panic) -> Value where Glue.Value == Value {
+        let dropping = { (dropped: Value) throws(Panic) in try dropValue.drop(dropped) }
         let below: Swift.Bool
         let above: Swift.Bool
         do {
@@ -119,19 +124,19 @@ extension OrdWitness {
             }
         } catch let panic {
             Panics.unwinding(panic) { () throws(Panic) in
-                try Panics.dropAll([high, low, value], dropValue)
+                try Panics.dropAll([high, low, value], dropping)
             }
             throw panic
         }
         if below {
-            try Panics.dropAll([high, value], dropValue)
+            try Panics.dropAll([high, value], dropping)
             return low
         }
         if above {
-            try Panics.dropAll([low, value], dropValue)
+            try Panics.dropAll([low, value], dropping)
             return high
         }
-        try Panics.dropAll([high, low], dropValue)
+        try Panics.dropAll([high, low], dropping)
         return value
     }
 }

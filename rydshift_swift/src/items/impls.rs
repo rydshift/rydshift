@@ -63,6 +63,17 @@ impl<'ir> SwiftCodegen<'ir> {
                 "an associated constant of a trait impl",
             );
         }
+        if trait_id == TraitId::Std(StdTrait::Iterator)
+            && let Some(function) = implementation
+                .functions
+                .iter()
+                .find(|function| self.symbol_name(function.symbol).as_deref() == Some("try_fold"))
+        {
+            return self.unsupported(
+                self.symbol_span(function.symbol).or(span),
+                "an iterator impl that overrides `try_fold`",
+            );
+        }
         let mut members = Vec::new();
         // A type that conforms to a protocol of Swift's itself is no witness of the trait.
         let conforms = match (conformance, self.protocol(trait_id, place)?) {

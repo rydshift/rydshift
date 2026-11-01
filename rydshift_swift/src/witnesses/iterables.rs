@@ -103,7 +103,7 @@ impl SwiftCodegen<'_> {
             }
         };
         if self.has_glue(element, span)? {
-            if matches!(ty, Type::Std(StdType::Vec, _)) {
+            if matches!(ty, Type::Std(StdType::Vec, _) | Type::Array { .. }) {
                 return Some(runtime_type(namespace, vec![swift(element)?]).member(
                     "IntoIteratorDropping",
                     vec![self.drop_glue_type(element, span)?],

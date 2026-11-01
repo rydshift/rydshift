@@ -10,8 +10,11 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
 
 use crate::SwiftCodegen;
-use crate::runtime::panic_type;
-use crate::swift::{Declaration, Expression, Function as SwiftFunction, Param, Statement, Type};
+use crate::runtime::{Runtime, panic_type};
+use crate::swift::{
+    Declaration, Expression, Function as SwiftFunction, Generic, Param, Relation, Requirement,
+    Statement, Type,
+};
 
 /// The methods of `Ord` an impl may write, each with the parameters generic code hands it beside
 /// its receiver, and the form generic code of values with glue asks.
@@ -115,25 +118,30 @@ fn chosen_by_own(method: &str, others: &[&str], dropping: &str) -> Declaration {
             inout: false,
         })
         .collect();
+    // The glue of what it drops, which the impl's own method drops itself.
+    let glue = || Type::named("Glue", &[]);
     params.push(Param {
         label: None,
         name: "dropValue".to_owned(),
-        ty: Type::Function {
-            params: vec![value()],
-            throws: Some(Box::new(panic_type())),
-            output: Box::new(Type::unit()),
-        },
+        ty: Type::Metatype(Box::new(glue())),
         inout: false,
     });
     let arguments = names.iter().copied().map(Expression::name).collect();
     Declaration::Function(SwiftFunction {
         name: dropping.to_owned(),
         is_static: true,
-        generics: Vec::new(),
+        generics: vec![Generic {
+            name: "Glue".to_owned(),
+            conforms: Some(Runtime::DropGlue.ty(Vec::new())),
+        }],
         params,
         throws: Some(panic_type()),
         output: value(),
-        requirements: Vec::new(),
+        requirements: vec![Requirement {
+            left: glue().member("Value", Vec::new()),
+            relation: Relation::Same,
+            right: value(),
+        }],
         body: Some(vec![Statement::Return(Some(
             Expression::TypeName(Type::Conforming)
                 .member(method)

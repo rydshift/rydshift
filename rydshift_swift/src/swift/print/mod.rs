@@ -110,12 +110,14 @@ impl Printer {
             Declaration::Struct {
                 name,
                 generics,
+                requirements,
                 members,
             } => {
                 self.line(&format!(
-                    "{isolated}public struct {}{} {{",
+                    "{isolated}public struct {}{}{} {{",
                     identifier(name),
-                    generics_text(generics)
+                    generics_text(generics),
+                    requirements_text(requirements)
                 ));
                 self.members(members);
                 self.line("}");
@@ -123,13 +125,15 @@ impl Printer {
             Declaration::Enum {
                 name,
                 generics,
+                requirements,
                 cases,
                 members,
             } => {
                 self.line(&format!(
-                    "{isolated}public enum {}{} {{",
+                    "{isolated}public enum {}{}{} {{",
                     identifier(name),
-                    generics_text(generics)
+                    generics_text(generics),
+                    requirements_text(requirements)
                 ));
                 self.indented(|printer| {
                     for case in cases {

@@ -122,11 +122,13 @@ impl<'ir> Lowering<'ir, '_> {
             // An impl generic code is handed chooses, handed what drops what it does not give back
             // where its own method does not drop it itself.
             None => {
-                let Some(dropping) = self.glue_drop(element, span)? else {
+                if !self.module.has_glue(element, span)? {
                     return Some(witness.member(choice.method()).call(values).tried());
-                };
+                }
                 let mut handed = values;
-                handed.push(dropping);
+                handed.push(SwiftExpression::Metatype(
+                    self.module.drop_glue_type(element, span)?,
+                ));
                 return Some(witness.member(choice.dropping()).call(handed).tried());
             }
         }

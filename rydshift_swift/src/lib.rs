@@ -147,11 +147,11 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// projection of one of them reads its witness's associated type through.
     pub(crate) bounds: RefCell<Vec<(usize, rydshift_ir::generics::TraitRef)>>,
     /// The type parameters of the function being generated whose values it may drop, each with
-    /// the parameter that drops one, which its caller hands it.
+    /// its glue metatype parameter, which its caller hands it.
     pub(crate) dropping: RefCell<Vec<(rydshift_ir::generics::GenericParamId, String)>>,
-    /// What the bounds of the function being generated give, each with the parameter that drops
-    /// one, which its caller hands it (`drops/projected.rs`).
-    pub(crate) projected: RefCell<Vec<(rydshift_ir::types::Type, String)>>,
+    /// What the bounds of the function being generated give, each with its glue metatype
+    /// parameter and glue type, which its caller hands it (`drops/projected.rs`).
+    pub(crate) projected: RefCell<Vec<(rydshift_ir::types::Type, String, String)>>,
     /// The const parameters of the code being generated, each with what gives its value: the
     /// parameter that holds it, or the witness's type that gives it (`items/consts.rs`).
     pub(crate) consts: RefCell<
@@ -169,8 +169,8 @@ pub(crate) struct SwiftCodegen<'ir> {
             Declaration,
         )>,
     >,
-    /// The type parameters of the code being generated whose values it drops without a function
-    /// it is handed, each with what drops one (`drops/glues.rs`).
+    /// The type parameters of the code being generated whose values it drops through a witness's
+    /// glue or the witness itself (`drops/glues.rs`).
     pub(crate) held_glues: RefCell<
         Vec<(
             rydshift_ir::generics::GenericParamId,

@@ -22,7 +22,9 @@ use super::body::BodyResolver;
 use super::classify::scan::static_mut_place;
 use super::for_loops::looped_under_scopes;
 use super::paths::std_key;
-use helpers::{binary_op, contains_dynamic, dynamic_behind_references, index_expression};
+use helpers::{
+    binary_op, binary_panics, contains_dynamic, dynamic_behind_references, index_expression,
+};
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     pub fn expr(&mut self, id: ExprId) -> Expression {
@@ -175,8 +177,20 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         {
                             let arguments = arguments.skip_binder();
                             ExpressionKind::Function(
-                                self.function_call(symbol, *def_id, arguments, span),
+                                self.reified_function_call(symbol, *def_id, arguments, span),
                             )
+                        }
+                        Some(symbol)
+                            if self
+                                .reified_caller(*def_id, arguments.skip_binder())
+                                .is_some() =>
+                        {
+                            ExpressionKind::Function(self.reified_function_call(
+                                symbol,
+                                *def_id,
+                                arguments.skip_binder(),
+                                span,
+                            ))
                         }
                         Some(symbol) => ExpressionKind::Item(symbol),
                         None => {
@@ -242,6 +256,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     UnOp::PtrMetadata => return self.unresolved(id, "pointer metadata"),
                 },
                 operand: Box::new(self.expr(*arg)),
+                caller: (matches!(op, UnOp::Neg)
+                    && matches!(thir[*arg].ty.kind(), TyKind::Int(_))
+                    && self
+                        .resolver
+                        .decided_for(self.owner.expect_local())
+                        .overflow
+                        .checks())
+                .then(|| self.caller(span)),
             },
             ExprKind::Cast { source } => ExpressionKind::Cast(Box::new(self.expr(*source))),
             ExprKind::PointerCoercion { cast, source, .. } => match cast {
@@ -300,6 +322,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         lhs: Box::new(self.expr(*lhs)),
                         rhs: Box::new(self.expr(*rhs)),
                         proof,
+                        caller: binary_panics(
+                            op,
+                            thir[*lhs].ty,
+                            self.resolver
+                                .decided_for(self.owner.expect_local())
+                                .overflow,
+                        )
+                        .then(|| self.caller(span)),
                     }
                 }
                 None => return self.unresolved(id, "this operator"),
@@ -319,7 +349,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 let scrutinee = Box::new(self.matched(*value, scrutinee, [&pattern], consumed));
                 ExpressionKind::Let { scrutinee, pattern }
             }
-            ExprKind::Call { fun, args, .. } => return self.call(id, *fun, args),
+            ExprKind::Call {
+                fun, args, fn_span, ..
+            } => return self.call(id, *fun, args, *fn_span),
             ExprKind::Closure(closure) => return self.closure(id, closure),
             ExprKind::Yield { value } => ExpressionKind::Yield(Box::new(self.expr(*value))),
             ExprKind::If { .. }
@@ -367,7 +399,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | ExprKind::Field { .. } => {
                 return self.aggregate_expression(id, copied_place);
             }
-            ExprKind::Index { lhs, index } => index_expression(self, *lhs, *index),
+            ExprKind::Index { lhs, index } => index_expression(self, *lhs, *index, span),
             _ => return self.unresolved(id, "this expression"),
         };
         let expression = Expression {

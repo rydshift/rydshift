@@ -129,6 +129,7 @@ impl Untranslated {
             | UnwindFunction::HookInfoPayload
             | UnwindFunction::HookInfoPayloadAsStr
             | UnwindFunction::HookInfoLocation
+            | UnwindFunction::LocationCaller
             | UnwindFunction::LocationFile
             | UnwindFunction::LocationLine
             | UnwindFunction::LocationColumn => Self::PanicHooks,

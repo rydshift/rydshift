@@ -1,6 +1,6 @@
 //! The glue of a struct or an enum of the crate's: its `_drop`, which runs its destructor on a
 //! variable of the value, then the glue of each field of its variant. A generic type's `_drop` is
-//! handed, as generic code is, a function that drops a value of each type parameter whose values
+//! handed, as generic code is, the glue type of each type parameter whose values
 //! it may drop, and hands its destructor those of the destructor's impl. A value that stays in
 //! an island is the island's to drop, which its `_drop` asks of it.
 
@@ -14,7 +14,8 @@ use rydshift_ir::types::Type;
 use super::{DROP, Glue, KEPT_DESTRUCTOR, drop_each};
 use crate::SwiftCodegen;
 use crate::body::references::mut_ref;
-use crate::generics::{drop_function, drop_function_type, type_params};
+use crate::drops::glues::{drop_glue_generic, drop_glue_parameter};
+use crate::generics::{drop_glue_value_name, type_params};
 use crate::index::Owner;
 use crate::island::wire::HANDLE;
 use crate::runtime::panic_type;
@@ -156,13 +157,12 @@ impl SwiftCodegen<'_> {
     fn type_dropping(&self, adt: &Adt) -> Vec<(GenericParamId, String)> {
         self.type_dropped_params(&adt.generics)
             .into_iter()
-            .map(|param| (param.id.clone(), drop_function(&param.id)))
+            .map(|param| (param.id.clone(), drop_glue_value_name(&param.id)))
             .collect()
     }
 
     /// What drops `value`, of `ty`, the type `symbol` names at `arguments`, which has glue: its
-    /// `_drop`, handed a function that drops a value of each argument its parameter's values may
-    /// be dropped of.
+    /// `_drop`, handed the glue type of each argument whose parameter's values may be dropped.
     pub(super) fn adt_drop_call(
         &self,
         ty: &Type,
@@ -188,7 +188,7 @@ impl SwiftCodegen<'_> {
                 &adt.generics.params,
                 arguments,
             );
-            handed.push(self.dropping_closure(&argument, span)?);
+            handed.push(Expression::Metatype(self.drop_glue_type(&argument, span)?));
         }
         Some(vec![Statement::Expression(
             Expression::TypeName(self.swift_type(ty, Some(span))?)
@@ -224,7 +224,7 @@ impl SwiftCodegen<'_> {
     }
 
     /// The `_drop` of `adt`, which has glue: its destructor on a variable of the value, then the
-    /// glue of each field of its variant. It takes the value, then the function that drops a value
+    /// glue of each field of its variant. It takes the value, then the glue type
     /// of each type parameter whose values it may drop.
     fn adt_drop(&self, adt: &Adt, span: SpanId) -> Option<Declaration> {
         let fields = match &adt.representation {
@@ -299,22 +299,27 @@ impl SwiftCodegen<'_> {
             ty: self_type,
             inout: false,
         }];
+        let mut generics = Vec::new();
+        let mut requirements = Vec::new();
         for (param, name) in self.dropping.borrow().iter() {
+            let (generic, requirement) = drop_glue_generic(param);
+            generics.push(generic);
+            requirements.push(requirement);
             params.push(Param {
                 label: None,
                 name: name.clone(),
-                ty: drop_function_type(param),
+                ty: SwiftType::Metatype(Box::new(drop_glue_parameter(param))),
                 inout: false,
             });
         }
         Some(Declaration::Function(SwiftFunction {
             name: DROP.to_owned(),
             is_static: true,
-            generics: Vec::new(),
+            generics,
             params,
             throws: Some(panic_type()),
             output: SwiftType::unit(),
-            requirements: Vec::new(),
+            requirements,
             body: Some(statements),
         }))
     }
@@ -346,7 +351,7 @@ impl SwiftCodegen<'_> {
 
     /// The call of `destructor`, the `drop` of `adt`'s `Drop` impl, on `place`, a variable of the
     /// value: the method of the impl's witness at the type's parameters, or the destructor the
-    /// value keeps, handed the value's place and the function that drops a value of each of the
+    /// value keeps, handed the value's place and the glue type of each of the
     /// impl's parameters whose values it may drop.
     fn destructor_call(
         &self,
@@ -375,21 +380,18 @@ impl SwiftCodegen<'_> {
                 span,
             )?))
         };
-        let mut dropping = Vec::new();
-        for param in self.type_dropped_params(&implementation.generics) {
-            dropping.push(self.dropping_closure(&of_type(&param.id)?, span)?);
-        }
-        let mut handed = vec![mut_ref(
-            place.clone(),
-            SwiftType::Conforming,
-            "written".to_owned(),
-        )];
-        handed.extend(dropping);
+        let place_ref = mut_ref(place.clone(), SwiftType::Conforming, "written".to_owned());
         // A value of a struct whose impl is handed witnesses keeps the destructor made where it
         // was built.
         if self.kept_destructor_impl(adt).is_some() {
             return Some(Statement::Expression(
-                place.member(KEPT_DESTRUCTOR).call(handed).tried(),
+                place.member(KEPT_DESTRUCTOR).call(vec![place_ref]).tried(),
+            ));
+        }
+        let mut handed = vec![place_ref];
+        for param in self.type_dropped_params(&implementation.generics) {
+            handed.push(Expression::Metatype(
+                self.drop_glue_type(&of_type(&param.id)?, span)?,
             ));
         }
         let mut arguments = Vec::new();

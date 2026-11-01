@@ -20,10 +20,12 @@ mod threads;
 mod values;
 
 use rustc_hir::def_id::DefId;
+use rustc_middle::middle::codegen_fn_attrs::CodegenFnAttrFlags;
 use rustc_middle::thir::{ExprId, ExprKind};
 use rustc_middle::ty::{
     GenericArgsRef, Instance, InstanceKind, TraitRef as RustTraitRef, Ty, TyKind,
 };
+use rustc_span::Span;
 use rydshift_ir::call::{Call, CallItem, StdTraitMethod, TraitId, TraitMethodId};
 use rydshift_ir::expression::{CallReceiver, Expression, ExpressionKind, Literal};
 use rydshift_ir::need::Need;
@@ -41,7 +43,7 @@ use super::paths::std_key;
 pub(in crate::resolve) use site::{CallOperands, CallSite};
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
-    pub fn call(&mut self, id: ExprId, fun: ExprId, args: &[ExprId]) -> Expression {
+    pub fn call(&mut self, id: ExprId, fun: ExprId, args: &[ExprId], fn_span: Span) -> Expression {
         let thir = self.thir;
         let span = thir[id].span;
         let TyKind::FnDef(def_id, generic_args) = thir[fun].ty.kind() else {
@@ -69,7 +71,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             };
             return self.call_function_value(id, args, receiver);
         }
-        let site = self.thir_call_site(id, args);
+        let site = self.thir_call_site(id, args, fn_span);
         self.call_item(&site, *def_id, generic_args, CallOperands::Thir(args))
     }
 
@@ -82,6 +84,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         operands: CallOperands<'_>,
     ) -> Expression {
         let span = site.span;
+        let caller = self.call_caller(def_id, generic_args, site.fn_span);
         let external_path =
             (!self.resolver.is_user(def_id)).then(|| std_key(self.resolver.tcx, def_id));
         let resolved_trait_method = self.resolved_trait_method(def_id, generic_args);
@@ -125,6 +128,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             arguments: selected_args,
                         },
                     )),
+                    caller: None,
                 },
                 arguments: self.resolved_operands(operands),
             }
@@ -153,6 +157,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     .chain(self.own_proofs(def_id, generic_args, span))
                     .collect(),
                     layouts: None,
+                    caller: None,
                 },
                 arguments: self.resolved_operands(operands),
             }
@@ -254,6 +259,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                                 const_arguments: Vec::new(),
                                 proofs: self.std_impls(item, def_id, generic_args, site),
                                 layouts: None,
+                                caller: None,
                             },
                             arguments: self.std_arguments(def_id, generic_args, site, operands),
                         }
@@ -283,6 +289,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                                 const_arguments: Vec::new(),
                                 proofs: self.std_impls(item, def_id, generic_args, site),
                                 layouts: None,
+                                caller: None,
                             },
                             arguments: self.std_arguments(def_id, generic_args, site, operands),
                         }
@@ -294,6 +301,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             const_arguments: Vec::new(),
                             proofs: self.std_impls(item, def_id, generic_args, site),
                             layouts: self.std_layouts(item, generic_args, span),
+                            caller: None,
                         },
                         arguments: self.std_arguments(def_id, generic_args, site, operands),
                     },
@@ -310,12 +318,56 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 }
             }
         };
+        let mut kind = kind;
+        if let ExpressionKind::Call { call, .. } = &mut kind {
+            call.caller = caller;
+        }
         let expression = Expression {
             kind,
             ty: self.ty(site.output, span),
             span: self.resolver.span(span),
         };
         self.resolver.crossing_integers(expression, def_id)
+    }
+
+    pub(in crate::resolve) fn call_caller(
+        &self,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+        span: Span,
+    ) -> Option<rydshift_ir::symbol::CallerLocation> {
+        self.requires_caller(def_id, generic_args)
+            .then(|| self.caller(span))
+    }
+
+    pub(in crate::resolve) fn reified_caller(
+        &self,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+    ) -> Option<rydshift_ir::symbol::CallerLocation> {
+        self.requires_caller(def_id, generic_args).then(|| {
+            rydshift_ir::symbol::CallerLocation::At(
+                self.resolver
+                    .caller_location(self.resolver.tcx.def_span(def_id)),
+            )
+        })
+    }
+
+    fn requires_caller(&self, def_id: DefId, generic_args: GenericArgsRef<'tcx>) -> bool {
+        let instance =
+            Instance::try_resolve(self.resolver.tcx, self.typing_env, def_id, generic_args)
+                .ok()
+                .flatten();
+        instance.map_or_else(
+            || {
+                self.resolver
+                    .tcx
+                    .codegen_fn_attrs(def_id)
+                    .flags
+                    .contains(CodegenFnAttrFlags::TRACK_CALLER)
+            },
+            |instance| instance.def.requires_caller_location(self.resolver.tcx),
+        )
     }
 
     /// Resolves static dispatch through a trait to the selected local impl method.

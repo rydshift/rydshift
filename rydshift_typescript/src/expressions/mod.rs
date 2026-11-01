@@ -114,7 +114,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ExpressionKind::TraitFunction { method, proof, own } => {
                 self.trait_function(*method, proof, own, &expression.ty, expression.span)
             }
-            ExpressionKind::Unary { op, operand } => {
+            ExpressionKind::Unary { op, operand, .. } => {
                 let value = self.compile_expr(operand);
                 self.unary(*op, value, &operand.ty, expression.span)
             }
@@ -191,6 +191,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 lhs,
                 rhs,
                 proof,
+                ..
             } => {
                 let mut operands = self.operands(&[lhs, rhs]).into_iter();
                 match (operands.next(), operands.next()) {
@@ -285,7 +286,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.assign(target, value, expression.span);
                 js.undefined()
             }
-            ExpressionKind::AssignOp { op, target, value } => {
+            ExpressionKind::AssignOp {
+                op, target, value, ..
+            } => {
                 self.assign_op(*op, target, value, expression.span);
                 js.undefined()
             }
@@ -396,10 +399,7 @@ impl<'a> TsCodegen<'_, 'a> {
             } => self.std_adt_literal(constructor, fields, &expression.ty, expression.span),
             ExpressionKind::Range { start, end } => self.range(start, end),
             ExpressionKind::Index {
-                base,
-                index,
-                proof,
-                mutable: _,
+                base, index, proof, ..
             } => self.index_read(base, index, proof, expression),
             ExpressionKind::TupleField { base, index } => self.tuple_field(base, index),
             ExpressionKind::Field {

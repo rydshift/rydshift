@@ -9,7 +9,9 @@ mod temporaries;
 
 use rustc_ast::ByRef;
 use rustc_data_structures::fx::FxHashMap;
+use rustc_hir::def::DefKind;
 use rustc_hir::def_id::DefId;
+use rustc_middle::middle::codegen_fn_attrs::CodegenFnAttrFlags;
 use rustc_middle::middle::region;
 use rustc_middle::thir::{BlockId, ExprId, ExprKind, LocalVarId, Pat, PatKind, StmtKind, Thir};
 use rustc_middle::ty::{Ty, TyKind, TypingEnv};
@@ -18,6 +20,7 @@ use rydshift_ir::body::{Block, Body, Local, LocalInitialization, LocalUsage, Sta
 use rydshift_ir::expression::{Expression, ExpressionKind, LoopSource};
 use rydshift_ir::item::Param;
 use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::symbol::CallerLocation;
 use rydshift_ir::symbol::{LocalId, ScopeId, SpanId, TargetId};
 use rydshift_ir::types::Type;
 
@@ -29,6 +32,8 @@ pub struct BodyResolver<'r, 'tcx> {
     pub thir: &'r Thir<'tcx>,
     pub(super) typing_env: TypingEnv<'tcx>,
     pub(super) owner: DefId,
+    /// Whether sites in this body inherit the function's caller location.
+    pub(super) tracked: bool,
     pub(super) locals: Vec<Local>,
     pub(super) local_ids: FxHashMap<LocalVarId, LocalId>,
     targets: FxHashMap<region::Scope, TargetId>,
@@ -58,17 +63,32 @@ pub(in crate::resolve) enum CaptureStep {
 
 impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
     pub fn new(resolver: &'r Resolver<'tcx>, thir: &'r Thir<'tcx>, owner: DefId) -> Self {
+        let tracked = !matches!(resolver.tcx.def_kind(owner), DefKind::Closure)
+            && resolver
+                .tcx
+                .body_codegen_attrs(owner)
+                .flags
+                .contains(CodegenFnAttrFlags::TRACK_CALLER);
         BodyResolver {
             resolver,
             thir,
             typing_env: TypingEnv::post_analysis(resolver.tcx, owner),
             owner,
+            tracked,
             locals: Vec::new(),
             local_ids: FxHashMap::default(),
             targets: FxHashMap::default(),
             next_target: 0,
             temporary_scopes: FxHashMap::default(),
             captured_places: Vec::new(),
+        }
+    }
+
+    pub(super) fn caller(&self, span: Span) -> CallerLocation {
+        if self.tracked {
+            CallerLocation::Inherited
+        } else {
+            CallerLocation::At(self.resolver.caller_location(span))
         }
     }
 

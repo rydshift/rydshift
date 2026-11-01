@@ -40,11 +40,13 @@ pub enum Declaration {
     Struct {
         name: String,
         generics: Vec<String>,
+        requirements: Vec<Requirement>,
         members: Vec<Declaration>,
     },
     Enum {
         name: String,
         generics: Vec<String>,
+        requirements: Vec<Requirement>,
         cases: Vec<Case>,
         members: Vec<Declaration>,
     },

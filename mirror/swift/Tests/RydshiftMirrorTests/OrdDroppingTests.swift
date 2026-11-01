@@ -12,13 +12,11 @@ private enum DefaultChoice: OrdWitness {
     }
 }
 
-/// What a choice dropped, in order.
-private final class ChoiceDrops {
-    var dropped: [Int32] = []
+/// The glue a choice drops with, which records what it dropped, in order.
+private enum ChoiceGlue: DropGlue {
+    nonisolated(unsafe) static var dropped: [Int32] = []
 
-    var glue: (Int32) throws(Panic) -> Void {
-        { (value: Int32) throws(Panic) -> Void in self.dropped.append(value) }
-    }
+    static func drop(_ value: Int32) throws(Panic) { dropped.append(value) }
 }
 
 /// `7` as a type, as a witness generic over a constant is handed it.
@@ -53,32 +51,34 @@ private enum BelowGlue: DropGlue {
     static func drop(_ value: Int32) throws(Panic) { left.append(value) }
 }
 
-@Test func theDefaultChoiceDropsWhatItDoesNotGiveBack() throws {
-    let drops = ChoiceDrops()
-    #expect(try DefaultChoice.maxDropping(3, 5, drops.glue) == 5)
-    #expect(try DefaultChoice.minDropping(3, 5, drops.glue) == 3)
-    #expect(drops.dropped == [3, 5])
-}
+/// The choices of a default `Ord`, one at a time, as they share the glue's record.
+@Suite(.serialized) struct DefaultChoices {
+    init() { ChoiceGlue.dropped = [] }
 
-@Test func theDefaultClampDropsTheLastParameterFirst() throws {
-    let drops = ChoiceDrops()
-    #expect(try DefaultChoice.clampDropping(9, 1, 4, drops.glue) == 4)
-    #expect(drops.dropped == [1, 9])
-    drops.dropped = []
-    #expect(try DefaultChoice.clampDropping(0, 1, 4, drops.glue) == 1)
-    #expect(drops.dropped == [4, 0])
-    drops.dropped = []
-    #expect(try DefaultChoice.clampDropping(2, 1, 4, drops.glue) == 2)
-    #expect(drops.dropped == [4, 1])
-}
-
-@Test func aClampOfUnorderedBoundsDropsEveryValueAsItPanics() throws {
-    let drops = ChoiceDrops()
-    let message = panicked { () throws(Panic) -> Int32 in
-        try DefaultChoice.clampDropping(2, 5, 1, drops.glue)
+    @Test func theDefaultChoiceDropsWhatItDoesNotGiveBack() throws {
+        #expect(try DefaultChoice.maxDropping(3, 5, ChoiceGlue.self) == 5)
+        #expect(try DefaultChoice.minDropping(3, 5, ChoiceGlue.self) == 3)
+        #expect(ChoiceGlue.dropped == [3, 5])
     }
-    #expect(message == "assertion failed: min <= max")
-    #expect(drops.dropped == [1, 5, 2])
+
+    @Test func theDefaultClampDropsTheLastParameterFirst() throws {
+        #expect(try DefaultChoice.clampDropping(9, 1, 4, ChoiceGlue.self) == 4)
+        #expect(ChoiceGlue.dropped == [1, 9])
+        ChoiceGlue.dropped = []
+        #expect(try DefaultChoice.clampDropping(0, 1, 4, ChoiceGlue.self) == 1)
+        #expect(ChoiceGlue.dropped == [4, 0])
+        ChoiceGlue.dropped = []
+        #expect(try DefaultChoice.clampDropping(2, 1, 4, ChoiceGlue.self) == 2)
+        #expect(ChoiceGlue.dropped == [4, 1])
+    }
+
+    @Test func aClampOfUnorderedBoundsDropsEveryValueAsItPanics() throws {
+        let message = panicked { () throws(Panic) -> Int32 in
+            try DefaultChoice.clampDropping(2, 5, 1, ChoiceGlue.self)
+        }
+        #expect(message == "assertion failed: min <= max")
+        #expect(ChoiceGlue.dropped == [1, 5, 2])
+    }
 }
 
 @Test func aConstantAsATypeGivesItsValue() {

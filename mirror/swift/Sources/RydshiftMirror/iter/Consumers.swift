@@ -2,10 +2,6 @@
 // the methods an iterator may override.
 
 extension Iter {
-    public func forEach(_ visitor: (Item) throws(Panic) -> Void) throws(Panic) {
-        try fold(()) { (_: Void, item: Item) throws(Panic) in try visitor(item) }
-    }
-
     public func reduce(_ reducer: (Item, Item) throws(Panic) -> Item) throws(Panic) -> Item? {
         guard let first = try next() else { return nil }
         return try fold(first, reducer)
@@ -115,6 +111,24 @@ extension Iter {
     public func min<Compared: OrdWitness>(_ compared: Compared.Type) throws(Panic) -> Item?
     where Compared.Value == Item {
         try reduce { (best: Item, item: Item) throws(Panic) in try Compared.min(best, item) }
+    }
+
+    /// `max` of items with glue: `Ord::max` drops the one it does not give, as Rust's takes both.
+    public func maxDropping<Compared: OrdWitness, Glue: DropGlue>(
+        _ compared: Compared.Type, _ glue: Glue.Type
+    ) throws(Panic) -> Item? where Compared.Value == Item, Glue.Value == Item {
+        try reduce { (best: Item, item: Item) throws(Panic) in
+            try Compared.maxDropping(best, item, glue)
+        }
+    }
+
+    /// `min` of items with glue: `Ord::min` drops the one it does not give.
+    public func minDropping<Compared: OrdWitness, Glue: DropGlue>(
+        _ compared: Compared.Type, _ glue: Glue.Type
+    ) throws(Panic) -> Item? where Compared.Value == Item, Glue.Value == Item {
+        try reduce { (best: Item, item: Item) throws(Panic) in
+            try Compared.minDropping(best, item, glue)
+        }
     }
 
     /// `max_by_key`: `max` of each item beside its key, Rust's `KeyAndValue`, which keeps the best

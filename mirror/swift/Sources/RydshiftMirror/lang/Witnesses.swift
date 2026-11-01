@@ -165,15 +165,15 @@ public protocol OrdWitness {
     static func max(_ value: Value, _ other: Value) throws(Panic) -> Value
     static func min(_ value: Value, _ other: Value) throws(Panic) -> Value
     static func clamp(_ value: Value, _ low: Value, _ high: Value) throws(Panic) -> Value
-    static func maxDropping(
-        _ value: Value, _ other: Value, _ dropValue: @escaping (Value) throws(Panic) -> Void
-    ) throws(Panic) -> Value
-    static func minDropping(
-        _ value: Value, _ other: Value, _ dropValue: @escaping (Value) throws(Panic) -> Void
-    ) throws(Panic) -> Value
-    static func clampDropping(
-        _ value: Value, _ low: Value, _ high: Value, _ dropValue: @escaping (Value) throws(Panic) -> Void
-    ) throws(Panic) -> Value
+    static func maxDropping<Glue: DropGlue>(
+        _ value: Value, _ other: Value, _ dropValue: Glue.Type
+    ) throws(Panic) -> Value where Glue.Value == Value
+    static func minDropping<Glue: DropGlue>(
+        _ value: Value, _ other: Value, _ dropValue: Glue.Type
+    ) throws(Panic) -> Value where Glue.Value == Value
+    static func clampDropping<Glue: DropGlue>(
+        _ value: Value, _ low: Value, _ high: Value, _ dropValue: Glue.Type
+    ) throws(Panic) -> Value where Glue.Value == Value
 }
 
 extension OrdWitness {

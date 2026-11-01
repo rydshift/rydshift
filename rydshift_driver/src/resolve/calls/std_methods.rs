@@ -192,6 +192,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     .chain(comparisons)
                     .collect(),
                 layouts,
+                caller: None,
             },
             arguments: self.std_arguments(def_id, generic_args, site, operands),
         })

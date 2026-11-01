@@ -12,6 +12,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, Captures, Type};
 
 use crate::SwiftCodegen;
+use crate::drops::glues::drop_glue_parameter;
 use crate::generics::callables::callable;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::throws::may_throw;
@@ -105,7 +106,7 @@ impl SwiftCodegen<'_> {
                 trait_ref,
                 associated: AssociatedTypeId::Std(associated),
             } => {
-                if self.projected_drop(ty).is_some() {
+                if self.projected_drop_glue(ty).is_some() {
                     Glue::Runs
                 } else if let Some(known) = self.known_projection(ty) {
                     self.glue_within(&known, visiting)
@@ -147,7 +148,7 @@ impl SwiftCodegen<'_> {
                         .iter()
                         .find(|(dropped, _)| dropped == param)
                     {
-                        Some((_, HeldGlue::Kind(_) | HeldGlue::Witness)) => Glue::Runs,
+                        Some((_, HeldGlue::Kind(_))) => Glue::Runs,
                         Some((_, HeldGlue::Unhanded)) => Glue::Untranslated(
                             "the drop of `Self` in a default of a trait whose defaults take no `Self` by value",
                         ),
@@ -238,8 +239,8 @@ impl SwiftCodegen<'_> {
             Type::Parameter(param) if self.owning_erased(param) => vec![Statement::Expression(
                 value.member("drop").call(Vec::new()).tried(),
             )],
-            // A value of a type parameter is dropped by the function the item is handed, or, in a
-            // witness, by the glue it is handed.
+            // A value of a type parameter is dropped by the glue type the item or witness is
+            // handed.
             Type::Parameter(param) => {
                 let glue = self
                     .held_glues
@@ -253,16 +254,18 @@ impl SwiftCodegen<'_> {
                     )]);
                 }
                 let dropping = self.dropping.borrow();
-                let Some((_, function)) = dropping.iter().find(|(dropped, _)| dropped == param)
-                else {
+                if !dropping.iter().any(|(dropped, _)| dropped == param) {
                     self.error(
                         span,
-                        "rydshift: the drop of a type parameter with no function that drops one",
+                        "rydshift: the drop of a type parameter with no glue that drops one",
                     );
                     return None;
-                };
+                }
                 vec![Statement::Expression(
-                    Expression::name(function).call(vec![value]).tried(),
+                    Expression::TypeName(drop_glue_parameter(param))
+                        .member("drop")
+                        .call(vec![value])
+                        .tried(),
                 )]
             }
             // A future of what Swift awaits cancels its task, and a `dyn Future` drops its future.
@@ -284,9 +287,12 @@ impl SwiftCodegen<'_> {
                 trait_ref,
                 associated: id @ AssociatedTypeId::Std(associated),
             } => {
-                if let Some(function) = self.projected_drop(ty) {
+                if let Some(glue) = self.projected_drop_glue(ty) {
                     vec![Statement::Expression(
-                        Expression::name(&function).call(vec![value]).tried(),
+                        Expression::TypeName(glue)
+                            .member("drop")
+                            .call(vec![value])
+                            .tried(),
                     )]
                 } else if let Some(known) = self.known_projection(ty) {
                     self.drop_value(&known, value, span)?
@@ -295,7 +301,7 @@ impl SwiftCodegen<'_> {
                 } else {
                     self.error(
                         span,
-                        "rydshift: the drop of what a bound gives with no function that drops it",
+                        "rydshift: the drop of what a bound gives with no glue that drops it",
                     );
                     return None;
                 }

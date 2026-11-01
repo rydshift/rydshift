@@ -28,10 +28,12 @@ impl SwiftCodegen<'_> {
                 Runtime::Copied,
                 vec![self.swift_type(ty, Some(span))?],
             )),
-            // Swift orders scalars by their values, as Rust orders `char`s; a `bool` and text are
-            // ordered by the runtime's.
+            // Swift orders scalars by their values, as Rust orders `char`s; a `bool`, a unit and
+            // text are ordered by the runtime's.
             Witnessed::PartialOrd | Witnessed::Ord
-                if runtime == Runtime::Str || runtime == Runtime::Boolean =>
+                if runtime == Runtime::Str
+                    || runtime == Runtime::Boolean
+                    || runtime == Runtime::Unit =>
             {
                 Some(runtime_type(runtime, Vec::new()).member(witnessed.name(), Vec::new()))
             }
