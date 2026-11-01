@@ -65,6 +65,10 @@ impl<'a> TsCodegen<'_, 'a> {
         to: &Type,
         span: SpanId,
     ) -> JsExpression<'a> {
+        let value = match self.non_zero_try_cast(value, from, to, span) {
+            Ok(made) => return made,
+            Err(value) => value,
+        };
         let Some(source) = self.cast_source(from, span) else {
             return self.js.undefined();
         };
@@ -108,6 +112,10 @@ impl<'a> TsCodegen<'_, 'a> {
         to: &Type,
         span: SpanId,
     ) -> JsExpression<'a> {
+        let value = match self.non_zero_converted(value, from, to, span) {
+            Ok(converted) => return converted,
+            Err(value) => value,
+        };
         let source = from.peel_references();
         let target = to.peel_references();
         // Every type is made from itself, and text from text.

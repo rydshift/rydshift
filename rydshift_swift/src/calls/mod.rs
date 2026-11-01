@@ -58,7 +58,6 @@ use rydshift_ir::types::Type;
 
 use self::discarded::Discarding;
 use crate::body::Lowering;
-use crate::decisions;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::{Expression as SwiftExpression, Statement};
 
@@ -433,10 +432,7 @@ impl<'ir> Lowering<'ir, '_> {
         });
         let mut generic = Vec::new();
         ty.collect_parameters(&mut generic);
-        if !handed
-            || generic.is_empty()
-            || self.module.context.program.isolation != decisions::Isolation::MainActor
-        {
+        if !handed || generic.is_empty() || !self.module.on_main_actor.get() {
             return Some(made);
         }
         Some(

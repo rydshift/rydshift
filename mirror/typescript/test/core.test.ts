@@ -13,6 +13,7 @@ import {
 	fromWaker as fromWakerContext,
 	noop as noopWaker,
 	poll as pollFuture,
+	ready as readyFuture,
 } from "../src/future/future.ts";
 import { Formatter, toString as toStringFormatter } from "../src/fmt/fmt.ts";
 import { ExitCode, Process, Option, Result, Str, Closure, RefRecord, I32 } from "../src/index.ts";
@@ -199,6 +200,35 @@ describe("dropping a future", () => {
 		dropFuture(panicked);
 		expect(events).toEqual([]);
 	});
+
+	it("panics as Rust's poisoned coroutine does when polled after its body panicked, and drops nothing", () => {
+		const events: string[] = [];
+		const panicked = fromCoroutineFuture<number>(function* () {
+			try {
+				return panic("boom");
+			} finally {
+				events.push("local dropped");
+			}
+		}, () => events.push("unstarted"));
+		expect(() => pollFuture(panicked, context)).toThrow(RustPanic);
+		expect(events).toEqual(["local dropped"]);
+		expect(() => pollFuture(panicked, context)).toThrow("`async fn` resumed after panicking");
+		expect(() => pollFuture(panicked, context)).toThrow("`async fn` resumed after panicking");
+		dropFuture(panicked);
+		expect(events).toEqual(["local dropped"]);
+	});
+
+	it("panics as Rust's does when polled after it was ready", () => {
+		const finished = fromCoroutineFuture(function* () {
+			return 3;
+		});
+		expect(pollFuture(finished, context)).toEqual({ tag: "Ready", 0: 3 });
+		expect(() => pollFuture(finished, context)).toThrow("`async fn` resumed after completion");
+		const ready = readyFuture(4);
+		expect(pollFuture(ready, context)).toEqual({ tag: "Ready", 0: 4 });
+		expect(() => pollFuture(ready, context)).toThrow("`Ready` polled after completion");
+	});
+
 	it("is driven by a host until it is ready, and anything else is itself", () => {
 		let polls = 0;
 		const future = fromCoroutineFuture(function* () {

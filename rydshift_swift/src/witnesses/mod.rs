@@ -132,11 +132,23 @@ impl SwiftCodegen<'_> {
                     && let Some(item) =
                         types::yielded(proof.trait_ref.self_ty.peel_references()) =>
             {
-                self.standard_iterator_witness(
-                    proof.trait_ref.self_ty.peel_references(),
-                    &item,
-                    span,
-                )
+                let iterator = proof.trait_ref.self_ty.peel_references();
+                // One behind a `&mut` is Rust's `impl Iterator for &mut I`, whose consumers leave
+                // it to its owner.
+                if matches!(
+                    proof.trait_ref.self_ty,
+                    Type::Reference { mutable: true, .. }
+                ) {
+                    Some(runtime_type(
+                        Runtime::IteratingThrough,
+                        vec![
+                            self.swift_type(&item, Some(span))?,
+                            self.swift_type(iterator, Some(span))?,
+                        ],
+                    ))
+                } else {
+                    self.standard_iterator_witness(iterator, &item, span)
+                }
             }
             ProofSource::Standard
                 if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Default) =>

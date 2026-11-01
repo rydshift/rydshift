@@ -5,7 +5,8 @@
 //! `LocalKey`, which makes each thread's value with its initializer the first time the thread
 //! reads it, and drops it with its glue as the thread exits. An associated constant of a trait
 //! is a function of each impl's witness, and of the protocol's extension where the trait gives
-//! it.
+//! it. What is made once is made on whichever thread first reads it, so only a constant made at
+//! each read may be made by code of the main actor's, and is the main actor's then.
 
 use rydshift_ir::item::{Constant, ConstantKind, ConstantRead};
 use rydshift_ir::std_item::StdType;
@@ -20,14 +21,26 @@ use crate::swift::{
 
 impl<'ir> SwiftCodegen<'ir> {
     pub(crate) fn constant(&self, constant: &'ir Constant) -> Option<Declaration> {
+        if self.context.main_actor.made_on_main(constant.symbol) {
+            return self.unsupported(
+                self.symbol_span(constant.symbol),
+                "a static, or a constant made once, whose value code of the main actor makes, as Swift makes it on whichever thread first reads it",
+            );
+        }
         let read = match constant.kind {
             ConstantKind::ThreadLocal => return self.thread_local(constant),
             ConstantKind::Const(read) => Some(read),
             ConstantKind::Static { .. } => None,
         };
-        let (name, ty, body) = self.constant_value(constant)?;
+        let main_actor = self.context.main_actor.runs_on_main(constant.symbol);
+        let outer_main_actor = self.on_main_actor.replace(main_actor);
+        let value = self.constant_value(constant);
+        self.on_main_actor.set(outer_main_actor);
+        let (name, ty, body) = value?;
         Some(match read {
-            Some(ConstantRead::Fresh) => constant_function(name, ty, body),
+            Some(ConstantRead::Fresh) => {
+                self.isolated(constant.symbol, constant_function(name, ty, body))
+            }
             Some(ConstantRead::Shared | ConstantRead::Copied) | None => Declaration::Static {
                 name,
                 value: Runtime::Panics.value().member("evaluated").call(vec![

@@ -14,6 +14,7 @@ pub mod formatters;
 pub mod notifications;
 pub mod platforms;
 pub mod proofs;
+pub mod scoped;
 pub mod spawned;
 pub mod statics;
 pub mod tasks;

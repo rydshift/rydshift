@@ -4,14 +4,14 @@
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::host::swift::{
-    Access, Completion, Conversion, Detection, Isolation, Operand, Since, SwiftCall, SwiftOperation,
+    Access, Completion, Conversion, Detection, Operand, Since, SwiftCall, SwiftOperation,
 };
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::APPLE;
+use super::future::PolledBy;
 use crate::body::Lowering;
-use crate::decisions;
 use crate::swift::{Argument, Cast, Expression as SwiftExpression, Statement, Type as SwiftType};
 
 impl<'ir> Lowering<'ir, '_> {
@@ -25,16 +25,6 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let span = expression.span;
-        // What Swift awaits is awaited by a task of the main actor's.
-        if (call.isolation == Isolation::MainActor || call.completion == Completion::Awaited)
-            && self.module.context.program.isolation == decisions::Isolation::Nonisolated
-        {
-            self.module.error(
-                span,
-                "rydshift: this binding runs on the main actor: set `isolation = \"main-actor\"` in `[translation]`",
-            );
-            return None;
-        }
         self.module.uses_platform();
         if let Some(module) = &call.module {
             self.module.framework(module, Some(span))?;
@@ -135,7 +125,13 @@ impl<'ir> Lowering<'ir, '_> {
                     label,
                     conversion: Conversion::Future,
                 } => {
-                    let value = self.future_argument(value, &argument.ty, proofs, span)?;
+                    let value = self.future_argument(
+                        value,
+                        &argument.ty,
+                        proofs,
+                        PolledBy::Platform,
+                        span,
+                    )?;
                     handed.push(Argument {
                         label: label.clone(),
                         value,

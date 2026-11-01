@@ -45,19 +45,35 @@ export type Coroutine<T> = (context: Context) => Generator<undefined, T, Context
 /** What a suspended coroutine is resumed with when its future is dropped: it unwinds from there. */
 const DROPPED: unique symbol = Symbol("rydshift.future.dropped");
 
+/**
+ * What Rust's async bodies, of an `async fn`, a block or a closure alike, panic with where they
+ * are polled after they gave their output, and after they panicked.
+ */
+const RESUMED_AFTER_COMPLETION = "`async fn` resumed after completion";
+const RESUMED_AFTER_PANICKING = "`async fn` resumed after panicking";
+
+/**
+ * Where a future is: not yet polled, suspended in its coroutine, ended, after which a poll panics
+ * with the message it holds and its drop drops nothing, or dropped.
+ */
+export type Stage<T> =
+	| { readonly kind: "unstarted" }
+	| { readonly kind: "suspended"; readonly running: Generator<undefined, T, Context> }
+	| { readonly kind: "ended"; readonly message: string }
+	| { readonly kind: "dropped" };
+
 /** A Rust future: lazy until polled, stepping its coroutine once per `poll`. */
 export class Future<T> {
 	readonly body: Coroutine<T>;
 	readonly dropUnstarted: (() => void) | undefined;
 	/** What a poll after the future was ready panics with. */
-	readonly exhausted: string;
-	running: Generator<undefined, T, Context> | null = null;
-	finished = false;
+	readonly afterCompletion: string;
+	stage: Stage<T> = { kind: "unstarted" };
 
-	constructor(body: Coroutine<T>, dropUnstarted: (() => void) | undefined, exhausted = "`async fn` resumed after completion") {
+	constructor(body: Coroutine<T>, dropUnstarted: (() => void) | undefined, afterCompletion = RESUMED_AFTER_COMPLETION) {
 		this.body = body;
 		this.dropUnstarted = dropUnstarted;
-		this.exhausted = exhausted;
+		this.afterCompletion = afterCompletion;
 	}
 }
 
@@ -105,40 +121,56 @@ export const FutureFuture = {
 };
 
 /**
- * Drops the future. One that has finished holds nothing. One that never started drops what
+ * Drops the future. One that has ended holds nothing. One that never started drops what
  * it took. One that is suspended unwinds from where it stopped, which drops what was alive
  * there.
  */
 export function drop<T>(self: Future<T>): undefined {
-	if (self.finished) return;
-	self.finished = true;
-	const running = self.running;
-	if (running === null) {
-		self.dropUnstarted?.();
-		return;
-	}
-	self.running = null;
-	try {
-		running.throw(DROPPED);
-	} catch (error) {
-		if (error !== DROPPED) throw error;
+	const stage = self.stage;
+	self.stage = { kind: "dropped" };
+	switch (stage.kind) {
+		case "ended":
+		case "dropped":
+			return;
+		case "unstarted":
+			self.dropUnstarted?.();
+			return;
+		case "suspended":
+			try {
+				stage.running.throw(DROPPED);
+			} catch (error) {
+				if (error !== DROPPED) throw error;
+			}
+			return;
 	}
 }
 
+/**
+ * `Future::poll`: the coroutine stepped to where it next suspends, or to its end. A coroutine
+ * that panicked has unwound and is poisoned, as Rust's is: a poll after it panics. Only an
+ * async body's coroutine can panic, as `ready`'s gives its value.
+ */
 export function stepFuture<T>(self: Future<T>, context: Context): Poll<T> {
-	if (self.finished) {
-		return panic(self.exhausted);
+	const stage = self.stage;
+	switch (stage.kind) {
+		case "ended":
+			return panic(stage.message);
+		case "dropped":
+			return panic("internal error: a future polled after it was dropped");
+		case "unstarted":
+		case "suspended":
+			break;
 	}
 	let step: IteratorResult<undefined, T>;
 	try {
-		step = self.running === null ? start(self, context) : self.running.next(context);
+		step = stage.kind === "unstarted" ? start(self, context) : stage.running.next(context);
 	} catch (error) {
 		// A body that panicked has unwound: nothing of it is left to drop.
-		self.finished = true;
+		self.stage = { kind: "ended", message: RESUMED_AFTER_PANICKING };
 		throw error;
 	}
 	if (step.done === true) {
-		self.finished = true;
+		self.stage = { kind: "ended", message: self.afterCompletion };
 		return { tag: "Ready", 0: step.value };
 	}
 	return { tag: "Pending" };
@@ -146,6 +178,6 @@ export function stepFuture<T>(self: Future<T>, context: Context): Poll<T> {
 
 export function start<T>(self: Future<T>, context: Context): IteratorResult<undefined, T> {
 	const running = self.body(context);
-	self.running = running;
+	self.stage = { kind: "suspended", running };
 	return running.next(context);
 }

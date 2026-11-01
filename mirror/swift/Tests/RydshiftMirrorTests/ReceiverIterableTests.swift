@@ -34,8 +34,6 @@ private enum ReceivedMarkGlue: DropGlue {
     let iterator = try Made.intoIter(receiver)
     #expect(try Made.IntoIterBound0.count(iterator) == 3)
     #expect(log.dropped == [1, 2, 3])
-    try Made._dropIntoIter(iterator)
-    #expect(log.dropped == [1, 2, 3])
 }
 
 @Test func aReceiverGivenUpDisconnectsItsChannelWhereItsIteratorDropsEarly() throws {

@@ -13,7 +13,6 @@ use rydshift_ir::types::Type;
 use super::cells::held;
 use super::proof_of;
 use crate::body::Lowering;
-use crate::decisions;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Literal, Statement};
 use crate::types::changed_in_place;
@@ -28,21 +27,9 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let starts = matches!(
-            function,
-            ThreadFunction::Spawn
-                | ThreadFunction::Scope
-                | ThreadFunction::ScopeSpawn
-                | ThreadFunction::BuilderSpawn
-                | ThreadFunction::BuilderSpawnScoped
-        );
-        // Every value of a program of the main actor is the main thread's.
-        if starts && self.module.context.program.isolation == decisions::Isolation::MainActor {
-            return self.module.unsupported(
-                Some(span),
-                "a thread started by a program whose code is the main actor's",
-            );
-        }
+        // A thread's closure keeps the isolation of the code it is written in, which Swift does not
+        // check where the runtime runs it: Rust's `Send` holds it to nothing bound to the main
+        // thread, and only the main thread is given a `MainThread`.
         let threads = || Runtime::Threads.value();
         let values = self.operands(arguments.iter(), out)?;
         let mut rest = values.clone().into_iter();

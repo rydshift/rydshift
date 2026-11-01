@@ -2,7 +2,9 @@
 //! so a method of it that gives what the integer's method of the same name gives is that method
 //! of the integer's (`num.rs`); these are the functions the integer has no counterpart of.
 
+use super::StdType;
 use super::num::{NumFunction, NumMethod, Numeric};
+use crate::types::{IntType, Type};
 
 /// A function of `NonZero` the integer it holds has no counterpart of.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
@@ -15,6 +17,16 @@ pub enum NonZeroFunction {
     /// The `TryFrom` of the integer, and its `TryInto`: the integer where it is not zero, and
     /// `TryFromIntError(Zero)` where it is.
     TryFrom,
+    /// What the standard library makes without checking of an integer it has proved is not
+    /// zero, or of a value made of such integers (the `Result` a conversion gives): the value
+    /// itself. The resolver writes it around the integer operation an impl of `NonZero`'s is.
+    Proven,
+    /// `NonZero::midpoint` of the unsigned integer it names: `(lhs + rhs) / 2` rounded down,
+    /// which never overflows.
+    Midpoint(IntType),
+    /// `NonZero::div_ceil` of the unsigned integer it names: the quotient rounded up, which is
+    /// never zero and never overflows.
+    DivCeil(IntType),
 }
 
 /// The path of `NonZero`, which names a method of an impl of one integer's alone with that
@@ -23,7 +35,9 @@ const PATH: &str = "core::num::nonzero::NonZero";
 
 /// The methods of `NonZero` of one integer whose value is the value of the integer's method of
 /// the same name, applied to what the `NonZero` holds and to its other arguments as they are.
-const INTEGER_METHODS: [NumMethod; 29] = [
+/// `abs` among them overflows as the integer's does: by the overflow checks of the crate the
+/// call is compiled in, as `#[rustc_inherit_overflow_checks]` makes it.
+const INTEGER_METHODS: [NumMethod; 30] = [
     NumMethod::CheckedAdd,
     NumMethod::SaturatingAdd,
     NumMethod::CheckedMul,
@@ -44,6 +58,7 @@ const INTEGER_METHODS: [NumMethod; 29] = [
     NumMethod::CheckedNextPowerOfTwo,
     NumMethod::IsPositive,
     NumMethod::IsNegative,
+    NumMethod::Abs,
     NumMethod::CheckedAbs,
     NumMethod::WrappingAbs,
     NumMethod::SaturatingAbs,
@@ -69,8 +84,27 @@ pub(super) fn parse(path: &str) -> Option<NumFunction> {
     let Numeric::Int(int) = Numeric::parse(held)? else {
         return None;
     };
+    match name {
+        "midpoint" => return Some(NumFunction::NonZero(NonZeroFunction::Midpoint(int))),
+        "div_ceil" => return Some(NumFunction::NonZero(NonZeroFunction::DivCeil(int))),
+        _ => {}
+    }
     let method = NumMethod::parse(name).filter(|method| INTEGER_METHODS.contains(method))?;
     Some(NumFunction::Method(Numeric::Int(int), method))
+}
+
+/// The integer a `NonZero` of one holds, and nothing of any other type.
+pub fn held_integer(ty: &Type) -> Option<&Type> {
+    if let Type::Std(StdType::NonZero, held) = ty {
+        held.first().filter(|held| matches!(held, Type::Int(_)))
+    } else {
+        None
+    }
+}
+
+/// `ty`, or the integer it holds where it is a `NonZero`, which a back end holds as that integer.
+pub fn integer_of(ty: &Type) -> &Type {
+    held_integer(ty).unwrap_or(ty)
 }
 
 #[cfg(test)]
@@ -84,6 +118,18 @@ mod tests {
         assert_eq!(
             NumFunction::parse("core::num::nonzero::NonZero::new"),
             Some(NumFunction::NonZero(NonZeroFunction::New))
+        );
+        assert_eq!(
+            NumFunction::parse("core::num::nonzero::NonZero<u16>::midpoint"),
+            Some(NumFunction::NonZero(NonZeroFunction::Midpoint(
+                IntType::U16
+            )))
+        );
+        assert_eq!(
+            NumFunction::parse("core::num::nonzero::NonZero<usize>::div_ceil"),
+            Some(NumFunction::NonZero(NonZeroFunction::DivCeil(
+                IntType::Usize
+            )))
         );
     }
 
@@ -103,22 +149,24 @@ mod tests {
                 NumMethod::LeadingZeros
             ))
         );
+        assert_eq!(
+            NumFunction::parse("core::num::nonzero::NonZero<i8>::abs"),
+            Some(NumFunction::Method(
+                Numeric::Int(IntType::I8),
+                NumMethod::Abs
+            ))
+        );
     }
 
     #[test]
     fn rejects_what_is_not_the_integers() {
-        // `new_unchecked` is unsafe, and `abs` wraps inside the library where the integer's
-        // takes the caller's overflow checks.
+        // `new_unchecked` is unsafe, and `from_str_radix` refuses a zero the integer's takes.
         assert_eq!(
             NumFunction::parse("core::num::nonzero::NonZero::new_unchecked"),
             None
         );
         assert_eq!(
-            NumFunction::parse("core::num::nonzero::NonZero<i8>::abs"),
-            None
-        );
-        assert_eq!(
-            NumFunction::parse("core::num::nonzero::NonZero<u8>::midpoint"),
+            NumFunction::parse("core::num::nonzero::NonZero<u8>::from_str_radix"),
             None
         );
     }

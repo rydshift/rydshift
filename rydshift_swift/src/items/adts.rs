@@ -103,7 +103,10 @@ impl<'ir> SwiftCodegen<'ir> {
             && let Declaration::Struct { members, .. } | Declaration::Enum { members, .. } =
                 &mut declaration
         {
-            members.extend(self.type_drop(adt, place)?);
+            members.extend(
+                self.type_drop(adt, place)?
+                    .map(|drop| self.isolated_drop(adt.symbol, drop)),
+            );
             members.extend(self.island_codec_member(adt, place)?);
         }
         Some(declaration)

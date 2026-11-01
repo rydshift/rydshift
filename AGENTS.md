@@ -226,7 +226,9 @@ code in the parity suite and the vanilla playground.
   (`calls/ranges.rs`, `calls/indexing/ranges.rs`, `calls/trees/range.rs`); each adapter and consumer is a
   method of it (`calls/iterators/`). An iterator of the crate's, or one a bound hands in, is
   stepped by its witness of the runtime's `IteratorWitness` where the standard library holds it
-  (`Stepped`, and `Borrowed` behind a `&mut`), a `&mut` of a standard one that a method takes by
+  (`Stepped`, and `Borrowed` behind a `&mut`), a crate impl's witness an `IteratorImplWitness`,
+  whose `_dropItem` and `_dropValue` let Rust's default `nth`, `count` and `last` drop what they
+  pass over and the iterator they take, the holders forwarding `count` and `last` to it, a `&mut` of a standard one that a method takes by
   value is the runtime's `ByRef`, as Rust's `impl Iterator for &mut I`, and what is only
   `IntoIterator` is made one as its impl makes it (`receivers.rs`); `collect`, `sum` and `product` gather into the standard
   library's types (`collect.rs`). A standard iterator's `Clone` is the runtime's witness of the
@@ -378,8 +380,8 @@ code in the parity suite and the vanilla playground.
   value from then on; `catch_unwind`, `resume_unwind`, `panic_any` and the panic hook are the
   runtime's (`calls/unwind.rs`), a payload of `panic_any` the `DynAny` of a box that owns the
   value, dropped where Rust drops its `Box<dyn Any + Send>`, and a
-  panic's location is refused, as the generated code does not know it. A program of the main
-  actor starts no thread. Its islands are native (`island/`): rustc compiles the crate for the Mac the program is built on as a static
+  panic's location is refused, as the generated code does not know it. Code of the main actor's
+  starts threads as any code does. Its islands are native (`island/`): rustc compiles the crate for the Mac the program is built on as a static
   library, a library's `<crate>.island.a` beside its root file and a binary's
   `bin/<name>.island.a`, which holds its library's and its dependencies' island functions too;
   generated code calls each export through the C ABI. Each crate whose code calls into an
@@ -418,13 +420,20 @@ code in the parity suite and the vanilla playground.
   (`host/builder.rs`: `TupleView`, `EmptyView`), as a builder's argument, a closure of what Rust
   made, and as what a requirement gives. An impl of a type of the
   platform's is a namespace of its own
-  (`impl_<index>`), which nothing the framework declares can collide with. It declares three
-  decisions of the program's (`decisions.rs`): `platform`, `macos` (the default), `ios` or
-  `maccatalyst`; `isolation`, `nonisolated` (the default) or `main-actor`, under which every
-  type, extension and static it writes is the main actor's and every conformance of a witness is
-  isolated to it, which a binding of the main actor needs, and a value of a type parameter a call
-  through a bound the item is handed gives is made through the runtime's `Fresh`, as Swift holds
-  what a conformance that may be isolated gives apart from the caller's values; and `deployment`,
+  (`impl_<index>`), which nothing the framework declares can collide with. What runs on the main
+  actor is decided per item (`rydshift_ir`'s `host/swift/isolation/`, applied in
+  `items/isolated.rs`): an item is the main actor's where it takes or holds a value bound to the
+  main thread, calls a binding of the main actor's or one Swift awaits, names such an item or a
+  type whose glue runs there, or uses an isolated conformance, and a trait impl's witness
+  conforms on the main actor (`@MainActor P`) where a method or a default it takes does, or its
+  trait stands for a protocol of Swift's. Everything else runs on any thread, and a thread's
+  closure keeps the isolation of the code it is written in, as Rust's `Send` keeps anything bound
+  to the main thread out of it. Code of the main actor's makes what a call through a bound it is
+  handed gives through the runtime's `Fresh`, as Swift holds what a conformance that may be
+  isolated gives apart from the caller's values. A static made by code of the main actor's, and
+  `Send` or `Sync` of a value bound to the main thread, are refused. It declares two decisions of
+  the program's (`decisions.rs`): `platform`, `macos` (the default), `ios` or `maccatalyst`; and
+  `deployment`,
   the oldest version of the platform the program runs on, by default the runtime's baseline
   (`ApplePlatform::baseline`, macOS 15 and iOS 18): a call newer than it runs inside `if
   #available`, which its token proves, and a detection it covers is `Some` without asking
@@ -450,7 +459,7 @@ code in the parity suite and the vanilla playground.
   `NotificationTarget`), a UIKit app's delegates (`Application.swift`: `runApplication`), and
   views told apart by ids (`Keyed.swift`: `Keyed`, nil where two share one) and one of two
   (`Either.swift`), and Rust's futures on the main actor (`Tasks.swift`: `awaiting`, the future of
-  what Swift awaits, which its first poll starts as a task; `spawnLocal`, which polls one on the
+  what Swift awaits, which its first poll starts as a task and any thread may poll; `spawnLocal`, which polls one on the
   main run loop; `completed`, which a task polls one in; and `Entries`, which the conformance
   runner drives an async entry with, turning the main run loop between polls) and a view that runs
   one while it is shown (`Tasked.swift`), and one of AppKit's or UIKit's hosted in SwiftUI's
@@ -480,6 +489,7 @@ code in the parity suite and the vanilla playground.
   sorts, selection, `BinaryHeap` and B-tree (`slice/sort/`, `collections/`) are ports of Rust's,
   held to the same oracles as `mirror/typescript`'s, the B-tree's drops made with the glue a
   collection is made with (`EntryDrops`); its `Future` (`future/`) steps its body once per poll,
+  and is poisoned once its body panics, as Rust's coroutine is,
   and its `Poll`, `Waker` and `Context` are Rust's (`task/`); its `Rc` (`rc/`) is an object over
   an allocation that counts its strong and weak references, and `Cell` and `RefCell` (`cell/`)
   objects, a `RefCell`'s borrows counted by the guards it gives, `Ref` and `RefMut`, which read
@@ -702,7 +712,8 @@ code in the parity suite and the vanilla playground.
   fixture modules share, and its `rydshift.toml` come with them, its dependencies at a path
   are named from where the suite is, and the workspace's profiles are its own.
   `apple/` (`fixtures_apple`) calls Apple's bindings, over what Foundation does on every platform,
-  and runs on the main actor: those `rydshift::apple::foundation` generates, and what it calls of
+  whose code that calls a binding of the main actor's runs there: those
+  `rydshift::apple::foundation` generates, and what it calls of
   Foundation's data types, which the generator leaves out, bound by hand in its `bound` module;
   its `counts` module binds a count as a `usize` by hand, which the generator never does. `appkit/`
   (`fixtures_appkit`) calls AppKit's, on macOS alone. `swiftui/` (`fixtures_swiftui`) makes

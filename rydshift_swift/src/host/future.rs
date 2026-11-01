@@ -91,12 +91,13 @@ impl Lowering<'_, '_> {
 
     /// The Rust future `value`, of `ty`, as the runtime's future of what it gives: a future of an
     /// async body or of what Swift awaits is one already, and one of the crate's is polled through
-    /// the witness of its `Future` among `proofs`, and dropped once it is ready.
+    /// the witness of its `Future` among `proofs`, and dropped as what polls it drops it.
     pub(crate) fn future_argument(
         &mut self,
         value: Expression,
         ty: &Type,
         proofs: &[Proof],
+        polled_by: PolledBy,
         span: SpanId,
     ) -> Option<Expression> {
         if runtime_future_output(ty).is_some() {
@@ -112,7 +113,10 @@ impl Lowering<'_, '_> {
         };
         Some(
             Expression::TypeName(Runtime::Future.ty(Vec::new()))
-                .member("polling")
+                .member(match polled_by {
+                    PolledBy::Platform => "polling",
+                    PolledBy::Boxed => "boxing",
+                })
                 .call_with(vec![
                     Argument {
                         label: None,
@@ -126,4 +130,13 @@ impl Lowering<'_, '_> {
                 ]),
         )
     }
+}
+
+/// What polls the runtime's future of a future of the crate's.
+#[derive(Clone, Copy)]
+pub(crate) enum PolledBy {
+    /// The platform, as an executor, which drops it once it is ready or as a poll panics.
+    Platform,
+    /// A `Box<dyn Future>`, which polls it whatever it gave and drops it with the box.
+    Boxed,
 }

@@ -6,6 +6,7 @@ pub(crate) mod consts;
 mod defaults;
 mod impls;
 mod inherent;
+mod isolated;
 mod lent;
 pub(crate) mod objects;
 mod standard;
@@ -238,7 +239,10 @@ impl<'ir> SwiftCodegen<'ir> {
             | Member::TraitDefault(_) => Vec::new(),
         };
         let outer_consts = self.consts.replace(consts);
+        let main_actor = self.context.main_actor.runs_on_main(function.symbol);
+        let outer_main_actor = self.on_main_actor.replace(main_actor);
         let declared = self.declared_function(function, member);
+        self.on_main_actor.set(outer_main_actor);
         self.erased.replace(previous);
         self.bounds.replace(outer);
         self.dropping.replace(dropping);
@@ -246,7 +250,16 @@ impl<'ir> SwiftCodegen<'ir> {
         self.layouts.replace(outer_layouts);
         self.held_glues.replace(outer_glues);
         self.consts.replace(outer_consts);
-        declared
+        // A member of a witness runs where the witness conforms, which says so for all of them.
+        match member {
+            Member::TraitImpl { .. } => declared,
+            Member::Module
+            | Member::Inherent(_)
+            | Member::Platform(_)
+            | Member::TraitDefault(_) => {
+                declared.map(|declared| self.isolated(function.symbol, declared))
+            }
+        }
     }
 
     fn declared_function(

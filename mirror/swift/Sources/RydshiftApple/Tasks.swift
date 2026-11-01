@@ -6,42 +6,70 @@ import RydshiftMirror
 
 /// A future of what `operation` gives once Swift has awaited it: the first poll starts it as a task
 /// of the main actor's, which wakes the latest poll's waker once it has given, and a drop of the
-/// future before then cancels the task.
-@MainActor
+/// future before then cancels the task. Any thread may poll it and drop it.
 public func awaiting<Output>(
     _ operation: @escaping @MainActor () async throws(Panic) -> Output
 ) -> RydshiftMirror.Future<Output> {
     let awaited = Awaited<Output>()
     return RydshiftMirror.Future({ (resumed: Resumption) throws(Panic) -> Poll<Output> in
         guard case .polled(let context) = resumed else {
-            awaited.task?.cancel()
+            awaited.cancel()
             return .pending
         }
-        if let given = awaited.given {
-            return .ready(try given.get())
-        }
-        awaited.waker = context.waker
-        if awaited.task == nil {
-            awaited.task = Task { @MainActor in
-                do throws(Panic) {
-                    awaited.given = .success(try await operation())
-                } catch let panic {
-                    awaited.given = .failure(panic)
-                }
-                awaited.waker?.wake()
-            }
-        }
-        return .pending
+        return try awaited.polled(context.waker, operation)
     })
 }
 
 /// What an awaited operation's future holds: the task that awaits it, what it gave, and the waker
-/// of the latest poll.
-@MainActor
-private final class Awaited<Output> {
-    var task: Task<Void, Never>?
-    var given: Result<Output, Panic>?
-    var waker: Waker?
+/// of the latest poll, under a lock, as the task gives on the main actor and any thread may poll.
+private final class Awaited<Output>: @unchecked Sendable {
+    private let lock = NSLock()
+    private var task: Task<Void, Never>?
+    private var given: Result<Output, Panic>?
+    private var waker: Waker?
+
+    /// What a poll with `waker` gives: what the operation gave, once it has, after starting it on
+    /// the first poll.
+    func polled(
+        _ waker: Waker, _ operation: @escaping @MainActor () async throws(Panic) -> Output
+    ) throws(Panic) -> Poll<Output> {
+        lock.lock()
+        if let given {
+            lock.unlock()
+            return .ready(try given.get())
+        }
+        self.waker = waker
+        if task == nil {
+            task = Task { @MainActor in
+                let outcome: Result<Output, Panic>
+                do throws(Panic) {
+                    outcome = .success(try await operation())
+                } catch let panic {
+                    outcome = .failure(panic)
+                }
+                self.finish(outcome)
+            }
+        }
+        lock.unlock()
+        return .pending
+    }
+
+    /// Keeps what the operation gave, and wakes the latest poll's waker.
+    private func finish(_ outcome: Result<Output, Panic>) {
+        lock.lock()
+        given = outcome
+        let woken = waker
+        lock.unlock()
+        woken?.wake()
+    }
+
+    /// Cancels the task, where it was started.
+    func cancel() {
+        lock.lock()
+        let started = task
+        lock.unlock()
+        started?.cancel()
+    }
 }
 
 /// `spawn_local`: polls `future` on the main run loop until it is ready, each wake of its waker

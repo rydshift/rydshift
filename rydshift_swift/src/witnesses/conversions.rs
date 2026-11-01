@@ -4,6 +4,7 @@
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::item::Impl;
+use rydshift_ir::std_item::non_zero::{held_integer, integer_of};
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -328,10 +329,11 @@ impl SwiftCodegen<'_> {
     }
 
     /// The witness of the standard library's `From` that `proof` selects: a value as itself, or
-    /// one primitive as another that holds each of its values.
+    /// one primitive as another that holds each of its values. A `NonZero` is the integer it
+    /// holds, and its `From`s the integers'.
     fn witness_from(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
-        let target = &proof.trait_ref.self_ty;
-        let source = self.library_argument(proof, span)?;
+        let target = integer_of(&proof.trait_ref.self_ty);
+        let source = integer_of(self.library_argument(proof, span)?);
         if source == target {
             return Some(runtime_type(
                 Runtime::Reflexive,
@@ -405,6 +407,20 @@ impl SwiftCodegen<'_> {
             self.library_argument(proof, span)?,
             &proof.trait_ref.self_ty,
         );
+        // A `NonZero` is made of its integer where it is not zero, and of a `NonZero` of another
+        // as the integers convert.
+        if let Some(held @ Type::Int(int)) = held_integer(pair.1)
+            && pair.0 == held
+        {
+            return Some(
+                runtime_type(Runtime::Integer, vec![integer(*int)])
+                    .member("NonZeroTryFrom", Vec::new()),
+            );
+        }
+        let pair = match (held_integer(pair.0), held_integer(pair.1)) {
+            (Some(from), Some(to)) => (from, to),
+            (Some(_) | None, Some(_) | None) => pair,
+        };
         Some(if let (Type::Int(from), Type::Int(to)) = pair {
             runtime_type(Runtime::IntegerTryFrom, vec![integer(*from), integer(*to)])
         } else if let (Type::Int(IntType::U32), Type::Char) = pair {
@@ -439,6 +455,13 @@ impl SwiftCodegen<'_> {
     /// The witness of the standard library's `FromStr` of `ty`, which parses as `str::parse`
     /// does.
     fn witness_from_str(&self, ty: &Type, span: SpanId) -> Option<SwiftType> {
+        // A `NonZero` parses as its integer, and refuses a zero.
+        if let Some(Type::Int(int)) = held_integer(ty) {
+            return Some(
+                runtime_type(Runtime::Integer, vec![integer(*int)])
+                    .member("NonZeroFromStr", Vec::new()),
+            );
+        }
         let namespace = match ty {
             Type::Int(int) => runtime_type(Runtime::Integer, vec![integer(*int)]),
             Type::Float(float_type) => runtime_type(Runtime::Floating, vec![float(*float_type)]),

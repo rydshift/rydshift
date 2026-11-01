@@ -260,6 +260,11 @@ public final class ByRef<Item>: Iter<Item> {
         self.source = source
     }
 
+    /// What its defaults pass over is dropped as the iterator it borrows drops its items.
+    override func discard(_ item: Item) throws(Panic) {
+        try source.discard(item)
+    }
+
     override public func next() throws(Panic) -> Item? { try source.next() }
     override public func nextBack() throws(Panic) -> Item? { try source.nextBack() }
     override public func sizeHint() throws(Panic) -> SizeHint { try source.sizeHint() }
@@ -299,107 +304,5 @@ public final class ByRef<Item>: Iter<Item> {
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         try source.tryRfold(initial, folder)
-    }
-}
-
-/// `Iterator` of `Value`: an impl of the program's, whose methods take the iterator through a
-/// `&mut`, as Rust's do. A method the impl writes is its own, and any other Rust's default.
-public protocol IteratorWitness {
-    associatedtype Value
-    associatedtype Item
-    static func next(_ iterator: MutRef<Value>) throws(Panic) -> Item?
-    static func sizeHint(_ iterator: Value) throws(Panic) -> SizeHint
-    static func nth(_ iterator: MutRef<Value>, _ index: Swift.UInt) throws(Panic) -> Item?
-    static func count(_ iterator: Value) throws(Panic) -> Swift.UInt
-    static func last(_ iterator: Value) throws(Panic) -> Item?
-}
-
-extension IteratorWitness {
-    public static func sizeHint(_ iterator: Value) throws(Panic) -> SizeHint {
-        (0, nil)
-    }
-
-    public static func nth(_ iterator: MutRef<Value>, _ index: Swift.UInt) throws(Panic) -> Item? {
-        var skipped: Swift.UInt = 0
-        while skipped < index {
-            guard try next(iterator) != nil else { return nil }
-            skipped += 1
-        }
-        return try next(iterator)
-    }
-
-    public static func count(_ iterator: Value) throws(Panic) -> Swift.UInt {
-        var held = iterator
-        let place = MutRef(get: { held }, set: { written in held = written })
-        var counted: Swift.UInt = 0
-        while try next(place) != nil { counted = try Integer<Swift.UInt>.add(counted, 1) }
-        return counted
-    }
-
-    public static func last(_ iterator: Value) throws(Panic) -> Item? {
-        var held = iterator
-        let place = MutRef(get: { held }, set: { written in held = written })
-        var last: Item? = nil
-        while let item = try next(place) { last = item }
-        return last
-    }
-}
-
-/// An iterator of the program's, stepped by its impl, as the standard library's adapters hold
-/// one.
-public final class Stepped<Witness: IteratorWitness>: Iter<Witness.Item> {
-    var iterator: Witness.Value
-
-    public init(_ iterator: Witness.Value) {
-        self.iterator = iterator
-    }
-
-    var place: MutRef<Witness.Value> {
-        MutRef(get: { self.iterator }, set: { written in self.iterator = written })
-    }
-
-    override public func next() throws(Panic) -> Witness.Item? { try Witness.next(place) }
-    override public func sizeHint() throws(Panic) -> SizeHint { try Witness.sizeHint(iterator) }
-    override public func nth(_ index: Swift.UInt) throws(Panic) -> Witness.Item? { try Witness.nth(place, index) }
-    override public func count() throws(Panic) -> Swift.UInt { try Witness.count(iterator) }
-    override public func last() throws(Panic) -> Witness.Item? { try Witness.last(iterator) }
-}
-
-/// An iterator of the program's behind a `&mut`, stepped in the place it borrows, as Rust's
-/// `impl Iterator for &mut I` forwards to it.
-public final class Borrowed<Witness: IteratorWitness>: Iter<Witness.Item> {
-    let place: MutRef<Witness.Value>
-
-    public init(_ place: MutRef<Witness.Value>) {
-        self.place = place
-    }
-
-    override public func next() throws(Panic) -> Witness.Item? { try Witness.next(place) }
-    override public func sizeHint() throws(Panic) -> SizeHint { try Witness.sizeHint(place.value) }
-    override public func nth(_ index: Swift.UInt) throws(Panic) -> Witness.Item? { try Witness.nth(place, index) }
-}
-
-/// What a standard iterator is to a bound by `Iterator`: the iterator, stepped by its own methods.
-public enum Iterating<Item>: IteratorWitness {
-    public typealias Value = Iter<Item>
-
-    public static func next(_ iterator: MutRef<Iter<Item>>) throws(Panic) -> Item? {
-        try iterator.value.next()
-    }
-
-    public static func sizeHint(_ iterator: Iter<Item>) throws(Panic) -> SizeHint {
-        try iterator.sizeHint()
-    }
-
-    public static func nth(_ iterator: MutRef<Iter<Item>>, _ index: Swift.UInt) throws(Panic) -> Item? {
-        try iterator.value.nth(index)
-    }
-
-    public static func count(_ iterator: Iter<Item>) throws(Panic) -> Swift.UInt {
-        try iterator.count()
-    }
-
-    public static func last(_ iterator: Iter<Item>) throws(Panic) -> Item? {
-        try iterator.last()
     }
 }

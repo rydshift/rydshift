@@ -1,0 +1,191 @@
+//! Rust's defaults of `Iterator` drop each item they pass over, and `count` and `last` the
+//! iterator they take: of an iterator of the crate's, called on it or through a bound, of one
+//! whose impl counts without stepping, and of the standard library's handed to generic code.
+
+struct Loud(u32);
+
+impl Drop for Loud {
+    fn drop(&mut self) {
+        println!("drop loud {}", self.0);
+    }
+}
+
+/// Gives a `Loud` of each number from one to `end`.
+struct Louds {
+    given: u32,
+    end: u32,
+}
+
+impl Louds {
+    fn new(end: u32) -> Louds {
+        Louds { given: 0, end }
+    }
+}
+
+impl Iterator for Louds {
+    type Item = Loud;
+
+    fn next(&mut self) -> Option<Loud> {
+        if self.given == self.end {
+            return None;
+        }
+        self.given += 1;
+        Some(Loud(self.given))
+    }
+}
+
+impl Drop for Louds {
+    fn drop(&mut self) {
+        println!("drop louds at {}", self.given);
+    }
+}
+
+/// Counts what it has left without stepping.
+struct Tally {
+    left: usize,
+}
+
+impl Iterator for Tally {
+    type Item = Loud;
+
+    fn next(&mut self) -> Option<Loud> {
+        if self.left == 0 {
+            return None;
+        }
+        self.left -= 1;
+        Some(Loud(70))
+    }
+
+    fn count(self) -> usize {
+        println!("tally counts {}", self.left);
+        self.left
+    }
+}
+
+impl Drop for Tally {
+    fn drop(&mut self) {
+        println!("drop tally at {}", self.left);
+    }
+}
+
+/// An item whose drop panics where it holds 2.
+struct Fragile(u32);
+
+impl Drop for Fragile {
+    fn drop(&mut self) {
+        println!("drop fragile {}", self.0);
+        if self.0 == 2 {
+            panic!("fragile 2 broke");
+        }
+    }
+}
+
+/// Gives a `Fragile` of each number from one to four.
+struct Fragiles {
+    given: u32,
+}
+
+impl Iterator for Fragiles {
+    type Item = Fragile;
+
+    fn next(&mut self) -> Option<Fragile> {
+        if self.given == 4 {
+            return None;
+        }
+        self.given += 1;
+        Some(Fragile(self.given))
+    }
+}
+
+impl Drop for Fragiles {
+    fn drop(&mut self) {
+        println!("drop fragiles at {}", self.given);
+    }
+}
+
+fn counted<I: Iterator>(items: I) -> usize {
+    items.count()
+}
+
+fn lasted<I: Iterator>(items: I) -> Option<I::Item> {
+    items.last()
+}
+
+fn nth_of<I: Iterator>(mut items: I, index: usize) -> Option<I::Item> {
+    let found = items.nth(index);
+    println!("nth taken");
+    found
+}
+
+fn counted_all<J: IntoIterator>(items: J) -> usize {
+    items.into_iter().count()
+}
+
+fn lasted_all<J: IntoIterator>(items: J) -> Option<J::Item> {
+    items.into_iter().last()
+}
+
+/// What `loud` holds, or 0 where there is none.
+fn held(loud: Option<&Loud>) -> u32 {
+    loud.map_or(0, |loud| loud.0)
+}
+
+pub fn main() {
+    println!("generic count");
+    println!("counted {}", counted(Louds::new(3)));
+    println!("generic last");
+    let last = lasted(Louds::new(3));
+    println!("last {}", held(last.as_ref()));
+    drop(last);
+    println!("generic nth");
+    let found = nth_of(Louds::new(4), 2);
+    println!("nth {}", held(found.as_ref()));
+    drop(found);
+    let missing = nth_of(Louds::new(2), 5);
+    println!("nth {}", held(missing.as_ref()));
+
+    println!("direct count");
+    println!("counted {}", Louds::new(3).count());
+    println!("direct last");
+    let last = Louds::new(3).last();
+    println!("last {}", held(last.as_ref()));
+    drop(last);
+    println!("direct nth");
+    let mut louds = Louds::new(5);
+    let found = louds.nth(1);
+    println!("nth {}", held(found.as_ref()));
+    drop(found);
+    let next = louds.next();
+    println!("next {}", held(next.as_ref()));
+    drop(next);
+    drop(louds);
+
+    println!("own count");
+    println!("counted {}", Tally { left: 2 }.count());
+    println!("counted {}", counted(Tally { left: 3 }));
+
+    println!("standard iterators");
+    println!("counted {}", counted(vec![Loud(11), Loud(12)].into_iter()));
+    println!("counted {}", counted_all(vec![Loud(13), Loud(14)]));
+    let last = lasted(vec![Loud(15), Loud(16)].into_iter());
+    println!("last {}", held(last.as_ref()));
+    drop(last);
+    let last = lasted_all(vec![Loud(17), Loud(18)]);
+    println!("last {}", held(last.as_ref()));
+    drop(last);
+    println!("counted {}", counted(Some(Loud(19)).into_iter()));
+    let last = lasted(Some(Loud(20)).into_iter());
+    println!("last {}", held(last.as_ref()));
+    drop(last);
+    println!("done");
+}
+
+pub fn panic_case_item_drop_in_generic_count() {
+    println!("counted {}", counted(Fragiles { given: 0 }));
+}
+
+pub fn panic_case_item_drop_in_nth() {
+    let mut fragiles = Fragiles { given: 0 };
+    let found = fragiles.nth(3);
+    println!("found {}", found.map_or(0, |fragile| fragile.0));
+}

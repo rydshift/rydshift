@@ -12,6 +12,7 @@ use rydshift_ir::types::Type;
 
 use super::APPLE;
 use super::conversion::callback_signature;
+use super::future::PolledBy;
 use crate::body::Lowering;
 use crate::runtime::panic_type;
 use crate::swift::{Argument, Expression, Statement, Type as SwiftType};
@@ -85,7 +86,7 @@ impl<'ir> Lowering<'ir, '_> {
         let (platform_output, given_value) = match output.as_ref() {
             Conversion::Future => (
                 self.future_type(given, proofs, span)?,
-                self.future_argument(given_rust, given, proofs, span)?,
+                self.future_argument(given_rust, given, proofs, PolledBy::Platform, span)?,
             ),
             conversion @ (Conversion::Same
             | Conversion::Unit

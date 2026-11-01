@@ -9,7 +9,7 @@ mod call;
 mod callback;
 mod conversion;
 mod direct;
-mod future;
+pub(crate) mod future;
 mod requirement;
 
 pub(crate) use adapter::ADAPT;

@@ -4,6 +4,7 @@
 use convert_case::{Case, Casing};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::non_zero::{held_integer, integer_of};
 use rydshift_ir::std_item::num::{NumFunction, NumMethod, Numeric};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
@@ -87,6 +88,10 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let pair = (source.peel_references(), target.peel_references());
+        // A `NonZero` is the integer it holds, and each `From` of or to one the integers'.
+        if held_integer(pair.0).is_some() || held_integer(pair.1).is_some() {
+            return self.converted(value, integer_of(pair.0), integer_of(pair.1), span);
+        }
         if let (Type::Str | Type::Std(StdType::String, _), Type::Std(StdType::String, _)) = pair {
             return Some(self.owned_text(value, Some(source)));
         }
@@ -144,6 +149,20 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let pair = (source.peel_references(), target.peel_references());
+        // A `NonZero` is made of its integer where it is not zero, and of a `NonZero` of another
+        // as the integers convert, since a value that converts is the same value.
+        if let Some(held @ Type::Int(int)) = held_integer(pair.1)
+            && pair.0 == held
+        {
+            return Some(
+                SwiftExpression::TypeName(Runtime::Integer.ty(vec![integer(*int)]))
+                    .member("nonZeroTryFrom")
+                    .call(vec![value]),
+            );
+        }
+        if let (Some(from), Some(to)) = (held_integer(pair.0), held_integer(pair.1)) {
+            return self.try_converted(value, from, to, span);
+        }
         let namespace = if let (Type::Int(_), Type::Int(int)) = pair {
             Runtime::Integer.ty(vec![integer(*int)])
         } else if let (Type::Int(IntType::U32), Type::Char) = pair {
@@ -171,6 +190,14 @@ impl Lowering<'_, '_> {
         target: Option<&Type>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
+        // A `NonZero` is parsed as its integer is, and refuses a zero.
+        if let Some(Type::Int(int)) = target.and_then(held_integer) {
+            return Some(
+                SwiftExpression::TypeName(Runtime::Integer.ty(vec![integer(*int)]))
+                    .member("nonZeroFromStr")
+                    .call(vec![text]),
+            );
+        }
         let parser = match target {
             Some(Type::Int(int)) => Runtime::Integer.ty(vec![integer(*int)]),
             Some(Type::Float(float_type)) => Runtime::Floating.ty(vec![float(*float_type)]),

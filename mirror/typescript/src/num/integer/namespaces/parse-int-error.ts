@@ -2,4 +2,5 @@
 export {
 	DisplayParseIntError as Display,
 	DebugParseIntError as Debug,
+	refusingZero,
 } from "../errors.ts";

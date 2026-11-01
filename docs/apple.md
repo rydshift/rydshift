@@ -195,7 +195,7 @@ may call the adapter again while a method runs, then its proofs, then the argume
 labels. Only the platform calls a requirement an impl leaves out, so Rust calls one only where
 the impl that writes it is known; a call through a bound, or of one the impl does not write, is an
 error. An impl of the trait is of one type of the crate's and not generic, since an adapter is one
-class, and an adapter is the main actor's, which the build's `isolation` must be.
+class, and an adapter is the main actor's, and so is the impl's witness.
 
 ### Swift's protocols, and what only the platform knows
 
@@ -291,8 +291,8 @@ What Swift awaits is a Rust future, `rydshift::apple::task::Pending<T>`, a struc
 the runtime's future of what the operation gives, which `RydshiftApple`'s `awaiting` makes. Its
 first poll starts the call as a task of the main actor's, which converts what the call gives and
 wakes the waker of the latest poll; a drop before then cancels the task, and a future never polled
-never starts it. Its `Future` is the platform's own, so nothing of the impl is translated. A build
-with one is `isolation = "main-actor"`, and its closures are called later, on the main thread.
+never starts it. Its `Future` is the platform's own, so nothing of the impl is translated, and any
+thread may poll it; its closures are called later, on the main thread.
 
 `spawn_local(main, future)` polls a future on the main run loop once the loop comes to it, again
 each time its waker wakes, and drops it once it is ready, as an executor drops what it ran. A
@@ -327,13 +327,15 @@ build's platform never has is an error where it is called.
 
 ## Isolation in generated code
 
-AppKit, UIKit and SwiftUI run on the main thread, and Swift 6 holds code to that. The Swift
-back end refuses threads, so a translated program has one thread, and on an Apple platform
-that thread is main. The back end's `isolation` decision, `nonisolated` by default or
-`main-actor`, says so: under `main-actor` every type, extension and static it writes is the main
-actor's, and a witness of a trait impl is an isolated conformance (`@MainActor DebugWitness`,
-SE-0470), which the runtime's nonisolated generic functions take as they take any other. A
-binding of the main actor in a build that is not is an error where it is called.
+AppKit, UIKit and SwiftUI run on the main thread, and Swift 6 holds code to that. What runs on
+the main actor is decided per item (`rydshift_ir`'s `host/swift/isolation/`): an item is the main
+actor's where it takes or holds a value bound to the main thread, calls a binding of the main
+actor's or one Swift awaits, names such an item, or uses an isolated conformance. A witness of
+such a trait impl is an isolated conformance (`@MainActor DebugWitness`, SE-0470), which the
+runtime's nonisolated generic functions take as they take any other. Everything else runs on any
+thread, so a thread code of the main actor's starts calls it, and a thread's closure keeps the
+isolation of the code it is written in: Rust's `Send` keeps anything bound to the main thread out
+of it.
 
 Rust has no actors, so which code may touch a main-actor binding is a value: `MainThread`, a
 platform type no native code has. `MainThread::detect()` is `Thread.isMainThread`, and the

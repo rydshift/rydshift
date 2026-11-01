@@ -38,10 +38,8 @@ fn description() -> Description {
             .map(|platform| Strategy {
                 package: "fixtures_apple".to_owned(),
                 suffix: platform.to_owned(),
-                // The package's own settings, for another platform.
-                settings: format!(
-                    "[translation]\nisolation = \"main-actor\"\nplatform = \"{platform}\"\n"
-                ),
+                // The package, for another platform.
+                settings: format!("[translation]\nplatform = \"{platform}\"\n"),
                 options: vec![format!("{}{platform}", platform::PLATFORM)],
                 run: StrategyRun::Check,
             })
@@ -49,17 +47,8 @@ fn description() -> Description {
             .chain([Strategy {
                 package: "fixtures_apple".to_owned(),
                 suffix: "deployment".to_owned(),
-                settings: "[translation]\nisolation = \"main-actor\"\ndeployment = \"26.0\"\n"
-                    .to_owned(),
+                settings: "[translation]\ndeployment = \"26.0\"\n".to_owned(),
                 options: vec![format!("{}26.0", platform::DEPLOYMENT)],
-                run: StrategyRun::Run,
-            }])
-            // Every program an app on the main actor runs is written as one of the main actor.
-            .chain([Strategy {
-                package: "fixtures".to_owned(),
-                suffix: "main-actor".to_owned(),
-                settings: "[translation]\nisolation = \"main-actor\"\n".to_owned(),
-                options: Vec::new(),
                 run: StrategyRun::Run,
             }])
             .collect(),

@@ -25,9 +25,15 @@ private final class OwnedDrops {
 }
 
 /// An iterator of the program's: it counts down from its value to zero.
-private enum CountingDown: IteratorWitness {
+private enum CountingDown: IteratorImplWitness {
     typealias Value = Int32
     typealias Item = Int32
+
+    /// What each `count` took and dropped of the countdowns it stepped.
+    nonisolated(unsafe) static var taken: [Int32] = []
+
+    static func _dropItem(_ item: Int32) throws(Panic) {}
+    static func _dropValue(_ iterator: Int32) throws(Panic) { taken.append(iterator) }
 
     static func next(_ iterator: MutRef<Int32>) throws(Panic) -> Int32? {
         guard iterator.value > 0 else { return nil }
@@ -83,8 +89,9 @@ private enum CountingDown: IteratorWitness {
                 drops.log.append("folded at \(left)")
             }
         }, .many)
+    CountingDown.taken = []
     #expect(try folded.count() == 3)
-    #expect(drops.log.suffix(2) == ["folded at 0", "folded at 0"])
+    #expect(CountingDown.taken == [0, 0])
 }
 
 @Test func aScanIsClonedWithTheStateItHolds() throws {

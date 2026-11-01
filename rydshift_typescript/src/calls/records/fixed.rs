@@ -26,11 +26,11 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.phantom_record(member);
         }
         // A `NonZero` has the records of the integer it holds but for its parse, which refuses
-        // a zero, and which the runtime has none of.
+        // a zero.
         if member == TraitRecordMember::FromStr
             && matches!(ty.peel_references(), Type::Std(StdType::NonZero, _))
         {
-            return None;
+            return self.non_zero_from_str_record(ty);
         }
         if member == TraitRecordMember::Future
             && let Type::Std(StdType::Future, arguments) = ty.peel_references()

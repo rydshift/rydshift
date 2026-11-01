@@ -10,19 +10,13 @@ pub use print::print_file;
 pub struct File {
     pub imports: Vec<String>,
     pub declarations: Vec<Declaration>,
-    pub isolation: Isolation,
-}
-
-/// Where what a file declares runs: anywhere, or on the main actor, where each type and
-/// extension says so and each conformance of a witness is isolated to it.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum Isolation {
-    Nonisolated,
-    MainActor,
 }
 
 pub enum Declaration {
     Function(Function),
+    /// A declaration of the main actor's: what it declares runs there, a local function in it
+    /// too, and a witness's conformances are isolated to it.
+    MainActor(Box<Declaration>),
     /// The program's entry, `@main`, a caseless enum of the function `main`.
     Entry(Function),
     /// A caseless enum that holds what is declared in it: a Rust module.
@@ -71,8 +65,7 @@ pub enum Declaration {
         body: Vec<Statement>,
     },
     /// A static property of a namespace, made of `value` the first time it is read, and read and
-    /// written by any thread: Rust holds a static to `Sync` and a `static mut` to `unsafe`. On the
-    /// main actor it is the main actor's.
+    /// written by any thread: Rust holds a static to `Sync` and a `static mut` to `unsafe`.
     Static {
         name: String,
         ty: Type,
@@ -93,7 +86,8 @@ pub enum Declaration {
         name: String,
         ty: Type,
     },
-    /// A final class of Objective-C's, `superclass`'s, that conforms to `conforms`: an adapter.
+    /// A final class of Objective-C's, `superclass`'s, that conforms to `conforms`: an adapter,
+    /// which is the main actor's.
     Class {
         name: String,
         superclass: Type,

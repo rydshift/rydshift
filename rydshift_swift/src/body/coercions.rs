@@ -10,6 +10,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Captures, Type};
 
 use super::Lowering;
+use crate::host::future::PolledBy;
 use crate::items::objects::object_behind;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
@@ -167,6 +168,7 @@ impl<'ir> Lowering<'ir, '_> {
             value.member("value"),
             future,
             std::slice::from_ref(proof),
+            PolledBy::Boxed,
             span,
         )?;
         Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(vec![polled]))

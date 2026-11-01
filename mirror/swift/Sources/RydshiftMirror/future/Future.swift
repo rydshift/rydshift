@@ -17,70 +17,111 @@ public enum Resumption {
     }
 }
 
+/// What Rust's async bodies, of an `async fn`, a block or a closure alike, panic with where they
+/// are polled after they gave their output, and after they panicked.
+private let asyncResumedAfterCompletion = Array("`async fn` resumed after completion".utf8)
+private let asyncResumedAfterPanicking = Array("`async fn` resumed after panicking".utf8)
+
 public final class Future<Output> {
+    /// Where a future is: not yet polled, polled and not ended, ended, after which a poll panics
+    /// with the message it holds and its drop drops nothing, or dropped.
+    private enum Stage {
+        case unstarted
+        case started
+        case ended(Ended)
+        case dropped
+    }
+
+    /// What a poll of a future that has ended panics with: its message and Rust's payload of it.
+    private struct Ended {
+        let message: [UInt8]
+        let payload: PanicPayload
+    }
+
     private let body: (Resumption) throws(Panic) -> Poll<Output>
     private let dropUnstarted: (() throws(Panic) -> Void)?
-    /// What a poll after the future was ready panics with.
-    private let exhausted: [UInt8]
-    private var started = false
-    private var finished = false
+    /// What a poll after the body gave its output panics with, and one after the body panicked;
+    /// where there is none, the future goes on, and the next poll runs the body again.
+    private let afterCompletion: Ended?
+    private let afterPanic: Ended?
+    private var stage = Stage.unstarted
 
-    /// A future of `body`. A body that took values by move drops them itself once it runs;
-    /// `dropUnstarted` drops them for a future dropped before its first poll.
-    public init(
+    private init(
         _ body: @escaping (Resumption) throws(Panic) -> Poll<Output>,
-        dropUnstarted: (() throws(Panic) -> Void)? = nil
+        dropUnstarted: (() throws(Panic) -> Void)?,
+        afterCompletion: Ended?,
+        afterPanic: Ended?
     ) {
         self.body = body
         self.dropUnstarted = dropUnstarted
-        self.exhausted = Array("`async fn` resumed after completion".utf8)
+        self.afterCompletion = afterCompletion
+        self.afterPanic = afterPanic
+    }
+
+    /// A future of `body`. A body that took values by move drops them itself once it runs;
+    /// `dropUnstarted` drops them for a future dropped before its first poll. Once it has ended, by
+    /// giving its output or by panicking, a poll panics as one of an `async fn` after completion.
+    public convenience init(
+        _ body: @escaping (Resumption) throws(Panic) -> Poll<Output>,
+        dropUnstarted: (() throws(Panic) -> Void)? = nil
+    ) {
+        let completed = Ended(message: asyncResumedAfterCompletion, payload: .literal)
+        self.init(body, dropUnstarted: dropUnstarted, afterCompletion: completed, afterPanic: completed)
     }
 
     /// A future of an async body, stepped by `step`, which the body's suspensions replace:
     /// `owned`, what the body took by move, is dropped once the body ends, however it ends, and
-    /// for a future dropped before its first poll.
+    /// for a future dropped before its first poll. A body that panicked has unwound and is
+    /// poisoned, as Rust's coroutine is: a poll after it panics, and its drop drops nothing.
     public static func stepping(
         owned: @escaping () throws(Panic) -> Void,
         _ step: @escaping (Resumption) throws(Panic) -> StepEnd<Output>
     ) -> Future<Output> {
-        Future({ (resumed: Resumption) throws(Panic) -> Poll<Output> in
-            let flow: StepEnd<Output>
-            do throws(Panic) {
-                flow = try step(resumed)
-            } catch let panic {
-                throw Panics.unwound(panic, owned)
-            }
-            switch flow {
-            case .ready(let value):
-                try owned()
-                return .ready(value)
-            case .pending:
-                return .pending
-            case .fell, .again:
-                try Panics.raise("internal error: an async body ended a step within a part of it")
-            }
-        }, dropUnstarted: owned)
+        Future(
+            { (resumed: Resumption) throws(Panic) -> Poll<Output> in
+                let flow: StepEnd<Output>
+                do throws(Panic) {
+                    flow = try step(resumed)
+                } catch let panic {
+                    throw Panics.unwound(panic, owned)
+                }
+                switch flow {
+                case .ready(let value):
+                    try owned()
+                    return .ready(value)
+                case .pending:
+                    return .pending
+                case .fell, .again:
+                    try Panics.raise("internal error: an async body ended a step within a part of it")
+                }
+            },
+            dropUnstarted: owned,
+            afterCompletion: Ended(message: asyncResumedAfterCompletion, payload: .literal),
+            afterPanic: Ended(message: asyncResumedAfterPanicking, payload: .literal)
+        )
     }
 
-    private init(ready value: Output, dropping: ((Output) throws(Panic) -> Void)?) {
-        body = { _ throws(Panic) in .ready(value) }
+    /// `future::ready`: ready with `value` when first polled, which a later poll panics at, as
+    /// `Option::expect` does, with a `String`; dropped before then, it drops `value` by
+    /// `dropping`. Its poll cannot panic.
+    public static func ready(_ value: Output, dropping: ((Output) throws(Panic) -> Void)? = nil) -> Future<Output> {
+        let dropUnstarted: (() throws(Panic) -> Void)?
         if let dropping {
             dropUnstarted = { () throws(Panic) in try dropping(value) }
         } else {
             dropUnstarted = nil
         }
-        exhausted = Array("`Ready` polled after completion".utf8)
+        return Future(
+            { _ throws(Panic) in .ready(value) },
+            dropUnstarted: dropUnstarted,
+            afterCompletion: Ended(message: Array("`Ready` polled after completion".utf8), payload: .formatted),
+            afterPanic: nil
+        )
     }
 
-    /// `future::ready`: ready with `value` when first polled, which a later poll panics at;
-    /// dropped before then, it drops `value` by `dropping`.
-    public static func ready(_ value: Output, dropping: ((Output) throws(Panic) -> Void)? = nil) -> Future<Output> {
-        Future(ready: value, dropping: dropping)
-    }
-
-    /// A future of `value`, of the program's, whose `Future` is `witness`'s: each poll polls the
-    /// value, which `dropping` drops once it is ready, as an executor drops what it ran, or with
-    /// the future.
+    /// A future of `value`, of the program's, whose `Future` is `witness`'s, as an executor of the
+    /// platform's polls it: each poll polls the value, which `dropping` drops once it is ready or
+    /// as a poll panics, as the executor drops what it ran, or with the future.
     public static func polling<W: FutureWitness>(
         _ witness: W.Type,
         _ value: W.Value,
@@ -112,43 +153,75 @@ public final class Future<Output> {
         }, dropUnstarted: drop)
     }
 
+    /// A future of `value`, of the program's, whose `Future` is `witness`'s, as a `Box<dyn Future>`
+    /// holds it: each poll polls the value, whatever an earlier poll gave or panicked with, and
+    /// `dropping` drops it with the future.
+    public static func boxing<W: FutureWitness>(
+        _ witness: W.Type,
+        _ value: W.Value,
+        dropping: @escaping (W.Value) throws(Panic) -> Void
+    ) -> Future<Output> where W.Output == Output {
+        var held = value
+        let drop = { () throws(Panic) in try dropping(held) }
+        return Future(
+            { (resumed: Resumption) throws(Panic) -> Poll<Output> in
+                guard case .polled(let context) = resumed else {
+                    try drop()
+                    return .pending
+                }
+                return try W.poll(MutRef(get: { held }, set: { written in held = written }), context)
+            },
+            dropUnstarted: drop,
+            afterCompletion: nil,
+            afterPanic: nil
+        )
+    }
+
     /// `Future::poll`: the body stepped to where it next suspends, or to its end.
     public func poll(_ context: Context) throws(Panic) -> Poll<Output> {
-        if finished {
-            try Panics.raise(bytes: exhausted, .literal)
+        switch stage {
+        case .unstarted, .started:
+            break
+        case .ended(let ended):
+            try Panics.raise(bytes: ended.message, ended.payload)
+        case .dropped:
+            try Panics.raise("internal error: a future polled after it was dropped")
         }
-        started = true
+        stage = .started
         let polled: Poll<Output>
         do {
             polled = try body(.polled(context))
         } catch let panic {
             // A body that panicked has unwound: nothing of it is left to drop.
-            finished = true
+            if let afterPanic {
+                stage = .ended(afterPanic)
+            }
             throw panic
         }
-        if polled.isReady {
-            finished = true
+        if polled.isReady, let afterCompletion {
+            stage = .ended(afterCompletion)
         }
         return polled
     }
 
-    /// Drops the future. One that has finished holds nothing, one that never started drops what
-    /// it took, and one that is suspended unwinds from where it stopped, which drops what was
-    /// alive there: a destructor that panics there panics out of the drop.
+    /// Drops the future. One that has ended holds nothing, one that never started drops what it
+    /// took, and one that is started unwinds from where it stopped, which drops what was alive
+    /// there: a destructor that panics there panics out of the drop.
     public func drop() throws(Panic) {
-        if finished {
-            return
-        }
-        finished = true
-        if !started {
+        switch stage {
+        case .ended, .dropped:
+            stage = .dropped
+        case .unstarted:
+            stage = .dropped
             try dropUnstarted?()
-            return
-        }
-        do {
-            _ = try body(.dropped)
-        } catch let panic {
-            if !panic.dropped {
-                throw panic
+        case .started:
+            stage = .dropped
+            do {
+                _ = try body(.dropped)
+            } catch let panic {
+                if !panic.dropped {
+                    throw panic
+                }
             }
         }
     }

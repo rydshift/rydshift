@@ -3,7 +3,7 @@
 mod expressions;
 mod text;
 
-use super::{Catch, Declaration, Expression, File, Function, Isolation, Statement, Type};
+use super::{Catch, Declaration, Expression, File, Function, Statement, Type};
 use expressions::Position;
 pub use text::type_text;
 use text::{
@@ -16,7 +16,7 @@ pub fn print_file(file: &File) -> String {
     let mut printer = Printer {
         output: String::new(),
         depth: 0,
-        isolation: file.isolation,
+        main_actor: false,
     };
     for import in &file.imports {
         printer.line(&format!("import {import}"));
@@ -31,8 +31,12 @@ pub fn print_file(file: &File) -> String {
 struct Printer {
     output: String,
     depth: usize,
-    isolation: Isolation,
+    /// Whether what is being written is of a declaration of the main actor's.
+    main_actor: bool,
 }
+
+/// What a declaration of the main actor's is marked with.
+const MAIN_ACTOR: &str = "@MainActor ";
 
 impl Printer {
     fn line(&mut self, text: &str) {
@@ -51,23 +55,29 @@ impl Printer {
         self.depth = self.depth.saturating_sub(1);
     }
 
-    /// What a type or an extension is marked with: where its members run.
+    /// What a local function is marked with: where what declares it runs.
     fn isolated(&self) -> &'static str {
-        match self.isolation {
-            Isolation::Nonisolated => "",
-            Isolation::MainActor => "@MainActor ",
-        }
+        if self.main_actor { MAIN_ACTOR } else { "" }
     }
 
     fn declaration(&mut self, declaration: &Declaration) {
-        let isolated = self.isolated();
+        self.declared(declaration, "");
+    }
+
+    /// `declaration`, marked with `isolated`: where it runs.
+    fn declared(&mut self, declaration: &Declaration, isolated: &str) {
         match declaration {
-            Declaration::Function(function) => self.function(function),
-            // Swift runs the entry on the main actor, whatever the file's isolation.
+            Declaration::MainActor(inner) => {
+                let outer = std::mem::replace(&mut self.main_actor, true);
+                self.declared(inner, MAIN_ACTOR);
+                self.main_actor = outer;
+            }
+            Declaration::Function(function) => self.function(function, isolated),
+            // Swift runs the entry on the main actor.
             Declaration::Entry(main) => {
                 self.line("@main");
                 self.line("enum RydshiftMain {");
-                self.indented(|printer| printer.function(main));
+                self.indented(|printer| printer.function(main, ""));
                 self.line("}");
             }
             Declaration::Namespace { name, members } => {
@@ -139,13 +149,13 @@ impl Printer {
                     type_text(ty)
                 ));
             }
-            // On the main actor, a static is its type's, which only the main actor reaches.
             Declaration::Static { name, ty, value } => {
-                let introducer = match self.isolation {
-                    Isolation::Nonisolated => "nonisolated(unsafe) public static var",
-                    Isolation::MainActor => "public static var",
-                };
-                self.binding(introducer, name, Some(ty), Some(value));
+                self.binding(
+                    "nonisolated(unsafe) public static var",
+                    name,
+                    Some(ty),
+                    Some(value),
+                );
             }
             Declaration::Computed { name, ty, get, set } => {
                 self.line(&format!(
@@ -227,8 +237,9 @@ impl Printer {
                     .chain(conforms)
                     .map(type_text)
                     .collect();
+                // An adapter's object is the main actor's, which the platform calls it on.
                 self.line(&format!(
-                    "{isolated}public final class {}: {} {{",
+                    "{MAIN_ACTOR}public final class {}: {} {{",
                     identifier(name),
                     inherited.join(", ")
                 ));
@@ -260,13 +271,13 @@ impl Printer {
         });
     }
 
-    fn function(&mut self, function: &Function) {
+    fn function(&mut self, function: &Function, isolated: &str) {
         let access = if function.body.is_some() {
             "public "
         } else {
             ""
         };
-        self.function_of(function, access);
+        self.function_of(function, &format!("{isolated}{access}"));
     }
 
     fn function_of(&mut self, function: &Function, access: &str) {

@@ -1,10 +1,13 @@
 //! `NonZero`: made of an integer that is not zero, and written, compared, ordered and hashed as
-//! the integer it holds, alone, in an option, in a collection and in a type of the crate's.
+//! the integer it holds, alone, in an option, in a collection and in a type of the crate's; its
+//! bounds, its operators, its conversions between widths and its parse, called directly and by
+//! generic code.
 
 use std::collections::HashSet;
-use std::fmt::Display;
+use std::fmt::{Debug, Display};
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::num::NonZero;
+use std::str::FromStr;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 struct Ticket {
@@ -22,6 +25,34 @@ fn shown<T: Display>(value: T) -> String {
 
 fn cloned<T: Clone>(value: &T) -> T {
     value.clone()
+}
+
+fn converted_by<T: From<NonZero<u8>> + Display>(value: NonZero<u8>) -> String {
+    format!("{}", T::from(value))
+}
+
+fn into_wide<T: Into<u32>>(value: T) -> u32 {
+    value.into()
+}
+
+fn checked_by<T>(value: u16) -> String
+where
+    T: TryFrom<u16> + Debug,
+    T::Error: Debug,
+{
+    format!("{:?}", T::try_from(value))
+}
+
+fn narrowed_by<T>(value: NonZero<u32>) -> String
+where
+    T: TryFrom<NonZero<u32>> + Debug,
+    T::Error: Debug,
+{
+    format!("{:?}", T::try_from(value))
+}
+
+fn parsed_by<T: FromStr>(text: &str) -> Option<T> {
+    text.parse().ok()
 }
 
 fn hashed<T: Hash>(value: &T) -> u64 {
@@ -226,6 +257,180 @@ fn options() {
     println!("{doubled:?}");
 }
 
+fn bounds() {
+    println!(
+        "{} {} {} {}",
+        NonZero::<u8>::MIN,
+        NonZero::<u8>::MAX,
+        NonZero::<i8>::MIN,
+        NonZero::<i8>::MAX
+    );
+    println!(
+        "{} {:?} {} {}",
+        NonZero::<u64>::MAX,
+        NonZero::<i32>::MIN,
+        NonZero::<u16>::MIN.get(),
+        NonZero::<i128>::MAX
+    );
+    let lowest = NonZero::<i64>::MIN;
+    println!(
+        "{:?} {} {:?} {:?}",
+        lowest.checked_neg(),
+        lowest.unsigned_abs(),
+        NonZero::<u16>::MAX.checked_add(1),
+        NonZero::<u8>::MIN.checked_mul(NonZero::<u8>::MAX)
+    );
+}
+
+fn absolute() {
+    let negative = NonZero::new(-42_i32).unwrap();
+    let positive = NonZero::new(7_i8).unwrap();
+    println!(
+        "{} {} {} {}",
+        negative.abs(),
+        positive.abs(),
+        NonZero::new(-1_i64).unwrap().abs(),
+        NonZero::<i16>::MAX.abs()
+    );
+    println!(
+        "{} {} {:?}",
+        NonZero::<i8>::MIN.wrapping_abs(),
+        NonZero::<i128>::MIN.unsigned_abs(),
+        NonZero::<i8>::MIN.overflowing_neg()
+    );
+    println!("{} {} {}", -negative, -positive, -NonZero::<i8>::MAX);
+}
+
+fn quotients() {
+    let three = NonZero::new(3_u32).unwrap();
+    println!(
+        "{} {} {} {}",
+        10 / three,
+        10 % three,
+        u32::MAX / three,
+        2 % three
+    );
+    let mut total = 100_u8;
+    total /= NonZero::new(7_u8).unwrap();
+    println!("{total}");
+    total %= NonZero::new(5_u8).unwrap();
+    println!("{total}");
+    let one = NonZero::<u64>::MIN;
+    let max = NonZero::<u64>::MAX;
+    let two = NonZero::new(2_u16).unwrap();
+    println!(
+        "{} {} {} {}",
+        one.div_ceil(max),
+        max.div_ceil(one),
+        NonZero::new(7_u16).unwrap().div_ceil(two),
+        NonZero::new(8_u16).unwrap().div_ceil(two)
+    );
+    println!(
+        "{} {} {} {} {}",
+        one.midpoint(NonZero::new(4).unwrap()),
+        max.midpoint(max),
+        max.midpoint(one),
+        NonZero::new(254_u8).unwrap().midpoint(NonZero::<u8>::MAX),
+        NonZero::new(9_usize)
+            .unwrap()
+            .div_ceil(NonZero::new(4).unwrap())
+    );
+}
+
+fn ored() {
+    let four = NonZero::new(4_u8).unwrap();
+    let one = NonZero::new(1_u8).unwrap();
+    println!("{} {} {}", four | one, four | 2_u8, 8_u8 | four);
+    let mut flags = NonZero::new(16_u32).unwrap();
+    flags |= NonZero::new(1).unwrap();
+    flags |= 6_u32;
+    println!("{flags} {:?}", NonZero::new(-128_i8).unwrap() | 1_i8);
+}
+
+fn widths() {
+    let small = NonZero::new(200_u8).unwrap();
+    let wide: NonZero<u32> = small.into();
+    let signed = NonZero::<i16>::from(small);
+    println!("{wide} {signed} {}", NonZero::<u64>::from(wide));
+    let big = NonZero::new(300_u16).unwrap();
+    let fits = NonZero::new(255_u16).unwrap();
+    println!(
+        "{:?} {:?}",
+        NonZero::<u8>::try_from(big),
+        NonZero::<u8>::try_from(fits)
+    );
+    let negative = NonZero::new(-5_i32).unwrap();
+    let unsigned: Result<NonZero<u32>, _> = negative.try_into();
+    println!(
+        "{unsigned:?} {:?}",
+        NonZero::<i8>::try_from(NonZero::new(-128_i64).unwrap())
+    );
+    if let Err(error) = NonZero::<u8>::try_from(big) {
+        println!("{error} [{error:>40}]");
+    }
+}
+
+fn parsed() {
+    println!(
+        "{:?} {:?}",
+        "42".parse::<NonZero<u8>>(),
+        "0".parse::<NonZero<u8>>()
+    );
+    println!(
+        "{:?} {:?} {:?}",
+        "+000".parse::<NonZero<i32>>(),
+        "-7".parse::<NonZero<i64>>(),
+        "256".parse::<NonZero<u8>>()
+    );
+    println!(
+        "{:?} {:?} {:?}",
+        "".parse::<NonZero<u16>>(),
+        "-0".parse::<NonZero<u32>>(),
+        "-0".parse::<NonZero<i8>>()
+    );
+    if let Err(error) = "0".parse::<NonZero<u64>>() {
+        println!("{error} [{error:>40}]");
+    }
+    println!("{:?}", NonZero::<u32>::from_str("17"));
+    let read: Result<Vec<NonZero<u16>>, _> = ["3", "1", "0"]
+        .iter()
+        .map(|text| text.parse::<NonZero<u16>>())
+        .collect();
+    println!("{read:?}");
+}
+
+fn handed() {
+    let small = NonZero::new(200_u8).unwrap();
+    println!(
+        "{} {} {}",
+        converted_by::<u8>(small),
+        converted_by::<NonZero<u64>>(small),
+        converted_by::<NonZero<i16>>(small)
+    );
+    println!(
+        "{} {}",
+        into_wide(NonZero::new(70_000_u32).unwrap()),
+        into_wide(9_u32)
+    );
+    println!(
+        "{} {} {}",
+        checked_by::<NonZero<u16>>(0),
+        checked_by::<NonZero<u16>>(9),
+        checked_by::<u8>(300)
+    );
+    println!(
+        "{} {}",
+        narrowed_by::<NonZero<u8>>(NonZero::new(256).unwrap()),
+        narrowed_by::<NonZero<u16>>(NonZero::new(65_535).unwrap())
+    );
+    println!(
+        "{:?} {:?} {:?}",
+        parsed_by::<NonZero<u8>>("12"),
+        parsed_by::<NonZero<u8>>("0"),
+        parsed_by::<NonZero<i64>>("-9")
+    );
+}
+
 pub fn main() {
     made();
     formatted();
@@ -233,9 +438,37 @@ pub fn main() {
     compared();
     hashes();
     options();
+    bounds();
+    absolute();
+    quotients();
+    ored();
+    widths();
+    parsed();
+    handed();
 }
 
 pub fn panic_case_unwrap_zero() {
     let made = NonZero::new(0_u32).unwrap();
     println!("{made}");
+}
+
+pub fn panic_case_abs_of_min() {
+    let lowest = NonZero::<i8>::MIN;
+    println!("{}", lowest.abs());
+}
+
+pub fn panic_case_neg_of_min() {
+    let lowest = NonZero::<i32>::MIN;
+    println!("{}", -lowest);
+}
+
+pub fn panic_case_parse_zero() {
+    let parsed: NonZero<u8> = "0".parse().unwrap();
+    println!("{parsed}");
+}
+
+pub fn panic_case_narrowed_past_max() {
+    let wide = NonZero::new(256_u16).unwrap();
+    let narrow = NonZero::<u8>::try_from(wide).unwrap();
+    println!("{narrow}");
 }

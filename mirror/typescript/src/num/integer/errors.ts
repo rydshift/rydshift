@@ -1,4 +1,5 @@
-import type { Debug, Display } from "../../lang/traits.ts";
+import type { Debug, Display, FromStr } from "../../lang/traits.ts";
+import type { Integer } from "./spec.ts";
 import { debugStruct, debugTuple, fieldDebugStruct, fieldDebugTuple, finishDebugStruct, finishDebugTuple, pad, writeStrFormatter } from "../../fmt/fmt.ts";
 
 export type ParseIntErrorKind =
@@ -39,6 +40,22 @@ export const DebugParseIntError: Debug<ParseIntError> = {
       fieldDebugStruct(debugStruct(formatter, "ParseIntError"), "kind", value.kind, DebugIntErrorKind),
     ),
 };
+
+/**
+ * The `FromStr` of a `NonZero` of the integer whose record is `integer`: the integer's parse, which
+ * reports a zero it reads as `Zero`, after any error the integer's own parse reports first.
+ */
+export function refusingZero<T extends Integer>(integer: FromStr<T, ParseIntError>): FromStr<T, ParseIntError> {
+  return {
+    fromStr: (value) => {
+      const parsed = integer.fromStr(value);
+      if (parsed.ok && (parsed.value === 0 || parsed.value === 0n)) {
+        return { ok: false, error: new ParseIntError("Zero") };
+      }
+      return parsed;
+    },
+  };
+}
 
 /** Which side of the target type's range a value that did not fit was on, or that it was the zero a `NonZero` cannot hold. */
 export type TryFromIntErrorKind = "PosOverflow" | "NegOverflow" | "Zero";

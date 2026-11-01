@@ -190,6 +190,19 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 }
             } else {
                 match StdItem::parse(&path) {
+                    // An operator the standard library implements for a `NonZero` is its
+                    // integer's, applied to what each `NonZero` holds.
+                    Some(item)
+                        if let Some(operation) = self.non_zero_operation(item, generic_args) =>
+                    {
+                        return self.non_zero_operated(
+                            operation,
+                            def_id,
+                            generic_args,
+                            site,
+                            operands,
+                        );
+                    }
                     Some(item)
                         if let Some(call) =
                             self.recorded_accumulation(item, generic_args, site) =>

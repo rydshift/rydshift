@@ -1,14 +1,22 @@
-//! The conversions between a `NonZero` and the integer it holds, which a back end holds the
-//! `NonZero` as: `From` and `Into` give the integer as it is, and `TryFrom` and `TryInto` check
-//! that it is not zero.
+//! `NonZero`, which a back end holds as the integer it holds. The conversions between a
+//! `NonZero` and its integer are the integer's own: `From` and `Into` give the integer as it is,
+//! and `TryFrom` and `TryInto` check that it is not zero. The operators the standard library
+//! implements for it, and its constants, are the integer's, applied to what each `NonZero` holds.
 
+use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{GenericArgsRef, Ty, TyKind};
-use rydshift_ir::call::StdTraitMethodName;
-use rydshift_ir::std_item::StdType;
-use rydshift_ir::std_item::non_zero::NonZeroFunction;
+use rustc_span::Span;
+use rydshift_ir::call::{Call, CallItem, StdTraitMethodName};
+use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
+use rydshift_ir::operator::{BinaryOp, UnaryOp};
+use rydshift_ir::std_item::non_zero::{NonZeroFunction, held_integer};
+use rydshift_ir::std_item::num::NumFunction;
+use rydshift_ir::std_item::ops::OpsFunction;
+use rydshift_ir::std_item::{StdItem, StdType};
 
 use super::super::body::BodyResolver;
 use super::super::paths::std_path;
+use super::site::{CallOperands, CallSite};
 
 /// Which way a conversion goes between the trait's `Self` and its argument.
 enum Direction {
@@ -16,6 +24,66 @@ enum Direction {
     IntoSelf,
     /// `Into` and `TryInto`: from `Self` to the argument.
     OutOfSelf,
+}
+
+/// An operator the standard library implements for `NonZero` as the integer's own, applied to
+/// what each `NonZero` holds.
+#[derive(Clone, Copy)]
+pub(super) enum NonZeroOperation {
+    /// `lhs | rhs` of a `NonZero` and a `NonZero` or an integer, either way round: a `NonZero` of
+    /// the integers' `|`, which is never zero.
+    BitOr,
+    /// `lhs / rhs` or `lhs % rhs` of an unsigned integer by a `NonZero` of it: the integers',
+    /// which never divides by zero.
+    Divided(BinaryOp),
+    /// `-value` of a signed `NonZero`: a `NonZero` of the integer's negation, which overflows as
+    /// the integer's does in the crate the call is compiled in.
+    Negated,
+    /// `place |= rhs` of a `NonZero`, or `place /= rhs` or `place %= rhs` of an unsigned integer
+    /// by a `NonZero`: the integers' compound assignment.
+    Assigned(BinaryOp),
+}
+
+/// A call of `function` of `NonZero`'s, handed `arguments`.
+pub(super) fn non_zero_function(
+    function: NonZeroFunction,
+    arguments: Vec<Expression>,
+) -> ExpressionKind {
+    ExpressionKind::Call {
+        call: Call {
+            item: CallItem::Std(StdItem::Num(NumFunction::NonZero(function))),
+            type_arguments: Vec::new(),
+            const_arguments: Vec::new(),
+            proofs: Vec::new(),
+            layouts: None,
+        },
+        arguments,
+    }
+}
+
+/// `value` as the integer it holds where it is a `NonZero`, and as it is otherwise.
+fn as_integer(value: Expression) -> Expression {
+    match held_integer(&value.ty).cloned() {
+        Some(integer) => Expression {
+            span: value.span,
+            ty: integer,
+            kind: non_zero_function(NonZeroFunction::Get, vec![value]),
+        },
+        None => value,
+    }
+}
+
+/// Whether evaluating `place` does nothing and cannot panic: a local, or a field of one or what
+/// a reference or a box in one holds. Rust evaluates the place of an operator's compound
+/// assignment before its operand and a primitive's after, which only such a place cannot tell.
+fn settled(place: &Expression) -> bool {
+    match place.place_step() {
+        Some(PlaceStep::Local(_)) => true,
+        Some(PlaceStep::Field(base) | PlaceStep::Deref(base) | PlaceStep::Copy(base)) => {
+            settled(base)
+        }
+        Some(PlaceStep::StdField(_) | PlaceStep::Index { .. }) | None => false,
+    }
 }
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
@@ -73,5 +141,185 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             return None;
         }
         arguments.types().next().filter(|held| held.is_integral())
+    }
+
+    /// The operator a call of `item` at `generic_args` is, where it is one the standard library
+    /// implements for a `NonZero` as its integer's.
+    pub(super) fn non_zero_operation(
+        &self,
+        item: StdItem,
+        generic_args: GenericArgsRef<'tcx>,
+    ) -> Option<NonZeroOperation> {
+        let StdItem::Ops(function) = item else {
+            return None;
+        };
+        let mut types = generic_args.types();
+        let receiver = types.next()?;
+        let operand = types.next();
+        // `|` of a `NonZero` and a `NonZero` of its integer or the integer, either way round.
+        let ored = |held: Ty<'tcx>, other: Ty<'tcx>| {
+            other == held || self.non_zero_integer(other) == Some(held)
+        };
+        let unsigned = matches!(receiver.kind(), TyKind::Uint(_));
+        let divides = operand.and_then(|operand| self.non_zero_integer(operand)) == Some(receiver);
+        if let OpsFunction::Binary(BinaryOp::BitOr) = function
+            && let Some(operand) = operand
+        {
+            let implemented = match self.non_zero_integer(receiver) {
+                Some(held) => ored(held, operand),
+                None => self.non_zero_integer(operand) == Some(receiver),
+            };
+            return implemented.then_some(NonZeroOperation::BitOr);
+        }
+        if let OpsFunction::Assign(BinaryOp::BitOr) = function
+            && let (Some(held), Some(operand)) = (self.non_zero_integer(receiver), operand)
+        {
+            return ored(held, operand).then_some(NonZeroOperation::Assigned(BinaryOp::BitOr));
+        }
+        if let OpsFunction::Binary(op @ (BinaryOp::Div | BinaryOp::Rem)) = function {
+            return (unsigned && divides).then_some(NonZeroOperation::Divided(op));
+        }
+        if let OpsFunction::Assign(op @ (BinaryOp::Div | BinaryOp::Rem)) = function {
+            return (unsigned && divides).then_some(NonZeroOperation::Assigned(op));
+        }
+        if let OpsFunction::Unary(UnaryOp::Neg) = function {
+            return self
+                .non_zero_integer(receiver)
+                .filter(|held| matches!(held.kind(), TyKind::Int(_)))
+                .map(|_| NonZeroOperation::Negated);
+        }
+        None
+    }
+
+    /// The call of `def_id` at `generic_args` made at `site` with `operands`, which is
+    /// `operation`: the integers' operator of what each `NonZero` holds, of which a `NonZero` is
+    /// made where the call gives one.
+    pub(super) fn non_zero_operated(
+        &mut self,
+        operation: NonZeroOperation,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+        site: &CallSite<'tcx>,
+        operands: CallOperands<'_>,
+    ) -> Expression {
+        let span = site.span;
+        let at = self.resolver.span(span);
+        let output = self.ty(site.output, span);
+        let mut values = self
+            .std_arguments(def_id, generic_args, site, operands)
+            .into_iter();
+        let (first, second) = (values.next(), values.next());
+        let kind = match (operation, first, second) {
+            (NonZeroOperation::BitOr, Some(lhs), Some(rhs)) => {
+                let Some(integer) = held_integer(&output).cloned() else {
+                    self.resolver
+                        .error(span, "rydshift: a `NonZero` without the integer it holds");
+                    return self.unsupported_value(site);
+                };
+                let ored = Expression {
+                    span: at,
+                    ty: integer,
+                    kind: ExpressionKind::Binary {
+                        op: BinaryOp::BitOr,
+                        lhs: Box::new(as_integer(lhs)),
+                        rhs: Box::new(as_integer(rhs)),
+                        proof: None,
+                    },
+                };
+                non_zero_function(NonZeroFunction::Proven, vec![ored])
+            }
+            (NonZeroOperation::Divided(op), Some(lhs), Some(rhs)) => ExpressionKind::Binary {
+                op,
+                lhs: Box::new(lhs),
+                rhs: Box::new(as_integer(rhs)),
+                proof: None,
+            },
+            (NonZeroOperation::Negated, Some(value), None) => {
+                let Some(integer) = held_integer(&output).cloned() else {
+                    self.resolver
+                        .error(span, "rydshift: a `NonZero` without the integer it holds");
+                    return self.unsupported_value(site);
+                };
+                let negated = Expression {
+                    span: at,
+                    ty: integer,
+                    kind: ExpressionKind::Unary {
+                        op: UnaryOp::Neg,
+                        operand: Box::new(as_integer(value)),
+                    },
+                };
+                non_zero_function(NonZeroFunction::Proven, vec![negated])
+            }
+            (NonZeroOperation::Assigned(op), Some(target), Some(value)) => {
+                let ExpressionKind::Borrow {
+                    mutable: true,
+                    place,
+                } = target.kind
+                else {
+                    // Rust reborrows the place it assigns, so the target is always a borrow of it.
+                    self.resolver.error(
+                        site.span,
+                        "rydshift: a compound assignment by an operator of `NonZero` without the place it assigns",
+                    );
+                    return self.unsupported_value(site);
+                };
+                if !settled(&place) {
+                    return self.unsupported_call(
+                        site,
+                        "a compound assignment by an operator of `NonZero` to a place computed by a call or an index",
+                    );
+                }
+                // The place a `NonZero` is is its integer's, which the integers' operator writes.
+                let integer = held_integer(&place.ty).cloned();
+                let place = match integer {
+                    Some(integer) => Expression {
+                        ty: integer,
+                        ..*place
+                    },
+                    None => *place,
+                };
+                ExpressionKind::AssignOp {
+                    op,
+                    target: Box::new(place),
+                    value: Box::new(as_integer(value)),
+                }
+            }
+            (
+                NonZeroOperation::BitOr
+                | NonZeroOperation::Divided(_)
+                | NonZeroOperation::Negated
+                | NonZeroOperation::Assigned(_),
+                _,
+                _,
+            ) => {
+                self.resolver
+                    .error(span, "rydshift: operator call without its operand");
+                return self.unsupported_value(site);
+            }
+        };
+        Expression {
+            kind,
+            ty: output,
+            span: at,
+        }
+    }
+
+    /// The value of the standard library's constant `def_id` at `args`, of the type `ty`, where
+    /// `ty` is a `NonZero`: its integer, evaluated, which a `NonZero` is held as.
+    pub(in crate::resolve) fn non_zero_constant(
+        &self,
+        def_id: DefId,
+        args: GenericArgsRef<'tcx>,
+        ty: Ty<'tcx>,
+        span: Span,
+    ) -> Option<ExpressionKind> {
+        let held = self.non_zero_integer(ty)?;
+        let literal = self.evaluated_scalar(def_id, args, held, span)?;
+        let value = Expression {
+            kind: ExpressionKind::Literal(literal),
+            ty: self.ty(held, span),
+            span: self.resolver.span(span),
+        };
+        Some(non_zero_function(NonZeroFunction::Proven, vec![value]))
     }
 }

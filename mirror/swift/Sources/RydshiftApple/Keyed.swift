@@ -1,8 +1,9 @@
 import SwiftUI
 
 /// Views SwiftUI tells apart by the ids Rust gives them, as `ForEach` does: a view keeps what
-/// SwiftUI holds of it, its state, as views are put before it or taken away.
-public struct Keyed<Content: View>: View {
+/// SwiftUI holds of it, its state, as views are put before it or taken away. It conforms to `View`
+/// in an extension, so that only its `body` is the main actor's and any thread may make one.
+public struct Keyed<Content: View> {
     private let rows: [Row]
 
     private struct Row: Identifiable {
@@ -18,7 +19,9 @@ public struct Keyed<Content: View>: View {
         }
         rows = zip(ids, content).map { id, view in Row(id: id, content: view) }
     }
+}
 
+extension Keyed: View {
     public var body: some View {
         ForEach(rows) { row in row.content }
     }

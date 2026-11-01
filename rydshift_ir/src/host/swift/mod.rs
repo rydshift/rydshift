@@ -3,6 +3,7 @@
 //! (`Foundation.NSString`), a member by its base name, its labels apart.
 
 pub mod conformance;
+pub mod isolation;
 
 use super::CallbackKind;
 use crate::strategies;

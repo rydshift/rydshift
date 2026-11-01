@@ -32,9 +32,12 @@ private func given<Given: ConstValue>(_ kind: Given.Type) -> Given.Value {
 }
 
 /// An iterator of the program's to a bound by `Iterator`: the numbers below `Value`'s.
-private enum Below: IteratorWitness {
+private enum Below: IteratorImplWitness {
     typealias Value = Int32
     typealias Item = Int32
+
+    static func _dropItem(_ item: Int32) throws(Panic) {}
+    static func _dropValue(_ iterator: Int32) throws(Panic) {}
 
     static func next(_ iterator: MutRef<Int32>) throws(Panic) -> Int32? {
         guard iterator.value > 0 else { return nil }

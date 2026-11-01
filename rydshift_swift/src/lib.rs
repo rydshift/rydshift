@@ -34,6 +34,7 @@ use rydshift_ir::backend::{
 };
 use rydshift_ir::decisions::Decided;
 use rydshift_ir::host::HostPlatform;
+use rydshift_ir::host::swift::isolation::MainActorItems;
 use rydshift_ir::item::Item;
 use rydshift_ir::plugin::Islands;
 use rydshift_ir::symbol::{SpanId, SymbolId};
@@ -72,6 +73,7 @@ impl Codegen for Swift {
         let program = SwiftProgram::of(&krate.program)?;
         let changes = assigned::changed_locals(&mut krate);
         let index = CrateIndex::of(&krate)?;
+        let main_actor = MainActorItems::of(&krate);
         let context = CrateContext {
             program,
             krate: &krate,
@@ -79,6 +81,7 @@ impl Codegen for Swift {
             diagnostics,
             items,
             changes: &changes,
+            main_actor: &main_actor,
         };
         let reached: Vec<&Vec<String>> = krate
             .modules
@@ -122,6 +125,8 @@ pub(crate) struct CrateContext<'ir> {
     pub(crate) items: &'ir Items,
     /// How each function changes its locals.
     pub(crate) changes: &'ir BTreeMap<SymbolId, assigned::Changes>,
+    /// What runs on the main actor, of the crate and the crates it links.
+    pub(crate) main_actor: &'ir MainActorItems,
 }
 
 /// The code generator of one module.
@@ -130,6 +135,8 @@ pub(crate) struct SwiftCodegen<'ir> {
     pub(crate) module: &'ir Module,
     /// Whether anything in this module could not be generated, which leaves it without a file.
     failed: Cell<bool>,
+    /// Whether the code being generated runs on the main actor.
+    pub(crate) on_main_actor: Cell<bool>,
     /// The index of the bound of a trait by itself, while one of its default methods is
     /// generated: its witness is the protocol's `Self`.
     pub(crate) self_bound: Cell<Option<usize>>,
@@ -188,6 +195,7 @@ impl<'ir> SwiftCodegen<'ir> {
             context,
             module,
             failed: Cell::new(false),
+            on_main_actor: Cell::new(false),
             self_bound: Cell::new(None),
             erased: RefCell::new(Vec::new()),
             bounds: RefCell::new(Vec::new()),
@@ -222,7 +230,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 }
             }
         }
-        members.extend(self.drop_glue_declarations());
+        members.extend(self.isolated_glues());
         members.extend(self.const_value_declarations());
         members.extend(self.type_name_declarations());
         let namespace = paths::namespace(self.module);
@@ -254,10 +262,6 @@ impl<'ir> SwiftCodegen<'ir> {
                 .chain(self.imports.take())
                 .chain(self.context.index.take_named())
                 .collect(),
-            isolation: match self.context.program.isolation {
-                decisions::Isolation::Nonisolated => swift::Isolation::Nonisolated,
-                decisions::Isolation::MainActor => swift::Isolation::MainActor,
-            },
             declarations: std::iter::once(declaration)
                 .chain(file_scope)
                 .chain(entry)
@@ -276,7 +280,10 @@ impl<'ir> SwiftCodegen<'ir> {
                 .function(function, Member::Module)
                 .map(|function| vec![Placed::Member(function)]),
             Item::Adt(adt) => self.adt(adt).map(|adt| vec![Placed::Member(adt)]),
-            Item::Impl(implementation) => self.implementation(implementation),
+            Item::Impl(implementation) => self.unbound_impl(implementation).and_then(|()| {
+                self.implementation(implementation)
+                    .map(|placed| self.isolated_impl(implementation, placed))
+            }),
             // Rust expands an alias wherever it is named, so every type the crate writes is the
             // one it stands for, and Swift names none.
             Item::TypeAlias(_) => Some(Vec::new()),

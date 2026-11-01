@@ -20,7 +20,7 @@ use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::{Protocol, own_bound};
 use crate::index::witness_name;
 use crate::layouts::LayoutScope;
-use crate::runtime::panic_type;
+use crate::runtime::{Runtime, panic_type};
 use crate::swift::{Declaration, Expression, Function as SwiftFunction, Param, Type as SwiftType};
 use crate::types::parameter;
 use crate::witnesses::associated::{
@@ -74,6 +74,10 @@ impl<'ir> SwiftCodegen<'ir> {
                 _,
             )
             | (_, Protocol::Unwitnessed) => Vec::new(),
+            // An iterator's witness drops what the defaults of `Iterator` pass over.
+            (_, Protocol::Of(_)) if trait_id == TraitId::Std(StdTrait::Iterator) => {
+                vec![Runtime::IteratorImplWitness.ty(Vec::new())]
+            }
             (_, Protocol::Of(protocol)) => vec![protocol],
         };
         // What the witness names of its protocol is written where the impl's bounds are in scope,
@@ -188,6 +192,9 @@ impl<'ir> SwiftCodegen<'ir> {
                 name: "Item".to_owned(),
                 ty: self.swift_type(&item.ty, span)?,
             });
+            // Rust's defaults drop each item they pass over, and the iterator they take.
+            members.push(self.associated_drop_function("Item", &item.ty, place)?);
+            members.push(self.associated_drop_function(VALUE, &implementation.self_ty, place)?);
         }
         // A future's witness names what it gives.
         if trait_id == TraitId::Std(StdTrait::Future) {

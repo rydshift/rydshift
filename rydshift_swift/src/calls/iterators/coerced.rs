@@ -85,13 +85,6 @@ impl Lowering<'_, '_> {
         let made = self
             .module
             .given_type(proof, StdAssociatedType::IntoIter, span)?;
-        // The defaults of the impl it is stepped by would pass over items without dropping them.
-        if self.module.has_glue(item, span)? {
-            return self.module.unsupported(
-                Some(span),
-                "an iterator with a destructor handed to the standard library",
-            );
-        }
         // The IR types what holds the iterator by what it was made of, so where only what it
         // makes has glue, nothing would drop it.
         let dropped = self.module.has_glue(&made, span)?;
@@ -110,11 +103,13 @@ impl Lowering<'_, '_> {
             .member("intoIter")
             .call(vec![value])
             .tried();
-        Some(if dropped {
+        let held = if dropped {
             SwiftExpression::TypeName(Runtime::SteppedOwning.ty(vec![stepping]))
                 .call(vec![iterator, self.module.dropping_closure(&made, span)?])
         } else {
             SwiftExpression::TypeName(Runtime::Stepped.ty(vec![stepping])).call(vec![iterator])
-        })
+        };
+        // What the standard library passes over of its items it drops, as Rust's defaults do.
+        self.module.items_dropped(held, item, span)
     }
 }

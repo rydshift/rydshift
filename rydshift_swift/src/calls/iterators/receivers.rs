@@ -9,6 +9,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use crate::body::Lowering;
+use crate::index::Owner;
 use crate::runtime::Runtime;
 use crate::swift::Expression as SwiftExpression;
 use crate::types::{changed_in_place, substituted, yielded};
@@ -58,6 +59,25 @@ pub(super) fn iterable_item(iterable: &Type) -> Option<Type> {
         },
         None => element.clone(),
     })
+}
+
+/// What the iterator a bound proves `proof` of gives, as a projection of the bound: what
+/// `into_iter` makes gives what `IntoIterator` names its items.
+fn bound_item(proof: &Proof) -> Type {
+    let trait_ref = if let Type::Projection {
+        trait_ref: made,
+        associated: AssociatedTypeId::Std(StdAssociatedType::IntoIter),
+    } = &proof.trait_ref.self_ty
+        && made.trait_id == TraitId::Std(StdTrait::IntoIterator)
+    {
+        made.as_ref().clone()
+    } else {
+        proof.trait_ref.clone()
+    };
+    Type::Projection {
+        trait_ref: Box::new(trait_ref),
+        associated: AssociatedTypeId::Std(StdAssociatedType::Item),
+    }
 }
 
 impl<'ir> Lowering<'ir, '_> {
@@ -176,17 +196,6 @@ impl<'ir> Lowering<'ir, '_> {
                 .module
                 .unsupported(Some(span), "an iterator of this type");
         }
-        // The defaults of its impl would pass over items without dropping them.
-        let item_glue = match self.local_item(proof) {
-            Some(item) => self.module.has_glue(&item, span)?,
-            None => false,
-        };
-        if item_glue {
-            return self.module.unsupported(
-                Some(span),
-                "an iterator with a destructor handed to the standard library",
-            );
-        }
         if borrowed {
             if double_ended.is_some() || exact.is_some() {
                 return self.module.unsupported(
@@ -195,9 +204,9 @@ impl<'ir> Lowering<'ir, '_> {
                 );
             }
             let witness = self.module.witness_type(proof, span)?;
-            return Some(
-                SwiftExpression::TypeName(Runtime::Borrowed.ty(vec![witness])).call(vec![value]),
-            );
+            let held =
+                SwiftExpression::TypeName(Runtime::Borrowed.ty(vec![witness])).call(vec![value]);
+            return self.stepped_items_dropped(held, proof, span);
         }
         // What the adapter owns it drops as the adapter drops.
         let dropped = self.module.has_glue(iterator, span)?;
@@ -228,7 +237,46 @@ impl<'ir> Lowering<'ir, '_> {
         if dropped || holder == Runtime::SteppedBack {
             handed.push(self.module.dropping_closure(iterator, span)?);
         }
-        Some(SwiftExpression::TypeName(holder.ty(vec![witness])).call(handed))
+        let held = SwiftExpression::TypeName(holder.ty(vec![witness])).call(handed);
+        self.stepped_items_dropped(held, proof, span)
+    }
+
+    /// `held`, which steps the iterator the impl `proof` selects, dropping each item the
+    /// standard library passes over as Rust's defaults drop it: an impl of the crate's gives
+    /// items of the type it names, and a bound those of the type its projection is fixed to, or
+    /// those whose drop this code is handed.
+    fn stepped_items_dropped(
+        &self,
+        held: SwiftExpression,
+        proof: &Proof,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let item = match self.local_item(proof) {
+            Some(item) => item,
+            None => {
+                let projected = bound_item(proof);
+                self.fixed_projection(&projected).unwrap_or(projected)
+            }
+        };
+        self.module.items_dropped(held, &item, span)
+    }
+
+    /// The type the generics of the item being lowered fix `projected` to, where they fix it.
+    fn fixed_projection(&self, projected: &Type) -> Option<Type> {
+        let (owner, function) = self.module.context.index.function(self.item)?;
+        let parent = match owner {
+            Owner::Module => None,
+            Owner::Inherent(implementation) | Owner::TraitImpl(implementation) => {
+                Some(&implementation.generics)
+            }
+            Owner::Trait(trait_item) => Some(&trait_item.generics),
+        };
+        parent
+            .into_iter()
+            .flat_map(|generics| &generics.projections)
+            .chain(&function.generics.projections)
+            .find(|equality| equality.projection == *projected)
+            .map(|equality| equality.value.clone())
     }
 
     /// `value`, of `ty`, made an iterator as its `IntoIterator` makes one: an iterator is its

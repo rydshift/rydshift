@@ -191,7 +191,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | Type::Projection { .. }
                 | Type::Bool
                 | Type::Char
-                | Type::Std(StdType::String, _),
+                | Type::Std(StdType::String, _)
+                | Type::Std(StdType::NonZero, _),
             ) => {
                 let Some(record) = impls
                     .first()

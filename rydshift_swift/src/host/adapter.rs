@@ -14,7 +14,6 @@ use rydshift_ir::symbol::SpanId;
 use super::requirement::{Conformer, apple};
 use crate::SwiftCodegen;
 use crate::body::Lowering;
-use crate::decisions;
 use crate::runtime::panic_type;
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Param, Statement, Type as SwiftType,
@@ -91,13 +90,6 @@ impl<'ir> SwiftCodegen<'ir> {
         adapter: &'ir SwiftConformance,
         place: SpanId,
     ) -> Option<Vec<Declaration>> {
-        if self.context.program.isolation == decisions::Isolation::Nonisolated {
-            self.error(
-                place,
-                "rydshift: an adapter runs on the main actor: set `isolation = \"main-actor\"` in `[translation]`",
-            );
-            return None;
-        }
         let value = self.swift_type(&implementation.self_ty, Some(place))?;
         let protocol = self.framework_type(&adapter.protocol, Some(place))?;
         let object = self.framework_type(

@@ -28,11 +28,13 @@ public enum ExactIteratingAs<Item, Source: Iter<Item>>: ExactSizeIteratorWitness
 
 /// An iterator a bound says the length of that an adapter of the standard library holds: stepped
 /// by its impl of `Iterator` and asked its length by its impl of `ExactSizeIterator`. One the
-/// adapter owns is dropped by `dropIterator` as the adapter drops, after what `count` and `last`
-/// left of it, which step it in place; one with nothing to drop is counted by its impl.
+/// adapter owns is dropped by `dropIterator` as the adapter drops, unless `count` or `last` of its
+/// impl took it, which drop it themselves.
 public final class SteppedExact<Witness: ExactSizeIteratorWitness>: Iter<Witness.Bound0.Item> {
     var iterator: Witness.Value
     let dropIterator: ((Witness.Value) throws(Panic) -> Void)?
+    /// Whether `count` or `last` took the iterator.
+    var taken = false
 
     public init(_ iterator: Witness.Value) {
         self.iterator = iterator
@@ -48,7 +50,11 @@ public final class SteppedExact<Witness: ExactSizeIteratorWitness>: Iter<Witness
         MutRef(get: { self.iterator }, set: { (written: Witness.Value) in self.iterator = written })
     }
 
-    override public func drop() throws(Panic) { try dropIterator?(iterator) }
+    override public func drop() throws(Panic) {
+        guard !taken else { return }
+        try dropIterator?(iterator)
+    }
+
     override public func next() throws(Panic) -> Witness.Bound0.Item? { try Witness.Bound0.next(place) }
     override public func sizeHint() throws(Panic) -> SizeHint { try Witness.Bound0.sizeHint(iterator) }
     override public func len() throws(Panic) -> Swift.UInt { try Witness.len(iterator) }
@@ -58,12 +64,12 @@ public final class SteppedExact<Witness: ExactSizeIteratorWitness>: Iter<Witness
     }
 
     override public func count() throws(Panic) -> Swift.UInt {
-        guard dropIterator == nil else { return try super.count() }
+        taken = true
         return try Witness.Bound0.count(iterator)
     }
 
     override public func last() throws(Panic) -> Witness.Bound0.Item? {
-        guard dropIterator == nil else { return try super.last() }
+        taken = true
         return try Witness.Bound0.last(iterator)
     }
 }

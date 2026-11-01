@@ -10,5 +10,6 @@ pub mod threads_output;
 pub mod threads_panics;
 pub mod threads_parallelism;
 pub mod threads_payloads;
+pub mod threads_poisoned_futures;
 pub mod threads_shared;
 pub mod threads_spawned;

@@ -154,7 +154,7 @@ impl Printer {
         let mut nested = Printer {
             output: String::new(),
             depth: self.depth.saturating_add(1),
-            isolation: self.isolation,
+            main_actor: self.main_actor,
         };
         for statement in body {
             nested.statement(statement);

@@ -4,7 +4,6 @@ crates::library_and_binary
 crates::no_island
 crates::taken_names
 fail::any_limits
-fail::apple_adapter_isolation
 fail::apple_attributes
 fail::apple_bindings
 fail::apple_deployment_old
@@ -30,6 +29,7 @@ fail::island_statics
 fail::language_limits
 fail::layout_unportable
 fail::link_opaque_fields
+fail::non_zero_assigned
 fail::package_island
 fail::package_unpublished
 fail::published_absent
@@ -176,6 +176,7 @@ fixtures::iterator_adapter_drops
 fixtures::iterator_clones
 fixtures::iterator_consumers
 fixtures::iterator_consumers_rest
+fixtures::iterator_default_drops
 fixtures::iterator_drops
 fixtures::iterator_protocol
 fixtures::iterator_steps
@@ -319,11 +320,13 @@ fixtures_islands::island_tuples_arrays
 fixtures_islands::island_wide_integers
 fixtures_islands::runtime_kernels
 fixtures_threads::bin::threads_detached
+fixtures_threads::threads_channels_generic
 fixtures_threads::threads_local_drops
 fixtures_threads::threads_output
 fixtures_threads::threads_panics
 fixtures_threads::threads_parallelism
 fixtures_threads::threads_payloads
+fixtures_threads::threads_poisoned_futures
 fixtures_threads::threads_shared
 fixtures_threads::threads_spawned
 fixtures_translation::bounds
@@ -336,6 +339,7 @@ fixtures_wrapping::wrapping_operators
 fixtures_wrapping::wrapping_std_methods
 fixtures_appkit::actions
 fixtures_appkit::delegates
+fixtures_appkit::workers
 fixtures_swiftui::views
 fixtures_abort::bin::abort_in_library
 fixtures_abort::bin::abort_island
@@ -353,6 +357,7 @@ fixtures_apple::formatters
 fixtures_apple::notifications
 fixtures_apple::platforms
 fixtures_apple::proofs
+fixtures_apple::scoped
 fixtures_apple::spawned
 fixtures_apple::statics
 fixtures_apple::tasks

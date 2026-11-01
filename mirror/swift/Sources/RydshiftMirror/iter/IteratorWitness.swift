@@ -1,0 +1,118 @@
+// `Iterator` as a witness: what a bound by it hands generic code, the witness of an impl of the
+// program's, whose defaults drop what Rust's do, and the iterators of the standard library's
+// adapters that such a witness steps.
+
+/// `Iterator` of `Value`, as a bound hands it: `next` and `nth` take the iterator through a
+/// `&mut`, as Rust's do, and `count` and `last` take it by value, which they drop once they are
+/// done, and as they panic, as a value of its type drops.
+public protocol IteratorWitness {
+    associatedtype Value
+    associatedtype Item
+    static func next(_ iterator: MutRef<Value>) throws(Panic) -> Item?
+    static func sizeHint(_ iterator: Value) throws(Panic) -> SizeHint
+    static func nth(_ iterator: MutRef<Value>, _ index: Swift.UInt) throws(Panic) -> Item?
+    static func count(_ iterator: Value) throws(Panic) -> Swift.UInt
+    static func last(_ iterator: Value) throws(Panic) -> Item?
+}
+
+extension IteratorWitness {
+    public static func sizeHint(_ iterator: Value) throws(Panic) -> SizeHint {
+        (0, nil)
+    }
+}
+
+/// The witness of an impl of `Iterator` of the program's. A method the impl writes is its own,
+/// and any other Rust's default, which drops each item it passes over by `_dropItem` and the
+/// iterator it takes by value by `_dropValue`.
+public protocol IteratorImplWitness: IteratorWitness {
+    static func _dropItem(_ item: Item) throws(Panic)
+    static func _dropValue(_ iterator: Value) throws(Panic)
+}
+
+extension IteratorImplWitness {
+    /// `advance_by`, then `next`: each item it passes over is dropped as it is taken.
+    public static func nth(_ iterator: MutRef<Value>, _ index: Swift.UInt) throws(Panic) -> Item? {
+        var skipped: Swift.UInt = 0
+        while skipped < index {
+            guard let item = try next(iterator) else { return nil }
+            try _dropItem(item)
+            skipped += 1
+        }
+        return try next(iterator)
+    }
+
+    /// `fold(0, |count, _| count + 1)`: each item dropped once it is counted.
+    public static func count(_ iterator: Value) throws(Panic) -> Swift.UInt {
+        try consumingFold(iterator, 0) { (counted: Swift.UInt, item: Item) throws(Panic) in
+            try Panics.withCleanup({ () throws(Panic) in try Integer<Swift.UInt>.add(counted, 1) }) {
+                () throws(Panic) in try _dropItem(item)
+            }
+        }
+    }
+
+    /// `fold(None, |_, x| Some(x))`: each item it holds dropped once it takes the next. Where that
+    /// drop panics, the next is not dropped, as Rust drops nothing a function gives once a drop
+    /// after it panics.
+    public static func last(_ iterator: Value) throws(Panic) -> Item? {
+        try consumingFold(iterator, nil) { (previous: Item?, item: Item) throws(Panic) in
+            if let previous { try _dropItem(previous) }
+            return item
+        }
+    }
+
+    /// Rust's default `fold`, which owns `iterator`: dropped once `next` gives nothing, and as
+    /// `next` or `folder` panics.
+    static func consumingFold<Accumulated>(
+        _ iterator: Value, _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        var held = iterator
+        let place = MutRef(get: { held }, set: { (written: Value) in held = written })
+        var accumulated = initial
+        do {
+            while let item = try next(place) { accumulated = try folder(accumulated, item) }
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in try _dropValue(held) }
+            throw panic
+        }
+        try _dropValue(held)
+        return accumulated
+    }
+}
+
+/// An iterator of the program's, stepped by its impl, as the standard library's adapters hold
+/// one that has nothing to drop. `count` and `last` are its impl's, which take it.
+public final class Stepped<Witness: IteratorWitness>: Iter<Witness.Item> {
+    var iterator: Witness.Value
+
+    public init(_ iterator: Witness.Value) {
+        self.iterator = iterator
+    }
+
+    var place: MutRef<Witness.Value> {
+        MutRef(get: { self.iterator }, set: { written in self.iterator = written })
+    }
+
+    override public func next() throws(Panic) -> Witness.Item? { try Witness.next(place) }
+    override public func sizeHint() throws(Panic) -> SizeHint { try Witness.sizeHint(iterator) }
+    override public func nth(_ index: Swift.UInt) throws(Panic) -> Witness.Item? { try Witness.nth(place, index) }
+    override public func count() throws(Panic) -> Swift.UInt { try Witness.count(iterator) }
+    override public func last() throws(Panic) -> Witness.Item? { try Witness.last(iterator) }
+}
+
+/// An iterator of the program's behind a `&mut`, stepped in the place it borrows, as Rust's
+/// `impl Iterator for &mut I` forwards `next` and `nth` to it. Every other method is Rust's
+/// default over those, which drops what it passes over and leaves the iterator to its owner.
+public final class Borrowed<Witness: IteratorWitness>: Iter<Witness.Item> {
+    let place: MutRef<Witness.Value>
+
+    public init(_ place: MutRef<Witness.Value>) {
+        self.place = place
+    }
+
+    override public func next() throws(Panic) -> Witness.Item? { try Witness.next(place) }
+    override public func sizeHint() throws(Panic) -> SizeHint { try Witness.sizeHint(place.value) }
+    override public func nth(_ index: Swift.UInt) throws(Panic) -> Witness.Item? { try Witness.nth(place, index) }
+}
+
+/// What a standard iterator is to a bound by `Iterator`: the iterator, stepped by its own methods.
+public typealias Iterating<Item> = IteratingAs<Item, Iter<Item>>

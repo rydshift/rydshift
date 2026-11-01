@@ -30,12 +30,14 @@ public protocol DoubleEndedIteratorWitness {
     static func nthBack(_ iterator: MutRef<Value>, _ index: Swift.UInt) throws(Panic) -> Bound0.Item?
 }
 
-extension DoubleEndedIteratorWitness {
-    /// `advance_back_by`, then `next_back`.
+/// Rust's defaults of an impl of the program's, whose impl of `Iterator` drops its items.
+extension DoubleEndedIteratorWitness where Bound0: IteratorImplWitness {
+    /// `advance_back_by`, then `next_back`: each item it passes over is dropped as it is taken.
     public static func nthBack(_ iterator: MutRef<Value>, _ index: Swift.UInt) throws(Panic) -> Bound0.Item? {
         var skipped: Swift.UInt = 0
         while skipped < index {
-            guard try nextBack(iterator) != nil else { return nil }
+            guard let item = try nextBack(iterator) else { return nil }
+            try Bound0._dropItem(item)
             skipped += 1
         }
         return try nextBack(iterator)
@@ -43,7 +45,8 @@ extension DoubleEndedIteratorWitness {
 }
 
 /// What a standard iterator of the class `Source` is to a bound by `Iterator`: the iterator,
-/// stepped by its own methods, as the class it is.
+/// stepped by its own methods, as the class it is. `count` and `last` take it, and drop what it
+/// still holds once they are done, and as they panic.
 public enum IteratingAs<Item, Source: Iter<Item>>: IteratorWitness {
     public typealias Value = Source
 
@@ -60,11 +63,38 @@ public enum IteratingAs<Item, Source: Iter<Item>>: IteratorWitness {
     }
 
     public static func count(_ iterator: Source) throws(Panic) -> Swift.UInt {
-        try iterator.count()
+        try Panics.withCleanup({ () throws(Panic) in try iterator.count() }) { () throws(Panic) in try iterator.drop() }
     }
 
     public static func last(_ iterator: Source) throws(Panic) -> Item? {
-        try iterator.last()
+        try Panics.withCleanup({ () throws(Panic) in try iterator.last() }) { () throws(Panic) in try iterator.drop() }
+    }
+}
+
+/// What a `&mut` of a standard iterator of the class `Source` is to a bound by `Iterator`, Rust's
+/// `impl Iterator for &mut I`: `count` and `last` step the iterator it borrows, dropping what they
+/// pass over, and leave it to its owner.
+public enum IteratingThrough<Item, Source: Iter<Item>>: IteratorWitness {
+    public typealias Value = Source
+
+    public static func next(_ iterator: MutRef<Source>) throws(Panic) -> Item? {
+        try iterator.value.next()
+    }
+
+    public static func sizeHint(_ iterator: Source) throws(Panic) -> SizeHint {
+        try iterator.sizeHint()
+    }
+
+    public static func nth(_ iterator: MutRef<Source>, _ index: Swift.UInt) throws(Panic) -> Item? {
+        try iterator.value.nth(index)
+    }
+
+    public static func count(_ iterator: Source) throws(Panic) -> Swift.UInt {
+        try iterator.byRef().count()
+    }
+
+    public static func last(_ iterator: Source) throws(Panic) -> Item? {
+        try iterator.byRef().last()
     }
 }
 
@@ -196,11 +226,13 @@ extension Option {
 }
 
 /// An iterator of the program's, or one a bound hands in, that an adapter of the standard library
-/// owns: stepped by its impl, and dropped by `dropIterator` as the adapter drops. `count` and
-/// `last` are the defaults, which step it in place, so the drop sees what they left.
+/// owns: stepped by its impl, and dropped by `dropIterator` as the adapter drops, unless `count`
+/// or `last` of its impl took it, which drop it themselves.
 public final class SteppedOwning<Witness: IteratorWitness>: Iter<Witness.Item> {
     var iterator: Witness.Value
     let dropIterator: (Witness.Value) throws(Panic) -> Void
+    /// Whether `count` or `last` took the iterator.
+    var taken = false
 
     public init(_ iterator: Witness.Value, _ dropIterator: @escaping (Witness.Value) throws(Panic) -> Void) {
         self.iterator = iterator
@@ -211,17 +243,34 @@ public final class SteppedOwning<Witness: IteratorWitness>: Iter<Witness.Item> {
         MutRef(get: { self.iterator }, set: { (written: Witness.Value) in self.iterator = written })
     }
 
-    override public func drop() throws(Panic) { try dropIterator(iterator) }
+    override public func drop() throws(Panic) {
+        guard !taken else { return }
+        try dropIterator(iterator)
+    }
+
     override public func next() throws(Panic) -> Witness.Item? { try Witness.next(place) }
     override public func sizeHint() throws(Panic) -> SizeHint { try Witness.sizeHint(iterator) }
     override public func nth(_ index: Swift.UInt) throws(Panic) -> Witness.Item? { try Witness.nth(place, index) }
+
+    override public func count() throws(Panic) -> Swift.UInt {
+        taken = true
+        return try Witness.count(iterator)
+    }
+
+    override public func last() throws(Panic) -> Witness.Item? {
+        taken = true
+        return try Witness.last(iterator)
+    }
 }
 
 /// A double-ended iterator a bound hands in that an adapter of the standard library owns: stepped
-/// from either end by its impls, and dropped by `dropIterator` as the adapter drops.
+/// from either end by its impls, and dropped by `dropIterator` as the adapter drops, unless
+/// `count` or `last` of its impl took it, which drop it themselves.
 public final class SteppedBack<Witness: DoubleEndedIteratorWitness>: Iter<Witness.Bound0.Item> {
     var iterator: Witness.Value
     let dropIterator: (Witness.Value) throws(Panic) -> Void
+    /// Whether `count` or `last` took the iterator.
+    var taken = false
 
     public init(_ iterator: Witness.Value, _ dropIterator: @escaping (Witness.Value) throws(Panic) -> Void) {
         self.iterator = iterator
@@ -232,10 +281,24 @@ public final class SteppedBack<Witness: DoubleEndedIteratorWitness>: Iter<Witnes
         MutRef(get: { self.iterator }, set: { (written: Witness.Value) in self.iterator = written })
     }
 
-    override public func drop() throws(Panic) { try dropIterator(iterator) }
+    override public func drop() throws(Panic) {
+        guard !taken else { return }
+        try dropIterator(iterator)
+    }
+
     override public func next() throws(Panic) -> Witness.Bound0.Item? { try Witness.Bound0.next(place) }
     override public func nextBack() throws(Panic) -> Witness.Bound0.Item? { try Witness.nextBack(place) }
     override public func sizeHint() throws(Panic) -> SizeHint { try Witness.Bound0.sizeHint(iterator) }
+
+    override public func count() throws(Panic) -> Swift.UInt {
+        taken = true
+        return try Witness.Bound0.count(iterator)
+    }
+
+    override public func last() throws(Panic) -> Witness.Bound0.Item? {
+        taken = true
+        return try Witness.Bound0.last(iterator)
+    }
 
     override public func nth(_ index: Swift.UInt) throws(Panic) -> Witness.Bound0.Item? {
         try Witness.Bound0.nth(place, index)

@@ -276,13 +276,4 @@ impl SwiftCodegen<'_> {
             ],
         })
     }
-
-    /// The enums of the glues this module hands on.
-    pub(crate) fn drop_glue_declarations(&self) -> Vec<Declaration> {
-        self.drop_glues
-            .take()
-            .into_iter()
-            .map(|(_, declaration)| declaration)
-            .collect()
-    }
 }

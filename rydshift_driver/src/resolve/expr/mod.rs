@@ -125,6 +125,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             {
                 ExpressionKind::Literal(Literal::Std(constant))
             }
+            // A constant of `NonZero`'s is its integer, evaluated.
+            ExprKind::NamedConst { def_id, args, .. }
+                if let Some(constant) = self.non_zero_constant(*def_id, args, expr.ty, span) =>
+            {
+                constant
+            }
             ExprKind::NamedConst { def_id, args, .. } => {
                 match self
                     .evaluated_scalar(*def_id, args, expr.ty, span)
