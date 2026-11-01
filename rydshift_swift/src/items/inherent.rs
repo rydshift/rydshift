@@ -9,6 +9,7 @@ use rydshift_ir::types::Type;
 
 use super::{Member, Placed};
 use crate::SwiftCodegen;
+use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::type_params;
 use crate::index::witness_name;
 use crate::swift::Declaration;
@@ -116,6 +117,16 @@ impl<'ir> SwiftCodegen<'ir> {
         implementation.trait_ref.is_none()
             && matches!(&implementation.self_ty, Type::Adt(_, arguments)
                 if arguments.iter().any(|argument| !matches!(argument, Type::Parameter(_))))
+    }
+
+    /// Whether a call of a function of `implementation`, an impl of no trait, names the type at
+    /// the types the call names: an impl at some types its own parameters are not, and one that
+    /// takes a parameter as a function type, which its functions name in place of the parameter,
+    /// so Swift infers no argument of the type from them.
+    pub(crate) fn named_at_arguments(&self, implementation: &Impl) -> bool {
+        self.specializes(implementation)
+            || (implementation.trait_ref.is_none()
+                && !erased(&implementation.generics, ErasedOf::Parent).is_empty())
     }
 
     /// Whether a function of `implementation`, an impl of the type `adt`, is named as one of

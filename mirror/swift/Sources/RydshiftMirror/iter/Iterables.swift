@@ -3,7 +3,8 @@
 // steps, owned and dropped with what drops it.
 
 /// `IntoIterator` of `Value`: what `into_iter` makes, `IntoIter`, is stepped by `IntoIterBound0`,
-/// its impl of `Iterator`, and gives `Item`s.
+/// its impl of `Iterator`, gives `Item`s, and is dropped by `_dropIntoIter`, which generic code
+/// that owns one drops it with.
 public protocol IntoIteratorWitness {
     associatedtype Value
     associatedtype Item
@@ -11,6 +12,13 @@ public protocol IntoIteratorWitness {
     associatedtype IntoIterBound0: IteratorWitness
         where IntoIterBound0.Value == IntoIter, IntoIterBound0.Item == Item
     static func intoIter(_ value: Value) throws(Panic) -> IntoIter
+    static func _dropIntoIter(_ iterator: IntoIter) throws(Panic)
+}
+
+/// What `into_iter` makes of a collection of the standard library's is one of the runtime's
+/// iterators, which drops what it still holds.
+extension IntoIteratorWitness where IntoIter == Iter<Item> {
+    public static func _dropIntoIter(_ iterator: Iter<Item>) throws(Panic) { try iterator.drop() }
 }
 
 /// `DoubleEndedIterator` of `Value`, beside `Bound0`, its impl of `Iterator`. A method the impl
@@ -74,8 +82,10 @@ public enum BackIteratingAs<Item, Source: Iter<Item>>: DoubleEndedIteratorWitnes
     }
 }
 
-/// `impl<I: Iterator> IntoIterator for I`: the iterator itself, stepped by `Stepping`.
-public enum Iterable<Stepping: IteratorWitness>: IntoIteratorWitness {
+/// `impl<I: Iterator> IntoIterator for I` of a standard iterator: the iterator itself, stepped by
+/// `Stepping`, and dropped by its own `drop`.
+public enum Iterable<Stepping: IteratorWitness>: IntoIteratorWitness
+where Stepping.Value: Iter<Stepping.Item> {
     public typealias Value = Stepping.Value
     public typealias Item = Stepping.Item
     public typealias IntoIter = Stepping.Value
@@ -83,6 +93,23 @@ public enum Iterable<Stepping: IteratorWitness>: IntoIteratorWitness {
 
     @inlinable
     public static func intoIter(_ value: Stepping.Value) throws(Panic) -> Stepping.Value { value }
+
+    public static func _dropIntoIter(_ iterator: Stepping.Value) throws(Panic) { try iterator.drop() }
+}
+
+/// `impl<I: Iterator> IntoIterator for I` of an iterator of the program's, or one a bound hands
+/// in: the iterator itself, stepped by its impl, `Stepping`, and dropped by its glue, `Glue`.
+public enum GluedIterable<Stepping: IteratorWitness, Glue: DropGlue>: IntoIteratorWitness
+where Glue.Value == Stepping.Value {
+    public typealias Value = Stepping.Value
+    public typealias Item = Stepping.Item
+    public typealias IntoIter = Stepping.Value
+    public typealias IntoIterBound0 = Stepping
+
+    @inlinable
+    public static func intoIter(_ value: Stepping.Value) throws(Panic) -> Stepping.Value { value }
+
+    public static func _dropIntoIter(_ iterator: Stepping.Value) throws(Panic) { try Glue.drop(iterator) }
 }
 
 extension Vec {

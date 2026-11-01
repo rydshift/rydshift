@@ -21,14 +21,30 @@ use crate::types::yielded;
 mod gathered;
 
 impl SwiftCodegen<'_> {
+    /// The witness of the standard library's `Iterator` of `ty`, a standard iterator that gives
+    /// `item`s: the iterator, stepped by its own methods as the class it is.
+    pub(super) fn standard_iterator_witness(
+        &self,
+        ty: &Type,
+        item: &Type,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        Some(runtime_type(
+            Runtime::IteratingAs,
+            vec![
+                self.swift_type(item, Some(span))?,
+                self.swift_type(ty, Some(span))?,
+            ],
+        ))
+    }
+
     /// The witness of the standard library's `IntoIterator` that `proof` selects: an iterator is
     /// its own, and a vector, an array or an option gives up what it holds.
     pub(super) fn witness_into_iterator(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
         let ty = &proof.trait_ref.self_ty;
         let swift = |part: &Type| self.swift_type(part, Some(span));
-        // A standard iterator is stepped as the class it is.
         if let Some(item) = yielded(ty) {
-            let stepping = runtime_type(Runtime::IteratingAs, vec![swift(&item)?, swift(ty)?]);
+            let stepping = self.standard_iterator_witness(ty, &item, span)?;
             return Some(runtime_type(Runtime::Iterable, vec![stepping]));
         }
         // Any other iterator is stepped by the impl its proof is handed.
@@ -36,9 +52,13 @@ impl SwiftCodegen<'_> {
             nested.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)
                 && nested.trait_ref.self_ty == *ty
         }) {
+            // What `into_iter` makes, which generic code that owns one drops by its glue.
             return Some(runtime_type(
-                Runtime::Iterable,
-                vec![self.witness_type(made, span)?],
+                Runtime::GluedIterable,
+                vec![
+                    self.witness_type(made, span)?,
+                    self.drop_glue_type(ty, span)?,
+                ],
             ));
         }
         let (namespace, element, reads) = match ty {

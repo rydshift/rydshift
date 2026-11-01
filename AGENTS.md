@@ -141,7 +141,8 @@ code in the parity suite and the vanilla playground.
   (`body/references.rs`). A trait is a protocol whose `Value` is its `Self` and whose methods
   are static requirements taking the receiver first: the crate's own (`items/traits.rs`, its
   default methods an extension of the protocol, in which the witness of the trait's own bound
-  is `Self`), and the standard library's the runtime's (`DebugWitness`, `PartialOrdWitness`,
+  is `Self`, and which drops a value of `Self` through the witness's `_dropValue`, a requirement
+  of every trait with a default, which a trait object's witness meets too), and the standard library's the runtime's (`DebugWitness`, `PartialOrdWitness`,
   and an operator's `AddWitness`, of what it takes on its right and gives, `ops/Operators.swift`,
   a compound assignment's the `AddAssigning` of its operator; a conversion's `FromWitness`,
   `IntoWitness` and `FromStrWitness`, `convert/`; a view's `AsRefWitness`, `BorrowWitness` and
@@ -173,7 +174,14 @@ code in the parity suite and the vanilla playground.
   (`SortLayout.Named`, of the runtime's `TypeLayoutKind`), and a trait impl's witness is generic at
   each one its record is handed, which a proof's site gives, and at the drop glue of each type
   parameter whose values it may drop (`DropGlue`, `drops/glues.rs`), as a protocol's requirement
-  takes no more than its own; a const parameter of an impl a witness would have to hold is refused.
+  takes no more than its own, and at a type of each const parameter of its impl (`ConstValue`,
+  a caseless enum of the module per constant a proof names, `items/consts.rs`); a destructor's is
+  refused. A trait method's own type parameters whose values it may drop are handed their drops
+  after its witnesses, by requirement, impl and default alike (`generics/methods.rs`), generic code
+  asks an `Ord` it is handed for its `maxDropping`, `minDropping` and `clampDropping`, a bound by
+  `IntoIterator` drops what it makes through `_dropIntoIter` (`GluedIterable` for an iterator of
+  the crate's), and an impl that takes a runtime object where its trait takes a `&mut` of a type
+  parameter meets the requirement with an overload that reads the `MutRef` (`items/lent.rs`).
   A function generic code is handed as a value is a closure that hands it what the call chose
   (`generics/values.rs`), and an inherent impl at given types extends the type
   (`items/inherent.rs`). `PhantomData`'s `Debug` writes the name of the type
@@ -300,7 +308,10 @@ code in the parity suite and the vanilla playground.
   one with nothing to drop (`body/coercions.rs`). A type parameter bound by `Fn…` that may need
   drop is an `Owning` too (`generics/callables.rs`), which the callee owns and drops: a call hands
   a closure with glue as itself, and any other, or a borrow of one, as an `Owning` with nothing to
-  drop that calls it (`generics/handed.rs`). An iterator of the standard library's holds one it
+  drop that calls it (`generics/handed.rs`). A closure whose clone copies what it holds is an
+  `Owning` too, made by a local function of its captures, which its clone (`OwningClone`) calls
+  with their clones and a copy of it with them as they are (`body/closures/remade.rs`); a call
+  reads it in its place. An iterator of the standard library's holds one it
   is handed (`Iter.holding`) and drops it after what it adapts, as Rust's adapters do, and a
   consumer or a sort drops it once it ends (`calls/iterators/owning.rs`). Operands evaluated
   before one that leaves early are held in optionals the jump drops (`body/operands.rs`). A value

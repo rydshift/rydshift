@@ -50,7 +50,10 @@ impl<'ir> Lowering<'ir, '_> {
             }
             let owning = self.spill(value.clone(), out);
             *value = self.owning_called(owning.clone(), &argument.ty, span)?;
-            held.push(owning);
+            // One that owns nothing with glue, made again by its clone, has nothing to drop.
+            if self.module.has_glue(&argument.ty, span)? {
+                held.push(owning);
+            }
         }
         Some(held)
     }

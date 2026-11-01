@@ -1,16 +1,20 @@
 //! Closures, and calls of the values a closure or a function is. What a closure takes by value
 //! is copied into a variable of its own where it is made; what it borrows it reads where it is,
-//! which a Swift closure captures by reference.
+//! which a Swift closure captures by reference. One whose clone copies what it holds is made by a
+//! function of what it takes (`remade.rs`).
+
+mod remade;
 
 use rydshift_ir::call::{Call, CallItem};
 use rydshift_ir::expression::{CallReceiver, Capture, Expression, ExpressionKind};
 use rydshift_ir::item::Param;
 use rydshift_ir::symbol::{LocalId, SpanId, SymbolId};
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Captures, Cloning, Type};
 
 use super::owned::Layer;
 use super::parts::PartFlag;
 use super::{Dest, Lowering};
+use crate::SwiftCodegen;
 use crate::drops::drop_each;
 use crate::index::Owner;
 use crate::runtime::{Runtime, panic_type};
@@ -19,8 +23,18 @@ use crate::swift::{
 };
 use crate::types::changed_in_place;
 
+impl SwiftCodegen<'_> {
+    /// Whether a closure that holds `captures` and is cloned as `cloning` is the runtime's
+    /// `Owning`: it owns a value with glue, or a clone makes it again from clones of what it
+    /// holds, which a Swift closure cannot be.
+    pub(crate) fn owning_closure(&self, captures: &Captures, cloning: Cloning) -> bool {
+        self.owns(captures) || cloning == Cloning::Remakes
+    }
+}
+
 /// What a closure or an async block takes by value: each capture's local and the variable its
 /// copy is, and those with glue it owns.
+#[derive(Default)]
 pub(super) struct Taken<'ir> {
     copies: Vec<(LocalId, String)>,
     owned: Vec<Owned<'ir>>,
@@ -89,57 +103,65 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<Taken<'ir>> {
-        let mut copies = Vec::new();
-        let mut owned = Vec::new();
-        let mut part_flags = Vec::new();
+        let mut taken = Taken::default();
         for capture in captures {
             let value = self.value(&capture.value, out)?;
-            let ty = self.ty(&capture.value.ty, span)?;
-            let wanted = self
-                .body
-                .local(capture.local)
-                .map_or_else(|| "captured".to_owned(), |declared| declared.name.clone());
-            let name = self.fresh(&wanted);
-            copies.push((capture.local, name.clone()));
-            out.push(if self.copy_variable(capture.local) {
-                Statement::Var {
-                    name: name.clone(),
-                    ty: Some(ty),
-                    value: Some(value),
-                }
-            } else {
-                Statement::Let {
-                    name: name.clone(),
-                    ty: Some(ty),
-                    value: Some(value),
-                }
-            });
-            if self.module.has_glue(&capture.value.ty, span)? {
-                part_flags.extend(self.declare_part_flags(
-                    capture.local,
-                    &capture.value.ty,
-                    span,
-                    out,
-                )?);
-                let flag = self.fresh(&format!("owned_{name}"));
-                out.push(Statement::Var {
-                    name: flag.clone(),
-                    ty: Some(SwiftType::named("Swift", &["Bool"])),
-                    value: Some(SwiftExpression::Literal(Literal::Bool(true))),
-                });
-                owned.push(Owned {
-                    local: capture.local,
-                    name,
-                    flag,
-                    ty: &capture.value.ty,
-                });
-            }
+            self.hold(capture, value, span, out, &mut taken)?;
         }
-        Some(Taken {
-            copies,
-            owned,
-            part_flags,
-        })
+        Some(taken)
+    }
+
+    /// Holds `value`, what `capture` takes, in a variable of its own, which the body reads
+    /// through the local, with a flag where it has glue that says the closure still holds it.
+    fn hold(
+        &mut self,
+        capture: &'ir Capture,
+        value: SwiftExpression,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+        taken: &mut Taken<'ir>,
+    ) -> Option<()> {
+        let ty = self.ty(&capture.value.ty, span)?;
+        let wanted = self
+            .body
+            .local(capture.local)
+            .map_or_else(|| "captured".to_owned(), |declared| declared.name.clone());
+        let name = self.fresh(&wanted);
+        taken.copies.push((capture.local, name.clone()));
+        out.push(if self.copy_variable(capture.local) {
+            Statement::Var {
+                name: name.clone(),
+                ty: Some(ty),
+                value: Some(value),
+            }
+        } else {
+            Statement::Let {
+                name: name.clone(),
+                ty: Some(ty),
+                value: Some(value),
+            }
+        });
+        if self.module.has_glue(&capture.value.ty, span)? {
+            taken.part_flags.extend(self.declare_part_flags(
+                capture.local,
+                &capture.value.ty,
+                span,
+                out,
+            )?);
+            let flag = self.fresh(&format!("owned_{name}"));
+            out.push(Statement::Var {
+                name: flag.clone(),
+                ty: Some(SwiftType::named("Swift", &["Bool"])),
+                value: Some(SwiftExpression::Literal(Literal::Bool(true))),
+            });
+            taken.owned.push(Owned {
+                local: capture.local,
+                name,
+                flag,
+                ty: &capture.value.ty,
+            });
+        }
+        Some(())
     }
 
     /// Runs `lower` on the body of a closure or async block that took `taken`: its body reads
@@ -281,10 +303,18 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let called = if let ExpressionKind::Borrow { place, .. } = &callee.kind {
+        // A call reads the closure in its place, which a copy of it would not change.
+        let borrowed = if let ExpressionKind::Borrow { place, .. } = &callee.kind {
             place.as_ref()
         } else {
             callee
+        };
+        let called = if let ExpressionKind::Copy { operand, .. } = &borrowed.kind
+            && matches!(operand.ty, Type::Function { .. })
+        {
+            operand.as_ref()
+        } else {
+            borrowed
         };
         if let Type::Parameter(param) = called.ty.peel_references()
             && !self.module.is_erased(param)

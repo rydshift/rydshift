@@ -1,7 +1,8 @@
 //! A trait of the crate's is a protocol its impls' witnesses conform to: its `Value` is the
-//! trait's `Self`, and each method is a static requirement taking the receiver first. Each type
-//! parameter and associated type of the trait is an associated type of the protocol, beside the
-//! witness of each bound the trait or an associated type declares that is no marker
+//! trait's `Self`, and each method is a static requirement taking the receiver first, and last
+//! the drop of each of its own type parameters whose values it may drop (`generics/methods.rs`).
+//! Each type parameter and associated type of the trait is an associated type of the protocol,
+//! beside the witness of each bound the trait or an associated type declares that is no marker
 //! (`witnesses/associated.rs`), and each associated constant is a static requirement that makes
 //! it. Its default methods and constants are an extension of the protocol, in which the witness of
 //! the trait's own bound is `Self`, so a default calls the methods of whichever impl it is the
@@ -12,7 +13,7 @@
 
 use std::collections::BTreeSet;
 
-use rydshift_ir::generics::{GenericParamKind, Generics, ProjectionEquality, TraitRef};
+use rydshift_ir::generics::{GenericParamKind, ProjectionEquality, TraitRef};
 use rydshift_ir::host::HostProtocol;
 use rydshift_ir::host::swift::conformance::ConformanceKind;
 use rydshift_ir::item::{AssociatedConstantDeclaration, Trait, TraitMethod};
@@ -22,7 +23,7 @@ use super::{Member, Placed};
 use crate::SwiftCodegen;
 use crate::drops::glues::{VALUE, drops_self};
 use crate::generics::callables::{ErasedOf, erased};
-use crate::generics::own_bound;
+use crate::generics::{drop_function, drop_function_type, own_bound};
 use crate::runtime::panic_type;
 use crate::swift::{
     Declaration, Function as SwiftFunction, Param, Relation, Requirement, Type as SwiftType,
@@ -157,7 +158,7 @@ impl<'ir> SwiftCodegen<'ir> {
             }
         }
         for method in &trait_item.methods {
-            if let Some(requirement) = self.requirement(method, &trait_item.generics) {
+            if let Some(requirement) = self.requirement(method, trait_item) {
                 members.push(requirement);
             }
             if let Some(default) = &method.default
@@ -350,14 +351,16 @@ impl<'ir> SwiftCodegen<'ir> {
         ))
     }
 
-    /// The requirement of the trait's protocol `method` is: generic at the method's own type
-    /// parameters and the witnesses of its bounds, numbered after the trait's as a default
-    /// method numbers them, so an impl's method and the default both meet it.
+    /// The requirement of the protocol of `trait_item` `method` is: generic at the method's own
+    /// type parameters and the witnesses of its bounds, numbered after the trait's as a default
+    /// method numbers them, then handed the drop of each of its own type parameters whose values
+    /// it may drop, so an impl's method and the default both meet it.
     pub(super) fn requirement(
         &self,
         method: &'ir TraitMethod,
-        parent: &'ir Generics,
+        trait_item: &'ir Trait,
     ) -> Option<Declaration> {
+        let parent = &trait_item.generics;
         let mut functions = erased(parent, ErasedOf::Parent);
         functions.extend(erased(&method.generics, ErasedOf::Function));
         let previous = self.erased.replace(functions);
@@ -369,7 +372,7 @@ impl<'ir> SwiftCodegen<'ir> {
             .enumerate()
             .collect();
         let outer = self.bounds.replace(bounds);
-        let declared = self.declared_requirement(method, parent);
+        let declared = self.declared_requirement(method, trait_item);
         self.erased.replace(previous);
         self.bounds.replace(outer);
         declared
@@ -378,8 +381,9 @@ impl<'ir> SwiftCodegen<'ir> {
     fn declared_requirement(
         &self,
         method: &'ir TraitMethod,
-        parent: &'ir Generics,
+        trait_item: &'ir Trait,
     ) -> Option<Declaration> {
+        let parent = &trait_item.generics;
         let span = self.symbol_span(method.symbol);
         let Some(place) = span else {
             self.error_unplaced("rydshift: a method of a trait with no place in the source");
@@ -401,6 +405,14 @@ impl<'ir> SwiftCodegen<'ir> {
             });
         }
         params.extend(witnesses.params);
+        for param in self.method_dropped(trait_item, &method.generics) {
+            params.push(Param {
+                label: None,
+                name: drop_function(&param.id),
+                ty: drop_function_type(&param.id),
+                inout: false,
+            });
+        }
         Some(Declaration::Function(SwiftFunction {
             name,
             is_static: true,

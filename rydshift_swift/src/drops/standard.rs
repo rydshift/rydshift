@@ -109,7 +109,7 @@ impl Held {
             | StdType::RwLockReadGuard
             | StdType::RwLockWriteGuard => Held::Guard,
             StdType::Future => Held::Suspended,
-            StdType::Iterated(_) | StdType::Peekable => Held::Iterated,
+            StdType::Iterated(_) | StdType::Peekable | StdType::VecSplice => Held::Iterated,
             StdType::Iterator => Held::Made,
             StdType::HashEntry(EntryVariant::Entry | EntryVariant::Vacant) => Held::VacantKey,
             StdType::MaybeUninit | StdType::ManuallyDrop => Held::Kept,
@@ -168,7 +168,7 @@ impl Held {
             | StdType::BTreeMapRange
             | StdType::TypeId
             | StdType::Discriminant => Held::Borrowed,
-            StdType::VecSplice | StdType::HashMapIntoIter => Held::Untranslated,
+            StdType::HashMapIntoIter => Held::Untranslated,
         }
     }
 }

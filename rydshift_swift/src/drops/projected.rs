@@ -1,8 +1,8 @@
 //! What a bound by the standard library's `Iterator`, `Future` or `IntoIterator` gives: generic
 //! code cannot know what dropping one does, so whoever names the type it gives hands generic code
 //! a function that drops one, as it does for a type parameter. The error of a bound by `FromStr`,
-//! `TryFrom` or `TryInto`, and what an operator gives, is dropped by the bound's witness, whose
-//! protocol has its drop.
+//! `TryFrom` or `TryInto`, what an operator gives and what `IntoIterator` makes, is dropped by the
+//! bound's witness, whose protocol has its drop.
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::generics::{ProjectionEquality, TraitRef};
@@ -87,6 +87,10 @@ fn dropped_by_witness(trait_id: TraitId, associated: StdAssociatedType) -> bool 
             | (
                 TraitId::Std(StdTrait::Binary(_) | StdTrait::Unary(_)),
                 StdAssociatedType::Output
+            )
+            | (
+                TraitId::Std(StdTrait::IntoIterator),
+                StdAssociatedType::IntoIter
             )
     )
 }

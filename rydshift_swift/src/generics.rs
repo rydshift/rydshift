@@ -6,6 +6,7 @@
 
 pub(crate) mod callables;
 pub(crate) mod handed;
+mod methods;
 mod values;
 
 use rydshift_ir::call::{Call, Proof, TraitId};

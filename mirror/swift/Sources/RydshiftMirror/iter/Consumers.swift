@@ -195,11 +195,29 @@ extension Iter {
     }
 
     /// `partition` into two vectors: those `predicate` holds of, then the rest.
+    /// A panic of `predicate` drops the item it judges, then what the iterator still holds, then
+    /// what each vector holds, the second first, as Rust's `fold` and locals unwind.
     public func partition(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> (Vec<Item>, Vec<Item>) {
         let accepted = Vec<Item>()
         let rejected = Vec<Item>()
-        try forEach { (item: Item) throws(Panic) in
-            if try predicate(item) { accepted.push(item) } else { rejected.push(item) }
+        do throws(Panic) {
+            try forEach { (item: Item) throws(Panic) in
+                if try guarding(item, { () throws(Panic) in try predicate(item) }) {
+                    accepted.push(item)
+                } else {
+                    rejected.push(item)
+                }
+            }
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in
+                try Panics.withCleanup({ () throws(Panic) in try drop() }) { () throws(Panic) in
+                    guard let dropItem else { return }
+                    try Panics.withCleanup({ () throws(Panic) in try Panics.dropAll(rejected.elements, dropItem) }) {
+                        () throws(Panic) in try Panics.dropAll(accepted.elements, dropItem)
+                    }
+                }
+            }
+            throw panic
         }
         return (accepted, rejected)
     }

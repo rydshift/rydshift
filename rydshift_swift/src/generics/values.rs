@@ -3,12 +3,13 @@
 //! names it at, with the witnesses of its bounds, its const arguments, its layouts and the drops
 //! of its type parameters, and a method of a trait on the witness of the impl its proof selects.
 
-use rydshift_ir::call::{Call, MethodArguments, Proof};
+use rydshift_ir::call::{Call, MethodArguments, Proof, TraitId};
 use rydshift_ir::generics::GenericParam;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use super::callables::{ErasedOf, erased, owning_params};
+use super::type_params;
 use crate::body::Lowering;
 use crate::index::Owner;
 use crate::runtime::panic_type;
@@ -147,8 +148,9 @@ impl<'ir> Lowering<'ir, '_> {
 
     /// The method `method` of a trait of the crate's as a value of `ty`: a closure that calls the
     /// member of the witness of the impl `proof` selects, which Swift isolates where it is written,
-    /// as it does not a member of a witness whose conformance may be isolated. One with generics
-    /// of its own would need its bounds' witnesses.
+    /// as it does not a member of a witness whose conformance may be isolated. One generic over
+    /// types of its own is handed, after its arguments, the witnesses of its own bounds and the
+    /// drops of its own type parameters at what `own` names them.
     pub(crate) fn trait_function_value(
         &mut self,
         method: SymbolId,
@@ -164,14 +166,21 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        let generic = declared
-            .generics
-            .params
-            .iter()
-            .any(|param| !param.id.is_self)
-            || !declared.generics.bounds.is_empty()
-            || !own.proofs.is_empty();
-        if generic {
+        let trait_item = match proof.trait_ref.trait_id {
+            TraitId::User(symbol) => self.module.context.index.trait_item(symbol),
+            TraitId::Std(_) => None,
+        };
+        let Some(trait_item) = trait_item else {
+            self.module.error(
+                span,
+                "rydshift: a method of a trait as a value without its declaration",
+            );
+            return None;
+        };
+        // A type parameter taken as a function is handed as one, which only a call's argument is,
+        // and a constant only a function of a module or of a type's own impl is handed.
+        let takes_closures = !erased(&declared.generics, ErasedOf::Function).is_empty();
+        if takes_closures || !own.const_arguments.is_empty() {
             return self
                 .module
                 .unsupported(Some(span), "a generic method of a trait as a value");
@@ -183,6 +192,23 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
+        // Generic code writes a `&mut` of an object of the runtime's through a `MutRef`.
+        for (declared, instantiated) in declared.params.iter().zip(params) {
+            if let Type::Reference {
+                mutable: true,
+                pointee: generic,
+            } = declared
+                && let Type::Parameter(param) = generic.as_ref()
+                && !param.is_self
+                && let Type::Reference { pointee, .. } = instantiated
+                && changed_in_place(pointee)
+            {
+                return self.module.unsupported(
+                    Some(span),
+                    "a generic function that takes a `&mut` of an object of the runtime's as a value",
+                );
+            }
+        }
         let name = self.symbol_name(method, span)?;
         let member =
             SwiftExpression::TypeName(self.module.witness_type(proof, span)?).member(&name);
@@ -190,10 +216,23 @@ impl<'ir> Lowering<'ir, '_> {
         for param in params {
             taken.push((self.fresh("argument"), self.ty(param, span)?));
         }
-        let arguments = taken
+        let mut arguments: Vec<SwiftExpression> = taken
             .iter()
             .map(|(name, _)| SwiftExpression::Name(name.clone()))
             .collect();
+        arguments.extend(self.module.proof_witnesses(
+            declared.generics.bounds.iter(),
+            &own.proofs,
+            span,
+        )?);
+        // The trait's type arguments come first, then the method's own.
+        let held = type_params(&trait_item.generics).count();
+        arguments.extend(self.module.method_drop_functions(
+            trait_item,
+            &declared.generics,
+            own.type_arguments.get(held..).unwrap_or_default(),
+            span,
+        )?);
         Some(SwiftExpression::Closure {
             params: taken,
             throws: Some(panic_type()),

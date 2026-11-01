@@ -61,7 +61,6 @@ impl Runtime {
             Runtime::Integer => "Integer",
             Runtime::Io => "Io",
             Runtime::Iter => "Iter",
-            Runtime::Iterating => "Iterating",
             Runtime::IteratorWitness => "IteratorWitness",
             Runtime::ChainIter => "ChainIter",
             Runtime::CycleIter => "CycleIter",
@@ -237,6 +236,11 @@ impl Runtime {
             Runtime::TypeLayoutKind => "TypeLayoutKind",
             Runtime::DropGlue => "DropGlue",
             Runtime::NoGlue => "NoGlue",
+            Runtime::StrSplit => "StrSplit",
+            Runtime::SplitWhitespace => "SplitWhitespace",
+            Runtime::OwningClone => "OwningClone",
+            Runtime::ConstValue => "ConstValue",
+            Runtime::GluedIterable => "GluedIterable",
         }
     }
 }

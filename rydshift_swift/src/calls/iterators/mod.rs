@@ -22,7 +22,7 @@ use self::receivers::trait_proof;
 use crate::body::Lowering;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::{Expression as SwiftExpression, Literal, Statement};
-use crate::types::{integer, yielded};
+use crate::types::{changed_in_place, integer, yielded};
 
 /// How a method of the runtime's `Iter` is called: whether it may panic, and so is tried.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -91,7 +91,19 @@ impl<'ir> Lowering<'ir, '_> {
                     .unsupported(Some(span), "an iterator of this type");
             };
             let witness = self.module.witness_type(proof, span)?;
-            let value = if function == IterFunction::SizeHint {
+            // `size_hint` takes a shared borrow, which is the iterator, unless it borrows a
+            // `&mut` of one: then the iterator is what the `MutRef` refers to.
+            let value = if function == IterFunction::SizeHint
+                && let Type::Reference {
+                    mutable: false,
+                    pointee,
+                } = &receiver.ty
+                && let Type::Reference {
+                    mutable: true,
+                    pointee: held,
+                } = &**pointee
+                && !changed_in_place(held)
+            {
                 receiver_value.member("value")
             } else {
                 receiver_value

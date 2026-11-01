@@ -2,11 +2,13 @@
 
 pub(crate) mod adts;
 mod constants;
-mod consts;
+pub(crate) mod consts;
 mod defaults;
 mod impls;
 mod inherent;
+mod lent;
 pub(crate) mod objects;
+mod standard;
 mod traits;
 
 pub(crate) use adts::{DISCRIMINANT, VARIANT, accessor, field_name};
@@ -114,7 +116,8 @@ impl<'ir> SwiftCodegen<'ir> {
         let outer = self.bounds.replace(bounds);
         // A function of a module or of a type's own impl is handed a function that drops a value
         // of each type parameter whose values it may drop, and so is a destructor, by its type's
-        // `_drop`; any other trait's method is not.
+        // `_drop`; a method of a trait of the crate's of each of its own its requirement takes one
+        // for, and any other trait's method of none.
         let dropped = match member {
             Member::Module
             | Member::Inherent(_)
@@ -136,7 +139,20 @@ impl<'ir> SwiftCodegen<'ir> {
                 .into_iter()
                 .map(|param| (param.id.clone(), drop_function(&param.id)))
                 .collect(),
-            Member::TraitImpl { .. } | Member::TraitDefault(_) => Vec::new(),
+            Member::TraitImpl { implementation, .. } => self
+                .context
+                .index
+                .implementation(implementation)
+                .map(|implementation| self.impl_method_dropped(implementation, function))
+                .unwrap_or_default()
+                .into_iter()
+                .map(|param| (param.id.clone(), drop_function(&param.id)))
+                .collect(),
+            Member::TraitDefault(trait_item) => self
+                .method_dropped(trait_item, &function.generics)
+                .into_iter()
+                .map(|param| (param.id.clone(), drop_function(&param.id)))
+                .collect(),
         };
         // And so is each a function that drops what a bound by `Iterator` or `Future` gives.
         let projected = match member {
@@ -208,7 +224,20 @@ impl<'ir> SwiftCodegen<'ir> {
         let dropping = self.dropping.replace(dropped);
         let outer_projected = self.projected.replace(projected);
         let outer_layouts = self.layouts.replace(layouts);
-        let outer_consts = self.consts.replace(Vec::new());
+        // A member of a witness reads the constants the witness is generic at.
+        let consts = match member {
+            Member::TraitImpl { implementation, .. } => self
+                .context
+                .index
+                .implementation(implementation)
+                .map(|implementation| self.witness_consts(implementation))
+                .unwrap_or_default(),
+            Member::Module
+            | Member::Inherent(_)
+            | Member::Platform(_)
+            | Member::TraitDefault(_) => Vec::new(),
+        };
+        let outer_consts = self.consts.replace(consts);
         let declared = self.declared_function(function, member);
         self.erased.replace(previous);
         self.bounds.replace(outer);

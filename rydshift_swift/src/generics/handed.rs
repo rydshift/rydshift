@@ -79,12 +79,15 @@ impl SwiftCodegen<'_> {
                 params,
                 output,
                 captures,
-                ..
+                cloning,
             } => {
                 let changed = match captures {
                     Captures::Owned(held) => {
                         held.iter().any(|part| mentions(part, instantiation.owning))
-                            && !self.owns(&Captures::Owned(held.iter().map(instantiated).collect()))
+                            && !self.owning_closure(
+                                &Captures::Owned(held.iter().map(instantiated).collect()),
+                                *cloning,
+                            )
                     }
                     Captures::None | Captures::Unknown => false,
                 };

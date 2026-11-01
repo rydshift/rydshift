@@ -10,7 +10,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
 use crate::body::Lowering;
-use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::swift::{Expression as SwiftExpression, Literal, Statement};
 use crate::types::changed_in_place;
 
 /// Whether a value of `ty` is a range of `usize` the runtime's `SliceBounds` reads, as a `drain`
@@ -69,6 +69,7 @@ impl<'ir> Lowering<'ir, '_> {
                         | VecFunction::DedupBy
                         | VecFunction::DedupByKey
                         | VecFunction::ResizeWith
+                        | VecFunction::Splice
                 ) && let Some(element) = elements.first() =>
             {
                 self.glue_drop(element, span)?
@@ -253,9 +254,22 @@ impl<'ir> Lowering<'ir, '_> {
                 } else {
                     "dedupByKey"
                 };
+                // The keys `dedup_by_key` makes are dropped as Rust's temporaries are.
+                let key_drop = match arguments.get(1).map(|keyer| &keyer.ty) {
+                    Some(Type::Function { output, .. }) if function == VecFunction::DedupByKey => {
+                        self.glue_drop(output, span)?
+                    }
+                    Some(_) | None => None,
+                };
                 let mut handed: Vec<SwiftExpression> = values.collect();
                 handed.push(SwiftExpression::Metatype(witness));
-                handed.extend(element_drop);
+                match (element_drop, key_drop) {
+                    (dropping, Some(dropping_key)) => {
+                        handed.push(dropping.unwrap_or(SwiftExpression::Literal(Literal::Nil)));
+                        handed.push(dropping_key);
+                    }
+                    (dropping, None) => handed.extend(dropping),
+                }
                 vector.member(method).call(handed).tried()
             }
             VecFunction::Retain => {
@@ -337,8 +351,9 @@ impl<'ir> Lowering<'ir, '_> {
                     .call(values.chain(element_drop).collect())
                     .tried()
             }
-            // Replacements nothing runs to give are put in at once, where the splice's drop puts
-            // them: the elements of an array or of a vector.
+            // Replacements nothing runs to give, the elements of an array or of a vector: put in
+            // at once, or by the splice's drop where the elements have glue, which it runs on what
+            // it still holds first (`Splice`).
             VecFunction::Splice => {
                 let (Some(range), Some(replacements)) = (arguments.get(1), arguments.get(2)) else {
                     self.module.error(
@@ -371,10 +386,9 @@ impl<'ir> Lowering<'ir, '_> {
                 } else {
                     replacing
                 };
-                vector
-                    .member("splice")
-                    .call(vec![bounds, replacing])
-                    .tried()
+                let mut handed = vec![bounds, replacing];
+                handed.extend(element_drop);
+                vector.member("splice").call(handed).tried()
             }
             // Clones of the value pushed in order, then the value; or the tail cut and dropped,
             // then the value. A value with glue is dropped as Rust's drops it.

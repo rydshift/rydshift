@@ -1,11 +1,11 @@
 //! What an iterator's items are gathered into: a collection by its `FromIterator`, and a number
 //! by its `Sum` or its `Product`.
 
-use rydshift_ir::call::{Call, TraitId};
+use rydshift_ir::call::Call;
 use rydshift_ir::operator::Overflow;
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::iter::IterFunction;
-use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -79,18 +79,6 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let (stops, collection) = Stops::of(output);
-        if let (Stops::Never, Some(call)) = (stops, built)
-            && let Some(proof) = call.proofs.first()
-            && CollectionKind::of(collection).is_some()
-        {
-            return self.gathered_collection(
-                iterator,
-                collection,
-                &proof.nested,
-                call.layouts,
-                span,
-            );
-        }
         let item = iterable_item(iterable);
         // What is gathered is each item, or what each holds where an item may stop it.
         let gathered_item = match stops {
@@ -103,23 +91,36 @@ impl<'ir> Lowering<'ir, '_> {
                 }
             }
         };
-        // A collection of `std::collections` gathered from what each item holds, by the impl of
-        // `FromIterator` the impl of the option's or the result's is handed.
-        if let (Stops::AtNone | Stops::AtErr, Some(call), Some(payload)) =
-            (stops, built, gathered_item)
+        // A collection of `std::collections` is built with what the impl's proof is handed: the
+        // impl of an option's or a result's is handed what builds the collection it holds.
+        if let Some(call) = built
+            && let Some(proof) = call.proofs.first()
             && CollectionKind::of(collection).is_some()
-            && let Some(inner) = call.proofs.first().and_then(|proof| {
-                proof.nested.iter().find(|nested| {
-                    nested.trait_ref.trait_id == TraitId::Std(StdTrait::FromIterator)
-                })
-            })
         {
+            let method = match stops {
+                Stops::Never => {
+                    return self.gathered_collection(
+                        iterator,
+                        collection,
+                        &proof.nested,
+                        call.layouts,
+                        span,
+                    );
+                }
+                Stops::AtNone => "collectOption",
+                Stops::AtErr => "collectResult",
+            };
+            let Some(payload) = gathered_item else {
+                return self
+                    .module
+                    .unsupported(Some(span), "gathering an iterator into this type");
+            };
             let payloads = "payloads";
             let collected = self.gathered_collection(
                 SwiftExpression::name(payloads),
                 collection,
-                &inner.nested,
-                inner.layouts.or(call.layouts),
+                &proof.nested,
+                call.layouts,
                 span,
             )?;
             let gather = SwiftExpression::Closure {
@@ -134,11 +135,6 @@ impl<'ir> Lowering<'ir, '_> {
             let abandon = self
                 .glue_drop(collection, span)?
                 .unwrap_or(SwiftExpression::Literal(Literal::Nil));
-            let method = if let Stops::AtNone = stops {
-                "collectOption"
-            } else {
-                "collectResult"
-            };
             return Some(iterator.member(method).call(vec![gather, abandon]).tried());
         }
         let name = match collection {

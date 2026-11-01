@@ -255,13 +255,13 @@ public final class InspectIter<Item>: Iter<Item> {
 
     override public func next() throws(Panic) -> Item? {
         guard let value = try source.next() else { return nil }
-        try inspector(value)
+        try source.guarding(value) { () throws(Panic) in try inspector(value) }
         return value
     }
 
     override public func nextBack() throws(Panic) -> Item? {
         guard let value = try source.nextBack() else { return nil }
-        try inspector(value)
+        try source.guarding(value) { () throws(Panic) in try inspector(value) }
         return value
     }
 

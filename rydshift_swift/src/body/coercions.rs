@@ -75,6 +75,24 @@ impl<'ir> Lowering<'ir, '_> {
                 let array = self.value(operand, out)?;
                 self.mutable_slice(array, pointee, span)
             }
+            // A box of an array as one of a slice is a box of a view of all of it; a slice's glue
+            // drops nothing, so one of values with glue is refused.
+            CoercionKind::Unsize
+                if let (Type::Std(StdType::Box, held), Type::Std(StdType::Box, _)) =
+                    (&operand.ty, ty)
+                    && let Some(Type::Array { element, .. }) = held.first() =>
+            {
+                if self.module.has_glue(element, span)? {
+                    return self.module.unsupported(
+                        Some(span),
+                        "a box of an array of values with a destructor as one of a slice",
+                    );
+                }
+                let boxed = self.value(operand, out)?;
+                Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(vec![
+                    SwiftExpression::Whole(Box::new(boxed.member("value"))),
+                ]))
+            }
             CoercionKind::FunctionTraitObject => self.function_object(operand, ty, span, out),
             CoercionKind::RangeBounds { proof } => self.range_view(operand, proof, ty, span, out),
             CoercionKind::IntoIterator { proof } => {
@@ -83,7 +101,7 @@ impl<'ir> Lowering<'ir, '_> {
             }
             // A function, and a closure that captures nothing, is the function its pointer calls,
             // which owns nothing.
-            CoercionKind::ReifyFunctionPointer | CoercionKind::ClosureFunctionPointer if !matches!(&operand.ty, Type::Function { captures, .. } if self.module.owns(captures)) => {
+            CoercionKind::ReifyFunctionPointer | CoercionKind::ClosureFunctionPointer if !matches!(&operand.ty, Type::Function { captures, cloning, .. } if self.module.owning_closure(captures, *cloning)) => {
                 self.value(operand, out)
             }
             CoercionKind::Unsize

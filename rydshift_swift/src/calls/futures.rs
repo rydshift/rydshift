@@ -12,6 +12,7 @@ use rydshift_ir::types::Type;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
+use crate::types::runtime_future_output;
 
 impl<'ir> Lowering<'ir, '_> {
     /// The call `call` of `function`, with `arguments`, which gives a value of `ty`.
@@ -45,13 +46,13 @@ impl<'ir> Lowering<'ir, '_> {
             FutureFunction::Poll => {
                 let (future, context) = (operand()?, operand()?);
                 match call.proofs.first() {
-                    // An impl of the crate's polls its value through its witness; the runtime's
-                    // future, which a `dyn Future` is too, polls itself.
+                    // An impl of the crate's, or one a bound hands in, polls its value through its
+                    // witness; the runtime's future, which a `dyn Future` is too, polls itself.
                     Some(proof)
                         if !matches!(
                             proof.source,
                             ProofSource::Builtin | ProofSource::Vtable { .. }
-                        ) =>
+                        ) && runtime_future_output(&proof.trait_ref.self_ty).is_none() =>
                     {
                         SwiftExpression::TypeName(self.module.witness_type(proof, span)?)
                             .member("poll")
@@ -70,16 +71,45 @@ impl<'ir> Lowering<'ir, '_> {
             }
             FutureFunction::ContextWaker => operand()?.member("waker"),
             FutureFunction::WakerWake => operand()?.member("wake").call(Vec::new()),
-            // A pinned box is the box, and a pin of its value is the value it holds.
+            // A pinned box is the box.
             FutureFunction::BoxPin => {
                 SwiftExpression::TypeName(self.ty(ty, span)?).call(vec![operand()?])
             }
-            FutureFunction::PinAsMut => operand()?.member("value"),
+            // `as_mut` reborrows the pin a `&mut` reaches; `get_mut` and `get_unchecked_mut` give
+            // the `&mut` a `Pin<&mut T>` is.
+            FutureFunction::PinAsMut => {
+                let reborrowed = matches!(
+                    arguments.first().map(|pin| &pin.ty),
+                    Some(Type::Reference { mutable: true, pointee })
+                        if matches!(**pointee, Type::Std(StdType::Pin, _))
+                );
+                if reborrowed {
+                    operand()?.member("value")
+                } else {
+                    operand()?
+                }
+            }
             // Yielding the thread to another is nothing to a program of one.
             FutureFunction::ThreadYield => SwiftExpression::Tuple(Vec::new()),
-            FutureFunction::Ready => SwiftExpression::TypeName(self.ty(ty, span)?)
-                .member("ready")
-                .call(vec![operand()?]),
+            // A ready future dropped before it is polled drops what it holds.
+            FutureFunction::Ready => {
+                let value = operand()?;
+                let dropping = match arguments.first() {
+                    Some(held) => self.glue_drop(&held.ty, span)?,
+                    None => None,
+                };
+                let made = SwiftExpression::TypeName(self.ty(ty, span)?).member("ready");
+                match dropping {
+                    Some(dropping) => made.call_with(vec![
+                        Argument { label: None, value },
+                        Argument {
+                            label: Some("dropping".to_owned()),
+                            value: dropping,
+                        },
+                    ]),
+                    None => made.call(vec![value]),
+                }
+            }
             FutureFunction::PollIsReady => operand()?.member("isReady"),
             FutureFunction::PollIsPending => operand()?.member("isPending"),
             // What is ready is mapped; what is pending stays so.

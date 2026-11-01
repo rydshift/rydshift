@@ -62,15 +62,20 @@ public final class Future<Output> {
         }, dropUnstarted: owned)
     }
 
-    private init(ready value: Output) {
+    private init(ready value: Output, dropping: ((Output) throws(Panic) -> Void)?) {
         body = { _ throws(Panic) in .ready(value) }
-        dropUnstarted = nil
+        if let dropping {
+            dropUnstarted = { () throws(Panic) in try dropping(value) }
+        } else {
+            dropUnstarted = nil
+        }
         exhausted = Array("`Ready` polled after completion".utf8)
     }
 
-    /// `future::ready`: ready with `value` when first polled, which a later poll panics at.
-    public static func ready(_ value: Output) -> Future<Output> {
-        Future(ready: value)
+    /// `future::ready`: ready with `value` when first polled, which a later poll panics at;
+    /// dropped before then, it drops `value` by `dropping`.
+    public static func ready(_ value: Output, dropping: ((Output) throws(Panic) -> Void)? = nil) -> Future<Output> {
+        Future(ready: value, dropping: dropping)
     }
 
     /// A future of `value`, of the program's, whose `Future` is `witness`'s: each poll polls the

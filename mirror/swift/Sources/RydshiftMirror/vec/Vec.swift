@@ -198,13 +198,36 @@ public final class Vec<T> {
 
     /// `Vec::dedup_by_key`: the key of each element, then of the last one kept, compared by `eq`.
     /// Each element is handed to `key` as a reference to its place.
+    /// The two keys are temporaries of the comparison, dropped the later first once it ends, as
+    /// it panics too, and before what it removes.
     public func dedupByKey<K, Equal: PartialEqWitness>(
         _ key: (MutRef<T>) throws(Panic) -> K, _ equal: Equal.Type,
-        _ dropping: ((T) throws(Panic) -> Void)? = nil
+        _ dropping: ((T) throws(Panic) -> Void)? = nil, _ dropKey: ((K) throws(Panic) -> Void)? = nil
     ) throws(Panic) where Equal.Value == K, Equal.Other == K {
         try dedupBy({ (current: MutRef<T>, previous: MutRef<T>) throws(Panic) in
             let currentKey = try key(current)
-            return try Equal.eq(currentKey, try key(previous))
+            let previousKey: K
+            do throws(Panic) {
+                previousKey = try key(previous)
+            } catch let panic {
+                Panics.unwinding(panic) { () throws(Panic) in try dropKey?(currentKey) }
+                throw panic
+            }
+            let dropKeys = { () throws(Panic) -> Void in
+                guard let dropKey else { return }
+                try Panics.withCleanup({ () throws(Panic) in try dropKey(previousKey) }) { () throws(Panic) in
+                    try dropKey(currentKey)
+                }
+            }
+            let same: Swift.Bool
+            do throws(Panic) {
+                same = try Equal.eq(currentKey, previousKey)
+            } catch let panic {
+                Panics.unwinding(panic, dropKeys)
+                throw panic
+            }
+            try dropKeys()
+            return same
         }, dropping)
     }
 

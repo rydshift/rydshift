@@ -366,11 +366,20 @@ impl<'ir> Lowering<'ir, '_> {
             return Some(infix(operator, left, right?));
         }
         // The right operand's statements run only when the left does not decide.
+        // A right operand that diverges writes nothing.
         let name = self.fresh("decided");
-        out.push(Statement::Var {
-            name: name.clone(),
-            ty: Some(SwiftType::named("Swift", &["Bool"])),
-            value: Some(left),
+        let ty = Some(SwiftType::named("Swift", &["Bool"]));
+        out.push(match &right {
+            Some(_) => Statement::Var {
+                name: name.clone(),
+                ty,
+                value: Some(left),
+            },
+            None => Statement::Let {
+                name: name.clone(),
+                ty,
+                value: Some(left),
+            },
         });
         let undecided = match op {
             LogicalOp::And => SwiftExpression::name(&name),

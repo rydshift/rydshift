@@ -181,7 +181,9 @@ impl SwiftCodegen<'_> {
     /// a box of a function, or a type parameter the item being generated takes as one.
     pub(crate) fn is_owning(&self, ty: &Type) -> bool {
         match ty {
-            Type::Function { captures, .. } => self.owns(captures),
+            Type::Function {
+                captures, cloning, ..
+            } => self.owning_closure(captures, *cloning),
             Type::Parameter(param) => self.owning_erased(param),
             Type::Std(StdType::Box, held) => held
                 .first()

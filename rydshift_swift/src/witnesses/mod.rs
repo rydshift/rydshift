@@ -23,7 +23,7 @@ mod standard;
 mod values;
 mod views;
 
-use rydshift_ir::call::{Proof, ProofSource, TraitId};
+use rydshift_ir::call::{ConstArgument, Proof, ProofSource, TraitId};
 use rydshift_ir::item::Impl;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -87,6 +87,14 @@ impl Witnessed {
     }
 }
 
+/// What the witness of an impl of the crate's is named at: the impl's type arguments, the proofs
+/// of its bounds and its const arguments, each the impl's first.
+pub(crate) struct Instantiated<'held> {
+    pub(crate) types: &'held [Type],
+    pub(crate) proofs: &'held [Proof],
+    pub(crate) consts: &'held [ConstArgument],
+}
+
 /// The runtime's declaration `runtime` as a type with `arguments`.
 pub(super) fn runtime_type(runtime: Runtime, arguments: Vec<SwiftType>) -> SwiftType {
     SwiftType::Named {
@@ -108,8 +116,11 @@ impl SwiftCodegen<'_> {
                 let layouts = self.witness_layouts(implementation.symbol, proof.layouts, span)?;
                 self.laid_witness(
                     implementation,
-                    &proof.type_arguments,
-                    &proof.nested,
+                    Instantiated {
+                        types: &proof.type_arguments,
+                        proofs: &proof.nested,
+                        consts: &proof.const_arguments,
+                    },
                     layouts,
                     span,
                 )
@@ -120,7 +131,11 @@ impl SwiftCodegen<'_> {
                     && let Some(item) =
                         types::yielded(proof.trait_ref.self_ty.peel_references()) =>
             {
-                Some(Runtime::Iterating.ty(vec![self.swift_type(&item, Some(span))?]))
+                self.standard_iterator_witness(
+                    proof.trait_ref.self_ty.peel_references(),
+                    &item,
+                    span,
+                )
             }
             ProofSource::Standard
                 if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Default) =>
@@ -211,6 +226,12 @@ impl SwiftCodegen<'_> {
                 Some(Runtime::Polled.ty(vec![self.swift_type(output, Some(span))?]))
             }
             ProofSource::Builtin => {
+                // The compiler's own `Clone` of a closure or a function is the closure's.
+                if Witnessed::of(proof.trait_ref.trait_id) == Some(Witnessed::Clone)
+                    && matches!(proof.trait_ref.self_ty, Type::Function { .. })
+                {
+                    return self.closure_clone_witness(&proof.trait_ref.self_ty, span);
+                }
                 // The compiler's own `Clone` and `Copy` of a tuple are those of its fields.
                 if let Some(witnessed @ (Witnessed::Clone | Witnessed::Copy)) =
                     Witnessed::of(proof.trait_ref.trait_id)
@@ -243,7 +264,8 @@ impl SwiftCodegen<'_> {
     }
 
     /// The witness generated for the impl `implementation` of the crate's, at `type_arguments`
-    /// and the witnesses `proofs` select for its bounds, where its record is handed no layouts.
+    /// and the witnesses `proofs` select for its bounds, where its record is handed no layouts
+    /// and it is generic over no constants.
     pub(crate) fn impl_witness(
         &self,
         implementation: &Impl,
@@ -252,19 +274,28 @@ impl SwiftCodegen<'_> {
         span: SpanId,
     ) -> Option<SwiftType> {
         let layouts = self.witness_layouts(implementation.symbol, None, span)?;
-        self.laid_witness(implementation, type_arguments, proofs, layouts, span)
+        let instantiated = Instantiated {
+            types: type_arguments,
+            proofs,
+            consts: &[],
+        };
+        self.laid_witness(implementation, instantiated, layouts, span)
     }
 
-    /// The witness generated for the impl `implementation` as `impl_witness` names it, at the
-    /// layouts `layouts` its record is handed.
+    /// The witness generated for the impl `implementation` at what `instantiated` names it at,
+    /// and the layouts `layouts` its record is handed.
     pub(crate) fn laid_witness(
         &self,
         implementation: &Impl,
-        type_arguments: &[Type],
-        proofs: &[Proof],
+        instantiated: Instantiated<'_>,
         layouts: Vec<SwiftType>,
         span: SpanId,
     ) -> Option<SwiftType> {
+        let Instantiated {
+            types: type_arguments,
+            proofs,
+            consts,
+        } = instantiated;
         let Some(path) = self
             .context
             .index
@@ -297,6 +328,7 @@ impl SwiftCodegen<'_> {
         for witness in witnesses {
             arguments.push(self.witness_type(witness, span)?);
         }
+        arguments.extend(self.witness_const_kinds(implementation, consts, span)?);
         arguments.extend(layouts);
         arguments.extend(glues);
         Some(SwiftType::Named { path, arguments })

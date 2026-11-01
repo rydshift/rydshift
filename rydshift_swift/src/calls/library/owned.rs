@@ -97,14 +97,18 @@ impl<'ir> Lowering<'ir, '_> {
 }
 
 impl SwiftCodegen<'_> {
-    /// The runtime's witness of `proof`, a standard impl of `ToOwned`, by the `Clone` it is bound
-    /// by: a slice's makes a vector of its elements' clones, and any other type's is a clone.
+    /// The runtime's witness of `proof`, an impl of `ToOwned`: a standard one's by the `Clone` it
+    /// is bound by, a slice's making a vector of its elements' clones and any other's a clone.
     pub(crate) fn owned_witness(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
-        let clone = proof
+        // A bound generic code is handed is the witness it is handed.
+        if !matches!(proof.source, ProofSource::Standard) {
+            return self.witness_type(proof, span);
+        }
+        let Some(clone) = proof
             .nested
             .iter()
-            .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::Clone));
-        let (ProofSource::Standard, Some(clone)) = (&proof.source, clone) else {
+            .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::Clone))
+        else {
             return self.unsupported(Some(span), "this impl of `ToOwned`");
         };
         let cloning = self.witness_type(clone, span)?;

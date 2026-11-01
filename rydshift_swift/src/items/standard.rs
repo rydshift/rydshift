@@ -1,0 +1,144 @@
+//! What the witness of an impl of a trait of the standard library's names beside its methods,
+//! where the runtime's protocol asks more of it than the trait does: a `BuildHasher`'s the witness
+//! of its hasher's `Hasher`, an `IntoIterator`'s the drop of what it makes, and an `Ord`'s the
+//! forms of its own `max`, `min` and `clamp` that generic code of values with glue asks.
+
+use rydshift_ir::call::TraitId;
+use rydshift_ir::item::{AssociatedTypeValue, Impl};
+use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
+
+use crate::SwiftCodegen;
+use crate::runtime::panic_type;
+use crate::swift::{Declaration, Expression, Function as SwiftFunction, Param, Statement, Type};
+
+/// The methods of `Ord` an impl may write, each with the parameters generic code hands it beside
+/// its receiver, and the form generic code of values with glue asks.
+const CHOICES: [(&str, &[&str], &str); 3] = [
+    ("max", &["other"], "maxDropping"),
+    ("min", &["other"], "minDropping"),
+    ("clamp", &["low", "high"], "clampDropping"),
+];
+
+impl SwiftCodegen<'_> {
+    /// What the witness of `implementation`, an impl of `trait_id`, names for the runtime's
+    /// protocol beyond what the trait declares.
+    pub(super) fn standard_members(
+        &self,
+        implementation: &Impl,
+        trait_id: TraitId,
+        place: SpanId,
+    ) -> Option<Vec<Declaration>> {
+        let mut members = Vec::new();
+        match trait_id {
+            // The witness of the `Hasher` of what it builds.
+            TraitId::Std(StdTrait::BuildHasher) => {
+                let built =
+                    self.associated_value(implementation, StdAssociatedType::Hasher, place)?;
+                let Some(hashing) = built
+                    .proofs
+                    .iter()
+                    .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::Hasher))
+                else {
+                    self.error(
+                        place,
+                        "rydshift: a trait impl without the proof of a bound its associated type declares",
+                    );
+                    return None;
+                };
+                members.push(Declaration::TypeAlias {
+                    name: "Hashing".to_owned(),
+                    ty: self.witness_type(hashing, place)?,
+                });
+            }
+            // Generic code that owns what `into_iter` made drops it through the witness.
+            TraitId::Std(StdTrait::IntoIterator) => {
+                let made =
+                    self.associated_value(implementation, StdAssociatedType::IntoIter, place)?;
+                members.push(self.given_drop_member(
+                    StdAssociatedType::IntoIter,
+                    &made.ty,
+                    place,
+                )?);
+            }
+            // An impl's own `max`, `min` or `clamp` drops what it does not give back itself.
+            TraitId::Std(StdTrait::Ord) => {
+                for (method, others, dropping) in CHOICES {
+                    let written = implementation.functions.iter().any(|function| {
+                        self.symbol_name(function.symbol).as_deref() == Some(method)
+                    });
+                    if written {
+                        members.push(chosen_by_own(method, others, dropping));
+                    }
+                }
+            }
+            TraitId::Std(_) | TraitId::User(_) => {}
+        }
+        Some(members)
+    }
+
+    /// The value `implementation` gives its trait's associated type `associated`.
+    fn associated_value<'held>(
+        &self,
+        implementation: &'held Impl,
+        associated: StdAssociatedType,
+        place: SpanId,
+    ) -> Option<&'held AssociatedTypeValue> {
+        let found = implementation
+            .associated_types
+            .iter()
+            .find(|value| value.id == AssociatedTypeId::Std(associated));
+        if found.is_none() {
+            self.error(
+                place,
+                "rydshift: a trait impl without an associated type its trait declares",
+            );
+        }
+        found
+    }
+}
+
+/// The member `dropping` of an `Ord` witness whose impl writes its own `method`: the impl's own,
+/// handed the receiver and `others`, which drops what it does not give back.
+fn chosen_by_own(method: &str, others: &[&str], dropping: &str) -> Declaration {
+    let value = || Type::named("Value", &[]);
+    let names: Vec<&str> = std::iter::once("value")
+        .chain(others.iter().copied())
+        .collect();
+    let mut params: Vec<Param> = names
+        .iter()
+        .map(|name| Param {
+            label: None,
+            name: (*name).to_owned(),
+            ty: value(),
+            inout: false,
+        })
+        .collect();
+    params.push(Param {
+        label: None,
+        name: "dropValue".to_owned(),
+        ty: Type::Function {
+            params: vec![value()],
+            throws: Some(Box::new(panic_type())),
+            output: Box::new(Type::unit()),
+        },
+        inout: false,
+    });
+    let arguments = names.iter().copied().map(Expression::name).collect();
+    Declaration::Function(SwiftFunction {
+        name: dropping.to_owned(),
+        is_static: true,
+        generics: Vec::new(),
+        params,
+        throws: Some(panic_type()),
+        output: value(),
+        requirements: Vec::new(),
+        body: Some(vec![Statement::Return(Some(
+            Expression::TypeName(Type::Conforming)
+                .member(method)
+                .call(arguments)
+                .tried(),
+        ))]),
+    })
+}

@@ -1,5 +1,5 @@
 /// What text is searched by, as Rust's `Pattern` impls: a `char`, any of several `char`s, text, or
-/// a closure handed each `char` the search reaches.
+/// a closure handed each `char` the search reaches, which a clone of its searcher shares.
 public enum StrPattern {
     case char(Unicode.Scalar)
     case chars(ArraySlice<Unicode.Scalar>)
@@ -34,11 +34,13 @@ enum SearchStep {
 }
 
 /// `Searcher` and `ReverseSearcher`: steps through a haystack from its front and from its back,
-/// each end where the other's steps left it for a searcher that is double-ended.
+/// each end where the other's steps left it for a searcher that is double-ended. Each searcher
+/// derives `Clone`: a clone searches on from where it is.
 protocol Searcher: AnyObject {
     var haystack: Str { get }
     func next() throws(Panic) -> SearchStep
     func nextBack() throws(Panic) -> SearchStep
+    func clone() -> any Searcher
 }
 
 extension Searcher {
@@ -101,6 +103,17 @@ final class CharwiseSearcher: Searcher {
         self.matches = matches
     }
 
+    /// A clone's: as far from each end as `original`, matching by what it matches by.
+    init(as original: CharwiseSearcher) {
+        haystack = original.haystack
+        indices = CharIndices(as: original.indices)
+        matches = original.matches
+    }
+
+    func clone() -> any Searcher {
+        CharwiseSearcher(as: self)
+    }
+
     func step(_ entry: (Swift.UInt, Unicode.Scalar)?) throws(Panic) -> SearchStep {
         guard let entry else { return .done }
         let from = Swift.Int(entry.0)
@@ -133,6 +146,21 @@ final class TextSearcher: Searcher {
         self.haystack = haystack
         self.needle = needle.bytes
         end = haystack.bytes.count
+    }
+
+    /// A clone's: as far from each end as `original`.
+    init(as original: TextSearcher) {
+        haystack = original.haystack
+        needle = original.needle
+        position = original.position
+        end = original.end
+        matchesForward = original.matchesForward
+        matchesBackward = original.matchesBackward
+        finished = original.finished
+    }
+
+    func clone() -> any Searcher {
+        TextSearcher(as: self)
     }
 
     var length: Swift.Int { haystack.bytes.count }

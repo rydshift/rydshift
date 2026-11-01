@@ -409,8 +409,8 @@ impl SwiftCodegen<'_> {
                 params,
                 output,
                 captures,
-                ..
-            } if self.owns(captures) => {
+                cloning,
+            } if self.owning_closure(captures, *cloning) => {
                 let mut parts = self.swift_types(params, span)?;
                 parts.push(self.swift_type(output, span)?);
                 Runtime::Owning.ty(parts)

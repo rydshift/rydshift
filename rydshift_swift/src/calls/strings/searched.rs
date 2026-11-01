@@ -4,7 +4,7 @@
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Cloning, Type};
 
 use crate::body::Lowering;
 use crate::swift::{Expression as SwiftExpression, Statement};
@@ -132,6 +132,21 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         let shape = self.pattern_shape(&pattern.ty, span)?;
+        // A split's clone shares its searcher's closure, where Rust's copies what it holds.
+        if matches!(searched, Searched::Split)
+            && matches!(
+                pattern.ty,
+                Type::Function {
+                    cloning: Cloning::Remakes,
+                    ..
+                }
+            )
+        {
+            return self.module.unsupported(
+                Some(span),
+                "a split by a closure that holds values a clone copies",
+            );
+        }
         let mut values = values.into_iter();
         let Some(text) = values.next() else {
             self.module

@@ -5,7 +5,7 @@
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParam, GenericParamId};
-use rydshift_ir::item::{Code, Impl, Trait};
+use rydshift_ir::item::{Impl, Trait};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -51,26 +51,14 @@ impl HeldGlue {
 /// The name a trait's protocol gives its `Self`, whose values a witness drops in `_dropValue`.
 pub(crate) const VALUE: &str = "Value";
 
-/// Whether a default of `trait_item` holds a value of its `Self`, other than behind a reference,
-/// in a parameter or a local: the impls' witnesses then drop one, which the trait's protocol
+/// Whether a default of `trait_item` may drop a value of its `Self`, as one it holds or hands
+/// to code handed its drop: the impls' witnesses then drop one, which the trait's protocol
 /// requires.
 pub(crate) fn drops_self(trait_item: &Trait) -> bool {
-    let holds_self = |ty: &Type| {
-        if let Type::Reference { .. } = ty {
-            return false;
-        }
-        let mut named = Vec::new();
-        ty.collect_parameters(&mut named);
-        named.iter().any(|param| param.is_self)
-    };
     trait_item
         .methods
         .iter()
-        .filter_map(|method| method.default.as_ref())
-        .any(|default| match &default.code {
-            Code::Body { body, .. } => body.locals.iter().any(|local| holds_self(&local.ty)),
-            Code::Island(_) => false,
-        })
+        .any(|method| method.default.is_some())
 }
 
 /// The enum that drops a value of the `index`th type whose glue a module hands on.

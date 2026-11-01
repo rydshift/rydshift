@@ -200,7 +200,20 @@ pub fn type_text(ty: &Type) -> String {
             throws,
             output,
         } => {
-            let params: Vec<String> = params.iter().map(type_text).collect();
+            // A function a function takes may be kept, as a closure literal's parameter says.
+            let params: Vec<String> = params
+                .iter()
+                .map(|param| match param {
+                    Type::Function { .. } => format!("@escaping {}", type_text(param)),
+                    Type::Named { .. }
+                    | Type::Tuple(_)
+                    | Type::Metatype(_)
+                    | Type::Conforming
+                    | Type::Existential(_)
+                    | Type::Opaque(_)
+                    | Type::Member { .. } => type_text(param),
+                })
+                .collect();
             let throws = throws.as_ref().map_or_else(String::new, |thrown| {
                 format!(" throws({})", type_text(thrown))
             });

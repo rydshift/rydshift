@@ -73,9 +73,8 @@ impl<'ir> SwiftCodegen<'ir> {
                 self.error(place, "rydshift: a trait without its bound of `Self`");
                 return None;
             };
-            let requirement = self.trait_scoped(trait_item, own, || {
-                self.requirement(method, &trait_item.generics)
-            })?;
+            let requirement =
+                self.trait_scoped(trait_item, own, || self.requirement(method, trait_item))?;
             let Declaration::Function(mut requirement) = requirement else {
                 self.error(
                     place,
@@ -83,12 +82,31 @@ impl<'ir> SwiftCodegen<'ir> {
                 );
                 return None;
             };
-            let arguments = requirement
+            // The requirement takes the drops of the method's own type parameters last, and the
+            // default after its constants and its layouts.
+            let forwarded: Vec<Expression> = requirement
                 .params
                 .iter()
                 .map(|param| Expression::Name(param.name.clone()))
+                .collect();
+            let dropped = self.method_dropped(trait_item, &method.generics).len();
+            let Some((taken, drops)) = forwarded
+                .len()
+                .checked_sub(dropped)
+                .and_then(|split| forwarded.split_at_checked(split))
+            else {
+                self.error(
+                    place,
+                    "rydshift: a requirement of a trait without the drops of its method's type parameters",
+                );
+                return None;
+            };
+            let arguments = taken
+                .iter()
+                .cloned()
                 .chain(consts)
                 .chain(layouts)
+                .chain(drops.iter().cloned())
                 .collect();
             statements.push(Statement::Return(Some(
                 Expression::TypeName(SwiftType::Conforming)

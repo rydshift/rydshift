@@ -1,11 +1,12 @@
 //! The witnesses of the standard library's impls of the traits that make an owned value of a
-//! borrowed one: `ToString`, which writes the value through its `Display`, and `ToOwned`.
+//! borrowed one: `ToString`, which writes the value through its `Display`, and `ToOwned`; and
+//! the compiler's own `Clone` of a closure, which makes one that owns what it holds again.
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Cloning, Type};
 
 use super::runtime_type;
 use crate::SwiftCodegen;
@@ -48,5 +49,37 @@ impl SwiftCodegen<'_> {
             );
         }
         self.owned_witness(proof, span)
+    }
+
+    /// The compiler's own `Clone` of the closure or function `ty`: the runtime's `OwningClone`,
+    /// which makes one a clone copies what it holds of again from clones of them, and otherwise
+    /// a copy, which holds nothing a clone copies.
+    pub(super) fn closure_clone_witness(&self, ty: &Type, span: SpanId) -> Option<SwiftType> {
+        let Type::Function {
+            params,
+            output,
+            cloning,
+            ..
+        } = ty
+        else {
+            self.error(
+                span,
+                "rydshift: the `Clone` of a closure of a type that is no function's",
+            );
+            return None;
+        };
+        Some(match cloning {
+            Cloning::Remakes => {
+                let mut parts = Vec::new();
+                for param in params {
+                    parts.push(self.swift_type(param, Some(span))?);
+                }
+                parts.push(self.swift_type(output, Some(span))?);
+                runtime_type(Runtime::OwningClone, parts)
+            }
+            Cloning::Shares => {
+                runtime_type(Runtime::Copied, vec![self.swift_type(ty, Some(span))?])
+            }
+        })
     }
 }

@@ -86,3 +86,52 @@ extension Cmp {
         }
     }
 }
+
+/// Rust's defaults of `Ord::max`, `min` and `clamp` of values with glue, `dropValue`: what is not
+/// given back is dropped once the choice is made, the last parameter first, and every value as a
+/// comparison panics, as Rust drops its parameters in reverse.
+extension OrdWitness {
+    public static func maxDropping(
+        _ value: Value, _ other: Value, _ dropValue: @escaping (Value) throws(Panic) -> Void
+    ) throws(Panic) -> Value {
+        try Cmp.chosen(value, other, dropValue) { () throws(Panic) in try Comparing.lt(other, value) }
+    }
+
+    public static func minDropping(
+        _ value: Value, _ other: Value, _ dropValue: @escaping (Value) throws(Panic) -> Void
+    ) throws(Panic) -> Value {
+        try Cmp.chosen(value, other, dropValue) { () throws(Panic) in try !Comparing.lt(other, value) }
+    }
+
+    /// `assert!(min <= max)`, then `self < min` and `self > max`.
+    public static func clampDropping(
+        _ value: Value, _ low: Value, _ high: Value, _ dropValue: @escaping (Value) throws(Panic) -> Void
+    ) throws(Panic) -> Value {
+        let below: Swift.Bool
+        let above: Swift.Bool
+        do {
+            if !(try Comparing.le(low, high)) { try Panics.raise("assertion failed: min <= max") }
+            below = try Comparing.lt(value, low)
+            if below {
+                above = false
+            } else {
+                above = try Comparing.gt(value, high)
+            }
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in
+                try Panics.dropAll([high, low, value], dropValue)
+            }
+            throw panic
+        }
+        if below {
+            try Panics.dropAll([high, value], dropValue)
+            return low
+        }
+        if above {
+            try Panics.dropAll([low, value], dropValue)
+            return high
+        }
+        try Panics.dropAll([high, low], dropValue)
+        return value
+    }
+}

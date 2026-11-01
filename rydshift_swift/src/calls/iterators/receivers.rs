@@ -131,15 +131,33 @@ impl<'ir> Lowering<'ir, '_> {
                 .module
                 .unsupported(Some(span), "an iterator of this type");
         };
+        // An impl of the crate's or a bound that makes it double-ended steps it from the back
+        // too, and one that says its length asks it of its impl.
+        let extension = |trait_id: StdTrait| {
+            trait_proof(proofs, trait_id, iterator).filter(|extended| {
+                matches!(
+                    extended.source,
+                    ProofSource::Local(_)
+                        | ProofSource::EnclosingBound { .. }
+                        | ProofSource::AssociatedTypeBound { .. }
+                )
+            })
+        };
+        let double_ended = extension(StdTrait::DoubleEndedIterator);
+        let exact = extension(StdTrait::ExactSizeIterator);
         if let (ProofSource::Local(_), Type::Adt(symbol, _)) = (&proof.source, iterator) {
             // What the runtime's adapters ask of an iterator beside its `next` is Rust's
-            // default, which an impl of the crate's of these would not be.
-            for extension in [StdTrait::DoubleEndedIterator, StdTrait::ExactSizeIterator] {
-                if self
-                    .module
-                    .context
-                    .index
-                    .implements(*symbol, TraitId::Std(extension))
+            // default, which an impl of the crate's of these would not be where it is not handed.
+            for (trait_id, handed) in [
+                (StdTrait::DoubleEndedIterator, double_ended.is_some()),
+                (StdTrait::ExactSizeIterator, exact.is_some()),
+            ] {
+                if (borrowed || !handed)
+                    && self
+                        .module
+                        .context
+                        .index
+                        .implements(*symbol, TraitId::Std(trait_id))
                 {
                     return self.module.unsupported(
                         Some(span),
@@ -169,18 +187,6 @@ impl<'ir> Lowering<'ir, '_> {
                 "an iterator with a destructor handed to the standard library",
             );
         }
-        // A bound that makes it double-ended steps it from the back too, and one that says its
-        // length asks it of its impl.
-        let extension = |trait_id: StdTrait| {
-            trait_proof(proofs, trait_id, iterator).filter(|extended| {
-                matches!(
-                    extended.source,
-                    ProofSource::EnclosingBound { .. } | ProofSource::AssociatedTypeBound { .. }
-                )
-            })
-        };
-        let double_ended = extension(StdTrait::DoubleEndedIterator);
-        let exact = extension(StdTrait::ExactSizeIterator);
         if borrowed {
             if double_ended.is_some() || exact.is_some() {
                 return self.module.unsupported(

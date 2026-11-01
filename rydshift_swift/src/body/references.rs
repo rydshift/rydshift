@@ -5,6 +5,7 @@
 //! shared one an `ArraySlice` of them. What a box holds is its `value`, read and written through
 //! the box.
 
+use rydshift_ir::body::MoveSite;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
@@ -136,7 +137,12 @@ impl<'ir> Lowering<'ir, '_> {
             None if self.boxed_function(&inner.ty) => self
                 .module
                 .unsupported(Some(span), "a function moved out of its box"),
-            None if boxed(&inner.ty) => Some(self.value(inner, out)?.member("value")),
+            // What a box in a part of a local holds moves out as that part does.
+            None if boxed(&inner.ty) => {
+                let read = self.value(inner, out)?.member("value");
+                self.mark_moved_parts(MoveSite::Evaluated(span), span, out)?;
+                Some(read)
+            }
             // A borrow of a trait object is the object, which a dereference of it is too.
             None if matches!(inner.ty, Type::TraitObject(_)) => self.value(inner, out),
             None => self.module.unsupported(Some(span), "this dereference"),

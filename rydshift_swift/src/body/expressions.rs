@@ -33,7 +33,7 @@ impl<'ir> Lowering<'ir, '_> {
                 self.moved(*local, span, out);
                 Some(self.local_read(name))
             }
-            ExpressionKind::Copy { operand, .. } => self.value(operand, out),
+            ExpressionKind::Copy { operand, .. } => self.copied(operand, span, out),
             // A shared reference is the value it refers to.
             ExpressionKind::Borrow {
                 mutable: false,
@@ -165,12 +165,18 @@ impl<'ir> Lowering<'ir, '_> {
                 arguments,
                 receiver,
             } => self.call_value(callee, arguments, *receiver, &expression.ty, span, out),
+            // One a clone makes again is made by a function of what it takes.
+            ExpressionKind::Closure {
+                kind: ClosureKind::Function,
+                clone: Some(_),
+                ..
+            } => self.remade_closure(expression, out),
             ExpressionKind::Closure {
                 kind: ClosureKind::Function,
                 params,
                 body,
                 captures,
-                ..
+                clone: None,
             } => self.closure(params, body, captures, &expression.ty, span, out),
             ExpressionKind::Closure {
                 kind: ClosureKind::Coroutine,

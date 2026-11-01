@@ -1,7 +1,7 @@
 //! The witnesses of the standard library's `Default`.
 
 use rydshift_ir::TableGroup;
-use rydshift_ir::call::Proof;
+use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::layout::ArgumentLayout;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -100,6 +100,30 @@ impl SwiftCodegen<'_> {
                 let held = self.witness_type(held, span)?;
                 self.swift_type(ty, Some(span))?
                     .member("Default", vec![held])
+            }
+            // An owned value of the owned type's default, by the `ToOwned` of what it borrows.
+            Type::Std(StdType::Cow, _) => {
+                let bound = |by: StdTrait| {
+                    proof
+                        .nested
+                        .iter()
+                        .find(|nested| nested.trait_ref.trait_id == TraitId::Std(by))
+                };
+                let (Some(owning), Some(made)) =
+                    (bound(StdTrait::ToOwned), bound(StdTrait::Default))
+                else {
+                    self.error(
+                        span,
+                        "rydshift: an impl of a generic type without its parameter's",
+                    );
+                    return None;
+                };
+                let witnesses = vec![
+                    self.owned_witness(owning, span)?,
+                    self.witness_type(made, span)?,
+                ];
+                self.swift_type(ty, Some(span))?
+                    .member("Default", witnesses)
             }
             Type::Tuple(fields) if fields.len() > 1 => {
                 let mut witnesses = Vec::new();

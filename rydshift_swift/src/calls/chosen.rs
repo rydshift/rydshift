@@ -1,6 +1,8 @@
 //! `Ord::max`, `min` and `clamp` of values with a destructor: an impl's own method drops what it
 //! does not give back, and the default is written out where it is called, dropping what it does
-//! not choose once it has chosen, and every value as a comparison panics, the last first.
+//! not choose once it has chosen, and every value as a comparison panics, the last first. An impl
+//! generic code is handed is asked the runtime's `maxDropping` and its kin, which drop as either
+//! does.
 
 use rydshift_ir::call::{Call, Proof, ProofSource};
 use rydshift_ir::expression::Expression;
@@ -29,6 +31,15 @@ impl Choice {
             Choice::Max => "max",
             Choice::Min => "min",
             Choice::Clamp => "clamp",
+        }
+    }
+
+    /// The form of it the runtime's `OrdWitness` declares for values with glue, handed the glue.
+    fn dropping(self) -> &'static str {
+        match self {
+            Choice::Max => "maxDropping",
+            Choice::Min => "minDropping",
+            Choice::Clamp => "clampDropping",
         }
     }
 }
@@ -108,12 +119,15 @@ impl<'ir> Lowering<'ir, '_> {
         match self.ord_overrides(proof, choice.method()) {
             Some(true) => return Some(witness.member(choice.method()).call(values).tried()),
             Some(false) => {}
-            // What an impl generic code is handed does is not known here.
+            // An impl generic code is handed chooses, handed what drops what it does not give back
+            // where its own method does not drop it itself.
             None => {
-                return self.module.unsupported(
-                    Some(span),
-                    "a function of the standard library that drops a value with a destructor",
-                );
+                let Some(dropping) = self.glue_drop(element, span)? else {
+                    return Some(witness.member(choice.method()).call(values).tried());
+                };
+                let mut handed = values;
+                handed.push(dropping);
+                return Some(witness.member(choice.dropping()).call(handed).tried());
             }
         }
         let mut held = Vec::new();

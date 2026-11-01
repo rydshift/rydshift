@@ -6,6 +6,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{FloatType, IntType, Type};
 
 use super::Lowering;
+use crate::items::consts::scalar_literal;
 use crate::runtime::Runtime;
 use crate::swift::{
     Argument, Expression as SwiftExpression, Literal as SwiftLiteral, Type as SwiftType,
@@ -21,31 +22,17 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         match literal {
             Literal::Unit => Some(SwiftExpression::Tuple(Vec::new())),
-            Literal::Bool(value) => Some(SwiftExpression::Literal(SwiftLiteral::Bool(*value))),
-            Literal::Char(character) => Some(SwiftExpression::Typed {
-                literal: SwiftLiteral::Scalar(*character),
-                ty: SwiftType::named("Swift", &["Unicode", "Scalar"]),
-            }),
+            Literal::Bool(_) | Literal::Char(_) | Literal::Int { .. } => {
+                match scalar_literal(literal, ty) {
+                    Some(scalar) => Some(scalar),
+                    None => self
+                        .module
+                        .unsupported(Some(span), "a literal of this type"),
+                }
+            }
             Literal::Str(text) => Some(Runtime::Str.value().call(vec![SwiftExpression::Literal(
                 SwiftLiteral::String(text.clone()),
             )])),
-            Literal::Int {
-                magnitude,
-                negative,
-            } => {
-                let Type::Int(int) = ty else {
-                    return self
-                        .module
-                        .unsupported(Some(span), "an integer literal of this type");
-                };
-                Some(SwiftExpression::Typed {
-                    literal: SwiftLiteral::Integer {
-                        magnitude: *magnitude,
-                        negative: *negative,
-                    },
-                    ty: types::integer(*int),
-                })
-            }
             Literal::Float(value) => {
                 let Type::Float(float) = ty else {
                     return self

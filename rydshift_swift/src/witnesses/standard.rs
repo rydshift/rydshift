@@ -15,6 +15,7 @@ use crate::runtime::{MODULE, Runtime};
 use crate::swift::Type as SwiftType;
 use crate::types;
 
+mod errors;
 mod plain;
 
 impl SwiftCodegen<'_> {
@@ -108,6 +109,7 @@ impl SwiftCodegen<'_> {
             Type::Char => self.primitive_witness(Runtime::Char, ty, witnessed, span)?,
             Type::Str => self.primitive_witness(Runtime::Str, ty, witnessed, span)?,
             Type::Unit => self.primitive_witness(Runtime::Unit, ty, witnessed, span)?,
+            Type::Never => return plain(Plain::Never),
             Type::TraitObject(_) => match witnessed {
                 Witnessed::Format(FmtTrait::Debug) => primitive(Runtime::DynDebug),
                 Witnessed::Format(_)
@@ -455,8 +457,7 @@ impl SwiftCodegen<'_> {
                 )
                 .member(name, vec![nested(0)?])
             }
-            Type::Never
-            | Type::Parameter(_)
+            Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Tuple(_)
             | Type::Function { .. }

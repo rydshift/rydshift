@@ -1,6 +1,6 @@
 //! The witnesses of the standard library's impls of its plain values: spans and points of time,
-//! the errors of conversions and parses, an `Ordering`, a `TypeId`, a `Discriminant` and a
-//! `Poll`, each the runtime's of the type it is.
+//! the errors of conversions and parses, an `Ordering`, a `TypeId`, a `Discriminant`, a `Poll`
+//! and what has no values, each the runtime's of the type it is.
 
 use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::fmt::FmtTrait;
@@ -27,6 +27,9 @@ pub(super) enum Plain {
     Discriminant,
     /// A `Poll`, as its derives make its impls, over those of what it holds.
     Poll,
+    /// `!` or `Infallible`, which no value has, so no impl of it is asked of one: Swift's `Never`
+    /// copies, compares and orders as itself.
+    Never,
 }
 
 impl SwiftCodegen<'_> {
@@ -113,6 +116,22 @@ impl SwiftCodegen<'_> {
                 | Witnessed::Ord
                 | Witnessed::Hasher => unsupported(),
             },
+            Plain::Never => {
+                let never = || self.swift_type(ty, Some(span));
+                match witnessed {
+                    Witnessed::Format(FmtTrait::Debug | FmtTrait::Display) => {
+                        Some(never()?.member(name, Vec::new()))
+                    }
+                    Witnessed::Clone | Witnessed::Copy => {
+                        Some(runtime_type(Runtime::Copied, vec![never()?]))
+                    }
+                    Witnessed::PartialEq => Some(runtime_type(Runtime::Primitive, vec![never()?])),
+                    Witnessed::PartialOrd | Witnessed::Ord => {
+                        Some(runtime_type(Runtime::Ordered, vec![never()?]))
+                    }
+                    Witnessed::Format(_) | Witnessed::Hash | Witnessed::Hasher => unsupported(),
+                }
+            }
             Plain::Poll => match witnessed {
                 Witnessed::Format(FmtTrait::Debug)
                 | Witnessed::Clone

@@ -132,6 +132,15 @@ impl<'ir> Lowering<'ir, '_> {
                 let value = self.one(arguments, span, out)?;
                 return self.result_items(value, &result.ty, call, span);
             }
+            // A `Cow` of `str` is the `String` it owns or made of what it borrowed, which
+            // `into_owned` gives and a `&mut` of which `to_mut` is.
+            LibraryFunction::CowIntoOwned | LibraryFunction::CowToMut
+                if arguments.first().is_some_and(|cow| {
+                    matches!(cow.ty.peel_references(), Type::Std(StdType::String, _))
+                }) =>
+            {
+                return self.one(arguments, span, out);
+            }
             // `into_owned` and `to_mut` of a `Cow`, handed the `ToOwned` of what it borrows; a
             // `&mut` of an object of the runtime's that `to_mut` gives is the object.
             LibraryFunction::CowIntoOwned => {

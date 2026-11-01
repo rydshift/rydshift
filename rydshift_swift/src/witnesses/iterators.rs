@@ -137,6 +137,15 @@ impl SwiftCodegen<'_> {
                 runtime_type(Runtime::CharIndices, Vec::new()).member("Clone", Vec::new()),
             );
         }
+        // A split clones its pattern's searcher, which shares a closure it searches by.
+        if matches!(ty, Type::Std(StdType::StrSplit, _)) {
+            return Some(runtime_type(Runtime::StrSplit, Vec::new()).member("Clone", Vec::new()));
+        }
+        if matches!(ty, Type::Std(StdType::SplitWhitespace, _)) {
+            return Some(
+                runtime_type(Runtime::SplitWhitespace, Vec::new()).member("Clone", Vec::new()),
+            );
+        }
         // What a slice's runs hold of it is lent again.
         if let Type::Std(kind @ (StdType::Windows | StdType::Chunks), arguments) = ty
             && let Some(element) = arguments.first()

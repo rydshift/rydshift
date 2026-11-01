@@ -7,6 +7,8 @@ public final class Owning<each Argument, Output> {
     /// The function it calls, which a `&mut` of a function's place is written with.
     public let function: (repeat each Argument) throws(Panic) -> Output
     var glue: (() throws(Panic) -> Void)?
+    /// How it is made again, where its clone copies what it holds (`Remaking.swift`).
+    var remaking: Remaking<repeat each Argument, Output>?
 
     public init(
         _ call: @escaping (repeat each Argument) throws(Panic) -> Output,

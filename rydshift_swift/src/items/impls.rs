@@ -1,7 +1,7 @@
 //! Impls: an impl of no trait adds its functions to its type (`inherent.rs`), and a trait impl is
 //! a witness of its trait, generic at the type parameters and the witnesses of the bounds the impl
-//! declares, the layouts its record is handed and the glue of each type parameter whose values it
-//! drops, whose methods are the impl's. It names what its trait's protocol leaves to each impl: the
+//! declares, its constants (`consts.rs`), the layouts its record is handed and the glue of each
+//! type parameter whose values it drops, whose methods are the impl's. It names what its trait's protocol leaves to each impl: the
 //! trait's arguments, its associated types and constants, and the witnesses of the trait's bounds.
 
 use rydshift_ir::call::TraitId;
@@ -102,11 +102,13 @@ impl<'ir> SwiftCodegen<'ir> {
             )?);
         }
         // Each default handed constants or layouts the impl takes is reached through a member that
-        // hands it those the impl gives its trait and its record holds.
+        // hands it those the impl gives its trait and its record holds, and each method that takes
+        // an object where its requirement takes a `MutRef` through one that hands it the object.
         if let Some(trait_item) = declared {
             members.extend(self.impl_scoped(implementation, || {
                 self.laid_defaults(implementation, trait_item, place)
             })?);
+            members.extend(self.lent_members(implementation, trait_item, place)?);
         }
         // An impl of a trait that stands for a protocol of Swift's has its adapter, or makes its
         // type conform.
@@ -125,6 +127,9 @@ impl<'ir> SwiftCodegen<'ir> {
         self.impl_scoped(implementation, || {
             self.bound_witnesses(&implementation.generics, 0, place, &mut witnesses)
         })?;
+        let (consts, given) = self.witness_const_generics(implementation, place)?;
+        witnesses.generics.extend(consts);
+        witnesses.requirements.extend(given);
         witnesses
             .generics
             .extend(self.witness_layout_generics(implementation.symbol));
@@ -233,11 +238,12 @@ impl<'ir> SwiftCodegen<'ir> {
                 ty: self.partial_ord_witness(implementation, place)?,
             });
         }
+        members.extend(self.standard_members(implementation, trait_id, place)?);
         Some(members)
     }
 
     /// What `make` makes where the bounds of `implementation` are in scope, as they are in its
-    /// witness, with the layouts and the glues the witness is generic at.
+    /// witness, with the constants, the layouts and the glues the witness is generic at.
     fn impl_scoped<Made>(&self, implementation: &'ir Impl, make: impl FnOnce() -> Made) -> Made {
         let generics = &implementation.generics;
         let bounds = self
@@ -249,12 +255,14 @@ impl<'ir> SwiftCodegen<'ir> {
             self.witness_needs(implementation.symbol),
         ));
         let glues = self.held_glues.replace(self.witness_glues(implementation));
+        let consts = self.consts.replace(self.witness_consts(implementation));
         let made = make();
         self.bounds.replace(bounds);
         self.erased.replace(functions);
         self.dropping.replace(dropping);
         self.layouts.replace(layouts);
         self.held_glues.replace(glues);
+        self.consts.replace(consts);
         made
     }
 
@@ -394,7 +402,7 @@ impl<'ir> SwiftCodegen<'ir> {
     }
 
     /// The witness's drop of a value of its associated type `name`, which is `ty`.
-    fn associated_drop_function(
+    pub(crate) fn associated_drop_function(
         &self,
         name: &str,
         ty: &Type,

@@ -141,9 +141,23 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// What the bounds of the function being generated give, each with the parameter that drops
     /// one, which its caller hands it (`drops/projected.rs`).
     pub(crate) projected: RefCell<Vec<(rydshift_ir::types::Type, String)>>,
-    /// The const parameters the function being generated is handed, each with the parameter
-    /// that holds its value (`items/consts.rs`).
-    pub(crate) consts: RefCell<Vec<(rydshift_ir::generics::GenericParamId, String)>>,
+    /// The const parameters of the code being generated, each with what gives its value: the
+    /// parameter that holds it, or the witness's type that gives it (`items/consts.rs`).
+    pub(crate) consts: RefCell<
+        Vec<(
+            rydshift_ir::generics::GenericParamId,
+            items::consts::HeldConst,
+        )>,
+    >,
+    /// The constants the module hands its witnesses, each of its type, with the enum that gives
+    /// it (`items/consts.rs`).
+    pub(crate) const_values: RefCell<
+        Vec<(
+            rydshift_ir::expression::Literal,
+            rydshift_ir::types::Type,
+            Declaration,
+        )>,
+    >,
     /// The type parameters of the code being generated whose values it drops without a function
     /// it is handed, each with what drops one (`drops/glues.rs`).
     pub(crate) held_glues: RefCell<
@@ -176,6 +190,7 @@ impl<'ir> SwiftCodegen<'ir> {
             dropping: RefCell::new(Vec::new()),
             projected: RefCell::new(Vec::new()),
             consts: RefCell::new(Vec::new()),
+            const_values: RefCell::new(Vec::new()),
             held_glues: RefCell::new(Vec::new()),
             drop_glues: RefCell::new(Vec::new()),
             layouts: RefCell::new(layouts::LayoutScope::None),
@@ -204,6 +219,7 @@ impl<'ir> SwiftCodegen<'ir> {
             }
         }
         members.extend(self.drop_glue_declarations());
+        members.extend(self.const_value_declarations());
         members.extend(self.type_name_declarations());
         let namespace = paths::namespace(self.module);
         let declaration = match namespace.split_last() {

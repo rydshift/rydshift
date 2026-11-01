@@ -1,8 +1,8 @@
 //! The witnesses of the standard library's impls of `Any`, a type's identity, and of `Error`.
 
 use rydshift_ir::call::{Proof, TraitId};
-use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -46,6 +46,9 @@ impl SwiftCodegen<'_> {
                 return unsupported();
             };
             return self.witness_type(referred, span);
+        }
+        if let Type::Std(StdType::Box | StdType::Rc, _) = held {
+            return self.pointer_error_witness(proof, span);
         }
         if !sourceless(held) {
             return unsupported();

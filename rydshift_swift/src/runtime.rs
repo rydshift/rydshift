@@ -55,7 +55,6 @@ pub(crate) enum Runtime {
     Integer,
     Io,
     Iter,
-    Iterating,
     IteratorWitness,
     ChainIter,
     CycleIter,
@@ -242,6 +241,11 @@ pub(crate) enum Runtime {
     TypeLayoutKind,
     DropGlue,
     NoGlue,
+    StrSplit,
+    SplitWhitespace,
+    OwningClone,
+    ConstValue,
+    GluedIterable,
 }
 
 impl Runtime {

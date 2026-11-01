@@ -40,6 +40,15 @@ final class SplitPieces {
         }
     }
 
+    /// A clone's, as `SplitInternal` derives it: where `original` is, with a clone of its searcher.
+    init(as original: SplitPieces) {
+        start = original.start
+        end = original.end
+        matcher = original.matcher.clone()
+        allowTrailingEmpty = original.allowTrailingEmpty
+        finished = original.finished
+    }
+
     func getEnd() -> Str? {
         guard !finished else { return nil }
         finished = true
@@ -120,6 +129,17 @@ public final class StrSplit: Iter<Str> {
     override public func nextBack() throws(Panic) -> Str? {
         try step(from.opposite)
     }
+
+    /// `Clone` of a split, which its pattern's searcher being `Clone` makes it: where it is, with
+    /// a clone of its searcher.
+    public enum Clone: CloneWitness {
+        public typealias Value = StrSplit
+
+        public static func clone(_ value: StrSplit) throws(Panic) -> StrSplit {
+            StrSplit(SplitPieces(as: value.pieces), from: value.from, value.piecing, limit: value.limit)
+                .dropsAs(value)
+        }
+    }
 }
 
 /// `SplitWhitespace`: the pieces of a split at each `char` that is whitespace, but the empty ones.
@@ -146,6 +166,15 @@ public final class SplitWhitespace: Iter<Str> {
 
     override public func last() throws(Panic) -> Str? {
         try nextBack()
+    }
+
+    /// `SplitWhitespace` derives `Clone`: a clone of the split it filters.
+    public enum Clone: CloneWitness {
+        public typealias Value = SplitWhitespace
+
+        public static func clone(_ value: SplitWhitespace) throws(Panic) -> SplitWhitespace {
+            SplitWhitespace(try StrSplit.Clone.clone(value.split)).dropsAs(value)
+        }
     }
 }
 

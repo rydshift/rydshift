@@ -120,7 +120,8 @@ extension PartialOrdWitness {
 
 /// `Ord` of `Value`, whose `max`, `min` and `clamp` are the impl's own where it writes them,
 /// and otherwise Rust's defaults, which compare by the `PartialOrd` it is bound by
-/// (`Comparing`).
+/// (`Comparing`). Generic code of values with glue asks the `dropping` forms, handed that glue:
+/// an impl's own drops what it does not give back itself (`cmp/Choose.swift`).
 public protocol OrdWitness {
     associatedtype Value
     associatedtype Comparing: PartialOrdWitness where Comparing.Value == Value, Comparing.Other == Value
@@ -128,6 +129,15 @@ public protocol OrdWitness {
     static func max(_ value: Value, _ other: Value) throws(Panic) -> Value
     static func min(_ value: Value, _ other: Value) throws(Panic) -> Value
     static func clamp(_ value: Value, _ low: Value, _ high: Value) throws(Panic) -> Value
+    static func maxDropping(
+        _ value: Value, _ other: Value, _ dropValue: @escaping (Value) throws(Panic) -> Void
+    ) throws(Panic) -> Value
+    static func minDropping(
+        _ value: Value, _ other: Value, _ dropValue: @escaping (Value) throws(Panic) -> Void
+    ) throws(Panic) -> Value
+    static func clampDropping(
+        _ value: Value, _ low: Value, _ high: Value, _ dropValue: @escaping (Value) throws(Panic) -> Void
+    ) throws(Panic) -> Value
 }
 
 extension OrdWitness {

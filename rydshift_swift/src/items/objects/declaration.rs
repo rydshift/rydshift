@@ -9,6 +9,7 @@ use rydshift_ir::types::{AssociatedTypeId, TraitObject, Type};
 use super::WITNESS;
 use super::shape::{Formatted, Inherited, ObjectMethod, ObjectShape, Receiver, fixing};
 use crate::SwiftCodegen;
+use crate::drops::glues::{VALUE, drops_self};
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Param, Statement, Type as SwiftType,
@@ -218,6 +219,15 @@ impl<'ir> SwiftCodegen<'ir> {
                     held.member(&method.field()).call(arguments).tried(),
                 ))]),
             }));
+        }
+        // A default the trait's protocol has drops a value of its `Self` through its witness.
+        if self
+            .context
+            .index
+            .trait_item(shape.symbol)
+            .is_some_and(drops_self)
+        {
+            members.push(self.associated_drop_function(VALUE, &dynamic, place)?);
         }
         Some(Declaration::Witness {
             name: WITNESS.to_owned(),

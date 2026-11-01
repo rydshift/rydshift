@@ -7,12 +7,15 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use self::queries::Compared;
 use super::proof_of;
 use super::sorts::Sorting;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::changed_in_place;
+
+mod queries;
 
 /// What a binary search compares each element by: its `Ord`, a closure's ordering of it, or the
 /// `Ord` of a key a closure makes of it.
@@ -219,15 +222,24 @@ impl<'ir> Lowering<'ir, '_> {
                 self.slice_method(arguments, "rotateLeft", span, out)?
                     .tried(),
             ),
-            SliceFunction::GetMut
-            | SliceFunction::Fill
-            | SliceFunction::Repeat
-            | SliceFunction::CloneFromSlice
-            | SliceFunction::StartsWith
-            | SliceFunction::EndsWith
-            | SliceFunction::IsSorted
-            | SliceFunction::IsSortedBy
-            | SliceFunction::IsSortedByKey => self.module.unsupported(
+            SliceFunction::StartsWith => {
+                self.slice_compared(Compared::StartsWith, call, arguments, element, span, out)
+            }
+            SliceFunction::EndsWith => {
+                self.slice_compared(Compared::EndsWith, call, arguments, element, span, out)
+            }
+            SliceFunction::IsSorted => {
+                self.slice_compared(Compared::IsSorted, call, arguments, element, span, out)
+            }
+            SliceFunction::IsSortedBy => {
+                let slices = slices()?;
+                let values = self.operands(arguments.iter(), out)?;
+                Some(slices.member("isSortedBy").call(values).tried())
+            }
+            SliceFunction::IsSortedByKey => self.slice_sorted_by_key(call, arguments, span, out),
+            SliceFunction::Fill => self.slice_fill(arguments, element, span, out),
+            SliceFunction::Repeat => self.slice_repeat(arguments, element, span, out),
+            SliceFunction::GetMut | SliceFunction::CloneFromSlice => self.module.unsupported(
                 Some(span),
                 &format!("the standard library's `slice::{function:?}`"),
             ),

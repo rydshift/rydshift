@@ -364,6 +364,7 @@ fn drops_given_up(item: StdItem) -> bool {
                 | VecFunction::DedupBy
                 | VecFunction::DedupByKey
                 | VecFunction::ResizeWith
+                | VecFunction::Splice
         ) | StdItem::Library(
             LibraryFunction::CmpMaxBy
                 | LibraryFunction::CmpMinBy
