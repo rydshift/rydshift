@@ -197,6 +197,7 @@ pub mod drop_containers;
 pub mod drop_trait_objects;
 
 // The standard library beyond the programs above: one module per family
+pub mod non_zero;
 pub mod std_cells;
 pub mod std_formatters;
 pub mod std_numerics;

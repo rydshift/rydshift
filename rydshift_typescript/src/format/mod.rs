@@ -360,6 +360,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_member(RuntimeValue::Ascii, &member_case(method.name())),
                 values,
             ),
+            StdItem::Num(NumFunction::NonZero(function)) => {
+                self.non_zero_call(function, arguments, output, span, values)
+            }
             StdItem::Ops(OpsFunction::Index) => {
                 let method = match arguments.get(1).map(|index| index.ty.peel_references()) {
                     Some(Type::Int(IntType::Usize)) if self.unchecked() => {

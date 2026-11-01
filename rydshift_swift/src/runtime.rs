@@ -283,6 +283,7 @@ pub(crate) enum Runtime {
     TryRecvError,
     RecvTimeoutError,
     RustAtomic,
+    RustAtomicValue,
     AtomicOrdering,
     IoError,
     AccessError,

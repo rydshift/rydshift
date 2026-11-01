@@ -133,13 +133,22 @@ final class Parker: @unchecked Sendable {
     }
 }
 
-/// What the runtime keeps of each thread: its handle, its `thread_local!` values, and whether it
-/// runs the panic hook.
+/// Where a thread drops its `thread_local!` values: as it exits, or as the process ends, after
+/// Rust's cleanup has written out standard output, which is unbuffered from then on.
+enum LocalsDropped {
+    case threadExit
+    case processExit
+}
+
+/// What the runtime keeps of each thread: its handle, its `thread_local!` values and the
+/// destructors of those with glue, and whether it runs the panic hook.
 final class ThreadState: @unchecked Sendable {
-    // Shared across threads safely: only its own thread reads or writes `locals` and `inHook`,
-    // and the handle never changes.
+    // Shared across threads safely: only its own thread reads or writes `locals`, `destructors`
+    // and `inHook`, and the handle never changes.
     let thread: RustThread
     var locals: [ObjectIdentifier: AnyObject] = [:]
+    /// The destructor of each value with glue it has made, in the order it made them.
+    private var destructors: [() throws(Panic) -> Void] = []
     var inHook = false
 
     init(_ thread: RustThread) {
@@ -149,13 +158,60 @@ final class ThreadState: @unchecked Sendable {
     /// The main thread's, which the process's main thread is.
     static let main = ThreadState(RustThread(id: ThreadId.main, named: nil))
 
+    /// Takes the destructor of a value with glue it made, as Rust's registers it where it first
+    /// makes the value.
+    func register(_ destructor: @escaping () throws(Panic) -> Void) {
+        _ = ThreadState.droppedAtExit
+        destructors.append(destructor)
+    }
+
+    /// The thread that ends the process drops its values once standard output is written out,
+    /// as the C library's `exit` drops them, whatever ends it: `main`'s end, `process::exit`, or
+    /// the platform. What they print is written out after them.
+    private static let droppedAtExit: Void = {
+        _ = atexit {
+            ThreadState.current.dropLocals(.processExit)
+            Io.flushStdout()
+        }
+    }()
+
+    /// Drops its `thread_local!` values, the last made first, until none is left: one a
+    /// destructor makes is dropped in turn, as Rust's thread does as it exits. Rust aborts where
+    /// one panics, and as the process ends what was printed is written out before it aborts.
+    func dropLocals(_ dropped: LocalsDropped) {
+        while let destructor = destructors.popLast() {
+            do throws(Panic) {
+                try destructor()
+            } catch {
+                switch dropped {
+                case .threadExit: break
+                case .processExit: Io.flushStdout()
+                }
+                Io.writeStderr(Array("fatal runtime error: thread local panicked on drop, aborting\n".utf8))
+                Io.abort()
+            }
+        }
+    }
+
     /// Where each thread finds its own: what a thread the runtime started is handed as it starts,
-    /// and what any other makes the first time it asks.
+    /// and what any other makes the first time it asks, which it drops its values from as it
+    /// exits.
     static let key: pthread_key_t = {
         var key = pthread_key_t()
-        pthread_key_create(&key, nil)
+        pthread_key_create(&key) { (held) in ThreadState.exiting(held) }
         return key
     }()
+
+    /// A thread the runtime did not start exits, holding `held`: its values are dropped while
+    /// it is still the thread's, as Rust drops them as any thread exits.
+    private static func exiting(_ held: UnsafeMutableRawPointer?) {
+        guard let held else { return }
+        pthread_setspecific(key, held)
+        let state = Unmanaged<ThreadState>.fromOpaque(held)
+        state.takeUnretainedValue().dropLocals(.threadExit)
+        pthread_setspecific(key, nil)
+        state.release()
+    }
 
     /// The calling thread's. One the runtime did not start is a thread of no name with an id of
     /// its own, which it keeps for as long as it runs, as Rust gives one.

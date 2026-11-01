@@ -224,7 +224,9 @@ public struct ThreadBuilder {
     }
 
     /// Starts the thread, as Rust's `spawn_unchecked` does: its handle and id made here, the
-    /// scope told before it runs, and its outcome handed to the packet as it ends.
+    /// scope told before it runs, and its outcome handed to the packet as it ends, before it
+    /// drops its `thread_local!` values, which a join waits for as Rust's joins the system's
+    /// thread.
     private func started<T>(
         _ body: @escaping () throws(Panic) -> T, _ drop: ((T) throws(Panic) -> Void)?,
         _ scope: ThreadScope?
@@ -244,8 +246,10 @@ public struct ThreadBuilder {
                 } catch let panic {
                     ended = .panicked(panic)
                 }
-                packet.finish(ended)
+                packet.store(ended)
+                state.dropLocals(.threadExit)
             }
+            packet.exited()
             scope?.ended()
         }
         let failure = ThreadStart.launch(start, ThreadBuilder.stackBytes(requestedStack))

@@ -7,6 +7,7 @@ use rydshift_ir::backend::{
     OptInHint,
 };
 use rydshift_ir::host::HostPlatform;
+use rydshift_ir::need::Need;
 use rydshift_ir::plugin::{IR_VERSION, Islands};
 
 use super::CONVENTIONS;
@@ -17,6 +18,11 @@ pub(crate) fn hosts() -> BTreeSet<HostPlatform> {
     BTreeSet::from([HostPlatform::Web])
 }
 
+/// The needs TypeScript expresses: none.
+pub(crate) fn expressed() -> BTreeSet<Need> {
+    BTreeSet::new()
+}
+
 /// TypeScript has values, references and calls, and nothing of memory: every need is set
 /// aside, as a WebAssembly island when the build opted in.
 pub(super) fn capabilities(islands: Islands) -> Capabilities {
@@ -25,7 +31,7 @@ pub(super) fn capabilities(islands: Islands) -> Capabilities {
         version: env!("CARGO_PKG_VERSION").to_owned(),
         ir_version: IR_VERSION.to_owned(),
         conventions: CONVENTIONS,
-        expresses: BTreeSet::new(),
+        expresses: expressed(),
         islands: match islands {
             Islands::Enabled => IslandSupport::Enabled(Box::new(IslandHost {
                 target: wasm_target("wasm32-wasip1"),

@@ -58,6 +58,9 @@ impl<'ir> Lowering<'ir, '_> {
                 let value = self.one(arguments, span, out)?;
                 self.converted(value, source, output, span)
             }
+            NumFunction::NonZero(function) => {
+                self.non_zero_call(function, arguments, output, span, out)
+            }
             NumFunction::TryFrom | NumFunction::TryInto => {
                 let source = arguments.first().map(|argument| &argument.ty)?;
                 let value = self.one(arguments, span, out)?;

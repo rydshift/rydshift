@@ -274,6 +274,7 @@ impl<'ir> SwiftCodegen<'ir> {
             if position == own {
                 continue;
             }
+            value.extend(self.atomic_requirements(bound, place)?);
             if let Some(protocol) = self.direct_protocol(bound.trait_id) {
                 value.push(Requirement {
                     left: self.swift_type(&bound.self_ty, Some(place))?,

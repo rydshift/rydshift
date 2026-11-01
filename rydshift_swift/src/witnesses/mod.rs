@@ -4,6 +4,7 @@
 //! over, which the proof's type arguments and nested proofs select.
 
 pub(crate) mod associated;
+mod atomics;
 pub(crate) mod calls;
 mod collections;
 mod conversions;

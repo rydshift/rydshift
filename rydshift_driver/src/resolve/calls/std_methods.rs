@@ -9,8 +9,9 @@ use rydshift_ir::call::{
 };
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::generics::TraitRef;
-use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::collection::CollectionFunction;
+use rydshift_ir::std_item::num::NumFunction;
+use rydshift_ir::std_item::{StdItem, StdTrait};
 
 use super::super::body::BodyResolver;
 use super::site::{CallOperands, CallSite};
@@ -27,6 +28,20 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         operands: CallOperands<'_>,
     ) -> Result<ExpressionKind, Box<Expression>> {
         let span = site.span;
+        // A conversion between a `NonZero` and its integer is the integer's own, checked where
+        // it may be zero.
+        if let Some(function) = self.non_zero_conversion(method.method, generic_args) {
+            return Ok(ExpressionKind::Call {
+                call: Call {
+                    item: CallItem::Std(StdItem::Num(NumFunction::NonZero(function))),
+                    type_arguments: Vec::new(),
+                    const_arguments: Vec::new(),
+                    proofs: Vec::new(),
+                    layouts: None,
+                },
+                arguments: self.std_arguments(def_id, generic_args, site, operands),
+            });
+        }
         // A collection whose impl a bound hands in or the crate writes is made by that impl.
         if method.method == StdTraitMethodName::FromIterator
             && let Some(call) = self.recorded_collection(def_id, generic_args, site)

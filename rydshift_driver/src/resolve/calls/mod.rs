@@ -8,6 +8,7 @@ mod held_objects;
 mod impls;
 mod iterator;
 mod layouts;
+mod non_zero;
 mod option_deref;
 mod proofs;
 mod site;

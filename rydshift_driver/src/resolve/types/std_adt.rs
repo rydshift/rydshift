@@ -3,6 +3,7 @@
 use rustc_middle::ty::{AdtDef, GenericArgsRef, IsRigid, TraitRef, Ty, TyKind, Unnormalized};
 use rustc_span::{Span, sym};
 use rydshift_ir::std_item::iterator_type::{NamedTypes, StdIterator};
+use rydshift_ir::std_item::sync::holds_receiver;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::StdAssociatedType;
 use rydshift_ir::types::Type;
@@ -54,7 +55,7 @@ impl<'tcx> Resolver<'tcx> {
                 .unwrap_or_else(|| self.unresolved_type(ty, span)),
             Some(std_type) => {
                 let arity = match std_type {
-                    StdType::Option | StdType::Discriminant => 1,
+                    StdType::Option | StdType::Discriminant | StdType::NonZero => 1,
                     StdType::Result => 2,
                     StdType::Vec
                     | StdType::SliceIter
@@ -286,6 +287,15 @@ impl<'tcx> Resolver<'tcx> {
                     "rydshift: a flattening iterator of what is no `IntoIterator`",
                 ),
             }
+        }
+        // A receiver's own iterator holds the receiver, whose drop disconnects its channel.
+        if holds_receiver(&std_path(tcx, adt.did()))
+            && let Some(message) = args.types().next()
+        {
+            owned.push(Type::Std(
+                StdType::Receiver,
+                vec![self.resolve_type(message, span)],
+            ));
         }
         for argument in args.types() {
             if flattened == Some(argument) {

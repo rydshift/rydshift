@@ -285,6 +285,7 @@ impl Untranslated {
             | StdType::Peekable
             | StdType::TypeId
             | StdType::Discriminant
+            | StdType::NonZero
             | StdType::Iterated(_)
             | StdType::Iterator => return None,
         })

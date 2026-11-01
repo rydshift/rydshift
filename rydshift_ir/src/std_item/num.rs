@@ -1,5 +1,6 @@
 //! Numeric functions.
 
+use super::non_zero::{self, NonZeroFunction};
 use crate::types::{FloatType, IntType};
 
 /// A numeric type.
@@ -11,7 +12,7 @@ pub enum Numeric {
 }
 
 impl Numeric {
-    fn parse(name: &str) -> Option<Self> {
+    pub(super) fn parse(name: &str) -> Option<Self> {
         Some(match name {
             "i8" => Self::Int(IntType::I8),
             "i16" => Self::Int(IntType::I16),
@@ -220,10 +221,15 @@ pub enum NumFunction {
     From,
     TryFrom,
     TryInto,
+    /// A function of `NonZero`, which a back end holds as its integer.
+    NonZero(NonZeroFunction),
 }
 
 impl NumFunction {
     pub fn parse(path: &str) -> Option<Self> {
+        if let Some(function) = non_zero::parse(path) {
+            return Some(function);
+        }
         match path {
             "core::convert::From::from" => return Some(Self::From),
             "core::convert::TryFrom::try_from" => return Some(Self::TryFrom),
@@ -243,7 +249,7 @@ impl NumFunction {
 
 #[cfg(test)]
 mod tests {
-    use super::{AsciiMethod, NumFunction, NumMethod, Numeric};
+    use super::{AsciiMethod, NonZeroFunction, NumFunction, NumMethod, Numeric};
     use crate::types::{FloatType, IntType};
 
     #[test]
@@ -277,6 +283,13 @@ mod tests {
     #[test]
     fn rejects_what_it_does_not_know() {
         assert_eq!(NumFunction::parse("core::num::f64::unknown"), None);
-        assert_eq!(NumFunction::parse("core::num::nonzero::NonZero::get"), None);
+    }
+
+    #[test]
+    fn a_non_zero_is_parsed_before_the_integers() {
+        assert_eq!(
+            NumFunction::parse("core::num::nonzero::NonZero::get"),
+            Some(NumFunction::NonZero(NonZeroFunction::Get))
+        );
     }
 }

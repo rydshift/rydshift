@@ -152,6 +152,27 @@ fn generate_dispatch(workspace_root: &Path, output_path: &Path) -> io::Result<()
                 ),
             ));
         }
+        // A suite of needs is built only by a back end that expresses them, which sets nothing of
+        // it aside: an opt-in to islands would hold it to nothing.
+        let opted_in = || {
+            fs::read_to_string(workspace_root.join(suite.directory).join("rydshift.toml"))
+                .is_ok_and(|settings| {
+                    settings.lines().any(|line| {
+                        line.trim()
+                            .strip_prefix("islands")
+                            .is_some_and(|rest| rest.trim_start().starts_with('='))
+                    })
+                })
+        };
+        if !suite.needs.is_empty() && opted_in() {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                format!(
+                    "`{}` names needs a back end must express, and opts in to islands",
+                    suite.package
+                ),
+            ));
+        }
         // A back end's decision a suite names is one its settings set: otherwise a back end that
         // does not declare it is spared the suite for nothing.
         let settings_path = workspace_root.join(suite.directory).join("rydshift.toml");

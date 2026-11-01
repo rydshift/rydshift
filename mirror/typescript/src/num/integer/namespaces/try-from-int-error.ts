@@ -2,4 +2,5 @@
 export {
 	DisplayTryFromIntError as Display,
 	DebugTryFromIntError as Debug,
+	zeroTryFromIntError as zero,
 } from "../errors.ts";

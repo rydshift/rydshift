@@ -14,15 +14,20 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::{IntType, Type};
 
 use super::Resolver;
-use super::paths::std_key;
+use super::paths::{std_key, std_path};
 
 /// How deep into a type the sites are looked for: a signature's types are shallow, and a
 /// deeper one holds no integer the runtime makes.
 const DEPTH: usize = 6;
 
-/// The integer type `ty` is, when it is one.
-fn own_int(ty: Ty<'_>) -> Option<IntType> {
+/// The integer type `ty` is, when it is one, or a `NonZero` of one, which is held as it is.
+fn own_int(tcx: TyCtxt<'_>, ty: Ty<'_>) -> Option<IntType> {
     Some(match ty.kind() {
+        TyKind::Adt(adt, arguments)
+            if StdType::parse(&std_path(tcx, adt.did())) == Some(StdType::NonZero) =>
+        {
+            return own_int(tcx, arguments.types().next()?);
+        }
         TyKind::Int(IntTy::I8) => IntType::I8,
         TyKind::Int(IntTy::I16) => IntType::I16,
         TyKind::Int(IntTy::I32) => IntType::I32,
@@ -55,7 +60,7 @@ fn sites_in(
         sites_in(tcx, inner, steps, found);
         steps.pop();
     };
-    if let Some(int) = own_int(ty) {
+    if let Some(int) = own_int(tcx, ty) {
         found.push(IntegerSite {
             steps: steps.clone(),
             int,

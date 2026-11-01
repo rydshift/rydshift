@@ -27,10 +27,10 @@ enum Held {
     Tree,
     /// The key a vacant entry of a tree holds, which it drops with its map's drops.
     TreeKey,
-    /// What a `Reverse` wraps.
+    /// What a `Reverse` or a `SendError` wraps.
     Wrapped,
-    /// What an included or an excluded `Bound` holds.
-    Ends,
+    /// What the variants named hold.
+    Variants(&'static [&'static str]),
     /// A range's ends, these fields of it, each dropped in order.
     Span(&'static [&'static str]),
     /// What a `Ready` holds.
@@ -60,7 +60,8 @@ enum Held {
     Weak,
     /// A guard's borrow or lock, given back.
     Guard,
-    /// A thread's handle let go of, which drops what the thread gives where nothing joined it.
+    /// A thread's handle let go of, which drops what the thread gives, or its panic's payload,
+    /// where nothing joined it.
     Joined,
     /// A channel's sender or receiver, whose drop disconnects it, and drops what a receiver's
     /// channel still holds.
@@ -91,8 +92,9 @@ impl Held {
             StdType::BinaryHeap => Held::Heap,
             StdType::BTreeMap | StdType::BTreeSet => Held::Tree,
             StdType::BTreeEntry(EntryVariant::Entry | EntryVariant::Vacant) => Held::TreeKey,
-            StdType::Reverse => Held::Wrapped,
-            StdType::Bound => Held::Ends,
+            StdType::Reverse | StdType::SendError => Held::Wrapped,
+            StdType::Bound => Held::Variants(&["Included", "Excluded"]),
+            StdType::TrySendError => Held::Variants(&["Full", "Disconnected"]),
             StdType::Range | StdType::RangeInclusive => Held::Span(&["start", "end"]),
             StdType::RangeFrom => Held::Span(&["start"]),
             StdType::RangeTo | StdType::RangeToInclusive => Held::Span(&["end"]),
@@ -175,6 +177,7 @@ impl Held {
             | StdType::BTreeMapRange
             | StdType::TypeId
             | StdType::Discriminant
+            | StdType::NonZero
             | StdType::ThreadScope
             | StdType::ThreadBuilder
             | StdType::Thread
@@ -193,9 +196,7 @@ impl Held {
             | StdType::AccessError
             | StdType::PanicHookInfo
             | StdType::PanicLocation => Held::Borrowed,
-            StdType::HashMapIntoIter | StdType::SendError | StdType::TrySendError => {
-                Held::Untranslated
-            }
+            StdType::HashMapIntoIter => Held::Untranslated,
         }
     }
 }
@@ -214,7 +215,7 @@ impl SwiftCodegen<'_> {
             | Held::Heap
             | Held::Tree
             | Held::Wrapped
-            | Held::Ends
+            | Held::Variants(_)
             | Held::Span(_)
             | Held::Ready
             | Held::Payload
@@ -224,10 +225,9 @@ impl SwiftCodegen<'_> {
             | Held::Contents
             | Held::Table
             | Held::Poisoned
-            | Held::TryLocked
-            | Held::Joined => self.parts_glue(arguments, visiting),
+            | Held::TryLocked => self.parts_glue(arguments, visiting),
             Held::Channel => Glue::Runs.and(self.parts_glue(arguments, visiting)),
-            Held::Counted | Held::Weak | Held::Guard => {
+            Held::Counted | Held::Weak | Held::Guard | Held::Joined => {
                 Glue::Runs.and(self.parts_glue(arguments, visiting))
             }
             Held::Suspended => self.parts_glue(arguments.get(1..).unwrap_or_default(), visiting),
@@ -283,12 +283,12 @@ impl SwiftCodegen<'_> {
                 Some(wrapped) => self.drop_value(wrapped, value.member("_0"), span)?,
                 None => Vec::new(),
             },
-            Held::Ends => match first {
+            Held::Variants(cases) => match first {
                 Some(end) => {
                     let mut drops = Vec::new();
-                    for case in ["Included", "Excluded"] {
+                    for case in cases {
                         drops.push(Statement::IfCase {
-                            case: case.to_owned(),
+                            case: (*case).to_owned(),
                             bindings: vec![Some("payload".to_owned())],
                             value: value.clone(),
                             then: self.drop_value(end, Expression::name("payload"), span)?,

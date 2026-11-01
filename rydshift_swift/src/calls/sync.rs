@@ -85,8 +85,8 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// `mpsc::channel` or `mpsc::sync_channel`: the runtime's `Receiver<T>.channel` or
-    /// `syncChannel`, handed the drop of a message where messages have a destructor, which the
-    /// receiver's drop runs on those the channel still holds.
+    /// `syncChannel`, handed the drop of a message where messages have glue, which the receiver's
+    /// drop runs on those the channel still holds, oldest first.
     fn made_channel(
         &mut self,
         made_by: &'static str,
@@ -108,17 +108,9 @@ impl<'ir> Lowering<'ir, '_> {
                 .error(span, "rydshift: a channel without the type of its messages");
             return None;
         };
+        // A type parameter whose values may have glue is dropped by what the function is handed,
+        // and one it is handed nothing for is held by its callers to types without any.
         let message_drop = self.glue_drop(message, span)?;
-        // A generic function handed no drop of a type parameter has no glue to give the receiver
-        // for the messages it drops.
-        let mut generic = Vec::new();
-        message.collect_parameters(&mut generic);
-        if message_drop.is_none() && !generic.is_empty() {
-            return self.module.unsupported(
-                Some(span),
-                "a channel of messages of a type parameter, whose drop the function is not handed",
-            );
-        }
         let mut values = self.operands(arguments.iter(), out)?;
         values.extend(message_drop);
         let receiver = Runtime::Receiver.ty(vec![self.ty(message, span)?]);

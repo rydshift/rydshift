@@ -277,6 +277,7 @@ impl Runtime {
             Runtime::TryRecvError => "TryRecvError",
             Runtime::RecvTimeoutError => "RecvTimeoutError",
             Runtime::RustAtomic => "RustAtomic",
+            Runtime::RustAtomicValue => "RustAtomicValue",
             Runtime::AtomicOrdering => "AtomicOrdering",
             Runtime::IoError => "IoError",
             Runtime::AccessError => "AccessError",

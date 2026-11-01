@@ -2,6 +2,7 @@
 
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{Ty, TyCtxt, TyKind};
+use rydshift_ir::std_item::StdType;
 
 enum ErasedRuntimeType {
     Allocator,
@@ -106,6 +107,14 @@ pub fn std_key(tcx: TyCtxt<'_>, def_id: DefId) -> String {
 
 fn self_type_key(tcx: TyCtxt<'_>, self_ty: Ty<'_>) -> String {
     match self_ty.kind() {
+        // The impl of a `NonZero` of one integer names the integer, whose methods its own may be.
+        TyKind::Adt(adt, arguments)
+            if let Some(held) = arguments.types().next()
+                && held.is_integral()
+                && StdType::parse(&std_path(tcx, adt.did())) == Some(StdType::NonZero) =>
+        {
+            format!("{}<{held}>", std_path(tcx, adt.did()))
+        }
         TyKind::Adt(adt, _) => std_path(tcx, adt.did()),
         TyKind::Str => "core::str::str".to_string(),
         TyKind::Slice(_) => "core::slice::slice".to_string(),

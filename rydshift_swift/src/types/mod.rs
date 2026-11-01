@@ -274,6 +274,7 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::RangeToInclusive
         | StdType::TypeId
         | StdType::Discriminant
+        | StdType::NonZero
         | StdType::JoinHandle
         | StdType::ScopedJoinHandle
         | StdType::ThreadScope

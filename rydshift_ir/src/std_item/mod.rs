@@ -61,6 +61,7 @@ pub mod iter;
 pub mod iterator_type;
 pub mod library;
 pub mod mem;
+pub mod non_zero;
 pub mod num;
 pub mod ops;
 pub mod option_result;
@@ -238,6 +239,9 @@ pub enum StdType {
     /// `mem::Discriminant` of an enum: its variant's discriminant, as the integer the enum's
     /// discriminants are.
     Discriminant,
+    /// `num::NonZero` of an integer, its argument: a value of the integer that is not zero, held
+    /// as the integer, which its impls write, compare and hash as the integer.
+    NonZero,
     /// An iterator of the standard library that has no type of its own here. Its first
     /// argument is the type of its items, then the types `StdIterator::named_types` names,
     /// then the types of the values it owns, which are dropped with it.
@@ -348,6 +352,9 @@ pub enum StdTrait {
     Extend,
     /// `RangeBounds`: the two ends of a range, which a range or a pair of bounds gives.
     RangeBounds,
+    /// `AtomicPrimitive`: what an atomic holds. Generic code calls no method of it and only holds
+    /// an atomic of its type parameter.
+    AtomicPrimitive,
 }
 
 /// A function, method or constructor of the standard library.

@@ -94,6 +94,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::Ordering
             | StdType::TypeId
             | StdType::Discriminant
+            | StdType::NonZero
             | StdType::Alignment
             | StdType::AssertKind
             | StdType::CharToLowercase
@@ -224,6 +225,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::Ordering
             | StdType::TypeId
             | StdType::Discriminant
+            | StdType::NonZero
             | StdType::Alignment
             | StdType::AssertKind
             | StdType::CharToLowercase

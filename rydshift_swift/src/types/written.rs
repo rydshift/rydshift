@@ -17,8 +17,8 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
 
 impl SwiftCodegen<'_> {
     /// Whether `ty` is `Copy`, as far as the standard library tells what its iterators may
-    /// read by position: a primitive, a shared reference, and a tuple, an array or an option
-    /// of such, or a type of the crate's with an impl of `Copy`.
+    /// read by position: a primitive or a `NonZero` of one, a shared reference, and a tuple, an
+    /// array or an option of such, or a type of the crate's with an impl of `Copy`.
     pub(crate) fn is_copy(&self, ty: &Type) -> bool {
         match ty {
             Type::Unit
@@ -27,7 +27,8 @@ impl SwiftCodegen<'_> {
             | Type::Char
             | Type::Int(_)
             | Type::Float(_)
-            | Type::Reference { mutable: false, .. } => true,
+            | Type::Reference { mutable: false, .. }
+            | Type::Std(StdType::NonZero, _) => true,
             Type::Tuple(parts) => parts.iter().all(|part| self.is_copy(part)),
             Type::Array { element, .. } => self.is_copy(element),
             Type::Std(StdType::Option, parts) => parts.iter().all(|part| self.is_copy(part)),
@@ -244,6 +245,11 @@ impl SwiftCodegen<'_> {
                 ),
                 arguments,
             ) => Runtime::BTreeEntry.ty(self.swift_types(arguments, span)?),
+            // A `NonZero` is the integer it holds.
+            Type::Std(StdType::NonZero, held) => match held.first() {
+                Some(integer) => self.swift_type(integer, span)?,
+                None => return self.unsupported(span, "a `NonZero` of nothing"),
+            },
             // A `ManuallyDrop` is the value it holds, which nothing drops unless the program does.
             Type::Std(StdType::ManuallyDrop, held) => match held.first() {
                 Some(inner) => self.swift_type(inner, span)?,

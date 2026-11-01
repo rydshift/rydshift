@@ -346,7 +346,9 @@ code in the parity suite and the vanilla playground.
   the runtime's `Future.polling` of it (`body/coercions.rs`).
   A numeric type's method is the member of the runtime's `Integer<T>` or `Floating<T>` that Rust's
   name is in camel case (`calls/numbers.rs`), and a float's math that Rust asks the C library for
-  is asked of the platform's, through the runtime's `RustFloat` (`num/float/Libm.swift`).
+  is asked of the platform's, through the runtime's `RustFloat` (`num/float/Libm.swift`). A
+  `NonZero` is the integer it holds, in both back ends, and its methods the integer's
+  (`rydshift_ir`'s `std_item/non_zero.rs`, `calls/non_zero.rs`).
   A span or a point of time is a value of the runtime's (`RustDuration`, `Instant`, `SystemTime`),
   made by its statics and asked by its methods (`calls/time.rs`), and an operator of one is its
   witness's (`witnesses/operators.rs`), a compound assignment what the operator gives, as Rust's
@@ -359,14 +361,23 @@ code in the parity suite and the vanilla playground.
   `Threads`, its handles, scopes and builders (`calls/threads.rs`, `types/threads.rs`), a
   thread's closure, or a scope's, the `Owning` it is where it owns a value with glue, which the
   runtime drops once it returns, and handed the glue of what it gives, which the runtime runs
-  where nothing joins it, and the `io::Error` a builder's spawn gives where the system refuses
-  the thread the runtime's `IoError` of its code, written as Rust's `Repr` writes one
-  (`io/IoError.swift`), which `thread::spawn` panics with as Rust's `expect` does; once a thread
+  where nothing joins it, or its panic's payload, and the `io::Error` a builder's spawn gives
+  where the system refuses the thread the runtime's `IoError` of its code, written as Rust's
+  `Repr` writes one (`io/IoError.swift`, which holds a simple message too, as
+  `available_parallelism` gives one, `thread/Parallelism.swift`), which `thread::spawn` panics
+  with as Rust's `expect` does; an atomic of a `bool` or an integer, of 128 bits too, is the
+  runtime's `RustAtomic` over the `Synchronization` module's, and a bound by `AtomicPrimitive`
+  Swift's requirement that the type is a `RustAtomicValue` (`witnesses/atomics.rs`); once a thread
   has started, every `MutSlice` reads and writes its elements under one lock
   (`slice/SharedElements.swift`), as threads may be lent disjoint parts of one vector and a
-  Swift array is not written from two at once; a `thread_local!` is a static of the runtime's `LocalKey` over its
-  initializer (`items/constants.rs`), refused where its value has glue; `catch_unwind`,
-  `resume_unwind`, `panic_any` and the panic hook are the runtime's (`calls/unwind.rs`), and a
+  Swift array is not written from two at once; a `thread_local!` is a static of the runtime's
+  `LocalKey` over its initializer and, where its value has glue, that glue (`items/constants.rs`):
+  each thread drops its values as it exits, the last made first and those a destructor makes too,
+  before its join returns, and the thread that ends the process drops its own as the C library's
+  `exit` does (`ThreadState` in `thread/RustThread.swift`), a key whose value is dropped giving no
+  value from then on; `catch_unwind`, `resume_unwind`, `panic_any` and the panic hook are the
+  runtime's (`calls/unwind.rs`), a payload of `panic_any` the `DynAny` of a box that owns the
+  value, dropped where Rust drops its `Box<dyn Any + Send>`, and a
   panic's location is refused, as the generated code does not know it. A program of the main
   actor starts no thread. Its islands are native (`island/`): rustc compiles the crate for the Mac the program is built on as a static
   library, a library's `<crate>.island.a` beside its root file and a binary's
@@ -479,7 +490,8 @@ code in the parity suite and the vanilla playground.
   guard given while no panic unwound that drops as one does (`Panics.panicking`, the thread's, true
   inside the runtime's unwinding cleanup and the hook); its threads (`thread/`) run over pthread,
   each with the runtime's state of it (`ThreadState`: its `RustThread`, named and numbered as
-  Rust's, the main thread's id the first, and its `thread_local!` values), joined through the
+  Rust's, the main thread's id the first, and its `thread_local!` values and the destructors of
+  those with glue), joined through the
   packet the thread hands its outcome to, whose holder that lets go of it last drops what the
   thread gave, and a `ThreadScope` waits for its threads, then panics where one panicked with
   nothing to join it; a panic carries Rust's payload (`PanicPayload`: the `&'static str` of a
@@ -717,6 +729,9 @@ code in the parity suite and the vanilla playground.
   and `f32`) for a module by its table: a suite names the back end's decisions its settings set
   (`Suite::decides`), and only a back end that declares them all (`Description::decisions`)
   builds it, as `bigint/`, `numbers/` and `strings/` are TypeScript's `holding` and `strings`.
+  `wide_atomics/` (`fixtures_wide_atomics`) runs atomics of 128 bits, which every Apple target
+  has and WebAssembly does not: a suite names the needs only a back end that expresses them can
+  build (`Suite::needs`), and only one that does (`Description::expresses`) builds it.
   `edition2021/` (`fixtures_edition2021`) is of edition 2021, whose temporaries outlive
   2024's: a block's tail expression's outlive its locals, an `if let` scrutinee's its `else`.
   `dependent/` (`fixtures_dependent`) reaches into `dependency/` and `dependency_base/`, one of

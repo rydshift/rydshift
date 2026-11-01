@@ -84,8 +84,9 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// The type of the value the atomic a call reaches holds: what `new` is handed, or the
-    /// argument of the atomic's type. The runtime holds a `bool` or an integer of at most 64 bits,
-    /// as the `Synchronization` module's `Atomic` does.
+    /// argument of the atomic's type. The runtime holds a `bool` or an integer, as the
+    /// `Synchronization` module's `Atomic` does; Rust has no method of an atomic of a type
+    /// parameter, so a call's is always known.
     fn atomic_value(
         &self,
         method: AtomicMethod,
@@ -114,16 +115,15 @@ impl<'ir> Lowering<'ir, '_> {
                 | IntType::I16
                 | IntType::I32
                 | IntType::I64
+                | IntType::I128
                 | IntType::Isize
                 | IntType::U8
                 | IntType::U16
                 | IntType::U32
                 | IntType::U64
+                | IntType::U128
                 | IntType::Usize,
             ) => Some(held),
-            Type::Int(IntType::I128 | IntType::U128) => self
-                .module
-                .unsupported(Some(span), "an atomic of a 128-bit integer"),
             Type::Unit
             | Type::Never
             | Type::Char

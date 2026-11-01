@@ -12,6 +12,7 @@ use std::process::ExitCode;
 use serde::{Deserialize, Serialize};
 
 use crate::host::HostPlatform;
+use crate::need::Need;
 
 /// What the runner must know of a back end's output.
 #[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
@@ -32,6 +33,8 @@ pub struct Description {
     pub decisions: BTreeSet<String>,
     /// The platforms whose bindings the output calls: a suite of another's is not built.
     pub reaches: BTreeSet<HostPlatform>,
+    /// The needs it expresses: a suite of what only those that express it can build is not built.
+    pub expresses: BTreeSet<Need>,
 }
 
 /// Where a crate's modules are written.

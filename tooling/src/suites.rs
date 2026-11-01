@@ -2,6 +2,7 @@
 //! from this list and the runner compiles and runs each package in it.
 
 use rydshift_ir::host::HostPlatform;
+use rydshift_ir::need::Need;
 
 /// A fixture package: a library whose `pub mod`s are fixture modules, with its binaries in
 /// `src/bin/`.
@@ -17,6 +18,9 @@ pub struct Suite {
     /// The decisions of a back end's own its settings set, which a back end that does not
     /// declare them all does not build.
     pub decides: &'static [&'static str],
+    /// What only a back end that expresses it builds: the island another would set it aside for
+    /// cannot hold it.
+    pub needs: &'static [Need],
 }
 
 /// What is done with a suite's entries once its modules compile and type-check.
@@ -42,6 +46,7 @@ pub const SUITES: &[Suite] = &[
         run: Run::Compared,
         platform: None,
         decides: &[],
+        needs: &[],
     },
     // Functions set aside for an island; its `rydshift.toml` opts in to islands.
     Suite {
@@ -50,6 +55,7 @@ pub const SUITES: &[Suite] = &[
         run: Run::Compared,
         platform: None,
         decides: &[],
+        needs: &[],
     },
     // Functions that run threads, set aside for an island whose threads share its memory.
     Suite {
@@ -58,6 +64,7 @@ pub const SUITES: &[Suite] = &[
         run: Run::Compared,
         platform: None,
         decides: &[],
+        needs: &[],
     },
     // `isize` and `usize` as bigints, which hold their values past 2^53.
     Suite {
@@ -66,6 +73,7 @@ pub const SUITES: &[Suite] = &[
         run: Run::Compared,
         platform: None,
         decides: &["holding"],
+        needs: &[],
     },
     // Every integer a number, its operators JavaScript's own, and none of them overflowing.
     Suite {
@@ -74,6 +82,7 @@ pub const SUITES: &[Suite] = &[
         run: Run::Compared,
         platform: None,
         decides: &["holding"],
+        needs: &[],
     },
     // Text measured in UTF-16 code units, which are Rust's bytes wherever it is ASCII.
     Suite {
@@ -82,6 +91,7 @@ pub const SUITES: &[Suite] = &[
         run: Run::Compared,
         platform: None,
         decides: &["strings"],
+        needs: &[],
     },
     // A back end's own decisions, set for a module by its table and for an item by its attribute.
     Suite {
@@ -90,6 +100,7 @@ pub const SUITES: &[Suite] = &[
         run: Run::Compared,
         platform: None,
         decides: &["formatting", "f32"],
+        needs: &[],
     },
     // What `[translation]`, its module tables and `#[rydshift_tool::translate(..)]` decide.
     Suite {
@@ -98,6 +109,7 @@ pub const SUITES: &[Suite] = &[
         run: Run::Compared,
         platform: None,
         decides: &[],
+        needs: &[],
     },
     // A profile that aborts on a panic, which the translation follows, an island too.
     Suite {
@@ -106,6 +118,16 @@ pub const SUITES: &[Suite] = &[
         run: Run::Binaries,
         platform: None,
         decides: &[],
+        needs: &[],
+    },
+    // Atomics of 128 bits, which WebAssembly has no instruction for.
+    Suite {
+        package: "fixtures_wide_atomics",
+        directory: "fixtures/wide_atomics",
+        run: Run::Compared,
+        platform: None,
+        decides: &[],
+        needs: &[Need::Threads],
     },
     // Compiled without overflow checks, as a release build is.
     Suite {
@@ -114,6 +136,7 @@ pub const SUITES: &[Suite] = &[
         run: Run::Compared,
         platform: None,
         decides: &[],
+        needs: &[],
     },
     // Edition 2021, whose temporaries are dropped later than 2024's.
     Suite {
@@ -122,6 +145,7 @@ pub const SUITES: &[Suite] = &[
         run: Run::Compared,
         platform: None,
         decides: &[],
+        needs: &[],
     },
     // Reaches into two crates it depends on, one of which depends on the other.
     Suite {
@@ -130,6 +154,7 @@ pub const SUITES: &[Suite] = &[
         run: Run::Compared,
         platform: None,
         decides: &[],
+        needs: &[],
     },
     // The browser's bindings, in a spread of what a page does with them.
     Suite {
@@ -138,6 +163,7 @@ pub const SUITES: &[Suite] = &[
         run: Run::Never,
         platform: Some(HostPlatform::Web),
         decides: &[],
+        needs: &[],
     },
     // Apple's bindings, as `rydshift::apple` generates them, over what Foundation does on every
     // platform.
@@ -147,6 +173,7 @@ pub const SUITES: &[Suite] = &[
         run: Run::Expected,
         platform: Some(HostPlatform::Apple),
         decides: &[],
+        needs: &[],
     },
     // AppKit's, on the Mac.
     Suite {
@@ -155,6 +182,7 @@ pub const SUITES: &[Suite] = &[
         run: Run::Expected,
         platform: Some(HostPlatform::Apple),
         decides: &[],
+        needs: &[],
     },
     // SwiftUI's views, over bindings of SwiftUI written by hand.
     Suite {
@@ -163,5 +191,6 @@ pub const SUITES: &[Suite] = &[
         run: Run::Expected,
         platform: Some(HostPlatform::Apple),
         decides: &[],
+        needs: &[],
     },
 ];

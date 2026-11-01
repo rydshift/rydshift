@@ -69,6 +69,7 @@ fn description() -> Description {
             .map(|declared| declared.key)
             .collect(),
         reaches: crate::capabilities::hosts(),
+        expresses: crate::capabilities::expressed(),
     }
 }
 

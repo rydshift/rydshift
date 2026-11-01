@@ -39,7 +39,8 @@ impl SwiftCodegen<'_> {
     }
 
     /// The witness of the standard library's `IntoIterator` that `proof` selects: an iterator is
-    /// its own, and a vector, an array or an option gives up what it holds.
+    /// its own, a vector, an array or an option gives up what it holds, and a channel's receiver
+    /// gives what is sent.
     pub(super) fn witness_into_iterator(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
         let ty = &proof.trait_ref.self_ty;
         let swift = |part: &Type| self.swift_type(part, Some(span));
@@ -60,6 +61,15 @@ impl SwiftCodegen<'_> {
                     self.drop_glue_type(ty, span)?,
                 ],
             ));
+        }
+        // A receiver gives what `recv` gives until every sender is gone, by its own iterator
+        // where it is given up, which drops it, and by one that borrows it otherwise; the glue of
+        // a message drops those the standard library drops.
+        if let Some((name, message)) = received(ty) {
+            return Some(
+                runtime_type(Runtime::Receiver, vec![swift(message)?])
+                    .member(name, vec![self.drop_glue_type(message, span)?]),
+            );
         }
         let (namespace, element, reads) = match ty {
             Type::Std(StdType::Vec, arguments) if let Some(element) = arguments.first() => {
@@ -403,5 +413,24 @@ impl SwiftCodegen<'_> {
         };
         let operator = self.operator_witness(op, ty, None, span)?;
         Some(runtime_type(accumulation, vec![operator]))
+    }
+}
+
+/// The member of the runtime's `Receiver` that is the `IntoIterator` of `ty`, and the type of the
+/// receiver's messages, where `ty` is a receiver or a shared borrow of one.
+fn received(ty: &Type) -> Option<(&'static str, &Type)> {
+    let (name, receiver) = if let Type::Reference {
+        mutable: false,
+        pointee,
+    } = ty
+    {
+        ("IntoIteratorShared", pointee.as_ref())
+    } else {
+        ("IntoIterator", ty)
+    };
+    if let Type::Std(StdType::Receiver, parts) = receiver {
+        parts.first().map(|message| (name, message))
+    } else {
+        None
     }
 }

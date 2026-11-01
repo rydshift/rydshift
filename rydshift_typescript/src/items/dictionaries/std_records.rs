@@ -401,6 +401,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Unpin
                 | StdTrait::ConstParamTy
                 | StdTrait::DerefPure
+                | StdTrait::AtomicPrimitive
                 | StdTrait::Drop
                 | StdTrait::Fn
                 | StdTrait::FnMut

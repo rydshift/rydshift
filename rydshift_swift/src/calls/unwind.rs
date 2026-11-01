@@ -9,8 +9,8 @@ use rydshift_ir::symbol::SpanId;
 
 use super::proof_of;
 use crate::body::Lowering;
-use crate::runtime::{Runtime, panic_type};
-use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
+use crate::runtime::Runtime;
+use crate::swift::{Expression as SwiftExpression, Statement};
 
 impl<'ir> Lowering<'ir, '_> {
     pub(super) fn unwind_call(
@@ -69,9 +69,8 @@ impl<'ir> Lowering<'ir, '_> {
         Some(lowered(value))
     }
 
-    /// `panic_any(value)`: a panic whose payload is the value, told apart by the identity of its
-    /// type, which the call proves `Any` of. One with glue would be dropped by whoever takes the
-    /// payload, which a `DynAny` of a value that owns nothing does not do.
+    /// `panic_any(value)`: a panic whose payload is a `Box<dyn Any>` that owns the value, told
+    /// apart by the identity of its type, which the call proves `Any` of.
     fn panic_any(
         &mut self,
         call: &'ir Call,
@@ -86,26 +85,8 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        if self.module.has_glue(&proof.trait_ref.self_ty, span)? {
-            return self
-                .module
-                .unsupported(Some(span), "`panic_any` of a value with a destructor");
-        }
-        let identity = self.witness(proof, span)?.member("typeId").call(Vec::new());
         let value = self.one(arguments, span, out)?;
-        let payload = Runtime::DynAny.value().call_with(vec![
-            Argument::unlabelled(identity),
-            Argument {
-                label: Some("shared".to_owned()),
-                value,
-            },
-            Argument::unlabelled(SwiftExpression::Closure {
-                params: Vec::new(),
-                throws: Some(panic_type()),
-                output: SwiftType::unit(),
-                body: Vec::new(),
-            }),
-        ]);
+        let payload = self.owned_any(proof, value, span, out)?;
         Some(
             Runtime::Panics
                 .value()

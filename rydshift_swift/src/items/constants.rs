@@ -3,8 +3,9 @@
 //! that is a new value at each use is a function that makes it; any other, and a static, is made
 //! once, and a `static mut` is read and written where it is. A `thread_local!` is the runtime's
 //! `LocalKey`, which makes each thread's value with its initializer the first time the thread
-//! reads it. An associated constant of a trait is a function of each impl's witness, and of the
-//! protocol's extension where the trait gives it.
+//! reads it, and drops it with its glue as the thread exits. An associated constant of a trait
+//! is a function of each impl's witness, and of the protocol's extension where the trait gives
+//! it.
 
 use rydshift_ir::item::{Constant, ConstantKind, ConstantRead};
 use rydshift_ir::std_item::StdType;
@@ -14,7 +15,7 @@ use crate::SwiftCodegen;
 use crate::body::{Dest, Lowering};
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::{
-    Declaration, Expression, Function as SwiftFunction, Statement, Type as SwiftType,
+    Argument, Declaration, Expression, Function as SwiftFunction, Statement, Type as SwiftType,
 };
 
 impl<'ir> SwiftCodegen<'ir> {
@@ -43,8 +44,8 @@ impl<'ir> SwiftCodegen<'ir> {
     }
 
     /// A `thread_local!`: the runtime's `LocalKey`, a static of the module, of the initializer of
-    /// each thread's value. A value with a destructor is refused: Rust drops it as the thread
-    /// ends, the main thread's as the process exits.
+    /// each thread's value, and of its glue where it has any, which the runtime runs as the
+    /// thread exits, the main thread's as the process ends.
     fn thread_local(&self, constant: &'ir Constant) -> Option<Declaration> {
         let span = self.symbol_span(constant.symbol);
         let Type::Std(StdType::LocalKey, arguments) = &constant.ty else {
@@ -61,19 +62,23 @@ impl<'ir> SwiftCodegen<'ir> {
             );
             return None;
         };
-        if self.has_glue(held, constant.body.value.span)? {
-            return self.unsupported(span, "a `thread_local!` whose value has a destructor");
-        }
         let output = self.swift_type(held, span)?;
         let (name, ty, body) = self.constant_value(constant)?;
+        let mut handed = vec![Argument::unlabelled(Expression::Closure {
+            params: Vec::new(),
+            throws: Some(panic_type()),
+            output,
+            body,
+        })];
+        if self.has_glue(held, constant.body.value.span)? {
+            handed.push(Argument {
+                label: Some("drop".to_owned()),
+                value: self.dropping_closure(held, constant.body.value.span)?,
+            });
+        }
         Some(Declaration::Static {
             name,
-            value: Runtime::LocalKey.value().call(vec![Expression::Closure {
-                params: Vec::new(),
-                throws: Some(panic_type()),
-                output,
-                body,
-            }]),
+            value: Runtime::LocalKey.value().call_with(handed),
             ty,
         })
     }

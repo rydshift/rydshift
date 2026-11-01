@@ -18,6 +18,11 @@ pub(crate) fn hosts() -> BTreeSet<HostPlatform> {
     BTreeSet::from([HostPlatform::Apple])
 }
 
+/// The needs Swift expresses: threads, Swift's own.
+pub(crate) fn expressed() -> BTreeSet<Need> {
+    BTreeSet::from([Need::Threads])
+}
+
 /// Swift has values, references, calls and threads of its own, and nothing of memory: every
 /// other need is set aside, as an island rustc compiles for the machine the program runs on when
 /// the build opted in.
@@ -27,7 +32,7 @@ pub(super) fn capabilities(islands: Islands) -> Result<Capabilities, String> {
         version: env!("CARGO_PKG_VERSION").to_owned(),
         ir_version: IR_VERSION.to_owned(),
         conventions: CONVENTIONS,
-        expresses: BTreeSet::from([Need::Threads]),
+        expresses: expressed(),
         islands: match islands {
             Islands::Enabled => {
                 let target = native_target()?;

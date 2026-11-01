@@ -32,6 +32,7 @@ public enum Process {
         } catch let panic {
             // One no hook saw began where no Rust frame was, and is reported where it ends.
             if !panic.reported { PanicHook.run(panic) }
+            Panics.dispose(panic)
             Io.exit(panicStatus)
         }
         Io.exit(status)
@@ -108,6 +109,7 @@ public enum Process {
             if !panic.reported || !Panics.reporting {
                 Io.writeStderr(Panics.report(panic.message, PanicHook.threadName))
             }
+            Panics.dispose(panic)
             Io.exit(panicStatus)
         }
         Io.flushStdout()
@@ -116,6 +118,7 @@ public enum Process {
             Io.writeStderr(Array("cannot write the panic file \(panicFile)\n".utf8))
             Io.exit(1)
         }
+        Panics.dispose(panic)
         Io.exit(panicStatus)
     }
 

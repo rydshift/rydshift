@@ -27,16 +27,24 @@ final class ThreadPacket<T>: @unchecked Sendable {
         self.dropValue = dropValue
     }
 
-    /// The thread's outcome, which the thread hands over as it ends.
-    func finish(_ ended: ThreadOutcome<T>) {
+    /// The thread's outcome, which the thread hands over as its closure ends, before it drops its
+    /// `thread_local!` values, as Rust's lets go of its packet.
+    func store(_ ended: ThreadOutcome<T>) {
         let last = monitor.locked { () -> Swift.Bool in
             outcome = ended
-            finished = true
             holders -= 1
-            monitor.notifyAll()
             return holders == 0
         }
         if last { dropOutcome() }
+    }
+
+    /// The thread has exited, its `thread_local!` values dropped, which a join waits for as
+    /// Rust's joins the system's thread.
+    func exited() {
+        monitor.locked {
+            finished = true
+            monitor.notifyAll()
+        }
     }
 
     /// The outcome, once the thread has ended, which the handle no longer holds.
@@ -60,8 +68,10 @@ final class ThreadPacket<T>: @unchecked Sendable {
         if last { dropOutcome() }
     }
 
+    /// Whether the thread has let go of its packet, as Rust's `is_finished` asks of the count of
+    /// its `Arc`: only a handle asks, which still holds it.
     var isFinished: Swift.Bool {
-        monitor.locked { finished }
+        monitor.locked { holders == 1 }
     }
 
     /// Whether the thread panicked and nothing joined it, which a scope panics for.
@@ -72,18 +82,23 @@ final class ThreadPacket<T>: @unchecked Sendable {
         }
     }
 
-    /// Drops the value the thread gave, where it has glue; a panic's payload has none. Rust
-    /// aborts where that drop panics.
+    /// Drops what the thread gave where nothing joined it: its value, where it has glue, or its
+    /// panic's payload, whose panic stays for its scope to read. Rust aborts where that drop panics.
     private func dropOutcome() {
-        guard let dropValue else { return }
-        let dropped = monitor.locked { () -> T? in
-            guard case .returned(let value) = outcome else { return nil }
-            outcome = nil
-            return value
+        let left = monitor.locked { () -> ThreadOutcome<T>? in
+            let held = outcome
+            if case .some(.returned) = held { outcome = nil }
+            return held
         }
-        guard let dropped else { return }
         do throws(Panic) {
-            try dropValue(dropped)
+            switch left {
+            case .some(.returned(let value)):
+                if let dropValue { try dropValue(value) }
+            case .some(.panicked(let panic)):
+                try panic.dropPayload()
+            case .none:
+                break
+            }
         } catch {
             Io.writeStderr(Array("fatal runtime error: thread result panicked on drop, aborting\n".utf8))
             Io.abort()

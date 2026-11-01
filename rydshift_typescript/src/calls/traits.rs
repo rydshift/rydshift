@@ -76,6 +76,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdTrait::Unpin
                     | StdTrait::ConstParamTy
                     | StdTrait::DerefPure
+                    | StdTrait::AtomicPrimitive
                     | StdTrait::Any
                     | StdTrait::Binary(_)
                     | StdTrait::Assign(_)
@@ -283,6 +284,7 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::Ordering
         | StdType::TypeId
         | StdType::Discriminant
+        | StdType::NonZero
         | StdType::Alignment
         | StdType::AssertKind
         | StdType::Chars

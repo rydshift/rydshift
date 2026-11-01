@@ -54,6 +54,14 @@ public struct Panic: Error {
             return value.object
         }
     }
+
+    /// Drops the payload, as whoever holds Rust's `Box<dyn Any + Send>` last drops it: only a
+    /// value `panic_any` or `resume_unwind` carries has glue.
+    public func dropPayload() throws(Panic) {
+        if case .value(let value) = payload {
+            try value.object.drop()
+        }
+    }
 }
 
 /// What a panic carries, as Rust's payload is chosen: the message of a `panic!` that formats
@@ -65,8 +73,8 @@ public enum PanicPayload: Sendable {
     case value(PanicValue)
 }
 
-/// The value `panic_any` panicked with, `Send` as Rust's payload is, so a join on another thread
-/// takes it.
+/// The value `panic_any` panicked with, as the `dyn Any` that owns it, `Send` as Rust's payload
+/// is, so a join on another thread takes it.
 public final class PanicValue: @unchecked Sendable {
     // Shared across threads safely: Rust's payload is `Send`, and only one thread holds a panic.
     let object: DynAny
@@ -213,6 +221,17 @@ public enum Panics {
                 return second
             }
             return thrown
+        }
+    }
+
+    /// Drops the payload of the panic that ended the main thread, as Rust's runtime does before
+    /// the process ends with it; a panic of that drop aborts.
+    public static func dispose(_ panic: Panic) {
+        do throws(Panic) {
+            try panic.dropPayload()
+        } catch {
+            Io.writeStderr(Array("fatal runtime error: drop of the panic payload panicked, aborting\n".utf8))
+            Io.abort()
         }
     }
 

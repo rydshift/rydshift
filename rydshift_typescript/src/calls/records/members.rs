@@ -40,6 +40,7 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::Unpin
                 | StdTrait::ConstParamTy
                 | StdTrait::DerefPure
+                | StdTrait::AtomicPrimitive
                 | StdTrait::Binary(_)
                 | StdTrait::Assign(_)
                 | StdTrait::Unary(_)
@@ -112,6 +113,7 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::Unpin
                 | StdTrait::ConstParamTy
                 | StdTrait::DerefPure
+                | StdTrait::AtomicPrimitive
                 | StdTrait::Binary(_)
                 | StdTrait::Assign(_)
                 | StdTrait::Unary(_)
@@ -247,6 +249,7 @@ pub(crate) fn runtime_dictionary(trait_id: TraitId) -> bool {
             | StdTrait::Unpin
             | StdTrait::ConstParamTy
             | StdTrait::DerefPure
+            | StdTrait::AtomicPrimitive
             | StdTrait::Drop
             | StdTrait::Fn
             | StdTrait::FnMut

@@ -40,16 +40,26 @@ export const DebugParseIntError: Debug<ParseIntError> = {
     ),
 };
 
-/** Which side of the target type's range a value that did not fit was on. */
-export type TryFromIntErrorKind = "PosOverflow" | "NegOverflow";
+/** Which side of the target type's range a value that did not fit was on, or that it was the zero a `NonZero` cannot hold. */
+export type TryFromIntErrorKind = "PosOverflow" | "NegOverflow" | "Zero";
 
 export class TryFromIntError extends Error {
   readonly kind: TryFromIntErrorKind;
   constructor(kind: TryFromIntErrorKind) {
-    super(kind === "PosOverflow" ? "number too large to fit in target type" : "number too small to fit in target type");
+    const messages: Record<TryFromIntErrorKind, string> = {
+      PosOverflow: "number too large to fit in target type",
+      NegOverflow: "number too small to fit in target type",
+      Zero: "number would be zero for non-zero type",
+    };
+    super(messages[kind]);
     this.kind = kind;
     this.name = "TryFromIntError";
   }
+}
+
+/** What `TryFrom` of an integer gives where it is the zero a `NonZero` cannot hold. */
+export function zeroTryFromIntError(): TryFromIntError {
+  return new TryFromIntError("Zero");
 }
 
 export const DisplayTryFromIntError: Display<TryFromIntError> = {

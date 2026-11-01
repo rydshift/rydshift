@@ -48,6 +48,28 @@ impl<'ir> Lowering<'ir, '_> {
         ]))
     }
 
+    /// The `DynAny` of a `Box<dyn Any>` made of a box of `value`, whose `Any` `proof` proves: it
+    /// owns the value, which it drops unless a downcast moves it out, as a panic's payload does.
+    pub(crate) fn owned_any(
+        &mut self,
+        proof: &Proof,
+        value: SwiftExpression,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let owned = &proof.trait_ref.self_ty;
+        let boxed = Runtime::Box.ty(vec![self.ty(owned, span)?]);
+        let held = self.spill(SwiftExpression::TypeName(boxed).call(vec![value]), out);
+        let glue = self.object_glue(Some(owned), held.clone().member("value"), span)?;
+        let made = Made {
+            concrete: owned,
+            pointer: Pointer::Boxed,
+            held,
+            glue,
+        };
+        self.any_value(proof, &made, span)
+    }
+
     /// The identity of the type `proof` proves `Any` of, which its witness gives.
     fn any_identity(&self, proof: &Proof, span: SpanId) -> Option<SwiftExpression> {
         Some(self.witness(proof, span)?.member("typeId").call(Vec::new()))

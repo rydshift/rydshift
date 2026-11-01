@@ -25,6 +25,13 @@ impl<'a> TsCodegen<'_, 'a> {
         if matches!(ty.peel_references(), Type::Std(StdType::PhantomData, _)) {
             return self.phantom_record(member);
         }
+        // A `NonZero` has the records of the integer it holds but for its parse, which refuses
+        // a zero, and which the runtime has none of.
+        if member == TraitRecordMember::FromStr
+            && matches!(ty.peel_references(), Type::Std(StdType::NonZero, _))
+        {
+            return None;
+        }
         if member == TraitRecordMember::Future
             && let Type::Std(StdType::Future, arguments) = ty.peel_references()
         {
@@ -210,6 +217,10 @@ impl<'a> TsCodegen<'_, 'a> {
 pub(crate) fn fixed_namespace(ty: &Type, holding: IntegerHolding) -> Option<RuntimeValue> {
     Some(match ty.peel_references() {
         Type::Int(int) => RuntimeValue::of_int(*int, holding),
+        // A `NonZero` is the integer it holds, whose records its impls are.
+        Type::Std(StdType::NonZero, held) if let Some(Type::Int(int)) = held.first() => {
+            RuntimeValue::of_int(*int, holding)
+        }
         Type::Float(float) => RuntimeValue::of_float(*float),
         Type::Bool => RuntimeValue::Bool,
         Type::Char => RuntimeValue::Char,

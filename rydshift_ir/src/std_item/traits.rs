@@ -22,7 +22,8 @@ impl StdTrait {
             | Self::Sync
             | Self::Unpin
             | Self::ConstParamTy
-            | Self::DerefPure => true,
+            | Self::DerefPure
+            | Self::AtomicPrimitive => true,
             Self::Fmt(_)
             | Self::Clone
             | Self::Copy
@@ -146,6 +147,7 @@ impl StdTrait {
             "core::iter::traits::accum::Product" => Self::Product,
             "core::iter::traits::collect::Extend" => Self::Extend,
             "core::ops::range::RangeBounds" => Self::RangeBounds,
+            "core::sync::atomic::AtomicPrimitive" => Self::AtomicPrimitive,
             _ => return ViewTrait::parse(path).map(Self::View),
         })
     }
@@ -202,6 +204,7 @@ impl StdTrait {
             Self::Extend => "core::iter::traits::collect::Extend",
             Self::Hasher => "core::hash::Hasher",
             Self::RangeBounds => "core::ops::range::RangeBounds",
+            Self::AtomicPrimitive => "core::sync::atomic::AtomicPrimitive",
             Self::Fmt(_)
             | Self::Clone
             | Self::Copy

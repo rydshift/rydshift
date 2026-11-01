@@ -1,21 +1,55 @@
-/// One thread's value of a `thread_local!`.
+/// One thread's value of a `thread_local!`: alive, or destroyed once its destructor has begun,
+/// after which the key gives that thread no value.
 final class LocalSlot<Value> {
-    var value: Value
+    enum State {
+        case alive(Value)
+        case destroyed
+    }
+
+    var state: State
 
     init(_ value: Value) {
-        self.value = value
+        state = .alive(value)
+    }
+
+    /// The value, while it is alive.
+    var value: Value? {
+        guard case .alive(let held) = state else { return nil }
+        return held
+    }
+
+    /// Rust's `destroy`: the slot is destroyed before its value is dropped, so the value's
+    /// destructor cannot reach it.
+    func destroy(_ drop: (Value) throws(Panic) -> Void) throws(Panic) {
+        guard case .alive(let held) = state else { return }
+        state = .destroyed
+        try drop(held)
     }
 }
 
 /// `thread::LocalKey<Value>`: a `thread_local!`, each thread's value made by `initializer` the
-/// first time the thread reads it. Each thread's values go with the thread.
+/// first time the thread reads it. A value with glue is dropped as its thread exits, the main
+/// thread's as the process ends, the last made first, and the key gives that thread no value
+/// from then on; one without glue is never dropped, so its key is never destroyed, as Rust's.
 public final class LocalKey<Value>: @unchecked Sendable {
-    // Shared across threads safely: the initializer is only called, and each thread reads and
-    // writes only the values it holds itself.
+    // Shared across threads safely: the initializer and the glue are only called, and each
+    // thread reads and writes only the values it holds itself.
     let initializer: () throws(Panic) -> Value
+    /// The glue of the value, where it has any.
+    let drop: ((Value) throws(Panic) -> Void)?
 
     public init(_ initializer: @escaping () throws(Panic) -> Value) {
         self.initializer = initializer
+        drop = nil
+    }
+
+    /// A key of a value with glue, which `drop` runs.
+    public init(
+        _ initializer: @escaping () throws(Panic) -> Value,
+        drop: @escaping (Value) throws(Panic) -> Void
+    ) {
+        self.initializer = initializer
+        self.drop = drop
     }
 
     /// The calling thread's slot, where it has one.
@@ -23,18 +57,74 @@ public final class LocalKey<Value>: @unchecked Sendable {
         ThreadState.current.locals[ObjectIdentifier(self)] as? LocalSlot<Value>
     }
 
-    /// Makes `value` the calling thread's.
+    /// Makes `value` the calling thread's, which has none yet: one with glue is dropped as the
+    /// thread exits, as Rust registers its destructor where it first makes it.
     private func store(_ value: Value) {
-        ThreadState.current.locals[ObjectIdentifier(self)] = LocalSlot(value)
+        let state = ThreadState.current
+        let made = LocalSlot(value)
+        state.locals[ObjectIdentifier(self)] = made
+        guard let drop else { return }
+        state.register { () throws(Panic) in try made.destroy(drop) }
     }
 
-    /// The calling thread's value, made the first time it is read. An initializer that reads
-    /// the key itself makes a value the outer one then replaces, as Rust's lazy storage does.
-    func value() throws(Panic) -> Value {
+    /// The calling thread's value, made the first time it is read, or nil once it is destroyed.
+    /// An initializer that reads the key itself makes a value the outer one then replaces and
+    /// drops, as Rust's lazy storage does.
+    func accessed() throws(Panic) -> Value? {
         if let slot { return slot.value }
         let made = try initializer()
-        store(made)
+        guard let slot else {
+            store(made)
+            return made
+        }
+        switch slot.state {
+        case .alive(let replaced):
+            slot.state = .alive(made)
+            try drop?(replaced)
+        case .destroyed:
+            fatalError("rydshift: a `thread_local!` made again once its thread destroyed it")
+        }
         return made
+    }
+
+    /// The calling thread's value, as `with` reaches it.
+    func value() throws(Panic) -> Value {
+        guard let reached = try accessed() else { try AccessError.raised() }
+        return reached
+    }
+
+    /// The calling thread's value, as `with` reaches it for a closure that owns `handed`, a value
+    /// of the key's type: Rust drops the closure as the initializer's panic unwinds, and before
+    /// it panics where the key is destroyed.
+    private func value(holding handed: Value) throws(Panic) -> Value {
+        let reached: Value?
+        do throws(Panic) {
+            reached = try accessed()
+        } catch let panic {
+            dropping(handed, panic)
+            throw panic
+        }
+        guard let reached else {
+            try drop?(handed)
+            try AccessError.raised()
+        }
+        return reached
+    }
+
+    /// Drops `handed` as `panic` unwinds, where the key's value has glue.
+    private func dropping(_ handed: Value, _ panic: Panic) {
+        guard let drop else { return }
+        Panics.unwinding(panic) { () throws(Panic) in try drop(handed) }
+    }
+
+    /// The panic of `set` on a destroyed key, which drops the value it made as the panic unwinds.
+    private func refused(_ made: Value) throws(Panic) -> Never {
+        do throws(Panic) {
+            try AccessError.raised()
+        } catch let panic {
+            dropping(made, panic)
+            throw panic
+        }
     }
 
     /// `LocalKey::with`.
@@ -46,29 +136,54 @@ public final class LocalKey<Value>: @unchecked Sendable {
     /// `with` of a closure that owns a value with glue, which it drops once it returns.
     @discardableResult
     public func with<Result>(_ body: Owning<Value, Result>) throws(Panic) -> Result {
-        let held = try value()
-        return try Panics.withCleanup(
-            { () throws(Panic) -> Result in try body.call(held) },
-            { () throws(Panic) in try body.drop() })
+        switch try tryWith(body) {
+        case .ok(let result):
+            return result
+        case .err:
+            try AccessError.raised()
+        }
     }
 
-    /// `try_with`: `Err` only for a key read as its thread destroys its values, which a key of a
-    /// value with no destructor, the only one translated, never is.
+    /// `try_with`: `Err`, with `body` never called, once the key is destroyed.
     public func tryWith<Result>(_ body: (Value) throws(Panic) -> Result) throws(Panic)
         -> RustResult<Result, AccessError>
     {
-        .ok(try with(body))
+        guard let reached = try accessed() else { return .err(AccessError()) }
+        return .ok(try body(reached))
     }
 
+    /// `try_with` of a closure that owns a value with glue: dropped once it returns, uncalled
+    /// where the key is destroyed, and as the initializer's panic unwinds.
     public func tryWith<Result>(_ body: Owning<Value, Result>) throws(Panic)
         -> RustResult<Result, AccessError>
     {
-        .ok(try with(body))
+        let reached: Value?
+        do throws(Panic) {
+            reached = try accessed()
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in try body.drop() }
+            throw panic
+        }
+        guard let reached else {
+            try body.drop()
+            return .err(AccessError())
+        }
+        return .ok(
+            try Panics.withCleanup(
+                { () throws(Panic) -> Result in try body.call(reached) },
+                { () throws(Panic) in try body.drop() }))
     }
 }
 
 /// `thread::AccessError`: a key read as its thread destroys its values.
 public struct AccessError: Sendable {
+    /// Rust's `panic_access_error`: `with` of a key its thread has destroyed.
+    static func raised() throws(Panic) -> Never {
+        try Panics.raise(
+            bytes: Array(
+                "cannot access a Thread Local Storage value during or after destruction: AccessError".utf8))
+    }
+
     /// `AccessError`, as a struct's builder with no fields writes it.
     public enum Debug: DebugWitness {
         public typealias Value = AccessError
@@ -90,10 +205,12 @@ public struct AccessError: Sendable {
 // What a key of a `Cell` gives and takes, as Rust's `LocalKey<Cell<T>>` does.
 extension LocalKey {
     /// `set`: the value the thread's cell holds, which is made of it without the initializer
-    /// running where the thread has none yet.
+    /// running where the thread has none yet, and the value it held dropped once replaced.
     public func set<Held>(_ replacement: Held) throws(Panic) where Value == Cell<Held> {
         guard let slot else { return store(Cell(replacement)) }
-        slot.value.set(replacement)
+        guard let cell = slot.value else { try refused(Cell(replacement)) }
+        let replaced = cell.replace(replacement)
+        try drop?(Cell(replaced))
     }
 
     public func get<Held>() throws(Panic) -> Held where Value == Cell<Held> {
@@ -106,7 +223,7 @@ extension LocalKey {
     }
 
     public func replace<Held>(_ replacement: Held) throws(Panic) -> Held where Value == Cell<Held> {
-        try value().replace(replacement)
+        try value(holding: Cell(replacement)).replace(replacement)
     }
 
     /// `update`: what `change` makes of the value, held in its place.
@@ -120,11 +237,26 @@ extension LocalKey {
 // What a key of a `RefCell` gives and takes, as Rust's `LocalKey<RefCell<T>>` does, each borrow
 // given back however the closure ends.
 extension LocalKey {
+    /// `set`, as `*cell.borrow_mut() = value`: the value is dropped where the borrow panics, and
+    /// the value held is dropped in its place, which takes the new one however that drop ends.
     public func set<Held>(_ replacement: Held) throws(Panic) where Value == RefCell<Held> {
         guard let slot else { return store(RefCell(replacement)) }
-        let borrowed = try slot.value.borrowMut()
-        borrowed.place.value = replacement
-        borrowed.drop()
+        guard let cell = slot.value else { try refused(RefCell(replacement)) }
+        let borrowed: RefMut<Held>
+        do throws(Panic) {
+            borrowed = try cell.borrowMut()
+        } catch let panic {
+            dropping(RefCell(replacement), panic)
+            throw panic
+        }
+        try Panics.withCleanup(
+            { () throws(Panic) -> Void in
+                if let drop { try drop(RefCell(borrowed.place.value)) }
+            },
+            { () throws(Panic) in
+                borrowed.place.value = replacement
+                borrowed.drop()
+            })
     }
 
     public func take<Held, Made: DefaultWitness>(_ making: Made.Type) throws(Panic) -> Held
@@ -132,8 +264,15 @@ extension LocalKey {
         try value().take(making)
     }
 
+    /// `replace`: the value is dropped where the borrow panics, before it is moved in.
     public func replace<Held>(_ replacement: Held) throws(Panic) -> Held where Value == RefCell<Held> {
-        try value().replace(replacement)
+        let cell = try value(holding: RefCell(replacement))
+        do throws(Panic) {
+            return try cell.replace(replacement)
+        } catch let panic {
+            dropping(RefCell(replacement), panic)
+            throw panic
+        }
     }
 
     /// `with_borrow`: `body` handed a shared borrow of the value.

@@ -62,13 +62,9 @@ impl<'ir> Lowering<'ir, '_> {
         };
         Some(match function {
             ThreadFunction::AvailableParallelism => {
-                return self
-                    .module
-                    .unsupported(Some(span), "`thread::available_parallelism`");
+                threads().member("availableParallelism").call(Vec::new())
             }
-            ThreadFunction::ThreadIdAsU64 => {
-                return self.module.unsupported(Some(span), "`ThreadId::as_u64`");
-            }
+            ThreadFunction::ThreadIdAsU64 => method(self, "asU64", rest)?,
             ThreadFunction::BuilderNew => {
                 SwiftExpression::TypeName(Runtime::ThreadBuilder.ty(Vec::new())).call(Vec::new())
             }

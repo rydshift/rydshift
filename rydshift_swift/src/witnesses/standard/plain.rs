@@ -1,7 +1,7 @@
 //! The witnesses of the standard library's impls of its plain values: spans and points of time,
 //! the errors of conversions and parses, an `Ordering`, a `TypeId`, a `Discriminant`, a `Poll`,
-//! what has no values, and a thread's and what threads wait on and hand each other, each the
-//! runtime's of the type it is.
+//! a `NonZero`, what has no values, and a thread's and what threads wait on and hand each other,
+//! each the runtime's of the type it is.
 
 use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::StdType;
@@ -29,9 +29,14 @@ pub(super) enum Plain {
     Discriminant,
     /// A `Poll`, as its derives make its impls, over those of what it holds.
     Poll,
+    /// A `NonZero`, the integer it holds, whose impls write, compare and hash it as the integer.
+    NonZero,
     /// `!` or `Infallible`, which no value has, so no impl of it is asked of one: Swift's `Never`
     /// copies, compares and orders as itself.
     Never,
+    /// An atomic, whose `Debug` is written for each integer it may hold, and writes its value by
+    /// that integer's.
+    Atomic,
     /// A type of `std::thread`'s or of `std::sync`'s that has the impls `has` lists, each a
     /// witness of the runtime's type; one `generic` at what it holds names its arguments.
     Library {
@@ -103,6 +108,7 @@ impl Plain {
             (StdType::Ordering, Plain::Ordering),
             (StdType::Discriminant, Plain::Discriminant),
             (StdType::Poll, Plain::Poll),
+            (StdType::NonZero, Plain::NonZero),
             (StdType::ExitCode, Plain::Error(Runtime::ExitCode)),
             (
                 StdType::ThreadId,
@@ -157,7 +163,7 @@ impl Plain {
                 StdType::RecvTimeoutError,
                 library(Runtime::RecvTimeoutError, failure),
             ),
-            (StdType::Atomic, generic(Runtime::RustAtomic, &[DEBUG])),
+            (StdType::Atomic, Plain::Atomic),
             (
                 StdType::AtomicOrdering,
                 library(Runtime::AtomicOrdering, copied),
@@ -290,6 +296,37 @@ impl SwiftCodegen<'_> {
                 } else {
                     own(runtime)
                 }
+            }
+            Plain::Atomic => match witnessed {
+                Witnessed::Format(FmtTrait::Debug) => {
+                    let Type::Std(_, arguments) = ty else {
+                        self.error(span, "rydshift: an atomic without the value it holds");
+                        return None;
+                    };
+                    let Some(held) = arguments.first() else {
+                        self.error(span, "rydshift: an atomic without the value it holds");
+                        return None;
+                    };
+                    let value = self.standard_witness(witnessed, held, proof, span)?;
+                    Some(self.swift_type(ty, Some(span))?.member(name, vec![value]))
+                }
+                Witnessed::Format(_)
+                | Witnessed::Clone
+                | Witnessed::Copy
+                | Witnessed::PartialEq
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
+                | Witnessed::Hash
+                | Witnessed::Hasher => unsupported(),
+            },
+            Plain::NonZero => {
+                if let Type::Std(_, held) = ty
+                    && let Some(integer) = held.first()
+                {
+                    return self.standard_witness(witnessed, integer, proof, span);
+                }
+                self.error(span, "rydshift: a `NonZero` without the integer it holds");
+                None
             }
             Plain::Poll => match witnessed {
                 Witnessed::Format(FmtTrait::Debug)

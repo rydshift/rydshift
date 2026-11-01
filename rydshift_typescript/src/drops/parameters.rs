@@ -67,6 +67,7 @@ pub(crate) fn carries_associated_glue(trait_id: TraitId) -> bool {
             | StdTrait::Unpin
             | StdTrait::ConstParamTy
             | StdTrait::DerefPure
+            | StdTrait::AtomicPrimitive
             | StdTrait::Any
             | StdTrait::Deref
             | StdTrait::DerefMut

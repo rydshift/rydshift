@@ -161,6 +161,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Unpin
                 | StdTrait::ConstParamTy
                 | StdTrait::DerefPure
+                | StdTrait::AtomicPrimitive
                 | StdTrait::Any
                 | StdTrait::Binary(_)
                 | StdTrait::Assign(_)

@@ -127,11 +127,13 @@ impl<'a> TsCodegen<'_, 'a> {
                     .map_or_else(|| js.ty_never(), |element| self.compile_type(element));
                 self.runtime_type_with_arguments(RuntimeType::Range, vec![argument])
             }
-            Type::Std(StdType::Box | StdType::MaybeUninit | StdType::ManuallyDrop, arguments) => {
-                arguments
-                    .first()
-                    .map_or_else(|| js.ty_never(), |inner| self.compile_type(inner))
-            }
+            // Each is the value it holds: a `NonZero` is its integer.
+            Type::Std(
+                StdType::Box | StdType::MaybeUninit | StdType::ManuallyDrop | StdType::NonZero,
+                arguments,
+            ) => arguments
+                .first()
+                .map_or_else(|| js.ty_never(), |inner| self.compile_type(inner)),
             Type::Std(StdType::Cell, arguments) => self.wrapper_type(RuntimeType::Cell, arguments),
             Type::Std(StdType::Weak, arguments) => self.wrapper_type(RuntimeType::Weak, arguments),
             Type::Std(StdType::Mutex, arguments) => {
@@ -293,6 +295,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdType::Ordering
                     | StdType::TypeId
                     | StdType::Discriminant
+                    | StdType::NonZero
                     | StdType::Alignment
                     | StdType::AssertKind
                     | StdType::Chars

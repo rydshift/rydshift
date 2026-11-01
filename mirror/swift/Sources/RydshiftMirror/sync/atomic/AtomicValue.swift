@@ -1,9 +1,10 @@
 import Synchronization
 
-/// A value an atomic of Rust's holds, a `bool` or an integer of at most 64 bits: what reaches the
-/// `Synchronization` module's `Atomic` of its width. Swift's orderings must be constants, so each
-/// operation chooses one by a `switch` over Rust's, an ordering Rust refuses having panicked
-/// before it is asked (`RustAtomic`).
+/// A value an atomic of Rust's holds, a `bool` or an integer: what reaches the `Synchronization`
+/// module's `Atomic` of its width, 128 bits included on every Apple target, as Rust's
+/// `AtomicU128` is. Swift's orderings must be constants, so each operation chooses one by a
+/// `switch` over Rust's, an ordering Rust refuses having panicked before it is asked
+/// (`RustAtomic`).
 public protocol RustAtomicValue: AtomicRepresentable, Equatable, Sendable {
     static func atomicLoad(_ cell: RustAtomic<Self>, _ ordering: AtomicOrdering) -> Self
     static func atomicStore(_ cell: RustAtomic<Self>, _ value: Self, _ ordering: AtomicOrdering)
@@ -26,6 +27,8 @@ extension Swift.Int64: RustAtomicValue {}
 extension Swift.UInt64: RustAtomicValue {}
 extension Swift.Int: RustAtomicValue {}
 extension Swift.UInt: RustAtomicValue {}
+extension Swift.Int128: RustAtomicValue {}
+extension Swift.UInt128: RustAtomicValue {}
 
 extension RustAtomicValue where AtomicRepresentation == _Atomic8BitStorage {
     public static func atomicLoad(_ cell: RustAtomic<Self>, _ ordering: AtomicOrdering) -> Self {
@@ -154,6 +157,48 @@ extension RustAtomicValue where AtomicRepresentation == _Atomic32BitStorage {
 }
 
 extension RustAtomicValue where AtomicRepresentation == _Atomic64BitStorage {
+    public static func atomicLoad(_ cell: RustAtomic<Self>, _ ordering: AtomicOrdering) -> Self {
+        switch ordering {
+        case .Relaxed: cell.atomic.load(ordering: .relaxed)
+        case .Acquire: cell.atomic.load(ordering: .acquiring)
+        case .Release, .AcqRel, .SeqCst: cell.atomic.load(ordering: .sequentiallyConsistent)
+        }
+    }
+
+    public static func atomicStore(_ cell: RustAtomic<Self>, _ value: Self, _ ordering: AtomicOrdering) {
+        switch ordering {
+        case .Relaxed: cell.atomic.store(value, ordering: .relaxed)
+        case .Release: cell.atomic.store(value, ordering: .releasing)
+        case .Acquire, .AcqRel, .SeqCst: cell.atomic.store(value, ordering: .sequentiallyConsistent)
+        }
+    }
+
+    public static func atomicSwap(_ cell: RustAtomic<Self>, _ value: Self, _ ordering: AtomicOrdering) -> Self {
+        switch ordering {
+        case .Relaxed: cell.atomic.exchange(value, ordering: .relaxed)
+        case .Release: cell.atomic.exchange(value, ordering: .releasing)
+        case .Acquire: cell.atomic.exchange(value, ordering: .acquiring)
+        case .AcqRel: cell.atomic.exchange(value, ordering: .acquiringAndReleasing)
+        case .SeqCst: cell.atomic.exchange(value, ordering: .sequentiallyConsistent)
+        }
+    }
+
+    public static func atomicCompareExchange(
+        _ cell: RustAtomic<Self>, _ expected: Self, _ desired: Self, _ ordering: AtomicOrdering
+    ) -> (exchanged: Swift.Bool, original: Self) {
+        switch ordering {
+        case .Relaxed: cell.atomic.compareExchange(expected: expected, desired: desired, ordering: .relaxed)
+        case .Release: cell.atomic.compareExchange(expected: expected, desired: desired, ordering: .releasing)
+        case .Acquire: cell.atomic.compareExchange(expected: expected, desired: desired, ordering: .acquiring)
+        case .AcqRel:
+            cell.atomic.compareExchange(expected: expected, desired: desired, ordering: .acquiringAndReleasing)
+        case .SeqCst:
+            cell.atomic.compareExchange(expected: expected, desired: desired, ordering: .sequentiallyConsistent)
+        }
+    }
+}
+
+extension RustAtomicValue where AtomicRepresentation == _Atomic128BitStorage {
     public static func atomicLoad(_ cell: RustAtomic<Self>, _ ordering: AtomicOrdering) -> Self {
         switch ordering {
         case .Relaxed: cell.atomic.load(ordering: .relaxed)

@@ -131,3 +131,32 @@ public final class ReceiverIntoIter<T>: Iter<T> {
         try receiver.drop()
     }
 }
+
+extension Receiver {
+    /// `IntoIterator` of a receiver: what `recv` gives until every sender is gone, from an
+    /// iterator that owns the receiver and drops it as it drops, and drops by `Glue` the messages
+    /// the standard library drops.
+    public enum IntoIterator<Glue: DropGlue>: IntoIteratorWitness where Glue.Value == T {
+        public typealias Value = Receiver<T>
+        public typealias Item = T
+        public typealias IntoIter = Iter<T>
+        public typealias IntoIterBound0 = Iterating<T>
+
+        public static func intoIter(_ value: Receiver<T>) throws(Panic) -> Iter<T> {
+            value.intoIter().dropping { (message: T) throws(Panic) in try Glue.drop(message) }
+        }
+    }
+
+    /// `IntoIterator` of a shared borrow of a receiver: what `recv` gives until every sender is
+    /// gone, from an iterator that leaves the receiver to its owner.
+    public enum IntoIteratorShared<Glue: DropGlue>: IntoIteratorWitness where Glue.Value == T {
+        public typealias Value = Receiver<T>
+        public typealias Item = T
+        public typealias IntoIter = Iter<T>
+        public typealias IntoIterBound0 = Iterating<T>
+
+        public static func intoIter(_ value: Receiver<T>) throws(Panic) -> Iter<T> {
+            value.iter().dropping { (message: T) throws(Panic) in try Glue.drop(message) }
+        }
+    }
+}

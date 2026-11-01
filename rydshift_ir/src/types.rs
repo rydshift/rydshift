@@ -314,6 +314,7 @@ impl Type {
             | StdType::Ordering
             | StdType::TypeId
             | StdType::Discriminant
+            | StdType::NonZero
             | StdType::Alignment
             | StdType::AssertKind
             | StdType::Chars

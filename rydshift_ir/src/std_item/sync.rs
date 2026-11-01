@@ -35,3 +35,9 @@ parsed_items! {
         ReceiverTryIter = "std::sync::mpsc::Receiver::try_iter",
     }
 }
+
+/// A standard iterator that holds a channel's receiver, whose drop disconnects the channel
+/// whatever its messages are: `Receiver::into_iter`'s.
+pub fn holds_receiver(path: &str) -> bool {
+    path == "std::sync::mpsc::IntoIter"
+}

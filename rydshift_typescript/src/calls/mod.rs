@@ -18,6 +18,7 @@ mod iterator_records;
 mod iterators;
 mod locals;
 mod memory;
+mod non_zero;
 mod numeric;
 pub(super) mod option_result;
 mod owning;

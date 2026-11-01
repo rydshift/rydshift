@@ -20,6 +20,7 @@ mod iterators;
 mod joins;
 mod library;
 mod mem;
+mod non_zero;
 mod numbers;
 mod ops;
 mod options;

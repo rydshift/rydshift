@@ -239,6 +239,9 @@ impl SwiftCodegen<'_> {
                 });
                 continue;
             }
+            witnesses
+                .requirements
+                .extend(self.atomic_requirements(bound, span)?);
             if !self.witnessed(bound) {
                 continue;
             }
