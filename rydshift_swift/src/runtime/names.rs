@@ -241,6 +241,7 @@ impl Runtime {
             Runtime::OwningClone => "OwningClone",
             Runtime::ConstValue => "ConstValue",
             Runtime::GluedIterable => "GluedIterable",
+            Runtime::Process => "Process",
         }
     }
 }

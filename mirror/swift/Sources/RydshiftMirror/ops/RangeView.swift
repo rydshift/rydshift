@@ -6,12 +6,17 @@
 public struct RangeView<T> {
     let start: () throws(Panic) -> Bound<T>
     let end: () throws(Panic) -> Bound<T>
+    let dropping: RangeViewDrop
 
     /// `range`, asked its ends by `Ranged`.
-    public init<Ranged: RangeBoundsWitness>(_ range: Ranged.Value, _ ranged: Ranged.Type)
+    public init<Ranged: RangeBoundsWitness>(
+        _ range: Ranged.Value, _ ranged: Ranged.Type,
+        _ dropRange: ((Ranged.Value) throws(Panic) -> Void)? = nil
+    )
     where Ranged.Bounded == T {
         start = { () throws(Panic) -> Bound<T> in try Ranged.startBound(range) }
         end = { () throws(Panic) -> Bound<T> in try Ranged.endBound(range) }
+        dropping = RangeViewDrop { () throws(Panic) in try dropRange?(range) }
     }
 
     public enum RangeBounds: RangeBoundsWitness {
@@ -27,7 +32,26 @@ public struct RangeView<T> {
 /// asks them, and the end is checked first.
 extension RangeView: SliceBounds where T == Swift.UInt {
     public func positions(_ length: Swift.Int) throws(Panic) -> Swift.Range<Swift.Int> {
-        let first = try start()
-        return try SliceRange.bounded(first, try end(), length)
+        // `slice::range` takes the range by value and checks its ends in its tail, so the range
+        // drops once they are checked, as the check's panic unwinds too.
+        try Panics.withCleanup(
+            { () throws(Panic) in try SliceRange.bounded(try start(), try end(), length) },
+            { () throws(Panic) in try dropping.drop() }
+        )
+    }
+}
+
+/// The range's drop, run at most once.
+final class RangeViewDrop {
+    var run: (() throws(Panic) -> Void)?
+
+    init(_ run: @escaping () throws(Panic) -> Void) {
+        self.run = run
+    }
+
+    func drop() throws(Panic) {
+        guard let run else { return }
+        self.run = nil
+        try run()
     }
 }

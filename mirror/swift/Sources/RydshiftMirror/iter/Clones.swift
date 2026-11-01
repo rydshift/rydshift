@@ -69,6 +69,20 @@ extension Elements {
     }
 }
 
+extension Listed {
+    /// `Clone` of a tree range: the same lent pairs, at the same front and back positions.
+    public enum Clone: CloneWitness {
+        public typealias Value = Listed<Item>
+
+        public static func clone(_ value: Listed<Item>) throws(Panic) -> Listed<Item> {
+            let made = Listed(value.items, counted: value.counted)
+            made.front = value.front
+            made.back = value.back
+            return made.dropsAs(value)
+        }
+    }
+}
+
 extension ZipIter {
     /// `Zip<A, B>` derives `Clone`: a clone of each side, read by position as far as it was.
     public enum Clone<LeftClone: CloneWitness, RightClone: CloneWitness>: CloneWitness
@@ -200,7 +214,13 @@ extension MapIter {
         public typealias Value = MapIter<Source, Item>
 
         public static func clone(_ value: MapIter<Source, Item>) throws(Panic) -> MapIter<Source, Item> {
-            MapIter(try SourceClone.clone(value.source), value.mapper).dropsAs(value)
+            let source = try SourceClone.clone(value.source)
+            if let remaking = value.remaking {
+                return try source.whileHeld { () throws(Panic) in
+                    MapIter(source, try remaking.cloned()).dropsAs(value)
+                }
+            }
+            return MapIter(source, value.mapper).dropsAs(value)
         }
     }
 }
@@ -211,7 +231,13 @@ extension FilterIter {
         public typealias Value = FilterIter<Item>
 
         public static func clone(_ value: FilterIter<Item>) throws(Panic) -> FilterIter<Item> {
-            FilterIter(try SourceClone.clone(value.source), value.predicate).dropsAs(value)
+            let source = try SourceClone.clone(value.source)
+            if let remaking = value.remaking {
+                return try source.whileHeld { () throws(Panic) in
+                    FilterIter(source, try remaking.cloned()).dropsAs(value)
+                }
+            }
+            return FilterIter(source, value.predicate).dropsAs(value)
         }
     }
 }
@@ -222,7 +248,13 @@ extension FilterMapIter {
         public typealias Value = FilterMapIter<Source, Item>
 
         public static func clone(_ value: FilterMapIter<Source, Item>) throws(Panic) -> FilterMapIter<Source, Item> {
-            FilterMapIter(try SourceClone.clone(value.source), value.mapper).dropsAs(value)
+            let source = try SourceClone.clone(value.source)
+            if let remaking = value.remaking {
+                return try source.whileHeld { () throws(Panic) in
+                    FilterMapIter(source, try remaking.cloned()).dropsAs(value)
+                }
+            }
+            return FilterMapIter(source, value.mapper).dropsAs(value)
         }
     }
 }
@@ -233,7 +265,13 @@ extension MapWhileIter {
         public typealias Value = MapWhileIter<Source, Item>
 
         public static func clone(_ value: MapWhileIter<Source, Item>) throws(Panic) -> MapWhileIter<Source, Item> {
-            MapWhileIter(try SourceClone.clone(value.source), value.mapper).dropsAs(value)
+            let source = try SourceClone.clone(value.source)
+            if let remaking = value.remaking {
+                return try source.whileHeld { () throws(Panic) in
+                    MapWhileIter(source, try remaking.cloned()).dropsAs(value)
+                }
+            }
+            return MapWhileIter(source, value.mapper).dropsAs(value)
         }
     }
 }
@@ -244,7 +282,13 @@ extension InspectIter {
         public typealias Value = InspectIter<Item>
 
         public static func clone(_ value: InspectIter<Item>) throws(Panic) -> InspectIter<Item> {
-            InspectIter(try SourceClone.clone(value.source), value.inspector).dropsAs(value)
+            let source = try SourceClone.clone(value.source)
+            if let remaking = value.remaking {
+                return try source.whileHeld { () throws(Panic) in
+                    InspectIter(source, try remaking.cloned()).dropsAs(value)
+                }
+            }
+            return InspectIter(source, value.inspector).dropsAs(value)
         }
     }
 }
@@ -255,7 +299,15 @@ extension TakeWhileIter {
         public typealias Value = TakeWhileIter<Item>
 
         public static func clone(_ value: TakeWhileIter<Item>) throws(Panic) -> TakeWhileIter<Item> {
-            let made = TakeWhileIter(try SourceClone.clone(value.source), value.predicate)
+            let source = try SourceClone.clone(value.source)
+            let made: TakeWhileIter<Item>
+            if let remaking = value.remaking {
+                made = try source.whileHeld { () throws(Panic) in
+                    TakeWhileIter(source, try remaking.cloned())
+                }
+            } else {
+                made = TakeWhileIter(source, value.predicate)
+            }
             made.finished = value.finished
             return made.dropsAs(value)
         }
@@ -268,7 +320,15 @@ extension SkipWhileIter {
         public typealias Value = SkipWhileIter<Item>
 
         public static func clone(_ value: SkipWhileIter<Item>) throws(Panic) -> SkipWhileIter<Item> {
-            let made = SkipWhileIter(try SourceClone.clone(value.source), value.predicate)
+            let source = try SourceClone.clone(value.source)
+            let made: SkipWhileIter<Item>
+            if let remaking = value.remaking {
+                made = try source.whileHeld { () throws(Panic) in
+                    SkipWhileIter(source, try remaking.cloned())
+                }
+            } else {
+                made = SkipWhileIter(source, value.predicate)
+            }
             made.skipped = value.skipped
             return made.dropsAs(value)
         }
@@ -292,7 +352,10 @@ extension FromFn {
         public typealias Value = FromFn<Item>
 
         public static func clone(_ value: FromFn<Item>) throws(Panic) -> FromFn<Item> {
-            FromFn(value.producer).dropsAs(value)
+            if let remaking = value.remaking {
+                return FromFn(try remaking.cloned()).dropsAs(value)
+            }
+            return FromFn(value.producer).dropsAs(value)
         }
     }
 }
@@ -305,6 +368,17 @@ extension Successors {
         public static func clone(_ value: Successors<Item>) throws(Panic) -> Successors<Item> {
             var pending: Item? = nil
             if let held = value.pending { pending = try ValueClone.clone(held) }
+            if let remaking = value.remaking {
+                do {
+                    let cloned = try remaking.cloned()
+                    return Successors(pending, cloned).dropsAs(value)
+                } catch let panic {
+                    if let pending {
+                        Panics.unwinding(panic) { () throws(Panic) in try value.discard(pending) }
+                    }
+                    throw panic
+                }
+            }
             return Successors(pending, value.successor).dropsAs(value)
         }
     }

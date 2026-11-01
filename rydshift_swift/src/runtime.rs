@@ -246,6 +246,7 @@ pub(crate) enum Runtime {
     OwningClone,
     ConstValue,
     GluedIterable,
+    Process,
 }
 
 impl Runtime {

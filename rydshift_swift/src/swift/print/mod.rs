@@ -63,6 +63,13 @@ impl Printer {
         let isolated = self.isolated();
         match declaration {
             Declaration::Function(function) => self.function(function),
+            // Swift runs the entry on the main actor, whatever the file's isolation.
+            Declaration::Entry(main) => {
+                self.line("@main");
+                self.line("enum RydshiftMain {");
+                self.indented(|printer| printer.function(main));
+                self.line("}");
+            }
             Declaration::Namespace { name, members } => {
                 self.line(&format!("{isolated}public enum {} {{", identifier(name)));
                 self.members(members);

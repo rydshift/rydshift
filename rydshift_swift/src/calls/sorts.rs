@@ -119,7 +119,8 @@ impl<'ir> Lowering<'ir, '_> {
                 return None;
             };
             let mut value = vec![self.value(closure, out)?];
-            owned = self.owned_closures(&mut value, std::slice::from_ref(closure), span, out)?;
+            owned =
+                self.owned_closures(&mut value, std::slice::from_ref(closure), None, span, out)?;
             if sorting.selects() && !owned.is_empty() {
                 return self.module.unsupported(
                     Some(span),

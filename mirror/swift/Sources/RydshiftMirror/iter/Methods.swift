@@ -5,7 +5,15 @@ extension Iter {
         MapIter(self, mapper)
     }
 
+    public func map<Mapped>(_ mapper: Owning<Item, Mapped>) -> MapIter<Item, Mapped> {
+        MapIter(self, mapper)
+    }
+
     public func filter(_ predicate: @escaping (Item) throws(Panic) -> Swift.Bool) -> FilterIter<Item> {
+        FilterIter(self, predicate)
+    }
+
+    public func filter(_ predicate: Owning<Item, Swift.Bool>) -> FilterIter<Item> {
         FilterIter(self, predicate)
     }
 
@@ -15,15 +23,29 @@ extension Iter {
         FilterMapIter(self, mapper)
     }
 
+    public func filterMap<Mapped>(_ mapper: Owning<Item, Mapped?>) -> FilterMapIter<Item, Mapped> {
+        FilterMapIter(self, mapper)
+    }
+
     public func mapWhile<Mapped>(_ mapper: @escaping (Item) throws(Panic) -> Mapped?)
         -> MapWhileIter<Item, Mapped>
     {
         MapWhileIter(self, mapper)
     }
 
+    public func mapWhile<Mapped>(_ mapper: Owning<Item, Mapped?>) -> MapWhileIter<Item, Mapped> {
+        MapWhileIter(self, mapper)
+    }
+
     /// `scan`: the closure is handed the state, which it may change, and each item.
     public func scan<State, Mapped>(
         _ state: State, _ step: @escaping (MutRef<State>, Item) throws(Panic) -> Mapped?
+    ) -> ScanIter<Item, State, Mapped> {
+        ScanIter(self, state, step)
+    }
+
+    public func scan<State, Mapped>(
+        _ state: State, _ step: Owning<MutRef<State>, Item, Mapped?>
     ) -> ScanIter<Item, State, Mapped> {
         ScanIter(self, state, step)
     }
@@ -52,7 +74,15 @@ extension Iter {
         TakeWhileIter(self, predicate)
     }
 
+    public func takeWhile(_ predicate: Owning<Item, Swift.Bool>) -> TakeWhileIter<Item> {
+        TakeWhileIter(self, predicate)
+    }
+
     public func skipWhile(_ predicate: @escaping (Item) throws(Panic) -> Swift.Bool) -> SkipWhileIter<Item> {
+        SkipWhileIter(self, predicate)
+    }
+
+    public func skipWhile(_ predicate: Owning<Item, Swift.Bool>) -> SkipWhileIter<Item> {
         SkipWhileIter(self, predicate)
     }
 
@@ -65,6 +95,10 @@ extension Iter {
     }
 
     public func inspect(_ inspector: @escaping (Item) throws(Panic) -> Void) -> InspectIter<Item> {
+        InspectIter(self, inspector)
+    }
+
+    public func inspect(_ inspector: Owning<Item, Void>) -> InspectIter<Item> {
         InspectIter(self, inspector)
     }
 
@@ -86,6 +120,14 @@ extension Iter {
     /// `flat_map`: `flatten` of the closure mapped over the iterator, as Rust's is.
     public func flatMap<Mapped, Inner>(
         _ mapper: @escaping (Item) throws(Panic) -> Mapped,
+        _ into: @escaping (Mapped) throws(Panic) -> Iter<Inner>,
+        _ holds: Holds
+    ) -> FlattenIter<Mapped, Inner> {
+        FlattenIter(MapIter(self, mapper), into, holds)
+    }
+
+    public func flatMap<Mapped, Inner>(
+        _ mapper: Owning<Item, Mapped>,
         _ into: @escaping (Mapped) throws(Panic) -> Iter<Inner>,
         _ holds: Holds
     ) -> FlattenIter<Mapped, Inner> {

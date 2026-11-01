@@ -4,16 +4,26 @@
 public final class TakeWhileIter<Item>: Iter<Item> {
     let source: Iter<Item>
     let predicate: (Item) throws(Panic) -> Swift.Bool
+    let remaking: Owning<Item, Swift.Bool>?
     var finished = false
 
     init(_ source: Iter<Item>, _ predicate: @escaping (Item) throws(Panic) -> Swift.Bool) {
         self.source = source
         self.predicate = predicate
+        remaking = nil
+    }
+
+    init(_ source: Iter<Item>, _ remaking: Owning<Item, Swift.Bool>) {
+        self.source = source
+        predicate = { (value: Item) throws(Panic) in try remaking.call(value) }
+        self.remaking = remaking
     }
 
     /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
     override public func drop() throws(Panic) {
-        try dropAdapted(source)
+        try Panics.withCleanup({ () throws(Panic) in try source.drop() }) { () throws(Panic) in
+            if let remaking { try remaking.drop() } else { try dropClosure() }
+        }
     }
 
     override public func next() throws(Panic) -> Item? {
@@ -55,16 +65,26 @@ public final class TakeWhileIter<Item>: Iter<Item> {
 public final class SkipWhileIter<Item>: Iter<Item> {
     let source: Iter<Item>
     let predicate: (Item) throws(Panic) -> Swift.Bool
+    let remaking: Owning<Item, Swift.Bool>?
     var skipped = false
 
     init(_ source: Iter<Item>, _ predicate: @escaping (Item) throws(Panic) -> Swift.Bool) {
         self.source = source
         self.predicate = predicate
+        remaking = nil
+    }
+
+    init(_ source: Iter<Item>, _ remaking: Owning<Item, Swift.Bool>) {
+        self.source = source
+        predicate = { (value: Item) throws(Panic) in try remaking.call(value) }
+        self.remaking = remaking
     }
 
     /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
     override public func drop() throws(Panic) {
-        try dropAdapted(source)
+        try Panics.withCleanup({ () throws(Panic) in try source.drop() }) { () throws(Panic) in
+            if let remaking { try remaking.drop() } else { try dropClosure() }
+        }
     }
 
     override public func next() throws(Panic) -> Item? {

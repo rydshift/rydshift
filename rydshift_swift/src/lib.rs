@@ -8,11 +8,13 @@ mod capabilities;
 pub mod conformance;
 mod decisions;
 mod drops;
+mod entry;
 mod generics;
 mod host;
 mod index;
 mod items;
 mod layouts;
+mod package;
 mod paths;
 mod runtime;
 pub(crate) mod swift;
@@ -56,8 +58,8 @@ impl Codegen for Swift {
         Err("rydshift: the Swift back end hosts no islands".to_owned())
     }
 
-    fn package(&self, _package: &Package<'_>) -> Result<Described, String> {
-        Err("rydshift: the Swift back end packages no library".to_owned())
+    fn package(&self, package: &Package<'_>) -> Result<Described, String> {
+        package::package(package)
     }
 
     fn transpile_crate(
@@ -241,6 +243,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 return None;
             }
         };
+        let entry = self.entry_declaration()?;
         if self.failed.get() {
             return None;
         }
@@ -253,7 +256,10 @@ impl<'ir> SwiftCodegen<'ir> {
                 decisions::Isolation::Nonisolated => swift::Isolation::Nonisolated,
                 decisions::Isolation::MainActor => swift::Isolation::MainActor,
             },
-            declarations: std::iter::once(declaration).chain(file_scope).collect(),
+            declarations: std::iter::once(declaration)
+                .chain(file_scope)
+                .chain(entry)
+                .collect(),
         };
         Some(OutputFile {
             path: paths::module_file(self.context.krate, self.module),

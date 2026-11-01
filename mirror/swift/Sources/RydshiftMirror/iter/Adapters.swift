@@ -4,15 +4,25 @@
 public final class MapIter<Source, Item>: Iter<Item> {
     let source: Iter<Source>
     let mapper: (Source) throws(Panic) -> Item
+    let remaking: Owning<Source, Item>?
 
     init(_ source: Iter<Source>, _ mapper: @escaping (Source) throws(Panic) -> Item) {
         self.source = source
         self.mapper = mapper
+        remaking = nil
+    }
+
+    init(_ source: Iter<Source>, _ remaking: Owning<Source, Item>) {
+        self.source = source
+        mapper = { (value: Source) throws(Panic) in try remaking.call(value) }
+        self.remaking = remaking
     }
 
     /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
     override public func drop() throws(Panic) {
-        try dropAdapted(source)
+        try Panics.withCleanup({ () throws(Panic) in try source.drop() }) { () throws(Panic) in
+            if let remaking { try remaking.drop() } else { try dropClosure() }
+        }
     }
 
     override public func next() throws(Panic) -> Item? {
@@ -68,15 +78,25 @@ public final class MapIter<Source, Item>: Iter<Item> {
 public final class FilterIter<Item>: Iter<Item> {
     let source: Iter<Item>
     let predicate: (Item) throws(Panic) -> Swift.Bool
+    let remaking: Owning<Item, Swift.Bool>?
 
     init(_ source: Iter<Item>, _ predicate: @escaping (Item) throws(Panic) -> Swift.Bool) {
         self.source = source
         self.predicate = predicate
+        remaking = nil
+    }
+
+    init(_ source: Iter<Item>, _ remaking: Owning<Item, Swift.Bool>) {
+        self.source = source
+        predicate = { (value: Item) throws(Panic) in try remaking.call(value) }
+        self.remaking = remaking
     }
 
     /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
     override public func drop() throws(Panic) {
-        try dropAdapted(source)
+        try Panics.withCleanup({ () throws(Panic) in try source.drop() }) { () throws(Panic) in
+            if let remaking { try remaking.drop() } else { try dropClosure() }
+        }
     }
 
     override public func next() throws(Panic) -> Item? { try source.find(predicate) }
@@ -129,15 +149,25 @@ public final class FilterIter<Item>: Iter<Item> {
 public final class FilterMapIter<Source, Item>: Iter<Item> {
     let source: Iter<Source>
     let mapper: (Source) throws(Panic) -> Item?
+    let remaking: Owning<Source, Item?>?
 
     init(_ source: Iter<Source>, _ mapper: @escaping (Source) throws(Panic) -> Item?) {
         self.source = source
         self.mapper = mapper
+        remaking = nil
+    }
+
+    init(_ source: Iter<Source>, _ remaking: Owning<Source, Item?>) {
+        self.source = source
+        mapper = { (value: Source) throws(Panic) in try remaking.call(value) }
+        self.remaking = remaking
     }
 
     /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
     override public func drop() throws(Panic) {
-        try dropAdapted(source)
+        try Panics.withCleanup({ () throws(Panic) in try source.drop() }) { () throws(Panic) in
+            if let remaking { try remaking.drop() } else { try dropClosure() }
+        }
     }
 
     override public func next() throws(Panic) -> Item? { try source.findMap(mapper) }
@@ -194,15 +224,25 @@ public final class FilterMapIter<Source, Item>: Iter<Item> {
 public final class MapWhileIter<Source, Item>: Iter<Item> {
     let source: Iter<Source>
     let mapper: (Source) throws(Panic) -> Item?
+    let remaking: Owning<Source, Item?>?
 
     init(_ source: Iter<Source>, _ mapper: @escaping (Source) throws(Panic) -> Item?) {
         self.source = source
         self.mapper = mapper
+        remaking = nil
+    }
+
+    init(_ source: Iter<Source>, _ remaking: Owning<Source, Item?>) {
+        self.source = source
+        mapper = { (value: Source) throws(Panic) in try remaking.call(value) }
+        self.remaking = remaking
     }
 
     /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
     override public func drop() throws(Panic) {
-        try dropAdapted(source)
+        try Panics.withCleanup({ () throws(Panic) in try source.drop() }) { () throws(Panic) in
+            if let remaking { try remaking.drop() } else { try dropClosure() }
+        }
     }
 
     override public func next() throws(Panic) -> Item? {
@@ -236,72 +276,6 @@ public final class MapWhileIter<Source, Item>: Iter<Item> {
         folded(try tryFold(initial) { (accumulated: Accumulated, item: Item) throws(Panic) -> Flow<Accumulated, Never> in
             .proceed(try folder(accumulated, item))
         })
-    }
-}
-
-public final class InspectIter<Item>: Iter<Item> {
-    let source: Iter<Item>
-    let inspector: (Item) throws(Panic) -> Void
-
-    init(_ source: Iter<Item>, _ inspector: @escaping (Item) throws(Panic) -> Void) {
-        self.source = source
-        self.inspector = inspector
-    }
-
-    /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
-    override public func drop() throws(Panic) {
-        try dropAdapted(source)
-    }
-
-    override public func next() throws(Panic) -> Item? {
-        guard let value = try source.next() else { return nil }
-        try source.guarding(value) { () throws(Panic) in try inspector(value) }
-        return value
-    }
-
-    override public func nextBack() throws(Panic) -> Item? {
-        guard let value = try source.nextBack() else { return nil }
-        try source.guarding(value) { () throws(Panic) in try inspector(value) }
-        return value
-    }
-
-    override public func sizeHint() throws(Panic) -> SizeHint { try source.sizeHint() }
-    override public func len() throws(Panic) -> Swift.UInt { try source.len() }
-
-    override public func fold<Accumulated>(
-        _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
-    ) throws(Panic) -> Accumulated {
-        try source.fold(initial) { (accumulated: Accumulated, item: Item) throws(Panic) in
-            try inspector(item)
-            return try folder(accumulated, item)
-        }
-    }
-
-    override public func rfold<Accumulated>(
-        _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
-    ) throws(Panic) -> Accumulated {
-        try source.rfold(initial) { (accumulated: Accumulated, item: Item) throws(Panic) in
-            try inspector(item)
-            return try folder(accumulated, item)
-        }
-    }
-
-    override public func tryFold<Accumulated, Stop>(
-        _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
-    ) throws(Panic) -> Flow<Accumulated, Stop> {
-        try source.tryFold(initial) { (accumulated: Accumulated, item: Item) throws(Panic) in
-            try inspector(item)
-            return try folder(accumulated, item)
-        }
-    }
-
-    override public func tryRfold<Accumulated, Stop>(
-        _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
-    ) throws(Panic) -> Flow<Accumulated, Stop> {
-        try source.tryRfold(initial) { (accumulated: Accumulated, item: Item) throws(Panic) in
-            try inspector(item)
-            return try folder(accumulated, item)
-        }
     }
 }
 
@@ -382,6 +356,7 @@ public final class FuseIter<Item>: Iter<Item> {
         guard let running = source else { return nil }
         if let value = try step(running) { return value }
         source = nil
+        try running.drop()
         return nil
     }
 
@@ -409,7 +384,10 @@ public final class FuseIter<Item>: Iter<Item> {
     override public func advanceBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
         guard let running = source else { return count }
         let left = try running.advanceBy(count)
-        if left != 0 { source = nil }
+        if left != 0 {
+            source = nil
+            try running.drop()
+        }
         return left
     }
 
@@ -446,7 +424,10 @@ public final class FuseIter<Item>: Iter<Item> {
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         guard let running = source else { return .proceed(initial) }
         let flow = try running.tryFold(initial, folder)
-        if case .proceed = flow { source = nil }
+        if case .proceed = flow {
+            source = nil
+            try running.drop()
+        }
         return flow
     }
 
@@ -455,7 +436,10 @@ public final class FuseIter<Item>: Iter<Item> {
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         guard let running = source else { return .proceed(initial) }
         let flow = try running.tryRfold(initial, folder)
-        if case .proceed = flow { source = nil }
+        if case .proceed = flow {
+            source = nil
+            try running.drop()
+        }
         return flow
     }
 }

@@ -75,6 +75,28 @@ impl<'ir> Lowering<'ir, '_> {
         let place = self.matched(initializer, std::iter::once(pattern), span, out)?;
         let mut matched = Matched::default();
         self.pattern(pattern, place, &initializer.ty, span, &mut matched)?;
+        // An irrefutable pattern of no fields still evaluates its initializer, but needs no name
+        // for the value it immediately discards.
+        if !matched.reads() {
+            let Some(statement) = out.last_mut() else {
+                self.module
+                    .error_unplaced("rydshift: a pattern that reads no value had no spilled value");
+                return None;
+            };
+            let Statement::Let {
+                value: Some(value), ..
+            } = statement
+            else {
+                self.module
+                    .error_unplaced("rydshift: a pattern that reads no value had no spilled value");
+                return None;
+            };
+            let value = std::mem::replace(value, SwiftExpression::Tuple(Vec::new()));
+            *statement = Statement::Assign {
+                target: SwiftExpression::name("_"),
+                value,
+            };
+        }
         let mut diverging = Vec::new();
         if matched.refutable() {
             let Some(otherwise) = otherwise else {

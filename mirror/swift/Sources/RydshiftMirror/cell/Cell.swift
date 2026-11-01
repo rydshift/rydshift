@@ -59,6 +59,32 @@ public final class Cell<T> {
         }
     }
 
+    /// `PartialOrd`: each comparison is the held type's same method on the two copied values.
+    public enum PartialOrd<Held: PartialOrdWitness>: PartialOrdWitness where Held.Value == T, Held.Other == T {
+        public typealias Value = Cell<T>
+        public typealias Other = Cell<T>
+
+        public static func partialCmp(_ value: Value, _ other: Other) throws(Panic) -> Ordering? {
+            try Held.partialCmp(value.get(), other.get())
+        }
+
+        public static func lt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+            try Held.lt(value.get(), other.get())
+        }
+
+        public static func le(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+            try Held.le(value.get(), other.get())
+        }
+
+        public static func gt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+            try Held.gt(value.get(), other.get())
+        }
+
+        public static func ge(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+            try Held.ge(value.get(), other.get())
+        }
+    }
+
     public enum Default<Held: DefaultWitness>: DefaultWitness where Held.Value == T {
         public typealias Value = Cell<T>
 
@@ -179,6 +205,43 @@ public final class RefCell<T> {
             let right = try other.borrow()
             defer { right.release() }
             return try Held.eq(left.value, right.value)
+        }
+    }
+
+    /// `PartialOrd`: both values borrowed for the whole comparison, the left first.
+    public enum PartialOrd<Held: PartialOrdWitness>: PartialOrdWitness where Held.Value == T, Held.Other == T {
+        public typealias Value = RefCell<T>
+        public typealias Other = RefCell<T>
+
+        static func compared<Result>(
+            _ value: RefCell<T>, _ other: RefCell<T>,
+            _ compare: (T, T) throws(Panic) -> Result
+        ) throws(Panic) -> Result {
+            let left = try value.borrow()
+            defer { left.release() }
+            let right = try other.borrow()
+            defer { right.release() }
+            return try compare(left.value, right.value)
+        }
+
+        public static func partialCmp(_ value: Value, _ other: Other) throws(Panic) -> Ordering? {
+            try compared(value, other, Held.partialCmp)
+        }
+
+        public static func lt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+            try compared(value, other, Held.lt)
+        }
+
+        public static func le(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+            try compared(value, other, Held.le)
+        }
+
+        public static func gt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+            try compared(value, other, Held.gt)
+        }
+
+        public static func ge(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+            try compared(value, other, Held.ge)
         }
     }
 

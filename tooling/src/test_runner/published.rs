@@ -51,10 +51,6 @@ const REJECTED: &[(&str, Rejected)] = &[
         "package_island",
         Rejected::Packaged("@fixtures/package-island"),
     ),
-    (
-        "swift_package",
-        Rejected::Packaged("@fixtures/swift-package"),
-    ),
 ];
 
 /// How the reject package named `name` is compiled, when it is not built as it is.

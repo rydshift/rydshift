@@ -199,7 +199,7 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
     let mut report = CheckReport::default();
     // Each dependency is a module of its own, which the library imports and its programs link.
     let mut linked = Vec::new();
-    for dependency in dependencies(out)? {
+    for dependency in dependencies(out, &arguments.packages)? {
         let mut command = swiftc(&runtime, deployment);
         command
             .args([

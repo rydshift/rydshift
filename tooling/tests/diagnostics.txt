@@ -338,7 +338,6 @@ internal: rydshift: str::parse without a Result output
 internal: rydshift: the IR of the crate {:016x}, which a crate links, was not kept
 internal: rydshift: the IR of the crate {:016x}, which the build reaches, was not kept; this is a bug in rydshift
 internal: rydshift: the Swift back end hosts no islands
-internal: rydshift: the Swift back end was handed `{name}` as published at `{specifier}`, and imports no published translation
 internal: rydshift: the `else` of a `let` that ends where it began
 internal: rydshift: the back end answered a request for {asked} with something else
 internal: rydshift: the back end at {} answered what is not an answer: {error}
@@ -616,3 +615,6 @@ internal: rydshift: a closure's clone without the proof of `Clone` of each value
 internal: rydshift: the `Clone` of a closure of a type that is no function's
 internal: rydshift: the witness of an impl named without the constants it is generic at
 internal: rydshift: a requirement of a trait without the drops of its method's type parameters
+internal: rydshift: a binary entry has no symbol
+internal: rydshift: a binary entry the crate does not declare
+internal: rydshift: a pattern that reads no value had no spilled value

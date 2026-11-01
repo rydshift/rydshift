@@ -133,7 +133,18 @@ impl<'ir> Lowering<'ir, '_> {
             OptionResultFunction::OptionTake => method("take", rest, Panics::Never),
             OptionResultFunction::OptionTakeIf => method("takeIf", rest, Panics::May),
             OptionResultFunction::OptionReplace => method("replace", rest, Panics::Never),
-            OptionResultFunction::OptionInsert => lent(self, "insert", rest, Panics::Never)?,
+            OptionResultFunction::OptionInsert => {
+                let mut handed = rest;
+                let panics = if let Some(payload) = payload(&held.ty)
+                    && self.module.has_glue(payload, span)?
+                {
+                    handed.push(self.module.dropping_closure(payload, span)?);
+                    Panics::May
+                } else {
+                    Panics::Never
+                };
+                lent(self, "insert", handed, panics)?
+            }
             OptionResultFunction::OptionGetOrInsert => {
                 lent(self, "getOrInsert", rest, Panics::Never)?
             }

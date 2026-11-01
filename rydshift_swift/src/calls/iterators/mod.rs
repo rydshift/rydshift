@@ -44,7 +44,7 @@ impl<'ir> Lowering<'ir, '_> {
         let output = &expression.ty;
         let mut values = self.operands(arguments.iter(), out)?;
         self.called_through(&mut values, arguments, span, out)?;
-        let owned = self.owned_closures(&mut values, arguments, span, out)?;
+        let owned = self.owned_closures(&mut values, arguments, Some(function), span, out)?;
         // What drops an iterator is what its type says it holds, which a closure is not.
         if !owned.is_empty() && yielded(output).is_some() && !self.module.has_glue(output, span)? {
             return self.module.unsupported(
@@ -62,7 +62,11 @@ impl<'ir> Lowering<'ir, '_> {
             return self.iterator_of(value, &iterable.ty, &call.proofs, span);
         }
         if let Some(source) = self.iter_source(function, call, output, &mut values, span) {
-            return source.map(|made| held_by(made, owned));
+            let made = held_by(source?, owned);
+            return match yielded(output) {
+                Some(item) => self.module.items_dropped(made, &item, span),
+                None => Some(made),
+            };
         }
         let (Some(receiver_value), Some(receiver)) = (values.next(), arguments.first()) else {
             self.module

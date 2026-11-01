@@ -217,10 +217,13 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        let Some((kind, declared)) = adt
-            .fields()
-            .and_then(|adt_fields| Some((adt_fields.kind, adt_fields.variants.get(variant)?)))
-        else {
+        let Some((kind, declared, variants)) = adt.fields().and_then(|adt_fields| {
+            Some((
+                adt_fields.kind,
+                adt_fields.variants.get(variant)?,
+                adt_fields.variants.len(),
+            ))
+        }) else {
             return self.module.unsupported(
                 Some(span),
                 "a pattern of a type whose values stay in an island",
@@ -231,7 +234,8 @@ impl<'ir> Lowering<'ir, '_> {
         } else {
             &[]
         };
-        if kind == AdtKind::Enum {
+        // An enum of one variant is always it.
+        if kind == AdtKind::Enum && variants > 1 {
             matched.condition(SwiftExpression::Binary {
                 operator: "==",
                 lhs: Box::new(place.clone().member(VARIANT)),

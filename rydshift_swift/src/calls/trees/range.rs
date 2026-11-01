@@ -2,7 +2,8 @@
 //! the standard library's, which the range is asked by its `RangeBounds`.
 
 use rydshift_ir::call::Call;
-use rydshift_ir::expression::Expression;
+use rydshift_ir::coercion::CoercionKind;
+use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -42,6 +43,16 @@ impl Lowering<'_, '_> {
             );
             return None;
         };
+        if let ExpressionKind::Coerce {
+            kind: CoercionKind::RangeBounds { .. },
+            operand,
+        } = &given.kind
+            && self.module.has_glue(&operand.ty, span)?
+        {
+            return self
+                .module
+                .unsupported(Some(span), "a range with a destructor used to range a tree");
+        }
         if compared.trait_ref.self_ty.peel_references() != key.peel_references() {
             return self.module.unsupported(
                 Some(span),

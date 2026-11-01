@@ -19,15 +19,30 @@ pub(crate) const DEPS: &str = "deps";
 
 /// The Swift module a crate's code is in: the package's is named as its crate, and a dependency's
 /// for its directory (`either-1.15.0` is `either_1_15_0`), so two versions of one crate are two
-/// modules. A published translation is a package of another language's, which Swift imports not.
+/// modules. A published translation is named from its registry specifier.
 pub(crate) fn swift_module(name: &str, origin: &Origin) -> Result<String, String> {
     match origin {
         Origin::Package => Ok(name.to_owned()),
         Origin::Dependency { directory } => Ok(dependency_module(directory)),
-        Origin::Published { specifier } => Err(format!(
-            "rydshift: the Swift back end was handed `{name}` as published at `{specifier}`, and imports no published translation"
-        )),
+        Origin::Published { specifier } => Ok(package_module(specifier)),
     }
+}
+
+/// The valid Swift module derived from a registry package name or specifier. `Rydshift_` keeps
+/// an empty name, a leading digit and a Swift keyword valid; every other non-ASCII-alphanumeric
+/// character becomes an underscore.
+pub(crate) fn package_module(specifier: &str) -> String {
+    let name: String = specifier
+        .chars()
+        .map(|character| {
+            if character.is_ascii_alphanumeric() {
+                character
+            } else {
+                '_'
+            }
+        })
+        .collect();
+    format!("Rydshift_{name}")
 }
 
 /// The Swift module of the dependency in `directory` of the output's `deps`.

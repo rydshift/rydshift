@@ -108,11 +108,18 @@ pub(super) fn landing_package(
         fs::write(path, text)
             .map_err(|error| RunnerError::io(format!("failed to write {}", path.display()), error))
     };
+    // The root workspace's profiles are what the suite is built with, as a release build's
+    // wrapping of the package that asks for it.
+    let root_manifest = root.join("Cargo.toml");
+    let root_text = fs::read_to_string(&root_manifest).map_err(|error| {
+        RunnerError::io(format!("failed to read {}", root_manifest.display()), error)
+    })?;
     write(
         &workspace.join("Cargo.toml"),
         &format!(
-            "[workspace]\nmembers = [{:?}]\nresolver = \"3\"\n",
-            suite.directory
+            "[workspace]\nmembers = [{:?}]\nresolver = \"3\"\n{}",
+            suite.directory,
+            profiles_of(&root_text)
         ),
     )?;
     let manifest = original.join("Cargo.toml");
@@ -175,13 +182,34 @@ pub(super) fn landing_package(
     Ok(package)
 }
 
+/// The `[profile…]` tables of a workspace's `manifest`, each with its keys.
+fn profiles_of(manifest: &str) -> String {
+    let mut kept = String::new();
+    let mut in_profile = false;
+    for line in manifest.lines() {
+        let trimmed = line.trim_start();
+        if trimmed.starts_with('[') {
+            in_profile = trimmed.starts_with("[profile");
+        }
+        if in_profile {
+            kept.push_str(line);
+            kept.push('\n');
+        }
+    }
+    kept
+}
+
 /// `manifest` with each dependency at a path named from `original`, where the package is, so a
 /// copy elsewhere depends on the same packages. Each is a member of its own workspace there.
 fn dependencies_from(manifest: &str, original: &Path) -> String {
     manifest
         .lines()
         .map(|line| {
-            let Some((before, rest)) = line.split_once("{ path = \"") else {
+            // The path of an inline table, wherever among its keys it is.
+            let Some((before, rest)) = line
+                .split_once(" path = \"")
+                .filter(|(before, _)| before.contains('{'))
+            else {
                 return line.to_owned();
             };
             let Some((path, after)) = rest.split_once('"') else {
@@ -191,7 +219,7 @@ fn dependencies_from(manifest: &str, original: &Path) -> String {
                 return line.to_owned();
             }
             format!(
-                "{before}{{ path = \"{}\"{after}",
+                "{before} path = \"{}\"{after}",
                 original.join(path).display()
             )
         })
@@ -206,14 +234,23 @@ mod tests {
 
     use std::path::Path;
 
-    use super::{Landed, dependencies_from};
+    use super::{Landed, dependencies_from, profiles_of};
+
+    #[test]
+    fn a_workspace_hands_on_its_profiles_alone() {
+        let manifest = "[workspace]\nmembers = [\"a\"]\n\n[profile.dev.package.wrapping]\noverflow-checks = false\n\n[workspace.lints]\nrust = 1\n";
+        assert_eq!(
+            profiles_of(manifest),
+            "[profile.dev.package.wrapping]\noverflow-checks = false\n\n"
+        );
+    }
 
     #[test]
     fn a_dependency_at_a_path_is_named_from_where_the_package_is() {
-        let manifest = "[dependencies]\nrydshift = { path = \"../../rydshift\", features = [\"apple\"] }\nfixed = { path = \"/abs\" }\nserde = \"1\"\n";
+        let manifest = "[dependencies]\nrydshift = { path = \"../../rydshift\", features = [\"apple\"] }\nfixed = { path = \"/abs\" }\nserde = \"1\"\neither = { package = \"either\", path = \"../either_two\" }\n";
         assert_eq!(
             dependencies_from(manifest, Path::new("/root/fixtures/apple")),
-            "[dependencies]\nrydshift = { path = \"/root/fixtures/apple/../../rydshift\", features = [\"apple\"] }\nfixed = { path = \"/abs\" }\nserde = \"1\"\n"
+            "[dependencies]\nrydshift = { path = \"/root/fixtures/apple/../../rydshift\", features = [\"apple\"] }\nfixed = { path = \"/abs\" }\nserde = \"1\"\neither = { package = \"either\", path = \"/root/fixtures/apple/../either_two\" }\n"
         );
     }
 

@@ -22,10 +22,18 @@ impl<'ir> SwiftCodegen<'ir> {
         // own, which nothing of the framework's can collide with.
         if let Type::Host(_) = &implementation.self_ty {
             let mut members = Vec::new();
-            for function in &implementation.functions {
+            for function in implementation
+                .functions
+                .iter()
+                .filter(|function| self.context.items.includes(function.symbol))
+            {
                 members.push(self.function(function, Member::Platform(&implementation.generics))?);
             }
-            for constant in &implementation.associated_constants {
+            for constant in implementation
+                .associated_constants
+                .iter()
+                .filter(|constant| self.context.items.includes(constant.symbol))
+            {
                 members.push(self.constant(constant)?);
             }
             return Some(vec![Placed::Member(Declaration::Namespace {
@@ -99,10 +107,18 @@ impl<'ir> SwiftCodegen<'ir> {
             return None;
         };
         let mut members = Vec::new();
-        for function in &implementation.functions {
+        for function in implementation
+            .functions
+            .iter()
+            .filter(|function| self.context.items.includes(function.symbol))
+        {
             members.push(self.function(function, Member::Inherent(&implementation.generics))?);
         }
-        for constant in &implementation.associated_constants {
+        for constant in implementation
+            .associated_constants
+            .iter()
+            .filter(|constant| self.context.items.includes(constant.symbol))
+        {
             members.push(self.constant(constant)?);
         }
         Some(vec![Placed::FileScope(Declaration::Extension {

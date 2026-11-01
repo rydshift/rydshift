@@ -15,19 +15,32 @@ public final class ScanIter<Source, State, Item>: Iter<Item> {
     let held: ScanState<State>
     let step: (MutRef<State>, Source) throws(Panic) -> Item?
     let mapped: MapWhileIter<Source, Item>
+    let remaking: Owning<MutRef<State>, Source, Item?>?
 
     init(_ source: Iter<Source>, _ state: State, _ step: @escaping (MutRef<State>, Source) throws(Panic) -> Item?) {
         let held = ScanState(state)
         let place = MutRef(get: { held.state }, set: { (written: State) in held.state = written })
         self.held = held
         self.step = step
+        remaking = nil
         mapped = MapWhileIter(source) { (value: Source) throws(Panic) in try step(place, value) }
+    }
+
+    init(_ source: Iter<Source>, _ state: State, _ remaking: Owning<MutRef<State>, Source, Item?>) {
+        let held = ScanState(state)
+        let place = MutRef(get: { held.state }, set: { (written: State) in held.state = written })
+        self.held = held
+        step = { (state: MutRef<State>, value: Source) throws(Panic) in try remaking.call(state, value) }
+        self.remaking = remaking
+        mapped = MapWhileIter(source) { (value: Source) throws(Panic) in try remaking.call(place, value) }
     }
 
     /// The drop: what it adapts, then the closure, as its Rust type's fields drop; a state with a
     /// destructor is never scanned.
     override public func drop() throws(Panic) {
-        try dropAdapted(mapped.source)
+        try Panics.withCleanup({ () throws(Panic) in try mapped.source.drop() }) { () throws(Panic) in
+            if let remaking { try remaking.drop() } else { try dropClosure() }
+        }
     }
 
     override public func next() throws(Panic) -> Item? { try mapped.next() }
@@ -56,6 +69,11 @@ extension ScanIter {
         public static func clone(_ value: ScanIter<Source, State, Item>) throws(Panic) -> ScanIter<Source, State, Item> {
             let source = try SourceClone.clone(value.mapped.source)
             let state = try source.whileHeld { () throws(Panic) in try StateClone.clone(value.held.state) }
+            if let remaking = value.remaking {
+                return try source.whileHeld { () throws(Panic) in
+                    ScanIter(source, state, try remaking.cloned()).dropsAs(value)
+                }
+            }
             return ScanIter(source, state, value.step).dropsAs(value)
         }
     }

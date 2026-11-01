@@ -149,14 +149,11 @@ public final class VecDeque<T> {
         head = 0
     }
 
-    /// `drain`: the elements the range names, which the deque gives up at once.
-    public func drain<Bounds: SliceBounds>(_ range: Bounds) throws(Panic) -> Elements<T> {
+    /// `drain`: the named elements, whose iterator drops what it does not give, then restores
+    /// the tail after the gap.
+    public func drain<Bounds: SliceBounds>(_ range: Bounds) throws(Panic) -> DequeDrain<T> {
         let positions = try range.positions(count)
-        var kept = elements
-        let taken = Array(kept[positions])
-        kept.removeSubrange(positions)
-        replaceAll(kept)
-        return Elements(taken, .sequential)
+        return DequeDrain(self, positions)
     }
 
     func swapAt(_ first: Swift.Int, _ second: Swift.Int) {

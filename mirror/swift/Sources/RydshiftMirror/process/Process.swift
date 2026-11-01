@@ -15,14 +15,51 @@ public enum Process {
     /// A binary's `fn main()`: a panic is reported on standard error and ends the process with
     /// status 101, as in Rust.
     public static func run(_ main: () throws(Panic) -> Void) -> Never {
+        runReporting(main, reportUnit)
+    }
+
+    /// A binary's `main` that returns a value `report` gives the process status for.
+    public static func runReporting<Value>(
+        _ main: () throws(Panic) -> Value,
+        _ report: (Value) throws(Panic) -> Int32
+    ) -> Never {
         Panics.reportPanics()
+        var status: Int32 = 0
         do {
-            try drained(main)
+            try drained { () throws(Panic) in
+                status = try report(main())
+            }
         } catch let panic {
             Io.writeStderr(Panics.report(panic.message))
             Io.exit(panicStatus)
         }
-        Io.exit(0)
+        Io.exit(status)
+    }
+
+    /// The status `()` ends the process with.
+    public static func reportUnit(_ value: Void) -> Int32 {
+        0
+    }
+
+    /// The status an `ExitCode` ends the process with.
+    public static func reportExitCode(_ value: ExitCode) -> Int32 {
+        Int32(value.code)
+    }
+
+    /// The status a `Result` ends the process with, reporting an error with its `Debug`.
+    public static func reportResult<Held, Failure, Shown: DebugWitness>(
+        _ report: @escaping (Held) throws(Panic) -> Int32,
+        _ shown: Shown.Type
+    ) -> (RustResult<Held, Failure>) throws(Panic) -> Int32 where Shown.Value == Failure {
+        { (result: RustResult<Held, Failure>) throws(Panic) in
+            switch result {
+            case .ok(let held):
+                return try report(held)
+            case .err(let failure):
+                Io.writeStderr(Array("Error: ".utf8) + (try Formatter.debugged(failure, shown)) + [0x0A])
+                return 1
+            }
+        }
     }
 
     /// Where the entry the conformance runner runs writes the message of a panic that ends it.

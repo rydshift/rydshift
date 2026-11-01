@@ -5,8 +5,9 @@
 
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Cloning, Type};
 
 use crate::body::Lowering;
 use crate::drops::drop_each;
@@ -16,16 +17,30 @@ use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 impl<'ir> Lowering<'ir, '_> {
     /// `values`, of `arguments`, each that is a closure owning a value with glue held in a
     /// constant of its own, made where Rust makes it, and replaced by a closure that calls it:
-    /// the constants, in order.
+    /// the constants, in order. `function` is the iterator's method they are handed to, where
+    /// they are handed to one.
     pub(crate) fn owned_closures(
         &mut self,
         values: &mut [SwiftExpression],
         arguments: &'ir [Expression],
+        function: Option<IterFunction>,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<Vec<SwiftExpression>> {
         let mut held = Vec::new();
         for (position, argument) in arguments.iter().enumerate() {
+            // An adapter keeps a remade closure as its `Owning`, so its `Clone` can rebuild it.
+            if function.is_some_and(keeps_remade)
+                && matches!(
+                    &argument.ty,
+                    Type::Function {
+                        cloning: Cloning::Remakes,
+                        ..
+                    }
+                )
+            {
+                continue;
+            }
             if !self.module.is_owning(&argument.ty) {
                 continue;
             }
@@ -147,4 +162,23 @@ impl<'ir> Lowering<'ir, '_> {
                 .tried(),
         )
     }
+}
+
+/// Whether `function` makes an iterator that keeps a closure in its remakable `Owning` form.
+fn keeps_remade(function: IterFunction) -> bool {
+    matches!(
+        function,
+        IterFunction::Map
+            | IterFunction::Filter
+            | IterFunction::FilterMap
+            | IterFunction::MapWhile
+            | IterFunction::Inspect
+            | IterFunction::SkipWhile
+            | IterFunction::TakeWhile
+            | IterFunction::Scan
+            | IterFunction::FlatMap
+            | IterFunction::FlatMapFused
+            | IterFunction::Successors
+            | IterFunction::FromFn
+    )
 }

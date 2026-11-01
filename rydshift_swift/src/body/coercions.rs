@@ -115,8 +115,8 @@ impl<'ir> Lowering<'ir, '_> {
 
     /// `operand`, which the standard library takes as `impl RangeBounds`, as the runtime's
     /// `RangeView`, which asks the impl `proof` selects for each end when the library reads it,
-    /// as Rust's does. The library drops what it takes once it has read its ends, which a range
-    /// with a destructor would have to be dropped there for.
+    /// as Rust's does. A range with glue is handed its drop for the consumer to run after reading
+    /// both ends and before checking them.
     fn range_view(
         &mut self,
         operand: &'ir Expression,
@@ -125,18 +125,13 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        if self.module.has_glue(&operand.ty, span)? {
-            return self.module.unsupported(
-                Some(span),
-                "a range with a destructor the standard library takes as `impl RangeBounds`",
-            );
-        }
         let witness = self.module.witness_type(proof, span)?;
         let value = self.value(operand, out)?;
-        Some(
-            SwiftExpression::TypeName(self.ty(ty, span)?)
-                .call(vec![value, SwiftExpression::Metatype(witness)]),
-        )
+        let mut arguments = vec![value, SwiftExpression::Metatype(witness)];
+        if self.module.has_glue(&operand.ty, span)? {
+            arguments.push(self.module.dropping_closure(&operand.ty, span)?);
+        }
+        Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(arguments))
     }
 
     /// A box of a future, pinned or not, as one of a `dyn Future`, which is the runtime's future of

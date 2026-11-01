@@ -33,20 +33,12 @@ impl SwiftCodegen<'_> {
     }
 
     /// The witness of the standard library's `ToOwned` that `proof` selects: a `str`'s makes a
-    /// `String`, and any other's is the runtime's of its `Clone`. Generic code hands it no drop of
-    /// what a clone that panics leaves made, so a slice of values with a destructor is refused.
+    /// `String`, and any other's is the runtime's of its `Clone`. A call of the witness is handed
+    /// the drop of the owned value, which a slice uses for clones made before a later one panics.
     pub(super) fn witness_to_owned(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
         let held = &proof.trait_ref.self_ty;
         if *held == Type::Str {
             return Some(runtime_type(Runtime::Str, Vec::new()).member("ToOwned", Vec::new()));
-        }
-        if let Type::Slice(element) = held
-            && self.has_glue(element, span)?
-        {
-            return self.unsupported(
-                Some(span),
-                "the standard library's `ToOwned` of a slice of values with a destructor handed on as a witness",
-            );
         }
         self.owned_witness(proof, span)
     }

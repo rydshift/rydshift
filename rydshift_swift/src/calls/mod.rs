@@ -118,6 +118,7 @@ impl<'ir> Lowering<'ir, '_> {
             StdItem::Vec(VecFunction::BoxNew)
                 | StdItem::Mem(_)
                 | StdItem::Iter(_)
+                | StdItem::Collection(CollectionFunction::OrInsertWith(CollectionKind::HashMap))
                 | StdItem::Slice(
                     SliceFunction::SortBy
                         | SliceFunction::SortByKey
@@ -288,10 +289,13 @@ fn drops_given_up(item: StdItem) -> bool {
             kind: CollectionKind::VecDeque,
             operation: CollectionOperation::Clear
                 | CollectionOperation::Retain
-                | CollectionOperation::Truncate,
+                | CollectionOperation::Truncate
+                | CollectionOperation::Drain,
         }) | StdItem::CollectionMethod(CollectionCall {
             kind: CollectionKind::BinaryHeap,
-            operation: CollectionOperation::Clear | CollectionOperation::Retain,
+            operation: CollectionOperation::Clear
+                | CollectionOperation::Retain
+                | CollectionOperation::Drain,
         }) | StdItem::Collection(
             CollectionFunction::OrInsert(CollectionKind::HashMap | CollectionKind::BTreeMap)
                 | CollectionFunction::InsertEntry(
@@ -319,7 +323,8 @@ fn drops_given_up(item: StdItem) -> bool {
                         | CollectionKind::BinaryHeap
                 )
         ) | StdItem::OptionResult(
-            OptionResultFunction::ResultUnwrap
+            OptionResultFunction::OptionInsert
+                | OptionResultFunction::ResultUnwrap
                 | OptionResultFunction::ResultExpect
                 | OptionResultFunction::ResultUnwrapErr
                 | OptionResultFunction::ResultExpectErr

@@ -133,7 +133,11 @@ code in the parity suite and the vanilla playground.
   dependency's files are under `deps/<directory>/`, its module named for the directory
   (`paths.rs`), and a file imports the module of each crate it names (`index.rs`); the conformance
   check compiles each dependency before the library, each after those it imports
-  (`conformance/dependencies.rs`). A struct is a Swift struct, and an enum a Swift enum whose
+  (`conformance/dependencies.rs`). A library packaged with `rydshift package` is a SwiftPM package
+  (`package.rs`: a `Package.swift` of one static library, on the runtime's package by its registry
+  identity, `rydshift.mirror`, and the runtime's platforms), whose module is named for its registry
+  name (`Rydshift_<name>`, `paths.rs`'s `package_module`), which code importing a published crate
+  imports, and which the check compiles from each `--package` it is handed. A struct is a Swift struct, and an enum a Swift enum whose
   variants' fields are reached through its accessors (`_Variant_field`, and
   `_variant` and `_discriminant` of a value, `items/adts.rs`). An impl of no trait extends its
   type. A shared reference is the value it refers to, and a `&mut` of a place the runtime's
@@ -316,7 +320,9 @@ code in the parity suite and the vanilla playground.
   consumer or a sort drops it once it ends (`calls/iterators/owning.rs`). Operands evaluated
   before one that leaves early are held in optionals the jump drops (`body/operands.rs`). A value
   the standard library takes as `impl RangeBounds` that is no range of the runtime's is its
-  `RangeView`, asked its ends as Rust's are (`ops/RangeView.swift`). A function of the crate's taken as a value is
+  `RangeView`, asked its ends as Rust's are and dropped once they are checked, as `slice::range`
+  drops what it takes (`ops/RangeView.swift`). An adapter Rust's `Clone` clones the closure of
+  keeps a closure its clone makes again as its `Owning`, so its clone makes the closure again too. A function of the crate's taken as a value is
   the function, a method of a trait the member of the witness its proof selects
   (`calls/functions.rs`), and a constructor a closure that builds the variant (`body/adts.rs`). Every function and closure throws a `Panic`, and integer arithmetic that Rust checks is the runtime's `Integer<T>`.
   An async block or `async fn` is the runtime's `Future.stepping` of its body (`body/suspend.rs`),
@@ -339,7 +345,11 @@ code in the parity suite and the vanilla playground.
   made by its statics and asked by its methods (`calls/time.rs`), and an operator of one is its
   witness's (`witnesses/operators.rs`), a compound assignment what the operator gives, as Rust's
   impls assign it.
-  A local is a Swift variable where Rust changes it as itself (`assigned.rs`). It hosts no islands, and a build opted in to them is refused.
+  A local is a Swift variable where Rust changes it as itself (`assigned.rs`). A binary's root
+  file declares the program's `@main` (`entry.rs`), which runs `main` through the runtime's
+  `Process` and ends the process by what it gives, as Rust's `Termination` impls do. An inherent
+  impl of a dependency generates only the functions the package reaches of it. It hosts no
+  islands, and a build opted in to them is refused.
   It reaches Apple's platforms (`host/`): a type of a framework is its path, each file imports the
   frameworks it names, Foundation and `RydshiftApple`, and a framework the build's platform does
   not have is an error where it is named; a call is Swift's own, each operand held in Rust's order
@@ -623,8 +633,8 @@ code in the parity suite and the vanilla playground.
   published runs, reject fixtures and layouts run for it, and its suites are built from a
   package of only the modules listed, whose sources are the suite's own, since one module a
   back end cannot translate leaves its whole crate unwritten: its private modules, which the
-  fixture modules share, and its `rydshift.toml` come with them, and its dependencies at a path
-  are named from where the suite is.
+  fixture modules share, and its `rydshift.toml` come with them, its dependencies at a path
+  are named from where the suite is, and the workspace's profiles are its own.
   `apple/` (`fixtures_apple`) calls Apple's bindings, over what Foundation does on every platform,
   and runs on the main actor: those `rydshift::apple::foundation` generates, and what it calls of
   Foundation's data types, which the generator leaves out, bound by hand in its `bound` module;

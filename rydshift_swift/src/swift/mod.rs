@@ -23,6 +23,8 @@ pub enum Isolation {
 
 pub enum Declaration {
     Function(Function),
+    /// The program's entry, `@main`, a caseless enum of the function `main`.
+    Entry(Function),
     /// A caseless enum that holds what is declared in it: a Rust module.
     Namespace {
         name: String,

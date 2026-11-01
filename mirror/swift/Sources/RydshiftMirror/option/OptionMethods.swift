@@ -158,6 +158,23 @@ extension MutRef {
         return payload()
     }
 
+    /// `insert` where the payload has glue: the old payload is gone before it is dropped, and
+    /// the already-made replacement is written even when that drop panics.
+    public func insert<Payload>(
+        _ inserted: Payload, _ dropPayload: @escaping (Payload) throws(Panic) -> Void
+    ) throws(Panic) -> MutRef<Payload> where T == Payload? {
+        let previous = value
+        value = nil
+        do {
+            if let previous { try dropPayload(previous) }
+        } catch let panic {
+            value = inserted
+            throw panic
+        }
+        value = inserted
+        return payload()
+    }
+
     public func getOrInsert<Payload>(_ inserted: Payload) -> MutRef<Payload> where T == Payload? {
         if value == nil { value = inserted }
         return payload()

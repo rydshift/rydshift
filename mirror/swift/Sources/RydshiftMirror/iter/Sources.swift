@@ -82,14 +82,21 @@ public final class Elements<Item>: Iter<Item> {
 /// `iter::from_fn`: what the closure gives, until it gives `None`, and after.
 public final class FromFn<Item>: Iter<Item> {
     let producer: () throws(Panic) -> Item?
+    let remaking: Owning<Item?>?
 
     public init(_ producer: @escaping () throws(Panic) -> Item?) {
         self.producer = producer
+        remaking = nil
+    }
+
+    public init(_ remaking: Owning<Item?>) {
+        producer = { () throws(Panic) in try remaking.call() }
+        self.remaking = remaking
     }
 
     /// The drop: the closure, where it owns a value with a destructor.
     override public func drop() throws(Panic) {
-        try dropClosure()
+        if let remaking { try remaking.drop() } else { try dropClosure() }
     }
 
     override public func next() throws(Panic) -> Item? { try producer() }
@@ -194,10 +201,18 @@ public final class RepeatN<Item>: Iter<Item> {
 public final class Successors<Item>: Iter<Item> {
     var pending: Item?
     let successor: (Item) throws(Panic) -> Item?
+    let remaking: Owning<Item, Item?>?
 
     public init(_ first: Item?, _ successor: @escaping (Item) throws(Panic) -> Item?) {
         pending = first
         self.successor = successor
+        remaking = nil
+    }
+
+    public init(_ first: Item?, _ remaking: Owning<Item, Item?>) {
+        pending = first
+        successor = { (value: Item) throws(Panic) in try remaking.call(value) }
+        self.remaking = remaking
     }
 
     override public func next() throws(Panic) -> Item? {
@@ -216,7 +231,7 @@ public final class Successors<Item>: Iter<Item> {
         let left = pending
         pending = nil
         try Panics.withCleanup({ () throws(Panic) in if let left { try discard(left) } }) { () throws(Panic) in
-            try dropClosure()
+            if let remaking { try remaking.drop() } else { try dropClosure() }
         }
     }
 }

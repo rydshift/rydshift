@@ -191,7 +191,7 @@ pub(super) fn check(arguments: &Arguments, platform: Checked) -> Result<CheckRep
         super::build_directory(out).join(format!("Modules-{}", platform.name()));
     std::fs::create_dir_all(&dependency_modules)
         .map_err(|error| format!("cannot make {}: {error}", dependency_modules.display()))?;
-    for dependency in super::dependencies::dependencies(out)? {
+    for dependency in super::dependencies::dependencies(out, &arguments.packages)? {
         let mut command = swiftc(platform, deployment, &sdk, &modules);
         command
             .arg("-I")

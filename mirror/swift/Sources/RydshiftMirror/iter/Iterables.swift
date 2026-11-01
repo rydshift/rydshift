@@ -138,6 +138,21 @@ extension Vec {
             Elements(value.elements, .positional)
         }
     }
+
+    /// `IntoIterator` of a vector whose elements have glue: what remains is dropped when its
+    /// `IntoIter` is dropped by generic code.
+    public enum IntoIteratorDropping<Glue: DropGlue>: IntoIteratorWitness where Glue.Value == T {
+        public typealias Value = Vec<T>
+        public typealias Item = T
+        public typealias IntoIter = Iter<T>
+        public typealias IntoIterBound0 = Iterating<T>
+
+        public static func intoIter(_ value: Vec<T>) throws(Panic) -> Iter<T> {
+            Elements(value.elements, .sequential).dropping { (element: T) throws(Panic) in
+                try Glue.drop(element)
+            }
+        }
+    }
 }
 
 extension Arrays {

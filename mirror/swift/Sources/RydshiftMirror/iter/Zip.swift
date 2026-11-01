@@ -179,6 +179,7 @@ public final class ChainIter<Item>: Iter<Item> {
         if let running = first {
             if let value = try running.next() { return value }
             first = nil
+            try running.drop()
         }
         return try second?.next()
     }
@@ -187,6 +188,7 @@ public final class ChainIter<Item>: Iter<Item> {
         if let running = second {
             if let value = try running.nextBack() { return value }
             second = nil
+            try running.drop()
         }
         return try first?.nextBack()
     }
@@ -209,6 +211,7 @@ public final class ChainIter<Item>: Iter<Item> {
             left = try running.advanceBy(left)
             if left == 0 { return 0 }
             first = nil
+            try running.drop()
         }
         return try second?.advanceBy(left) ?? left
     }
@@ -219,6 +222,7 @@ public final class ChainIter<Item>: Iter<Item> {
             left = try running.advanceBackBy(left)
             if left == 0 { return 0 }
             second = nil
+            try running.drop()
         }
         return try first?.advanceBackBy(left) ?? left
     }
@@ -234,6 +238,7 @@ public final class ChainIter<Item>: Iter<Item> {
                 wanted = left
             }
             first = nil
+            try running.drop()
         }
         return try second?.nth(wanted)
     }
@@ -249,6 +254,7 @@ public final class ChainIter<Item>: Iter<Item> {
                 wanted = left
             }
             second = nil
+            try running.drop()
         }
         return try first?.nthBack(wanted)
     }
@@ -297,6 +303,7 @@ public final class ChainIter<Item>: Iter<Item> {
             case .stop(let stop): return .stop(stop)
             }
             first = nil
+            try running.drop()
         }
         if let following = second { return try following.tryFold(accumulated, folder) }
         return .proceed(accumulated)
@@ -312,6 +319,7 @@ public final class ChainIter<Item>: Iter<Item> {
             case .stop(let stop): return .stop(stop)
             }
             second = nil
+            try following.drop()
         }
         if let running = first { return try running.tryRfold(accumulated, folder) }
         return .proceed(accumulated)

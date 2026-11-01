@@ -58,6 +58,23 @@ public final class HashEntry<K, V> {
         return valuePlace(table, index)
     }
 
+    /// `or_insert_with` of a closure with captures that Rust drops after its one call, or without
+    /// calling it where the entry is occupied.
+    public func orInsertWith(
+        _ make: Owning<V>, _ dropKey: ((K) throws(Panic) -> Void)? = nil
+    ) throws(Panic) -> MutRef<V> {
+        guard let index else {
+            return try insertMade({ () throws(Panic) in
+                try Panics.withCleanup(
+                    { () throws(Panic) in try make.call() },
+                    { () throws(Panic) in try make.drop() }
+                )
+            }, dropKey)
+        }
+        try make.drop()
+        return valuePlace(table, index)
+    }
+
     public func orInsertWithKey(
         _ make: (K) throws(Panic) -> V, _ dropKey: ((K) throws(Panic) -> Void)? = nil
     ) throws(Panic) -> MutRef<V> {

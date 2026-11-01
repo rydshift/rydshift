@@ -12,7 +12,7 @@ use rydshift_ir::types::{AssociatedTypeId, Cloning, StdAssociatedType, Type};
 
 use super::runtime_type;
 use crate::SwiftCodegen;
-use crate::runtime::Runtime;
+use crate::runtime::{MODULE, Runtime};
 use crate::swift::Type as SwiftType;
 use crate::types;
 
@@ -146,6 +146,20 @@ impl SwiftCodegen<'_> {
                 runtime_type(Runtime::SplitWhitespace, Vec::new()).member("Clone", Vec::new()),
             );
         }
+        // A tree range and a borrowed hash iterator are listed snapshots, lent again at the
+        // same position.
+        if matches!(
+            ty,
+            Type::Std(StdType::BTreeMapRange | StdType::HashMapIter, _)
+        ) {
+            return Some(
+                SwiftType::Named {
+                    path: vec![MODULE.to_owned(), "Listed".to_owned()],
+                    arguments: vec![item],
+                }
+                .member("Clone", Vec::new()),
+            );
+        }
         // What a slice's runs hold of it is lent again.
         if let Type::Std(kind @ (StdType::Windows | StdType::Chunks), arguments) = ty
             && let Some(element) = arguments.first()
@@ -208,19 +222,33 @@ impl SwiftCodegen<'_> {
         let value = |index: usize| self.witness_type(part(index)?, span);
         // What an iterator it adapts gives, which its class is generic at.
         let source = |index: usize| self.iterated(&part(index)?.trait_ref.self_ty, span);
-        // A closure it calls is itself where it holds nothing a clone copies.
-        let shared = |index: usize| -> Option<()> {
-            if let Type::Function {
-                cloning: Cloning::Shares,
-                ..
-            } = &part(index)?.trait_ref.self_ty
-            {
-                Some(())
-            } else {
-                self.unsupported(
+        // The runtime shares a closure with no remade captures and clones an `Owning` otherwise.
+        let callable = |index: usize| -> Option<()> {
+            match &part(index)?.trait_ref.self_ty {
+                Type::Function {
+                    cloning: Cloning::Shares | Cloning::Remakes,
+                    ..
+                } => Some(()),
+                Type::Unit
+                | Type::Never
+                | Type::Bool
+                | Type::Char
+                | Type::Str
+                | Type::Int(_)
+                | Type::Float(_)
+                | Type::Reference { .. }
+                | Type::Tuple(_)
+                | Type::Array { .. }
+                | Type::Slice(_)
+                | Type::TraitObject(_)
+                | Type::Adt(..)
+                | Type::Std(..)
+                | Type::Parameter(_)
+                | Type::Projection { .. }
+                | Type::Host(_) => self.unsupported(
                     Some(span),
                     "a clone of a closure that holds values a clone copies",
-                )
+                ),
             }
         };
         let class = |runtime: Runtime, arguments: Vec<SwiftType>, witnesses: Vec<SwiftType>| {
@@ -250,11 +278,11 @@ impl SwiftCodegen<'_> {
             // `cloned` maps each item by its `Clone`, which holds nothing.
             StdIterator::Cloned => class(Runtime::MapIter, vec![source(0)?, item], vec![held(0)?]),
             StdIterator::Map => {
-                shared(1)?;
+                callable(1)?;
                 class(Runtime::MapIter, vec![source(0)?, item], vec![held(0)?])
             }
             StdIterator::FilterMap => {
-                shared(1)?;
+                callable(1)?;
                 class(
                     Runtime::FilterMapIter,
                     vec![source(0)?, item],
@@ -262,7 +290,7 @@ impl SwiftCodegen<'_> {
                 )
             }
             StdIterator::MapWhile => {
-                shared(1)?;
+                callable(1)?;
                 class(
                     Runtime::MapWhileIter,
                     vec![source(0)?, item],
@@ -270,28 +298,26 @@ impl SwiftCodegen<'_> {
                 )
             }
             StdIterator::Filter => {
-                shared(1)?;
+                callable(1)?;
                 class(Runtime::FilterIter, vec![item], vec![held(0)?])
             }
             StdIterator::Inspect => {
-                shared(1)?;
+                callable(1)?;
                 class(Runtime::InspectIter, vec![item], vec![held(0)?])
             }
             StdIterator::TakeWhile => {
-                shared(1)?;
+                callable(1)?;
                 class(Runtime::TakeWhileIter, vec![item], vec![held(0)?])
             }
             StdIterator::SkipWhile => {
-                shared(1)?;
+                callable(1)?;
                 class(Runtime::SkipWhileIter, vec![item], vec![held(0)?])
             }
             // What gives up its elements clones each it has left.
-            StdIterator::Owning(Owner::Vec | Owner::Array | Owner::Option) | StdIterator::Once => {
-                Some(
-                    runtime_type(Runtime::Elements, vec![item])
-                        .member("CloneEach", vec![value(0)?]),
-                )
-            }
+            StdIterator::Owning(Owner::Vec | Owner::Array | Owner::Option | Owner::VecDeque)
+            | StdIterator::Once => Some(
+                runtime_type(Runtime::Elements, vec![item]).member("CloneEach", vec![value(0)?]),
+            ),
             StdIterator::Empty => {
                 Some(runtime_type(Runtime::Elements, vec![item]).member("Clone", Vec::new()))
             }
@@ -305,7 +331,7 @@ impl SwiftCodegen<'_> {
             // The source of a `flat_map` is what it adapts mapped by its closure, which gives
             // what each inner iterator is made of.
             StdIterator::FlatMap => {
-                shared(1)?;
+                callable(1)?;
                 let mapped = self.swift_type(&part(2)?.trait_ref.self_ty, Some(span))?;
                 let map = runtime_type(Runtime::MapIter, vec![source(0)?, mapped.clone()])
                     .member("Clone", vec![held(0)?]);
@@ -319,16 +345,16 @@ impl SwiftCodegen<'_> {
                 )
             }
             StdIterator::FromFn => {
-                shared(0)?;
+                callable(0)?;
                 class(Runtime::FromFn, vec![item], Vec::new())
             }
             StdIterator::Successors => {
-                shared(1)?;
+                callable(1)?;
                 class(Runtime::Successors, vec![item], vec![value(0)?])
             }
             // The state a scan holds is cloned by its own impl.
             StdIterator::Scan => {
-                shared(2)?;
+                callable(2)?;
                 let state = self.swift_type(&part(1)?.trait_ref.self_ty, Some(span))?;
                 class(
                     Runtime::ScanIter,
@@ -336,7 +362,7 @@ impl SwiftCodegen<'_> {
                     vec![held(0)?, value(1)?],
                 )
             }
-            StdIterator::Owning(Owner::Result | Owner::VecDeque | Owner::BinaryHeap)
+            StdIterator::Owning(Owner::Result | Owner::BinaryHeap)
             | StdIterator::Borrowing(_)
             | StdIterator::BTreeSetRange
             | StdIterator::StrPieces

@@ -93,6 +93,12 @@ impl SwiftCodegen<'_> {
             }
         };
         if self.has_glue(element, span)? {
+            if matches!(ty, Type::Std(StdType::Vec, _)) {
+                return Some(runtime_type(namespace, vec![swift(element)?]).member(
+                    "IntoIteratorDropping",
+                    vec![self.drop_glue_type(element, span)?],
+                ));
+            }
             return self.unsupported(
                 Some(span),
                 "the standard library's `IntoIterator` of values with a destructor handed on as a witness",

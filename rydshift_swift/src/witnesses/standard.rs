@@ -404,7 +404,19 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::FmtError, _) => return plain(Plain::Timed(Runtime::FmtError)),
             Type::Std(StdType::Rc, _) => return shared(Shared::Rc),
             Type::Std(StdType::Weak, _) => return shared(Shared::Weak),
+            Type::Std(StdType::Cell, _) if witnessed == Witnessed::PartialOrd => {
+                return Some(
+                    self.swift_type(ty, Some(span))?
+                        .member(name, vec![nested(0)?]),
+                );
+            }
             Type::Std(StdType::Cell, _) => return shared(Shared::Cell),
+            Type::Std(StdType::RefCell, _) if witnessed == Witnessed::PartialOrd => {
+                return Some(
+                    self.swift_type(ty, Some(span))?
+                        .member(name, vec![nested(0)?]),
+                );
+            }
             Type::Std(StdType::RefCell, _) => return shared(Shared::RefCell),
             Type::Std(StdType::Ref, _) => return shared(Shared::Ref),
             Type::Std(StdType::RefMut, _) => return shared(Shared::RefMut),
