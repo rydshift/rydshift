@@ -53,7 +53,13 @@ public enum Bound<T> {
     /// `Bound<&T>::cloned`: a borrow of a value is the value, so the bound holds a clone of it.
     public func cloned<Cloning: CloneWitness>(_ cloning: Cloning.Type) throws(Panic) -> Bound<T>
     where Cloning.Value == T {
-        try map { (value: T) throws(Panic) -> T in try Cloning.clone(value) }
+        try cloned(cloning, at: StdLocations.current.library.boundClonedValue)
+    }
+
+    private func cloned<Cloning: CloneWitness>(
+        _ cloning: Cloning.Type, at location: Location
+    ) throws(Panic) -> Bound<T> where Cloning.Value == T {
+        try map { (value: T) throws(Panic) -> T in try Cloning.clone(value, at: location) }
     }
 }
 
@@ -80,8 +86,8 @@ extension Bound {
     public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == T {
         public typealias Value = Bound<T>
 
-        public static func clone(_ value: Bound<T>) throws(Panic) -> Bound<T> {
-            try value.cloned(Held.self)
+        public static func clone(_ value: Bound<T>, at location: Location) throws(Panic) -> Bound<T> {
+            try value.cloned(Held.self, at: StdLocations.current.library.boundCloneValue)
         }
     }
 
@@ -94,10 +100,10 @@ extension Bound {
         public typealias Value = Bound<T>
         public typealias Other = Bound<Held.Other>
 
-        public static func eq(_ value: Bound<T>, _ other: Bound<Held.Other>) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: Bound<T>, _ other: Bound<Held.Other>, at location: Location) throws(Panic) -> Swift.Bool {
             switch (value, other) {
             case (.Included(let left), .Included(let right)), (.Excluded(let left), .Excluded(let right)):
-                return try Held.eq(left, right)
+                return try Held.eq(left, right, at: StdLocations.current.library.boundEqValue)
             case (.Unbounded, .Unbounded): return true
             case (.Included, _), (.Excluded, _), (.Unbounded, _): return false
             }

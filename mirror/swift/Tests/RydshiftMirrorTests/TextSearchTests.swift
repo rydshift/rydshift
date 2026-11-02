@@ -2,7 +2,7 @@ import Testing
 
 @testable import RydshiftMirror
 
-@Test func textIsSearchedForFromTheBack() {
+@Test(.stdLocations) func textIsSearchedForFromTheBack() {
     #expect(str("ababa").rfind(str("ba")) == 3)
     #expect(str("ababa").rfind(str("ab")) == 2)
     #expect(str("aaa").rfind(str("aa")) == 1)
@@ -19,7 +19,7 @@ import Testing
     #expect(str("héllo").find(str("")) == 0)
 }
 
-@Test func aClosureIsHandedEachCharTheSearchReaches() throws {
+@Test(.stdLocations) func aClosureIsHandedEachCharTheSearchReaches() throws {
     var handed: [Unicode.Scalar] = []
     let last = try str("aé1bc").rfind { (character: Unicode.Scalar) throws(Panic) in
         handed.append(character)
@@ -39,11 +39,11 @@ import Testing
     #expect(try !str("abc").contains { (character: Unicode.Scalar) throws(Panic) in character == "z" })
     #expect(
         panicked { () throws(Panic) in
-            try str("ab").find { (_: Unicode.Scalar) throws(Panic) -> Swift.Bool in try Panics.raise("judged") }
+            try str("ab").find { (_: Unicode.Scalar) throws(Panic) -> Swift.Bool in try Panics.raise("judged", at: testPanicLocation) }
         } == "judged")
 }
 
-@Test func aClosureJudgesOnlyTheCharAtTheEndItMatches() throws {
+@Test(.stdLocations) func aClosureJudgesOnlyTheCharAtTheEndItMatches() throws {
     let accented = { (character: Unicode.Scalar) throws(Panic) -> Swift.Bool in character == "é" }
     #expect(try str("été").startsWith(accented))
     #expect(try str("été").endsWith(accented))
@@ -51,13 +51,13 @@ import Testing
     #expect(try plain(str("été").stripPrefix(accented)) == "té")
     #expect(try plain(str("été").stripSuffix(accented)) == "ét")
     #expect(try plain(str("tét").stripSuffix(accented)) == nil)
-    let uncalled = { (_: Unicode.Scalar) throws(Panic) -> Swift.Bool in try Panics.raise("called") }
+    let uncalled = { (_: Unicode.Scalar) throws(Panic) -> Swift.Bool in try Panics.raise("called", at: testPanicLocation) }
     #expect(try !str("").startsWith(uncalled))
     #expect(try !str("").endsWith(uncalled))
     #expect(try plain(str("").stripPrefix(uncalled)) == nil)
 }
 
-@Test func bytesAreTheTextsUTF8FromEitherEnd() throws {
+@Test(.stdLocations) func bytesAreTheTextsUTF8FromEitherEnd() throws {
     let bytes = Elements(str("éA").bytes, .coercible)
     #expect(try hinted(bytes) == [3, 3])
     #expect(bytes.trustedLen)

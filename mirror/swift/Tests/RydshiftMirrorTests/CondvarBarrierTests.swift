@@ -31,7 +31,7 @@ private final class WaitedValue: @unchecked Sendable {
     let condvar = Condvar()
 }
 
-@Test func oneThreadOfEachGenerationOfABarrierLeads() throws {
+@Test(.stdLocations) func oneThreadOfEachGenerationOfABarrierLeads() throws {
     let barrier = Barrier(5)
     let (sender, receiver) = Receiver<Bool>.channel()
     var threads: [DispatchGroup] = []
@@ -63,7 +63,7 @@ private final class WaitedValue: @unchecked Sendable {
     #expect(try waitingText { formatter throws(Panic) in try Barrier.Debug.fmt(barrier, formatter) } == "Barrier { .. }")
 }
 
-@Test func aWaiterWakesOnceAnotherThreadChangesWhatItWaitsFor() throws {
+@Test(.stdLocations) func aWaiterWakesOnceAnotherThreadChangesWhatItWaitsFor() throws {
     let shared = WaitedValue()
     let setter = waitingThread { () throws(Panic) in
         let held = try shared.mutex.lock().okValue
@@ -80,7 +80,7 @@ private final class WaitedValue: @unchecked Sendable {
     setter.wait()
 }
 
-@Test func aWaitWhileWaitsUntilItsConditionFails() throws {
+@Test(.stdLocations) func aWaitWhileWaitsUntilItsConditionFails() throws {
     let shared = WaitedValue()
     let setter = waitingThread { () throws(Panic) in
         for _ in 0..<3 {
@@ -98,7 +98,7 @@ private final class WaitedValue: @unchecked Sendable {
     setter.wait()
 }
 
-@Test func aTimedWaitEndsForItsTime() throws {
+@Test(.stdLocations) func aTimedWaitEndsForItsTime() throws {
     let shared = WaitedValue()
     let (held, result) = try shared.condvar.waitTimeout(try shared.mutex.lock().okValue, RustDuration.fromMillis(5)).okValue
     #expect(result.timedOut())
@@ -116,7 +116,7 @@ private final class WaitedValue: @unchecked Sendable {
     unchanged.drop()
 }
 
-@Test func aConditionVariableWaitedWithTwoMutexesPanics() throws {
+@Test(.stdLocations) func aConditionVariableWaitedWithTwoMutexesPanics() throws {
     let shared = WaitedValue()
     let other = Mutex<Int32>(1)
     let (first, _) = try shared.condvar.waitTimeout(try shared.mutex.lock().okValue, RustDuration.fromMillis(1)).okValue

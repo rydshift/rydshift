@@ -21,8 +21,8 @@ public enum CallbackKind {
     case once
 }
 
-/// A Rust closure the platform calls. A call is refused as Rust would refuse it: an `FnMut` while
-/// it runs, an `FnOnce` a second time, and any once what it owns is dropped. What it owns is
+/// A Rust closure the platform calls. A call Rust's types rule out ends the process: an `FnMut`
+/// while it runs, an `FnOnce` a second time, and any once what it owns is dropped. What it owns is
 /// dropped once: as an `FnOnce`'s call ends, since the call consumes it; otherwise where Rust
 /// drops what the binding was handed, for a closure the platform calls only during the binding's
 /// call, and when the platform lets go of it, on the main thread.
@@ -41,13 +41,13 @@ public final class Callback<each Argument, Output> {
     /// Calls the closure.
     public func call(_ argument: repeat each Argument) throws(Panic) -> Output {
         if kind == .once && called {
-            try Panics.raise("an `FnOnce` callback was called a second time")
+            fatalError("rydshift: the platform called an `FnOnce` callback a second time")
         }
         if dropped {
-            try Panics.raise("a callback was called after the closure behind it was dropped")
+            fatalError("rydshift: the platform called a callback after the closure behind it was dropped")
         }
         if kind != .shared && running {
-            try Panics.raise("an `FnMut` callback was called while it ran")
+            fatalError("rydshift: the platform called an `FnMut` callback while it ran")
         }
         called = true
         running = true

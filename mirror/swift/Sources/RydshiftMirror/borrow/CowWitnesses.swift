@@ -5,7 +5,7 @@ extension Cow {
     public enum Clone<Owning: ToOwnedWitness>: CloneWitness where Owning.Value == B, Owning.Owned == O {
         public typealias Value = Cow<B, O>
 
-        public static func clone(_ value: Cow<B, O>) throws(Panic) -> Cow<B, O> {
+        public static func clone(_ value: Cow<B, O>, at location: Location) throws(Panic) -> Cow<B, O> {
             switch value {
             case .Borrowed(let borrowed): return .Borrowed(borrowed)
             case .Owned(let owned): return .Owned(try Owning.toOwned(Owning.borrow(owned), nil))
@@ -19,8 +19,10 @@ extension Cow {
         public typealias Value = Cow<B, O>
         public typealias Other = Cow<Inner.Other, OtherOwning.Owned>
 
-        public static func eq(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
-            try Inner.eq(value.deref(Owning.self), other.deref(OtherOwning.self))
+        public static func eq(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
+            try Inner.eq(
+                value.deref(Owning.self), other.deref(OtherOwning.self),
+                at: StdLocations.current.library.cowEqValue)
         }
     }
 
@@ -30,8 +32,10 @@ extension Cow {
         public typealias Value = Cow<B, O>
         public typealias Other = Cow<B, O>
 
-        public static func partialCmp(_ value: Value, _ other: Other) throws(Panic) -> Ordering? {
-            try Inner.partialCmp(value.deref(Owning.self), other.deref(Owning.self))
+        public static func partialCmp(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Ordering? {
+            try Inner.partialCmp(
+                value.deref(Owning.self), other.deref(Owning.self),
+                at: StdLocations.current.library.cowPartialCmpValue)
         }
     }
 

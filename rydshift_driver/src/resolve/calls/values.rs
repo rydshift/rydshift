@@ -74,7 +74,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             CallOperands::Resolved(operands),
         );
         if let ExpressionKind::Call { call, .. } = &mut body.kind {
-            call.caller = self.reified_caller(def_id, generic_args);
+            call.caller = self.value_caller(id, def_id, generic_args);
         }
         ExpressionKind::Closure {
             kind: ClosureKind::Function,

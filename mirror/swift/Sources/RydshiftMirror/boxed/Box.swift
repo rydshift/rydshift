@@ -45,8 +45,8 @@ extension Box {
     public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == T {
         public typealias Value = Box<T>
 
-        public static func clone(_ value: Box<T>) throws(Panic) -> Box<T> {
-            Box(try Held.clone(value.value))
+        public static func clone(_ value: Box<T>, at location: Location) throws(Panic) -> Box<T> {
+            Box(try Held.clone(value.value, at: StdLocations.current.library.boxCloneValue))
         }
     }
 
@@ -63,8 +63,8 @@ extension Box {
         public typealias Value = Box<T>
         public typealias Other = Box<Held.Other>
 
-        public static func eq(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
-            try Held.eq(value.value, other.value)
+        public static func eq(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.eq(value.value, other.value, at: StdLocations.current.library.boxEqValue)
         }
 
         public static func ne(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
@@ -76,24 +76,25 @@ extension Box {
         public typealias Value = Box<T>
         public typealias Other = Box<Held.Other>
 
-        public static func partialCmp(_ value: Value, _ other: Other) throws(Panic) -> Ordering? {
-            try Held.partialCmp(value.value, other.value)
+        public static func partialCmp(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Ordering? {
+            try Held.partialCmp(
+                value.value, other.value, at: StdLocations.current.library.boxPartialCmpValue)
         }
 
-        public static func lt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
-            try Held.lt(value.value, other.value)
+        public static func lt(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.lt(value.value, other.value, at: StdLocations.current.library.boxLtValue)
         }
 
-        public static func le(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
-            try Held.le(value.value, other.value)
+        public static func le(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.le(value.value, other.value, at: StdLocations.current.library.boxLeValue)
         }
 
-        public static func gt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
-            try Held.gt(value.value, other.value)
+        public static func gt(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.gt(value.value, other.value, at: StdLocations.current.library.boxGtValue)
         }
 
-        public static func ge(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
-            try Held.ge(value.value, other.value)
+        public static func ge(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.ge(value.value, other.value, at: StdLocations.current.library.boxGeValue)
         }
     }
 

@@ -20,18 +20,18 @@ enum Counted: PartialOrdWitness {
     typealias Value = Int32
     typealias Other = Int32
 
-    static func partialCmp(_ value: Int32, _ other: Int32) throws(Panic) -> Ordering? {
+    static func partialCmp(_ value: Int32, _ other: Int32, at location: Location) throws(Panic) -> Ordering? {
         comparisons.append("partial_cmp")
         return Ordering.of(value, other)
     }
 
-    static func lt(_ value: Int32, _ other: Int32) throws(Panic) -> Swift.Bool {
+    static func lt(_ value: Int32, _ other: Int32, at location: Location) throws(Panic) -> Swift.Bool {
         comparisons.append("lt")
         return value < other
     }
 }
 
-@Test func tuplesAreWrittenAsRustWritesThem() throws {
+@Test(.stdLocations) func tuplesAreWrittenAsRustWritesThem() throws {
     typealias Pair = TupleDebug<Integer<Int32>.Debug, Char.Debug>
     #expect(try debugged((1, "a"), Pair.self) == "(1, 'a')")
     #expect(try debugged(Tuple1(5), Tuple1<Int32>.Debug<Integer<Int32>.Debug>.self) == "(5,)")
@@ -44,23 +44,23 @@ enum Counted: PartialOrdWitness {
 typealias Fields = (Int32, Int32, Int32)
 
 extension Comparisons {
-    @Test func aTupleComparesItsLastFieldByItsOwnComparison() throws {
+    @Test(.stdLocations) func aTupleComparesItsLastFieldByItsOwnComparison() throws {
         typealias Triple = TuplePartialOrd<Counted, Counted, Counted>
         let (low, high): (Fields, Fields) = ((1, 2, 3), (1, 2, 4))
         comparisons = []
-        #expect(try Triple.lt(low, high))
+        #expect(try Triple.lt(low, high, at: testPanicLocation))
         #expect(comparisons == ["partial_cmp", "partial_cmp", "lt"])
         let (first, second): (Fields, Fields) = ((2, 0, 0), (1, 9, 9))
         comparisons = []
-        #expect(!(try Triple.lt(first, second)))
+        #expect(!(try Triple.lt(first, second, at: testPanicLocation)))
         #expect(comparisons == ["partial_cmp"])
     }
 }
 
-@Test func noneIsBeforeEverySome() throws {
+@Test(.stdLocations) func noneIsBeforeEverySome() throws {
     typealias Compared = Option<Int32>.PartialOrd<Integer<Int32>.PartialOrd>
-    #expect(try Compared.lt(nil, 0))
-    #expect(try Compared.partialCmp(3, nil) == .Greater)
-    #expect(try Compared.partialCmp(nil, nil) == .Equal)
-    #expect(try Option<Int32>.PartialEq<Integer<Int32>.PartialEq>.eq(4, 4))
+    #expect(try Compared.lt(nil, 0, at: testPanicLocation))
+    #expect(try Compared.partialCmp(3, nil, at: testPanicLocation) == .Greater)
+    #expect(try Compared.partialCmp(nil, nil, at: testPanicLocation) == .Equal)
+    #expect(try Option<Int32>.PartialEq<Integer<Int32>.PartialEq>.eq(4, 4, at: testPanicLocation))
 }

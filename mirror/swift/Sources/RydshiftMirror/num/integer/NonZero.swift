@@ -2,6 +2,16 @@
 // counterpart of, each as the standard library computes it.
 
 extension Integer {
+    /// `NonZero::ilog2` of an unsigned integer, which holds no zero, so it never panics.
+    public static func nonZeroIlog2(_ value: T) -> UInt32 {
+        UInt32(T.bitWidth - 1 - value.leadingZeroBitCount)
+    }
+
+    /// `NonZero::ilog10` of the same.
+    public static func nonZeroIlog10(_ value: T) -> UInt32 {
+        Integer<T.Magnitude>.logarithm(value.magnitude, 10)
+    }
+
     /// `NonZero::midpoint` of an unsigned width: `(lhs + rhs) / 2` rounded down, as the standard
     /// library's `((lhs ^ rhs) >> 1) + (lhs & rhs)`, which never overflows.
     @inlinable

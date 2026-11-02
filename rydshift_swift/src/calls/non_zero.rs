@@ -1,7 +1,8 @@
 //! `num::NonZero`'s own functions. A `NonZero` is the integer it holds, so `get` gives the value
 //! as it is, and so does what the standard library makes of an integer it proves is not zero;
 //! `new` and `TryFrom` give it where it is not zero and what Rust's give of a zero otherwise:
-//! `None`, and `TryFromIntError(Zero)`. `midpoint` and `div_ceil` are the runtime's.
+//! `None`, and `TryFromIntError(Zero)`. `midpoint` and `div_ceil` are the runtime's, and an
+//! unsigned integer divided by a `NonZero` is Swift's own division, which never traps there.
 
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::non_zero::NonZeroFunction;
@@ -9,6 +10,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
+use crate::body::operators::infix;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement};
 use crate::types::integer;
@@ -33,9 +35,14 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let (member, int) = match function {
+            // The integer itself, which cannot panic: a caller's location Rust's `Into` tracks is
+            // handed to nothing.
             NonZeroFunction::Get | NonZeroFunction::Proven => {
+                self.caller_consumed = true;
                 return self.one(arguments, span, out);
             }
+            NonZeroFunction::Quotient(_) => return self.divided("/", arguments, span, out),
+            NonZeroFunction::Remainder(_) => return self.divided("%", arguments, span, out),
             NonZeroFunction::New => {
                 return self.checked_non_zero(Checked::New, arguments, output, span, out);
             }
@@ -44,6 +51,8 @@ impl<'ir> Lowering<'ir, '_> {
             }
             NonZeroFunction::Midpoint(int) => ("nonZeroMidpoint", int),
             NonZeroFunction::DivCeil(int) => ("nonZeroDivCeil", int),
+            NonZeroFunction::Ilog2(int) => ("nonZeroIlog2", int),
+            NonZeroFunction::Ilog10(int) => ("nonZeroIlog10", int),
         };
         let values = self.operands(arguments.iter(), out)?;
         Some(
@@ -51,6 +60,26 @@ impl<'ir> Lowering<'ir, '_> {
                 .member(member)
                 .call(values),
         )
+    }
+
+    /// `lhs operator rhs` of an unsigned integer and the integer of a `NonZero`, `arguments`: Swift's
+    /// own, which traps only on a zero divisor.
+    fn divided(
+        &mut self,
+        operator: &'static str,
+        arguments: &'ir [Expression],
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let mut values = self.operands(arguments.iter(), out)?.into_iter();
+        let (Some(lhs), Some(rhs)) = (values.next(), values.next()) else {
+            self.module.error(
+                span,
+                "rydshift: a division by a `NonZero` without its operands",
+            );
+            return None;
+        };
+        Some(infix(operator, lhs, rhs))
     }
 
     /// `new` or `TryFrom` of the integer `arguments` holds: the value where it is not zero, and

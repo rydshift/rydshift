@@ -10,7 +10,7 @@ nonisolated(unsafe) var clones: [Int32] = []
 enum Recorded: CloneWitness {
     typealias Value = Int32
 
-    static func clone(_ value: Int32) throws(Panic) -> Int32 {
+    static func clone(_ value: Int32, at location: Location) throws(Panic) -> Int32 {
         clones.append(value)
         return -value
     }
@@ -20,8 +20,8 @@ enum Recorded: CloneWitness {
 enum RecordedTwice: CloneWitness {
     typealias Value = Int32
 
-    static func clone(_ value: Int32) throws(Panic) -> Int32 {
-        if clones.count == 2 { try Panics.raise("third clone") }
+    static func clone(_ value: Int32, at location: Location) throws(Panic) -> Int32 {
+        if clones.count == 2 { try Panics.raise("third clone", at: testPanicLocation) }
         clones.append(value)
         return -value
     }
@@ -31,8 +31,8 @@ enum RecordedTwice: CloneWitness {
 enum PanicsOnZero: CloneWitness {
     typealias Value = Int32
 
-    static func clone(_ value: Int32) throws(Panic) -> Int32 {
-        if value == 0 { try Panics.raise("clone of zero") }
+    static func clone(_ value: Int32, at location: Location) throws(Panic) -> Int32 {
+        if value == 0 { try Panics.raise("clone of zero", at: testPanicLocation) }
         return -value
     }
 }
@@ -46,7 +46,7 @@ private final class ElementDrops {
     }
 }
 
-@Test func aCloneThatPanicsDropsTheClonesMadeBeforeItInOrder() throws {
+@Test(.stdLocations) func aCloneThatPanicsDropsTheClonesMadeBeforeItInOrder() throws {
     let drops = ElementDrops()
     let vector = Vec<Int32>(elements: [1, 2, 0, 3])
     let failed = panicked { () throws(Panic) in try Vec<Int32>.cloned(vector.elements, PanicsOnZero.self, drops.glue) }
@@ -54,13 +54,13 @@ private final class ElementDrops {
     #expect(drops.dropped == [-1, -2])
     #expect(try Vec<Int32>.cloned(vector.elements[0..<2], PanicsOnZero.self, drops.glue).elements == [-1, -2])
     #expect(drops.dropped == [-1, -2])
-    #expect(try Vec<Int32>.Clone<PanicsOnZero>.clone(Vec(elements: [4, 5])).elements == [-4, -5])
-    #expect(panicked { () throws(Panic) in try Vec<Int32>.Clone<PanicsOnZero>.clone(vector) } == "clone of zero")
+    #expect(try Vec<Int32>.Clone<PanicsOnZero>.clone(Vec(elements: [4, 5]), at: testPanicLocation).elements == [-4, -5])
+    #expect(panicked { () throws(Panic) in try Vec<Int32>.Clone<PanicsOnZero>.clone(vector, at: testPanicLocation) } == "clone of zero")
 }
 
 /// What writes down clones, one test at a time, since they share the record.
 @Suite(.serialized) struct Cloning {
-    @Test func aRepeatedValueWhoseClonePanicsDropsTheValueThenTheClonesMade() throws {
+    @Test(.stdLocations) func aRepeatedValueWhoseClonePanicsDropsTheValueThenTheClonesMade() throws {
         clones = []
         let drops = ElementDrops()
         let failed = panicked { () throws(Panic) in try Vec<Int32>.fromElem(7, 5, RecordedTwice.self, drops.glue) }
@@ -75,7 +75,7 @@ private final class ElementDrops {
         #expect(clones == [7, 7])
     }
 
-    @Test func aRepeatedValueIsClonedThenMovedInLast() throws {
+    @Test(.stdLocations) func aRepeatedValueIsClonedThenMovedInLast() throws {
         clones = []
         #expect(try Vec<Int32>.fromElem(7, 3, Recorded.self).elements == [-7, -7, 7])
         #expect(clones == [7, 7])
@@ -84,7 +84,7 @@ private final class ElementDrops {
         #expect(clones == [7, 7])
     }
 
-    @Test func aJoinClonesEachPartThenTheSeparatorBeforeTheNext() throws {
+    @Test(.stdLocations) func aJoinClonesEachPartThenTheSeparatorBeforeTheNext() throws {
         clones = []
         let vectors: ArraySlice<Vec<Int32>> = [Vec(elements: [1, 2]), Vec(elements: [3])]
         #expect(try Slices<Vec<Int32>>.join(vectors, 9, Recorded.self).elements == [-1, -2, -9, -3])

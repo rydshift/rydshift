@@ -6,8 +6,8 @@ use std::panic;
 use std::str::Utf8Error;
 
 use crate::support::{
-    FAILED, PANICKED, RETURNED, answered, guarded, input, message, message_length, outcome, output,
-    output_length,
+    FAILED, PANICKED, RETURNED, answered, guarded, input, location_column, location_file,
+    location_file_length, location_line, message, message_length, outcome, output, output_length,
 };
 
 thread_local! {
@@ -39,6 +39,17 @@ fn panicked(message: &str) -> (u32, Result<String, Utf8Error>) {
     (PANICKED, Ok(message.to_owned()))
 }
 
+/// The last panic's file, read the way the host reads it.
+fn panic_file() -> Result<String, Utf8Error> {
+    let pointer = location_file();
+    if pointer.is_null() {
+        return Ok(String::new());
+    }
+    // SAFETY: the island keeps the location through the next call, as it does the message.
+    let bytes = unsafe { std::slice::from_raw_parts(pointer, location_file_length()) };
+    std::str::from_utf8(bytes).map(str::to_owned)
+}
+
 #[test]
 fn a_call_that_returns_gives_its_value_and_no_message() {
     assert_eq!(guarded(|| 40 + black_box(2)), 42);
@@ -56,6 +67,15 @@ fn a_panic_is_caught_with_its_message_and_the_value_means_nothing() {
 fn a_formatted_message_is_kept_whole() {
     guarded(|| assert!(black_box(false), "width {} of {}", 7, "a row"));
     assert_eq!(ended(), panicked("width 7 of a row"));
+}
+
+#[test]
+fn a_panic_keeps_the_location_the_hook_reports() {
+    let expected_line = line!() + 1;
+    guarded::<()>(|| panic!("located"));
+    assert_eq!(panic_file(), Ok(file!().to_owned()));
+    assert_eq!(location_line(), expected_line);
+    assert_eq!(location_column(), 22);
 }
 
 #[test]

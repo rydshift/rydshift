@@ -7,7 +7,7 @@ mod ranges;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::collection::CollectionKind;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::translation::Bounds;
 use rydshift_ir::types::Type;
 
@@ -15,7 +15,7 @@ use self::ranges::{Lent, Range};
 use crate::body::Lowering;
 use crate::body::references::mut_ref;
 use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
+use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::changed_in_place;
 
 /// What an index is lowered for: a value read, or a place written. An array is a Swift value,
@@ -99,7 +99,7 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        self.sliced(base, index, Lent::Got, span, out)
+        self.sliced(base, index, Lent::Got, None, span, out)
     }
 
     /// The element of `base` at `index`, or the slice of it at `index`, a range.
@@ -108,17 +108,22 @@ impl<'ir> Lowering<'ir, '_> {
         base: &'ir Expression,
         index: &'ir Expression,
         access: Access,
+        caller: Option<CallerLocation>,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        let location = match caller {
+            Some(caller) => Some(self.caller_location(caller, span)?),
+            None => None,
+        };
         if let Type::Str | Type::Std(StdType::String, _) = base.ty.peel_references() {
-            return self.text_sliced(base, index, TextSlice::Index, span, out);
+            return self.text_sliced(base, index, TextSlice::Index, location, span, out);
         }
         if let Some(kind) = CollectionKind::of(&base.ty) {
-            return self.collection_index(kind, base, index, span, out);
+            return self.collection_index(kind, base, index, location, span, out);
         }
         if !matches!(index.ty.peel_references(), Type::Int(_)) {
-            return self.sliced(base, index, Lent::Shared, span, out);
+            return self.sliced(base, index, Lent::Shared, location, span, out);
         }
         let Some((indexed, element)) = Indexed::of(&base.ty) else {
             return self.module.unsupported(Some(span), "an index of this type");
@@ -156,10 +161,24 @@ impl<'ir> Lowering<'ir, '_> {
                 });
             }
             let slices = Runtime::Slices.ty(vec![self.ty(element, span)?]);
+            let Some(location) = location else {
+                self.module.error(
+                    span,
+                    "rydshift: a checked index without its caller location",
+                );
+                return None;
+            };
             return Some(
                 SwiftExpression::TypeName(slices)
                     .member("element")
-                    .call(vec![base, position])
+                    .call_with(vec![
+                        Argument::unlabelled(base),
+                        Argument::unlabelled(position),
+                        Argument {
+                            label: Some("at".to_owned()),
+                            value: location,
+                        },
+                    ])
                     .tried(),
             );
         }
@@ -168,7 +187,7 @@ impl<'ir> Lowering<'ir, '_> {
             Indexed::Vector => base.member("elements"),
             Indexed::Array | Indexed::Slice => base,
         };
-        Some(self.element_at(elements, position, out))
+        self.element_at(elements, position, location, span, out)
     }
 
     /// The place of the element of `elements`, a Swift array or a `MutSlice`, at `position`,
@@ -177,22 +196,38 @@ impl<'ir> Lowering<'ir, '_> {
         &mut self,
         elements: SwiftExpression,
         position: SwiftExpression,
+        location: Option<SwiftExpression>,
+        span: SpanId,
         out: &mut Vec<Statement>,
-    ) -> SwiftExpression {
+    ) -> Option<SwiftExpression> {
         let checked = if self.unchecked() {
             int(position)
         } else {
+            let Some(location) = location else {
+                self.module.error(
+                    span,
+                    "rydshift: a checked index without its caller location",
+                );
+                return None;
+            };
             Runtime::Bounds
                 .value()
                 .member("checked")
-                .call(vec![position, elements.clone().member("count")])
+                .call_with(vec![
+                    Argument::unlabelled(position),
+                    Argument::unlabelled(elements.clone().member("count")),
+                    Argument {
+                        label: Some("at".to_owned()),
+                        value: location,
+                    },
+                ])
                 .tried()
         };
         let position = self.spill(checked, out);
-        SwiftExpression::Subscript {
+        Some(SwiftExpression::Subscript {
             base: Box::new(elements),
             index: Box::new(position),
-        }
+        })
     }
 
     /// Whether the item is translated on the author's word that every index is in bounds.
@@ -206,6 +241,7 @@ impl<'ir> Lowering<'ir, '_> {
         kind: CollectionKind,
         base: &'ir Expression,
         index: &'ir Expression,
+        location: Option<SwiftExpression>,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
@@ -239,7 +275,25 @@ impl<'ir> Lowering<'ir, '_> {
             | CollectionKind::BTreeSet
             | CollectionKind::BinaryHeap => key,
         };
-        Some(collection.member("index").call(vec![key]).tried())
+        let Some(location) = location else {
+            self.module.error(
+                span,
+                "rydshift: a checked index without its caller location",
+            );
+            return None;
+        };
+        Some(
+            collection
+                .member("index")
+                .call_with(vec![
+                    Argument::unlabelled(key),
+                    Argument {
+                        label: Some("at".to_owned()),
+                        value: location,
+                    },
+                ])
+                .tried(),
+        )
     }
 
     /// The text of `base`, a `str` or a `String`, at the range `index`, sliced at char boundaries
@@ -249,6 +303,7 @@ impl<'ir> Lowering<'ir, '_> {
         base: &'ir Expression,
         index: &'ir Expression,
         slice: TextSlice,
+        location: Option<SwiftExpression>,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
@@ -287,7 +342,22 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let text = of_text(text);
         Some(match slice {
-            TextSlice::Index => text.member(member).call(arguments).tried(),
+            TextSlice::Index => {
+                let Some(location) = location else {
+                    self.module.error(
+                        span,
+                        "rydshift: a checked index without its caller location",
+                    );
+                    return None;
+                };
+                let mut labelled: Vec<_> =
+                    arguments.into_iter().map(Argument::unlabelled).collect();
+                labelled.push(Argument {
+                    label: Some("at".to_owned()),
+                    value: location,
+                });
+                text.member(member).call_with(labelled).tried()
+            }
             TextSlice::Get => text.member(&got(member)).call(arguments),
         })
     }
@@ -299,11 +369,16 @@ impl<'ir> Lowering<'ir, '_> {
         &mut self,
         base: &'ir Expression,
         index: &'ir Expression,
+        caller: Option<CallerLocation>,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        let location = match caller {
+            Some(caller) => Some(self.caller_location(caller, span)?),
+            None => None,
+        };
         if !matches!(index.ty.peel_references(), Type::Int(_)) {
-            return self.sliced(base, index, Lent::Mutable, span, out);
+            return self.sliced(base, index, Lent::Mutable, location, span, out);
         }
         if let Some(CollectionKind::VecDeque) = CollectionKind::of(&base.ty) {
             let mut values = self.operands([base, index].into_iter(), out)?.into_iter();
@@ -314,7 +389,23 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 return None;
             };
-            let place = deque.member("indexMut").call(vec![position]).tried();
+            let Some(location) = location else {
+                self.module.error(
+                    span,
+                    "rydshift: a checked index without its caller location",
+                );
+                return None;
+            };
+            let place = deque
+                .member("indexMut")
+                .call_with(vec![
+                    Argument::unlabelled(position),
+                    Argument {
+                        label: Some("at".to_owned()),
+                        value: location,
+                    },
+                ])
+                .tried();
             let objects = matches!(
                 base.ty.peel_references(),
                 Type::Std(_, parts) if parts.first().is_some_and(changed_in_place)
@@ -346,7 +437,7 @@ impl<'ir> Lowering<'ir, '_> {
             Indexed::Vector => lent.member("elements"),
             Indexed::Slice => lent,
         };
-        let place = self.element_at(elements, position, out);
+        let place = self.element_at(elements, position, location, span, out)?;
         // A `&mut` of an object of the runtime's is the object.
         if changed_in_place(element) {
             return Some(place);

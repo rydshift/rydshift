@@ -39,7 +39,7 @@ func recorded<Hashed: HashWitness>(_ value: Hashed.Value, _ witness: Hashed.Type
     return recorder.calls
 }
 
-@Test func defaultHasherIsRustsSipHash() throws {
+@Test(.stdLocations) func defaultHasherIsRustsSipHash() throws {
     #expect(try DefaultHasher.Hasher.finish(DefaultHasher()) == 15_130_871_412_783_076_140)
     #expect(try sipped(5, Integer<UInt32>.Hash.self) == 14_828_406_784_900_857_967)
     #expect(try sipped(-1, Integer<Int8>.Hash.self) == 3_476_900_567_878_811_119)
@@ -70,7 +70,7 @@ func recorded<Hashed: HashWitness>(_ value: Hashed.Value, _ witness: Hashed.Type
     #expect(long.finished == 14_095_073_027_765_101_786)
 }
 
-@Test func aHasherIsAskedWhatRustsIs() throws {
+@Test(.stdLocations) func aHasherIsAskedWhatRustsIs() throws {
     #expect(try recorded(3, Integer<UInt32>.Hash.self) == ["u32 3"])
     #expect(try recorded(-1, Integer<Int32>.Hash.self) == ["u32 4294967295"])
     #expect(try recorded("x", Char.Hash.self) == ["u32 120"])
@@ -82,7 +82,7 @@ func recorded<Hashed: HashWitness>(_ value: Hashed.Value, _ witness: Hashed.Type
         == ["[2, 0, 0, 0, 0, 0, 0, 0]", "[1, 2]"])
 }
 
-@Test func aBorrowedHasherIsTheHasherItBorrows() throws {
+@Test(.stdLocations) func aBorrowedHasherIsTheHasherItBorrows() throws {
     var recorder = Recorder()
     let place = MutRef<Recorder>(get: { recorder }, set: { (written: Recorder) in recorder = written })
     var borrow = place
@@ -103,7 +103,7 @@ func keyed<Hashed: HashWitness>(_ k0: UInt64, _ k1: UInt64, _ value: Hashed.Valu
     return try DefaultHasher.Hasher.finish(hasher)
 }
 
-@Test func aRandomStateHashesWithKeyedSipHashAndStepsItsKeys() throws {
+@Test(.stdLocations) func aRandomStateHashesWithKeyedSipHashAndStepsItsKeys() throws {
     #expect(try keyed(1, 2, 5, Integer<UInt32>.Hash.self) == 1_826_292_973_277_708_239)
     #expect(try keyed(0x0123_4567_89ab_cdef, 0xfedc_ba98_7654_3210, str("text"), Str.Hash.self)
         == 2_674_786_965_731_485_589)
@@ -113,6 +113,6 @@ func keyed<Hashed: HashWitness>(_ k0: UInt64, _ k1: UInt64, _ value: Hashed.Valu
     let second = RandomState()
     #expect(second.k0 == first.k0 &+ 1)
     #expect(second.k1 == first.k1)
-    let cloned = try RandomState.Clone.clone(second)
+    let cloned = try RandomState.Clone.clone(second, at: testPanicLocation)
     #expect(cloned.k0 == second.k0 && cloned.k1 == second.k1)
 }

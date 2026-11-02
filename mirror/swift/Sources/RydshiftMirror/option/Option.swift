@@ -15,9 +15,10 @@ public enum Option<T> {
     public enum Clone<Element: CloneWitness>: CloneWitness where Element.Value == T {
         public typealias Value = T?
 
-        public static func clone(_ value: T?) throws(Panic) -> T? {
+        public static func clone(_ value: T?, at location: Location) throws(Panic) -> T? {
             guard let payload = value else { return nil }
-            return try Element.clone(payload)
+            return try Element.clone(
+                payload, at: StdLocations.current.library.optionCloneValue)
         }
     }
 
@@ -37,9 +38,11 @@ public enum Option<T> {
         public typealias Value = T?
         public typealias Other = Element.Other?
 
-        public static func eq(_ value: T?, _ other: Element.Other?) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: T?, _ other: Element.Other?, at location: Location) throws(Panic) -> Swift.Bool {
             switch (value, other) {
-            case (let left?, let right?): return try Element.eq(left, right)
+            case (let left?, let right?):
+                return try Element.eq(
+                    left, right, at: StdLocations.current.library.optionEqValue)
             case (nil, nil): return true
             case (_?, nil), (nil, _?): return false
             }
@@ -51,11 +54,13 @@ public enum Option<T> {
         public typealias Value = T?
         public typealias Other = Element.Other?
 
-        public static func partialCmp(_ value: T?, _ other: Element.Other?) throws(Panic)
+        public static func partialCmp(_ value: T?, _ other: Element.Other?, at location: Location) throws(Panic)
             -> Ordering?
         {
             switch (value, other) {
-            case (let left?, let right?): return try Element.partialCmp(left, right)
+            case (let left?, let right?):
+                return try Element.partialCmp(
+                    left, right, at: StdLocations.current.library.optionPartialCmpValue)
             case (_?, nil): return .Greater
             case (nil, _?): return .Less
             case (nil, nil): return .Equal

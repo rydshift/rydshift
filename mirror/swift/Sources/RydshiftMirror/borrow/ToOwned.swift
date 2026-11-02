@@ -17,7 +17,7 @@ public enum OwnedClone<Cloning: CloneWitness>: ToOwnedWitness {
     public static func toOwned(
         _ value: Cloning.Value, _ dropping: ((Cloning.Value) throws(Panic) -> Void)?
     ) throws(Panic) -> Cloning.Value {
-        try Cloning.clone(value)
+        try Cloning.clone(value, at: StdLocations.current.library.toOwnedCloneValue)
     }
 
     public static func borrow(_ owned: Cloning.Value) -> Cloning.Value { owned }

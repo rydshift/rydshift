@@ -17,7 +17,7 @@ private final class Dropped {
     }
 }
 
-@Test func anOwningIteratorDropsWhatItStillHolds() throws {
+@Test(.stdLocations) func anOwningIteratorDropsWhatItStillHolds() throws {
     let dropped = Dropped()
     let iterator = dropped.owned([1, 2, 3, 4])
     #expect(try iterator.next() == 1)
@@ -27,7 +27,7 @@ private final class Dropped {
     #expect(dropped.items == [2, 3, 4])
 }
 
-@Test func whatAnIteratorPassesOverIsDropped() throws {
+@Test(.stdLocations) func whatAnIteratorPassesOverIsDropped() throws {
     let dropped = Dropped()
     #expect(try dropped.owned([40, 41, 42, 43]).nth(2) == 42)
     #expect(dropped.items == [40, 41])
@@ -43,7 +43,7 @@ private final class Dropped {
     #expect(dropped.items == [50, 51])
 }
 
-@Test func adaptersDropWhatTheyReject() throws {
+@Test(.stdLocations) func adaptersDropWhatTheyReject() throws {
     let dropped = Dropped()
     let kept = try dropped.owned([0, 1, 2, 3, 4]).filter { (item: Int32) throws(Panic) in item % 2 == 0 }
         .dropping(dropped.glue).collectVec()
@@ -61,7 +61,7 @@ private final class Dropped {
     #expect(dropped.items == [10, 11, 14])
 }
 
-@Test func aChoiceDropsTheItemsItDoesNotKeep() throws {
+@Test(.stdLocations) func aChoiceDropsTheItemsItDoesNotKeep() throws {
     let dropped = Dropped()
     let largest = try dropped.owned([10, 11, 12]).maxBy { (left: Int32, right: Int32) throws(Panic) in
         left < right ? .Less : left == right ? .Equal : .Greater
@@ -73,14 +73,14 @@ private final class Dropped {
     let failed = panicMessage { () throws(Panic) in
         let iterator = dropped.owned([20, 21, 22])
         try Panics.withCleanup({ () throws(Panic) in
-            _ = try iterator.maxBy { (_: Int32, _: Int32) throws(Panic) in try Panics.raise("compare") }
+            _ = try iterator.maxBy { (_: Int32, _: Int32) throws(Panic) in try Panics.raise("compare", at: testPanicLocation) }
         }) { () throws(Panic) in try iterator.drop() }
     }
     #expect(failed == "compare")
     #expect(dropped.items == [21, 20, 22])
 }
 
-@Test func aComparisonOfIteratorsDropsEachPair() throws {
+@Test(.stdLocations) func aComparisonOfIteratorsDropsEachPair() throws {
     let dropped = Dropped()
     let other = Dropped()
     // Each pair is dropped once compared, until one differs.
@@ -96,14 +96,14 @@ private final class Dropped {
     #expect(other.items == [5, 7])
 }
 
-@Test func aSortednessCheckDropsAsRustsDoes() throws {
+@Test(.stdLocations) func aSortednessCheckDropsAsRustsDoes() throws {
     let dropped = Dropped()
     #expect(try !dropped.owned([92, 91, 93]).isSorted(Integer<Int32>.PartialOrd.self))
     // The item out of order, then the one it held as the last.
     #expect(dropped.items == [91, 92])
 }
 
-@Test func aCollectionThatStopsDropsWhatItGathered() throws {
+@Test(.stdLocations) func aCollectionThatStopsDropsWhatItGathered() throws {
     let dropped = Dropped()
     let items: Iter<Int32?> = Elements<Int32?>([120, 121, nil, 123], .sequential)
         .dropping { (item: Int32?) throws(Panic) in if let item { dropped.items.append(item) } }
@@ -112,7 +112,7 @@ private final class Dropped {
     #expect(dropped.items == [123, 120, 121])
 }
 
-@Test func aZipDropsTheLeftItemTheRightHasNoneFor() throws {
+@Test(.stdLocations) func aZipDropsTheLeftItemTheRightHasNoneFor() throws {
     let left = Dropped()
     let right = Dropped()
     let zipped = try left.owned([1, 2]).zip(right.owned([7]))
@@ -122,7 +122,7 @@ private final class Dropped {
     #expect(right.items.isEmpty)
 }
 
-@Test func aPeekableDropsItsSourceThenWhatItPeekedAt() throws {
+@Test(.stdLocations) func aPeekableDropsItsSourceThenWhatItPeekedAt() throws {
     let dropped = Dropped()
     let peekable = dropped.owned([1, 2, 3]).peekable().dropping(dropped.glue)
     #expect(try peekable.peek() == 1)

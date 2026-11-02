@@ -336,7 +336,7 @@ func bucketMaskToCapacity(_ bucketMask: Swift.Int) -> Swift.Int {
 
 /// hashbrown's panic where the room asked for cannot be counted.
 func capacityOverflow() throws(Panic) -> Never {
-    try Panics.raise("Hash table capacity overflow")
+    try Panics.raise("Hash table capacity overflow", at: StdLocations.current.collections.hashTableCapacityOverflow)
 }
 
 /// The buckets a table needs for `capacity` items (`capacity_to_buckets`).

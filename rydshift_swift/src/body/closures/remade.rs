@@ -5,11 +5,13 @@
 
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::{Capture, ClosureKind, Expression, ExpressionKind};
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::std_sites::LibrarySite;
+use rydshift_ir::symbol::{SpanId, StdPanicSite};
 use rydshift_ir::types::{Cloning, Type};
 
 use super::Taken;
 use crate::body::Lowering;
+use crate::body::locations::std_location;
 use crate::drops::drop_each;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::{
@@ -37,6 +39,7 @@ impl<'ir> Lowering<'ir, '_> {
             Type::Function {
                 output,
                 captures: owned_types,
+                caller,
                 ..
             },
         ) = (&closure.kind, &closure.ty)
@@ -77,7 +80,7 @@ impl<'ir> Lowering<'ir, '_> {
             )?;
         }
         let lowered = self.inside(&taken, false, |lowering| {
-            let function = lowering.closure_body(params, body, output, span)?;
+            let function = lowering.closure_body(params, body, output, caller.tracks(), span)?;
             let cloned = lowering.clone_remade(&make, &taken, captures, proofs, &owning, span)?;
             Some((function, cloned))
         });
@@ -158,9 +161,18 @@ impl<'ir> Lowering<'ir, '_> {
                     "a clone of a closure that holds a tuple of values with a destructor",
                 );
             }
+            // A closure's clone is the compiler's, which reports its captures' clones at its site.
             let cloned = SwiftExpression::TypeName(self.module.witness_type(proof, span)?)
                 .member("clone")
-                .call(vec![SwiftExpression::name(held)])
+                .call_with(vec![
+                    Argument::unlabelled(SwiftExpression::name(held)),
+                    Argument {
+                        label: Some("at".to_owned()),
+                        value: std_location(StdPanicSite::Library(
+                            LibrarySite::ClosureCloneCapture,
+                        )),
+                    },
+                ])
                 .tried();
             let mut drops = Vec::new();
             for (earlier, earlier_ty) in clones.iter().rev() {

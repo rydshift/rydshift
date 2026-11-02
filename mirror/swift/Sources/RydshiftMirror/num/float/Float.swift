@@ -19,23 +19,23 @@ public enum Floating<T: BinaryFloatingPoint & LosslessStringConvertible> {
         public typealias Other = T
 
         @inlinable
-        public static func partialCmp(_ value: T, _ other: T) throws(Panic) -> Ordering? {
+        public static func partialCmp(_ value: T, _ other: T, at location: Location) throws(Panic) -> Ordering? {
             if value < other { return .Less }
             if value > other { return .Greater }
             return value == other ? .Equal : nil
         }
 
         @inlinable
-        public static func lt(_ value: T, _ other: T) throws(Panic) -> Swift.Bool { value < other }
+        public static func lt(_ value: T, _ other: T, at location: Location) throws(Panic) -> Swift.Bool { value < other }
 
         @inlinable
-        public static func le(_ value: T, _ other: T) throws(Panic) -> Swift.Bool { value <= other }
+        public static func le(_ value: T, _ other: T, at location: Location) throws(Panic) -> Swift.Bool { value <= other }
 
         @inlinable
-        public static func gt(_ value: T, _ other: T) throws(Panic) -> Swift.Bool { value > other }
+        public static func gt(_ value: T, _ other: T, at location: Location) throws(Panic) -> Swift.Bool { value > other }
 
         @inlinable
-        public static func ge(_ value: T, _ other: T) throws(Panic) -> Swift.Bool { value >= other }
+        public static func ge(_ value: T, _ other: T, at location: Location) throws(Panic) -> Swift.Bool { value >= other }
 
         @inlinable
         public static func chainingLess(_ value: T, _ other: T) throws(Panic) -> Swift.Bool? {

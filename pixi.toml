@@ -57,7 +57,7 @@ test = { cmd = "./target/debug/test-runner", depends-on = ["build", "build:kerne
 "test:integers" = { cmd = "deno run -A mirror/kernel/integers.ts", depends-on = ["build:kernel"] }
 "test:text" = { cmd = "deno run -A mirror/kernel/text.ts", depends-on = ["build:kernel"] }
 "build:float-text-oracle" = "cargo build -p mirror_kernel --release --bin float_text_oracle"
-"build:location-oracle" = "cargo build -p mirror_kernel --bin location_oracle"
+"build:location-oracle" = "cargo build -p mirror_kernel --profile oracle --bin location_oracle"
 # The Swift runtime's floats as text, against Rust's, over the bit patterns `test:text` checks.
 "test:text-swift" = { cmd = "target/release/float_text_oracle | swift run --package-path mirror/swift --scratch-path target/swift/mirror -c release FloatText", depends-on = ["build:float-text-oracle"] }
 "test:sorts" = { cmd = "deno run -A mirror/kernel/sorts.ts", depends-on = ["build:sort-oracle"] }
@@ -66,6 +66,7 @@ test = { cmd = "./target/debug/test-runner", depends-on = ["build", "build:kerne
 "test:btrees" = { cmd = "deno run -A mirror/kernel/btrees.ts", depends-on = ["build:btree-oracle"] }
 "generate:unicode" = { cmd = "deno run -A mirror/kernel/generate-unicode.ts", depends-on = ["build:kernel"] }
 "generate:locations" = { cmd = "deno run -A mirror/kernel/generate-locations.ts", depends-on = ["build:location-oracle"] }
+"test:locations" = { cmd = "deno run -A mirror/kernel/check-locations.ts", depends-on = ["build:compiler", "build:location-oracle"] }
 "test:unit" = { cmd = "cargo test --workspace", depends-on = ["build:compiler"] }
 # The crates published for stable Rust, checked by the stable toolchain. Cargo reads its
 # configuration from the directory it runs in, and the repository's is nightly's, so it runs

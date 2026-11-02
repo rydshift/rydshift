@@ -79,21 +79,31 @@ pub(super) fn revealed_obligation<'tcx>(
     TraitRef::new(tcx, trait_ref.def_id, arguments)
 }
 
-/// `impl Trait` as the type it hides.
+/// Each `impl Trait` in `ty` as the type it hides, wherever it is: a future pinned in a box is
+/// proved a future by the async body it hides.
 pub(super) fn reveal_opaque<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>) -> Ty<'tcx> {
-    match ty.kind() {
-        TyKind::Alias(_, alias) => {
-            let Some(opaque) = alias.kind.try_to_opaque() else {
-                return ty;
-            };
-            reveal_opaque(
-                tcx,
-                tcx.type_of(opaque)
-                    .instantiate(tcx, alias.args)
-                    .skip_normalization(),
-            )
+    ty.fold_with(&mut Revealed(tcx))
+}
+
+struct Revealed<'tcx>(TyCtxt<'tcx>);
+
+impl<'tcx> TypeFolder<TyCtxt<'tcx>> for Revealed<'tcx> {
+    fn cx(&self) -> TyCtxt<'tcx> {
+        self.0
+    }
+
+    fn fold_ty(&mut self, ty: Ty<'tcx>) -> Ty<'tcx> {
+        if let TyKind::Alias(_, alias) = ty.kind()
+            && let Some(opaque) = alias.kind.try_to_opaque()
+        {
+            return self
+                .0
+                .type_of(opaque)
+                .instantiate(self.0, alias.args)
+                .skip_normalization()
+                .fold_with(self);
         }
-        _ => ty,
+        ty.super_fold_with(self)
     }
 }
 

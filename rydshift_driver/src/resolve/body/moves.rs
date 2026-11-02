@@ -364,6 +364,7 @@ fn visit_value(expression: &Expression, locals: &mut [Local], moves: &mut Moves)
             callee,
             arguments,
             receiver,
+            ..
         } => {
             match receiver {
                 CallReceiver::Borrowed => visit_place(callee, locals, moves),

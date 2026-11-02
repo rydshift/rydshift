@@ -135,10 +135,14 @@ public final class StrSplit: Iter<Str> {
     public enum Clone: CloneWitness {
         public typealias Value = StrSplit
 
-        public static func clone(_ value: StrSplit) throws(Panic) -> StrSplit {
-            StrSplit(SplitPieces(as: value.pieces), from: value.from, value.piecing, limit: value.limit)
-                .dropsAs(value)
+        public static func clone(_ value: StrSplit, at location: Location) throws(Panic) -> StrSplit {
+            value.cloned()
         }
+    }
+
+    /// A clone, which copies where the split is and runs no code of the program's.
+    func cloned() -> StrSplit {
+        StrSplit(SplitPieces(as: pieces), from: from, piecing, limit: limit).dropsAs(self)
     }
 }
 
@@ -172,8 +176,10 @@ public final class SplitWhitespace: Iter<Str> {
     public enum Clone: CloneWitness {
         public typealias Value = SplitWhitespace
 
-        public static func clone(_ value: SplitWhitespace) throws(Panic) -> SplitWhitespace {
-            SplitWhitespace(try StrSplit.Clone.clone(value.split)).dropsAs(value)
+        public static func clone(
+            _ value: SplitWhitespace, at location: Location
+        ) throws(Panic) -> SplitWhitespace {
+            SplitWhitespace(value.split.cloned()).dropsAs(value)
         }
     }
 }

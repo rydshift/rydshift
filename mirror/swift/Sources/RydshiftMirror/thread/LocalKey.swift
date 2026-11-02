@@ -181,7 +181,8 @@ public struct AccessError: Sendable {
     static func raised() throws(Panic) -> Never {
         try Panics.raise(
             bytes: Array(
-                "cannot access a Thread Local Storage value during or after destruction: AccessError".utf8))
+                "cannot access a Thread Local Storage value during or after destruction: AccessError".utf8),
+            at: StdLocations.current.library.threadLocalAccess)
     }
 
     /// `AccessError`, as a struct's builder with no fields writes it.
@@ -244,7 +245,7 @@ extension LocalKey {
         guard let cell = slot.value else { try refused(RefCell(replacement)) }
         let borrowed: RefMut<Held>
         do throws(Panic) {
-            borrowed = try cell.borrowMut()
+            borrowed = try cell.borrowMut(at: StdLocations.current.library.refCellThreadLocal)
         } catch let panic {
             dropping(RefCell(replacement), panic)
             throw panic
@@ -268,7 +269,7 @@ extension LocalKey {
     public func replace<Held>(_ replacement: Held) throws(Panic) -> Held where Value == RefCell<Held> {
         let cell = try value(holding: RefCell(replacement))
         do throws(Panic) {
-            return try cell.replace(replacement)
+            return try cell.replace(replacement, at: StdLocations.current.library.refCellThreadLocal)
         } catch let panic {
             dropping(RefCell(replacement), panic)
             throw panic
@@ -278,7 +279,7 @@ extension LocalKey {
     /// `with_borrow`: `body` handed a shared borrow of the value.
     public func withBorrow<Held, Result>(_ body: (Held) throws(Panic) -> Result) throws(Panic) -> Result
     where Value == RefCell<Held> {
-        let borrowed = try value().borrow()
+        let borrowed = try value().borrow(at: StdLocations.current.library.refCellThreadLocal)
         return try Panics.withCleanup(
             { () throws(Panic) -> Result in try body(borrowed.value) },
             { () throws(Panic) in borrowed.drop() })
@@ -288,7 +289,7 @@ extension LocalKey {
     public func withBorrowMut<Held, Result>(_ body: (MutRef<Held>) throws(Panic) -> Result) throws(Panic)
         -> Result where Value == RefCell<Held>
     {
-        let borrowed = try value().borrowMut()
+        let borrowed = try value().borrowMut(at: StdLocations.current.library.refCellThreadLocal)
         return try Panics.withCleanup(
             { () throws(Panic) -> Result in try body(borrowed.place) },
             { () throws(Panic) in borrowed.drop() })
@@ -298,7 +299,7 @@ extension LocalKey {
     public func withBorrowMutObject<Held, Result>(_ body: (Held) throws(Panic) -> Result) throws(Panic)
         -> Result where Value == RefCell<Held>
     {
-        let borrowed = try value().borrowMut()
+        let borrowed = try value().borrowMut(at: StdLocations.current.library.refCellThreadLocal)
         return try Panics.withCleanup(
             { () throws(Panic) -> Result in try body(borrowed.value) },
             { () throws(Panic) in borrowed.drop() })

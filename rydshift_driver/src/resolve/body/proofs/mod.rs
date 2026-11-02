@@ -88,7 +88,6 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                 ProofSource::Builtin
             }
             Some(SelectedImpl::Impl { impl_id, arguments }) if self.resolver.is_user(impl_id) => {
-                self.resolver.check_tracked_impl(impl_id);
                 type_arguments.extend(arguments.types().map(|ty| self.ty(ty, span)));
                 layouts = Some(self.resolver.layout_site(
                     self.owner,

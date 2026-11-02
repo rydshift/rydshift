@@ -1,4 +1,6 @@
+use std::future::Future;
 use std::panic::Location;
+use std::task::{Context, Poll, Waker};
 
 fn one() -> u8 {
     1
@@ -83,6 +85,114 @@ fn tracked_with_closure() {
 
 pub fn panic_case_closure_inside_track_caller() {
     tracked_with_closure();
+}
+
+pub fn panic_case_track_caller_closure() {
+    let tracked = #[track_caller]
+    || panic!("tracked closure");
+    tracked();
+}
+
+#[track_caller]
+async fn tracked_async() {
+    panic!("tracked async function");
+}
+
+#[expect(
+    clippy::unnecessary_box_pin,
+    reason = "the fixture polls the future boxed, as a program that holds it does"
+)]
+pub fn panic_case_track_caller_async_function() {
+    let mut future = Box::pin(tracked_async());
+    let waker = Waker::noop();
+    let mut context = Context::from_waker(waker);
+    let Poll::Ready(()) = future.as_mut().poll(&mut context) else {
+        panic!("tracked async function was pending");
+    };
+}
+
+/// Pending on its first poll, ready on the next.
+struct YieldOnce(bool);
+
+impl Future for YieldOnce {
+    type Output = ();
+
+    fn poll(mut self: std::pin::Pin<&mut Self>, _context: &mut Context<'_>) -> Poll<()> {
+        if self.0 {
+            Poll::Ready(())
+        } else {
+            self.0 = true;
+            Poll::Pending
+        }
+    }
+}
+
+#[track_caller]
+async fn tracked_after_suspending() {
+    YieldOnce(false).await;
+    panic!("tracked async function after suspending");
+}
+
+async fn awaits_tracked() {
+    tracked_async().await;
+}
+
+#[expect(
+    clippy::unnecessary_box_pin,
+    reason = "the fixture polls the future boxed, as a program that holds it does"
+)]
+pub fn panic_case_track_caller_async_awaited() {
+    let mut future = Box::pin(awaits_tracked());
+    let mut context = Context::from_waker(Waker::noop());
+    let _polled = future.as_mut().poll(&mut context);
+}
+
+pub fn panic_case_track_caller_async_through_pin() {
+    let mut future = Box::pin(tracked_async());
+    let mut context = Context::from_waker(Waker::noop());
+    let _polled = std::pin::Pin::new(&mut future).poll(&mut context);
+}
+
+#[expect(
+    clippy::unnecessary_box_pin,
+    reason = "the fixture polls the future boxed, as a program that holds it does"
+)]
+pub fn panic_case_track_caller_async_resumed() {
+    let mut future = Box::pin(tracked_after_suspending());
+    let mut context = Context::from_waker(Waker::noop());
+    let first = future.as_mut().poll(&mut context);
+    println!("first poll pending: {}", first.is_pending());
+    let _second = future.as_mut().poll(&mut context);
+}
+
+trait TrackedImplMethod {
+    fn call(&self);
+}
+
+struct TrackedImpl;
+
+impl TrackedImplMethod for TrackedImpl {
+    #[track_caller]
+    fn call(&self) {
+        panic!("tracked impl method");
+    }
+}
+
+fn call_tracked_impl_through_witness<T: TrackedImplMethod>(value: &T) {
+    value.call();
+}
+
+pub fn panic_case_track_caller_impl_direct() {
+    TrackedImpl.call();
+}
+
+pub fn panic_case_track_caller_impl_witness() {
+    call_tracked_impl_through_witness(&TrackedImpl);
+}
+
+pub fn panic_case_track_caller_impl_trait_object() {
+    let value: &dyn TrackedImplMethod = &TrackedImpl;
+    value.call();
 }
 
 pub fn main() {

@@ -13,8 +13,8 @@ use rydshift_ir::need::Need;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::{
-    ArrayLength, AssociatedTypeId, Captures, Cloning, FloatType, IntType, StdAssociatedType,
-    TraitObject, Type,
+    ArrayLength, AssociatedTypeId, CallerTracking, Captures, Cloning, FloatType, IntType,
+    StdAssociatedType, TraitObject, Type,
 };
 
 use super::Resolver;
@@ -230,6 +230,7 @@ impl<'tcx> Resolver<'tcx> {
                     output: Box::new(self.resolve_type(signature.output(), span)),
                     captures: Captures::None,
                     cloning: Cloning::Shares,
+                    caller: CallerTracking::Own,
                 }
             }
             TyKind::Closure(definition, closure_args) => {
@@ -262,6 +263,7 @@ impl<'tcx> Resolver<'tcx> {
                         Captures::Owned(owned)
                     },
                     cloning: self.closure_cloning(ty, *definition, closure_args.as_closure()),
+                    caller: self.caller_tracking(*definition),
                 }
             }
             TyKind::Coroutine(definition, coroutine_args) => {
@@ -345,6 +347,7 @@ impl<'tcx> Resolver<'tcx> {
                         output: Box::new(output),
                         captures: Captures::Unknown,
                         cloning: Cloning::Shares,
+                        caller: CallerTracking::Own,
                     }
                 } else {
                     let trait_id = if self.is_user(principal.def_id) {

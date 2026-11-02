@@ -167,9 +167,14 @@ impl<'ir> Lowering<'ir, '_> {
                 self.deliver(SwiftExpression::Tuple(Vec::new()), &Type::Unit, dest, out)
             }
             ExpressionKind::AssignOp {
-                op, target, value, ..
+                op,
+                target,
+                value,
+                caller,
             } => {
-                self.compound_assign(*op, target, value, span, out)?;
+                self.own_caller(|lowering| {
+                    lowering.compound_assign(*op, target, value, *caller, span, out)
+                })?;
                 self.deliver(SwiftExpression::Tuple(Vec::new()), &Type::Unit, dest, out)
             }
             // A tuple whose value goes nowhere is its parts, each evaluated for its effects in
@@ -330,7 +335,11 @@ impl<'ir> Lowering<'ir, '_> {
             }
             Some(PlaceStep::StdField(_)) => self.std_field_place(expression, out),
             Some(PlaceStep::Index { base, index }) => {
-                self.indexed(base, index, Access::Write, span, out)
+                let caller = match &expression.kind {
+                    ExpressionKind::Index { caller, .. } => *caller,
+                    _ => None,
+                };
+                self.indexed(base, index, Access::Write, caller, span, out)
             }
             Some(PlaceStep::Deref(inner)) => self.dereferenced_place(inner, span, out),
             Some(PlaceStep::Copy(operand)) => self.place(operand, out),
@@ -384,6 +393,7 @@ impl<'ir> Lowering<'ir, '_> {
         op: BinaryOp,
         target: &'ir Expression,
         value: &'ir Expression,
+        caller: Option<rydshift_ir::symbol::CallerLocation>,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<()> {
@@ -401,7 +411,7 @@ impl<'ir> Lowering<'ir, '_> {
             ));
             return Some(());
         }
-        let combined = self.combine(op, place.clone(), value, &target.ty, span)?;
+        let combined = self.combine(op, place.clone(), value, &target.ty, caller, span)?;
         out.push(Statement::Assign {
             target: place,
             value: combined,

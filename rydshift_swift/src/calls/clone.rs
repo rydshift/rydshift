@@ -4,14 +4,16 @@ use rydshift_ir::call::{Call, Proof, ProofSource};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::clone::CloneFunction;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::std_sites::LibrarySite;
+use rydshift_ir::symbol::{SpanId, StdPanicSite};
 use rydshift_ir::types::Type;
 
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::body::expressions::tuple_field;
+use crate::body::locations::std_location;
 use crate::runtime::panic_type;
-use crate::swift::{Catch, Expression as SwiftExpression, Statement};
+use crate::swift::{Argument, Catch, Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
 
 impl<'ir> Lowering<'ir, '_> {
@@ -33,7 +35,9 @@ impl<'ir> Lowering<'ir, '_> {
         let method = match function {
             CloneFunction::Clone => "clone",
             CloneFunction::Default => "default",
-            CloneFunction::CloneFrom => return self.clone_from(proof, arguments, span, out),
+            CloneFunction::CloneFrom => {
+                return self.clone_from(proof, arguments, call.caller, span, out);
+            }
         };
         if function == CloneFunction::Default {
             let witness = self.witness(proof, span)?;
@@ -46,6 +50,7 @@ impl<'ir> Lowering<'ir, '_> {
             && let Some(element) = elements.first()
             && let Some(dropping) = self.glue_drop(element, span)?
         {
+            self.caller_consumed |= call.caller.is_some();
             let Some(element_proof) = proof.nested.first() else {
                 self.module.error(
                     span,
@@ -74,6 +79,7 @@ impl<'ir> Lowering<'ir, '_> {
         if let Type::Tuple(fields) = &proof.trait_ref.self_ty
             && self.module.drops_partial_clones(fields, span)?
         {
+            self.caller_consumed |= call.caller.is_some();
             return self.tuple_clone(proof, fields, arguments, span, out);
         }
         let witness = self.witness(proof, span)?;
@@ -88,6 +94,7 @@ impl<'ir> Lowering<'ir, '_> {
         &mut self,
         proof: &'ir Proof,
         arguments: &'ir [Expression],
+        caller: Option<rydshift_ir::symbol::CallerLocation>,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
@@ -153,6 +160,10 @@ impl<'ir> Lowering<'ir, '_> {
             self.spill(place, out)
         };
         let clone = witness.member("clone").call(vec![cloned]).tried();
+        let clone = match caller {
+            Some(caller) => self.hand_runtime_caller(clone, caller, span)?,
+            None => clone,
+        };
         out.push(if object {
             Statement::Assign {
                 target: SwiftExpression::name("_"),
@@ -197,9 +208,16 @@ impl<'ir> Lowering<'ir, '_> {
                 return None;
             };
             let witness = self.module.witness_type(nested, span)?;
+            // Rust's tuple clone, the compiler's own, reports its fields' clones at its site.
             let cloned = SwiftExpression::TypeName(witness)
                 .member("clone")
-                .call(vec![tuple_field(source.clone(), index, false)])
+                .call_with(vec![
+                    Argument::unlabelled(tuple_field(source.clone(), index, false)),
+                    Argument {
+                        label: Some("at".to_owned()),
+                        value: std_location(StdPanicSite::Library(LibrarySite::TupleCloneField)),
+                    },
+                ])
                 .tried();
             let name = self.fresh("cloned");
             let ty = Some(self.ty(field, span)?);

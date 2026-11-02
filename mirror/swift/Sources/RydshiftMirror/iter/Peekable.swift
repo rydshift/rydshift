@@ -50,7 +50,9 @@ public final class Peekable<Item>: Iter<Item> {
     public func nextIfEq<Compared: PartialEqWitness>(_ expected: Compared.Other, _ compared: Compared.Type)
         throws(Panic) -> Item? where Compared.Value == Item
     {
-        try nextIf { (next: Item) throws(Panic) in try Compared.eq(next, expected) }
+        try nextIf { (next: Item) throws(Panic) in
+            try Compared.eq(next, expected, at: StdLocations.current.iterators.peekableNextIfEq)
+        }
     }
 
     override public func count() throws(Panic) -> Swift.UInt {
@@ -58,7 +60,8 @@ public final class Peekable<Item>: Iter<Item> {
         case .some(.none): return 0
         // The item it peeked at is dropped once the source is counted, as Rust's `match` drops it.
         case .some(.some(let held)):
-            return try discarding(held) { () throws(Panic) in try Integer<Swift.UInt>.add(1, try source.count()) }
+            return try discarding(held) { () throws(Panic) in try Integer<Swift.UInt>.add(
+                1, try source.count(), at: StdLocations.current.iterators.peekableCountAdd) }
         case .none: return try source.count()
         }
     }

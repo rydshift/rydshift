@@ -18,7 +18,7 @@ struct Timespec: Comparable, Sendable {
     static func now(_ clock: clockid_t) throws(Panic) -> Timespec {
         var read = timespec()
         if clock_gettime(clock, &read) != 0 {
-            try Panics.raise("called `Result::unwrap()` on an `Err` value: the clock \(clock) cannot be read (errno \(errno))")
+            fatalError("rydshift: a platform clock used by Rust cannot be read (clock \(clock), errno \(errno))")
         }
         return Timespec(seconds: Int64(read.tv_sec), nanos: UInt32(read.tv_nsec))
     }

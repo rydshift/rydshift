@@ -12,7 +12,7 @@ public func awaiting<Output>(
 ) -> RydshiftMirror.Future<Output> {
     let awaited = Awaited<Output>()
     return RydshiftMirror.Future({ (resumed: Resumption) throws(Panic) -> Poll<Output> in
-        guard case .polled(let context) = resumed else {
+        guard case .polled(let context, _) = resumed else {
             awaited.cancel()
             return .pending
         }

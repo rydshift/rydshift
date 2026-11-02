@@ -8,6 +8,7 @@ mod clone;
 mod collections;
 mod deques;
 mod discarded;
+mod dropped;
 mod entries;
 pub(crate) mod fmt;
 mod functions;
@@ -18,6 +19,7 @@ mod hash_maps;
 pub(crate) mod indexing;
 mod iterators;
 mod joins;
+mod lending;
 mod library;
 mod mem;
 mod non_zero;
@@ -41,22 +43,17 @@ use rydshift_ir::call::{Call, CallItem, Proof, ProofSource, TraitId, TraitMethod
 use rydshift_ir::expression::Expression;
 use rydshift_ir::host::HostCall;
 use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
-use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
 use rydshift_ir::std_item::hint::HintFunction;
-use rydshift_ir::std_item::iter::IterFunction;
-use rydshift_ir::std_item::library::LibraryFunction;
-use rydshift_ir::std_item::option_result::OptionResultFunction;
-use rydshift_ir::std_item::ownership::Drops;
 use rydshift_ir::std_item::slice::SliceFunction;
-use rydshift_ir::std_item::sync::SyncFunction;
 use rydshift_ir::std_item::thread::ThreadFunction;
 use rydshift_ir::std_item::unwind::UnwindFunction;
 use rydshift_ir::std_item::vec::VecFunction;
-use rydshift_ir::std_item::{StdItem, StdTrait, StdType};
+use rydshift_ir::std_item::{StdItem, StdTrait};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use self::discarded::Discarding;
+use self::dropped::drops_given_up;
 use crate::body::Lowering;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::{Expression as SwiftExpression, Statement};
@@ -70,10 +67,49 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let span = expression.span;
+        // Generic code calls what it is handed with no location, where Rust hands a tracked
+        // closure the location of that call.
+        if arguments
+            .iter()
+            .map(|argument| &argument.ty)
+            .chain(&call.type_arguments)
+            .any(Type::contains_tracked_closure)
+        {
+            return self.module.unsupported(
+                Some(span),
+                "a `#[track_caller]` closure handed to generic code, which Rust hands the location of its own call of it",
+            );
+        }
+        // Whether this call handed on its caller's location: each call is judged alone, so a call
+        // lowered among its operands neither consumes nor hides this one's.
+        let outer = std::mem::replace(&mut self.caller_consumed, false);
+        let made = self.dispatched(call, arguments, expression, out);
+        let consumed = std::mem::replace(&mut self.caller_consumed, outer);
+        let made = made?;
+        if call.caller.is_some() && !consumed {
+            return self.module.unsupported(
+                Some(span),
+                "a `#[track_caller]` call whose Swift lowering does not hand on its caller location",
+            );
+        }
+        Some(made)
+    }
+
+    /// `call` lowered by what it calls. A standard function Rust tracks the caller of is handed
+    /// the location as the runtime call its family made, where the family did not hand it itself.
+    fn dispatched(
+        &mut self,
+        call: &'ir Call,
+        arguments: &'ir [Expression],
+        expression: &'ir Expression,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let span = expression.span;
         match &call.item {
             CallItem::Function(symbol) => self.function_call(*symbol, call, arguments, span, out),
             CallItem::Std(item) => {
                 let made = self.std_call(*item, call, arguments, expression, out)?;
+                let made = self.caller_handed(made, call, span)?;
                 self.given_by_bound(made, call, &expression.ty, span)
             }
             CallItem::TraitMethod {
@@ -81,6 +117,7 @@ impl<'ir> Lowering<'ir, '_> {
                 ..
             } => {
                 let made = self.std_trait_method(*method, call, arguments, span, out)?;
+                let made = self.caller_handed(made, call, span)?;
                 self.given_by_bound(made, call, &expression.ty, span)
             }
             CallItem::TraitMethod {
@@ -91,14 +128,33 @@ impl<'ir> Lowering<'ir, '_> {
                 self.given_by_bound(made, call, &expression.ty, span)
             }
             CallItem::Host(host) => match host.as_ref() {
-                HostCall::Swift(swift) => {
-                    self.swift_host_call(swift, &call.proofs, arguments, expression, out)
-                }
+                HostCall::Swift(swift) => self.swift_host_call(
+                    swift,
+                    &call.proofs,
+                    call.caller,
+                    arguments,
+                    expression,
+                    out,
+                ),
                 HostCall::Web(_) => {
                     self.module.unreached(Some(span), host.platform());
                     None
                 }
             },
+        }
+    }
+
+    /// `made`, the runtime call a standard function's family made, handed `call`'s location where
+    /// Rust tracks its caller and the family did not hand it.
+    fn caller_handed(
+        &mut self,
+        made: SwiftExpression,
+        call: &Call,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        match call.caller {
+            Some(caller) if !self.caller_consumed => self.hand_runtime_caller(made, caller, span),
+            Some(_) | None => Some(made),
         }
     }
 
@@ -219,193 +275,6 @@ impl<'ir> Lowering<'ir, '_> {
             StdItem::Atomic(function) => self.atomic_call(function, call, arguments, span, out),
         }
     }
-}
-
-impl Lowering<'_, '_> {
-    /// Whether `item`, called with `arguments`, may drop a value with glue inside the library:
-    /// what it says it drops of what it is handed.
-    fn drops_glue(
-        &self,
-        item: StdItem,
-        call: &Call,
-        arguments: &[Expression],
-        expression: &Expression,
-    ) -> Option<bool> {
-        let span = expression.span;
-        let receiver = arguments
-            .first()
-            .map(|receiver| receiver.ty.peel_references());
-        match item.drops() {
-            Drops::Nothing => Some(false),
-            // What a function drops may be behind a `&mut` it is handed, as a vector's `truncate`
-            // drops the elements it cuts.
-            Drops::Anything => {
-                let types = call
-                    .type_arguments
-                    .iter()
-                    .chain(arguments.iter().map(|argument| match &argument.ty {
-                        Type::Reference {
-                            mutable: true,
-                            pointee,
-                        } => pointee,
-                        ty => ty,
-                    }))
-                    .chain(std::iter::once(&expression.ty));
-                for ty in types {
-                    if self.module.has_glue(ty, span)? {
-                        return Some(true);
-                    }
-                }
-                Some(false)
-            }
-            Drops::Argument(position) => match arguments.get(position) {
-                Some(argument) => self.module.has_glue(&argument.ty, span),
-                None => Some(false),
-            },
-            Drops::ReceiverPart(part) => match receiver {
-                Some(Type::Std(StdType::Option | StdType::Result, parts)) => {
-                    match parts.get(part) {
-                        Some(part) => self.module.has_glue(part, span),
-                        None => Some(false),
-                    }
-                }
-                Some(_) | None => Some(false),
-            },
-            // What an iterator holds besides its items is dropped with it, once a method that
-            // consumes it is done.
-            Drops::Items => match receiver.and_then(Type::iterator_item) {
-                Some(item) => self.module.has_glue(item, span),
-                None => match receiver {
-                    Some(receiver) => self.module.has_glue(receiver, span),
-                    None => Some(false),
-                },
-            },
-        }
-    }
-}
-
-/// Whether the back end runs the glue of what `item` drops inside the library: the part of a
-/// result an unwrap or an expect gives up as it panics, the items an iterator's method passes
-/// over, which the iterator drops (`Iter.dropping`), what a hash map or set drops, which its
-/// method is handed the drops of (`hash_drops.rs`), and the hook `set_hook` replaces, the
-/// `Owning` the runtime drops.
-fn drops_given_up(item: StdItem) -> bool {
-    matches!(
-        item,
-        StdItem::CollectionMethod(CollectionCall {
-            kind: CollectionKind::HashMap | CollectionKind::HashSet,
-            operation: CollectionOperation::Insert
-                | CollectionOperation::Remove
-                | CollectionOperation::Entry
-                | CollectionOperation::Extend
-                | CollectionOperation::Clear
-                | CollectionOperation::Retain
-                | CollectionOperation::Drain
-                | CollectionOperation::Reserve,
-        }) | StdItem::CollectionMethod(CollectionCall {
-            kind: CollectionKind::BTreeMap | CollectionKind::BTreeSet,
-            operation: CollectionOperation::Insert
-                | CollectionOperation::Remove
-                | CollectionOperation::Entry
-                | CollectionOperation::Extend
-                | CollectionOperation::Clear
-                | CollectionOperation::Retain
-                | CollectionOperation::Append,
-        }) | StdItem::CollectionMethod(CollectionCall {
-            kind: CollectionKind::VecDeque,
-            operation: CollectionOperation::Clear
-                | CollectionOperation::Retain
-                | CollectionOperation::Truncate
-                | CollectionOperation::Drain,
-        }) | StdItem::CollectionMethod(CollectionCall {
-            kind: CollectionKind::BinaryHeap,
-            operation: CollectionOperation::Clear
-                | CollectionOperation::Retain
-                | CollectionOperation::Drain,
-        }) | StdItem::Collection(
-            CollectionFunction::OrInsert(CollectionKind::HashMap | CollectionKind::BTreeMap)
-                | CollectionFunction::InsertEntry(
-                    CollectionKind::HashMap | CollectionKind::BTreeMap
-                )
-                | CollectionFunction::Collect(
-                    CollectionKind::HashMap
-                        | CollectionKind::HashSet
-                        | CollectionKind::BTreeMap
-                        | CollectionKind::BTreeSet
-                        | CollectionKind::VecDeque
-                        | CollectionKind::BinaryHeap
-                )
-                | CollectionFunction::From(
-                    CollectionKind::HashMap
-                        | CollectionKind::HashSet
-                        | CollectionKind::BTreeMap
-                        | CollectionKind::BTreeSet
-                        | CollectionKind::BinaryHeap
-                )
-                | CollectionFunction::IntoIter(
-                    CollectionKind::BTreeMap
-                        | CollectionKind::BTreeSet
-                        | CollectionKind::VecDeque
-                        | CollectionKind::BinaryHeap
-                )
-        ) | StdItem::OptionResult(
-            OptionResultFunction::OptionInsert
-                | OptionResultFunction::ResultUnwrap
-                | OptionResultFunction::ResultExpect
-                | OptionResultFunction::ResultUnwrapErr
-                | OptionResultFunction::ResultExpectErr
-        ) | StdItem::Iter(
-            IterFunction::Filter
-                | IterFunction::Count
-                | IterFunction::Find
-                | IterFunction::Rfind
-                | IterFunction::Skip
-                | IterFunction::TakeWhile
-                | IterFunction::SkipWhile
-                | IterFunction::StepBy
-                | IterFunction::Last
-                | IterFunction::Nth
-                | IterFunction::NthBack
-                | IterFunction::Max
-                | IterFunction::Min
-                | IterFunction::MaxBy
-                | IterFunction::MinBy
-                | IterFunction::MaxByKey
-                | IterFunction::MinByKey
-                | IterFunction::Eq
-                | IterFunction::Ne
-                | IterFunction::Cmp
-                | IterFunction::PartialCmp
-                | IterFunction::Lt
-                | IterFunction::Le
-                | IterFunction::Gt
-                | IterFunction::Ge
-                | IterFunction::IsSorted
-                | IterFunction::IsSortedBy
-                | IterFunction::CollectVec
-                | IterFunction::CollectOptionVec
-                | IterFunction::CollectResultVec
-        ) | StdItem::Vec(
-            VecFunction::FromElem
-                | VecFunction::Drain
-                | VecFunction::Resize
-                | VecFunction::Truncate
-                | VecFunction::Clear
-                | VecFunction::Retain
-                | VecFunction::RetainMut
-                | VecFunction::Dedup
-                | VecFunction::DedupBy
-                | VecFunction::DedupByKey
-                | VecFunction::ResizeWith
-                | VecFunction::Splice
-        ) | StdItem::Library(
-            LibraryFunction::CmpMaxBy
-                | LibraryFunction::CmpMinBy
-                | LibraryFunction::CmpMaxByKey
-                | LibraryFunction::CmpMinByKey
-        ) | StdItem::Unwind(UnwindFunction::SetHook)
-            | StdItem::Sync(SyncFunction::Channel | SyncFunction::SyncChannel)
-    )
 }
 
 /// The proof among `proofs` of `by`: of what a method compares, clones or makes.

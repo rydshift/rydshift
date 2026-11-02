@@ -16,8 +16,9 @@ extension BTreeSet {
         public typealias Value = BTreeSet<T>
         public typealias Other = BTreeSet<T>
 
-        public static func eq(_ value: BTreeSet<T>, _ other: BTreeSet<T>) throws(Panic) -> Swift.Bool {
-            try BTreeMap<T, ()>.PartialEq<Element, Unit.PartialEq>.eq(value.map, other.map)
+        public static func eq(_ value: BTreeSet<T>, _ other: BTreeSet<T>, at location: Location) throws(Panic) -> Swift.Bool {
+            try BTreeMap<T, ()>.PartialEq<Element, Unit.PartialEq>.eq(
+                value.map, other.map, at: StdLocations.current.collections.btreeMapEqElement)
         }
     }
 
@@ -26,11 +27,12 @@ extension BTreeSet {
         public typealias Value = BTreeSet<T>
         public typealias Other = BTreeSet<T>
 
-        public static func partialCmp(_ value: BTreeSet<T>, _ other: BTreeSet<T>) throws(Panic) -> Ordering? {
+        public static func partialCmp(_ value: BTreeSet<T>, _ other: BTreeSet<T>, at location: Location) throws(Panic) -> Ordering? {
             let left = value.map.pairs
             let right = other.map.pairs
             for (mine, theirs) in zip(left, right) {
-                let ordering = try Element.partialCmp(mine.0, theirs.0)
+                let ordering = try Element.partialCmp(
+                    mine.0, theirs.0, at: StdLocations.current.collections.btreeMapPartialCmpKey)
                 if ordering != .Equal { return ordering }
             }
             return Ordering.of(left.count, right.count)
@@ -68,8 +70,9 @@ extension BTreeSet {
     public enum Clone<Element: CloneWitness>: CloneWitness where Element.Value == T {
         public typealias Value = BTreeSet<T>
 
-        public static func clone(_ value: BTreeSet<T>) throws(Panic) -> BTreeSet<T> {
-            BTreeSet(try BTreeMap<T, ()>.Clone<Element, Copied<()>>.clone(value.map))
+        public static func clone(_ value: BTreeSet<T>, at location: Location) throws(Panic) -> BTreeSet<T> {
+            BTreeSet(try BTreeMap<T, ()>.Clone<Element, Copied<()>>.clone(
+                value.map, at: StdLocations.current.collections.btreeMapCloneLeafKey))
         }
     }
 

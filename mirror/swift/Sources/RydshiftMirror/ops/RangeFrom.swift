@@ -30,7 +30,7 @@ public final class RustRangeFrom<T: RustStep>: Iter<T> {
     public enum Clone: CloneWitness {
         public typealias Value = RustRangeFrom<T>
 
-        public static func clone(_ value: RustRangeFrom<T>) throws(Panic) -> RustRangeFrom<T> {
+        public static func clone(_ value: RustRangeFrom<T>, at location: Location) throws(Panic) -> RustRangeFrom<T> {
             RustRangeFrom(value.start, value.checks)
         }
     }
@@ -49,7 +49,7 @@ public final class RustRangeFrom<T: RustStep>: Iter<T> {
         public typealias Value = RustRangeFrom<T>
         public typealias Other = RustRangeFrom<T>
 
-        public static func eq(_ value: RustRangeFrom<T>, _ other: RustRangeFrom<T>) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: RustRangeFrom<T>, _ other: RustRangeFrom<T>, at location: Location) throws(Panic) -> Swift.Bool {
             value.start == other.start
         }
     }

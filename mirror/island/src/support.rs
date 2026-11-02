@@ -34,8 +34,21 @@ pub const FAILED: u32 = 2;
 /// How the last call into the island ended.
 enum Outcome {
     Returned,
-    Panicked(String),
+    Panicked(PanicReport),
     Failed(String),
+}
+
+/// What the host needs to raise a panic where Rust says it began.
+struct PanicReport {
+    message: String,
+    location: Option<PanicLocation>,
+}
+
+/// An owned copy of the location the panic hook is lent.
+struct PanicLocation {
+    file: String,
+    line: u32,
+    column: u32,
 }
 
 thread_local! {
@@ -47,6 +60,8 @@ thread_local! {
     static OUTPUT: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
     /// Whether the thread is running an island function for its caller.
     static CALLED: Cell<bool> = const { Cell::new(false) };
+    /// The location of the latest panic begun during the current call.
+    static PANIC_LOCATION: RefCell<Option<PanicLocation>> = const { RefCell::new(None) };
 }
 
 static HOOK: Once = Once::new();
@@ -63,8 +78,22 @@ fn hook(
     move |info| {
         if !CALLED.get() || (cfg!(panic = "abort") && !cfg!(target_family = "wasm")) {
             report(info);
-        } else if cfg!(panic = "abort") {
-            OUTCOME.with(|slot| slot.replace(Outcome::Panicked(message_of(info.payload()))));
+        } else {
+            let location = info.location().map(|location| PanicLocation {
+                file: location.file().to_owned(),
+                line: location.line(),
+                column: location.column(),
+            });
+            PANIC_LOCATION.with(|slot| slot.replace(location));
+            if cfg!(panic = "abort") {
+                let location = PANIC_LOCATION.take();
+                OUTCOME.with(|slot| {
+                    slot.replace(Outcome::Panicked(PanicReport {
+                        message: message_of(info.payload()),
+                        location,
+                    }))
+                });
+            }
         }
     }
 }
@@ -98,6 +127,7 @@ pub fn guarded<T: Default>(body: impl FnOnce() -> T) -> T {
     // A call that stops the island where it stands sets no outcome of its own, so none is
     // left from the call before it.
     OUTCOME.with(|slot| slot.replace(Outcome::Returned));
+    PANIC_LOCATION.with(|slot| slot.replace(None));
     let called = CALLED.replace(true);
     let result = panic::catch_unwind(AssertUnwindSafe(body));
     CALLED.set(called);
@@ -105,7 +135,10 @@ pub fn guarded<T: Default>(body: impl FnOnce() -> T) -> T {
         Ok(value) => (value, Outcome::Returned),
         Err(payload) => (
             T::default(),
-            Outcome::Panicked(message_of(payload.as_ref())),
+            Outcome::Panicked(PanicReport {
+                message: message_of(payload.as_ref()),
+                location: PANIC_LOCATION.take(),
+            }),
         ),
     };
     // A native island shares the program's standard output (`write_out`), whose line buffer
@@ -117,8 +150,8 @@ pub fn guarded<T: Default>(body: impl FnOnce() -> T) -> T {
     };
     let outcome = match (flushed, ended) {
         (Ok(()), ended) => ended,
-        (Err(failure), Outcome::Panicked(message)) => {
-            Outcome::Failed(format!("{failure}, after it panicked: {message}"))
+        (Err(failure), Outcome::Panicked(panic)) => {
+            Outcome::Failed(format!("{failure}, after it panicked: {}", panic.message))
         }
         (Err(failure), Outcome::Returned | Outcome::Failed(_)) => Outcome::Failed(failure),
     };
@@ -154,7 +187,10 @@ pub fn write_out() {
     let input = INPUT.take();
     let outcome = match std::io::stdout().write_all(&input) {
         Ok(()) => Outcome::Returned,
-        Err(error) => Outcome::Panicked(format!("failed printing to stdout: {error}")),
+        Err(error) => Outcome::Panicked(PanicReport {
+            message: format!("failed printing to stdout: {error}"),
+            location: None,
+        }),
     };
     INPUT.set(input);
     OUTCOME.with(|slot| slot.replace(outcome));
@@ -206,7 +242,8 @@ pub fn outcome() -> u32 {
 pub fn message() -> *const u8 {
     OUTCOME.with(|slot| match &*slot.borrow() {
         Outcome::Returned => std::ptr::null(),
-        Outcome::Panicked(message) | Outcome::Failed(message) => message.as_ptr(),
+        Outcome::Panicked(panic) => panic.message.as_ptr(),
+        Outcome::Failed(message) => message.as_ptr(),
     })
 }
 
@@ -214,6 +251,51 @@ pub fn message() -> *const u8 {
 pub fn message_length() -> usize {
     OUTCOME.with(|slot| match &*slot.borrow() {
         Outcome::Returned => 0,
-        Outcome::Panicked(message) | Outcome::Failed(message) => message.len(),
+        Outcome::Panicked(panic) => panic.message.len(),
+        Outcome::Failed(message) => message.len(),
+    })
+}
+
+/// Where the file name of the last panic starts, or null when no location was available.
+pub fn location_file() -> *const u8 {
+    OUTCOME.with(|slot| match &*slot.borrow() {
+        Outcome::Panicked(PanicReport {
+            location: Some(location),
+            ..
+        }) => location.file.as_ptr(),
+        Outcome::Returned | Outcome::Panicked(_) | Outcome::Failed(_) => std::ptr::null(),
+    })
+}
+
+/// How many UTF-8 bytes the last panic's file name has.
+pub fn location_file_length() -> usize {
+    OUTCOME.with(|slot| match &*slot.borrow() {
+        Outcome::Panicked(PanicReport {
+            location: Some(location),
+            ..
+        }) => location.file.len(),
+        Outcome::Returned | Outcome::Panicked(_) | Outcome::Failed(_) => 0,
+    })
+}
+
+/// The one-based line of the last panic, or zero when no location was available.
+pub fn location_line() -> u32 {
+    OUTCOME.with(|slot| match &*slot.borrow() {
+        Outcome::Panicked(PanicReport {
+            location: Some(location),
+            ..
+        }) => location.line,
+        Outcome::Returned | Outcome::Panicked(_) | Outcome::Failed(_) => 0,
+    })
+}
+
+/// The one-based column of the last panic, or zero when no location was available.
+pub fn location_column() -> u32 {
+    OUTCOME.with(|slot| match &*slot.borrow() {
+        Outcome::Panicked(PanicReport {
+            location: Some(location),
+            ..
+        }) => location.column,
+        Outcome::Returned | Outcome::Panicked(_) | Outcome::Failed(_) => 0,
     })
 }

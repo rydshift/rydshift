@@ -22,7 +22,11 @@ public final class BTreeSet<T> {
     ) throws(Panic) -> BTreeSet<T> where Ordered.Value == T, Comparing.Value == T, Comparing.Other == T {
         let values = try items.collectVec().elements
         let kept = try sortedDistinct(
-            values, { (left: T, right: T) throws(Panic) in try Ordered.Comparing.lt(left, right) },
+            values,
+            { (left: T, right: T) throws(Panic) in
+                try Ordered.Comparing.lt(
+                    left, right, at: StdLocations.current.collections.btreeSetFromIterLt)
+            },
             { (left: T, right: T) throws(Panic) in try Comparing.ne(left, right) }, layout,
             { (value: T) throws(Panic) in try drops.dropKey(value) })
         let set = new(ordered, drops)
@@ -66,7 +70,7 @@ public final class BTreeSet<T> {
         _ start: Bound<T>, _ end: Bound<T>, _ ordered: Ordered.Type, _ comparing: Comparing.Type
     ) throws(Panic) -> Listed<T>
     where Ordered.Value == T, Ordered.Other == T, Comparing.Value == T, Comparing.Other == T {
-        let pairs = try map.ranged(start, end, "BTreeSet", ordered, comparing)
+        let pairs = try map.ranged(start, end, .set, ordered, comparing)
         var values: [T] = []
         while let pair = try pairs.next() { values.append(pair.0) }
         return Listed(values, counted: false)

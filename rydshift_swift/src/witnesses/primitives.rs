@@ -37,9 +37,14 @@ impl SwiftCodegen<'_> {
             {
                 Some(runtime_type(runtime, Vec::new()).member(witnessed.name(), Vec::new()))
             }
-            Witnessed::PartialOrd | Witnessed::Ord if runtime == Runtime::Char => Some(
-                runtime_type(Runtime::Ordered, vec![self.swift_type(ty, Some(span))?]),
-            ),
+            // A `char`'s `Ord` is the runtime's, whose `clamp` is `char`'s own.
+            Witnessed::Ord if runtime == Runtime::Char => {
+                Some(runtime_type(runtime, Vec::new()).member(witnessed.name(), Vec::new()))
+            }
+            Witnessed::PartialOrd if runtime == Runtime::Char => Some(runtime_type(
+                Runtime::Ordered,
+                vec![self.swift_type(ty, Some(span))?],
+            )),
             Witnessed::PartialOrd | Witnessed::Ord => self.unsupported(
                 Some(span),
                 &format!("the standard library's `{}` of this type", witnessed.name()),

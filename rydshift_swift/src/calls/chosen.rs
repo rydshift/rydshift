@@ -7,14 +7,18 @@
 use rydshift_ir::call::{Call, Proof, ProofSource};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::std_sites::LibrarySite;
+use rydshift_ir::symbol::{CallerLocation, SpanId, StdPanicSite};
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
+use crate::body::locations::std_location;
 use crate::calls::proof_of;
 use crate::drops::drop_each;
 use crate::runtime::{Runtime, panic_type};
-use crate::swift::{Catch, Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
+use crate::swift::{
+    Argument, Catch, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
+};
 
 /// Which of the three a call is.
 #[derive(Clone, Copy)]
@@ -71,20 +75,30 @@ struct Defaulted<'held> {
     comparing: SwiftExpression,
     values: Vec<SwiftExpression>,
     span: SpanId,
+    caller: Option<CallerLocation>,
 }
 
 impl Defaulted<'_> {
-    /// `method` of the witness, asked of `left` and `right`.
+    /// `method` of the witness, asked of `left` and `right` at `site`, where Rust's default
+    /// calls it inside the library.
     fn compared(
         &self,
         method: &str,
+        site: LibrarySite,
         left: &SwiftExpression,
         right: &SwiftExpression,
     ) -> SwiftExpression {
         self.comparing
             .clone()
             .member(method)
-            .call(vec![left.clone(), right.clone()])
+            .call_with(vec![
+                Argument::unlabelled(left.clone()),
+                Argument::unlabelled(right.clone()),
+                Argument {
+                    label: Some("at".to_owned()),
+                    value: std_location(StdPanicSite::Library(site)),
+                },
+            ])
             .tried()
     }
 }
@@ -116,7 +130,22 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let witness = SwiftExpression::TypeName(self.module.witness_type(proof, span)?);
         let values = self.operands(arguments.iter(), out)?;
-        match self.ord_overrides(proof, choice.method()) {
+        let overrides = self.ord_overrides(proof, choice.method());
+        // Rust's untracked default owns its panic location. Calling the witness lets the
+        // runtime default ignore the handed caller while an integer's override consumes it.
+        if matches!(choice, Choice::Clamp) && overrides == Some(false) {
+            let mut handed = values;
+            let method = if self.module.has_glue(element, span)? {
+                handed.push(SwiftExpression::Metatype(
+                    self.module.drop_glue_type(element, span)?,
+                ));
+                choice.dropping()
+            } else {
+                choice.method()
+            };
+            return Some(witness.member(method).call(handed).tried());
+        }
+        match overrides {
             Some(true) => return Some(witness.member(choice.method()).call(values).tried()),
             Some(false) => {}
             // An impl generic code is handed chooses, handed what drops what it does not give back
@@ -145,9 +174,15 @@ impl<'ir> Lowering<'ir, '_> {
             comparing: witness.member("Comparing"),
             values: held,
             span,
+            caller: call.caller,
         };
         match choice {
-            Choice::Max | Choice::Min => self.defaulted_choice(choice, &defaulted, out),
+            Choice::Max => {
+                self.defaulted_choice(choice, LibrarySite::OrdMaxCompare, &defaulted, out)
+            }
+            Choice::Min => {
+                self.defaulted_choice(choice, LibrarySite::OrdMinCompare, &defaulted, out)
+            }
             Choice::Clamp => self.defaulted_clamp(&defaulted, out),
         }
     }
@@ -155,6 +190,9 @@ impl<'ir> Lowering<'ir, '_> {
     /// Whether the impl `proof` selects writes its own `method`: `None` where the impl is one
     /// generic code is handed, which may or may not.
     fn ord_overrides(&self, proof: &Proof, method: &str) -> Option<bool> {
+        if method == "clamp" && matches!(&proof.trait_ref.self_ty, Type::Int(_)) {
+            return Some(true);
+        }
         match &proof.source {
             ProofSource::Local(symbol) => {
                 let context = self.module.context;
@@ -217,6 +255,7 @@ impl<'ir> Lowering<'ir, '_> {
     fn defaulted_choice(
         &mut self,
         choice: Choice,
+        site: LibrarySite,
         defaulted: &Defaulted<'_>,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
@@ -227,7 +266,7 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let less = self.fresh("less");
         out.push(declared(&less, boolean()));
-        let compared = defaulted.compared("lt", other, value);
+        let compared = defaulted.compared("lt", site, other, value);
         let comparison =
             self.compared_holding(ty, &[other, value], vec![assigned(&less, compared)], span)?;
         out.push(comparison);
@@ -264,13 +303,19 @@ impl<'ir> Lowering<'ir, '_> {
         let below = self.fresh("below");
         let above = self.fresh("above");
         let ordered = self.fresh("ordered");
+        let Some(caller) = defaulted.caller else {
+            self.module
+                .error(span, "rydshift: `Ord::clamp` without its caller location");
+            return None;
+        };
+        let location = self.caller_location(caller, span)?;
         out.push(declared(&below, boolean()));
         out.push(declared(&above, boolean()));
         let body = vec![
             Statement::Let {
                 name: ordered.clone(),
                 ty: Some(boolean()),
-                value: Some(defaulted.compared("le", low, high)),
+                value: Some(defaulted.compared("le", LibrarySite::OrdClampBounds, low, high)),
             },
             Statement::If {
                 condition: SwiftExpression::Prefix {
@@ -281,14 +326,23 @@ impl<'ir> Lowering<'ir, '_> {
                     Runtime::Panics
                         .value()
                         .member("raise")
-                        .call(vec![SwiftExpression::Literal(Literal::String(
-                            "assertion failed: min <= max".to_owned(),
-                        ))])
+                        .call_with(vec![
+                            Argument::unlabelled(SwiftExpression::Literal(Literal::String(
+                                "assertion failed: min <= max".to_owned(),
+                            ))),
+                            Argument {
+                                label: Some("at".to_owned()),
+                                value: location,
+                            },
+                        ])
                         .tried(),
                 )],
                 otherwise: None,
             },
-            assigned(&below, defaulted.compared("lt", value, low)),
+            assigned(
+                &below,
+                defaulted.compared("lt", LibrarySite::OrdClampBelow, value, low),
+            ),
             Statement::If {
                 condition: SwiftExpression::name(&below),
                 then: vec![assigned(
@@ -297,7 +351,7 @@ impl<'ir> Lowering<'ir, '_> {
                 )],
                 otherwise: Some(vec![assigned(
                     &above,
-                    defaulted.compared("gt", value, high),
+                    defaulted.compared("gt", LibrarySite::OrdClampAbove, value, high),
                 )]),
             },
         ];

@@ -6,14 +6,16 @@ extension Integer {
         parsed(text.bytes, 10)
     }
 
-    /// An optional sign, then only digits of `radix`, which panics outside two to 36.
+    /// An optional sign, then only digits of `radix`, which panics outside two to 36, where
+    /// Rust's checks it inside the library.
     @inlinable
     public static func fromStrRadix(_ text: Str, _ radix: UInt32) throws(Panic)
         -> RustResult<T, ParseIntError>
     {
         if radix < 2 || radix > 36 {
             try Panics.raise(
-                "from_ascii_bytes_radix: radix must lie in the range `[2, 36]` - found \(radix)")
+                "from_ascii_bytes_radix: radix must lie in the range `[2, 36]` - found \(radix)",
+                at: IntegerPanicLocations.fromStrRadix(T.self))
         }
         return parsed(text.bytes, radix)
     }

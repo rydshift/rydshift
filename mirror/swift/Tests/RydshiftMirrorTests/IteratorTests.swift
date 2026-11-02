@@ -15,7 +15,7 @@ func hinted<Item>(_ iterator: Iter<Item>) throws -> [Swift.UInt?] {
     return [lower, upper]
 }
 
-@Test func adaptersHintAsRustsDo() throws {
+@Test(.stdLocations) func adaptersHintAsRustsDo() throws {
     let elements = Elements<Int32>([1, 2, 3, 4, 5], .coercible)
     #expect(try hinted(elements.chain(Elements([6], .coercible))) == [6, 6])
     #expect(try hinted(Elements<Int32>([1, 2, 3], .coercible).filter { (_: Int32) throws(Panic) in true }) == [0, 3])
@@ -28,7 +28,7 @@ func hinted<Item>(_ iterator: Iter<Item>) throws -> [Swift.UInt?] {
     #expect(try hinted(RustRange<UInt64>(0, UInt64.max)) == [Swift.UInt(UInt64.max), Swift.UInt(UInt64.max)])
 }
 
-@Test func aFlattenOfArraysCountsWhatItsSourceHolds() throws {
+@Test(.stdLocations) func aFlattenOfArraysCountsWhatItsSourceHolds() throws {
     let arrays = Elements<[Int32]>([[1, 2], [3, 4], [5, 6]], .coercible)
     let flattened = arrays.flatten({ (inner: [Int32]) throws(Panic) in Elements(inner, .positional) }, .fixed(2))
     #expect(try hinted(flattened) == [6, 6])
@@ -37,7 +37,7 @@ func hinted<Item>(_ iterator: Iter<Item>) throws -> [Swift.UInt?] {
     #expect(try taken(flattened) == [2, 3, 4, 5, 6])
 }
 
-@Test func rangesStepAsRustsDo() throws {
+@Test(.stdLocations) func rangesStepAsRustsDo() throws {
     let range = RustRange<Int8>(-128, 127)
     #expect(try range.nth(200) == 72)
     #expect(range.start == 73)
@@ -59,7 +59,7 @@ func hinted<Item>(_ iterator: Iter<Item>) throws -> [Swift.UInt?] {
     #expect(try taken(RustRange<Int32>(0, 5).rev()) == [4, 3, 2, 1, 0])
 }
 
-@Test func doubleEndedAdaptersAgreeWithRust() throws {
+@Test(.stdLocations) func doubleEndedAdaptersAgreeWithRust() throws {
     // `zip` from the back drops what the longer side holds past the shorter's end.
     let zipped = try Elements<Int32>([1, 2, 3, 4], .sequential).zip(Elements<Int32>([10, 20], .coercible))
     let last = try zipped.nextBack()
@@ -74,7 +74,7 @@ func hinted<Item>(_ iterator: Iter<Item>) throws -> [Swift.UInt?] {
     #expect(try taken(Chars(Str("aé€😀")).rev()) == ["😀", "€", "é", "a"])
 }
 
-@Test func peekableKeepsWhatItSaw() throws {
+@Test(.stdLocations) func peekableKeepsWhatItSaw() throws {
     let peekable = Elements<Int32>([1, 2, 3], .coercible).peekable()
     #expect(try peekable.peek() == 1)
     #expect(try hinted(peekable) == [3, 3])
@@ -86,7 +86,7 @@ func hinted<Item>(_ iterator: Iter<Item>) throws -> [Swift.UInt?] {
     #expect(try hinted(peekable) == [0, 0])
 }
 
-@Test func takeWhileAsksAgainOnceItsSourceEnds() throws {
+@Test(.stdLocations) func takeWhileAsksAgainOnceItsSourceEnds() throws {
     var calls = 0
     let source = FromFn<Int32> { () throws(Panic) in
         calls += 1
@@ -98,7 +98,7 @@ func hinted<Item>(_ iterator: Iter<Item>) throws -> [Swift.UInt?] {
     #expect(try taking.next() == 3)
 }
 
-@Test func consumersFindAsRustsDo() throws {
+@Test(.stdLocations) func consumersFindAsRustsDo() throws {
     #expect(try Elements<Int32>([3, 1, 3], .coercible).max(Ordered<Int32>.self) == 3)
     let keyed = Elements<(Int32, Int32)>([(1, 0), (2, 1), (1, 2)], .coercible)
     #expect(try keyed.maxByKey({ (pair: (Int32, Int32)) throws(Panic) in pair.0 }, Ordered<Int32>.self)?.1 == 1)
@@ -107,13 +107,13 @@ func hinted<Item>(_ iterator: Iter<Item>) throws -> [Swift.UInt?] {
     #expect(try Elements<Int32>([1, 2, 3], .coercible).rposition { (value: Int32) throws(Panic) in value < 3 } == 1)
     #expect(try Elements<Int32>([1, 2], .coercible).cmp(Elements<Int32>([1, 2, 0], .coercible), Ordered<Int32>.self) == .Less)
     #expect(try Elements<Int32>([1, 2], .coercible).eq(Elements<Int32>([1, 2], .coercible), Primitive<Int32>.self))
-    let sums: Int32? = try Elements<Int32?>([1, nil, 3], .coercible).foldSome(0, Integer<Int32>.add)
+    let sums: Int32? = try Elements<Int32?>([1, nil, 3], .coercible).foldSome(0, Integer<Int32>.sumAdd)
     #expect(sums == nil)
     #expect(try Elements<Int32>([Int32.max, 1], .coercible).fold(0, Integer<Int32>.wrappingAdd) == Int32.min)
     #expect(try Elements<Double>([], .coercible).fold(Floating<Double>.sumIdentity, Floating<Double>.add).sign == .minus)
 }
 
-@Test func collectStopsWhereRustsDoes() throws {
+@Test(.stdLocations) func collectStopsWhereRustsDoes() throws {
     var pulled = 0
     let source = Elements<Int32?>([1, nil, 3], .coercible).inspect { (_: Int32?) throws(Panic) in pulled += 1 }
     #expect(try source.collectOptionVec() == nil)
@@ -122,11 +122,11 @@ func hinted<Item>(_ iterator: Iter<Item>) throws -> [Swift.UInt?] {
     #expect(text.bytes == Array("hé".utf8))
 }
 
-@Test func stepByZeroPanics() throws {
+@Test(.stdLocations) func stepByZeroPanics() throws {
     #expect(throws: Panic.self) { try Elements<Int32>([1], .coercible).stepBy(0) }
 }
 
-@Test func lenOfAnInexactHintPanicsAsRustsDefaultDoes() throws {
+@Test(.stdLocations) func lenOfAnInexactHintPanicsAsRustsDefaultDoes() throws {
     let filtered = Elements<Int32>([1, 2], .coercible).filter { (_: Int32) throws(Panic) in true }
     do {
         _ = try filtered.len()
@@ -144,12 +144,12 @@ enum KeyOrder: PartialOrdWitness {
     typealias Value = Int32
     typealias Other = Int32
 
-    static func partialCmp(_ value: Int32, _ other: Int32) throws(Panic) -> Ordering? {
+    static func partialCmp(_ value: Int32, _ other: Int32, at location: Location) throws(Panic) -> Ordering? {
         logged.append("partial_cmp(\(value), \(other))")
         return Ordering.of(value, other)
     }
 
-    static func lt(_ value: Int32, _ other: Int32) throws(Panic) -> Swift.Bool {
+    static func lt(_ value: Int32, _ other: Int32, at location: Location) throws(Panic) -> Swift.Bool {
         logged.append("lt(\(value), \(other))")
         return value < other
     }
@@ -165,7 +165,7 @@ enum KeyTotal: OrdWitness {
     }
 }
 
-@Test func maxAndClampCompareAsOrdsDefaultsDo() throws {
+@Test(.stdLocations) func maxAndClampCompareAsOrdsDefaultsDo() throws {
     logged = []
     #expect(try Elements<Int32>([1, 2], .positional).max(KeyTotal.self) == 2)
     #expect(logged == ["lt(2, 1)"])
@@ -173,11 +173,11 @@ enum KeyTotal: OrdWitness {
     #expect(try Elements<Int32>([2, 1], .positional).min(KeyTotal.self) == 1)
     #expect(logged == ["lt(1, 2)"])
     logged = []
-    #expect(try KeyTotal.clamp(5, 1, 3) == 3)
+    #expect(try KeyTotal.clamp(5, 1, 3, at: testPanicLocation) == 3)
     #expect(logged == ["partial_cmp(1, 3)", "lt(5, 1)", "partial_cmp(5, 3)"])
 }
 
-@Test func zipReadsSidesByPositionAsRustsDoes() throws {
+@Test(.stdLocations) func zipReadsSidesByPositionAsRustsDoes() throws {
     var calls = 0
     let counting = { (value: Int32) throws(Panic) -> Int32 in
         calls += 1
@@ -193,7 +193,7 @@ enum KeyTotal: OrdWitness {
     #expect(calls == 3)
 }
 
-@Test func eqOfTrustedLengthsComparesNoneThatDiffer() throws {
+@Test(.stdLocations) func eqOfTrustedLengthsComparesNoneThatDiffer() throws {
     var calls = 0
     let counting = { (value: Int32) throws(Panic) -> Int32 in
         calls += 1
@@ -204,7 +204,7 @@ enum KeyTotal: OrdWitness {
     #expect(calls == 0)
 }
 
-@Test func repeatClonesOnlyWhatItGives() throws {
+@Test(.stdLocations) func repeatClonesOnlyWhatItGives() throws {
     var clones = 0
     let cloning = { (value: Int32) throws(Panic) -> Int32 in
         clones += 1
@@ -222,7 +222,7 @@ enum KeyTotal: OrdWitness {
     #expect(try Repeat<Int32>(7, cloning).take(3).rposition { (value: Int32) throws(Panic) in value == 7 } == 2)
 }
 
-@Test func statesAfterSteppingAreRusts() throws {
+@Test(.stdLocations) func statesAfterSteppingAreRusts() throws {
     let options = Elements<Int32?>([1, nil, 2], .coercible)
     let flattened = options.flatten({ (item: Int32?) throws(Panic) in Elements(optional: item) }, .atMostOne(fixed: nil))
     #expect(try hinted(flattened) == [0, 3])

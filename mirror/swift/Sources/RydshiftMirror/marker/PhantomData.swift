@@ -28,7 +28,7 @@ extension PhantomData {
     public enum Clone: CloneWitness {
         public typealias Value = PhantomData
 
-        public static func clone(_ value: PhantomData) throws(Panic) -> PhantomData { value }
+        public static func clone(_ value: PhantomData, at location: Location) throws(Panic) -> PhantomData { value }
     }
 
     public enum Copy: CopyWitness {
@@ -39,7 +39,7 @@ extension PhantomData {
         public typealias Value = PhantomData
         public typealias Other = PhantomData
 
-        public static func eq(_ value: PhantomData, _ other: PhantomData) throws(Panic) -> Swift.Bool { true }
+        public static func eq(_ value: PhantomData, _ other: PhantomData, at location: Location) throws(Panic) -> Swift.Bool { true }
     }
 
     /// Only `partial_cmp`, which is `Some(Equal)`; the other comparisons are Rust's defaults.
@@ -47,7 +47,7 @@ extension PhantomData {
         public typealias Value = PhantomData
         public typealias Other = PhantomData
 
-        public static func partialCmp(_ value: PhantomData, _ other: PhantomData) throws(Panic) -> Ordering? {
+        public static func partialCmp(_ value: PhantomData, _ other: PhantomData, at location: Location) throws(Panic) -> Ordering? {
             .Equal
         }
     }

@@ -24,7 +24,7 @@ public struct IslandWriter {
     /// The length of a text or a sequence, which goes before it.
     mutating func length(_ count: Swift.Int) throws(Panic) {
         guard let length = UInt32(exactly: count) else {
-            try Panics.raise("a length of \(count) is too long to cross to an island")
+            fatalError("rydshift: a length of \(count) is too long to cross to an island")
         }
         number(length)
     }

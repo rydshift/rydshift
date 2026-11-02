@@ -1,13 +1,13 @@
 // The methods of `Option<T>`, which Swift holds as `T?`. `map` is Swift's own, which Rust's is.
 
 extension Optional {
-    public func unwrap() throws(Panic) -> Wrapped {
-        guard let payload = self else { try Panics.raise("called `Option::unwrap()` on a `None` value") }
+    public func unwrap(at location: Location) throws(Panic) -> Wrapped {
+        guard let payload = self else { try Panics.raise("called `Option::unwrap()` on a `None` value", at: location) }
         return payload
     }
 
-    public func expect(_ message: Str) throws(Panic) -> Wrapped {
-        guard let payload = self else { try Panics.raise(displayed: message) }
+    public func expect(_ message: Str, at location: Location) throws(Panic) -> Wrapped {
+        guard let payload = self else { try Panics.raise(displayed: message, at: location) }
         return payload
     }
 
@@ -118,7 +118,7 @@ extension Optional {
     public func cloned<Cloning: CloneWitness>(_ cloning: Cloning.Type) throws(Panic) -> Wrapped?
     where Cloning.Value == Wrapped {
         guard let payload = self else { return nil }
-        return try Cloning.clone(payload)
+        return try Cloning.clone(payload, at: StdLocations.current.library.optionClonedValue)
     }
 }
 

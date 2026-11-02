@@ -42,7 +42,7 @@ private enum CountingDown: IteratorImplWitness {
     }
 }
 
-@Test func anAdapterDropsTheClosureItHoldsAfterWhatItAdapts() throws {
+@Test(.stdLocations) func anAdapterDropsTheClosureItHoldsAfterWhatItAdapts() throws {
     let drops = OwnedDrops()
     let doubling = drops.doubling()
     let mapped = Elements<Int32>([1, 2, 3], .sequential).dropping(drops.item)
@@ -54,7 +54,7 @@ private enum CountingDown: IteratorImplWitness {
     #expect(drops.log == ["item 2", "item 3", "closure"])
 }
 
-@Test func aFlatMapDropsItsClosureBeforeItsInnerIterators() throws {
+@Test(.stdLocations) func aFlatMapDropsItsClosureBeforeItsInnerIterators() throws {
     let drops = OwnedDrops()
     let doubling = drops.doubling()
     let flattened = Elements<Int32>([1, 2], .sequential).flatMap(
@@ -70,7 +70,7 @@ private enum CountingDown: IteratorImplWitness {
     #expect(drops.log == ["closure", "inner at 1"])
 }
 
-@Test func aFlatteningDropsEachInnerIteratorOnceItEnds() throws {
+@Test(.stdLocations) func aFlatteningDropsEachInnerIteratorOnceItEnds() throws {
     let drops = OwnedDrops()
     let flattened = Elements<Int32>([1, 2], .sequential).flatten(
         { (count: Int32) throws(Panic) -> Iter<Int32> in
@@ -94,7 +94,7 @@ private enum CountingDown: IteratorImplWitness {
     #expect(CountingDown.taken == [0, 0])
 }
 
-@Test func aScanIsClonedWithTheStateItHolds() throws {
+@Test(.stdLocations) func aScanIsClonedWithTheStateItHolds() throws {
     let scanned = Elements<Int32>([1, 2, 3, 4], .positional).scan(Int32(0)) {
         (total: MutRef<Int32>, value: Int32) throws(Panic) -> Int32? in
         total.value += value
@@ -103,29 +103,29 @@ private enum CountingDown: IteratorImplWitness {
     #expect(try scanned.next() == 1)
     #expect(try scanned.next() == 3)
     let copy = try ScanIter<Int32, Int32, Int32>.Clone<IterClone<Int32, Elements<Int32>.Clone>, Copied<Int32>>
-        .clone(scanned)
+        .clone(scanned, at: testPanicLocation)
     #expect(try scanned.collectVec().elements == [6, 10])
     #expect(try copy.collectVec().elements == [6, 10])
 }
 
-@Test func anIteratorOfTheProgramsIsClonedByItsOwnImpl() throws {
+@Test(.stdLocations) func anIteratorOfTheProgramsIsClonedByItsOwnImpl() throws {
     let held: Iter<Int32> = RydshiftMirror.Stepped<CountingDown>(3)
     #expect(try held.next() == 2)
-    let copy = try SteppedClone<Int32, Copied<Int32>>.clone(held)
+    let copy = try SteppedClone<Int32, Copied<Int32>>.clone(held, at: testPanicLocation)
     #expect(try held.collectVec().elements == [1, 0])
     #expect(try copy.collectVec().elements == [1, 0])
     let drops = OwnedDrops()
     let owned: Iter<Int32> = RydshiftMirror.SteppedOwning<CountingDown>(2) { (left: Int32) throws(Panic) in
         drops.log.append("countdown at \(left)")
     }
-    let ownedCopy = try SteppedClone<Int32, Copied<Int32>>.clone(owned)
+    let ownedCopy = try SteppedClone<Int32, Copied<Int32>>.clone(owned, at: testPanicLocation)
     #expect(try ownedCopy.next() == 1)
     try ownedCopy.drop()
     try owned.drop()
     #expect(drops.log == ["countdown at 1", "countdown at 2"])
 }
 
-@Test func aChoiceByKeyDropsEachPairKeyFirst() throws {
+@Test(.stdLocations) func aChoiceByKeyDropsEachPairKeyFirst() throws {
     let drops = OwnedDrops()
     let largest = try Elements<Int32>([10, 11, 12, 13], .sequential).dropping(drops.item)
         .maxByKey({ (item: Int32) throws(Panic) in item % 3 }, Ordered<Int32>.self, drops.key)
@@ -135,7 +135,7 @@ private enum CountingDown: IteratorImplWitness {
     let failed = panicMessage { () throws(Panic) in
         _ = try Elements<Int32>([20, 21, 22], .sequential).dropping(drops.item)
             .minByKey({ (item: Int32) throws(Panic) in
-                if item == 22 { try Panics.raise("keyed 22") }
+                if item == 22 { try Panics.raise("keyed 22", at: testPanicLocation) }
                 return item
             }, Ordered<Int32>.self, drops.key)
     }
@@ -143,7 +143,7 @@ private enum CountingDown: IteratorImplWitness {
     #expect(drops.log == ["key 21", "item 21", "item 22", "key 20", "item 20"])
 }
 
-@Test func aSortByKeyDropsBothKeysOfEachComparison() throws {
+@Test(.stdLocations) func aSortByKeyDropsBothKeysOfEachComparison() throws {
     let layout = SortLayout(size: 4, copy: true, freeze: true)
     var values: [Int32] = [2, 1]
     var dropped: [Int32] = []
@@ -153,7 +153,7 @@ private enum CountingDown: IteratorImplWitness {
     #expect(dropped == [2, 1])
 }
 
-@Test func aCachedSortDropsItsClosureOnceItsKeysAreMade() throws {
+@Test(.stdLocations) func aCachedSortDropsItsClosureOnceItsKeysAreMade() throws {
     let narrow = SortLayout(size: 8, copy: false, freeze: true)
     let wide = SortLayout(size: 16, copy: false, freeze: true)
     var values: [Int32] = [3, 1, 2]
@@ -165,7 +165,7 @@ private enum CountingDown: IteratorImplWitness {
     #expect(log == ["closure", "key 1", "key 2", "key 3"])
 }
 
-@Test func aGatheringIntoAnOptionDropsWhatItBuiltAtANone() throws {
+@Test(.stdLocations) func aGatheringIntoAnOptionDropsWhatItBuiltAtANone() throws {
     var abandoned: [Int32] = []
     let gathered = try Elements<Int32?>([1, nil, 3], .sequential).collectOption(
         { (payloads: Iter<Int32>) throws(Panic) in try payloads.collectVec() },
@@ -177,7 +177,7 @@ private enum CountingDown: IteratorImplWitness {
     #expect(whole?.elements == [1, 2])
 }
 
-@Test func whatAHashTableGivesUpItDropsAsItDrops() throws {
+@Test(.stdLocations) func whatAHashTableGivesUpItDropsAsItDrops() throws {
     let drops = OwnedDrops()
     let listed = Listed<Int32>([5, 6, 7]).dropping(drops.item)
     #expect(try listed.next() == 5)

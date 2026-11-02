@@ -44,9 +44,10 @@ fail::swiftui_opaque_unnameable
 fail::swiftui_requirements
 fail::swiftui_view_with_cell
 fail::swiftui_view_with_drop
-fail::track_caller_async
-fail::track_caller_closure
-fail::track_caller_impl
+fail::track_caller_closure_escapes
+fail::track_caller_dependency_trait
+fail::track_caller_untracked_requirement
+fail::track_caller_value_unlocated
 fail::trait_object_limits
 fail::translation_config_crate
 fail::type_error
@@ -185,6 +186,7 @@ fixtures::iterator_protocol
 fixtures::iterator_steps
 fixtures::iterators
 fixtures::library_api
+fixtures::locations
 fixtures::loop_drops
 fixtures::match_expressions
 fixtures::mathematical_operations

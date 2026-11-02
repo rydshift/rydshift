@@ -20,6 +20,14 @@ fn bridge(function: &str, arguments: Vec<Argument>) -> Expression {
         .call_with(arguments)
 }
 
+/// The `at:` a check that panics is handed.
+fn located(location: &Expression) -> Argument {
+    Argument {
+        label: Some("at".to_owned()),
+        value: location.clone(),
+    }
+}
+
 fn unlabelled(values: Vec<Expression>) -> Vec<Argument> {
     values.into_iter().map(Argument::unlabelled).collect()
 }
@@ -42,6 +50,15 @@ fn tuple_parts(ty: &Type) -> Option<&[Type]> {
     }
 }
 
+/// Where Rust hands a value to the platform, which says where one the platform cannot hold
+/// fails: in a binding's call, which panics at the call's location, or as what Rust gives back to
+/// the platform calling into it, where no Rust frame is left and the process ends.
+#[derive(Clone, Copy)]
+pub(super) enum Handing<'location> {
+    Call(&'location Expression),
+    Entry,
+}
+
 /// CoreGraphics' `CGFloat`, which its frameworks measure in.
 fn measure() -> SwiftType {
     SwiftType::named("CoreFoundation", &["CGFloat"])
@@ -54,13 +71,24 @@ impl<'ir> Lowering<'ir, '_> {
         conversion: &Conversion,
         value: Expression,
         ty: &Type,
+        handing: Handing<'_>,
         span: SpanId,
     ) -> Option<Expression> {
         Some(match conversion {
             Conversion::Same | Conversion::Unit => value,
-            Conversion::Count => {
-                Expression::Try(Box::new(bridge("platformCount", unlabelled(vec![value]))))
-            }
+            Conversion::Count => match handing {
+                Handing::Call(location) => Expression::Try(Box::new(bridge(
+                    "platformCount",
+                    vec![Argument::unlabelled(value), located(location)],
+                ))),
+                Handing::Entry => bridge(
+                    "platformCount",
+                    vec![Argument {
+                        label: Some("entering".to_owned()),
+                        value,
+                    }],
+                ),
+            },
             Conversion::Text => bridge("platformText", unlabelled(vec![value])),
             Conversion::Measure => Expression::TypeName(measure()).call(vec![value]),
             Conversion::Data => bridge("platformData", unlabelled(vec![value])),
@@ -69,12 +97,13 @@ impl<'ir> Lowering<'ir, '_> {
                 if matches!(**inner, Conversion::Same) {
                     return Some(value);
                 }
-                let closure = self.converting(inner, held, Direction::ToPlatform, span)?;
+                let closure = self.converting(inner, held, Direction::ToPlatform(handing), span)?;
                 Expression::Try(Box::new(value.member("map").call(vec![closure])))
             }
             Conversion::Sequence(inner) => {
                 let element = held(ty)?;
-                let closure = self.converting(inner, element, Direction::ToPlatform, span)?;
+                let closure =
+                    self.converting(inner, element, Direction::ToPlatform(handing), span)?;
                 Expression::Try(Box::new(bridge(
                     "platformArray",
                     unlabelled(vec![value, closure]),
@@ -91,18 +120,28 @@ impl<'ir> Lowering<'ir, '_> {
                         label: Some("rawValue".to_owned()),
                         value: value.member(&field),
                     }]);
-                match kind {
-                    RawKind::Options => made,
-                    RawKind::Enumeration => Expression::Try(Box::new(bridge(
+                let of = Argument {
+                    label: Some("of".to_owned()),
+                    value: Expression::Literal(Literal::String(platform.written())),
+                };
+                match (kind, handing) {
+                    (RawKind::Options, _) => made,
+                    (RawKind::Enumeration, Handing::Call(location)) => {
+                        Expression::Try(Box::new(bridge(
+                            "raw",
+                            vec![Argument::unlabelled(made), of, located(location)],
+                        )))
+                    }
+                    (RawKind::Enumeration, Handing::Entry) => bridge(
                         "raw",
                         vec![
-                            Argument::unlabelled(made),
                             Argument {
-                                label: Some("of".to_owned()),
-                                value: Expression::Literal(Literal::String(platform.written())),
+                                label: Some("entering".to_owned()),
+                                value: made,
                             },
+                            of,
                         ],
-                    ))),
+                    ),
                 }
             }
             Conversion::Cases {
@@ -131,7 +170,13 @@ impl<'ir> Lowering<'ir, '_> {
                     let read = value.clone().member(&field_name(field, member.field));
                     arguments.push(Argument {
                         label: Some(member.name.clone()),
-                        value: self.platform_value(&member.conversion, read, &field.ty, span)?,
+                        value: self.platform_value(
+                            &member.conversion,
+                            read,
+                            &field.ty,
+                            handing,
+                            span,
+                        )?,
                     });
                 }
                 Expression::TypeName(self.module.framework_type(platform, Some(span))?)
@@ -141,7 +186,7 @@ impl<'ir> Lowering<'ir, '_> {
                 let mut handed = Vec::new();
                 for (index, (part, part_type)) in parts.iter().zip(tuple_parts(ty)?).enumerate() {
                     let read = value.clone().member(&index.to_string());
-                    handed.push(self.platform_value(part, read, part_type, span)?);
+                    handed.push(self.platform_value(part, read, part_type, handing, span)?);
                 }
                 Expression::Tuple(handed)
             }
@@ -171,9 +216,7 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<Expression> {
         Some(match conversion {
             Conversion::Same | Conversion::Unit => value,
-            Conversion::Count => {
-                Expression::Try(Box::new(bridge("rustCount", unlabelled(vec![value]))))
-            }
+            Conversion::Count => bridge("rustCount", unlabelled(vec![value])),
             Conversion::Text => bridge("rustText", unlabelled(vec![value])),
             Conversion::Measure => {
                 Expression::TypeName(SwiftType::named("Swift", &["Double"])).call(vec![value])
@@ -236,7 +279,6 @@ impl<'ir> Lowering<'ir, '_> {
                         },
                     ],
                 )
-                .tried()
             }
             Conversion::Record { adt, members, .. } => {
                 let fields = self.record_fields(*adt, span)?;
@@ -353,7 +395,7 @@ impl<'ir> Lowering<'ir, '_> {
         &mut self,
         conversion: &Conversion,
         ty: &Type,
-        direction: Direction,
+        direction: Direction<'_>,
         span: SpanId,
     ) -> Option<Expression> {
         let rust = self.ty(ty.peel_references(), span)?;
@@ -361,10 +403,10 @@ impl<'ir> Lowering<'ir, '_> {
         let name = self.fresh("held");
         let held = Expression::Name(name.clone());
         let (from, to, converted) = match direction {
-            Direction::ToPlatform => (
+            Direction::ToPlatform(handing) => (
                 rust,
                 platform,
-                self.platform_value(conversion, held, ty, span)?,
+                self.platform_value(conversion, held, ty, handing, span)?,
             ),
             Direction::FromPlatform => {
                 (platform, rust, self.rust_value(conversion, held, ty, span)?)
@@ -417,7 +459,7 @@ pub(super) fn callback_signature(ty: &Type) -> Option<(&[Type], &Type)> {
 
 /// Which way a value crosses.
 #[derive(Clone, Copy)]
-enum Direction {
-    ToPlatform,
+enum Direction<'location> {
+    ToPlatform(Handing<'location>),
     FromPlatform,
 }

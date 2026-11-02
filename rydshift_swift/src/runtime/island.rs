@@ -5,10 +5,14 @@ use rydshift_ir::island::home::Scalar;
 
 /// The label of each support entry `IslandEntries` is made of, in the order the island's
 /// support declares them (`rydshift_ir`'s `shim.rs`).
-pub(crate) const ENTRY_LABELS: [&str; 8] = [
+pub(crate) const ENTRY_LABELS: [&str; 12] = [
     "outcome",
     "message",
     "messageLength",
+    "locationFile",
+    "locationFileLength",
+    "locationLine",
+    "locationColumn",
     "input",
     "output",
     "outputLength",

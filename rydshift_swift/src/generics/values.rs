@@ -136,6 +136,9 @@ impl<'ir> Lowering<'ir, '_> {
             &call.proofs,
             span,
         )?);
+        if let Some(caller) = call.caller {
+            values.push(self.caller_location(caller, span)?);
+        }
         let output = substituted(&function.output, &params, &call.type_arguments);
         body.push(Statement::Return(Some(callee.call(values).tried())));
         Some(SwiftExpression::Closure {
@@ -166,6 +169,12 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
+        if declared.caller.handed() {
+            return self.module.unsupported(
+                Some(span),
+                "a `#[track_caller]` method of a trait as a value",
+            );
+        }
         let trait_item = match proof.trait_ref.trait_id {
             TraitId::User(symbol) => self.module.context.index.trait_item(symbol),
             TraitId::Std(_) => None,

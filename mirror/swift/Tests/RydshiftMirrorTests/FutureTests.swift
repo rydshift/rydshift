@@ -29,7 +29,7 @@ final class Stepped {
     }
 }
 
-@Test func aFutureStepsItsBodyOncePerPoll() throws {
+@Test(.stdLocations) func aFutureStepsItsBodyOncePerPoll() throws {
     let stepped = Stepped()
     let future = stepped.future()
     #expect(stepped.events.isEmpty)
@@ -47,13 +47,13 @@ final class Stepped {
     #expect(stepped.events == ["started", "resumed"])
 }
 
-@Test func aFutureDroppedUnstartedDropsWhatItTook() throws {
+@Test(.stdLocations) func aFutureDroppedUnstartedDropsWhatItTook() throws {
     let stepped = Stepped()
     try stepped.future().drop()
     #expect(stepped.events == ["dropped unstarted"])
 }
 
-@Test func aFutureDroppedSuspendedUnwindsFromWhereItStopped() throws {
+@Test(.stdLocations) func aFutureDroppedSuspendedUnwindsFromWhereItStopped() throws {
     let stepped = Stepped()
     let future = stepped.future()
     #expect(try future.poll(Context(fromWaker: Waker.noop)).isPending)
@@ -63,22 +63,22 @@ final class Stepped {
     #expect(stepped.events == ["started", "unwound at 1"])
 }
 
-@Test func aDestructorThatPanicsAsAFutureDropsPanicsOutOfTheDrop() throws {
+@Test(.stdLocations) func aDestructorThatPanicsAsAFutureDropsPanicsOutOfTheDrop() throws {
     let future = Future<Int32> { (resumed: Resumption) throws(Panic) -> Poll<Int32> in
         guard case .dropped = resumed else { return .pending }
-        throw Panics.unwound(Panic.droppedFuture) { () throws(Panic) in throw Panic("destructor") }
+        throw Panics.unwound(Panic.droppedFuture) { () throws(Panic) in throw Panic("destructor", at: testPanicLocation) }
     }
     #expect(try future.poll(Context(fromWaker: Waker.noop)).isPending)
     #expect(throws: Panic.self) { try future.drop() }
 }
 
-@Test func aReadyFutureGivesItsValueOnce() throws {
+@Test(.stdLocations) func aReadyFutureGivesItsValueOnce() throws {
     let ready = Future.ready(Int32(3))
     #expect(try ready.poll(Context(fromWaker: Waker.noop)).readyValue == 3)
     #expect(throws: Panic.self) { try ready.poll(Context(fromWaker: Waker.noop)) }
 }
 
-@Test func aWakerWakesWhoeverPollsItsTask() {
+@Test(.stdLocations) func aWakerWakesWhoeverPollsItsTask() {
     final class Woken: Sendable {
         let count = Atomic<Int>(0)
     }
@@ -99,7 +99,7 @@ final class Owning {
             self.events.append("started")
             step = { (resumed: Resumption) throws(Panic) -> StepEnd<Int32> in
                 guard case .polled = resumed else { throw Panic.droppedFuture }
-                if panics { throw Panic("body") }
+                if panics { throw Panic("body", at: testPanicLocation) }
                 return .ready(1)
             }
             return .pending
@@ -110,7 +110,7 @@ final class Owning {
     }
 }
 
-@Test func whatAnAsyncBodyTookIsDroppedOnceItEnds() throws {
+@Test(.stdLocations) func whatAnAsyncBodyTookIsDroppedOnceItEnds() throws {
     let context = Context(fromWaker: Waker.noop)
     let ended = Owning()
     let future = ended.future(panics: false)
@@ -147,7 +147,7 @@ enum Counting: FutureWitness {
     }
 }
 
-@Test func aPolledValueIsDroppedOnceItIsReady() throws {
+@Test(.stdLocations) func aPolledValueIsDroppedOnceItIsReady() throws {
     var dropped: [Int32] = []
     let future = Future.polling(Counting.self, 0, dropping: { (value: Int32) throws(Panic) in dropped.append(value) })
     let context = Context(fromWaker: Waker.noop)
@@ -159,7 +159,7 @@ enum Counting: FutureWitness {
     #expect(dropped == [2])
 }
 
-@Test func aPolledValueIsDroppedWithItsFuture() throws {
+@Test(.stdLocations) func aPolledValueIsDroppedWithItsFuture() throws {
     var dropped: [Int32] = []
     let started = Future.polling(Counting.self, 0, dropping: { (value: Int32) throws(Panic) in dropped.append(value) })
     #expect(try started.poll(Context(fromWaker: Waker.noop)).isPending)

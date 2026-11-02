@@ -25,9 +25,11 @@ extension Poll {
     public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == T {
         public typealias Value = Poll<T>
 
-        public static func clone(_ value: Poll<T>) throws(Panic) -> Poll<T> {
+        public static func clone(_ value: Poll<T>, at location: Location) throws(Panic) -> Poll<T> {
             switch value {
-            case .ready(let held): return .ready(try Held.clone(held))
+            case .ready(let held):
+                return .ready(try Held.clone(
+                    held, at: StdLocations.current.library.pollCloneReady))
             case .pending: return .pending
             }
         }
@@ -42,10 +44,10 @@ extension Poll {
         public typealias Value = Poll<T>
         public typealias Other = Poll<Held.Other>
 
-        public static func eq(_ value: Poll<T>, _ other: Poll<Held.Other>) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: Poll<T>, _ other: Poll<Held.Other>, at location: Location) throws(Panic) -> Swift.Bool {
             guard value.discriminant == other.discriminant else { return false }
             guard case .ready(let held) = value, case .ready(let compared) = other else { return true }
-            return try Held.eq(held, compared)
+            return try Held.eq(held, compared, at: StdLocations.current.library.pollEqReady)
         }
     }
 
@@ -54,11 +56,12 @@ extension Poll {
         public typealias Value = Poll<T>
         public typealias Other = Poll<Held.Other>
 
-        public static func partialCmp(_ value: Poll<T>, _ other: Poll<Held.Other>) throws(Panic) -> Ordering? {
+        public static func partialCmp(_ value: Poll<T>, _ other: Poll<Held.Other>, at location: Location) throws(Panic) -> Ordering? {
             guard case .ready(let held) = value, case .ready(let compared) = other else {
                 return Ordering.of(value.discriminant, other.discriminant)
             }
-            return try Held.partialCmp(held, compared)
+            return try Held.partialCmp(
+                held, compared, at: StdLocations.current.library.pollPartialCmpReady)
         }
     }
 

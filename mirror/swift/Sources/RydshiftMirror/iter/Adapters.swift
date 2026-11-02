@@ -4,18 +4,38 @@
 public final class MapIter<Source, Item>: Iter<Item> {
     let source: Iter<Source>
     let mapper: (Source) throws(Panic) -> Item
+    let trackedMapper: ((Source, Location) throws(Panic) -> Item)?
     let remaking: Owning<Source, Item>?
 
     init(_ source: Iter<Source>, _ mapper: @escaping (Source) throws(Panic) -> Item) {
         self.source = source
         self.mapper = mapper
+        trackedMapper = nil
+        remaking = nil
+    }
+
+    init(
+        _ source: Iter<Source>,
+        tracked mapper: @escaping (Source, Location) throws(Panic) -> Item
+    ) {
+        self.source = source
+        self.mapper = { (value: Source) throws(Panic) in
+            try mapper(value, StdLocations.current.iterators.clonedOptionClone)
+        }
+        trackedMapper = mapper
         remaking = nil
     }
 
     init(_ source: Iter<Source>, _ remaking: Owning<Source, Item>) {
         self.source = source
         mapper = { (value: Source) throws(Panic) in try remaking.call(value) }
+        trackedMapper = nil
         self.remaking = remaking
+    }
+
+    func mapped(_ value: Source, at location: Location) throws(Panic) -> Item {
+        if let trackedMapper { return try trackedMapper(value, location) }
+        return try mapper(value)
     }
 
     /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
@@ -27,25 +47,29 @@ public final class MapIter<Source, Item>: Iter<Item> {
 
     override public func next() throws(Panic) -> Item? {
         guard let value = try source.next() else { return nil }
-        return try mapper(value)
+        return try mapped(value, at: StdLocations.current.iterators.clonedOptionClone)
     }
 
     override public func nextBack() throws(Panic) -> Item? {
         guard let value = try source.nextBack() else { return nil }
-        return try mapper(value)
+        return try mapped(value, at: StdLocations.current.iterators.clonedOptionClone)
     }
 
     override public func sizeHint() throws(Panic) -> SizeHint { try source.sizeHint() }
     override public func len() throws(Panic) -> Swift.UInt { try source.len() }
     override public var trustedLen: Swift.Bool { source.trustedLen }
     override public var access: Access { source.access }
-    override public func item(at index: Swift.UInt) throws(Panic) -> Item { try mapper(try source.item(at: index)) }
+    override public func item(at index: Swift.UInt) throws(Panic) -> Item {
+        try mapped(
+            try source.item(at: index), at: StdLocations.current.iterators.clonedItemClone)
+    }
 
     override public func fold<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         try source.fold(initial) { (accumulated: Accumulated, value: Source) throws(Panic) in
-            try folder(accumulated, try mapper(value))
+            try folder(accumulated, try mapped(
+                value, at: StdLocations.current.iterators.clonedFoldClone))
         }
     }
 
@@ -53,7 +77,8 @@ public final class MapIter<Source, Item>: Iter<Item> {
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
         try source.rfold(initial) { (accumulated: Accumulated, value: Source) throws(Panic) in
-            try folder(accumulated, try mapper(value))
+            try folder(accumulated, try mapped(
+                value, at: StdLocations.current.iterators.clonedRfoldClone))
         }
     }
 
@@ -61,7 +86,8 @@ public final class MapIter<Source, Item>: Iter<Item> {
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         try source.tryFold(initial) { (accumulated: Accumulated, value: Source) throws(Panic) in
-            try folder(accumulated, try mapper(value))
+            try folder(accumulated, try mapped(
+                value, at: StdLocations.current.iterators.clonedTryFoldClone))
         }
     }
 
@@ -69,7 +95,8 @@ public final class MapIter<Source, Item>: Iter<Item> {
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         try source.tryRfold(initial) { (accumulated: Accumulated, value: Source) throws(Panic) in
-            try folder(accumulated, try mapper(value))
+            try folder(accumulated, try mapped(
+                value, at: StdLocations.current.iterators.clonedTryFoldClone))
         }
     }
 }
@@ -103,11 +130,13 @@ public final class FilterIter<Item>: Iter<Item> {
     override public func nextBack() throws(Panic) -> Item? { try source.rfind(predicate) }
     override public func sizeHint() throws(Panic) -> SizeHint { (0, try source.sizeHint().1) }
 
-    /// As Rust's: a sum of whether each item passes.
+    /// As Rust's: a sum of whether each item passes, which overflows where a sum of `usize` does.
     override public func count() throws(Panic) -> Swift.UInt {
         try source.fold(0) { (counted: Swift.UInt, item: Item) throws(Panic) in
             try discarding(item) { () throws(Panic) in
-                try Integer<Swift.UInt>.add(counted, try predicate(item) ? 1 : 0)
+                try Integer<Swift.UInt>.add(
+                    counted, try predicate(item) ? 1 : 0,
+                    at: StdLocations.current.iterators.integerSumUsizeOverflow)
             }
         }
     }

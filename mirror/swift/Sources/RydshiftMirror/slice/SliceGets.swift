@@ -44,10 +44,10 @@ extension Slices {
     }
 
     /// `split_at`: the elements before `middle`, and those from it.
-    public static func splitAt(_ slice: ArraySlice<T>, _ middle: Swift.UInt) throws(Panic)
+    public static func splitAt(_ slice: ArraySlice<T>, _ middle: Swift.UInt, at location: Location) throws(Panic)
         -> (ArraySlice<T>, ArraySlice<T>)
     {
-        guard middle <= Swift.UInt(slice.count) else { try Panics.raise("mid > len") }
+        guard middle <= Swift.UInt(slice.count) else { try Panics.raise("mid > len", at: location) }
         let split = Swift.Int(middle)
         return (part(slice, 0..<split), part(slice, split..<slice.count))
     }

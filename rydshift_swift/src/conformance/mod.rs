@@ -31,7 +31,7 @@ fn description() -> Description {
             extension: EXTENSION.to_owned(),
             reserved: RESERVED.map(str::to_owned).to_vec(),
         },
-        locations: PanicLocations::Omitted,
+        locations: PanicLocations::Reported,
         panic_header: "\nthread 'main' panicked:\n".to_owned(),
         entries: EntryNames::Snake,
         strategies: ["ios", "maccatalyst"]

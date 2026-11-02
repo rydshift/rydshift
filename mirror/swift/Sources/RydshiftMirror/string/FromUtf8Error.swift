@@ -44,7 +44,7 @@ public struct FromUtf8Error {
     public enum Clone: CloneWitness {
         public typealias Value = FromUtf8Error
 
-        public static func clone(_ value: FromUtf8Error) throws(Panic) -> FromUtf8Error {
+        public static func clone(_ value: FromUtf8Error, at location: Location) throws(Panic) -> FromUtf8Error {
             FromUtf8Error(bytes: Vec(elements: value.bytes.elements), error: value.error)
         }
     }
@@ -54,7 +54,7 @@ public struct FromUtf8Error {
         public typealias Value = FromUtf8Error
         public typealias Other = FromUtf8Error
 
-        public static func eq(_ value: FromUtf8Error, _ other: FromUtf8Error) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: FromUtf8Error, _ other: FromUtf8Error, at location: Location) throws(Panic) -> Swift.Bool {
             value.bytes.elements == other.bytes.elements && value.error == other.error
         }
     }

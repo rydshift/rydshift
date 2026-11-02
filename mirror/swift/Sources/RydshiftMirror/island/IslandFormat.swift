@@ -18,7 +18,7 @@ extension Island {
                 writer.number(Island.debugHex(value.debugHex))
             },
             decode: { (reader: inout IslandReader) throws(Panic) -> Formatter in
-                try Panics.raise("a formatter lent to an island does not come back from it")
+                fatalError("rydshift: a formatter lent to an island does not come back from it")
             })
     }
 
@@ -28,7 +28,7 @@ extension Island {
         // The island formatted into text of its own, which never fails, and gave its result for
         // that; a sink of the program's that refuses the text has no result left to give it.
         if case .err = try formatter.written(text.bytes) {
-            try Panics.raise("a formatter lent to an island refused the text the island wrote")
+            fatalError("rydshift: a formatter lent to an island refused the text the island wrote")
         }
     }
 
@@ -60,7 +60,7 @@ extension Island {
     static func counted(_ count: Swift.Int?) throws(Panic) -> UInt16? {
         guard let count else { return nil }
         guard let counted = UInt16(exactly: count) else {
-            try Panics.raise("a width or a precision of \(count) is more than a formatter can be told")
+            fatalError("rydshift: a width or a precision of \(count) is more than a formatter can be told")
         }
         return counted
     }

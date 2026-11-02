@@ -2,6 +2,7 @@
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::GenericParamId;
+use rydshift_ir::item::{CallerKind, RequirementCaller};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{AssociatedTypeId, TraitObject, Type};
@@ -9,6 +10,7 @@ use rydshift_ir::types::{AssociatedTypeId, TraitObject, Type};
 use super::WITNESS;
 use super::shape::{Formatted, Inherited, ObjectMethod, ObjectShape, Receiver, fixing};
 use crate::SwiftCodegen;
+use crate::body::locations::CALLER;
 use crate::drops::glues::{VALUE, drops_self};
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::{
@@ -73,6 +75,10 @@ impl<'ir> SwiftCodegen<'ir> {
         let mut params = Vec::new();
         for ty in method.method.params.iter().skip(1) {
             params.push(self.swift_type(&fixing(ty, symbol, fixed), span)?);
+        }
+        // A trait object hands the location only where the trait declares the method tracked.
+        if method.method.caller == RequirementCaller::Tracked {
+            params.push(Runtime::Location.ty(Vec::new()));
         }
         let output = self.swift_type(&fixing(&method.method.output, symbol, fixed), span)?;
         Some(Signature { params, output })
@@ -208,7 +214,12 @@ impl<'ir> SwiftCodegen<'ir> {
                 params.push(param(&name, self.swift_type(ty, span)?));
                 arguments.push(Expression::Name(name));
             }
-            members.push(Declaration::Function(SwiftFunction {
+            if method.method.caller == RequirementCaller::Tracked {
+                let location = Runtime::Location.ty(Vec::new());
+                params.push(param(CALLER, location));
+                arguments.push(Expression::name(CALLER));
+            }
+            let declared = Declaration::Function(SwiftFunction {
                 name: method.name.clone(),
                 is_static: true,
                 generics: Vec::new(),
@@ -219,7 +230,14 @@ impl<'ir> SwiftCodegen<'ir> {
                 body: Some(vec![Statement::Return(Some(
                     held.member(&method.field()).call(arguments).tried(),
                 ))]),
-            }));
+            });
+            // The object's entry is Rust's shim, which tracks nothing itself.
+            members.extend(self.caller_members(
+                &declared,
+                method.method.caller,
+                CallerKind::Own,
+            )?);
+            members.push(declared);
         }
         // A default the trait's protocol has drops a value of its `Self` through its witness.
         if self

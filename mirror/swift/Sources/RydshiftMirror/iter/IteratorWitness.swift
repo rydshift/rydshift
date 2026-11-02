@@ -52,7 +52,8 @@ extension IteratorImplWitness {
     /// `fold(0, |count, _| count + 1)`: each item dropped once it is counted.
     public static func count(_ iterator: Value) throws(Panic) -> Swift.UInt {
         try fold(iterator, 0, Owning({ (counted: Swift.UInt, item: Item) throws(Panic) in
-            try Panics.withCleanup({ () throws(Panic) in try Integer<Swift.UInt>.add(counted, 1) }) {
+            try Panics.withCleanup({ () throws(Panic) in try Integer<Swift.UInt>.add(
+                counted, 1, at: StdLocations.current.iterators.iteratorCountAdd) }) {
                 () throws(Panic) in try _dropItem(item)
             }
         }, drop: nil))

@@ -13,11 +13,19 @@ extension BTreeMap {
         public typealias Value = BTreeMap<K, V>
         public typealias Other = BTreeMap<K, V>
 
-        public static func eq(_ value: BTreeMap<K, V>, _ other: BTreeMap<K, V>) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: BTreeMap<K, V>, _ other: BTreeMap<K, V>, at location: Location) throws(Panic) -> Swift.Bool {
             if value.length != other.length { return false }
             for (left, right) in zip(value.pairs, other.pairs) {
-                if !(try Key.eq(left.0, right.0)) { return false }
-                if !(try Valued.eq(left.1, right.1)) { return false }
+                if !(try Key.eq(
+                    left.0, right.0, at: StdLocations.current.collections.btreeMapEqElement))
+                {
+                    return false
+                }
+                if !(try Valued.eq(
+                    left.1, right.1, at: StdLocations.current.collections.btreeMapEqElement))
+                {
+                    return false
+                }
             }
             return true
         }
@@ -29,13 +37,15 @@ extension BTreeMap {
         public typealias Value = BTreeMap<K, V>
         public typealias Other = BTreeMap<K, V>
 
-        public static func partialCmp(_ value: BTreeMap<K, V>, _ other: BTreeMap<K, V>) throws(Panic) -> Ordering? {
+        public static func partialCmp(_ value: BTreeMap<K, V>, _ other: BTreeMap<K, V>, at location: Location) throws(Panic) -> Ordering? {
             let left = value.pairs
             let right = other.pairs
             for (mine, theirs) in zip(left, right) {
-                let keys = try Key.partialCmp(mine.0, theirs.0)
+                let keys = try Key.partialCmp(
+                    mine.0, theirs.0, at: StdLocations.current.collections.btreeMapPartialCmpKey)
                 if keys != .Equal { return keys }
-                let values = try Valued.partialCmp(mine.1, theirs.1)
+                let values = try Valued.partialCmp(
+                    mine.1, theirs.1, at: StdLocations.current.collections.btreeMapPartialCmpValue)
                 if values != .Equal { return values }
             }
             return Ordering.of(left.count, right.count)
@@ -78,7 +88,7 @@ extension BTreeMap {
     public enum Clone<Key: CloneWitness, Valued: CloneWitness>: CloneWitness where Key.Value == K, Valued.Value == V {
         public typealias Value = BTreeMap<K, V>
 
-        public static func clone(_ value: BTreeMap<K, V>) throws(Panic) -> BTreeMap<K, V> {
+        public static func clone(_ value: BTreeMap<K, V>, at location: Location) throws(Panic) -> BTreeMap<K, V> {
             let result = value.emptied()
             guard let tree = value.root, value.length > 0 else { return result }
             result.root = try subtree(tree, value.drops)
@@ -88,9 +98,17 @@ extension BTreeMap {
 
         /// The pair at `index` of `node` cloned; a value's clone that panics drops the key's.
         static func pair(_ node: TreeNode<K, V>, _ index: Swift.Int, _ drops: EntryDrops<K, V>) throws(Panic) -> (K, V) {
-            let key = try Key.clone(node.keys[index])
+            let key = try Key.clone(
+                node.keys[index],
+                at: node.height == 0
+                    ? StdLocations.current.collections.btreeMapCloneLeafKey
+                    : StdLocations.current.collections.btreeMapCloneInternalKey)
             do {
-                return (key, try Valued.clone(node.values[index]))
+                return (key, try Valued.clone(
+                    node.values[index],
+                    at: node.height == 0
+                        ? StdLocations.current.collections.btreeMapCloneLeafValue
+                        : StdLocations.current.collections.btreeMapCloneInternalValue))
             } catch let panic {
                 Panics.unwinding(panic) { () throws(Panic) in try drops.dropKey(key) }
                 throw panic

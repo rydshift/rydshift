@@ -142,7 +142,9 @@ extension Iter {
     /// `cloned`, by `Cloning`.
     public func cloned<Cloning: CloneWitness>(_ cloning: Cloning.Type) -> MapIter<Item, Item>
     where Cloning.Value == Item {
-        MapIter(self) { (value: Item) throws(Panic) in try Cloning.clone(value) }
+        MapIter(self, tracked: { (value: Item, location: Location) throws(Panic) in
+            try Cloning.clone(value, at: location)
+        })
     }
 
     /// `copied`: a copy of a value Swift holds is the value, so the iterator is its own.

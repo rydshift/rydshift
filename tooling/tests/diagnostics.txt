@@ -44,7 +44,13 @@ environment: rydshift: there is no cache directory to build the island of {} in:
 environment: rydshift: there is no home directory to keep the driver in: set RYDSHIFT_HOME
 environment: rydshift: {} cannot be on the library path: {error}
 
+internal: rydshift: `Location::caller` reached ordinary unwind lowering
+internal: rydshift: `Location::caller` without its caller location
+internal: rydshift: `Ord::clamp` without its caller location
+internal: rydshift: a `#[track_caller]` function as a value without its caller location
 internal: rydshift: a `NonZero` without the integer it holds
+internal: rydshift: a checked index without its caller location
+internal: rydshift: a checked operator without its caller location
 internal: rydshift: a compound assignment by an operator of `NonZero` without the place it assigns
 internal: rydshift: a function of `NonZero` without its integer
 internal: rydshift: a method of `std::thread` without its receiver
@@ -53,6 +59,10 @@ internal: rydshift: a `panic_any` without the `Any` of its payload
 internal: rydshift: a `thread_local!` whose type is no `LocalKey`
 internal: rydshift: a `thread_local!` without the type of its value
 internal: rydshift: a channel without the type of its messages
+internal: rydshift: a panic location names no source file
+internal: rydshift: a panic without its caller location
+internal: rydshift: an async body that is no coroutine
+internal: rydshift: a poll without the location it hands what it polls
 internal: rydshift: a receiver's iterator without the type of its messages
 internal: rydshift: an atomic without the value it holds
 internal: rydshift: an atomic's method without the type it holds
@@ -338,6 +348,7 @@ internal: rydshift: non-range item used as a range edge
 internal: rydshift: operand value is missing
 internal: rydshift: operator call without its operand
 internal: rydshift: operator call without its record
+internal: rydshift: `panic_any` without its caller location
 internal: rydshift: partial comparison without two operands
 internal: rydshift: pattern on an unresolved algebraic data type
 internal: rydshift: range comparison without PartialOrd
@@ -544,6 +555,9 @@ internal: rydshift: an impl of an operator without its `Output`
 internal: rydshift: a trait object without the impl of a supertrait of its trait
 internal: rydshift: a call through a vtable of other than a trait object of the crate's
 internal: rydshift: a call of a method of a trait object without its receiver
+internal: rydshift: a call of a tracked method through a trait object without its caller location
+internal: rydshift: a call of a `#[track_caller]` closure without its caller location
+internal: rydshift: a call of a value that is no call of a value
 internal: rydshift: a supertrait a trait object does not hold
 internal: rydshift: a `&mut` of a trait object of other than a reference
 internal: rydshift: a proof by a bound the item does not declare
@@ -634,3 +648,10 @@ internal: rydshift: a requirement of a trait without the drops of its method's t
 internal: rydshift: a binary entry has no symbol
 internal: rydshift: a binary entry the crate does not declare
 internal: rydshift: a pattern that reads no value had no spilled value
+internal: rydshift: a binding's call without its caller location
+environment: rydshift: the standard library's panic locations were written for rustc {COMMIT}, not {version}: run `pixi run generate:locations`
+environment: rydshift: the session names no source of the standard library's panic locations
+internal: rydshift: a division by a `NonZero` of no unsigned integer
+internal: rydshift: the negation of a `NonZero` of no signed integer
+internal: rydshift: a division by a `NonZero` without its operands
+internal: rydshift: a formatting count without its caller location

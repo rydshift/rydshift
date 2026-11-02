@@ -31,7 +31,7 @@ public final class Sender<T>: @unchecked Sendable {
     public enum Clone: CloneWitness {
         public typealias Value = Sender<T>
 
-        public static func clone(_ value: Sender<T>) throws(Panic) -> Sender<T> { value.cloned() }
+        public static func clone(_ value: Sender<T>, at location: Location) throws(Panic) -> Sender<T> { value.cloned() }
     }
 
     public enum Debug: DebugWitness {
@@ -86,7 +86,7 @@ public final class SyncSender<T>: @unchecked Sendable {
     public enum Clone: CloneWitness {
         public typealias Value = SyncSender<T>
 
-        public static func clone(_ value: SyncSender<T>) throws(Panic) -> SyncSender<T> { value.cloned() }
+        public static func clone(_ value: SyncSender<T>, at location: Location) throws(Panic) -> SyncSender<T> { value.cloned() }
     }
 
     public enum Debug: DebugWitness {

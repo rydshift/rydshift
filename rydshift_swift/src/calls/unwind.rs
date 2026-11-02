@@ -21,17 +21,28 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        if function == UnwindFunction::LocationCaller {
+            let Some(caller) = call.caller else {
+                self.module.error(
+                    span,
+                    "rydshift: `Location::caller` without its caller location",
+                );
+                return None;
+            };
+            return self.caller_location(caller, span);
+        }
         // What each function of one value makes of it.
         let lowered: fn(SwiftExpression) -> SwiftExpression = match function {
-            // Where a panic began is not known to the generated code.
-            UnwindFunction::HookInfoLocation
-            | UnwindFunction::LocationCaller
-            | UnwindFunction::LocationFile
-            | UnwindFunction::LocationLine
-            | UnwindFunction::LocationColumn => {
-                return self
-                    .module
-                    .unsupported(Some(span), "the location of a panic");
+            UnwindFunction::HookInfoLocation => |value| value.member("location").call(Vec::new()),
+            UnwindFunction::LocationFile => |value| value.member("file").call(Vec::new()),
+            UnwindFunction::LocationLine => |value| value.member("line").call(Vec::new()),
+            UnwindFunction::LocationColumn => |value| value.member("column").call(Vec::new()),
+            UnwindFunction::LocationCaller => {
+                self.module.error(
+                    span,
+                    "rydshift: `Location::caller` reached ordinary unwind lowering",
+                );
+                return None;
             }
             UnwindFunction::TakeHook => {
                 return Some(
@@ -88,11 +99,22 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let value = self.one(arguments, span, out)?;
         let payload = self.owned_any(proof, value, span, out)?;
+        let Some(caller) = call.caller else {
+            self.module
+                .error(span, "rydshift: `panic_any` without its caller location");
+            return None;
+        };
         Some(
             Runtime::Panics
                 .value()
                 .member("panicAny")
-                .call(vec![payload])
+                .call_with(vec![
+                    crate::swift::Argument::unlabelled(payload),
+                    crate::swift::Argument {
+                        label: Some("at".to_owned()),
+                        value: self.caller_location(caller, span)?,
+                    },
+                ])
                 .tried(),
         )
     }

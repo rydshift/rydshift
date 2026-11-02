@@ -72,7 +72,8 @@ extension Integer {
     @inlinable
     public static func pow(_ base: T, _ exponent: UInt32) throws(Panic) -> T {
         guard let value = checkedPow(base, exponent) else {
-            try Panics.raise("attempt to exponentiate with overflow")
+            try Panics.raise(
+                "attempt to exponentiate with overflow", at: IntegerPanicLocations.pow(T.self))
         }
         return value
     }
@@ -89,15 +90,15 @@ extension Integer {
 
     /// `/` that wraps the one quotient that overflows; a zero divisor still panics.
     @inlinable
-    public static func wrappingDiv(_ lhs: T, _ rhs: T) throws(Panic) -> T {
-        if rhs == 0 { try Panics.raise("attempt to divide by zero") }
+    public static func wrappingDiv(_ lhs: T, _ rhs: T, at location: Location) throws(Panic) -> T {
+        if rhs == 0 { try Panics.raise("attempt to divide by zero", at: location) }
         return lhs.dividedReportingOverflow(by: rhs).partialValue
     }
 
     @inlinable
-    public static func wrappingRem(_ lhs: T, _ rhs: T) throws(Panic) -> T {
+    public static func wrappingRem(_ lhs: T, _ rhs: T, at location: Location) throws(Panic) -> T {
         if rhs == 0 {
-            try Panics.raise("attempt to calculate the remainder with a divisor of zero")
+            try Panics.raise("attempt to calculate the remainder with a divisor of zero", at: location)
         }
         return lhs.remainderReportingOverflow(dividingBy: rhs).partialValue
     }
@@ -141,8 +142,8 @@ extension Integer {
 
     /// `/` that gives the largest value for the one quotient that overflows.
     @inlinable
-    public static func saturatingDiv(_ lhs: T, _ rhs: T) throws(Panic) -> T {
-        if rhs == 0 { try Panics.raise("attempt to divide by zero") }
+    public static func saturatingDiv(_ lhs: T, _ rhs: T, at location: Location) throws(Panic) -> T {
+        if rhs == 0 { try Panics.raise("attempt to divide by zero", at: location) }
         let (value, overflow) = lhs.dividedReportingOverflow(by: rhs)
         return overflow ? T.max : value
     }
@@ -172,16 +173,16 @@ extension Integer {
     }
 
     @inlinable
-    public static func overflowingDiv(_ lhs: T, _ rhs: T) throws(Panic) -> (T, Swift.Bool) {
-        if rhs == 0 { try Panics.raise("attempt to divide by zero") }
+    public static func overflowingDiv(_ lhs: T, _ rhs: T, at location: Location) throws(Panic) -> (T, Swift.Bool) {
+        if rhs == 0 { try Panics.raise("attempt to divide by zero", at: location) }
         let (value, overflow) = lhs.dividedReportingOverflow(by: rhs)
         return (value, overflow)
     }
 
     @inlinable
-    public static func overflowingRem(_ lhs: T, _ rhs: T) throws(Panic) -> (T, Swift.Bool) {
+    public static func overflowingRem(_ lhs: T, _ rhs: T, at location: Location) throws(Panic) -> (T, Swift.Bool) {
         if rhs == 0 {
-            try Panics.raise("attempt to calculate the remainder with a divisor of zero")
+            try Panics.raise("attempt to calculate the remainder with a divisor of zero", at: location)
         }
         let (value, overflow) = lhs.remainderReportingOverflow(dividingBy: rhs)
         return (value, overflow)

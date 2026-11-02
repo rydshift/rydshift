@@ -216,6 +216,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 callee,
                 arguments,
                 receiver,
+                ..
             } => self.call_value(callee, arguments, *receiver, &expression.ty),
             ExpressionKind::Closure {
                 kind,

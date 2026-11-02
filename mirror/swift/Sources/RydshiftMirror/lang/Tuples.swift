@@ -18,8 +18,9 @@ public struct TupleDebug<each Field: DebugWitness>: DebugWitness {
 public struct TupleClone<each Field: CloneWitness>: CloneWitness {
     public typealias Value = (repeat (each Field).Value)
 
-    public static func clone(_ value: Value) throws(Panic) -> Value {
-        (repeat try (each Field).clone(each value))
+    public static func clone(_ value: Value, at location: Location) throws(Panic) -> Value {
+        (repeat try (each Field).clone(
+            each value, at: StdLocations.current.library.tupleCloneField))
     }
 }
 
@@ -41,9 +42,10 @@ public struct TuplePartialEq<each Field: PartialEqWitness>: PartialEqWitness {
     public typealias Value = (repeat (each Field).Value)
     public typealias Other = (repeat (each Field).Other)
 
-    public static func eq(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+    public static func eq(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
         for (field, compared, witness) in repeat (each value, each other, (each Field).self) {
-            if !(try witness.eq(field, compared)) { return false }
+            if !(try witness.eq(
+                field, compared, at: StdLocations.current.library.tupleEqField)) { return false }
         }
         return true
     }
@@ -62,9 +64,10 @@ public struct TuplePartialOrd<each Field: PartialOrdWitness>: PartialOrdWitness 
     public typealias Value = (repeat (each Field).Value)
     public typealias Other = (repeat (each Field).Other)
 
-    public static func partialCmp(_ value: Value, _ other: Other) throws(Panic) -> Ordering? {
+    public static func partialCmp(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Ordering? {
         for (field, compared, witness) in repeat (each value, each other, (each Field).self) {
-            let ordering = try witness.partialCmp(field, compared)
+            let ordering = try witness.partialCmp(
+                field, compared, at: StdLocations.current.library.tuplePartialCmpField)
             if ordering != .Equal { return ordering }
         }
         return .Equal
@@ -72,45 +75,57 @@ public struct TuplePartialOrd<each Field: PartialOrdWitness>: PartialOrdWitness 
 
     // Each comparison loops over the fields itself: Swift's compiler fails on a tuple of a
     // type pack handed to another function.
-    public static func lt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+    public static func lt(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
         var remaining = 0
         for _ in repeat each value { remaining += 1 }
         for (field, compared, witness) in repeat (each value, each other, (each Field).self) {
             remaining -= 1
-            if remaining == 0 { return try witness.lt(field, compared) }
+            if remaining == 0 {
+                return try witness.lt(
+                    field, compared, at: StdLocations.current.library.tupleLtLastField)
+            }
             if let decided = try witness.chainingLess(field, compared) { return decided }
         }
         return false
     }
 
-    public static func le(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+    public static func le(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
         var remaining = 0
         for _ in repeat each value { remaining += 1 }
         for (field, compared, witness) in repeat (each value, each other, (each Field).self) {
             remaining -= 1
-            if remaining == 0 { return try witness.le(field, compared) }
+            if remaining == 0 {
+                return try witness.le(
+                    field, compared, at: StdLocations.current.library.tupleLeLastField)
+            }
             if let decided = try witness.chainingLess(field, compared) { return decided }
         }
         return false
     }
 
-    public static func gt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+    public static func gt(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
         var remaining = 0
         for _ in repeat each value { remaining += 1 }
         for (field, compared, witness) in repeat (each value, each other, (each Field).self) {
             remaining -= 1
-            if remaining == 0 { return try witness.gt(field, compared) }
+            if remaining == 0 {
+                return try witness.gt(
+                    field, compared, at: StdLocations.current.library.tupleGtLastField)
+            }
             if let decided = try witness.chainingGreater(field, compared) { return decided }
         }
         return false
     }
 
-    public static func ge(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+    public static func ge(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
         var remaining = 0
         for _ in repeat each value { remaining += 1 }
         for (field, compared, witness) in repeat (each value, each other, (each Field).self) {
             remaining -= 1
-            if remaining == 0 { return try witness.ge(field, compared) }
+            if remaining == 0 {
+                return try witness.ge(
+                    field, compared, at: StdLocations.current.library.tupleGeLastField)
+            }
             if let decided = try witness.chainingGreater(field, compared) { return decided }
         }
         return false

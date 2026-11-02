@@ -13,7 +13,7 @@ private func ioErrorText(
     return Swift.String(decoding: sink.bytes, as: UTF8.self)
 }
 
-@Test func anErrorOfTheLibrarysOwnIsWrittenAsRustsReprWritesIt() throws {
+@Test(.stdLocations) func anErrorOfTheLibrarysOwnIsWrittenAsRustsReprWritesIt() throws {
     let unknown = IoError.unknownThreadCount
     #expect(
         try ioErrorText { (formatter: Formatter) throws(Panic) in try IoError.Debug.fmt(unknown, formatter) }
@@ -25,7 +25,7 @@ private func ioErrorText(
     )
 }
 
-@Test func anErrorOfTheLibrarysOwnIsPaddedAsItsMessage() throws {
+@Test(.stdLocations) func anErrorOfTheLibrarysOwnIsPaddedAsItsMessage() throws {
     let short = IoError(kind: "Other", message: "short")
     #expect(
         try ioErrorText(width: 8) { (formatter: Formatter) throws(Panic) in
@@ -34,7 +34,7 @@ private func ioErrorText(
     )
 }
 
-@Test func anErrorOfTheSystemsIsWrittenAsItsCode() throws {
+@Test(.stdLocations) func anErrorOfTheSystemsIsWrittenAsItsCode() throws {
     let refused = IoError(code: 35)
     let written = try ioErrorText { (formatter: Formatter) throws(Panic) in
         try IoError.Debug.fmt(refused, formatter)
@@ -47,7 +47,7 @@ private func ioErrorText(
 }
 
 #if canImport(Darwin)
-    @Test func theSystemCountsAtLeastOneProcessor() {
+    @Test(.stdLocations) func theSystemCountsAtLeastOneProcessor() {
         guard case .ok(let count) = Threads.availableParallelism() else {
             Issue.record("the system counts no processor")
             return
@@ -56,6 +56,6 @@ private func ioErrorText(
     }
 #endif
 
-@Test func theMainThreadsNumberIsTheFirst() {
+@Test(.stdLocations) func theMainThreadsNumberIsTheFirst() {
     #expect(ThreadId.main.asU64() == 1)
 }

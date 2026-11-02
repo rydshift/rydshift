@@ -92,6 +92,7 @@ extension Floating where T: RustFloat {
         return value > other ? value : other
     }
 
+    /// `clamp`, whose bounds Rust asserts inside the library, at its own site for each width.
     @inlinable
     public static func clamp(_ value: T, _ min: T, _ max: T) throws(Panic) -> T {
         if !(min <= max) {
@@ -115,7 +116,9 @@ extension Floating where T: RustFloat {
                         Argument { (formatter: Formatter) throws(Panic) in
                             try Debug.fmt(max, formatter)
                         },
-                    ]))
+                    ]), at: T.self == Float.self
+                        ? StdLocations.current.library.floatClampF32
+                        : StdLocations.current.library.floatClampF64)
         }
         var clamped = value
         if clamped < min { clamped = min }

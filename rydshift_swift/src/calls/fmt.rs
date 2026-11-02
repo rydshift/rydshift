@@ -12,9 +12,7 @@ use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
 use crate::runtime::{Runtime, panic_type};
-use crate::swift::{
-    Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
-};
+use crate::swift::{Argument, Expression as SwiftExpression, Literal, Statement};
 
 /// The case of the runtime's `Alignment` that `align` is.
 pub(crate) fn alignment_case(align: Align) -> &'static str {
@@ -101,14 +99,31 @@ impl<'ir> Lowering<'ir, '_> {
                 let value = self.one(arguments, span, out)?;
                 self.fmt_argument(&witness, value, &proof.trait_ref.self_ty, span, out)
             }
+            // `Argument::from_usize` tracks its caller, the `format_args!` it is written by.
             FmtFunction::ArgumentCount => {
                 let value = self.one(arguments, span, out)?;
+                let Some(caller) = call.caller else {
+                    self.module.error(
+                        span,
+                        "rydshift: a formatting count without its caller location",
+                    );
+                    return None;
+                };
+                let location = self.caller_location(caller, span)?;
                 Some(
-                    Runtime::Argument.value().call_labelled(
-                        "count",
-                        SwiftExpression::TypeName(SwiftType::named("Swift", &["Int"]))
-                            .call(vec![value]),
-                    ),
+                    Runtime::Argument
+                        .value()
+                        .call_with(vec![
+                            Argument {
+                                label: Some("count".to_owned()),
+                                value,
+                            },
+                            Argument {
+                                label: Some("at".to_owned()),
+                                value: location,
+                            },
+                        ])
+                        .tried(),
                 )
             }
             FmtFunction::Print => {

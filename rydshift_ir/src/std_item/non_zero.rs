@@ -27,6 +27,16 @@ pub enum NonZeroFunction {
     /// `NonZero::div_ceil` of the unsigned integer it names: the quotient rounded up, which is
     /// never zero and never overflows.
     DivCeil(IntType),
+    /// `lhs / rhs` of the unsigned integer it names by a `NonZero` of it, which Rust divides
+    /// unchecked: it never divides by zero and never overflows. The resolver writes it for the
+    /// operator, and for `/=` as an assignment of it.
+    Quotient(IntType),
+    /// `lhs % rhs` of the same.
+    Remainder(IntType),
+    /// `NonZero::ilog2` of the integer it names, which never panics: it holds no zero.
+    Ilog2(IntType),
+    /// `NonZero::ilog10` of the same.
+    Ilog10(IntType),
 }
 
 /// The path of `NonZero`, which names a method of an impl of one integer's alone with that
@@ -37,7 +47,7 @@ const PATH: &str = "core::num::nonzero::NonZero";
 /// the same name, applied to what the `NonZero` holds and to its other arguments as they are.
 /// `abs` among them overflows as the integer's does: by the overflow checks of the crate the
 /// call is compiled in, as `#[rustc_inherit_overflow_checks]` makes it.
-const INTEGER_METHODS: [NumMethod; 30] = [
+const INTEGER_METHODS: [NumMethod; 28] = [
     NumMethod::CheckedAdd,
     NumMethod::SaturatingAdd,
     NumMethod::CheckedMul,
@@ -52,8 +62,6 @@ const INTEGER_METHODS: [NumMethod; 30] = [
     NumMethod::RotateRight,
     NumMethod::SwapBytes,
     NumMethod::ReverseBits,
-    NumMethod::Ilog2,
-    NumMethod::Ilog10,
     NumMethod::Isqrt,
     NumMethod::CheckedNextPowerOfTwo,
     NumMethod::IsPositive,
@@ -87,6 +95,8 @@ pub(super) fn parse(path: &str) -> Option<NumFunction> {
     match name {
         "midpoint" => return Some(NumFunction::NonZero(NonZeroFunction::Midpoint(int))),
         "div_ceil" => return Some(NumFunction::NonZero(NonZeroFunction::DivCeil(int))),
+        "ilog2" => return Some(NumFunction::NonZero(NonZeroFunction::Ilog2(int))),
+        "ilog10" => return Some(NumFunction::NonZero(NonZeroFunction::Ilog10(int))),
         _ => {}
     }
     let method = NumMethod::parse(name).filter(|method| INTEGER_METHODS.contains(method))?;

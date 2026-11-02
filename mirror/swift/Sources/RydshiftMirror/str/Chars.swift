@@ -72,7 +72,7 @@ public final class Chars: Iter<Unicode.Scalar> {
     public enum Clone: CloneWitness {
         public typealias Value = Chars
 
-        public static func clone(_ value: Chars) throws(Panic) -> Chars {
+        public static func clone(_ value: Chars, at location: Location) throws(Panic) -> Chars {
             Chars(as: value).dropsAs(value)
         }
     }

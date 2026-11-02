@@ -3,7 +3,10 @@
     trait_alias,
     generic_const_items,
     deref_patterns,
-    deref_pure_trait
+    deref_pure_trait,
+    async_fn_track_caller,
+    closure_track_caller,
+    stmt_expr_attributes
 )]
 #![expect(
     incomplete_features,

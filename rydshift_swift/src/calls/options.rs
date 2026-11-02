@@ -11,7 +11,7 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use crate::body::Lowering;
 use crate::calls::proof_of;
-use crate::items::method_name;
+use crate::items::names::method_name;
 use crate::runtime::panic_type;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::{changed_in_place, substituted};
@@ -103,7 +103,12 @@ impl<'ir> Lowering<'ir, '_> {
             OptionResultFunction::OptionUnwrapOr | OptionResultFunction::ResultUnwrapOr => {
                 method("unwrapOr", rest, Panics::Never)
             }
-            OptionResultFunction::OptionUnwrapOrElse => method("unwrapOrElse", rest, Panics::May),
+            // `unwrap_or_else` tracks its caller only to hand it to the closure it calls, which
+            // tracks none: its location is handed to nothing.
+            OptionResultFunction::OptionUnwrapOrElse => {
+                self.caller_consumed = true;
+                method("unwrapOrElse", rest, Panics::May)
+            }
             OptionResultFunction::OptionUnwrapOrDefault
             | OptionResultFunction::ResultUnwrapOrDefault => method(
                 "unwrapOrDefault",

@@ -13,6 +13,9 @@ use rydshift_ir::std_item::non_zero::{NonZeroFunction, held_integer};
 use rydshift_ir::std_item::num::NumFunction;
 use rydshift_ir::std_item::ops::OpsFunction;
 use rydshift_ir::std_item::{StdItem, StdType};
+use rydshift_ir::std_sites::LibrarySite;
+use rydshift_ir::symbol::{CallerLocation, StdPanicSite};
+use rydshift_ir::types::{IntType, Type};
 
 use super::super::body::BodyResolver;
 use super::super::paths::std_path;
@@ -59,6 +62,54 @@ pub(super) fn non_zero_function(
             caller: None,
         },
         arguments,
+    }
+}
+
+/// The function of `NonZero`'s that `op`, a division of the unsigned integer `ty` by a `NonZero`
+/// of it, is: none for any other operator.
+fn division(op: BinaryOp, ty: &Type) -> Option<NonZeroFunction> {
+    let Type::Int(int) = ty else {
+        return None;
+    };
+    match op {
+        BinaryOp::Div => Some(NonZeroFunction::Quotient(*int)),
+        BinaryOp::Rem => Some(NonZeroFunction::Remainder(*int)),
+        BinaryOp::Add
+        | BinaryOp::Sub
+        | BinaryOp::Mul
+        | BinaryOp::BitAnd
+        | BinaryOp::BitOr
+        | BinaryOp::BitXor
+        | BinaryOp::Shl
+        | BinaryOp::Shr
+        | BinaryOp::Eq
+        | BinaryOp::Ne
+        | BinaryOp::Lt
+        | BinaryOp::Le
+        | BinaryOp::Gt
+        | BinaryOp::Ge => None,
+    }
+}
+
+/// Where the negation of a `NonZero` of the signed integer `ty` overflows: in the integer's `Neg`,
+/// called from `NonZero`'s impl, whose location is its own for each integer.
+fn negation_site(ty: &Type) -> Option<LibrarySite> {
+    let Type::Int(int) = ty else {
+        return None;
+    };
+    match int {
+        IntType::I8 => Some(LibrarySite::NonZeroNegI8Overflow),
+        IntType::I16 => Some(LibrarySite::NonZeroNegI16Overflow),
+        IntType::I32 => Some(LibrarySite::NonZeroNegI32Overflow),
+        IntType::I64 => Some(LibrarySite::NonZeroNegI64Overflow),
+        IntType::I128 => Some(LibrarySite::NonZeroNegI128Overflow),
+        IntType::Isize => Some(LibrarySite::NonZeroNegIsizeOverflow),
+        IntType::U8
+        | IntType::U16
+        | IntType::U32
+        | IntType::U64
+        | IntType::U128
+        | IntType::Usize => None,
     }
 }
 
@@ -230,17 +281,27 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 };
                 non_zero_function(NonZeroFunction::Proven, vec![ored])
             }
-            (NonZeroOperation::Divided(op), Some(lhs), Some(rhs)) => ExpressionKind::Binary {
-                op,
-                lhs: Box::new(lhs),
-                rhs: Box::new(as_integer(rhs)),
-                proof: None,
-                caller: None,
-            },
+            (NonZeroOperation::Divided(op), Some(lhs), Some(rhs)) => {
+                let Some(function) = division(op, &output) else {
+                    self.resolver.error(
+                        span,
+                        "rydshift: a division by a `NonZero` of no unsigned integer",
+                    );
+                    return self.unsupported_value(site);
+                };
+                non_zero_function(function, vec![lhs, as_integer(rhs)])
+            }
             (NonZeroOperation::Negated, Some(value), None) => {
                 let Some(integer) = held_integer(&output).cloned() else {
                     self.resolver
                         .error(span, "rydshift: a `NonZero` without the integer it holds");
+                    return self.unsupported_value(site);
+                };
+                let Some(overflow) = negation_site(&integer) else {
+                    self.resolver.error(
+                        span,
+                        "rydshift: the negation of a `NonZero` of no signed integer",
+                    );
                     return self.unsupported_value(site);
                 };
                 let negated = Expression {
@@ -249,7 +310,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     kind: ExpressionKind::Unary {
                         op: UnaryOp::Neg,
                         operand: Box::new(as_integer(value)),
-                        caller: None,
+                        caller: Some(CallerLocation::Std(StdPanicSite::Library(overflow))),
                     },
                 };
                 non_zero_function(NonZeroFunction::Proven, vec![negated])
@@ -282,11 +343,28 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     },
                     None => *place,
                 };
-                ExpressionKind::AssignOp {
-                    op,
-                    target: Box::new(place),
-                    value: Box::new(as_integer(value)),
-                    caller: None,
+                // A division assigns the quotient Rust's impl computes unchecked.
+                match division(op, &place.ty) {
+                    Some(function) => {
+                        let divided = Expression {
+                            span: at,
+                            ty: place.ty.clone(),
+                            kind: non_zero_function(
+                                function,
+                                vec![place.clone(), as_integer(value)],
+                            ),
+                        };
+                        ExpressionKind::Assign {
+                            target: Box::new(place),
+                            value: Box::new(divided),
+                        }
+                    }
+                    None => ExpressionKind::AssignOp {
+                        op,
+                        target: Box::new(place),
+                        value: Box::new(as_integer(value)),
+                        caller: None,
+                    },
                 }
             }
             (

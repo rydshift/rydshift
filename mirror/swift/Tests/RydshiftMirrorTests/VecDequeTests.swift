@@ -2,7 +2,7 @@ import Testing
 
 @testable import RydshiftMirror
 
-@Test func aDequeIsPushedAndPoppedAtBothEnds() throws {
+@Test(.stdLocations) func aDequeIsPushedAndPoppedAtBothEnds() throws {
     let deque = VecDeque<Int8>()
     deque.pushBack(1)
     deque.pushFront(0)
@@ -13,11 +13,11 @@ import Testing
     #expect(deque.popBack() == 8)
     #expect(deque.front() == 0)
     #expect(deque.back() == 7)
-    #expect(try deque.index(3) == 3)
-    #expect(panicked { () throws(Panic) in _ = try deque.index(20) } == "out of bounds access")
+    #expect(try deque.index(3, at: testPanicLocation) == 3)
+    #expect(panicked { () throws(Panic) in _ = try deque.index(20, at: testPanicLocation) } == "out of bounds access")
 }
 
-@Test func aDequeRetainsAndRotatesAsRusts() throws {
+@Test(.stdLocations) func aDequeRetainsAndRotatesAsRusts() throws {
     let deque = VecDeque<Int8>(elements: [1, 2, 3, 4, 5, 6])
     var asked: [Int8] = []
     try deque.retain { (value: Int8) throws(Panic) in
@@ -38,7 +38,7 @@ import Testing
     #expect(try deque.contains(2, Primitive<Int8>.self))
 }
 
-@Test func aDequeHashesEachElementAfterItsLength() throws {
+@Test(.stdLocations) func aDequeHashesEachElementAfterItsLength() throws {
     let deque = VecDeque<UInt8>(elements: [1, 2])
     #expect(try recorded(deque, VecDeque<UInt8>.Hash<Integer<UInt8>.Hash>.self)
         == ["[2, 0, 0, 0, 0, 0, 0, 0]", "[1]", "[2]"])

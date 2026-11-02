@@ -53,21 +53,21 @@ public protocol UpperExpWitness {
 /// `Clone`.
 public protocol CloneWitness {
     associatedtype Value
-    static func clone(_ value: Value) throws(Panic) -> Value
+    static func clone(_ value: Value, at location: Location) throws(Panic) -> Value
 }
 
 /// `PartialEq<Other>` of `Value`.
 public protocol PartialEqWitness {
     associatedtype Value
     associatedtype Other
-    static func eq(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool
+    static func eq(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool
     static func ne(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool
 }
 
 extension PartialEqWitness {
     /// `PartialEq::ne`, which is `!eq` unless an impl writes its own.
     public static func ne(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
-        !(try eq(value, other))
+        !(try eq(value, other, at: StdLocations.current.library.partialEqNeEq))
     }
 }
 
@@ -77,7 +77,7 @@ public enum Copied<T>: CloneWitness {
     public typealias Value = T
 
     @inlinable
-    public static func clone(_ value: T) throws(Panic) -> T {
+    public static func clone(_ value: T, at location: Location) throws(Panic) -> T {
         value
     }
 }
@@ -88,7 +88,7 @@ public enum Primitive<T: Equatable>: PartialEqWitness {
     public typealias Other = T
 
     @inlinable
-    public static func eq(_ value: T, _ other: T) throws(Panic) -> Swift.Bool {
+    public static func eq(_ value: T, _ other: T, at location: Location) throws(Panic) -> Swift.Bool {
         value == other
     }
 }
@@ -111,11 +111,13 @@ public protocol DefaultWitness {
 public protocol PartialOrdWitness {
     associatedtype Value
     associatedtype Other
-    static func partialCmp(_ value: Value, _ other: Other) throws(Panic) -> Ordering?
-    static func lt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool
-    static func le(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool
-    static func gt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool
-    static func ge(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool
+    static func partialCmp(
+        _ value: Value, _ other: Other, at location: Location
+    ) throws(Panic) -> Ordering?
+    static func lt(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool
+    static func le(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool
+    static func gt(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool
+    static func ge(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool
     /// `PartialOrd::__chaining_less`, which a tuple compares each field but its last by: nil
     /// where the two are equal, and otherwise whether `value` is less.
     static func chainingLess(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool?
@@ -124,34 +126,43 @@ public protocol PartialOrdWitness {
 }
 
 extension PartialOrdWitness {
+    public static func lt(
+        _ value: Value, _ other: Other, at location: Location
+    ) throws(Panic) -> Swift.Bool {
+        try partialCmp(value, other, at: StdLocations.current.library.partialOrdLtPartialCmp) == .Less
+    }
+
+    public static func le(
+        _ value: Value, _ other: Other, at location: Location
+    ) throws(Panic) -> Swift.Bool {
+        let ordering = try partialCmp(value, other, at: StdLocations.current.library.partialOrdLePartialCmp)
+        return ordering == .Less || ordering == .Equal
+    }
+
+    public static func gt(
+        _ value: Value, _ other: Other, at location: Location
+    ) throws(Panic) -> Swift.Bool {
+        try partialCmp(value, other, at: StdLocations.current.library.partialOrdGtPartialCmp) == .Greater
+    }
+
+    public static func ge(
+        _ value: Value, _ other: Other, at location: Location
+    ) throws(Panic) -> Swift.Bool {
+        let ordering = try partialCmp(value, other, at: StdLocations.current.library.partialOrdGePartialCmp)
+        return ordering == .Greater || ordering == .Equal
+    }
+
     /// Rust's default: one `partial_cmp`, unordered being neither less nor greater.
     public static func chainingLess(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool? {
-        let ordering = try partialCmp(value, other)
+        let ordering = try partialCmp(value, other, at: StdLocations.current.library.partialOrdChainingLessPartialCmp)
         return ordering == .Equal ? nil : ordering == .Less
     }
 
     public static func chainingGreater(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool? {
-        let ordering = try partialCmp(value, other)
+        let ordering = try partialCmp(value, other, at: StdLocations.current.library.partialOrdChainingGreaterPartialCmp)
         return ordering == .Equal ? nil : ordering == .Greater
     }
 
-    public static func lt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
-        try partialCmp(value, other) == .Less
-    }
-
-    public static func le(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
-        let ordering = try partialCmp(value, other)
-        return ordering == .Less || ordering == .Equal
-    }
-
-    public static func gt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
-        try partialCmp(value, other) == .Greater
-    }
-
-    public static func ge(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
-        let ordering = try partialCmp(value, other)
-        return ordering == .Greater || ordering == .Equal
-    }
 }
 
 /// `Ord` of `Value`, whose `max`, `min` and `clamp` are the impl's own where it writes them,
@@ -164,7 +175,9 @@ public protocol OrdWitness {
     static func cmp(_ value: Value, _ other: Value) throws(Panic) -> Ordering
     static func max(_ value: Value, _ other: Value) throws(Panic) -> Value
     static func min(_ value: Value, _ other: Value) throws(Panic) -> Value
-    static func clamp(_ value: Value, _ low: Value, _ high: Value) throws(Panic) -> Value
+    static func clamp(
+        _ value: Value, _ low: Value, _ high: Value, at location: Location
+    ) throws(Panic) -> Value
     static func maxDropping<Glue: DropGlue>(
         _ value: Value, _ other: Value, _ dropValue: Glue.Type
     ) throws(Panic) -> Value where Glue.Value == Value
@@ -172,27 +185,34 @@ public protocol OrdWitness {
         _ value: Value, _ other: Value, _ dropValue: Glue.Type
     ) throws(Panic) -> Value where Glue.Value == Value
     static func clampDropping<Glue: DropGlue>(
-        _ value: Value, _ low: Value, _ high: Value, _ dropValue: Glue.Type
+        _ value: Value, _ low: Value, _ high: Value, _ dropValue: Glue.Type,
+        at location: Location
     ) throws(Panic) -> Value where Glue.Value == Value
 }
 
 extension OrdWitness {
+    public static func clamp(
+        _ value: Value, _ low: Value, _ high: Value, at location: Location
+    ) throws(Panic) -> Value {
+        if !(try Comparing.le(low, high, at: StdLocations.current.library.ordClampBounds)) {
+            try Panics.raise(
+                "assertion failed: min <= max", at: StdLocations.current.library.ordClampDefault)
+        }
+        if try Comparing.lt(value, low, at: StdLocations.current.library.ordClampBelow) { return low }
+        if try Comparing.gt(value, high, at: StdLocations.current.library.ordClampAbove) { return high }
+        return value
+    }
+
     /// `if other < self { self } else { other }`: the second where the two are equal.
     public static func max(_ value: Value, _ other: Value) throws(Panic) -> Value {
-        try Comparing.lt(other, value) ? value : other
+        try Comparing.lt(other, value, at: StdLocations.current.library.ordMaxCompare) ? value : other
     }
 
     /// `if other < self { other } else { self }`: the first where the two are equal.
     public static func min(_ value: Value, _ other: Value) throws(Panic) -> Value {
-        try Comparing.lt(other, value) ? other : value
+        try Comparing.lt(other, value, at: StdLocations.current.library.ordMinCompare) ? other : value
     }
 
-    public static func clamp(_ value: Value, _ low: Value, _ high: Value) throws(Panic) -> Value {
-        if !(try Comparing.le(low, high)) { try Panics.raise("assertion failed: min <= max") }
-        if try Comparing.lt(value, low) { return low }
-        if try Comparing.gt(value, high) { return high }
-        return value
-    }
 }
 
 /// `PartialOrd` and `Ord` of what Swift orders as Rust does: an integer, a `bool`, a `char`.
@@ -202,7 +222,7 @@ public enum Ordered<T: Comparable>: PartialOrdWitness, OrdWitness {
     public typealias Comparing = Ordered<T>
 
     @inlinable
-    public static func partialCmp(_ value: T, _ other: T) throws(Panic) -> Ordering? {
+    public static func partialCmp(_ value: T, _ other: T, at location: Location) throws(Panic) -> Ordering? {
         Ordering.of(value, other)
     }
 
@@ -212,16 +232,16 @@ public enum Ordered<T: Comparable>: PartialOrdWitness, OrdWitness {
     }
 
     @inlinable
-    public static func lt(_ value: T, _ other: T) throws(Panic) -> Swift.Bool { value < other }
+    public static func lt(_ value: T, _ other: T, at location: Location) throws(Panic) -> Swift.Bool { value < other }
 
     @inlinable
-    public static func le(_ value: T, _ other: T) throws(Panic) -> Swift.Bool { value <= other }
+    public static func le(_ value: T, _ other: T, at location: Location) throws(Panic) -> Swift.Bool { value <= other }
 
     @inlinable
-    public static func gt(_ value: T, _ other: T) throws(Panic) -> Swift.Bool { value > other }
+    public static func gt(_ value: T, _ other: T, at location: Location) throws(Panic) -> Swift.Bool { value > other }
 
     @inlinable
-    public static func ge(_ value: T, _ other: T) throws(Panic) -> Swift.Bool { value >= other }
+    public static func ge(_ value: T, _ other: T, at location: Location) throws(Panic) -> Swift.Bool { value >= other }
 
     /// A primitive's own: equal, or else `<`.
     @inlinable

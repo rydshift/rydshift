@@ -8,7 +8,7 @@ use super::call::{ConstArgument, Proof};
 use super::expression::{Expression, ExpressionKind};
 use super::generics::{Generics, TraitRef};
 use super::host::HostProtocol;
-use super::symbol::{LocalId, SpanId, SymbolId};
+use super::symbol::{LocalId, PanicLocation, SpanId, SymbolId};
 use super::types::{AssociatedTypeId, Type};
 use crate::island::home::Island;
 
@@ -63,6 +63,10 @@ pub struct Function {
     pub symbol: SymbolId,
     pub kind: FunctionKind,
     pub caller: CallerKind,
+    /// For a method of a trait's impl, whether a call of the trait's method hands the caller's
+    /// location, which this method then receives whether or not it tracks. `None` for any other
+    /// function.
+    pub requirement: Option<RequirementCaller>,
     pub generics: Generics,
     pub output: Type,
     pub code: Code,
@@ -74,7 +78,44 @@ pub struct Function {
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum CallerKind {
     Own,
+    /// `#[track_caller]`. Where Rust calls it with no caller to hand on, from a trait object's
+    /// entry for an impl whose trait method does not track, it reports its `definition`.
+    Tracked {
+        definition: PanicLocation,
+    },
+}
+
+impl CallerKind {
+    pub fn tracks(self) -> bool {
+        match self {
+            Self::Own => false,
+            Self::Tracked { .. } => true,
+        }
+    }
+}
+
+/// Whether a call of a trait's method hands the caller's location.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum RequirementCaller {
+    /// Neither the method nor any impl of it in the crate tracks its caller.
+    Own,
+    /// The method is declared `#[track_caller]`, so every impl tracks, and every call hands the
+    /// location, a call through a trait object too.
     Tracked,
+    /// An impl of it in the crate tracks. A call through a bound hands the location, which an
+    /// impl that does not track ignores; a trait object hands none, and its entry for a tracked
+    /// impl hands the impl method's definition, as Rust's shim does.
+    ImplTracked,
+}
+
+impl RequirementCaller {
+    /// Whether a call through a bound hands the location.
+    pub fn handed(self) -> bool {
+        match self {
+            Self::Own => false,
+            Self::Tracked | Self::ImplTracked => true,
+        }
+    }
 }
 
 /// What Rust declared a function as.
@@ -137,7 +178,7 @@ pub struct Trait {
 #[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct TraitMethod {
     pub symbol: SymbolId,
-    pub caller: CallerKind,
+    pub caller: RequirementCaller,
     pub generics: Generics,
     pub params: Vec<Type>,
     pub output: Type,

@@ -32,7 +32,10 @@ public final class Condvar: @unchecked Sendable {
             }
             return bound != identity
         }
-        if other { try Panics.raise("attempted to use a condition variable with two mutexes") }
+        if other {
+            try Panics.raise(
+                "attempted to use a condition variable with two mutexes", at: StdLocations.current.library.condvarMixedMutexes)
+        }
     }
 
     /// What `body` gives, `held` dropped as a panic of `body` unwinds: the guard a wait was handed,

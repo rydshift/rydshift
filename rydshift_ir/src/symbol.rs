@@ -71,6 +71,24 @@ pub enum CallerLocation {
     At(PanicLocation),
     /// The caller's of the `#[track_caller]` function the site is in.
     Inherited,
+    /// A site of the standard library's own, which reports where Rust's does: a check inside the
+    /// library that the IR writes in the program, as `NonZero`'s negation calls the integer's.
+    Std(StdPanicSite),
+    /// A `#[track_caller]` function as a value, which Rust locates by how the value is called: a
+    /// back end that reports locations refuses it.
+    Unlocated,
+}
+
+/// A panic raised inside the standard library rather than at a tracked caller.
+#[derive(
+    serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug,
+)]
+pub enum StdPanicSite {
+    Collections(crate::std_sites::CollectionsSite),
+    Slices(crate::std_sites::SlicesSite),
+    Iterators(crate::std_sites::IteratorsSite),
+    Text(crate::std_sites::TextSite),
+    Library(crate::std_sites::LibrarySite),
 }
 
 /// A position in a source file, kept for a span of another session's crate.
@@ -148,7 +166,7 @@ impl SymbolTable {
 #[cfg(test)]
 mod tests {
     use super::{CallerLocation, PanicLocation, SourceFileId};
-    use crate::item::CallerKind;
+    use crate::item::{CallerKind, RequirementCaller};
 
     #[test]
     fn panic_locations_round_trip_through_json() -> Result<(), serde_json::Error> {
@@ -161,10 +179,21 @@ mod tests {
                 }),
                 CallerLocation::Inherited,
             ],
-            [CallerKind::Own, CallerKind::Tracked],
+            [
+                CallerKind::Own,
+                CallerKind::Tracked {
+                    definition: PanicLocation {
+                        file: SourceFileId(1),
+                        line: 4,
+                        column: 1,
+                    },
+                },
+            ],
+            [RequirementCaller::Own, RequirementCaller::ImplTracked],
         );
         let encoded = serde_json::to_vec(&locations)?;
-        let decoded: ([CallerLocation; 2], [CallerKind; 2]) = serde_json::from_slice(&encoded)?;
+        let decoded: ([CallerLocation; 2], [CallerKind; 2], [RequirementCaller; 2]) =
+            serde_json::from_slice(&encoded)?;
         assert_eq!(decoded, locations);
         Ok(())
     }

@@ -32,7 +32,7 @@ extension IslandCodecs {
         let length = try reader.length()
         let bytes = Array(try reader.take(length))
         if Str.utf8Error(bytes[...]) != nil {
-            try Panics.raise("the island's answer holds text that is not UTF-8")
+            fatalError("rydshift: the island's answer holds text that is not UTF-8")
         }
         return bytes
     }
@@ -66,7 +66,7 @@ extension IslandCodecs {
         IslandCodec(
             encode: { (value: [Element], writer: inout IslandWriter) throws(Panic) in
                 guard value.count == length else {
-                    try Panics.raise("an array of \(value.count) elements crosses where one of \(length) does")
+                    fatalError("rydshift: an array of \(value.count) elements crosses where one of \(length) does")
                 }
                 for item in value {
                     try element.encode(item, &writer)
@@ -92,7 +92,7 @@ extension IslandCodecs {
         _ element: IslandCodec<Element>, _ count: Swift.Int, _ reader: inout IslandReader
     ) throws(Panic) -> [Element] {
         guard count >= 0 else {
-            try Panics.raise("an array of \(count) elements cannot cross to an island")
+            fatalError("rydshift: an array of \(count) elements cannot cross to an island")
         }
         var elements: [Element] = []
         // The count is what the bytes say, and is not trusted with an allocation: no more is set

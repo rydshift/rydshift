@@ -5,11 +5,11 @@ public final class CycleIter<Item>: Iter<Item> {
     let original: Iter<Item>
     var running: Iter<Item>
     /// `Clone` of the iterator's type.
-    let cloning: (Iter<Item>) throws(Panic) -> Iter<Item>
+    let cloning: (Iter<Item>, Location) throws(Panic) -> Iter<Item>
 
     init(
         _ original: Iter<Item>, _ running: Iter<Item>,
-        _ cloning: @escaping (Iter<Item>) throws(Panic) -> Iter<Item>
+        _ cloning: @escaping (Iter<Item>, Location) throws(Panic) -> Iter<Item>
     ) {
         self.original = original
         self.running = running
@@ -18,9 +18,9 @@ public final class CycleIter<Item>: Iter<Item> {
 
     /// `self.iter = self.orig.clone()`: the clone is made, then the one it ran is dropped, which
     /// leaves the clone in its place as a panic of that drop unwinds.
-    private func restart() throws(Panic) {
+    private func restart(at location: Location) throws(Panic) {
         let ended = running
-        running = try cloning(original)
+        running = try cloning(original, location)
         try ended.drop()
     }
 
@@ -33,7 +33,7 @@ public final class CycleIter<Item>: Iter<Item> {
 
     override public func next() throws(Panic) -> Item? {
         if let item = try running.next() { return item }
-        try restart()
+        try restart(at: StdLocations.current.iterators.cycleNextClone)
         return try running.next()
     }
 
@@ -56,7 +56,7 @@ public final class CycleIter<Item>: Iter<Item> {
         case .proceed(let folded): accumulated = folded
         case .stop(let stop): return .stop(stop)
         }
-        try restart()
+        try restart(at: StdLocations.current.iterators.cycleTryFoldClone)
         var empty = true
         let round = try running.tryFold(accumulated) { (held: Accumulated, item: Item) throws(Panic) in
             empty = false
@@ -68,7 +68,7 @@ public final class CycleIter<Item>: Iter<Item> {
         }
         if empty { return .proceed(accumulated) }
         while true {
-            try restart()
+            try restart(at: StdLocations.current.iterators.cycleTryFoldClone)
             switch try running.tryFold(accumulated, folder) {
             case .proceed(let folded): accumulated = folded
             case .stop(let stop): return .stop(stop)
@@ -81,7 +81,7 @@ public final class CycleIter<Item>: Iter<Item> {
         var left = try running.advanceBy(count)
         if left == 0 { return 0 }
         while left > 0 {
-            try restart()
+            try restart(at: StdLocations.current.iterators.cycleAdvanceByClone)
             let rest = try running.advanceBy(left)
             if rest == 0 || rest == left { return rest }
             left = rest
@@ -93,9 +93,12 @@ public final class CycleIter<Item>: Iter<Item> {
     public enum Clone<SourceClone: CloneWitness>: CloneWitness where SourceClone.Value == Iter<Item> {
         public typealias Value = CycleIter<Item>
 
-        public static func clone(_ value: CycleIter<Item>) throws(Panic) -> CycleIter<Item> {
-            let original = try SourceClone.clone(value.original)
-            let running = try original.whileHeld { () throws(Panic) in try SourceClone.clone(value.running) }
+        public static func clone(_ value: CycleIter<Item>, at location: Location) throws(Panic) -> CycleIter<Item> {
+            let original = try SourceClone.clone(
+                value.original, at: StdLocations.current.iterators.cycleClone)
+            let running = try original.whileHeld { () throws(Panic) in
+                try SourceClone.clone(value.running, at: StdLocations.current.iterators.cycleCloneIter)
+            }
             return CycleIter(original, running, value.cloning).dropsAs(value)
         }
     }
@@ -106,7 +109,12 @@ extension Iter {
     /// panics, runs first, and the clone is the original.
     public func cycle<Cloning: CloneWitness>(_ cloning: Cloning.Type) throws(Panic) -> CycleIter<Item>
     where Cloning.Value == Iter<Item> {
-        let original = try whileHeld { () throws(Panic) in try Cloning.clone(self) }
-        return CycleIter(original, self) { (iterator: Iter<Item>) throws(Panic) in try Cloning.clone(iterator) }
+        let original = try whileHeld { () throws(Panic) in
+            try Cloning.clone(self, at: StdLocations.current.iterators.cycleNewClone)
+        }
+        return CycleIter(original, self) {
+            (iterator: Iter<Item>, location: Location) throws(Panic) in
+            try Cloning.clone(iterator, at: location)
+        }
     }
 }

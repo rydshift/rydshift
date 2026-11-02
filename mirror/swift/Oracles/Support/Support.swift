@@ -60,7 +60,8 @@ public final class Comparisons {
         log(id: left.id)
         log(id: right.id)
         if kind == "random" { return [Ordering.Less, .Equal, .Greater][Int(random() % 3)] }
-        if kind == "panic" && calls == number { try Panics.raise("comparator panic") }
+        if kind == "panic" && calls == number { try Panics.raise(
+            "comparator panic", at: Location(file: #fileID, line: #line, column: #column)) }
         return left.key < right.key ? .Less : left.key > right.key ? .Greater : .Equal
     }
 }
@@ -73,7 +74,9 @@ public enum Recorded: PartialOrdWitness {
     public typealias Value = Element
     public typealias Other = Element
 
-    public static func partialCmp(_ value: Element, _ other: Element) throws(Panic) -> Ordering? {
+    public static func partialCmp(
+        _ value: Element, _ other: Element, at location: Location
+    ) throws(Panic) -> Ordering? {
         try comparisons.compare(value, other)
     }
 }
@@ -93,7 +96,9 @@ public enum RecordedEq: PartialEqWitness {
     public typealias Value = Element
     public typealias Other = Element
 
-    public static func eq(_ value: Element, _ other: Element) throws(Panic) -> Swift.Bool {
+    public static func eq(
+        _ value: Element, _ other: Element, at location: Location
+    ) throws(Panic) -> Swift.Bool {
         try comparisons.compare(value, other) == .Equal
     }
 }

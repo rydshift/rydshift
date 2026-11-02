@@ -133,7 +133,7 @@ where Adding.Value: FixedWidthInteger, Adding.Rhs == Adding.Value, Adding.Output
         throws(Panic) -> Adding.Value where Witness0.Value == I, Witness0.Item == Adding.Value
     {
         try foldStepped(iterator, witness0, 0) { (total: Adding.Value, item: Adding.Value) throws(Panic) in
-            try Adding.add(total, item)
+            try Adding.add(total, item, at: IntegerPanicLocations.sum(Adding.Value.self))
         }
     }
 }
@@ -148,7 +148,8 @@ where Adding.Value: BinaryFloatingPoint, Adding.Rhs == Adding.Value, Adding.Outp
         throws(Panic) -> Adding.Value where Witness0.Value == I, Witness0.Item == Adding.Value
     {
         try foldStepped(iterator, witness0, -Adding.Value.zero) { (total: Adding.Value, item: Adding.Value) throws(Panic) in
-            try Adding.add(total, item)
+            try Adding.add(
+                total, item, at: StdLocations.current.iterators.integerSumI8Overflow)
         }
     }
 }
@@ -164,7 +165,11 @@ where Multiplying.Value: Numeric, Multiplying.Rhs == Multiplying.Value, Multiply
         throws(Panic) -> Multiplying.Value where Witness0.Value == I, Witness0.Item == Multiplying.Value
     {
         try foldStepped(iterator, witness0, 1) { (total: Multiplying.Value, item: Multiplying.Value) throws(Panic) in
-            try Multiplying.mul(total, item)
+            if let location = IntegerPanicLocations.product(Multiplying.Value.self) {
+                return try Multiplying.mul(total, item, at: location)
+            }
+            return try Multiplying.mul(
+                total, item, at: StdLocations.current.iterators.integerProductI8Overflow)
         }
     }
 }

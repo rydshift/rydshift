@@ -20,7 +20,7 @@ func keys<K, V, S>(_ map: HashMap<K, V, S>) throws -> [K] {
 }
 
 // Each value is what Rust's map gives on x86-64, whose tables read sixteen control bytes at once.
-@Test func aMapGrowsAndIteratesAsRustsTable() throws {
+@Test(.stdLocations) func aMapGrowsAndIteratesAsRustsTable() throws {
     let map: HashMap<UInt32, UInt8, Seen> = try seenMap(Integer<UInt32>.Hash.self, Primitive<UInt32>.self, size: 8)
     var capacities: [Swift.UInt] = []
     for key in UInt32(0)..<40 {
@@ -52,7 +52,7 @@ func keys<K, V, S>(_ map: HashMap<K, V, S>) throws -> [K] {
     #expect(map.capacity == 54)
 }
 
-@Test func aTableOfSmallEntriesStartsLarger() throws {
+@Test(.stdLocations) func aTableOfSmallEntriesStartsLarger() throws {
     let small: HashMap<UInt8, (), Seen> = try seenMap(Integer<UInt8>.Hash.self, Primitive<UInt8>.self, size: 1)
     _ = try small.insert(1, ())
     #expect(small.capacity == 14)
@@ -63,7 +63,7 @@ func keys<K, V, S>(_ map: HashMap<K, V, S>) throws -> [K] {
     #expect(table.capacity == 112)
 }
 
-@Test func mapsAndSetsAreWrittenAsRustsAre() throws {
+@Test(.stdLocations) func mapsAndSetsAreWrittenAsRustsAre() throws {
     let map: HashMap<UInt16, Unicode.Scalar, Seen> = try seenMap(Integer<UInt16>.Hash.self, Primitive<UInt16>.self, size: 8)
     try map.extend(Elements([(1, "a"), (2, "b"), (300, "c")], .sequential))
     #expect(try debugged(map, HashMap<UInt16, Unicode.Scalar, Seen>.Debug<Integer<UInt16>.Debug, Char.Debug>.self)
@@ -73,15 +73,15 @@ func keys<K, V, S>(_ map: HashMap<K, V, S>) throws -> [K] {
     #expect(try debugged(words, HashSet<Str, Seen>.Debug<Str.Debug>.self) == "{\"bb\", \"ccc\", \"dd\", \"a\", \"e\"}")
 }
 
-@Test func aMapFindsReplacesAndRemovesByKey() throws {
+@Test(.stdLocations) func aMapFindsReplacesAndRemovesByKey() throws {
     let map: HashMap<UInt32, UInt8, RandomState> = try .new(Integer<UInt32>.Hash.self, Primitive<UInt32>.self, 8, .wide)
     #expect(try map.insert(1, 10) == nil)
     #expect(try map.insert(1, 11) == 10)
     #expect(try map.get(1) == 11)
     #expect(try map.get(2) == nil)
     try map.getMut(1)?.value = 12
-    #expect(try map.index(1) == 12)
-    #expect(panicked { () throws(Panic) in _ = try map.index(3) } == "no entry found for key")
+    #expect(try map.index(1, at: testPanicLocation) == 12)
+    #expect(panicked { () throws(Panic) in _ = try map.index(3, at: testPanicLocation) } == "no entry found for key")
     #expect(try map.remove(1) == 12)
     #expect(map.isEmpty)
 }
@@ -106,7 +106,7 @@ private enum FusedHash: HashWitness {
         _ value: FusedKey, _ state: MutRef<State>, _ hashing: Hashing.Type
     ) throws(Panic) where Hashing.Value == State {
         if value.fuse?.lit == true {
-            try Panics.raise("hash of \(value.key) panics")
+            try Panics.raise("hash of \(value.key) panics", at: testPanicLocation)
         }
         try Integer<UInt32>.Hash.hash(value.key, state, hashing)
     }
@@ -116,7 +116,7 @@ private enum FusedEq: PartialEqWitness {
     typealias Value = FusedKey
     typealias Other = FusedKey
 
-    static func eq(_ value: FusedKey, _ other: FusedKey) throws(Panic) -> Swift.Bool {
+    static func eq(_ value: FusedKey, _ other: FusedKey, at location: Location) throws(Panic) -> Swift.Bool {
         value.key == other.key
     }
 }
@@ -133,7 +133,7 @@ private final class DropLog {
     func dropValue(_ value: Int32) throws(Panic) {
         dropped.append("value \(value)")
         if value == panicking {
-            try Panics.raise("drop of \(value) panics")
+            try Panics.raise("drop of \(value) panics", at: testPanicLocation)
         }
     }
 
@@ -167,10 +167,10 @@ private func drops<Keys: Sequence>(of keys: Keys) -> [Swift.String] where Keys.E
 }
 
 private func madePanics() throws(Panic) -> Int32 {
-    try Panics.raise("made")
+    try Panics.raise("made", at: testPanicLocation)
 }
 
-@Test func anInsertKeepsTheKeyItHoldsAndDropsTheOneItIsGiven() throws {
+@Test(.stdLocations) func anInsertKeepsTheKeyItHoldsAndDropsTheOneItIsGiven() throws {
     let log = DropLog()
     let map = try fusedMap()
     #expect(try map.insert(fused(1, 100), 10, log.entries) == nil)
@@ -182,7 +182,7 @@ private func madePanics() throws(Panic) -> Int32 {
     #expect(log.dropped == ["key 1#200", "key 1#100"])
 }
 
-@Test func anInsertWhoseHashPanicsDropsTheValueThenTheKey() throws {
+@Test(.stdLocations) func anInsertWhoseHashPanicsDropsTheValueThenTheKey() throws {
     let log = DropLog()
     let map = try filledMap(1, log)
     let fuse = Fuse()
@@ -192,7 +192,7 @@ private func madePanics() throws(Panic) -> Int32 {
     #expect(map.len == 1)
 }
 
-@Test func aRehashInPlaceWhoseHashPanicsDropsWhatItLeavesUnplaced() throws {
+@Test(.stdLocations) func aRehashInPlaceWhoseHashPanicsDropsWhatItLeavesUnplaced() throws {
     let log = DropLog()
     let fuse = Fuse()
     let map = try filledMap(5, log, fuse)
@@ -206,7 +206,7 @@ private func madePanics() throws(Panic) -> Int32 {
     #expect(map.capacity == capacity)
 }
 
-@Test func aClearDropsEachEntryUntilADropPanics() throws {
+@Test(.stdLocations) func aClearDropsEachEntryUntilADropPanics() throws {
     let log = DropLog()
     let map = try filledMap(4, log)
     let order = try keys(map)
@@ -221,7 +221,7 @@ private func madePanics() throws(Panic) -> Int32 {
     #expect(map.capacity == capacity)
 }
 
-@Test func aRetainDropsWhatItRemoves() throws {
+@Test(.stdLocations) func aRetainDropsWhatItRemoves() throws {
     let log = DropLog()
     let map = try filledMap(6, log)
     let order = try keys(map)
@@ -230,7 +230,7 @@ private func madePanics() throws(Panic) -> Int32 {
     #expect(map.len == 3)
 }
 
-@Test func anEntryDropsTheKeyItIsGivenWhereItIsOccupied() throws {
+@Test(.stdLocations) func anEntryDropsTheKeyItIsGivenWhereItIsOccupied() throws {
     let log = DropLog()
     let map = try filledMap(1, log)
     let occupied = try map.entry(fused(1, 200), log.entries)
@@ -250,7 +250,7 @@ private func madePanics() throws(Panic) -> Int32 {
     #expect(map.len == 2)
 }
 
-@Test func aDrainDropsWhatItStillHoldsAndADropThatPanicsLeavesNoBuckets() throws {
+@Test(.stdLocations) func aDrainDropsWhatItStillHoldsAndADropThatPanicsLeavesNoBuckets() throws {
     let log = DropLog()
     let map = try filledMap(4, log)
     let order = try keys(map)
@@ -265,7 +265,7 @@ private func madePanics() throws(Panic) -> Int32 {
     #expect(map.capacity == 0)
 }
 
-@Test func anExtendDropsTheValueAKeyHeldAndWhatItsIteratorStillHolds() throws {
+@Test(.stdLocations) func anExtendDropsTheValueAKeyHeldAndWhatItsIteratorStillHolds() throws {
     let log = DropLog()
     let map = try filledMap(1, log)
     try map.extend(Elements([(fused(1, 200), 11), (fused(2, 300), 20)], .sequential).dropping(log.dropPair), log.entries)
@@ -280,7 +280,7 @@ private func madePanics() throws(Panic) -> Int32 {
     #expect(map.len == 3)
 }
 
-@Test func aMapGatheredFromAnIteratorDropsItThenWhatItHoldsAsAPanicUnwinds() throws {
+@Test(.stdLocations) func aMapGatheredFromAnIteratorDropsItThenWhatItHoldsAsAPanicUnwinds() throws {
     let log = DropLog()
     let fuse = Fuse()
     fuse.lit = true
@@ -295,7 +295,7 @@ private func madePanics() throws(Panic) -> Int32 {
     #expect(log.dropped == ["value 20", "key 2#200", "key 3#300", "value 30", "key 1#100", "value 10"])
 }
 
-@Test func aSetDropsTheValueItIsGivenForOneItHoldsAndTheOneItRemoves() throws {
+@Test(.stdLocations) func aSetDropsTheValueItIsGivenForOneItHoldsAndTheOneItRemoves() throws {
     let log = DropLog()
     let set: HashSet<FusedKey, Seen> = try .withHasher(Seen(), FusedHash.self, FusedEq.self, SeenBuilding.self, 8, .wide)
     let drops = EntryDrops<FusedKey, ()>(key: log.dropKey, value: nil)

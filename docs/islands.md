@@ -1,0 +1,83 @@
+# Islands
+
+What an island is compiled from, what crosses to it and how.
+
+## `mirror/island/`
+
+What a crate with islands stands on. `src/support.rs` runs an
+island function for an export, catches a panic with its message and every destructor run,
+and hands the host what was written. Its panic hook prints nothing on a thread running an
+island function for its caller: the program reports the panic that reaches it, and one the
+island catches itself is silent. A thread the island spawned reports its panics through the
+hook it found, as Rust's does (`tests/hook.rs`, in a process of its own). `src/wire/` is
+the island's half of the byte codec (`mod.rs`), how an export lends a function what the
+function borrows (`lend.rs`: `Lent`, and `LentMut` for what it borrows to change), and the
+handles of values that stay in the island (`handle.rs`). The compiler writes the support
+into the crate an island is compiled from as it is, and serves the codec's files beside
+the crate's root where the module tree looks for them, so the support names nothing but
+`std`, and a file of the codec nothing but `std` and its own module tree. The crate around
+them exists to compile and test them, and the fixture probe takes a panic's message the
+way the support does. `corpus.txt` is values and the bytes they cross as:
+the tests of both halves of the codec read it, so a change to the bytes is a change to it.
+
+## `mirror/island_probe/`
+
+A crate with islands written by hand, the support source included
+as a module of it the way an injected crate has it. `pixi run build:island-probe` builds
+it for `wasm32-wasip1` with a standard library compiled to unwind, which is how an island
+is built. Unwinding must be asked of the compiler by flag (`-C panic=unwind`) and needs
+`-Zbuild-std`: a cargo profile cannot ask for it on a target whose default is to abort,
+and a build without it succeeds and aborts on a panic.
+
+## An island function is exactly the function
+
+The outermost set-aside item is reached
+through an export when it is a function of a module or a method of an impl, not generic,
+not `async`, in a module that is source the export can be written into, and takes and
+gives values that cross. One value of the machine each way crosses as itself (`bool`,
+`char`, integers to 64 bits, floats). Where the island shares the program's memory
+(`IslandHost::memory`: the Swift back end's, linked into the program), a `&[T]` or `&mut [T]`
+of those but 128-bit integers, and a `&str`, cross as where their elements start and how many
+there are, in a function all of whose values cross as themselves: the export borrows the
+program's own elements (`shim.rs`), and what it changes is changed in place, also before a
+panic. A WebAssembly island has a memory of its own, so a slice crosses to it as bytes, and so
+does every value of a function that has any other. Otherwise everything crosses as bytes:
+those, 128-bit integers, `String`, `Vec`, arrays, tuples to eight fields, `Option`, `Result`, `Box`, and
+a struct or an enum of the crate that is not generic, has no destructor and is made of
+the same. A parameter may borrow: `&T`, `&str`, `&[T]`, and those under options and
+tuples; the export holds what is borrowed and lends it for the call, so a borrow for
+`'static` does not cross. A parameter may be
+`&mut T` or `&mut [T]` itself: crossing as bytes, what it borrows is written back when the
+call ends, also when it ends in a panic, and read into the place that was lent before the panic goes on
+(`Island.sendChanging`). A struct, an enum or a union with a need of its own keeps its
+values in the island when it is not `Copy`, not generic and declared in a module: the
+generated code holds each by a handle (`Representation::Opaque`, `Island.handle`), and the
+island drops it through a drop export when the generated code lets go of it (`Island.release`),
+running its destructor there. Whatever reads or builds its fields or tells its variants
+apart is set aside with it (`representations`); a handle crosses as `T`, `&T` or `&mut T`,
+and comes back as `T`, `&T`, or inside an `Option` or a `Result`. A `&mut Formatter`
+crosses as its options (`wire/format.rs`, `Island.formatter`): the island formats with a
+formatter made from them, which the standard library offers only with the
+`formatting_options` feature, so every island session turns it on with `-Zcrate-attr`, and
+what it wrote is written back after the call, however the call ends (`Island.formatted`). The impls of traits for
+such a type that nothing translated has a value of, and every such type's destructor, are
+the island's alone (`select/kept.rs`). What is given back
+may borrow at any depth, and not mutably. What crosses is decided on rustc's
+types in `resolve/classify/crossing/` and written as a codec from the IR's types in
+`rydshift_typescript/src/island/wire.rs`: a type added to one is added to the other, to the
+two halves of the codec and to `corpus.txt`. Anything else is
+an error that names the item and the reason (`CannotCross`), unless nothing translated
+can reach the item: a private function, method of a type's own impl, constant or static
+that only set-aside items name is compiled into the island with them and needs no export
+(`Reach`), and so is any item, set aside or not, that only set-aside items name: code only
+an island uses is never translated. A static that holds state (`mut`, thread-local, the key of a
+`thread_local!`, or not `Freeze`) and that both sides reach is an error, since each would hold its own copy. A
+set-aside item is never silently absent otherwise. `usize` and `isize` do not cross while the island's pointers are not as
+wide as the ones the crate was analysed with. A layout query whose answer in the island
+is not the answer of the analysis stops the island's build at the query: both sessions
+gather what each query learns (`resolve/classify/layout.rs`) and the island's compares.
+What is written into the crate never moves a line of it: an export goes at the end of a
+file, or on the line of a module's closing brace, and a function that reads its caller's
+location cannot be an island. What is written names no type: an export's held values and
+a codec's fields are whatever the function and the type declare, so a private type in a
+private module crosses like any other.

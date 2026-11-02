@@ -120,7 +120,10 @@ extension Iter {
     public func collectVec() throws(Panic) -> Vec<Item> {
         if trustedLen {
             guard let upper = try owning({ () throws(Panic) in try sizeHint().1 }) else {
-                try owning { () throws(Panic) in try Panics.raise("capacity overflow") }
+                try owning {
+                    () throws(Panic) in
+                    try Panics.raise("capacity overflow", at: StdLocations.current.collections.capacityOverflow)
+                }
             }
             let vector = Vec<Item>.withCapacity(upper)
             try gathering(vector) { () throws(Panic) in try forEach { (item: Item) throws(Panic) in vector.push(item) } }

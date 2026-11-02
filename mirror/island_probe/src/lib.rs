@@ -11,49 +11,7 @@ mod support;
 #[path = "../../island/src/wire/mod.rs"]
 mod wire;
 
-/// What the host reaches of the support, under the names the compiler gives a crate's own:
-/// the probe's crate is `probe` to the host.
-mod entries {
-    #[unsafe(export_name = "rydshift:probe:outcome")]
-    pub extern "C" fn outcome() -> u32 {
-        super::support::outcome()
-    }
-
-    #[unsafe(export_name = "rydshift:probe:message")]
-    pub extern "C" fn message() -> *const u8 {
-        super::support::message()
-    }
-
-    #[unsafe(export_name = "rydshift:probe:message_length")]
-    pub extern "C" fn message_length() -> usize {
-        super::support::message_length()
-    }
-
-    #[unsafe(export_name = "rydshift:probe:input")]
-    pub extern "C" fn input(length: usize) -> *mut u8 {
-        super::support::input(length)
-    }
-
-    #[unsafe(export_name = "rydshift:probe:output")]
-    pub extern "C" fn output() -> *const u8 {
-        super::support::output()
-    }
-
-    #[unsafe(export_name = "rydshift:probe:output_length")]
-    pub extern "C" fn output_length() -> usize {
-        super::support::output_length()
-    }
-
-    #[unsafe(export_name = "rydshift:probe:write_out")]
-    pub extern "C" fn write_out() {
-        super::support::write_out();
-    }
-
-    #[unsafe(export_name = "rydshift:probe:flush_out")]
-    pub extern "C" fn flush_out() {
-        super::support::flush_out();
-    }
-}
+mod entries;
 
 use std::cell::Cell;
 use std::hint::black_box;

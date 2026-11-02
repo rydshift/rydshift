@@ -12,6 +12,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::APPLE;
+use super::conversion::Handing;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::runtime::panic_type;
@@ -133,6 +134,7 @@ impl<'ir> Lowering<'ir, '_> {
                     &requirement.output,
                     Expression::Name(given),
                     &function.output,
+                    Handing::Entry,
                     span,
                 )?,
             ),

@@ -72,8 +72,8 @@ public final class Windows<T>: Iter<ArraySlice<T>> {
 
 extension Slices {
     /// `slice.windows(size)`, of a size that must not be zero.
-    public static func windows(_ slice: ArraySlice<T>, _ size: Swift.UInt) throws(Panic) -> Windows<T> {
-        guard size != 0 else { try Panics.raise("window size must be non-zero") }
+    public static func windows(_ slice: ArraySlice<T>, _ size: Swift.UInt, at location: Location) throws(Panic) -> Windows<T> {
+        guard size != 0 else { try Panics.raise("window size must be non-zero", at: location) }
         return Windows(slice, Swift.Int(clamping: size))
     }
 }
@@ -83,7 +83,7 @@ extension Windows {
     public enum Clone: CloneWitness {
         public typealias Value = Windows<T>
 
-        public static func clone(_ value: Windows<T>) throws(Panic) -> Windows<T> {
+        public static func clone(_ value: Windows<T>, at location: Location) throws(Panic) -> Windows<T> {
             Windows(value.slice, value.size).dropsAs(value)
         }
     }

@@ -177,15 +177,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         {
                             let arguments = arguments.skip_binder();
                             ExpressionKind::Function(
-                                self.reified_function_call(symbol, *def_id, arguments, span),
+                                self.reified_function_call(id, symbol, *def_id, arguments, span),
                             )
                         }
-                        Some(symbol)
-                            if self
-                                .reified_caller(*def_id, arguments.skip_binder())
-                                .is_some() =>
-                        {
+                        Some(symbol) if self.requires_caller(*def_id, arguments.skip_binder()) => {
                             ExpressionKind::Function(self.reified_function_call(
+                                id,
                                 symbol,
                                 *def_id,
                                 arguments.skip_binder(),
@@ -282,10 +279,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     kind: CoercionKind::Unsize,
                     operand: Box::new(self.expr(*source)),
                 },
-                PointerCoercion::ReifyFnPointer(_) => ExpressionKind::Coerce {
-                    kind: CoercionKind::ReifyFunctionPointer,
-                    operand: Box::new(self.expr(*source)),
-                },
+                PointerCoercion::ReifyFnPointer(_) => {
+                    let value = self.strip_scopes(*source);
+                    self.reified_pointers.insert(value);
+                    ExpressionKind::Coerce {
+                        kind: CoercionKind::ReifyFunctionPointer,
+                        operand: Box::new(self.expr(*source)),
+                    }
+                }
                 PointerCoercion::ClosureFnPointer(_) => ExpressionKind::Coerce {
                     kind: CoercionKind::ClosureFunctionPointer,
                     operand: Box::new(self.expr(*source)),

@@ -13,6 +13,7 @@ use super::islands::{Islands, binary_archive, library_archive, link};
 use super::platform::Checked;
 use super::toolchain::{runtime, swiftc};
 use super::{build_directory, description};
+use crate::entry::STD_LOCATIONS;
 use crate::paths::{EXTENSION, ROOT};
 
 /// The oldest version of macOS the runtime supports.
@@ -87,10 +88,13 @@ fn quoted(name: &str) -> String {
 fn entries_source(krate: &str, cases: &[(String, String)]) -> String {
     let mut source = format!(
         "import RydshiftApple\nimport RydshiftMirror\nimport {krate}\n\n@main\nenum ConformanceEntries {{\n    \
-         static func main() {{\n        let arguments = CommandLine.arguments\n        \
+         static func main() {{\n        StdLocations.set({}.{}.{})\n        let arguments = CommandLine.arguments\n        \
          guard arguments.count == 4 else {{\n            \
          Io.writeStderr(Array(\"usage: entries <module> <entry> <panic file>\\n\".utf8))\n            \
-         Io.exit(2)\n        }}\n        switch (arguments[1], arguments[2]) {{\n"
+         Io.exit(2)\n        }}\n        switch (arguments[1], arguments[2]) {{\n",
+        quoted(krate),
+        ROOT,
+        STD_LOCATIONS,
     );
     for (module, entry) in cases {
         source.push_str(&format!(

@@ -31,11 +31,11 @@ public struct RangeView<T> {
 /// What a `drain` names by the range: its start is asked first, then its end, as `slice::range`
 /// asks them, and the end is checked first.
 extension RangeView: SliceBounds where T == Swift.UInt {
-    public func positions(_ length: Swift.Int) throws(Panic) -> Swift.Range<Swift.Int> {
+    public func positions(_ length: Swift.Int, at location: Location) throws(Panic) -> Swift.Range<Swift.Int> {
         // `slice::range` takes the range by value and checks its ends in its tail, so the range
         // drops once they are checked, as the check's panic unwinds too.
         try Panics.withCleanup(
-            { () throws(Panic) in try SliceRange.bounded(try start(), try end(), length) },
+            { () throws(Panic) in try SliceRange.bounded(try start(), try end(), length, at: location) },
             { () throws(Panic) in try dropping.drop() }
         )
     }

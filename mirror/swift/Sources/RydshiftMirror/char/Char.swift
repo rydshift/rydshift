@@ -65,3 +65,35 @@ extension Char {
         }
     }
 }
+
+extension Char {
+    /// `Ord` of `char`: the order of its scalars, and its own `clamp`, which panics where it is
+    /// called, naming its bounds.
+    public enum Ord: OrdWitness {
+        public typealias Value = Unicode.Scalar
+        public typealias Comparing = Ordered<Unicode.Scalar>
+
+        public static func cmp(_ value: Unicode.Scalar, _ other: Unicode.Scalar) throws(Panic) -> Ordering {
+            Ordering.of(value, other)
+        }
+
+        public static func clamp(
+            _ value: Unicode.Scalar, _ low: Unicode.Scalar, _ high: Unicode.Scalar,
+            at location: Location
+        ) throws(Panic) -> Unicode.Scalar {
+            if low > high {
+                try Panics.raise(boundsReversed(low, high, Char.Debug.self), at: location)
+            }
+            if value < low { return low }
+            if value > high { return high }
+            return value
+        }
+
+        public static func clampDropping<Glue: DropGlue>(
+            _ value: Unicode.Scalar, _ low: Unicode.Scalar, _ high: Unicode.Scalar,
+            _ dropValue: Glue.Type, at location: Location
+        ) throws(Panic) -> Unicode.Scalar where Glue.Value == Unicode.Scalar {
+            try clamp(value, low, high, at: location)
+        }
+    }
+}

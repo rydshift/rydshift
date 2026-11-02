@@ -13,6 +13,7 @@ mod jumps;
 use rydshift_ir::symbol::SpanId;
 
 use super::Lowering;
+use super::suspend::poll_location;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::{Catch, Expression, Function, Param, Statement, Type};
 
@@ -23,6 +24,9 @@ pub(crate) struct Machine {
     pub(crate) ended: Type,
     /// The body's, where what cannot be split is reported.
     pub(crate) span: SpanId,
+    /// The variable a `#[track_caller]` body reads its caller's location from, which each
+    /// resumption sets to the location its poll was handed.
+    pub(crate) caller: Option<String>,
 }
 
 /// What ends a part of the body that runs to its end.
@@ -261,6 +265,12 @@ impl Lowering<'_, '_> {
                         .call(Vec::new())
                         .tried(),
                 }];
+                if let Some(caller) = &machine.caller {
+                    resumed.push(Statement::Assign {
+                        target: Expression::name(caller),
+                        value: poll_location(),
+                    });
+                }
                 resumed.extend(self.resumable(rest, machine, tail, frames)?);
                 let body = self.entered(resumed, frames, machine);
                 out.push(Statement::Assign {

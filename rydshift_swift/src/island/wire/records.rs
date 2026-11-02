@@ -247,14 +247,14 @@ impl SwiftCodegen<'_> {
         encode.push(Statement::Expression(
             Runtime::Panics.value().member("unmatched").call(Vec::new()),
         ));
+        // An answer of no variant breaks what the island promises: the process ends.
         decode.push(Statement::Expression(
-            Runtime::Panics
+            Runtime::Island
                 .value()
-                .member("raise")
+                .member("broken")
                 .call(vec![Expression::Literal(Literal::String(
                     "the island's answer names a variant its enum does not have".to_owned(),
-                ))])
-                .tried(),
+                ))]),
         ));
         Some((encode, decode))
     }

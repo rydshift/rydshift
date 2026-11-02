@@ -107,14 +107,20 @@ impl<'ir> SwiftCodegen<'ir> {
             })?);
         }
         for function in &implementation.functions {
-            members.push(self.function(
+            let declared = self.function(
                 function,
                 Member::TraitImpl {
                     implementation: implementation.symbol,
                     parent: &implementation.generics,
                     trait_id,
                 },
-            )?);
+            )?;
+            // A method of a trait of the crate's that only some impl tracks meets both of its
+            // requirements.
+            if let (TraitId::User(_), Some(requirement)) = (trait_id, function.requirement) {
+                members.extend(self.caller_members(&declared, requirement, function.caller)?);
+            }
+            members.push(declared);
         }
         // Each default handed constants or layouts the impl takes is reached through a member that
         // hands it those the impl gives its trait and its record holds, and each method that takes

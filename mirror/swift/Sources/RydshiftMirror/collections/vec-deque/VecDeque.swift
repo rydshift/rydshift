@@ -108,14 +108,18 @@ public final class VecDeque<T> {
     }
 
     /// `Index`: the element `index` from the front, which there must be.
-    public func index(_ index: Swift.UInt) throws(Panic) -> T {
-        guard let held = get(index) else { try Panics.raise("out of bounds access") }
+    public func index(_ index: Swift.UInt, at location: Location) throws(Panic) -> T {
+        guard let held = get(index) else {
+            try Panics.raise("out of bounds access", at: location)
+        }
         return held
     }
 
     /// `IndexMut`: the place of the element `index` from the front, which there must be.
-    public func indexMut(_ index: Swift.UInt) throws(Panic) -> MutRef<T> {
-        guard let held = getMut(index) else { try Panics.raise("out of bounds access") }
+    public func indexMut(_ index: Swift.UInt, at location: Location) throws(Panic) -> MutRef<T> {
+        guard let held = getMut(index) else {
+            try Panics.raise("out of bounds access", at: location)
+        }
         return held
     }
 
@@ -128,7 +132,11 @@ public final class VecDeque<T> {
     /// Whether an element is equal to `value`, each asked of the element, front to back.
     public func contains<Comparing: PartialEqWitness>(_ value: T, _ comparing: Comparing.Type) throws(Panic) -> Swift.Bool
     where Comparing.Value == T, Comparing.Other == T {
-        for index in 0..<count where try Comparing.eq(element(index), value) { return true }
+        for index in 0..<count where try Comparing.eq(
+            element(index), value, at: StdLocations.current.collections.vecDequeContainsElement)
+        {
+            return true
+        }
         return false
     }
 
@@ -152,7 +160,7 @@ public final class VecDeque<T> {
     /// `drain`: the named elements, whose iterator drops what it does not give, then restores
     /// the tail after the gap.
     public func drain<Bounds: SliceBounds>(_ range: Bounds) throws(Panic) -> DequeDrain<T> {
-        let positions = try range.positions(count)
+        let positions = try range.positions(count, at: StdLocations.current.collections.vecDequeDrainRange)
         return DequeDrain(self, positions)
     }
 
@@ -190,7 +198,9 @@ public final class VecDeque<T> {
 
     /// The elements from `at` on, moved into a deque of their own.
     public func splitOff(_ at: Swift.UInt) throws(Panic) -> VecDeque<T> {
-        guard at <= count else { try Panics.raise("`at` out of bounds") }
+        guard at <= count else {
+            try Panics.raise("`at` out of bounds", at: StdLocations.current.collections.vecDequeSplitOff)
+        }
         let split = VecDeque(elements: (Swift.Int(at)..<count).map(element))
         try truncate(at)
         return split
@@ -210,14 +220,20 @@ public final class VecDeque<T> {
     }
 
     public func rotateLeft(_ middle: Swift.UInt) throws(Panic) {
-        guard middle <= count else { try Panics.raise("assertion failed: n <= self.len()") }
+        guard middle <= count else {
+            try Panics.raise(
+                "assertion failed: n <= self.len()", at: StdLocations.current.collections.vecDequeRotateLeft)
+        }
         let rotated = elements
         let split = Swift.Int(middle)
         replaceAll(Array(rotated[split...] + rotated[..<split]))
     }
 
     public func rotateRight(_ middle: Swift.UInt) throws(Panic) {
-        guard middle <= count else { try Panics.raise("assertion failed: n <= self.len()") }
+        guard middle <= count else {
+            try Panics.raise(
+                "assertion failed: n <= self.len()", at: StdLocations.current.collections.vecDequeRotateRight)
+        }
         try rotateLeft(len - middle)
     }
 

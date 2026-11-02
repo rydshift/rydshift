@@ -40,7 +40,7 @@ public struct RustDuration: Comparable, Sendable {
         if nanos < nanosPerSecond { return RustDuration(secs: secs, nanos: nanos) }
         let (carried, overflow) = secs.addingReportingOverflow(UInt64(nanos / nanosPerSecond))
         if overflow {
-            try Panics.raise("adding carry-over seconds from nanoseconds should not exceed u64::MAX")
+            try Panics.raise("adding carry-over seconds from nanoseconds should not exceed u64::MAX", at: StdLocations.current.library.durationNew)
         }
         return RustDuration(secs: carried, nanos: nanos % nanosPerSecond)
     }
@@ -130,14 +130,14 @@ public struct RustDuration: Comparable, Sendable {
     public static func fromSecsF64(_ secs: Double) throws(Panic) -> RustDuration {
         switch tryFromSecsF64(secs) {
         case .ok(let duration): return duration
-        case .err(let error): try Panics.raise("\(error.message)")
+        case .err(let error): try Panics.raise("\(error.message)", at: StdLocations.current.library.durationFromSecsF64)
         }
     }
 
     public static func fromSecsF32(_ secs: Float) throws(Panic) -> RustDuration {
         switch tryFromSecsF32(secs) {
         case .ok(let duration): return duration
-        case .err(let error): try Panics.raise("\(error.message)")
+        case .err(let error): try Panics.raise("\(error.message)", at: StdLocations.current.library.durationFromSecsF32)
         }
     }
 
@@ -169,11 +169,11 @@ public struct RustDuration: Comparable, Sendable {
         public typealias Rhs = RustDuration
         public typealias Output = RustDuration
 
-        public static func add(_ value: RustDuration, _ other: RustDuration) throws(Panic)
+        public static func add(_ value: RustDuration, _ other: RustDuration, at location: Location) throws(Panic)
             -> RustDuration
         {
             guard let sum = value.checkedAdd(other) else {
-                try Panics.raise("adding durations should not exceed u64::MAX")
+                try Panics.raise("adding durations should not exceed u64::MAX", at: StdLocations.current.library.durationAdd)
             }
             return sum
         }
@@ -184,11 +184,11 @@ public struct RustDuration: Comparable, Sendable {
         public typealias Rhs = RustDuration
         public typealias Output = RustDuration
 
-        public static func sub(_ value: RustDuration, _ other: RustDuration) throws(Panic)
+        public static func sub(_ value: RustDuration, _ other: RustDuration, at location: Location) throws(Panic)
             -> RustDuration
         {
             guard let difference = value.checkedSub(other) else {
-                try Panics.raise("subtracting durations should not be negative")
+                try Panics.raise("subtracting durations should not be negative", at: StdLocations.current.library.durationSub)
             }
             return difference
         }
@@ -200,11 +200,11 @@ public struct RustDuration: Comparable, Sendable {
         public typealias Rhs = UInt32
         public typealias Output = RustDuration
 
-        public static func mul(_ value: RustDuration, _ scalar: UInt32) throws(Panic)
+        public static func mul(_ value: RustDuration, _ scalar: UInt32, at location: Location) throws(Panic)
             -> RustDuration
         {
             guard let product = value.checkedMul(scalar) else {
-                try Panics.raise("multiplying duration by scalar should not exceed u64::MAX")
+                try Panics.raise("multiplying duration by scalar should not exceed u64::MAX", at: StdLocations.current.library.durationMul)
             }
             return product
         }
@@ -216,10 +216,10 @@ public struct RustDuration: Comparable, Sendable {
         public typealias Rhs = RustDuration
         public typealias Output = RustDuration
 
-        public static func mul(_ scalar: UInt32, _ value: RustDuration) throws(Panic)
+        public static func mul(_ scalar: UInt32, _ value: RustDuration, at location: Location) throws(Panic)
             -> RustDuration
         {
-            try Mul.mul(value, scalar)
+            try Mul.mul(value, scalar, at: StdLocations.current.library.durationMulScalar)
         }
     }
 
@@ -229,11 +229,11 @@ public struct RustDuration: Comparable, Sendable {
         public typealias Rhs = UInt32
         public typealias Output = RustDuration
 
-        public static func div(_ value: RustDuration, _ scalar: UInt32) throws(Panic)
+        public static func div(_ value: RustDuration, _ scalar: UInt32, at location: Location) throws(Panic)
             -> RustDuration
         {
             guard let quotient = value.checkedDiv(scalar) else {
-                try Panics.raise("divisor should not be zero")
+                try Panics.raise("divisor should not be zero", at: location)
             }
             return quotient
         }

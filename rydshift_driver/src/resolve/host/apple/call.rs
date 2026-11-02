@@ -97,7 +97,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     const_arguments: Vec::new(),
                     proofs: Vec::new(),
                     layouts: None,
-                    caller: self.call_caller(def_id, generic_args, site.fn_span),
+                    // A value the platform cannot hold panics where the binding is called.
+                    caller: Some(self.caller(site.fn_span)),
                 },
                 arguments: self.resolved_operands(operands),
             },

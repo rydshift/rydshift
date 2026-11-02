@@ -155,7 +155,7 @@ impl<'a> TsCodegen<'_, 'a> {
         // locals. One that is never polled drops it when the future is dropped.
         let function = match kind {
             ClosureKind::Function => self.closure_function(kind, params, body, Vec::new()),
-            ClosureKind::Coroutine => {
+            ClosureKind::Coroutine { .. } => {
                 let generator = self.closure_function(kind, params, body, owned_drops());
                 let mut arguments = vec![generator];
                 if !owned.is_empty() {
@@ -167,7 +167,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 )
             }
         };
-        let function = if owned.is_empty() || kind == ClosureKind::Coroutine {
+        let function = if owned.is_empty() || matches!(kind, ClosureKind::Coroutine { .. }) {
             function
         } else {
             js.call(
@@ -358,7 +358,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         match kind {
             ClosureKind::Function => self.js.arrow(emitted, Some(output), statements),
-            ClosureKind::Coroutine => {
+            ClosureKind::Coroutine { .. } => {
                 let generator_type = self.js.ty_ref(
                     "Generator",
                     vec![

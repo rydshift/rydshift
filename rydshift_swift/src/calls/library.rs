@@ -279,7 +279,11 @@ impl<'ir> Lowering<'ir, '_> {
             LibraryFunction::RwLockRead => (Called::Method("read"), Panics::May),
             LibraryFunction::RwLockWrite => (Called::Method("write"), Panics::May),
             LibraryFunction::PoisonErrorGetRef => (Called::Method("getRef"), Panics::Never),
-            LibraryFunction::ResultUnwrapOrElse => (Called::Method("unwrapOrElse"), Panics::May),
+            // As `Option`'s: its location is handed to nothing.
+            LibraryFunction::ResultUnwrapOrElse => {
+                self.caller_consumed = true;
+                (Called::Method("unwrapOrElse"), Panics::May)
+            }
             LibraryFunction::CellReplace => (Called::Method("replace"), Panics::Never),
             LibraryFunction::CellIntoInner => (Called::Method("intoInner"), Panics::Never),
             LibraryFunction::CellSwap => (Called::Method("swap"), Panics::Never),

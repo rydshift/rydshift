@@ -58,13 +58,13 @@ private enum DispatchInto: IntoIteratorWitness {
         DispatchRecord.entries = []
     }
 
-    @Test func anOwnedProgramIteratorDispatchesFold() throws {
+    @Test(.stdLocations) func anOwnedProgramIteratorDispatchesFold() throws {
         let iterator: Iter<Int32> = RydshiftMirror.Stepped<DispatchCounting>(0)
         #expect(try iterator.fold(0) { total, item in total + item } == 6)
         #expect(DispatchRecord.entries == ["own fold", "drop at 3"])
     }
 
-    @Test func anOwnedProgramIteratorDispatchesForEach() throws {
+    @Test(.stdLocations) func anOwnedProgramIteratorDispatchesForEach() throws {
         let iterator: Iter<Int32> = RydshiftMirror.Stepped<DispatchCounting>(0)
         var visited: [Int32] = []
         try iterator.forEach { item in visited.append(item) }
@@ -72,7 +72,7 @@ private enum DispatchInto: IntoIteratorWitness {
         #expect(DispatchRecord.entries == ["own for each", "drop at 3"])
     }
 
-    @Test func anIteratorMadeThroughIntoIteratorIsDropped() throws {
+    @Test(.stdLocations) func anIteratorMadeThroughIntoIteratorIsDropped() throws {
         let iterator = try madeIterator(0, DispatchInto.self)
         #expect(try iterator.collectVec().elements == [1, 2, 3])
         #expect(DispatchRecord.entries == ["into drop at 3"])

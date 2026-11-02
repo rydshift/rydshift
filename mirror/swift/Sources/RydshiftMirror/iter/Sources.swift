@@ -79,6 +79,28 @@ public final class Elements<Item>: Iter<Item> {
     }
 }
 
+extension Elements {
+    func clonedEach<Element: CloneWitness>(
+        _: Element.Type, at location: Location
+    ) throws(Panic) -> Elements<Item> where Element.Value == Item {
+        var cloned: [Item] = []
+        cloned.reserveCapacity(back - front)
+        for held in elements[front..<back] {
+            do {
+                cloned.append(try Element.clone(held, at: location))
+            } catch let panic {
+                if let dropItem {
+                    Panics.unwinding(panic) { () throws(Panic) in
+                        try Panics.dropAll(cloned, dropItem)
+                    }
+                }
+                throw panic
+            }
+        }
+        return Elements(cloned, reading).dropsAs(self)
+    }
+}
+
 /// `iter::from_fn`: what the closure gives, until it gives `None`, and after.
 public final class FromFn<Item>: Iter<Item> {
     let producer: () throws(Panic) -> Item?
@@ -121,8 +143,8 @@ public final class Repeat<Item>: Iter<Item> {
     override public func advanceBackBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt { 0 }
     override public func nth(_ index: Swift.UInt) throws(Panic) -> Item? { try clone(value) }
     override public func nthBack(_ index: Swift.UInt) throws(Panic) -> Item? { try clone(value) }
-    override public func last() throws(Panic) -> Item? { try Panics.raise("iterator is infinite") }
-    override public func count() throws(Panic) -> Swift.UInt { try Panics.raise("iterator is infinite") }
+    override public func last(at location: Location) throws(Panic) -> Item? { try Panics.raise("iterator is infinite", at: location) }
+    override public func count(at location: Location) throws(Panic) -> Swift.UInt { try Panics.raise("iterator is infinite", at: location) }
 }
 
 /// `iter::repeat_n`: clones of the value, then the value itself last.
@@ -251,14 +273,18 @@ extension Iter {
     public static func `repeat`<Cloning: CloneWitness>(_ value: Item, _ cloning: Cloning.Type)
         -> Repeat<Item> where Cloning.Value == Item
     {
-        Repeat(value) { (held: Item) throws(Panic) in try Cloning.clone(held) }
+        Repeat(value) { (held: Item) throws(Panic) in
+            try Cloning.clone(held, at: StdLocations.current.iterators.repeatNextClone)
+        }
     }
 
     /// `iter::repeat_n`, cloning by `Cloning`.
     public static func repeatN<Cloning: CloneWitness>(
         _ value: Item, _ count: Swift.UInt, _ cloning: Cloning.Type
     ) -> RepeatN<Item> where Cloning.Value == Item {
-        RepeatN(value, count) { (held: Item) throws(Panic) in try Cloning.clone(held) }
+        RepeatN(value, count) { (held: Item) throws(Panic) in
+            try Cloning.clone(held, at: StdLocations.current.iterators.repeatNNextClone)
+        }
     }
 }
 

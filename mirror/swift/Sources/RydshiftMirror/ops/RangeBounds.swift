@@ -19,14 +19,22 @@ extension RangeBoundsWitness {
     where Start.Value == Bounded, Start.Other == U, Item.Value == U, Item.Other == Bounded {
         let after: Swift.Bool
         switch try startBound(range) {
-        case .Included(let low): after = try Start.le(low, item)
-        case .Excluded(let low): after = try Start.lt(low, item)
+        case .Included(let low):
+            after = try Start.le(
+                low, item, at: StdLocations.current.library.rangeBoundsContainsIncludedStart)
+        case .Excluded(let low):
+            after = try Start.lt(
+                low, item, at: StdLocations.current.library.rangeBoundsContainsExcludedStart)
         case .Unbounded: after = true
         }
         guard after else { return false }
         switch try endBound(range) {
-        case .Included(let high): return try Item.le(item, high)
-        case .Excluded(let high): return try Item.lt(item, high)
+        case .Included(let high):
+            return try Item.le(
+                item, high, at: StdLocations.current.library.rangeBoundsContainsIncludedEnd)
+        case .Excluded(let high):
+            return try Item.lt(
+                item, high, at: StdLocations.current.library.rangeBoundsContainsExcludedEnd)
         case .Unbounded: return true
         }
     }

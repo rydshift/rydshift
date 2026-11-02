@@ -82,8 +82,8 @@ public final class Chunks<T>: Iter<ArraySlice<T>> {
 
 extension Slices {
     /// `slice.chunks(size)`, of a size that must not be zero.
-    public static func chunks(_ slice: ArraySlice<T>, _ size: Swift.UInt) throws(Panic) -> Chunks<T> {
-        guard size != 0 else { try Panics.raise("chunk size must be non-zero") }
+    public static func chunks(_ slice: ArraySlice<T>, _ size: Swift.UInt, at location: Location) throws(Panic) -> Chunks<T> {
+        guard size != 0 else { try Panics.raise("chunk size must be non-zero", at: location) }
         return Chunks(slice, Swift.Int(clamping: size))
     }
 }
@@ -93,7 +93,7 @@ extension Chunks {
     public enum Clone: CloneWitness {
         public typealias Value = Chunks<T>
 
-        public static func clone(_ value: Chunks<T>) throws(Panic) -> Chunks<T> {
+        public static func clone(_ value: Chunks<T>, at location: Location) throws(Panic) -> Chunks<T> {
             Chunks(value.slice, value.size).dropsAs(value)
         }
     }

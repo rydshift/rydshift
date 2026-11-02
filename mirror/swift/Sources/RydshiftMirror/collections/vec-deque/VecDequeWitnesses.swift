@@ -13,8 +13,10 @@ extension VecDeque {
         public typealias Value = VecDeque<T>
         public typealias Other = VecDeque<Element.Other>
 
-        public static func eq(_ value: VecDeque<T>, _ other: VecDeque<Element.Other>) throws(Panic) -> Swift.Bool {
-            try Slices<T>.PartialEq<Element>.eq(value.elements[...], other.elements[...])
+        public static func eq(_ value: VecDeque<T>, _ other: VecDeque<Element.Other>, at location: Location) throws(Panic) -> Swift.Bool {
+            try Slices<T>.PartialEq<Element>.eq(
+                value.elements[...], other.elements[...],
+                at: StdLocations.current.collections.vecDequeEqSlice)
         }
     }
 
@@ -22,10 +24,13 @@ extension VecDeque {
     public enum Clone<Element: CloneWitness>: CloneWitness where Element.Value == T {
         public typealias Value = VecDeque<T>
 
-        public static func clone(_ value: VecDeque<T>) throws(Panic) -> VecDeque<T> {
+        public static func clone(_ value: VecDeque<T>, at location: Location) throws(Panic) -> VecDeque<T> {
             var elements: [T] = []
             elements.reserveCapacity(value.count)
-            for element in value.elements { elements.append(try Element.clone(element)) }
+            for element in value.elements {
+                elements.append(try Element.clone(
+                    element, at: StdLocations.current.collections.clonedIteratorElement))
+            }
             return VecDeque(elements: elements)
         }
     }

@@ -38,17 +38,17 @@ private enum PanicsOnItsFirstPoll: FutureWitness {
     static func poll(_ future: MutRef<Int32>, _ context: Context) throws(Panic) -> Poll<Int32> {
         future.value += 1
         if future.value == 1 {
-            throw Panic("first poll")
+            throw Panic("first poll", at: testPanicLocation)
         }
         return .ready(future.value)
     }
 }
 
-@Test func anAsyncBodyThatPanickedIsPoisoned() throws {
+@Test(.stdLocations) func anAsyncBodyThatPanickedIsPoisoned() throws {
     var dropped: [Swift.String] = []
     let future = Future<Int32>.stepping(owned: { () throws(Panic) in dropped.append("owned") }) {
         (_: Resumption) throws(Panic) -> StepEnd<Int32> in
-        throw Panic("body")
+        throw Panic("body", at: testPanicLocation)
     }
     #expect(panicOfPoll(future)?.message == Array("body".utf8))
     #expect(dropped == ["owned"])
@@ -59,7 +59,7 @@ private enum PanicsOnItsFirstPoll: FutureWitness {
     #expect(dropped == ["owned"])
 }
 
-@Test func anAsyncBodyPolledAfterItGaveItsOutputPanics() throws {
+@Test(.stdLocations) func anAsyncBodyPolledAfterItGaveItsOutputPanics() throws {
     let future = Future<Int32>.stepping(owned: { () throws(Panic) in }) {
         (_: Resumption) throws(Panic) -> StepEnd<Int32> in
         .ready(5)
@@ -68,13 +68,13 @@ private enum PanicsOnItsFirstPoll: FutureWitness {
     #expect(panicMatches(panicOfPoll(future), with: "`async fn` resumed after completion", as: .literal))
 }
 
-@Test func aReadyFuturePolledAgainPanicsAsOptionExpectDoes() throws {
+@Test(.stdLocations) func aReadyFuturePolledAgainPanicsAsOptionExpectDoes() throws {
     let ready = Future.ready(Int32(3))
     #expect(try ready.poll(Context(fromWaker: Waker.noop)).readyValue == 3)
     #expect(panicMatches(panicOfPoll(ready), with: "`Ready` polled after completion", as: .formatted))
 }
 
-@Test func aBoxedFutureOfTheProgramsIsPolledAgainWhateverItGave() throws {
+@Test(.stdLocations) func aBoxedFutureOfTheProgramsIsPolledAgainWhateverItGave() throws {
     var dropped: [Int32] = []
     let future = Future.boxing(PanicsOnItsFirstPoll.self, 0, dropping: { (value: Int32) throws(Panic) in
         dropped.append(value)

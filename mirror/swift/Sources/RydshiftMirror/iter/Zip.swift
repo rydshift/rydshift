@@ -126,7 +126,10 @@ public final class ZipIter<Left, Right>: Iter<(Left, Right)> {
         switch (try left.nextBack(), try right.nextBack()) {
         case (let first?, let second?): return (first, second)
         case (nil, nil): return nil
-        case (_?, nil), (nil, _?): try Panics.raise("internal error: entered unreachable code")
+        case (_?, nil), (nil, _?):
+            try Panics.raise(
+                "internal error: entered unreachable code",
+                at: StdLocations.current.iterators.zipNextBackMismatch)
         }
     }
 
@@ -196,7 +199,8 @@ public final class ChainIter<Item>: Iter<Item> {
     override public func count() throws(Panic) -> Swift.UInt {
         let firstCount = try first?.count() ?? 0
         let secondCount = try second?.count() ?? 0
-        return try Integer<Swift.UInt>.add(firstCount, secondCount)
+        return try Integer<Swift.UInt>.add(
+            firstCount, secondCount, at: StdLocations.current.iterators.chainCountAdd)
     }
 
     override public func last() throws(Panic) -> Item? {

@@ -1,0 +1,89 @@
+# The Swift runtime
+
+`RydshiftMirror` and `RydshiftApple`, the runtime generated Swift imports.
+
+## `mirror/swift/`
+
+`RydshiftMirror`, the runtime generated Swift imports, and `RydshiftApple`,
+what a translation that calls Apple's frameworks stands on: the proofs (`Platform`,
+`MainThread`, and `Available`, an availability token's), the bridges each conversion of a binding
+crosses through, and what a closure the platform calls stands on (`Callbacks.swift`: `Boundary`,
+where a panic ends the process as one leaving `main` does through the runtime's `Process.endWith`,
+`Callback`, and `MainBound`, which a call hops to the main thread with), and a control's
+action target in AppKit and UIKit (`Actions.swift`: `ActionTarget`) and a timer's
+(`Timers.swift`: `TimerTarget`) and a notification center's observer (`Notifications.swift`:
+`NotificationTarget`), a UIKit app's delegates (`Application.swift`: `runApplication`), and
+views told apart by ids (`Keyed.swift`: `Keyed`, nil where two share one) and one of two
+(`Either.swift`), and Rust's futures on the main actor (`Tasks.swift`: `awaiting`, the future of
+what Swift awaits, which its first poll starts as a task and any thread may poll; `spawnLocal`, which polls one on the
+main run loop; `completed`, which a task polls one in; and `Entries`, which the conformance
+runner drives an async entry with, turning the main run loop between polls) and a view that runs
+one while it is shown (`Tasked.swift`), and one of AppKit's or UIKit's hosted in SwiftUI's
+content (`Hosted.swift`). A SwiftPM package
+tested with Swift Testing (`pixi run test:mirror-swift`), one directory per `std` family as
+`mirror/typescript` has them. Its text is UTF-8 bytes (`Str`); `String`, `Vec` and `Box` are
+final classes (`RustString`, `Vec`, `Box`) that hold what they own alone, so a move shares the
+object (and a type may hold itself through a box, which a Swift value cannot) and
+a `&mut` of one is the object; its iterators (`iter/`) are subclasses of `Iter`, each adapter
+and source ported from the standard library of the pinned toolchain, which is what they are
+held to: each overrides the methods of `Iterator` its Rust type overrides (`advance_by`,
+`nth`, `fold`, `try_fold` and their kin) and forwards them as it does, so the program's
+closures run on the items and in the order Rust's do, and says whether it is `TrustedLen` and
+how it may be read by position (`Access`, Rust's `TrustedRandomAccess`), which choose the
+paths Rust's `zip`, `eq` and `collect` take; a type's `Hash` is its `HashWitness`, handed the
+witness of the hasher, a `HasherWitness` whose methods the program does not write are Rust's
+defaults, so a hasher is asked what Rust's is, and `DefaultHasher` is Rust's SipHash-1-3
+(`hash/`); a `HashMap` is hashbrown's table, ported byte for byte (`collections/hash-map/`),
+made with closures of how its keys hash and compare, since only its construction is handed
+their impls, so a map whose hasher a program sees iterates and grows as Rust's, and one of
+`RandomState` hashes with SipHash-1-3 keyed as Rust's is; its `Default`, a witness and so a
+type, is told the table's group and its entries' size as types (`hash-map/TableShape.swift`);
+each method that drops what the map
+holds is handed the `EntryDrops` of its keys and values, and its drain is a `TableDrain`, whose
+drop drops what it still holds until one panics, leaving the table no buckets, as hashbrown's
+`RawDrain` does; a `VecDeque` is a ring, and its
+sorts, selection, `BinaryHeap` and B-tree (`slice/sort/`, `collections/`) are ports of Rust's,
+held to the same oracles as `mirror/typescript`'s, the B-tree's drops made with the glue a
+collection is made with (`EntryDrops`); its `Future` (`future/`) steps its body once per poll,
+handing the body the location the poll was handed (`poll(_:at:)`, which a `#[track_caller]`
+body reads; the platform's executors poll with none, `poll(_:)`), and is poisoned once its body
+panics, as Rust's coroutine is,
+and its `Poll`, `Waker` and `Context` are Rust's (`task/`); its `Rc` (`rc/`) is an object over
+an allocation that counts its strong and weak references, and `Cell` and `RefCell` (`cell/`)
+objects, a `RefCell`'s borrows counted by the guards it gives, `Ref` and `RefMut`, which read
+and give back their borrow through closures, so a mapped one keeps the cell's, its counts
+atomic, as `Arc` is the same pointer; its `Mutex` and `RwLock` (`sync/`) are objects a guard
+holds until it drops, which another thread waits for, a lock taken again where the thread holds
+it ending the process, as Rust's never returns there and has no location to panic at, and poisoned as Rust's are, by a write
+guard given while no panic unwound that drops as one does (`Panics.panicking`, the thread's, true
+inside the runtime's unwinding cleanup and the hook); its threads (`thread/`) run over pthread,
+each with the runtime's state of it (`ThreadState`: its `RustThread`, named and numbered as
+Rust's, the main thread's id the first, and its `thread_local!` values and the destructors of
+those with glue), joined through the
+packet the thread hands its outcome to, whose holder that lets go of it last drops what the
+thread gave, and a `ThreadScope` waits for its threads, then panics where one panicked with
+nothing to join it; a panic carries Rust's payload (`PanicPayload`: the `&'static str` of a
+literal message, which `PanicMessage` tells from one that interpolates, the `String` of a
+formatted one, or a value), and runs the hook on its thread as it begins
+(`thread/PanicHook.swift`: Rust's default writes the report naming the thread in a binary, and
+the note on backtraces after the first panic), which a binary's `main` does not report again;
+standard output is a reentrant lock around its line buffer, and standard error one around the
+stream, as Rust's `Stdout` and `Stderr` are (`io/Io.swift`); its `Duration` (`time/`) is
+Rust's, its float seconds rounded on the float's bits and its `Debug` Rust's `fmt_decimal`, and
+its `Instant` and `SystemTime` read the clocks Rust's do, as Rust's Unix `Timespec`; its
+`Formatter` writes to a sink as
+Rust's does, its builders (`fmt/Builders.swift`) too, and text is searched by a pattern as
+Rust's `Pattern` searches it, a char, a set of chars, a closure or text each a searcher of
+Rust's (`str/Pattern.swift`), which its splits and matches step (`str/Split.swift`), and a float
+as Rust's does (`num/float/`): the shortest digits from Swift's own, of two as near the one
+further from zero, and every rounding on the float's exact decimal expansion
+(`Decimal.swift`); its `char/UnicodeTables.swift` is generated beside
+`mirror/typescript`'s (`pixi run generate:unicode`). Its `island/` calls an island linked into
+the program: `Island.call`, `send` and `sendChanging` call an export through the C functions
+of its crate key's support (`IslandEntries`), flush what waits on standard output first, and
+throw a panic the island caught as the program's own; `Island.lendSlice` and its kin
+(`IslandSlices.swift`) hand an export where a slice's elements are, a `MutSlice`'s those of what
+holds them in a program of one thread and otherwise a copy written back under their lock;
+`IslandCodecs` is the host's half of
+`mirror/island/src/wire/`, held to `corpus.txt` (`IslandWireTests`), and a formatter crosses
+as its options (`Island.formatter`, `Island.formatted`).

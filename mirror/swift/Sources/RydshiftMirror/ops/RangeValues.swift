@@ -14,7 +14,7 @@ public struct ValueRange<T> {
     /// `is_empty`: `!(start < end)`, so a range of ends that do not compare is empty.
     public func isEmpty<Compared: PartialOrdWitness>(_ compared: Compared.Type) throws(Panic) -> Swift.Bool
     where Compared.Value == T, Compared.Other == T {
-        !(try Compared.lt(start, end))
+        !(try Compared.lt(start, end, at: StdLocations.current.library.rangeIsEmptyCompare))
     }
 }
 
@@ -31,7 +31,8 @@ public struct ValueRangeInclusive<T> {
     /// `is_empty`: `!(start <= end)`.
     public func isEmpty<Compared: PartialOrdWitness>(_ compared: Compared.Type) throws(Panic) -> Swift.Bool
     where Compared.Value == T, Compared.Other == T {
-        !(try Compared.le(start, end))
+        !(try Compared.le(
+            start, end, at: StdLocations.current.library.rangeInclusiveIsEmptyCompare))
     }
 }
 
@@ -55,10 +56,11 @@ func debugEnds<Held: DebugWitness>(
 
 /// Whether `start` and `end` equal `otherStart` and `otherEnd`, the end asked only of equal starts.
 func equalEnds<Held: PartialEqWitness>(
-    _ start: Held.Value, _ end: Held.Value, _ otherStart: Held.Other, _ otherEnd: Held.Other, _ held: Held.Type
+    _ start: Held.Value, _ end: Held.Value, _ otherStart: Held.Other, _ otherEnd: Held.Other,
+    _ held: Held.Type, startAt startLocation: Location, endAt endLocation: Location
 ) throws(Panic) -> Swift.Bool {
-    guard try Held.eq(start, otherStart) else { return false }
-    return try Held.eq(end, otherEnd)
+    guard try Held.eq(start, otherStart, at: startLocation) else { return false }
+    return try Held.eq(end, otherEnd, at: endLocation)
 }
 
 extension ValueRange {
@@ -73,9 +75,11 @@ extension ValueRange {
     public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == T {
         public typealias Value = ValueRange<T>
 
-        public static func clone(_ value: ValueRange<T>) throws(Panic) -> ValueRange<T> {
-            let start = try Held.clone(value.start)
-            return ValueRange(start, try Held.clone(value.end))
+        public static func clone(_ value: ValueRange<T>, at location: Location) throws(Panic) -> ValueRange<T> {
+            let start = try Held.clone(
+                value.start, at: StdLocations.current.library.rangeCloneStart)
+            return ValueRange(
+                start, try Held.clone(value.end, at: StdLocations.current.library.rangeCloneEnd))
         }
     }
 
@@ -83,8 +87,11 @@ extension ValueRange {
         public typealias Value = ValueRange<T>
         public typealias Other = ValueRange<T>
 
-        public static func eq(_ value: ValueRange<T>, _ other: ValueRange<T>) throws(Panic) -> Swift.Bool {
-            try equalEnds(value.start, value.end, other.start, other.end, Held.self)
+        public static func eq(_ value: ValueRange<T>, _ other: ValueRange<T>, at location: Location) throws(Panic) -> Swift.Bool {
+            try equalEnds(
+                value.start, value.end, other.start, other.end, Held.self,
+                startAt: StdLocations.current.library.rangeEqStart,
+                endAt: StdLocations.current.library.rangeEqEnd)
         }
     }
 
@@ -122,9 +129,13 @@ extension ValueRangeInclusive {
     public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == T {
         public typealias Value = ValueRangeInclusive<T>
 
-        public static func clone(_ value: ValueRangeInclusive<T>) throws(Panic) -> ValueRangeInclusive<T> {
-            let start = try Held.clone(value.start)
-            return ValueRangeInclusive(start, try Held.clone(value.end))
+        public static func clone(_ value: ValueRangeInclusive<T>, at location: Location) throws(Panic) -> ValueRangeInclusive<T> {
+            let start = try Held.clone(
+                value.start, at: StdLocations.current.library.rangeInclusiveCloneStart)
+            return ValueRangeInclusive(
+                start,
+                try Held.clone(
+                    value.end, at: StdLocations.current.library.rangeInclusiveCloneEnd))
         }
     }
 
@@ -133,10 +144,13 @@ extension ValueRangeInclusive {
         public typealias Value = ValueRangeInclusive<T>
         public typealias Other = ValueRangeInclusive<T>
 
-        public static func eq(_ value: ValueRangeInclusive<T>, _ other: ValueRangeInclusive<T>) throws(Panic)
+        public static func eq(_ value: ValueRangeInclusive<T>, _ other: ValueRangeInclusive<T>, at location: Location) throws(Panic)
             -> Swift.Bool
         {
-            try equalEnds(value.start, value.end, other.start, other.end, Held.self)
+            try equalEnds(
+                value.start, value.end, other.start, other.end, Held.self,
+                startAt: StdLocations.current.library.rangeInclusiveEqStart,
+                endAt: StdLocations.current.library.rangeInclusiveEqEnd)
         }
     }
 
@@ -167,8 +181,9 @@ extension ValueRangeFrom {
     public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == T {
         public typealias Value = ValueRangeFrom<T>
 
-        public static func clone(_ value: ValueRangeFrom<T>) throws(Panic) -> ValueRangeFrom<T> {
-            ValueRangeFrom(try Held.clone(value.start))
+        public static func clone(_ value: ValueRangeFrom<T>, at location: Location) throws(Panic) -> ValueRangeFrom<T> {
+            ValueRangeFrom(try Held.clone(
+                value.start, at: StdLocations.current.library.rangeFromCloneStart))
         }
     }
 
@@ -176,8 +191,9 @@ extension ValueRangeFrom {
         public typealias Value = ValueRangeFrom<T>
         public typealias Other = ValueRangeFrom<T>
 
-        public static func eq(_ value: ValueRangeFrom<T>, _ other: ValueRangeFrom<T>) throws(Panic) -> Swift.Bool {
-            try Held.eq(value.start, other.start)
+        public static func eq(_ value: ValueRangeFrom<T>, _ other: ValueRangeFrom<T>, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.eq(
+                value.start, other.start, at: StdLocations.current.library.rangeFromEqStart)
         }
     }
 

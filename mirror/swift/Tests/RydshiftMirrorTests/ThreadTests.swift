@@ -15,28 +15,28 @@ private func joinedPayload<T>(_ handle: JoinHandle<T>) -> (text: Swift.String, l
     return nil
 }
 
-@Test func aJoinGivesWhatTheThreadGave() throws {
+@Test(.stdLocations) func aJoinGivesWhatTheThreadGave() throws {
     let handle = try Threads.spawn({ () throws(Panic) -> Int32 in 40 + 2 }, drop: nil)
     #expect(handle.join().okValue == 42)
 }
 
-@Test func aJoinGivesThePayloadOfThePanicThatEndedTheThread() throws {
+@Test(.stdLocations) func aJoinGivesThePayloadOfThePanicThatEndedTheThread() throws {
     let formatted = try Threads.spawn(
-        { () throws(Panic) -> Int32 in try Panics.raise("failed with \(3)") }, drop: nil)
+        { () throws(Panic) -> Int32 in try Panics.raise("failed with \(3)", at: testPanicLocation) }, drop: nil)
     #expect(joinedPayload(formatted)?.text == "failed with 3")
-    let literal = try Threads.spawn({ () throws(Panic) -> Int32 in try Panics.raise("failed") }, drop: nil)
+    let literal = try Threads.spawn({ () throws(Panic) -> Int32 in try Panics.raise("failed", at: testPanicLocation) }, drop: nil)
     let payload = joinedPayload(literal)
     #expect(payload?.text == "failed")
     #expect(payload?.literal == true)
 }
 
-@Test func aFormattedPanicIsAStringPayload() throws {
+@Test(.stdLocations) func aFormattedPanicIsAStringPayload() throws {
     let handle = try Threads.spawn(
-        { () throws(Panic) -> Int32 in try Panics.raise("value \(7)") }, drop: nil)
+        { () throws(Panic) -> Int32 in try Panics.raise("value \(7)", at: testPanicLocation) }, drop: nil)
     #expect(joinedPayload(handle)?.literal == false)
 }
 
-@Test func threadsShareAMutexAndEachWaitsForIt() throws {
+@Test(.stdLocations) func threadsShareAMutexAndEachWaitsForIt() throws {
     let total = Mutex(Int32(0))
     var handles: [JoinHandle<()>] = []
     for _ in 0..<8 {
@@ -54,14 +54,14 @@ private func joinedPayload<T>(_ handle: JoinHandle<T>) -> (text: Swift.String, l
     #expect(total.intoInner().okValue == 4000)
 }
 
-@Test func aLockHeldWhenItsThreadPanickedIsPoisoned() throws {
+@Test(.stdLocations) func aLockHeldWhenItsThreadPanickedIsPoisoned() throws {
     let lock = Mutex(Int32(10))
     let handle = try Threads.spawn(
         { () throws(Panic) in
             let guarded = try lock.lock().okValue
             guarded.place.value += 1
             do throws(Panic) {
-                try Panics.raise("panicked holding the lock")
+                try Panics.raise("panicked holding the lock", at: testPanicLocation)
             } catch let panic {
                 Panics.unwinding(panic) { () throws(Panic) in guarded.drop() }
                 throw panic
@@ -80,7 +80,7 @@ private func joinedPayload<T>(_ handle: JoinHandle<T>) -> (text: Swift.String, l
     poisoned.intoInner().drop()
 }
 
-@Test func aScopeJoinsEveryThreadItStarted() throws {
+@Test(.stdLocations) func aScopeJoinsEveryThreadItStarted() throws {
     let counted = RustThreadTestCounter()
     let given = try Threads.scope(
         { (scope: ThreadScope) throws(Panic) -> Int32 in
@@ -92,30 +92,30 @@ private func joinedPayload<T>(_ handle: JoinHandle<T>) -> (text: Swift.String, l
                     }, drop: nil)
             }
             return 7
-        }, drop: nil)
+        }, drop: nil, at: testPanicLocation)
     #expect(given == 7)
     #expect(counted.total == 4)
 }
 
-@Test func aScopePanicsOnceItsThreadsEndWhereOnePanickedUnjoined() throws {
+@Test(.stdLocations) func aScopePanicsOnceItsThreadsEndWhereOnePanickedUnjoined() throws {
     let message = panicMessage { () throws(Panic) in
         _ = try Threads.scope(
             { (scope: ThreadScope) throws(Panic) -> Int32 in
-                _ = try scope.spawn({ () throws(Panic) in try Panics.raise("inner") }, drop: nil)
+                _ = try scope.spawn({ () throws(Panic) in try Panics.raise("inner", at: testPanicLocation) }, drop: nil)
                 return 7
-            }, drop: nil)
+            }, drop: nil, at: testPanicLocation)
     }
     #expect(message == "a scoped thread panicked")
     let joined = try Threads.scope(
         { (scope: ThreadScope) throws(Panic) -> Swift.Bool in
-            let handle = try scope.spawn({ () throws(Panic) in try Panics.raise("inner") }, drop: nil)
+            let handle = try scope.spawn({ () throws(Panic) in try Panics.raise("inner", at: testPanicLocation) }, drop: nil)
             guard case .err = handle.join() else { return false }
             return true
-        }, drop: nil)
+        }, drop: nil, at: testPanicLocation)
     #expect(joined)
 }
 
-@Test func aThreadIsNamedAsItWasBuiltAndHasAnIdOfItsOwn() throws {
+@Test(.stdLocations) func aThreadIsNamedAsItWasBuiltAndHasAnIdOfItsOwn() throws {
     let caller = Threads.current().id
     let built = ThreadBuilder().name(RustString(Str("worker")))
     let spawned: RustResult<JoinHandle<(Swift.String?, ThreadId)>, IoError> = try built.spawn(
@@ -130,7 +130,7 @@ private func joinedPayload<T>(_ handle: JoinHandle<T>) -> (text: Swift.String, l
     #expect(unnamed.join().okValue)
 }
 
-@Test func aNameWithANulPanicsAsTheThreadStarts() {
+@Test(.stdLocations) func aNameWithANulPanicsAsTheThreadStarts() {
     let message = panicMessage { () throws(Panic) in
         let built = ThreadBuilder().name(RustString(bytes: [97, 0, 98]))
         let _: RustResult<JoinHandle<()>, IoError> = try built.spawn({ () throws(Panic) in }, drop: nil)
@@ -138,7 +138,7 @@ private func joinedPayload<T>(_ handle: JoinHandle<T>) -> (text: Swift.String, l
     #expect(message == "thread name may not contain interior null bytes: NulError(1, [97, 0, 98])")
 }
 
-@Test func eachThreadHasItsOwnValueOfAKey() throws {
+@Test(.stdLocations) func eachThreadHasItsOwnValueOfAKey() throws {
     let key = LocalKey<Cell<UInt32>>({ () throws(Panic) -> Cell<UInt32> in Cell(0) })
     try key.with { (cell: Cell<UInt32>) throws(Panic) in cell.set(cell.get() + 5) }
     let other = try Threads.spawn(
@@ -150,7 +150,7 @@ private func joinedPayload<T>(_ handle: JoinHandle<T>) -> (text: Swift.String, l
     #expect(try key.get() == 5)
 }
 
-@Test func aKeySetIsMadeWithoutItsInitializer() throws {
+@Test(.stdLocations) func aKeySetIsMadeWithoutItsInitializer() throws {
     let made = RustThreadTestCounter()
     let key = LocalKey<Cell<UInt32>>({ () throws(Panic) -> Cell<UInt32> in
         made.add()
@@ -165,7 +165,7 @@ private func joinedPayload<T>(_ handle: JoinHandle<T>) -> (text: Swift.String, l
     #expect(made.total == 0)
 }
 
-@Test func anUnparkedThreadGoesOn() throws {
+@Test(.stdLocations) func anUnparkedThreadGoesOn() throws {
     let handle = try Threads.spawn({ () throws(Panic) -> Int32 in
         Threads.park()
         return 1
@@ -175,13 +175,13 @@ private func joinedPayload<T>(_ handle: JoinHandle<T>) -> (text: Swift.String, l
     #expect(handle.join().okValue == 1)
 }
 
-@Test func aSleepLastsAsLongAsItIsAsked() throws {
+@Test(.stdLocations) func aSleepLastsAsLongAsItIsAsked() throws {
     let start = try Instant.now()
     Threads.sleep(RustDuration.fromMillis(30))
     #expect(try start.elapsed() >= RustDuration.fromMillis(30))
 }
 
-@Test func countsOfAnRcSharedByThreadsStayExact() throws {
+@Test(.stdLocations) func countsOfAnRcSharedByThreadsStayExact() throws {
     let shared = Rc(Int32(5))
     var handles: [JoinHandle<()>] = []
     for _ in 0..<8 {
@@ -189,7 +189,7 @@ private func joinedPayload<T>(_ handle: JoinHandle<T>) -> (text: Swift.String, l
             try Threads.spawn(
                 { () throws(Panic) in
                     for _ in 0..<1000 {
-                        let cloned = try Rc<Int32>.Clone.clone(shared)
+                        let cloned = try Rc<Int32>.Clone.clone(shared, at: testPanicLocation)
                         try cloned.release()
                     }
                 }, drop: nil))
@@ -198,8 +198,8 @@ private func joinedPayload<T>(_ handle: JoinHandle<T>) -> (text: Swift.String, l
     #expect(Rc<Int32>.strongCount(shared) == 1)
 }
 
-@Test func aCaughtPanicGivesItsPayloadAndAResumedOneKeepsIt() {
-    let caught = Panics.catchUnwind { () throws(Panic) -> Int32 in try Panics.raise("caught \(1)") }
+@Test(.stdLocations) func aCaughtPanicGivesItsPayloadAndAResumedOneKeepsIt() {
+    let caught = Panics.catchUnwind { () throws(Panic) -> Int32 in try Panics.raise("caught \(1)", at: testPanicLocation) }
     guard case .err(let payload) = caught else {
         Issue.record("a panic was not caught")
         return
@@ -213,7 +213,7 @@ private func joinedPayload<T>(_ handle: JoinHandle<T>) -> (text: Swift.String, l
     #expect(value == 3)
 }
 
-@Test func aHookSeesThePanicsOfItsThreadByItsName() throws {
+@Test(.stdLocations) func aHookSeesThePanicsOfItsThreadByItsName() throws {
     let seen = RustThreadTestLog()
     let previous = try Panics.takeHook()
     try Panics.setHook(
@@ -228,7 +228,7 @@ private func joinedPayload<T>(_ handle: JoinHandle<T>) -> (text: Swift.String, l
             }, drop: nil))
     let built = ThreadBuilder().name(RustString(Str("hooked")))
     let spawned: RustResult<JoinHandle<()>, IoError> = try built.spawn(
-        { () throws(Panic) in try Panics.raise("seen by the hook") }, drop: nil)
+        { () throws(Panic) in try Panics.raise("seen by the hook", at: testPanicLocation) }, drop: nil)
     _ = spawned.okValue.join()
     try Panics.setHook(previous)
     #expect(seen.entries == ["seen by the hook"])

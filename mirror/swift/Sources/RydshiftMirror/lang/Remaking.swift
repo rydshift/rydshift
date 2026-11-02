@@ -44,7 +44,7 @@ public struct OwningClone<each Argument, Output>: CloneWitness {
 
     public static func clone(
         _ value: Owning<repeat each Argument, Output>
-    ) throws(Panic) -> Owning<repeat each Argument, Output> {
+    , at location: Location) throws(Panic) -> Owning<repeat each Argument, Output> {
         try value.cloned()
     }
 }

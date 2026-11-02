@@ -56,6 +56,7 @@ pub mod plugin;
 pub mod reach;
 pub mod references;
 pub mod std_item;
+pub mod std_sites;
 pub mod symbol;
 pub mod translation;
 pub mod types;
@@ -140,6 +141,8 @@ pub struct Crate {
     pub key: CrateKey,
     /// The files its panic locations name, in the order they were interned.
     pub source_files: Vec<String>,
+    /// Panics raised inside the standard library that the program's runtime may raise.
+    pub std_locations: Vec<(symbol::StdPanicSite, symbol::PanicLocation)>,
     /// Where the crate's generated code goes.
     pub origin: Origin,
     /// Where the island its generated code calls into is.

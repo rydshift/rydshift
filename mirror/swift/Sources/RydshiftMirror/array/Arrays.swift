@@ -12,10 +12,13 @@ public enum Arrays<T> {
     public enum Clone<Element: CloneWitness>: CloneWitness where Element.Value == T {
         public typealias Value = [T]
 
-        public static func clone(_ value: [T]) throws(Panic) -> [T] {
+        public static func clone(_ value: [T], at location: Location) throws(Panic) -> [T] {
             var elements: [T] = []
             elements.reserveCapacity(value.count)
-            for element in value { elements.append(try Element.clone(element)) }
+            for element in value {
+                elements.append(try Element.clone(
+                    element, at: StdLocations.current.slices.arrayCloneElement))
+            }
             return elements
         }
     }
@@ -30,7 +33,7 @@ public enum Arrays<T> {
         public typealias Value = [T]
         public typealias Other = [Element.Other]
 
-        public static func eq(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
             try equal(value, other, Element.self)
         }
     }
@@ -40,7 +43,7 @@ public enum Arrays<T> {
         public typealias Value = [T]
         public typealias Other = ArraySlice<Element.Other>
 
-        public static func eq(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
             try equal(value, other, Element.self)
         }
     }
@@ -50,7 +53,7 @@ public enum Arrays<T> {
         public typealias Value = [T]
         public typealias Other = Vec<Element.Other>
 
-        public static func eq(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
             try equal(value, other.elements, Element.self)
         }
     }
@@ -64,8 +67,8 @@ extension Arrays {
         public typealias Other = [T]
         typealias Sliced = Slices<T>.PartialOrd<Element>
 
-        public static func partialCmp(_ value: [T], _ other: [T]) throws(Panic) -> Ordering? {
-            try Sliced.partialCmp(value[...], other[...])
+        public static func partialCmp(_ value: [T], _ other: [T], at location: Location) throws(Panic) -> Ordering? {
+            try Sliced.partialCmp(value[...], other[...], at: location)
         }
 
         public static func chainingLess(_ value: [T], _ other: [T]) throws(Panic) -> Swift.Bool? {
@@ -76,20 +79,20 @@ extension Arrays {
             try Sliced.chainingGreater(value[...], other[...])
         }
 
-        public static func lt(_ value: [T], _ other: [T]) throws(Panic) -> Swift.Bool {
-            try Sliced.lt(value[...], other[...])
+        public static func lt(_ value: [T], _ other: [T], at location: Location) throws(Panic) -> Swift.Bool {
+            try Sliced.lt(value[...], other[...], at: location)
         }
 
-        public static func le(_ value: [T], _ other: [T]) throws(Panic) -> Swift.Bool {
-            try Sliced.le(value[...], other[...])
+        public static func le(_ value: [T], _ other: [T], at location: Location) throws(Panic) -> Swift.Bool {
+            try Sliced.le(value[...], other[...], at: location)
         }
 
-        public static func gt(_ value: [T], _ other: [T]) throws(Panic) -> Swift.Bool {
-            try Sliced.gt(value[...], other[...])
+        public static func gt(_ value: [T], _ other: [T], at location: Location) throws(Panic) -> Swift.Bool {
+            try Sliced.gt(value[...], other[...], at: location)
         }
 
-        public static func ge(_ value: [T], _ other: [T]) throws(Panic) -> Swift.Bool {
-            try Sliced.ge(value[...], other[...])
+        public static func ge(_ value: [T], _ other: [T], at location: Location) throws(Panic) -> Swift.Bool {
+            try Sliced.ge(value[...], other[...], at: location)
         }
     }
 

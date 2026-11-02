@@ -1,0 +1,81 @@
+# Conventions in full
+
+The rules `AGENTS.md` states briefly, with what each one requires in detail.
+
+## Parity is the gold standard
+
+A fixture states behavior by printing it; a
+case that must panic is its own `panic_case_*` entry.
+
+## Reject, never approximate
+
+An unsupported construct is an error at the most
+precise span available (`Resolver::error`, or `TsCodegen::error` in the TypeScript back
+end, which reports through `Diagnostics`); never emit `undefined` or a guess. A construct
+that an output language may have no exact form for (raw memory, layout, SIMD, inline
+assembly, foreign code) is a `Need`. Which needs a language expresses is the back end's
+to say, never the resolver's: classification finds every need before resolution, and
+selection sets the item aside, with every item whose body it is written in, since
+nothing outside that body can name it. A set-aside item is never resolved, so nothing
+else in it is reported. Where the back end has no islands for the build, a set-aside
+item is an error, reported once per need per item and worded by the back end (for
+TypeScript, by whether the build opted in to islands). A need the back end expresses is
+resolved as any construct is; any other met during resolution is a defect of the
+classifier and is reported as one.
+
+## Comparisons are Rust's, call for call
+
+A standard function calls a type's comparison
+methods in Rust's order and by the method Rust calls (`lt`, `le`, `partial_cmp`, `cmp`), so a
+record of `PartialOrd` carries a type's own `lt`, `le`, `gt` and `ge` and one of `Ord` its
+own `max`, `min` and `clamp`, and the runtime's `Cmp.lt` and the others call them where they
+are. The sorts are ports of Rust's (`mirror/typescript/src/slice/sort/`), which choose how
+they compare by the layout of what they sort: its size and whether it is `Copy` and
+`Freeze` (`rydshift_ir/src/layout.rs`). A layout also carries the type's name, as rustc writes it, which
+`PhantomData`'s `Debug` writes, so generic code is handed it the same way. Each call, and each proof of a local impl, names a site of the
+crate's `Layouts`; once every body is resolved, `resolve/layouts/` settles what each site
+hands on: the layout where the type is known, and otherwise a layout its function or impl is
+handed, since a generic item needs the layouts of the types built from its parameters that
+its sites demand and its callers, or whoever builds its impl's record, hand them. A crate that
+calls a linked one rebuilds what it needs from what that crate wrote (`PortableType`). A
+trait's method cannot be handed one built from its own type parameters, nor a destructor any:
+both are errors where a sort reads it. A hash map reads the size of its entries only to grow
+as std's does, so where nothing can hand it that need is `Unknown` and the map grows as for
+entries of four bytes or more.
+
+## Cleanup aborts as Rust's does
+
+Every `finally` the back end writes runs through
+`TsCodegen::cleanup`: while a panic passes through it, its drops run through the runtime's
+`unwinding`, and one that panics there aborts the process (`SIGABRT`, after
+`thread caused non-unwinding panic. aborting.`). A sequence of drops goes on after one that
+panics (`TsCodegen::continuing`, the runtime's `dropEach`), the rest run as the panic unwinds.
+The runtime's own cleanup does the same through `withCleanup` and `unwinding`. What runs as a
+panic unwinds is panicking (the runtime's `panicking`, which is `thread::panicking`, set by
+`unwinding` and between `continued` and `continueUnwinding`, never for a dropped future), so a
+`Mutex`, or an `RwLock` through its write guard, is poisoned as Rust's is: by a guard given
+while no panic unwound that drops as one does. A `PoisonError` and a `TryLockError` hold the
+guard, which their drop gives back.
+
+## Std coverage
+
+Is an item in `rydshift_ir/src/std_item/`, parsed from its definition path, what the
+back end generates for it in `rydshift_typescript/src/calls/`, and a runtime implementation in
+`mirror/typescript` with its own tests. A family whose members all become the same kind
+of call is one table (`named_methods!`, `parsed_items!`), not a match arm per member. Every
+enum of `std_item/` is `non_exhaustive` to a back end outside the repository, which rejects
+an item it does not know at its span; the driver and the back ends in it turn on
+`rydshift_ir`'s `exhaustive` feature and match every item, with no wildcard arm.
+
+## Rust
+
+`cargo fmt`, and `cargo clippy --workspace --all-targets --all-features -- -D warnings` must
+pass, fixtures included. The compiler, the tooling and the `mirror` crate inherit the
+workspace's `[workspace.lints]`: no `unsafe`, no `unwrap`, `expect`, `panic!`, `todo!`,
+`unimplemented!` or indexing outside tests (`clippy.toml` allows those in them), no lossy or
+sign-changing `as` cast, no `allow` attribute, and no integer arithmetic that does not say how
+it overflows: `checked_*` where overflow is a failure, `saturating_*` or `wrapping_*` where that
+is what is meant, and iterators where the arithmetic only walked a range. A failure a function
+can meet is returned, a test helper's too. The fixtures, whose panics, indexing and `dbg!` are
+what they test, and the kernel and island crates, which export through `no_mangle`, keep tables
+of their own.

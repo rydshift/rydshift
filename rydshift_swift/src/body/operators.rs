@@ -3,13 +3,15 @@
 use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::operator::{BinaryOp, LogicalOp, Overflow, UnaryOp};
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::types::{FloatType, IntType, Type};
 
 use super::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::throws::expression_throws;
-use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
+use crate::swift::{
+    Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
+};
 use crate::types;
 
 /// A type whose operators Swift's own operators compute.
@@ -49,7 +51,7 @@ impl Primitive {
 
 /// An operator that computes a value from two of one type.
 #[derive(Clone, Copy)]
-enum Arithmetic {
+pub(super) enum Arithmetic {
     Add,
     Sub,
     Mul,
@@ -91,7 +93,11 @@ impl Operator {
     }
 }
 
-fn infix(operator: &'static str, lhs: SwiftExpression, rhs: SwiftExpression) -> SwiftExpression {
+pub(crate) fn infix(
+    operator: &'static str,
+    lhs: SwiftExpression,
+    rhs: SwiftExpression,
+) -> SwiftExpression {
     SwiftExpression::Binary {
         operator,
         lhs: Box::new(lhs),
@@ -148,7 +154,7 @@ fn prefix(operator: &'static str, operand: SwiftExpression) -> SwiftExpression {
 }
 
 /// The runtime's `Integer<T>` of the integer type `int`.
-fn integer(int: IntType) -> SwiftExpression {
+pub(super) fn integer(int: IntType) -> SwiftExpression {
     SwiftExpression::TypeName(SwiftType::Named {
         path: vec![
             crate::runtime::MODULE.to_owned(),
@@ -156,6 +162,16 @@ fn integer(int: IntType) -> SwiftExpression {
         ],
         arguments: vec![types::integer(int)],
     })
+}
+
+/// A binary operator applied: what `binary` lowers.
+pub(crate) struct BinaryOperation<'ir> {
+    pub(crate) op: BinaryOp,
+    pub(crate) lhs: &'ir Expression,
+    pub(crate) rhs: &'ir Expression,
+    /// The impl of the operator's trait, where the operator is a trait's.
+    pub(crate) proof: Option<&'ir Proof>,
+    pub(crate) caller: Option<CallerLocation>,
 }
 
 impl<'ir> Lowering<'ir, '_> {
@@ -166,19 +182,35 @@ impl<'ir> Lowering<'ir, '_> {
 
     pub(crate) fn binary(
         &mut self,
-        op: BinaryOp,
-        lhs: &'ir Expression,
-        rhs: &'ir Expression,
-        proof: Option<&'ir Proof>,
+        operation: BinaryOperation<'ir>,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        let BinaryOperation {
+            op,
+            lhs,
+            rhs,
+            proof,
+            caller,
+        } = operation;
         let primitive = Primitive::of(&lhs.ty).filter(|_| Primitive::of(&rhs.ty).is_some());
         let witnessed = proof.filter(|proof| by_witness(proof, [&lhs.ty, &rhs.ty].into_iter()));
         if let Some(proof) = witnessed {
             let witness = self.witness(proof, span)?;
             let values = self.operands([lhs, rhs].into_iter(), out)?;
-            return Some(witness.member(operator_method(op)).call(values).tried());
+            let mut arguments: Vec<_> = values.into_iter().map(Argument::unlabelled).collect();
+            if let Some(caller) = caller {
+                arguments.push(Argument {
+                    label: Some("at".to_owned()),
+                    value: self.caller_location(caller, span)?,
+                });
+            }
+            return Some(
+                witness
+                    .member(operator_method(op))
+                    .call_with(arguments)
+                    .tried(),
+            );
         }
         let Some(primitive) = primitive else {
             return self
@@ -193,14 +225,23 @@ impl<'ir> Lowering<'ir, '_> {
         };
         match Operator::of(op) {
             // A float's comparison is the runtime's, which Swift does not judge by its operands.
-            Operator::Compare(_) if let Primitive::Float(float) = primitive => Some(
-                SwiftExpression::TypeName(Runtime::Floating.ty(vec![types::float(float)]))
-                    .member(operator_method(op))
-                    .call(vec![left, right]),
-            ),
-            Operator::Compare(operator) => Some(infix(operator, left, right)),
+            Operator::Compare(_) if let Primitive::Float(float) = primitive => {
+                self.caller_consumed |= caller.is_some();
+                Some(
+                    SwiftExpression::TypeName(Runtime::Floating.ty(vec![types::float(float)]))
+                        .member(operator_method(op))
+                        .call(vec![left, right]),
+                )
+            }
+            Operator::Compare(operator) => {
+                self.caller_consumed |= caller.is_some();
+                Some(infix(operator, left, right))
+            }
             Operator::Arithmetic(arithmetic) => {
-                self.arithmetic(arithmetic, left, right, primitive, span)
+                if !matches!(primitive, Primitive::Int(_)) {
+                    self.caller_consumed |= caller.is_some();
+                }
+                self.arithmetic(arithmetic, left, right, primitive, caller, span)
             }
         }
     }
@@ -212,10 +253,14 @@ impl<'ir> Lowering<'ir, '_> {
         left: SwiftExpression,
         right: SwiftExpression,
         primitive: Primitive,
+        caller: Option<CallerLocation>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
+        if !matches!(primitive, Primitive::Int(_)) {
+            self.caller_consumed |= caller.is_some();
+        }
         match primitive {
-            Primitive::Int(int) => Some(self.integer_arithmetic(op, left, right, int)),
+            Primitive::Int(int) => self.integer_arithmetic(op, left, right, int, caller, span),
             Primitive::Float(_) => match op {
                 Arithmetic::Add => Some(infix("+", left, right)),
                 Arithmetic::Sub => Some(infix("-", left, right)),
@@ -255,61 +300,33 @@ impl<'ir> Lowering<'ir, '_> {
         }
     }
 
-    fn integer_arithmetic(
-        &mut self,
-        op: Arithmetic,
-        left: SwiftExpression,
-        right: SwiftExpression,
-        int: IntType,
-    ) -> SwiftExpression {
-        let checked =
-            |name: &str, left, right| integer(int).member(name).call(vec![left, right]).tried();
-        let wraps = match self.overflow() {
-            Overflow::Checked => false,
-            Overflow::Wrapping | Overflow::Unchecked => true,
-        };
-        match op {
-            Arithmetic::Add if wraps => infix("&+", left, right),
-            Arithmetic::Sub if wraps => infix("&-", left, right),
-            Arithmetic::Mul if wraps => infix("&*", left, right),
-            Arithmetic::Shl if wraps => integer(int).member("wrappingShl").call(vec![left, right]),
-            Arithmetic::Shr if wraps => integer(int).member("wrappingShr").call(vec![left, right]),
-            Arithmetic::Add => checked("add", left, right),
-            Arithmetic::Sub => checked("sub", left, right),
-            Arithmetic::Mul => checked("mul", left, right),
-            Arithmetic::Shl => checked("shl", left, right),
-            Arithmetic::Shr => checked("shr", left, right),
-            // A zero divisor, and the one quotient that overflows, panic whatever the build
-            // checks.
-            Arithmetic::Div => checked("div", left, right),
-            Arithmetic::Rem => checked("rem", left, right),
-            Arithmetic::BitAnd => infix("&", left, right),
-            Arithmetic::BitOr => infix("|", left, right),
-            Arithmetic::BitXor => infix("^", left, right),
-        }
-    }
-
     /// `op operand` of a call of `Neg::neg` or `Not::not`, by the impl `proof` selects.
     pub(crate) fn unary_by(
         &mut self,
         op: UnaryOp,
         operand: &'ir Expression,
         proof: &'ir Proof,
+        caller: Option<CallerLocation>,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         if !by_witness(proof, std::iter::once(&operand.ty)) {
-            return self.unary(op, operand, span, out);
+            return self.unary(op, operand, caller, span, out);
         }
         let witness = self.witness(proof, span)?;
         let value = self.value(operand, out)?;
-        Some(witness.member(unary_method(op)).call(vec![value]).tried())
+        let called = witness.member(unary_method(op)).call(vec![value]).tried();
+        match caller {
+            Some(caller) => self.hand_runtime_caller(called, caller, span),
+            None => Some(called),
+        }
     }
 
     pub(crate) fn unary(
         &mut self,
         op: UnaryOp,
         operand: &'ir Expression,
+        caller: Option<CallerLocation>,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
@@ -323,20 +340,44 @@ impl<'ir> Lowering<'ir, '_> {
             (UnaryOp::Not, Primitive::Bool) => Some(prefix("!", value)),
             (UnaryOp::Not, Primitive::Int(_)) => Some(prefix("~", value)),
             (UnaryOp::Neg, Primitive::Int(int)) => Some(match self.overflow() {
-                Overflow::Checked => integer(int).member("neg").call(vec![value]).tried(),
-                Overflow::Wrapping | Overflow::Unchecked => infix(
-                    "&-",
-                    SwiftExpression::Typed {
-                        literal: Literal::Integer {
-                            magnitude: 0,
-                            negative: false,
+                Overflow::Checked => {
+                    let Some(caller) = caller else {
+                        self.module.error(
+                            span,
+                            "rydshift: a checked operator without its caller location",
+                        );
+                        return None;
+                    };
+                    integer(int)
+                        .member("neg")
+                        .call_with(vec![
+                            Argument::unlabelled(value),
+                            Argument {
+                                label: Some("at".to_owned()),
+                                value: self.caller_location(caller, span)?,
+                            },
+                        ])
+                        .tried()
+                }
+                Overflow::Wrapping | Overflow::Unchecked => {
+                    self.caller_consumed |= caller.is_some();
+                    infix(
+                        "&-",
+                        SwiftExpression::Typed {
+                            literal: Literal::Integer {
+                                magnitude: 0,
+                                negative: false,
+                            },
+                            ty: types::integer(int),
                         },
-                        ty: types::integer(int),
-                    },
-                    value,
-                ),
+                        value,
+                    )
+                }
             }),
-            (UnaryOp::Neg, Primitive::Float(_)) => Some(prefix("-", value)),
+            (UnaryOp::Neg, Primitive::Float(_)) => {
+                self.caller_consumed |= caller.is_some();
+                Some(prefix("-", value))
+            }
             (UnaryOp::Not, Primitive::Float(_) | Primitive::Char | Primitive::Unit)
             | (UnaryOp::Neg, Primitive::Bool | Primitive::Char | Primitive::Unit) => {
                 self.module.unsupported(Some(span), "this operator")
@@ -406,6 +447,7 @@ impl<'ir> Lowering<'ir, '_> {
         place: SwiftExpression,
         value: SwiftExpression,
         ty: &Type,
+        caller: Option<CallerLocation>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let Some(primitive) = Primitive::of(ty) else {
@@ -415,7 +457,7 @@ impl<'ir> Lowering<'ir, '_> {
         };
         match Operator::of(op) {
             Operator::Arithmetic(arithmetic) => {
-                self.arithmetic(arithmetic, place, value, primitive, span)
+                self.arithmetic(arithmetic, place, value, primitive, caller, span)
             }
             Operator::Compare(_) => {
                 self.module

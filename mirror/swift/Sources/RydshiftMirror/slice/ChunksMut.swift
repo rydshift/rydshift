@@ -39,8 +39,8 @@ public final class ChunksMut<T>: Iter<MutSlice<T>> {
 
 extension MutSlice {
     /// `chunks_mut`: a size of zero panics.
-    public func chunksMut(_ size: Swift.UInt) throws(Panic) -> ChunksMut<T> {
-        guard size != 0 else { try Panics.raise("chunk size must be non-zero") }
+    public func chunksMut(_ size: Swift.UInt, at location: Location) throws(Panic) -> ChunksMut<T> {
+        guard size != 0 else { try Panics.raise("chunk size must be non-zero", at: location) }
         return ChunksMut(self, Swift.Int(clamping: size))
     }
 }

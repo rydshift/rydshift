@@ -313,10 +313,22 @@ impl SwiftCodegen<'_> {
                 callable(1)?;
                 class(Runtime::SkipWhileIter, vec![item], vec![held(0)?])
             }
-            // What gives up its elements clones each it has left.
-            StdIterator::Owning(Owner::Vec | Owner::Array | Owner::Option | Owner::VecDeque)
-            | StdIterator::Once => Some(
-                runtime_type(Runtime::Elements, vec![item]).member("CloneEach", vec![value(0)?]),
+            // What gives up its elements clones each it has left, at the site of the clone of
+            // what it was made of.
+            StdIterator::Owning(Owner::Vec) => Some(
+                runtime_type(Runtime::Elements, vec![item]).member("VecCloneEach", vec![value(0)?]),
+            ),
+            StdIterator::Owning(Owner::Array) => Some(
+                runtime_type(Runtime::Elements, vec![item])
+                    .member("ArrayCloneEach", vec![value(0)?]),
+            ),
+            StdIterator::Owning(Owner::Option) | StdIterator::Once => Some(
+                runtime_type(Runtime::Elements, vec![item])
+                    .member("OptionCloneEach", vec![value(0)?]),
+            ),
+            StdIterator::Owning(Owner::VecDeque) => Some(
+                runtime_type(Runtime::Elements, vec![item])
+                    .member("VecDequeCloneEach", vec![value(0)?]),
             ),
             StdIterator::Empty => {
                 Some(runtime_type(Runtime::Elements, vec![item]).member("Clone", Vec::new()))

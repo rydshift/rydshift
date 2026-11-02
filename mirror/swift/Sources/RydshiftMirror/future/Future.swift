@@ -1,17 +1,30 @@
 // A Rust future: lazy until polled, its body stepped once per `poll` from where it stopped to
 // where it next suspends or ends, and unwound from where it stopped when it is dropped suspended.
 
-/// What a suspended body is resumed with: the context of a poll, or the drop of its future, which
-/// unwinds it from where it stopped as `Panic.dropped`.
+/// What a suspended body is resumed with: the context of a poll and the location the poll was
+/// handed, none where the platform's executor polls it, or the drop of its future, which unwinds
+/// it from where it stopped as `Panic.dropped`.
 public enum Resumption {
-    case polled(Context)
+    case polled(Context, Location?)
     case dropped
 
     /// The poll's context, or, where the future is dropped, the unwinding of the body from where
     /// it stopped.
     public func polled() throws(Panic) -> Context {
         switch self {
-        case .polled(let context): return context
+        case .polled(let context, _): return context
+        case .dropped: throw Panic.droppedFuture
+        }
+    }
+
+    /// The location the poll was handed, which a `#[track_caller]` async body reports as its
+    /// caller's. Rust's every poll hands one; the platform's executors stand for no Rust code.
+    public func caller() throws(Panic) -> Location {
+        switch self {
+        case .polled(_, .some(let location)): return location
+        case .polled(_, .none):
+            fatalError(
+                "rydshift: a `#[track_caller]` async body polled by the platform's executor, which hands it no location")
         case .dropped: throw Panic.droppedFuture
         }
     }
@@ -92,7 +105,9 @@ public final class Future<Output> {
                 case .pending:
                     return .pending
                 case .fell, .again:
-                    try Panics.raise("internal error: an async body ended a step within a part of it")
+                    try Panics.raise(
+                        "internal error: an async body ended a step within a part of it",
+                        at: StdLocations.current.library.futurePollAfterEnd)
                 }
             },
             dropUnstarted: owned,
@@ -136,7 +151,7 @@ public final class Future<Output> {
             }
         }
         return Future({ (resumed: Resumption) throws(Panic) -> Poll<Output> in
-            guard case .polled(let context) = resumed else {
+            guard case .polled(let context, _) = resumed else {
                 try drop()
                 return .pending
             }
@@ -165,7 +180,7 @@ public final class Future<Output> {
         let drop = { () throws(Panic) in try dropping(held) }
         return Future(
             { (resumed: Resumption) throws(Panic) -> Poll<Output> in
-                guard case .polled(let context) = resumed else {
+                guard case .polled(let context, _) = resumed else {
                     try drop()
                     return .pending
                 }
@@ -177,20 +192,30 @@ public final class Future<Output> {
         )
     }
 
-    /// `Future::poll`: the body stepped to where it next suspends, or to its end.
+    /// `Future::poll` as the platform's executor calls it, which hands no location.
     public func poll(_ context: Context) throws(Panic) -> Poll<Output> {
+        try resume(.polled(context, nil))
+    }
+
+    /// `Future::poll` as Rust code calls it, handing `location`.
+    public func poll(_ context: Context, at location: Location) throws(Panic) -> Poll<Output> {
+        try resume(.polled(context, location))
+    }
+
+    /// The body stepped to where it next suspends, or to its end.
+    private func resume(_ resumed: Resumption) throws(Panic) -> Poll<Output> {
         switch stage {
         case .unstarted, .started:
             break
         case .ended(let ended):
-            try Panics.raise(bytes: ended.message, ended.payload)
+            try Panics.raise(bytes: ended.message, ended.payload, at: StdLocations.current.library.futurePollAfterEnd)
         case .dropped:
-            try Panics.raise("internal error: a future polled after it was dropped")
+            fatalError("rydshift: a future polled after its runtime object was dropped")
         }
         stage = .started
         let polled: Poll<Output>
         do {
-            polled = try body(.polled(context))
+            polled = try body(resumed)
         } catch let panic {
             // A body that panicked has unwound: nothing of it is left to drop.
             if let afterPanic {
@@ -228,11 +253,23 @@ public final class Future<Output> {
 }
 
 /// The impl of `Future` of a type of the program's: its `poll`, on the pinned value, which a pin
-/// of a `&mut` is.
+/// of a `&mut` is. Generic code hands the location of its call, which only the runtime's own
+/// future, an async body's, reads.
 public protocol FutureWitness {
     associatedtype Value
     associatedtype Output
     static func poll(_ future: MutRef<Value>, _ context: Context) throws(Panic) -> Poll<Output>
+    static func poll(_ future: MutRef<Value>, _ context: Context, at location: Location) throws(Panic)
+        -> Poll<Output>
+}
+
+extension FutureWitness {
+    /// A program's own `poll` takes no location.
+    public static func poll(_ future: MutRef<Value>, _ context: Context, at location: Location) throws(Panic)
+        -> Poll<Output>
+    {
+        try poll(future, context)
+    }
 }
 
 /// The runtime's own futures' `Future`, which generic code bounded by it is handed.
@@ -241,5 +278,11 @@ public enum Polled<Output>: FutureWitness {
 
     public static func poll(_ future: MutRef<Future<Output>>, _ context: Context) throws(Panic) -> Poll<Output> {
         try future.value.poll(context)
+    }
+
+    public static func poll(_ future: MutRef<Future<Output>>, _ context: Context, at location: Location) throws(Panic)
+        -> Poll<Output>
+    {
+        try future.value.poll(context, at: location)
     }
 }

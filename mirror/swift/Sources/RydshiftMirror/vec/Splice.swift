@@ -1,11 +1,13 @@
 extension Vec {
     /// `splice` by replacements nothing runs to give, an array's or a vector's elements: the
     /// elements the range names given up at once, as a drain gives them, and the replacements
-    /// put in their place, where the splice's drop puts them.
+    /// put in their place, where the splice's drop puts them. Its range is the drain's it makes,
+    /// checked where that drain's is.
     public func splice<Bounds: SliceBounds>(_ range: Bounds, _ replacements: [T]) throws(Panic)
         -> Elements<T>
     {
-        let positions = try range.positions(elements.count)
+        let positions = try range.positions(
+            elements.count, at: StdLocations.current.collections.vecDrainRange)
         let taken = Array(elements[positions])
         elements.replaceSubrange(positions, with: replacements)
         return Elements(taken, .sequential)
@@ -18,8 +20,9 @@ extension Vec {
         _ range: Bounds, _ replacements: [T], _ dropping: @escaping (T) throws(Panic) -> Void
     ) throws(Panic) -> Splice<T> {
         let positions: Swift.Range<Swift.Int>
-        do {
-            positions = try range.positions(elements.count)
+        do throws(Panic) {
+            positions = try range.positions(
+                elements.count, at: StdLocations.current.collections.vecDrainRange)
         } catch let panic {
             Panics.unwinding(panic) { () throws(Panic) in
                 for replacement in replacements { try dropping(replacement) }

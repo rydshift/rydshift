@@ -14,40 +14,40 @@ extension Formatter {
 extension RustResult {
     /// Panics with `message` and what `Shown`'s `Debug` writes of `value`, as Rust's
     /// `unwrap_failed` does.
-    static func failed<Shown: DebugWitness>(_ message: [UInt8], _ value: Shown.Value, _ shown: Shown.Type)
+    static func failed<Shown: DebugWitness>(_ message: [UInt8], _ value: Shown.Value, _ shown: Shown.Type, at location: Location)
         throws(Panic) -> Never
     {
-        try Panics.raise(bytes: message + Array(": ".utf8) + (try Formatter.debugged(value, shown)))
+        try Panics.raise(bytes: message + Array(": ".utf8) + (try Formatter.debugged(value, shown)), at: location)
     }
 
-    public func unwrap<Failure: DebugWitness>(_ failure: Failure.Type) throws(Panic) -> T where Failure.Value == E {
+    public func unwrap<Failure: DebugWitness>(_ failure: Failure.Type, at location: Location) throws(Panic) -> T where Failure.Value == E {
         switch self {
         case .ok(let held): return held
         case .err(let error):
-            try Self.failed(Array("called `Result::unwrap()` on an `Err` value".utf8), error, failure)
+            try Self.failed(Array("called `Result::unwrap()` on an `Err` value".utf8), error, failure, at: location)
         }
     }
 
-    public func expect<Failure: DebugWitness>(_ message: Str, _ failure: Failure.Type) throws(Panic) -> T
+    public func expect<Failure: DebugWitness>(_ message: Str, _ failure: Failure.Type, at location: Location) throws(Panic) -> T
     where Failure.Value == E {
         switch self {
         case .ok(let held): return held
-        case .err(let error): try Self.failed(Array(message.bytes), error, failure)
+        case .err(let error): try Self.failed(Array(message.bytes), error, failure, at: location)
         }
     }
 
-    public func unwrapErr<Held: DebugWitness>(_ held: Held.Type) throws(Panic) -> E where Held.Value == T {
+    public func unwrapErr<Held: DebugWitness>(_ held: Held.Type, at location: Location) throws(Panic) -> E where Held.Value == T {
         switch self {
         case .ok(let value):
-            try Self.failed(Array("called `Result::unwrap_err()` on an `Ok` value".utf8), value, held)
+            try Self.failed(Array("called `Result::unwrap_err()` on an `Ok` value".utf8), value, held, at: location)
         case .err(let error): return error
         }
     }
 
-    public func expectErr<Held: DebugWitness>(_ message: Str, _ held: Held.Type) throws(Panic) -> E
+    public func expectErr<Held: DebugWitness>(_ message: Str, _ held: Held.Type, at location: Location) throws(Panic) -> E
     where Held.Value == T {
         switch self {
-        case .ok(let value): try Self.failed(Array(message.bytes), value, held)
+        case .ok(let value): try Self.failed(Array(message.bytes), value, held, at: location)
         case .err(let error): return error
         }
     }
@@ -56,10 +56,10 @@ extension RustResult {
     /// of the frame of Rust's that held it.
     static func failed<Shown: DebugWitness>(
         _ message: [UInt8], _ value: Shown.Value, _ shown: Shown.Type,
-        _ dropValue: (Shown.Value) throws(Panic) -> Void
+        _ dropValue: (Shown.Value) throws(Panic) -> Void, at location: Location
     ) throws(Panic) -> Never {
         do {
-            try failed(message, value, shown)
+            try failed(message, value, shown, at: location)
         } catch let panic {
             Panics.unwinding(panic) { () throws(Panic) in try dropValue(value) }
             throw panic
@@ -67,43 +67,51 @@ extension RustResult {
     }
 
     /// `unwrap` of a result whose error has glue, which `dropError` runs.
-    public func unwrap<Failure: DebugWitness>(_ failure: Failure.Type, _ dropError: (E) throws(Panic) -> Void)
+    public func unwrap<Failure: DebugWitness>(
+        _ failure: Failure.Type, _ dropError: (E) throws(Panic) -> Void, at location: Location
+    )
         throws(Panic) -> T where Failure.Value == E
     {
         switch self {
         case .ok(let held): return held
         case .err(let error):
-            try Self.failed(Array("called `Result::unwrap()` on an `Err` value".utf8), error, failure, dropError)
+            try Self.failed(
+                Array("called `Result::unwrap()` on an `Err` value".utf8), error, failure, dropError, at: location)
         }
     }
 
     /// `expect` of a result whose error has glue, which `dropError` runs.
     public func expect<Failure: DebugWitness>(
-        _ message: Str, _ failure: Failure.Type, _ dropError: (E) throws(Panic) -> Void
+        _ message: Str, _ failure: Failure.Type, _ dropError: (E) throws(Panic) -> Void,
+        at location: Location
     ) throws(Panic) -> T where Failure.Value == E {
         switch self {
         case .ok(let held): return held
-        case .err(let error): try Self.failed(Array(message.bytes), error, failure, dropError)
+        case .err(let error): try Self.failed(Array(message.bytes), error, failure, dropError, at: location)
         }
     }
 
     /// `unwrap_err` of a result whose value has glue, which `dropValue` runs.
-    public func unwrapErr<Held: DebugWitness>(_ held: Held.Type, _ dropValue: (T) throws(Panic) -> Void)
+    public func unwrapErr<Held: DebugWitness>(
+        _ held: Held.Type, _ dropValue: (T) throws(Panic) -> Void, at location: Location
+    )
         throws(Panic) -> E where Held.Value == T
     {
         switch self {
         case .ok(let value):
-            try Self.failed(Array("called `Result::unwrap_err()` on an `Ok` value".utf8), value, held, dropValue)
+            try Self.failed(
+                Array("called `Result::unwrap_err()` on an `Ok` value".utf8), value, held, dropValue, at: location)
         case .err(let error): return error
         }
     }
 
     /// `expect_err` of a result whose value has glue, which `dropValue` runs.
     public func expectErr<Held: DebugWitness>(
-        _ message: Str, _ held: Held.Type, _ dropValue: (T) throws(Panic) -> Void
+        _ message: Str, _ held: Held.Type, _ dropValue: (T) throws(Panic) -> Void,
+        at location: Location
     ) throws(Panic) -> E where Held.Value == T {
         switch self {
-        case .ok(let value): try Self.failed(Array(message.bytes), value, held, dropValue)
+        case .ok(let value): try Self.failed(Array(message.bytes), value, held, dropValue, at: location)
         case .err(let error): return error
         }
     }
@@ -174,7 +182,9 @@ extension RustResult {
     public func cloned<Cloning: CloneWitness>(_ cloning: Cloning.Type) throws(Panic) -> RustResult<T, E>
     where Cloning.Value == T {
         switch self {
-        case .ok(let held): return .ok(try Cloning.clone(held))
+        case .ok(let held):
+            return .ok(try Cloning.clone(
+                held, at: StdLocations.current.library.resultClonedValue))
         case .err(let error): return .err(error)
         }
     }

@@ -2,9 +2,11 @@
 /// `sort` by `PartialOrd::lt`, `sort_by` by the closure giving `Less`, `sort_by_key` by `lt` of
 /// two keys, made for every comparison.
 public enum Sorts {
-    static func ordered<T, Ordered: PartialOrdWitness>(_ ordering: Ordered.Type) -> IsLess<T>
+    static func ordered<T, Ordered: PartialOrdWitness>(
+        _ ordering: Ordered.Type, at location: Location
+    ) -> IsLess<T>
     where Ordered.Value == T, Ordered.Other == T {
-        { (left: T, right: T) throws(Panic) in try Ordered.lt(left, right) }
+        { (left: T, right: T) throws(Panic) in try Ordered.lt(left, right, at: location) }
     }
 
     static func byOrdering<T>(_ compare: @escaping (T, T) throws(Panic) -> Ordering) -> IsLess<T> {
@@ -16,13 +18,15 @@ public enum Sorts {
     /// panics, as the closure's temporaries are dropped.
     static func byKey<T, K, Ordered: PartialOrdWitness>(
         _ key: @escaping (T) throws(Panic) -> K, _ ordering: Ordered.Type,
-        _ dropKey: ((K) throws(Panic) -> Void)?
+        _ dropKey: ((K) throws(Panic) -> Void)?, at location: Location
     ) -> IsLess<T> where Ordered.Value == K, Ordered.Other == K {
         { (left: T, right: T) throws(Panic) in
             let leftKey = try key(left)
             return try Panics.withCleanup({ () throws(Panic) -> Swift.Bool in
                 let rightKey = try key(right)
-                return try Panics.withCleanup({ () throws(Panic) -> Swift.Bool in try Ordered.lt(leftKey, rightKey) }) {
+                return try Panics.withCleanup({ () throws(Panic) -> Swift.Bool in
+                    try Ordered.lt(leftKey, rightKey, at: location)
+                }) {
                     () throws(Panic) in try dropKey?(rightKey)
                 }
             }) { () throws(Panic) in try dropKey?(leftKey) }
@@ -32,7 +36,9 @@ public enum Sorts {
     public static func sort<T, Ordered: PartialOrdWitness>(
         _ values: inout [T], _ ordering: Ordered.Type, _ layout: SortLayout
     ) throws(Panic) where Ordered.Value == T, Ordered.Other == T {
-        try stableSort(&values, 0, values.count, ordered(ordering), layout)
+        try stableSort(
+            &values, 0, values.count,
+            ordered(ordering, at: StdLocations.current.slices.sliceSortCompare), layout)
     }
 
     public static func sortBy<T>(
@@ -46,13 +52,20 @@ public enum Sorts {
         _ values: inout [T], _ key: @escaping (T) throws(Panic) -> K, _ ordering: Ordered.Type,
         _ layout: SortLayout, _ dropKey: ((K) throws(Panic) -> Void)? = nil
     ) throws(Panic) where Ordered.Value == K, Ordered.Other == K {
-        try stableSort(&values, 0, values.count, byKey(key, ordering, dropKey), layout)
+        try stableSort(
+            &values, 0, values.count,
+            byKey(
+                key, ordering, dropKey,
+                at: StdLocations.current.slices.sliceSortByKeyCompare), layout)
     }
 
     public static func sortUnstable<T, Ordered: PartialOrdWitness>(
         _ values: inout [T], _ ordering: Ordered.Type, _ layout: SortLayout
     ) throws(Panic) where Ordered.Value == T, Ordered.Other == T {
-        try unstableSort(&values, 0, values.count, ordered(ordering), layout)
+        try unstableSort(
+            &values, 0, values.count,
+            ordered(ordering, at: StdLocations.current.slices.sliceSortUnstableCompare),
+            layout)
     }
 
     public static func sortUnstableBy<T>(
@@ -66,14 +79,21 @@ public enum Sorts {
         _ values: inout [T], _ key: @escaping (T) throws(Panic) -> K, _ ordering: Ordered.Type,
         _ layout: SortLayout, _ dropKey: ((K) throws(Panic) -> Void)? = nil
     ) throws(Panic) where Ordered.Value == K, Ordered.Other == K {
-        try unstableSort(&values, 0, values.count, byKey(key, ordering, dropKey), layout)
+        try unstableSort(
+            &values, 0, values.count,
+            byKey(
+                key, ordering, dropKey,
+                at: StdLocations.current.slices.sliceSortUnstableByKeyCompare), layout)
     }
 
     /// `select_nth_unstable`: the element that belongs at `index` put there.
     public static func selectNthUnstable<T, Ordered: PartialOrdWitness>(
         _ values: inout [T], _ index: Swift.UInt, _ ordering: Ordered.Type, _ layout: SortLayout
     ) throws(Panic) where Ordered.Value == T, Ordered.Other == T {
-        try partitionAtIndex(&values, 0, values.count, Swift.Int(clamping: index), ordered(ordering), layout)
+        try partitionAtIndex(
+            &values, 0, values.count, Swift.Int(clamping: index),
+            ordered(
+                ordering, at: StdLocations.current.slices.sliceSelectNthUnstableCompare), layout)
     }
 
     /// `sort_by_cached_key`: every key made once, in order, beside its position; the pairs sorted
@@ -106,7 +126,9 @@ public enum Sorts {
             }) { () throws(Panic) in try dropKeyer?() }
             // A pair's `lt` chains the key's `partial_cmp`, then compares the positions.
             try unstableSort(&indices, 0, length, { (left: (K, Swift.Int), right: (K, Swift.Int)) throws(Panic) in
-                let order = try Ordered.partialCmp(left.0, right.0)
+                let order = try Ordered.partialCmp(
+                    left.0, right.0,
+                    at: StdLocations.current.slices.sliceSortByCachedKeyCompare)
                 return order == .Equal ? left.1 < right.1 : order == .Less
             }, layout)
         } catch let panic {
@@ -132,7 +154,12 @@ public enum Sorts {
         func windows(_ from: Swift.Int, _ to: Swift.Int) throws(Panic) -> Swift.Bool {
             var index = from
             while index + 1 < to {
-                if !(try Ordered.le(values[index], values[index + 1])) { return false }
+                if !(try Ordered.le(
+                    values[index], values[index + 1],
+                    at: StdLocations.current.slices.sliceIsSortedCompare))
+                {
+                    return false
+                }
                 index += 1
             }
             return true
@@ -143,7 +170,9 @@ public enum Sorts {
             var sorted = true
             var index = chunk
             while index + 1 < chunk + isSortedChunk {
-                let ordered = try Ordered.le(values[index], values[index + 1])
+                let ordered = try Ordered.le(
+                    values[index], values[index + 1],
+                    at: StdLocations.current.slices.sliceIsSortedCompare)
                 sorted = ordered && sorted
                 index += 1
             }

@@ -60,21 +60,33 @@ public final class ScanIter<Source, State, Item>: Iter<Item> {
 }
 
 extension ScanIter {
-    /// `Scan<I, St, F>` derives `Clone`: what it adapts, then its closure, which is itself, then
-    /// its state; the clone made first is dropped as a later one panics.
+    /// `Scan<I, St, F>` derives `Clone`: what it adapts, then its closure, which is itself where
+    /// it holds nothing a clone copies, then its state; those made are dropped, the last first,
+    /// as a later one panics.
     public enum Clone<SourceClone: CloneWitness, StateClone: CloneWitness>: CloneWitness
     where SourceClone.Value == Iter<Source>, StateClone.Value == State {
         public typealias Value = ScanIter<Source, State, Item>
 
-        public static func clone(_ value: ScanIter<Source, State, Item>) throws(Panic) -> ScanIter<Source, State, Item> {
-            let source = try SourceClone.clone(value.mapped.source)
-            let state = try source.whileHeld { () throws(Panic) in try StateClone.clone(value.held.state) }
-            if let remaking = value.remaking {
-                return try source.whileHeld { () throws(Panic) in
-                    ScanIter(source, state, try remaking.cloned()).dropsAs(value)
+        public static func clone(_ value: ScanIter<Source, State, Item>, at location: Location) throws(Panic) -> ScanIter<Source, State, Item> {
+            let source = try SourceClone.clone(
+                value.mapped.source, at: StdLocations.current.iterators.scanClone)
+            return try source.whileHeld { () throws(Panic) in
+                guard let remaking = value.remaking else {
+                    let state = try StateClone.clone(
+                        value.held.state, at: StdLocations.current.iterators.scanCloneState)
+                    return ScanIter(source, state, value.step).dropsAs(value)
                 }
+                let closure = try remaking.cloned()
+                let state: State
+                do throws(Panic) {
+                    state = try StateClone.clone(
+                        value.held.state, at: StdLocations.current.iterators.scanCloneState)
+                } catch let panic {
+                    Panics.unwinding(panic) { () throws(Panic) in try closure.drop() }
+                    throw panic
+                }
+                return ScanIter(source, state, closure).dropsAs(value)
             }
-            return ScanIter(source, state, value.step).dropsAs(value)
         }
     }
 }

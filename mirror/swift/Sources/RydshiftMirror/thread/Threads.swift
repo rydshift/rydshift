@@ -61,11 +61,12 @@ public enum Threads {
 
     /// `thread::scope`: runs `body` with a scope, waits for every thread it started, and gives
     /// what `body` gave. A panic of `body` goes on once they end, as `resume_unwind` does, and a
-    /// thread that panicked with nothing to join it makes the scope panic; `drop` drops what
-    /// `body` gave as that panic unwinds, where it has glue.
+    /// thread that panicked with nothing to join it makes the scope panic at `location`, its
+    /// caller's; `drop` drops what `body` gave as that panic unwinds, where it has glue.
     @discardableResult
     public static func scope<T>(
-        _ body: (ThreadScope) throws(Panic) -> T, drop: ((T) throws(Panic) -> Void)?
+        _ body: (ThreadScope) throws(Panic) -> T, drop: ((T) throws(Panic) -> Void)?,
+        at location: Location
     ) throws(Panic) -> T {
         let opened = ThreadScope()
         let result: Swift.Result<T, Panic>
@@ -81,7 +82,7 @@ public enum Threads {
         case .success(let value):
             guard panicked else { return value }
             do throws(Panic) {
-                try Panics.raise("a scoped thread panicked")
+                try Panics.raise("a scoped thread panicked", at: location)
             } catch let panic {
                 if let drop {
                     Panics.unwinding(panic) { () throws(Panic) in try drop(value) }
@@ -94,14 +95,15 @@ public enum Threads {
     /// `scope` of a closure that owns a value with glue, which it drops once it returns.
     @discardableResult
     public static func scope<T>(
-        _ body: Owning<ThreadScope, T>, drop: ((T) throws(Panic) -> Void)?
+        _ body: Owning<ThreadScope, T>, drop: ((T) throws(Panic) -> Void)?,
+        at location: Location
     ) throws(Panic) -> T {
         try scope(
             { (opened: ThreadScope) throws(Panic) -> T in
                 try Panics.withCleanup(
                     { () throws(Panic) -> T in try body.call(opened) },
                     { () throws(Panic) in try body.drop() })
-            }, drop: drop)
+            }, drop: drop, at: location)
     }
 
     /// `body` as the function a thread runs: called, then dropped with what it still owns, as a
@@ -196,7 +198,9 @@ public struct ThreadBuilder {
         case .err(let refused):
             let sink = ByteSink()
             _ = try IoError.Debug.fmt(refused, Formatter(sink))
-            try Panics.raise(bytes: Array("failed to spawn thread: ".utf8) + sink.bytes)
+            try Panics.raise(
+                bytes: Array("failed to spawn thread: ".utf8) + sink.bytes,
+                at: StdLocations.current.library.threadSpawnFailure)
         }
     }
 
@@ -265,7 +269,8 @@ public struct ThreadBuilder {
         if let position = bytes.firstIndex(of: 0) {
             let listed = bytes.map { (byte: UInt8) in Swift.String(byte) }.joined(separator: ", ")
             try Panics.raise(
-                "thread name may not contain interior null bytes: NulError(\(position), [\(listed)])")
+                "thread name may not contain interior null bytes: NulError(\(position), [\(listed)])",
+                at: StdLocations.current.library.threadNameNul)
         }
         return Str(bytes: bytes[...])
     }

@@ -80,6 +80,7 @@ impl SwiftCodegen<'_> {
                 output,
                 captures,
                 cloning,
+                ..
             } => {
                 let changed = match captures {
                     Captures::Owned(held) => {

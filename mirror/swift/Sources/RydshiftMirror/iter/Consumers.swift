@@ -49,7 +49,8 @@ extension Iter {
 
     public func position(_ predicate: (Item) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.UInt? {
         let flow = try tryFold(0) { (index: Swift.UInt, item: Item) throws(Panic) -> Flow<Swift.UInt, Swift.UInt> in
-            try predicate(item) ? .stop(index) : .proceed(try Integer<Swift.UInt>.add(index, 1))
+            try predicate(item) ? .stop(index) : .proceed(try Integer<Swift.UInt>.add(
+                index, 1, at: StdLocations.current.iterators.iteratorPositionAdd))
         }
         guard case .stop(let index) = flow else { return nil }
         return index
@@ -139,7 +140,8 @@ extension Iter {
         _ dropKey: ((Compared.Value) throws(Panic) -> Void)? = nil
     ) throws(Panic) -> Item? {
         try bestByKey(key, dropKey) { (best: Compared.Value, next: Compared.Value) throws(Panic) in
-            try Compared.Comparing.lt(next, best)
+            try Compared.Comparing.lt(
+                next, best, at: StdLocations.current.library.iteratorMaxByKeyCompare)
         }
     }
 
@@ -150,7 +152,8 @@ extension Iter {
         _ dropKey: ((Compared.Value) throws(Panic) -> Void)? = nil
     ) throws(Panic) -> Item? {
         try bestByKey(key, dropKey) { (best: Compared.Value, next: Compared.Value) throws(Panic) in
-            !(try Compared.Comparing.lt(next, best))
+            !(try Compared.Comparing.lt(
+                next, best, at: StdLocations.current.library.iteratorMinByKeyCompare))
         }
     }
 
@@ -307,7 +310,10 @@ extension Iter {
     /// `is_sorted`: each item `<=` the one after it.
     public func isSorted<Compared: PartialOrdWitness>(_ compared: Compared.Type) throws(Panic) -> Swift.Bool
     where Compared.Value == Item, Compared.Other == Item {
-        try isSortedBy { (last: Item, current: Item) throws(Panic) in try Compared.le(last, current) }
+        try isSortedBy { (last: Item, current: Item) throws(Panic) in
+            try Compared.le(
+                last, current, at: StdLocations.current.iterators.iteratorIsSortedCompare)
+        }
     }
 
     /// `is_sorted_by_key`: `is_sorted` of the keys, each dropped by `dropKey` where the check

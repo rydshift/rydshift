@@ -15,7 +15,9 @@ use rydshift_ir::types::Type;
 use super::Indexed;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
+use crate::swift::{
+    Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
+};
 
 /// How the slice at a range is borrowed: to read, to change, or to read by `get`, which gives
 /// none where indexing panics.
@@ -264,12 +266,14 @@ impl<'ir> Range<'ir> {
 
 impl<'ir> Lowering<'ir, '_> {
     /// The slice of `base` at the range `index`, borrowed as `lent` says: a shared one's `base`
-    /// is what holds the elements, and a mutable one's a `&mut` of it.
+    /// is what holds the elements, and a mutable one's a `&mut` of it. Either panics at
+    /// `location`, the index's, where the range is out of bounds; `get` gives none.
     pub(super) fn sliced(
         &mut self,
         base: &'ir Expression,
         index: &'ir Expression,
         lent: Lent,
+        location: Option<SwiftExpression>,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
@@ -302,14 +306,34 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         let slice = self.lent_slice(held, indexed, &base.ty, lent, span)?;
+        let located = |arguments: Vec<SwiftExpression>, lowering: &Self| {
+            let Some(location) = location.clone() else {
+                lowering.module.error(
+                    span,
+                    "rydshift: a checked index without its caller location",
+                );
+                return None;
+            };
+            let mut handed: Vec<Argument> =
+                arguments.into_iter().map(Argument::unlabelled).collect();
+            handed.push(Argument {
+                label: Some("at".to_owned()),
+                value: location,
+            });
+            Some(handed)
+        };
         Some(match lent {
             Lent::Shared => {
+                let handed = located(std::iter::once(slice).chain(arguments).collect(), self)?;
                 SwiftExpression::TypeName(Runtime::Slices.ty(vec![self.ty(element, span)?]))
                     .member(member)
-                    .call(std::iter::once(slice).chain(arguments).collect())
+                    .call_with(handed)
                     .tried()
             }
-            Lent::Mutable => slice.member(member).call(arguments).tried(),
+            Lent::Mutable => slice
+                .member(member)
+                .call_with(located(arguments, self)?)
+                .tried(),
             Lent::Got => {
                 SwiftExpression::TypeName(Runtime::Slices.ty(vec![self.ty(element, span)?]))
                     .member(&super::got(member))

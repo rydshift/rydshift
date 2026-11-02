@@ -73,6 +73,11 @@ public class Iter<Item> {
         fatalError("`next_back` of an iterator that is not double-ended")
     }
 
+    /// A tracked caller's `next_back`; subclasses whose implementation can panic override it.
+    public func nextBack(at location: Location) throws(Panic) -> Item? {
+        try nextBack()
+    }
+
     public func sizeHint() throws(Panic) -> SizeHint {
         (0, nil)
     }
@@ -119,7 +124,9 @@ public class Iter<Item> {
         let (lower, upper) = try sizeHint()
         guard upper == lower else {
             let left = upper.map { (known: Swift.UInt) in "Some(\(known))" } ?? "None"
-            try Panics.raise("assertion `left == right` failed\n  left: \(left)\n right: Some(\(lower))")
+            try Panics.raise(
+                "assertion `left == right` failed\n  left: \(left)\n right: Some(\(lower))",
+                at: StdLocations.current.iterators.exactSizeIteratorLen)
         }
         return lower
     }
@@ -160,6 +167,11 @@ public class Iter<Item> {
         return 0
     }
 
+    /// A tracked caller's `advance_back_by`.
+    public func advanceBackBy(_ count: Swift.UInt, at location: Location) throws(Panic) -> Swift.UInt {
+        try advanceBackBy(count)
+    }
+
     public func nth(_ index: Swift.UInt) throws(Panic) -> Item? {
         guard try advanceBy(index) == 0 else { return nil }
         return try next()
@@ -172,8 +184,15 @@ public class Iter<Item> {
 
     public func count() throws(Panic) -> Swift.UInt {
         try fold(0) { (counted: Swift.UInt, item: Item) throws(Panic) in
-            try discarding(item) { () throws(Panic) in try Integer<Swift.UInt>.add(counted, 1) }
+            try discarding(item) { () throws(Panic) in try Integer<Swift.UInt>.add(
+                counted, 1, at: StdLocations.current.iterators.iteratorCountAdd) }
         }
+    }
+
+
+    /// A tracked caller's `count`.
+    public func count(at location: Location) throws(Panic) -> Swift.UInt {
+        try count()
     }
 
     /// `fold(None, |_, x| Some(x))`: each item it held dropped as it takes the next.
@@ -182,6 +201,12 @@ public class Iter<Item> {
             if let previous { try discard(previous) }
             return item
         }
+    }
+
+
+    /// A tracked caller's `last`.
+    public func last(at location: Location) throws(Panic) -> Item? {
+        try last()
     }
 
     public func fold<Accumulated>(

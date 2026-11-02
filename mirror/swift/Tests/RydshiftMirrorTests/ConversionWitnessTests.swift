@@ -28,7 +28,7 @@ func iteratedItems<Witness: IntoIteratorWitness>(_ iterable: Witness.Value, _ wi
     return items
 }
 
-@Test func aConversionOfTheStandardLibrarysKeepsTheValue() throws {
+@Test(.stdLocations) func aConversionOfTheStandardLibrarysKeepsTheValue() throws {
     #expect(try converted(-5, IntegerFrom<Int32, Int64>.self) == -5)
     #expect(try converted(true, IntegerFromBool<UInt8>.self) == 1)
     #expect(try converted("é" as Unicode.Scalar, IntegerFromChar<UInt32>.self) == 0xE9)
@@ -39,7 +39,7 @@ func iteratedItems<Witness: IntoIteratorWitness>(_ iterable: Witness.Value, _ wi
     #expect(try IntoByFrom<IntegerFrom<UInt8, UInt32>>.into(7) == 7)
 }
 
-@Test func textParsesByTheWitnessOfItsType() throws {
+@Test(.stdLocations) func textParsesByTheWitnessOfItsType() throws {
     #expect(try parsedBy(Str("42"), Integer<Int32>.FromStr.self).okValue == 42)
     #expect(!(try parsedBy(Str("300"), Integer<UInt8>.FromStr.self).isOk))
     #expect(try parsedBy(Str("2.5"), Floating<Double>.FromStr.self).okValue == 2.5)
@@ -48,7 +48,7 @@ func iteratedItems<Witness: IntoIteratorWitness>(_ iterable: Witness.Value, _ wi
     #expect(try parsedBy(Str("words"), RustString.FromStr.self).okValue.str == Str("words"))
 }
 
-@Test func aViewLendsWhatItsTypeIsViewedAs() throws {
+@Test(.stdLocations) func aViewLendsWhatItsTypeIsViewedAs() throws {
     let text = RustString(Str("text"))
     #expect(try RustString.AsStr.asRef(text) == Str("text"))
     #expect(try Array(RustString.AsBytes.asRef(text)) == [116, 101, 120, 116])
@@ -58,7 +58,7 @@ func iteratedItems<Witness: IntoIteratorWitness>(_ iterable: Witness.Value, _ wi
     #expect(try Itself<Int32>.borrow(9) == 9)
 }
 
-@Test func aMutableViewWritesThroughThePlaceItBorrows() throws {
+@Test(.stdLocations) func aMutableViewWritesThroughThePlaceItBorrows() throws {
     var held: [Int32] = [7, 8]
     let place = MutRef(get: { held }, set: { (written: [Int32]) in held = written })
     if let first = try Arrays<Int32>.AsMutSlice.asMut(place).firstMut() { first.value = 70 }
@@ -73,7 +73,7 @@ func iteratedItems<Witness: IntoIteratorWitness>(_ iterable: Witness.Value, _ wi
     #expect(number == 10)
 }
 
-@Test func anIterableGivesItsItemsByTheIteratorItMakes() throws {
+@Test(.stdLocations) func anIterableGivesItsItemsByTheIteratorItMakes() throws {
     #expect(try iteratedItems(Vec<Int32>(elements: [1, 2]), Vec<Int32>.IntoIteratorCopy.self) == [1, 2])
     #expect(try iteratedItems([3], Arrays<Int32>.IntoIterator.self) == [3])
     #expect(try iteratedItems(4, Option<Int32>.IntoIterator.self) == [4])
@@ -81,7 +81,7 @@ func iteratedItems<Witness: IntoIteratorWitness>(_ iterable: Witness.Value, _ wi
     #expect(try iteratedItems(RustRange<Int32>(0, 3), Iterable<IteratingAs<Int32, RustRange<Int32>>>.self) == [0, 1, 2])
 }
 
-@Test func aCollectionIsMadeOfWhatAnIterableGives() throws {
+@Test(.stdLocations) func aCollectionIsMadeOfWhatAnIterableGives() throws {
     let made = try Vec<Int32>.FromIterator.fromIter(
         RustRange<Int32>(1, 4), Iterable<IteratingAs<Int32, RustRange<Int32>>>.self)
     #expect(made.elements == [1, 2, 3])
@@ -91,7 +91,7 @@ func iteratedItems<Witness: IntoIteratorWitness>(_ iterable: Witness.Value, _ wi
     #expect(text.str == Str("ab"))
 }
 
-@Test func aSumOrAProductChecksForOverflowAsItsOperatorDoes() throws {
+@Test(.stdLocations) func aSumOrAProductChecksForOverflowAsItsOperatorDoes() throws {
     let numbers: Iter<Int32> = Elements<Int32>([1, 2, 3], .sequential)
     #expect(try IntegerSum<Integer<Int32>.Add>.sum(numbers, Iterating<Int32>.self) == 6)
     #expect(panicMessage { () throws(Panic) in
@@ -107,7 +107,7 @@ func iteratedItems<Witness: IntoIteratorWitness>(_ iterable: Witness.Value, _ wi
     #expect(sum == 0 && sum.sign == .minus)
 }
 
-@Test func aDoubleEndedIteratorABoundHandsInStepsFromEitherEnd() throws {
+@Test(.stdLocations) func aDoubleEndedIteratorABoundHandsInStepsFromEitherEnd() throws {
     let stepped = SteppedBack<BackIteratingAs<Int32, Iter<Int32>>>(
         Elements<Int32>([1, 2, 3], .sequential), { (_: Iter<Int32>) throws(Panic) in })
     #expect(try stepped.nextBack() == 3)
@@ -116,7 +116,7 @@ func iteratedItems<Witness: IntoIteratorWitness>(_ iterable: Witness.Value, _ wi
     #expect(try stepped.next() == nil)
 }
 
-@Test func anIteratorAnAdapterOwnsIsDroppedWithWhatItHasLeft() throws {
+@Test(.stdLocations) func anIteratorAnAdapterOwnsIsDroppedWithWhatItHasLeft() throws {
     var left: [Swift.UInt] = []
     let owning = SteppedOwning<IteratingAs<Int32, RustRange<Int32>>>(
         RustRange<Int32>(0, 3), { (range: RustRange<Int32>) throws(Panic) in left.append(try range.count()) })

@@ -1,0 +1,13 @@
+[package]
+name = "track_caller_dependency_trait"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+
+[dependencies]
+named = { path = "named" }
+
+# A workspace of its own: the fixture is built alone, through its manifest.
+[workspace]

@@ -98,12 +98,12 @@ extension RustDuration {
         var nanos: UInt64 = 0
         while let entry = try next() {
             let (added, overflow) = secs.addingReportingOverflow(entry.secs)
-            if overflow { try Panics.raise(displayed: message) }
+            if overflow { try Panics.raise(displayed: message, at: StdLocations.current.iterators.durationSum) }
             secs = added
             let (more, past) = nanos.addingReportingOverflow(UInt64(entry.nanos))
             if past {
                 let (carried, overflow) = secs.addingReportingOverflow(nanos / UInt64(nanosPerSecond))
-                if overflow { try Panics.raise(displayed: message) }
+                if overflow { try Panics.raise(displayed: message, at: StdLocations.current.iterators.durationSum) }
                 secs = carried
                 nanos = nanos % UInt64(nanosPerSecond) + UInt64(entry.nanos)
             } else {
@@ -111,7 +111,7 @@ extension RustDuration {
             }
         }
         let (carried, overflow) = secs.addingReportingOverflow(nanos / UInt64(nanosPerSecond))
-        if overflow { try Panics.raise(displayed: message) }
+        if overflow { try Panics.raise(displayed: message, at: StdLocations.current.iterators.durationSum) }
         return try new(carried, UInt32(nanos % UInt64(nanosPerSecond)))
     }
 }

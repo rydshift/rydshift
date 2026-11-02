@@ -7,7 +7,7 @@ extension RustString {
         public typealias Rhs = Str
         public typealias Output = RustString
 
-        public static func add(_ value: RustString, _ rhs: Str) throws(Panic) -> RustString {
+        public static func add(_ value: RustString, _ rhs: Str, at location: Location) throws(Panic) -> RustString {
             value.pushStr(rhs)
             return value
         }

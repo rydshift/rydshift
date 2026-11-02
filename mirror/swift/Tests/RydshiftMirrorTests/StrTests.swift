@@ -7,7 +7,7 @@ func plain(_ text: Str?) -> Swift.String? {
     text.map { (text: Str) in Swift.String(decoding: text.bytes, as: UTF8.self) }
 }
 
-@Test func textIsStrippedOfAPatternAtEitherEnd() {
+@Test(.stdLocations) func textIsStrippedOfAPatternAtEitherEnd() {
     #expect(plain(str("rust").stripPrefix("r")) == "ust")
     #expect(plain(str("rust").stripPrefix(str("ru"))) == "st")
     #expect(plain(str("rust").stripPrefix("x")) == nil)
@@ -15,32 +15,32 @@ func plain(_ text: Str?) -> Swift.String? {
     #expect(plain(str("été").stripSuffix(str(""))) == "été")
 }
 
-@Test func textIsInsertedWhereACharStarts() throws {
+@Test(.stdLocations) func textIsInsertedWhereACharStarts() throws {
     #expect(str("é").isCharBoundary(0))
     #expect(!str("é").isCharBoundary(1))
     #expect(str("é").isCharBoundary(2))
     #expect(!str("é").isCharBoundary(3))
     let text = RustString(str("ac"))
-    try text.insert(1, "b")
-    try text.insertStr(0, str(">> "))
+    try text.insert(1, "b", at: testPanicLocation)
+    try text.insertStr(0, str(">> "), at: testPanicLocation)
     #expect(plain(text) == ">> abc")
     let accented = RustString(str("é"))
     #expect(
-        panicked { () throws(Panic) in try accented.insert(1, "x") }
+        panicked { () throws(Panic) in try accented.insert(1, "x", at: testPanicLocation) }
             == "assertion failed: self.is_char_boundary(idx)")
 }
 
-@Test func textIsCutWhereACharStarts() throws {
+@Test(.stdLocations) func textIsCutWhereACharStarts() throws {
     let text = RustString(str("aé"))
     #expect(text.pop() == "é")
     #expect(plain(text) == "a")
-    try text.truncate(5)
+    try text.truncate(5, at: testPanicLocation)
     #expect(plain(text) == "a")
     let accented = RustString(str("é"))
     #expect(
-        panicked { () throws(Panic) in try accented.truncate(1) }
+        panicked { () throws(Panic) in try accented.truncate(1, at: testPanicLocation) }
             == "assertion failed: self.is_char_boundary(new_len)")
-    try accented.truncate(0)
+    try accented.truncate(0, at: testPanicLocation)
     #expect(accented.pop() == nil)
 }
 
@@ -54,7 +54,7 @@ func allPlaced(_ indices: CharIndices) throws -> [Swift.String?] {
     try taken(indices).map { (character: (Swift.UInt, Unicode.Scalar)) in placed(character) }
 }
 
-@Test func charIndicesCountInBytes() throws {
+@Test(.stdLocations) func charIndicesCountInBytes() throws {
     let indices = CharIndices(str("aé€😀"))
     #expect(try allPlaced(indices) == ["0 a", "1 é", "3 €", "6 😀"])
     #expect(try placed(indices.next()) == nil)
@@ -64,7 +64,7 @@ func allPlaced(_ indices: CharIndices) throws -> [Swift.String?] {
     #expect(try allPlaced(CharIndices(tail)) == ["0 a", "1 é"])
 }
 
-@Test func charIndicesMeetFromEitherEnd() throws {
+@Test(.stdLocations) func charIndicesMeetFromEitherEnd() throws {
     let indices = CharIndices(str("aé€😀"))
     #expect(try placed(indices.next()) == "0 a")
     #expect(try placed(indices.nextBack()) == "6 😀")
@@ -76,7 +76,7 @@ func allPlaced(_ indices: CharIndices) throws -> [Swift.String?] {
     #expect(indices.offset() == 3)
 }
 
-@Test func charIndicesHintAndOffsetAsRustsDo() throws {
+@Test(.stdLocations) func charIndicesHintAndOffsetAsRustsDo() throws {
     let indices = CharIndices(str("a楽"))
     #expect(try hinted(indices) == [1, 4])
     #expect(indices.offset() == 0)
@@ -91,7 +91,7 @@ func allPlaced(_ indices: CharIndices) throws -> [Swift.String?] {
     #expect(try hinted(CharIndices(str("aé€😀"))) == [3, 10])
 }
 
-@Test func charIndicesCountAndTakeTheLast() throws {
+@Test(.stdLocations) func charIndicesCountAndTakeTheLast() throws {
     #expect(try CharIndices(str("aé€😀")).count() == 4)
     #expect(try placed(CharIndices(str("aé€😀")).last()) == "6 😀")
     #expect(try placed(CharIndices(str("")).last()) == nil)
@@ -100,7 +100,7 @@ func allPlaced(_ indices: CharIndices) throws -> [Swift.String?] {
     #expect(try placed(walked.last()) == "4 l")
 }
 
-@Test func textKeepsTheCharsRetainKeeps() throws {
+@Test(.stdLocations) func textKeepsTheCharsRetainKeeps() throws {
     let text = RustString(str("héllo wörld"))
     var handed: [Unicode.Scalar] = []
     try text.retain { (character: Unicode.Scalar) throws(Panic) in
@@ -111,18 +111,18 @@ func allPlaced(_ indices: CharIndices) throws -> [Swift.String?] {
     #expect(handed == Array("héllo wörld".unicodeScalars))
     let empty = RustString()
     try empty.retain { (_: Unicode.Scalar) throws(Panic) -> Swift.Bool in
-        try Panics.raise("called")
+        try Panics.raise("called", at: testPanicLocation)
     }
     #expect(plain(empty) == "")
 }
 
-@Test func aPanicOfRetainLeavesWhatRustsGuardLeaves() {
+@Test(.stdLocations) func aPanicOfRetainLeavesWhatRustsGuardLeaves() {
     // Before a char is rejected nothing is written, so the text is whole.
     let untouched = RustString(str("aéc"))
     #expect(
         panicked { () throws(Panic) in
             try untouched.retain { (character: Unicode.Scalar) throws(Panic) in
-                if character == "c" { try Panics.raise("keep") }
+                if character == "c" { try Panics.raise("keep", at: testPanicLocation) }
                 return true
             }
         } == "keep")
@@ -132,14 +132,14 @@ func allPlaced(_ indices: CharIndices) throws -> [Swift.String?] {
     #expect(
         panicked { () throws(Panic) in
             try cut.retain { (character: Unicode.Scalar) throws(Panic) in
-                if character == "y" { try Panics.raise("keep") }
+                if character == "y" { try Panics.raise("keep", at: testPanicLocation) }
                 return character != "X"
             }
         } == "keep")
     #expect(plain(cut) == "aé")
 }
 
-@Test func textIsJoinedBehindItsSeparator() throws {
+@Test(.stdLocations) func textIsJoinedBehindItsSeparator() throws {
     let words: ArraySlice<Str> = [str("a"), str("é"), str("")]
     #expect(try plain(Str.join(words, str(", "))) == "a, é, ")
     let owned: ArraySlice<RustString> = [RustString(str("x")), RustString(str("y"))]

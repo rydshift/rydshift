@@ -9,16 +9,22 @@ use rydshift_ir::symbol::SpanId;
 use super::fmt::placeholder;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Literal, Statement};
+use crate::swift::{Argument, Expression as SwiftExpression, Literal, Statement};
 
 /// A panic with the text `message`.
-fn raised(message: &str) -> SwiftExpression {
+fn raised(message: &str, location: SwiftExpression) -> SwiftExpression {
     Runtime::Panics
         .value()
         .member("raise")
-        .call(vec![SwiftExpression::Literal(Literal::String(
-            message.to_owned(),
-        ))])
+        .call_with(vec![
+            Argument::unlabelled(SwiftExpression::Literal(Literal::String(
+                message.to_owned(),
+            ))),
+            Argument {
+                label: Some("at".to_owned()),
+                value: location,
+            },
+        ])
         .tried()
 }
 
@@ -33,19 +39,47 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        let location = match call.caller {
+            Some(caller) => Some(self.caller_location(caller, span)?),
+            None => None,
+        };
         match function {
             PanicFunction::Format | PanicFunction::Message => {
                 let message = self.one(arguments, span, out)?;
+                let Some(location) = location else {
+                    self.module
+                        .error(span, "rydshift: a panic without its caller location");
+                    return None;
+                };
                 Some(
                     Runtime::Panics
                         .value()
                         .member("raise")
-                        .call(vec![message])
+                        .call_with(vec![
+                            Argument::unlabelled(message),
+                            Argument {
+                                label: Some("at".to_owned()),
+                                value: location,
+                            },
+                        ])
                         .tried(),
                 )
             }
-            PanicFunction::Explicit => Some(raised("explicit panic")),
-            PanicFunction::Unreachable => Some(raised(UNREACHABLE)),
+            PanicFunction::Explicit => {
+                let Some(location) = location else {
+                    self.module
+                        .error(span, "rydshift: a panic without its caller location");
+                    return None;
+                };
+                Some(raised("explicit panic", location))
+            }
+            // Code its author promised is never reached, which Rust does not check: no panic.
+            PanicFunction::Unreachable => Some(
+                Runtime::Panics
+                    .value()
+                    .member("unreachableUnchecked")
+                    .call(Vec::new()),
+            ),
             PanicFunction::Display | PanicFunction::UnreachableDisplay => {
                 let Some(proof) = call.proofs.first() else {
                     self.module.error(
@@ -80,11 +114,22 @@ impl<'ir> Lowering<'ir, '_> {
                     SwiftExpression::Array(pieces),
                     SwiftExpression::Array(vec![argument]),
                 ]);
+                let Some(location) = location else {
+                    self.module
+                        .error(span, "rydshift: a panic without its caller location");
+                    return None;
+                };
                 Some(
                     Runtime::Panics
                         .value()
                         .member("raise")
-                        .call(vec![message])
+                        .call_with(vec![
+                            Argument::unlabelled(message),
+                            Argument {
+                                label: Some("at".to_owned()),
+                                value: location,
+                            },
+                        ])
                         .tried(),
                 )
             }
@@ -93,7 +138,14 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(Runtime::Io.value().member("exit").call(vec![code]))
             }
             PanicFunction::Abort => Some(Runtime::Io.value().member("abort").call(Vec::new())),
-            PanicFunction::AssertFailed => self.assert_failed(call, arguments, span, out),
+            PanicFunction::AssertFailed => {
+                let Some(location) = location else {
+                    self.module
+                        .error(span, "rydshift: a panic without its caller location");
+                    return None;
+                };
+                self.assert_failed(call, arguments, location, span, out)
+            }
         }
     }
 
@@ -103,6 +155,7 @@ impl<'ir> Lowering<'ir, '_> {
         &mut self,
         call: &'ir Call,
         arguments: &'ir [Expression],
+        location: SwiftExpression,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
@@ -143,11 +196,15 @@ impl<'ir> Lowering<'ir, '_> {
             Runtime::Panics
                 .value()
                 .member("assertFailed")
-                .call(vec![
-                    kind_value,
-                    left_argument,
-                    right_argument,
-                    message_value,
+                .call_with(vec![
+                    Argument::unlabelled(kind_value),
+                    Argument::unlabelled(left_argument),
+                    Argument::unlabelled(right_argument),
+                    Argument::unlabelled(message_value),
+                    Argument {
+                        label: Some("at".to_owned()),
+                        value: location,
+                    },
                 ])
                 .tried(),
         )

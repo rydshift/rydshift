@@ -3,14 +3,16 @@
 //! which a Swift closure captures by reference. One whose clone copies what it holds is made by a
 //! function of what it takes (`remade.rs`).
 
+mod called;
 mod remade;
 
 use rydshift_ir::call::{Call, CallItem};
-use rydshift_ir::expression::{CallReceiver, Capture, Expression, ExpressionKind};
+use rydshift_ir::expression::{Capture, Expression};
 use rydshift_ir::item::Param;
 use rydshift_ir::symbol::{LocalId, SpanId, SymbolId};
 use rydshift_ir::types::{Captures, Cloning, Type};
 
+use super::locations::CALLER;
 use super::owned::Layer;
 use super::parts::PartFlag;
 use super::{Dest, Lowering};
@@ -21,7 +23,6 @@ use crate::runtime::{Runtime, panic_type};
 use crate::swift::{
     Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
 };
-use crate::types::changed_in_place;
 
 impl SwiftCodegen<'_> {
     /// Whether a closure that holds `captures` and is cloned as `cloning` is the runtime's
@@ -67,6 +68,7 @@ impl<'ir> Lowering<'ir, '_> {
         let Type::Function {
             output,
             captures: owned_types,
+            caller,
             ..
         } = ty
         else {
@@ -75,8 +77,9 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         let taken = self.take(captures, span, out)?;
+        let tracked = caller.tracks();
         let lowered = self.inside(&taken, false, |lowering| {
-            lowering.closure_body(params, body, output, span)
+            lowering.closure_body(params, body, output, tracked, span)
         });
         let function = lowered?;
         if !self.module.owns(owned_types) {
@@ -263,6 +266,7 @@ impl<'ir> Lowering<'ir, '_> {
         params: &'ir [Param],
         body: &'ir Expression,
         output: &Type,
+        tracked: bool,
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let mut statements = Vec::new();
@@ -279,102 +283,28 @@ impl<'ir> Lowering<'ir, '_> {
             ));
             layers.push(Layer::bindings(bound.bindings));
         }
+        // A `#[track_caller]` closure takes the location each call hands it, last, which its
+        // body reads as its caller's.
+        let outer = if tracked {
+            let name = self.fresh(CALLER);
+            swift_params.push((name.clone(), Runtime::Location.ty(Vec::new())));
+            Some(std::mem::replace(&mut self.caller, name))
+        } else {
+            None
+        };
         // What follows its value never runs: it returns, or never ends.
         let _ = self.owning_layers(layers, span, &mut statements, |lowering, inner| {
             lowering.lower_into(body, &Dest::Return, inner)
         });
+        if let Some(outer) = outer {
+            self.caller = outer;
+        }
         Some(SwiftExpression::Closure {
             params: swift_params,
             throws: Some(panic_type()),
             output: self.ty(output, span)?,
             body: statements,
         })
-    }
-
-    /// A call of the value `callee` is with `arguments`: of what it borrows, where a borrow of
-    /// one is called. One that consumes a closure owning a value with glue drops what it still
-    /// holds when the call ends, however it ends, as Rust drops what `call_once` was handed.
-    pub(crate) fn call_value(
-        &mut self,
-        callee: &'ir Expression,
-        arguments: &'ir [Expression],
-        receiver: CallReceiver,
-        output: &Type,
-        span: SpanId,
-        out: &mut Vec<Statement>,
-    ) -> Option<SwiftExpression> {
-        // A call reads the closure in its place, which a copy of it would not change.
-        let borrowed = if let ExpressionKind::Borrow { place, .. } = &callee.kind {
-            place.as_ref()
-        } else {
-            callee
-        };
-        let called = if let ExpressionKind::Copy { operand, .. } = &borrowed.kind
-            && matches!(operand.ty, Type::Function { .. })
-        {
-            operand.as_ref()
-        } else {
-            borrowed
-        };
-        if let Type::Parameter(param) = called.ty.peel_references()
-            && !self.module.is_erased(param)
-        {
-            return self
-                .module
-                .unsupported(Some(span), "a call of a value of a type parameter");
-        }
-        let mut values = self
-            .operands(std::iter::once(called).chain(arguments), out)?
-            .into_iter();
-        let Some(function) = values.next() else {
-            self.module.error(span, "rydshift: a call of no value");
-            return None;
-        };
-        // A `&mut` of a function is its place.
-        let function = if let Type::Reference {
-            mutable: true,
-            pointee,
-        } = &called.ty
-            && !changed_in_place(pointee)
-        {
-            function.member("value")
-        } else {
-            function
-        };
-        // A box of a function is its `Owning`, called as Rust's `impl Fn for Box<F>` calls it,
-        // and so is a closure that owns a value with glue, and a parameter taken as one.
-        if !self.module.is_owning(called.ty.peel_references()) {
-            return Some(function.call(values.collect()).tried());
-        }
-        let arguments: Vec<SwiftExpression> = values.collect();
-        if receiver == CallReceiver::Borrowed {
-            return Some(function.member("call").call(arguments).tried());
-        }
-        let held = self.spill(function, out);
-        let call = held.clone().member("call").call(arguments).tried();
-        let ty = self.ty(output, span)?;
-        Some(
-            Runtime::Panics
-                .value()
-                .member("withCleanup")
-                .call(vec![
-                    SwiftExpression::Closure {
-                        params: Vec::new(),
-                        throws: Some(panic_type()),
-                        output: ty,
-                        body: vec![Statement::Return(Some(call))],
-                    },
-                    SwiftExpression::Closure {
-                        params: Vec::new(),
-                        throws: Some(panic_type()),
-                        output: SwiftType::unit(),
-                        body: vec![Statement::Expression(
-                            held.member("drop").call(Vec::new()).tried(),
-                        )],
-                    },
-                ])
-                .tried(),
-        )
     }
 
     /// The function `call` names as a value: a function of the crate's that is not generic.
@@ -429,6 +359,42 @@ impl<'ir> Lowering<'ir, '_> {
                     Some(span),
                     "a function of an impl at given types as a value",
                 )
+            }
+            Owner::Module | Owner::Inherent(_) if !generic && function.caller.tracks() => {
+                let Some(path) = context.index.path(context.krate, symbol) else {
+                    self.module
+                        .error(span, "rydshift: a function with no path to it");
+                    return None;
+                };
+                let Some(call) = call else {
+                    return self.module.unsupported(
+                        Some(span),
+                        "a `#[track_caller]` function without its caller location as a value",
+                    );
+                };
+                let Some(caller) = call.caller else {
+                    self.module.error(
+                        span,
+                        "rydshift: a `#[track_caller]` function as a value without its caller location",
+                    );
+                    return None;
+                };
+                let mut params = Vec::new();
+                let mut arguments = Vec::new();
+                for ty in function.parameter_types() {
+                    let name = self.fresh("argument");
+                    params.push((name.clone(), self.ty(&ty, span)?));
+                    arguments.push(SwiftExpression::Name(name));
+                }
+                arguments.push(self.caller_location(caller, span)?);
+                Some(SwiftExpression::Closure {
+                    params,
+                    throws: Some(panic_type()),
+                    output: self.ty(&function.output, span)?,
+                    body: vec![Statement::Return(Some(
+                        SwiftExpression::qualified(&path)?.call(arguments).tried(),
+                    ))],
+                })
             }
             Owner::Module | Owner::Inherent(_) if !generic => {
                 let Some(path) = context.index.path(context.krate, symbol) else {

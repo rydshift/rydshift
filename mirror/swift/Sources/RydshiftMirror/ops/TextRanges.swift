@@ -2,23 +2,28 @@
 /// `SliceIndex<str>` impls of them slice it.
 extension Str {
     /// `&s[range]` of a `Range<usize>`.
-    public func within(_ range: RustRange<Swift.UInt>) throws(Panic) -> Str {
-        try self.range(range.start, range.end)
+    public func within(_ range: RustRange<Swift.UInt>, at location: Location) throws(Panic) -> Str {
+        try self.range(range.start, range.end, at: location)
     }
 
     /// `&s[range]` of a `RangeInclusive<usize>`: `start..end + 1`, from past its end where it is
     /// spent, and a panic of the range as it is where its end is past the text's last byte.
-    public func inclusive(_ range: RustRangeInclusive<Swift.UInt>) throws(Panic) -> Str {
-        guard range.end < length else { try sliceError(range.start, range.end) }
+    public func inclusive(
+        _ range: RustRangeInclusive<Swift.UInt>, at location: Location
+    ) throws(Panic) -> Str {
+        guard range.end < length else { try sliceError(range.start, range.end, at: location) }
         let after = range.end + 1
-        return try self.range(range.exhausted ? after : range.start, after)
+        return try self.range(range.exhausted ? after : range.start, after, at: location)
     }
 
     /// `&s[(start, end)]`: the positions `slice::range` makes of the bounds, which panics as an
     /// index of a slice does.
-    public func bounded(_ start: Bound<Swift.UInt>, _ end: Bound<Swift.UInt>) throws(Panic) -> Str {
-        let positions = try SliceRange.bounded(start, end, bytes.count)
-        return try self.range(Swift.UInt(positions.lowerBound), Swift.UInt(positions.upperBound))
+    public func bounded(
+        _ start: Bound<Swift.UInt>, _ end: Bound<Swift.UInt>, at location: Location
+    ) throws(Panic) -> Str {
+        let positions = try SliceRange.bounded(start, end, bytes.count, at: location)
+        return try self.range(
+            Swift.UInt(positions.lowerBound), Swift.UInt(positions.upperBound), at: location)
     }
 
     /// `str::get` of a `Range<usize>`.

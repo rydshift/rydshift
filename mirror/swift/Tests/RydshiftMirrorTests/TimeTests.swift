@@ -22,7 +22,7 @@ func panicMessage(_ body: () throws(Panic) -> Void) -> Swift.String? {
     }
 }
 
-@Test func durationsAreWrittenInTheirLargestWholeUnit() throws {
+@Test(.stdLocations) func durationsAreWrittenInTheirLargestWholeUnit() throws {
     #expect(try debugged(duration(1, 500_000_000)) == "1.5s")
     #expect(try debugged(duration(0, 1_500_000)) == "1.5ms")
     #expect(try debugged(duration(0, 1_500)) == "1.5µs")
@@ -31,7 +31,7 @@ func panicMessage(_ body: () throws(Panic) -> Void) -> Swift.String? {
     #expect(try debugged(duration(5, 2_500_000_000)) == "7.5s")
 }
 
-@Test func aDurationsPrecisionRoundsATieToTheEvenDigit() throws {
+@Test(.stdLocations) func aDurationsPrecisionRoundsATieToTheEvenDigit() throws {
     let to = { (digits: Int) in placeholder(0, precision: .literal(digits)) }
     #expect(try debugged(duration(2, 500_000_000), to(0)) == "2s")
     #expect(try debugged(duration(1, 500_000_000), to(0)) == "2s")
@@ -44,7 +44,7 @@ func panicMessage(_ body: () throws(Panic) -> Void) -> Swift.String? {
     #expect(try debugged(duration(1, 0), to(12)) == "1.000000000000s")
 }
 
-@Test func aDurationIsPaddedToTheWidth() throws {
+@Test(.stdLocations) func aDurationIsPaddedToTheWidth() throws {
     #expect(try debugged(duration(0, 1_234_567), placeholder(0, align: .right, width: .literal(12), precision: .literal(3))) == "     1.235ms")
     #expect(try debugged(duration(1, 0), placeholder(0, signPlus: true)) == "+1s")
     #expect(try debugged(duration(0, 5_000), placeholder(0, align: .center, width: .literal(9))) == "   5µs   ")
@@ -54,7 +54,7 @@ func panicMessage(_ body: () throws(Panic) -> Void) -> Swift.String? {
     #expect(try debugged(duration(59, 999_999_999), placeholder(0, width: .literal(12), precision: .literal(4))) == "60.0000s    ")
 }
 
-@Test func secondsOfAFloatRoundToTheNearestNanosecond() throws {
+@Test(.stdLocations) func secondsOfAFloatRoundToTheNearestNanosecond() throws {
     let f64 = { (secs: Double) in RustDuration.tryFromSecsF64(secs) }
     #expect(f64(2.7) == .ok(try duration(2, 700_000_000)))
     #expect(f64(1e-20) == .ok(.ZERO))
@@ -79,7 +79,7 @@ func panicMessage(_ body: () throws(Panic) -> Void) -> Swift.String? {
     #expect(panicMessage { () throws(Panic) in _ = try RustDuration.fromSecsF64(.nan) } == "cannot convert float seconds to Duration: value is either too big or NaN")
 }
 
-@Test func aDurationInSecondsIsRoundedAsRustRoundsIt() throws {
+@Test(.stdLocations) func aDurationInSecondsIsRoundedAsRustRoundsIt() throws {
     #expect(try duration(.max, 999_999_999).asSecsF32() == 18446744073709551616)
     #expect(try duration(16_777_217, 999_999_999).asSecsF32() == 16_777_216)
     #expect(try duration(0, 999_999_999).asSecsF32() == 1)
@@ -89,7 +89,7 @@ func panicMessage(_ body: () throws(Panic) -> Void) -> Swift.String? {
     #expect(try duration(2, 700_000_000).divF64(3.14) == duration(0, 859_872_611))
 }
 
-@Test func durationArithmeticStopsWhereRustsDoes() throws {
+@Test(.stdLocations) func durationArithmeticStopsWhereRustsDoes() throws {
     #expect(try duration(0, 500_000_001).checkedMul(2) == duration(1, 2))
     #expect(try duration(.max - 1, 0).checkedMul(2) == nil)
     #expect(try duration(1, 0).checkedDiv(3) == duration(0, 333_333_333))
@@ -97,12 +97,12 @@ func panicMessage(_ body: () throws(Panic) -> Void) -> Swift.String? {
     #expect(RustDuration.SECOND.saturatingAdd(.MAX) == .MAX)
     #expect(RustDuration.NANOSECOND.saturatingSub(try duration(0, 2)) == .ZERO)
     #expect(RustDuration.fromMicros(9_876_543_210) == (try duration(9876, 543_210_000)))
-    #expect(panicMessage { () throws(Panic) in _ = try RustDuration.Sub.sub(.NANOSECOND, .SECOND) } == "subtracting durations should not be negative")
-    #expect(panicMessage { () throws(Panic) in _ = try RustDuration.Div.div(.SECOND, 0) } == "divisor should not be zero")
+    #expect(panicMessage { () throws(Panic) in _ = try RustDuration.Sub.sub(.NANOSECOND, .SECOND, at: testPanicLocation) } == "subtracting durations should not be negative")
+    #expect(panicMessage { () throws(Panic) in _ = try RustDuration.Div.div(.SECOND, 0, at: testPanicLocation) } == "divisor should not be zero")
     #expect(panicMessage { () throws(Panic) in _ = try RustDuration.new(.max, 1_000_000_000) } == "adding carry-over seconds from nanoseconds should not exceed u64::MAX")
 }
 
-@Test func aSumOfDurationsPanicsOnlyWhereItsSecondsOverflow() throws {
+@Test(.stdLocations) func aSumOfDurationsPanicsOnlyWhereItsSecondsOverflow() throws {
     let parts = [RustDuration.MAX, RustDuration.NANOSECOND]
     var taken = 0
     let message = panicMessage { () throws(Panic) in
@@ -122,7 +122,7 @@ func panicMessage(_ body: () throws(Panic) -> Void) -> Swift.String? {
     #expect(total == (try duration(4, 800_000_000)))
 }
 
-@Test func pointsInTimeMoveAsRustsTimespecDoes() throws {
+@Test(.stdLocations) func pointsInTimeMoveAsRustsTimespecDoes() throws {
     let start = Timespec(seconds: 5, nanos: 100)
     #expect(start.subtracting(try duration(10, 200)) == Timespec(seconds: -6, nanos: 999_999_900))
     #expect(Timespec(seconds: .min, nanos: 0).subtracting(.NANOSECOND) == nil)
@@ -131,8 +131,8 @@ func panicMessage(_ body: () throws(Panic) -> Void) -> Swift.String? {
     #expect(Timespec(seconds: .min, nanos: 0).adding(RustDuration(secs: .max, nanos: 0)) == Timespec(seconds: .max, nanos: 0))
     #expect(start.since(Timespec(seconds: 6, nanos: 0)) == .err(try duration(0, 999_999_900)))
     let earlier = Instant(time: start)
-    let later = try Instant.Add.add(earlier, .SECOND)
-    #expect(try Instant.SubInstant.sub(later, earlier) == .SECOND)
+    let later = try Instant.Add.add(earlier, .SECOND, at: testPanicLocation)
+    #expect(try Instant.SubInstant.sub(later, earlier, at: testPanicLocation) == .SECOND)
     #expect(earlier.durationSince(later) == .ZERO)
-    #expect(panicMessage { () throws(Panic) in _ = try SystemTime.Add.add(SystemTime(time: Timespec(seconds: .max, nanos: 0)), .SECOND) } == "overflow when adding duration to `SystemTime`")
+    #expect(panicMessage { () throws(Panic) in _ = try SystemTime.Add.add(SystemTime(time: Timespec(seconds: .max, nanos: 0)), .SECOND, at: testPanicLocation) } == "overflow when adding duration to `SystemTime`")
 }

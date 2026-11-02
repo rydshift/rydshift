@@ -64,10 +64,14 @@ extension RustResult {
     where Held.Value == T, Failure.Value == E {
         public typealias Value = RustResult<T, E>
 
-        public static func clone(_ value: RustResult<T, E>) throws(Panic) -> RustResult<T, E> {
+        public static func clone(_ value: RustResult<T, E>, at location: Location) throws(Panic) -> RustResult<T, E> {
             switch value {
-            case .ok(let held): return .ok(try Held.clone(held))
-            case .err(let failure): return .err(try Failure.clone(failure))
+            case .ok(let held):
+                return .ok(try Held.clone(
+                    held, at: StdLocations.current.library.resultCloneOk))
+            case .err(let failure):
+                return .err(try Failure.clone(
+                    failure, at: StdLocations.current.library.resultCloneErr))
             }
         }
     }
@@ -83,10 +87,12 @@ extension RustResult {
         public typealias Value = RustResult<T, E>
         public typealias Other = RustResult<Held.Other, Failure.Other>
 
-        public static func eq(_ value: RustResult<T, E>, _ other: Other) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: RustResult<T, E>, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
             switch (value, other) {
-            case (.ok(let left), .ok(let right)): return try Held.eq(left, right)
-            case (.err(let left), .err(let right)): return try Failure.eq(left, right)
+            case (.ok(let left), .ok(let right)):
+                return try Held.eq(left, right, at: StdLocations.current.library.resultEqOk)
+            case (.err(let left), .err(let right)):
+                return try Failure.eq(left, right, at: StdLocations.current.library.resultEqErr)
             case (.ok, .err), (.err, .ok): return false
             }
         }

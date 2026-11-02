@@ -4,7 +4,9 @@ extension Str {
     /// checks it.
     public func `repeat`(_ count: Swift.UInt) throws(Panic) -> RustString {
         let (length, overflow) = Swift.UInt(bytes.count).multipliedReportingOverflow(by: count)
-        guard !overflow, length <= Swift.UInt(Swift.Int.max) else { try Panics.raise("capacity overflow") }
+        guard !overflow, length <= Swift.UInt(Swift.Int.max) else {
+            try Panics.raise("capacity overflow", at: StdLocations.current.slices.repeatCapacityOverflow)
+        }
         var repeated: [UInt8] = []
         repeated.reserveCapacity(Swift.Int(length))
         for _ in 0..<count { repeated.append(contentsOf: bytes) }
@@ -26,7 +28,9 @@ extension Str {
 
     /// `split_at`: the text before the byte `middle` and from it, which must be a char boundary.
     public func splitAt(_ middle: Swift.UInt) throws(Panic) -> (Str, Str) {
-        guard let halves = splitAtChecked(middle) else { try sliceError(0, middle) }
+        guard let halves = splitAtChecked(middle) else {
+            try sliceError(0, middle, at: StdLocations.current.text.strSplitAt)
+        }
         return halves
     }
 

@@ -22,7 +22,9 @@ public final class DebugMap {
     func keyed(_ key: DynDebug) throws(Panic) {
         guard case .ok = result else { return }
         guard !hasKey else {
-            try Panics.raise("attempted to begin a new map entry without completing the previous one")
+            try Panics.raise(
+                "attempted to begin a new map entry without completing the previous one",
+                at: StdLocations.current.text.debugMap)
         }
         if formatter.alternate {
             if !hasFields, case .err(let error) = try formatter.written("\n") {
@@ -65,7 +67,9 @@ public final class DebugMap {
     func valued(_ value: DynDebug) throws(Panic) {
         defer { hasFields = true }
         guard case .ok = result else { return }
-        guard hasKey else { try Panics.raise("attempted to format a map value before its key") }
+        guard hasKey else {
+            try Panics.raise("attempted to format a map value before its key", at: StdLocations.current.text.debugMap)
+        }
         if formatter.alternate {
             let writer = formatter.wrapped(adapter)
             if case .err(let error) = try value.render(writer) {
@@ -106,7 +110,9 @@ public final class DebugMap {
     /// `finish_non_exhaustive`: `..` where the entries end.
     public func finishNonExhaustive() throws(Panic) -> FmtResult {
         guard case .ok = result else { return result }
-        guard !hasKey else { try Panics.raise("attempted to finish a map with a partial entry") }
+        guard !hasKey else {
+            try Panics.raise("attempted to finish a map with a partial entry", at: StdLocations.current.text.debugMap)
+        }
         if !hasFields {
             result = try formatter.written("..}")
         } else if formatter.alternate {
@@ -121,7 +127,9 @@ public final class DebugMap {
 
     public func finish() throws(Panic) -> FmtResult {
         guard case .ok = result else { return result }
-        guard !hasKey else { try Panics.raise("attempted to finish a map with a partial entry") }
+        guard !hasKey else {
+            try Panics.raise("attempted to finish a map with a partial entry", at: StdLocations.current.text.debugMap)
+        }
         result = try formatter.written("}")
         return result
     }

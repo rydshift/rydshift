@@ -3,6 +3,7 @@
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
+use rydshift_ir::item::RequirementCaller;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{AssociatedTypeId, Type};
@@ -14,6 +15,7 @@ use super::shape::{Formatted, Inherited, ObjectMethod, Receiver};
 use super::standard::Principal;
 use crate::body::Lowering;
 use crate::body::references::mut_ref;
+use crate::items::names::shim_name;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::{
     Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
@@ -365,12 +367,17 @@ impl<'ir> Lowering<'ir, '_> {
             params.push((name.clone(), ty));
             arguments.push(SwiftExpression::Name(name));
         }
+        // A method only some impl tracks is reached through Rust's shim, which hands no location.
+        let name = match method.method.caller {
+            RequirementCaller::ImplTracked => shim_name(&method.name),
+            RequirementCaller::Own | RequirementCaller::Tracked => method.name.clone(),
+        };
         let body = match receiver {
             Some(receiver) => {
                 arguments.insert(0, receiver);
                 Statement::Return(Some(
                     SwiftExpression::TypeName(witness.clone())
-                        .member(&method.name)
+                        .member(&name)
                         .call(arguments)
                         .tried(),
                 ))

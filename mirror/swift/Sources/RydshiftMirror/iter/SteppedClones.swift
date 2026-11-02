@@ -39,11 +39,11 @@ extension SteppedExact: HoldingIterator {
 public enum SteppedClone<Item, Cloning: CloneWitness>: CloneWitness {
     public typealias Value = Iter<Item>
 
-    public static func clone(_ value: Iter<Item>) throws(Panic) -> Iter<Item> {
+    public static func clone(_ value: Iter<Item>, at location: Location) throws(Panic) -> Iter<Item> {
         guard let held = value as? any HoldingIterator<Cloning.Value> else {
             fatalError("an iterator of the program's cloned by the impl of another type")
         }
-        let cloned = try Cloning.clone(held.iterator)
+        let cloned = try Cloning.clone(held.iterator, at: location)
         guard let copy = held.holdingClone(cloned) as? Iter<Item> else {
             fatalError("an iterator of the program's held as an iterator of other items")
         }

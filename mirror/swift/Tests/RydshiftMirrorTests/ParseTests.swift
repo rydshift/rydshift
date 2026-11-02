@@ -18,7 +18,7 @@ func floatParse<T: RustFloat>(_ text: StaticString, _ type: T.Type) -> Swift.Str
     }
 }
 
-@Test func integersParseAsRustsDo() throws {
+@Test(.stdLocations) func integersParseAsRustsDo() throws {
     #expect(integerParse("", Int8.self) == "Err(Empty)")
     #expect(integerParse("+", Int8.self) == "Err(InvalidDigit)")
     #expect(integerParse("-", Int8.self) == "Err(InvalidDigit)")
@@ -41,7 +41,7 @@ func floatParse<T: RustFloat>(_ text: StaticString, _ type: T.Type) -> Swift.Str
             == "from_ascii_bytes_radix: radix must lie in the range `[2, 36]` - found 37")
 }
 
-@Test func floatsParseAsRustsDo() throws {
+@Test(.stdLocations) func floatsParseAsRustsDo() throws {
     #expect(floatParse("", Double.self) == "Err(Empty)")
     for invalid: StaticString in ["+", ".", "1e", "1e+", "e5", "infinit", "0x10", " 1"] {
         #expect(floatParse(invalid, Double.self) == "Err(Invalid)")
@@ -66,7 +66,7 @@ func floatParse<T: RustFloat>(_ text: StaticString, _ type: T.Type) -> Swift.Str
     #expect(floatParse("-nan", Float.self) == "Ok(4290772992)")
 }
 
-@Test func boolsAndCharsParseAsRustsDo() throws {
+@Test(.stdLocations) func boolsAndCharsParseAsRustsDo() throws {
     #expect(Boolean.fromStr(Str("true")).okValue == true)
     #expect(Boolean.fromStr(Str("True")).isOk == false)
     #expect(Char.fromStr(Str("é")).okValue == "é")

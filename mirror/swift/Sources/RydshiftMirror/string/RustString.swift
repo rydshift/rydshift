@@ -65,10 +65,10 @@ public final class RustString {
 
     /// `truncate`: the first `length` bytes, where that is no longer than the text and ends
     /// where a `char` starts.
-    public func truncate(_ length: Swift.UInt) throws(Panic) {
+    public func truncate(_ length: Swift.UInt, at location: Location) throws(Panic) {
         guard length <= len else { return }
         guard str.isCharBoundary(length) else {
-            try Panics.raise("assertion failed: self.is_char_boundary(new_len)")
+            try Panics.raise("assertion failed: self.is_char_boundary(new_len)", at: location)
         }
         bytes.removeLast(bytes.count - Swift.Int(length))
     }
@@ -81,14 +81,16 @@ public final class RustString {
     }
 
     /// `insert`: `character` at the byte `index`, which must start a `char` or be the end.
-    public func insert(_ index: Swift.UInt, _ character: Unicode.Scalar) throws(Panic) {
-        try insertStr(index, Str(bytes: ArraySlice(Char.utf8(character))))
+    public func insert(
+        _ index: Swift.UInt, _ character: Unicode.Scalar, at location: Location
+    ) throws(Panic) {
+        try insertStr(index, Str(bytes: ArraySlice(Char.utf8(character))), at: location)
     }
 
     /// `insert_str`: `text` at the byte `index`, which must start a `char` or be the end.
-    public func insertStr(_ index: Swift.UInt, _ text: Str) throws(Panic) {
+    public func insertStr(_ index: Swift.UInt, _ text: Str, at location: Location) throws(Panic) {
         guard str.isCharBoundary(index) else {
-            try Panics.raise("assertion failed: self.is_char_boundary(idx)")
+            try Panics.raise("assertion failed: self.is_char_boundary(idx)", at: location)
         }
         bytes.insert(contentsOf: text.bytes, at: Swift.Int(index))
     }
@@ -129,7 +131,7 @@ public final class RustString {
     /// its own.
     public static func format(_ arguments: Arguments) throws(Panic) -> RustString {
         let (bytes, failed) = try arguments.written()
-        if failed { try Panics.raise("\(streamDidNot): Error") }
+        if failed { try Panics.raise("\(streamDidNot): Error", at: StdLocations.current.text.stringFormat) }
         return RustString(bytes: bytes)
     }
 
@@ -139,7 +141,8 @@ public final class RustString {
     {
         let sink = ByteSink()
         if case .err = try Shown.fmt(value, Formatter(sink)) {
-            try Panics.raise("a Display implementation returned an error unexpectedly: Error")
+            try Panics.raise(
+                "a Display implementation returned an error unexpectedly: Error", at: StdLocations.current.text.stringDisplay)
         }
         return RustString(bytes: sink.bytes)
     }
@@ -173,7 +176,7 @@ public final class RustString {
     public enum Clone: CloneWitness {
         public typealias Value = RustString
 
-        public static func clone(_ value: RustString) throws(Panic) -> RustString {
+        public static func clone(_ value: RustString, at location: Location) throws(Panic) -> RustString {
             RustString(bytes: value.bytes)
         }
     }
@@ -182,7 +185,7 @@ public final class RustString {
         public typealias Value = RustString
         public typealias Other = RustString
 
-        public static func eq(_ value: RustString, _ other: RustString) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: RustString, _ other: RustString, at location: Location) throws(Panic) -> Swift.Bool {
             value.bytes == other.bytes
         }
     }
@@ -192,7 +195,7 @@ public final class RustString {
         public typealias Value = RustString
         public typealias Other = Str
 
-        public static func eq(_ value: RustString, _ other: Str) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: RustString, _ other: Str, at location: Location) throws(Panic) -> Swift.Bool {
             value.str == other
         }
     }
@@ -215,13 +218,15 @@ extension RustString: Comparable {
 extension RustString {
     /// `String::with_capacity`: an empty string, whose capacity in bytes must fit an `isize`.
     public static func withCapacity(_ capacity: Swift.UInt) throws(Panic) -> RustString {
-        guard capacity <= Swift.UInt(Swift.Int.max) else { try Panics.raise("capacity overflow") }
+        guard capacity <= Swift.UInt(Swift.Int.max) else {
+            try Panics.raise("capacity overflow", at: StdLocations.current.collections.capacityOverflow)
+        }
         return RustString()
     }
 
     /// `split_off`: the text from the byte `at` on, taken off this string.
-    public func splitOff(_ at: Swift.UInt) throws(Panic) -> RustString {
-        guard str.isCharBoundary(at) else { try Panics.raise("assertion failed: self.is_char_boundary(at)") }
+    public func splitOff(_ at: Swift.UInt, at location: Location) throws(Panic) -> RustString {
+        guard str.isCharBoundary(at) else { try Panics.raise("assertion failed: self.is_char_boundary(at)", at: location) }
         let start = Swift.Int(at)
         let tail = RustString(bytes: Array(bytes[start...]))
         bytes.removeSubrange(start...)

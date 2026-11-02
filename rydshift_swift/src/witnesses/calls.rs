@@ -144,11 +144,13 @@ impl<'ir> Lowering<'ir, '_> {
             && let Some(from) = nested_handed(StdTrait::From)
         {
             // The standard library's `Into` is the `From` it is bound by, and its `TryInto` the
-            // `TryFrom`.
+            // `TryFrom`; the location `Into` tracks is handed to nothing, as `from` takes none.
+            self.caller_consumed = true;
             (from, "from")
         } else if method == StdTraitMethodName::TryInto
             && let Some(from) = nested_handed(StdTrait::TryFrom)
         {
+            self.caller_consumed = true;
             (from, "tryFrom")
         } else {
             return Some(None);

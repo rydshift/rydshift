@@ -10,7 +10,7 @@ use rydshift_ir::types::Type;
 
 use super::indexing::Access;
 use crate::body::Lowering;
-use crate::items::method_name;
+use crate::items::names::method_name;
 use crate::items::objects::errors::boxes_error;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement};
@@ -48,11 +48,14 @@ impl<'ir> Lowering<'ir, '_> {
                     return None;
                 };
                 if method.method == StdTraitMethodName::IndexMut {
-                    return self.index_mut(base, index, span, out);
+                    return self.index_mut(base, index, call.caller, span, out);
                 }
-                self.indexed(base, index, Access::Read, span, out)
+                self.indexed(base, index, Access::Read, call.caller, span, out)
             }
             StdTraitMethodName::From | StdTraitMethodName::Into => {
+                // `Into` hands its caller to `From::from`, which tracks none in an impl that is
+                // translated: its location is handed to nothing.
+                self.caller_consumed = true;
                 // `From`'s `Self` is what it makes, and `Into`'s what it is called on.
                 let target = if method.method == StdTraitMethodName::From {
                     call.type_arguments.first()

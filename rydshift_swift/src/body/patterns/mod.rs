@@ -15,6 +15,7 @@ use rydshift_ir::types::Type;
 
 use super::Lowering;
 use super::adts::VariantOf;
+use super::operators::infix;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement};
 use crate::types::changed_in_place;
 use alternatives::Alternative;
@@ -74,14 +75,6 @@ pub(crate) fn tested(matched: &mut Matched, failed: &[Statement], out: &mut Vec<
         out.extend(stage.derefed);
     }
     test(std::mem::take(&mut matched.conditions), out);
-}
-
-fn infix(operator: &'static str, lhs: SwiftExpression, rhs: SwiftExpression) -> SwiftExpression {
-    SwiftExpression::Binary {
-        operator,
-        lhs: Box::new(lhs),
-        rhs: Box::new(rhs),
-    }
 }
 
 /// Whether all of `conditions` hold.

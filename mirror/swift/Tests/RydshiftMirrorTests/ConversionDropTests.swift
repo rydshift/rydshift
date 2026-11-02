@@ -35,19 +35,19 @@ func triedOk<Witness: TryIntoWitness>(_ value: Witness.Value, _ witness: Witness
     return nil
 }
 
-@Test func aTryIntoByTryFromDropsItsErrorAsTheTryFromDoes() throws {
+@Test(.stdLocations) func aTryIntoByTryFromDropsItsErrorAsTheTryFromDoes() throws {
     RecordingTryFrom.record = DroppedErrors()
     #expect(try triedOk(7, TryIntoByTryFrom<RecordingTryFrom>.self) == 7)
     #expect(try triedOk(300, TryIntoByTryFrom<RecordingTryFrom>.self) == nil)
     #expect(RecordingTryFrom.record.dropped == [300])
 }
 
-@Test func anErrorOfTheStandardLibrarysDropsNothing() throws {
+@Test(.stdLocations) func anErrorOfTheStandardLibrarysDropsNothing() throws {
     #expect(try triedOk(300, TryIntoByTryFrom<IntegerTryFrom<Int32, UInt8>>.self) == nil)
     try Integer<Int32>.FromStr._dropErr(ParseIntError(.invalidDigit))
 }
 
-@Test func anOwningKeepsTheFunctionItCalls() throws {
+@Test(.stdLocations) func anOwningKeepsTheFunctionItCalls() throws {
     let owning = RydshiftMirror.Owning<Int32, Int32>({ (value: Int32) throws(Panic) -> Int32 in value + 1 }, drop: nil)
     let made = RydshiftMirror.Owning<Int32, Int32>(owning.function, drop: nil)
     #expect(try made.call(4) == 5)

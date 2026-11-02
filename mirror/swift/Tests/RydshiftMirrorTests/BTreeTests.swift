@@ -13,7 +13,7 @@ private enum TagOrder: PartialOrdWitness, OrdWitness {
     typealias Other = Tagged
     typealias Comparing = TagOrder
 
-    static func partialCmp(_ value: Tagged, _ other: Tagged) throws(Panic) -> Ordering? {
+    static func partialCmp(_ value: Tagged, _ other: Tagged, at location: Location) throws(Panic) -> Ordering? {
         Ordering.of(value.key, other.key)
     }
 
@@ -27,8 +27,8 @@ private enum TagEq: PartialEqWitness {
     typealias Value = Tagged
     typealias Other = Tagged
 
-    static func eq(_ value: Tagged, _ other: Tagged) throws(Panic) -> Swift.Bool {
-        if value.key == 13 || other.key == 13 { try Panics.raise("compare 13") }
+    static func eq(_ value: Tagged, _ other: Tagged, at location: Location) throws(Panic) -> Swift.Bool {
+        if value.key == 13 || other.key == 13 { try Panics.raise("compare 13", at: testPanicLocation) }
         return value.key == other.key
     }
 }
@@ -41,7 +41,7 @@ private final class TreeDrops {
 
     func dropKey(_ key: Tagged) throws(Panic) {
         dropped.append("key \(key.id)")
-        if fused.contains(key.id) { try Panics.raise("drop of \(key.id)") }
+        if fused.contains(key.id) { try Panics.raise("drop of \(key.id)", at: testPanicLocation) }
     }
 
     func dropValue(_ value: Int32) throws(Panic) {
@@ -77,7 +77,7 @@ private func gathered(_ items: Iter<(Tagged, Int32)>, _ drops: TreeDrops) throws
     try BTreeMap<Tagged, Int32>.gathered(items, TagOrder.self, TagEq.self, layout, drops.entries)
 }
 
-@Test func aGatheredMapDropsItsIteratorThenTheEarlierPairsOfEqualKeys() throws {
+@Test(.stdLocations) func aGatheredMapDropsItsIteratorThenTheEarlierPairsOfEqualKeys() throws {
     let drops = TreeDrops()
     let items = drops.pairs([(1, 1), (2, 2), (1, 3), (1, 4), (3, 5), (9, 6)]).take(5)
         .dropping { (pair: (Tagged, Int32)) throws(Panic) in try drops.dropPair(pair) }
@@ -88,7 +88,7 @@ private func gathered(_ items: Iter<(Tagged, Int32)>, _ drops: TreeDrops) throws
     #expect(try map.get(Tagged(key: 2, id: 0)) == 2)
 }
 
-@Test func aGatheredMapWhoseEqualityPanicsDropsThePairItTookThoseLeftThenTheOnePeeked() throws {
+@Test(.stdLocations) func aGatheredMapWhoseEqualityPanicsDropsThePairItTookThoseLeftThenTheOnePeeked() throws {
     let drops = TreeDrops()
     let failed = panicked { () throws(Panic) in
         try gathered(drops.pairs([(2, 2), (13, 3), (1, 1), (13, 4)]), drops)
@@ -98,7 +98,7 @@ private func gathered(_ items: Iter<(Tagged, Int32)>, _ drops: TreeDrops) throws
     #expect(drops.dropped == ["key 2", "value 2", "key 4", "value 4", "key 3", "value 3"])
 }
 
-@Test func aGatheredMapWhoseDropOfAPairPassedOverPanicsDropsThoseLeftThenTheOnePeeked() throws {
+@Test(.stdLocations) func aGatheredMapWhoseDropOfAPairPassedOverPanicsDropsThoseLeftThenTheOnePeeked() throws {
     let drops = TreeDrops()
     drops.fused = [1]
     let failed = panicked { () throws(Panic) in
@@ -108,19 +108,19 @@ private func gathered(_ items: Iter<(Tagged, Int32)>, _ drops: TreeDrops) throws
     #expect(drops.dropped == ["key 1", "value 1", "key 3", "value 3", "key 4", "value 4", "key 2", "value 2"])
 }
 
-@Test func aGatheredMapWhoseIteratorPanicsDropsWhatItGathered() throws {
+@Test(.stdLocations) func aGatheredMapWhoseIteratorPanicsDropsWhatItGathered() throws {
     let drops = TreeDrops()
     var given: Int32 = 0
     let items = FromFn { () throws(Panic) -> (Tagged, Int32)? in
         given += 1
-        if given == 3 { try Panics.raise("third item") }
+        if given == 3 { try Panics.raise("third item", at: testPanicLocation) }
         return (Tagged(key: given, id: given), given)
     }.dropping { (pair: (Tagged, Int32)) throws(Panic) in try drops.dropPair(pair) }
     #expect(panicked { () throws(Panic) in try gathered(items, drops) } == "third item")
     #expect(drops.dropped == ["key 1", "value 1", "key 2", "value 2"])
 }
 
-@Test func aGatheredSetDropsTheEarlierOfEqualElements() throws {
+@Test(.stdLocations) func aGatheredSetDropsTheEarlierOfEqualElements() throws {
     let drops = TreeDrops()
     let elements = Elements([Tagged(key: 3, id: 1), Tagged(key: 1, id: 2), Tagged(key: 3, id: 3)], .sequential)
     let set = try BTreeSet<Tagged>.gathered(elements, TagOrder.self, TagEq.self, layout, drops.elements)
@@ -129,7 +129,7 @@ private func gathered(_ items: Iter<(Tagged, Int32)>, _ drops: TreeDrops) throws
     #expect(try set.get(Tagged(key: 3, id: 0))?.id == 3)
 }
 
-@Test func anInsertOfAnEqualKeyDropsTheKeyGiven() throws {
+@Test(.stdLocations) func anInsertOfAnEqualKeyDropsTheKeyGiven() throws {
     let drops = TreeDrops()
     let map = BTreeMap<Tagged, Int32>.new(TagOrder.self, drops.entries)
     #expect(try map.insert(Tagged(key: 1, id: 1), 10) == nil)

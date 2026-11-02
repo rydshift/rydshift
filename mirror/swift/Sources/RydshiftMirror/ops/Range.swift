@@ -71,7 +71,9 @@ public final class RustRange<T: RustStep>: Iter<T> {
 
     override public func count() throws(Panic) -> Swift.UInt {
         guard start < end else { return 0 }
-        guard let steps = T.stepsBetween(start, end) else { try Panics.raise("count overflowed usize") }
+        guard let steps = T.stepsBetween(start, end) else {
+            try Panics.raise("count overflowed usize", at: StdLocations.current.iterators.rangeCountOverflow)
+        }
         return steps
     }
 
@@ -98,7 +100,7 @@ public final class RustRange<T: RustStep>: Iter<T> {
     public enum Clone: CloneWitness {
         public typealias Value = RustRange<T>
 
-        public static func clone(_ value: RustRange<T>) throws(Panic) -> RustRange<T> {
+        public static func clone(_ value: RustRange<T>, at location: Location) throws(Panic) -> RustRange<T> {
             RustRange(value.start, value.end)
         }
     }
@@ -107,7 +109,7 @@ public final class RustRange<T: RustStep>: Iter<T> {
         public typealias Value = RustRange<T>
         public typealias Other = RustRange<T>
 
-        public static func eq(_ value: RustRange<T>, _ other: RustRange<T>) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: RustRange<T>, _ other: RustRange<T>, at location: Location) throws(Panic) -> Swift.Bool {
             value.start == other.start && value.end == other.end
         }
     }
@@ -190,7 +192,7 @@ public final class RustRangeInclusive<T: RustStep>: Iter<T> {
     override public func count() throws(Panic) -> Swift.UInt {
         guard !isEmpty else { return 0 }
         guard let steps = T.stepsBetween(start, end), let counted = checkedAdd(steps, 1) else {
-            try Panics.raise("count overflowed usize")
+            try Panics.raise("count overflowed usize", at: StdLocations.current.iterators.rangeCountOverflow)
         }
         return counted
     }
@@ -276,7 +278,7 @@ public final class RustRangeInclusive<T: RustStep>: Iter<T> {
     public enum Clone: CloneWitness {
         public typealias Value = RustRangeInclusive<T>
 
-        public static func clone(_ value: RustRangeInclusive<T>) throws(Panic) -> RustRangeInclusive<T> {
+        public static func clone(_ value: RustRangeInclusive<T>, at location: Location) throws(Panic) -> RustRangeInclusive<T> {
             let copy = RustRangeInclusive(value.start, value.end)
             copy.exhausted = value.exhausted
             return copy
@@ -288,7 +290,7 @@ public final class RustRangeInclusive<T: RustStep>: Iter<T> {
         public typealias Value = RustRangeInclusive<T>
         public typealias Other = RustRangeInclusive<T>
 
-        public static func eq(_ value: RustRangeInclusive<T>, _ other: RustRangeInclusive<T>) throws(Panic)
+        public static func eq(_ value: RustRangeInclusive<T>, _ other: RustRangeInclusive<T>, at location: Location) throws(Panic)
             -> Swift.Bool
         {
             value.start == other.start && value.end == other.end && value.exhausted == other.exhausted

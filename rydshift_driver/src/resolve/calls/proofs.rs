@@ -1,6 +1,7 @@
 //! The proofs a call carries: one for each bound its callee declares.
 
 use rustc_hir::def_id::DefId;
+use rustc_middle::thir::ExprId;
 use rustc_middle::ty::{GenericArgs, GenericArgsRef, TraitRef as RustTraitRef, TyKind};
 use rydshift_ir::call::{Call, CallItem, MethodArguments, Proof, TraitId};
 use rydshift_ir::host::swift::conformance::ConformanceKind;
@@ -38,16 +39,17 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         }
     }
 
-    /// A function value, whose track-caller shim reports the function's definition.
+    /// The function value `id`, with where it reports a panic where it tracks its caller.
     pub(in crate::resolve) fn reified_function_call(
         &self,
+        id: ExprId,
         symbol: SymbolId,
         def_id: DefId,
         generic_args: GenericArgsRef<'tcx>,
         span: rustc_span::Span,
     ) -> Call {
         let mut call = self.function_call(symbol, def_id, generic_args, span);
-        call.caller = self.reified_caller(def_id, generic_args);
+        call.caller = self.value_caller(id, def_id, generic_args);
         call
     }
 

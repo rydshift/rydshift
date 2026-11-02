@@ -37,6 +37,7 @@ public struct DynAny {
     /// What writes the value, where the object was made of a place that changes through it.
     let write: ((Any) -> Void)?
     let glue: () throws(Panic) -> Void
+    let panicLocation: Location?
 
     /// Made of a place, which `downcast_mut` lends.
     public init<Held>(_ identity: TypeId, place: MutRef<Held>, _ glue: @escaping () throws(Panic) -> Void) {
@@ -44,6 +45,7 @@ public struct DynAny {
         self.read = { place.value }
         self.write = { (written: Any) in place.value = DynAny.held(written, Held.self) }
         self.glue = glue
+        self.panicLocation = nil
     }
 
     /// Made of a shared borrow, or of an object that changes in place, which is its own borrow.
@@ -52,6 +54,23 @@ public struct DynAny {
         self.read = { value }
         self.write = nil
         self.glue = glue
+        self.panicLocation = nil
+    }
+
+    private init(
+        identity: TypeId, read: @escaping () -> Any, write: ((Any) -> Void)?,
+        glue: @escaping () throws(Panic) -> Void, panicLocation: Location?
+    ) {
+        self.identity = identity
+        self.read = read
+        self.write = write
+        self.glue = glue
+        self.panicLocation = panicLocation
+    }
+
+    /// The same erased payload, remembering where the panic that carried it began.
+    func located(at location: Location) -> DynAny {
+        DynAny(identity: identity, read: read, write: write, glue: glue, panicLocation: location)
     }
 
     /// `Any::type_id` of the value.

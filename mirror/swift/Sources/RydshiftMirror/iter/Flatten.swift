@@ -339,11 +339,14 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
     override public func count() throws(Panic) -> Swift.UInt {
         if oneShot {
             return try source.fold(0) { (counted: Swift.UInt, item: Source) throws(Panic) in
-                try only(item) == nil ? counted : try Integer<Swift.UInt>.add(counted, 1)
+                try only(item) == nil ? counted : try Integer<Swift.UInt>.add(
+                    counted, 1, at: StdLocations.current.iterators.iteratorCountAdd)
             }
         }
         return try innerFold(0) { (counted: Swift.UInt, iterator: Iter<Item>) throws(Panic) in
-            try Integer<Swift.UInt>.add(counted, try iterator.count())
+            try Integer<Swift.UInt>.add(
+                counted, try iterator.count(),
+                at: StdLocations.current.iterators.flattenCountIteratorAdd)
         }
     }
 

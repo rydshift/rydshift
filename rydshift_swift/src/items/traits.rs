@@ -16,15 +16,17 @@ use std::collections::BTreeSet;
 use rydshift_ir::generics::{GenericParamKind, ProjectionEquality, TraitRef};
 use rydshift_ir::host::HostProtocol;
 use rydshift_ir::host::swift::conformance::ConformanceKind;
-use rydshift_ir::item::{AssociatedConstantDeclaration, Trait, TraitMethod};
+use rydshift_ir::item::{AssociatedConstantDeclaration, RequirementCaller, Trait, TraitMethod};
 use rydshift_ir::symbol::SpanId;
 
+use super::shims::requirement_shim;
 use super::{Member, Placed};
 use crate::SwiftCodegen;
+use crate::body::locations::CALLER;
 use crate::drops::glues::{VALUE, drop_glue_parameter, drops_self};
 use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::{drop_glue_value_name, own_bound};
-use crate::runtime::panic_type;
+use crate::runtime::{Runtime, panic_type};
 use crate::swift::{
     Declaration, Function as SwiftFunction, Param, Relation, Requirement, Type as SwiftType,
 };
@@ -159,11 +161,16 @@ impl<'ir> SwiftCodegen<'ir> {
         }
         for method in &trait_item.methods {
             if let Some(requirement) = self.requirement(method, trait_item) {
+                // A trait object calls a method only some impl tracks without a location.
+                if method.caller == RequirementCaller::ImplTracked {
+                    members.extend(requirement_shim(&requirement));
+                }
                 members.push(requirement);
             }
             if let Some(default) = &method.default
                 && let Some(function) = self.function(default, Member::TraitDefault(trait_item))
             {
+                defaults.extend(self.caller_members(&function, method.caller, default.caller)?);
                 defaults.push(function);
             }
         }
@@ -418,6 +425,14 @@ impl<'ir> SwiftCodegen<'ir> {
                 label: None,
                 name: drop_glue_value_name(&param.id),
                 ty: SwiftType::Metatype(Box::new(drop_glue_parameter(&param.id))),
+                inout: false,
+            });
+        }
+        if method.caller.handed() {
+            params.push(Param {
+                label: None,
+                name: CALLER.to_owned(),
+                ty: Runtime::Location.ty(Vec::new()),
                 inout: false,
             });
         }

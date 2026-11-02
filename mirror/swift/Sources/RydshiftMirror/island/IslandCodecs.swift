@@ -57,7 +57,8 @@ public enum IslandCodecs {
                 switch byte {
                 case 0: return false
                 case 1: return true
-                default: try Panics.raise("the byte \(byte) of the island's answer is not a bool")
+                default:
+                    fatalError("rydshift: the byte \(byte) of the island's answer is not a bool")
                 }
             })
     }
@@ -71,8 +72,7 @@ public enum IslandCodecs {
             decode: { (reader: inout IslandReader) throws(Panic) -> Unicode.Scalar in
                 let scalar = try reader.number(UInt32.self)
                 guard let character = Unicode.Scalar(scalar) else {
-                    try Panics.raise(
-                        "0x\(Swift.String(scalar, radix: 16)) in the island's answer is not a char")
+                    fatalError("rydshift: 0x\(Swift.String(scalar, radix: 16)) in the island's answer is not a char")
                 }
                 return character
             })

@@ -17,6 +17,7 @@ pub(super) fn threaded(std_type: StdType) -> Option<Runtime> {
         (StdType::ThreadId, Runtime::ThreadId),
         (StdType::LocalKey, Runtime::LocalKey),
         (StdType::PanicHookInfo, Runtime::PanicHookInfo),
+        (StdType::PanicLocation, Runtime::Location),
         (StdType::Condvar, Runtime::Condvar),
         (StdType::WaitTimeoutResult, Runtime::WaitTimeoutResult),
         (StdType::Barrier, Runtime::Barrier),

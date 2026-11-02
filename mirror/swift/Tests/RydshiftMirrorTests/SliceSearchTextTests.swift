@@ -2,7 +2,7 @@ import Testing
 
 @testable import RydshiftMirror
 
-@Test func aBinarySearchFindsTheEqualElementRustsDoes() throws {
+@Test(.stdLocations) func aBinarySearchFindsTheEqualElementRustsDoes() throws {
     let values: ArraySlice<Int32> = [1, 2, 3, 3, 3, 3, 3, 8, 9]
     #expect(try Slices<Int32>.binarySearch(values, 3, Integer<Int32>.Ord.self) == .ok(6))
     #expect(try Slices<Int32>.binarySearch(values, 4, Integer<Int32>.Ord.self) == .err(7))
@@ -22,7 +22,7 @@ import Testing
     #expect(keyed == .err(2))
 }
 
-@Test func aMutableSliceSplitsAtEitherEnd() throws {
+@Test(.stdLocations) func aMutableSliceSplitsAtEitherEnd() throws {
     let vector = Vec(elements: [Int32(1), 2, 3])
     let slice = MutSlice(vector: vector)
     guard let split = slice.splitFirstMut() else {
@@ -54,8 +54,8 @@ nonisolated(unsafe) var clonesLeft = Swift.Int.max
 enum NotedClone: CloneWitness {
     typealias Value = Noted
 
-    static func clone(_ value: Noted) throws(Panic) -> Noted {
-        if clonesLeft == 0 { try Panics.raise("clone") }
+    static func clone(_ value: Noted, at location: Location) throws(Panic) -> Noted {
+        if clonesLeft == 0 { try Panics.raise("clone", at: testPanicLocation) }
         clonesLeft -= 1
         return Noted(name: value.name + "'")
     }
@@ -66,7 +66,7 @@ func noteDrop(_ value: Noted) throws(Panic) {
 }
 
 @Suite(.serialized) struct Resizes {
-    @Test func shrinkingDropsTheTailThenTheValue() throws {
+    @Test(.stdLocations) func shrinkingDropsTheTailThenTheValue() throws {
         notes = []
         clonesLeft = .max
         let vector = Vec(elements: [Noted(name: "a"), Noted(name: "b"), Noted(name: "c")])
@@ -75,7 +75,7 @@ func noteDrop(_ value: Noted) throws(Panic) {
         #expect(notes == ["b", "c", "v"])
     }
 
-    @Test func growingClonesThenMovesTheValueIn() throws {
+    @Test(.stdLocations) func growingClonesThenMovesTheValueIn() throws {
         notes = []
         clonesLeft = .max
         let vector = Vec(elements: [Noted(name: "a")])
@@ -84,7 +84,7 @@ func noteDrop(_ value: Noted) throws(Panic) {
         #expect(notes.isEmpty)
     }
 
-    @Test func aPanickingCloneLeavesTheClonesAndDropsTheValue() throws {
+    @Test(.stdLocations) func aPanickingCloneLeavesTheClonesAndDropsTheValue() throws {
         notes = []
         clonesLeft = 1
         let vector = Vec(elements: [Noted(name: "a")])
@@ -97,7 +97,7 @@ func noteDrop(_ value: Noted) throws(Panic) {
     }
 }
 
-@Test func bytesAreTextWhereRustReadsThemAsUtf8() throws {
+@Test(.stdLocations) func bytesAreTextWhereRustReadsThemAsUtf8() throws {
     func checked(_ bytes: [UInt8]) -> Utf8Error? {
         guard case .err(let error) = Str.fromUtf8(bytes[...]) else { return nil }
         return error
@@ -119,7 +119,7 @@ func noteDrop(_ value: Noted) throws(Panic) {
     #expect(try debugged(error, Utf8Error.Debug.self) == "Utf8Error { valid_up_to: 2, error_len: Some(1) }")
 }
 
-@Test func aStringOfBytesThatAreNotUtf8GivesThemBack() throws {
+@Test(.stdLocations) func aStringOfBytesThatAreNotUtf8GivesThemBack() throws {
     guard case .err(let error) = RustString.fromUtf8(Vec(elements: [0x6F, 0x6B, 0xFF, 0x21])) else {
         Issue.record("bytes that are not UTF-8 made a string")
         return
@@ -136,36 +136,36 @@ func noteDrop(_ value: Noted) throws(Panic) {
     #expect(text.bytes == [0x68, 0x69])
 }
 
-@Test func boolsAndArraysAreOrderedAsRustOrdersThem() throws {
+@Test(.stdLocations) func boolsAndArraysAreOrderedAsRustOrdersThem() throws {
     #expect(try Boolean.Ord.cmp(false, true) == .Less)
     #expect(try Boolean.Ord.max(true, false) == true)
     #expect(try Boolean.PartialOrd.chainingLess(true, true) == nil)
     typealias Wide = Arrays<UInt64>
     #expect(try Wide.Ord<Integer<UInt64>.Ord>.cmp([1, 2], [1, 3]) == .Less)
-    #expect(try Wide.PartialOrd<Integer<UInt64>.PartialOrd>.ge([2, 0], [1, 9]))
+    #expect(try Wide.PartialOrd<Integer<UInt64>.PartialOrd>.ge([2, 0], [1, 9], at: testPanicLocation))
 }
 
-@Test func discriminantsAndPollsAreWrittenAsTheirDerivesWriteThem() throws {
+@Test(.stdLocations) func discriminantsAndPollsAreWrittenAsTheirDerivesWriteThem() throws {
     #expect(try debugged(Discriminant(Swift.Int(2)), Discriminant<Swift.Int>.Debug.self) == "Discriminant(2)")
-    #expect(try Discriminant<Swift.Int>.PartialEq.eq(Discriminant(1), Discriminant(1)))
+    #expect(try Discriminant<Swift.Int>.PartialEq.eq(Discriminant(1), Discriminant(1), at: testPanicLocation))
     typealias Polled = Poll<Int32>
     #expect(try debugged(.ready(3), Polled.Debug<Integer<Int32>.Debug>.self) == "Ready(3)")
     #expect(try debugged(.pending, Polled.Debug<Integer<Int32>.Debug>.self) == "Pending")
-    #expect(try Polled.PartialOrd<Integer<Int32>.PartialOrd>.lt(.ready(1), .pending))
+    #expect(try Polled.PartialOrd<Integer<Int32>.PartialOrd>.lt(.ready(1), .pending, at: testPanicLocation))
     #expect(try Polled.Ord<Integer<Int32>.Ord>.cmp(.ready(3), .ready(1)) == .Greater)
-    #expect(try Polled.PartialEq<Integer<Int32>.PartialEq>.eq(.ready(2), .ready(2)))
+    #expect(try Polled.PartialEq<Integer<Int32>.PartialEq>.eq(.ready(2), .ready(2), at: testPanicLocation))
 }
 
-@Test func runsOfASliceAndIndicesOfTextAreClonedWhereTheyAre() throws {
+@Test(.stdLocations) func runsOfASliceAndIndicesOfTextAreClonedWhereTheyAre() throws {
     let windows = Windows([Int32(1), 2, 3][...], 2)
     _ = try windows.next()
-    let copy = try Windows<Int32>.Clone.clone(windows)
+    let copy = try Windows<Int32>.Clone.clone(windows, at: testPanicLocation)
     let whole = { (window: ArraySlice<Int32>) in Swift.Array(window) }
     #expect(try copy.next().map(whole) == [2, 3])
     #expect(try windows.next().map(whole) == [2, 3])
     let indices = CharIndices(Str("héllo"))
     _ = try indices.next()
     _ = try indices.next()
-    let cloned = try CharIndices.Clone.clone(indices)
+    let cloned = try CharIndices.Clone.clone(indices, at: testPanicLocation)
     #expect(try cloned.next()?.0 == 3)
 }

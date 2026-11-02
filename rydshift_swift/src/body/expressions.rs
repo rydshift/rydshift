@@ -8,6 +8,7 @@ use rydshift_ir::item::ConstantRead;
 use rydshift_ir::types::Type;
 
 use super::adts::VariantOf;
+use super::operators::BinaryOperation;
 use super::{Dest, Lowering};
 use crate::calls::indexing::Access;
 use crate::runtime::Runtime;
@@ -56,9 +57,22 @@ impl<'ir> Lowering<'ir, '_> {
                 lhs,
                 rhs,
                 proof,
-                ..
-            } => self.binary(*op, lhs, rhs, proof.as_ref(), span, out),
-            ExpressionKind::Unary { op, operand, .. } => self.unary(*op, operand, span, out),
+                caller,
+            } => self.own_caller(|lowering| {
+                let operation = BinaryOperation {
+                    op: *op,
+                    lhs,
+                    rhs,
+                    proof: proof.as_ref(),
+                    caller: *caller,
+                };
+                lowering.binary(operation, span, out)
+            }),
+            ExpressionKind::Unary {
+                op,
+                operand,
+                caller,
+            } => self.own_caller(|lowering| lowering.unary(*op, operand, *caller, span, out)),
             ExpressionKind::Logical { op, lhs, rhs } => self.logical(*op, lhs, rhs, out),
             ExpressionKind::Call { call, arguments } => self.call(call, arguments, expression, out),
             ExpressionKind::Tuple(parts) => {
@@ -161,11 +175,7 @@ impl<'ir> Lowering<'ir, '_> {
                 self.coerce(kind, operand, &expression.ty, span, out)
             }
             ExpressionKind::Let { .. } => self.module.unsupported(Some(span), "`if let`"),
-            ExpressionKind::CallValue {
-                callee,
-                arguments,
-                receiver,
-            } => self.call_value(callee, arguments, *receiver, &expression.ty, span, out),
+            ExpressionKind::CallValue { .. } => self.call_value(expression, span, out),
             // One a clone makes again is made by a function of what it takes.
             ExpressionKind::Closure {
                 kind: ClosureKind::Function,
@@ -180,12 +190,9 @@ impl<'ir> Lowering<'ir, '_> {
                 clone: None,
             } => self.closure(params, body, captures, &expression.ty, span, out),
             ExpressionKind::Closure {
-                kind: ClosureKind::Coroutine,
-                params,
-                body,
-                captures,
+                kind: ClosureKind::Coroutine { .. },
                 ..
-            } => self.coroutine(params, body, captures, &expression.ty, span, out),
+            } => self.coroutine(expression, span, out),
             ExpressionKind::Yield(value) => self.suspended(value, &expression.ty, span, out),
             ExpressionKind::Try {
                 operand,
@@ -210,14 +217,24 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(read)
             }
             ExpressionKind::StdField { base, field } => self.std_field(base, *field, span, out),
-            ExpressionKind::Index { base, index, .. } => {
-                self.indexed(base, index, Access::Read, span, out)
-            }
+            ExpressionKind::Index {
+                base,
+                index,
+                caller,
+                ..
+            } => self.indexed(base, index, Access::Read, *caller, span, out),
             // A range of integers or `char`s is the runtime's iterator, and of anything else a
             // value; each is made of its ends.
             ExpressionKind::Range { start, end } => {
                 let ends = self.operands([start.as_ref(), end.as_ref()].into_iter(), out)?;
                 Some(SwiftExpression::TypeName(self.ty(&expression.ty, span)?).call(ends))
+            }
+            // A struct or enum generic over a closure calls it with no location.
+            ExpressionKind::Adt { .. } if expression.ty.contains_tracked_closure() => {
+                self.module.unsupported(
+                    Some(span),
+                    "a `#[track_caller]` closure held by a struct or an enum",
+                )
             }
             ExpressionKind::Adt {
                 symbol,

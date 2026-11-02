@@ -2,12 +2,13 @@
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::expression::Expression;
+use rydshift_ir::item::RequirementCaller;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::symbol::{SpanId, SymbolId};
+use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
 use rydshift_ir::types::{TraitObject, Type};
 
 use super::made::{Pointer, pointer_of};
-use super::shape::{Inherited, ObjectMethod};
+use super::shape::Inherited;
 use crate::body::Lowering;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
@@ -20,6 +21,7 @@ impl<'ir> Lowering<'ir, '_> {
         &mut self,
         method: SymbolId,
         proof: &Proof,
+        caller: Option<CallerLocation>,
         arguments: &'ir [Expression],
         span: SpanId,
         out: &mut Vec<Statement>,
@@ -41,11 +43,10 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         let shape = self.module.object_shape_at(called, Some(span))?;
-        let Some(field) = shape
+        let Some(held) = shape
             .methods
             .iter()
             .find(|held| held.method.symbol == method)
-            .map(ObjectMethod::field)
         else {
             return self.module.unsupported(
                 Some(span),
@@ -63,7 +64,25 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let base = self.object_base(receiver, reference, span)?;
         let reached = self.supertrait_object(base, object, steps, span)?;
-        Some(reached.member(&field).call(values.collect()).tried())
+        let mut values: Vec<_> = values.collect();
+        // Only a method the trait declares tracked is handed the location through a trait
+        // object; for one an impl alone tracks, Rust's shim hands the impl's definition.
+        match (held.method.caller, caller) {
+            (RequirementCaller::Tracked, Some(caller)) => {
+                values.push(self.caller_location(caller, span)?);
+            }
+            (RequirementCaller::Tracked, None) => {
+                self.module.error(
+                    span,
+                    "rydshift: a call of a tracked method through a trait object without its caller location",
+                );
+                return None;
+            }
+            (RequirementCaller::Own | RequirementCaller::ImplTracked, _) => {
+                self.caller_consumed |= caller.is_some();
+            }
+        }
+        Some(reached.member(&held.field()).call(values).tried())
     }
 
     /// The trait object `reference`, a call's receiver of `receiver`, refers to: a shared

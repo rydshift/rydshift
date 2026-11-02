@@ -2,13 +2,12 @@
 
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::LocalDefId;
-use rustc_middle::middle::codegen_fn_attrs::CodegenFnAttrFlags;
 use rustc_middle::ty::{IsRigid, Ty, TypingEnv, Unnormalized};
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{ProjectionEquality, TraitRef};
 use rydshift_ir::item::{
-    AssociatedConstantDeclaration, AssociatedTypeDeclaration, AssociatedTypeValue, CallerKind,
-    Impl, Trait, TraitMethod,
+    AssociatedConstantDeclaration, AssociatedTypeDeclaration, AssociatedTypeValue, Impl, Trait,
+    TraitMethod,
 };
 use rydshift_ir::std_item::traits::supertrait_projection;
 use rydshift_ir::types::StdAssociatedType;
@@ -55,15 +54,7 @@ pub(super) fn resolve_trait(resolver: &Resolver<'_>, def_id: LocalDefId) -> Opti
                 );
                 methods.push(TraitMethod {
                     symbol: resolver.symbol_of(associated.def_id)?,
-                    caller: if tcx
-                        .body_codegen_attrs(associated.def_id)
-                        .flags
-                        .contains(CodegenFnAttrFlags::TRACK_CALLER)
-                    {
-                        CallerKind::Tracked
-                    } else {
-                        CallerKind::Own
-                    },
+                    caller: resolver.requirement_caller(associated.def_id),
                     generics: resolver.generics(associated.def_id),
                     params: signature
                         .inputs()

@@ -11,6 +11,7 @@ mod slices;
 
 use std::collections::BTreeSet;
 
+use rydshift_ir::call::TraitId;
 use rydshift_ir::island::home::{Convention, DirectParam, Island, Scalar};
 use rydshift_ir::island::shim::entry_exports;
 use rydshift_ir::item::Function;
@@ -20,7 +21,8 @@ use rydshift_ir::types::{IntType, Type};
 use super::header::{c_function, island_key};
 use super::wire::{decoded, encoded};
 use crate::SwiftCodegen;
-use crate::items::{Member, method_name};
+use crate::items::Member;
+use crate::items::names::{method_name, tracked_requirement};
 use crate::paths::island_module;
 use crate::runtime::island::{ENTRY_LABELS, IslandMember};
 use crate::runtime::{Runtime, panic_type};
@@ -161,6 +163,13 @@ impl SwiftCodegen<'_> {
             self.error_unplaced("rydshift: a function the symbol table does not name");
             return None;
         };
+        // A requirement of the runtime's that takes a location takes one here too: the island
+        // function never reads it, as one that reads its caller's location is never an island.
+        let located = matches!(
+            member,
+            Member::TraitImpl { trait_id: trait_id @ TraitId::Std(_), .. }
+                if tracked_requirement(trait_id, &rust_name)
+        );
         let name = match member {
             Member::TraitImpl { trait_id, .. } => method_name(&rust_name, trait_id),
             Member::Module
@@ -181,6 +190,14 @@ impl SwiftCodegen<'_> {
                 inout: false,
             });
             arguments.push((&param.ty, bound));
+        }
+        if located {
+            params.push(Param {
+                label: Some("at".to_owned()),
+                name: names.fresh("location"),
+                ty: Runtime::Location.ty(Vec::new()),
+                inout: false,
+            });
         }
         let body = match island.convention {
             Convention::Direct => {
@@ -323,15 +340,12 @@ impl SwiftCodegen<'_> {
                         .call(vec![Expression::Name(given)]),
                     then: vec![Statement::Return(Some(Expression::Name(scalar)))],
                 },
-                Statement::Expression(
-                    Runtime::Panics
-                        .value()
-                        .member("raise")
-                        .call(vec![Expression::Literal(Literal::String(
-                            "the island's answer is a char that is no scalar value".to_owned(),
-                        ))])
-                        .tried(),
-                ),
+                // A value no `char` is breaks what the island promises: the process ends.
+                Statement::Expression(Runtime::Island.value().member("broken").call(vec![
+                    Expression::Literal(Literal::String(
+                        "the island's answer is a char that is no scalar value".to_owned(),
+                    )),
+                ])),
             ]);
         }
         Some(vec![Statement::Return(Some(called))])

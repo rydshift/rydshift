@@ -37,8 +37,9 @@ extension RustRangeTo {
     public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == T {
         public typealias Value = RustRangeTo<T>
 
-        public static func clone(_ value: RustRangeTo<T>) throws(Panic) -> RustRangeTo<T> {
-            RustRangeTo(try Held.clone(value.end))
+        public static func clone(_ value: RustRangeTo<T>, at location: Location) throws(Panic) -> RustRangeTo<T> {
+            RustRangeTo(try Held.clone(
+                value.end, at: StdLocations.current.library.rangeToCloneEnd))
         }
     }
 
@@ -50,8 +51,8 @@ extension RustRangeTo {
         public typealias Value = RustRangeTo<T>
         public typealias Other = RustRangeTo<T>
 
-        public static func eq(_ value: RustRangeTo<T>, _ other: RustRangeTo<T>) throws(Panic) -> Swift.Bool {
-            try Held.eq(value.end, other.end)
+        public static func eq(_ value: RustRangeTo<T>, _ other: RustRangeTo<T>, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.eq(value.end, other.end, at: StdLocations.current.library.rangeToEqEnd)
         }
     }
 
@@ -79,8 +80,9 @@ extension RustRangeToInclusive {
     public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == T {
         public typealias Value = RustRangeToInclusive<T>
 
-        public static func clone(_ value: RustRangeToInclusive<T>) throws(Panic) -> RustRangeToInclusive<T> {
-            RustRangeToInclusive(try Held.clone(value.end))
+        public static func clone(_ value: RustRangeToInclusive<T>, at location: Location) throws(Panic) -> RustRangeToInclusive<T> {
+            RustRangeToInclusive(try Held.clone(
+                value.end, at: StdLocations.current.library.rangeToInclusiveCloneEnd))
         }
     }
 
@@ -92,10 +94,12 @@ extension RustRangeToInclusive {
         public typealias Value = RustRangeToInclusive<T>
         public typealias Other = RustRangeToInclusive<T>
 
-        public static func eq(_ value: RustRangeToInclusive<T>, _ other: RustRangeToInclusive<T>) throws(Panic)
+        public static func eq(_ value: RustRangeToInclusive<T>, _ other: RustRangeToInclusive<T>, at location: Location) throws(Panic)
             -> Swift.Bool
         {
-            try Held.eq(value.end, other.end)
+            try Held.eq(
+                value.end, other.end,
+                at: StdLocations.current.library.rangeToInclusiveEqEnd)
         }
     }
 
@@ -123,7 +127,7 @@ extension RustRangeFull {
     public enum Clone: CloneWitness {
         public typealias Value = RustRangeFull
 
-        public static func clone(_ value: RustRangeFull) throws(Panic) -> RustRangeFull { value }
+        public static func clone(_ value: RustRangeFull, at location: Location) throws(Panic) -> RustRangeFull { value }
     }
 
     public enum Copy: CopyWitness {
@@ -134,7 +138,7 @@ extension RustRangeFull {
         public typealias Value = RustRangeFull
         public typealias Other = RustRangeFull
 
-        public static func eq(_ value: RustRangeFull, _ other: RustRangeFull) throws(Panic) -> Swift.Bool { true }
+        public static func eq(_ value: RustRangeFull, _ other: RustRangeFull, at location: Location) throws(Panic) -> Swift.Bool { true }
     }
 
     public enum Hash: HashWitness {
@@ -155,19 +159,19 @@ extension RustRangeFull {
 /// What a `drain` names of `length` elements by a range with no start, as `slice::range` reads
 /// its bounds.
 extension RustRangeTo: SliceBounds where T == Swift.UInt {
-    public func positions(_ length: Swift.Int) throws(Panic) -> Swift.Range<Swift.Int> {
-        try SliceRange.bounded(.Unbounded, .Excluded(end), length)
+    public func positions(_ length: Swift.Int, at location: Location) throws(Panic) -> Swift.Range<Swift.Int> {
+        try SliceRange.bounded(.Unbounded, .Excluded(end), length, at: location)
     }
 }
 
 extension RustRangeToInclusive: SliceBounds where T == Swift.UInt {
-    public func positions(_ length: Swift.Int) throws(Panic) -> Swift.Range<Swift.Int> {
-        try SliceRange.bounded(.Unbounded, .Included(end), length)
+    public func positions(_ length: Swift.Int, at location: Location) throws(Panic) -> Swift.Range<Swift.Int> {
+        try SliceRange.bounded(.Unbounded, .Included(end), length, at: location)
     }
 }
 
 extension RustRangeFull: SliceBounds {
-    public func positions(_ length: Swift.Int) throws(Panic) -> Swift.Range<Swift.Int> {
+    public func positions(_ length: Swift.Int, at location: Location) throws(Panic) -> Swift.Range<Swift.Int> {
         0..<length
     }
 }

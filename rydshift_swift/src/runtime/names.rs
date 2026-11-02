@@ -250,6 +250,8 @@ impl Runtime {
             Runtime::ConstValue => "ConstValue",
             Runtime::GluedIterable => "GluedIterable",
             Runtime::Process => "Process",
+            Runtime::StdLocations => "StdLocations",
+            Runtime::Location => "Location",
             Runtime::Island => "Island",
             Runtime::IslandCodec => "IslandCodec",
             Runtime::IslandCodecs => "IslandCodecs",

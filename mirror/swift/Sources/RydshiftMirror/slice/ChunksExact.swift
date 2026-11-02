@@ -73,8 +73,8 @@ public final class ChunksExact<T>: Iter<ArraySlice<T>> {
 
 extension Slices {
     /// `slice.chunks_exact(size)`, of a size that must not be zero.
-    public static func chunksExact(_ slice: ArraySlice<T>, _ size: Swift.UInt) throws(Panic) -> ChunksExact<T> {
-        guard size != 0 else { try Panics.raise("chunk size must be non-zero") }
+    public static func chunksExact(_ slice: ArraySlice<T>, _ size: Swift.UInt, at location: Location) throws(Panic) -> ChunksExact<T> {
+        guard size != 0 else { try Panics.raise("chunk size must be non-zero", at: location) }
         return ChunksExact(slice, Swift.Int(clamping: size))
     }
 }

@@ -39,7 +39,7 @@ private final class ChannelDropLog {
     var dropped: [Int32] = []
 }
 
-@Test func anUnboundedChannelDeliversInOrderUntilItsSendersAreGone() throws {
+@Test(.stdLocations) func anUnboundedChannelDeliversInOrderUntilItsSendersAreGone() throws {
     let (sender, receiver) = Receiver<UInt32>.channel()
     let producer = channelThread { () throws(Panic) in
         for value in UInt32(0)..<6 { _ = sender.send(value * value) }
@@ -54,7 +54,7 @@ private final class ChannelDropLog {
     try receiver.drop()
 }
 
-@Test func aTryReceiveTellsAnEmptyChannelFromAClosedOne() throws {
+@Test(.stdLocations) func aTryReceiveTellsAnEmptyChannelFromAClosedOne() throws {
     let (sender, receiver) = Receiver<Int32>.channel()
     #expect(channelError(receiver.tryRecv()) == .Empty)
     #expect(sender.send(5).isOk)
@@ -75,7 +75,7 @@ private final class ChannelDropLog {
     try receiver.drop()
 }
 
-@Test func aSendToAChannelWithoutItsReceiverGivesTheMessageBack() throws {
+@Test(.stdLocations) func aSendToAChannelWithoutItsReceiverGivesTheMessageBack() throws {
     let (sender, receiver) = Receiver<Int32>.channel()
     try receiver.drop()
     guard let error = channelError(sender.send(9)) else {
@@ -92,7 +92,7 @@ private final class ChannelDropLog {
     try sender.drop()
 }
 
-@Test func aBoundedChannelRefusesATrySendOnceItIsFull() throws {
+@Test(.stdLocations) func aBoundedChannelRefusesATrySendOnceItIsFull() throws {
     let (sender, receiver) = Receiver<Int32>.syncChannel(1)
     #expect(sender.trySend(1).isOk)
     guard case .err(.Full(let refused)) = sender.trySend(2) else {
@@ -113,7 +113,7 @@ private final class ChannelDropLog {
     try sender.drop()
 }
 
-@Test func aChannelOfNoRoomHandsEachMessageToTheReceiveThatTakesIt() throws {
+@Test(.stdLocations) func aChannelOfNoRoomHandsEachMessageToTheReceiveThatTakesIt() throws {
     let (toEcho, echoReceives) = Receiver<UInt32>.syncChannel(0)
     let (toCaller, callerReceives) = Receiver<UInt32>.syncChannel(0)
     guard case .err(.Full(let unwanted)) = toEcho.trySend(7) else {
@@ -141,7 +141,7 @@ private final class ChannelDropLog {
     try callerReceives.drop()
 }
 
-@Test func theReceiversDropDropsWhatTheChannelHoldsOldestFirst() throws {
+@Test(.stdLocations) func theReceiversDropDropsWhatTheChannelHoldsOldestFirst() throws {
     let log = ChannelDropLog()
     let (sender, receiver) = Receiver<Int32>.channel { (message: Int32) throws(Panic) in log.dropped.append(message) }
     for message in Int32(1)...3 { _ = sender.send(message) }
@@ -152,11 +152,11 @@ private final class ChannelDropLog {
     #expect(log.dropped == [2, 3])
 }
 
-@Test func aMessageWhoseDropPanicsLeavesTheRestUndropped() throws {
+@Test(.stdLocations) func aMessageWhoseDropPanicsLeavesTheRestUndropped() throws {
     let log = ChannelDropLog()
     let (sender, receiver) = Receiver<Int32>.syncChannel(4) { (message: Int32) throws(Panic) in
         log.dropped.append(message)
-        if message == 2 { try Panics.raise("dropped badly") }
+        if message == 2 { try Panics.raise("dropped badly", at: testPanicLocation) }
     }
     for message in Int32(1)...3 { #expect(sender.trySend(message).isOk) }
     #expect(panicMessage { () throws(Panic) in try receiver.drop() } == "dropped badly")
@@ -165,7 +165,7 @@ private final class ChannelDropLog {
     try sender.drop()
 }
 
-@Test func aTimedReceiveGivesUpOnceItsTimeHasPassed() throws {
+@Test(.stdLocations) func aTimedReceiveGivesUpOnceItsTimeHasPassed() throws {
     let (sender, receiver) = Receiver<Int32>.channel()
     #expect(channelError(try receiver.recvTimeout(RustDuration.fromMillis(5))) == .Timeout)
     #expect(sender.send(8).isOk)

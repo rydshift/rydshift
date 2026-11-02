@@ -76,7 +76,9 @@ extension Formatter {
         throws(Panic) -> FmtResult
     {
         guard names.count == values.count else {
-            try Panics.raise("assertion `left == right` failed\n  left: \(names.count)\n right: \(values.count)")
+            try Panics.raise(
+                "assertion `left == right` failed\n  left: \(names.count)\n right: \(values.count)",
+                at: StdLocations.current.text.debugStructFieldsFinish)
         }
         let builder = try DebugStruct(self, name)
         for (field, value) in zip(names, values) {

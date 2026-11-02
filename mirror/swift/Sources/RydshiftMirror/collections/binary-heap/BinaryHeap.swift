@@ -4,13 +4,14 @@
 /// heap is made with how its elements compare, as only its construction is handed their impl.
 public final class BinaryHeap<T> {
     public var values: [T]
-    let le: (T, T) throws(Panic) -> Swift.Bool
-    let ge: (T, T) throws(Panic) -> Swift.Bool
-    let lt: (T, T) throws(Panic) -> Swift.Bool
+    let le: (T, T, Location) throws(Panic) -> Swift.Bool
+    let ge: (T, T, Location) throws(Panic) -> Swift.Bool
+    let lt: (T, T, Location) throws(Panic) -> Swift.Bool
 
     init(
-        _ values: [T], _ le: @escaping (T, T) throws(Panic) -> Swift.Bool,
-        _ ge: @escaping (T, T) throws(Panic) -> Swift.Bool, _ lt: @escaping (T, T) throws(Panic) -> Swift.Bool
+        _ values: [T], _ le: @escaping (T, T, Location) throws(Panic) -> Swift.Bool,
+        _ ge: @escaping (T, T, Location) throws(Panic) -> Swift.Bool,
+        _ lt: @escaping (T, T, Location) throws(Panic) -> Swift.Bool
     ) {
         self.values = values
         self.le = le
@@ -23,9 +24,15 @@ public final class BinaryHeap<T> {
     where Ordered.Value == T, Ordered.Other == T {
         BinaryHeap(
             [],
-            { (value: T, other: T) throws(Panic) in try Ordered.le(value, other) },
-            { (value: T, other: T) throws(Panic) in try Ordered.ge(value, other) },
-            { (value: T, other: T) throws(Panic) in try Ordered.lt(value, other) })
+            { (value: T, other: T, location: Location) throws(Panic) in
+                try Ordered.le(value, other, at: location)
+            },
+            { (value: T, other: T, location: Location) throws(Panic) in
+                try Ordered.ge(value, other, at: location)
+            },
+            { (value: T, other: T, location: Location) throws(Panic) in
+                try Ordered.lt(value, other, at: location)
+            })
     }
 
     /// `From<Vec<T>>` and `FromIterator`: the values gathered into a vector as `Vec`'s
@@ -75,7 +82,7 @@ public final class BinaryHeap<T> {
         try withHole(position) { (element: T, hole: inout Swift.Int) throws(Panic) in
             while hole > start {
                 let parent = (hole - 1) / 2
-                if try le(element, values[parent]) { return }
+                if try le(element, values[parent], StdLocations.current.collections.binaryHeapSiftUpLe) { return }
                 moveHole(&hole, parent)
             }
         }
@@ -86,12 +93,21 @@ public final class BinaryHeap<T> {
         _ = try withHole(position) { (element: T, hole: inout Swift.Int) throws(Panic) in
             var child = 2 * hole + 1
             while child <= Swift.max(end - 2, 0) {
-                if try le(values[child], values[child + 1]) { child += 1 }
-                if try ge(element, values[child]) { return }
+                if try le(
+                    values[child], values[child + 1],
+                    StdLocations.current.collections.binaryHeapSiftDownChildrenLe
+                ) { child += 1 }
+                if try ge(
+                    element, values[child], StdLocations.current.collections.binaryHeapSiftDownElementGe
+                ) { return }
                 moveHole(&hole, child)
                 child = 2 * hole + 1
             }
-            if child == end - 1, try lt(element, values[child]) { moveHole(&hole, child) }
+            if child == end - 1,
+                try lt(element, values[child], StdLocations.current.collections.binaryHeapSiftDownLastLt)
+            {
+                moveHole(&hole, child)
+            }
         }
     }
 
@@ -101,7 +117,10 @@ public final class BinaryHeap<T> {
         let bottom = try withHole(position) { (_: T, hole: inout Swift.Int) throws(Panic) in
             var child = 2 * hole + 1
             while child <= Swift.max(end - 2, 0) {
-                if try le(values[child], values[child + 1]) { child += 1 }
+                if try le(
+                    values[child], values[child + 1],
+                    StdLocations.current.collections.binaryHeapSiftDownToBottomChildrenLe
+                ) { child += 1 }
                 moveHole(&hole, child)
                 child = 2 * hole + 1
             }
@@ -269,10 +288,12 @@ extension BinaryHeap {
     public enum Clone<Element: CloneWitness>: CloneWitness where Element.Value == T {
         public typealias Value = BinaryHeap<T>
 
-        public static func clone(_ value: BinaryHeap<T>) throws(Panic) -> BinaryHeap<T> {
+        public static func clone(_ value: BinaryHeap<T>, at location: Location) throws(Panic) -> BinaryHeap<T> {
             var cloned: [T] = []
             cloned.reserveCapacity(value.values.count)
-            for element in value.values { cloned.append(try Element.clone(element)) }
+            for element in value.values {
+                cloned.append(try Element.clone(element, at: StdLocations.current.collections.vecCloneElement))
+            }
             return BinaryHeap(cloned, value.le, value.ge, value.lt)
         }
     }

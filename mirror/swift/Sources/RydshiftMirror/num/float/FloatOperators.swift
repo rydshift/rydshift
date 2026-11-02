@@ -8,7 +8,7 @@ extension Floating {
         public typealias Output = T
 
         @inlinable
-        public static func add(_ value: T, _ rhs: T) throws(Panic) -> T { value + rhs }
+        public static func add(_ value: T, _ rhs: T, at location: Location) throws(Panic) -> T { value + rhs }
     }
 
     public enum Sub: SubWitness {
@@ -17,7 +17,7 @@ extension Floating {
         public typealias Output = T
 
         @inlinable
-        public static func sub(_ value: T, _ rhs: T) throws(Panic) -> T { value - rhs }
+        public static func sub(_ value: T, _ rhs: T, at location: Location) throws(Panic) -> T { value - rhs }
     }
 
     public enum Mul: MulWitness {
@@ -26,7 +26,7 @@ extension Floating {
         public typealias Output = T
 
         @inlinable
-        public static func mul(_ value: T, _ rhs: T) throws(Panic) -> T { value * rhs }
+        public static func mul(_ value: T, _ rhs: T, at location: Location) throws(Panic) -> T { value * rhs }
     }
 
     public enum Div: DivWitness {
@@ -35,7 +35,7 @@ extension Floating {
         public typealias Output = T
 
         @inlinable
-        public static func div(_ value: T, _ rhs: T) throws(Panic) -> T { value / rhs }
+        public static func div(_ value: T, _ rhs: T, at location: Location) throws(Panic) -> T { value / rhs }
     }
 
     public enum Rem: RemWitness {
@@ -44,7 +44,7 @@ extension Floating {
         public typealias Output = T
 
         @inlinable
-        public static func rem(_ value: T, _ rhs: T) throws(Panic) -> T {
+        public static func rem(_ value: T, _ rhs: T, at location: Location) throws(Panic) -> T {
             value.truncatingRemainder(dividingBy: rhs)
         }
     }
@@ -54,7 +54,7 @@ extension Floating {
         public typealias Output = T
 
         @inlinable
-        public static func neg(_ value: T) throws(Panic) -> T { -value }
+        public static func neg(_ value: T, at location: Location) throws(Panic) -> T { -value }
     }
 
     public typealias AddAssign = AddAssigning<Add>

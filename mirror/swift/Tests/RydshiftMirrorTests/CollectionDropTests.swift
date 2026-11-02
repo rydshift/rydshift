@@ -9,7 +9,7 @@ private final class Dropped {
 
     func drop(_ value: Int32) throws(Panic) {
         log.append(value)
-        if value == fused { try Panics.raise("drop of \(value)") }
+        if value == fused { try Panics.raise("drop of \(value)", at: testPanicLocation) }
     }
 
     var entries: EntryDrops<Int32, Int32> {
@@ -25,7 +25,7 @@ private func tree(_ dropped: Dropped, _ keys: ClosedRange<Int32>) throws(Panic) 
     return map
 }
 
-@Test func aTreeDropsItsPairsAndGoesOnPastOneThatPanics() throws {
+@Test(.stdLocations) func aTreeDropsItsPairsAndGoesOnPastOneThatPanics() throws {
     let dropped = Dropped()
     try tree(dropped, 1...3).drop()
     #expect(dropped.log == [1, 100, 2, 200, 3, 300])
@@ -36,7 +36,7 @@ private func tree(_ dropped: Dropped, _ keys: ClosedRange<Int32>) throws(Panic) 
     #expect(fused.log == [1, 100, 2, 200, 3, 300])
 }
 
-@Test func aTreeGivenUpDropsWhatItsIteratorStillHolds() throws {
+@Test(.stdLocations) func aTreeGivenUpDropsWhatItsIteratorStillHolds() throws {
     let dropped = Dropped()
     let pairs = try tree(dropped, 1...3).intoIter()
     #expect(try pairs.next()?.0 == 1)
@@ -44,13 +44,13 @@ private func tree(_ dropped: Dropped, _ keys: ClosedRange<Int32>) throws(Panic) 
     #expect(dropped.log == [2, 200, 3, 300])
 }
 
-@Test func aVacantEntryDropsItsKeyUnusedOrAsItsValuePanics() throws {
+@Test(.stdLocations) func aVacantEntryDropsItsKeyUnusedOrAsItsValuePanics() throws {
     let dropped = Dropped()
     let map = try tree(dropped, 1...1)
     try map.entry(5).drop()
     #expect(dropped.log == [5])
     let made = panicked { () throws(Panic) in
-        _ = try map.entry(6).orInsertWith { () throws(Panic) -> Int32 in try Panics.raise("no value") }
+        _ = try map.entry(6).orInsertWith { () throws(Panic) -> Int32 in try Panics.raise("no value", at: testPanicLocation) }
     }
     #expect(made == "no value")
     #expect(dropped.log == [5, 6])
@@ -58,7 +58,7 @@ private func tree(_ dropped: Dropped, _ keys: ClosedRange<Int32>) throws(Panic) 
     #expect(dropped.log == [5, 6, 1])
 }
 
-@Test func aDequeDropsWhatItCutsFrontToBack() throws {
+@Test(.stdLocations) func aDequeDropsWhatItCutsFrontToBack() throws {
     let dropped = Dropped()
     let deque = VecDeque<Int32>(elements: [2, 3, 4])
     deque.pushFront(1)
@@ -73,7 +73,7 @@ private func tree(_ dropped: Dropped, _ keys: ClosedRange<Int32>) throws(Panic) 
     #expect(dropped.log == [3, 4, 1, 2])
 }
 
-@Test func aHeapDropsWhatItRemoves() throws {
+@Test(.stdLocations) func aHeapDropsWhatItRemoves() throws {
     let dropped = Dropped()
     let drop = { (value: Int32) throws(Panic) in try dropped.drop(value) }
     let heap = try BinaryHeap<Int32>.from(Elements([3, 1, 4, 1, 5], .sequential), Ordered<Int32>.self, drop)
@@ -84,7 +84,7 @@ private func tree(_ dropped: Dropped, _ keys: ClosedRange<Int32>) throws(Panic) 
     #expect(dropped.log == [1, 1, 4, 3])
 }
 
-@Test func aDrainChecksItsRangeAsSliceRangeDoes() throws {
+@Test(.stdLocations) func aDrainChecksItsRangeAsSliceRangeDoes() throws {
     let values = Vec<Int32>(elements: [1, 2, 3, 4, 5])
     let drained = try values.drain(RustRange<Swift.UInt>(1, 3)).collectVec()
     #expect(drained.elements == [2, 3])
@@ -96,23 +96,23 @@ private func tree(_ dropped: Dropped, _ keys: ClosedRange<Int32>) throws(Panic) 
     #expect(panicked { () throws(Panic) in _ = try values.drain(RustRange<Swift.UInt>(2, 1)) }
         == "slice index starts at 2 but ends at 1")
     let text = RustString(Str("héllo"))
-    #expect(panicked { () throws(Panic) in _ = try text.drain(RustRange<Swift.UInt>(2, 3)) }
+    #expect(panicked { () throws(Panic) in _ = try text.drain(RustRange<Swift.UInt>(2, 3), at: testPanicLocation) }
         == "assertion failed: self.is_char_boundary(start)")
-    let taken = try text.drain(RustRange<Swift.UInt>(1, 3)).collectVec()
+    let taken = try text.drain(RustRange<Swift.UInt>(1, 3), at: testPanicLocation).collectVec()
     #expect(taken.elements == ["é"])
     #expect(text.bytes == Array("hllo".utf8))
 }
 
-@Test func linesEndAtEachNewlineAndDropACarriageReturnBeforeOne() throws {
+@Test(.stdLocations) func linesEndAtEachNewlineAndDropACarriageReturnBeforeOne() throws {
     let lines = try Str("one\r\ntwo\n\nthree\r").lines().collectVec().elements
     #expect(lines == [Str("one"), Str("two"), Str(""), Str("three\r")])
     #expect(try Str("").lines().collectVec().elements.isEmpty)
     #expect(try Str("end\n").lines().collectVec().elements == [Str("end")])
 }
 
-@Test func aReverseOrdersTheOtherWay() throws {
+@Test(.stdLocations) func aReverseOrdersTheOtherWay() throws {
     typealias Reversed = Reverse<Int32>.Ord<Ordered<Int32>>
     #expect(try Reversed.cmp(Reverse(1), Reverse(2)) == .Greater)
-    #expect(try Reversed.Comparing.lt(Reverse(2), Reverse(1)))
+    #expect(try Reversed.Comparing.lt(Reverse(2), Reverse(1), at: testPanicLocation))
     #expect(try Reversed.max(Reverse(1), Reverse(2))._0 == 1)
 }

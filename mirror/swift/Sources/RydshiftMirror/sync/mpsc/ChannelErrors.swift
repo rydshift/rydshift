@@ -26,8 +26,9 @@ public struct SendError<T> {
     public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == T {
         public typealias Value = SendError<T>
 
-        public static func clone(_ value: SendError<T>) throws(Panic) -> SendError<T> {
-            SendError(try Held.clone(value._0))
+        public static func clone(_ value: SendError<T>, at location: Location) throws(Panic) -> SendError<T> {
+            SendError(try Held.clone(
+                value._0, at: StdLocations.current.library.sendErrorCloneValue))
         }
     }
 
@@ -40,8 +41,8 @@ public struct SendError<T> {
         public typealias Value = SendError<T>
         public typealias Other = SendError<T>
 
-        public static func eq(_ value: SendError<T>, _ other: SendError<T>) throws(Panic) -> Swift.Bool {
-            try Held.eq(value._0, other._0)
+        public static func eq(_ value: SendError<T>, _ other: SendError<T>, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.eq(value._0, other._0, at: StdLocations.current.library.sendErrorEqValue)
         }
     }
 }
@@ -83,10 +84,14 @@ public enum TrySendError<T> {
     public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == T {
         public typealias Value = TrySendError<T>
 
-        public static func clone(_ value: TrySendError<T>) throws(Panic) -> TrySendError<T> {
+        public static func clone(_ value: TrySendError<T>, at location: Location) throws(Panic) -> TrySendError<T> {
             switch value {
-            case .Full(let held): return .Full(try Held.clone(held))
-            case .Disconnected(let held): return .Disconnected(try Held.clone(held))
+            case .Full(let held):
+                return .Full(try Held.clone(
+                    held, at: StdLocations.current.library.trySendErrorCloneValue))
+            case .Disconnected(let held):
+                return .Disconnected(try Held.clone(
+                    held, at: StdLocations.current.library.trySendErrorCloneValue))
             }
         }
     }
@@ -100,10 +105,11 @@ public enum TrySendError<T> {
         public typealias Value = TrySendError<T>
         public typealias Other = TrySendError<T>
 
-        public static func eq(_ value: TrySendError<T>, _ other: TrySendError<T>) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: TrySendError<T>, _ other: TrySendError<T>, at location: Location) throws(Panic) -> Swift.Bool {
             switch (value, other) {
             case (.Full(let held), .Full(let compared)), (.Disconnected(let held), .Disconnected(let compared)):
-                return try Held.eq(held, compared)
+                return try Held.eq(
+                    held, compared, at: StdLocations.current.library.trySendErrorEqValue)
             case (.Full, .Disconnected), (.Disconnected, .Full):
                 return false
             }

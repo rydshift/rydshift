@@ -8,7 +8,10 @@ public final class StepByIter<Item>: Iter<Item> {
     /// A step of zero panics, dropping the source, a parameter of Rust's `StepBy::new`.
     init(_ source: Iter<Item>, _ step: Swift.UInt) throws(Panic) {
         guard step != 0 else {
-            try source.owning { () throws(Panic) in try Panics.raise("assertion failed: step != 0") }
+            try source.owning {
+                () throws(Panic) in
+                try Panics.raise("assertion failed: step != 0", at: StdLocations.current.iterators.stepByZero)
+            }
         }
         self.source = source
         stepMinusOne = step - 1

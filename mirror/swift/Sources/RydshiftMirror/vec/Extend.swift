@@ -4,7 +4,9 @@
 func extending<Item>(_ items: Iter<Item>, _ push: (Item) -> Void) throws(Panic) {
     try items.owning { () throws(Panic) in
         if items.trustedLen {
-            guard try items.sizeHint().1 != nil else { try Panics.raise("capacity overflow") }
+            guard try items.sizeHint().1 != nil else {
+                try Panics.raise("capacity overflow", at: StdLocations.current.collections.capacityOverflow)
+            }
             try items.forEach(push)
         } else {
             while let item = try items.next() { push(item) }
@@ -25,6 +27,9 @@ extension Vec {
         _ other: Others, _ witness: Cloned.Type
     ) throws(Panic) where Cloned.Value == T, Others.Element == T {
         elements.reserveCapacity(elements.count + other.count)
-        for element in other { elements.append(try Cloned.clone(element)) }
+        for element in other {
+            elements.append(try Cloned.clone(
+                element, at: StdLocations.current.collections.clonedIteratorElement))
+        }
     }
 }

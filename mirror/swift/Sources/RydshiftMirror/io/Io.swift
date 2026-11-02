@@ -99,9 +99,12 @@ public enum Io {
             if let island {
                 try written(bytes, through: island)
             } else if !writeStdout(bytes) {
-                try Panics.raise("failed printing to stdout: \(Errno.description(errno))")
+                try Panics.raise(
+                    "failed printing to stdout: \(Errno.description(errno))", at: StdLocations.current.text.printStdout)
             }
-            if failed { try Panics.raise(bytes: Array(streamDidNot.utf8), .literal) }
+            if failed {
+                try Panics.raise(bytes: Array(streamDidNot.utf8), .literal, at: StdLocations.current.text.printFormatterError)
+            }
         }
     }
 
@@ -110,9 +113,12 @@ public enum Io {
         try stderrLock.locked { () throws(Panic) in
             let (bytes, failed) = try arguments.written()
             if !writeAll(2, bytes) {
-                try Panics.raise("failed printing to stderr: \(Errno.description(errno))")
+                try Panics.raise(
+                    "failed printing to stderr: \(Errno.description(errno))", at: StdLocations.current.text.printStderr)
             }
-            if failed { try Panics.raise(bytes: Array(streamDidNot.utf8), .literal) }
+            if failed {
+                try Panics.raise(bytes: Array(streamDidNot.utf8), .literal, at: StdLocations.current.text.printFormatterError)
+            }
         }
     }
 

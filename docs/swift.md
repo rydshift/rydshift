@@ -1,0 +1,338 @@
+# The Swift back end
+
+What generated Swift looks like, and how each construct of Rust is lowered. The runtime it stands on is `docs/swift-runtime.md`.
+
+## `rydshift_swift/`
+
+The Swift back end, and its plugin, `rydshift-swift` (`main.rs`). The
+only code that knows what generated Swift looks like or what `RydshiftMirror` declares
+(`runtime.rs`). `swift/` is its syntax tree and printer; `body/` lowers a function's body,
+each expression as a value or into where its value goes (`Dest`), Rust's expression blocks,
+`if`s, `match`es and loops becoming Swift statements, and what an expression statement declares
+a `do` of its own, as its temporaries end with it (Swift type-checks a scope of many locals in
+quadratic time); `calls/` generates std calls by family.
+Rust's `crate::a::b` is Swift's `crate.a.b`: each module is a caseless enum its file declares
+in its parent, so nested modules' files are named by their path joined with dots, since a
+Swift module rejects two files of one name, and each module above one generated is generated,
+empty where nothing of it is reached; an item of a module whose name an earlier one of it has,
+as two declared in the bodies of different functions may, takes the first numbered form of its
+name none of the module's has (`index.rs`). Each crate is a Swift module of its own: a
+dependency's files are under `deps/<directory>/`, its module named for the directory
+(`paths.rs`), and a file imports the module of each crate it names (`index.rs`); the conformance
+check compiles each dependency before the library, each after those it imports
+(`conformance/dependencies.rs`). A library packaged with `rydshift package` is a SwiftPM package
+(`package.rs`: a `Package.swift` of one static library, on the runtime's package by its registry
+identity, `rydshift.mirror`, and the runtime's platforms), whose module is named for its registry
+name (`Rydshift_<name>`, `paths.rs`'s `package_module`), which code importing a published crate
+imports, and which the check compiles from each `--package` it is handed. A struct is a Swift struct, and an enum a Swift enum whose
+variants' fields are reached through its accessors (`_Variant_field`, and
+`_variant` and `_discriminant` of a value, `items/adts.rs`). An impl of no trait extends its
+type. A shared reference is the value it refers to, and a `&mut` of a place the runtime's
+`MutRef`, which reads and writes the place through closures that capture its variable
+(`body/references.rs`). A trait is a protocol whose `Value` is its `Self` and whose methods
+are static requirements taking the receiver first: the crate's own (`items/traits.rs`, its
+default methods an extension of the protocol, in which the witness of the trait's own bound
+is `Self`, and which drops a value of `Self` through the witness's `_dropValue`, a requirement
+of every trait with a default, which a trait object's witness meets too), and the standard library's the runtime's (`DebugWitness`, `PartialOrdWitness`,
+and an operator's `AddWitness`, of what it takes on its right and gives, `ops/Operators.swift`,
+a compound assignment's the `AddAssigning` of its operator; a conversion's `FromWitness`,
+`IntoWitness` and `FromStrWitness`, `convert/`; a view's `AsRefWitness`, `BorrowWitness` and
+`DerefWitness`, `borrow/Views.swift`; and `IntoIteratorWitness`, `FromIteratorWitness`,
+`SumWitness` and their kin, `iter/Iterables.swift` and `iter/Accumulations.swift`, each chosen
+in `witnesses/conversions.rs`). Each type parameter and associated
+type of a trait is an associated type of its protocol, and so is the witness of each bound the
+trait or an associated type declares that is no marker (`Bound<index>`, `<Name>Bound<index>`,
+`witnesses/associated.rs`), which each impl's witness names from the impl's proofs, so a
+supertrait a bound hands on is reached through them (`Witness0.Bound2`); a value of an
+associated type is dropped by its witness's `_drop<Name>`, and an associated constant is a
+static function of each witness, evaluated where it is read. A `dyn Trait` of the crate's is
+the struct `Dyn_<Trait>` beside its protocol (`items/objects/`), of a closure per method that
+calls the impl's witness on the value it was made of, the objects of its supertraits, and the
+glue of what it holds, which its drop runs, the `fmt` of a `Display` or `Debug` supertrait,
+and one of the standard library's trait is the runtime's (`DynDisplay`, `DynError`, `DynAuto`,
+`items/objects/standard.rs`, a `dyn Any` the runtime's `DynAny`, which an `Any` supertrait is
+held as and downcasts by the identity of its type, `items/objects/any.rs`, and a `dyn Iterator`
+the runtime's `Iter` of its items); one held in the last field of a struct of the crate's makes
+the struct again around it (`items/objects/fields.rs`),
+and a `self: Box<Self>` method handed the box it was made of; it is generic at the trait's
+associated types the object fixes, and its `Witness` is the impl generic code is handed. An `Rc`
+of one (`Rc<dyn T>`, `Rc<RefCell<dyn T>>`) is the runtime's `unsized`, which shares the counts
+of the allocation it was made of and the borrows of its cell (`lang/Unsized.swift`). A const
+parameter is none of Swift's: a type keeps none, and a function of a module or of a type's own
+impl is handed the value of each of its impl's and its own after its witnesses
+(`items/consts.rs`), then the layout of each a sort in it reads (`layouts.rs`, `layout<index>`),
+which a call passes from its const arguments and its site. A layout is a type too
+(`SortLayout.Named`, of the runtime's `TypeLayoutKind`), and a trait impl's witness is generic at
+each one its record is handed, which a proof's site gives, and at the drop glue of each type
+parameter whose values it may drop (`DropGlue`, `drops/glues.rs`), as a protocol's requirement
+takes no more than its own, and at a type of each const parameter of its impl (`ConstValue`,
+a caseless enum of the module per constant a proof names, `items/consts.rs`); a destructor's is
+refused. A trait method's own type parameters whose values it may drop are handed their drops
+after its witnesses, by requirement, impl and default alike (`generics/methods.rs`), generic code
+asks an `Ord` it is handed for its `maxDropping`, `minDropping` and `clampDropping`, handed the
+glue of what they drop, as an iterator's `max` and `min` of items with glue do, a bound by
+`IntoIterator` drops what it makes through `_dropIntoIter` (`GluedIterable` for an iterator of
+the crate's), and an impl that takes a runtime object where its trait takes a `&mut` of a type
+parameter meets the requirement with an overload that reads the `MutRef` (`items/lent.rs`).
+A function generic code is handed as a value is a closure that hands it what the call chose
+(`generics/values.rs`), and an inherent impl at given types extends the type
+(`items/inherent.rs`). `PhantomData`'s `Debug` writes the name of the type
+it marks, which a caseless enum of the module gives (`witnesses/names.rs`).
+A trait impl is its witness, a caseless enum named for the impl (`impl_<index>`) that
+conforms to the protocol, generic at the impl's type parameters and the witnesses of its
+bounds (`items/impls.rs`), whose methods are named as the protocol names them
+(`partialCmp`). Generic code is handed the witness of each bound on a type parameter or a
+projection that is no marker, as a bound on any other type is proved where it is written
+(`generics.rs`'s `witnessed`): a type parameter `Witness<index>` that conforms to the bound's protocol,
+whose `Value` is the bound's type, and a parameter of its metatype after the function's own,
+which a call passes the witness its proof selects (`witnesses/`): the crate's impl's, at
+the proof's types and nested proofs, or the runtime's, a generic one at the witnesses its
+nested proofs select (`Vec<Swift.Int32>.Debug<Integer<Swift.Int32>.Debug>`). A tuple's are
+structs over a type pack of its fields' witnesses (`lang/Tuples.swift`: `TupleDebug`,
+`TuplePartialOrd`), since a Swift enum cannot declare one, and an `Option`'s the runtime's
+`Option<T>`. A `for` loop (`body/loops/`) is Swift's own over an array's or a vector's
+elements, a loop over the integers of a range the runtime's `Integer` steps, or one over what
+an iterator's `next` gives: the impl's of an iterator of the crate's or a bound's, and
+otherwise the runtime's. One over values with glue (`loops/owned.rs`) steps an iterator the
+loop owns, which its scope drops once the loop ends, as a panic unwinds and on each way out,
+and each item is owned by the body it runs. What a parameter's, a closure parameter's or a
+loop item's pattern binds is owned inside what owns the parameter, so it is dropped before what
+the pattern leaves of it (`owned.rs`'s `owning_layers`). Every iterator of the standard library is the runtime's `Iter` of its
+items (`Peekable` its own class, and an integer range the runtime's `RustRange`, and `start..`
+its `RustRangeFrom`, which steps on as the crate checks overflow, each its own iterator), an
+object, so a `&mut` of one is the iterator; a range of anything else is a value of the
+runtime's that holds its ends (`ValueRange`, `ValueRangeInclusive`, `ValueRangeFrom`), and
+`..end`, `..=end` and `..` are `RustRangeTo`, `RustRangeToInclusive` and `RustRangeFull`
+(`ops/RangeValues.swift`, `ops/RangeTo.swift`), each with the impls Rust derives for it, which
+index slices, vectors and text, drain them and bound a B-tree's `range` as Rust's do
+(`calls/ranges.rs`, `calls/indexing/ranges.rs`, `calls/trees/range.rs`); each adapter and consumer is a
+method of it (`calls/iterators/`). An iterator of the crate's, or one a bound hands in, is
+stepped by its witness of the runtime's `IteratorWitness` where the standard library holds it
+(`Stepped`, and `Borrowed` behind a `&mut`), a crate impl's witness an `IteratorImplWitness`,
+whose `_dropItem` and `_dropValue` let Rust's default `nth`, `count` and `last` drop what they
+pass over and the iterator they take, the holders forwarding `count`, `last`, `fold`,
+`try_fold` and `for_each` to it, so the runtime's consumers call an impl's own where Rust's do,
+a `&mut` of a standard one that a method takes by
+value is the runtime's `ByRef`, as Rust's `impl Iterator for &mut I`, and what is only
+`IntoIterator` is made one as its impl makes it (`receivers.rs`); `collect`, `sum` and `product` gather into the standard
+library's types (`collect.rs`). A standard iterator's `Clone` is the runtime's witness of the
+class its Rust type makes it (`witnesses/iterators.rs`, the runtime's `iter/Clones.swift`), at
+the witnesses of what its impl's bounds clone, each iterator it adapts held as an `Iter` of its
+items, which `IterClone` narrows to the class it is; a closure it calls is itself where it holds
+nothing a clone copies, and is refused otherwise. `cycle` is the runtime's `CycleIter`, which
+runs the iterator, then clone after clone of the one it cloned as it was made. An iterator of
+items with glue is made with their drop (`Iter.dropping`), which the runtime's methods run
+wherever Rust's drop an item they pass over, reject or replace, and an owning one runs on what
+it still holds as it drops; each adapter's drop
+is what it adapts', and a method that consumes an iterator with glue drops it once it is done,
+and as it panics (`calls/iterators/mod.rs`). A shared borrow of a slice is a Swift
+`ArraySlice` of what it borrows, which counts from where it begins, so the runtime's `Slices`
+reads it by position and slices it at a range as Rust's `Index` checks one
+(`calls/indexing.rs`); a mutable one is the runtime's `MutSlice`, a window of the vector, the
+array place or the slice it borrows, which it reads and writes in place (`slice/MutSlice.swift`,
+`body/references.rs`), and which a sort is handed as the elements it views, sorted by the
+runtime's `Sorts` by the layout of what they are (`calls/sorts.rs`); a slice pattern tests its
+length and reads its elements by position, its rest a slice of the same kind
+(`patterns/slices.rs`). A `&mut` of a value that is not changed in place
+is formatted, compared and hashed by its value's impls, through the runtime's `MutRef`'s
+witnesses. A type's drop glue (`drops/`) is its `_drop`
+for a struct or an enum (`drops/adts.rs`), its destructor then its fields, a generic type's
+handed the drop glue of each type parameter, as generic code is, which it hands its destructor, and each part's for a tuple, an array
+or a collection, the rest running as a panic unwinds once one panics; a type of the standard
+library's is classed by what it holds (`drops/standard.rs`), and a standard function that drops
+a value with glue inside the library is refused, but for an unwrap or an expect of a `Result`,
+handed the drop of the part it gives up as it panics, `vec![value; n]`, which drops the
+value where no element takes it and the clones made so far as a clone panics, a vector's
+`truncate`, `clear`, `retain`, `dedup` and their kin, `resize` and `drain`, handed the drop of
+its elements, which drop what they remove as they remove it, as Rust's do, a tuple's clone,
+which drops the clones it made, last first, as a later one panics (`calls/clone.rs`), the methods of
+an iterator that drops its items itself, those of a B-tree, a deque or a heap that drop what
+it holds, each where Rust's does, and those of a hash map or set that drop what it holds, handed the runtime's `EntryDrops` of its keys and values (`calls/hash_drops.rs`), which
+drop them where hashbrown's do: an insert the key it is given where an equal one is held, and
+the value then the key as a hash or a comparison panics; a removal the key it held; an entry
+the key it is given where it is occupied, and a vacant one its key as it drops or as its value
+panics as it is made; a `clear`, a `retain` and a drain's iterator what they remove, the rest
+undropped once one panics; a `reserve`'s rehash in place what a hash that panics leaves
+unplaced; an `extend`, and a map gathered from an iterator, the value an equal key held and the
+iterator once it is done. A hash map's or set's drop is its state's, then its entries' in the
+order it iterates, the rest undropped once one panics, as hashbrown's. An entry's
+`Occupied` and `Vacant` are the entry itself, which a pattern tells apart (`isOccupied`), and
+their methods the runtime entry's (`calls/entries.rs`). `?` reads the shape of what it is
+applied to from its type, a `Result`, an `Option` or a `Poll` of either, and gives back the
+residual the function returns (`body/coercions/tries.rs`). A local with glue
+(`body/owned.rs`) owns what follows it in its scope: a `do throws(Panic)` whose `catch` drops
+it through the runtime's `Panics.unwinding`, after which it is dropped where the scope ends,
+and a `return`, `break` or `continue` drops it before it leaves. A local that may move out has
+a flag, read through `Live.holds` so Swift does not warn of a drop a move left unreachable on
+one path. A local a part of which moves out on its own has a flag of each such part with glue,
+cleared where it moves, and drops what it still holds part by part, of the variant it is where
+it is an enum (`body/parts.rs`); what a
+pattern binds with glue is owned by the code it guards, and one that takes apart a temporary
+is refused where it leaves a part with glue behind (`patterns/left.rs`). A function of a module
+or of a type's own impl is handed, after its witnesses, the drop glue of each type parameter
+whose values it may drop, as a witness is: a type parameter of the runtime's `DropGlue`
+(`DropT: DropGlue`, `DropT.Value == T`) and its metatype (`_ dropT: DropT.Type`), which its drops
+call (`DropT.drop(value)`), so it can hand its own glue on to a witness it names; and so is a
+destructor, by its type's `_drop`. In a trait's default, `Self` drops through the trait's glue
+enum beside its protocol (`<Trait>_Glue<Self>`, which calls the witness's `_dropValue`); any
+other trait's method is handed none, and a parameter of a protocol of Swift's needs none. It is
+handed the same for what each bound by `Iterator` or `Future` of a type parameter gives
+(`DropItem0`, `DropOutput1`, `drops/projected.rs`), which a call makes of the type its proof's
+impl gives, or hands on from its own; where the type the bound is of is known, what it gives is
+dropped as that type. A type's glue as a type is `drop_glue_type` (`drops/glues.rs`): a type
+parameter's, the runtime's `NoGlue`, or a glue enum of the module. A `&mut` of an object of the
+runtime's handed to generic code is a `MutRef` whose writes the object takes in place
+(`replace(with:)`), as an assignment through one does. A temporary with glue is
+held in an optional declared before the scope it names, whose code is a `do` that drops those
+made so far as a panic unwinds; they are dropped in reverse once the scope ends, and a jump
+out of it drops those of the scopes it leaves (`body/temporaries.rs`); one a `let` extends is
+owned by the `let`'s scope from where it is made, one whose parts move out drops the rest part
+by part, and those of an `if` live through its `then` and are dropped before its `else`
+(`body/branches.rs`). A local with glue declared without its value is an optional whose flag
+starts false. A deref pattern runs its `deref` once the tests before it hold
+(`patterns/derefs.rs`). An assignment to a place
+with glue drops what the place still holds, then writes it, which a destructor that panics
+writes too as it unwinds, and the value made for it drops where a panic finds the place; a local or a part of one that moved out holds its value again once
+written (`body/reassigned.rs`). A struct whose `Drop` impl has a bound that hands a witness
+keeps its destructor, a closure made where the value is, from the proofs the IR records there,
+that calls the impl's witness (`_destructor`, `drops/kept.rs`); an enum's is refused. A bound
+by `FromStr`, `TryFrom` or `TryInto` hands the drop of the error it gives through its witness
+(`_dropErr`, `_dropError`). What is not generated yet (a trait's method handed a temporary
+with glue, and a closure with glue the standard library would call) is an error at its span.
+A closure that owns a value with
+glue, and a `dyn Fn…`, is the runtime's `Owning`, generic at what it takes and gives
+(`lang/Owning.swift`: Swift does not compile a closure that throws `Panic` held as a value of a
+generic type): its drop drops each capture it still holds, under a flag a move in its body
+clears, and a call that consumes it drops what it still holds once the call ends
+(`body/closures.rs`); a box of, or a reference to, a function coerced to a `dyn Fn…` wraps it in
+one with nothing to drop (`body/coercions.rs`). A type parameter bound by `Fn…` that may need
+drop is an `Owning` too (`generics/callables.rs`), which the callee owns and drops: a call hands
+a closure with glue as itself, and any other, or a borrow of one, as an `Owning` with nothing to
+drop that calls it (`generics/handed.rs`). A closure whose clone copies what it holds is an
+`Owning` too, made by a local function of its captures, which its clone (`OwningClone`) calls
+with their clones and a copy of it with them as they are (`body/closures/remade.rs`); a call
+reads it in its place. An iterator of the standard library's holds one it
+is handed (`Iter.holding`) and drops it after what it adapts, as Rust's adapters do, and a
+consumer or a sort drops it once it ends (`calls/iterators/owning.rs`). Operands evaluated
+before one that leaves early are held in optionals the jump drops (`body/operands.rs`). A value
+the standard library takes as `impl RangeBounds` that is no range of the runtime's is its
+`RangeView`, asked its ends as Rust's are and dropped once they are checked, as `slice::range`
+drops what it takes (`ops/RangeView.swift`). An adapter Rust's `Clone` clones the closure of
+keeps a closure its clone makes again as its `Owning`, so its clone makes the closure again too. A function of the crate's taken as a value is
+the function, a method of a trait the member of the witness its proof selects
+(`calls/functions.rs`), and a constructor a closure that builds the variant (`body/adts.rs`). Every function and closure throws a `Panic`, and integer arithmetic that Rust checks is the runtime's `Integer<T>`.
+An async block or `async fn` is the runtime's `Future.stepping` of its body (`body/suspend.rs`),
+which drops what the block took once the body ends; the body lowers as any does, with a
+`Suspend` where it yields, and is split there into steps (`body/resume/`): each suspension
+stores the closure the next poll runs, what follows a construct that holds one is a local
+function, a loop that holds one runs its iterations without recursing, and a `do` that holds one
+runs its body and its catch as functions every step inside it enters again, so the drop of a
+suspended future (`Panic.droppedFuture`) unwinds through the scopes it stopped in, their
+`catch` handing on a destructor's panic (`Panics.unwound`). The body's locals are the closures'
+captures, and one declared before it is given a value an optional every read unwraps
+(`resume/deferred.rs`), as Swift refuses to capture one not yet given a value. A future of the
+crate's is polled through its `FutureWitness` (`calls/futures.rs`), and a `dyn Future` is the
+runtime's future of what it gives, a box of the crate's future coerced to one boxed again around
+the runtime's `Future.polling` of it (`body/coercions.rs`).
+A numeric type's method is the member of the runtime's `Integer<T>` or `Floating<T>` that Rust's
+name is in camel case (`calls/numbers.rs`), and a float's math that Rust asks the C library for
+is asked of the platform's, through the runtime's `RustFloat` (`num/float/Libm.swift`). A
+`NonZero` is the integer it holds, in both back ends, and its methods the integer's
+(`rydshift_ir`'s `std_item/non_zero.rs`, `calls/non_zero.rs`).
+A span or a point of time is a value of the runtime's (`RustDuration`, `Instant`, `SystemTime`),
+made by its statics and asked by its methods (`calls/time.rs`), and an operator of one is its
+witness's (`witnesses/operators.rs`), a compound assignment what the operator gives, as Rust's
+impls assign it.
+A local is a Swift variable where Rust changes it as itself (`assigned.rs`). A binary's root
+file declares the program's `@main` (`entry.rs`), which runs `main` through the runtime's
+`Process` and ends the process by what it gives, as Rust's `Termination` impls do. An inherent
+impl of a dependency generates only the functions the package reaches of it. Threads are
+Swift's own (`capabilities.rs` expresses `Need::Threads`): `std::thread` is the runtime's
+`Threads`, its handles, scopes and builders (`calls/threads.rs`, `types/threads.rs`), a
+thread's closure, or a scope's, the `Owning` it is where it owns a value with glue, which the
+runtime drops once it returns, and handed the glue of what it gives, which the runtime runs
+where nothing joins it, or its panic's payload, and the `io::Error` a builder's spawn gives
+where the system refuses the thread the runtime's `IoError` of its code, written as Rust's
+`Repr` writes one (`io/IoError.swift`, which holds a simple message too, as
+`available_parallelism` gives one, `thread/Parallelism.swift`), which `thread::spawn` panics
+with as Rust's `expect` does; an atomic of a `bool` or an integer, of 128 bits too, is the
+runtime's `RustAtomic` over the `Synchronization` module's, and a bound by `AtomicPrimitive`
+Swift's requirement that the type is a `RustAtomicValue` (`witnesses/atomics.rs`); once a thread
+has started, every `MutSlice` reads and writes its elements under one lock
+(`slice/SharedElements.swift`), as threads may be lent disjoint parts of one vector and a
+Swift array is not written from two at once; a `thread_local!` is a static of the runtime's
+`LocalKey` over its initializer and, where its value has glue, that glue (`items/constants.rs`):
+each thread drops its values as it exits, the last made first and those a destructor makes too,
+before its join returns, and the thread that ends the process drops its own as the C library's
+`exit` does (`ThreadState` in `thread/RustThread.swift`), a key whose value is dropped giving no
+value from then on; `catch_unwind`, `resume_unwind`, `panic_any` and the panic hook are the
+runtime's (`calls/unwind.rs`), a payload of `panic_any` the `DynAny` of a box that owns the
+value, dropped where Rust drops its `Box<dyn Any + Send>`; a panic reports where Rust does
+(`docs/panic-locations.md`). Code of the main actor's
+starts threads as any code does. Its islands are native (`island/`): rustc compiles the crate for the Mac the program is built on as a static
+library, a library's `<crate>.island.a` beside its root file and a binary's
+`bin/<name>.island.a`, which holds its library's and its dependencies' island functions too;
+generated code calls each export through the C ABI. Each crate whose code calls into an
+island has a C module, `RydshiftIsland_<module>`, in `<crate>.island/` beside its root file
+(`island/header.rs`: a module map, and a header that binds each export's C name to its
+Mach-O symbol), which the file imports. A value that is one value of the machine crosses as
+its C type, and a slice of them or a `&str`, where every value of the function crosses as
+itself, as where its elements start and how many there are: the island borrows them where the
+program holds them, and changes a `&mut [T]`'s in place (`island/binding/slices.rs`, the
+runtime's `Island.lendSlice` and its kin). Anything more crosses through the byte codec
+(`island/binding.rs`, `island/wire.rs`, the codec of each struct and enum that crosses its
+`_islandCodec()`); a type whose values stay in the island is a struct of its `IslandHandle`, whose glue releases it through its drop
+export. A built island is checked by its archive's symbol table (`island/archive.rs`,
+`island/check.rs`), and the conformance check links the archive of each program it compiles
+(`conformance/islands.rs`).
+It reaches Apple's platforms (`host/`): a type of a framework is its path, each file imports the
+frameworks it names, Foundation and `RydshiftApple`, and a framework the build's platform does
+not have is an error where it is named; a call is Swift's own, each operand held in Rust's order
+before it is converted, and each value crosses through `RydshiftApple`'s `Bridge`
+(`host/conversion.rs`); a closure a binding hands the platform is a closure literal of the
+platform's type over the runtime's `Callback`, each call entered through `Boundary`, one called
+only during the call dropped once it ends (`host/callback.rs`). What Swift awaits is the
+runtime's future of it, `RydshiftApple`'s `awaiting` over an async closure that awaits the call
+and converts what it gives, and a Rust future a binding is handed, or a closure it is handed
+gives, is the runtime's future of it, one of the crate's polled through its witness
+(`host/future.rs`). A trait that stands for a protocol
+of Swift's (`adapter = ..`) is a protocol of only what makes an adapter (`_adapt`), and each impl's
+witness has its adapter, an `NSObject` subclass of the main actor's that holds the impl's value,
+drops it in its `isolated deinit`, and has a method for each requirement the impl writes and
+none other, each an entry through `Boundary` (`host/adapter.rs`, `host/requirement.rs`). A trait
+that stands for a protocol a type conforms to itself (`protocol = ..`, SwiftUI's `View`) has no
+protocol of its own: its impl is an extension of the type that conforms (`host/direct.rs`), and a
+bound by it a Swift constraint, handed no witness. What only the platform knows, a struct with
+`opaque = ..`, is `some P`: a local of it is inferred, and one Swift must be told is an error. A
+protocol with builders makes content of Rust's tuples and `()` where it crosses to the platform
+(`host/builder.rs`: `TupleView`, `EmptyView`), as a builder's argument, a closure of what Rust
+made, and as what a requirement gives. An impl of a type of the
+platform's is a namespace of its own
+(`impl_<index>`), which nothing the framework declares can collide with. What runs on the main
+actor is decided per item (`rydshift_ir`'s `host/swift/isolation/`, applied in
+`items/isolated.rs`): an item is the main actor's where it takes or holds a value bound to the
+main thread, calls a binding of the main actor's or one Swift awaits, names such an item or a
+type whose glue runs there, or uses an isolated conformance, and a trait impl's witness
+conforms on the main actor (`@MainActor P`) where a method or a default it takes does, or its
+trait stands for a protocol of Swift's. Everything else runs on any thread, and a thread's
+closure keeps the isolation of the code it is written in, as Rust's `Send` keeps anything bound
+to the main thread out of it. Code of the main actor's makes what a call through a bound it is
+handed gives through the runtime's `Fresh`, as Swift holds what a conformance that may be
+isolated gives apart from the caller's values. A static made by code of the main actor's, and
+`Send` or `Sync` of a value bound to the main thread, are refused. It declares two decisions of
+the program's (`decisions.rs`): `platform`, `macos` (the default), `ios` or `maccatalyst`; and
+`deployment`,
+the oldest version of the platform the program runs on, by default the runtime's baseline
+(`ApplePlatform::baseline`, macOS 15 and iOS 18): a call newer than it runs inside `if
+#available`, which its token proves, and a detection it covers is `Some` without asking
+(`host/call.rs`). A binding the build's
+platform never has is an error where it is called. How it reaches Apple's frameworks, and
+how an app is tested on each platform, is `docs/apple.md`.
+`conformance/` answers the conformance runner: it refuses a Swift older than 6.4, which
+`.swift-version` pins for swiftly, builds the runtime with SwiftPM and finds it where SwiftPM
+says, compiles a build's library as a Swift module with `swiftc -O -wmo`, its entries into one
+program that runs each by name, and each binary into its own, and fails on any warning but
+`unreachable_code`, Swift's report of a branch of the Rust program that its constants make
+dead. A build for iOS or Mac Catalyst is only checked (`conformance/platform.rs`): the
+runtime's modules are built for the platform's target and the library type-checked against
+them.

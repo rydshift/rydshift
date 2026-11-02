@@ -7,7 +7,7 @@ public protocol AddWitness {
     associatedtype Value
     associatedtype Rhs
     associatedtype Output
-    static func add(_ value: Value, _ rhs: Rhs) throws(Panic) -> Output
+    static func add(_ value: Value, _ rhs: Rhs, at location: Location) throws(Panic) -> Output
     static func _dropOutput(_ output: Output) throws(Panic)
 }
 
@@ -16,7 +16,7 @@ public protocol SubWitness {
     associatedtype Value
     associatedtype Rhs
     associatedtype Output
-    static func sub(_ value: Value, _ rhs: Rhs) throws(Panic) -> Output
+    static func sub(_ value: Value, _ rhs: Rhs, at location: Location) throws(Panic) -> Output
     static func _dropOutput(_ output: Output) throws(Panic)
 }
 
@@ -25,7 +25,7 @@ public protocol MulWitness {
     associatedtype Value
     associatedtype Rhs
     associatedtype Output
-    static func mul(_ value: Value, _ rhs: Rhs) throws(Panic) -> Output
+    static func mul(_ value: Value, _ rhs: Rhs, at location: Location) throws(Panic) -> Output
     static func _dropOutput(_ output: Output) throws(Panic)
 }
 
@@ -34,7 +34,7 @@ public protocol DivWitness {
     associatedtype Value
     associatedtype Rhs
     associatedtype Output
-    static func div(_ value: Value, _ rhs: Rhs) throws(Panic) -> Output
+    static func div(_ value: Value, _ rhs: Rhs, at location: Location) throws(Panic) -> Output
     static func _dropOutput(_ output: Output) throws(Panic)
 }
 
@@ -43,7 +43,7 @@ public protocol RemWitness {
     associatedtype Value
     associatedtype Rhs
     associatedtype Output
-    static func rem(_ value: Value, _ rhs: Rhs) throws(Panic) -> Output
+    static func rem(_ value: Value, _ rhs: Rhs, at location: Location) throws(Panic) -> Output
     static func _dropOutput(_ output: Output) throws(Panic)
 }
 
@@ -79,7 +79,7 @@ public protocol ShlWitness {
     associatedtype Value
     associatedtype Rhs
     associatedtype Output
-    static func shl(_ value: Value, _ rhs: Rhs) throws(Panic) -> Output
+    static func shl(_ value: Value, _ rhs: Rhs, at location: Location) throws(Panic) -> Output
     static func _dropOutput(_ output: Output) throws(Panic)
 }
 
@@ -88,7 +88,7 @@ public protocol ShrWitness {
     associatedtype Value
     associatedtype Rhs
     associatedtype Output
-    static func shr(_ value: Value, _ rhs: Rhs) throws(Panic) -> Output
+    static func shr(_ value: Value, _ rhs: Rhs, at location: Location) throws(Panic) -> Output
     static func _dropOutput(_ output: Output) throws(Panic)
 }
 
@@ -96,7 +96,7 @@ public protocol ShrWitness {
 public protocol NegWitness {
     associatedtype Value
     associatedtype Output
-    static func neg(_ value: Value) throws(Panic) -> Output
+    static func neg(_ value: Value, at location: Location) throws(Panic) -> Output
     static func _dropOutput(_ output: Output) throws(Panic)
 }
 

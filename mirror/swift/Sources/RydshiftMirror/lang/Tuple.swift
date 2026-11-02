@@ -22,8 +22,8 @@ extension Tuple1 {
     public enum Clone<Field: CloneWitness>: CloneWitness where Field.Value == T {
         public typealias Value = Tuple1<T>
 
-        public static func clone(_ value: Tuple1<T>) throws(Panic) -> Tuple1<T> {
-            Tuple1(try Field.clone(value._0))
+        public static func clone(_ value: Tuple1<T>, at location: Location) throws(Panic) -> Tuple1<T> {
+            Tuple1(try Field.clone(value._0, at: StdLocations.current.library.tupleCloneField))
         }
     }
 
@@ -35,10 +35,10 @@ extension Tuple1 {
         public typealias Value = Tuple1<T>
         public typealias Other = Tuple1<Field.Other>
 
-        public static func eq(_ value: Tuple1<T>, _ other: Tuple1<Field.Other>) throws(Panic)
+        public static func eq(_ value: Tuple1<T>, _ other: Tuple1<Field.Other>, at location: Location) throws(Panic)
             -> Swift.Bool
         {
-            try Field.eq(value._0, other._0)
+            try Field.eq(value._0, other._0, at: StdLocations.current.library.tupleEqField)
         }
 
         public static func ne(_ value: Tuple1<T>, _ other: Tuple1<Field.Other>) throws(Panic)

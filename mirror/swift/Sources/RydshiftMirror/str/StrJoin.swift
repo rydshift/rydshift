@@ -33,8 +33,12 @@ extension Str {
         for part in parts where !overflowed {
             (reserved, overflowed) = reserved.addingReportingOverflow(Swift.UInt(part.count))
         }
-        if overflowed { try Panics.raise("attempt to join into collection with len > usize::MAX") }
-        guard reserved <= Swift.UInt(Swift.Int.max) else { try Panics.raise("capacity overflow") }
+        if overflowed {
+            fatalError("rydshift: the byte lengths of live strings overflow usize")
+        }
+        guard reserved <= Swift.UInt(Swift.Int.max) else {
+            try Panics.raise("capacity overflow", at: StdLocations.current.collections.capacityOverflow)
+        }
         var bytes: [UInt8] = []
         bytes.reserveCapacity(Swift.Int(reserved))
         bytes.append(contentsOf: first)

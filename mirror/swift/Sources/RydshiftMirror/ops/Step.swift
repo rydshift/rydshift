@@ -34,6 +34,10 @@ public enum OverflowChecks: Sendable {
 }
 
 extension RustStep where Self: FixedWidthInteger {
+    public static func forward(_ start: Self, _ count: Swift.UInt, _ checks: OverflowChecks) throws(Panic) -> Self {
+        try forward(start, count, checks, at: StdLocations.current.iterators.stepForward)
+    }
+
     @inlinable
     public static func stepsBetween(_ start: Self, _ end: Self) -> Swift.UInt? {
         // In two's complement the difference of the bits is the distance, which is below 2^bits.
@@ -88,9 +92,9 @@ extension RustStep where Self: FixedWidthInteger {
     }
 
     /// `start.wrapping_add(n as Self)`, after `Self::MAX + 1` where it overflows.
-    public static func forward(_ start: Self, _ count: Swift.UInt, _ checks: OverflowChecks) throws(Panic) -> Self {
+    public static func forward(_ start: Self, _ count: Swift.UInt, _ checks: OverflowChecks, at location: Location) throws(Panic) -> Self {
         if checks == .checked && forwardChecked(start, count) == nil {
-            try Panics.raise("attempt to add with overflow")
+            try Panics.raise("attempt to add with overflow", at: location)
         }
         return start &+ Self(truncatingIfNeeded: count)
     }
@@ -112,6 +116,12 @@ extension UInt: RustStep {}
 /// `Step` of `char`, Rust's: the surrogates, which are no `char`, are stepped over, and a step
 /// past `char::MAX` stops there.
 extension Unicode.Scalar: RustStep {
+    public static func forward(
+        _ start: Unicode.Scalar, _ count: Swift.UInt, _ checks: OverflowChecks
+    ) throws(Panic) -> Unicode.Scalar {
+        try forward(start, count, checks, at: StdLocations.current.iterators.stepForward)
+    }
+
     /// The first surrogate, and how many there are.
     static let surrogates: (start: UInt32, count: UInt32) = (0xD800, 0x800)
 
@@ -173,11 +183,11 @@ extension Unicode.Scalar: RustStep {
     public static var rangeAccess: Access { .sequential }
 
     /// `Step::forward`'s default, which panics past `char::MAX` whatever the program checks.
-    public static func forward(_ start: Unicode.Scalar, _ count: Swift.UInt, _ checks: OverflowChecks) throws(Panic)
+    public static func forward(_ start: Unicode.Scalar, _ count: Swift.UInt, _ checks: OverflowChecks, at location: Location) throws(Panic)
         -> Unicode.Scalar
     {
         guard let reached = forwardChecked(start, count) else {
-            try Panics.raise("overflow in `Step::forward`")
+            try Panics.raise("overflow in `Step::forward`", at: location)
         }
         return reached
     }

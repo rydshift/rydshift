@@ -199,9 +199,9 @@ impl<'ir> Lowering<'ir, '_> {
                     Overflow::Wrapping | Overflow::Unchecked => true,
                 };
                 let operation = match (sum, wraps) {
-                    (true, false) => "add",
+                    (true, false) => "sumAdd",
                     (true, true) => "wrappingAdd",
-                    (false, false) => "mul",
+                    (false, false) => "productMul",
                     (false, true) => "wrappingMul",
                 };
                 let identity = SwiftExpression::Typed {

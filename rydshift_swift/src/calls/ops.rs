@@ -11,7 +11,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
-use crate::body::operators::{assign_method, by_witness, operator_method};
+use crate::body::operators::{BinaryOperation, assign_method, by_witness, operator_method};
 use crate::items::DISCRIMINANT;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::timed;
@@ -44,6 +44,7 @@ impl<'ir> Lowering<'ir, '_> {
         op: BinaryOp,
         proof: &'ir Proof,
         arguments: &'ir [Expression],
+        caller: Option<rydshift_ir::symbol::CallerLocation>,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
@@ -52,7 +53,14 @@ impl<'ir> Lowering<'ir, '_> {
                 .error(span, "rydshift: an operator with other than two operands");
             return None;
         };
-        self.binary(op, lhs, rhs, Some(proof), span, out)
+        let operation = BinaryOperation {
+            op,
+            lhs,
+            rhs,
+            proof: Some(proof),
+            caller,
+        };
+        self.binary(operation, span, out)
     }
 
     pub(crate) fn ops_call(
@@ -66,7 +74,7 @@ impl<'ir> Lowering<'ir, '_> {
         match function {
             OpsFunction::Binary(op) => {
                 let proof = self.operator_proof(call, operator_trait(op), span)?;
-                self.operator_by(op, proof, arguments, span, out)
+                self.operator_by(op, proof, arguments, call.caller, span, out)
             }
             // `AddAssign::add_assign(&mut place, value)` of a primitive is `place += value`.
             OpsFunction::Assign(op) => {
@@ -88,7 +96,7 @@ impl<'ir> Lowering<'ir, '_> {
                     );
                 };
                 if timed(&place.ty) {
-                    self.assign_operated(op, place, value, span, out)?;
+                    self.assign_operated(op, place, value, call.caller, span, out)?;
                     return Some(SwiftExpression::Tuple(Vec::new()));
                 }
                 let proof = self.operator_proof(call, StdTrait::Assign(op), span)?;
@@ -98,12 +106,18 @@ impl<'ir> Lowering<'ir, '_> {
                     // The impl's method is handed the place borrowed, then the value.
                     let witness = self.witness(proof, span)?;
                     let values = self.operands(arguments.iter(), out)?;
-                    out.push(Statement::Expression(
-                        witness.member(&assign_method(op)).call(values).tried(),
-                    ));
+                    let called = witness.member(&assign_method(op)).call(values).tried();
+                    let called = match call.caller {
+                        Some(caller) => self.hand_runtime_caller(called, caller, span)?,
+                        None => called,
+                    };
+                    out.push(Statement::Expression(called));
                     return Some(SwiftExpression::Tuple(Vec::new()));
                 }
-                self.compound_assign(op, place, value, span, out)?;
+                if string {
+                    self.caller_consumed |= call.caller.is_some();
+                }
+                self.compound_assign(op, place, value, call.caller, span, out)?;
                 Some(SwiftExpression::Tuple(Vec::new()))
             }
             OpsFunction::Unary(op) => {
@@ -115,7 +129,7 @@ impl<'ir> Lowering<'ir, '_> {
                     );
                     return None;
                 };
-                self.unary_by(op, operand, proof, span, out)
+                self.unary_by(op, operand, proof, call.caller, span, out)
             }
             OpsFunction::Index
             | OpsFunction::IndexMut
@@ -134,6 +148,7 @@ impl<'ir> Lowering<'ir, '_> {
         op: BinaryOp,
         place: &'ir Expression,
         value: &'ir Expression,
+        caller: Option<rydshift_ir::symbol::CallerLocation>,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<()> {
@@ -146,6 +161,10 @@ impl<'ir> Lowering<'ir, '_> {
             .member(operator_method(op))
             .call(vec![target.clone(), operand])
             .tried();
+        let operated = match caller {
+            Some(caller) => self.hand_runtime_caller(operated, caller, span)?,
+            None => operated,
+        };
         out.push(Statement::Assign {
             target,
             value: operated,
@@ -164,7 +183,7 @@ impl<'ir> Lowering<'ir, '_> {
         match Comparison::of(function) {
             Comparison::Operator(op) => {
                 let proof = self.operator_proof(call, operator_trait(op), span)?;
-                self.operator_by(op, proof, arguments, span, out)
+                self.operator_by(op, proof, arguments, call.caller, span, out)
             }
             Comparison::Witness(method, trait_id) => {
                 let proof = self.operator_proof(call, trait_id, span)?;

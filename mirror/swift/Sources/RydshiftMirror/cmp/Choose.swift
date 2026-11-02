@@ -18,7 +18,8 @@ public enum Cmp {
         _ first: T, _ second: T, _ key: (T) throws(Panic) -> K, _ ordering: Ordered.Type
     ) throws(Panic) -> T where Ordered.Value == K, Ordered.Other == K {
         let later = try key(second)
-        return try Ordered.lt(later, try key(first)) ? first : second
+        return try Ordered.lt(
+            later, try key(first), at: StdLocations.current.library.maxByKeyCompare) ? first : second
     }
 
     /// `if f(&v2) < f(&v1) { v2 } else { v1 }`.
@@ -26,7 +27,8 @@ public enum Cmp {
         _ first: T, _ second: T, _ key: (T) throws(Panic) -> K, _ ordering: Ordered.Type
     ) throws(Panic) -> T where Ordered.Value == K, Ordered.Other == K {
         let later = try key(second)
-        return try Ordered.lt(later, try key(first)) ? second : first
+        return try Ordered.lt(
+            later, try key(first), at: StdLocations.current.library.minByKeyCompare) ? second : first
     }
 }
 
@@ -72,7 +74,8 @@ extension Cmp {
     ) throws(Panic) -> T where Ordered.Value == K, Ordered.Other == K {
         try chosen(first, second, dropValue) { () throws(Panic) in
             let later = try key(second)
-            return try Ordered.lt(later, try key(first))
+            return try Ordered.lt(
+                later, try key(first), at: StdLocations.current.library.maxByKeyCompare)
         }
     }
 
@@ -82,7 +85,8 @@ extension Cmp {
     ) throws(Panic) -> T where Ordered.Value == K, Ordered.Other == K {
         try chosen(first, second, dropValue) { () throws(Panic) in
             let later = try key(second)
-            return try !Ordered.lt(later, try key(first))
+            return try !Ordered.lt(
+                later, try key(first), at: StdLocations.current.library.minByKeyCompare)
         }
     }
 }
@@ -91,12 +95,22 @@ extension Cmp {
 /// given back is dropped once the choice is made, the last parameter first, and every value as a
 /// comparison panics, as Rust drops its parameters in reverse.
 extension OrdWitness {
+    public static func clampDropping<Glue: DropGlue>(
+        _ value: Value, _ low: Value, _ high: Value, _ dropValue: Glue.Type,
+        at location: Location
+    ) throws(Panic) -> Value where Glue.Value == Value {
+        try defaultClampDropping(
+            value, low, high, dropValue, at: StdLocations.current.library.ordClampDefault)
+    }
+
     public static func maxDropping<Glue: DropGlue>(
         _ value: Value, _ other: Value, _ dropValue: Glue.Type
     ) throws(Panic) -> Value where Glue.Value == Value {
         try Cmp.chosen(value, other, { (dropped: Value) throws(Panic) in
             try dropValue.drop(dropped)
-        }) { () throws(Panic) in try Comparing.lt(other, value) }
+        }) { () throws(Panic) in
+            try Comparing.lt(other, value, at: StdLocations.current.library.ordMaxCompare)
+        }
     }
 
     public static func minDropping<Glue: DropGlue>(
@@ -104,23 +118,28 @@ extension OrdWitness {
     ) throws(Panic) -> Value where Glue.Value == Value {
         try Cmp.chosen(value, other, { (dropped: Value) throws(Panic) in
             try dropValue.drop(dropped)
-        }) { () throws(Panic) in try !Comparing.lt(other, value) }
+        }) { () throws(Panic) in
+            try !Comparing.lt(other, value, at: StdLocations.current.library.ordMinCompare)
+        }
     }
 
     /// `assert!(min <= max)`, then `self < min` and `self > max`.
-    public static func clampDropping<Glue: DropGlue>(
-        _ value: Value, _ low: Value, _ high: Value, _ dropValue: Glue.Type
+    static func defaultClampDropping<Glue: DropGlue>(
+        _ value: Value, _ low: Value, _ high: Value, _ dropValue: Glue.Type,
+        at location: Location
     ) throws(Panic) -> Value where Glue.Value == Value {
         let dropping = { (dropped: Value) throws(Panic) in try dropValue.drop(dropped) }
         let below: Swift.Bool
         let above: Swift.Bool
         do {
-            if !(try Comparing.le(low, high)) { try Panics.raise("assertion failed: min <= max") }
-            below = try Comparing.lt(value, low)
+            if !(try Comparing.le(low, high, at: StdLocations.current.library.ordClampBounds)) {
+                try Panics.raise("assertion failed: min <= max", at: location)
+            }
+            below = try Comparing.lt(value, low, at: StdLocations.current.library.ordClampBelow)
             if below {
                 above = false
             } else {
-                above = try Comparing.gt(value, high)
+                above = try Comparing.gt(value, high, at: StdLocations.current.library.ordClampAbove)
             }
         } catch let panic {
             Panics.unwinding(panic) { () throws(Panic) in
@@ -139,4 +158,23 @@ extension OrdWitness {
         try Panics.dropAll([high, low], dropping)
         return value
     }
+}
+
+/// What a primitive's own `clamp` panics with where its bounds are reversed:
+/// `min > max. min = {min:?}, max = {max:?}`.
+func boundsReversed<Shown: DebugWitness>(
+    _ low: Shown.Value, _ high: Shown.Value, _ shown: Shown.Type
+) -> Arguments {
+    let placeholder = { (argument: Int) in
+        Piece.placeholder(
+            Placeholder(
+                argument: argument, fill: " ", align: nil, signPlus: false, signMinus: false,
+                alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))
+    }
+    return Arguments(
+        [.literal("min > max. min = "), placeholder(0), .literal(", max = "), placeholder(1)],
+        [
+            Argument { (formatter: Formatter) throws(Panic) in try Shown.fmt(low, formatter) },
+            Argument { (formatter: Formatter) throws(Panic) in try Shown.fmt(high, formatter) },
+        ])
 }

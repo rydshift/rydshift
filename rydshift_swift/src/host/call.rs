@@ -6,20 +6,23 @@ use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::host::swift::{
     Access, Completion, Conversion, Detection, Operand, Since, SwiftCall, SwiftOperation,
 };
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::types::Type;
 
 use super::APPLE;
+use super::conversion::Handing;
 use super::future::PolledBy;
 use crate::body::Lowering;
 use crate::swift::{Argument, Cast, Expression as SwiftExpression, Statement, Type as SwiftType};
 
 impl<'ir> Lowering<'ir, '_> {
-    /// The call `call` makes over `arguments`, which gives `expression`'s value.
+    /// The call `call` makes over `arguments`, which gives `expression`'s value. A value the
+    /// platform cannot hold panics at `caller`, the call's location.
     pub(crate) fn swift_host_call(
         &mut self,
         call: &'ir SwiftCall,
         proofs: &'ir [Proof],
+        caller: Option<CallerLocation>,
         arguments: &'ir [Expression],
         expression: &'ir Expression,
         out: &mut Vec<Statement>,
@@ -40,6 +43,14 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         }
+        let Some(caller) = caller else {
+            self.module.error(
+                span,
+                "rydshift: a binding's call without its caller location",
+            );
+            return None;
+        };
+        let location = self.caller_location(caller, span)?;
         let values = self.operands(arguments.iter(), out)?;
         // Every operand is held before any is converted, so a conversion that panics does so
         // once all of them are evaluated, as Rust evaluates them before the binding runs.
@@ -78,7 +89,13 @@ impl<'ir> Lowering<'ir, '_> {
                 Operand::Token => {}
                 Operand::Conformer => conformer = Some(value),
                 Operand::Receiver(conversion) => {
-                    let value = self.platform_value(conversion, value, &argument.ty, span)?;
+                    let value = self.platform_value(
+                        conversion,
+                        value,
+                        &argument.ty,
+                        Handing::Call(&location),
+                        span,
+                    )?;
                     // A structure written through `&mut` is the place the reference reaches.
                     receiver = Some(match &argument.ty {
                         Type::Reference { mutable: true, .. } => value.member("value"),
@@ -138,7 +155,13 @@ impl<'ir> Lowering<'ir, '_> {
                     });
                 }
                 Operand::Argument { label, conversion } => {
-                    let value = self.platform_value(conversion, value, &argument.ty, span)?;
+                    let value = self.platform_value(
+                        conversion,
+                        value,
+                        &argument.ty,
+                        Handing::Call(&location),
+                        span,
+                    )?;
                     let value = if self.settled(&value) {
                         value
                     } else {

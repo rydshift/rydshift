@@ -8,6 +8,7 @@ use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, TSType};
 use rydshift_ir::expression::{Expression, Literal};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::non_zero::{NonZeroFunction, held_integer, integer_of};
+use rydshift_ir::std_item::num::{NumMethod, Numeric};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
@@ -91,6 +92,34 @@ impl<'a> TsCodegen<'_, 'a> {
             },
             NonZeroFunction::DivCeil(int) => match values.next() {
                 Some(rhs) => self.non_zero_div_ceil(int, value, rhs),
+                None => self.rejected(
+                    span,
+                    "rydshift: a function of `NonZero` without its integer",
+                ),
+            },
+            // The integer's logarithm, of a value that is never zero.
+            NonZeroFunction::Ilog2(int) => self.js.call(
+                self.numeric_member(Numeric::Int(int), NumMethod::Ilog2, span),
+                [value],
+            ),
+            NonZeroFunction::Ilog10(int) => self.js.call(
+                self.numeric_member(Numeric::Int(int), NumMethod::Ilog10, span),
+                [value],
+            ),
+            // The integers' division, whose divisor is never zero.
+            NonZeroFunction::Quotient(int) => match values.next() {
+                Some(rhs) => self
+                    .js
+                    .call(self.held_method(int, IntMethod::Div), [value, rhs]),
+                None => self.rejected(
+                    span,
+                    "rydshift: a function of `NonZero` without its integer",
+                ),
+            },
+            NonZeroFunction::Remainder(int) => match values.next() {
+                Some(rhs) => self
+                    .js
+                    .call(self.held_method(int, IntMethod::Rem), [value, rhs]),
                 None => self.rejected(
                     span,
                     "rydshift: a function of `NonZero` without its integer",

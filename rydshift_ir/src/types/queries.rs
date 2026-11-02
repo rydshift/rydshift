@@ -1,172 +1,10 @@
-//! Resolved types.
-//!
-//! Parameters retain their declaration identity. An associated-type projection owns its complete
-//! trait reference and associated-item identity, so a back end never normalizes it or guesses an
-//! associated type from the receiver's concrete shape.
+//! What a type is made of and what holds it: its parameters, its iterator's item, the values it
+//! holds that a back end treats apart.
 
-use super::call::TraitId;
-use super::generics::{GenericParamId, TraitRef};
-use super::host::HostType;
-use super::std_item::{StdTrait, StdType};
-use super::symbol::SymbolId;
+use crate::generics::GenericParamId;
+use crate::std_item::StdType;
 
-#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum IntType {
-    I8,
-    I16,
-    I32,
-    I64,
-    I128,
-    Isize,
-    U8,
-    U16,
-    U32,
-    U64,
-    U128,
-    Usize,
-}
-
-impl IntType {
-    /// Whether the type holds negative values.
-    pub const fn is_signed(self) -> bool {
-        match self {
-            Self::I8 | Self::I16 | Self::I32 | Self::I64 | Self::I128 | Self::Isize => true,
-            Self::U8 | Self::U16 | Self::U32 | Self::U64 | Self::U128 | Self::Usize => false,
-        }
-    }
-}
-
-#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum FloatType {
-    F32,
-    F64,
-}
-
-impl FloatType {
-    /// The type as Rust writes it.
-    pub const fn name(self) -> &'static str {
-        match self {
-            Self::F32 => "f32",
-            Self::F64 => "f64",
-        }
-    }
-}
-
-#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
-pub enum ArrayLength {
-    Constant(u64),
-    Parameter(GenericParamId),
-}
-
-/// The type of a value. Lifetimes are checked by rustc and are not part of it.
-#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
-pub enum Type {
-    Unit,
-    Never,
-    Bool,
-    Char,
-    /// The unsized `str`; it appears behind a reference.
-    Str,
-    Int(IntType),
-    Float(FloatType),
-    Parameter(GenericParamId),
-    Projection {
-        trait_ref: Box<TraitRef>,
-        associated: AssociatedTypeId,
-    },
-    Reference {
-        mutable: bool,
-        pointee: Box<Type>,
-    },
-    Tuple(Vec<Type>),
-    Array {
-        element: Box<Type>,
-        length: ArrayLength,
-    },
-    Slice(Box<Type>),
-    Function {
-        params: Vec<Type>,
-        output: Box<Type>,
-        captures: Captures,
-        cloning: Cloning,
-    },
-    /// A dynamically dispatched value.
-    TraitObject(TraitObject),
-    /// An algebraic data type declared by this crate, with its type arguments.
-    Adt(SymbolId, Vec<Type>),
-    /// A type of the standard library, with its type arguments.
-    Std(StdType, Vec<Type>),
-    /// A type a platform provides: boxed, since few types are one and what it says of the
-    /// platform's is larger than any other type.
-    Host(Box<HostType>),
-}
-
-#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
-pub enum AssociatedTypeId {
-    User(SymbolId),
-    Std(StdAssociatedType),
-}
-
-/// `dyn Trait<Associated = Type>`: the principal trait of a trait object's vtable, and the
-/// associated types the trait object fixes.
-#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
-pub struct TraitObject {
-    pub trait_id: TraitId,
-    pub associated: Vec<(AssociatedTypeId, Type)>,
-}
-
-impl TraitObject {
-    /// What an object of an iterator trait yields: its `Item`. `None` for an object of any
-    /// other trait.
-    pub fn iterator_item(&self) -> Option<&Type> {
-        if !matches!(
-            self.trait_id,
-            TraitId::Std(
-                StdTrait::Iterator | StdTrait::DoubleEndedIterator | StdTrait::ExactSizeIterator
-            )
-        ) {
-            return None;
-        }
-        self.associated
-            .iter()
-            .find(|(id, _)| *id == AssociatedTypeId::Std(StdAssociatedType::Item))
-            .map(|(_, item)| item)
-    }
-}
-
-/// How a clone of a callable value is made.
-#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum Cloning {
-    /// It holds nothing a clone copies: a function, a closure that borrows, or one that holds
-    /// only `Copy` values it never changes. A clone is the value.
-    Shares,
-    /// A closure that holds values a clone copies: a clone is made again from clones of them.
-    Remakes,
-}
-
-/// What a callable value owns, and so drops when it is dropped.
-#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
-pub enum Captures {
-    /// A function, or a closure that owns nothing with a destructor.
-    None,
-    /// A closure that owns the values it captured by move: their types.
-    Owned(Vec<Type>),
-    /// `dyn Fn…`: what it owns is known only to the closure behind it.
-    Unknown,
-}
-
-#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum StdAssociatedType {
-    Err,
-    Error,
-    /// `BuildHasher::Hasher`: the hasher a state makes.
-    Hasher,
-    IntoIter,
-    Item,
-    Output,
-    Owned,
-    Target,
-}
+use super::{Captures, Type};
 
 impl Type {
     /// The type parameters the type mentions, in the order it mentions them, after `found`.
@@ -429,33 +267,78 @@ impl Type {
             | Type::Parameter(_) => false,
         }
     }
-}
 
-impl StdAssociatedType {
-    pub fn parse(name: &str) -> Option<Self> {
-        match name {
-            "Err" => Some(Self::Err),
-            "Error" => Some(Self::Error),
-            "Hasher" => Some(Self::Hasher),
-            "IntoIter" => Some(Self::IntoIter),
-            "Item" => Some(Self::Item),
-            "Output" => Some(Self::Output),
-            "Owned" => Some(Self::Owned),
-            "Target" => Some(Self::Target),
-            _ => None,
+    /// Whether a poll of a future of this type reaches the future it forwards to through
+    /// `Pin<P>`'s impl of `Future`, which polls what it pins from a line of the library's. The
+    /// impls of `&mut F` and `Box<F>` need `F: Unpin`, which no async body is, so only a pin
+    /// polls one: a body that tracks its caller reports that line.
+    pub fn polled_through_pin(&self) -> bool {
+        match self {
+            Type::Std(StdType::Pin, _) => true,
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } => pointee.polled_through_pin(),
+            Type::Std(StdType::Box, held) => held.first().is_some_and(Type::polled_through_pin),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Host(_) => false,
         }
     }
 
-    pub fn as_str(self) -> &'static str {
+    /// Whether it holds a `#[track_caller]` closure, anywhere in it.
+    pub fn contains_tracked_closure(&self) -> bool {
         match self {
-            Self::Err => "Err",
-            Self::Error => "Error",
-            Self::Hasher => "Hasher",
-            Self::IntoIter => "IntoIter",
-            Self::Item => "Item",
-            Self::Output => "Output",
-            Self::Owned => "Owned",
-            Self::Target => "Target",
+            Type::Function {
+                params,
+                output,
+                caller,
+                ..
+            } => {
+                caller.tracks()
+                    || params.iter().any(Type::contains_tracked_closure)
+                    || output.contains_tracked_closure()
+            }
+            Type::Projection { trait_ref, .. } => {
+                trait_ref.self_ty.contains_tracked_closure()
+                    || trait_ref
+                        .arguments
+                        .iter()
+                        .any(Type::contains_tracked_closure)
+            }
+            Type::Reference { pointee, .. } | Type::Slice(pointee) => {
+                pointee.contains_tracked_closure()
+            }
+            Type::Tuple(fields) => fields.iter().any(Type::contains_tracked_closure),
+            Type::Array { element, .. } => element.contains_tracked_closure(),
+            Type::Adt(_, arguments) | Type::Std(_, arguments) => {
+                arguments.iter().any(Type::contains_tracked_closure)
+            }
+            Type::Host(host) => host.arguments().iter().any(Type::contains_tracked_closure),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::TraitObject(_)
+            | Type::Parameter(_) => false,
         }
     }
 }

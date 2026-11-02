@@ -16,7 +16,7 @@ private final class EntryLog {
     }
 }
 
-@Test func anOccupiedHashEntryReadsReplacesAndRemovesItsPair() throws {
+@Test(.stdLocations) func anOccupiedHashEntryReadsReplacesAndRemovesItsPair() throws {
     let log = EntryLog()
     let map: HashMap<UInt32, Int32, RandomState> = try .new(Integer<UInt32>.Hash.self, Primitive<UInt32>.self, 8, .wide)
     _ = try map.insert(1, 10, log.entries)
@@ -35,7 +35,7 @@ private final class EntryLog {
     #expect(log.dropped.count == 2)
 }
 
-@Test func aVacantHashEntryInsertsAnEntryItThenHolds() throws {
+@Test(.stdLocations) func aVacantHashEntryInsertsAnEntryItThenHolds() throws {
     let log = EntryLog()
     let map: HashMap<UInt32, Int32, RandomState> = try .new(Integer<UInt32>.Hash.self, Primitive<UInt32>.self, 8, .wide)
     let vacant = try map.entry(2, log.entries)
@@ -52,7 +52,7 @@ private final class EntryLog {
     #expect(log.dropped == ["value 30"])
 }
 
-@Test func aTreeEntryOfEitherVariantIsTheEntryItself() throws {
+@Test(.stdLocations) func aTreeEntryOfEitherVariantIsTheEntryItself() throws {
     let log = EntryLog()
     let map = BTreeMap<UInt32, Int32>.new(Ordered<UInt32>.self, log.entries)
     _ = try map.insert(1, 10)
@@ -75,7 +75,7 @@ private final class EntryLog {
     #expect(map.isEmpty)
 }
 
-@Test func aPollOfAResultGivesWhatItHoldsOrTheErrorTried() {
+@Test(.stdLocations) func aPollOfAResultGivesWhatItHoldsOrTheErrorTried() {
     let failed: Poll<RustResult<UInt8, Int32>> = .ready(.err(4))
     #expect(failed.readyError() == 4)
     let ready: Poll<RustResult<UInt8, Int32>> = .ready(.ok(7))

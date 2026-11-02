@@ -2,6 +2,7 @@
 
 mod accumulation;
 mod arguments;
+mod caller;
 mod cells;
 mod collection;
 mod held_objects;
@@ -20,7 +21,6 @@ mod threads;
 mod values;
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::middle::codegen_fn_attrs::CodegenFnAttrFlags;
 use rustc_middle::thir::{ExprId, ExprKind};
 use rustc_middle::ty::{
     GenericArgsRef, Instance, InstanceKind, TraitRef as RustTraitRef, Ty, TyKind,
@@ -52,6 +52,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     callee: Box::new(self.expr(fun)),
                     arguments: args.iter().map(|argument| self.expr(*argument)).collect(),
                     receiver: CallReceiver::Borrowed,
+                    caller: None,
                 },
                 ty: self.ty(thir[id].ty, span),
                 span: self.resolver.span(span),
@@ -84,10 +85,16 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         operands: CallOperands<'_>,
     ) -> Expression {
         let span = site.span;
-        let caller = self.call_caller(def_id, generic_args, site.fn_span);
+        if let CallOperands::Thir(args) = &operands {
+            self.note_called_through(def_id, args);
+        }
         let external_path =
             (!self.resolver.is_user(def_id)).then(|| std_key(self.resolver.tcx, def_id));
         let resolved_trait_method = self.resolved_trait_method(def_id, generic_args);
+        let caller = match resolved_trait_method {
+            Some((_, target, selected)) => self.call_caller(target, selected, site.fn_span),
+            None => self.call_caller(def_id, generic_args, site.fn_span),
+        };
         // A host binding is the operation on the platform, whether it is called by its name or
         // as the method of an impl a trait call selects.
         let (callee, callee_args) = match &resolved_trait_method {
@@ -330,46 +337,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         self.resolver.crossing_integers(expression, def_id)
     }
 
-    pub(in crate::resolve) fn call_caller(
-        &self,
-        def_id: DefId,
-        generic_args: GenericArgsRef<'tcx>,
-        span: Span,
-    ) -> Option<rydshift_ir::symbol::CallerLocation> {
-        self.requires_caller(def_id, generic_args)
-            .then(|| self.caller(span))
-    }
-
-    pub(in crate::resolve) fn reified_caller(
-        &self,
-        def_id: DefId,
-        generic_args: GenericArgsRef<'tcx>,
-    ) -> Option<rydshift_ir::symbol::CallerLocation> {
-        self.requires_caller(def_id, generic_args).then(|| {
-            rydshift_ir::symbol::CallerLocation::At(
-                self.resolver
-                    .caller_location(self.resolver.tcx.def_span(def_id)),
-            )
-        })
-    }
-
-    fn requires_caller(&self, def_id: DefId, generic_args: GenericArgsRef<'tcx>) -> bool {
-        let instance =
-            Instance::try_resolve(self.resolver.tcx, self.typing_env, def_id, generic_args)
-                .ok()
-                .flatten();
-        instance.map_or_else(
-            || {
-                self.resolver
-                    .tcx
-                    .codegen_fn_attrs(def_id)
-                    .flags
-                    .contains(CodegenFnAttrFlags::TRACK_CALLER)
-            },
-            |instance| instance.def.requires_caller_location(self.resolver.tcx),
-        )
-    }
-
     /// Resolves static dispatch through a trait to the selected local impl method.
     fn resolved_trait_method(
         &self,
@@ -448,18 +415,26 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let ExprKind::Tuple { fields } = &self.thir[tuple].kind else {
             return self.unresolved(id, "a closure call with a dynamic argument tuple");
         };
+        // A `#[track_caller]` closure is handed where it is called.
+        let caller = match self.thir[*callee].ty.peel_refs().kind() {
+            TyKind::Closure(definition, _) if self.resolver.tracks(*definition) => {
+                Some(self.caller(span))
+            }
+            _ => None,
+        };
         Expression {
             kind: ExpressionKind::CallValue {
                 callee: Box::new(self.expr(*callee)),
                 arguments: fields.iter().map(|field| self.expr(*field)).collect(),
                 receiver,
+                caller,
             },
             ty: self.ty(self.thir[id].ty, span),
             span: self.resolver.span(span),
         }
     }
 
-    fn strip_scopes(&self, mut id: ExprId) -> ExprId {
+    pub(in crate::resolve) fn strip_scopes(&self, mut id: ExprId) -> ExprId {
         while let ExprKind::Scope { value, .. } = &self.thir[id].kind {
             id = *value;
         }

@@ -55,37 +55,37 @@ private enum BelowGlue: DropGlue {
 @Suite(.serialized) struct DefaultChoices {
     init() { ChoiceGlue.dropped = [] }
 
-    @Test func theDefaultChoiceDropsWhatItDoesNotGiveBack() throws {
+    @Test(.stdLocations) func theDefaultChoiceDropsWhatItDoesNotGiveBack() throws {
         #expect(try DefaultChoice.maxDropping(3, 5, ChoiceGlue.self) == 5)
         #expect(try DefaultChoice.minDropping(3, 5, ChoiceGlue.self) == 3)
         #expect(ChoiceGlue.dropped == [3, 5])
     }
 
-    @Test func theDefaultClampDropsTheLastParameterFirst() throws {
-        #expect(try DefaultChoice.clampDropping(9, 1, 4, ChoiceGlue.self) == 4)
+    @Test(.stdLocations) func theDefaultClampDropsTheLastParameterFirst() throws {
+        #expect(try DefaultChoice.clampDropping(9, 1, 4, ChoiceGlue.self, at: testPanicLocation) == 4)
         #expect(ChoiceGlue.dropped == [1, 9])
         ChoiceGlue.dropped = []
-        #expect(try DefaultChoice.clampDropping(0, 1, 4, ChoiceGlue.self) == 1)
+        #expect(try DefaultChoice.clampDropping(0, 1, 4, ChoiceGlue.self, at: testPanicLocation) == 1)
         #expect(ChoiceGlue.dropped == [4, 0])
         ChoiceGlue.dropped = []
-        #expect(try DefaultChoice.clampDropping(2, 1, 4, ChoiceGlue.self) == 2)
+        #expect(try DefaultChoice.clampDropping(2, 1, 4, ChoiceGlue.self, at: testPanicLocation) == 2)
         #expect(ChoiceGlue.dropped == [4, 1])
     }
 
-    @Test func aClampOfUnorderedBoundsDropsEveryValueAsItPanics() throws {
+    @Test(.stdLocations) func aClampOfUnorderedBoundsDropsEveryValueAsItPanics() throws {
         let message = panicked { () throws(Panic) -> Int32 in
-            try DefaultChoice.clampDropping(2, 5, 1, ChoiceGlue.self)
+            try DefaultChoice.clampDropping(2, 5, 1, ChoiceGlue.self, at: testPanicLocation)
         }
         #expect(message == "assertion failed: min <= max")
         #expect(ChoiceGlue.dropped == [1, 5, 2])
     }
 }
 
-@Test func aConstantAsATypeGivesItsValue() {
+@Test(.stdLocations) func aConstantAsATypeGivesItsValue() {
     #expect(given(Seven.self) == 7)
 }
 
-@Test func anIterableDropsWhatItsIntoIterMadeByItsGlue() throws {
+@Test(.stdLocations) func anIterableDropsWhatItsIntoIterMadeByItsGlue() throws {
     BelowGlue.left = []
     var iterator = try GluedIterable<Below, BelowGlue>.intoIter(3)
     let place = MutRef(get: { iterator }, set: { (written: Int32) in iterator = written })

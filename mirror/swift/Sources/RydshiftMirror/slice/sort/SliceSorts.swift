@@ -49,7 +49,10 @@ extension Sorts {
     public static func selectNthUnstable<T, Ordered: PartialOrdWitness>(
         _ values: MutSlice<T>, _ index: Swift.UInt, _ ordering: Ordered.Type, _ layout: SortLayout
     ) throws(Panic) -> (MutSlice<T>, MutRef<T>, MutSlice<T>) where Ordered.Value == T, Ordered.Other == T {
-        try selected(values, index, ordered(ordering), layout)
+        try selected(
+            values, index,
+            ordered(ordering, at: StdLocations.current.slices.sliceSelectNthUnstableCompare),
+            layout)
     }
 
     /// `select_nth_unstable_by`: by the closure giving `Less`.
@@ -67,7 +70,12 @@ extension Sorts {
         _ values: MutSlice<T>, _ index: Swift.UInt, _ key: @escaping (T) throws(Panic) -> K,
         _ ordering: Ordered.Type, _ layout: SortLayout, _ dropKey: ((K) throws(Panic) -> Void)? = nil
     ) throws(Panic) -> (MutSlice<T>, MutRef<T>, MutSlice<T>) where Ordered.Value == K, Ordered.Other == K {
-        try selected(values, index, byKey(key, ordering, dropKey), layout)
+        try selected(
+            values, index,
+            byKey(
+                key, ordering, dropKey,
+                at: StdLocations.current.slices.sliceSelectNthUnstableByKeyCompare),
+            layout)
     }
 
     /// The elements the slice views partitioned at `index` by `isLess`, in their place: what is

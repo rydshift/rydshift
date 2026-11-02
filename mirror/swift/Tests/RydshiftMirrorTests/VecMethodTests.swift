@@ -2,11 +2,11 @@ import Testing
 
 @testable import RydshiftMirror
 
-@Test func aPanicOfRetainLeavesWhatItHadNotTested() throws {
+@Test(.stdLocations) func aPanicOfRetainLeavesWhatItHadNotTested() throws {
     let values = Vec(elements: [Int32(1), 2, 3, 4, 5])
     _ = panicMessage { () throws(Panic) in
         try values.retain { (value: Int32) throws(Panic) in
-            if value == 4 { try Panics.raise("keep") }
+            if value == 4 { try Panics.raise("keep", at: testPanicLocation) }
             return value != 2
         }
     }
@@ -24,13 +24,13 @@ enum PanickingEq: PartialEqWitness {
     typealias Value = Int32
     typealias Other = Int32
 
-    static func eq(_ value: Int32, _ other: Int32) throws(Panic) -> Swift.Bool {
-        if value == 3 { try Panics.raise("eq") }
+    static func eq(_ value: Int32, _ other: Int32, at location: Location) throws(Panic) -> Swift.Bool {
+        if value == 3 { try Panics.raise("eq", at: testPanicLocation) }
         return value == other
     }
 }
 
-@Test func aPanicOfDedupLeavesWhatItHadNotCompared() throws {
+@Test(.stdLocations) func aPanicOfDedupLeavesWhatItHadNotCompared() throws {
     let values = Vec(elements: [Int32(1), 1, 2, 2, 3, 4])
     _ = panicMessage { () throws(Panic) in try values.dedup(PanickingEq.self) }
     #expect(values.elements == [1, 2, 3, 4])
@@ -39,7 +39,7 @@ enum PanickingEq: PartialEqWitness {
     #expect(pairs.elements.map { $0.1 } == ["a", "c"])
 }
 
-@Test func aChoiceTakesTheValueRustsDoes() throws {
+@Test(.stdLocations) func aChoiceTakesTheValueRustsDoes() throws {
     #expect(try Cmp.maxByKey(Int32(-3), 2, { (value: Int32) throws(Panic) in abs(value) }, Integer<Int32>.PartialOrd.self) == -3)
     #expect(try Cmp.minBy(Int32(1), 1, { (left: Int32, right: Int32) throws(Panic) in Ordering.of(left, right) }) == 1)
     let present: RustResult<Int32, Swift.String>? = .ok(3)
@@ -59,11 +59,11 @@ private final class RemovedDrops {
 
     func drop(_ value: Int32) throws(Panic) {
         dropped.append(value)
-        if value == failing { try Panics.raise("drop \(value)") }
+        if value == failing { try Panics.raise("drop \(value)", at: testPanicLocation) }
     }
 }
 
-@Test func retainAndDedupDropWhatTheyRemoveAsTheyRemoveIt() throws {
+@Test(.stdLocations) func retainAndDedupDropWhatTheyRemoveAsTheyRemoveIt() throws {
     let log = RemovedDrops()
     let values = Vec(elements: [Int32(1), 2, 3, 4])
     try values.retain({ (value: Int32) throws(Panic) in value % 2 == 1 }, log.drop)
@@ -75,7 +75,7 @@ private final class RemovedDrops {
     #expect(log.dropped == [2, 4, 5, 6, 6])
 }
 
-@Test func aDropThatPanicsInRetainLeavesWhatWasNotTested() throws {
+@Test(.stdLocations) func aDropThatPanicsInRetainLeavesWhatWasNotTested() throws {
     let log = RemovedDrops(failing: 2)
     let values = Vec(elements: [Int32(1), 2, 3, 4])
     _ = panicMessage { () throws(Panic) in
@@ -85,7 +85,7 @@ private final class RemovedDrops {
     #expect(log.dropped == [2])
 }
 
-@Test func truncateDropsTheCutInOrderPastAPanic() throws {
+@Test(.stdLocations) func truncateDropsTheCutInOrderPastAPanic() throws {
     let log = RemovedDrops(failing: 3)
     let values = Vec(elements: [Int32(1), 2, 3, 4])
     _ = panicMessage { () throws(Panic) in try values.truncate(1, log.drop) }

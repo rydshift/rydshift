@@ -25,7 +25,9 @@ extension Slices {
     ) throws(Panic) -> Swift.Bool where Compared.Value == T, Compared.Other == T {
         let chunk = 33
         let elements = Array(slice)
-        let ordered = { (first: T, second: T) throws(Panic) -> Swift.Bool in try Compared.le(first, second) }
+        let ordered = { (first: T, second: T) throws(Panic) -> Swift.Bool in
+            try Compared.le(first, second, at: StdLocations.current.slices.sliceIsSortedCompare)
+        }
         guard elements.count >= chunk else { return try sortedFrom(elements, 0, ordered) }
         var start = 0
         while start < elements.count - chunk {
@@ -80,7 +82,8 @@ extension Slices {
         let size = Swift.UInt(MemoryLayout<T>.size)
         let (bytes, past) = capacity.multipliedReportingOverflow(by: size)
         if overflowed || past || bytes > Swift.UInt(Swift.Int.max) {
-            try Panics.raise("capacity overflow")
+            try Panics.raise(
+                "capacity overflow", at: StdLocations.current.slices.repeatCapacityOverflow)
         }
         var elements: [T] = []
         guard capacity > 0 else { return Vec(elements: elements) }

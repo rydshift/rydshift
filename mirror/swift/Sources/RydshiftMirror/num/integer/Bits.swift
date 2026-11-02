@@ -137,7 +137,8 @@ extension Integer where T: UnsignedInteger {
     @inlinable
     public static func nextPowerOfTwo(_ value: T) throws(Panic) -> T {
         guard let power = checkedNextPowerOfTwo(value) else {
-            try Panics.raise("attempt to add with overflow")
+            try Panics.raise(
+                "attempt to add with overflow", at: IntegerPanicLocations.nextPowerOfTwo(T.self))
         }
         return power
     }

@@ -3,6 +3,7 @@
 /// payload that is no text.
 public struct Panic: Error {
     public let message: [UInt8]
+    public let location: Location?
     /// Whether it is what a future dropped while suspended unwinds its body with, which no
     /// program sees.
     public let dropped: Swift.Bool
@@ -13,20 +14,22 @@ public struct Panic: Error {
     let reported: Swift.Bool
 
     /// A panic the hook has not seen, of a message formatted as a `String`.
-    public init(_ message: Swift.String) {
-        self.init(bytes: Array(message.utf8))
+    public init(_ message: Swift.String, at location: Location) {
+        self.init(bytes: Array(message.utf8), at: location)
     }
 
-    public init(bytes: [UInt8]) {
+    public init(bytes: [UInt8], at location: Location) {
         self.message = bytes
+        self.location = location
         self.dropped = false
         self.payload = .formatted
         self.reported = false
     }
 
     /// A panic of `message` and `payload`, which the hook reports as it is raised.
-    init(raised message: [UInt8], _ payload: PanicPayload) {
+    init(raised message: [UInt8], _ payload: PanicPayload, at location: Location?) {
         self.message = message
+        self.location = location
         self.dropped = false
         self.payload = payload
         self.reported = true
@@ -34,6 +37,7 @@ public struct Panic: Error {
 
     private init(droppedFuture: ()) {
         self.message = []
+        self.location = Location(file: "<dropped future>", line: 0, column: 0)
         self.dropped = true
         self.payload = .formatted
         self.reported = true
@@ -147,32 +151,34 @@ public enum Panics {
     }
 
     /// Panics with `message`, its payload as the runtime wrote it.
-    public static func raise(_ message: PanicMessage) throws(Panic) -> Never {
-        try raise(bytes: Array(message.text.utf8), message.payload)
+    public static func raise(_ message: PanicMessage, at location: Location) throws(Panic) -> Never {
+        try raise(bytes: Array(message.text.utf8), message.payload, at: location)
     }
 
     /// Panics with `message`, as `core::panicking::panic` does: a `&'static str`.
-    public static func raise(_ message: Str) throws(Panic) -> Never {
-        try raise(bytes: Array(message.bytes), .literal)
+    public static func raise(_ message: Str, at location: Location) throws(Panic) -> Never {
+        try raise(bytes: Array(message.bytes), .literal, at: location)
     }
 
     /// Panics with `message` displayed, as `Option::expect` does: a `String`.
-    public static func raise(displayed message: Str) throws(Panic) -> Never {
-        try raise(bytes: Array(message.bytes), .formatted)
+    public static func raise(displayed message: Str, at location: Location) throws(Panic) -> Never {
+        try raise(bytes: Array(message.bytes), .formatted, at: location)
     }
 
     /// Panics with the text `arguments` write: a `&'static str` where they format nothing, as
     /// `Arguments::as_str` gives one.
-    public static func raise(_ arguments: Arguments) throws(Panic) -> Never {
-        try raise(bytes: arguments.text(), arguments.literal ? .literal : .formatted)
+    public static func raise(_ arguments: Arguments, at location: Location) throws(Panic) -> Never {
+        try raise(bytes: arguments.text(), arguments.literal ? .literal : .formatted, at: location)
     }
 
     /// Panics with `message`: the hook reports it where it begins, then it unwinds, or the process
     /// aborts as the strategy says.
-    public static func raise(bytes message: [UInt8], _ payload: PanicPayload = .formatted) throws(Panic)
+    public static func raise(
+        bytes message: [UInt8], _ payload: PanicPayload = .formatted, at location: Location
+    ) throws(Panic)
         -> Never
     {
-        let panic = Panic(raised: message, payload)
+        let panic = Panic(raised: message, payload, at: location)
         switch strategy {
         case .unwind:
             PanicHook.run(panic)
@@ -187,8 +193,16 @@ public enum Panics {
 
     /// The report of a panic as Rust's default hook writes it, but for where it began, which the
     /// generated code does not know: a line naming the thread, then the message.
-    static func report(_ message: [UInt8], _ thread: [UInt8]) -> [UInt8] {
-        Array("\nthread '".utf8) + thread + Array("' panicked:\n".utf8) + message + [0x0A]
+    static func report(
+        _ panic: Panic, at location: Location, _ thread: [UInt8], _ id: UInt64
+    ) -> [UInt8] {
+        Array("\nthread '".utf8) + thread + Array("' (\(id)) panicked at ".utf8)
+            + locationText(location) + Array(":\n".utf8) + panic.message + [0x0A]
+    }
+
+    static func locationText(_ location: Location) -> [UInt8] {
+        location.fileBytes
+            + Array(":\(location.lineNumber):\(location.columnNumber)".utf8)
     }
 
     /// Runs `cleanup`, the destructors a scope runs while `thrown` unwinds through it. A panic
@@ -238,7 +252,9 @@ public enum Panics {
     /// The hook reported both panics as each began; Rust panics a third time, which cannot
     /// unwind, and aborts.
     static func abortInCleanup() -> Never {
-        PanicHook.run(Panic(raised: Array("panic in a destructor during cleanup".utf8), .literal))
+        PanicHook.run(Panic(
+            raised: Array("panic in a destructor during cleanup".utf8), .literal,
+            at: StdLocations.current.library.panicInCleanup))
         Io.writeStderr(Array("thread caused non-unwinding panic. aborting.\n".utf8))
         Io.abort()
     }
@@ -248,6 +264,11 @@ extension Panics {
     /// Where a `match` would be left by no arm, which Rust has checked never happens.
     public static func unmatched() -> Never {
         fatalError("rydshift: a match that no arm matched")
+    }
+
+    /// `hint::unreachable_unchecked` reached, which Rust leaves undefined.
+    public static func unreachableUnchecked() -> Never {
+        fatalError("rydshift: code its author promised is never reached was reached")
     }
 
     /// The value of a constant or a static, which Rust evaluated as it compiled, so that it
@@ -266,7 +287,8 @@ extension Panics {
     /// `assert_ne!` or `assert_matches!`: the comparison, the message where one was given, and
     /// what each side's `Debug` writes.
     public static func assertFailed(
-        _ comparison: StaticString, _ left: Argument, _ right: Argument, _ message: Arguments?
+        _ comparison: StaticString, _ left: Argument, _ right: Argument, _ message: Arguments?,
+        at location: Location
     ) throws(Panic) -> Never {
         let compared = comparison.withUTF8Buffer { buffer in Array(buffer) }
         var text = Array("assertion `left ".utf8) + compared + Array(" right` failed".utf8)
@@ -275,7 +297,7 @@ extension Panics {
         }
         text += Array("\n  left: ".utf8) + (try debugged(left))
         text += Array("\n right: ".utf8) + (try debugged(right))
-        try raise(bytes: text)
+        try raise(bytes: text, at: location)
     }
 
     /// What `argument` writes in a placeholder that asks nothing of it.

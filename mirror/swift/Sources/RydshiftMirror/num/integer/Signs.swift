@@ -4,7 +4,7 @@ extension Integer where T: SignedInteger, T.Magnitude: FixedWidthInteger & Unsig
     /// `abs` with overflow checks: the negation of the least value overflows.
     @inlinable
     public static func abs(_ value: T) throws(Panic) -> T {
-        value < 0 ? try neg(value) : value
+        value < 0 ? try neg(value, at: IntegerPanicLocations.abs(T.self)) : value
     }
 
     @inlinable
@@ -53,15 +53,15 @@ extension Integer where T: SignedInteger, T.Magnitude: FixedWidthInteger & Unsig
     }
 
     @inlinable
-    public static func divEuclid(_ lhs: T, _ rhs: T) throws(Panic) -> T {
-        let quotient = try div(lhs, rhs)
+    public static func divEuclid(_ lhs: T, _ rhs: T, at location: Location) throws(Panic) -> T {
+        let quotient = try div(lhs, rhs, at: location)
         if lhs % rhs < 0 { return rhs > 0 ? quotient &- 1 : quotient &+ 1 }
         return quotient
     }
 
     @inlinable
-    public static func remEuclid(_ lhs: T, _ rhs: T) throws(Panic) -> T {
-        let remainder = try rem(lhs, rhs)
+    public static func remEuclid(_ lhs: T, _ rhs: T, at location: Location) throws(Panic) -> T {
+        let remainder = try rem(lhs, rhs, at: location)
         return remainder < 0 ? remainder &+ wrappingAbs(rhs) : remainder
     }
 
@@ -93,9 +93,9 @@ extension Integer where T: SignedInteger, T.Magnitude: FixedWidthInteger & Unsig
     }
 
     @inlinable
-    public static func isqrt(_ value: T) throws(Panic) -> T {
+    public static func isqrt(_ value: T, at location: Location) throws(Panic) -> T {
         guard let root = checkedIsqrt(value) else {
-            try Panics.raise("argument of integer square root cannot be negative")
+            try Panics.raise("argument of integer square root cannot be negative", at: location)
         }
         return root
     }
@@ -117,34 +117,34 @@ extension Integer where T: SignedInteger, T.Magnitude: FixedWidthInteger & Unsig
     }
 
     @inlinable
-    public static func ilog(_ value: T, _ base: T) throws(Panic) -> UInt32 {
-        if base < 2 { try Panics.raise("base of integer logarithm must be at least 2") }
-        guard let logarithm = checkedIlog(value, base) else { try Integer.nonpositive() }
+    public static func ilog(_ value: T, _ base: T, at location: Location) throws(Panic) -> UInt32 {
+        if base < 2 { try Panics.raise("base of integer logarithm must be at least 2", at: location) }
+        guard let logarithm = checkedIlog(value, base) else { try Integer.nonpositive(at: location) }
         return logarithm
     }
 
     @inlinable
-    public static func ilog2(_ value: T) throws(Panic) -> UInt32 {
-        guard let logarithm = checkedIlog2(value) else { try Integer.nonpositive() }
+    public static func ilog2(_ value: T, at location: Location) throws(Panic) -> UInt32 {
+        guard let logarithm = checkedIlog2(value) else { try Integer.nonpositive(at: location) }
         return logarithm
     }
 
     @inlinable
-    public static func ilog10(_ value: T) throws(Panic) -> UInt32 {
-        guard let logarithm = checkedIlog10(value) else { try Integer.nonpositive() }
+    public static func ilog10(_ value: T, at location: Location) throws(Panic) -> UInt32 {
+        guard let logarithm = checkedIlog10(value) else { try Integer.nonpositive(at: location) }
         return logarithm
     }
 }
 
 extension Integer where T: UnsignedInteger {
     @inlinable
-    public static func divEuclid(_ lhs: T, _ rhs: T) throws(Panic) -> T {
-        try div(lhs, rhs)
+    public static func divEuclid(_ lhs: T, _ rhs: T, at location: Location) throws(Panic) -> T {
+        try div(lhs, rhs, at: location)
     }
 
     @inlinable
-    public static func remEuclid(_ lhs: T, _ rhs: T) throws(Panic) -> T {
-        try rem(lhs, rhs)
+    public static func remEuclid(_ lhs: T, _ rhs: T, at location: Location) throws(Panic) -> T {
+        try rem(lhs, rhs, at: location)
     }
 
     @inlinable
@@ -183,21 +183,21 @@ extension Integer where T: UnsignedInteger {
     }
 
     @inlinable
-    public static func ilog(_ value: T, _ base: T) throws(Panic) -> UInt32 {
-        if base < 2 { try Panics.raise("base of integer logarithm must be at least 2") }
-        guard let logarithm = checkedIlog(value, base) else { try Integer.nonpositive() }
+    public static func ilog(_ value: T, _ base: T, at location: Location) throws(Panic) -> UInt32 {
+        if base < 2 { try Panics.raise("base of integer logarithm must be at least 2", at: location) }
+        guard let logarithm = checkedIlog(value, base) else { try Integer.nonpositive(at: location) }
         return logarithm
     }
 
     @inlinable
-    public static func ilog2(_ value: T) throws(Panic) -> UInt32 {
-        guard let logarithm = checkedIlog2(value) else { try Integer.nonpositive() }
+    public static func ilog2(_ value: T, at location: Location) throws(Panic) -> UInt32 {
+        guard let logarithm = checkedIlog2(value) else { try Integer.nonpositive(at: location) }
         return logarithm
     }
 
     @inlinable
-    public static func ilog10(_ value: T) throws(Panic) -> UInt32 {
-        guard let logarithm = checkedIlog10(value) else { try Integer.nonpositive() }
+    public static func ilog10(_ value: T, at location: Location) throws(Panic) -> UInt32 {
+        guard let logarithm = checkedIlog10(value) else { try Integer.nonpositive(at: location) }
         return logarithm
     }
 
@@ -242,7 +242,7 @@ extension Integer where T: UnsignedInteger {
 extension Integer {
     /// Rust's panic for the logarithm of a number that is not positive.
     @usableFromInline
-    static func nonpositive() throws(Panic) -> Never {
-        try Panics.raise("argument of integer logarithm must be positive")
+    static func nonpositive(at location: Location) throws(Panic) -> Never {
+        try Panics.raise("argument of integer logarithm must be positive", at: location)
     }
 }

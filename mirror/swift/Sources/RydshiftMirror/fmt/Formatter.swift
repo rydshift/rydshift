@@ -93,8 +93,10 @@ public final class Formatter {
     /// calls: the name in `names`, separated by spaces, that starts at the byte `start`, written as
     /// `write_str(&names[start..].split(' ').next().unwrap())`.
     public func debugCLikeEnumWriteStr(_ names: Str, _ start: Swift.UInt) throws(Panic) -> FmtResult {
-        let rest = try names.from(start).bytes
-        return try written(rest.prefix { $0 != UInt8(ascii: " ") })
+        guard let rest = names.getFrom(start) else {
+            fatalError("rydshift: a derived enum name began outside its compiler-written text")
+        }
+        return try written(rest.bytes.prefix { $0 != UInt8(ascii: " ") })
     }
 
     func written(_ bytes: ArraySlice<UInt8>) throws(Panic) -> FmtResult {

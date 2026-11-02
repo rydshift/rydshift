@@ -12,7 +12,7 @@ use rydshift_ir::types::Type;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
-use crate::types::runtime_future_output;
+use crate::types::{changed_in_place, runtime_future_output};
 
 impl<'ir> Lowering<'ir, '_> {
     /// The call `call` of `function`, with `arguments`, which gives a value of `ty`.
@@ -45,6 +45,30 @@ impl<'ir> Lowering<'ir, '_> {
             | FutureFunction::GetContext => operand()?,
             FutureFunction::Poll => {
                 let (future, context) = (operand()?, operand()?);
+                // Each poll hands the location an async body that tracks its caller reports.
+                let Some(caller) = call.caller else {
+                    self.module.error(
+                        span,
+                        "rydshift: a poll without the location it hands what it polls",
+                    );
+                    return None;
+                };
+                let at = Argument {
+                    label: Some("at".to_owned()),
+                    value: self.caller_location(caller, span)?,
+                };
+                // A pin or a box of the runtime's future polls the future it holds, which Swift
+                // never moves, through `Pin<P>`'s and `Box<F>`'s impls: the location says which.
+                if let Some(proof) = call.proofs.first()
+                    && runtime_future_output(&proof.trait_ref.self_ty).is_none()
+                    && let Some(held) = held_future(&proof.trait_ref.self_ty, future.clone())
+                {
+                    return Some(
+                        held.member("poll")
+                            .call_with(vec![Argument::unlabelled(context), at])
+                            .tried(),
+                    );
+                }
                 match call.proofs.first() {
                     // An impl of the crate's, or one a bound hands in, polls its value through its
                     // witness; the runtime's future, which a `dyn Future` is too, polls itself.
@@ -56,10 +80,17 @@ impl<'ir> Lowering<'ir, '_> {
                     {
                         SwiftExpression::TypeName(self.module.witness_type(proof, span)?)
                             .member("poll")
-                            .call(vec![future, context])
+                            .call_with(vec![
+                                Argument::unlabelled(future),
+                                Argument::unlabelled(context),
+                                at,
+                            ])
                             .tried()
                     }
-                    Some(_) | None => future.member("poll").call(vec![context]).tried(),
+                    Some(_) | None => future
+                        .member("poll")
+                        .call_with(vec![Argument::unlabelled(context), at])
+                        .tried(),
                 }
             }
             FutureFunction::WakerNoop => Runtime::Waker.value().member("noop"),
@@ -140,5 +171,44 @@ impl<'ir> Lowering<'ir, '_> {
                 poll.member(method).call(vec![mapper]).tried()
             }
         })
+    }
+}
+
+/// The runtime's future a pin, a box or a `&mut` of type `ty` holds, reached from `value`: a pin
+/// is what it pins, a box holds its value, and a `&mut` of what changes in place is the value.
+/// None where what it holds is no runtime future.
+fn held_future(ty: &Type, value: SwiftExpression) -> Option<SwiftExpression> {
+    if runtime_future_output(ty).is_some() {
+        return Some(value);
+    }
+    match ty {
+        Type::Std(StdType::Pin, pinned) => held_future(pinned.first()?, value),
+        Type::Std(StdType::Box, held) => held_future(held.first()?, value.member("value")),
+        Type::Reference {
+            mutable: true,
+            pointee,
+        } if changed_in_place(pointee) => held_future(pointee, value),
+        Type::Reference {
+            mutable: true,
+            pointee,
+        } => held_future(pointee, value.member("value")),
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Reference { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Adt(..)
+        | Type::Std(..)
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Host(_) => None,
     }
 }

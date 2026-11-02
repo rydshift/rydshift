@@ -46,11 +46,12 @@ public enum Island {
         case .panicked:
             // Both are copied before `changed` runs, which may call into the island again.
             let panic = try message(entries)
+            let location = try location(entries)
             var written = try answer(entries)
             try changed(&written)
-            try Panics.raise(bytes: panic)
+            try Panics.raise(bytes: panic, at: location)
         case .failed:
-            try raised(entries)
+            try failed(entries)
         }
     }
 
@@ -66,7 +67,7 @@ public enum Island {
     static func outcome(_ entries: IslandEntries) throws(Panic) -> IslandOutcome {
         let number = entries.outcome()
         guard let outcome = IslandOutcome(number) else {
-            try Panics.raise("the island reported an outcome it has no name for: \(number)")
+            fatalError("rydshift: the island reported an outcome it has no name for: \(number)")
         }
         return outcome
     }
@@ -76,15 +77,35 @@ public enum Island {
         switch outcome {
         case .returned:
             return
-        case .panicked, .failed:
+        case .panicked:
             try raised(entries)
+        case .failed:
+            try failed(entries)
         }
     }
 
-    /// Throws the message the island left of a call that did not return: a panic's is the panic,
-    /// and a failure's says what the island could not do.
+    /// Throws the panic that ended the island's last call, where the island reports it began.
     static func raised(_ entries: IslandEntries) throws(Panic) -> Never {
-        try Panics.raise(bytes: try message(entries))
+        try Panics.raise(bytes: try message(entries), at: try location(entries))
+    }
+
+    /// What the island answered breaks what it promises, which generated code finds as it reads
+    /// the answer: the process ends, as no Rust program asks it of an island.
+    public static func broken(_ message: StaticString) -> Never {
+        fatalError("rydshift: \(message)")
+    }
+
+    /// The island could not do what the call needed of it, which no Rust program asks of it: a
+    /// defect of the runtime or of the island's build. Its message says what.
+    static func failed(_ entries: IslandEntries) throws(Panic) -> Never {
+        let text = Swift.String(decoding: try message(entries), as: UTF8.self)
+        fatalError("rydshift: the island could not do what a call needs of it: \(text)")
+    }
+
+    /// Where the panic that ended the island's last call began, as the island reports it.
+    static func location(_ entries: IslandEntries) throws(Panic) -> Location {
+        let file = try copied(entries.locationFile(), entries.locationFileLength(), "a file")
+        return Location(received: file, line: entries.locationLine(), column: entries.locationColumn())
     }
 
     /// The message the island left of its last call, which it keeps until the next one.
@@ -103,7 +124,7 @@ public enum Island {
     ) throws(Panic) -> [UInt8] {
         if length == 0 { return [] }
         guard let start, let count = Swift.Int(exactly: length) else {
-            try Panics.raise("the island gave no place for \(what) of \(length) bytes")
+            fatalError("rydshift: the island gave no place for \(what) of \(length) bytes")
         }
         return Array(UnsafeBufferPointer(start: start, count: count))
     }
@@ -111,8 +132,7 @@ public enum Island {
     /// Writes the bytes of a call's arguments where the island makes room for them.
     static func hand(_ entries: IslandEntries, _ writer: IslandWriter) throws(Panic) {
         guard let start = entries.input(Swift.UInt(writer.bytes.count)) else {
-            try Panics.raise(
-                "the island has no room for the \(writer.bytes.count) bytes of a call's arguments")
+            fatalError("rydshift: the island has no room for the \(writer.bytes.count) bytes of a call's arguments")
         }
         writer.bytes.withUnsafeBufferPointer { (buffer: UnsafeBufferPointer<UInt8>) in
             if let base = buffer.baseAddress {

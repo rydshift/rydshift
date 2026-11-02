@@ -89,7 +89,7 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
     { (read: Value) in read == expected }
 }
 
-@Test func everyLineOfTheIslandCorpusCrossesAsItsBytes() throws {
+@Test(.stdLocations) func everyLineOfTheIslandCorpusCrossesAsItsBytes() throws {
     let corpus = try islandCorpus()
     var checked: [Swift.String] = []
     /// Checks the corpus line `name` against `value`, both ways.
@@ -172,7 +172,7 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
     #expect(checked == corpus.map { (line: IslandCorpusLine) in line.name }, "a line of the corpus is checked by no half")
 }
 
-@Test func islandWideIntegersKeepEveryBit() throws {
+@Test(.stdLocations) func islandWideIntegersKeepEveryBit() throws {
     let signed: [Int128] = [0, 1, -1, Int128(1) << 64, -(Int128(1) << 64), Int128.max, Int128.min]
     for value in signed {
         #expect(try islandDecoded(IslandCodecs.i128, try islandEncoded(IslandCodecs.i128, value)) == value)
@@ -183,7 +183,7 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
     }
 }
 
-@Test func islandBytesGrowAsTheyAreWritten() throws {
+@Test(.stdLocations) func islandBytesGrowAsTheyAreWritten() throws {
     let long = str(Swift.String(repeating: "\u{1F600}", count: 5000))
     #expect(try islandDecoded(IslandCodecs.text, try islandEncoded(IslandCodecs.text, long)) == long)
     let many = (0..<70_000).map { (index: Swift.Int) in UInt16(truncatingIfNeeded: index) }
@@ -194,7 +194,7 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
     #expect(try islandDecoded(IslandCodecs.text, try islandEncoded(IslandCodecs.text, marked)) == marked)
 }
 
-@Test func islandVariantsAreNumbered() throws {
+@Test(.stdLocations) func islandVariantsAreNumbered() throws {
     var writer = Island.begin()
     writer.variant(3)
     writer.variant(UInt32.max)
@@ -206,58 +206,116 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
     try reader.finish()
 }
 
-@Test func islandHandlesCrossAsTheIslandsAddress() throws {
+@Test(.stdLocations) func islandHandlesCrossAsTheIslandsAddress() throws {
     let handle = IslandHandle(address: 0x0102)
     #expect(islandHexOf(try islandEncoded(IslandCodecs.handle, handle)) == "0201000000000000")
     #expect(try islandDecoded(IslandCodecs.handle, [2, 1, 0, 0, 0, 0, 0, 0]) == handle)
 }
 
-@Test func islandAnswersThatEndEarlyOrRunOnAreRefused() {
-    let ended = "the island's answer ends inside a value"
-    #expect(panicked { () throws(Panic) in try islandDecoded(IslandCodecs.u32, [1, 2, 3]) } == ended)
-    #expect(panicked { () throws(Panic) in try islandDecoded(IslandCodecs.u8, []) } == ended)
-    #expect(panicked { () throws(Panic) in try islandDecoded(IslandCodecs.i128, [UInt8](repeating: 0, count: 15)) } == ended)
-    #expect(panicked { () throws(Panic) in try islandDecoded(IslandCodecs.text, [5, 0, 0, 0, 0x61, 0x62, 0x63]) } == ended)
-    #expect(
-        panicked { () throws(Panic) in try islandDecoded(IslandCodecs.vec(IslandCodecs.u8), [0xFF, 0xFF, 0xFF, 0xFF, 1]) }
-            == ended)
-    #expect(
-        panicked { () throws(Panic) in try islandDecoded(IslandCodecs.array(IslandCodecs.u16, length: 2), [1, 0, 2]) }
-            == ended)
-    #expect(
-        panicked { () throws(Panic) in try islandDecoded(IslandCodecs.u8, [1, 2]) }
-            == "1 bytes are left after the last value of the island's answer")
-    #expect(
-        panicked { () throws(Panic) in try islandDecoded(IslandCodecs.unit, [0, 0, 0]) }
-            == "3 bytes are left after the last value of the island's answer")
+/// Whether an exit test's process wrote `message` to standard error as it ended: what broke a
+/// contract the program has no panic for.
+func endedWith(_ result: ExitTest.Result?, _ message: Swift.String) -> Swift.Bool {
+    guard let result else { return false }
+    return Swift.String(decoding: result.standardErrorContent, as: UTF8.self).contains(message)
 }
 
-@Test func islandBytesThatAreNoValueOfTheTypeAreRefused() {
-    #expect(
-        panicked { () throws(Panic) in try islandDecoded(IslandCodecs.bool, [2]) }
-            == "the byte 2 of the island's answer is not a bool")
-    #expect(
-        panicked { () throws(Panic) in try islandDecoded(IslandCodecs.char, [0, 0xD8, 0, 0]) }
-            == "0xd800 in the island's answer is not a char")
-    #expect(
-        panicked { () throws(Panic) in try islandDecoded(IslandCodecs.char, [0, 0, 0x11, 0]) }
-            == "0x110000 in the island's answer is not a char")
-    #expect(
-        panicked { () throws(Panic) in try islandDecoded(IslandCodecs.text, [2, 0, 0, 0, 0xC3, 0x28]) }
-            == "the island's answer holds text that is not UTF-8")
-    #expect(
-        panicked { () throws(Panic) in try islandDecoded(IslandCodecs.option(IslandCodecs.u8), [2, 0]) }
-            == "the byte 2 of the island's answer names no case of an Option")
-    #expect(
-        panicked { () throws(Panic) in
-            try islandDecoded(IslandCodecs.result(IslandCodecs.u8, IslandCodecs.u8), [7, 0])
-        } == "the byte 7 of the island's answer names no case of a Result")
-    #expect(
-        panicked { () throws(Panic) in try islandEncoded(IslandCodecs.array(IslandCodecs.u8, length: 3), [1, 2]) }
-            == "an array of 2 elements crosses where one of 3 does")
+@Test(.stdLocations) func islandAnswersThatEndEarlyOrRunOnEndTheProcess() async {
+    do {
+        let ended = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+            _ = try islandDecoded(IslandCodecs.u32, [1, 2, 3])
+        }
+        #expect(endedWith(ended, "the island's answer ends inside a value"))
+    }
+    do {
+        let ended = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+            _ = try islandDecoded(IslandCodecs.u8, [])
+        }
+        #expect(endedWith(ended, "the island's answer ends inside a value"))
+    }
+    do {
+        let ended = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+            _ = try islandDecoded(IslandCodecs.i128, [UInt8](repeating: 0, count: 15))
+        }
+        #expect(endedWith(ended, "the island's answer ends inside a value"))
+    }
+    do {
+        let ended = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+            _ = try islandDecoded(IslandCodecs.text, [5, 0, 0, 0, 0x61, 0x62, 0x63])
+        }
+        #expect(endedWith(ended, "the island's answer ends inside a value"))
+    }
+    do {
+        let ended = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+            _ = try islandDecoded(IslandCodecs.vec(IslandCodecs.u8), [0xFF, 0xFF, 0xFF, 0xFF, 1])
+        }
+        #expect(endedWith(ended, "the island's answer ends inside a value"))
+    }
+    do {
+        let ended = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+            _ = try islandDecoded(IslandCodecs.array(IslandCodecs.u16, length: 2), [1, 0, 2])
+        }
+        #expect(endedWith(ended, "the island's answer ends inside a value"))
+    }
+    do {
+        let ended = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+            _ = try islandDecoded(IslandCodecs.u8, [1, 2])
+        }
+        #expect(endedWith(ended, "1 bytes are left after the last value of the island's answer"))
+    }
+    do {
+        let ended = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+            _ = try islandDecoded(IslandCodecs.unit, [0, 0, 0])
+        }
+        #expect(endedWith(ended, "3 bytes are left after the last value of the island's answer"))
+    }
 }
 
-@Test func islandFormattersCrossAsTheirOptions() throws {
+@Test(.stdLocations) func islandBytesThatAreNoValueOfTheTypeEndTheProcess() async {
+    do {
+        let ended = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+            _ = try islandDecoded(IslandCodecs.bool, [2])
+        }
+        #expect(endedWith(ended, "the byte 2 of the island's answer is not a bool"))
+    }
+    do {
+        let ended = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+            _ = try islandDecoded(IslandCodecs.char, [0, 0xD8, 0, 0])
+        }
+        #expect(endedWith(ended, "0xd800 in the island's answer is not a char"))
+    }
+    do {
+        let ended = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+            _ = try islandDecoded(IslandCodecs.char, [0, 0, 0x11, 0])
+        }
+        #expect(endedWith(ended, "0x110000 in the island's answer is not a char"))
+    }
+    do {
+        let ended = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+            _ = try islandDecoded(IslandCodecs.text, [2, 0, 0, 0, 0xC3, 0x28])
+        }
+        #expect(endedWith(ended, "the island's answer holds text that is not UTF-8"))
+    }
+    do {
+        let ended = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+            _ = try islandDecoded(IslandCodecs.option(IslandCodecs.u8), [2, 0])
+        }
+        #expect(endedWith(ended, "the byte 2 of the island's answer names no case of an Option"))
+    }
+    do {
+        let ended = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+            _ = try islandDecoded(IslandCodecs.result(IslandCodecs.u8, IslandCodecs.u8), [7, 0])
+        }
+        #expect(endedWith(ended, "the byte 7 of the island's answer names no case of a Result"))
+    }
+    do {
+        let ended = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+            _ = try islandEncoded(IslandCodecs.array(IslandCodecs.u8, length: 3), [1, 2])
+        }
+        #expect(endedWith(ended, "an array of 2 elements crosses where one of 3 does"))
+    }
+}
+
+@Test(.stdLocations) func islandFormattersCrossAsTheirOptions() async throws {
     #expect(islandHexOf(try islandEncoded(Island.formatter, Formatter(ByteSink()))) == "20000000" + "00000000000000")
     let formatter = Formatter(ByteSink())
     formatter.fill = "*"
@@ -271,16 +329,23 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
     #expect(
         islandHexOf(try islandEncoded(Island.formatter, formatter))
             == "2a000000" + "03" + "01" + "01" + "01" + "010500" + "010201" + "02")
-    formatter.width = 70_000
-    #expect(
-        panicked { () throws(Panic) in try islandEncoded(Island.formatter, formatter) }
-            == "a width or a precision of 70000 is more than a formatter can be told")
-    #expect(
-        panicked { () throws(Panic) in try islandDecoded(Island.formatter, []) }
-            == "a formatter lent to an island does not come back from it")
+    do {
+        let ended = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+            let wide = Formatter(ByteSink())
+            wide.width = 70_000
+            _ = try islandEncoded(Island.formatter, wide)
+        }
+        #expect(endedWith(ended, "a width or a precision of 70000 is more than a formatter can be told"))
+    }
+    do {
+        let ended = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
+            _ = try islandDecoded(Island.formatter, [])
+        }
+        #expect(endedWith(ended, "a formatter lent to an island does not come back from it"))
+    }
 }
 
-@Test func islandFormattedTextIsWrittenWhereTheFormatterWrites() throws {
+@Test(.stdLocations) func islandFormattedTextIsWrittenWhereTheFormatterWrites() throws {
     let sink = ByteSink()
     try Island.formatted(Formatter(sink), str("value"))
     #expect(sink.bytes == Array("value".utf8))

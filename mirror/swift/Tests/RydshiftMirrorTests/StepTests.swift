@@ -9,7 +9,7 @@ func scalars(_ range: Iter<Unicode.Scalar>) throws -> [UInt32] {
     return values
 }
 
-@Test func aCharRangeStepsOverTheSurrogates() throws {
+@Test(.stdLocations) func aCharRangeStepsOverTheSurrogates() throws {
     let gap = RustRangeInclusive("\u{D7FE}" as Unicode.Scalar, "\u{E001}" as Unicode.Scalar)
     #expect(try scalars(gap) == [0xD7FE, 0xD7FF, 0xE000, 0xE001])
     #expect(try RustRangeInclusive("\u{D7FF}" as Unicode.Scalar, "\u{E000}" as Unicode.Scalar).count() == 2)
@@ -19,7 +19,7 @@ func scalars(_ range: Iter<Unicode.Scalar>) throws -> [UInt32] {
     #expect(try scalars(RustRange("a", "d")) == [0x61, 0x62, 0x63])
 }
 
-@Test func aCharStepStopsAtTheEndsOfChars() throws {
+@Test(.stdLocations) func aCharStepStopsAtTheEndsOfChars() throws {
     let last: Unicode.Scalar = "\u{10FFFF}"
     #expect(Unicode.Scalar.forwardChecked(last, 1) == nil)
     #expect(Unicode.Scalar.forwardOverflowing(last, 1) == (last, true))
@@ -31,7 +31,7 @@ func scalars(_ range: Iter<Unicode.Scalar>) throws -> [UInt32] {
     #expect(through.isEmpty)
 }
 
-@Test func aCharRangeIsSteppedFromBothEnds() throws {
+@Test(.stdLocations) func aCharRangeIsSteppedFromBothEnds() throws {
     let range = RustRangeInclusive<Unicode.Scalar>("a", "e")
     #expect(try range.nextBack() == "e")
     #expect(try range.nth(1) == "b")

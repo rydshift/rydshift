@@ -26,7 +26,8 @@ public struct TryFromIntError: Equatable {
             -> FmtResult
         {
             switch value.kind {
-            case .empty, .invalidDigit: try Panics.raise("internal error: entered unreachable code")
+            case .empty, .invalidDigit:
+                fatalError("rydshift: TryFromIntError holds a parsing-only integer error kind")
             case .posOverflow, .negOverflow, .zero, .notAPowerOfTwo:
                 return try formatter.pad(Array(value.kind.message.utf8))
             }

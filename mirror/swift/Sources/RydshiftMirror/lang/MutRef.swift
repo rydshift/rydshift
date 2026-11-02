@@ -50,8 +50,8 @@ extension MutRef {
         public typealias Value = MutRef<T>
         public typealias Other = MutRef<Held.Other>
 
-        public static func eq(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
-            try Held.eq(value.value, other.value)
+        public static func eq(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.eq(value.value, other.value, at: StdLocations.current.library.mutRefEqValue)
         }
 
         public static func ne(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
@@ -63,24 +63,25 @@ extension MutRef {
         public typealias Value = MutRef<T>
         public typealias Other = MutRef<Held.Other>
 
-        public static func partialCmp(_ value: Value, _ other: Other) throws(Panic) -> Ordering? {
-            try Held.partialCmp(value.value, other.value)
+        public static func partialCmp(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Ordering? {
+            try Held.partialCmp(
+                value.value, other.value, at: StdLocations.current.library.mutRefPartialCmpValue)
         }
 
-        public static func lt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
-            try Held.lt(value.value, other.value)
+        public static func lt(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.lt(value.value, other.value, at: StdLocations.current.library.mutRefLtValue)
         }
 
-        public static func le(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
-            try Held.le(value.value, other.value)
+        public static func le(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.le(value.value, other.value, at: StdLocations.current.library.mutRefLeValue)
         }
 
-        public static func gt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
-            try Held.gt(value.value, other.value)
+        public static func gt(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.gt(value.value, other.value, at: StdLocations.current.library.mutRefGtValue)
         }
 
-        public static func ge(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
-            try Held.ge(value.value, other.value)
+        public static func ge(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.ge(value.value, other.value, at: StdLocations.current.library.mutRefGeValue)
         }
     }
 

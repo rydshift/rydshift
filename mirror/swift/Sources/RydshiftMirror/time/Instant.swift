@@ -71,9 +71,9 @@ public struct Instant: Comparable, Sendable {
         public typealias Rhs = RustDuration
         public typealias Output = Instant
 
-        public static func add(_ value: Instant, _ duration: RustDuration) throws(Panic) -> Instant {
+        public static func add(_ value: Instant, _ duration: RustDuration, at location: Location) throws(Panic) -> Instant {
             guard let moved = value.checkedAdd(duration) else {
-                try Panics.raise("overflow when adding duration to instant")
+                try Panics.raise("overflow when adding duration to instant", at: location)
             }
             return moved
         }
@@ -85,9 +85,9 @@ public struct Instant: Comparable, Sendable {
         public typealias Rhs = RustDuration
         public typealias Output = Instant
 
-        public static func sub(_ value: Instant, _ duration: RustDuration) throws(Panic) -> Instant {
+        public static func sub(_ value: Instant, _ duration: RustDuration, at location: Location) throws(Panic) -> Instant {
             guard let moved = value.checkedSub(duration) else {
-                try Panics.raise("overflow when subtracting duration from instant")
+                try Panics.raise("overflow when subtracting duration from instant", at: location)
             }
             return moved
         }
@@ -99,7 +99,7 @@ public struct Instant: Comparable, Sendable {
         public typealias Rhs = Instant
         public typealias Output = RustDuration
 
-        public static func sub(_ value: Instant, _ earlier: Instant) throws(Panic) -> RustDuration {
+        public static func sub(_ value: Instant, _ earlier: Instant, at location: Location) throws(Panic) -> RustDuration {
             value.durationSince(earlier)
         }
     }
@@ -170,9 +170,9 @@ public struct SystemTime: Comparable, Sendable {
         public typealias Rhs = RustDuration
         public typealias Output = SystemTime
 
-        public static func add(_ value: SystemTime, _ duration: RustDuration) throws(Panic) -> SystemTime {
+        public static func add(_ value: SystemTime, _ duration: RustDuration, at location: Location) throws(Panic) -> SystemTime {
             guard let moved = value.checkedAdd(duration) else {
-                try Panics.raise("overflow when adding duration to `SystemTime`")
+                try Panics.raise("overflow when adding duration to `SystemTime`", at: location)
             }
             return moved
         }
@@ -184,9 +184,9 @@ public struct SystemTime: Comparable, Sendable {
         public typealias Rhs = RustDuration
         public typealias Output = SystemTime
 
-        public static func sub(_ value: SystemTime, _ duration: RustDuration) throws(Panic) -> SystemTime {
+        public static func sub(_ value: SystemTime, _ duration: RustDuration, at location: Location) throws(Panic) -> SystemTime {
             guard let moved = value.checkedSub(duration) else {
-                try Panics.raise("overflow when subtracting duration from `SystemTime`")
+                try Panics.raise("overflow when subtracting duration from `SystemTime`", at: location)
             }
             return moved
         }

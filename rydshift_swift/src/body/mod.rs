@@ -10,11 +10,13 @@ mod arrays;
 mod blocks;
 mod branches;
 mod casts;
+mod checked;
 mod closures;
 mod coercions;
 pub(crate) mod expressions;
 mod flow;
 mod literals;
+pub(crate) mod locations;
 mod loops;
 mod operands;
 pub(crate) mod operators;
@@ -100,6 +102,11 @@ pub(crate) struct Lowering<'ir, 'module> {
     /// Whether each alternative of each or-pattern matched holds, in order: the first that holds
     /// is the one that matched, which says what moved out through it.
     alternatives: BTreeMap<AlternativesId, Vec<SwiftExpression>>,
+    /// Whether lowering the current call handed on the caller location it carries.
+    pub(crate) caller_consumed: bool,
+    /// The name of the location the code being lowered was handed: the function's, or that of
+    /// the `#[track_caller]` closure it is the body of.
+    pub(crate) caller: String,
 }
 
 impl<'ir, 'module> Lowering<'ir, 'module> {
@@ -122,6 +129,8 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             letting: Vec::new(),
             unset: BTreeSet::new(),
             alternatives: BTreeMap::new(),
+            caller_consumed: false,
+            caller: locations::CALLER.to_owned(),
         }
     }
 

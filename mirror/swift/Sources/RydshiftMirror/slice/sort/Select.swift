@@ -3,13 +3,15 @@
 
 let selectInsertionSortThreshold = 16
 
-/// `partition_at_index`.
+/// `partition_at_index`, which checks the index where Rust's does, inside the library.
 func partitionAtIndex<T>(
     _ values: inout [T], _ start: Swift.Int, _ length: Swift.Int, _ index: Swift.Int, _ isLess: IsLess<T>,
     _ layout: SortLayout
 ) throws(Panic) {
     if index >= length {
-        try Panics.raise("partition_at_index index \(index) greater than length of slice \(length)")
+        try Panics.raise(
+            "partition_at_index index \(index) greater than length of slice \(length)",
+            at: StdLocations.current.slices.selectNthUnstableIndex)
     }
     if layout.size == 0 { return }
     if index == length - 1 {

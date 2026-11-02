@@ -16,7 +16,7 @@ nonisolated(unsafe) var cycleClones: [Int32] = []
 private enum Negating: CloneWitness {
     typealias Value = Int32
 
-    static func clone(_ value: Int32) throws(Panic) -> Int32 {
+    static func clone(_ value: Int32, at location: Location) throws(Panic) -> Int32 {
         cycleClones.append(value)
         return -value
     }
@@ -31,7 +31,7 @@ private final class CycleDrops {
     }
 }
 
-@Test func aCycleRunsTheIteratorThenAClone() throws {
+@Test(.stdLocations) func aCycleRunsTheIteratorThenAClone() throws {
     let cycled = try Elements<Int32>([1, 2, 3], .coercible).cycle(Lent.self)
     #expect(try taken(cycled.take(7)) == [1, 2, 3, 1, 2, 3, 1])
     // A cycle of what has given some of its items repeats what it had left.
@@ -40,7 +40,7 @@ private final class CycleDrops {
     #expect(try taken(try started.cycle(Lent.self).take(5)) == [2, 3, 2, 3, 2])
 }
 
-@Test func anEmptyCycleEndsAndAnyOtherNever() throws {
+@Test(.stdLocations) func anEmptyCycleEndsAndAnyOtherNever() throws {
     let empty = try Elements<Int32>([], .coercible).cycle(Lent.self)
     #expect(try empty.next() == nil)
     #expect(try hinted(empty) == [0, 0])
@@ -51,15 +51,15 @@ private final class CycleDrops {
     #expect(try hinted(cycledFilter) == [0, nil])
 }
 
-@Test func theOriginalIsTheCloneAndEachRoundAClone() throws {
+@Test(.stdLocations) func theOriginalIsTheCloneAndEachRoundAClone() throws {
     cycleClones = []
     let owned = Elements<Int32>([1, 2], .sequential)
-    let cycled = try owned.cycle(IterClone<Int32, Elements<Int32>.CloneEach<Negating>>.self)
+    let cycled = try owned.cycle(IterClone<Int32, Elements<Int32>.VecCloneEach<Negating>>.self)
     #expect(try taken(cycled.take(5)) == [1, 2, 1, 2, 1])
     #expect(cycleClones == [1, 2, -1, -2, -1, -2])
 }
 
-@Test func aCycleFoldsRoundAfterRoundAndStopsOnAnEmptyOne() throws {
+@Test(.stdLocations) func aCycleFoldsRoundAfterRoundAndStopsOnAnEmptyOne() throws {
     let cycled = try Elements<Int32>([1, 2, 3], .coercible).cycle(Lent.self)
     let summed = try cycled.tryFold(Int32(0)) { (sum: Int32, item: Int32) throws(Panic) -> Flow<Int32, Int32> in
         sum + item > 10 ? .stop(sum + item) : .proceed(sum + item)
@@ -77,7 +77,7 @@ private final class CycleDrops {
     #expect(folded(none) == 0)
 }
 
-@Test func aCycleAdvancesRoundAfterRound() throws {
+@Test(.stdLocations) func aCycleAdvancesRoundAfterRound() throws {
     let cycled = try Elements<Int32>([1, 2, 3], .coercible).cycle(Lent.self)
     #expect(try cycled.advanceBy(7) == 0)
     #expect(try cycled.next() == 2)
@@ -85,17 +85,17 @@ private final class CycleDrops {
     #expect(try Elements<Int32>([], .coercible).cycle(Lent.self).advanceBy(3) == 3)
 }
 
-@Test func aCycleDropsTheRoundItEndsAndBothItHolds() throws {
+@Test(.stdLocations) func aCycleDropsTheRoundItEndsAndBothItHolds() throws {
     let drops = CycleDrops()
     let owned = Elements<Int32>([1, 2], .sequential).dropping(drops.glue)
-    let cycled = try owned.cycle(IterClone<Int32, Elements<Int32>.CloneEach<Copied<Int32>>>.self)
+    let cycled = try owned.cycle(IterClone<Int32, Elements<Int32>.VecCloneEach<Copied<Int32>>>.self)
     #expect(try taken(cycled.take(3)) == [1, 2, 1])
     #expect(drops.items.isEmpty)
     try cycled.drop()
     #expect(drops.items == [1, 2, 2])
 }
 
-@Test func adaptersCycleAsTheirClonesDo() throws {
+@Test(.stdLocations) func adaptersCycleAsTheirClonesDo() throws {
     typealias Zipped = ZipIter<Int32, Unicode.Scalar>.Clone<Ranged, IterClone<Unicode.Scalar, Chars.Clone>>
     let zipped = try RustRange<Int32>(1, 3).zip(Chars(Str("xyz")))
     let pairs = try taken(try zipped.cycle(IterClone<(Int32, Unicode.Scalar), Zipped>.self).take(5))
@@ -105,10 +105,10 @@ private final class CycleDrops {
     #expect(try taken(try cycled.skip(1).stepBy(2).take(4)) == [1, 0, 5, 1])
 }
 
-@Test func aCloneOfAPeekableHoldsWhatItPeekedAt() throws {
+@Test(.stdLocations) func aCloneOfAPeekableHoldsWhatItPeekedAt() throws {
     let peekable = Elements<Int32>([1, 2, 3], .coercible).peekable()
     #expect(try peekable.peek() == 1)
-    let cloned = try Peekable<Int32>.Clone<Lent, Copied<Int32>>.clone(peekable)
+    let cloned = try Peekable<Int32>.Clone<Lent, Copied<Int32>>.clone(peekable, at: testPanicLocation)
     #expect(try taken(cloned) == [1, 2, 3])
     #expect(try taken(peekable) == [1, 2, 3])
 }

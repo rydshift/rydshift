@@ -125,8 +125,10 @@ public final class BTreeMap<K, V> {
 
     public func containsKey(_ key: K) throws(Panic) -> Swift.Bool { try found(key) != nil }
 
-    public func index(_ key: K) throws(Panic) -> V {
-        guard let kv = try found(key) else { try Panics.raise("no entry found for key") }
+    public func index(_ key: K, at location: Location) throws(Panic) -> V {
+        guard let kv = try found(key) else {
+            try Panics.raise("no entry found for key", at: location)
+        }
         return kv.value
     }
 
@@ -228,22 +230,31 @@ public final class BTreeMap<K, V> {
         _ start: Bound<K>, _ end: Bound<K>, _ ordered: Ordered.Type, _ comparing: Comparing.Type
     ) throws(Panic) -> Listed<(K, V)>
     where Ordered.Value == K, Ordered.Other == K, Comparing.Value == K, Comparing.Other == K {
-        try ranged(start, end, "BTreeMap", ordered, comparing)
+        try ranged(start, end, .map, ordered, comparing)
     }
 
-    /// `range` of the map, or of the set it holds the elements of, whose name a panic says.
+    /// `range` of the map, or of the set it holds the elements of, whose name a panic says, at
+    /// the sites Rust's search panics at for each.
     func ranged<Ordered: PartialOrdWitness, Comparing: PartialEqWitness>(
-        _ start: Bound<K>, _ end: Bound<K>, _ collection: Swift.String, _ ordered: Ordered.Type,
+        _ start: Bound<K>, _ end: Bound<K>, _ collection: RangedCollection, _ ordered: Ordered.Type,
         _ comparing: Comparing.Type
     ) throws(Panic) -> Listed<(K, V)>
     where Ordered.Value == K, Ordered.Other == K, Comparing.Value == K, Comparing.Other == K {
         // A map that has never held a pair has no tree, and its range checks nothing.
         guard let tree = root else { return Listed([], counted: false) }
-        if case .Excluded(let low) = start, case .Excluded(let high) = end, try Comparing.eq(low, high) {
-            try Panics.raise("range start and end are equal and excluded in \(collection)")
+        if case .Excluded(let low) = start, case .Excluded(let high) = end,
+            try Comparing.eq(low, high, at: StdLocations.current.collections.btreeRangeEqualCompare)
+        {
+            try Panics.raise(
+                "range start and end are equal and excluded in \(collection.name)",
+                at: collection.equalExcluded)
         }
-        if let low = BTreeMap.endKey(start), let high = BTreeMap.endKey(end), try Ordered.gt(low, high) {
-            try Panics.raise("range start is greater than range end in \(collection)")
+        if let low = BTreeMap.endKey(start), let high = BTreeMap.endKey(end),
+            try Ordered.gt(low, high, at: StdLocations.current.collections.btreeRangeGreaterCompare)
+        {
+            try Panics.raise(
+                "range start is greater than range end in \(collection.name)",
+                at: collection.reversed)
         }
         guard let edges = try tree.leafEdgesSpanning(BTreeMap.searchBound(start), BTreeMap.searchBound(end), compare)
         else { return Listed([], counted: false) }
@@ -319,5 +330,32 @@ public final class BTreeMap<K, V> {
     public func swap(with other: BTreeMap<K, V>) {
         let held = replace(with: other)
         _ = other.replace(with: held)
+    }
+}
+
+/// Which of Rust's B-tree collections a range is of: its name, and the sites its search panics at.
+enum RangedCollection {
+    case map
+    case set
+
+    var name: Swift.String {
+        switch self {
+        case .map: "BTreeMap"
+        case .set: "BTreeSet"
+        }
+    }
+
+    var equalExcluded: Location {
+        switch self {
+        case .map: StdLocations.current.collections.btreeRangeEqualExcluded
+        case .set: StdLocations.current.collections.btreeSetRangeEqualExcluded
+        }
+    }
+
+    var reversed: Location {
+        switch self {
+        case .map: StdLocations.current.collections.btreeRangeReversed
+        case .set: StdLocations.current.collections.btreeSetRangeReversed
+        }
     }
 }

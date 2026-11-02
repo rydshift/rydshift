@@ -64,7 +64,9 @@ extension Char {
     /// `A`, anything else from `0`, a value past the radix being no digit.
     public static func toDigit(_ character: Unicode.Scalar, _ radix: UInt32) throws(Panic) -> UInt32? {
         guard radix >= 2 && radix <= 36 else {
-            try Panics.raise("to_digit: invalid radix -- radix must be in the range 2 to 36 inclusive")
+            try Panics.raise(
+                "to_digit: invalid radix -- radix must be in the range 2 to 36 inclusive",
+                at: StdLocations.current.text.charToDigitRadix)
         }
         let value = character.value > 0x39 && radix > 10
             ? (character.value &- 0x41) & ~UInt32(0b0010_0000) &+ 10
@@ -74,7 +76,11 @@ extension Char {
 
     /// `char::from_digit`.
     public static func fromDigit(_ number: UInt32, _ radix: UInt32) throws(Panic) -> Unicode.Scalar? {
-        guard radix <= 36 else { try Panics.raise("from_digit: radix is too high (maximum 36)") }
+        guard radix <= 36 else {
+            try Panics.raise(
+                "from_digit: radix is too high (maximum 36)",
+                at: StdLocations.current.text.charFromDigitRadix)
+        }
         guard number < radix else { return nil }
         return Unicode.Scalar(UInt8(number < 10 ? 0x30 + number : 0x61 + number - 10))
     }

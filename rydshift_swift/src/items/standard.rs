@@ -4,7 +4,7 @@
 //! forms of its own `max`, `min` and `clamp` that generic code of values with glue asks.
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::item::{AssociatedTypeValue, Impl};
+use rydshift_ir::item::{AssociatedTypeValue, CallerKind, Impl};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
@@ -12,8 +12,8 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
 use crate::SwiftCodegen;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::{
-    Declaration, Expression, Function as SwiftFunction, Generic, Param, Relation, Requirement,
-    Statement, Type,
+    Argument, Declaration, Expression, Function as SwiftFunction, Generic, Param, Relation,
+    Requirement, Statement, Type,
 };
 
 /// The methods of `Ord` an impl may write, each with the parameters generic code hands it beside
@@ -68,11 +68,11 @@ impl SwiftCodegen<'_> {
             // An impl's own `max`, `min` or `clamp` drops what it does not give back itself.
             TraitId::Std(StdTrait::Ord) => {
                 for (method, others, dropping) in CHOICES {
-                    let written = implementation.functions.iter().any(|function| {
+                    let written = implementation.functions.iter().find(|function| {
                         self.symbol_name(function.symbol).as_deref() == Some(method)
                     });
-                    if written {
-                        members.push(chosen_by_own(method, others, dropping));
+                    if let Some(written) = written {
+                        members.push(chosen_by_own(method, others, dropping, written.caller));
                     }
                 }
             }
@@ -104,7 +104,7 @@ impl SwiftCodegen<'_> {
 
 /// The member `dropping` of an `Ord` witness whose impl writes its own `method`: the impl's own,
 /// handed the receiver and `others`, which drops what it does not give back.
-fn chosen_by_own(method: &str, others: &[&str], dropping: &str) -> Declaration {
+fn chosen_by_own(method: &str, others: &[&str], dropping: &str, caller: CallerKind) -> Declaration {
     let value = || Type::named("Value", &[]);
     let names: Vec<&str> = std::iter::once("value")
         .chain(others.iter().copied())
@@ -126,7 +126,26 @@ fn chosen_by_own(method: &str, others: &[&str], dropping: &str) -> Declaration {
         ty: Type::Metatype(Box::new(glue())),
         inout: false,
     });
-    let arguments = names.iter().copied().map(Expression::name).collect();
+    if caller.tracks() || method == "clamp" {
+        params.push(Param {
+            label: Some("at".to_owned()),
+            name: "caller".to_owned(),
+            ty: Runtime::Location.ty(Vec::new()),
+            inout: false,
+        });
+    }
+    let mut arguments: Vec<Argument> = names
+        .iter()
+        .copied()
+        .map(Expression::name)
+        .map(Argument::unlabelled)
+        .collect();
+    if caller.tracks() {
+        arguments.push(Argument {
+            label: Some("at".to_owned()),
+            value: Expression::name("caller"),
+        });
+    }
     Declaration::Function(SwiftFunction {
         name: dropping.to_owned(),
         is_static: true,
@@ -143,10 +162,11 @@ fn chosen_by_own(method: &str, others: &[&str], dropping: &str) -> Declaration {
             right: value(),
         }],
         body: Some(vec![Statement::Return(Some(
-            Expression::TypeName(Type::Conforming)
-                .member(method)
-                .call(arguments)
-                .tried(),
+            Expression::Call {
+                callee: Box::new(Expression::TypeName(Type::Conforming).member(method)),
+                arguments,
+            }
+            .tried(),
         ))]),
     })
 }

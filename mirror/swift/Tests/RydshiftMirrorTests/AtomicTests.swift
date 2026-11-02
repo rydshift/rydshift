@@ -20,7 +20,7 @@ private func atomicText(_ write: @escaping (Formatter) throws(Panic) -> FmtResul
     try text(Arguments([placeholder(0)], [Argument { formatter throws(Panic) in try write(formatter) }]))
 }
 
-@Test func anAtomicsArithmeticWraps() throws {
+@Test(.stdLocations) func anAtomicsArithmeticWraps() throws {
     let atomic = RustAtomic<UInt8>(255)
     #expect(atomic.fetchAdd(1, .Relaxed) == 255)
     #expect(try atomic.load(.SeqCst) == 0)
@@ -34,7 +34,7 @@ private func atomicText(_ write: @escaping (Formatter) throws(Panic) -> FmtResul
     #expect(atomic.intoInner() == 9)
 }
 
-@Test func anAtomicsExtremesCompareAsItsTypeDoes() throws {
+@Test(.stdLocations) func anAtomicsExtremesCompareAsItsTypeDoes() throws {
     let signed = RustAtomic<Int16>(-3)
     #expect(signed.fetchMax(2, .Relaxed) == -3)
     #expect(signed.fetchMin(-7, .Relaxed) == 2)
@@ -44,7 +44,7 @@ private func atomicText(_ write: @escaping (Formatter) throws(Panic) -> FmtResul
     #expect(unsigned.intoInner() == UInt.max)
 }
 
-@Test func aCompareExchangeGivesThePreviousValueOrTheCurrentOne() throws {
+@Test(.stdLocations) func aCompareExchangeGivesThePreviousValueOrTheCurrentOne() throws {
     let atomic = RustAtomic<Int32>(5)
     #expect(try atomic.compareExchange(5, 7, .AcqRel, .Acquire).okValue == 5)
     guard case .err(let current) = try atomic.compareExchangeWeak(5, 9, .Relaxed, .SeqCst) else {
@@ -55,7 +55,7 @@ private func atomicText(_ write: @escaping (Formatter) throws(Panic) -> FmtResul
     #expect(try atomic.load(.SeqCst) == 7)
 }
 
-@Test func anUpdateAsksItsClosureUntilItGivesNothing() throws {
+@Test(.stdLocations) func anUpdateAsksItsClosureUntilItGivesNothing() throws {
     let atomic = RustAtomic<UInt64>(3)
     let raised = try atomic.fetchUpdate(.SeqCst, .SeqCst) { (value: UInt64) throws(Panic) -> UInt64? in
         value < 5 ? value + 1 : nil
@@ -67,7 +67,7 @@ private func atomicText(_ write: @escaping (Formatter) throws(Panic) -> FmtResul
     #expect(try atomic.load(.Relaxed) == 8)
 }
 
-@Test func anAtomicBoolsOperationsAreLogical() throws {
+@Test(.stdLocations) func anAtomicBoolsOperationsAreLogical() throws {
     let flag = RustAtomic<Bool>(true)
     #expect(flag.fetchNand(true, .SeqCst))
     #expect(try !flag.load(.SeqCst))
@@ -81,7 +81,7 @@ private func atomicText(_ write: @escaping (Formatter) throws(Panic) -> FmtResul
     #expect(!flag.intoInner())
 }
 
-@Test func anOrderingRustRefusesPanicsWithItsMessage() {
+@Test(.stdLocations) func anOrderingRustRefusesPanicsWithItsMessage() {
     let atomic = RustAtomic<Int>(1)
     #expect(
         panicMessage { () throws(Panic) in _ = try atomic.load(.Release) }
@@ -115,7 +115,7 @@ private func atomicText(_ write: @escaping (Formatter) throws(Panic) -> FmtResul
     #expect(atomic.intoInner() == 1)
 }
 
-@Test func threadsAddingToAnAtomicLoseNoAddition() {
+@Test(.stdLocations) func threadsAddingToAnAtomicLoseNoAddition() {
     let total = RustAtomic<UInt64>(0)
     let threads = (0..<8).map { _ in
         atomicThread {
@@ -126,7 +126,7 @@ private func atomicText(_ write: @escaping (Formatter) throws(Panic) -> FmtResul
     #expect(total.intoInner() == 16000)
 }
 
-@Test func anAtomicIsWrittenAsTheValueItHolds() throws {
+@Test(.stdLocations) func anAtomicIsWrittenAsTheValueItHolds() throws {
     let atomic = RustAtomic<Int32>(-4)
     #expect(
         try atomicText { formatter throws(Panic) in

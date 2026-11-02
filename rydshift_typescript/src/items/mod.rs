@@ -25,7 +25,9 @@ use rydshift_ir::item::{Code, Function, TypeAlias};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::translation::Bounds;
-use rydshift_ir::types::{AssociatedTypeId, Captures, Cloning, StdAssociatedType, Type};
+use rydshift_ir::types::{
+    AssociatedTypeId, CallerTracking, Captures, Cloning, StdAssociatedType, Type,
+};
 
 use super::TsCodegen;
 use super::body::Dest;
@@ -116,6 +118,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             output: Box::new(output.clone()),
             captures: Captures::None,
             cloning: Cloning::Shares,
+            caller: CallerTracking::Own,
         })
     }
 

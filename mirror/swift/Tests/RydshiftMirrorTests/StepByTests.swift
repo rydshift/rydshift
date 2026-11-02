@@ -2,7 +2,7 @@ import Testing
 
 @testable import RydshiftMirror
 
-@Test func aStepOfZeroDropsTheIteratorItIsHanded() throws {
+@Test(.stdLocations) func aStepOfZeroDropsTheIteratorItIsHanded() throws {
     var dropped: [Int32] = []
     let source = Elements<Int32>([1, 2, 3], .sequential).dropping { (item: Int32) throws(Panic) in
         dropped.append(item)

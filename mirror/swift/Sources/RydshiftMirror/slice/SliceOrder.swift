@@ -6,7 +6,8 @@ enum SliceOrder {
         _ value: ArraySlice<Element.Value>, _ other: ArraySlice<Element.Other>, _ witness: Element.Type
     ) throws(Panic) -> Ordering? {
         for (left, right) in zip(value, other) {
-            let ordering = try Element.partialCmp(left, right)
+            let ordering = try Element.partialCmp(
+                left, right, at: StdLocations.current.slices.slicePartialCompareElement)
             if ordering != .Equal { return ordering }
         }
         return Ordering.of(value.count, other.count)
@@ -50,7 +51,7 @@ extension Slices {
         public typealias Value = ArraySlice<T>
         public typealias Other = ArraySlice<Element.Other>
 
-        public static func partialCmp(_ value: Value, _ other: Other) throws(Panic) -> Ordering? {
+        public static func partialCmp(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Ordering? {
             try SliceOrder.partialCompare(value, other, Element.self)
         }
 
@@ -62,19 +63,19 @@ extension Slices {
             try SliceOrder.chainingGreater(value, other, Element.self)
         }
 
-        public static func lt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+        public static func lt(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
             try chainingLess(value, other) == true
         }
 
-        public static func le(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+        public static func le(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
             try chainingLess(value, other) != false
         }
 
-        public static func gt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+        public static func gt(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
             try chainingGreater(value, other) == true
         }
 
-        public static func ge(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+        public static func ge(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
             try chainingGreater(value, other) != false
         }
     }
@@ -96,7 +97,7 @@ extension Vec {
         public typealias Value = Vec<T>
         public typealias Other = Vec<Element.Other>
 
-        public static func partialCmp(_ value: Value, _ other: Other) throws(Panic) -> Ordering? {
+        public static func partialCmp(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Ordering? {
             try SliceOrder.partialCompare(value.elements[...], other.elements[...], Element.self)
         }
     }

@@ -137,7 +137,7 @@ func mapOperation(_ map: inout BTreeMap<Element, Value>, _ label: Substring) thr
         map = made
         return String(made.len)
     case "l":
-        let cloned = try BTreeMap<Element, Value>.Clone<Copied<Element>, Copied<Value>>.clone(map)
+        let cloned = try BTreeMap<Element, Value>.Clone<Copied<Element>, Copied<Value>>.clone(map, at: Location(file: #fileID, line: #line, column: #column))
         try map.clear()
         map = cloned
         return String(cloned.len)
@@ -181,7 +181,9 @@ func setOperation(_ set: inout BTreeSet<Element>, _ label: Substring) throws(Pan
             case "b": return String(try held.isSubset(other))
             case "p": return String(try held.isSuperset(other))
             case "j": return String(try held.isDisjoint(other))
-            default: return String(try BTreeSet<Element>.PartialEq<RecordedEq>.eq(held, other))
+            default:
+                return String(try BTreeSet<Element>.PartialEq<RecordedEq>.eq(
+                    held, other, at: Location(file: #fileID, line: #line, column: #column)))
             }
         }, { () throws(Panic) in try other.clear() })
     case "R":

@@ -21,7 +21,7 @@ func shown(_ value: Int32) -> DynDebug {
     DynDebug { (inner: Formatter) throws(Panic) -> FmtResult in try Integer<Int32>.Debug.fmt(value, inner) }
 }
 
-@Test func aStructIsWrittenByItsBuilder() throws {
+@Test(.stdLocations) func aStructIsWrittenByItsBuilder() throws {
     let point = { (formatter: Formatter) throws(Panic) -> FmtResult in
         try formatter.debugStruct(Str("Point")).field(Str("x"), shown(1)).field(Str("y"), shown(-2)).finish()
     }
@@ -36,7 +36,7 @@ func shown(_ value: Int32) -> DynDebug {
     } == "assertion `left == right` failed\n  left: 1\n right: 0")
 }
 
-@Test func aTupleEndsWhereItsFieldsDoOrBeforeThem() throws {
+@Test(.stdLocations) func aTupleEndsWhereItsFieldsDoOrBeforeThem() throws {
     let pair = { (formatter: Formatter) throws(Panic) -> FmtResult in
         try formatter.debugTuple(Str("Pair")).field(shown(1)).finishNonExhaustive()
     }
@@ -47,7 +47,7 @@ func shown(_ value: Int32) -> DynDebug {
     } == "Pair(..)")
 }
 
-@Test func listsSetsAndMapsAreWrittenFromTheirEntries() throws {
+@Test(.stdLocations) func listsSetsAndMapsAreWrittenFromTheirEntries() throws {
     let list = { (formatter: Formatter) throws(Panic) -> FmtResult in
         try formatter.debugList().entries(Elements<Int32>([1, 2], .coercible), Integer<Int32>.Debug.self).finish()
     }
@@ -74,7 +74,7 @@ func shown(_ value: Int32) -> DynDebug {
     } == "attempted to finish a map with a partial entry")
 }
 
-@Test func aFormatterPadsTextAndDigitsItIsHanded() throws {
+@Test(.stdLocations) func aFormatterPadsTextAndDigitsItIsHanded() throws {
     #expect(try built { (formatter: Formatter) throws(Panic) -> FmtResult in
         formatter.width = 5
         return try formatter.pad(Str("ab"))

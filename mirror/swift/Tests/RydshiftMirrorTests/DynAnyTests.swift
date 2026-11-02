@@ -5,7 +5,7 @@ import Testing
 private var unsignedIdentity: TypeId { TypeId(Str("Int(U32)")) }
 private var textIdentity: TypeId { TypeId(Str("Std(String, [])")) }
 
-@Test func aDynAnyIsToldApartByTheIdentityOfItsType() {
+@Test(.stdLocations) func aDynAnyIsToldApartByTheIdentityOfItsType() {
     let object = DynAny(unsignedIdentity, shared: UInt32(7), { () throws(Panic) -> Void in })
     #expect(object.typeId() == unsignedIdentity)
     #expect(object.holds(unsignedIdentity))
@@ -14,7 +14,7 @@ private var textIdentity: TypeId { TypeId(Str("Std(String, [])")) }
     #expect(object.downcastRef(textIdentity, RustString.self) == nil)
 }
 
-@Test func aDynAnyOfAPlaceLendsItMutably() throws {
+@Test(.stdLocations) func aDynAnyOfAPlaceLendsItMutably() throws {
     let boxed = Box(UInt32(41))
     let object = DynAny(
         unsignedIdentity, place: MutRef(get: { boxed.value }, set: { (written: UInt32) in boxed.value = written }),
@@ -26,7 +26,7 @@ private var textIdentity: TypeId { TypeId(Str("Std(String, [])")) }
     #expect(object.downcastRef(unsignedIdentity, UInt32.self) == 42)
 }
 
-@Test func aBoxedDynAnyGivesUpItsValueOnlyAsItsOwnType() throws {
+@Test(.stdLocations) func aBoxedDynAnyGivesUpItsValueOnlyAsItsOwnType() throws {
     let dropped = Box<[Swift.String]>([])
     let held = Box(UInt32(5))
     let object = DynAny(

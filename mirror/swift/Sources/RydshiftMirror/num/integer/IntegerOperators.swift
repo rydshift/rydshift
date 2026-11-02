@@ -9,8 +9,8 @@ extension Integer {
         public typealias Output = T
 
         @inlinable
-        public static func add(_ value: T, _ rhs: T) throws(Panic) -> T {
-            try Integer<T>.add(value, rhs)
+        public static func add(_ value: T, _ rhs: T, at location: Location) throws(Panic) -> T {
+            try Integer<T>.add(value, rhs, at: location)
         }
     }
 
@@ -20,8 +20,8 @@ extension Integer {
         public typealias Output = T
 
         @inlinable
-        public static func sub(_ value: T, _ rhs: T) throws(Panic) -> T {
-            try Integer<T>.sub(value, rhs)
+        public static func sub(_ value: T, _ rhs: T, at location: Location) throws(Panic) -> T {
+            try Integer<T>.sub(value, rhs, at: location)
         }
     }
 
@@ -31,8 +31,8 @@ extension Integer {
         public typealias Output = T
 
         @inlinable
-        public static func mul(_ value: T, _ rhs: T) throws(Panic) -> T {
-            try Integer<T>.mul(value, rhs)
+        public static func mul(_ value: T, _ rhs: T, at location: Location) throws(Panic) -> T {
+            try Integer<T>.mul(value, rhs, at: location)
         }
     }
 
@@ -42,8 +42,8 @@ extension Integer {
         public typealias Output = T
 
         @inlinable
-        public static func div(_ value: T, _ rhs: T) throws(Panic) -> T {
-            try Integer<T>.div(value, rhs)
+        public static func div(_ value: T, _ rhs: T, at location: Location) throws(Panic) -> T {
+            try Integer<T>.div(value, rhs, at: location)
         }
     }
 
@@ -53,8 +53,8 @@ extension Integer {
         public typealias Output = T
 
         @inlinable
-        public static func rem(_ value: T, _ rhs: T) throws(Panic) -> T {
-            try Integer<T>.rem(value, rhs)
+        public static func rem(_ value: T, _ rhs: T, at location: Location) throws(Panic) -> T {
+            try Integer<T>.rem(value, rhs, at: location)
         }
     }
 
@@ -92,8 +92,8 @@ extension Integer {
         public typealias Output = T
 
         @inlinable
-        public static func shl(_ value: T, _ rhs: R) throws(Panic) -> T {
-            try Integer<T>.shl(value, rhs)
+        public static func shl(_ value: T, _ rhs: R, at location: Location) throws(Panic) -> T {
+            try Integer<T>.shl(value, rhs, at: location)
         }
     }
 
@@ -103,8 +103,8 @@ extension Integer {
         public typealias Output = T
 
         @inlinable
-        public static func shr(_ value: T, _ rhs: R) throws(Panic) -> T {
-            try Integer<T>.shr(value, rhs)
+        public static func shr(_ value: T, _ rhs: R, at location: Location) throws(Panic) -> T {
+            try Integer<T>.shr(value, rhs, at: location)
         }
     }
 
@@ -113,7 +113,9 @@ extension Integer {
         public typealias Output = T
 
         @inlinable
-        public static func neg(_ value: T) throws(Panic) -> T { try Integer<T>.neg(value) }
+        public static func neg(_ value: T, at location: Location) throws(Panic) -> T {
+            try Integer<T>.neg(value, at: location)
+        }
     }
 
     public enum Not: NotWitness {
@@ -143,7 +145,7 @@ extension Integer {
         public typealias Output = T
 
         @inlinable
-        public static func add(_ value: T, _ rhs: T) throws(Panic) -> T { value &+ rhs }
+        public static func add(_ value: T, _ rhs: T, at location: Location) throws(Panic) -> T { value &+ rhs }
     }
 
     public enum WrappingSub: SubWitness {
@@ -152,7 +154,7 @@ extension Integer {
         public typealias Output = T
 
         @inlinable
-        public static func sub(_ value: T, _ rhs: T) throws(Panic) -> T { value &- rhs }
+        public static func sub(_ value: T, _ rhs: T, at location: Location) throws(Panic) -> T { value &- rhs }
     }
 
     public enum WrappingMul: MulWitness {
@@ -161,7 +163,7 @@ extension Integer {
         public typealias Output = T
 
         @inlinable
-        public static func mul(_ value: T, _ rhs: T) throws(Panic) -> T { value &* rhs }
+        public static func mul(_ value: T, _ rhs: T, at location: Location) throws(Panic) -> T { value &* rhs }
     }
 
     /// `Shl<R>` that takes the shift modulo the width.
@@ -171,7 +173,7 @@ extension Integer {
         public typealias Output = T
 
         @inlinable
-        public static func shl(_ value: T, _ rhs: R) throws(Panic) -> T {
+        public static func shl(_ value: T, _ rhs: R, at location: Location) throws(Panic) -> T {
             Integer<T>.wrappingShl(value, rhs)
         }
     }
@@ -182,7 +184,7 @@ extension Integer {
         public typealias Output = T
 
         @inlinable
-        public static func shr(_ value: T, _ rhs: R) throws(Panic) -> T {
+        public static func shr(_ value: T, _ rhs: R, at location: Location) throws(Panic) -> T {
             Integer<T>.wrappingShr(value, rhs)
         }
     }
@@ -192,7 +194,7 @@ extension Integer {
         public typealias Output = T
 
         @inlinable
-        public static func neg(_ value: T) throws(Panic) -> T { 0 &- value }
+        public static func neg(_ value: T, at location: Location) throws(Panic) -> T { 0 &- value }
     }
 
     public typealias WrappingAddAssign = AddAssigning<WrappingAdd>

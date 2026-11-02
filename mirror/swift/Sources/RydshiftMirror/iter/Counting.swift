@@ -18,31 +18,37 @@ public final class EnumerateIter<Source>: Iter<(Swift.UInt, Source)> {
     override public func next() throws(Panic) -> Item? {
         guard let value = try source.next() else { return nil }
         let index = counted
-        counted = try Integer<Swift.UInt>.add(counted, 1)
+        counted = try Integer<Swift.UInt>.add(
+            counted, 1, at: StdLocations.current.iterators.enumerateNextAdd)
         return (index, value)
     }
 
     override public func nth(_ index: Swift.UInt) throws(Panic) -> Item? {
         guard let value = try source.nth(index) else { return nil }
-        let position = try Integer<Swift.UInt>.add(counted, index)
-        counted = try Integer<Swift.UInt>.add(position, 1)
+        let position = try Integer<Swift.UInt>.add(
+            counted, index, at: StdLocations.current.iterators.enumerateNthPositionAdd)
+        counted = try Integer<Swift.UInt>.add(
+            position, 1, at: StdLocations.current.iterators.enumerateNthCountAdd)
         return (position, value)
     }
 
-    /// As Rust's: what is counted and what is left once the item is taken.
+    /// As Rust's: what is counted and what is left once the item is taken, which Rust adds
+    /// without overflow checks, as it does in `nth_back`, `rfold` and `try_rfold`.
     override public func nextBack() throws(Panic) -> Item? {
         guard let value = try source.nextBack() else { return nil }
-        return (try Integer<Swift.UInt>.add(counted, try source.len()), value)
+        return (counted &+ (try source.len()), value)
     }
 
     override public func nthBack(_ index: Swift.UInt) throws(Panic) -> Item? {
         guard let value = try source.nthBack(index) else { return nil }
-        return (try Integer<Swift.UInt>.add(counted, try source.len()), value)
+        return (counted &+ (try source.len()), value)
     }
 
     override public func advanceBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
         let left = try source.advanceBy(count)
-        counted = try Integer<Swift.UInt>.add(counted, count - left)
+        counted = try Integer<Swift.UInt>.add(
+            counted, count &- left,
+            at: StdLocations.current.iterators.enumerateAdvanceByAdd)
         return left
     }
 
@@ -59,7 +65,8 @@ public final class EnumerateIter<Source>: Iter<(Swift.UInt, Source)> {
 
     override public func item(at index: Swift.UInt) throws(Panic) -> Item {
         let value = try source.item(at: index)
-        return (try Integer<Swift.UInt>.add(counted, index), value)
+        // The trusted-random-access contract guarantees this does not overflow, as Rust's.
+        return (counted &+ index, value)
     }
 
     override public func fold<Accumulated>(
@@ -68,7 +75,8 @@ public final class EnumerateIter<Source>: Iter<(Swift.UInt, Source)> {
         var index = counted
         return try source.fold(initial) { (accumulated: Accumulated, value: Source) throws(Panic) in
             let folded = try folder(accumulated, (index, value))
-            index = try Integer<Swift.UInt>.add(index, 1)
+            index = try Integer<Swift.UInt>.add(
+                index, 1, at: StdLocations.current.iterators.enumerateFoldAdd)
             return folded
         }
     }
@@ -78,7 +86,8 @@ public final class EnumerateIter<Source>: Iter<(Swift.UInt, Source)> {
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         try source.tryFold(initial) { (accumulated: Accumulated, value: Source) throws(Panic) in
             let folded = try folder(accumulated, (counted, value))
-            counted = try Integer<Swift.UInt>.add(counted, 1)
+            counted = try Integer<Swift.UInt>.add(
+                counted, 1, at: StdLocations.current.iterators.enumerateTryFoldAdd)
             return folded
         }
     }
@@ -86,9 +95,9 @@ public final class EnumerateIter<Source>: Iter<(Swift.UInt, Source)> {
     override public func rfold<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
-        var index = try Integer<Swift.UInt>.add(counted, try source.len())
+        var index = counted &+ (try source.len())
         return try source.rfold(initial) { (accumulated: Accumulated, value: Source) throws(Panic) in
-            index -= 1
+            index &-= 1
             return try folder(accumulated, (index, value))
         }
     }
@@ -96,9 +105,9 @@ public final class EnumerateIter<Source>: Iter<(Swift.UInt, Source)> {
     override public func tryRfold<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
-        var index = try Integer<Swift.UInt>.add(counted, try source.len())
+        var index = counted &+ (try source.len())
         return try source.tryRfold(initial) { (accumulated: Accumulated, value: Source) throws(Panic) in
-            index -= 1
+            index &-= 1
             return try folder(accumulated, (index, value))
         }
     }
@@ -390,7 +399,9 @@ public final class SkipIter<Item>: Iter<Item> {
     override public func advanceBackBy(_ count: Swift.UInt) throws(Panic) -> Swift.UInt {
         let taken = Swift.min(try len(), count)
         guard try source.advanceBackBy(taken) == 0 else {
-            try Panics.raise("ExactSizeIterator contract violation")
+            try Panics.raise(
+                "ExactSizeIterator contract violation",
+                at: StdLocations.current.iterators.exactSizeAdvanceBackBy)
         }
         return count - taken
     }

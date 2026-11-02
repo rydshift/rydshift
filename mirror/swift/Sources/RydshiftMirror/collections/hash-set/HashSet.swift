@@ -199,7 +199,7 @@ extension HashSet {
         public typealias Value = HashSet<T, S>
         public typealias Other = HashSet<T, S>
 
-        public static func eq(_ value: HashSet<T, S>, _ other: HashSet<T, S>) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: HashSet<T, S>, _ other: HashSet<T, S>, at location: Location) throws(Panic) -> Swift.Bool {
             if value.len != other.len { return false }
             return try value.isSubset(other)
         }
@@ -209,8 +209,9 @@ extension HashSet {
     where Element.Value == T, State.Value == S {
         public typealias Value = HashSet<T, S>
 
-        public static func clone(_ value: HashSet<T, S>) throws(Panic) -> HashSet<T, S> {
-            HashSet(try HashMap<T, (), S>.Clone<Element, Copied<()>, State>.clone(value.map))
+        public static func clone(_ value: HashSet<T, S>, at location: Location) throws(Panic) -> HashSet<T, S> {
+            HashSet(try HashMap<T, (), S>.Clone<Element, Copied<()>, State>.clone(
+                value.map, at: StdLocations.current.collections.hashMapCloneEntry))
         }
     }
 

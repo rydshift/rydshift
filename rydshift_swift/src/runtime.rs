@@ -256,6 +256,8 @@ pub(crate) enum Runtime {
     ConstValue,
     GluedIterable,
     Process,
+    StdLocations,
+    Location,
     Island,
     IslandCodec,
     IslandCodecs,

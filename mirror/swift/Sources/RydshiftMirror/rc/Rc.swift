@@ -123,7 +123,8 @@ public final class Rc<T> {
     where Cloned.Value == T {
         let previous = rc.allocation
         if previous.strong != 1 {
-            let cloned = try Cloned.clone(previous.value)
+            let cloned = try Cloned.clone(
+                previous.value, at: StdLocations.current.library.rcMakeMutCloneValue)
             _ = previous.releaseStrong()
             rc.allocation = RcAllocation(cloned)
         } else if previous.weak != 0 {
@@ -142,7 +143,7 @@ public final class Rc<T> {
     public enum Clone: CloneWitness {
         public typealias Value = Rc<T>
 
-        public static func clone(_ value: Rc<T>) throws(Panic) -> Rc<T> {
+        public static func clone(_ value: Rc<T>, at location: Location) throws(Panic) -> Rc<T> {
             value.allocation.retainStrong()
             return Rc(allocation: value.allocation)
         }
@@ -168,8 +169,8 @@ public final class Rc<T> {
         public typealias Value = Rc<T>
         public typealias Other = Rc<T>
 
-        public static func eq(_ value: Rc<T>, _ other: Rc<T>) throws(Panic) -> Swift.Bool {
-            try Held.eq(value.value, other.value)
+        public static func eq(_ value: Rc<T>, _ other: Rc<T>, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.eq(value.value, other.value, at: StdLocations.current.library.rcEqValue)
         }
 
         public static func ne(_ value: Rc<T>, _ other: Rc<T>) throws(Panic) -> Swift.Bool {
@@ -184,9 +185,10 @@ public final class Rc<T> {
         public typealias Value = Rc<T>
         public typealias Other = Rc<T>
 
-        public static func eq(_ value: Rc<T>, _ other: Rc<T>) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: Rc<T>, _ other: Rc<T>, at location: Location) throws(Panic) -> Swift.Bool {
             if ptrEq(value, other) { return true }
-            return try Held.eq(value.value, other.value)
+            return try Held.eq(
+                value.value, other.value, at: StdLocations.current.library.rcEqIdentityValue)
         }
 
         public static func ne(_ value: Rc<T>, _ other: Rc<T>) throws(Panic) -> Swift.Bool {
@@ -199,24 +201,25 @@ public final class Rc<T> {
         public typealias Value = Rc<T>
         public typealias Other = Rc<T>
 
-        public static func partialCmp(_ value: Rc<T>, _ other: Rc<T>) throws(Panic) -> Ordering? {
-            try Held.partialCmp(value.value, other.value)
+        public static func partialCmp(_ value: Rc<T>, _ other: Rc<T>, at location: Location) throws(Panic) -> Ordering? {
+            try Held.partialCmp(
+                value.value, other.value, at: StdLocations.current.library.rcPartialCmpValue)
         }
 
-        public static func lt(_ value: Rc<T>, _ other: Rc<T>) throws(Panic) -> Swift.Bool {
-            try Held.lt(value.value, other.value)
+        public static func lt(_ value: Rc<T>, _ other: Rc<T>, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.lt(value.value, other.value, at: StdLocations.current.library.rcLtValue)
         }
 
-        public static func le(_ value: Rc<T>, _ other: Rc<T>) throws(Panic) -> Swift.Bool {
-            try Held.le(value.value, other.value)
+        public static func le(_ value: Rc<T>, _ other: Rc<T>, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.le(value.value, other.value, at: StdLocations.current.library.rcLeValue)
         }
 
-        public static func gt(_ value: Rc<T>, _ other: Rc<T>) throws(Panic) -> Swift.Bool {
-            try Held.gt(value.value, other.value)
+        public static func gt(_ value: Rc<T>, _ other: Rc<T>, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.gt(value.value, other.value, at: StdLocations.current.library.rcGtValue)
         }
 
-        public static func ge(_ value: Rc<T>, _ other: Rc<T>) throws(Panic) -> Swift.Bool {
-            try Held.ge(value.value, other.value)
+        public static func ge(_ value: Rc<T>, _ other: Rc<T>, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.ge(value.value, other.value, at: StdLocations.current.library.rcGeValue)
         }
     }
 
@@ -273,7 +276,7 @@ public struct Weak<T> {
     public enum Clone: CloneWitness {
         public typealias Value = Weak<T>
 
-        public static func clone(_ value: Weak<T>) throws(Panic) -> Weak<T> {
+        public static func clone(_ value: Weak<T>, at location: Location) throws(Panic) -> Weak<T> {
             guard let allocation = value.allocation else { return value }
             allocation.retainWeak()
             return Weak(allocation: allocation)

@@ -25,6 +25,14 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        // Rust's shim calls a tracked closure made a function pointer or a trait object with its
+        // definition's location.
+        if operand.ty.contains_tracked_closure() {
+            return self.module.unsupported(
+                Some(span),
+                "a `#[track_caller]` closure made a function pointer or a trait object",
+            );
+        }
         match kind {
             CoercionKind::TraitObject {
                 trait_id: TraitId::Std(StdTrait::Future),

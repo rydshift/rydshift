@@ -10,7 +10,7 @@ private func nonZeroParsed<T: FixedWidthInteger>(_ text: StaticString, _ type: T
     }
 }
 
-@Test func aNonZeroParsesAsItsIntegerButAZero() throws {
+@Test(.stdLocations) func aNonZeroParsesAsItsIntegerButAZero() throws {
     #expect(nonZeroParsed("+42", UInt8.self) == "Ok(42)")
     #expect(nonZeroParsed("-128", Int8.self) == "Ok(-128)")
     #expect(nonZeroParsed("0", UInt8.self) == "Err(Zero)")
@@ -22,13 +22,13 @@ private func nonZeroParsed<T: FixedWidthInteger>(_ text: StaticString, _ type: T
     #expect(try Integer<UInt16>.NonZeroFromStr.fromStr(Str("0")).errValue == ParseIntError(.zero))
 }
 
-@Test func aNonZeroIsMadeOfItsIntegerButAZero() throws {
+@Test(.stdLocations) func aNonZeroIsMadeOfItsIntegerButAZero() throws {
     #expect(Integer<Int16>.nonZeroTryFrom(-3).okValue == -3)
     #expect(Integer<Int16>.nonZeroTryFrom(0).errValue == TryFromIntError(.zero))
     #expect(try Integer<UInt32>.NonZeroTryFrom.tryFrom(0).errValue == TryFromIntError(.zero))
 }
 
-@Test func aNonZeroMidpointRoundsDownWithoutOverflow() {
+@Test(.stdLocations) func aNonZeroMidpointRoundsDownWithoutOverflow() {
     #expect(Integer<UInt8>.nonZeroMidpoint(1, 4) == 2)
     #expect(Integer<UInt8>.nonZeroMidpoint(4, 1) == 2)
     #expect(Integer<UInt8>.nonZeroMidpoint(255, 255) == 255)
@@ -36,7 +36,7 @@ private func nonZeroParsed<T: FixedWidthInteger>(_ text: StaticString, _ type: T
     #expect(Integer<UInt64>.nonZeroMidpoint(UInt64.max, 1) == UInt64.max / 2 + 1)
 }
 
-@Test func aNonZeroDividesRoundingUp() {
+@Test(.stdLocations) func aNonZeroDividesRoundingUp() {
     #expect(Integer<UInt8>.nonZeroDivCeil(1, 255) == 1)
     #expect(Integer<UInt8>.nonZeroDivCeil(3, 2) == 2)
     #expect(Integer<UInt8>.nonZeroDivCeil(4, 2) == 2)

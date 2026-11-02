@@ -8,11 +8,11 @@ private final class ReleasedValues {
 
     func release(_ value: Int32) throws(Panic) {
         values.append(value)
-        if value < 0 { try Panics.raise("drop of \(value)") }
+        if value < 0 { try Panics.raise("drop of \(value)", at: testPanicLocation) }
     }
 }
 
-@Test func textEscapesAsEachCharactersDebugEscapeFlattened() throws {
+@Test(.stdLocations) func textEscapesAsEachCharactersDebugEscapeFlattened() throws {
     let escaped = str("a\n").escapeDebug()
     #expect(try hinted(escaped) == [0, nil])
     _ = try escaped.next()
@@ -23,7 +23,7 @@ private final class ReleasedValues {
     #expect(try hinted(str("").escapeDebug()) == [0, 0])
 }
 
-@Test func bytesThatAreNoTextAreReplacedRunByRun() throws {
+@Test(.stdLocations) func bytesThatAreNoTextAreReplacedRunByRun() throws {
     let lossy = RustString.fromUtf8Lossy(ArraySlice<UInt8>([0x61, 0xFF, 0x62, 0xE2, 0x82]))
     #expect(plain(lossy) == "a\u{FFFD}b\u{FFFD}")
     #expect(lossy.len == 8)
@@ -36,7 +36,7 @@ private final class ReleasedValues {
     #expect(plain(parsed) == "words")
 }
 
-@Test func aResultLendsThePlaceOfWhatItHolds() throws {
+@Test(.stdLocations) func aResultLendsThePlaceOfWhatItHolds() throws {
     var held = RustResult<Int32, Int32>.ok(1)
     let place = MutRef(get: { held }, set: { (written: RustResult<Int32, Int32>) in held = written })
     guard case .ok(let value) = place.asMut() else {
@@ -54,7 +54,7 @@ private final class ReleasedValues {
     #expect(held == .err(7))
 }
 
-@Test func aReadyResultIsMappedAndAnythingElseKept() throws {
+@Test(.stdLocations) func aReadyResultIsMappedAndAnythingElseKept() throws {
     let succeeded = Poll<RustResult<UInt8, Int32>>.ready(.ok(4))
     #expect(try succeeded.mapOk { (value: UInt8) throws(Panic) in value + 1 }.readyValue == .ok(5))
     #expect(try succeeded.mapErr { (error: Int32) throws(Panic) in error * 2 }.readyValue == .ok(4))
@@ -67,7 +67,7 @@ private final class ReleasedValues {
     #expect(try ended.mapSomeErr { (error: Int32) throws(Panic) in error }.readyValue == nil)
 }
 
-@Test func aChoiceDropsTheValueItDoesNotChoose() throws {
+@Test(.stdLocations) func aChoiceDropsTheValueItDoesNotChoose() throws {
     let released = ReleasedValues()
     let release = { (value: Int32) throws(Panic) in try released.release(value) }
     let key = { (value: Int32) throws(Panic) -> Int32 in -value }
@@ -77,7 +77,7 @@ private final class ReleasedValues {
     #expect(least == 4 && released.values == [8, 4])
     released.values = []
     let panicking = { (value: Int32) throws(Panic) -> Int32 in
-        if value == 1 { try Panics.raise("key of 1") }
+        if value == 1 { try Panics.raise("key of 1", at: testPanicLocation) }
         return value
     }
     #expect(
@@ -87,7 +87,7 @@ private final class ReleasedValues {
     #expect(released.values == [3, 1])
 }
 
-@Test func aVectorResizedWithAClosurePushesWhatItGivesOrDropsItsTail() throws {
+@Test(.stdLocations) func aVectorResizedWithAClosurePushesWhatItGivesOrDropsItsTail() throws {
     let released = ReleasedValues()
     let release = { (value: Int32) throws(Panic) in try released.release(value) }
     let vector = Vec<Int32>(elements: [1, 2, 3])
@@ -103,17 +103,17 @@ private final class ReleasedValues {
     #expect(
         panicMessage { () throws(Panic) in
             try failing.resizeWith(4, { () throws(Panic) -> Int32 in
-                if failing.elements.count == 2 { try Panics.raise("made") }
+                if failing.elements.count == 2 { try Panics.raise("made", at: testPanicLocation) }
                 return 5
             })
         } == "made")
     #expect(failing.elements == [1, 5])
 }
 
-@Test func anExitCodeAndAManuallyDroppedValueAreWrittenAsTheirDerivesDo() throws {
+@Test(.stdLocations) func anExitCodeAndAManuallyDroppedValueAreWrittenAsTheirDerivesDo() throws {
     #expect(try debugged(ExitCode.SUCCESS, ExitCode.Debug.self) == "ExitCode(unix_exit_status(0))")
     #expect(try debugged(ExitCode.from(42), ExitCode.Debug.self) == "ExitCode(unix_exit_status(42))")
-    #expect(try ExitCode.PartialEq.eq(ExitCode.FAILURE, ExitCode.from(1)))
+    #expect(try ExitCode.PartialEq.eq(ExitCode.FAILURE, ExitCode.from(1), at: testPanicLocation))
     #expect(
         try debugged(5, ManuallyDrop<Int32>.Debug<Integer<Int32>.Debug>.self) == "ManuallyDrop { value: 5 }")
 }

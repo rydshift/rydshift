@@ -15,7 +15,7 @@ private func wideAtomicThread(_ body: @escaping @Sendable () -> Void) -> Dispatc
     return group
 }
 
-@Test func aWideAtomicsArithmeticWrapsPastEitherEnd() throws {
+@Test(.stdLocations) func aWideAtomicsArithmeticWrapsPastEitherEnd() throws {
     let atomic = RustAtomic<UInt128>(UInt128.max - 1)
     #expect(atomic.fetchAdd(3, .SeqCst) == UInt128.max - 1)
     #expect(try atomic.load(.SeqCst) == 1)
@@ -29,7 +29,7 @@ private func wideAtomicThread(_ body: @escaping @Sendable () -> Void) -> Dispatc
     #expect(atomic.intoInner() == 9)
 }
 
-@Test func aWideAtomicsExtremesFollowItsSign() throws {
+@Test(.stdLocations) func aWideAtomicsExtremesFollowItsSign() throws {
     let atomic = RustAtomic<Int128>(-5)
     #expect(atomic.fetchMax(-9, .SeqCst) == -5)
     #expect(atomic.fetchMax(3, .SeqCst) == -5)
@@ -40,7 +40,7 @@ private func wideAtomicThread(_ body: @escaping @Sendable () -> Void) -> Dispatc
     #expect(atomic.intoInner() == -(Int128(1) << 100))
 }
 
-@Test func aWideCompareExchangeGivesThePreviousValueOrTheCurrentOne() throws {
+@Test(.stdLocations) func aWideCompareExchangeGivesThePreviousValueOrTheCurrentOne() throws {
     let atomic = RustAtomic<UInt128>(UInt128(1) << 100)
     guard case .ok(let previous) = try atomic.compareExchange(UInt128(1) << 100, 7, .AcqRel, .Acquire) else {
         Issue.record("a compare-exchange of the value it held failed")
@@ -70,7 +70,7 @@ private func wideAtomicThread(_ body: @escaping @Sendable () -> Void) -> Dispatc
     #expect(kept == UInt128(7) << 120)
 }
 
-@Test func threadsAddingToAWideAtomicCarryIntoItsHighHalf() {
+@Test(.stdLocations) func threadsAddingToAWideAtomicCarryIntoItsHighHalf() {
     let total = RustAtomic<UInt128>(0)
     let threads = (0..<8).map { _ in
         wideAtomicThread {

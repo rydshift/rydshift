@@ -75,6 +75,7 @@ pub(crate) fn substitute_types(ty: &Type, replace: &impl Fn(&Type) -> Option<Typ
             output,
             captures,
             cloning,
+            caller,
         } => Type::Function {
             params: params
                 .iter()
@@ -92,6 +93,7 @@ pub(crate) fn substitute_types(ty: &Type, replace: &impl Fn(&Type) -> Option<Typ
                 Captures::Unknown => Captures::Unknown,
             },
             cloning: *cloning,
+            caller: *caller,
         },
         Type::Adt(symbol, arguments) => Type::Adt(
             *symbol,

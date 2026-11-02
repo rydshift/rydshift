@@ -18,10 +18,14 @@ const HEADER: &str = "island.h";
 /// The support entries of each crate key, each with the C type it gives and its parameters, as
 /// the island's support exports them (`rydshift_ir`'s `shim.rs`). What the support gives may be
 /// null, which the runtime reads as a failure.
-const ENTRIES: [(&str, &str, &str); 8] = [
+const ENTRIES: [(&str, &str, &str); 12] = [
     ("outcome", "uint32_t", "void"),
     ("message", "const uint8_t *_Nullable", "void"),
     ("message_length", "uintptr_t", "void"),
+    ("location_file", "const uint8_t *_Nullable", "void"),
+    ("location_file_length", "uintptr_t", "void"),
+    ("location_line", "uint32_t", "void"),
+    ("location_column", "uint32_t", "void"),
     ("input", "uint8_t *_Nullable", "uintptr_t length"),
     ("output", "const uint8_t *_Nullable", "void"),
     ("output_length", "uintptr_t", "void"),

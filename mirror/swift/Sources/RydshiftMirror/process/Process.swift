@@ -6,6 +6,7 @@
 #if canImport(ObjectiveC)
     import ObjectiveC
 #endif
+import Synchronization
 
 /// How a program's `main`, and a function the conformance runner calls as one, end the process.
 public enum Process {
@@ -31,7 +32,7 @@ public enum Process {
             }
         } catch let panic {
             // One no hook saw began where no Rust frame was, and is reported where it ends.
-            if !panic.reported { PanicHook.run(panic) }
+            if !panic.reported, panic.location != nil { PanicHook.run(panic) }
             Panics.dispose(panic)
             Io.exit(panicStatus)
         }
@@ -66,6 +67,11 @@ public enum Process {
 
     /// Where the entry the conformance runner runs writes the message of a panic that ends it.
     nonisolated(unsafe) static var entryPanicFile: Swift.String?
+
+    /// The location the default hook last saw a panic report, on any thread, in an entry the
+    /// conformance runner runs: what its native probe records through the hook it installs in
+    /// the default's place, which a program's own `set_hook` replaces.
+    static let entryHookLocation = Synchronization.Mutex<Location?>(nil)
 
     /// Runs `entry` as the conformance runner calls a fixture's entry: the message of a panic
     /// that ends it goes to `panicFile`, so it is read exactly and never mistaken for the
@@ -106,14 +112,18 @@ public enum Process {
     public static func endWith(_ panic: Panic) -> Never {
         guard let panicFile = entryPanicFile else {
             // A panic is reported once: by the hook of a binary as it began, and otherwise here.
-            if !panic.reported || !Panics.reporting {
-                Io.writeStderr(Panics.report(panic.message, PanicHook.threadName))
+            if (!panic.reported || !Panics.reporting), let location = panic.location {
+                Io.writeStderr(Panics.report(
+                    panic, at: location, PanicHook.threadName, PanicHook.threadId))
             }
             Panics.dispose(panic)
             Io.exit(panicStatus)
         }
         Io.flushStdout()
-        if !write(panic.message, to: panicFile) {
+        let report = entryHookLocation.withLock { (location: inout Location?) -> [UInt8] in
+            location.map { (seen: Location) in Panics.locationText(seen) + [0x0A] } ?? []
+        } + panic.message
+        if !write(report, to: panicFile) {
             Io.writeStderr(Array("panicked: ".utf8) + panic.message + [0x0A])
             Io.writeStderr(Array("cannot write the panic file \(panicFile)\n".utf8))
             Io.exit(1)

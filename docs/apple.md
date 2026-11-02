@@ -151,10 +151,12 @@ A binding says what it is in Swift with `#[cfg_attr(rydshift, rydshift_tool::app
   member of a record is called on the value its fields make.
 - **Values.** A value crosses as itself where Rust's representation is Swift's (handles,
   `bool`, integers and floats of Swift's width); text and bytes are copied each way, as Swift's
-  `String` and `Data`; a `usize` is a framework's `Int` count, which panics past what either
-  side holds; an option is Swift's optional, a vector or slice an array, and a tuple Swift's tuple
+  `String` and `Data`; a `usize` is a framework's `Int` count; an option is Swift's optional, a vector or slice an array, and a tuple Swift's tuple
   of what each part crosses as. What a binding gives is a value, never a borrow, and is made once
-  before its parts are read.
+  before its parts are read. A value the program hands that the platform cannot hold (a count
+  past `Int`, a raw value of no case) panics where the binding is called; one Rust gives back to
+  the platform calling into it, and one the platform gives that Rust's type cannot hold (a
+  negative count, a case of no variant), ends the process, as Rust has no panic for either.
 
 A closure the platform calls is a parameter `Box<dyn FnMut(A) -> R>` (or `Fn`, or `FnOnce`), and
 the binding says when it is called with `callback = ".."`, which the generator reads off Swift's
@@ -170,7 +172,8 @@ type of it:
 
 A call is an entry into the program (`RydshiftApple`'s `Boundary`): a panic there has no Rust frame
 to unwind into and ends the process as one that leaves `main` does. The runtime's `Callback`
-refuses a call Rust would refuse: an `FnMut` while it runs, an `FnOnce` a second time. An
+ends the process on a call Rust's types rule out: an `FnMut` while it runs, an `FnOnce` a second
+time, any once what it owns is dropped. An
 `FnOnce` drops what it owns as its call ends, since the call consumes it; any other the platform
 keeps is dropped when the platform lets go of it, on the main thread.
 

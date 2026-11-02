@@ -46,7 +46,8 @@ extension Iter {
             }
         }
         let flow = try self.compared(other) { (item: Item, paired: Compared.Other) throws(Panic) -> Void? in
-            try Compared.eq(item, paired) ? nil : ()
+            try Compared.eq(
+                item, paired, at: StdLocations.current.iterators.iteratorEqItem) ? nil : ()
         }
         guard case .proceed(.Equal) = flow else { return false }
         return true
@@ -76,7 +77,8 @@ extension Iter {
         throws(Panic) -> Ordering? where Compared.Value == Item
     {
         let flow = try self.compared(other) { (item: Item, paired: Compared.Other) throws(Panic) -> Ordering?? in
-            let ordering = try Compared.partialCmp(item, paired)
+            let ordering = try Compared.partialCmp(
+                item, paired, at: StdLocations.current.iterators.iteratorPartialCmpItem)
             return ordering == .Equal ? nil : .some(ordering)
         }
         switch flow {

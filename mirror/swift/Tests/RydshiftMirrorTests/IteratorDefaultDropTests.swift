@@ -22,7 +22,7 @@ private enum DefaultCountUp: IteratorImplWitness {
 
     static func _dropItem(_ item: Int32) throws(Panic) {
         DefaultDropLog.entries.append("item \(item)")
-        if item == 3 && DefaultDropLog.failing { try Panics.raise("item 3 broke") }
+        if item == 3 && DefaultDropLog.failing { try Panics.raise("item 3 broke", at: testPanicLocation) }
     }
 
     static func _dropValue(_ iterator: Int32) throws(Panic) {
@@ -45,17 +45,17 @@ private final class DefaultElementDrops {
         DefaultDropLog.failing = false
     }
 
-    @Test func countDropsEachItemThenTheIterator() throws {
+    @Test(.stdLocations) func countDropsEachItemThenTheIterator() throws {
         #expect(try DefaultCountUp.count(1) == 3)
         #expect(DefaultDropLog.entries == ["item 2", "item 3", "item 4", "iterator at 4"])
     }
 
-    @Test func lastDropsEachItemItPassesThenTheIterator() throws {
+    @Test(.stdLocations) func lastDropsEachItemItPassesThenTheIterator() throws {
         #expect(try DefaultCountUp.last(1) == 4)
         #expect(DefaultDropLog.entries == ["item 2", "item 3", "iterator at 4"])
     }
 
-    @Test func nthDropsWhatItSkipsAndLeavesTheIterator() throws {
+    @Test(.stdLocations) func nthDropsWhatItSkipsAndLeavesTheIterator() throws {
         var held: Int32 = 0
         let place = MutRef(get: { held }, set: { (written: Int32) in held = written })
         #expect(try DefaultCountUp.nth(place, 1) == 2)
@@ -63,14 +63,14 @@ private final class DefaultElementDrops {
         #expect(DefaultDropLog.entries == ["item 1"])
     }
 
-    @Test func aCountWhoseItemPanicsDropsTheIteratorAsItUnwinds() {
+    @Test(.stdLocations) func aCountWhoseItemPanicsDropsTheIteratorAsItUnwinds() {
         DefaultDropLog.failing = true
         let message = panicMessage { () throws(Panic) in _ = try DefaultCountUp.count(1) }
         #expect(message == "item 3 broke")
         #expect(DefaultDropLog.entries == ["item 2", "item 3", "iterator at 3"])
     }
 
-    @Test func anOwnedIteratorCountedByItsImplIsNotDroppedAgain() throws {
+    @Test(.stdLocations) func anOwnedIteratorCountedByItsImplIsNotDroppedAgain() throws {
         let owned = RydshiftMirror.SteppedOwning<DefaultCountUp>(1) { (left: Int32) throws(Panic) in
             DefaultDropLog.entries.append("held at \(left)")
         }
@@ -79,7 +79,7 @@ private final class DefaultElementDrops {
         #expect(DefaultDropLog.entries == ["item 2", "item 3", "item 4", "iterator at 4"])
     }
 
-    @Test func anOwnedIteratorNothingTookIsDroppedByWhatHoldsIt() throws {
+    @Test(.stdLocations) func anOwnedIteratorNothingTookIsDroppedByWhatHoldsIt() throws {
         let owned = RydshiftMirror.SteppedOwning<DefaultCountUp>(1) { (left: Int32) throws(Panic) in
             DefaultDropLog.entries.append("held at \(left)")
         }
@@ -89,14 +89,14 @@ private final class DefaultElementDrops {
     }
 }
 
-@Test func aStandardIteratorCountedThroughABoundIsDropped() throws {
+@Test(.stdLocations) func aStandardIteratorCountedThroughABoundIsDropped() throws {
     let drops = DefaultElementDrops()
     let taken = Elements<Int32>([1, 2, 3], .sequential).dropping(drops.element).take(1).dropping(drops.element)
     #expect(try IteratingAs<Int32, TakeIter<Int32>>.count(taken) == 1)
     #expect(drops.log == ["element 1", "element 2", "element 3"])
 }
 
-@Test func aBorrowedStandardIteratorCountedThroughABoundIsLeftToItsOwner() throws {
+@Test(.stdLocations) func aBorrowedStandardIteratorCountedThroughABoundIsLeftToItsOwner() throws {
     let drops = DefaultElementDrops()
     let taken = Elements<Int32>([1, 2, 3], .sequential).dropping(drops.element).take(1).dropping(drops.element)
     #expect(try IteratingThrough<Int32, TakeIter<Int32>>.count(taken) == 1)

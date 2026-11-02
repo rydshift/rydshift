@@ -30,7 +30,7 @@ impl<'ir> Lowering<'ir, '_> {
         if function == StringFunction::Get
             && let [text, range] = arguments
         {
-            return self.text_sliced(text, range, TextSlice::Get, span, out);
+            return self.text_sliced(text, range, TextSlice::Get, None, span, out);
         }
         let mut values = self.operands(arguments.iter(), out)?.into_iter();
         let mut receiver = || {

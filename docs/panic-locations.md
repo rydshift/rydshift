@@ -1,0 +1,111 @@
+# Panic locations
+
+A translated program reports a panic at the file, line and column Rust reports it at. The Swift
+back end reports them (`PanicLocations::Reported` in its conformance description), and the
+conformance runner holds each panic's header to Rust's.
+
+## Where a location comes from
+
+- **A site of the program's.** The IR carries where Rust reports each panic that may begin there
+  (`rydshift_ir`'s `PanicLocation`, files in `Crate::source_files`). The driver computes it as
+  rustc's `span_as_caller_location` does (`resolve/spans.rs`).
+- **A `#[track_caller]` callee.** `Call::caller` says the callee takes its caller's location,
+  either the call's own (`CallerLocation::At`) or the one the caller was handed
+  (`CallerLocation::Inherited`). In Swift, such a function takes `at location: Location`, and so do
+  the runtime's tracked traits: the operators, `Index`, `Clone`, `PartialEq` and `PartialOrd` of
+  `RefCell`, and `Ord::clamp` of an integer. A call whose lowering does not pass the location on
+  is an error at its span (`rydshift_swift/src/calls/mod.rs`). A call that cannot panic, as
+  `NonZero`'s `into` gives the integer itself, hands its location to nothing.
+- **A `#[track_caller]` function as a value.** Rust reports the method of the `Fn` trait it is
+  called through (`ops/function.rs`'s `call`, `call_mut`, `call_once`, std sites), or its
+  definition where it is a function pointer. The driver notes each argument a callee takes as a
+  type parameter bounded by an `Fn` trait (`note_called_through`) and each reify to a pointer;
+  a value it can tell neither of, as one held in a local and called there, is
+  `CallerLocation::Unlocated`, which the Swift back end refuses.
+- **A trait's method that an impl tracks.** `TraitMethod::caller` (`RequirementCaller`) says
+  whether a call of it hands the location: `Tracked` where the trait declares it
+  `#[track_caller]`, `ImplTracked` where only an impl in the trait's own crate does, so every
+  crate that sees the trait agrees. A call through a bound hands the location of the call; an
+  impl that does not track ignores it. Through a trait object Rust hands nothing for
+  `ImplTracked`: the vtable holds a shim that calls a tracked impl with its own definition
+  (`CallerKind::Tracked`'s `definition`). In Swift the protocol has a second requirement,
+  `_shim_<method>`, which takes no location and which a trait object's entry calls; each witness
+  meets both (`rydshift_swift/src/items/shims.rs`). `Function::requirement` tells an impl's
+  method what its trait's calls hand, so an impl of another crate's trait whose calls hand none
+  cannot be tracked.
+- **A `#[track_caller]` closure.** Its type says it tracks (`Type::Function`'s `caller`), and a
+  call of it (`ExpressionKind::CallValue`'s `caller`) hands the location of the call, which Swift
+  passes as the closure's last parameter. Handed to generic code, Rust hands it the location of
+  that code's own call; made a function pointer or a trait object, its shim hands its
+  definition. The Swift back end refuses those, and a struct or enum that holds one.
+- **A `#[track_caller]` async body.** It reports, at each step, the location the poll that
+  resumed it was handed (`ClosureKind::Coroutine`'s `caller`). Every call of `Future::poll`,
+  the one `.await` desugars to included, carries one: its own site, or the line of `Pin<P>`'s
+  `poll` where it reaches the body through a pin (`Type::polled_through_pin`; `&mut F` and
+  `Box<F>` need `F: Unpin`, which no async body is). The runtime's `Future.poll(_:at:)` hands it
+  to the body through `Resumption`, and a body reads it with `Resumption.caller()`. The
+  platform's executors stand for no Rust code and hand none: a tracked body one of them polls
+  directly ends the process with an error that says so.
+- **A check of the standard library's that the IR writes in the program.** Where the resolver
+  writes a std impl's operation as the program's own, its check reports where Rust's does
+  (`CallerLocation::Std`): `NonZero`'s negation is the integer's, which overflows at the site of
+  `NonZero`'s impl for that width. `NonZero`'s division of an unsigned integer cannot panic, so
+  it is its own function (`NonZeroFunction::Quotient`, `Remainder`), and no checked operator.
+- **A site inside the standard library.** Some panics are raised in std code that is not
+  `#[track_caller]`: overflow in `Sum` and `pow`, capacity overflow, a sort's order violation, a
+  derived `clone` an adapter calls. Each is a `StdPanicSite` (`rydshift_ir/src/std_sites/`, one
+  file per family, declared through `sites!`). Its file, line and column are constants of the
+  toolchain, in the driver's `resolve/std_locations/table.rs`, which `pixi run
+  generate:locations` writes from the location oracle and which records the rustc commit it was
+  written for. Code compiled with the standard library is named as rustc's build named it
+  (`/rustc/<commit>/library/...`, and std's dependencies under `/cargo/registry/`); code the
+  program instantiates is named from where the session reads the library's source, the local
+  `rust-src` where it is installed, which the driver reads off the session's own name for
+  `core::panicking`'s file. A driver of another rustc refuses the table.
+
+## The runtime's table
+
+Each crate's root module declares `crate._stdLocations`, a `StdLocations` of its families
+(`collections`, `slices`, `iterators`, `text`, `library`), each a struct of one `Location` per
+site (`mirror/swift/Sources/RydshiftMirror/lang/std-locations/`), in the order the IR's
+`sites!` declares them. `pixi run generate:locations` writes those structs from the IR's sites
+(`mirror/kernel/swift-locations.ts`), with the runtime tests' table, and fails where the oracle
+located other sites than the IR declares. The runtime reads a site as
+`StdLocations.current.<family>.<site>`, and reading it before the table is set is a fatal error.
+
+The table is set by:
+
+- a binary's `@main` (`rydshift_swift/src/entry.rs`), first of all;
+- the conformance runner's entries program (`conformance/check.rs`), which writes a panic's
+  location as the fixture probe does: the last one the default hook saw, none where the program
+  replaced the hook;
+- an app whose own Swift code is its entry, which must call
+  `StdLocations.set(<module>.crate._stdLocations)` before it runs anything translated. Each app
+  in `playground/apple/` does so in its `App/main.swift`.
+
+## Holding the table to Rust's
+
+`mirror/kernel`'s binary `location_oracle` raises each standard-library site natively and writes
+where Rust reported it. It is built with the `oracle` profile: optimized, with overflow checks. A
+probe whose tracked method a std function calls panics in a `#[track_caller]` helper, as a closure
+between would report its own location. `pixi run generate:locations`
+(`mirror/kernel/generate-locations.ts`) writes the table from it, and `pixi run test:locations`
+(`check-locations.ts`) compiles an empty binary with the driver and requires every site of the
+generated table to be either:
+
+- located by the oracle at the same file, line and column; or
+- listed by the oracle as unreachable (`iterators.rs`'s `UNREACHABLE`). These overflow only once
+  more than `usize::MAX` items are counted (`count`, `position`): their counters live in std's own
+  closures, so no iterator can start them near the limit, and no machine steps through that many
+  items. The generator locates each by the expression that overflows in the function that holds
+  it, as Rust reports a binary operation at its left operand and an assignment at its target.
+
+A case that ends or breaks its process (a panic during cleanup, a failed spawn, a thread-local
+read during its destruction, a broken pipe) runs in a child of the oracle (`children.rs`). The
+child runs that one case and returns from `main`, so it never starts children of its own.
+
+A std operation that Rust compiles without overflow checks is no site, even where it could
+overflow, and neither is one whose panic is another site's: `Filter::count` sums through `Sum for
+usize`, so it overflows where `integerSumUsizeOverflow` does. `Enumerate`'s `next_back`, `nth_back`, `rfold` and `try_rfold` add their count without
+`#[rustc_inherit_overflow_checks]`, so the prebuilt standard library wraps there, and the
+runtime wraps too.

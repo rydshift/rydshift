@@ -4,9 +4,9 @@
 public enum Slices<T> {
     /// `slice[index]`, which Rust checks is in bounds.
     @inlinable
-    public static func element(_ slice: ArraySlice<T>, _ index: Swift.UInt) throws(Panic) -> T {
+    public static func element(_ slice: ArraySlice<T>, _ index: Swift.UInt, at location: Location) throws(Panic) -> T {
         guard index < Swift.UInt(slice.count) else {
-            try Panics.raise("index out of bounds: the len is \(slice.count) but the index is \(index)")
+            try Panics.raise("index out of bounds: the len is \(slice.count) but the index is \(index)", at: location)
         }
         return slice[slice.startIndex + Swift.Int(index)]
     }
@@ -18,48 +18,48 @@ public enum Slices<T> {
     }
 
     /// `&slice[start..end]`.
-    public static func range(_ slice: ArraySlice<T>, _ start: Swift.UInt, _ end: Swift.UInt)
+    public static func range(_ slice: ArraySlice<T>, _ start: Swift.UInt, _ end: Swift.UInt, at location: Location)
         throws(Panic) -> ArraySlice<T>
     {
-        part(slice, try SliceRange.range(start, end, slice.count))
+        part(slice, try SliceRange.range(start, end, slice.count, at: location))
     }
 
     /// `&slice[start..]`.
-    public static func from(_ slice: ArraySlice<T>, _ start: Swift.UInt) throws(Panic) -> ArraySlice<T> {
-        part(slice, try SliceRange.from(start, slice.count))
+    public static func from(_ slice: ArraySlice<T>, _ start: Swift.UInt, at location: Location) throws(Panic) -> ArraySlice<T> {
+        part(slice, try SliceRange.from(start, slice.count, at: location))
     }
 
     /// `&slice[..end]`.
-    public static func to(_ slice: ArraySlice<T>, _ end: Swift.UInt) throws(Panic) -> ArraySlice<T> {
-        try range(slice, 0, end)
+    public static func to(_ slice: ArraySlice<T>, _ end: Swift.UInt, at location: Location) throws(Panic) -> ArraySlice<T> {
+        try range(slice, 0, end, at: location)
     }
 
     /// `&slice[start..=end]`.
-    public static func through(_ slice: ArraySlice<T>, _ start: Swift.UInt, _ end: Swift.UInt)
+    public static func through(_ slice: ArraySlice<T>, _ start: Swift.UInt, _ end: Swift.UInt, at location: Location)
         throws(Panic) -> ArraySlice<T>
     {
-        part(slice, try SliceRange.inclusive(start, end, false, slice.count))
+        part(slice, try SliceRange.inclusive(start, end, false, slice.count, at: location))
     }
 
     /// `&slice[range]`, of a range held as a value.
-    public static func within(_ slice: ArraySlice<T>, _ range: RustRange<Swift.UInt>) throws(Panic)
+    public static func within(_ slice: ArraySlice<T>, _ range: RustRange<Swift.UInt>, at location: Location) throws(Panic)
         -> ArraySlice<T>
     {
-        try Slices.range(slice, range.start, range.end)
+        try Slices.range(slice, range.start, range.end, at: location)
     }
 
     /// `&slice[range]`, of an inclusive range held as a value, which names nothing once spent.
-    public static func inclusive(_ slice: ArraySlice<T>, _ range: RustRangeInclusive<Swift.UInt>)
+    public static func inclusive(_ slice: ArraySlice<T>, _ range: RustRangeInclusive<Swift.UInt>, at location: Location)
         throws(Panic) -> ArraySlice<T>
     {
-        part(slice, try SliceRange.inclusive(range.start, range.end, range.exhausted, slice.count))
+        part(slice, try SliceRange.inclusive(range.start, range.end, range.exhausted, slice.count, at: location))
     }
 
     /// `&slice[(start, end)]`, of a pair of `Bound`s.
-    public static func bounded(_ slice: ArraySlice<T>, _ start: Bound<Swift.UInt>, _ end: Bound<Swift.UInt>)
+    public static func bounded(_ slice: ArraySlice<T>, _ start: Bound<Swift.UInt>, _ end: Bound<Swift.UInt>, at location: Location)
         throws(Panic) -> ArraySlice<T>
     {
-        part(slice, try SliceRange.bounded(start, end, slice.count))
+        part(slice, try SliceRange.bounded(start, end, slice.count, at: location))
     }
 
     /// What the rest of a slice pattern borrows: the elements past the first `prefix` and before
@@ -83,7 +83,11 @@ public enum Slices<T> {
     public static func contains<Compared: PartialEqWitness>(
         _ slice: ArraySlice<T>, _ needle: T, _ witness: Compared.Type
     ) throws(Panic) -> Swift.Bool where Compared.Value == T, Compared.Other == T {
-        for element in slice where try Compared.eq(element, needle) { return true }
+        for element in slice where try Compared.eq(
+            element, needle, at: StdLocations.current.slices.sliceContainsCompare)
+        {
+            return true
+        }
         return false
     }
 
@@ -107,7 +111,7 @@ public enum Slices<T> {
         public typealias Value = ArraySlice<T>
         public typealias Other = ArraySlice<Element.Other>
 
-        public static func eq(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
             try equal(value, other, Element.self)
         }
     }
@@ -117,7 +121,7 @@ public enum Slices<T> {
         public typealias Value = ArraySlice<T>
         public typealias Other = [Element.Other]
 
-        public static func eq(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
             try equal(value, other, Element.self)
         }
     }
@@ -127,7 +131,7 @@ public enum Slices<T> {
         public typealias Value = ArraySlice<T>
         public typealias Other = Vec<Element.Other>
 
-        public static func eq(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
             try equal(value, other.elements, Element.self)
         }
     }

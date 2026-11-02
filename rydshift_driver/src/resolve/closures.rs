@@ -2,7 +2,6 @@
 
 use rustc_hir::def_id::DefId;
 use rustc_middle::hir::place::{Place, ProjectionKind};
-use rustc_middle::middle::codegen_fn_attrs::CodegenFnAttrFlags;
 use rustc_middle::thir::{ClosureExpr, ExprId, ExprKind, LocalVarId};
 use rustc_middle::ty::{Ty, UpvarArgs, UpvarCapture};
 use rustc_span::Span;
@@ -39,18 +38,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
 
     pub fn closure(&mut self, id: ExprId, closure: &ClosureExpr<'tcx>) -> Expression {
         let span = self.thir[id].span;
-        if self
-            .resolver
-            .tcx
-            .codegen_fn_attrs(closure.closure_id)
-            .flags
-            .contains(CodegenFnAttrFlags::TRACK_CALLER)
-        {
-            self.resolver.error(
-                span,
-                "rydshift: #[track_caller] on a closure is not supported",
-            );
-        }
         let Ok((thir, root)) = self.resolver.tcx.thir_body(closure.closure_id) else {
             return self.unresolved(id, "a closure body");
         };
@@ -127,7 +114,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             kind: ExpressionKind::Closure {
                 kind: match closure.args {
                     UpvarArgs::Closure(_) => ClosureKind::Function,
-                    UpvarArgs::Coroutine(_) => ClosureKind::Coroutine,
+                    UpvarArgs::Coroutine(_) => ClosureKind::Coroutine {
+                        caller: self
+                            .resolver
+                            .caller_tracking(closure.closure_id.to_def_id()),
+                    },
                     UpvarArgs::CoroutineClosure(_) => {
                         return self.unresolved(id, "an async closure");
                     }

@@ -4,18 +4,29 @@ import RydshiftMirror
 /// How a value crosses between its Rust representation and Swift's, as each conversion of an
 /// Apple binding crosses it. Text and bytes are copied each way; a count is checked.
 public enum Bridge {
-    /// A `usize` handed to a framework, which counts in `Int`.
-    public static func platformCount(_ count: UInt) throws(Panic) -> Int {
+    /// A `usize` the program hands a framework, which counts in `Int`: one past it panics where
+    /// the binding is called.
+    public static func platformCount(_ count: UInt, at location: Location) throws(Panic) -> Int {
         guard let counted = Int(exactly: count) else {
-            throw Panic("a count of \(count) is past what Swift's `Int` holds")
+            try Panics.raise("a count of \(count) is past what Swift's `Int` holds", at: location)
         }
         return counted
     }
 
-    /// A count a framework gives, as a `usize`.
-    public static func rustCount(_ count: Int) throws(Panic) -> UInt {
+    /// A `usize` Rust gives back to the platform calling into it, where no Rust frame is left to
+    /// panic in: one past `Int` ends the process.
+    public static func platformCount(entering count: UInt) -> Int {
+        guard let counted = Int(exactly: count) else {
+            fatalError("rydshift: Rust gave the platform a count of \(count), past what Swift's `Int` holds")
+        }
+        return counted
+    }
+
+    /// A count a framework gives, as a `usize`. A negative one breaks what the binding promises,
+    /// which Rust has no panic for: it ends the process.
+    public static func rustCount(_ count: Int) -> UInt {
         guard let counted = UInt(exactly: count) else {
-            throw Panic("the platform gave a negative count, \(count), for a `usize`")
+            fatalError("rydshift: the platform gave a negative count, \(count), for a `usize`")
         }
         return counted
     }
@@ -81,10 +92,20 @@ public enum Bridge {
         return Vec(elements: converted)
     }
 
-    /// What a raw value of an enum makes, which a value it has no case of does not.
-    public static func raw<T>(_ made: T?, of type: String) throws(Panic) -> T {
+    /// What a raw value the program hands a framework makes of its enum, which a value it has no
+    /// case of does not: that panics where the binding is called.
+    public static func raw<T>(_ made: T?, of type: String, at location: Location) throws(Panic) -> T {
         guard let made else {
-            throw Panic("no case of `\(type)` has this raw value")
+            try Panics.raise("no case of `\(type)` has this raw value", at: location)
+        }
+        return made
+    }
+
+    /// The same of a raw value Rust gives back to the platform calling into it, where no Rust
+    /// frame is left to panic in: one of no case ends the process.
+    public static func raw<T>(entering made: T?, of type: String) -> T {
+        guard let made else {
+            fatalError("rydshift: Rust gave the platform a raw value no case of `\(type)` has")
         }
         return made
     }
@@ -93,9 +114,9 @@ public enum Bridge {
     /// `platform` holds its case.
     public static func cased<Case: Equatable, Variant>(
         _ value: Case, _ platform: [Case], _ rust: [Variant], of type: String
-    ) throws(Panic) -> Variant {
+    ) -> Variant {
         guard let index = platform.firstIndex(of: value), index < rust.count else {
-            throw Panic("the platform gave a case of `\(type)` that the Rust enum has no variant of")
+            fatalError("rydshift: the platform gave a case of `\(type)` that the Rust enum has no variant of")
         }
         return rust[index]
     }

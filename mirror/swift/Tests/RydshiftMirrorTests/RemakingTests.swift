@@ -16,17 +16,17 @@ private func counting(from start: Int32) -> RydshiftMirror.Owning<Int32> {
         copied: { () -> RydshiftMirror.Owning<Int32> in counting(from: count) })
 }
 
-@Test func aCloneOfAClosureGoesOnFromWhatItHeldWhenCloned() throws {
+@Test(.stdLocations) func aCloneOfAClosureGoesOnFromWhatItHeldWhenCloned() throws {
     let counter = counting(from: 0)
     #expect(try counter.call() == 1)
-    let clone = try OwningClone<Int32>.clone(counter)
+    let clone = try OwningClone<Int32>.clone(counter, at: testPanicLocation)
     #expect(try counter.call() == 2)
     #expect(try clone.call() == 2)
     #expect(try clone.call() == 3)
     #expect(try counter.call() == 3)
 }
 
-@Test func aCopyOfAClosureHoldsItsOwn() throws {
+@Test(.stdLocations) func aCopyOfAClosureHoldsItsOwn() throws {
     let counter = counting(from: 5)
     let copy = counter.copied()
     #expect(try copy.call() == 6)
@@ -34,8 +34,8 @@ private func counting(from start: Int32) -> RydshiftMirror.Owning<Int32> {
     #expect(try counter.call() == 6)
 }
 
-@Test func aClosureWithNothingToMakeAgainIsItsOwnCloneAndCopy() throws {
+@Test(.stdLocations) func aClosureWithNothingToMakeAgainIsItsOwnCloneAndCopy() throws {
     let shared = RydshiftMirror.Owning({ () throws(Panic) -> Int32 in 7 }, drop: nil)
-    #expect(try OwningClone<Int32>.clone(shared) === shared)
+    #expect(try OwningClone<Int32>.clone(shared, at: testPanicLocation) === shared)
     #expect(shared.copied() === shared)
 }

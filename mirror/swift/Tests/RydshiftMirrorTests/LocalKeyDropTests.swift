@@ -30,7 +30,7 @@ private final class LocalKeyDropTestHolder: @unchecked Sendable {
     var made: UInt32 = 0
 }
 
-@Test func aThreadDropsItsValuesLastMadeFirstBeforeItsJoinReturns() throws {
+@Test(.stdLocations) func aThreadDropsItsValuesLastMadeFirstBeforeItsJoinReturns() throws {
     let log = LocalKeyDropTestLog()
     let first = LocalKey<UInt32>(
         { () throws(Panic) -> UInt32 in 1 },
@@ -49,7 +49,7 @@ private final class LocalKeyDropTestHolder: @unchecked Sendable {
     #expect(log.entries == ["made 1", "made 2", "drop 2", "drop 1", "joined"])
 }
 
-@Test func aDestructorFindsAKeyDroppedBeforeItDestroyed() throws {
+@Test(.stdLocations) func aDestructorFindsAKeyDroppedBeforeItDestroyed() throws {
     let log = LocalKeyDropTestLog()
     let gone = LocalKey<UInt32>(
         { () throws(Panic) -> UInt32 in 1 },
@@ -70,7 +70,7 @@ private final class LocalKeyDropTestHolder: @unchecked Sendable {
     #expect(log.entries == ["drop gone", "gone destroyed"])
 }
 
-@Test func aValueADestructorMakesIsDroppedAfterIt() throws {
+@Test(.stdLocations) func aValueADestructorMakesIsDroppedAfterIt() throws {
     let log = LocalKeyDropTestLog()
     let late = LocalKey<UInt32>(
         { () throws(Panic) -> UInt32 in
@@ -93,7 +93,7 @@ private final class LocalKeyDropTestHolder: @unchecked Sendable {
     #expect(log.entries == ["drop maker", "make late", "late reached", "drop late"])
 }
 
-@Test func anInitializerThatReadsItsKeyDropsTheValueItReplaces() throws {
+@Test(.stdLocations) func anInitializerThatReadsItsKeyDropsTheValueItReplaces() throws {
     let log = LocalKeyDropTestLog()
     let holder = LocalKeyDropTestHolder()
     let key = LocalKey<UInt32>(
@@ -115,7 +115,7 @@ private final class LocalKeyDropTestHolder: @unchecked Sendable {
     #expect(log.entries == ["inner 2", "drop 2", "drop 1"])
 }
 
-@Test func aKeyItsThreadDestroyedPanicsWhereItIsRead() throws {
+@Test(.stdLocations) func aKeyItsThreadDestroyedPanicsWhereItIsRead() throws {
     let key = LocalKey<UInt32>(
         { () throws(Panic) -> UInt32 in 5 },
         drop: { (_: UInt32) throws(Panic) in })
@@ -137,7 +137,7 @@ private final class LocalKeyDropTestHolder: @unchecked Sendable {
     #expect(handle.join().okValue == "false 6 \(accessPanic)")
 }
 
-@Test func aDestroyedKeyDropsWhatItIsHanded() throws {
+@Test(.stdLocations) func aDestroyedKeyDropsWhatItIsHanded() throws {
     let log = LocalKeyDropTestLog()
     let key = LocalKey<Cell<UInt32>>(
         { () throws(Panic) -> Cell<UInt32> in Cell(1) },
@@ -165,7 +165,7 @@ private final class LocalKeyDropTestHolder: @unchecked Sendable {
     #expect(log.entries == ["drop 1 panicking false", "drop 2 panicking false", "drop 3 panicking true"])
 }
 
-@Test func aCellKeySetDropsTheValueItHeld() throws {
+@Test(.stdLocations) func aCellKeySetDropsTheValueItHeld() throws {
     let log = LocalKeyDropTestLog()
     let key = LocalKey<Cell<UInt32>>(
         { () throws(Panic) -> Cell<UInt32> in Cell(1) },

@@ -103,6 +103,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 output,
                 captures,
                 cloning,
+                caller,
             } => plain(
                 match cloning {
                     Cloning::Remakes => CloneFunction::Remade,
@@ -113,6 +114,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     output: output.clone(),
                     captures: captures.clone(),
                     cloning: Cloning::Shares,
+                    caller: *caller,
                 })],
             ),
             Type::Std(std_type, arguments) => match std_type {

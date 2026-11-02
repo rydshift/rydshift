@@ -54,7 +54,7 @@ public final class CharIndices: Iter<(Swift.UInt, Unicode.Scalar)> {
     public enum Clone: CloneWitness {
         public typealias Value = CharIndices
 
-        public static func clone(_ value: CharIndices) throws(Panic) -> CharIndices {
+        public static func clone(_ value: CharIndices, at location: Location) throws(Panic) -> CharIndices {
             CharIndices(as: value).dropsAs(value)
         }
     }

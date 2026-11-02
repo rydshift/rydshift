@@ -7,12 +7,12 @@ public final class HashMap<K, V, S> {
     /// The hash of a key, by a hasher `state` makes.
     var hashOf: (K) throws(Panic) -> UInt64
     /// `PartialEq::eq` of two keys.
-    var keyEq: (K, K) throws(Panic) -> Swift.Bool
+    var keyEq: (K, K, Location) throws(Panic) -> Swift.Bool
     var table: RawTable<(key: K, value: V)>
 
     init(
         _ state: S, _ hashOf: @escaping (K) throws(Panic) -> UInt64,
-        _ keyEq: @escaping (K, K) throws(Panic) -> Swift.Bool, _ table: RawTable<(key: K, value: V)>
+        _ keyEq: @escaping (K, K, Location) throws(Panic) -> Swift.Bool, _ table: RawTable<(key: K, value: V)>
     ) {
         self.state = state
         self.hashOf = hashOf
@@ -29,7 +29,9 @@ public final class HashMap<K, V, S> {
         HashMap(
             state,
             { (key: K) throws(Panic) -> UInt64 in try Building.hashOne(state, key, Hashing.self) },
-            { (key: K, other: K) throws(Panic) -> Swift.Bool in try Comparing.eq(key, other) },
+            { (key: K, other: K, location: Location) throws(Panic) -> Swift.Bool in
+                try Comparing.eq(key, other, at: location)
+            },
             try RawTable.withCapacity(try counted(capacity), group, size))
     }
 
@@ -111,7 +113,9 @@ public final class HashMap<K, V, S> {
     /// The bucket of the entry of `key`, which an empty map does not hash for (`get`).
     func located(_ key: K) throws(Panic) -> Swift.Int? {
         if table.items == 0 { return nil }
-        return try table.find(try hashOf(key)) { (entry: (key: K, value: V)) throws(Panic) in try keyEq(key, entry.key) }
+        return try table.find(try hashOf(key)) { (entry: (key: K, value: V)) throws(Panic) in
+            try keyEq(key, entry.key, StdLocations.current.collections.hashMapEquivalentKey)
+        }
     }
 
     func place(_ index: Swift.Int) -> MutRef<V> {
@@ -126,7 +130,9 @@ public final class HashMap<K, V, S> {
         let found: Swift.Int?
         do {
             hash = try hashOf(key)
-            found = try table.find(hash) { (entry: (key: K, value: V)) throws(Panic) in try keyEq(entry.key, key) }
+            found = try table.find(hash) { (entry: (key: K, value: V)) throws(Panic) in
+                try keyEq(entry.key, key, StdLocations.current.collections.hashMapEquivalentKey)
+            }
             if found == nil { try table.reserve(1, rehash, entryDrop(drops)) }
         } catch let panic {
             Panics.unwinding(panic) { () throws(Panic) in try drops.dropKey(key) }
@@ -146,7 +152,7 @@ public final class HashMap<K, V, S> {
             hash = try hashOf(key)
             try table.reserve(1, rehash, entryDrop(drops))
             placed = try table.findOrInsertIndex(hash) { (entry: (key: K, value: V)) throws(Panic) in
-                try keyEq(key, entry.key)
+                try keyEq(key, entry.key, StdLocations.current.collections.hashMapEquivalentKey)
             }
         } catch let panic {
             Panics.unwinding(panic) { () throws(Panic) in
@@ -185,15 +191,19 @@ public final class HashMap<K, V, S> {
     }
 
     /// `Index`: the value of `key`, which there must be.
-    public func index(_ key: K) throws(Panic) -> V {
-        guard let index = try located(key) else { try Panics.raise("no entry found for key") }
+    public func index(_ key: K, at location: Location) throws(Panic) -> V {
+        guard let index = try located(key) else {
+            try Panics.raise("no entry found for key", at: location)
+        }
         return table.item(index).value
     }
 
     /// Removes the entry of `key`, which even an empty map hashes for, and gives it back.
     public func removeEntry(_ key: K) throws(Panic) -> (K, V)? {
         let hash = try hashOf(key)
-        let found = try table.find(hash) { (entry: (key: K, value: V)) throws(Panic) in try keyEq(key, entry.key) }
+        let found = try table.find(hash) { (entry: (key: K, value: V)) throws(Panic) in
+            try keyEq(key, entry.key, StdLocations.current.collections.hashMapEquivalentKey)
+        }
         return found.map { (index: Swift.Int) in
             let entry = table.erase(index)
             return (entry.key, entry.value)

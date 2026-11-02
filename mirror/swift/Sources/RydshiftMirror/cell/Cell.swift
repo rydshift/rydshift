@@ -35,7 +35,7 @@ public final class Cell<T> {
     public enum Clone: CloneWitness {
         public typealias Value = Cell<T>
 
-        public static func clone(_ value: Cell<T>) throws(Panic) -> Cell<T> { Cell(value.get()) }
+        public static func clone(_ value: Cell<T>, at location: Location) throws(Panic) -> Cell<T> { Cell(value.get()) }
     }
 
     /// A struct of the value it holds.
@@ -54,8 +54,8 @@ public final class Cell<T> {
         public typealias Value = Cell<T>
         public typealias Other = Cell<T>
 
-        public static func eq(_ value: Cell<T>, _ other: Cell<T>) throws(Panic) -> Swift.Bool {
-            try Held.eq(value.get(), other.get())
+        public static func eq(_ value: Cell<T>, _ other: Cell<T>, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.eq(value.get(), other.get(), at: StdLocations.current.library.cellEqValue)
         }
     }
 
@@ -64,24 +64,25 @@ public final class Cell<T> {
         public typealias Value = Cell<T>
         public typealias Other = Cell<T>
 
-        public static func partialCmp(_ value: Value, _ other: Other) throws(Panic) -> Ordering? {
-            try Held.partialCmp(value.get(), other.get())
+        public static func partialCmp(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Ordering? {
+            try Held.partialCmp(
+                value.get(), other.get(), at: StdLocations.current.library.cellPartialCmpValue)
         }
 
-        public static func lt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
-            try Held.lt(value.get(), other.get())
+        public static func lt(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.lt(value.get(), other.get(), at: StdLocations.current.library.cellLtValue)
         }
 
-        public static func le(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
-            try Held.le(value.get(), other.get())
+        public static func le(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.le(value.get(), other.get(), at: StdLocations.current.library.cellLeValue)
         }
 
-        public static func gt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
-            try Held.gt(value.get(), other.get())
+        public static func gt(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.gt(value.get(), other.get(), at: StdLocations.current.library.cellGtValue)
         }
 
-        public static func ge(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
-            try Held.ge(value.get(), other.get())
+        public static func ge(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.ge(value.get(), other.get(), at: StdLocations.current.library.cellGeValue)
         }
     }
 
@@ -120,15 +121,20 @@ public final class RefCell<T> {
     }
 
     /// `RefCell::borrow`.
-    public func borrow() throws(Panic) -> Ref<T> {
-        if borrows < 0 { try Panics.raise("RefCell already mutably borrowed") }
+    public func borrow(at location: Location) throws(Panic) -> Ref<T> {
+        if borrows < 0 { try Panics.raise("RefCell already mutably borrowed", at: location) }
+        return borrowAssumingAvailable()
+    }
+
+    /// A shared borrow after its caller has established that no mutable borrow exists.
+    private func borrowAssumingAvailable() -> Ref<T> {
         borrows += 1
         return Ref(read: { self.value }, retain: { self.borrows += 1 }, release: { self.borrows -= 1 })
     }
 
     /// `RefCell::borrow_mut`.
-    public func borrowMut() throws(Panic) -> RefMut<T> {
-        if borrows != 0 { try Panics.raise("RefCell already borrowed") }
+    public func borrowMut(at location: Location) throws(Panic) -> RefMut<T> {
+        if borrows != 0 { try Panics.raise("RefCell already borrowed", at: location) }
         borrows = -1
         return RefMut(place: MutRef(get: { self.value }, set: { self.value = $0 }), release: { self.borrows = 0 })
     }
@@ -136,8 +142,8 @@ public final class RefCell<T> {
     public func intoInner() -> T { value }
 
     /// `RefCell::replace`: `mem::replace(&mut *self.borrow_mut(), t)`.
-    public func replace(_ replacement: T) throws(Panic) -> T {
-        let guarded = try borrowMut()
+    public func replace(_ replacement: T, at location: Location) throws(Panic) -> T {
+        let guarded = try borrowMut(at: location)
         defer { guarded.release() }
         let previous = guarded.place.value
         guarded.place.value = replacement
@@ -145,8 +151,8 @@ public final class RefCell<T> {
     }
 
     /// `RefCell::replace_with`: the replacement made of a `&mut` of the value, borrowed for both.
-    public func replaceWith(_ replacing: (MutRef<T>) throws(Panic) -> T) throws(Panic) -> T {
-        let guarded = try borrowMut()
+    public func replaceWith(_ replacing: (MutRef<T>) throws(Panic) -> T, at location: Location) throws(Panic) -> T {
+        let guarded = try borrowMut(at: location)
         defer { guarded.release() }
         let replacement = try replacing(guarded.place)
         let previous = guarded.place.value
@@ -155,13 +161,13 @@ public final class RefCell<T> {
     }
 
     /// `replace_with` of a value an object of the runtime's, which its `&mut` is.
-    public func replaceWithObject(_ replacing: (T) throws(Panic) -> T) throws(Panic) -> T {
-        try replaceWith { (place: MutRef<T>) throws(Panic) in try replacing(place.value) }
+    public func replaceWithObject(_ replacing: (T) throws(Panic) -> T, at location: Location) throws(Panic) -> T {
+        try replaceWith({ (place: MutRef<T>) throws(Panic) in try replacing(place.value) }, at: location)
     }
 
     /// `RefCell::take`: the default made, then the value replaced by it.
     public func take<Made: DefaultWitness>(_ making: Made.Type) throws(Panic) -> T where Made.Value == T {
-        try replace(try Made.default())
+        try replace(try Made.default(), at: StdLocations.current.library.refCellTake)
     }
 
     /// `Debug`: a struct of the value, or of `<borrowed>` while it is borrowed mutably.
@@ -174,7 +180,7 @@ public final class RefCell<T> {
                     formatter, Str("RefCell"),
                     [(Str("value"), DynDebug { (formatter: Formatter) throws(Panic) in try formatter.writeStr(Str("<borrowed>")) })])
             }
-            let guarded = try value.borrow()
+            let guarded = value.borrowAssumingAvailable()
             defer { guarded.release() }
             let held = guarded.value
             return try Formatter.debugStruct(
@@ -187,10 +193,10 @@ public final class RefCell<T> {
     public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == T {
         public typealias Value = RefCell<T>
 
-        public static func clone(_ value: RefCell<T>) throws(Panic) -> RefCell<T> {
-            let guarded = try value.borrow()
+        public static func clone(_ value: RefCell<T>, at location: Location) throws(Panic) -> RefCell<T> {
+            let guarded = try value.borrow(at: location)
             defer { guarded.release() }
-            return RefCell(try Held.clone(guarded.value))
+            return RefCell(try Held.clone(guarded.value, at: location))
         }
     }
 
@@ -199,12 +205,14 @@ public final class RefCell<T> {
         public typealias Value = RefCell<T>
         public typealias Other = RefCell<T>
 
-        public static func eq(_ value: RefCell<T>, _ other: RefCell<T>) throws(Panic) -> Swift.Bool {
-            let left = try value.borrow()
+        public static func eq(
+            _ value: RefCell<T>, _ other: RefCell<T>, at location: Location
+        ) throws(Panic) -> Swift.Bool {
+            let left = try value.borrow(at: location)
             defer { left.release() }
-            let right = try other.borrow()
+            let right = try other.borrow(at: location)
             defer { right.release() }
-            return try Held.eq(left.value, right.value)
+            return try Held.eq(left.value, right.value, at: location)
         }
     }
 
@@ -215,33 +223,59 @@ public final class RefCell<T> {
 
         static func compared<Result>(
             _ value: RefCell<T>, _ other: RefCell<T>,
+            at location: Location,
             _ compare: (T, T) throws(Panic) -> Result
         ) throws(Panic) -> Result {
-            let left = try value.borrow()
+            let left = try value.borrow(at: location)
             defer { left.release() }
-            let right = try other.borrow()
+            let right = try other.borrow(at: location)
             defer { right.release() }
             return try compare(left.value, right.value)
         }
 
-        public static func partialCmp(_ value: Value, _ other: Other) throws(Panic) -> Ordering? {
-            try compared(value, other, Held.partialCmp)
+        public static func partialCmp(
+            _ value: Value, _ other: Other, at location: Location
+        ) throws(Panic) -> Ordering? {
+            try compared(value, other, at: location) {
+                (left: T, right: T) throws(Panic) -> Ordering? in
+                try Held.partialCmp(left, right, at: location)
+            }
         }
 
-        public static func lt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
-            try compared(value, other, Held.lt)
+        public static func lt(
+            _ value: Value, _ other: Other, at location: Location
+        ) throws(Panic) -> Swift.Bool {
+            try compared(value, other, at: location) {
+                (left: T, right: T) throws(Panic) -> Swift.Bool in
+                try Held.lt(left, right, at: location)
+            }
         }
 
-        public static func le(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
-            try compared(value, other, Held.le)
+        public static func le(
+            _ value: Value, _ other: Other, at location: Location
+        ) throws(Panic) -> Swift.Bool {
+            try compared(value, other, at: location) {
+                (left: T, right: T) throws(Panic) -> Swift.Bool in
+                try Held.le(left, right, at: location)
+            }
         }
 
-        public static func gt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
-            try compared(value, other, Held.gt)
+        public static func gt(
+            _ value: Value, _ other: Other, at location: Location
+        ) throws(Panic) -> Swift.Bool {
+            try compared(value, other, at: location) {
+                (left: T, right: T) throws(Panic) -> Swift.Bool in
+                try Held.gt(left, right, at: location)
+            }
         }
 
-        public static func ge(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
-            try compared(value, other, Held.ge)
+        public static func ge(
+            _ value: Value, _ other: Other, at location: Location
+        ) throws(Panic) -> Swift.Bool {
+            try compared(value, other, at: location) {
+                (left: T, right: T) throws(Panic) -> Swift.Bool in
+                try Held.ge(left, right, at: location)
+            }
         }
     }
 

@@ -1,0 +1,103 @@
+# The TypeScript back end
+
+The back end, its runtime `@rydshift/mirror`, and the kernels it calls.
+
+## `rydshift_typescript/`
+
+The TypeScript back end, and its plugin, `rydshift-typescript`
+(`main.rs`). The only code that touches oxc or knows what `@rydshift/mirror` exports
+(`runtime/`). `island/wasm.rs` reads what a built
+WebAssembly island declares, and `island/check.rs` checks it. `calls/` generates std calls
+by family, `drops/` drop glue and live flags, `js/` the oxc AST builders, `host/` the
+platform's operations and the conversions around them (`callback.rs`: a closure the
+platform calls). `conformance/` answers the conformance runner (`rydshift-typescript
+conformance <command>`): how its output is laid out and named, which strategies a suite is
+built with again, the runtime's build, the type-check, a run of an entry under Deno through
+`conformance/driver.ts`, and whether a build with islands generated the same files.
+
+## `mirror/typescript/`
+
+`@rydshift/mirror`, the runtime the generated code
+imports. Published on npm; `pixi run build:mirror` builds its `dist/`. Its float
+functions (`src/num/libm/`) are a port of Rust's `libm`; nothing in it is itself
+WebAssembly. Its sources are one directory per family, named for the family's path in
+`std` (`option/`, `cmp/`, `fmt/`, `cell/`, `sync/`, `collections/hash-map/`,
+`num/integer/`); `lang/` holds what the language itself needs and no library module does
+(references, trait objects, tuples, closures, the trait record types, panics). A family's
+directory holds its implementation, a `namespaces/<name>.ts` for each namespace generated
+code reaches, and an `index.ts` that is the family's face: it exports each namespace with
+`export * as`, beside the type that shares its name where there is one, and the package
+index exports from the family indexes only. A new item goes in the directory of its `std`
+path, never in a catch-all. A namespace (`Vec`, `Option`, `I32`) is a module of functions,
+so a bundler keeps only what a program calls. A runtime type
+(`HashMap`, `Rc`, `Formatter`) is a class of fields only; what it does is functions of the
+namespace with its name, each taking the value first (`HashMap.insert(map, key, value)`).
+An iterator is the same (`Iter.map(iterator, f)`), so generated code wraps calls where Rust
+chains them; the iterator class keeps only what an adapter overrides (`next`, `nextBack`,
+`sizeHint`, `len`, `drop`). Each function gives the exact class it makes (`Iter.map` a
+`MapIter`), and the back end types an iterator as the class of its Rust type
+(`types/iterators.rs`). A record of `Clone` of an iterator or a closure is a function of
+its namespace (`iter/clone.ts`: `Iter.cloneMap(source, mapper)`; `Closure.cloneRemade`),
+handed the records the Rust type's `Clone` impl asks for, in its order
+(`StdIterator::clone_parts`). A function that consumes an `impl IntoIterator` (an `extend`, a
+formatter's `entries`) takes it through `consume` (`iter/consume.ts`), which drops an iterator
+once it ends. No namespace exports a function named `then`: a module with
+one is a promise to whatever awaits it. The numeric
+modules (`src/num/integer/namespaces/i8.ts` to `usize.ts`, `src/num/float/namespaces/f32.ts`
+and `f64.ts`) are generated: `pixi run generate:numeric` writes
+them from `src/num/integer/` and `src/num/float/`, so change those and regenerate.
+`src/char/unicode.ts` is generated too: `pixi run generate:unicode` asks Rust's standard
+library about every code point and writes what each runtime classifies and maps characters by,
+so a program reads text as the Rust it was translated from does, whatever Unicode the
+JavaScript running it knows. No function of the runtime asks JavaScript's built-in Unicode
+tables.
+`island/` is not a family of `std`: it hosts an island. `Island.load` reads the island
+from the address of its file, `Island.instantiate` gives it a
+WASI host (`wasi.ts`) in place of an operating system and `Island.call` calls one of its
+exports, throwing a panic that unwound inside it as the `RustPanic` it is. A value that
+is one value of the machine crosses as itself through the codec of its type (`codec.ts`:
+`Island.u32.lower`, `Island.u32.lift`). Anything more crosses as bytes (`wire.ts`): the
+arguments are written into what `Island.begin` gives, `Island.send` calls the export and
+gives its answer to read, and each value is written and read by the `encode` and `decode`
+of its codec (`Island.text`, `Island.vec(Island.u8)`, `Island.option(...)`); a tuple, a
+struct or an enum has its codec written out in place by the back end, over the codecs of
+its parts. Only the `write*` functions of `wire.ts` touch a writer's buffer, since making
+room may replace it. What
+the host provides is listed twice, here and as `WasiFunction` in the back end's
+`runtime/island.rs`, which is what a built island's imports are checked against
+(`island/check.rs`): add to both. The host writes
+what the island writes through the io module, behind whatever of a line the program has
+waiting, so the two keep their order. A host import never throws, since Rust code is on
+the stack: it answers with a WASI error number. `proc_exit` is the one that cannot return,
+so `std::process::exit` inside an island is exact where there is a process to end and not
+in a browser, where it unwinds through the island. An island compiled for threads imports
+its memory: `Island.load` makes it shared, as large as the import section asks
+(`memory.ts`), and every thread is a worker of the runtime's (`thread.ts`) over the same
+module and memory, started by the spawner (`spawner.ts`), a worker that never waits, which
+each thread asks through a port (`threads.ts`). Only the program's side starts the spawner
+(`spawning.ts`), so no worker module imports one that starts it: a bundler refuses workers
+that start each other. Every read of a shared memory asks for a view
+as large as it reads (`memory.ts`'s `buffer`), since another thread may have grown it. The
+design, and where a thread may wait, is `docs/multithreading.md`.
+`browser/` is not a family of `std` either: it stands between Rust and the platform.
+`host.js` is the platform's global object, typed by the generated `globals.ts` (written by
+`tooling/browser/`, so nothing depends on TypeScript's `lib.dom`). `Browser.attempt` turns
+an exception a binding may throw into its `Result`, and any other into a panic;
+`Browser.callback` makes a function the platform calls from a Rust closure, each call an
+entry into the program (`boundary.ts`: a panic there ends the program as `main` ends it);
+`Browser.promise` is a future over a promise, `Browser.spawnLocal` polls a future on the
+event loop, `Browser.detect*` detect features, and `Browser.gated` reaches a member an engine
+may lack, which generated code reaches only with its feature's token.
+`kernels/` is the package's second entry (`@rydshift/mirror/kernels`): its `Kernels` are the
+float functions of `num/libm/` the port computes slowest, as Rust's own compiled to
+WebAssembly, carried as text in the generated `kernels/bytes.ts` and compiled as the entry loads,
+so nothing is fetched. A build with WebAssembly calls those in place of the port
+(`rydshift_typescript/src/kernels.rs`, `runtime/kernels.rs`: which functions, and their names), and
+one without is told which it calls. Nothing else imports the entry.
+
+## `mirror/runtime_kernels/`
+
+What the kernels are compiled from, and `embed.ts`, which writes
+them into the runtime: `pixi run build:kernels`, which `build:mirror`, `test` and `test:mirror`
+run first. One export for each kernel, Rust's own function. A function joins it where the port is much slower than it in
+`mirror/kernel/benchmark.ts`, and where a faster port can be written exactly, that comes first.

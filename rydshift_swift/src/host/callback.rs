@@ -11,7 +11,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::APPLE;
-use super::conversion::callback_signature;
+use super::conversion::{Handing, callback_signature};
 use super::future::PolledBy;
 use crate::body::Lowering;
 use crate::runtime::panic_type;
@@ -104,7 +104,7 @@ impl<'ir> Lowering<'ir, '_> {
             | Conversion::Built(_)
             | Conversion::Callback { .. }) => (
                 self.platform_type(conversion, given, span)?,
-                self.platform_value(conversion, given_rust, given, span)?,
+                self.platform_value(conversion, given_rust, given, Handing::Entry, span)?,
             ),
         };
         let closure = match delivery {

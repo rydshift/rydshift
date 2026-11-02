@@ -24,7 +24,9 @@ public final class RwLock<T> {
             readers[caller, default: 0] += 1
             return false
         }
-        if held { try Panics.raise("rydshift: RwLock::read would deadlock") }
+        if held {
+            fatalError("rydshift: RwLock::read would deadlock")
+        }
         return reading(caller)
     }
 
@@ -58,7 +60,9 @@ public final class RwLock<T> {
             writer = caller
             return false
         }
-        if held { try Panics.raise("rydshift: RwLock::write would deadlock") }
+        if held {
+            fatalError("rydshift: RwLock::write would deadlock")
+        }
         let guarded = RwLockWriteGuard(owner: self, panicking: Panics.panicking)
         return isPoisoned ? .err(PoisonError(guarded)) : .ok(guarded)
     }

@@ -18,7 +18,7 @@ private enum NotedEnds: RangeBoundsWitness {
     }
 }
 
-@Test func aRangeViewAsksItsEndsWhenTheyAreRead() throws {
+@Test(.stdLocations) func aRangeViewAsksItsEndsWhenTheyAreRead() throws {
     let asked = Box<[Swift.String]>([])
     let view = RangeView<Swift.UInt>(asked, NotedEnds.self)
     #expect(asked.value.isEmpty)
@@ -29,7 +29,7 @@ private enum NotedEnds: RangeBoundsWitness {
     #expect(try RangeView<Swift.UInt>.RangeBounds.endBound(view).isExcluded)
 }
 
-@Test func aPairOfBoundsDrainsAsSliceRangeChecksIt() throws {
+@Test(.stdLocations) func aPairOfBoundsDrainsAsSliceRangeChecksIt() throws {
     let values = Vec<Int32>(elements: [10, 20, 30, 40, 50])
     let pair: (Bound<Swift.UInt>, Bound<Swift.UInt>) = (.Excluded(0), .Included(2))
     let drained = try values.drain(RangeView<Swift.UInt>(pair, PairRangeBounds<Swift.UInt>.self)).collectVec()
@@ -44,7 +44,7 @@ private final class RangeDrops {
     var noted: [Swift.String] = []
 }
 
-@Test func aRangeWithGlueIsDroppedOnceItsEndsAreChecked() throws {
+@Test(.stdLocations) func aRangeWithGlueIsDroppedOnceItsEndsAreChecked() throws {
     let drops = RangeDrops()
     let values = Vec<Int32>(elements: [10, 20, 30])
     let held: (Bound<Swift.UInt>, Bound<Swift.UInt>) = (.Included(1), .Excluded(2))

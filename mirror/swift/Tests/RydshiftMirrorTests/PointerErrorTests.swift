@@ -27,11 +27,11 @@ private enum AskedError: ErrorWitness {
     typealias Bound1 = AskedDisplay
 
     static func source(_ value: Asked) throws(Panic) -> DynError? {
-        try Panics.raise("source asked")
+        try Panics.raise("source asked", at: testPanicLocation)
     }
 }
 
-@Test func aPointersErrorAsksTheErrorItPointsTo() throws {
+@Test(.stdLocations) func aPointersErrorAsksTheErrorItPointsTo() throws {
     #expect(panicked { () throws(Panic) in try Box<Asked>.Error<AskedError>.source(Box(Asked())) } == "source asked")
     #expect(panicked { () throws(Panic) in try Rc<Asked>.Error<AskedError>.source(Rc(Asked())) } == "source asked")
 }

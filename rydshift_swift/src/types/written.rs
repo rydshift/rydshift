@@ -28,7 +28,7 @@ impl SwiftCodegen<'_> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { mutable: false, .. }
-            | Type::Std(StdType::NonZero, _) => true,
+            | Type::Std(StdType::NonZero | StdType::PanicLocation, _) => true,
             Type::Tuple(parts) => parts.iter().all(|part| self.is_copy(part)),
             Type::Array { element, .. } => self.is_copy(element),
             Type::Std(StdType::Option, parts) => parts.iter().all(|part| self.is_copy(part)),
@@ -416,17 +416,35 @@ impl SwiftCodegen<'_> {
                 path: vec!["Swift".to_owned(), "ArraySlice".to_owned()],
                 arguments: vec![self.swift_type(element, span)?],
             },
+            // A `#[track_caller]` closure takes the location each call hands it, last.
             Type::Function {
                 params,
                 output,
                 captures,
                 cloning,
+                caller,
             } if self.owning_closure(captures, *cloning) => {
                 let mut parts = self.swift_types(params, span)?;
+                if caller.tracks() {
+                    parts.push(Runtime::Location.ty(Vec::new()));
+                }
                 parts.push(self.swift_type(output, span)?);
                 Runtime::Owning.ty(parts)
             }
-            Type::Function { params, output, .. } => self.function_type(params, output, span)?,
+            Type::Function {
+                params,
+                output,
+                caller,
+                ..
+            } => {
+                let mut function = self.function_type(params, output, span)?;
+                if caller.tracks()
+                    && let SwiftType::Function { params, .. } = &mut function
+                {
+                    params.push(Runtime::Location.ty(Vec::new()));
+                }
+                function
+            }
             Type::TraitObject(object) => self.trait_object_type(object, span)?,
             Type::Std(std_type, _) => {
                 return self.unsupported(span, &format!("the standard library's `{std_type:?}`"));

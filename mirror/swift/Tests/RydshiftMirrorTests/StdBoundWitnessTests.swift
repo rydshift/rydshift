@@ -28,7 +28,7 @@ private func holds<Witness: RangeBoundsWitness>(_ range: Witness.Value, _ item: 
     try Witness.contains(range, item, Ordered<UInt8>.self, Ordered<UInt8>.self)
 }
 
-@Test func aFallibleConversionIsTheImplOfItsTypes() throws {
+@Test(.stdLocations) func aFallibleConversionIsTheImplOfItsTypes() throws {
     #expect(try IntegerTryFrom<Int64, UInt8>.tryFrom(200).okValue == 200)
     #expect(try IntegerTryFrom<Int64, UInt8>.tryFrom(300).errValue == TryFromIntError(.posOverflow))
     #expect(try IntegerTryFrom<Int64, Int16>.tryFrom(-5).okValue == -5)
@@ -38,22 +38,22 @@ private func holds<Witness: RangeBoundsWitness>(_ range: Witness.Value, _ item: 
     #expect(!(try CharTryFrom.tryFrom(0xD800).isOk))
 }
 
-@Test func anOwnedValueIsMadeOfABorrow() throws {
+@Test(.stdLocations) func anOwnedValueIsMadeOfABorrow() throws {
     #expect(try Displayed<Integer<Int32>.Display>.toString(-12).str == Str("-12"))
     let owned = try Str.ToOwned.toOwned(Str("text"), nil)
     #expect(owned.str == Str("text"))
     #expect(Str.ToOwned.borrow(owned) == Str("text"))
 }
 
-@Test func aPlaceIsLentByItsPosition() throws {
+@Test(.stdLocations) func aPlaceIsLentByItsPosition() throws {
     let values = Vec(elements: [Int32(1), 2, 3])
     var held = values
     let place = MutRef(get: { held }, set: { (written: Vec<Int32>) in held = written })
-    try Vec<Int32>.IndexMutPosition.indexMut(place, 1).value = 0
+    try Vec<Int32>.IndexMutPosition.indexMut(place, 1, at: testPanicLocation).value = 0
     #expect(values.elements == [1, 0, 3])
-    #expect(try Vec<Int32>.IndexPosition.index(values, 2) == 3)
+    #expect(try Vec<Int32>.IndexPosition.index(values, 2, at: testPanicLocation) == 3)
     do {
-        _ = try Vec<Int32>.IndexMutPosition.indexMut(place, 3)
+        _ = try Vec<Int32>.IndexMutPosition.indexMut(place, 3, at: testPanicLocation)
         Issue.record("an index past the end did not panic")
     } catch let panic {
         #expect(Swift.String(decoding: panic.message, as: UTF8.self) == "index out of bounds: the len is 3 but the index is 3")
@@ -61,7 +61,7 @@ private func holds<Witness: RangeBoundsWitness>(_ range: Witness.Value, _ item: 
     #expect(try Array(Vec<Int32>.AsMutSlice.derefMut(place).shared) == [1, 0, 3])
 }
 
-@Test func aRangeGivesItsEnds() throws {
+@Test(.stdLocations) func aRangeGivesItsEnds() throws {
     #expect(try ends(RustRange<UInt8>(1, 4), RustRange<UInt8>.RangeBounds.self) == ["Included(1)", "Excluded(4)"])
     #expect(try ends(RustRangeInclusive<UInt8>(2, 2), RustRangeInclusive<UInt8>.RangeBounds.self) == ["Included(2)", "Included(2)"])
     #expect(try ends(RustRangeFrom<UInt8>(3, .checked), RustRangeFrom<UInt8>.RangeBounds.self) == ["Included(3)", "Unbounded"])
@@ -73,7 +73,7 @@ private func holds<Witness: RangeBoundsWitness>(_ range: Witness.Value, _ item: 
     #expect(try holds(RustRangeInclusive<UInt8>(2, 2), 2, RustRangeInclusive<UInt8>.RangeBounds.self))
 }
 
-@Test func anIteratorABoundSaysTheLengthOfIsAskedIt() throws {
+@Test(.stdLocations) func anIteratorABoundSaysTheLengthOfIsAskedIt() throws {
     let items = Elements([Int32(1), 2, 3], .sequential)
     #expect(try ExactIteratingAs<Int32, Elements<Int32>>.len(items) == 3)
     let stepped = SteppedExact<ExactIteratingAs<Int32, Elements<Int32>>>(Elements([Int32(4), 5], .sequential))
@@ -82,7 +82,7 @@ private func holds<Witness: RangeBoundsWitness>(_ range: Witness.Value, _ item: 
     #expect(try stepped.len() == 1)
 }
 
-@Test func aVectorTakesInWhatAnIterableGives() throws {
+@Test(.stdLocations) func aVectorTakesInWhatAnIterableGives() throws {
     let values = Vec(elements: [Int32(0)])
     var held = values
     let place = MutRef(get: { held }, set: { (written: Vec<Int32>) in held = written })
@@ -90,12 +90,12 @@ private func holds<Witness: RangeBoundsWitness>(_ range: Witness.Value, _ item: 
     #expect(values.elements == [0, 1, 2])
 }
 
-@Test func aTypeIsToldApartByItsIdentity() {
+@Test(.stdLocations) func aTypeIsToldApartByItsIdentity() {
     #expect(TypeId(Str("Int(U8)")) == TypeId(Str("Int(U8)")))
     #expect(TypeId(Str("Int(U8)")) != TypeId(Str("Int(U16)")))
 }
 
-@Test func anErrorIsWrittenThroughItsSupertraits() throws {
+@Test(.stdLocations) func anErrorIsWrittenThroughItsSupertraits() throws {
     typealias Failing = Sourceless<TryFromIntError.Debug, TryFromIntError.Display>
     let error = TryFromIntError(.posOverflow)
     #expect(try RustString.displayed(error, Failing.Bound1.self).str == Str("number too large to fit in target type"))

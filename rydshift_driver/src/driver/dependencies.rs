@@ -231,6 +231,7 @@ impl Crates<'_> {
             name,
             key,
             source_files,
+            std_locations: Vec::new(),
             origin,
             island: IslandHome::None,
             kind: CrateKind::Library,

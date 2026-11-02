@@ -8,8 +8,7 @@ pub(in crate::resolve) mod proofs;
 mod temporaries;
 
 use rustc_ast::ByRef;
-use rustc_data_structures::fx::FxHashMap;
-use rustc_hir::def::DefKind;
+use rustc_data_structures::fx::{FxHashMap, FxHashSet};
 use rustc_hir::def_id::DefId;
 use rustc_middle::middle::codegen_fn_attrs::CodegenFnAttrFlags;
 use rustc_middle::middle::region;
@@ -42,6 +41,19 @@ pub struct BodyResolver<'r, 'tcx> {
     pub(super) temporary_scopes: FxHashMap<region::Scope, ScopeId>,
     /// The parts of enclosing locals that this closure body, or one it is in, took by value.
     pub(in crate::resolve) captured_places: Vec<CapturedPlace>,
+    /// Each function value handed where a bound by an `Fn` trait takes it, by the trait it is
+    /// called through: what a `#[track_caller]` function as a value reports.
+    pub(in crate::resolve) called_through: FxHashMap<ExprId, FnTrait>,
+    /// Each function value coerced to a function pointer, which reports its definition.
+    pub(in crate::resolve) reified_pointers: FxHashSet<ExprId>,
+}
+
+/// The trait of the `Fn` family a function value is called through.
+#[derive(Clone, Copy)]
+pub(in crate::resolve) enum FnTrait {
+    Fn,
+    FnMut,
+    FnOnce,
 }
 
 /// A part of a local, such as `root.0.1` or `(*root).0`, that a closure took by value into a
@@ -63,12 +75,11 @@ pub(in crate::resolve) enum CaptureStep {
 
 impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
     pub fn new(resolver: &'r Resolver<'tcx>, thir: &'r Thir<'tcx>, owner: DefId) -> Self {
-        let tracked = !matches!(resolver.tcx.def_kind(owner), DefKind::Closure)
-            && resolver
-                .tcx
-                .body_codegen_attrs(owner)
-                .flags
-                .contains(CodegenFnAttrFlags::TRACK_CALLER);
+        let tracked = resolver
+            .tcx
+            .body_codegen_attrs(owner)
+            .flags
+            .contains(CodegenFnAttrFlags::TRACK_CALLER);
         BodyResolver {
             resolver,
             thir,
@@ -81,6 +92,8 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             next_target: 0,
             temporary_scopes: FxHashMap::default(),
             captured_places: Vec::new(),
+            called_through: FxHashMap::default(),
+            reified_pointers: FxHashSet::default(),
         }
     }
 

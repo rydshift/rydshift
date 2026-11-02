@@ -1,0 +1,194 @@
+# Building
+
+What `rydshift build`, `compile` and `package` read and write: configuration, translation decisions, islands, linking, dependencies and the registry.
+
+`build` reads `rydshift.toml` beside the package manifest, then at the workspace root
+(`RYDSHIFT_CONFIG` overrides the path; `driver/config.rs`). `backend = "<name>"` names the back
+end, as `--backend` does, and a build that names none is an error. `islands = true` is the same as
+`--islands`. `features = [..]` are the package's features the build enables, as cargo's
+`--features` does, so a build per platform says what its code is for. Every crate compiled for
+the target is given `cfg(rydshift)`, and `cfg(rydshift_platform = "web")` or `"apple"` for each
+platform the back end reaches (`driver/tool.rs`), which code that is for one platform matches
+on; an island's sessions are told of them by the build that runs its cargo
+(`RYDSHIFT_PLATFORMS`). An `[island]` table sets items aside for the island whatever they need:
+`functions` lists paths to functions and methods (`codec::tables::Table::lookup`), `modules`
+paths to modules whose every function and method goes, the modules in them too. Each path is
+read once into its crate and names (`island/path.rs`), handed to the wrapper as
+`RYDSHIFT_ISLANDS`, and matched against the items of its crate (`resolve/classify/forced.rs`):
+a path that names nothing, several items, or an item that cannot be an island by name (a
+constant, a static, a generic function, one written in a function, a method its trait
+provides) is an error, and so is a crate the package does not have, or `[island]` without
+the opt-in. Unknown keys are errors.
+
+`[translation]` sets the translation decisions of the whitepaper's §4 for every crate of the
+build, `[translation.modules."crate::path"]` for a module and the modules in it, and
+`#[cfg_attr(rydshift, rydshift_tool::translate(decision = "strategy"))]` for an item or a module
+(behind `cfg_attr`, since rustc knows the `rydshift_tool` tool only in rydshift's sessions). The
+driver's decisions are Rust's semantics; a back end declares its own, how its output is written,
+in its `Capabilities` (`rydshift_ir`'s `translation/declared.rs`: a key, its strategies or any text,
+a default, and whether only `[translation]` sets it), and the driver reads both from every scope
+alike. Each scope is read once into `Settings` (`translation/`), every key and value checked
+against the decision it sets, and an item is translated with the
+innermost setting: its own attribute, then each item and module around it, a module's table
+after its attribute, then `[translation]`, then the default (`resolve/translation.rs`). A
+decision or strategy that does not exist, a decision set twice in one scope, and a table that
+names no module of a crate of the package are errors. The build notes what `rydshift.toml`
+decides away from the defaults, and each session each attribute that does, at its item. The
+decisions are only those with something to trade: how a value is written (an `Option`, a
+`Result`, a struct, an enum, a name) has one translation, as data and functions of modules,
+never classes. The driver's: `integers`, `wrapping` or `checked`, which the crate's overflow mode
+carries for every item that differs from the rest of the crate, or `unchecked`, on the author's
+word that nothing overflows or divides by zero, where an operator is the output language's own
+(`rydshift_ir::operator::Overflow::Unchecked`; for TypeScript
+`expressions/construction/unchecked.rs`, on a number or a bigint as the program holds the type);
+`bounds`, `checked` or `unchecked`, where indexing by a position, `unwrap` and `expect` take the
+author's word (the runtime's `indexUnchecked`, `unwrapUnchecked`, `expectUnchecked`); and
+`panics`, `throw`, `abort` or `immediate-abort`, by default what the profile's `panic` says
+(`Resolver::program`): under an abort every module tells the runtime so first
+(`abortOnPanic`), the runtime's `panic` reports and aborts where it is, and an island is
+compiled with the same strategy (`driver/island/panics.rs`), its support's hook leaving the
+host the panic's message before it traps. What an item is translated with of the decisions a
+narrower scope can set is `rydshift_ir::decisions::Decided`, which `Decisions` keeps for the
+crate and every item that differs, a back end's own as they are written (`Chosen`), and the
+TypeScript back end reads it into its own strategies once (`rydshift_typescript/src/decisions.rs`)
+and through `TsCodegen::decided`. TypeScript declares `f32`, `exact` or `f64`, where an `f32`'s
+arithmetic, casts and operator records are not rounded; `formatting`, `exact` or `template`, where
+`format_args!` is one template literal (`rydshift_typescript/src/format/template.rs`): the array of
+arguments the macro binds to a local is kept for it (`keeps_template_arguments`) in place of
+being emitted; `holding`, how integers are held (below); `imports`, `ts` (the default), `js` or
+`none`: how the output's modules name one another, by their files, by the `.js` files they are
+compiled to, or by their paths alone (a worker is still started from its `.ts` file then, which a
+bundler finds); `runtime`, the specifier generated code imports the runtime by; and `strings`,
+`utf8` or `utf16`, what text is measured in, which every module tells the runtime
+(`measureInUtf16`, `rydshift_typescript/src/prologue.rs`). A decision that decides how values
+are held, how the output's files link, or what the runtime does is the program's
+(`rydshift_ir::Program`, which every crate carries) and is set in `[translation]` alone: a value
+made in one scope is read in another. What of it a back end says a published translation shares
+with the program that imports it (TypeScript's `holding` and `runtime`) is in its registry entry,
+and a program imports only one that shares it. Each decision's strategies are a `strategies!`
+table, the driver's in `translation/strategy.rs` and a back end's beside it.
+
+How a TypeScript program holds its integers is `holding` (`IntegerHolding`). Under `bigint`,
+`isize` and `usize` are bigints (the runtime's `UsizeWide` and `IsizeWide`), and the runtime still
+counts in numbers; under `number`, the 64- and 128-bit integers are numbers (`U64Number`, `I128Number`:
+exact up to 2^53, each bound the power of two nearest it, as `usize`'s is), and the runtime
+still holds them as bigints. The resolver notes where the signature of each standard function a
+call reaches has an integer of its own (`resolve/crossing.rs`: in its parameters, its output, the
+closures it calls and the items of the iterator it makes), whatever the back end, and wraps the
+call's arguments and value in `IntegerCrossing` with where they are. Before it generates, the back
+end keeps only the sites the program holds otherwise than the runtime
+(`rydshift_typescript/src/lowering.rs`, over `rydshift_ir`'s `walk.rs`), and converts each through
+the runtime's `IntegerCrossing` (`rydshift_typescript/src/calls/crossing.rs`). An integer that reaches a
+standard function as a type parameter is the program's own and crosses as it is. What no signature shows is handled where it is generated: an index the runtime reads
+(`runtime_index`), the iterators that count (`enumerateWide`, `charIndicesWide`), a record of the
+crate's iterator handed to the runtime (`fromRecordWide`) and a hasher of the crate's (`ofWide`).
+A registry entry says how its translation holds them, and a program imports only one held alike.
+The runner builds `fixtures` a second time under `holding = "bigint"`, again with `imports = "js"` and
+`runtime` named otherwise, which Deno runs with sloppy imports: the strategies the back end's
+conformance description lists (`rydshift_typescript/src/conformance/mod.rs`).
+
+With the opt-in, a library with functions set aside is compiled a second time, by rustc for
+the target its back end describes (`IslandHost`), or its threaded one when anything set aside
+runs threads (an island that holds several crates' is compiled for threads when any of theirs
+is). For TypeScript that is `wasm32-wasip1`, or `wasm32-wasip1-threads`, into
+`<dir>/<crate>.wasm`; the generated `<dir>/<crate>.island.ts` loads it and every module with a
+binding imports that. Its second run is `cargo rustc --lib --crate-type cdylib
+-Zbuild-std=std,panic_unwind` with `-C panic=unwind`, through the same wrapper: the first
+build of a target directory compiles the standard library and needs the network for its
+dependencies. For Swift it is the host's own target, a static library whose standard library is
+the toolchain's, built only where a profile aborts immediately, as every crate linked with one
+must be. An island is always optimized (`opt-level = 3`), the standard
+library compiled for it too, with the overflow checks and debug assertions of the profile the
+crate was analysed with: run time is worth more than build time. The flag joins `CARGO_ENCODED_RUSTFLAGS` or `RUSTFLAGS` when
+the build has one, and is a `build.rustflags` configuration otherwise. The result is
+refused unless it exports every island function, takes nothing its host does not provide
+and can unwind, which the back end checks. It links with `--allow-undefined`, so a function the crate declares in an
+`extern` block and nothing defines becomes an import, and an import its host does not provide
+is reported where the crate declares it (`classify/foreign.rs`). When a crate's island cannot
+be built, every file generated for the crate is removed (`Manifest::output`): none of it can
+run without the island.
+
+Every cargo run of a build, the analysis and the islands, uses the cargo and the rustc of the
+toolchain rydshift links (`driver/toolchain.rs`, from the sysroot of its `rustc_driver`),
+wherever the build is started: a directory with another toolchain, or none, would compile
+dependencies with a compiler the analysis cannot read, and the island's `-Z` flags take a
+nightly cargo.
+
+A binary with functions set aside is compiled the same way with `cargo rustc --bin <name>
+-- -Zwasi-exec-model=reactor`, into `<dir>/bin/<name>.wasm`, with its library linked in and
+the library's exports written into it: a binary's island is the program's. Its root module
+claims it (`Island.claim`) before it imports anything else, and a library's loader
+(`Island.load`) takes the claimed island in place of its own, so a program has one copy of
+each static. Every export is named by its crate's key (`rydshift:lib:<crate>:island:<id>`,
+`rydshift:bin:<crate>:outcome`), so a library's and a binary's do not collide. A binary whose
+island is a crate type cargo takes only for a library (Swift's static library) is compiled by
+`cargo rustc --bin <name>` with its session told the type and the file
+(`RYDSHIFT_ISLAND_BINARY`, `island/binary.rs`), which compiles that binary's crate as the type
+with `--emit=link=<file>`: its Rust `main` is then a function nothing calls, and the program's
+`@main` runs the translated one.
+
+`rydshift compile` analyses the file in process; when something in it needs an island, it
+writes a package around the file under `RYDSHIFT_COMPILE_DIR` (by default
+`rydshift/compile` in the user's cache directory, never a directory other users can write
+to) and builds the island from it the same way, with one target directory for every file, so
+the standard library for the island's target is compiled once.
+
+A library crate's root module is `<dir>/index.ts` and its module `a::b` is `<dir>/a/b.ts`.
+A binary crate's is `<dir>/bin/<name>.ts`, which ends by running `main` through the runtime's
+`Process`, with its modules under `<dir>/bin/<name>/`. A dependency's modules are laid out as a
+library's under `<dir>/deps/<crate>-<version>/`. A library's top-level module whose name,
+without its trailing underscores, is `index`, `bin` or `deps` takes one more underscore
+(`rydshift_typescript/src/paths.rs`), so nothing two crates write is the same file. The runner
+finds a module's file by the layout the back end describes (`rydshift_ir`'s
+`plugin/conformance.rs`), which follows the same rule.
+
+An id of the IR names the crate it is of by rustc's `StableCrateId` (`CrateKey`), and an
+index in it. Each crate's session writes its resolved IR under the build's target directory
+(`RYDSHIFT_LINKS`, a file per crate key), and the session of each crate that depends on it,
+which cargo runs after it, links every such file of the crates it depends on: their items
+keep their ids and are found by their keys, their modules are `Crate.linked`, named as each
+names them and never generated again, and the crate imports them from where each is generated.
+A binary links its package's library this way. Whatever decides between translated code and
+the standard library's asks `Resolver::is_user`, never `is_local`.
+
+`build` analyses every crate built for the target: cargo runs rydshift as `RUSTC_WRAPPER`
+with `--target` set to the host, so build scripts, proc macros and what only they use are
+compiled for the host without it, and compiled as they are. A dependency's session keeps its
+IR and generates nothing; what cannot be translated in it is kept with the item it is in
+(`resolve/deferred.rs`), and an item that uses one fails with it. Each crate of the package
+writes what it reaches of its dependencies (`RYDSHIFT_REACH`), and once cargo is done the
+driver follows that through the dependencies' IR and generates what is reached, and nothing
+else, into `deps/` (`driver/dependencies.rs`). A crate of the package that uses an item of a
+dependency that cannot be translated is rejected there, with the dependency's diagnostics as
+notes. An item with a platform's attribute (`rydshift_tool::web`) is the platform's, whatever crate
+declares it: a call of it is the platform's operation wherever it is, and an error where the
+back end does not reach the platform. Cargo
+keeps a dependency it compiled for as long as its source is the same, so the analysis under
+the target directory is cleared whenever the rydshift executable, the opt-in, `[island]` or
+the registry changes (`driver/freshness.rs`).
+
+A dependency the registry has a translation of, for its version, its features and
+`CONVENTIONS` (the back end's naming and calling conventions, raised whenever they change),
+is still analysed, and imported from its package by the entry's specifier; an item the entry
+lists as absent fails where it is reached. The entry names an absent item by its `ItemPath`, its
+path from the crate's root with rustc's disambiguators: an item's key is rustc's hash of the
+crate's identity too, which cargo makes differently for each profile and dependency graph. The registry is `registry.toml`, built into
+rydshift, empty; `RYDSHIFT_REGISTRY` names another. `rydshift package` translates a library,
+every item of it that can be, into a package with what its back end describes it to its
+registry with (`Codegen::package`: for TypeScript a `jsr.json`, and `jsr:<name>@<version>` as
+the specifier by default) and its registry entry, and
+refuses a library that uses a dependency with no published translation, and one with an island:
+a program that uses it would hold the statics its island functions share both in the package's
+island and in its own.
+
+With the opt-in, a dependency's functions set aside are compiled into the island of the
+package's crate that reaches them, which is the program's island: a crate that links a
+dependency with island functions has an island even with none of its own, the driver hands the
+island build a manifest for each dependency whose island functions are reached, and the island
+session writes its exports into the dependency's source as rustc reads it. A dependency's
+generated code loads the program's island under its own key, and `Island.load` gives every
+crate that loads one address the same instance, so a program has one copy of each static.
+
+`rust-toolchain.toml` pins the nightly with its `rustc-dev` component. rydshift
+uses `rustc_private`, so bumping the pin can require changes wherever compiler
+APIs moved, and in `resolve/format.rs` if the `format_args!` template encoding changed.

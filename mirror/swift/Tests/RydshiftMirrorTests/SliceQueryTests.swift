@@ -17,7 +17,7 @@ private enum ProbeEq: PartialEqWitness {
     typealias Value = Probe
     typealias Other = Probe
 
-    static func eq(_ value: Probe, _ other: Probe) throws(Panic) -> Swift.Bool {
+    static func eq(_ value: Probe, _ other: Probe, at location: Location) throws(Panic) -> Swift.Bool {
         value.log.asked.append((value.value, other.value))
         return value.value == other.value
     }
@@ -27,7 +27,7 @@ private enum ProbeOrder: PartialOrdWitness {
     typealias Value = Probe
     typealias Other = Probe
 
-    static func partialCmp(_ value: Probe, _ other: Probe) throws(Panic) -> Ordering? {
+    static func partialCmp(_ value: Probe, _ other: Probe, at location: Location) throws(Panic) -> Ordering? {
         value.log.asked.append((value.value, other.value))
         return Ordering.of(value.value, other.value)
     }
@@ -41,7 +41,7 @@ private func lefts(_ log: ProbeLog) -> [Int32] {
     log.asked.map { (pair: (Int32, Int32)) in pair.0 }
 }
 
-@Test func anAffixIsComparedWithTheNeedleOnTheLeft() throws {
+@Test(.stdLocations) func anAffixIsComparedWithTheNeedleOnTheLeft() throws {
     let log = ProbeLog()
     #expect(try Slices<Probe>.startsWith(probes([1, 2, 3], log), probes([10, 20], log), ProbeEq.self) == false)
     #expect(lefts(log) == [10])
@@ -53,7 +53,7 @@ private func lefts(_ log: ProbeLog) -> [Int32] {
     #expect(longer.asked.isEmpty)
 }
 
-@Test func aSortedCheckAsksEveryPairOfAChunkBeforeItStops() throws {
+@Test(.stdLocations) func aSortedCheckAsksEveryPairOfAChunkBeforeItStops() throws {
     let log = ProbeLog()
     let values = (Int32(0)..<40).map { (index: Int32) in index == 3 ? 0 : index }
     #expect(try Slices<Probe>.isSorted(probes(values, log), ProbeOrder.self) == false)
@@ -67,7 +67,7 @@ private func lefts(_ log: ProbeLog) -> [Int32] {
     #expect(try Slices<Int32>.isSortedBy([1, 2, 2, 5]) { (left: Int32, right: Int32) throws(Panic) in left < right } == false)
 }
 
-@Test func aRepeatOfMoreThanAnAllocationHoldsPanics() throws {
+@Test(.stdLocations) func aRepeatOfMoreThanAnAllocationHoldsPanics() throws {
     #expect(try Slices<Int32>.repeat([1, 2], 2).elements == [1, 2, 1, 2])
     #expect(try Slices<Int32>.repeat([], Swift.UInt.max).elements.isEmpty)
     #expect(panicked { () throws(Panic) in try Slices<Int32>.repeat([1], Swift.UInt.max / 2) } == "capacity overflow")
@@ -84,16 +84,16 @@ private final class SpliceDrops {
 
     func drop(_ value: Int32) throws(Panic) {
         log.append(value)
-        if value == fused { try Panics.raise("drop of \(value)") }
+        if value == fused { try Panics.raise("drop of \(value)", at: testPanicLocation) }
     }
 }
 
-@Test func aSpliceOfValuesWithGluePutsItsReplacementsInAsItDrops() throws {
+@Test(.stdLocations) func aSpliceOfValuesWithGluePutsItsReplacementsInAsItDrops() throws {
     let drops = SpliceDrops()
     let values = Vec<Int32>(elements: [1, 2, 3])
-    let splice = try values.splice(RustRange<Swift.UInt>(0, 2), [9]) { (value: Int32) throws(Panic) in
+    let splice = try values.splice(RustRange<Swift.UInt>(0, 2), [9], { (value: Int32) throws(Panic) in
         try drops.drop(value)
-    }
+    })
     #expect(try splice.next() == 1)
     #expect(values.elements == [3])
     try splice.drop()
@@ -103,21 +103,21 @@ private final class SpliceDrops {
     #expect(values.elements == [9, 3])
 }
 
-@Test func aSpliceWhoseDropPanicsDropsTheRestThenTheReplacements() throws {
+@Test(.stdLocations) func aSpliceWhoseDropPanicsDropsTheRestThenTheReplacements() throws {
     let drops = SpliceDrops()
     drops.fused = 2
     let values = Vec<Int32>(elements: [1, 2, 3, 4])
-    let splice = try values.splice(RustRange<Swift.UInt>(1, 3), [7, 8]) { (value: Int32) throws(Panic) in
+    let splice = try values.splice(RustRange<Swift.UInt>(1, 3), [7, 8], { (value: Int32) throws(Panic) in
         try drops.drop(value)
-    }
+    })
     #expect(panicked { () throws(Panic) in try splice.drop() } == "drop of 2")
     #expect(drops.log == [2, 3, 7, 8])
     #expect(values.elements == [1, 4])
     let unsplit = SpliceDrops()
     #expect(panicked { () throws(Panic) in
-        _ = try values.splice(RustRange<Swift.UInt>(1, 5), [6]) { (value: Int32) throws(Panic) in
+        _ = try values.splice(RustRange<Swift.UInt>(1, 5), [6], { (value: Int32) throws(Panic) in
             try unsplit.drop(value)
-        }
+        })
     } == "range end index 5 out of range for slice of length 2")
     #expect(unsplit.log == [6])
 }

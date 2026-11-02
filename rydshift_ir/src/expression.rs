@@ -11,7 +11,7 @@ use super::operator::{BinaryOp, LogicalOp, UnaryOp};
 use super::pattern::Pattern;
 use super::std_item::StdType;
 use super::symbol::{CallerLocation, LocalId, ScopeId, SpanId, SymbolId, TargetId};
-use super::types::Type;
+use super::types::{CallerTracking, Type};
 
 /// An expression, with the type of the value it produces.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
@@ -284,6 +284,8 @@ pub enum ExpressionKind {
         arguments: Vec<Expression>,
         /// How the call takes what it calls.
         receiver: CallReceiver,
+        /// The location it hands a `#[track_caller]` closure it calls.
+        caller: Option<CallerLocation>,
     },
     Closure {
         kind: ClosureKind,
@@ -465,7 +467,11 @@ pub struct Capture {
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ClosureKind {
     Function,
-    Coroutine,
+    /// An async body. A `#[track_caller]` one reports, at each step, the location the poll that
+    /// resumed it was handed.
+    Coroutine {
+        caller: CallerTracking,
+    },
 }
 
 /// A float as the bits of its value.

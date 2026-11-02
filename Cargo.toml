@@ -65,3 +65,9 @@ undocumented_unsafe_blocks = "deny"
 # What a release build is: an integer that overflows wraps.
 [profile.dev.package.fixtures_wrapping]
 overflow-checks = false
+
+# The location oracle: optimized, as some of its cases count past `usize::MAX`, with the overflow
+# checks whose panics it records.
+[profile.oracle]
+inherits = "release"
+overflow-checks = true

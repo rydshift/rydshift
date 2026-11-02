@@ -14,11 +14,11 @@ private enum Failing: DebugWitness {
     typealias Value = Int32
 
     static func fmt(_ value: Int32, _ formatter: Formatter) throws(Panic) -> FmtResult {
-        try Panics.raise("failed to format")
+        try Panics.raise("failed to format", at: testPanicLocation)
     }
 }
 
-@Test func aMutexIsWrittenWithWhatItHoldsUnlessItIsLocked() throws {
+@Test(.stdLocations) func aMutexIsWrittenWithWhatItHoldsUnlessItIsLocked() throws {
     let mutex = Mutex(Int32(7))
     #expect(try debugged(mutex) == "Mutex { data: 7, poisoned: false, .. }")
     #expect(try debugged(mutex, alternate: true) == "Mutex {\n    data: 7,\n    poisoned: false,\n    ..\n}")
@@ -36,18 +36,15 @@ private enum Failing: DebugWitness {
     }
     #expect(try text(Arguments([placeholder(0)], [written])) == "\"WouldBlock\"")
     #expect(try text(Arguments([placeholder(0)], [shown])) == "try_lock failed because the operation would block")
-    #expect(
-        panicMessage { () throws(Panic) in _ = try mutex.lock() }
-            == "rydshift: re-entrant Mutex::lock would deadlock")
     guarded.place.value = 8
     guarded.drop()
     #expect(try mutex.lock().okValue.value == 8)
 }
 
-@Test func aGuardDroppedAsAPanicUnwindsPoisonsItsMutex() throws {
+@Test(.stdLocations) func aGuardDroppedAsAPanicUnwindsPoisonsItsMutex() throws {
     let mutex = Mutex(Int32(4))
     let guarded = try mutex.lock().okValue
-    Panics.unwinding(Panic("boom")) { () throws(Panic) in
+    Panics.unwinding(Panic("boom", at: testPanicLocation)) { () throws(Panic) in
         #expect(Panics.panicking)
         guarded.drop()
     }
@@ -70,9 +67,9 @@ private enum Failing: DebugWitness {
     #expect(!mutex.intoInner().isOk)
 }
 
-@Test func aGuardGivenAsAPanicUnwindsPoisonsNothing() throws {
+@Test(.stdLocations) func aGuardGivenAsAPanicUnwindsPoisonsNothing() throws {
     let mutex = Mutex(Int32(1))
-    Panics.unwinding(Panic("boom")) { () throws(Panic) in
+    Panics.unwinding(Panic("boom", at: testPanicLocation)) { () throws(Panic) in
         let guarded = try mutex.lock().okValue
         guarded.drop()
     }
@@ -80,7 +77,7 @@ private enum Failing: DebugWitness {
     #expect(mutex.getMut().isOk)
 }
 
-@Test func aMutexWhoseValuePanicsAsItIsWrittenIsPoisoned() throws {
+@Test(.stdLocations) func aMutexWhoseValuePanicsAsItIsWrittenIsPoisoned() throws {
     let mutex = Mutex(Int32(2))
     let failed = panicMessage { () throws(Panic) in
         let argument = Argument { formatter throws(Panic) in
@@ -92,7 +89,7 @@ private enum Failing: DebugWitness {
     #expect(try debugged(mutex) == "Mutex { data: 2, poisoned: true, .. }")
 }
 
-@Test func anRwLockReadsTogetherAndWritesAlone() throws {
+@Test(.stdLocations) func anRwLockReadsTogetherAndWritesAlone() throws {
     let lock = RwLock(Int32(3))
     let debugged = { () throws -> Swift.String in
         let argument = Argument { formatter throws(Panic) in
@@ -103,19 +100,16 @@ private enum Failing: DebugWitness {
     let first = try lock.read().okValue
     let second = try lock.read().okValue
     #expect(try debugged() == "RwLock { data: 3, poisoned: false, .. }")
-    #expect(
-        panicMessage { () throws(Panic) in _ = try lock.write() } == "rydshift: RwLock::write would deadlock")
     first.drop()
     second.drop()
     let writing = try lock.write().okValue
     #expect(try debugged() == "RwLock { data: <locked>, poisoned: false, .. }")
-    #expect(panicMessage { () throws(Panic) in _ = try lock.read() } == "rydshift: RwLock::read would deadlock")
     writing.place.value = 5
-    Panics.unwinding(Panic("boom")) { () throws(Panic) in writing.drop() }
+    Panics.unwinding(Panic("boom", at: testPanicLocation)) { () throws(Panic) in writing.drop() }
     #expect(try debugged() == "RwLock { data: 5, poisoned: true, .. }")
 }
 
-@Test func aStructOfNoFieldsEndsNonExhaustively() throws {
+@Test(.stdLocations) func aStructOfNoFieldsEndsNonExhaustively() throws {
     let argument = Argument { formatter throws(Panic) in
         try DebugStruct(formatter, Str("Empty")).finishNonExhaustive()
     }
@@ -123,19 +117,48 @@ private enum Failing: DebugWitness {
     #expect(try text(Arguments([placeholder(0, alternate: true)], [argument])) == "Empty { .. }")
 }
 
-@Test func anErrUnwrappedIsDroppedAsThePanicUnwinds() throws {
+@Test(.stdLocations) func anErrUnwrappedIsDroppedAsThePanicUnwinds() throws {
     let mutex = Mutex(Int32(6))
     let guarded = try mutex.lock().okValue
-    Panics.unwinding(Panic("boom")) { () throws(Panic) in guarded.drop() }
+    Panics.unwinding(Panic("boom", at: testPanicLocation)) { () throws(Panic) in guarded.drop() }
     let failed = panicMessage { () throws(Panic) in
-        _ = try mutex.lock().unwrap(PoisonError<MutexGuard<Int32>>.Debug.self) { (poisoned: PoisonError<MutexGuard<Int32>>) in
+        _ = try mutex.lock().unwrap(PoisonError<MutexGuard<Int32>>.Debug.self, { (poisoned: PoisonError<MutexGuard<Int32>>) in
             #expect(Panics.panicking)
             poisoned.intoInner().drop()
-        }
+        }, at: testPanicLocation)
     }
     #expect(failed == "called `Result::unwrap()` on an `Err` value: PoisonError { .. }")
     guard case .err(.poisoned) = mutex.tryLock() else {
         Issue.record("the guard the unwrap gave up still holds the lock")
         return
+    }
+}
+
+// A lock taken again by the thread that holds it never returns in Rust, which has no location to
+// panic at: the process ends.
+@Test(.stdLocations) func aMutexTakenAgainByItsThreadEndsTheProcess() async {
+    await #expect(processExitsWith: .failure) {
+        let mutex = Mutex(Int32(7))
+        let guarded = try mutex.lock().okValue
+        _ = try mutex.lock()
+        guarded.drop()
+    }
+}
+
+@Test(.stdLocations) func anRwLockWrittenWhileItsThreadReadsEndsTheProcess() async {
+    await #expect(processExitsWith: .failure) {
+        let lock = RwLock(Int32(3))
+        let reading = try lock.read().okValue
+        _ = try lock.write()
+        reading.drop()
+    }
+}
+
+@Test(.stdLocations) func anRwLockReadWhileItsThreadWritesEndsTheProcess() async {
+    await #expect(processExitsWith: .failure) {
+        let lock = RwLock(Int32(3))
+        let writing = try lock.write().okValue
+        _ = try lock.read()
+        writing.drop()
     }
 }

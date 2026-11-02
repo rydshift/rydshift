@@ -15,10 +15,12 @@ extension HashMap {
         public typealias Value = HashMap<K, V, S>
         public typealias Other = HashMap<K, V, S>
 
-        public static func eq(_ value: HashMap<K, V, S>, _ other: HashMap<K, V, S>) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: HashMap<K, V, S>, _ other: HashMap<K, V, S>, at location: Location) throws(Panic) -> Swift.Bool {
             if value.len != other.len { return false }
             for entry in value.entries {
-                guard let held = try other.get(entry.key), try Valued.eq(entry.value, held) else { return false }
+                guard let held = try other.get(entry.key),
+                    try Valued.eq(entry.value, held, at: StdLocations.current.collections.hashMapEqValue)
+                else { return false }
             }
             return true
         }
@@ -30,10 +32,12 @@ extension HashMap {
     where Key.Value == K, Valued.Value == V, State.Value == S {
         public typealias Value = HashMap<K, V, S>
 
-        public static func clone(_ value: HashMap<K, V, S>) throws(Panic) -> HashMap<K, V, S> {
-            let state = try State.clone(value.state)
+        public static func clone(_ value: HashMap<K, V, S>, at location: Location) throws(Panic) -> HashMap<K, V, S> {
+            let state = try State.clone(value.state, at: StdLocations.current.collections.hashMapCloneState)
             let table = try value.table.cloned { (entry: (key: K, value: V)) throws(Panic) in
-                (try Key.clone(entry.key), try Valued.clone(entry.value))
+                return (
+                    try Key.clone(entry.key, at: StdLocations.current.collections.hashMapCloneEntry),
+                    try Valued.clone(entry.value, at: StdLocations.current.collections.hashMapCloneEntry))
             }
             return HashMap(state, value.hashOf, value.keyEq, table)
         }

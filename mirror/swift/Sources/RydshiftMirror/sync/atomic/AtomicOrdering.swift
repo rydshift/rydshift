@@ -12,8 +12,11 @@ public enum AtomicOrdering: Swift.Int, Sendable {
     /// Rust's `atomic_load`, which refuses an ordering a load cannot have.
     func checkLoad() throws(Panic) {
         switch self {
-        case .Release: try Panics.raise("there is no such thing as a release load")
-        case .AcqRel: try Panics.raise("there is no such thing as an acquire-release load")
+        case .Release:
+            try Panics.raise("there is no such thing as a release load", at: StdLocations.current.library.atomicLoadOrdering)
+        case .AcqRel:
+            try Panics.raise(
+                "there is no such thing as an acquire-release load", at: StdLocations.current.library.atomicLoadOrdering)
         case .Relaxed, .Acquire, .SeqCst: return
         }
     }
@@ -21,8 +24,11 @@ public enum AtomicOrdering: Swift.Int, Sendable {
     /// Rust's `atomic_store`, which refuses an ordering a store cannot have.
     func checkStore() throws(Panic) {
         switch self {
-        case .Acquire: try Panics.raise("there is no such thing as an acquire store")
-        case .AcqRel: try Panics.raise("there is no such thing as an acquire-release store")
+        case .Acquire:
+            try Panics.raise("there is no such thing as an acquire store", at: StdLocations.current.library.atomicStoreOrdering)
+        case .AcqRel:
+            try Panics.raise(
+                "there is no such thing as an acquire-release store", at: StdLocations.current.library.atomicStoreOrdering)
         case .Relaxed, .Release, .SeqCst: return
         }
     }
@@ -30,8 +36,13 @@ public enum AtomicOrdering: Swift.Int, Sendable {
     /// Rust's `atomic_compare_exchange`, which refuses a failure ordering that would store.
     func checkFailure() throws(Panic) {
         switch self {
-        case .AcqRel: try Panics.raise("there is no such thing as an acquire-release failure ordering")
-        case .Release: try Panics.raise("there is no such thing as a release failure ordering")
+        case .AcqRel:
+            try Panics.raise(
+                "there is no such thing as an acquire-release failure ordering",
+                at: StdLocations.current.library.atomicFailureOrdering)
+        case .Release:
+            try Panics.raise(
+                "there is no such thing as a release failure ordering", at: StdLocations.current.library.atomicFailureOrdering)
         case .Relaxed, .Acquire, .SeqCst: return
         }
     }
@@ -53,7 +64,8 @@ public enum AtomicOrdering: Swift.Int, Sendable {
     /// `atomic::fence`.
     public static func fence(_ ordering: AtomicOrdering) throws(Panic) {
         switch ordering {
-        case .Relaxed: try Panics.raise("there is no such thing as a relaxed fence")
+        case .Relaxed:
+            try Panics.raise("there is no such thing as a relaxed fence", at: StdLocations.current.library.atomicFenceOrdering)
         case .Release: atomicMemoryFence(ordering: .releasing)
         case .Acquire: atomicMemoryFence(ordering: .acquiring)
         case .AcqRel: atomicMemoryFence(ordering: .acquiringAndReleasing)

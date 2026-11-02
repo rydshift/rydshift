@@ -22,7 +22,9 @@ public final class Mutex<T> {
             holder = caller
             return false
         }
-        if held { try Panics.raise("rydshift: re-entrant Mutex::lock would deadlock") }
+        if held {
+            fatalError("rydshift: re-entrant Mutex::lock would deadlock")
+        }
         return guarded()
     }
 

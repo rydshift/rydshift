@@ -2,7 +2,7 @@ import Testing
 
 @testable import RydshiftMirror
 
-@Test func aStringIsWrittenToAsRustsFmtWriteIs() throws {
+@Test(.stdLocations) func aStringIsWrittenToAsRustsFmtWriteIs() throws {
     let written = RustString(bytes: Array("a".utf8))
     #expect(written.writeStr(Str("b")).isOk)
     #expect(written.writeChar("c").isOk)

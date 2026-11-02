@@ -235,10 +235,13 @@ impl<'ir> SwiftCodegen<'ir> {
         members.extend(self.type_name_declarations());
         let namespace = paths::namespace(self.module);
         let declaration = match namespace.split_last() {
-            Some((name, [])) => Declaration::Namespace {
-                name: name.clone(),
-                members,
-            },
+            Some((name, [])) => {
+                members.extend(self.std_locations_declaration());
+                Declaration::Namespace {
+                    name: name.clone(),
+                    members,
+                }
+            }
             Some((name, parent)) => Declaration::Extension {
                 path: parent.to_vec(),
                 members: vec![Declaration::Namespace {

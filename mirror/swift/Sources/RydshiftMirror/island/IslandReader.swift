@@ -11,7 +11,7 @@ public struct IslandReader {
     /// Steps over `count` bytes and gives them.
     mutating func take(_ count: Swift.Int) throws(Panic) -> ArraySlice<UInt8> {
         guard count >= 0, count <= bytes.count - at else {
-            try Panics.raise("the island's answer ends inside a value")
+            fatalError("rydshift: the island's answer ends inside a value")
         }
         let start = at
         at += count
@@ -27,7 +27,7 @@ public struct IslandReader {
     mutating func length() throws(Panic) -> Swift.Int {
         let length = try number(UInt32.self)
         guard let count = Swift.Int(exactly: length) else {
-            try Panics.raise("the island's answer ends inside a value")
+            fatalError("rydshift: the island's answer ends inside a value")
         }
         return count
     }
@@ -38,7 +38,8 @@ public struct IslandReader {
         switch tag {
         case 0: return false
         case 1: return true
-        default: try Panics.raise("the byte \(tag) of the island's answer names no case of \(named)")
+        default:
+            fatalError("rydshift: the byte \(tag) of the island's answer names no case of \(named)")
         }
     }
 
@@ -51,7 +52,7 @@ public struct IslandReader {
     public func finish() throws(Panic) {
         let left = bytes.count - at
         if left != 0 {
-            try Panics.raise("\(left) bytes are left after the last value of the island's answer")
+            fatalError("rydshift: \(left) bytes are left after the last value of the island's answer")
         }
     }
 }

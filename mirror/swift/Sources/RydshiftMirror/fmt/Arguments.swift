@@ -56,9 +56,13 @@ public struct Argument {
         kind = .render(render)
     }
 
-    /// `Argument::from_usize`: a count.
-    public init(count: Int) {
-        kind = .count(count)
+    /// `Argument::from_usize`: a count, which a formatter holds in 16 bits, so one past them panics
+    /// where the `format_args!` that hands it is.
+    public init(count: Swift.UInt, at location: Location) throws(Panic) {
+        guard count <= Swift.UInt(UInt16.max) else {
+            try Panics.raise("Formatting argument out of range", at: location)
+        }
+        kind = .count(Int(count))
     }
 }
 
@@ -100,7 +104,7 @@ public struct Arguments {
                 formatter.width = try count(placeholder.width)
                 formatter.precision = try count(placeholder.precision)
                 guard case .render(let render) = try argument(placeholder.argument).kind else {
-                    try Panics.raise("format placeholder refers to a count argument")
+                    fatalError("rydshift: a format placeholder refers to a count argument")
                 }
                 if case .err(let error) = try render(formatter) { return .err(error) }
             }
@@ -110,7 +114,7 @@ public struct Arguments {
 
     func argument(_ index: Int) throws(Panic) -> Argument {
         guard arguments.indices.contains(index) else {
-            try Panics.raise("format argument index out of range")
+            fatalError("rydshift: a format argument index is out of range")
         }
         return arguments[index]
     }
@@ -121,7 +125,7 @@ public struct Arguments {
         case .literal(let value): return value
         case .argument(let index):
             guard case .count(let value) = try argument(index).kind else {
-                try Panics.raise("format count argument was not created with count()")
+                fatalError("rydshift: a format count argument was not created with count()")
             }
             return value
         }

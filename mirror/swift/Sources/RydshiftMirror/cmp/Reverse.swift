@@ -23,8 +23,8 @@ extension Reverse {
     public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == T {
         public typealias Value = Reverse<T>
 
-        public static func clone(_ value: Reverse<T>) throws(Panic) -> Reverse<T> {
-            Reverse(try Held.clone(value._0))
+        public static func clone(_ value: Reverse<T>, at location: Location) throws(Panic) -> Reverse<T> {
+            Reverse(try Held.clone(value._0, at: StdLocations.current.library.reverseCloneValue))
         }
     }
 
@@ -37,8 +37,8 @@ extension Reverse {
         public typealias Value = Reverse<T>
         public typealias Other = Reverse<T>
 
-        public static func eq(_ value: Reverse<T>, _ other: Reverse<T>) throws(Panic) -> Swift.Bool {
-            try Held.eq(value._0, other._0)
+        public static func eq(_ value: Reverse<T>, _ other: Reverse<T>, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.eq(value._0, other._0, at: StdLocations.current.library.reverseEqValue)
         }
     }
 
@@ -46,24 +46,25 @@ extension Reverse {
         public typealias Value = Reverse<T>
         public typealias Other = Reverse<T>
 
-        public static func partialCmp(_ value: Reverse<T>, _ other: Reverse<T>) throws(Panic) -> Ordering? {
-            try Held.partialCmp(other._0, value._0)
+        public static func partialCmp(_ value: Reverse<T>, _ other: Reverse<T>, at location: Location) throws(Panic) -> Ordering? {
+            try Held.partialCmp(
+                other._0, value._0, at: StdLocations.current.library.reversePartialCmpValue)
         }
 
-        public static func lt(_ value: Reverse<T>, _ other: Reverse<T>) throws(Panic) -> Swift.Bool {
-            try Held.lt(other._0, value._0)
+        public static func lt(_ value: Reverse<T>, _ other: Reverse<T>, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.lt(other._0, value._0, at: StdLocations.current.library.reverseLtValue)
         }
 
-        public static func le(_ value: Reverse<T>, _ other: Reverse<T>) throws(Panic) -> Swift.Bool {
-            try Held.le(other._0, value._0)
+        public static func le(_ value: Reverse<T>, _ other: Reverse<T>, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.le(other._0, value._0, at: StdLocations.current.library.reverseLeValue)
         }
 
-        public static func gt(_ value: Reverse<T>, _ other: Reverse<T>) throws(Panic) -> Swift.Bool {
-            try Held.gt(other._0, value._0)
+        public static func gt(_ value: Reverse<T>, _ other: Reverse<T>, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.gt(other._0, value._0, at: StdLocations.current.library.reverseGtValue)
         }
 
-        public static func ge(_ value: Reverse<T>, _ other: Reverse<T>) throws(Panic) -> Swift.Bool {
-            try Held.ge(other._0, value._0)
+        public static func ge(_ value: Reverse<T>, _ other: Reverse<T>, at location: Location) throws(Panic) -> Swift.Bool {
+            try Held.ge(other._0, value._0, at: StdLocations.current.library.reverseGeValue)
         }
     }
 

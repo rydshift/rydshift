@@ -27,7 +27,9 @@ func lengthLog2(_ length: Swift.Int) -> Swift.Int {
 }
 
 func panicOnOrdViolation() throws(Panic) -> Never {
-    try Panics.raise("user-provided comparison function does not correctly implement a total order")
+    try Panics.raise(
+        "user-provided comparison function does not correctly implement a total order",
+        at: StdLocations.current.slices.sortOrderViolation)
 }
 
 /// `insert_tail`: sorts `begin...tail`, of which `begin..<tail` is sorted.

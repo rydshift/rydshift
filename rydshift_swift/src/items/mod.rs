@@ -8,25 +8,29 @@ mod impls;
 mod inherent;
 mod isolated;
 mod lent;
+pub(crate) mod names;
 pub(crate) mod objects;
+mod shims;
 mod standard;
 mod traits;
 
 pub(crate) use adts::{DISCRIMINANT, VARIANT, accessor, field_name};
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::Generics;
-use rydshift_ir::item::{Code, Function, Trait};
+use rydshift_ir::item::{Code, Function, RequirementCaller, Trait};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SymbolId;
 
+use self::names::{laid_default, method_name, tracked_requirement};
 use crate::SwiftCodegen;
+use crate::body::locations::CALLER;
 use crate::body::owned::Layer;
 use crate::body::{Dest, Lowering};
 use crate::drops::glues::drop_glue_parameter;
 use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::drop_glue_value_name;
 use crate::layouts::LayoutScope;
-use crate::runtime::panic_type;
+use crate::runtime::{Runtime, panic_type};
 use crate::swift::{Declaration, Function as SwiftFunction, Param, Type as SwiftType};
 
 /// Where a declaration of an item goes in its module's file.
@@ -56,35 +60,6 @@ pub(crate) enum Member<'ir> {
     },
     /// The extension of a trait's protocol, whose `Self` witnesses the trait.
     TraitDefault(&'ir Trait),
-}
-
-/// The name a trait's protocol declares the default `name` under where it is handed layouts,
-/// which the impls that take it hand it from their records.
-pub(crate) fn laid_default(name: &str) -> String {
-    format!("_laid_{name}")
-}
-
-/// The name of a method of an impl as its witness declares it: a method of a trait of the standard
-/// library's as the runtime's protocol names it (`partial_cmp` as `partialCmp`), and any other as
-/// it is.
-pub(crate) fn method_name(name: &str, trait_id: TraitId) -> String {
-    match trait_id {
-        TraitId::Std(_) => camel_case(name),
-        TraitId::User(_) => name.to_owned(),
-    }
-}
-
-fn camel_case(name: &str) -> String {
-    let mut parts = name.split('_');
-    let mut camel = parts.next().unwrap_or_default().to_owned();
-    for part in parts {
-        let mut characters = part.chars();
-        if let Some(first) = characters.next() {
-            camel.extend(first.to_uppercase());
-            camel.push_str(characters.as_str());
-        }
-    }
-    camel
 }
 
 impl<'ir> SwiftCodegen<'ir> {
@@ -308,7 +283,40 @@ impl<'ir> SwiftCodegen<'ir> {
             witnesses.add_drop_glue(param);
         }
         self.projected_drop_generics(&mut witnesses, place)?;
+        let protocol_caller = match member {
+            Member::TraitImpl { trait_id, .. } => tracked_requirement(trait_id, &rust_name),
+            Member::Module
+            | Member::Inherent(_)
+            | Member::Platform(_)
+            | Member::TraitDefault(_) => false,
+        };
+        // A requirement of the runtime's that takes no location cannot hand one to the impl, nor
+        // can one of another crate's trait whose calls hand none.
+        if let Member::TraitImpl { trait_id, .. } = member
+            && function.caller.tracks()
+        {
+            match trait_id {
+                TraitId::Std(_) if !protocol_caller => {
+                    return self.unsupported(
+                        Some(place),
+                        "a `#[track_caller]` method of an impl of a standard trait whose method tracks no caller",
+                    );
+                }
+                TraitId::User(_)
+                    if !function.requirement.is_some_and(RequirementCaller::handed) =>
+                {
+                    return self.unsupported(
+                        Some(place),
+                        "a `#[track_caller]` method of an impl of another crate's trait whose calls through a bound hand no caller location",
+                    );
+                }
+                TraitId::Std(_) | TraitId::User(_) => {}
+            }
+        }
         let mut lowering = Lowering::new(self, body, function.symbol);
+        if function.caller.tracks() {
+            lowering.reserve_caller();
+        }
         let (layout_generics, layouts) = lowering.layout_params();
         witnesses.generics.extend(layout_generics);
         // A function of a module or of a type's own impl is handed the value of each const
@@ -369,6 +377,28 @@ impl<'ir> SwiftCodegen<'ir> {
             });
         }
         swift_params.extend(self.projected_drop_params());
+        if function.caller.tracks() || protocol_caller {
+            let label = match member {
+                Member::TraitImpl {
+                    trait_id: TraitId::Std(_),
+                    ..
+                } => Some("at".to_owned()),
+                Member::Module
+                | Member::Inherent(_)
+                | Member::Platform(_)
+                | Member::TraitImpl {
+                    trait_id: TraitId::User(_),
+                    ..
+                }
+                | Member::TraitDefault(_) => None,
+            };
+            swift_params.push(Param {
+                label,
+                name: CALLER.to_owned(),
+                ty: Runtime::Location.ty(Vec::new()),
+                inout: false,
+            });
+        }
         let output = self.swift_type(&function.output, span)?;
         // What follows the body's value never runs: it returns, or never ends.
         let _ = lowering.owning_layers(layers, place, &mut statements, |lowering, inner| {

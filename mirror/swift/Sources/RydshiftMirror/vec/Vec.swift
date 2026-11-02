@@ -49,7 +49,8 @@ public final class Vec<T> {
         vector.elements.reserveCapacity(Swift.Int(clamping: count))
         for _ in 1..<count {
             do {
-                vector.elements.append(try Cloned.clone(value))
+                vector.elements.append(try Cloned.clone(
+                    value, at: StdLocations.current.collections.vecExtendWithClone))
             } catch let panic {
                 if let dropping {
                     Panics.unwinding(panic) { () throws(Panic) in
@@ -74,7 +75,8 @@ public final class Vec<T> {
         made.reserveCapacity(elements.count)
         for element in elements {
             do {
-                made.append(try Cloned.clone(element))
+                made.append(try Cloned.clone(
+                    element, at: StdLocations.current.collections.vecCloneElement))
             } catch let panic {
                 if let dropping {
                     let left = made
@@ -123,24 +125,18 @@ public final class Vec<T> {
     }
 
 
-    /// The position of `index` in the elements, which indexing panics where it is out of
-    /// bounds, as Rust's does.
-    public func checked(_ index: Swift.UInt) throws(Panic) -> Swift.Int {
-        try Bounds.checked(index, elements.count)
-    }
-
     /// `Vec::insert`.
-    public func insert(_ index: Swift.UInt, _ value: T) throws(Panic) {
+    public func insert(_ index: Swift.UInt, _ value: T, at location: Location) throws(Panic) {
         guard index <= len else {
-            try Panics.raise("insertion index (is \(index)) should be <= len (is \(len))")
+            try Panics.raise("insertion index (is \(index)) should be <= len (is \(len))", at: location)
         }
         elements.insert(value, at: Swift.Int(index))
     }
 
     /// `Vec::remove`.
-    public func remove(_ index: Swift.UInt) throws(Panic) -> T {
+    public func remove(_ index: Swift.UInt, at location: Location) throws(Panic) -> T {
         guard index < len else {
-            try Panics.raise("removal index (is \(index)) should be < len (is \(len))")
+            try Panics.raise("removal index (is \(index)) should be < len (is \(len))", at: location)
         }
         return elements.remove(at: Swift.Int(index))
     }
@@ -193,7 +189,9 @@ public final class Vec<T> {
     public func dedup<Equal: PartialEqWitness>(
         _ equal: Equal.Type, _ dropping: ((T) throws(Panic) -> Void)? = nil
     ) throws(Panic) where Equal.Value == T, Equal.Other == T {
-        try dedupByValue({ (current: T, previous: T) throws(Panic) in try Equal.eq(current, previous) }, dropping)
+        try dedupByValue({ (current: T, previous: T) throws(Panic) in
+            try Equal.eq(current, previous, at: StdLocations.current.collections.vecDedupEq)
+        }, dropping)
     }
 
     /// `Vec::dedup_by_key`: the key of each element, then of the last one kept, compared by `eq`.
@@ -221,7 +219,8 @@ public final class Vec<T> {
             }
             let same: Swift.Bool
             do throws(Panic) {
-                same = try Equal.eq(currentKey, previousKey)
+                same = try Equal.eq(
+                    currentKey, previousKey, at: StdLocations.current.collections.vecDedupByKeyEq)
             } catch let panic {
                 Panics.unwinding(panic, dropKeys)
                 throw panic
@@ -271,7 +270,9 @@ public final class Vec<T> {
     /// `Vec::swap_remove`: the element at `index`, the last one moved into its place.
     public func swapRemove(_ index: Swift.UInt) throws(Panic) -> T {
         guard index < len else {
-            try Panics.raise("swap_remove index (is \(index)) should be < len (is \(len))")
+            try Panics.raise(
+                "swap_remove index (is \(index)) should be < len (is \(len))",
+                at: StdLocations.current.collections.vecSwapRemove)
         }
         let position = Swift.Int(index)
         elements.swapAt(position, elements.count - 1)
@@ -279,9 +280,9 @@ public final class Vec<T> {
     }
 
     /// `Vec::split_off`: the elements from `at` on, as a vector of their own.
-    public func splitOff(_ at: Swift.UInt) throws(Panic) -> Vec<T> {
+    public func splitOff(_ at: Swift.UInt, at location: Location) throws(Panic) -> Vec<T> {
         guard at <= len else {
-            try Panics.raise("`at` split index (is \(at)) should be <= len (is \(len))")
+            try Panics.raise("`at` split index (is \(at)) should be <= len (is \(len))", at: location)
         }
         let position = Swift.Int(at)
         let rest = Vec(elements: Array(elements[position...]))
@@ -326,7 +327,8 @@ public final class Vec<T> {
         elements.reserveCapacity(Swift.Int(clamping: length))
         for _ in 1..<added {
             do {
-                elements.append(try Cloned.clone(value))
+                elements.append(try Cloned.clone(
+                    value, at: StdLocations.current.collections.vecExtendWithClone))
             } catch let panic {
                 if let dropping {
                     Panics.unwinding(panic) { () throws(Panic) in try dropping(value) }
@@ -356,9 +358,9 @@ public final class Vec<T> {
 
 /// Indexing by a position, which panics with Rust's message where the position is past the end.
 public enum Bounds {
-    public static func checked(_ index: Swift.UInt, _ count: Swift.Int) throws(Panic) -> Swift.Int {
+    public static func checked(_ index: Swift.UInt, _ count: Swift.Int, at location: Location) throws(Panic) -> Swift.Int {
         guard index < Swift.UInt(count) else {
-            try Panics.raise("index out of bounds: the len is \(count) but the index is \(index)")
+            try Panics.raise("index out of bounds: the len is \(count) but the index is \(index)", at: location)
         }
         return Swift.Int(index)
     }
@@ -386,7 +388,7 @@ extension Vec {
     public enum Clone<Element: CloneWitness>: CloneWitness where Element.Value == T {
         public typealias Value = Vec<T>
 
-        public static func clone(_ value: Vec<T>) throws(Panic) -> Vec<T> {
+        public static func clone(_ value: Vec<T>, at location: Location) throws(Panic) -> Vec<T> {
             try Vec.cloned(value.elements, Element.self)
         }
     }
@@ -397,7 +399,7 @@ extension Vec {
         public typealias Value = Vec<T>
         public typealias Other = Vec<Element.Other>
 
-        public static func eq(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
             try equal(value.elements, other.elements, Element.self)
         }
     }
@@ -407,7 +409,7 @@ extension Vec {
         public typealias Value = Vec<T>
         public typealias Other = [Element.Other]
 
-        public static func eq(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
             try equal(value.elements, other, Element.self)
         }
     }
@@ -417,7 +419,7 @@ extension Vec {
         public typealias Value = Vec<T>
         public typealias Other = ArraySlice<Element.Other>
 
-        public static func eq(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
             try equal(value.elements, other, Element.self)
         }
     }

@@ -23,7 +23,7 @@ private enum ReceivedMarkGlue: DropGlue {
     static func drop(_ value: ReceivedMark) throws(Panic) { value.log.dropped.append(value.value) }
 }
 
-@Test func aReceiverGivenUpDropsWhatItsConsumerPassesOverThenItself() throws {
+@Test(.stdLocations) func aReceiverGivenUpDropsWhatItsConsumerPassesOverThenItself() throws {
     let log = ReceivedLog()
     let (sender, receiver) = Receiver<ReceivedMark>.channel { (message: ReceivedMark) throws(Panic) in
         try ReceivedMarkGlue.drop(message)
@@ -36,7 +36,7 @@ private enum ReceivedMarkGlue: DropGlue {
     #expect(log.dropped == [1, 2, 3])
 }
 
-@Test func aReceiverGivenUpDisconnectsItsChannelWhereItsIteratorDropsEarly() throws {
+@Test(.stdLocations) func aReceiverGivenUpDisconnectsItsChannelWhereItsIteratorDropsEarly() throws {
     let log = ReceivedLog()
     let (sender, receiver) = Receiver<Int32>.channel { (message: Int32) throws(Panic) in
         log.dropped.append(message)
@@ -52,7 +52,7 @@ private enum ReceivedMarkGlue: DropGlue {
     try sender.drop()
 }
 
-@Test func aBorrowedReceiverLeavesItsChannelToItsOwner() throws {
+@Test(.stdLocations) func aBorrowedReceiverLeavesItsChannelToItsOwner() throws {
     let (sender, receiver) = Receiver<Int32>.channel()
     #expect(sender.send(4).isOk)
     #expect(sender.send(5).isOk)

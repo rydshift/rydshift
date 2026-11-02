@@ -12,11 +12,11 @@ func panicked<Value>(_ body: () throws(Panic) -> Value) -> Swift.String? {
     }
 }
 
-@Test func integerArithmeticOverflowsAsRustsDoes() throws {
+@Test(.stdLocations) func integerArithmeticOverflowsAsRustsDoes() throws {
     #expect(Integer<Int8>.checkedAdd(127, 1) == nil)
-    #expect(try Integer<Int8>.wrappingDiv(-128, -1) == -128)
-    #expect(try Integer<Int8>.overflowingRem(-128, -1) == (0, true))
-    #expect(try Integer<Int8>.saturatingDiv(-128, -1) == 127)
+    #expect(try Integer<Int8>.wrappingDiv(-128, -1, at: testPanicLocation) == -128)
+    #expect(try Integer<Int8>.overflowingRem(-128, -1, at: testPanicLocation) == (0, true))
+    #expect(try Integer<Int8>.saturatingDiv(-128, -1, at: testPanicLocation) == 127)
     #expect(Integer<Int8>.overflowingPow(3, 5) == (-13, true))
     #expect(Integer<Int32>.checkedPow(2, 30) == 1_073_741_824)
     #expect(Integer<Int32>.checkedPow(2, 31) == nil)
@@ -27,7 +27,7 @@ func panicked<Value>(_ body: () throws(Panic) -> Value) -> Swift.String? {
     #expect(Integer<UInt8>.saturatingSub(5, 9) == 0)
 }
 
-@Test func integerSignsAsRustsAre() throws {
+@Test(.stdLocations) func integerSignsAsRustsAre() throws {
     #expect(Integer<Int8>.checkedAbs(-128) == nil)
     #expect(Integer<Int8>.wrappingAbs(-128) == -128)
     #expect(Integer<Int8>.saturatingAbs(-128) == 127)
@@ -40,30 +40,30 @@ func panicked<Value>(_ body: () throws(Panic) -> Value) -> Swift.String? {
     #expect(Integer<Int8>.absDiff(-128, 127) == 255)
 }
 
-@Test func euclideanDivisionAsRustsIs() throws {
-    #expect(try Integer<Int32>.remEuclid(-7, 3) == 2)
-    #expect(try Integer<Int32>.divEuclid(-7, 3) == -3)
-    #expect(try Integer<Int32>.remEuclid(-7, -3) == 2)
-    #expect(try Integer<Int32>.divEuclid(-7, -3) == 3)
-    #expect(panicked { () throws(Panic) in try Integer<Int32>.remEuclid(Int32.min, -1) } == "attempt to calculate the remainder with overflow")
-    #expect(panicked { () throws(Panic) in try Integer<UInt32>.divEuclid(1, 0) } == "attempt to divide by zero")
+@Test(.stdLocations) func euclideanDivisionAsRustsIs() throws {
+    #expect(try Integer<Int32>.remEuclid(-7, 3, at: testPanicLocation) == 2)
+    #expect(try Integer<Int32>.divEuclid(-7, 3, at: testPanicLocation) == -3)
+    #expect(try Integer<Int32>.remEuclid(-7, -3, at: testPanicLocation) == 2)
+    #expect(try Integer<Int32>.divEuclid(-7, -3, at: testPanicLocation) == 3)
+    #expect(panicked { () throws(Panic) in try Integer<Int32>.remEuclid(Int32.min, -1, at: testPanicLocation) } == "attempt to calculate the remainder with overflow")
+    #expect(panicked { () throws(Panic) in try Integer<UInt32>.divEuclid(1, 0, at: testPanicLocation) } == "attempt to divide by zero")
     #expect(Integer<Int32>.checkedRemEuclid(Int32.min, -1) == nil)
 }
 
-@Test func rootsAndLogarithmsAsRustsAre() throws {
+@Test(.stdLocations) func rootsAndLogarithmsAsRustsAre() throws {
     #expect(Integer<UInt32>.isqrt(99) == 9)
     #expect(Integer<UInt64>.isqrt(UInt64.max) == 4_294_967_295)
-    #expect(try Integer<Int8>.isqrt(Int8.max) == 11)
-    #expect(panicked { () throws(Panic) in try Integer<Int32>.isqrt(-1) } == "argument of integer square root cannot be negative")
-    #expect(panicked { () throws(Panic) in try Integer<UInt32>.ilog(0, 10) } == "argument of integer logarithm must be positive")
-    #expect(panicked { () throws(Panic) in try Integer<UInt32>.ilog(0, 1) } == "base of integer logarithm must be at least 2")
+    #expect(try Integer<Int8>.isqrt(Int8.max, at: testPanicLocation) == 11)
+    #expect(panicked { () throws(Panic) in try Integer<Int32>.isqrt(-1, at: testPanicLocation) } == "argument of integer square root cannot be negative")
+    #expect(panicked { () throws(Panic) in try Integer<UInt32>.ilog(0, 10, at: testPanicLocation) } == "argument of integer logarithm must be positive")
+    #expect(panicked { () throws(Panic) in try Integer<UInt32>.ilog(0, 1, at: testPanicLocation) } == "base of integer logarithm must be at least 2")
     #expect(Integer<UInt64>.checkedIlog10(1000) == 3)
-    #expect(try Integer<UInt8>.ilog2(1) == 0)
+    #expect(try Integer<UInt8>.ilog2(1, at: testPanicLocation) == 0)
     #expect(Integer<Int32>.checkedIlog2(-5) == nil)
-    #expect(try Integer<Int32>.ilog(80, 3) == 3)
+    #expect(try Integer<Int32>.ilog(80, 3, at: testPanicLocation) == 3)
 }
 
-@Test func bitsAndBytesAsRustsAre() throws {
+@Test(.stdLocations) func bitsAndBytesAsRustsAre() throws {
     #expect(Integer<UInt8>.rotateLeft(0b1000_0001, 1) == 3)
     #expect(Integer<Int8>.rotateRight(1, 1) == -128)
     #expect(Integer<UInt32>.rotateLeft(0x1234_5678, 36) == 591_751_041)
@@ -81,7 +81,7 @@ func panicked<Value>(_ body: () throws(Panic) -> Value) -> Swift.String? {
     #expect(Integer<Int8>.checkedShr(-128, 7) == -1)
 }
 
-@Test func powersOfTwoAsRustsAre() throws {
+@Test(.stdLocations) func powersOfTwoAsRustsAre() throws {
     #expect(try Integer<UInt8>.nextPowerOfTwo(0) == 1)
     #expect(Integer<UInt8>.checkedNextPowerOfTwo(128) == 128)
     #expect(Integer<UInt8>.checkedNextPowerOfTwo(129) == nil)
@@ -91,7 +91,7 @@ func panicked<Value>(_ body: () throws(Panic) -> Value) -> Swift.String? {
     #expect(Integer<UInt32>.isMultipleOf(0, 0) == true)
 }
 
-@Test func asciiBytesAsRustReadsThem() throws {
+@Test(.stdLocations) func asciiBytesAsRustReadsThem() throws {
     #expect(Integer<UInt8>.toAsciiLowercase(0x41) == 97)
     #expect(Integer<UInt8>.toAsciiUppercase(0x7A) == 90)
     #expect(Integer<UInt8>.isAsciiWhitespace(0x0B) == false)
@@ -99,7 +99,7 @@ func panicked<Value>(_ body: () throws(Panic) -> Value) -> Swift.String? {
     #expect(Integer<UInt8>.eqIgnoreAsciiCase(0x61, 0x41) == true)
 }
 
-@Test func floatMethodsAsRustsAre() throws {
+@Test(.stdLocations) func floatMethodsAsRustsAre() throws {
     #expect(Floating<Double>.powi(1.1, 7) == 1.9487171000000012)
     #expect(Floating<Double>.powi(1.1, -3) == 0.7513148009015775)
     #expect(Floating<Double>.powi(2, Int32.min) == 0)
@@ -130,7 +130,7 @@ func panicked<Value>(_ body: () throws(Panic) -> Value) -> Swift.String? {
     #expect(Floating<Double>.toBits(Floating<Double>.signum(Double.nan)) == 9_221_120_237_041_090_560)
 }
 
-@Test func conversionsReportWhatRustsDo() throws {
+@Test(.stdLocations) func conversionsReportWhatRustsDo() throws {
     let tooLarge = Integer<Int8>.tryFrom(Int32(300))
     #expect(tooLarge.isOk == false)
     #expect(tooLarge.errValue == TryFromIntError(.posOverflow))

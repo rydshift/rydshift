@@ -21,7 +21,7 @@ public enum Boolean {
 
         static func rank(_ value: Swift.Bool) -> UInt8 { value ? 1 : 0 }
 
-        public static func partialCmp(_ value: Swift.Bool, _ other: Swift.Bool) throws(Panic) -> Ordering? {
+        public static func partialCmp(_ value: Swift.Bool, _ other: Swift.Bool, at location: Location) throws(Panic) -> Ordering? {
             Ordering.of(rank(value), rank(other))
         }
 
@@ -29,19 +29,31 @@ public enum Boolean {
             Ordering.of(rank(value), rank(other))
         }
 
-        public static func lt(_ value: Swift.Bool, _ other: Swift.Bool) throws(Panic) -> Swift.Bool {
+        public static func lt(_ value: Swift.Bool, _ other: Swift.Bool, at location: Location) throws(Panic) -> Swift.Bool {
             rank(value) < rank(other)
         }
 
-        public static func le(_ value: Swift.Bool, _ other: Swift.Bool) throws(Panic) -> Swift.Bool {
+        public static func le(_ value: Swift.Bool, _ other: Swift.Bool, at location: Location) throws(Panic) -> Swift.Bool {
             rank(value) <= rank(other)
         }
 
-        public static func gt(_ value: Swift.Bool, _ other: Swift.Bool) throws(Panic) -> Swift.Bool {
+        public static func gt(_ value: Swift.Bool, _ other: Swift.Bool, at location: Location) throws(Panic) -> Swift.Bool {
             rank(value) > rank(other)
         }
 
-        public static func ge(_ value: Swift.Bool, _ other: Swift.Bool) throws(Panic) -> Swift.Bool {
+        /// `bool`'s own `clamp`: `self.max(min).min(max)`, its bounds asserted where the
+        /// library asserts them.
+        public static func clamp(
+            _ value: Swift.Bool, _ low: Swift.Bool, _ high: Swift.Bool, at location: Location
+        ) throws(Panic) -> Swift.Bool {
+            if rank(low) > rank(high) {
+                try Panics.raise(
+                    "assertion failed: min <= max", at: StdLocations.current.library.boolClamp)
+            }
+            return (value || low) && high
+        }
+
+        public static func ge(_ value: Swift.Bool, _ other: Swift.Bool, at location: Location) throws(Panic) -> Swift.Bool {
             rank(value) >= rank(other)
         }
 
@@ -84,7 +96,7 @@ public enum Unit {
         public typealias Value = ()
         public typealias Other = ()
 
-        public static func eq(_ value: (), _ other: ()) throws(Panic) -> Swift.Bool { true }
+        public static func eq(_ value: (), _ other: (), at location: Location) throws(Panic) -> Swift.Bool { true }
     }
 
     /// Rust's `Ord` of `()`: every unit is equal to every other.
@@ -93,12 +105,12 @@ public enum Unit {
         public typealias Other = ()
         public typealias Comparing = Ord
 
-        public static func partialCmp(_ value: (), _ other: ()) throws(Panic) -> Ordering? { .Equal }
+        public static func partialCmp(_ value: (), _ other: (), at location: Location) throws(Panic) -> Ordering? { .Equal }
         public static func cmp(_ value: (), _ other: ()) throws(Panic) -> Ordering { .Equal }
-        public static func lt(_ value: (), _ other: ()) throws(Panic) -> Swift.Bool { false }
-        public static func le(_ value: (), _ other: ()) throws(Panic) -> Swift.Bool { true }
-        public static func gt(_ value: (), _ other: ()) throws(Panic) -> Swift.Bool { false }
-        public static func ge(_ value: (), _ other: ()) throws(Panic) -> Swift.Bool { true }
+        public static func lt(_ value: (), _ other: (), at location: Location) throws(Panic) -> Swift.Bool { false }
+        public static func le(_ value: (), _ other: (), at location: Location) throws(Panic) -> Swift.Bool { true }
+        public static func gt(_ value: (), _ other: (), at location: Location) throws(Panic) -> Swift.Bool { false }
+        public static func ge(_ value: (), _ other: (), at location: Location) throws(Panic) -> Swift.Bool { true }
         public static func chainingLess(_ value: (), _ other: ()) throws(Panic) -> Swift.Bool? { nil }
         public static func chainingGreater(_ value: (), _ other: ()) throws(Panic) -> Swift.Bool? { nil }
     }

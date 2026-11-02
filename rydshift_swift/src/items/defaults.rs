@@ -8,7 +8,7 @@ use rydshift_ir::item::{Code, Impl, Trait};
 use rydshift_ir::layout::ArgumentLayout;
 use rydshift_ir::symbol::SpanId;
 
-use super::laid_default;
+use super::names::laid_default;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::generics::own_bound;

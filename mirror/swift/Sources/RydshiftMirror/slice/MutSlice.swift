@@ -95,49 +95,44 @@ public struct MutSlice<T> {
         elements[start..<(start + count)]
     }
 
-    /// The position of `index`, which indexing panics where it is out of bounds, as Rust's does.
-    public func checked(_ index: Swift.UInt) throws(Panic) -> Swift.Int {
-        try Bounds.checked(index, count)
-    }
-
     /// The elements at `bounds`, positions of this slice.
     func window(_ bounds: Swift.Range<Swift.Int>) -> MutSlice<T> {
         MutSlice(storage, start + bounds.lowerBound, bounds.count)
     }
 
     /// `&mut slice[start..end]`.
-    public func range(_ start: Swift.UInt, _ end: Swift.UInt) throws(Panic) -> MutSlice<T> {
-        window(try SliceRange.range(start, end, count))
+    public func range(_ start: Swift.UInt, _ end: Swift.UInt, at location: Location) throws(Panic) -> MutSlice<T> {
+        window(try SliceRange.range(start, end, count, at: location))
     }
 
     /// `&mut slice[start..]`.
-    public func from(_ start: Swift.UInt) throws(Panic) -> MutSlice<T> {
-        window(try SliceRange.from(start, count))
+    public func from(_ start: Swift.UInt, at location: Location) throws(Panic) -> MutSlice<T> {
+        window(try SliceRange.from(start, count, at: location))
     }
 
     /// `&mut slice[..end]`.
-    public func to(_ end: Swift.UInt) throws(Panic) -> MutSlice<T> {
-        try range(0, end)
+    public func to(_ end: Swift.UInt, at location: Location) throws(Panic) -> MutSlice<T> {
+        try range(0, end, at: location)
     }
 
     /// `&mut slice[start..=end]`.
-    public func through(_ start: Swift.UInt, _ end: Swift.UInt) throws(Panic) -> MutSlice<T> {
-        window(try SliceRange.inclusive(start, end, false, count))
+    public func through(_ start: Swift.UInt, _ end: Swift.UInt, at location: Location) throws(Panic) -> MutSlice<T> {
+        window(try SliceRange.inclusive(start, end, false, count, at: location))
     }
 
     /// `&mut slice[range]`, of a range held as a value.
-    public func within(_ range: RustRange<Swift.UInt>) throws(Panic) -> MutSlice<T> {
-        try self.range(range.start, range.end)
+    public func within(_ range: RustRange<Swift.UInt>, at location: Location) throws(Panic) -> MutSlice<T> {
+        try self.range(range.start, range.end, at: location)
     }
 
     /// `&mut slice[range]`, of an inclusive range held as a value, which names nothing once spent.
-    public func inclusive(_ range: RustRangeInclusive<Swift.UInt>) throws(Panic) -> MutSlice<T> {
-        window(try SliceRange.inclusive(range.start, range.end, range.exhausted, count))
+    public func inclusive(_ range: RustRangeInclusive<Swift.UInt>, at location: Location) throws(Panic) -> MutSlice<T> {
+        window(try SliceRange.inclusive(range.start, range.end, range.exhausted, count, at: location))
     }
 
     /// `&mut slice[(start, end)]`, of a pair of `Bound`s.
-    public func bounded(_ start: Bound<Swift.UInt>, _ end: Bound<Swift.UInt>) throws(Panic) -> MutSlice<T> {
-        window(try SliceRange.bounded(start, end, count))
+    public func bounded(_ start: Bound<Swift.UInt>, _ end: Bound<Swift.UInt>, at location: Location) throws(Panic) -> MutSlice<T> {
+        window(try SliceRange.bounded(start, end, count, at: location))
     }
 
     /// What the rest of a slice pattern lends: the elements past the first `prefix` and before
@@ -191,16 +186,17 @@ public struct MutSlice<T> {
         index < Swift.UInt(count) ? place(Swift.Int(index)) : nil
     }
 
-    /// `swap`: both positions checked as indexing checks them, `first` before `second`.
-    public func swap(_ first: Swift.UInt, _ second: Swift.UInt) throws(Panic) {
-        let left = try start + checked(first)
-        let right = try start + checked(second)
+    /// `swap`: both positions checked as indexing checks them, `first` before `second`, at the
+    /// caller's location, as Rust's tracks it.
+    public func swap(_ first: Swift.UInt, _ second: Swift.UInt, at location: Location) throws(Panic) {
+        let left = try start + Bounds.checked(first, count, at: location)
+        let right = try start + Bounds.checked(second, count, at: location)
         update { (held: inout [T]) in held.swapAt(left, right) }
     }
 
     /// `split_at_mut`: the elements before `middle`, and those from it.
-    public func splitAtMut(_ middle: Swift.UInt) throws(Panic) -> (MutSlice<T>, MutSlice<T>) {
-        guard middle <= Swift.UInt(count) else { try Panics.raise("mid > len") }
+    public func splitAtMut(_ middle: Swift.UInt, at location: Location) throws(Panic) -> (MutSlice<T>, MutSlice<T>) {
+        guard middle <= Swift.UInt(count) else { try Panics.raise("mid > len", at: location) }
         let split = Swift.Int(middle)
         return (window(0..<split), window(split..<count))
     }
@@ -220,7 +216,10 @@ public struct MutSlice<T> {
 
     /// `rotate_left`: the first `middle` elements moved after the rest, each keeping its order.
     public func rotateLeft(_ middle: Swift.UInt) throws(Panic) {
-        guard middle <= Swift.UInt(count) else { try Panics.raise("assertion failed: mid <= self.len()") }
+        guard middle <= Swift.UInt(count) else {
+            try Panics.raise(
+                "assertion failed: mid <= self.len()", at: StdLocations.current.slices.rotateLeft)
+        }
         let split = start + Swift.Int(middle)
         let bounds = start..<(start + count)
         update { (held: inout [T]) in

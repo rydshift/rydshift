@@ -1,0 +1,233 @@
+# Testing
+
+The conformance runner, the fixtures, the oracles that hold the runtimes to Rust's, and the playgrounds.
+
+## The conformance runner
+
+The runner is the conformance runner: it checks every back end in the tree, or those `--backend`
+names, one after another, and knows nothing of an output language. What it must know of one it
+asks the back end's plugin (`rydshift-<name> conformance <command>`, `rydshift_ir`'s
+`plugin/conformance.rs`): `describe` says how the output is laid out, how an entry is named, the
+header a generated panic writes, whether a panic's location is reported (`PanicLocations`: where
+it is, the runner holds the location and the header to Rust's, the OS thread id apart), the
+platforms whose bindings the output calls (a suite of another platform's, `Suite::platform`, is not
+built for it) and which suites are built again with
+which settings, each run or only checked (`StrategyRun`: Swift's builds for iOS and Mac Catalyst
+are checked); `prepare`
+readies what the output runs on; `check` checks a build's output; `run-entry` and `run-binary`
+become the process that runs it; `identical` compares two builds. Everything it builds goes under
+`target/conformance/<back end>/`.
+
+It compiles each fixture package once into an emptied output directory and fails the suite when
+the build's exit status and the files it wrote disagree. It has the back end check the output
+(for TypeScript, a type-check with TypeScript 7, `strict`, `noUncheckedIndexedAccess`,
+`exactOptionalPropertyTypes`, against the language's own library and nothing of a platform, the
+two globals the module that loads an island names declared in
+`rydshift_typescript/conformance/globals.d.ts`), then runs every entry natively and through the
+back end, several at a time, and compares stdout and stderr byte for byte, the exit code, and
+the message of the panic that ended the run, which each side writes to a file of its own. A suite
+of a platform's bindings (`Run::Expected`) is held to its `expected/` in place of a native run,
+which lists its entries too. With
+no modules named, it also builds a package that has no `rydshift.toml` again with `--islands`
+and has the back end judge the two builds (`test_runner/identity.rs`; for TypeScript the same
+files, but for the kernels they call in place of the port), and builds `fixtures_dependent`
+again with `fixtures_dependency_base` packaged by `rydshift package` and named by a registry
+(`test_runner/published.rs`): the TypeScript check finds the package through tsconfig `paths`
+and Deno through an import map, and every entry and binary is run again.
+
+With no modules named, it checks that every program in `fixtures/fail/` is rejected with
+exactly the diagnostics its comments name, each at the line of its comment:
+
+- `//~ ERROR <text>`: an error whose message contains the text, at this line.
+- `//~^ ERROR <text>`: the same one line up; each further `^` is one line higher.
+- `//~? ERROR <text>`: an error with no location.
+- `HELP` in place of `ERROR`: a help note on the error found there.
+
+An error nothing expects fails the fixture, and so does a compiler crash. A package that
+`test_runner/published.rs` lists is built against some of its dependencies packaged and named by
+a registry, or is packaged with `rydshift package` in place of being built. A reject fixture is
+a single file, which may start with `//@ flags: --islands` or `//@ kind: bin` and must leave no
+output, or a package directory built through its manifest and its `rydshift.toml`. A fixture
+whose expectations are one back end's, worded by it or following from what it expresses, says
+so with `//@ backend: <name>`, in the file or in any source of the package, and only that back
+end is held to it.
+
+Every `"rydshift: …"` message in the compiler's source is either expected by a reject fixture
+or listed in `tooling/tests/diagnostics.txt`, as `internal` (a step met what an earlier one never
+hands on) or `environment` (the machine, the toolchain or the build's configuration); the gate in
+`tooling/tests/diagnostics.rs` fails on any other, and on a listed one a fixture expects or the
+compiler no longer has. A new diagnostic a program can reach gets a reject fixture.
+
+With no modules named, it also builds each package in `fixtures/crates/` through its manifest and
+requires the files it writes to be exactly those its `layout/<back end>.txt` lists, one path per
+line from the output directory: a crate opted in to islands with nothing set aside, modules in files of
+their own, top-level modules named as the root, the binaries and the dependencies, and a library
+with binaries.
+
+Each program in `fixtures/src/bin/` is a binary with its own `main`. With no modules named, the
+runner runs each natively and through the back end and compares stdout and stderr byte for byte and the
+exit status; for a program that panics it compares the panic message in place of stderr.
+
+The parity suite runs under Deno only. The end-to-end check is the vanilla playground, whose
+Rust crate wires the page through `rydshift::web`. It compiles the crate, bundles the output
+for the browser and drives the page in Chromium, Firefox and WebKit:
+
+```bash
+cd playground/vanilla
+pixi run deno run -A scripts/transpile.ts
+pixi run npx playwright test
+pixi run npm run check      # translate, then type-check the specs and the generated code
+```
+
+The playground's crate opts in to islands and has an island, which the page loads from
+`generated/` and calls: `e2e/islands.spec.ts` is the one check that an island runs in a
+browser.
+
+The tests use whatever already answers on port 3000 and start the playground only when
+nothing does, so with another program on that port they run against it.
+`PLAYGROUND_PORT=<port>` moves the server and the tests together.
+
+A change to the TypeScript back end or its runtime is not verified until that spec has run; a
+change to another back end, its runtime or its platform's bindings is verified by that back end's
+own suites and playground, not this one. The SvelteKit playground has a crate of its own, a
+widget a component hands its element to, and a smaller spec in the same three engines:
+
+```bash
+cd playground/sveltekit
+pixi run npm run test       # translate, then unit tests
+pixi run npm run test:e2e   # build, then the browser spec
+```
+
+## `fixtures/`
+
+The parity fixtures crate. Each `pub mod` in `src/lib.rs` is a
+module whose `pub fn main()` and `pub fn panic_case_*()` are test entries. An entry may be
+an `async fn`: the fixture probe polls its future with a waker that does nothing until it is
+ready, and the TypeScript back end's fixture driver (`rydshift_typescript/conformance/driver.ts`)
+does the same through the runtime's `Future.drive`.
+`fail/` holds programs the compiler must reject, each a single file or a package directory.
+`crates/` holds packages that pin the output layout: each lists in its `layout/<back end>.txt`
+every file its build writes with that back end. `landed/<back end>.txt` lists what a back end
+that is still landing is held to (`test_runner/landed.rs`): only those modules, binaries,
+published runs, reject fixtures and layouts run for it, and its suites are built from a
+package of only the modules listed, whose sources are the suite's own, since one module a
+back end cannot translate leaves its whole crate unwritten: its private modules, which the
+fixture modules share, and its `rydshift.toml` come with them, its dependencies at a path
+are named from where the suite is, and the workspace's profiles are its own.
+`apple/` (`fixtures_apple`) calls Apple's bindings, over what Foundation does on every platform,
+whose code that calls a binding of the main actor's runs there: those
+`rydshift::apple::foundation` generates, and what it calls of
+Foundation's data types, which the generator leaves out, bound by hand in its `bound` module;
+its `counts` module binds a count as a `usize` by hand, which the generator never does. `appkit/`
+(`fixtures_appkit`) calls AppKit's, on macOS alone. `swiftui/` (`fixtures_swiftui`) makes
+SwiftUI's views and an app over `rydshift::apple::swiftui`, type-checked by Swift.
+Natively no binding runs, so each entry of either runs through the back end alone and is held
+to what its `expected/` says the Rust does (`<module>.<entry>.txt`, and `.panic` for a panic).
+`islands/` is a fixtures package of its own (`fixtures_islands`) whose `rydshift.toml` opts
+in to islands: its modules have functions set aside for an island. `wrapping/` is one
+(`fixtures_wrapping`) compiled without overflow checks, as a release build is, which the
+workspace manifest sets for the package: an integer that overflows wraps there, in the
+operators and in what the standard library computes with them (`pow`, `abs`, `sum`, the
+operator traits' records), as `#[rustc_inherit_overflow_checks]` makes it in Rust.
+`bigint/` (`fixtures_bigint`) holds `isize` and `usize` as bigints, and has values of
+them past 2^53. `strings/` (`fixtures_strings`) measures text in UTF-16 code units, which
+are Rust's bytes wherever it is ASCII. A package the probe runs is compiled by LLVM
+(`.cargo/config.toml`), since the dev profile's Cranelift emits no unwind tables; the gate in
+`tooling/tests/unwinding.rs` names one that is not.
+`translation/` (`fixtures_translation`) is built
+natively with overflow checks and translated with `integers = "wrapping"`, which a module
+table, a module attribute and item attributes set back to `checked`: an overflow panics on
+both sides only where its scope is read. Its `bounds` module is translated with `bounds = "unchecked"` by its
+table, every index in it in range, and one item sets `checked` back. `decided/`
+(`fixtures_decided`) sets decisions a back end declares of its own (TypeScript's `formatting`
+and `f32`) for a module by its table: a suite names the back end's decisions its settings set
+(`Suite::decides`), and only a back end that declares them all (`Description::decisions`)
+builds it, as `bigint/`, `numbers/` and `strings/` are TypeScript's `holding` and `strings`.
+`wide_atomics/` (`fixtures_wide_atomics`) runs atomics of 128 bits, which every Apple target
+has and WebAssembly does not: a suite names the needs only a back end that expresses them can
+build (`Suite::needs`), and only one that does (`Description::expresses`) builds it.
+`edition2021/` (`fixtures_edition2021`) is of edition 2021, whose temporaries outlive
+2024's: a block's tail expression's outlive its locals, an `if let` scrutinee's its `else`.
+`dependent/` (`fixtures_dependent`) reaches into `dependency/` and `dependency_base/`, one of
+which depends on the other; `dependency_base` has an item that cannot be translated and that
+nothing reaches, and a build script. `dependency_derive/` is a derive both use, which runs on
+the host. `either_two/` is a crate named `either` of a later major version than the one from
+crates.io `fixtures_dependent` also uses: two crates of one name in one build. `islands_dependency/` is a dependency of `fixtures_islands` with functions
+set aside for an island. `threads/` (`fixtures_threads`) opts in to islands and runs
+threads: a back end that expresses them (Swift) translates them, and for one that does not
+(TypeScript) its island is compiled for threads, apart from `fixtures_islands`, whose island
+is not.
+`abort/` (`fixtures_abort`) is a workspace of its own whose profile aborts on a panic, which
+no package of the main workspace can ask for alone: it has binaries only, which the runner
+builds natively itself (`Run::Binaries`), and its translation and its island abort because
+the profile says so.
+
+## `tooling/`
+
+`test-runner`, the conformance runner, `fixture-probe` (runs fixture entries
+natively), `generate-numeric-modules.ts` (writes the
+runtime's numeric modules, from the generators in `numeric-modules/`), `measure/` (bundle
+size and speed of generated code against a build of the runtime, bundled with Vite) and
+`browser/`, the generator of the bindings of `rydshift::web` (`pixi run generate:browser`; its
+inputs are pinned in `inputs.ts` and cached under `RYDSHIFT_BROWSER_INPUTS`, by default
+`target/browser-inputs`). A member throws what the steps of its algorithm throw or reject
+with, in it and in what it calls (`throws.ts`); where webref has no algorithm, web-sys's
+`catch` says whether it throws, and a promise may reject with anything. What a member gives
+is typed by what every engine that ships it gives (`widening.ts`). A member of a dictionary or
+a value of an enumeration only some engines take (browser-compat-data files them under the
+operation, `gates.ts`) is held with its feature's token (`Detected`, a variant holding it),
+detected by calling each operation that takes it with values that stop it before it runs: the
+platform converts every argument first, a dictionary's members inherited first and each by
+name, so whatever is read after the place stops the call (the runtime's `probe.ts`). Where no
+call can be stopped after it, a member is a plain field, since an engine ignores a member it
+does not know, and a value is left out where the platform never gives it, since an engine
+rejects one it does not know. What the engines were
+seen to do where no data says is in `observed.ts`, which the vanilla playground's
+`e2e/observed.spec.ts` checks in each engine.
+`apple/` generates `rydshift::apple`'s modules (`pixi run generate:apple`) from the symbol
+graphs Swift extracts from one Xcode's SDKs, for each platform (`inputs.ts`, cached under
+`RYDSHIFT_APPLE_INPUTS`, by default `target/apple-inputs`): a platform has what its own graph
+has, Catalyst what iOS has where it says nothing (`model.ts`); a type is bound as a handle, a
+raw value, cases or a record (`plan.ts`), and what the graphs name without declaring is in
+`known.ts`; each member is a binding (`bindings.ts`) named by Swift's name, its labels and then
+the types it differs in (`naming.ts`), and each Objective-C protocol's requirements are its
+trait's methods, Swift asked whether it takes each adapter (`protocols.ts`). Raw values come from a program run on the Mac, and every
+binding and record is type-checked by Swift on each platform as a translation writes it
+(`probe.ts`); what is left out, and why, is `skipped.txt`. What both generators share is
+`bindings/`.
+`src/suites.rs` lists the fixture packages the runner compiles and runs.
+
+## `playground/`
+
+SvelteKit and vanilla JavaScript demos, and `apple/`, apps made from Rust:
+`appkit/` on the Mac, `uikit/` on iOS and Mac Catalyst and `swiftui/` on all three, each a
+crate translated to a Swift package (`scripts/transpile.ts <app>`), an Xcode project xcodegen
+generates from its `project.yml`, and XCUITests (`pixi run apple:test:macos`, `apple:test:ios`,
+`apple:test:catalyst`, and `apple:test:swiftui:<macos | ios | catalyst>`).
+
+## `mirror/kernel/`
+
+Rust's own standard library exported for `wasm32`, with the scripts that
+compare the runtime against it: its float math (`oracle.ts`), its integers' arithmetic, bit
+operations, casts, formatting and parsing (`integers.ts`), and its floats as text, text as
+floats and every character's case and properties (`text.ts`). Each compares the text Rust's
+`Debug` writes of every result, and a panic on one side must be a panic on the other. A test
+oracle, and the source of the runtime's Unicode tables, never part of the runtime. Its binary
+`sort_oracle` is native: it runs Rust's sorts, selection and `BinaryHeap` on generated cases,
+for element types of every size and of each `Copy` and `Freeze`, with comparisons that order,
+answer at random and panic, and writes which elements each case compared, in order, how it
+ended and where it left them; `sorts.ts` replays every case through the runtime. Its binary
+`float_text_oracle` writes what each placeholder `text.ts` checks writes of the same floats
+(`src/oracle/float_text.rs`, which the kernel's export shares), for the Swift runtime's
+`FloatText` (`mirror/swift/Oracles/`) to replay. Its binary `location_oracle` makes each panic
+of the standard library's that is not `#[track_caller]` (overflow in `Sum` and `pow`, capacity
+overflow, a sort's order violation, a panic in cleanup, a failed spawn) and writes where Rust
+reports it, which depends on the machine that builds (`rust-src` installed or not). Native,
+since what a sort does follows the layout of the host the program stands in for, and a panic
+must unwind to show what it leaves (`docs/panic-locations.md`). Its binary `btree_oracle` runs sequences of operations on
+`BTreeMap` and `BTreeSet`, with the same comparisons, and writes what each gave, which keys
+each comparison compared and which values each drop dropped; `btrees.ts` replays them through
+the runtime's B-tree (`collections/btree-map/tree/`). What both oracles share is in
+`src/oracle/`, and what their replays share in `comparisons.ts`. The Swift runtime's replays of
+the sort and B-tree oracles are `Sorts` and `BTrees` (`mirror/swift/Oracles/`), over what
+`Support` has of `comparisons.ts`.

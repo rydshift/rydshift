@@ -19,7 +19,7 @@ func plain(_ text: RustString) -> Swift.String {
     Swift.String(decoding: text.bytes, as: UTF8.self)
 }
 
-@Test func aCharMapsToTheCharsUnicodeMapsItTo() throws {
+@Test(.stdLocations) func aCharMapsToTheCharsUnicodeMapsItTo() throws {
     #expect(try joined(Char.toUppercase("ß")) == "SS")
     #expect(try joined(Char.toLowercase("İ")) == "i\u{307}")
     #expect(Char.toLowercase("İ").left == 2)
@@ -28,7 +28,7 @@ func plain(_ text: RustString) -> Swift.String {
     #expect(try joined(Char.toUppercase("1")) == "1")
 }
 
-@Test func textMapsItsCaseWithTheFinalSigma() {
+@Test(.stdLocations) func textMapsItsCaseWithTheFinalSigma() {
     #expect(plain(str("ΣΑΣ ΟΔΟΣ").toLowercase()) == "σας οδος")
     #expect(plain(str("straße").toUppercase()) == "STRASSE")
     #expect(plain(str("Σ").toLowercase()) == "σ")
@@ -36,7 +36,7 @@ func plain(_ text: RustString) -> Swift.String {
     #expect(plain(str("ÀB").toAsciiLowercase()) == "Àb")
 }
 
-@Test func charsAreClassifiedAsRustClassifiesThem() {
+@Test(.stdLocations) func charsAreClassifiedAsRustClassifiesThem() {
     #expect(Char.isLowercase("ﬀ"))
     #expect(Char.isUppercase("Ⅻ"))
     #expect(!Char.isAlphabetic("1"))
@@ -49,7 +49,7 @@ func plain(_ text: RustString) -> Swift.String {
     #expect([Char.lenUtf8("a"), Char.lenUtf8("é"), Char.lenUtf8("€"), Char.lenUtf8("😀")] == [1, 2, 3, 4])
 }
 
-@Test func digitsAreReadAndWrittenInARadix() throws {
+@Test(.stdLocations) func digitsAreReadAndWrittenInARadix() throws {
     #expect(try Char.toDigit("z", 36) == 35)
     #expect(try Char.toDigit("Z", 36) == 35)
     #expect(try Char.toDigit("a", 10) == nil)
