@@ -35,7 +35,9 @@ public enum Resumption {
 private let asyncResumedAfterCompletion = Array("`async fn` resumed after completion".utf8)
 private let asyncResumedAfterPanicking = Array("`async fn` resumed after panicking".utf8)
 
-public final class Future<Output> {
+/// A Rust future backed by a closure or by a generated subclass overriding `step(_:)`. Poll and
+/// drop stage transitions, completion checks and panic poisoning belong to this base class.
+open class Future<Output> {
     /// Where a future is: not yet polled, polled and not ended, ended, after which a poll panics
     /// with the message it holds and its drop drops nothing, or dropped.
     private enum Stage {
@@ -51,7 +53,7 @@ public final class Future<Output> {
         let payload: PanicPayload
     }
 
-    private let body: (Resumption) throws(Panic) -> Poll<Output>
+    private let body: ((Resumption) throws(Panic) -> Poll<Output>)?
     private let dropUnstarted: (() throws(Panic) -> Void)?
     /// What a poll after the body gave its output panics with, and one after the body panicked;
     /// where there is none, the future goes on, and the next poll runs the body again.
@@ -69,6 +71,15 @@ public final class Future<Output> {
         self.dropUnstarted = dropUnstarted
         self.afterCompletion = afterCompletion
         self.afterPanic = afterPanic
+    }
+
+    /// An async state machine whose subclass overrides `step(_:)`. The base class owns its poll
+    /// stage, including completion and panic poisoning, and asks the override to unwind on drop.
+    public init() {
+        body = nil
+        dropUnstarted = nil
+        afterCompletion = Ended(message: asyncResumedAfterCompletion, payload: .literal)
+        afterPanic = Ended(message: asyncResumedAfterPanicking, payload: .literal)
     }
 
     /// A future of `body`. A body that took values by move drops them itself once it runs;
@@ -202,6 +213,15 @@ public final class Future<Output> {
         try resume(.polled(context, location))
     }
 
+    /// Steps a generated async state machine from its saved state. A subclass overrides this one
+    /// method; closure-backed futures use the body they were initialized with.
+    open func step(_ resumed: Resumption) throws(Panic) -> Poll<Output> {
+        guard let body else {
+            fatalError("rydshift: a future with no body that steps none of its own")
+        }
+        return try body(resumed)
+    }
+
     /// The body stepped to where it next suspends, or to its end.
     private func resume(_ resumed: Resumption) throws(Panic) -> Poll<Output> {
         switch stage {
@@ -215,7 +235,7 @@ public final class Future<Output> {
         stage = .started
         let polled: Poll<Output>
         do {
-            polled = try body(resumed)
+            polled = try step(resumed)
         } catch let panic {
             // A body that panicked has unwound: nothing of it is left to drop.
             if let afterPanic {
@@ -238,11 +258,21 @@ public final class Future<Output> {
             stage = .dropped
         case .unstarted:
             stage = .dropped
-            try dropUnstarted?()
+            if body == nil {
+                do {
+                    _ = try step(.dropped)
+                } catch let panic {
+                    if !panic.dropped {
+                        throw panic
+                    }
+                }
+            } else {
+                try dropUnstarted?()
+            }
         case .started:
             stage = .dropped
             do {
-                _ = try body(.dropped)
+                _ = try step(.dropped)
             } catch let panic {
                 if !panic.dropped {
                     throw panic
@@ -261,6 +291,8 @@ public protocol FutureWitness {
     static func poll(_ future: MutRef<Value>, _ context: Context) throws(Panic) -> Poll<Output>
     static func poll(_ future: MutRef<Value>, _ context: Context, at location: Location) throws(Panic)
         -> Poll<Output>
+    static func pollInPlace(_ future: inout Value, _ context: Context, at location: Location) throws(Panic)
+        -> Poll<Output>
 }
 
 extension FutureWitness {
@@ -269,6 +301,18 @@ extension FutureWitness {
         -> Poll<Output>
     {
         try poll(future, context)
+    }
+
+    /// Polls a value in its place, writing back every change even where its poll panics.
+    public static func pollInPlace(
+        _ future: inout Value, _ context: Context, at location: Location
+    ) throws(Panic) -> Poll<Output> {
+        let place = Place(future)
+        defer { future = place.value }
+        return try poll(
+            MutRef(get: { place.value }, set: { written in place.value = written }),
+            context,
+            at: location)
     }
 }
 

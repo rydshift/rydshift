@@ -44,10 +44,11 @@ drop drops what it still holds until one panics, leaving the table no buckets, a
 `RawDrain` does; a `VecDeque` is a ring, and its
 sorts, selection, `BinaryHeap` and B-tree (`slice/sort/`, `collections/`) are ports of Rust's,
 held to the same oracles as `mirror/typescript`'s, the B-tree's drops made with the glue a
-collection is made with (`EntryDrops`); its `Future` (`future/`) steps its body once per poll,
-handing the body the location the poll was handed (`poll(_:at:)`, which a `#[track_caller]`
-body reads; the platform's executors poll with none, `poll(_:)`), and is poisoned once its body
-panics, as Rust's coroutine is,
+collection is made with (`EntryDrops`); its `Future` (`future/`) is an open base class whose
+generated state-machine subclass overrides `step(_:)`; the base steps it once per poll, owns its
+unstarted, started, ended and dropped stages, and hands the body the location the poll was handed
+(`poll(_:at:)`, which a `#[track_caller]` body reads; the platform's executors poll with none,
+`poll(_:)`), and poisons it once its body panics, as Rust's coroutine is,
 and its `Poll`, `Waker` and `Context` are Rust's (`task/`); its `Rc` (`rc/`) is an object over
 an allocation that counts its strong and weak references, and `Cell` and `RefCell` (`cell/`)
 objects, a `RefCell`'s borrows counted by the guards it gives, `Ref` and `RefMut`, which read

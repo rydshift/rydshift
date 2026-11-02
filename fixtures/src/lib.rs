@@ -216,6 +216,7 @@ pub mod operator_traits;
 
 // Ownership: parts moved out of a local, futures and closures that own values, iterators
 // that drop what they consume, trait objects behind pointers
+pub mod async_borrows;
 pub mod async_captures;
 pub mod async_parameter_drops;
 pub mod async_steps;
