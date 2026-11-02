@@ -88,7 +88,8 @@ fn suspends(statement: &Statement) -> bool {
         | Statement::Throw(_)
         | Statement::Break(_)
         | Statement::Continue(_)
-        | Statement::Local(_) => false,
+        | Statement::Local(_)
+        | Statement::Defer(_) => false,
     }
 }
 
@@ -129,6 +130,7 @@ fn leaves(statements: &[Statement]) -> bool {
             | Statement::WhileLet { .. }
             | Statement::IfCase { .. }
             | Statement::Local(_)
+            | Statement::Defer(_)
             | Statement::Suspend { .. },
         )
         | None => false,
@@ -401,7 +403,8 @@ impl Lowering<'_, '_> {
             | Statement::Throw(_)
             | Statement::Break(_)
             | Statement::Continue(_)
-            | Statement::Local(_) => {
+            | Statement::Local(_)
+            | Statement::Defer(_) => {
                 self.module.error(
                     machine.span,
                     "rydshift: a statement of an async body suspends that holds no suspension",

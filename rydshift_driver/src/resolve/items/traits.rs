@@ -55,6 +55,7 @@ pub(super) fn resolve_trait(resolver: &Resolver<'_>, def_id: LocalDefId) -> Opti
                 methods.push(TraitMethod {
                     symbol: resolver.symbol_of(associated.def_id)?,
                     caller: resolver.requirement_caller(associated.def_id),
+                    lending: resolver.lending(associated.def_id),
                     generics: resolver.generics(associated.def_id),
                     params: signature
                         .inputs()

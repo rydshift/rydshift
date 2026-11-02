@@ -278,6 +278,8 @@ pub enum Statement {
     },
     /// A function of the scope it is declared in, which reads and writes what the scope has.
     Local(Function),
+    /// `defer { .. }`: what runs as the scope it is in ends, however it ends.
+    Defer(Vec<Statement>),
     /// Where an async body suspends, until the poll after: `into` is set to that poll's context.
     /// The lowering of the body splits it here into steps, so none is printed.
     Suspend {
@@ -303,6 +305,7 @@ impl Statement {
             | Statement::IfCase { .. }
             | Statement::IfAvailable { .. }
             | Statement::Do { .. }
+            | Statement::Defer(_)
             | Statement::Suspend { .. } => false,
             Statement::Local(_) => true,
         }
@@ -352,6 +355,8 @@ pub enum Expression {
     SuperInit,
     /// What an optional holds, which it is known to hold: `value!`.
     Forced(Box<Expression>),
+    /// The place an `inout` parameter is handed: `&place`.
+    InOut(Box<Expression>),
     /// Every element of `base`, as a slice: `base[...]`.
     Whole(Box<Expression>),
     /// `base[index]`.

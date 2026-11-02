@@ -67,6 +67,8 @@ pub struct Function {
     /// location, which this method then receives whether or not it tracks. `None` for any other
     /// function.
     pub requirement: Option<RequirementCaller>,
+    /// What each parameter's borrow outlives, in order: see `Lending`.
+    pub lending: Vec<Lending>,
     pub generics: Generics,
     pub output: Type,
     pub code: Code,
@@ -90,6 +92,27 @@ impl CallerKind {
         match self {
             Self::Own => false,
             Self::Tracked { .. } => true,
+        }
+    }
+}
+
+/// Whether a parameter's `&mut` borrow ends with the call: nothing the call gives back or keeps
+/// holds it, so the place it reaches is the callee's only for the call. A parameter of any other
+/// type is `Kept`.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Lending {
+    /// A `&'r mut T` whose `'r` is the function's own and named nowhere else in its signature:
+    /// nothing the call gives back or keeps can hold the borrow.
+    Passed,
+    /// Anything else: the borrow may outlive the call, or the parameter is no `&mut`.
+    Kept,
+}
+
+impl Lending {
+    pub fn passed(self) -> bool {
+        match self {
+            Self::Passed => true,
+            Self::Kept => false,
         }
     }
 }
@@ -179,6 +202,8 @@ pub struct Trait {
 pub struct TraitMethod {
     pub symbol: SymbolId,
     pub caller: RequirementCaller,
+    /// What each parameter's borrow outlives, in order, which every impl's method takes too.
+    pub lending: Vec<Lending>,
     pub generics: Generics,
     pub params: Vec<Type>,
     pub output: Type,

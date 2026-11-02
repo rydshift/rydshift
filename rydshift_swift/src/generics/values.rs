@@ -12,6 +12,7 @@ use super::callables::{ErasedOf, erased, owning_params};
 use super::type_params;
 use crate::body::Lowering;
 use crate::index::Owner;
+use crate::items::inout::handed;
 use crate::runtime::panic_type;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::{changed_in_place, substituted};
@@ -108,7 +109,10 @@ impl<'ir> Lowering<'ir, '_> {
         let mut body = Vec::new();
         let mut values: Vec<SwiftExpression> = taken
             .iter()
-            .map(|(name, _)| SwiftExpression::Name(name.clone()))
+            .enumerate()
+            .map(|(position, (name, _))| {
+                handed(function, position, SwiftExpression::Name(name.clone()))
+            })
             .collect();
         values.extend(self.module.call_witnesses(bounds(), call, span)?);
         values.extend(self.const_arguments(&call.const_arguments, span, &mut body)?);

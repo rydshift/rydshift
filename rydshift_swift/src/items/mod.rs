@@ -6,6 +6,7 @@ pub(crate) mod consts;
 mod defaults;
 mod impls;
 mod inherent;
+pub(crate) mod inout;
 mod isolated;
 mod lent;
 pub(crate) mod names;
@@ -21,17 +22,22 @@ use rydshift_ir::item::{Code, Function, RequirementCaller, Trait};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SymbolId;
 
+use self::inout::passed_place;
 use self::names::{laid_default, method_name, tracked_requirement};
 use crate::SwiftCodegen;
 use crate::body::locations::CALLER;
 use crate::body::owned::Layer;
+use crate::body::references::mut_ref;
 use crate::body::{Dest, Lowering};
 use crate::drops::glues::drop_glue_parameter;
 use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::drop_glue_value_name;
 use crate::layouts::LayoutScope;
 use crate::runtime::{Runtime, panic_type};
-use crate::swift::{Declaration, Function as SwiftFunction, Param, Type as SwiftType};
+use crate::swift::{
+    Declaration, Expression as SwiftExpression, Function as SwiftFunction, Param, Statement,
+    Type as SwiftType,
+};
 
 /// Where a declaration of an item goes in its module's file.
 pub(crate) enum Placed {
@@ -347,10 +353,54 @@ impl<'ir> SwiftCodegen<'ir> {
         let mut statements = Vec::new();
         // Each parameter, and what its pattern binds, is owned by the body.
         let mut layers = Vec::new();
-        for param in params {
+        for (position, param) in params.iter().enumerate() {
             let ty = self.swift_type(&param.ty, Some(param.span))?;
             // A parameter is a constant in Swift: one Rust changes is copied into a variable.
             let bound = lowering.bound_param(param)?;
+            // A `&mut` the call only passes is the caller's place, `inout`: the body reaches a
+            // copy of it through a reference, and the copy goes back to the place as it ends.
+            let passed = match member {
+                Member::Module | Member::Inherent(_) => passed_place(function, position),
+                Member::Platform(_) | Member::TraitImpl { .. } | Member::TraitDefault(_) => None,
+            };
+            if let Some(pointee) = passed {
+                let held_type = self.swift_type(pointee, Some(param.span))?;
+                let place_name = lowering.fresh(&format!("{}_place", bound.name));
+                let held = lowering.fresh(&format!("{}_held", bound.name));
+                let written = lowering.fresh("written");
+                statements.push(Statement::Var {
+                    name: held.clone(),
+                    ty: Some(held_type.clone()),
+                    value: Some(SwiftExpression::Name(place_name.clone())),
+                });
+                statements.push(Statement::Defer(vec![Statement::Assign {
+                    target: SwiftExpression::Name(place_name.clone()),
+                    value: SwiftExpression::Name(held.clone()),
+                }]));
+                statements.push(Statement::Let {
+                    name: bound.name.clone(),
+                    ty: Some(ty),
+                    value: Some(mut_ref(
+                        SwiftExpression::Name(held),
+                        held_type.clone(),
+                        written,
+                    )),
+                });
+                statements.extend(bound.statements);
+                layers.push(Layer::parameter(
+                    param.local,
+                    lowering.local(param.local, param.span)?,
+                    param.span,
+                ));
+                layers.push(Layer::bindings(bound.bindings));
+                swift_params.push(Param {
+                    label: None,
+                    name: place_name,
+                    ty: held_type,
+                    inout: true,
+                });
+                continue;
+            }
             statements.extend(bound.statements);
             layers.push(Layer::parameter(
                 param.local,

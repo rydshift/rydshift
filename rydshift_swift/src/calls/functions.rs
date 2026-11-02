@@ -17,6 +17,7 @@ use crate::generics::callables::owning_params;
 use crate::generics::handed::Callee;
 use crate::generics::{own_bound, type_params};
 use crate::index::Owner;
+use crate::items::inout::passed_place;
 use crate::items::names::method_name;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 use crate::types::substituted;
@@ -232,7 +233,14 @@ impl<'ir> Lowering<'ir, '_> {
                 )
             }
         };
-        let mut values = self.operands(arguments.iter(), out)?;
+        // A function of a module or of a type's own impl takes a `&mut` it only passes `inout`.
+        let passed: Vec<bool> = (0..arguments.len())
+            .map(|position| match owner {
+                Owner::Module | Owner::Inherent(_) => passed_place(function, position).is_some(),
+                Owner::TraitImpl(_) | Owner::Trait(_) => false,
+            })
+            .collect();
+        let mut values = self.passed_arguments(&passed, arguments, span, out)?;
         let bounds: Vec<&TraitRef> = parent
             .into_iter()
             .flat_map(|generics| &generics.bounds)

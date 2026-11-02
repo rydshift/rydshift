@@ -19,6 +19,7 @@ use super::{Dest, Lowering};
 use crate::SwiftCodegen;
 use crate::drops::drop_each;
 use crate::index::Owner;
+use crate::items::inout::{handed, takes_inout};
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::{
     Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
@@ -381,10 +382,10 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 let mut params = Vec::new();
                 let mut arguments = Vec::new();
-                for ty in function.parameter_types() {
+                for (position, ty) in function.parameter_types().into_iter().enumerate() {
                     let name = self.fresh("argument");
                     params.push((name.clone(), self.ty(&ty, span)?));
-                    arguments.push(SwiftExpression::Name(name));
+                    arguments.push(handed(function, position, SwiftExpression::Name(name)));
                 }
                 arguments.push(self.caller_location(caller, span)?);
                 Some(SwiftExpression::Closure {
@@ -402,7 +403,25 @@ impl<'ir> Lowering<'ir, '_> {
                         .error(span, "rydshift: a function with no path to it");
                     return None;
                 };
-                SwiftExpression::qualified(&path)
+                let callee = SwiftExpression::qualified(&path)?;
+                if !takes_inout(function) {
+                    return Some(callee);
+                }
+                // A value of a function that takes a place `inout` takes a reference, as Rust's
+                // does, and hands the function the place it reaches.
+                let mut params = Vec::new();
+                let mut arguments = Vec::new();
+                for (position, ty) in function.parameter_types().into_iter().enumerate() {
+                    let name = self.fresh("argument");
+                    params.push((name.clone(), self.ty(&ty, span)?));
+                    arguments.push(handed(function, position, SwiftExpression::Name(name)));
+                }
+                Some(SwiftExpression::Closure {
+                    params,
+                    throws: Some(panic_type()),
+                    output: self.ty(&function.output, span)?,
+                    body: vec![Statement::Return(Some(callee.call(arguments).tried()))],
+                })
             }
             Owner::Module | Owner::Inherent(_) if let Some(call) = call => {
                 self.generic_function_value(symbol, call, span)

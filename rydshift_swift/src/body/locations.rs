@@ -90,6 +90,7 @@ impl Lowering<'_, '_> {
                 | Expression::Try(_)
                 | Expression::Typed { .. }
                 | Expression::Forced(_)
+                | Expression::InOut(_)
                 | Expression::Whole(_)
                 | Expression::Indexed { .. }
                 | Expression::Cast { .. }
@@ -112,6 +113,7 @@ impl Lowering<'_, '_> {
             | Expression::Await(_)
             | Expression::Typed { .. }
             | Expression::Forced(_)
+            | Expression::InOut(_)
             | Expression::Whole(_)
             | Expression::Indexed { .. }
             | Expression::Cast { .. }

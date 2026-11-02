@@ -28,6 +28,7 @@ mod numbers;
 mod ops;
 mod options;
 mod panic;
+mod passed;
 mod ranges;
 mod slices;
 mod sorts;

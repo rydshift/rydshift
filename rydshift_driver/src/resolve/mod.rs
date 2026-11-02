@@ -15,6 +15,7 @@ mod generics;
 pub(crate) mod host;
 mod items;
 mod layouts;
+mod lending;
 mod literals;
 mod paths;
 mod reporting;

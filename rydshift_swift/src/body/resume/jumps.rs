@@ -132,6 +132,7 @@ impl Lowering<'_, '_> {
             | Statement::Assign { .. }
             | Statement::Throw(_)
             | Statement::Local(_)
+            | Statement::Defer(_)
             | Statement::Suspend { .. }) => statement,
         }
     }

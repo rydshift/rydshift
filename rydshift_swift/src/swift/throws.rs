@@ -27,7 +27,8 @@ fn statement_leaves(statement: &Statement) -> bool {
         | Statement::Expression(_)
         | Statement::Assign { .. }
         | Statement::Throw(_)
-        | Statement::Local(_) => false,
+        | Statement::Local(_)
+        | Statement::Defer(_) => false,
         Statement::If {
             then, otherwise, ..
         } => may_leave(then) || otherwise.as_deref().is_some_and(may_leave),
@@ -59,6 +60,7 @@ fn statement_throws(statement: &Statement) -> bool {
         | Statement::Break(_)
         | Statement::Continue(_)
         | Statement::Local(_)
+        | Statement::Defer(_)
         | Statement::Suspend { .. } => false,
         Statement::If {
             condition,
@@ -88,9 +90,10 @@ fn statement_throws(statement: &Statement) -> bool {
 pub fn expression_throws(expression: &Expression) -> bool {
     match expression {
         Expression::Try(_) => true,
-        Expression::Member(base, _) | Expression::Forced(base) | Expression::Whole(base) => {
-            expression_throws(base)
-        }
+        Expression::Member(base, _)
+        | Expression::Forced(base)
+        | Expression::Whole(base)
+        | Expression::InOut(base) => expression_throws(base),
         Expression::Cast { value, .. } | Expression::Await(value) => expression_throws(value),
         Expression::Indexed { base, arguments } => {
             expression_throws(base)

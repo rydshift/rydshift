@@ -171,6 +171,11 @@ impl Printer {
                     None => self.line("}"),
                 }
             }
+            Statement::Defer(body) => {
+                self.line("defer {");
+                self.block(body);
+                self.line("}");
+            }
         }
     }
 

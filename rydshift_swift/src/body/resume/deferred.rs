@@ -67,6 +67,7 @@ fn deferred_in(statements: &[Statement], names: &mut BTreeSet<String>) {
             | Statement::Break(_)
             | Statement::Continue(_)
             | Statement::Local(_)
+            | Statement::Defer(_)
             | Statement::Suspend { .. } => {}
         }
     }
@@ -193,6 +194,7 @@ fn statement_of(statement: Statement, names: &BTreeSet<String>) -> Statement {
         statement @ (Statement::Break(_)
         | Statement::Continue(_)
         | Statement::Local(_)
+        | Statement::Defer(_)
         | Statement::Suspend { .. }) => statement,
     }
 }
@@ -236,6 +238,7 @@ fn read_of(expression: Expression, names: &BTreeSet<String>) -> Expression {
         Expression::Tuple(parts) => Expression::Tuple(parts.into_iter().map(read).collect()),
         Expression::Array(parts) => Expression::Array(parts.into_iter().map(read).collect()),
         Expression::Forced(value) => Expression::Forced(boxed(value)),
+        Expression::InOut(place) => Expression::InOut(boxed(place)),
         Expression::Whole(value) => Expression::Whole(boxed(value)),
         Expression::Subscript { base, index } => Expression::Subscript {
             base: boxed(base),

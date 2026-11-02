@@ -110,6 +110,7 @@ impl Printer {
             }
             Expression::Metatype(ty) => format!("{}.self", type_text(ty)),
             Expression::Forced(value) => format!("{}!", self.expression(value, Position::Operand)),
+            Expression::InOut(place) => format!("&{}", self.expression(place, Position::Operand)),
             Expression::Typed { literal, ty } => {
                 format!("({} as {})", literal_text(literal), type_text(ty))
             }

@@ -31,7 +31,7 @@ fn boxed(ty: &Type) -> bool {
 }
 
 /// `expression` without a by-value read around it: a place is borrowed where it is.
-fn without_copy(expression: &Expression) -> &Expression {
+pub(crate) fn without_copy(expression: &Expression) -> &Expression {
     if let ExpressionKind::Copy { operand, .. } = &expression.kind {
         without_copy(operand)
     } else {

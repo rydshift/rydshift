@@ -212,6 +212,7 @@ fn resolve_generic_constant(resolver: &Resolver<'_>, def_id: LocalDefId) -> Opti
         kind: FunctionKind::Constant,
         caller: CallerKind::Own,
         requirement: None,
+        lending: Vec::new(),
         generics: resolver.generics(def_id.to_def_id()),
         output,
         code: Code::Body {
@@ -268,6 +269,7 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
     let tcx = resolver.tcx;
     let caller = resolver.caller_kind(def_id.to_def_id());
     let requirement = resolver.impl_requirement(def_id.to_def_id());
+    let lending = resolver.lending(def_id.to_def_id());
     if let Some(export) = resolver.island(def_id.to_def_id()) {
         // Its body is rustc's to compile. What the IR keeps is what crosses to reach it.
         let _owner = resolver.enter(def_id.to_def_id());
@@ -291,6 +293,7 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
             kind: FunctionKind::Function,
             caller,
             requirement,
+            lending,
             generics: resolver.generics(def_id.to_def_id()),
             output: resolver.resolve_type(signature.output(), span),
             code: Code::Island(Island {
@@ -353,6 +356,7 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
         kind: FunctionKind::Function,
         caller,
         requirement,
+        lending,
         generics: resolver.generics(def_id.to_def_id()),
         output,
         code: Code::Body { params, body },
