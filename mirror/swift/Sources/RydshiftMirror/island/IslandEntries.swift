@@ -2,8 +2,11 @@
 /// (`mirror/island/src/support.rs`): how the last call on this thread ended, its message and the
 /// location of its panic, and
 /// the bytes of a call's arguments and of its answer, and the island's standard output, which
-/// the program writes through once it calls into the island (`Io.route`).
+/// the program writes through once it calls into the island (`Io.route`), and what the program
+/// calls the thread that calls, which an island that aborts reports a panic on.
 public struct IslandEntries {
+    /// The crate's key, which the support's exports are named under.
+    public let key: StaticString
     public let outcome: @convention(c) () -> UInt32
     public let message: @convention(c) () -> UnsafePointer<UInt8>?
     public let messageLength: @convention(c) () -> Swift.UInt
@@ -16,8 +19,10 @@ public struct IslandEntries {
     public let outputLength: @convention(c) () -> Swift.UInt
     public let writeOut: @convention(c) () -> Void
     public let flushOut: @convention(c) () -> Void
+    public let nameThread: @convention(c) () -> Void
 
     public init(
+        key: StaticString,
         outcome: @escaping @convention(c) () -> UInt32,
         message: @escaping @convention(c) () -> UnsafePointer<UInt8>?,
         messageLength: @escaping @convention(c) () -> Swift.UInt,
@@ -29,8 +34,10 @@ public struct IslandEntries {
         output: @escaping @convention(c) () -> UnsafePointer<UInt8>?,
         outputLength: @escaping @convention(c) () -> Swift.UInt,
         writeOut: @escaping @convention(c) () -> Void,
-        flushOut: @escaping @convention(c) () -> Void
+        flushOut: @escaping @convention(c) () -> Void,
+        nameThread: @escaping @convention(c) () -> Void
     ) {
+        self.key = key
         self.outcome = outcome
         self.message = message
         self.messageLength = messageLength
@@ -43,6 +50,7 @@ public struct IslandEntries {
         self.outputLength = outputLength
         self.writeOut = writeOut
         self.flushOut = flushOut
+        self.nameThread = nameThread
     }
 }
 

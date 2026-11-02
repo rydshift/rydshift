@@ -4,7 +4,7 @@
 public enum Island {
     /// Calls an export whose values cross as themselves, and gives what it gave back.
     public static func call<Answer>(_ entries: IslandEntries, _ export: () -> Answer) throws(Panic) -> Answer {
-        try Io.route(entries)
+        try entered(entries)
         let answer = export()
         try ended(entries, try outcome(entries))
         return answer
@@ -22,7 +22,7 @@ public enum Island {
     ) throws(Panic) -> IslandReader {
         // Routed before the arguments are handed: what waits on standard output crosses through
         // the same buffer.
-        try Io.route(entries)
+        try entered(entries)
         try hand(entries, writer)
         try call(entries, export)
         return try answer(entries)
@@ -35,7 +35,7 @@ public enum Island {
         _ entries: IslandEntries, _ writer: IslandWriter, _ export: () -> Void,
         _ changed: (inout IslandReader) throws(Panic) -> Void
     ) throws(Panic) -> IslandReader {
-        try Io.route(entries)
+        try entered(entries)
         try hand(entries, writer)
         export()
         switch try outcome(entries) {
@@ -64,6 +64,24 @@ public enum Island {
     }
 
     /// How the last call into the island ended.
+    /// Readies a call into the island: the program's standard output goes through it from now
+    /// on, and, where the program aborts on a panic, the island knows what the program calls this
+    /// thread, which it reports a panic it ends the process with on.
+    static func entered(_ entries: IslandEntries) throws(Panic) {
+        try Io.route(entries)
+        guard Panics.strategy == .abort else { return }
+        let state = ThreadState.current
+        let key = entries.key.description
+        if state.namedIslands.contains(key) { return }
+        // Its identifier's eight bytes, then its name.
+        var identified = IslandWriter()
+        identified.number(PanicHook.threadId)
+        try hand(entries, IslandWriter(bytes: identified.bytes + PanicHook.threadName))
+        entries.nameThread()
+        try ended(entries, try outcome(entries))
+        state.namedIslands.insert(key)
+    }
+
     static func outcome(_ entries: IslandEntries) throws(Panic) -> IslandOutcome {
         let number = entries.outcome()
         guard let outcome = IslandOutcome(number) else {

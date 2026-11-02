@@ -150,6 +150,8 @@ final class ThreadState: @unchecked Sendable {
     /// The destructor of each value with glue it has made, in the order it made them.
     private var destructors: [() throws(Panic) -> Void] = []
     var inHook = false
+    /// The keys of the crates whose island support knows what this thread is called.
+    var namedIslands: Set<String> = []
 
     init(_ thread: RustThread) {
         self.thread = thread

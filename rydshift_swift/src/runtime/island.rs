@@ -5,7 +5,7 @@ use rydshift_ir::island::home::Scalar;
 
 /// The label of each support entry `IslandEntries` is made of, in the order the island's
 /// support declares them (`rydshift_ir`'s `shim.rs`).
-pub(crate) const ENTRY_LABELS: [&str; 12] = [
+pub(crate) const ENTRY_LABELS: [&str; 13] = [
     "outcome",
     "message",
     "messageLength",
@@ -18,6 +18,7 @@ pub(crate) const ENTRY_LABELS: [&str; 12] = [
     "outputLength",
     "writeOut",
     "flushOut",
+    "nameThread",
 ];
 
 /// A member of `Island`, of an `IslandCodec`, or of an `IslandWriter` or `IslandReader`.

@@ -8,7 +8,10 @@ What a crate with islands stands on. `src/support.rs` runs an
 island function for an export, catches a panic with its message and every destructor run,
 and hands the host what was written. Its panic hook prints nothing on a thread running an
 island function for its caller: the program reports the panic that reaches it, and one the
-island catches itself is silent. A thread the island spawned reports its panics through the
+island catches itself is silent. A native island compiled to abort ends the process where it
+panics, so it reports the panic itself, on the thread the host named through `name_thread`
+(the name and the identifier its own report would print), which std, never having started the
+host's threads, does not know. A thread the island spawned reports its panics through the
 hook it found, as Rust's does (`tests/hook.rs`, in a process of its own). `src/wire/` is
 the island's half of the byte codec (`mod.rs`), how an export lends a function what the
 function borrows (`lend.rs`: `Lent`, and `LentMut` for what it borrows to change), and the

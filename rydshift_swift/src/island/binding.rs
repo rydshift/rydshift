@@ -114,19 +114,23 @@ impl SwiftCodegen<'_> {
     }
 
     /// The support entries of the island the crate calls into, under the crate's key:
-    /// `IslandEntries(outcome: .., ..)` of the C functions its header declares.
+    /// `IslandEntries(key: .., outcome: .., ..)` of the C functions its header declares.
     fn island_entries(&self) -> Expression {
         let key = island_key(self.context.krate);
-        Runtime::IslandEntries.value().call_with(
+        let mut arguments = vec![Argument {
+            label: Some("key".to_owned()),
+            value: Expression::Literal(Literal::String(key.clone())),
+        }];
+        arguments.extend(
             ENTRY_LABELS
                 .iter()
                 .zip(entry_exports(&key))
                 .map(|(label, export)| Argument {
                     label: Some((*label).to_owned()),
                     value: Expression::Name(c_function(&export)),
-                })
-                .collect(),
-        )
+                }),
+        );
+        Runtime::IslandEntries.value().call_with(arguments)
     }
 
     /// The release of the value of a type that stays in the island whose handle is `handle`:

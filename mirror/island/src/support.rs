@@ -44,6 +44,12 @@ struct PanicReport {
     location: Option<PanicLocation>,
 }
 
+/// The name and the identifier the host knows the calling thread by.
+struct CallerThread {
+    name: String,
+    id: u64,
+}
+
 /// An owned copy of the location the panic hook is lent.
 struct PanicLocation {
     file: String,
@@ -62,6 +68,8 @@ thread_local! {
     static CALLED: Cell<bool> = const { Cell::new(false) };
     /// The location of the latest panic begun during the current call.
     static PANIC_LOCATION: RefCell<Option<PanicLocation>> = const { RefCell::new(None) };
+    /// What the host calls the thread, which std, never having started it, does not know.
+    static CALLER_THREAD: RefCell<Option<CallerThread>> = const { RefCell::new(None) };
 }
 
 static HOOK: Once = Once::new();
@@ -71,12 +79,22 @@ static HOOK: Once = Once::new();
 /// reaches it. A thread the island spawned reports its panics as Rust does, through `report`.
 /// An island compiled to abort ends where the panic is once this returns. In WebAssembly only
 /// the island stops, and its host learns of the panic from the outcome it reads then; a native
-/// island ends the process with it, so it reports the panic itself, as Rust does.
+/// island ends the process with it, so it reports the panic itself, as Rust does, on the thread
+/// the host named.
 fn hook(
     report: Box<dyn Fn(&PanicHookInfo<'_>) + Sync + Send>,
 ) -> impl Fn(&PanicHookInfo<'_>) + Sync + Send + 'static {
     move |info| {
-        if !CALLED.get() || (cfg!(panic = "abort") && !cfg!(target_family = "wasm")) {
+        if CALLED.get() && cfg!(panic = "abort") && !cfg!(target_family = "wasm") {
+            let named = CALLER_THREAD.with(|slot| {
+                slot.borrow()
+                    .as_ref()
+                    .is_some_and(|thread| reported(info, thread))
+            });
+            if !named {
+                report(info);
+            }
+        } else if !CALLED.get() {
             report(info);
         } else {
             let location = info.location().map(|location| PanicLocation {
@@ -96,6 +114,27 @@ fn hook(
             }
         }
     }
+}
+
+/// Writes what Rust's default hook writes of the panic `info` describes, on the thread the host
+/// calls `thread`, and the note on backtraces, which a process that aborts writes once. False
+/// where the panic has no location, which the default hook then reports.
+fn reported(info: &PanicHookInfo<'_>, thread: &CallerThread) -> bool {
+    let Some(location) = info.location() else {
+        return false;
+    };
+    // A report standard error refuses has nowhere else to go, as the default hook's has not.
+    let _ = write!(
+        std::io::stderr().lock(),
+        "\nthread '{}' ({}) panicked at {}:{}:{}:\n{}\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+        thread.name,
+        thread.id,
+        location.file(),
+        location.line(),
+        location.column(),
+        message_of(info.payload()),
+    );
+    true
 }
 
 /// The message of a caught panic, which is its payload when that is text.
@@ -191,6 +230,29 @@ pub fn write_out() {
             message: format!("failed printing to stdout: {error}"),
             location: None,
         }),
+    };
+    INPUT.set(input);
+    OUTCOME.with(|slot| slot.replace(outcome));
+}
+
+/// Takes what the host calls the calling thread, which it wrote where `input` said: the eight
+/// bytes of its identifier, little-endian, then its name in UTF-8.
+pub fn name_thread() {
+    let input = INPUT.take();
+    let outcome = match input.split_first_chunk::<8>() {
+        Some((id, name)) => match std::str::from_utf8(name) {
+            Ok(name) => {
+                CALLER_THREAD.set(Some(CallerThread {
+                    name: name.to_owned(),
+                    id: u64::from_le_bytes(*id),
+                }));
+                Outcome::Returned
+            }
+            Err(error) => Outcome::Failed(format!(
+                "the host named the thread in other than UTF-8: {error}"
+            )),
+        },
+        None => Outcome::Failed("the host named the thread without its identifier".to_owned()),
     };
     INPUT.set(input);
     OUTCOME.with(|slot| slot.replace(outcome));
