@@ -40,6 +40,15 @@ pub enum Declaration {
     Struct {
         name: String,
         generics: Vec<String>,
+        conforms: Vec<Type>,
+        requirements: Vec<Requirement>,
+        members: Vec<Declaration>,
+    },
+    /// A struct whose generic parameters may conform to protocols.
+    GenericStruct {
+        name: String,
+        generics: Vec<Generic>,
+        conforms: Vec<Type>,
         requirements: Vec<Requirement>,
         members: Vec<Declaration>,
     },
@@ -76,8 +85,12 @@ pub enum Declaration {
     /// A protocol: what a type that conforms to it has.
     Protocol {
         name: String,
+        primary_associated: Vec<String>,
+        conforms: Vec<Type>,
         members: Vec<Declaration>,
     },
+    /// A protocol or conformance method that changes its receiver.
+    Mutating(Function),
     /// `associatedtype name: conforms where ..` of a protocol.
     AssociatedType {
         name: String,

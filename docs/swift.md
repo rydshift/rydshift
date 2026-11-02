@@ -46,16 +46,18 @@ trait or an associated type declares that is no marker (`Bound<index>`, `<Name>B
 supertrait a bound hands on is reached through them (`Witness0.Bound2`); a value of an
 associated type is dropped by its witness's `_drop<Name>`, and an associated constant is a
 static function of each witness, evaluated where it is read. A `dyn Trait` of the crate's is
-the struct `Dyn_<Trait>` beside its protocol (`items/objects/`), of a closure per method that
-calls the impl's witness on the value it was made of, the objects of its supertraits, and the
-glue of what it holds, which its drop runs, the `fmt` of a `Display` or `Debug` supertrait,
-and one of the standard library's trait is the runtime's (`DynDisplay`, `DynError`, `DynAuto`,
+an existential of the `Object_<Trait>` protocol beside its witness protocol
+(`items/objects/`). `Dyn_<Trait>` contains witness-generic `Boxed`, `Placed` and `Lent`
+conformers, which hold the value and its drop glue and call the impl witness directly, without
+a closure per method. The object protocol refines each crate supertrait's object protocol, so
+Swift performs an upcast itself; its requirements include formatting and `Any` where those are
+supertraits. An object of one of the standard library's traits is the runtime's (`DynDisplay`, `DynError`, `DynAuto`,
 `items/objects/standard.rs`, a `dyn Any` the runtime's `DynAny`, which an `Any` supertrait is
 held as and downcasts by the identity of its type, `items/objects/any.rs`, and a `dyn Iterator`
 the runtime's `Iter` of its items); one held in the last field of a struct of the crate's makes
-the struct again around it (`items/objects/fields.rs`),
-and a `self: Box<Self>` method handed the box it was made of; it is generic at the trait's
-associated types the object fixes, and its `Witness` is the impl generic code is handed. An `Rc`
+the struct again around it (`items/objects/fields.rs`), and a `self: Box<Self>` method is handed
+the box it was made of. Associated types fixed by the object are primary associated types of
+its protocol, and its `Witness` is the impl generic code is handed. An `Rc`
 of one (`Rc<dyn T>`, `Rc<RefCell<dyn T>>`) is the runtime's `unsized`, which shares the counts
 of the allocation it was made of and the borrows of its cell (`lang/Unsized.swift`). A const
 parameter is none of Swift's: a type keeps none, and a function of a module or of a type's own

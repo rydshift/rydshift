@@ -1,25 +1,18 @@
-//! A trait object made of a box of, or a reference to, a value, and the closures of its vtable,
-//! which call the impl the object was made with on that value.
+//! A trait object made as a witness-generic conformer over a box, a place or a lent value.
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
-use rydshift_ir::item::RequirementCaller;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{AssociatedTypeId, Type};
 
 use super::counted::counted_of;
-use super::declaration::Signature;
 use super::object_behind;
-use super::shape::{Formatted, Inherited, ObjectMethod, Receiver};
+use super::shape::Formatted;
 use super::standard::Principal;
 use crate::body::Lowering;
-use crate::body::references::mut_ref;
-use crate::items::names::shim_name;
 use crate::runtime::{Runtime, panic_type};
-use crate::swift::{
-    Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
-};
+use crate::swift::{Argument, Cast, Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::changed_in_place;
 
 /// The pointer a trait object is made behind.
@@ -267,8 +260,8 @@ impl<'ir> Lowering<'ir, '_> {
         Some(unwritten(object, self.ty(pointee, span)?))
     }
 
-    /// The object of the trait `symbol` made over `made`, whose impl `proof` selects, which fixes
-    /// the trait's associated types at `fixed`.
+    /// The existential object of `symbol` made over `made`, whose conformer is generic over the
+    /// impl witness `proof` selects and fixes the associated types at `fixed`.
     pub(super) fn object_value(
         &mut self,
         symbol: SymbolId,
@@ -277,36 +270,27 @@ impl<'ir> Lowering<'ir, '_> {
         fixed: &[(AssociatedTypeId, Type)],
         span: SpanId,
     ) -> Option<SwiftExpression> {
-        let shape = self.module.object_shape_at(symbol, Some(span))?;
         let witness = self.module.witness_type(proof, span)?;
-        let mut parts = Vec::new();
-        for method in &shape.methods {
-            let receiver = match method.receiver {
-                Receiver::Shared => Some(shared_receiver(made)),
-                Receiver::Mutable => Some(self.mutable_receiver(made, span)?),
-                Receiver::Boxed => match made.pointer {
-                    Pointer::Boxed => Some(made.held.clone()),
-                    Pointer::Shared | Pointer::Mutable => None,
-                },
-            };
-            let signature = self
-                .module
-                .vtable_signature(method, symbol, fixed, Some(span))?;
-            parts.push(self.object_method(method, &witness, receiver, signature));
-        }
-        for supertrait in &shape.supertraits {
-            let inherited = self.supertrait_proof(proof, supertrait.trait_id(), span)?;
-            parts.push(match supertrait.inherited {
-                Inherited::User(symbol) => self.object_value(symbol, inherited, made, &[], span)?,
-                Inherited::Any => self.any_value(inherited, made, span)?,
-            });
-        }
-        for formatted in &shape.formats {
-            parts.push(self.object_format(*formatted, proof, made, span)?);
-        }
-        parts.push(made.glue.clone());
+        let (holder, value) = match made.pointer {
+            Pointer::Boxed => ("Boxed", made.held.clone()),
+            Pointer::Shared => ("Lent", made.held.clone()),
+            Pointer::Mutable if changed_in_place(made.concrete) => (
+                "Placed",
+                unwritten(made.held.clone(), self.ty(made.concrete, span)?),
+            ),
+            Pointer::Mutable => ("Placed", made.held.clone()),
+        };
+        let conformer = self
+            .module
+            .object_namespace_type(symbol, Some(span))?
+            .member(holder, vec![witness]);
+        let made = SwiftExpression::TypeName(conformer).call(vec![value, made.glue.clone()]);
         let object = self.module.object_type_of(symbol, fixed, Some(span))?;
-        Some(SwiftExpression::TypeName(object).call(parts))
+        Some(SwiftExpression::Cast {
+            value: Box::new(made),
+            ty: object,
+            cast: Cast::Up,
+        })
     }
 
     /// The proof of the impl of the supertrait `trait_id` that `proof`'s impl stands on.
@@ -327,74 +311,6 @@ impl<'ir> Lowering<'ir, '_> {
             );
         }
         found
-    }
-
-    /// What a method of the vtable that takes `&mut self` is handed, of the value `made` is
-    /// over.
-    fn mutable_receiver(&mut self, made: &Made<'_>, span: SpanId) -> Option<SwiftExpression> {
-        let held = &made.held;
-        let in_place = changed_in_place(made.concrete);
-        Some(match made.pointer {
-            Pointer::Boxed if in_place => held.clone().member("value"),
-            Pointer::Boxed => {
-                let written = self.fresh("written");
-                mut_ref(
-                    held.clone().member("value"),
-                    self.ty(made.concrete, span)?,
-                    written,
-                )
-            }
-            Pointer::Shared if in_place => held.clone(),
-            Pointer::Shared => unwritten(held.clone(), self.ty(made.concrete, span)?),
-            Pointer::Mutable => held.clone(),
-        })
-    }
-
-    /// The closure of the vtable that calls `method` of `witness` on `receiver`, of `signature`.
-    /// The receiver is none where Rust never calls it: a method that takes a box of its receiver,
-    /// of an object not made of a box.
-    fn object_method(
-        &mut self,
-        method: &ObjectMethod<'_>,
-        witness: &SwiftType,
-        receiver: Option<SwiftExpression>,
-        signature: Signature,
-    ) -> SwiftExpression {
-        let mut params = Vec::new();
-        let mut arguments = Vec::new();
-        for ty in signature.params {
-            let name = self.fresh("argument");
-            params.push((name.clone(), ty));
-            arguments.push(SwiftExpression::Name(name));
-        }
-        // A method only some impl tracks is reached through Rust's shim, which hands no location.
-        let name = match method.method.caller {
-            RequirementCaller::ImplTracked => shim_name(&method.name),
-            RequirementCaller::Own | RequirementCaller::Tracked => method.name.clone(),
-        };
-        let body = match receiver {
-            Some(receiver) => {
-                arguments.insert(0, receiver);
-                Statement::Return(Some(
-                    SwiftExpression::TypeName(witness.clone())
-                        .member(&name)
-                        .call(arguments)
-                        .tried(),
-                ))
-            }
-            None => Statement::Expression(SwiftExpression::path("Swift", &["fatalError"]).call(
-                vec![SwiftExpression::Literal(Literal::String(
-                    "a method that takes a box of its receiver, called through a trait object not made of a box"
-                        .to_owned(),
-                ))],
-            )),
-        };
-        SwiftExpression::Closure {
-            params,
-            throws: Some(panic_type()),
-            output: signature.output,
-            body: vec![body],
-        }
     }
 
     /// The closure of the vtable that formats the value `made` is over by the impl of

@@ -54,6 +54,8 @@ impl<'ir> SwiftCodegen<'ir> {
     ) -> Option<Declaration> {
         Some(Declaration::Protocol {
             name,
+            primary_associated: Vec::new(),
+            conforms: Vec::new(),
             members: vec![
                 Declaration::AssociatedType {
                     name: "Value".to_owned(),

@@ -12,6 +12,7 @@ use rydshift_ir::types::{AssociatedTypeId, Type};
 use crate::SwiftCodegen;
 use crate::generics::own_bound;
 use crate::runtime::Runtime;
+use crate::witnesses::associated::copied;
 
 /// How a method in a vtable takes the value the object was made of.
 #[derive(Clone, Copy)]
@@ -30,13 +31,6 @@ pub(crate) struct ObjectMethod<'ir> {
     pub(crate) receiver: Receiver,
 }
 
-impl ObjectMethod<'_> {
-    /// The member of the object that holds the closure the method calls.
-    pub(crate) fn field(&self) -> String {
-        format!("_{}", self.name)
-    }
-}
-
 /// A supertrait whose object a trait object holds: one of the crate's, whose struct it is, or
 /// `Any`, whose object is the runtime's `DynAny`.
 #[derive(Clone, Copy)]
@@ -48,7 +42,7 @@ pub(crate) enum Inherited {
 /// A supertrait whose object a trait object holds.
 pub(crate) struct ObjectSupertrait {
     pub(crate) inherited: Inherited,
-    pub(crate) field: String,
+    pub(crate) witness: String,
 }
 
 impl ObjectSupertrait {
@@ -92,11 +86,6 @@ impl Formatted {
         }
     }
 
-    /// The member of the object that holds the closure its `fmt` calls.
-    pub(crate) fn field(self) -> String {
-        format!("format_{}", self.witness())
-    }
-
     /// The protocol its witnesses conform to.
     pub(crate) fn protocol(self) -> Runtime {
         match self {
@@ -111,6 +100,7 @@ impl Formatted {
 pub(crate) struct ObjectAssociated {
     pub(crate) id: AssociatedTypeId,
     pub(crate) name: String,
+    pub(crate) needs_drop: bool,
 }
 
 /// What a trait object of a trait holds.
@@ -272,6 +262,7 @@ impl<'ir> SwiftCodegen<'ir> {
             associated.push(ObjectAssociated {
                 id: declared.id.clone(),
                 name,
+                needs_drop: !copied(declared),
             });
         }
         // What a method names of the associated types is the object's: no `Self` is left in it.
@@ -281,7 +272,7 @@ impl<'ir> SwiftCodegen<'ir> {
             .collect();
         let mut supertraits = Vec::new();
         let mut formats = Vec::new();
-        for (index, supertrait) in trait_item.supertraits.iter().enumerate() {
+        for supertrait in &trait_item.supertraits {
             if !self.witnessed(supertrait) {
                 continue;
             }
@@ -290,9 +281,17 @@ impl<'ir> SwiftCodegen<'ir> {
                 continue;
             }
             if supertrait.trait_id == TraitId::Std(StdTrait::Any) {
+                let Some(index) = trait_item
+                    .generics
+                    .bounds
+                    .iter()
+                    .position(|bound| bound == supertrait)
+                else {
+                    return Err("a trait object whose supertrait is not one of its bounds");
+                };
                 supertraits.push(ObjectSupertrait {
                     inherited: Inherited::Any,
-                    field: format!("super_{index}"),
+                    witness: crate::witnesses::associated::bound_member(index),
                 });
                 continue;
             }
@@ -304,15 +303,28 @@ impl<'ir> SwiftCodegen<'ir> {
             if !self.object_shape(inherited)?.associated.is_empty() {
                 return Err("a trait object of a trait whose supertrait has associated types");
             }
+            let Some(index) = trait_item
+                .generics
+                .bounds
+                .iter()
+                .position(|bound| bound == supertrait)
+            else {
+                return Err("a trait object whose supertrait is not one of its bounds");
+            };
             supertraits.push(ObjectSupertrait {
                 inherited: Inherited::User(inherited),
-                field: format!("super_{index}"),
+                witness: crate::witnesses::associated::bound_member(index),
             });
         }
         // The protocol of a trait with bounds but its own has their witnesses, which no object's
         // witness could declare: the object's `Value` is not the impl's.
         let own = own_bound(trait_item);
-        let mut complete = associated.is_empty()
+        let associated_complete = trait_item.associated_types.iter().all(|associated| {
+            associated.bounds.iter().all(|bound| {
+                !self.witnessed(bound) && self.direct_protocol(bound.trait_id).is_none()
+            })
+        });
+        let mut complete = associated_complete
             && trait_item
                 .generics
                 .bounds

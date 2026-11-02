@@ -1,9 +1,7 @@
-//! A trait object of a trait of the crate's is a struct beside the trait's protocol,
-//! `Dyn_<Trait>`: a closure for each method its vtable holds, which calls the method of the impl
-//! the object was made with on the value it was made of, the object of each supertrait, made of
-//! the same value, the `fmt` of each supertrait of `std::fmt`'s, and what drops that value where
-//! the object owns it. Where the vtable holds every method, its `Witness` is the impl of the
-//! trait for the trait object, and its `Display` or `Debug` that of each formatting supertrait.
+//! A trait object of a trait of the crate's is an existential of its `Object_<Trait>` protocol.
+//! `Dyn_<Trait>` holds witness-generic `Boxed`, `Placed` and `Lent` conformers, which dispatch
+//! directly through the impl witness and keep only the value and its drop glue. The object
+//! protocol refines those of the trait's supertraits, so Swift performs an upcast itself.
 //! A trait object of a trait of the standard library's is the runtime's (`standard.rs`). A struct
 //! of the crate's whose last field holds a trait object is made again around it (`fields.rs`).
 
@@ -35,8 +33,7 @@ use crate::swift::Type as SwiftType;
 const WITNESS: &str = "Witness";
 
 impl<'ir> SwiftCodegen<'ir> {
-    /// The namespace the struct of a trait object of the trait `symbol` is in, its protocol's,
-    /// and the struct's name.
+    /// The namespace of the conformers of a trait object of `symbol`, and its name.
     fn object_name(&self, symbol: SymbolId, span: Option<SpanId>) -> Option<(Vec<String>, String)> {
         let path = self.context.index.path(self.context.krate, symbol);
         let Some((name, namespace)) = path.as_deref().and_then(<[String]>::split_last) else {
@@ -46,8 +43,21 @@ impl<'ir> SwiftCodegen<'ir> {
         Some((namespace.to_vec(), format!("Dyn_{name}")))
     }
 
-    /// The Swift type of a trait object of the trait `symbol` that fixes its associated types at
-    /// `fixed`: the struct beside its protocol, at those types.
+    fn object_protocol_name(
+        &self,
+        symbol: SymbolId,
+        span: Option<SpanId>,
+    ) -> Option<(Vec<String>, String)> {
+        let path = self.context.index.path(self.context.krate, symbol);
+        let Some((name, namespace)) = path.as_deref().and_then(<[String]>::split_last) else {
+            self.error_at(span, "rydshift: a trait the Swift back end cannot name");
+            return None;
+        };
+        Some((namespace.to_vec(), format!("Object_{name}")))
+    }
+
+    /// The Swift type of a trait object of `symbol` that fixes its associated types at `fixed`:
+    /// an existential of the object protocol at those types.
     fn object_type_of(
         &self,
         symbol: SymbolId,
@@ -55,6 +65,21 @@ impl<'ir> SwiftCodegen<'ir> {
         span: Option<SpanId>,
     ) -> Option<SwiftType> {
         let shape = self.object_shape_at(symbol, span)?;
+        let arguments = self.object_arguments(&shape, fixed, span)?;
+        let (mut path, name) = self.object_protocol_name(symbol, span)?;
+        path.push(name);
+        Some(SwiftType::Existential(Box::new(SwiftType::Named {
+            path,
+            arguments,
+        })))
+    }
+
+    fn object_arguments(
+        &self,
+        shape: &shape::ObjectShape<'_>,
+        fixed: &[(AssociatedTypeId, Type)],
+        span: Option<SpanId>,
+    ) -> Option<Vec<SwiftType>> {
         let mut arguments = Vec::new();
         for associated in &shape.associated {
             let Some((_, ty)) = fixed.iter().find(|(id, _)| *id == associated.id) else {
@@ -65,12 +90,41 @@ impl<'ir> SwiftCodegen<'ir> {
             };
             arguments.push(self.swift_type(ty, span)?);
         }
-        let (mut path, name) = self.object_name(symbol, span)?;
-        path.push(name);
-        Some(SwiftType::Named { path, arguments })
+        Some(arguments)
     }
 
-    /// The Swift type of `object`, a trait object: the struct of a trait of the crate's, the
+    fn object_witness_arguments(
+        &self,
+        shape: &shape::ObjectShape<'_>,
+        fixed: &[(AssociatedTypeId, Type)],
+        span: SpanId,
+    ) -> Option<Vec<SwiftType>> {
+        let mut arguments = self.object_arguments(shape, fixed, Some(span))?;
+        for associated in &shape.associated {
+            if !associated.needs_drop {
+                continue;
+            }
+            let Some((_, ty)) = fixed.iter().find(|(id, _)| *id == associated.id) else {
+                return self.unsupported(
+                    Some(span),
+                    "a trait object that leaves an associated type of its trait open",
+                );
+            };
+            arguments.push(self.drop_glue_type(ty, span)?);
+        }
+        Some(arguments)
+    }
+
+    fn object_namespace_type(&self, symbol: SymbolId, span: Option<SpanId>) -> Option<SwiftType> {
+        let (mut path, name) = self.object_name(symbol, span)?;
+        path.push(name);
+        Some(SwiftType::Named {
+            path,
+            arguments: Vec::new(),
+        })
+    }
+
+    /// The Swift type of `object`, a trait object: the existential of a trait of the crate's, the
     /// runtime's iterator of an iterator trait's items, or the runtime's object of another trait
     /// of the standard library's.
     pub(crate) fn trait_object_type(
@@ -108,10 +162,10 @@ impl<'ir> SwiftCodegen<'ir> {
                         "the impl of a trait for a trait object whose vtable does not hold all of it",
                     );
                 }
-                Some(
-                    self.trait_object_type(object, Some(span))?
-                        .member(WITNESS, Vec::new()),
-                )
+                Some(self.object_namespace_type(symbol, Some(span))?.member(
+                    WITNESS,
+                    self.object_witness_arguments(&shape, &object.associated, span)?,
+                ))
             }
             // A `dyn Error` is its own `Error`.
             (TraitId::Std(StdTrait::Error), TraitId::Std(StdTrait::Error))
@@ -144,10 +198,10 @@ impl<'ir> SwiftCodegen<'ir> {
                         "the formatting of a trait object by a supertrait of its trait's supertraits",
                     );
                 }
-                Some(
-                    self.trait_object_type(object, Some(span))?
-                        .member(formatted.witness(), Vec::new()),
-                )
+                Some(self.object_namespace_type(owner, Some(span))?.member(
+                    formatted.witness(),
+                    self.object_arguments(&shape, &object.associated, Some(span))?,
+                ))
             }
             (TraitId::Std(_), TraitId::User(_) | TraitId::Std(_)) => {
                 self.unsupported(Some(span), "an impl a generic item is handed")
@@ -155,7 +209,7 @@ impl<'ir> SwiftCodegen<'ir> {
         }
     }
 
-    /// The struct a trait object of `trait_item` is, where the Swift back end translates one.
+    /// The object protocol and its conformer namespace, where the Swift back end translates one.
     pub(crate) fn trait_object(&self, trait_item: &'ir Trait) -> Vec<Placed> {
         // A module that already failed has no file, and what failed would be reported again.
         if self.failed.get() {
@@ -165,7 +219,7 @@ impl<'ir> SwiftCodegen<'ir> {
             return Vec::new();
         };
         self.object_declaration(&shape)
-            .map(|declaration| vec![Placed::Member(declaration)])
+            .map(|declarations| declarations.into_iter().map(Placed::Member).collect())
             .unwrap_or_default()
     }
 }

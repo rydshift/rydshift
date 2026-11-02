@@ -172,6 +172,7 @@ impl<'ir> SwiftCodegen<'ir> {
         Some(Declaration::Struct {
             name,
             generics,
+            conforms: Vec::new(),
             requirements,
             members,
         })
@@ -288,6 +289,7 @@ fn held(name: String, generics: Vec<String>, requirements: Vec<Requirement>) -> 
     Declaration::Struct {
         name,
         generics,
+        conforms: Vec::new(),
         requirements,
         members: vec![
             Declaration::Stored {

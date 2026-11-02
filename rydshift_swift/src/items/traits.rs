@@ -175,7 +175,12 @@ impl<'ir> SwiftCodegen<'ir> {
             }
         }
         let glue = drops_self(trait_item).then(|| SwiftCodegen::default_glue_declaration(&name));
-        let mut placed = vec![Placed::Member(Declaration::Protocol { name, members })];
+        let mut placed = vec![Placed::Member(Declaration::Protocol {
+            name,
+            primary_associated: Vec::new(),
+            conforms: Vec::new(),
+            members,
+        })];
         placed.extend(glue.map(Placed::Member));
         placed.extend(self.trait_object(trait_item));
         if !defaults.is_empty() {

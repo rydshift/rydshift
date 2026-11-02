@@ -1,27 +1,40 @@
-//! The struct a trait object of a trait of the crate's is, and the witnesses it has.
+//! The existential protocol of a trait object and its witness-generic conformers.
+
+mod support;
+mod witness;
+
+use std::collections::BTreeSet;
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::GenericParamId;
-use rydshift_ir::item::{CallerKind, RequirementCaller};
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::item::RequirementCaller;
 use rydshift_ir::symbol::{SpanId, SymbolId};
-use rydshift_ir::types::{AssociatedTypeId, TraitObject, Type};
+use rydshift_ir::types::{AssociatedTypeId, Type};
 
-use super::WITNESS;
+use self::support::{
+    any_implementation, any_requirement, drop_implementation, drop_requirement,
+    format_implementation, format_requirement, format_witness, receiver,
+};
 use super::shape::{Formatted, Inherited, ObjectMethod, ObjectShape, Receiver, fixing};
 use crate::SwiftCodegen;
-use crate::body::locations::CALLER;
-use crate::drops::glues::{VALUE, drops_self};
+use crate::drops::glues::VALUE;
+use crate::items::names::shim_name;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::{
-    Declaration, Expression, Function as SwiftFunction, Param, Statement, Type as SwiftType,
+    Declaration, Expression, Function as SwiftFunction, Generic, Literal, Param, Statement,
+    Type as SwiftType,
 };
-use crate::types::changed_in_place;
 
-/// The member of a trait object that drops the value it was made of, where it owns it.
 const GLUE: &str = "glue";
+const VALUE_FIELD: &str = "value";
 
-/// A parameter of a witness's method, unlabelled.
+#[derive(Clone, Copy)]
+enum Holder {
+    Boxed,
+    Placed,
+    Lent,
+}
+
 fn param(name: &str, ty: SwiftType) -> Param {
     Param {
         label: None,
@@ -31,23 +44,34 @@ fn param(name: &str, ty: SwiftType) -> Param {
     }
 }
 
-/// The type of a formatting trait's `fmt` a trait object holds.
-fn format_type() -> SwiftType {
+fn witness_value(witness: &SwiftType) -> SwiftType {
+    witness.clone().member(VALUE, Vec::new())
+}
+
+fn glue_type() -> SwiftType {
     SwiftType::Function {
-        params: vec![Runtime::Formatter.ty(Vec::new())],
+        params: Vec::new(),
         throws: Some(Box::new(panic_type())),
-        output: Box::new(Runtime::FmtResult.ty(Vec::new())),
+        output: Box::new(SwiftType::unit()),
     }
 }
 
-/// The Swift types a closure of a trait object's vtable takes after the receiver, and gives.
+pub(super) fn object_method_name(trait_name: &str, method: &str) -> String {
+    format!("{trait_name}_{method}")
+}
+
+fn format_method_name(formatted: Formatted) -> &'static str {
+    match formatted {
+        Formatted::Display => "Display_fmt",
+        Formatted::Debug => "Debug_fmt",
+    }
+}
+
 pub(super) struct Signature {
     pub(super) params: Vec<SwiftType>,
     pub(super) output: SwiftType,
 }
 
-/// Each associated type of the trait `shape` is of, as the type parameter of the object's struct
-/// that stands for it.
 fn associated_parameters(shape: &ObjectShape<'_>) -> Vec<(AssociatedTypeId, Type)> {
     (0_u32..)
         .zip(&shape.associated)
@@ -62,9 +86,17 @@ fn associated_parameters(shape: &ObjectShape<'_>) -> Vec<(AssociatedTypeId, Type
         .collect()
 }
 
+/// A holder of a trait object being declared: which one, the witness of the impl it calls, the
+/// associated types the object fixes, and where it is reported.
+#[derive(Clone, Copy)]
+struct Conformer<'a> {
+    holder: Holder,
+    witness: &'a SwiftType,
+    opened: &'a [(AssociatedTypeId, Type)],
+    place: SpanId,
+}
+
 impl<'ir> SwiftCodegen<'ir> {
-    /// What the closure of `method` of a trait object of the trait `symbol` takes and gives, the
-    /// trait's associated types being those `fixed` says.
     pub(super) fn vtable_signature(
         &self,
         method: &ObjectMethod<'_>,
@@ -76,7 +108,6 @@ impl<'ir> SwiftCodegen<'ir> {
         for ty in method.method.params.iter().skip(1) {
             params.push(self.swift_type(&fixing(ty, symbol, fixed), span)?);
         }
-        // A trait object hands the location only where the trait declares the method tracked.
         if method.method.caller == RequirementCaller::Tracked {
             params.push(Runtime::Location.ty(Vec::new()));
         }
@@ -84,220 +115,332 @@ impl<'ir> SwiftCodegen<'ir> {
         Some(Signature { params, output })
     }
 
-    pub(super) fn object_declaration(&self, shape: &ObjectShape<'ir>) -> Option<Declaration> {
+    pub(super) fn object_declaration(&self, shape: &ObjectShape<'ir>) -> Option<Vec<Declaration>> {
         let span = self.symbol_span(shape.symbol);
-        let (_, name) = self.object_name(shape.symbol, span)?;
-        let opened = associated_parameters(shape);
-        let object = self.object_type_of(shape.symbol, &opened, span)?;
-        let mut fields = Vec::new();
-        for method in &shape.methods {
-            let signature = self.vtable_signature(method, shape.symbol, &opened, span)?;
-            fields.push((
-                method.field(),
-                SwiftType::Function {
-                    params: signature.params,
-                    throws: Some(Box::new(panic_type())),
-                    output: Box::new(signature.output),
-                },
-            ));
-        }
-        for supertrait in &shape.supertraits {
-            let ty = match supertrait.inherited {
-                Inherited::User(symbol) => self.object_type_of(symbol, &[], span)?,
-                Inherited::Any => Runtime::DynAny.ty(Vec::new()),
-            };
-            fields.push((supertrait.field.clone(), ty));
-        }
-        for formatted in &shape.formats {
-            fields.push((formatted.field(), format_type()));
-        }
-        fields.push((GLUE.to_owned(), glue_type()));
-        let mut members: Vec<Declaration> = fields
-            .iter()
-            .map(|(field, ty)| Declaration::Stored {
-                name: field.clone(),
-                ty: ty.clone(),
-            })
-            .collect();
-        members.push(Declaration::Initializer {
-            params: fields
-                .iter()
-                .map(|(field, ty)| param(field, ty.clone()))
-                .collect(),
-            body: fields
-                .iter()
-                .map(|(field, _)| Statement::Assign {
-                    target: Expression::SelfValue.member(field),
-                    value: Expression::name(field),
-                })
-                .collect(),
-        });
-        members.push(Declaration::Function(SwiftFunction {
-            name: "drop".to_owned(),
-            is_static: false,
-            generics: Vec::new(),
-            params: Vec::new(),
-            throws: Some(panic_type()),
-            output: SwiftType::unit(),
-            requirements: Vec::new(),
-            body: Some(vec![Statement::Expression(
-                Expression::SelfValue.member(GLUE).call(Vec::new()).tried(),
-            )]),
-        }));
-        if shape.complete {
-            members.push(self.object_witness_declaration(shape, &object, span)?);
-        }
-        for formatted in &shape.formats {
-            members.push(format_witness(*formatted, &object));
-        }
-        Some(Declaration::Struct {
-            name,
-            generics: shape
-                .associated
-                .iter()
-                .map(|associated| associated.name.clone())
-                .collect(),
-            requirements: Vec::new(),
-            members,
-        })
-    }
-
-    /// The object's `Witness`: each method calls the object's closure.
-    fn object_witness_declaration(
-        &self,
-        shape: &ObjectShape<'ir>,
-        object: &SwiftType,
-        span: Option<SpanId>,
-    ) -> Option<Declaration> {
         let Some(place) = span else {
             self.error_unplaced("rydshift: a trait with no place in the source");
             return None;
         };
-        let protocol = self.witness_protocol(TraitId::User(shape.symbol), place)?;
-        let dynamic = Type::TraitObject(TraitObject {
-            trait_id: TraitId::User(shape.symbol),
-            associated: Vec::new(),
-        });
-        let mut members = vec![Declaration::TypeAlias {
-            name: "Value".to_owned(),
-            ty: object.clone(),
-        }];
-        for method in &shape.methods {
-            let (receiver, held) = match method.receiver {
-                Receiver::Shared => (
-                    Type::Reference {
-                        mutable: false,
-                        pointee: Box::new(dynamic.clone()),
-                    },
-                    Expression::name("param0"),
-                ),
-                Receiver::Mutable => (
-                    Type::Reference {
-                        mutable: true,
-                        pointee: Box::new(dynamic.clone()),
-                    },
-                    if changed_in_place(&dynamic) {
-                        Expression::name("param0")
-                    } else {
-                        Expression::name("param0").member("value")
-                    },
-                ),
-                Receiver::Boxed => (
-                    Type::Std(StdType::Box, vec![dynamic.clone()]),
-                    Expression::name("param0").member("value"),
-                ),
-            };
-            let mut params = vec![param("param0", self.swift_type(&receiver, span)?)];
-            let mut arguments = Vec::new();
-            for (position, ty) in method.method.params.iter().enumerate().skip(1) {
-                let name = format!("param{position}");
-                params.push(param(&name, self.swift_type(ty, span)?));
-                arguments.push(Expression::Name(name));
+        let (_, namespace_name) = self.object_name(shape.symbol, span)?;
+        let (_, protocol_name) = self.object_protocol_name(shape.symbol, span)?;
+        let trait_name = self.symbol_name(shape.symbol)?;
+        let opened = associated_parameters(shape);
+        let object = self.object_type_of(shape.symbol, &opened, span)?;
+        let protocol =
+            self.object_protocol_declaration(shape, protocol_name, &trait_name, &opened, place)?;
+        let mut namespace_members = Vec::new();
+        for holder in [Holder::Boxed, Holder::Placed, Holder::Lent] {
+            namespace_members.push(self.object_conformer(shape, holder, &opened, place)?);
+        }
+        if shape.complete {
+            namespace_members.push(self.object_witness_declaration(shape, span)?);
+        }
+        for formatted in &shape.formats {
+            namespace_members.push(format_witness(*formatted, &object, shape));
+        }
+        Some(vec![
+            protocol,
+            Declaration::Namespace {
+                name: namespace_name,
+                members: namespace_members,
+            },
+        ])
+    }
+
+    fn object_protocol_declaration(
+        &self,
+        shape: &ObjectShape<'ir>,
+        name: String,
+        trait_name: &str,
+        opened: &[(AssociatedTypeId, Type)],
+        place: SpanId,
+    ) -> Option<Declaration> {
+        let mut conforms = Vec::new();
+        for supertrait in &shape.supertraits {
+            if let Inherited::User(symbol) = supertrait.inherited {
+                let (mut path, inherited) = self.object_protocol_name(symbol, Some(place))?;
+                path.push(inherited);
+                conforms.push(SwiftType::Named {
+                    path,
+                    arguments: Vec::new(),
+                });
             }
-            if method.method.caller == RequirementCaller::Tracked {
-                let location = Runtime::Location.ty(Vec::new());
-                params.push(param(CALLER, location));
-                arguments.push(Expression::name(CALLER));
-            }
-            let declared = Declaration::Function(SwiftFunction {
-                name: method.name.clone(),
-                is_static: true,
-                generics: Vec::new(),
-                params,
-                throws: Some(panic_type()),
-                output: self.swift_type(&method.method.output, span)?,
+        }
+        let mut members = shape
+            .associated
+            .iter()
+            .map(|associated| Declaration::AssociatedType {
+                name: associated.name.clone(),
+                conforms: None,
                 requirements: Vec::new(),
-                body: Some(vec![Statement::Return(Some(
-                    held.member(&method.field()).call(arguments).tried(),
-                ))]),
-            });
-            // The object's entry is Rust's shim, which tracks nothing itself.
-            members.extend(self.caller_members(
-                &declared,
-                method.method.caller,
-                CallerKind::Own,
-            )?);
-            members.push(declared);
+            })
+            .collect::<Vec<_>>();
+        for method in &shape.methods {
+            let signature = self.vtable_signature(method, shape.symbol, opened, Some(place))?;
+            let requirement = SwiftFunction {
+                name: object_method_name(trait_name, &method.name),
+                is_static: false,
+                generics: Vec::new(),
+                params: signature
+                    .params
+                    .into_iter()
+                    .enumerate()
+                    .map(|(index, ty)| param(&format!("param{index}"), ty))
+                    .collect(),
+                throws: Some(panic_type()),
+                output: signature.output,
+                requirements: Vec::new(),
+                body: None,
+            };
+            members.push(
+                if matches!(method.receiver, Receiver::Mutable | Receiver::Boxed) {
+                    Declaration::Mutating(requirement)
+                } else {
+                    Declaration::Function(requirement)
+                },
+            );
         }
-        // A default the trait's protocol has drops a value of its `Self` through its witness.
-        if self
-            .context
-            .index
-            .trait_item(shape.symbol)
-            .is_some_and(drops_self)
+        for formatted in &shape.formats {
+            members.push(Declaration::Function(format_requirement(*formatted)));
+        }
+        if shape
+            .supertraits
+            .iter()
+            .any(|supertrait| matches!(supertrait.inherited, Inherited::Any))
         {
-            members.push(self.associated_drop_function(VALUE, &dynamic, place)?);
+            members.push(Declaration::Function(any_requirement()));
         }
-        Some(Declaration::Witness {
-            name: WITNESS.to_owned(),
-            generics: Vec::new(),
-            conforms: vec![protocol],
+        members.push(Declaration::Function(drop_requirement()));
+        Some(Declaration::Protocol {
+            name,
+            primary_associated: shape
+                .associated
+                .iter()
+                .map(|associated| associated.name.clone())
+                .collect(),
+            conforms,
+            members,
+        })
+    }
+
+    fn object_conformer(
+        &self,
+        shape: &ObjectShape<'ir>,
+        holder: Holder,
+        opened: &[(AssociatedTypeId, Type)],
+        place: SpanId,
+    ) -> Option<Declaration> {
+        let mut witness_name = "ObjectImplWitness".to_owned();
+        while shape
+            .associated
+            .iter()
+            .any(|associated| associated.name == witness_name)
+        {
+            witness_name.insert_str(0, "Object");
+        }
+        let witness = SwiftType::named(&witness_name, &[]);
+        let value = witness_value(&witness);
+        let stored = match holder {
+            Holder::Boxed => Runtime::Box.ty(vec![value.clone()]),
+            Holder::Placed => Runtime::MutRef.ty(vec![value.clone()]),
+            Holder::Lent => value,
+        };
+        let mut members = vec![
+            Declaration::Stored {
+                name: VALUE_FIELD.to_owned(),
+                ty: stored.clone(),
+            },
+            Declaration::Stored {
+                name: GLUE.to_owned(),
+                ty: glue_type(),
+            },
+            Declaration::Initializer {
+                params: vec![param(VALUE_FIELD, stored), param(GLUE, glue_type())],
+                body: vec![
+                    Statement::Assign {
+                        target: Expression::SelfValue.member(VALUE_FIELD),
+                        value: Expression::name(VALUE_FIELD),
+                    },
+                    Statement::Assign {
+                        target: Expression::SelfValue.member(GLUE),
+                        value: Expression::name(GLUE),
+                    },
+                ],
+            },
+        ];
+        for associated in &shape.associated {
+            members.push(Declaration::TypeAlias {
+                name: associated.name.clone(),
+                ty: witness.clone().member(&associated.name, Vec::new()),
+            });
+        }
+        let conformer = Conformer {
+            holder,
+            witness: &witness,
+            opened,
+            place,
+        };
+        self.conformer_members(shape, &conformer, &mut BTreeSet::new(), &mut members)?;
+        members.push(Declaration::Function(drop_implementation()));
+        let (_, protocol_name) = self.object_protocol_name(shape.symbol, Some(place))?;
+        let name = match holder {
+            Holder::Boxed => "Boxed",
+            Holder::Placed => "Placed",
+            Holder::Lent => "Lent",
+        };
+        Some(Declaration::GenericStruct {
+            name: name.to_owned(),
+            generics: vec![Generic {
+                name: witness_name,
+                conforms: Some(self.witness_protocol(TraitId::User(shape.symbol), place)?),
+            }],
+            conforms: vec![SwiftType::named(&protocol_name, &[])],
             requirements: Vec::new(),
             members,
         })
     }
-}
 
-/// The object's `Display` or `Debug`: its `fmt` calls the one the object holds.
-fn format_witness(formatted: Formatted, object: &SwiftType) -> Declaration {
-    let fmt = SwiftFunction {
-        name: "fmt".to_owned(),
-        is_static: true,
-        generics: Vec::new(),
-        params: vec![
-            param("value", object.clone()),
-            param("formatter", Runtime::Formatter.ty(Vec::new())),
-        ],
-        throws: Some(panic_type()),
-        output: Runtime::FmtResult.ty(Vec::new()),
-        requirements: Vec::new(),
-        body: Some(vec![Statement::Return(Some(
-            Expression::name("value")
-                .member(&formatted.field())
-                .call(vec![Expression::name("formatter")])
-                .tried(),
-        ))]),
-    };
-    Declaration::Witness {
-        name: formatted.witness().to_owned(),
-        generics: Vec::new(),
-        conforms: vec![formatted.protocol().ty(Vec::new())],
-        requirements: Vec::new(),
-        members: vec![
-            Declaration::TypeAlias {
-                name: "Value".to_owned(),
-                ty: object.clone(),
-            },
-            Declaration::Function(fmt),
-        ],
+    /// The members `conformer` declares for the methods, formatting and supertraits of `shape`,
+    /// each once: a supertrait's method `seen` already holds is met by the one declared first.
+    fn conformer_members(
+        &self,
+        shape: &ObjectShape<'ir>,
+        conformer: &Conformer<'_>,
+        seen: &mut BTreeSet<String>,
+        members: &mut Vec<Declaration>,
+    ) -> Option<()> {
+        let Conformer {
+            holder,
+            witness,
+            place,
+            ..
+        } = *conformer;
+        let trait_name = self.symbol_name(shape.symbol)?;
+        for method in &shape.methods {
+            let name = object_method_name(&trait_name, &method.name);
+            if !seen.insert(name) {
+                continue;
+            }
+            members.push(Declaration::Function(self.conformer_method(
+                shape,
+                method,
+                conformer,
+                &trait_name,
+            )?));
+        }
+        for formatted in &shape.formats {
+            if !seen.insert(format_method_name(*formatted).to_owned()) {
+                continue;
+            }
+            let inherited = self.format_witness_type(shape.symbol, *formatted, witness, place)?;
+            members.push(Declaration::Function(format_implementation(
+                *formatted, holder, inherited,
+            )));
+        }
+        for supertrait in &shape.supertraits {
+            let inherited_witness = witness.clone().member(&supertrait.witness, Vec::new());
+            match supertrait.inherited {
+                Inherited::User(symbol) => {
+                    let inherited = self.object_shape_at(symbol, Some(place))?;
+                    let inherited_conformer = Conformer {
+                        holder,
+                        witness: &inherited_witness,
+                        opened: &[],
+                        place,
+                    };
+                    self.conformer_members(&inherited, &inherited_conformer, seen, members)?;
+                }
+                Inherited::Any if seen.insert("dynAny".to_owned()) => {
+                    members.push(Declaration::Function(any_implementation(
+                        holder,
+                        inherited_witness,
+                    )));
+                }
+                Inherited::Any => {}
+            }
+        }
+        Some(())
     }
-}
 
-/// The type of what drops the value a trait object was made of.
-fn glue_type() -> SwiftType {
-    SwiftType::Function {
-        params: Vec::new(),
-        throws: Some(Box::new(panic_type())),
-        output: Box::new(SwiftType::unit()),
+    fn format_witness_type(
+        &self,
+        symbol: SymbolId,
+        formatted: Formatted,
+        witness: &SwiftType,
+        place: SpanId,
+    ) -> Option<SwiftType> {
+        let trait_item = self.context.index.trait_item(symbol)?;
+        let position = trait_item
+            .generics
+            .bounds
+            .iter()
+            .position(|supertrait| supertrait.trait_id == formatted.trait_id());
+        let Some(position) = position else {
+            self.error(place, "rydshift: a supertrait its trait is not bound by");
+            return None;
+        };
+        Some(witness.clone().member(
+            &crate::witnesses::associated::bound_member(position),
+            Vec::new(),
+        ))
+    }
+
+    fn conformer_method(
+        &self,
+        shape: &ObjectShape<'ir>,
+        method: &ObjectMethod<'_>,
+        conformer: &Conformer<'_>,
+        trait_name: &str,
+    ) -> Option<SwiftFunction> {
+        let Conformer {
+            holder,
+            witness,
+            opened,
+            place,
+        } = *conformer;
+        let signature = self.vtable_signature(method, shape.symbol, opened, Some(place))?;
+        let mut params = Vec::new();
+        let mut arguments = Vec::new();
+        for (index, ty) in signature.params.into_iter().enumerate() {
+            let name = format!("param{index}");
+            params.push(param(&name, ty));
+            arguments.push(Expression::name(&name));
+        }
+        let receiver = receiver(holder, method.receiver, witness_value(witness));
+        let body = match receiver {
+            Some(receiver) => {
+                arguments.insert(0, receiver);
+                let called = match method.method.caller {
+                    RequirementCaller::ImplTracked => shim_name(&method.name),
+                    RequirementCaller::Own | RequirementCaller::Tracked => method.name.clone(),
+                };
+                vec![Statement::Return(Some(
+                    Expression::TypeName(witness.clone())
+                        .member(&called)
+                        .call(arguments)
+                        .tried(),
+                ))]
+            }
+            // Rust calls no method through an object that cannot hand it its receiver: one that
+            // takes it mutably through a shared object, or a box through one not made of a box.
+            None => vec![Statement::Expression(
+                Expression::path("Swift", &["fatalError"]).call(vec![Expression::Literal(
+                    Literal::String(
+                        "a method called through a trait object that cannot hand it its receiver"
+                            .to_owned(),
+                    ),
+                )]),
+            )],
+        };
+        Some(SwiftFunction {
+            name: object_method_name(trait_name, &method.name),
+            is_static: false,
+            generics: Vec::new(),
+            params,
+            throws: Some(panic_type()),
+            output: signature.output,
+            requirements: Vec::new(),
+            body: Some(body),
+        })
     }
 }

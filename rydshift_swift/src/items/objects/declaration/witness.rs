@@ -1,0 +1,198 @@
+//! The impl witness of a trait for its existential object.
+
+use rydshift_ir::call::TraitId;
+use rydshift_ir::generics::GenericParamId;
+use rydshift_ir::item::{CallerKind, RequirementCaller};
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::{TraitObject, Type};
+
+use super::{object_method_name, param};
+use crate::SwiftCodegen;
+use crate::body::locations::CALLER;
+use crate::drops::glues::{VALUE, drops_self};
+use crate::items::objects::WITNESS;
+use crate::items::objects::shape::{ObjectShape, Receiver, fixing};
+use crate::runtime::{Runtime, panic_type};
+use crate::swift::{
+    Declaration, Expression, Function as SwiftFunction, Generic, Relation, Requirement, Statement,
+    Type as SwiftType,
+};
+
+impl<'ir> SwiftCodegen<'ir> {
+    pub(super) fn object_witness_declaration(
+        &self,
+        shape: &ObjectShape<'ir>,
+        span: Option<SpanId>,
+    ) -> Option<Declaration> {
+        let Some(place) = span else {
+            self.error_unplaced("rydshift: a trait with no place in the source");
+            return None;
+        };
+        let protocol = self.witness_protocol(TraitId::User(shape.symbol), place)?;
+        let opened = (0_u32..)
+            .zip(&shape.associated)
+            .map(|(index, associated)| {
+                let parameter = GenericParamId {
+                    index,
+                    name: associated_generic(index),
+                    is_self: false,
+                };
+                (associated.id.clone(), Type::Parameter(parameter))
+            })
+            .collect::<Vec<_>>();
+        let object = self.object_type_of(shape.symbol, &opened, span)?;
+        let dynamic = Type::TraitObject(TraitObject {
+            trait_id: TraitId::User(shape.symbol),
+            associated: opened.clone(),
+        });
+        let trait_name = self.symbol_name(shape.symbol)?;
+        let mut members = vec![Declaration::TypeAlias {
+            name: VALUE.to_owned(),
+            ty: object,
+        }];
+        for (index, associated) in shape.associated.iter().enumerate() {
+            members.push(Declaration::TypeAlias {
+                name: associated.name.clone(),
+                ty: SwiftType::named(&associated_generic_usize(index), &[]),
+            });
+            if associated.needs_drop {
+                members.push(associated_drop_implementation(
+                    &associated.name,
+                    &associated_drop_generic(index),
+                ));
+            }
+        }
+        for method in &shape.methods {
+            let (receiver, held) = match method.receiver {
+                Receiver::Shared => (
+                    Type::Reference {
+                        mutable: false,
+                        pointee: Box::new(dynamic.clone()),
+                    },
+                    Expression::name("param0"),
+                ),
+                Receiver::Mutable => (
+                    Type::Reference {
+                        mutable: true,
+                        pointee: Box::new(dynamic.clone()),
+                    },
+                    Expression::name("param0").member("value"),
+                ),
+                Receiver::Boxed => (
+                    Type::Std(StdType::Box, vec![dynamic.clone()]),
+                    Expression::name("param0").member("value"),
+                ),
+            };
+            let mut params = vec![param("param0", self.swift_type(&receiver, span)?)];
+            let mut arguments = Vec::new();
+            for (position, ty) in method.method.params.iter().enumerate().skip(1) {
+                let name = format!("param{position}");
+                params.push(param(
+                    &name,
+                    self.swift_type(&fixing(ty, shape.symbol, &opened), span)?,
+                ));
+                arguments.push(Expression::Name(name));
+            }
+            if method.method.caller == RequirementCaller::Tracked {
+                params.push(param(CALLER, Runtime::Location.ty(Vec::new())));
+                arguments.push(Expression::name(CALLER));
+            }
+            let declared = Declaration::Function(SwiftFunction {
+                name: method.name.clone(),
+                is_static: true,
+                generics: Vec::new(),
+                params,
+                throws: Some(panic_type()),
+                output: self
+                    .swift_type(&fixing(&method.method.output, shape.symbol, &opened), span)?,
+                requirements: Vec::new(),
+                body: Some(vec![Statement::Return(Some(
+                    held.member(&object_method_name(&trait_name, &method.name))
+                        .call(arguments)
+                        .tried(),
+                ))]),
+            });
+            members.extend(self.caller_members(
+                &declared,
+                method.method.caller,
+                CallerKind::Own,
+            )?);
+            members.push(declared);
+        }
+        if self
+            .context
+            .index
+            .trait_item(shape.symbol)
+            .is_some_and(drops_self)
+        {
+            members.push(self.associated_drop_function(VALUE, &dynamic, place)?);
+        }
+        let (generics, requirements) = witness_generics(shape);
+        Some(Declaration::Witness {
+            name: WITNESS.to_owned(),
+            generics,
+            conforms: vec![protocol],
+            requirements,
+            members,
+        })
+    }
+}
+
+fn witness_generics(shape: &ObjectShape<'_>) -> (Vec<Generic>, Vec<Requirement>) {
+    let mut generics = shape
+        .associated
+        .iter()
+        .enumerate()
+        .map(|(index, _)| Generic {
+            name: associated_generic_usize(index),
+            conforms: None,
+        })
+        .collect::<Vec<_>>();
+    let mut requirements = Vec::new();
+    for (index, associated) in shape.associated.iter().enumerate() {
+        if associated.needs_drop {
+            let glue = associated_drop_generic(index);
+            generics.push(Generic {
+                name: glue.clone(),
+                conforms: Some(Runtime::DropGlue.ty(Vec::new())),
+            });
+            requirements.push(Requirement {
+                left: SwiftType::named(&glue, &[]).member(VALUE, Vec::new()),
+                relation: Relation::Same,
+                right: SwiftType::named(&associated_generic_usize(index), &[]),
+            });
+        }
+    }
+    (generics, requirements)
+}
+
+fn associated_generic(index: u32) -> String {
+    format!("ObjectAssociated{index}")
+}
+
+fn associated_generic_usize(index: usize) -> String {
+    format!("ObjectAssociated{index}")
+}
+
+fn associated_drop_generic(index: usize) -> String {
+    format!("ObjectAssociatedDrop{index}")
+}
+
+fn associated_drop_implementation(name: &str, glue: &str) -> Declaration {
+    Declaration::Function(SwiftFunction {
+        name: crate::witnesses::associated::associated_drop(name),
+        is_static: true,
+        generics: Vec::new(),
+        params: vec![param("param0", SwiftType::named(name, &[]))],
+        throws: Some(panic_type()),
+        output: SwiftType::unit(),
+        requirements: Vec::new(),
+        body: Some(vec![Statement::Expression(
+            Expression::TypeName(SwiftType::named(glue, &[]))
+                .member("drop")
+                .call(vec![Expression::name("param0")])
+                .tried(),
+        )]),
+    })
+}

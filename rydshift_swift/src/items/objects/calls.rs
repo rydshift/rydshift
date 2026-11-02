@@ -7,6 +7,7 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
 use rydshift_ir::types::{TraitObject, Type};
 
+use super::declaration::object_method_name;
 use super::made::{Pointer, pointer_of};
 use super::shape::Inherited;
 use crate::body::Lowering;
@@ -82,7 +83,17 @@ impl<'ir> Lowering<'ir, '_> {
                 self.caller_consumed |= caller.is_some();
             }
         }
-        Some(reached.member(&held.field()).call(values).tried())
+        let Some(trait_name) = self.module.symbol_name(called) else {
+            self.module
+                .error(span, "rydshift: a trait the symbol table does not name");
+            return None;
+        };
+        Some(
+            reached
+                .member(&object_method_name(&trait_name, &held.name))
+                .call(values)
+                .tried(),
+        )
     }
 
     /// The trait object `reference`, a call's receiver of `receiver`, refers to: a shared
@@ -170,7 +181,10 @@ impl<'ir> Lowering<'ir, '_> {
                     .error(span, "rydshift: a supertrait a trait object does not hold");
                 return None;
             };
-            reached = reached.member(&supertrait.field);
+            reached = match supertrait.inherited {
+                Inherited::User(_) => reached,
+                Inherited::Any => reached.member("dynAny").call(Vec::new()),
+            };
             current = match supertrait.inherited {
                 Inherited::User(inherited) => Some(inherited),
                 Inherited::Any => None,
