@@ -173,9 +173,15 @@ extension Panics {
         catchUnwind(Threads.consumed(body))
     }
 
-    /// `panic::resume_unwind`: unwinds with `payload`, which the hook already reported.
+    /// `panic::resume_unwind`: unwinds with `payload`, which the hook already reported. Where
+    /// the program aborts on a panic, it aborts where it is, and runs no hook.
     public static func resumeUnwind(_ payload: Box<DynAny>) throws(Panic) -> Never {
-        throw carrying(payload.value, at: payload.value.panicLocation)
+        switch strategy {
+        case .unwind:
+            throw carrying(payload.value, at: payload.value.panicLocation)
+        case .abort, .immediateAbort:
+            Io.abort()
+        }
     }
 
     /// `panic::panic_any`: panics with `payload`, which the hook reports.
