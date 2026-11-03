@@ -54,7 +54,8 @@ conformance runner holds each panic's header to Rust's.
 - **A check of the standard library's that the IR writes in the program.** Where the resolver
   writes a std impl's operation as the program's own, its check reports where Rust's does
   (`CallerLocation::Std`): `NonZero`'s negation is the integer's, which overflows at the site of
-  `NonZero`'s impl for that width. `NonZero`'s division of an unsigned integer cannot panic, so
+  `NonZero`'s impl for that width, also through a reference, and through a bound in Swift by the
+  runtime's `NonZeroNeg`, which ignores the location it is handed. `NonZero`'s division of an unsigned integer cannot panic, so
   it is its own function (`NonZeroFunction::Quotient`, `Remainder`), and no checked operator.
 - **A site inside the standard library.** Some panics are raised in std code that is not
   `#[track_caller]`: overflow in `Sum` and `pow`, capacity overflow, a sort's order violation, a

@@ -19,6 +19,7 @@ use super::super::runtime::integer::IntMethod;
 use super::super::runtime::ordering::TraitRecordMember;
 use super::super::types::is_bigint;
 use crate::decisions::IntegerHolding;
+use crate::untranslated::Untranslated;
 
 /// What the runtime's `TryFromIntError` namespace makes an error with.
 #[derive(Clone, Copy)]
@@ -125,6 +126,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     "rydshift: a function of `NonZero` without its integer",
                 ),
             },
+            NonZeroFunction::FromStrRadix(_) => {
+                self.reject_untranslated(Untranslated::NonZeroFromStrRadix, span)
+            }
         }
     }
 

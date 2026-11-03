@@ -37,6 +37,9 @@ pub enum NonZeroFunction {
     Ilog2(IntType),
     /// `NonZero::ilog10` of the same.
     Ilog10(IntType),
+    /// `NonZero::from_str_radix` of the integer it names: the integer's, which panics where the
+    /// integer's does on a radix outside two to 36, then `ParseIntError(Zero)` of a zero.
+    FromStrRadix(IntType),
 }
 
 /// The path of `NonZero`, which names a method of an impl of one integer's alone with that
@@ -97,6 +100,7 @@ pub(super) fn parse(path: &str) -> Option<NumFunction> {
         "div_ceil" => return Some(NumFunction::NonZero(NonZeroFunction::DivCeil(int))),
         "ilog2" => return Some(NumFunction::NonZero(NonZeroFunction::Ilog2(int))),
         "ilog10" => return Some(NumFunction::NonZero(NonZeroFunction::Ilog10(int))),
+        "from_str_radix" => return Some(NumFunction::NonZero(NonZeroFunction::FromStrRadix(int))),
         _ => {}
     }
     let method = NumMethod::parse(name).filter(|method| INTEGER_METHODS.contains(method))?;
@@ -141,6 +145,12 @@ mod tests {
                 IntType::Usize
             )))
         );
+        assert_eq!(
+            NumFunction::parse("core::num::nonzero::NonZero<u8>::from_str_radix"),
+            Some(NumFunction::NonZero(NonZeroFunction::FromStrRadix(
+                IntType::U8
+            )))
+        );
     }
 
     #[test]
@@ -170,13 +180,9 @@ mod tests {
 
     #[test]
     fn rejects_what_is_not_the_integers() {
-        // `new_unchecked` is unsafe, and `from_str_radix` refuses a zero the integer's takes.
+        // `new_unchecked` is unsafe.
         assert_eq!(
             NumFunction::parse("core::num::nonzero::NonZero::new_unchecked"),
-            None
-        );
-        assert_eq!(
-            NumFunction::parse("core::num::nonzero::NonZero<u8>::from_str_radix"),
             None
         );
     }

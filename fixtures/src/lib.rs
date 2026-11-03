@@ -207,6 +207,7 @@ pub mod drop_trait_objects;
 pub mod iterator_default_drops;
 pub mod locations;
 pub mod non_zero;
+pub mod non_zero_operators;
 pub mod std_cells;
 pub mod std_formatters;
 pub mod std_numerics;

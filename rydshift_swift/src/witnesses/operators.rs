@@ -204,6 +204,9 @@ impl SwiftCodegen<'_> {
                 );
             }
             Type::Int(int) => return self.integer_witness(operation, *int, other, &name, span),
+            Type::Std(StdType::NonZero, held) => {
+                return self.non_zero_witness(operation, held, other, &name, span);
+            }
             Type::Float(float) if operation.of_floats() => {
                 runtime_type(Runtime::Floating, vec![types::float(*float)])
             }
@@ -279,6 +282,40 @@ impl SwiftCodegen<'_> {
             Vec::new()
         };
         Some(runtime_type(Runtime::Integer, vec![types::integer(int)]).member(&named, arguments))
+    }
+
+    /// The witness of a `NonZero`'s impl of `operation`, named `name`, which a `NonZero` holding
+    /// `held` meets as the integer it holds: `|` and `|=` are the integer's, never zero of what
+    /// is not, and `-` the runtime's, which checks at the line of `NonZero`'s impl for the width,
+    /// as that impl tracks no caller, or the integer's wrapping negation where nothing checks.
+    fn non_zero_witness(
+        &self,
+        operation: Operation,
+        held: &[Type],
+        other: Option<&Type>,
+        name: &str,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let Some(Type::Int(int)) = held.first() else {
+            self.error(span, "rydshift: a `NonZero` without the integer it holds");
+            return None;
+        };
+        if operation.binary() == Some(BinaryOp::BitOr) {
+            return self.integer_witness(operation, *int, other, name, span);
+        }
+        if operation == Operation::Unary(UnaryOp::Neg) && int.is_signed() {
+            if !self.witness_checks(span)? {
+                return self.integer_witness(operation, *int, other, name, span);
+            }
+            return Some(
+                runtime_type(Runtime::Integer, vec![types::integer(*int)])
+                    .member("NonZeroNeg", Vec::new()),
+            );
+        }
+        self.unsupported(
+            Some(span),
+            &format!("the standard library's `{name}` of this type"),
+        )
     }
 
     /// Whether an integer's operator handed on as a witness checks for overflow: as the crate

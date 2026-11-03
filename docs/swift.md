@@ -256,7 +256,9 @@ A numeric type's method is the member of the runtime's `Integer<T>` or `Floating
 name is in camel case (`calls/numbers.rs`), and a float's math that Rust asks the C library for
 is asked of the platform's, through the runtime's `RustFloat` (`num/float/Libm.swift`). A
 `NonZero` is the integer it holds, in both back ends, and its methods the integer's
-(`rydshift_ir`'s `std_item/non_zero.rs`, `calls/non_zero.rs`).
+(`rydshift_ir`'s `std_item/non_zero.rs`, `calls/non_zero.rs`). Through a bound, its `|` and `|=`
+are the integer's witnesses, and its `-` the runtime's `Integer<T>.NonZeroNeg`, which checks at
+the line of `NonZero`'s impl, as that impl tracks no caller.
 A span or a point of time is a value of the runtime's (`RustDuration`, `Instant`, `SystemTime`),
 made by its statics and asked by its methods (`calls/time.rs`), and an operator of one is its
 witness's (`witnesses/operators.rs`), a compound assignment what the operator gives, as Rust's

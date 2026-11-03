@@ -1,8 +1,9 @@
 //! `num::NonZero`'s own functions. A `NonZero` is the integer it holds, so `get` gives the value
 //! as it is, and so does what the standard library makes of an integer it proves is not zero;
 //! `new` and `TryFrom` give it where it is not zero and what Rust's give of a zero otherwise:
-//! `None`, and `TryFromIntError(Zero)`. `midpoint` and `div_ceil` are the runtime's, and an
-//! unsigned integer divided by a `NonZero` is Swift's own division, which never traps there.
+//! `None`, and `TryFromIntError(Zero)`. `midpoint`, `div_ceil` and `from_str_radix` are the
+//! runtime's, and an unsigned integer divided by a `NonZero` is Swift's own division, which
+//! never traps there.
 
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::non_zero::NonZeroFunction;
@@ -34,7 +35,7 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let (member, int) = match function {
+        let (member, int, panics) = match function {
             // The integer itself, which cannot panic: a caller's location Rust's `Into` tracks is
             // handed to nothing.
             NonZeroFunction::Get | NonZeroFunction::Proven => {
@@ -49,17 +50,18 @@ impl<'ir> Lowering<'ir, '_> {
             NonZeroFunction::TryFrom => {
                 return self.checked_non_zero(Checked::TryFrom, arguments, output, span, out);
             }
-            NonZeroFunction::Midpoint(int) => ("nonZeroMidpoint", int),
-            NonZeroFunction::DivCeil(int) => ("nonZeroDivCeil", int),
-            NonZeroFunction::Ilog2(int) => ("nonZeroIlog2", int),
-            NonZeroFunction::Ilog10(int) => ("nonZeroIlog10", int),
+            NonZeroFunction::Midpoint(int) => ("nonZeroMidpoint", int, false),
+            NonZeroFunction::DivCeil(int) => ("nonZeroDivCeil", int, false),
+            NonZeroFunction::Ilog2(int) => ("nonZeroIlog2", int, false),
+            NonZeroFunction::Ilog10(int) => ("nonZeroIlog10", int, false),
+            // A radix outside two to 36 panics where the integer's parse checks it.
+            NonZeroFunction::FromStrRadix(int) => ("nonZeroFromStrRadix", int, true),
         };
         let values = self.operands(arguments.iter(), out)?;
-        Some(
-            SwiftExpression::TypeName(Runtime::Integer.ty(vec![integer(int)]))
-                .member(member)
-                .call(values),
-        )
+        let called = SwiftExpression::TypeName(Runtime::Integer.ty(vec![integer(int)]))
+            .member(member)
+            .call(values);
+        Some(if panics { called.tried() } else { called })
     }
 
     /// `lhs operator rhs` of an unsigned integer and the integer of a `NonZero`, `arguments`: Swift's

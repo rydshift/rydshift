@@ -6,9 +6,11 @@
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{GenericArgsRef, Ty, TyKind};
 use rustc_span::Span;
+use rydshift_ir::body::{Block, Statement};
 use rydshift_ir::call::{Call, CallItem, StdTraitMethodName};
 use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
 use rydshift_ir::operator::{BinaryOp, UnaryOp};
+use rydshift_ir::pattern::{BindingRead, Pattern};
 use rydshift_ir::std_item::non_zero::{NonZeroFunction, held_integer};
 use rydshift_ir::std_item::num::NumFunction;
 use rydshift_ir::std_item::ops::OpsFunction;
@@ -39,8 +41,9 @@ pub(super) enum NonZeroOperation {
     /// `lhs / rhs` or `lhs % rhs` of an unsigned integer by a `NonZero` of it: the integers',
     /// which never divides by zero.
     Divided(BinaryOp),
-    /// `-value` of a signed `NonZero`: a `NonZero` of the integer's negation, which overflows as
-    /// the integer's does in the crate the call is compiled in.
+    /// `-value` of a signed `NonZero`, or of a reference to one, which negates what it refers to:
+    /// a `NonZero` of the integer's negation, which overflows as the integer's does in the crate
+    /// the call is compiled in.
     Negated,
     /// `place |= rhs` of a `NonZero`, or `place /= rhs` or `place %= rhs` of an unsigned integer
     /// by a `NonZero`: the integers' compound assignment.
@@ -123,6 +126,18 @@ fn as_integer(value: Expression) -> Expression {
             kind: non_zero_function(NonZeroFunction::Get, vec![value]),
         },
         None => value,
+    }
+}
+
+/// What `value` refers to where it is a reference, and `value` itself otherwise.
+fn referred(value: Expression) -> Expression {
+    match &value.ty {
+        Type::Reference { pointee, .. } => Expression {
+            span: value.span,
+            ty: (**pointee).clone(),
+            kind: ExpressionKind::Deref(Box::new(value)),
+        },
+        _ => value,
     }
 }
 
@@ -236,8 +251,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             return (unsigned && divides).then_some(NonZeroOperation::Assigned(op));
         }
         if let OpsFunction::Unary(UnaryOp::Neg) = function {
+            let negated = match receiver.kind() {
+                TyKind::Ref(_, referent, _) => *referent,
+                _ => receiver,
+            };
             return self
-                .non_zero_integer(receiver)
+                .non_zero_integer(negated)
                 .filter(|held| matches!(held.kind(), TyKind::Int(_)))
                 .map(|_| NonZeroOperation::Negated);
         }
@@ -310,7 +329,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     ty: integer,
                     kind: ExpressionKind::Unary {
                         op: UnaryOp::Neg,
-                        operand: Box::new(as_integer(value)),
+                        operand: Box::new(as_integer(referred(value))),
                         caller: Some(CallerLocation::Std(StdPanicSite::Library(overflow))),
                     },
                 };
@@ -320,7 +339,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 let ExpressionKind::Borrow {
                     mutable: true,
                     place,
-                } = target.kind
+                } = &target.kind
                 else {
                     // Rust reborrows the place it assigns, so the target is always a borrow of it.
                     self.resolver.error(
@@ -329,23 +348,42 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     );
                     return self.unsupported_value(site);
                 };
-                if !settled(&place) {
-                    return self.unsupported_call(
-                        site,
-                        "a compound assignment by an operator of `NonZero` to a place computed by a call or an index",
-                    );
-                }
+                // Rust evaluates the place of an operator's compound assignment before its
+                // operand, and a primitive's after, so a place evaluating more than a local's
+                // parts is borrowed first and assigned through the borrow.
+                let (borrowed, place) = if settled(place) {
+                    (None, (**place).clone())
+                } else {
+                    let local = self.declare(None, "assigned", target.ty.clone(), false, site.span);
+                    let referred = Expression {
+                        span: at,
+                        ty: place.ty.clone(),
+                        kind: ExpressionKind::Deref(Box::new(Expression {
+                            span: at,
+                            ty: target.ty.clone(),
+                            kind: ExpressionKind::Local(local),
+                        })),
+                    };
+                    let borrow = Statement::Let {
+                        pattern: Pattern::Binding {
+                            local,
+                            read: BindingRead::Move,
+                        },
+                        initializer: Some(Box::new(target)),
+                        otherwise: None,
+                    };
+                    (Some(borrow), referred)
+                };
                 // The place a `NonZero` is is its integer's, which the integers' operator writes.
-                let integer = held_integer(&place.ty).cloned();
-                let place = match integer {
+                let place = match held_integer(&place.ty).cloned() {
                     Some(integer) => Expression {
                         ty: integer,
-                        ..*place
+                        ..place
                     },
-                    None => *place,
+                    None => place,
                 };
                 // A division assigns the quotient Rust's impl computes unchecked.
-                match division(op, &place.ty) {
+                let assigned = match division(op, &place.ty) {
                     Some(function) => {
                         let divided = Expression {
                             span: at,
@@ -366,6 +404,17 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         value: Box::new(as_integer(value)),
                         caller: None,
                     },
+                };
+                match borrowed {
+                    Some(borrow) => ExpressionKind::Block(Block {
+                        statements: vec![borrow],
+                        tail: Some(Box::new(Expression {
+                            kind: assigned,
+                            ty: output.clone(),
+                            span: at,
+                        })),
+                    }),
+                    None => assigned,
                 }
             }
             (

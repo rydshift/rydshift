@@ -1,4 +1,5 @@
-//! What of the standard library's threads, waits and unwinding TypeScript does not translate.
+//! What of the standard library TypeScript does not translate: threads, waits, unwinding, and
+//! `NonZero::from_str_radix`.
 //! The runtime has one thread, so some of it would be exact there, but only a thread's own
 //! statics are generated: each other call is rejected where it is, and each type where an item
 //! declares it.
@@ -29,6 +30,7 @@ pub(crate) enum Untranslated {
     PanicHooks,
     IoErrors,
     AssertUnwindSafe,
+    NonZeroFromStrRadix,
 }
 
 impl Untranslated {
@@ -44,6 +46,7 @@ impl Untranslated {
             Self::PanicHooks => "panic hooks",
             Self::IoErrors => "`io::Error`",
             Self::AssertUnwindSafe => "`AssertUnwindSafe`",
+            Self::NonZeroFromStrRadix => "`NonZero::from_str_radix`",
         }
     }
 

@@ -90,6 +90,19 @@ enum IntegerPanicLocations {
     }
 
     @usableFromInline
+    static func nonZeroNeg<Value>(_ type: Value.Type) -> Location {
+        switch type {
+        case is Swift.Int8.Type: StdLocations.current.library.nonZeroNegI8Overflow
+        case is Swift.Int16.Type: StdLocations.current.library.nonZeroNegI16Overflow
+        case is Swift.Int32.Type: StdLocations.current.library.nonZeroNegI32Overflow
+        case is Swift.Int64.Type: StdLocations.current.library.nonZeroNegI64Overflow
+        case is Swift.Int128.Type: StdLocations.current.library.nonZeroNegI128Overflow
+        case is Swift.Int.Type: StdLocations.current.library.nonZeroNegIsizeOverflow
+        default: unsupported(type)
+        }
+    }
+
+    @usableFromInline
     static func nextPowerOfTwo<Value>(_ type: Value.Type) -> Location {
         switch type {
         case is Swift.UInt8.Type: StdLocations.current.library.integerNextPowerOfTwoU8Overflow

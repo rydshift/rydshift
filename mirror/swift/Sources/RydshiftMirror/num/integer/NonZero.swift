@@ -36,6 +36,18 @@ extension Integer {
         }
     }
 
+    /// `NonZero::from_str_radix`: the integer's, whose errors and radix panic come first, then
+    /// a zero it reads refused as `Zero`.
+    @inlinable
+    public static func nonZeroFromStrRadix(_ text: Str, _ radix: UInt32) throws(Panic)
+        -> RustResult<T, ParseIntError>
+    {
+        switch try fromStrRadix(text, radix) {
+        case .ok(let value) where value == 0: .err(ParseIntError(.zero))
+        case let parsed: parsed
+        }
+    }
+
     /// `NonZero::try_from` of the integer: the value where it is not zero, and
     /// `TryFromIntError(Zero)` where it is.
     @inlinable
@@ -53,6 +65,18 @@ extension Integer {
 
         public static func fromStr(_ text: Str) throws(Panic) -> RustResult<T, ParseIntError> {
             Integer<T>.nonZeroFromStr(text)
+        }
+    }
+
+    /// `Neg` of a `NonZero` of a signed integer: the integer's negation, checked at the line of
+    /// `NonZero`'s impl for the width, which tracks no caller and so ignores the one handed.
+    public enum NonZeroNeg: NegWitness {
+        public typealias Value = T
+        public typealias Output = T
+
+        @inlinable
+        public static func neg(_ value: T, at location: Location) throws(Panic) -> T {
+            try Integer<T>.neg(value, at: IntegerPanicLocations.nonZeroNeg(T.self))
         }
     }
 
