@@ -38,6 +38,17 @@ fn count_down(value: &mut i32, steps: u32) {
     count_down(&mut *value, steps - 1);
 }
 
+fn alias_parameter(value: &mut i32) {
+    let alias = &mut *value;
+    *alias += 3;
+}
+
+fn memory_parameter(value: &mut i32) -> (i32, i32) {
+    let replaced = std::mem::replace(value, 101);
+    let taken = std::mem::take(value);
+    (replaced, taken)
+}
+
 fn first_of<T: Copy>(values: &mut [T]) -> T {
     values[0]
 }
@@ -107,6 +118,41 @@ pub fn main() {
     let mut counter = 10;
     count_down(&mut counter, 4);
     println!("counted down to {counter}");
+
+    let field_alias = &mut holder.pair.left;
+    *field_alias += 10;
+    let element_alias = &mut holder.values[2];
+    *element_alias += 20;
+    let box_alias = &mut *holder.boxed;
+    *box_alias += 30;
+    alias_parameter(&mut counter);
+    println!(
+        "aliases {} {} {} {}",
+        holder.pair.left, holder.values[2], holder.boxed, counter
+    );
+
+    let mut retained = 40;
+    let retained_alias = &mut retained;
+    *retained_alias += 1;
+    let stored = retained_alias;
+    *stored += 1;
+    println!("retained {retained}");
+
+    std::mem::swap(&mut holder.pair.left, &mut holder.pair.right);
+    let old_element = std::mem::replace(&mut holder.values[0], 77);
+    let taken_box = std::mem::take(&mut *holder.boxed);
+    let mut place_parameter = 90;
+    let old_parameter = std::mem::replace(&mut place_parameter, 91);
+    let parameter_results = memory_parameter(&mut place_parameter);
+    println!(
+        "memory {} {} {} {} {} {}",
+        holder.pair.left,
+        holder.pair.right,
+        old_element,
+        holder.values[0],
+        taken_box,
+        old_parameter + place_parameter + parameter_results.0 + parameter_results.1
+    );
 
     println!("first {}", first_of(&mut holder.values));
 

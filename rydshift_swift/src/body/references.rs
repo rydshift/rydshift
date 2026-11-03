@@ -8,7 +8,7 @@
 use rydshift_ir::body::MoveSite;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::symbol::{LocalId, SpanId};
+use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::Lowering;
@@ -58,6 +58,9 @@ impl<'ir> Lowering<'ir, '_> {
         if let ExpressionKind::Deref(inner) = &place.kind
             && reference(&inner.ty).is_some_and(|(mutable, _)| mutable)
         {
+            if let Some(place) = self.inout_reference(inner, span) {
+                return Some(place);
+            }
             return self.value(inner, out);
         }
         if changed_in_place(&place.ty) {
@@ -133,8 +136,8 @@ impl<'ir> Lowering<'ir, '_> {
             // What a mutable slice refers to is read as a shared borrow of its elements.
             Some((true, Type::Slice(_))) => Some(self.value(inner, out)?.member("shared")),
             Some((true, pointee)) if changed_in_place(pointee) => self.value(inner, out),
-            Some((true, _)) => match self.inout_parameter(inner) {
-                Some(local) => Some(self.local_read(self.local(local, span)?)),
+            Some((true, _)) => match self.inout_reference(inner, span) {
+                Some(place) => Some(place),
                 None => Some(self.value(inner, out)?.member("value")),
             },
             None if self.boxed_function(&inner.ty) => self
@@ -195,14 +198,17 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// The parameter declared the `inout` place itself that `inner` names, through any copy of it.
-    fn inout_parameter(&self, inner: &Expression) -> Option<LocalId> {
+    fn inout_reference(&self, inner: &Expression, span: SpanId) -> Option<SwiftExpression> {
         if let ExpressionKind::Copy { operand, .. } = &inner.kind {
-            return self.inout_parameter(operand);
+            return self.inout_reference(operand, span);
         }
-        if let ExpressionKind::Local(local) = inner.kind
-            && self.inout_place(local)
-        {
-            return Some(local);
+        if let ExpressionKind::Local(local) = inner.kind {
+            if let Some(place) = self.inout_alias(local) {
+                return Some(place);
+            }
+            if self.inout_place(local) {
+                return self.local(local, span).map(|name| self.local_read(name));
+            }
         }
         None
     }
@@ -219,8 +225,8 @@ impl<'ir> Lowering<'ir, '_> {
             Some((true, Type::Slice(_))) => self.referent(inner, out),
             // A parameter declared the `inout` place is the place, which nothing rebinds.
             Some((true, pointee)) if !changed_in_place(pointee) => {
-                match self.inout_parameter(inner) {
-                    Some(local) => Some(self.local_read(self.local(local, span)?)),
+                match self.inout_reference(inner, span) {
+                    Some(place) => Some(place),
                     None => Some(self.referent(inner, out)?.member("value")),
                 }
             }

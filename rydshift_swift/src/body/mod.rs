@@ -88,6 +88,8 @@ pub(crate) struct Lowering<'ir, 'module> {
     place_only: BTreeSet<LocalId>,
     /// The parameters declared `inout` of the place they refer to, which the body names whole.
     inout_places: BTreeSet<LocalId>,
+    /// Local mutable references represented by the Swift place they alias.
+    inout_aliases: BTreeMap<LocalId, SwiftExpression>,
     /// The constants the lowering binds itself, which nothing after them can change.
     held: BTreeSet<String>,
     targets: BTreeMap<TargetId, Target>,
@@ -135,6 +137,7 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             locals: BTreeMap::new(),
             place_only: lending::clean_parameters(module, body),
             inout_places: BTreeSet::new(),
+            inout_aliases: BTreeMap::new(),
             held: BTreeSet::new(),
             targets: BTreeMap::new(),
             drops: Vec::new(),
@@ -166,6 +169,14 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
     /// Whether `local` is a parameter declared the Swift `inout` place itself.
     pub(crate) fn inout_place(&self, local: LocalId) -> bool {
         self.inout_places.contains(&local)
+    }
+
+    pub(crate) fn declare_inout_alias(&mut self, local: LocalId, place: SwiftExpression) {
+        self.inout_aliases.insert(local, place);
+    }
+
+    pub(crate) fn inout_alias(&self, local: LocalId) -> Option<SwiftExpression> {
+        self.inout_aliases.get(&local).cloned()
     }
 
     pub(crate) fn set_machine_scope(&mut self, scope: MachineScope) {

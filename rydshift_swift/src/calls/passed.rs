@@ -19,6 +19,9 @@ pub(crate) struct PassedArguments {
 /// it is named where the call is made, after the arguments before it: a local, a field of one, or
 /// what a local reference refers to.
 fn settled_place(expression: &Expression) -> bool {
+    if let ExpressionKind::Scope { value, .. } = &expression.kind {
+        return settled_place(value);
+    }
     if let ExpressionKind::Borrow {
         mutable: true,
         place,
@@ -48,6 +51,9 @@ fn settled_root(place: &Expression) -> bool {
 /// The local at the root of a settled borrowed place. Two accesses rooted here may be dynamically
 /// exclusive in Swift even though Rust proved their projected places disjoint.
 fn local_root(expression: &Expression) -> Option<LocalId> {
+    if let ExpressionKind::Scope { value, .. } = &expression.kind {
+        return local_root(value);
+    }
     let ExpressionKind::Borrow {
         mutable: true,
         place,
@@ -246,8 +252,19 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        if let ExpressionKind::Scope { value, .. } = &argument.kind {
+            return self.named_place(value, span, out);
+        }
         let ExpressionKind::Borrow { place, .. } = &argument.kind else {
             // A local reference handed on: the place it reaches.
+            if let ExpressionKind::Local(local) = argument.kind {
+                if let Some(place) = self.inout_alias(local) {
+                    return Some(place);
+                }
+                if self.inout_place(local) {
+                    return Some(self.local_read(self.local(local, span)?));
+                }
+            }
             return Some(self.value(argument, out)?.member("value"));
         };
         let place = without_copy(place);

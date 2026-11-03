@@ -1,6 +1,6 @@
 //! `std::mem`: a value forgotten or dropped where the call is, and places replaced and swapped
-//! through mutable references. A `&mut` of a value is its `MutRef`, whose `value` is the place;
-//! one of an object of the runtime's is the object, whose contents are what is replaced.
+//! through Swift `inout`. A mutable reference to an object of the runtime's is the object,
+//! whose contents are what is replaced.
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
@@ -16,6 +16,7 @@ use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
 
 /// What a place is replaced with: the value given, or the default of its type.
+#[derive(Clone, Copy)]
 enum Replacement<'ir> {
     Given,
     Default(&'ir Call),
@@ -23,7 +24,7 @@ enum Replacement<'ir> {
 
 /// What a mutable reference refers to, and whether the reference is the object itself.
 enum Referred<'ir> {
-    /// A `MutRef`, whose `value` is the place.
+    /// A Swift place handed to the runtime `inout`.
     Place(&'ir Type),
     /// A vector, a string or a box, which replaces and swaps its own contents.
     Object,
@@ -69,32 +70,30 @@ impl<'ir> Lowering<'ir, '_> {
                         .error(span, "rydshift: a swap without its places");
                     return None;
                 };
-                let referred = self.referred(&target.ty, span)?;
-                let mut values = self.operands(arguments.iter(), out)?.into_iter();
-                let (Some(first), Some(second)) = (values.next(), values.next()) else {
-                    self.module
-                        .error(span, "rydshift: a swap without its places");
-                    return None;
-                };
-                match referred {
+                match self.referred(&target.ty, span)? {
+                    // Each place is handed to the runtime's swap `inout`.
+                    Referred::Place(_) => {
+                        let passed = self.passed_arguments(&[true, true], arguments, span, out)?;
+                        let called = Runtime::Memory
+                            .value()
+                            .member("swap")
+                            .call(passed.values.clone());
+                        if passed.deferred.is_empty() {
+                            out.push(Statement::Expression(called));
+                        } else {
+                            self.finish_passed(passed, called, &Type::Unit, span, out)?;
+                        }
+                    }
                     Referred::Object => {
+                        let mut values = self.operands(arguments.iter(), out)?.into_iter();
+                        let (Some(first), Some(second)) = (values.next(), values.next()) else {
+                            self.module
+                                .error(span, "rydshift: a swap without its places");
+                            return None;
+                        };
                         out.push(Statement::Expression(
                             first.member("swap").call_labelled("with", second),
                         ));
-                    }
-                    Referred::Place(pointee) => {
-                        let first = self.spill(first, out);
-                        let second = self.spill(second, out);
-                        let held =
-                            self.spill_typed(first.clone().member("value"), pointee, span, out)?;
-                        out.push(Statement::Assign {
-                            target: first.member("value"),
-                            value: second.clone().member("value"),
-                        });
-                        out.push(Statement::Assign {
-                            target: second.member("value"),
-                            value: held,
-                        });
                     }
                 }
                 Some(unit)
@@ -126,46 +125,60 @@ impl<'ir> Lowering<'ir, '_> {
                 .error(span, "rydshift: a replacement without its place");
             return None;
         };
-        let referred = self.referred(&target.ty, span)?;
-        let mut values = self.operands(arguments.iter(), out)?.into_iter();
-        let Some(place) = values.next() else {
-            self.module
-                .error(span, "rydshift: a replacement without its place");
-            return None;
-        };
-        let replacement = match replacement {
-            Replacement::Given => {
-                let Some(given) = values.next() else {
-                    self.module
-                        .error(span, "rydshift: a replacement without what replaces");
-                    return None;
-                };
-                given
-            }
-            Replacement::Default(call) => {
-                let Some(proof) = call.proofs.first() else {
-                    self.module
-                        .error(span, "rydshift: `take` without the `Default` it makes");
-                    return None;
-                };
-                self.witness(proof, span)?
-                    .member("default")
-                    .call(Vec::new())
-                    .tried()
-            }
-        };
-        Some(match referred {
-            Referred::Object => place.member("replace").call_labelled("with", replacement),
+        match self.referred(&target.ty, span)? {
+            // The place is handed to the runtime `inout`, and what replaces it after: given, or
+            // made by the witness of `Default`, which may panic.
             Referred::Place(pointee) => {
-                let place = self.spill(place, out);
-                let old = self.spill_typed(place.clone().member("value"), pointee, span, out)?;
-                out.push(Statement::Assign {
-                    target: place.member("value"),
-                    value: replacement,
-                });
-                old
+                let passed = self.passed_arguments(&[true, false], arguments, span, out)?;
+                let mut values = passed.values.clone();
+                let called = match replacement {
+                    Replacement::Given => Runtime::Memory.value().member("replace").call(values),
+                    Replacement::Default(call) => {
+                        let Some(proof) = call.proofs.first() else {
+                            self.module
+                                .error(span, "rydshift: `take` without the `Default` it makes");
+                            return None;
+                        };
+                        values.push(SwiftExpression::Metatype(
+                            self.module.witness_type(proof, span)?,
+                        ));
+                        Runtime::Memory.value().member("take").call(values).tried()
+                    }
+                };
+                self.finish_passed(passed, called, pointee, span, out)
             }
-        })
+            // A vector, a string or a box replaces its own contents.
+            Referred::Object => {
+                let mut values = self.operands(arguments.iter(), out)?.into_iter();
+                let Some(place) = values.next() else {
+                    self.module
+                        .error(span, "rydshift: a replacement without its place");
+                    return None;
+                };
+                let replacement = match replacement {
+                    Replacement::Given => {
+                        let Some(given) = values.next() else {
+                            self.module
+                                .error(span, "rydshift: a replacement without what replaces");
+                            return None;
+                        };
+                        given
+                    }
+                    Replacement::Default(call) => {
+                        let Some(proof) = call.proofs.first() else {
+                            self.module
+                                .error(span, "rydshift: `take` without the `Default` it makes");
+                            return None;
+                        };
+                        self.witness(proof, span)?
+                            .member("default")
+                            .call(Vec::new())
+                            .tried()
+                    }
+                };
+                Some(place.member("replace").call_labelled("with", replacement))
+            }
+        }
     }
 
     /// What the mutable reference `ty` refers to, where `std::mem` can replace it.

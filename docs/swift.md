@@ -36,7 +36,10 @@ and every impl, so a protocol and its witnesses agree. A body that uses the para
 `*p`, or hands `&mut *p` straight to another `inout`, names the place itself
 (`body/lending.rs`); one that captures it in a closure or an async body, keeps it, or borrows a
 part of it out makes a `MutRef` over a copy, which a `defer` writes back as the function ends,
-unwinding included. Slices, objects of the runtime's and type parameters stay references. Where
+unwinding included. A local `let r = &mut place` likewise names `place` directly while every use
+of `r` is through `*r` or forwarded immediately to another `inout`; storing, returning or otherwise
+using the reference keeps it a `MutRef`. `mem::swap`, `replace` and `take` hand such value places
+to the runtime as Swift `inout`. Slices, objects of the runtime's and type parameters stay references. Where
 two arguments of one call are places of one root Swift checks dynamically, each after the first
 goes through a temporary written back in a `do { defer }`, so their accesses do not overlap. A
 trait is a protocol whose `Value` is its `Self` and whose methods are static requirements taking the receiver first: the crate's own (`items/traits.rs`, its

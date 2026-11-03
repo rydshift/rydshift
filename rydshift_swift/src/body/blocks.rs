@@ -296,6 +296,17 @@ impl<'ir> Lowering<'ir, '_> {
                     .unsupported(Some(span), "a binding by mutable reference");
             }
         }
+        if self.place_only.contains(local)
+            && let Some(initializer) = initializer
+            && let ExpressionKind::Borrow {
+                mutable: true,
+                place,
+            } = &initializer.kind
+        {
+            let target = self.place(place, out)?;
+            self.declare_inout_alias(*local, target);
+            return Some(Vec::new());
+        }
         let value = match initializer {
             Some(initializer) => Some(self.value(initializer, out)?),
             None => None,

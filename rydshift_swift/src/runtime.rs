@@ -90,6 +90,7 @@ pub(crate) enum Runtime {
     MutRef,
     MutableReference,
     MutSlice,
+    Memory,
     Mutex,
     MutexGuard,
     OnMainActor,

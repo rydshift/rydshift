@@ -90,6 +90,7 @@ impl Runtime {
             Runtime::ZipIter => "ZipIter",
             Runtime::Live => "Live",
             Runtime::MutRef => "MutRef",
+            Runtime::Memory => "Memory",
             Runtime::MutableReference => "MutableReference",
             Runtime::Referred => "Referred",
             Runtime::SharedReference => "SharedReference",
