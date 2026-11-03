@@ -42,6 +42,12 @@ fn deferred_in(statements: &[Statement], names: &mut BTreeSet<String>) {
                 deferred_in(then, names);
                 deferred_in(otherwise.as_deref().unwrap_or_default(), names);
             }
+            Statement::Switch { cases, default, .. } => {
+                for (_, body) in cases {
+                    deferred_in(body, names);
+                }
+                deferred_in(default, names);
+            }
             Statement::IfAvailable {
                 then, otherwise, ..
             } => {
@@ -129,6 +135,18 @@ fn statement_of(statement: Statement, names: &BTreeSet<String>) -> Statement {
             condition: read(condition),
             then: statements_of(then, names),
             otherwise: otherwise.map(|otherwise| statements_of(otherwise, names)),
+        },
+        Statement::Switch {
+            value,
+            cases,
+            default,
+        } => Statement::Switch {
+            value: read(value),
+            cases: cases
+                .into_iter()
+                .map(|(literal, body)| (literal, statements_of(body, names)))
+                .collect(),
+            default: statements_of(default, names),
         },
         Statement::IfAvailable {
             platform,

@@ -1,46 +1,84 @@
 //! An async body as Swift steps it. The body lowers to statements as any body does, with a
-//! `Suspend` where it yields; each is split off into the step the next poll runs, a closure that
-//! goes on with what follows the suspension. What follows a construct that holds a suspension is a
-//! local function each of its ways out calls; a loop that holds one runs its iterations without
+//! `Suspend` where it yields; each is split off into a private method the next poll runs, selected
+//! by the generated `Future` subclass's numeric state. A local live across methods is a stored
+//! optional field. What follows a construct that holds a suspension is a private method each of
+//! its ways out calls; a loop that holds one runs its iterations without
 //! recursing; a `do` that holds one runs its body and its catch as functions, which every step
 //! inside it enters again, so a panic there unwinds through the scopes it would have. The body's
-//! locals are the closures' captures, read and written where they are.
+//! locals are the machine's fields, read and written where they are.
 
 mod deferred;
 mod frames;
 mod jumps;
+pub(super) mod lifted;
+
+use std::cell::{Cell, RefCell};
 
 use rydshift_ir::symbol::SpanId;
 
 use super::Lowering;
 use super::suspend::poll_location;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::panic_type;
 use crate::swift::{Catch, Expression, Function, Param, Statement, Type};
 
-/// What an async body's steps are typed by: the variable that holds the next step, and what a
-/// step ends as (`StepEnd<T>`).
 pub(crate) struct Machine {
-    pub(crate) step: String,
     pub(crate) ended: Type,
-    /// The body's, where what cannot be split is reported.
     pub(crate) span: SpanId,
-    /// The variable a `#[track_caller]` body reads its caller's location from, which each
-    /// resumption sets to the location its poll was handed.
     pub(crate) caller: Option<String>,
+    pub(crate) state_name: String,
+    /// The machine's field of the resumption of the poll that runs the step, which `step` sets.
+    pub(crate) resumed: String,
+    state: Cell<u32>,
+    steps: RefCell<Vec<Function>>,
 }
 
-/// What ends a part of the body that runs to its end.
+impl Machine {
+    pub(crate) fn new(
+        ended: Type,
+        span: SpanId,
+        caller: Option<String>,
+        state_name: String,
+        resumed: String,
+    ) -> Self {
+        Machine {
+            ended,
+            span,
+            caller,
+            state_name,
+            resumed,
+            state: Cell::new(0),
+            steps: RefCell::new(Vec::new()),
+        }
+    }
+
+    fn add_step(&self, body: Vec<Statement>) -> u32 {
+        let state = self.state.get().saturating_add(1);
+        self.state.set(state);
+        self.steps.borrow_mut().push(Function {
+            name: format!("resume_{state}"),
+            is_static: false,
+            generics: Vec::new(),
+            params: Vec::new(),
+            throws: Some(panic_type()),
+            output: self.ended.clone(),
+            requirements: Vec::new(),
+            body: Some(body),
+        });
+        state
+    }
+
+    pub(crate) fn take_steps(&self) -> Vec<Function> {
+        self.steps.take()
+    }
+}
+
 #[derive(Clone)]
 enum Tail {
-    /// What follows it, a local function.
     Call(String),
-    /// The end of a `do`'s body, which what follows the `do` goes on from.
     Fell,
-    /// The end of an iteration of a loop, which runs the loop again.
     Again,
 }
 
-/// A construct that holds a suspension, which the step after the suspension enters again.
 #[derive(Clone)]
 enum Frame {
     /// A loop: `run` runs its iterations, and `after` follows it.
@@ -57,7 +95,6 @@ enum Frame {
     },
 }
 
-/// Whether any of `statements` suspends.
 pub(crate) fn suspends_in(statements: &[Statement]) -> bool {
     statements.iter().any(suspends)
 }
@@ -70,6 +107,9 @@ fn suspends(statement: &Statement) -> bool {
         Statement::If {
             then, otherwise, ..
         } => any(then) || otherwise.as_deref().is_some_and(any),
+        Statement::Switch { cases, default, .. } => {
+            cases.iter().any(|(_, body)| any(body)) || any(default)
+        }
         Statement::IfAvailable {
             then, otherwise, ..
         } => any(then) || any(otherwise),
@@ -120,6 +160,7 @@ fn leaves(statements: &[Statement]) -> bool {
             Statement::If {
                 otherwise: None, ..
             }
+            | Statement::Switch { .. }
             | Statement::Do { label: Some(_), .. }
             | Statement::Let { .. }
             | Statement::Var { .. }
@@ -262,7 +303,7 @@ impl Lowering<'_, '_> {
             Statement::Suspend { into } => {
                 let mut resumed = vec![Statement::Assign {
                     target: Expression::name(&into),
-                    value: Expression::name("resumed")
+                    value: Expression::name(&machine.resumed)
                         .member("polled")
                         .call(Vec::new())
                         .tried(),
@@ -270,18 +311,20 @@ impl Lowering<'_, '_> {
                 if let Some(caller) = &machine.caller {
                     resumed.push(Statement::Assign {
                         target: Expression::name(caller),
-                        value: poll_location(),
+                        value: poll_location(&machine.resumed),
                     });
                 }
                 resumed.extend(self.resumable(rest, machine, tail, frames)?);
                 let body = self.entered(resumed, frames, machine);
+                let state = machine.add_step(body);
                 out.push(Statement::Assign {
-                    target: Expression::name(&machine.step),
-                    value: Expression::Closure {
-                        params: vec![("resumed".to_owned(), Runtime::Resumption.ty(Vec::new()))],
-                        throws: Some(panic_type()),
-                        output: machine.ended.clone(),
-                        body,
+                    target: Expression::SelfValue.member(&machine.state_name),
+                    value: Expression::Typed {
+                        literal: crate::swift::Literal::Integer {
+                            magnitude: u128::from(state),
+                            negative: false,
+                        },
+                        ty: Type::named("Swift", &["UInt32"]),
                     },
                 });
                 out.push(Statement::Return(Some(end(machine, "pending", None))));
@@ -396,6 +439,7 @@ impl Lowering<'_, '_> {
                 out.extend(self.handled(&part, &frame, machine));
             }
             Statement::Let { .. }
+            | Statement::Switch { .. }
             | Statement::Var { .. }
             | Statement::Expression(_)
             | Statement::Assign { .. }

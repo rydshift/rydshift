@@ -232,17 +232,21 @@ drops what it takes (`ops/RangeView.swift`). An adapter Rust's `Clone` clones th
 keeps a closure its clone makes again as its `Owning`, so its clone makes the closure again too. A function of the crate's taken as a value is
 the function, a method of a trait the member of the witness its proof selects
 (`calls/functions.rs`), and a constructor a closure that builds the variant (`body/adts.rs`). Every function and closure throws a `Panic`, and integer arithmetic that Rust checks is the runtime's `Integer<T>`.
-An async block or `async fn` is the runtime's `Future.stepping` of its body (`body/suspend.rs`),
-which drops what the block took once the body ends; the body lowers as any does, with a
-`Suspend` where it yields, and is split there into steps (`body/resume/`): each suspension
-stores the closure the next poll runs, what follows a construct that holds one is a local
-function, a loop that holds one runs its iterations without recursing, and a `do` that holds one
+An async block or `async fn` is a generated final subclass of the runtime's `Future`
+(`body/suspend.rs`), with its captures, the flags of what it owns and its saved locals as
+fields, and an overridden `step` that saves the poll's resumption in a field of its own and
+switches on its numeric state. A body of the main actor's runs its steps there: its methods are
+the main actor's, and `step` reaches them through the runtime's `OnMainActor`. The body lowers as any does, with a `Suspend` where it yields,
+and is split there into private methods (`body/resume/`): a suspension records the method the
+next poll runs, what follows a construct that holds one is another private method, a loop that
+holds one runs its iterations without recursing, and a `do` that holds one
 runs its body and its catch as functions every step inside it enters again, so the drop of a
 suspended future (`Panic.droppedFuture`) unwinds through the scopes it stopped in, their
-`catch` handing on a destructor's panic (`Panics.unwound`). The body's locals are the closures'
-captures, and one declared before it is given a value an optional every read unwraps
-(`resume/deferred.rs`), as Swift refuses to capture one not yet given a value. A future of the
-crate's is polled through its `FutureWitness` (`calls/futures.rs`), and a `dyn Future` is the
+`catch` handing on a destructor's panic (`Panics.unwound`). A local one method binds and another
+reads is an optional field every read unwraps, or a `Place` where a closure names it, so both
+reach one place (`resume/lifted.rs`). Its every read is renamed to the field, which is exact only
+where one binding has that name, so a saved name bound twice is an internal error. A future of the
+crate's is polled in place through its `FutureWitness` (`calls/futures.rs`), and a `dyn Future` is the
 runtime's future of what it gives, a box of the crate's future coerced to one boxed again around
 the runtime's `Future.polling` of it (`body/coercions.rs`).
 A numeric type's method is the member of the runtime's `Integer<T>` or `Floating<T>` that Rust's

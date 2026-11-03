@@ -184,6 +184,8 @@ impl Runtime {
             Runtime::PartialOrdWitness => "PartialOrdWitness",
             Runtime::Peekable => "Peekable",
             Runtime::Piece => "Piece",
+            Runtime::Place => "Place",
+            Runtime::OnMainActor => "OnMainActor",
             Runtime::Placeholder => "Placeholder",
             Runtime::Primitive => "Primitive",
             Runtime::RandomState => "RandomState",

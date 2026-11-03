@@ -65,7 +65,7 @@ impl<'ir> Lowering<'ir, '_> {
             let replaced = self.fresh("replaced");
             out.push(Statement::Let {
                 name: replaced.clone(),
-                ty: None,
+                ty: Some(self.ty(&target.ty, span)?),
                 value: Some(object.member("replace").call_labelled("with", value)),
             });
             out.extend(self.module.drop_value(

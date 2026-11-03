@@ -307,6 +307,23 @@ impl Printer {
                 self.members(members);
                 self.line("}");
             }
+            Declaration::FinalClass {
+                name,
+                generics,
+                superclass,
+                requirements,
+                members,
+            } => {
+                self.line(&format!(
+                    "{isolated}public final class {}{}: {}{} {{",
+                    identifier(name),
+                    generic_params_text(generics),
+                    type_text(superclass),
+                    requirements_text(requirements)
+                ));
+                self.members(members);
+                self.line("}");
+            }
             Declaration::Deinit(body) => {
                 self.line("isolated deinit {");
                 self.block(body);
@@ -317,6 +334,16 @@ impl Printer {
                 self.line(&format!("public init({}) {{", params.join(", ")));
                 self.block(body);
                 self.line("}");
+            }
+            Declaration::OverridingInitializer { params, body } => {
+                let params: Vec<String> = params.iter().map(param_text).collect();
+                self.line(&format!("public override init({}) {{", params.join(", ")));
+                self.block(body);
+                self.line("}");
+            }
+            Declaration::Override(function) => self.function_of(function, "public override "),
+            Declaration::Private(function) => {
+                self.function_of(function, &format!("{isolated}private "));
             }
         }
     }

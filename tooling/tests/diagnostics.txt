@@ -62,6 +62,9 @@ internal: rydshift: a channel without the type of its messages
 internal: rydshift: a panic location names no source file
 internal: rydshift: a panic without its caller location
 internal: rydshift: an async body that is no coroutine
+internal: rydshift: an async body keeps `{local}` across a suspension with no Swift type to save it as
+internal: rydshift: a flag of what an async body owns with no value
+internal: rydshift: an async body keeps `{local}` across a suspension, and binds that name more than once
 internal: rydshift: a poll without the location it hands what it polls
 internal: rydshift: a receiver's iterator without the type of its messages
 internal: rydshift: an atomic without the value it holds

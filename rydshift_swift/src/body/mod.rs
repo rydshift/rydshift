@@ -41,6 +41,15 @@ use rydshift_ir::types::Type;
 use crate::SwiftCodegen;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
+use crate::swift::{Generic, Param, Requirement};
+
+/// The generic and value context a generated async machine receives from its maker.
+#[derive(Clone)]
+pub(crate) struct MachineScope {
+    pub(crate) generics: Vec<Generic>,
+    pub(crate) requirements: Vec<Requirement>,
+    pub(crate) inputs: Vec<Param>,
+}
 use crate::types::changed_in_place;
 
 /// Where a lowered expression's value goes.
@@ -113,6 +122,7 @@ pub(crate) struct Lowering<'ir, 'module> {
     /// The name of the location the code being lowered was handed: the function's, or that of
     /// the `#[track_caller]` closure it is the body of.
     pub(crate) caller: String,
+    machine_scope: Option<MachineScope>,
 }
 
 impl<'ir, 'module> Lowering<'ir, 'module> {
@@ -139,6 +149,7 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             alternatives: BTreeMap::new(),
             caller_consumed: false,
             caller: locations::CALLER.to_owned(),
+            machine_scope: None,
         }
     }
 
@@ -155,6 +166,10 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
     /// Whether `local` is a parameter declared the Swift `inout` place itself.
     pub(crate) fn inout_place(&self, local: LocalId) -> bool {
         self.inout_places.contains(&local)
+    }
+
+    pub(crate) fn set_machine_scope(&mut self, scope: MachineScope) {
+        self.machine_scope = Some(scope);
     }
 
     /// What a scope's `catch` runs, `cleanup` the destructors it runs while `panic` unwinds

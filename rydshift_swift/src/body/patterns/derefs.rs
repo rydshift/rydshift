@@ -70,7 +70,7 @@ impl<'ir> Lowering<'ir, '_> {
         derefed.push(if inner.reads() {
             Statement::Let {
                 name,
-                ty: None,
+                ty: Some(self.ty(&deref.call.ty, span)?),
                 value: Some(given),
             }
         } else {

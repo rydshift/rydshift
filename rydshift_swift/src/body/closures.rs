@@ -34,19 +34,31 @@ impl SwiftCodegen<'_> {
     }
 }
 
+/// What holds the values a closure or an async block takes.
+#[derive(Clone, Copy)]
+pub(super) enum Holder {
+    /// A closure, which shares the variable each is copied into with the code that makes it.
+    Closure,
+    /// An async block's machine, which is handed each copy and holds it in a field of its own.
+    Machine,
+}
+
 /// What a closure or an async block takes by value: each capture's local and the variable its
 /// copy is, and those with glue it owns.
 #[derive(Default)]
 pub(super) struct Taken<'ir> {
-    copies: Vec<(LocalId, String)>,
-    owned: Vec<Owned<'ir>>,
+    pub(super) copies: Vec<(LocalId, String, SwiftType)>,
+    pub(super) owned: Vec<Owned<'ir>>,
     /// The flag of each part of what it owns that moves out on its own in its body.
     part_flags: Vec<PartFlag>,
+    /// The declaration of each flag, which the code that makes a closure declares around it and
+    /// an async body's machine holds as a field of its own.
+    pub(super) flags: Vec<Statement>,
 }
 
 /// A value with glue a closure took: its local, its variable, the flag that says the closure still
 /// holds it, and its type.
-struct Owned<'ir> {
+pub(super) struct Owned<'ir> {
     local: LocalId,
     name: String,
     flag: String,
@@ -77,7 +89,8 @@ impl<'ir> Lowering<'ir, '_> {
                 .error(span, "rydshift: a closure of a type that is no function's");
             return None;
         };
-        let taken = self.take(captures, span, out)?;
+        let mut taken = self.take(captures, Holder::Closure, span, out)?;
+        out.append(&mut taken.flags);
         let tracked = caller.tracks();
         let lowered = self.inside(&taken, false, |lowering| {
             lowering.closure_body(params, body, output, tracked, span)
@@ -104,23 +117,25 @@ impl<'ir> Lowering<'ir, '_> {
     pub(super) fn take(
         &mut self,
         captures: &'ir [Capture],
+        holder: Holder,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<Taken<'ir>> {
         let mut taken = Taken::default();
         for capture in captures {
             let value = self.value(&capture.value, out)?;
-            self.hold(capture, value, span, out, &mut taken)?;
+            self.hold(capture, value, holder, span, out, &mut taken)?;
         }
         Some(taken)
     }
 
     /// Holds `value`, what `capture` takes, in a variable of its own, which the body reads
     /// through the local, with a flag where it has glue that says the closure still holds it.
-    fn hold(
+    pub(super) fn hold(
         &mut self,
         capture: &'ir Capture,
         value: SwiftExpression,
+        holder: Holder,
         span: SpanId,
         out: &mut Vec<Statement>,
         taken: &mut Taken<'ir>,
@@ -131,8 +146,13 @@ impl<'ir> Lowering<'ir, '_> {
             .local(capture.local)
             .map_or_else(|| "captured".to_owned(), |declared| declared.name.clone());
         let name = self.fresh(&wanted);
-        taken.copies.push((capture.local, name.clone()));
-        out.push(if self.copy_variable(capture.local) {
+        taken.copies.push((capture.local, name.clone(), ty.clone()));
+        // A copy the body changes is a variable a closure shares; a machine is handed it.
+        let shared = match holder {
+            Holder::Closure => self.copy_variable(capture.local),
+            Holder::Machine => false,
+        };
+        out.push(if shared {
             Statement::Var {
                 name: name.clone(),
                 ty: Some(ty),
@@ -150,10 +170,10 @@ impl<'ir> Lowering<'ir, '_> {
                 capture.local,
                 &capture.value.ty,
                 span,
-                out,
+                &mut taken.flags,
             )?);
             let flag = self.fresh(&format!("owned_{name}"));
-            out.push(Statement::Var {
+            taken.flags.push(Statement::Var {
                 name: flag.clone(),
                 ty: Some(SwiftType::named("Swift", &["Bool"])),
                 value: Some(SwiftExpression::Literal(Literal::Bool(true))),
@@ -180,7 +200,7 @@ impl<'ir> Lowering<'ir, '_> {
         let previous: Vec<(LocalId, Option<String>)> = taken
             .copies
             .iter()
-            .map(|(local, name)| (*local, self.rename(*local, name.clone())))
+            .map(|(local, name, _)| (*local, self.rename(*local, name.clone())))
             .collect();
         let drops = std::mem::take(&mut self.drops);
         let temporaries = std::mem::take(&mut self.temporaries);
@@ -236,7 +256,11 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// The drop of each value of `taken` the closure still holds, in the order it took them.
-    fn owned_drops(&self, taken: &Taken<'ir>, span: SpanId) -> Option<Vec<Vec<Statement>>> {
+    pub(super) fn owned_drops(
+        &self,
+        taken: &Taken<'ir>,
+        span: SpanId,
+    ) -> Option<Vec<Vec<Statement>>> {
         let mut dropped = Vec::new();
         for owned in &taken.owned {
             let glue = self.local_drop(

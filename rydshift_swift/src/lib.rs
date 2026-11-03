@@ -187,6 +187,8 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// The modules the file names beside the runtime: frameworks, and what stands between
     /// them and the runtime.
     pub(crate) imports: RefCell<BTreeSet<String>>,
+    /// Async state-machine declarations made while lowering functions of this module.
+    pub(crate) machines: RefCell<Vec<Declaration>>,
 }
 
 impl<'ir> SwiftCodegen<'ir> {
@@ -208,6 +210,7 @@ impl<'ir> SwiftCodegen<'ir> {
             layouts: RefCell::new(layouts::LayoutScope::None),
             type_names: RefCell::new(Vec::new()),
             imports: RefCell::new(BTreeSet::new()),
+            machines: RefCell::new(Vec::new()),
         }
     }
 
@@ -233,6 +236,7 @@ impl<'ir> SwiftCodegen<'ir> {
         members.extend(self.isolated_glues());
         members.extend(self.const_value_declarations());
         members.extend(self.type_name_declarations());
+        members.extend(self.machines.take());
         let namespace = paths::namespace(self.module);
         let declaration = match namespace.split_last() {
             Some((name, [])) => {

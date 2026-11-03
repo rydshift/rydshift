@@ -1,24 +1,33 @@
-//! An async block, and an `async fn`'s body: the runtime's future of it, stepped by the steps the
-//! body is split into at each suspension, the first of which the first poll runs; and `yield`, the
-//! suspension, which gives the context the poll after it hands the body.
+//! An async block, and an `async fn`'s body: a subclass of the runtime's future, whose state
+//! selects the private method split at each suspension; and `yield`, which gives the context the
+//! poll after it hands the body.
+
+mod step;
 
 use rydshift_ir::expression::{ClosureKind, Expression, ExpressionKind};
-use rydshift_ir::item::Param;
+use rydshift_ir::item::Param as IrParam;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use self::step::{Runs, StepNames, drop_machine, machine_step};
+use super::closures::Holder;
 use super::locations::CALLER;
-use super::resume::{Machine, suspends_in};
+use super::resume::lifted::Unsaved;
+use super::resume::{Machine, lifted, suspends_in};
 use super::{Dest, Lowering};
+use crate::drops::drop_each;
+use crate::paths;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::{
-    Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
+    Declaration, Expression as SwiftExpression, Function, Literal, Param, Statement,
+    Type as SwiftType,
 };
 
-/// The location the poll that resumed the body was handed.
-pub(super) fn poll_location() -> SwiftExpression {
-    SwiftExpression::name("resumed")
+/// The location the poll that resumed the body was handed, read from `resumed`, the machine's
+/// field of that poll's resumption.
+pub(super) fn poll_location(resumed: &str) -> SwiftExpression {
+    SwiftExpression::name(resumed)
         .member("caller")
         .call(Vec::new())
         .tried()
@@ -60,18 +69,22 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        let taken = self.take(captures, span, out)?;
+        let mut taken = self.take(captures, Holder::Machine, span, out)?;
+        // The flags of what the body owns are the machine's, which it is made with.
+        let flags = std::mem::take(&mut taken.flags);
         let ended = Runtime::StepEnd.ty(vec![self.ty(output, span)?]);
-        let step = self.fresh("step");
         // A `#[track_caller]` body reads the location of the poll that resumed it, which each
         // step sets.
         let located = caller.tracks().then(|| self.fresh(CALLER));
-        let machine = Machine {
-            step: step.clone(),
-            ended: ended.clone(),
+        let state_name = self.fresh("state");
+        let resumed = self.fresh("resumed");
+        let machine = Machine::new(
+            ended.clone(),
             span,
-            caller: located.clone(),
-        };
+            located.clone(),
+            state_name.clone(),
+            resumed.clone(),
+        );
         let outer = located
             .clone()
             .map(|name| std::mem::replace(&mut self.caller, name));
@@ -82,55 +95,203 @@ impl<'ir> Lowering<'ir, '_> {
             self.caller = outer;
         }
         let started = started?;
-        let step_type = SwiftType::Function {
-            params: vec![Runtime::Resumption.ty(Vec::new())],
-            throws: Some(Box::new(panic_type())),
-            output: Box::new(ended.clone()),
+        let scope = self
+            .machine_scope
+            .clone()
+            .unwrap_or_else(|| super::MachineScope {
+                generics: Vec::new(),
+                requirements: Vec::new(),
+                inputs: Vec::new(),
+            });
+        let mut inputs: Vec<Param> = scope
+            .inputs
+            .into_iter()
+            .filter(|param| !param.inout)
+            .collect();
+        inputs.extend(taken.copies.iter().map(|(_, name, ty)| Param {
+            label: None,
+            name: name.clone(),
+            ty: ty.clone(),
+            inout: false,
+        }));
+        let machine_name = self.fresh(&format!("Future_{}", self.item.index));
+        let initial = Function {
+            name: "resume_0".to_owned(),
+            is_static: false,
+            generics: Vec::new(),
+            params: Vec::new(),
+            throws: Some(panic_type()),
+            output: ended.clone(),
+            requirements: Vec::new(),
+            body: Some(started),
         };
-        // The step is read by the closure it is first set to, as it sets the next.
-        out.push(Statement::Var {
-            name: step.clone(),
-            ty: Some(SwiftType::Named {
-                path: vec!["Swift".to_owned(), "Optional".to_owned()],
-                arguments: vec![step_type],
-            }),
-            value: Some(SwiftExpression::Literal(Literal::Nil)),
-        });
-        out.push(Statement::Assign {
-            target: SwiftExpression::name(&step),
-            value: SwiftExpression::Closure {
-                params: vec![("resumed".to_owned(), Runtime::Resumption.ty(Vec::new()))],
-                throws: Some(panic_type()),
-                output: ended.clone(),
-                body: started,
+        let mut functions = vec![initial];
+        functions.extend(machine.take_steps());
+        let states = functions.len();
+        let cleanup = drop_each(self.owned_drops(&taken, span)?);
+        let output_type = self.ty(output, span)?;
+        functions.push(drop_machine(cleanup));
+        // The resumption each step reads is the machine's, which `step` sets for the poll, and
+        // so is each flag of what the body owns, which the machine is made with.
+        let mut provided = vec![Param {
+            label: None,
+            name: resumed.clone(),
+            ty: Runtime::Resumption.ty(Vec::new()),
+            inout: false,
+        }];
+        let mut flag_values = Vec::new();
+        for flag in flags {
+            let Statement::Var {
+                name,
+                ty: Some(ty),
+                value: Some(value),
+            } = flag
+            else {
+                self.module.error(
+                    span,
+                    "rydshift: a flag of what an async body owns with no value",
+                );
+                return None;
+            };
+            provided.push(Param {
+                label: None,
+                name: name.clone(),
+                ty,
+                inout: false,
+            });
+            flag_values.push((name, value));
+        }
+        let lifted = match lifted::body(functions, &inputs, &provided) {
+            Ok(lifted) => lifted,
+            Err(Unsaved::Untyped(local)) => {
+                self.module.error(
+                    span,
+                    format!(
+                        "rydshift: an async body keeps `{local}` across a suspension with no Swift type to save it as"
+                    ),
+                );
+                return None;
+            }
+            Err(Unsaved::Ambiguous(local)) => {
+                self.module.error(
+                    span,
+                    format!(
+                        "rydshift: an async body keeps `{local}` across a suspension, and binds that name more than once"
+                    ),
+                );
+                return None;
+            }
+        };
+        let runs = if self.module.on_main_actor.get() {
+            Runs::MainActor
+        } else {
+            Runs::AnyThread
+        };
+        let step = machine_step(
+            &StepNames {
+                states,
+                state: state_name.clone(),
+                resumed,
+                resumption: self.fresh("resumption"),
+                ended: self.fresh("ended"),
+                panic: self.fresh("panic"),
+                value: self.fresh("value"),
+                machine: self.fresh("machine"),
+                class: machine_name.clone(),
+            },
+            output_type.clone(),
+            ended,
+            runs,
+        );
+        let mut members = vec![Declaration::Stored {
+            name: state_name.clone(),
+            ty: SwiftType::named("Swift", &["UInt32"]),
+        }];
+        members.extend(lifted.fields);
+        let mut initialized = Vec::new();
+        for input in &inputs {
+            if lifted.lifted.contains(&input.name) {
+                initialized.push(Statement::Assign {
+                    target: SwiftExpression::SelfValue.member(&input.name),
+                    value: if lifted.placed.contains(&input.name) {
+                        SwiftExpression::TypeName(Runtime::Place.ty(Vec::new()))
+                            .call(vec![SwiftExpression::name(&input.name)])
+                    } else {
+                        SwiftExpression::name(&input.name)
+                    },
+                });
+            }
+        }
+        // Every other field starts empty, and each flag as what owns it.
+        for name in &lifted.lifted {
+            if inputs.iter().any(|input| input.name == *name) {
+                continue;
+            }
+            // A flag a closure of the body names is held in its place.
+            let value = match flag_values.iter().find(|(flag, _)| flag == name) {
+                Some((_, value)) if lifted.placed.contains(name) => {
+                    SwiftExpression::TypeName(Runtime::Place.ty(Vec::new()))
+                        .call(vec![value.clone()])
+                }
+                Some((_, value)) => value.clone(),
+                None => SwiftExpression::Literal(Literal::Nil),
+            };
+            initialized.push(Statement::Assign {
+                target: SwiftExpression::SelfValue.member(name),
+                value,
+            });
+        }
+        initialized.push(Statement::Assign {
+            target: SwiftExpression::SelfValue.member(&state_name),
+            value: SwiftExpression::Typed {
+                literal: Literal::Integer {
+                    magnitude: 0,
+                    negative: false,
+                },
+                ty: SwiftType::named("Swift", &["UInt32"]),
             },
         });
-        let future = Runtime::Future.ty(vec![self.ty(output, span)?]);
+        initialized.push(Statement::Expression(SwiftExpression::SuperInit));
+        // A machine made with nothing has the parameters of its base class's own initializer.
+        members.push(if inputs.is_empty() {
+            Declaration::OverridingInitializer {
+                params: Vec::new(),
+                body: initialized,
+            }
+        } else {
+            Declaration::Initializer {
+                params: inputs.clone(),
+                body: initialized,
+            }
+        });
+        // A body of the main actor's runs its steps there, which `step`, its base class's, reaches
+        // through `OnMainActor`.
+        for function in lifted.functions {
+            let private = Declaration::Private(function);
+            members.push(match runs {
+                Runs::MainActor => Declaration::MainActor(Box::new(private)),
+                Runs::AnyThread => private,
+            });
+        }
+        members.push(Declaration::Override(step));
+        let declaration = Declaration::FinalClass {
+            name: machine_name.clone(),
+            generics: scope.generics,
+            superclass: Runtime::Future.ty(vec![output_type]),
+            requirements: scope.requirements,
+            members,
+        };
+        self.module.machines.borrow_mut().push(declaration);
+        let mut path = paths::namespace(self.module.module);
+        path.push(machine_name);
+        let constructor = SwiftExpression::qualified(&path)?;
         Some(
-            SwiftExpression::TypeName(future)
-                .member("stepping")
-                .call_with(vec![
-                    Argument {
-                        label: Some("owned".to_owned()),
-                        value: self.owned_drop(&taken, span)?,
-                    },
-                    Argument {
-                        label: None,
-                        value: SwiftExpression::Closure {
-                            params: vec![(
-                                "resumed".to_owned(),
-                                Runtime::Resumption.ty(Vec::new()),
-                            )],
-                            throws: Some(panic_type()),
-                            output: ended,
-                            body: vec![Statement::Return(Some(
-                                SwiftExpression::Forced(Box::new(SwiftExpression::name(&step)))
-                                    .call(vec![SwiftExpression::name("resumed")])
-                                    .tried(),
-                            ))],
-                        },
-                    },
-                ]),
+            constructor.call(
+                inputs
+                    .into_iter()
+                    .map(|param| SwiftExpression::name(&param.name))
+                    .collect(),
+            ),
         )
     }
 
@@ -138,7 +299,7 @@ impl<'ir> Lowering<'ir, '_> {
     /// body's parameter, then the body, split at each suspension.
     fn async_body(
         &mut self,
-        context: &'ir Param,
+        context: &'ir IrParam,
         body: &'ir Expression,
         machine: &Machine,
     ) -> Option<Vec<Statement>> {
@@ -149,7 +310,7 @@ impl<'ir> Lowering<'ir, '_> {
         let _ = self.owning(owned, machine.span, &mut lowered, |lowering, inner| {
             lowering.lower_into(body, &Dest::Return, inner)
         });
-        let polled = SwiftExpression::name("resumed")
+        let polled = SwiftExpression::name(&machine.resumed)
             .member("polled")
             .call(Vec::new())
             .tried();
@@ -171,7 +332,7 @@ impl<'ir> Lowering<'ir, '_> {
         if let Some(caller) = &machine.caller {
             let name = caller.clone();
             let ty = Some(Runtime::Location.ty(Vec::new()));
-            let value = Some(poll_location());
+            let value = Some(poll_location(&machine.resumed));
             statements.push(if suspends_in(&lowered) {
                 Statement::Var { name, ty, value }
             } else {

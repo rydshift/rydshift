@@ -42,6 +42,18 @@ impl Lowering<'_, '_> {
                 then: inner(self, then, kept),
                 otherwise: otherwise.map(|otherwise| inner(self, otherwise, kept)),
             },
+            Statement::Switch {
+                value,
+                cases,
+                default,
+            } => Statement::Switch {
+                value,
+                cases: cases
+                    .into_iter()
+                    .map(|(literal, body)| (literal, inner(self, body, kept)))
+                    .collect(),
+                default: inner(self, default, kept),
+            },
             Statement::IfAvailable {
                 platform,
                 version,

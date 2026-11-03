@@ -75,6 +75,13 @@ pub enum Declaration {
         params: Vec<Param>,
         body: Vec<Statement>,
     },
+    /// An initializer that overrides its superclass's of the same parameters.
+    OverridingInitializer {
+        params: Vec<Param>,
+        body: Vec<Statement>,
+    },
+    Override(Function),
+    Private(Function),
     /// A static property of a namespace, made of `value` the first time it is read, and read and
     /// written by any thread: Rust holds a static to `Sync` and a `static mut` to `unsafe`.
     Static {
@@ -107,6 +114,14 @@ pub enum Declaration {
         name: String,
         superclass: Type,
         conforms: Vec<Type>,
+        members: Vec<Declaration>,
+    },
+    /// A generated async state machine.
+    FinalClass {
+        name: String,
+        generics: Vec<Generic>,
+        superclass: Type,
+        requirements: Vec<Requirement>,
         members: Vec<Declaration>,
     },
     /// What an object runs as it is freed, on the actor it is isolated to.
@@ -232,6 +247,11 @@ pub enum Statement {
         then: Vec<Statement>,
         otherwise: Option<Vec<Statement>>,
     },
+    Switch {
+        value: Expression,
+        cases: Vec<(Literal, Vec<Statement>)>,
+        default: Vec<Statement>,
+    },
     /// `while true`, which only a `break` leaves.
     Loop {
         label: Option<String>,
@@ -297,6 +317,7 @@ impl Statement {
             | Statement::Return(_)
             | Statement::Throw(_)
             | Statement::If { .. }
+            | Statement::Switch { .. }
             | Statement::Loop { .. }
             | Statement::ForIn { .. }
             | Statement::WhileLet { .. }

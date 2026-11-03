@@ -54,6 +54,9 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<Vec<SwiftExpression>> {
         let mut values: Vec<SwiftExpression> = Vec::new();
+        // The type of each value, which a value an async body holds across a suspension is
+        // saved as.
+        let mut types: Vec<(&'ir Type, SpanId)> = Vec::new();
         let mut owned: Vec<OwningOperand<'ir>> = Vec::new();
         // How many values the open scopes held where the first operand that owns one was made.
         let mut held_before = 0;
@@ -96,7 +99,7 @@ impl<'ir> Lowering<'ir, '_> {
                 );
             }
             if !needed.is_empty() || unwinds {
-                self.hold_earlier(&mut values, &mut owned, exit, out)?;
+                self.hold_earlier(&mut values, &types, &mut owned, exit, out)?;
             }
             if unwinds {
                 value = Some(self.unwinding_owned(value?, operand, needed, &values, &owned, out)?);
@@ -120,6 +123,7 @@ impl<'ir> Lowering<'ir, '_> {
                 });
             }
             values.push(value?);
+            types.push((&operand.ty, operand.span));
         }
         Some(values)
     }
@@ -130,6 +134,7 @@ impl<'ir> Lowering<'ir, '_> {
     fn hold_earlier(
         &mut self,
         values: &mut [SwiftExpression],
+        types: &[(&'ir Type, SpanId)],
         owned: &mut [OwningOperand<'ir>],
         exit: Exit,
         out: &mut Vec<Statement>,
@@ -147,7 +152,13 @@ impl<'ir> Lowering<'ir, '_> {
                     entry.holding = Holding::Held(name);
                 }
             } else if !self.settled(earlier) {
-                *earlier = self.spill(earlier.clone(), out);
+                // An async body may hold it across a suspension, in a field of its type.
+                *earlier = match types.get(position) {
+                    Some((ty, span)) if self.suspending => {
+                        self.spill_typed(earlier.clone(), ty, *span, out)?
+                    }
+                    Some(_) | None => self.spill(earlier.clone(), out),
+                };
             }
         }
         Some(())

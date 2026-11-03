@@ -28,7 +28,7 @@ use crate::SwiftCodegen;
 use crate::body::locations::CALLER;
 use crate::body::owned::Layer;
 use crate::body::references::mut_ref;
-use crate::body::{Dest, Lowering};
+use crate::body::{Dest, Lowering, MachineScope};
 use crate::drops::glues::drop_glue_parameter;
 use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::drop_glue_value_name;
@@ -469,6 +469,11 @@ impl<'ir> SwiftCodegen<'ir> {
             });
         }
         let output = self.swift_type(&function.output, span)?;
+        lowering.set_machine_scope(MachineScope {
+            generics: witnesses.generics.clone(),
+            requirements: witnesses.requirements.clone(),
+            inputs: swift_params.clone(),
+        });
         // What follows the body's value never runs: it returns, or never ends.
         let _ = lowering.owning_layers(layers, place, &mut statements, |lowering, inner| {
             lowering.lower_into(&body.value, &Dest::Return, inner)

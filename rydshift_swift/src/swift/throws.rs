@@ -32,6 +32,9 @@ fn statement_leaves(statement: &Statement) -> bool {
         Statement::If {
             then, otherwise, ..
         } => may_leave(then) || otherwise.as_deref().is_some_and(may_leave),
+        Statement::Switch { cases, default, .. } => {
+            cases.iter().any(|(_, body)| may_leave(body)) || may_leave(default)
+        }
         Statement::Loop { body, .. }
         | Statement::ForIn { body, .. }
         | Statement::WhileLet { body, .. } => may_leave(body),
@@ -70,6 +73,15 @@ fn statement_throws(statement: &Statement) -> bool {
             expression_throws(condition)
                 || may_throw(then)
                 || otherwise.as_deref().is_some_and(may_throw)
+        }
+        Statement::Switch {
+            value,
+            cases,
+            default,
+        } => {
+            expression_throws(value)
+                || cases.iter().any(|(_, body)| may_throw(body))
+                || may_throw(default)
         }
         Statement::Loop { body, .. } => may_throw(body),
         Statement::ForIn { sequence, body, .. } => expression_throws(sequence) || may_throw(body),

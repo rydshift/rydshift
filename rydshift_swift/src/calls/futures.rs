@@ -78,10 +78,13 @@ impl<'ir> Lowering<'ir, '_> {
                             ProofSource::Builtin | ProofSource::Vtable { .. }
                         ) && runtime_future_output(&proof.trait_ref.self_ty).is_none() =>
                     {
+                        let placed = arguments.first().map_or(future.clone(), |argument| {
+                            future_place(&argument.ty, future)
+                        });
                         SwiftExpression::TypeName(self.module.witness_type(proof, span)?)
-                            .member("poll")
+                            .member("pollInPlace")
                             .call_with(vec![
-                                Argument::unlabelled(future),
+                                Argument::unlabelled(SwiftExpression::InOut(Box::new(placed))),
                                 Argument::unlabelled(context),
                                 at,
                             ])
@@ -210,5 +213,43 @@ fn held_future(ty: &Type, value: SwiftExpression) -> Option<SwiftExpression> {
         | Type::Parameter(_)
         | Type::Projection { .. }
         | Type::Host(_) => None,
+    }
+}
+
+/// The value a pin or mutable reference passed to `Future::poll` names in place.
+fn future_place(ty: &Type, value: SwiftExpression) -> SwiftExpression {
+    match ty {
+        Type::Std(StdType::Pin, arguments) => arguments
+            .first()
+            .map_or(value.clone(), |pinned| future_place(pinned, value)),
+        Type::Reference {
+            mutable: true,
+            pointee,
+        } if changed_in_place(pointee) => value,
+        Type::Reference {
+            mutable: true,
+            pointee,
+        } => future_place(pointee, value.member("value")),
+        Type::Std(StdType::Box, arguments) => arguments.first().map_or(value.clone(), |held| {
+            future_place(held, value.member("value"))
+        }),
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Reference { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Adt(..)
+        | Type::Std(..)
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Host(_) => value,
     }
 }

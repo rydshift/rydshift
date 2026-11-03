@@ -9,7 +9,7 @@ use rydshift_ir::std_sites::LibrarySite;
 use rydshift_ir::symbol::{SpanId, StdPanicSite};
 use rydshift_ir::types::{Cloning, Type};
 
-use super::Taken;
+use super::{Holder, Taken};
 use crate::body::Lowering;
 use crate::body::locations::std_location;
 use crate::drops::drop_each;
@@ -74,11 +74,14 @@ impl<'ir> Lowering<'ir, '_> {
             self.hold(
                 capture,
                 SwiftExpression::Name(name),
+                Holder::Closure,
                 span,
                 &mut made,
                 &mut taken,
             )?;
         }
+        // The flags are the maker's own, as the values it takes are.
+        made.append(&mut taken.flags);
         let lowered = self.inside(&taken, false, |lowering| {
             let function = lowering.closure_body(params, body, output, caller.tracks(), span)?;
             let cloned = lowering.clone_remade(&make, &taken, captures, proofs, &owning, span)?;
@@ -93,7 +96,7 @@ impl<'ir> Lowering<'ir, '_> {
         let again = taken
             .copies
             .iter()
-            .map(|(_, held)| SwiftExpression::name(held))
+            .map(|(_, held, _)| SwiftExpression::name(held))
             .collect();
         let copied = SwiftExpression::Closure {
             params: Vec::new(),
@@ -150,7 +153,7 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         let mut body = Vec::new();
         let mut clones: Vec<(String, &'ir Type)> = Vec::new();
-        for ((capture, proof), (_, held)) in captures.iter().zip(proofs).zip(&taken.copies) {
+        for ((capture, proof), (_, held, _)) in captures.iter().zip(proofs).zip(&taken.copies) {
             let ty = &capture.value.ty;
             // A tuple's witness clones its fields with nothing to drop those made as one panics.
             if let Type::Tuple(fields) = ty

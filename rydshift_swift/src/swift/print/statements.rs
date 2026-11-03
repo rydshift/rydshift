@@ -58,6 +58,27 @@ impl Printer {
                     None => self.line("}"),
                 }
             }
+            Statement::Switch {
+                value,
+                cases,
+                default,
+            } => {
+                self.line(&format!(
+                    "switch {} {{",
+                    self.expression(value, Position::Alone)
+                ));
+                self.indented(|printer| {
+                    for (literal, body) in cases {
+                        let value = printer
+                            .expression(&Expression::Literal(literal.clone()), Position::Alone);
+                        printer.line(&format!("case {value}:"));
+                        printer.block(body);
+                    }
+                    printer.line("default:");
+                    printer.block(default);
+                });
+                self.line("}");
+            }
             Statement::IfAvailable {
                 platform,
                 version,
