@@ -197,15 +197,15 @@ public final class ChainIter<Item>: Iter<Item> {
     }
 
     override public func count() throws(Panic) -> Swift.UInt {
-        let firstCount = try first?.count() ?? 0
-        let secondCount = try second?.count() ?? 0
+        let firstCount = try first?.count(at: StdLocations.current.iterators.chainCountFirst) ?? 0
+        let secondCount = try second?.count(at: StdLocations.current.iterators.chainCountSecond) ?? 0
         return try Integer<Swift.UInt>.add(
             firstCount, secondCount, at: StdLocations.current.iterators.chainCountAdd)
     }
 
     override public func last() throws(Panic) -> Item? {
-        let firstLast = try first?.last()
-        let secondLast = try second?.last()
+        let firstLast = try first?.last(at: StdLocations.current.iterators.chainLastFirst)
+        let secondLast = try second?.last(at: StdLocations.current.iterators.chainLastSecond)
         return secondLast ?? firstLast
     }
 

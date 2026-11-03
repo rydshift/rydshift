@@ -129,10 +129,19 @@ public final class FromFn<Item>: Iter<Item> {
 public final class Repeat<Item>: Iter<Item> {
     let value: Item
     let clone: (Item) throws(Panic) -> Item
+    let reached: Reached
 
-    init(_ value: Item, _ clone: @escaping (Item) throws(Panic) -> Item) {
+    /// How the repeat is reached: as itself, or through `Copied`, whose `count` and `last` call
+    /// its own at their line, as Swift holds a copied iterator as the one it copies.
+    enum Reached {
+        case directly
+        case copied
+    }
+
+    init(_ value: Item, _ clone: @escaping (Item) throws(Panic) -> Item, reached: Reached = .directly) {
         self.value = value
         self.clone = clone
+        self.reached = reached
     }
 
     override public func next() throws(Panic) -> Item? { try clone(value) }
@@ -145,6 +154,24 @@ public final class Repeat<Item>: Iter<Item> {
     override public func nthBack(_ index: Swift.UInt) throws(Panic) -> Item? { try clone(value) }
     override public func last(at location: Location) throws(Panic) -> Item? { try Panics.raise("iterator is infinite", at: location) }
     override public func count(at location: Location) throws(Panic) -> Swift.UInt { try Panics.raise("iterator is infinite", at: location) }
+
+    override public func count() throws(Panic) -> Swift.UInt {
+        switch reached {
+        case .directly: return try super.count()
+        case .copied: return try count(at: StdLocations.current.iterators.copiedCountSource)
+        }
+    }
+
+    override public func last() throws(Panic) -> Item? {
+        switch reached {
+        case .directly: return try super.last()
+        case .copied: return try last(at: StdLocations.current.iterators.copiedLastSource)
+        }
+    }
+
+    override public func copied() -> Iter<Item> {
+        Repeat(value, clone, reached: .copied)
+    }
 }
 
 /// `iter::repeat_n`: clones of the value, then the value itself last.

@@ -80,6 +80,23 @@ public struct IteratorsLocations: Sendable {
     public let enumerateFoldAdd: Location
     public let enumerateTryFoldAdd: Location
     public let iteratorIsSortedCompare: Location
+    public let fuseCountSource: Location
+    public let fuseLastSource: Location
+    public let enumerateCountSource: Location
+    public let skipCountSource: Location
+    public let skipLastSource: Location
+    public let chainCountFirst: Location
+    public let chainCountSecond: Location
+    public let chainLastFirst: Location
+    public let chainLastSecond: Location
+    public let flattenCountInner: Location
+    public let flattenLastInner: Location
+    public let peekableCountSource: Location
+    public let peekableCountPeeked: Location
+    public let peekableLastSource: Location
+    public let copiedCountSource: Location
+    public let copiedLastSource: Location
+    public let boxLastSource: Location
 
     public init(
         integerSumI8Overflow: Location,
@@ -159,7 +176,24 @@ public struct IteratorsLocations: Sendable {
         enumerateAdvanceByAdd: Location,
         enumerateFoldAdd: Location,
         enumerateTryFoldAdd: Location,
-        iteratorIsSortedCompare: Location
+        iteratorIsSortedCompare: Location,
+        fuseCountSource: Location,
+        fuseLastSource: Location,
+        enumerateCountSource: Location,
+        skipCountSource: Location,
+        skipLastSource: Location,
+        chainCountFirst: Location,
+        chainCountSecond: Location,
+        chainLastFirst: Location,
+        chainLastSecond: Location,
+        flattenCountInner: Location,
+        flattenLastInner: Location,
+        peekableCountSource: Location,
+        peekableCountPeeked: Location,
+        peekableLastSource: Location,
+        copiedCountSource: Location,
+        copiedLastSource: Location,
+        boxLastSource: Location
     ) {
         self.integerSumI8Overflow = integerSumI8Overflow
         self.integerSumI16Overflow = integerSumI16Overflow
@@ -239,5 +273,22 @@ public struct IteratorsLocations: Sendable {
         self.enumerateFoldAdd = enumerateFoldAdd
         self.enumerateTryFoldAdd = enumerateTryFoldAdd
         self.iteratorIsSortedCompare = iteratorIsSortedCompare
+        self.fuseCountSource = fuseCountSource
+        self.fuseLastSource = fuseLastSource
+        self.enumerateCountSource = enumerateCountSource
+        self.skipCountSource = skipCountSource
+        self.skipLastSource = skipLastSource
+        self.chainCountFirst = chainCountFirst
+        self.chainCountSecond = chainCountSecond
+        self.chainLastFirst = chainLastFirst
+        self.chainLastSecond = chainLastSecond
+        self.flattenCountInner = flattenCountInner
+        self.flattenLastInner = flattenLastInner
+        self.peekableCountSource = peekableCountSource
+        self.peekableCountPeeked = peekableCountPeeked
+        self.peekableLastSource = peekableLastSource
+        self.copiedCountSource = copiedCountSource
+        self.copiedLastSource = copiedLastSource
+        self.boxLastSource = boxLastSource
     }
 }

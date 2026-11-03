@@ -209,6 +209,11 @@ public class Iter<Item> {
         try last()
     }
 
+    /// `copied`: a copy of a value Swift holds is the value, so the iterator is its own.
+    public func copied() -> Iter<Item> {
+        self
+    }
+
     public func fold<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {

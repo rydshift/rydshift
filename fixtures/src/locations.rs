@@ -270,6 +270,53 @@ pub fn panic_case_repeat_last_through_bound() {
     let _last = last_through_bound(std::iter::repeat(String::from("held")));
 }
 
+#[expect(
+    clippy::infinite_iter,
+    reason = "the fixture counts an endless repeat through `Fuse`, which panics at the repeat"
+)]
+pub fn panic_case_repeat_count_through_fuse() {
+    let _count = std::iter::repeat(1_u8).fuse().count();
+}
+
+#[expect(
+    clippy::infinite_iter,
+    reason = "the fixture counts an endless repeat through `Enumerate`, which panics at the repeat"
+)]
+pub fn panic_case_repeat_count_through_enumerate() {
+    let _count = std::iter::repeat(1_u8).enumerate().count();
+}
+
+#[expect(
+    clippy::infinite_iter,
+    reason = "the fixture takes the last of an endless repeat through `Skip`, which panics at the repeat"
+)]
+pub fn panic_case_repeat_last_through_skip() {
+    let _last = std::iter::repeat(1_u8).skip(2).last();
+}
+
+pub fn panic_case_repeat_count_after_peeking() {
+    let mut peekable = std::iter::repeat(1_u8).peekable();
+    let _peeked = peekable.peek();
+    let _count = peekable.count();
+}
+
+pub fn panic_case_repeat_last_second_of_chain() {
+    let _last = std::iter::once(1_u8).chain(std::iter::repeat(2)).last();
+}
+
+pub fn panic_case_repeat_count_inside_flatten() {
+    let _count = [std::iter::repeat(1_u8)].into_iter().flatten().count();
+}
+
+pub fn panic_case_repeat_count_copied() {
+    let held = 1_u8;
+    let _count = std::iter::repeat(&held).copied().count();
+}
+
+pub fn panic_case_repeat_last_boxed() {
+    let _last = Box::new(std::iter::repeat(1_u8)).last();
+}
+
 pub fn main() {
     let caller = Location::caller();
     println!("{}:{}:{}", caller.file(), caller.line(), caller.column());

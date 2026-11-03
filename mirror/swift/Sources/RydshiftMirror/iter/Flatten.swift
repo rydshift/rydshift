@@ -345,7 +345,7 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
         }
         return try innerFold(0) { (counted: Swift.UInt, iterator: Iter<Item>) throws(Panic) in
             try Integer<Swift.UInt>.add(
-                counted, try iterator.count(),
+                counted, try iterator.count(at: StdLocations.current.iterators.flattenCountInner),
                 at: StdLocations.current.iterators.flattenCountIteratorAdd)
         }
     }
@@ -354,7 +354,7 @@ public final class FlattenIter<Source, Item>: Iter<Item> {
         if oneShot {
             return try source.fold(nil) { (last: Item?, item: Source) throws(Panic) in try only(item) ?? last }
         }
-        return try innerFold(nil) { (last: Item?, iterator: Iter<Item>) throws(Panic) in try iterator.last() ?? last }
+        return try innerFold(nil) { (last: Item?, iterator: Iter<Item>) throws(Panic) in try iterator.last(at: StdLocations.current.iterators.flattenLastInner) ?? last }
     }
 }
 

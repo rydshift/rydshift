@@ -61,8 +61,9 @@ public final class Peekable<Item>: Iter<Item> {
         // The item it peeked at is dropped once the source is counted, as Rust's `match` drops it.
         case .some(.some(let held)):
             return try discarding(held) { () throws(Panic) in try Integer<Swift.UInt>.add(
-                1, try source.count(), at: StdLocations.current.iterators.peekableCountAdd) }
-        case .none: return try source.count()
+                1, try source.count(at: StdLocations.current.iterators.peekableCountPeeked),
+                at: StdLocations.current.iterators.peekableCountAdd) }
+        case .none: return try source.count(at: StdLocations.current.iterators.peekableCountSource)
         }
     }
 
@@ -86,9 +87,11 @@ public final class Peekable<Item>: Iter<Item> {
         // `iter.last().or(peeked)`: what it peeked at is dropped where the source has a last.
         let last: Item?
         if let held {
-            last = try guarding(held) { () throws(Panic) in try source.last() }
+            last = try guarding(held) { () throws(Panic) in
+                try source.last(at: StdLocations.current.iterators.peekableLastSource)
+            }
         } else {
-            last = try source.last()
+            last = try source.last(at: StdLocations.current.iterators.peekableLastSource)
         }
         guard let last else { return held }
         if let held { try discard(held) }

@@ -13,6 +13,7 @@ macro_rules! same_named_fields {
 
 mod children;
 mod collections;
+mod forwarded;
 mod integers;
 mod iterators;
 mod library;
@@ -144,6 +145,7 @@ fn family_field(name: &str) -> Option<String> {
     collections::field(name)
         .or_else(|| slices::field(name))
         .or_else(|| iterators::field(name))
+        .or_else(|| forwarded::field(name))
         .or_else(|| text::field(name))
         .or_else(|| library::field(name))
         .map(str::to_owned)
@@ -385,6 +387,7 @@ fn main() -> io::Result<()> {
     })?;
     collections::record()?;
     iterators::record_cases()?;
+    forwarded::record()?;
     for name in iterators::UNREACHABLE {
         let Some(field) = family_field(name) else {
             return Err(io::Error::other(format!(

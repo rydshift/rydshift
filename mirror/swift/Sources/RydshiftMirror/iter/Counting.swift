@@ -58,7 +58,9 @@ public final class EnumerateIter<Source>: Iter<(Swift.UInt, Source)> {
 
     override public func sizeHint() throws(Panic) -> SizeHint { try source.sizeHint() }
     override public func len() throws(Panic) -> Swift.UInt { try source.len() }
-    override public func count() throws(Panic) -> Swift.UInt { try source.count() }
+    override public func count() throws(Panic) -> Swift.UInt {
+        try source.count(at: StdLocations.current.iterators.enumerateCountSource)
+    }
     override public var trustedLen: Swift.Bool { source.trustedLen }
     override public var access: Access { source.access }
     override public var sideEffects: Swift.Bool { source.sideEffects }
@@ -299,12 +301,12 @@ public final class SkipIter<Item>: Iter<Item> {
 
     override public func count() throws(Panic) -> Swift.UInt {
         if skipping > 0, !(try source.passed(try source.nth(skipping - 1))) { return 0 }
-        return try source.count()
+        return try source.count(at: StdLocations.current.iterators.skipCountSource)
     }
 
     override public func last() throws(Panic) -> Item? {
         if skipping > 0, !(try source.passed(try source.nth(skipping - 1))) { return nil }
-        return try source.last()
+        return try source.last(at: StdLocations.current.iterators.skipLastSource)
     }
 
     override public func sizeHint() throws(Panic) -> SizeHint {

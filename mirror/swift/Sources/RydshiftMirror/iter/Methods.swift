@@ -146,9 +146,4 @@ extension Iter {
             try Cloning.clone(value, at: location)
         })
     }
-
-    /// `copied`: a copy of a value Swift holds is the value, so the iterator is its own.
-    public func copied() -> Iter<Item> {
-        self
-    }
 }

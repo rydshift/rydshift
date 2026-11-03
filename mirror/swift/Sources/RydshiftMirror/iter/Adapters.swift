@@ -431,8 +431,12 @@ public final class FuseIter<Item>: Iter<Item> {
         return try running.item(at: index)
     }
 
-    override public func count() throws(Panic) -> Swift.UInt { try source?.count() ?? 0 }
-    override public func last() throws(Panic) -> Item? { try source?.last() }
+    override public func count() throws(Panic) -> Swift.UInt {
+        try source?.count(at: StdLocations.current.iterators.fuseCountSource) ?? 0
+    }
+    override public func last() throws(Panic) -> Item? {
+        try source?.last(at: StdLocations.current.iterators.fuseLastSource)
+    }
 
     override public func fold<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated

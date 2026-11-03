@@ -14,7 +14,8 @@ use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::std_sites::IteratorsSite;
+use rydshift_ir::symbol::{CallerLocation, SpanId, StdPanicSite};
 use rydshift_ir::types::{ArrayLength, IntType, Type};
 
 use self::methods::Method;
@@ -205,17 +206,17 @@ impl<'ir> Lowering<'ir, '_> {
                 .items_dropped(held_by(made, owned), &item, span)?,
             None => made,
         };
-        if dropped.is_empty() {
-            return Some(made);
-        }
         // The location is the method's, not that of the cleanup that drops after it.
-        let made = match call.caller {
+        let made = match call.caller.or_else(|| boxed_last(function, &receiver.ty)) {
             Some(caller) if !self.caller_consumed => {
                 self.caller_consumed = true;
                 self.hand_runtime_caller(made, caller, span)?
             }
             Some(_) | None => made,
         };
+        if dropped.is_empty() {
+            return Some(made);
+        }
         self.dropping_after_made(made, dropped, output, span)
     }
 
@@ -471,4 +472,18 @@ impl<'ir> Lowering<'ir, '_> {
         }
         Some(())
     }
+}
+
+/// What `last` of a `Box<I>` hands `I`'s own, which Rust calls at its line where `I` is sized; a
+/// boxed trait object's folds instead.
+fn boxed_last(function: IterFunction, receiver: &Type) -> Option<CallerLocation> {
+    let Type::Std(StdType::Box, parts) = receiver else {
+        return None;
+    };
+    let sized = parts
+        .first()
+        .is_some_and(|held| !matches!(held, Type::TraitObject(_)));
+    (function == IterFunction::Last && sized).then_some(CallerLocation::Std(
+        StdPanicSite::Iterators(IteratorsSite::BoxLastSource),
+    ))
 }
