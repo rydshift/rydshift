@@ -18,6 +18,7 @@ use crate::drops::glues::{drop_glue_generic, drop_glue_parameter};
 use crate::generics::{drop_glue_value_name, type_params};
 use crate::index::Owner;
 use crate::island::wire::HANDLE;
+use crate::items::inout::member_place;
 use crate::runtime::panic_type;
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Param, Statement, Type as SwiftType,
@@ -380,15 +381,26 @@ impl SwiftCodegen<'_> {
                 span,
             )?))
         };
-        let place_ref = mut_ref(place.clone(), SwiftType::Conforming, "written".to_owned());
         // A value of a struct whose impl is handed witnesses keeps the destructor made where it
         // was built.
         if self.kept_destructor_impl(adt).is_some() {
+            let place_ref = mut_ref(place.clone(), SwiftType::Conforming, "written".to_owned());
             return Some(Statement::Expression(
                 place.member(KEPT_DESTRUCTOR).call(vec![place_ref]).tried(),
             ));
         }
-        let mut handed = vec![place_ref];
+        // The destructor takes the value's place `inout` where it can, and a reference to it
+        // otherwise, as a destructor generic at the value's parameters does.
+        let takes_place = self
+            .context
+            .index
+            .function(destructor)
+            .is_some_and(|(_, function)| member_place(self.context, function, 0).is_some());
+        let mut handed = vec![if takes_place {
+            Expression::InOut(Box::new(place))
+        } else {
+            mut_ref(place, SwiftType::Conforming, "written".to_owned())
+        }];
         for param in self.type_dropped_params(&implementation.generics) {
             handed.push(Expression::Metatype(
                 self.drop_glue_type(&of_type(&param.id)?, span)?,

@@ -129,6 +129,7 @@ pub mod temporary_scopes;
 // Places and comparisons: checked stores, byte order of text, ordering of options and enums
 pub mod comparison_semantics;
 pub mod indexed_assignment;
+pub mod inout_places;
 
 // Values of items: struct update, uses of constants and statics, impls written by macros
 pub mod item_values;

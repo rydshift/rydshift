@@ -231,7 +231,15 @@ impl<'ir> Lowering<'ir, '_> {
         }
         let mut arguments: Vec<SwiftExpression> = taken
             .iter()
-            .map(|(name, _)| SwiftExpression::Name(name.clone()))
+            .enumerate()
+            .map(|(position, (name, _))| {
+                let value = SwiftExpression::Name(name.clone());
+                if crate::items::inout::requirement_place(declared, position).is_some() {
+                    SwiftExpression::InOut(Box::new(value.member("value")))
+                } else {
+                    value
+                }
+            })
             .collect();
         arguments.extend(self.module.proof_witnesses(
             declared.generics.bounds.iter(),

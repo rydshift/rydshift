@@ -87,7 +87,14 @@ impl<'ir> SwiftCodegen<'ir> {
             let forwarded: Vec<Expression> = requirement
                 .params
                 .iter()
-                .map(|param| Expression::Name(param.name.clone()))
+                .map(|param| {
+                    let value = Expression::Name(param.name.clone());
+                    if param.inout {
+                        Expression::InOut(Box::new(value))
+                    } else {
+                        value
+                    }
+                })
                 .collect();
             let dropped = self.method_dropped(trait_item, &method.generics).len();
             let Some((taken, drops)) = forwarded

@@ -13,7 +13,7 @@ use std::collections::BTreeSet;
 
 use rydshift_ir::island::home::{Convention, DirectParam, Island, Scalar};
 use rydshift_ir::island::shim::entry_exports;
-use rydshift_ir::item::Function;
+use rydshift_ir::item::{Function, Lending};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
@@ -21,6 +21,7 @@ use super::header::{c_function, island_key};
 use super::wire::{decoded, encoded};
 use crate::SwiftCodegen;
 use crate::items::Member;
+use crate::items::inout::member_place;
 use crate::items::names::method_name;
 use crate::paths::island_module;
 use crate::runtime::island::{ENTRY_LABELS, IslandMember};
@@ -179,13 +180,19 @@ impl SwiftCodegen<'_> {
         let mut arguments = Vec::new();
         for (index, param) in island.params.iter().enumerate() {
             let bound = names.fresh(&param_name(&param.name, index));
+            let passed = member_place(self.context, function, index);
             params.push(Param {
                 label: None,
                 name: bound.clone(),
-                ty: self.swift_type(&param.ty, Some(place))?,
-                inout: false,
+                ty: self.swift_type(passed.unwrap_or(&param.ty), Some(place))?,
+                inout: passed.is_some(),
             });
-            arguments.push((&param.ty, bound));
+            let lending = if passed.is_some() {
+                Lending::Passed
+            } else {
+                Lending::Kept
+            };
+            arguments.push((&param.ty, bound, lending));
         }
         let body = match island.convention {
             Convention::Direct => {
@@ -243,13 +250,13 @@ impl SwiftCodegen<'_> {
         &self,
         function: &Function,
         island: &Island,
-        arguments: &[(&Type, String)],
+        arguments: &[(&Type, String, Lending)],
         names: &mut Names,
         place: SpanId,
     ) -> Option<Vec<Statement>> {
         let mut values = Vec::new();
         let mut lent = Vec::new();
-        for (ty, name) in arguments {
+        for (ty, name, _) in arguments {
             let Some(param) = DirectParam::of(ty) else {
                 self.error(place, NOT_DIRECT);
                 return None;
@@ -347,7 +354,7 @@ impl SwiftCodegen<'_> {
         &self,
         function: &Function,
         island: &Island,
-        arguments: &[(&Type, String)],
+        arguments: &[(&Type, String, Lending)],
         names: &mut Names,
         place: SpanId,
     ) -> Option<Vec<Statement>> {
@@ -355,8 +362,8 @@ impl SwiftCodegen<'_> {
         let changed = names.fresh("changed");
         let mut written = Vec::new();
         let mut written_back = Vec::new();
-        for (ty, name) in arguments {
-            let lent = self.lent(ty, name, &changed, names, place)?;
+        for (ty, name, lending) in arguments {
+            let lent = self.lent(ty, name, *lending, &changed, names, place)?;
             written.push(encoded(lent.codec, lent.value, &writer));
             written_back.extend(lent.back);
         }

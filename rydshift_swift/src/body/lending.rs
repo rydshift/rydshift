@@ -1,0 +1,181 @@
+//! Whether a passed mutable-reference parameter can be used as its Swift `inout` place directly.
+
+use std::collections::{BTreeMap, BTreeSet};
+
+use rydshift_ir::body::Body;
+use rydshift_ir::call::{CallItem, TraitMethodId};
+use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
+use rydshift_ir::symbol::LocalId;
+
+use crate::SwiftCodegen;
+use crate::items::inout::{member_place, requirement_place};
+
+/// Parameters used only through a dereference can name their `inout` place directly.
+pub(super) fn clean_parameters(module: &SwiftCodegen<'_>, body: &Body) -> BTreeSet<LocalId> {
+    let mut value = body.value.clone();
+    let mut uses = BTreeMap::<LocalId, usize>::new();
+    let mut dereferences = BTreeMap::<LocalId, usize>::new();
+    let mut borrows = BTreeMap::<LocalId, usize>::new();
+    let mut forwarded = BTreeMap::<LocalId, usize>::new();
+    // What a closure names, an async body's included, it captures, which no `inout` place can be.
+    let mut captured = BTreeSet::<LocalId>::new();
+    rydshift_ir::walk::expression_tree(&mut value, &mut |expression| {
+        if let ExpressionKind::Closure { body, captures, .. } = &mut expression.kind {
+            captured.extend(captures.iter().map(|capture| capture.local));
+            rydshift_ir::walk::expression_tree(body, &mut |inner| {
+                if let ExpressionKind::Local(local) = &inner.kind {
+                    captured.insert(*local);
+                }
+            });
+        }
+        if let ExpressionKind::Local(local) = &expression.kind {
+            let count = uses.entry(*local).or_default();
+            *count = count.saturating_add(1);
+        }
+        if let ExpressionKind::Deref(inner) = &expression.kind
+            && let Some(local) = copied_local(inner)
+        {
+            let count = dereferences.entry(local).or_default();
+            *count = count.saturating_add(1);
+        }
+        if let ExpressionKind::Borrow {
+            mutable: true,
+            place,
+        } = &expression.kind
+            && let Some(local) = referent_root(place)
+        {
+            let count = borrows.entry(local).or_default();
+            *count = count.saturating_add(1);
+        }
+        if let ExpressionKind::Call { call, arguments } = &expression.kind {
+            for (position, argument) in arguments.iter().enumerate() {
+                if call_passes(module, &call.item, position)
+                    && let Some(local) = borrowed_local(argument)
+                {
+                    let count = forwarded.entry(local).or_default();
+                    *count = count.saturating_add(1);
+                }
+            }
+        }
+    });
+    body.locals
+        .iter()
+        .enumerate()
+        .map(|(position, _)| LocalId(position))
+        .filter(|local| {
+            !captured.contains(local)
+                && uses
+                    .get(local)
+                    .is_none_or(|count| dereferences.get(local) == Some(count))
+                && borrows
+                    .get(local)
+                    .is_none_or(|count| forwarded.get(local) == Some(count))
+        })
+        .collect()
+}
+
+fn call_passes(module: &SwiftCodegen<'_>, item: &CallItem, position: usize) -> bool {
+    match item {
+        CallItem::Function(symbol) => {
+            module
+                .context
+                .index
+                .function(*symbol)
+                .is_some_and(|(_, function)| {
+                    member_place(module.context, function, position).is_some()
+                })
+        }
+        CallItem::TraitMethod {
+            method: TraitMethodId::User(symbol),
+            ..
+        } => module
+            .context
+            .index
+            .trait_method(*symbol)
+            .is_some_and(|method| requirement_place(method, position).is_some()),
+        CallItem::Std(_)
+        | CallItem::TraitMethod {
+            method: TraitMethodId::Std(_),
+            ..
+        }
+        | CallItem::Host(_) => false,
+    }
+}
+
+fn borrowed_local(expression: &Expression) -> Option<LocalId> {
+    let ExpressionKind::Borrow {
+        mutable: true,
+        place,
+    } = &expression.kind
+    else {
+        return None;
+    };
+    referent_root(place)
+}
+
+/// The local whose referent `place` is in: `*p`, or a field, an element or a further referent of
+/// it. A `&mut` of any such place the body does not hand straight to an `inout` is a reference
+/// that holds the parameter, which no `inout` place can be.
+fn referent_root(place: &Expression) -> Option<LocalId> {
+    match place.place_step()? {
+        PlaceStep::Deref(inner) => copied_local(inner).or_else(|| referent_root(inner)),
+        PlaceStep::Field(base)
+        | PlaceStep::StdField(base)
+        | PlaceStep::Index { base, .. }
+        | PlaceStep::Copy(base) => referent_root(base),
+        PlaceStep::Local(_) => None,
+    }
+}
+
+fn copied_local(expression: &Expression) -> Option<LocalId> {
+    match &expression.kind {
+        ExpressionKind::Local(local) => Some(*local),
+        ExpressionKind::Copy { operand, .. } => copied_local(operand),
+        ExpressionKind::Literal(_)
+        | ExpressionKind::Item(_)
+        | ExpressionKind::Static(_)
+        | ExpressionKind::StaticMut(_)
+        | ExpressionKind::Function(_)
+        | ExpressionKind::Constructor { .. }
+        | ExpressionKind::Constant { .. }
+        | ExpressionKind::TraitFunction { .. }
+        | ExpressionKind::Unary { .. }
+        | ExpressionKind::Cast(_)
+        | ExpressionKind::Coerce { .. }
+        | ExpressionKind::Binary { .. }
+        | ExpressionKind::Logical { .. }
+        | ExpressionKind::Let { .. }
+        | ExpressionKind::Call { .. }
+        | ExpressionKind::CallValue { .. }
+        | ExpressionKind::Closure { .. }
+        | ExpressionKind::Yield(_)
+        | ExpressionKind::Try { .. }
+        | ExpressionKind::Scope { .. }
+        | ExpressionKind::Temporary { .. }
+        | ExpressionKind::If { .. }
+        | ExpressionKind::Match { .. }
+        | ExpressionKind::For { .. }
+        | ExpressionKind::Loop { .. }
+        | ExpressionKind::Labelled { .. }
+        | ExpressionKind::Break { .. }
+        | ExpressionKind::Continue { .. }
+        | ExpressionKind::Block(_)
+        | ExpressionKind::Assign { .. }
+        | ExpressionKind::AssignOp { .. }
+        | ExpressionKind::Return(_)
+        | ExpressionKind::Borrow { .. }
+        | ExpressionKind::Deref(_)
+        | ExpressionKind::Tuple(_)
+        | ExpressionKind::Array(_)
+        | ExpressionKind::Repeat { .. }
+        | ExpressionKind::Adt { .. }
+        | ExpressionKind::StdAdt { .. }
+        | ExpressionKind::Range { .. }
+        | ExpressionKind::Index { .. }
+        | ExpressionKind::TupleField { .. }
+        | ExpressionKind::Field { .. }
+        | ExpressionKind::StdField { .. }
+        | ExpressionKind::FormatArguments { .. }
+        | ExpressionKind::IntegerCrossing { .. } => None,
+    }
+}

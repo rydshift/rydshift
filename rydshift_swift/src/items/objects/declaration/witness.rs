@@ -11,6 +11,7 @@ use super::{object_method_name, param};
 use crate::SwiftCodegen;
 use crate::body::locations::CALLER;
 use crate::drops::glues::{VALUE, drops_self};
+use crate::items::inout::requirement_place;
 use crate::items::objects::WITNESS;
 use crate::items::objects::shape::{ObjectShape, Receiver, fixing};
 use crate::runtime::{Runtime, panic_type};
@@ -88,11 +89,19 @@ impl<'ir> SwiftCodegen<'ir> {
             let mut arguments = Vec::new();
             for (position, ty) in method.method.params.iter().enumerate().skip(1) {
                 let name = format!("param{position}");
-                params.push(param(
+                let passed = requirement_place(method.method, position);
+                let mut parameter = param(
                     &name,
-                    self.swift_type(&fixing(ty, shape.symbol, &opened), span)?,
-                ));
-                arguments.push(Expression::Name(name));
+                    self.swift_type(&fixing(passed.unwrap_or(ty), shape.symbol, &opened), span)?,
+                );
+                parameter.inout = passed.is_some();
+                params.push(parameter);
+                let value = Expression::Name(name);
+                arguments.push(if passed.is_some() {
+                    Expression::InOut(Box::new(value))
+                } else {
+                    value
+                });
             }
             if method.method.caller == RequirementCaller::Tracked {
                 params.push(param(CALLER, Runtime::Location.ty(Vec::new())));

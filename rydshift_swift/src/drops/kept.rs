@@ -14,6 +14,7 @@ use super::KEPT_DESTRUCTOR;
 use crate::SwiftCodegen;
 use crate::generics::callables::callable;
 use crate::generics::type_params;
+use crate::items::inout::member_place;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::{Argument, Expression, Statement, Type as SwiftType};
 use crate::types::substituted;
@@ -142,7 +143,18 @@ impl SwiftCodegen<'_> {
             "place".to_owned(),
             Runtime::MutRef.ty(vec![self.swift_type(ty, Some(span))?]),
         )];
-        let mut handed = vec![Expression::name("place")];
+        // The destructor takes the value's place `inout` where it can, and the reference otherwise.
+        let takes_place = adt.destructor.is_some_and(|destructor| {
+            self.context
+                .index
+                .function(destructor)
+                .is_some_and(|(_, function)| member_place(self.context, function, 0).is_some())
+        });
+        let mut handed = vec![if takes_place {
+            Expression::InOut(Box::new(Expression::name("place").member("value")))
+        } else {
+            Expression::name("place")
+        }];
         for param in self.type_dropped_params(&implementation.generics) {
             handed.push(Expression::Metatype(
                 self.drop_glue_type(&at_value(&param.id)?, span)?,

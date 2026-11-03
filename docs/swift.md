@@ -29,8 +29,17 @@ variants' fields are reached through its accessors (`_Variant_field`, and
 `_variant` and `_discriminant` of a value, `items/adts.rs`). An impl of no trait extends its
 type. A shared reference is the value it refers to, and a `&mut` of a place the runtime's
 `MutRef`, which reads and writes the place through closures that capture its variable
-(`body/references.rs`). A trait is a protocol whose `Value` is its `Self` and whose methods
-are static requirements taking the receiver first: the crate's own (`items/traits.rs`, its
+(`body/references.rs`). A `&mut T` parameter whose borrow ends with the call (`Lending::Passed`)
+is Swift's `inout T` where `T` is a value Swift copies and the function names whole: one decision
+per member (`items/inout.rs`'s `member_place`), a trait's requirement deciding for its default
+and every impl, so a protocol and its witnesses agree. A body that uses the parameter only as
+`*p`, or hands `&mut *p` straight to another `inout`, names the place itself
+(`body/lending.rs`); one that captures it in a closure or an async body, keeps it, or borrows a
+part of it out makes a `MutRef` over a copy, which a `defer` writes back as the function ends,
+unwinding included. Slices, objects of the runtime's and type parameters stay references. Where
+two arguments of one call are places of one root Swift checks dynamically, each after the first
+goes through a temporary written back in a `do { defer }`, so their accesses do not overlap. A
+trait is a protocol whose `Value` is its `Self` and whose methods are static requirements taking the receiver first: the crate's own (`items/traits.rs`, its
 default methods an extension of the protocol, in which the witness of the trait's own bound
 is `Self`, and which drops a value of `Self` through the witness's `_dropValue`, a requirement
 of every trait with a default, which a trait object's witness meets too), and the standard library's the runtime's (`DebugWitness`, `PartialOrdWitness`,

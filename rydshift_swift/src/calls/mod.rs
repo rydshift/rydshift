@@ -109,7 +109,9 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         let span = expression.span;
         match &call.item {
-            CallItem::Function(symbol) => self.function_call(*symbol, call, arguments, span, out),
+            CallItem::Function(symbol) => {
+                self.function_call(*symbol, call, arguments, &expression.ty, span, out)
+            }
             CallItem::Std(item) => {
                 let made = self.std_call(*item, call, arguments, expression, out)?;
                 let made = self.caller_handed(made, call, span)?;
@@ -127,7 +129,8 @@ impl<'ir> Lowering<'ir, '_> {
                 method: TraitMethodId::User(method),
                 ..
             } => {
-                let made = self.trait_method_call(*method, call, arguments, span, out)?;
+                let made =
+                    self.trait_method_call(*method, call, arguments, &expression.ty, span, out)?;
                 self.given_by_bound(made, call, &expression.ty, span)
             }
             CallItem::Host(host) => match host.as_ref() {

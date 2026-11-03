@@ -117,6 +117,8 @@ impl<'ir> SwiftCodegen<'ir> {
                     let handed = Expression::Name(param.name.clone());
                     if taking.get(position) == Some(&Taken::Object) {
                         handed.member("value")
+                    } else if param.inout {
+                        Expression::InOut(Box::new(handed))
                     } else {
                         handed
                     }

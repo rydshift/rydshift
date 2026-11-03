@@ -19,6 +19,7 @@ use rydshift_ir::host::swift::conformance::ConformanceKind;
 use rydshift_ir::item::{AssociatedConstantDeclaration, RequirementCaller, Trait, TraitMethod};
 use rydshift_ir::symbol::SpanId;
 
+use super::inout::requirement_place;
 use super::shims::requirement_shim;
 use super::{Member, Placed};
 use crate::SwiftCodegen;
@@ -417,11 +418,12 @@ impl<'ir> SwiftCodegen<'ir> {
         };
         let mut params = Vec::new();
         for (position, ty) in method.params.iter().enumerate() {
+            let passed = requirement_place(method, position);
             params.push(Param {
                 label: None,
                 name: format!("param{position}"),
-                ty: self.swift_type(ty, span)?,
-                inout: false,
+                ty: self.swift_type(passed.unwrap_or(ty), span)?,
+                inout: passed.is_some(),
             });
         }
         params.extend(witnesses.params);

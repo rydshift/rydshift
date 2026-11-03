@@ -14,6 +14,14 @@ use crate::body::Lowering;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
 
+/// What a call through a trait object hands its method, and where the call is.
+pub(crate) struct ObjectCallSite<'ir, 'output> {
+    pub(crate) caller: Option<CallerLocation>,
+    pub(crate) arguments: &'ir [Expression],
+    pub(crate) output: &'output Type,
+    pub(crate) span: SpanId,
+}
+
 impl<'ir> Lowering<'ir, '_> {
     /// A call of the method `method` through a trait object, which `proof` proves by its vtable,
     /// at its steps of supertraits from the object's own trait: the closure the object holds,
@@ -22,11 +30,15 @@ impl<'ir> Lowering<'ir, '_> {
         &mut self,
         method: SymbolId,
         proof: &Proof,
-        caller: Option<CallerLocation>,
-        arguments: &'ir [Expression],
-        span: SpanId,
+        site: ObjectCallSite<'ir, '_>,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        let ObjectCallSite {
+            caller,
+            arguments,
+            output,
+            span,
+        } = site;
         let (
             ProofSource::Vtable { supertraits: steps },
             Type::TraitObject(object),
@@ -55,7 +67,14 @@ impl<'ir> Lowering<'ir, '_> {
             );
         };
         let receiver = arguments.first().map(|first| &first.ty);
-        let mut values = self.operands(arguments.iter(), out)?.into_iter();
+        let passed: Vec<bool> = (0..arguments.len())
+            .map(|position| {
+                position != 0
+                    && crate::items::inout::requirement_place(held.method, position).is_some()
+            })
+            .collect();
+        let mut passed_arguments = self.passed_arguments(&passed, arguments, span, out)?;
+        let mut values = std::mem::take(&mut passed_arguments.values).into_iter();
         let Some(reference) = values.next() else {
             self.module.error(
                 span,
@@ -88,12 +107,11 @@ impl<'ir> Lowering<'ir, '_> {
                 .error(span, "rydshift: a trait the symbol table does not name");
             return None;
         };
-        Some(
-            reached
-                .member(&object_method_name(&trait_name, &held.name))
-                .call(values)
-                .tried(),
-        )
+        let called = reached
+            .member(&object_method_name(&trait_name, &held.name))
+            .call(values)
+            .tried();
+        self.finish_passed(passed_arguments, called, output, span, out)
     }
 
     /// The trait object `reference`, a call's receiver of `receiver`, refers to: a shared

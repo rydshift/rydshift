@@ -8,7 +8,7 @@
 use rydshift_ir::body::MoveSite;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
 use super::Lowering;
@@ -133,7 +133,10 @@ impl<'ir> Lowering<'ir, '_> {
             // What a mutable slice refers to is read as a shared borrow of its elements.
             Some((true, Type::Slice(_))) => Some(self.value(inner, out)?.member("shared")),
             Some((true, pointee)) if changed_in_place(pointee) => self.value(inner, out),
-            Some((true, _)) => Some(self.value(inner, out)?.member("value")),
+            Some((true, _)) => match self.inout_parameter(inner) {
+                Some(local) => Some(self.local_read(self.local(local, span)?)),
+                None => Some(self.value(inner, out)?.member("value")),
+            },
             None if self.boxed_function(&inner.ty) => self
                 .module
                 .unsupported(Some(span), "a function moved out of its box"),
@@ -191,6 +194,19 @@ impl<'ir> Lowering<'ir, '_> {
         })
     }
 
+    /// The parameter declared the `inout` place itself that `inner` names, through any copy of it.
+    fn inout_parameter(&self, inner: &Expression) -> Option<LocalId> {
+        if let ExpressionKind::Copy { operand, .. } = &inner.kind {
+            return self.inout_parameter(operand);
+        }
+        if let ExpressionKind::Local(local) = inner.kind
+            && self.inout_place(local)
+        {
+            return Some(local);
+        }
+        None
+    }
+
     /// The place `*inner` names, to be written.
     pub(crate) fn dereferenced_place(
         &mut self,
@@ -201,8 +217,12 @@ impl<'ir> Lowering<'ir, '_> {
         match reference(&inner.ty) {
             // A mutable slice is the place of its elements.
             Some((true, Type::Slice(_))) => self.referent(inner, out),
+            // A parameter declared the `inout` place is the place, which nothing rebinds.
             Some((true, pointee)) if !changed_in_place(pointee) => {
-                Some(self.referent(inner, out)?.member("value"))
+                match self.inout_parameter(inner) {
+                    Some(local) => Some(self.local_read(self.local(local, span)?)),
+                    None => Some(self.referent(inner, out)?.member("value")),
+                }
             }
             Some((true, _)) => self.referent(inner, out),
             Some((false, _)) => {

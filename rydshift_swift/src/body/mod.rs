@@ -15,6 +15,7 @@ mod closures;
 mod coercions;
 pub(crate) mod expressions;
 mod flow;
+mod lending;
 mod literals;
 pub(crate) mod locations;
 mod loops;
@@ -73,6 +74,11 @@ pub(crate) struct Lowering<'ir, 'module> {
     /// Every name the function's Swift declares, so none is declared twice.
     names: BTreeSet<String>,
     locals: BTreeMap<LocalId, String>,
+    /// The locals the body uses only through the place they refer to, which a parameter of them
+    /// may be declared as: `inout` of that place.
+    place_only: BTreeSet<LocalId>,
+    /// The parameters declared `inout` of the place they refer to, which the body names whole.
+    inout_places: BTreeSet<LocalId>,
     /// The constants the lowering binds itself, which nothing after them can change.
     held: BTreeSet<String>,
     targets: BTreeMap<TargetId, Target>,
@@ -117,6 +123,8 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             item,
             names: BTreeSet::new(),
             locals: BTreeMap::new(),
+            place_only: lending::clean_parameters(module, body),
+            inout_places: BTreeSet::new(),
             held: BTreeSet::new(),
             targets: BTreeMap::new(),
             drops: Vec::new(),
@@ -132,6 +140,21 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             caller_consumed: false,
             caller: locations::CALLER.to_owned(),
         }
+    }
+
+    /// Whether the parameter `local` can be declared the Swift `inout` place itself, and so
+    /// declares it.
+    pub(crate) fn declare_inout_place(&mut self, local: LocalId) -> bool {
+        let place_only = self.place_only.contains(&local);
+        if place_only {
+            self.inout_places.insert(local);
+        }
+        place_only
+    }
+
+    /// Whether `local` is a parameter declared the Swift `inout` place itself.
+    pub(crate) fn inout_place(&self, local: LocalId) -> bool {
+        self.inout_places.contains(&local)
     }
 
     /// What a scope's `catch` runs, `cleanup` the destructors it runs while `panic` unwinds

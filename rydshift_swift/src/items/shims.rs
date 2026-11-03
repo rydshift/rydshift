@@ -19,7 +19,11 @@ fn forwarded(params: &[Param]) -> Vec<Argument> {
         .iter()
         .map(|param| Argument {
             label: param.label.clone(),
-            value: Expression::name(&param.name),
+            value: if param.inout {
+                Expression::InOut(Box::new(Expression::name(&param.name)))
+            } else {
+                Expression::name(&param.name)
+            },
         })
         .collect()
 }

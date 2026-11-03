@@ -1,6 +1,7 @@
 //! What a call in bytes writes of each argument: the value, or, for a mutable reference, what it
 //! borrows, which is read back into the place it was borrowed from however the call ends.
 
+use rydshift_ir::item::Lending;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -33,6 +34,7 @@ impl SwiftCodegen<'_> {
         &self,
         ty: &Type,
         name: &str,
+        lending: Lending,
         changed: &str,
         names: &mut Names,
         place: SpanId,
@@ -42,7 +44,7 @@ impl SwiftCodegen<'_> {
             pointee,
         } = ty
         {
-            return self.lent_to_change(pointee, name, changed, names, place);
+            return self.lent_to_change(pointee, name, lending, changed, names, place);
         }
         Some(Lent {
             codec: self.island_codec(ty, place)?,
@@ -61,11 +63,17 @@ impl SwiftCodegen<'_> {
         &self,
         pointee: &Type,
         name: &str,
+        lending: Lending,
         changed: &str,
         names: &mut Names,
         place: SpanId,
     ) -> Option<Lent> {
         let value = Expression::name(name);
+        // A place taken `inout` is the value itself; any other is a `MutRef` of it.
+        let held = match lending {
+            Lending::Passed => value.clone(),
+            Lending::Kept => value.clone().member("value"),
+        };
         if let Type::Std(StdType::Formatter, _) = pointee {
             return Some(Lent {
                 codec: island_member(IslandMember::Formatter),
@@ -80,7 +88,7 @@ impl SwiftCodegen<'_> {
         if self.stays_in_island(pointee) {
             return Some(Lent {
                 codec: self.island_codec(pointee, place)?,
-                value: value.member("value"),
+                value: held,
                 back: Vec::new(),
             });
         }
@@ -140,9 +148,9 @@ impl SwiftCodegen<'_> {
         }
         Some(Lent {
             codec,
-            value: value.clone().member("value"),
+            value: held.clone(),
             back: vec![Statement::Assign {
-                target: value.member("value"),
+                target: held,
                 value: back,
             }],
         })

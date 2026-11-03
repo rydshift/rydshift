@@ -18,6 +18,7 @@ use self::support::{
 use super::shape::{Formatted, Inherited, ObjectMethod, ObjectShape, Receiver, fixing};
 use crate::SwiftCodegen;
 use crate::drops::glues::VALUE;
+use crate::items::inout::requirement_place;
 use crate::items::names::shim_name;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::{
@@ -68,7 +69,7 @@ fn format_method_name(formatted: Formatted) -> &'static str {
 }
 
 pub(super) struct Signature {
-    pub(super) params: Vec<SwiftType>,
+    pub(super) params: Vec<(SwiftType, bool)>,
     pub(super) output: SwiftType,
 }
 
@@ -105,11 +106,15 @@ impl<'ir> SwiftCodegen<'ir> {
         span: Option<SpanId>,
     ) -> Option<Signature> {
         let mut params = Vec::new();
-        for ty in method.method.params.iter().skip(1) {
-            params.push(self.swift_type(&fixing(ty, symbol, fixed), span)?);
+        for (position, ty) in method.method.params.iter().enumerate().skip(1) {
+            let passed = requirement_place(method.method, position);
+            params.push((
+                self.swift_type(&fixing(passed.unwrap_or(ty), symbol, fixed), span)?,
+                passed.is_some(),
+            ));
         }
         if method.method.caller == RequirementCaller::Tracked {
-            params.push(Runtime::Location.ty(Vec::new()));
+            params.push((Runtime::Location.ty(Vec::new()), false));
         }
         let output = self.swift_type(&fixing(&method.method.output, symbol, fixed), span)?;
         Some(Signature { params, output })
@@ -185,7 +190,11 @@ impl<'ir> SwiftCodegen<'ir> {
                     .params
                     .into_iter()
                     .enumerate()
-                    .map(|(index, ty)| param(&format!("param{index}"), ty))
+                    .map(|(index, (ty, inout))| {
+                        let mut parameter = param(&format!("param{index}"), ty);
+                        parameter.inout = inout;
+                        parameter
+                    })
                     .collect(),
                 throws: Some(panic_type()),
                 output: signature.output,
@@ -401,10 +410,17 @@ impl<'ir> SwiftCodegen<'ir> {
         let signature = self.vtable_signature(method, shape.symbol, opened, Some(place))?;
         let mut params = Vec::new();
         let mut arguments = Vec::new();
-        for (index, ty) in signature.params.into_iter().enumerate() {
+        for (index, (ty, inout)) in signature.params.into_iter().enumerate() {
             let name = format!("param{index}");
-            params.push(param(&name, ty));
-            arguments.push(Expression::name(&name));
+            let mut parameter = param(&name, ty);
+            parameter.inout = inout;
+            params.push(parameter);
+            let value = Expression::name(&name);
+            arguments.push(if inout {
+                Expression::InOut(Box::new(value))
+            } else {
+                value
+            });
         }
         let receiver = receiver(holder, method.receiver, witness_value(witness));
         let body = match receiver {

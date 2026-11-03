@@ -22,7 +22,7 @@ use rydshift_ir::item::{Code, Function, RequirementCaller, Trait};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SymbolId;
 
-use self::inout::passed_place;
+use self::inout::member_place;
 use self::names::{laid_default, method_name, tracked_requirement};
 use crate::SwiftCodegen;
 use crate::body::locations::CALLER;
@@ -360,11 +360,30 @@ impl<'ir> SwiftCodegen<'ir> {
             // A `&mut` the call only passes is the caller's place, `inout`: the body reaches a
             // copy of it through a reference, and the copy goes back to the place as it ends.
             let passed = match member {
-                Member::Module | Member::Inherent(_) => passed_place(function, position),
-                Member::Platform(_) | Member::TraitImpl { .. } | Member::TraitDefault(_) => None,
+                Member::Module
+                | Member::Inherent(_)
+                | Member::TraitImpl { .. }
+                | Member::TraitDefault(_) => member_place(self.context, function, position),
+                Member::Platform(_) => None,
             };
             if let Some(pointee) = passed {
                 let held_type = self.swift_type(pointee, Some(param.span))?;
+                if param.pattern.is_none() && lowering.declare_inout_place(param.local) {
+                    statements.extend(bound.statements);
+                    layers.push(Layer::parameter(
+                        param.local,
+                        lowering.local(param.local, param.span)?,
+                        param.span,
+                    ));
+                    layers.push(Layer::bindings(bound.bindings));
+                    swift_params.push(Param {
+                        label: None,
+                        name: bound.name,
+                        ty: held_type,
+                        inout: true,
+                    });
+                    continue;
+                }
                 let place_name = lowering.fresh(&format!("{}_place", bound.name));
                 let held = lowering.fresh(&format!("{}_held", bound.name));
                 let written = lowering.fresh("written");

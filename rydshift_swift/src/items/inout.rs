@@ -2,9 +2,13 @@
 //! place, which the function reads and writes as Rust's does through the reference, and which
 //! Swift's exclusivity holds to Rust's borrow rule.
 
-use rydshift_ir::item::{Code, Function};
+use rydshift_ir::call::TraitId;
+use rydshift_ir::item::{Code, Function, Lending, TraitMethod};
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::types::Type;
 
+use crate::CrateContext;
+use crate::index::Owner;
 use crate::swift::Expression as SwiftExpression;
 use crate::types::changed_in_place;
 
@@ -13,20 +17,65 @@ use crate::types::changed_in_place;
 /// only passes, or what it refers to is an object Swift changes in place, a slice, or a type the
 /// function is generic at.
 pub(crate) fn passed_place(function: &Function, position: usize) -> Option<&Type> {
-    let Code::Body { params, .. } = &function.code else {
-        return None;
+    let ty = match &function.code {
+        Code::Body { params, .. } => &params.get(position)?.ty,
+        Code::Island(island) => &island.params.get(position)?.ty,
     };
-    if !function
-        .lending
-        .get(position)
-        .is_some_and(|lending| lending.passed())
-    {
+    passed_type(ty, function.lending.get(position))
+}
+
+/// The type of the place the parameter at `position` of `function` is handed `inout`, as every
+/// declaration and call of it agrees: its own for a function of a module, of a type's own impl,
+/// or a destructor; the requirement's for a method of a trait of the crate's, its default and
+/// each impl's, so a protocol and its witnesses agree; and none for an impl's method of another
+/// trait of the standard library's, whose runtime protocol takes a reference.
+pub(crate) fn member_place<'ir>(
+    context: &CrateContext<'ir>,
+    function: &'ir Function,
+    position: usize,
+) -> Option<&'ir Type> {
+    let (owner, _) = context.index.function(function.symbol)?;
+    match owner {
+        Owner::Module | Owner::Inherent(_) => passed_place(function, position),
+        Owner::Trait(_) => {
+            let method = context.index.trait_method(function.symbol)?;
+            requirement_place(method, position).and(passed_place(function, position))
+        }
+        Owner::TraitImpl(implementation) => match implementation.trait_ref.as_ref()?.trait_id {
+            TraitId::User(trait_symbol) => {
+                let name = context.index.item_name(context.krate, function.symbol)?;
+                let method = context
+                    .index
+                    .trait_item(trait_symbol)?
+                    .methods
+                    .iter()
+                    .find(|method| {
+                        context
+                            .index
+                            .item_name(context.krate, method.symbol)
+                            .is_some_and(|declared| declared == name)
+                    })?;
+                requirement_place(method, position).and(passed_place(function, position))
+            }
+            TraitId::Std(StdTrait::Drop) => passed_place(function, position),
+            TraitId::Std(_) => None,
+        },
+    }
+}
+
+/// The type of the place a trait requirement's parameter at `position` is handed `inout`.
+pub(crate) fn requirement_place(method: &TraitMethod, position: usize) -> Option<&Type> {
+    passed_type(method.params.get(position)?, method.lending.get(position))
+}
+
+fn passed_type<'ty>(ty: &'ty Type, lending: Option<&Lending>) -> Option<&'ty Type> {
+    if !lending.is_some_and(|lending| lending.passed()) {
         return None;
     }
     let Type::Reference {
         mutable: true,
         pointee,
-    } = &params.get(position)?.ty
+    } = ty
     else {
         return None;
     };

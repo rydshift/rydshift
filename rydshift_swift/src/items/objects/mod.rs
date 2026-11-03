@@ -6,7 +6,7 @@
 //! of the crate's whose last field holds a trait object is made again around it (`fields.rs`).
 
 mod any;
-mod calls;
+pub(crate) mod calls;
 mod counted;
 mod declaration;
 pub(crate) mod errors;

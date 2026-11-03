@@ -11,14 +11,16 @@ use rydshift_ir::call::{Call, CallItem, ProofSource, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::symbol::{SpanId, SymbolId};
+use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
 use crate::generics::callables::owning_params;
 use crate::generics::handed::Callee;
 use crate::generics::{own_bound, type_params};
 use crate::index::Owner;
-use crate::items::inout::passed_place;
+use crate::items::inout::member_place;
 use crate::items::names::method_name;
+use crate::items::objects::calls::ObjectCallSite;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 use crate::types::substituted;
 use crate::witnesses::Instantiated;
@@ -30,6 +32,7 @@ impl<'ir> Lowering<'ir, '_> {
         symbol: SymbolId,
         call: &'ir Call,
         arguments: &'ir [Expression],
+        output: &Type,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
@@ -233,21 +236,19 @@ impl<'ir> Lowering<'ir, '_> {
                 )
             }
         };
-        // A function of a module or of a type's own impl takes a `&mut` it only passes `inout`.
+        // Each place the function takes `inout` is handed as the place.
         let passed: Vec<bool> = (0..arguments.len())
-            .map(|position| match owner {
-                Owner::Module | Owner::Inherent(_) => passed_place(function, position).is_some(),
-                Owner::TraitImpl(_) | Owner::Trait(_) => false,
-            })
+            .map(|position| member_place(self.module.context, function, position).is_some())
             .collect();
-        let mut values = self.passed_arguments(&passed, arguments, span, out)?;
+        let mut passed_arguments = self.passed_arguments(&passed, arguments, span, out)?;
+        let values = &mut passed_arguments.values;
         let bounds: Vec<&TraitRef> = parent
             .into_iter()
             .flat_map(|generics| &generics.bounds)
             .chain(&function.generics.bounds)
             .collect();
-        self.built_arguments(&mut values, arguments, function, &bounds, span, out)?;
-        self.lent_objects(&mut values, arguments, function, span, out)?;
+        self.built_arguments(values, arguments, function, &bounds, span, out)?;
+        self.lent_objects(values, arguments, function, span, out)?;
         let signature = Callee {
             parent,
             own: &function.generics,
@@ -255,7 +256,7 @@ impl<'ir> Lowering<'ir, '_> {
             output: &function.output,
         };
         self.handed_callables(
-            &mut values,
+            values,
             arguments,
             &signature,
             &call.type_arguments,
@@ -277,7 +278,10 @@ impl<'ir> Lowering<'ir, '_> {
             Owner::TraitImpl(_) | Owner::Trait(_) => {}
         }
         values.extend(drops);
-        let mut arguments: Vec<_> = values.into_iter().map(Argument::unlabelled).collect();
+        let mut arguments: Vec<_> = std::mem::take(values)
+            .into_iter()
+            .map(Argument::unlabelled)
+            .collect();
         // The callee takes a location where it tracks its caller; a call that hands one to a
         // function that does not, as `Into` does on its way to a `from` that does not, hands it
         // to nothing.
@@ -302,7 +306,8 @@ impl<'ir> Lowering<'ir, '_> {
                 value: self.caller_location(caller, span)?,
             });
         }
-        Some(callee.call_with(arguments).tried())
+        let called = callee.call_with(arguments).tried();
+        self.finish_passed(passed_arguments, called, output, span, out)
     }
 
     /// A call of the method `method` of a trait of the crate's, on the witness of the impl the
@@ -312,6 +317,7 @@ impl<'ir> Lowering<'ir, '_> {
         method: SymbolId,
         call: &'ir Call,
         arguments: &'ir [Expression],
+        output: &Type,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
@@ -329,11 +335,21 @@ impl<'ir> Lowering<'ir, '_> {
         };
         // A trait object's vtable is the closures the object holds.
         if matches!(proof.source, ProofSource::Vtable { .. }) {
-            return self.object_call(method, proof, call.caller, arguments, span, out);
+            let site = ObjectCallSite {
+                caller: call.caller,
+                arguments,
+                output,
+                span,
+            };
+            return self.object_call(method, proof, site, out);
         }
         let name = self.symbol_name(method, span)?;
         let witness = self.module.witness_type(proof, span)?;
-        let mut values = self.operands(arguments.iter(), out)?;
+        let passed: Vec<bool> = (0..arguments.len())
+            .map(|position| crate::items::inout::requirement_place(declared, position).is_some())
+            .collect();
+        let mut passed_arguments = self.passed_arguments(&passed, arguments, span, out)?;
+        let values = &mut passed_arguments.values;
         let trait_item = match &call.item {
             CallItem::TraitMethod {
                 trait_id: TraitId::User(trait_symbol),
@@ -355,7 +371,7 @@ impl<'ir> Lowering<'ir, '_> {
             output: &declared.output,
         };
         self.handed_callables(
-            &mut values,
+            values,
             arguments,
             &signature,
             &call.type_arguments,
@@ -379,12 +395,11 @@ impl<'ir> Lowering<'ir, '_> {
         if let Some(caller) = call.caller {
             values.push(self.caller_location(caller, span)?);
         }
-        Some(
-            SwiftExpression::TypeName(witness)
-                .member(&name)
-                .call(values)
-                .tried(),
-        )
+        let called = SwiftExpression::TypeName(witness)
+            .member(&name)
+            .call(std::mem::take(values))
+            .tried();
+        self.finish_passed(passed_arguments, called, output, span, out)
     }
 
     /// The name the crate gives `symbol`.
