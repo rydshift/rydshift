@@ -72,6 +72,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdTrait::Sized
                     | StdTrait::MetaSized
                     | StdTrait::Send
+                    | StdTrait::UnwindSafe
+                    | StdTrait::RefUnwindSafe
                     | StdTrait::Sync
                     | StdTrait::Unpin
                     | StdTrait::ConstParamTy
@@ -228,6 +230,7 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         StdType::Option => RuntimeValue::Option,
         StdType::Result => RuntimeValue::Result,
         StdType::Reverse => RuntimeValue::Reverse,
+        StdType::AssertUnwindSafe => RuntimeValue::Reverse,
         StdType::Poll => RuntimeValue::Poll,
         StdType::Bound => RuntimeValue::Bound,
         StdType::Cow => RuntimeValue::Cow,

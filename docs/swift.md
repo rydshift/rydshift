@@ -261,6 +261,10 @@ A span or a point of time is a value of the runtime's (`RustDuration`, `Instant`
 made by its statics and asked by its methods (`calls/time.rs`), and an operator of one is its
 witness's (`witnesses/operators.rs`), a compound assignment what the operator gives, as Rust's
 impls assign it.
+`UnwindSafe` and `RefUnwindSafe` are marker bounds and hand Swift no witness. An
+`AssertUnwindSafe<T>` is the runtime's one-field value: dereferencing and calling it reach its
+field, and its runtime witnesses forward `Debug`, `Default`, `Deref`, `DerefMut` and `Future`
+to that field. Its ordinary field glue drops what it holds.
 A local is a Swift variable where Rust changes it as itself (`assigned.rs`). A binary's root
 file declares the program's `@main` (`entry.rs`), which runs `main` through the runtime's
 `Process` and ends the process by what it gives, as Rust's `Termination` impls do. An inherent

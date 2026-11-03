@@ -205,7 +205,8 @@ impl CollectionFunction {
             | Self::OccupiedRemoveEntry(_)
             | Self::VacantIntoKey(_)
             | Self::Index(_)
-            | Self::ReverseNew => true,
+            | Self::ReverseNew
+            | Self::AssertUnwindSafeNew => true,
         }
     }
 }

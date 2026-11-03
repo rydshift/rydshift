@@ -147,6 +147,9 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(StdType::Reverse, arguments) => {
                 self.std_field_parts(&[StdField::ReverseValue], arguments, place)
             }
+            Type::Std(StdType::AssertUnwindSafe, arguments) => {
+                self.std_field_parts(&[StdField::AssertUnwindSafeValue], arguments, place)
+            }
             Type::Std(StdType::Range, arguments) => self.std_field_parts(
                 &[StdField::RangeStart, StdField::RangeEnd],
                 arguments,

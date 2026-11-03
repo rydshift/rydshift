@@ -102,6 +102,8 @@ pub(crate) fn tracked_requirement(trait_id: TraitId, method: &str) -> bool {
             | StdTrait::Error
             | StdTrait::Destruct
             | StdTrait::Send
+            | StdTrait::UnwindSafe
+            | StdTrait::RefUnwindSafe
             | StdTrait::Sync
             | StdTrait::Unpin
             | StdTrait::Any

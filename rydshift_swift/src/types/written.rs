@@ -278,6 +278,15 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Reverse, arguments) => {
                 Runtime::Reverse.ty(self.swift_types(arguments, span)?)
             }
+            Type::Std(StdType::AssertUnwindSafe, arguments)
+                if crate::types::erased_assertion(ty)
+                    && let Some(held) = arguments.first() =>
+            {
+                self.swift_type(held, span)?
+            }
+            Type::Std(StdType::AssertUnwindSafe, arguments) => {
+                Runtime::AssertUnwindSafe.ty(self.swift_types(arguments, span)?)
+            }
             Type::Std(StdType::DebugStruct, _) => Runtime::DebugStruct.ty(Vec::new()),
             Type::Std(StdType::DebugTuple, _) => Runtime::DebugTuple.ty(Vec::new()),
             Type::Std(StdType::DebugList | StdType::DebugSet, _) => {

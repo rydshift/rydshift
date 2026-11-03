@@ -10,7 +10,7 @@ use rydshift_ir::host::swift::SwiftHostType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::{AssociatedTypeId, FloatType, IntType, StdAssociatedType, Type};
 
-use crate::swift::Type as SwiftType;
+use crate::swift::{Expression as SwiftExpression, Type as SwiftType};
 
 /// The Swift type of an integer type.
 pub(crate) fn integer(ty: IntType) -> SwiftType {
@@ -96,6 +96,25 @@ pub(crate) fn substituted(ty: &Type, params: &[GenericParam], arguments: &[Type]
         | Type::Function { .. }
         | Type::TraitObject(_)
         | Type::Host(_) => ty.clone(),
+    }
+}
+
+/// Whether `ty` is an `AssertUnwindSafe` of a function or a closure, which Swift holds as what it
+/// holds. The wrapper adds nothing a function can be asked for (it has no `Debug`, `Default` or
+/// `Future`), and Swift 6.4 cannot compile a function type that throws a typed error as a generic
+/// argument of a type of its own, which the runtime's `AssertUnwindSafe` would be.
+pub(crate) fn erased_assertion(ty: &Type) -> bool {
+    matches!(ty, Type::Std(StdType::AssertUnwindSafe, held)
+        if held.first().is_some_and(|held| matches!(held, Type::Function { .. })))
+}
+
+/// What `value`, an `AssertUnwindSafe` of `ty`, holds: its field, or the value itself where
+/// Swift holds it as what it holds.
+pub(crate) fn asserted(value: SwiftExpression, ty: &Type) -> SwiftExpression {
+    if erased_assertion(ty) {
+        value
+    } else {
+        value.member("_0")
     }
 }
 
@@ -268,6 +287,7 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::VecDeque
         | StdType::BinaryHeap
         | StdType::Reverse
+        | StdType::AssertUnwindSafe
         | StdType::HashEntry(_)
         | StdType::BTreeEntry(_)
         | StdType::RangeTo

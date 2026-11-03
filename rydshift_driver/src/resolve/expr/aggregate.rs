@@ -55,6 +55,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 Some(StdField::RangeEnd)
             } else if field == 0 && std_type == Some(StdType::Reverse) {
                 Some(StdField::ReverseValue)
+            } else if field == 0 && std_type == Some(StdType::AssertUnwindSafe) {
+                Some(StdField::AssertUnwindSafeValue)
             } else {
                 None
             };
@@ -178,6 +180,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                                 | StdType::RangeTo
                                 | StdType::RangeToInclusive
                                 | StdType::Reverse
+                                | StdType::AssertUnwindSafe
                         )
                     ) {
                         let item = if std_type == Some(StdType::RangeFrom) {
@@ -186,8 +189,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             StdItem::Range(RangeFunction::To)
                         } else if std_type == Some(StdType::RangeToInclusive) {
                             StdItem::Range(RangeFunction::ToInclusive)
-                        } else {
+                        } else if std_type == Some(StdType::Reverse) {
                             StdItem::Collection(CollectionFunction::ReverseNew)
+                        } else {
+                            StdItem::Collection(CollectionFunction::AssertUnwindSafeNew)
                         };
                         return Expression {
                             kind: ExpressionKind::Call {

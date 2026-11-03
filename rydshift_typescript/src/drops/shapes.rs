@@ -62,7 +62,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::RwLockWriteGuard => StdDrop::Releases,
         StdType::Rc => StdDrop::Shared,
         StdType::Box | StdType::Pin => StdDrop::Boxed,
-        StdType::Reverse => StdDrop::Field,
+        StdType::Reverse | StdType::AssertUnwindSafe => StdDrop::Field,
         StdType::Poll | StdType::Bound | StdType::Cow => StdDrop::Tagged,
         StdType::Option => StdDrop::Payload,
         StdType::Result => StdDrop::OkOrError,

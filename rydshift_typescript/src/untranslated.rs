@@ -28,6 +28,7 @@ pub(crate) enum Untranslated {
     Unwinding,
     PanicHooks,
     IoErrors,
+    AssertUnwindSafe,
 }
 
 impl Untranslated {
@@ -42,6 +43,7 @@ impl Untranslated {
             Self::Unwinding => "`catch_unwind`, `resume_unwind` or `panic_any`",
             Self::PanicHooks => "panic hooks",
             Self::IoErrors => "`io::Error`",
+            Self::AssertUnwindSafe => "`AssertUnwindSafe`",
         }
     }
 
@@ -190,6 +192,7 @@ impl Untranslated {
             StdType::Atomic | StdType::AtomicOrdering => Self::Atomics,
             StdType::PanicHookInfo | StdType::PanicLocation => Self::PanicHooks,
             StdType::IoError => Self::IoErrors,
+            StdType::AssertUnwindSafe => Self::AssertUnwindSafe,
             StdType::LocalKey
             | StdType::AccessError
             | StdType::Option

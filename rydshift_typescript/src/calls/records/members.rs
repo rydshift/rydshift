@@ -36,6 +36,8 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::Sized
                 | StdTrait::MetaSized
                 | StdTrait::Send
+                | StdTrait::UnwindSafe
+                | StdTrait::RefUnwindSafe
                 | StdTrait::Sync
                 | StdTrait::Unpin
                 | StdTrait::ConstParamTy
@@ -109,6 +111,8 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::Sized
                 | StdTrait::MetaSized
                 | StdTrait::Send
+                | StdTrait::UnwindSafe
+                | StdTrait::RefUnwindSafe
                 | StdTrait::Sync
                 | StdTrait::Unpin
                 | StdTrait::ConstParamTy
@@ -245,6 +249,8 @@ pub(crate) fn runtime_dictionary(trait_id: TraitId) -> bool {
             | StdTrait::Sized
             | StdTrait::MetaSized
             | StdTrait::Send
+            | StdTrait::UnwindSafe
+            | StdTrait::RefUnwindSafe
             | StdTrait::Sync
             | StdTrait::Unpin
             | StdTrait::ConstParamTy

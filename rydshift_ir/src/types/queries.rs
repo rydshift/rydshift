@@ -190,6 +190,7 @@ impl Type {
             | StdType::VecDeque
             | StdType::BinaryHeap
             | StdType::Reverse
+            | StdType::AssertUnwindSafe
             | StdType::HashMapIntoIter
             | StdType::HashMapIter
             | StdType::MapValues

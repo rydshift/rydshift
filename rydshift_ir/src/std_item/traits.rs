@@ -20,6 +20,8 @@ impl StdTrait {
             | Self::Destruct
             | Self::Send
             | Self::Sync
+            | Self::UnwindSafe
+            | Self::RefUnwindSafe
             | Self::Unpin
             | Self::ConstParamTy
             | Self::DerefPure
@@ -135,6 +137,8 @@ impl StdTrait {
             "core::marker::Destruct" => Self::Destruct,
             "core::marker::Send" => Self::Send,
             "core::marker::Sync" => Self::Sync,
+            "core::panic::unwind_safe::UnwindSafe" => Self::UnwindSafe,
+            "core::panic::unwind_safe::RefUnwindSafe" => Self::RefUnwindSafe,
             "core::marker::Unpin" => Self::Unpin,
             "core::any::Any" => Self::Any,
             "core::marker::ConstParamTy_" => Self::ConstParamTy,
@@ -243,6 +247,8 @@ impl StdTrait {
             | Self::Destruct
             | Self::Send
             | Self::Sync
+            | Self::UnwindSafe
+            | Self::RefUnwindSafe
             | Self::Unpin
             | Self::ConstParamTy
             | Self::DerefPure

@@ -17,6 +17,7 @@ use crate::types;
 
 mod errors;
 mod plain;
+mod references;
 
 impl SwiftCodegen<'_> {
     /// The witness of the impl of `witnessed` the standard library has for `ty`, whose nested
@@ -52,76 +53,7 @@ impl SwiftCodegen<'_> {
         // A pointer's, a cell's or a lock's, over what it holds.
         let shared = |kind: Shared| self.shared_witness(kind, witnessed, ty, proof, span);
         Some(match ty {
-            Type::Reference { mutable, pointee } => match witnessed {
-                // A reference is formatted and compared as what it refers to, by the impl its
-                // own holds for that.
-                Witnessed::Format(_)
-                | Witnessed::PartialEq
-                | Witnessed::PartialOrd
-                | Witnessed::Ord
-                | Witnessed::Hash => {
-                    let referred = proof
-                        .nested
-                        .first()
-                        .filter(|inner| inner.trait_ref.self_ty == **pointee);
-                    let inner = match referred {
-                        Some(referred) => self.witness_type(referred, span)?,
-                        None => self.standard_witness(witnessed, pointee, proof, span)?,
-                    };
-                    // A reference Swift holds as what it refers to compares it by the impl of
-                    // its own, which hands what it refers to the line that calls it; a `&mut`
-                    // of a value that is not changed in place is a `MutRef` of it.
-                    if !*mutable || types::changed_in_place(pointee) {
-                        let sites = if *mutable {
-                            Runtime::MutableReference
-                        } else {
-                            Runtime::SharedReference
-                        };
-                        return Some(match witnessed {
-                            Witnessed::PartialEq | Witnessed::PartialOrd | Witnessed::Ord => {
-                                runtime_type(
-                                    Runtime::Referred,
-                                    vec![
-                                        self.swift_type(pointee, Some(span))?,
-                                        runtime_type(sites, Vec::new()),
-                                    ],
-                                )
-                                .member(name, vec![inner])
-                            }
-                            Witnessed::Format(_)
-                            | Witnessed::Hash
-                            | Witnessed::Clone
-                            | Witnessed::Copy
-                            | Witnessed::Hasher => inner,
-                        });
-                    }
-                    match witnessed {
-                        Witnessed::Format(FmtTrait::Debug | FmtTrait::Display)
-                        | Witnessed::PartialEq
-                        | Witnessed::PartialOrd
-                        | Witnessed::Ord
-                        | Witnessed::Hash => runtime_type(
-                            Runtime::MutRef,
-                            vec![self.swift_type(pointee, Some(span))?],
-                        )
-                        .member(name, vec![inner]),
-                        Witnessed::Format(_)
-                        | Witnessed::Clone
-                        | Witnessed::Copy
-                        | Witnessed::Hasher => return unsupported(),
-                    }
-                }
-                // A shared reference is copied by Swift's copy of it.
-                Witnessed::Clone | Witnessed::Copy => {
-                    runtime_type(Runtime::Copied, vec![self.swift_type(ty, Some(span))?])
-                }
-                // `impl Hasher for &mut H` asks the hasher it borrows.
-                Witnessed::Hasher if *mutable => {
-                    runtime_type(Runtime::MutRef, vec![self.swift_type(pointee, Some(span))?])
-                        .member(name, vec![nested(0)?])
-                }
-                Witnessed::Hasher => return unsupported(),
-            },
+            Type::Reference { .. } => return self.reference_witness(witnessed, ty, proof, span),
             Type::Int(_) if witnessed == Witnessed::Hasher => return unsupported(),
             Type::Int(int) => SwiftType::Named {
                 path: vec![MODULE.to_owned(), Runtime::Integer.as_str().to_owned()],
@@ -418,6 +350,9 @@ impl SwiftCodegen<'_> {
             }
             Type::Std(StdType::Reverse, _) => {
                 return self.value_witness(Valued::Reverse, witnessed, ty, proof, span);
+            }
+            Type::Std(StdType::AssertUnwindSafe, _) => {
+                return self.value_witness(Valued::AssertUnwindSafe, witnessed, ty, proof, span);
             }
             Type::Std(StdType::Bound, _) => {
                 return self.value_witness(Valued::Bound, witnessed, ty, proof, span);

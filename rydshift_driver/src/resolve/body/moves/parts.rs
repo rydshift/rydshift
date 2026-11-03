@@ -89,6 +89,9 @@ fn collect(pattern: &Pattern, path: &mut Walk, parts: &mut Vec<Taken>) -> bool {
                 StdConstructor::ResultOk => Some(PartStep::Payload(StdPayload::Ok)),
                 StdConstructor::ResultErr => Some(PartStep::Payload(StdPayload::Err)),
                 StdConstructor::Reverse => Some(PartStep::StdField(StdField::ReverseValue)),
+                StdConstructor::AssertUnwindSafe => {
+                    Some(PartStep::StdField(StdField::AssertUnwindSafeValue))
+                }
                 StdConstructor::Tagged(variant) => variant
                     .holds()
                     .then_some(PartStep::Payload(StdPayload::Tagged)),

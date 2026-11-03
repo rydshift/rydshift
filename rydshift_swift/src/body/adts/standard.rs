@@ -26,7 +26,7 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let read = self.value(base, out)?.member(std_field_member(field));
+        let read = field_of(self.value(base, out)?, field, &base.ty);
         self.mark_moved_parts(MoveSite::Evaluated(span), span, out)?;
         Some(read)
     }
@@ -45,7 +45,7 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        Some(self.place(base, out)?.member(std_field_member(*field)))
+        Some(field_of(self.place(base, out)?, *field, &base.ty))
     }
 
     /// A value of a type of the standard library built by `constructor`.
@@ -108,7 +108,9 @@ impl<'ir> Lowering<'ir, '_> {
             StdConstructor::AssertEq => Some(comparison("==")),
             StdConstructor::AssertNe => Some(comparison("!=")),
             StdConstructor::AssertMatch => Some(comparison("matches")),
-            StdConstructor::Reverse | StdConstructor::RangeFull => {
+            StdConstructor::Reverse
+            | StdConstructor::AssertUnwindSafe
+            | StdConstructor::RangeFull => {
                 Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(values))
             }
             // An entry's variant holds the entry itself, which the runtime's entry is.
@@ -212,8 +214,16 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(place),
                 entry_held(*map, EntryVariant::Vacant, &arguments),
             ),
-            // `Reverse` is a struct of the value it holds.
+            // Each wrapper is a struct of the value it holds.
             StdConstructor::Reverse => (None, Some(place.member("_0")), arguments.first().cloned()),
+            StdConstructor::AssertUnwindSafe => (
+                None,
+                Some(crate::types::asserted(
+                    place,
+                    &Type::Std(StdType::AssertUnwindSafe, arguments.to_vec()),
+                )),
+                arguments.first().cloned(),
+            ),
             StdConstructor::OrderingLess
             | StdConstructor::OrderingEqual
             | StdConstructor::OrderingGreater => (
@@ -297,12 +307,24 @@ pub(in crate::body) fn entry_held(
     Some(Type::Std(entry, arguments.to_vec()))
 }
 
+/// `field` of `value`, of `ty`: the member that holds it, or the value itself where Swift holds an
+/// `AssertUnwindSafe` as what it holds.
+fn field_of(value: SwiftExpression, field: StdField, ty: &Type) -> SwiftExpression {
+    match field {
+        StdField::AssertUnwindSafeValue => crate::types::asserted(value, ty.peel_references()),
+        StdField::RangeStart | StdField::RangeEnd | StdField::ReverseValue => {
+            value.member(std_field_member(field))
+        }
+    }
+}
+
 /// The member of the runtime's type that holds `field`: `Reverse`'s value, or a range's end.
 pub(in crate::body) fn std_field_member(field: StdField) -> &'static str {
     match field {
         StdField::RangeStart => "start",
         StdField::RangeEnd => "end",
         StdField::ReverseValue => "_0",
+        StdField::AssertUnwindSafeValue => "_0",
     }
 }
 
@@ -343,6 +365,7 @@ fn ordering_case(constructor: &StdConstructor) -> Option<&'static str> {
         | StdConstructor::AssertNe
         | StdConstructor::AssertMatch
         | StdConstructor::Reverse
+        | StdConstructor::AssertUnwindSafe
         | StdConstructor::RangeFull
         | StdConstructor::PhantomData
         | StdConstructor::FmtError

@@ -109,6 +109,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                             | StdConstructor::ResultOk
                             | StdConstructor::ResultErr
                             | StdConstructor::Reverse
+                            | StdConstructor::AssertUnwindSafe
                             | StdConstructor::OrderingLess
                             | StdConstructor::OrderingEqual
                             | StdConstructor::OrderingGreater
@@ -169,6 +170,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                     ) {
                         Some(
                             constructor @ (StdConstructor::Reverse
+                            | StdConstructor::AssertUnwindSafe
                             | StdConstructor::PhantomData
                             | StdConstructor::FmtError),
                         ) => Pattern::StdAdt {

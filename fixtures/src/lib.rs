@@ -191,6 +191,9 @@ pub mod mutable_bindings;
 // `std::mem` on places, values forgotten and values dropped where the call is
 pub mod mem_places;
 
+// Unwind safety: its markers, and `AssertUnwindSafe` caught, dereferenced and polled
+pub mod unwind_safety;
+
 // Methods of a trait generic over their own type parameters
 pub mod generic_trait_methods;
 

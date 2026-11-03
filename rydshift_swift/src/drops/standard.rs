@@ -92,7 +92,7 @@ impl Held {
             StdType::BinaryHeap => Held::Heap,
             StdType::BTreeMap | StdType::BTreeSet => Held::Tree,
             StdType::BTreeEntry(EntryVariant::Entry | EntryVariant::Vacant) => Held::TreeKey,
-            StdType::Reverse | StdType::SendError => Held::Wrapped,
+            StdType::Reverse | StdType::AssertUnwindSafe | StdType::SendError => Held::Wrapped,
             StdType::Bound => Held::Variants(&["Included", "Excluded"]),
             StdType::TrySendError => Held::Variants(&["Full", "Disconnected"]),
             StdType::Range | StdType::RangeInclusive => Held::Span(&["start", "end"]),
@@ -280,6 +280,13 @@ impl SwiftCodegen<'_> {
             },
             Held::Tree | Held::TreeKey => dropped(value),
             Held::Wrapped => match first {
+                Some(wrapped) if std_type == StdType::AssertUnwindSafe => {
+                    let held = crate::types::asserted(
+                        value,
+                        &Type::Std(StdType::AssertUnwindSafe, vec![wrapped.clone()]),
+                    );
+                    self.drop_value(wrapped, held, span)?
+                }
                 Some(wrapped) => self.drop_value(wrapped, value.member("_0"), span)?,
                 None => Vec::new(),
             },

@@ -218,7 +218,8 @@ impl<'ir> Lowering<'ir, '_> {
             | CollectionFunction::VacantIntoKey(_)
             | CollectionFunction::CollectOption(_)
             | CollectionFunction::CollectResult(_)
-            | CollectionFunction::ReverseNew => {
+            | CollectionFunction::ReverseNew
+            | CollectionFunction::AssertUnwindSafeNew => {
                 return self.module.unsupported(
                     Some(span),
                     &format!("the standard library's `{function:?}`"),

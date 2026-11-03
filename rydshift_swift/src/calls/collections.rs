@@ -37,7 +37,7 @@ fn function_kind(function: CollectionFunction) -> Option<CollectionKind> {
         | CollectionFunction::CollectOption(kind)
         | CollectionFunction::CollectResult(kind)
         | CollectionFunction::Index(kind) => Some(kind),
-        CollectionFunction::ReverseNew => None,
+        CollectionFunction::ReverseNew | CollectionFunction::AssertUnwindSafeNew => None,
     }
 }
 
@@ -105,9 +105,20 @@ impl<'ir> Lowering<'ir, '_> {
             Some(
                 CollectionKind::BTreeMap | CollectionKind::BTreeSet | CollectionKind::BinaryHeap,
             ) => self.ordered_function(function, call, arguments, output, span, out),
-            // `Reverse(value)`, as a function: the runtime's `Reverse` of the value.
-            None if function == CollectionFunction::ReverseNew => {
-                let values = self.operands(arguments.iter(), out)?;
+            // A one-field wrapper is its runtime type around the value.
+            None if matches!(
+                function,
+                CollectionFunction::ReverseNew | CollectionFunction::AssertUnwindSafeNew
+            ) =>
+            {
+                let mut values = self.operands(arguments.iter(), out)?;
+                // One Swift holds as what it holds is that.
+                if crate::types::erased_assertion(output)
+                    && arguments.len() == 1
+                    && let Some(held) = values.pop()
+                {
+                    return Some(held);
+                }
                 Some(SwiftExpression::TypeName(self.ty(output, span)?).call(values))
             }
             None => self.module.unsupported(

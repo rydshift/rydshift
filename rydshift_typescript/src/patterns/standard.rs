@@ -43,6 +43,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 StdConstructor::ResultOk => place.clone().field(ResultField::Value.as_str()),
                 StdConstructor::ResultErr => place.clone().field(ResultField::Error.as_str()),
                 StdConstructor::Reverse => place.clone().index(PatternIndex::Number(0)),
+                StdConstructor::AssertUnwindSafe => place.clone().index(PatternIndex::Number(0)),
                 StdConstructor::Tagged(_) => place.clone().index(PatternIndex::Number(0)),
                 // The entry a variant holds is the entry itself.
                 StdConstructor::EntryOccupied(_) | StdConstructor::EntryVacant(_) => place.clone(),
@@ -98,6 +99,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdConstructor::AssertNe
                     | StdConstructor::AssertMatch
                     | StdConstructor::Reverse
+                    | StdConstructor::AssertUnwindSafe
                     | StdConstructor::RangeFull
                     | StdConstructor::PhantomData
                     | StdConstructor::FmtError
@@ -133,7 +135,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 BinaryOperator::StrictEquality,
                 js.string(AssertKind::Match.as_str()),
             ),
-            StdConstructor::Reverse => js.bool(true),
+            StdConstructor::Reverse | StdConstructor::AssertUnwindSafe => js.bool(true),
             StdConstructor::RangeFull => js.bool(false),
             StdConstructor::PhantomData | StdConstructor::FmtError => js.bool(true),
             StdConstructor::EntryOccupied(map) => self.entry_occupied(map, place),

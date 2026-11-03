@@ -224,6 +224,8 @@ pub enum StdType {
     VecDeque,
     BinaryHeap,
     Reverse,
+    /// `panic::AssertUnwindSafe<T>`, the value it marks as safe across an unwind boundary.
+    AssertUnwindSafe,
     HashMapIntoIter,
     HashMapIter,
     MapValues,
@@ -335,6 +337,8 @@ pub enum StdTrait {
     Destruct,
     Send,
     Sync,
+    UnwindSafe,
+    RefUnwindSafe,
     Unpin,
     Any,
     /// `ConstParamTy_`: what a type of const parameters is.

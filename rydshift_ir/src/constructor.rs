@@ -19,6 +19,7 @@ pub enum StdConstructor {
     AssertNe,
     AssertMatch,
     Reverse,
+    AssertUnwindSafe,
     RangeFull,
     PhantomData,
     /// `fmt::Error`.
@@ -95,6 +96,9 @@ impl StdConstructor {
         }
         if ty == StdType::Reverse && variant == "Reverse" {
             return Some(Self::Reverse);
+        }
+        if ty == StdType::AssertUnwindSafe && variant == "AssertUnwindSafe" {
+            return Some(Self::AssertUnwindSafe);
         }
         if ty == StdType::RangeFull && variant == "RangeFull" {
             return Some(Self::RangeFull);

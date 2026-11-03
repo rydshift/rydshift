@@ -2,6 +2,7 @@
 //! as one.
 
 use rydshift_ir::expression::{CallReceiver, Expression, ExpressionKind};
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -70,6 +71,12 @@ impl<'ir> Lowering<'ir, '_> {
             && !changed_in_place(pointee)
         {
             function.member("value")
+        } else {
+            function
+        };
+        let function = if let Type::Std(StdType::AssertUnwindSafe, _) = called.ty.peel_references()
+        {
+            crate::types::asserted(function, called.ty.peel_references())
         } else {
             function
         };

@@ -82,6 +82,7 @@ impl Runtime {
             Runtime::Repeat => "Repeat",
             Runtime::RevIter => "RevIter",
             Runtime::Reverse => "Reverse",
+            Runtime::AssertUnwindSafe => "AssertUnwindSafe",
             Runtime::SkipIter => "SkipIter",
             Runtime::SkipWhileIter => "SkipWhileIter",
             Runtime::StepByIter => "StepByIter",

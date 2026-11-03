@@ -224,6 +224,8 @@ pub(super) fn std_trait_def(tcx: TyCtxt<'_>, trait_id: StdTrait) -> Option<DefId
         StdTrait::Destruct => lang.destruct_trait(),
         StdTrait::Send => tcx.get_diagnostic_item(sym::Send),
         StdTrait::Sync => tcx.get_diagnostic_item(sym::Sync),
+        StdTrait::UnwindSafe => tcx.get_diagnostic_item(Symbol::intern("unwind_safe_trait")),
+        StdTrait::RefUnwindSafe => tcx.get_diagnostic_item(Symbol::intern("ref_unwind_safe_trait")),
         StdTrait::Unpin => lang.unpin_trait(),
         StdTrait::ConstParamTy => lang.const_param_ty_trait(),
         StdTrait::DerefPure => lang.deref_pure_trait(),

@@ -1,11 +1,13 @@
 //! `std::panic`'s catching, unwinding and hook: the runtime's, which carries each panic's payload
 //! as Rust's does, and runs the hook on the thread that panicked as the panic begins.
 
-use rydshift_ir::call::Call;
-use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::call::{Call, CallItem};
+use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::std_item::collection::CollectionFunction;
 use rydshift_ir::std_item::unwind::UnwindFunction;
+use rydshift_ir::std_item::{StdItem, StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
 
 use super::proof_of;
 use crate::body::Lowering;
@@ -77,6 +79,18 @@ impl<'ir> Lowering<'ir, '_> {
             UnwindFunction::HookInfoPayload => |value| value.member("payload"),
             UnwindFunction::HookInfoPayloadAsStr => |value| value.member("payloadAsStr"),
         };
+        // `catch_unwind` calls what it is handed, and an `AssertUnwindSafe` called calls what it
+        // holds: one made where it is handed is what it is made of, and any other its field.
+        if let UnwindFunction::CatchUnwind = function
+            && let [argument] = arguments
+            && let Type::Std(StdType::AssertUnwindSafe, _) = argument.ty
+        {
+            let value = match asserted(argument) {
+                Some(held) => self.one(std::slice::from_ref(held), span, out)?,
+                None => crate::types::asserted(self.one(arguments, span, out)?, &argument.ty),
+            };
+            return Some(lowered(value));
+        }
         let value = self.one(arguments, span, out)?;
         Some(lowered(value))
     }
@@ -117,5 +131,20 @@ impl<'ir> Lowering<'ir, '_> {
                 ])
                 .tried(),
         )
+    }
+}
+
+/// What `AssertUnwindSafe(value)` is made of, where `expression` makes one.
+fn asserted(expression: &Expression) -> Option<&Expression> {
+    let ExpressionKind::Call { call, arguments } = &expression.kind else {
+        return None;
+    };
+    let CallItem::Std(StdItem::Collection(CollectionFunction::AssertUnwindSafeNew)) = call.item
+    else {
+        return None;
+    };
+    match arguments.as_slice() {
+        [held] => Some(held),
+        [] | [_, _, ..] => None,
     }
 }

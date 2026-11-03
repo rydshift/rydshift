@@ -18,6 +18,7 @@ use super::super::runtime::collection::CollectionMethod;
 use super::super::runtime::iterator::IterMethod;
 use super::super::types::boxed_mutable_reference;
 use crate::index::CrateIndex;
+use crate::untranslated::Untranslated;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The glue a keyed collection `output` built from values drops the values with that an
@@ -180,6 +181,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.runtime_member(RuntimeValue::Reverse, CollectionMethod::New.as_str()),
                     values,
                 );
+            }
+            CollectionFunction::AssertUnwindSafeNew => {
+                return self.reject_untranslated(Untranslated::AssertUnwindSafe, span);
             }
             CollectionFunction::From(kind) => {
                 for bound in collection_proofs(function, impls) {

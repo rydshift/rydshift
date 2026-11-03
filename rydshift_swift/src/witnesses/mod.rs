@@ -193,6 +193,25 @@ impl SwiftCodegen<'_> {
             {
                 Some(Runtime::Polled.ty(vec![self.swift_type(output, Some(span))?]))
             }
+            ProofSource::Standard
+                if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Future)
+                    && matches!(
+                        proof.trait_ref.self_ty,
+                        Type::Std(StdType::AssertUnwindSafe, _)
+                    ) =>
+            {
+                let Some(held) = proof.nested.first() else {
+                    self.error(
+                        span,
+                        "rydshift: an `AssertUnwindSafe` future without its held future's impl",
+                    );
+                    return None;
+                };
+                Some(
+                    self.swift_type(&proof.trait_ref.self_ty, Some(span))?
+                        .member("Future", vec![self.witness_type(held, span)?]),
+                )
+            }
             ProofSource::Standard if let Some(library) = Library::of(proof.trait_ref.trait_id) => {
                 self.library_witness(library, proof, span)
             }

@@ -178,6 +178,32 @@ impl<'ir> Lowering<'ir, '_> {
                     lent
                 })
             }
+            StdTraitMethodName::Deref
+                if let Some(asserted @ Type::Std(StdType::AssertUnwindSafe, _)) = self_type =>
+            {
+                Some(crate::types::asserted(
+                    self.one(arguments, span, out)?,
+                    asserted,
+                ))
+            }
+            StdTraitMethodName::DerefMut
+                if let Some(asserted @ Type::Std(StdType::AssertUnwindSafe, held)) = self_type =>
+            {
+                let lent = self.one(arguments, span, out)?;
+                // A reference to one Swift holds as what it holds is a reference to that.
+                if crate::types::erased_assertion(asserted) {
+                    Some(lent)
+                } else if held.first().is_some_and(changed_in_place) {
+                    Some(lent.member("value").member("_0"))
+                } else {
+                    Some(
+                        Runtime::AssertUnwindSafe
+                            .value()
+                            .member("lent")
+                            .call(vec![lent]),
+                    )
+                }
+            }
             StdTraitMethodName::Format(_) => self.formatted(call, arguments, span, out),
             StdTraitMethodName::Deref | StdTraitMethodName::DerefMut
                 if matches!(self_type, Some(Type::Std(StdType::String, _))) =>

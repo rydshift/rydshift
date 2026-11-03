@@ -157,6 +157,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Sized
                 | StdTrait::MetaSized
                 | StdTrait::Send
+                | StdTrait::UnwindSafe
+                | StdTrait::RefUnwindSafe
                 | StdTrait::Sync
                 | StdTrait::Unpin
                 | StdTrait::ConstParamTy

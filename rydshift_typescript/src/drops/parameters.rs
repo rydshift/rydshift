@@ -63,6 +63,8 @@ pub(crate) fn carries_associated_glue(trait_id: TraitId) -> bool {
             | StdTrait::Sized
             | StdTrait::MetaSized
             | StdTrait::Send
+            | StdTrait::UnwindSafe
+            | StdTrait::RefUnwindSafe
             | StdTrait::Sync
             | StdTrait::Unpin
             | StdTrait::ConstParamTy

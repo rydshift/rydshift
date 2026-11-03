@@ -85,6 +85,7 @@ pub enum CollectionFunction {
     /// none.
     Index(CollectionKind),
     ReverseNew,
+    AssertUnwindSafeNew,
 }
 
 impl CollectionFunction {

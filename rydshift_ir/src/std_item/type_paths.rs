@@ -122,6 +122,7 @@ impl StdType {
                 Self::BinaryHeap
             }
             "core::cmp::Reverse" => Self::Reverse,
+            "core::panic::unwind_safe::AssertUnwindSafe" => Self::AssertUnwindSafe,
             "std::collections::hash::map::IntoIter"
             | "alloc::collections::btree::map::IntoIter" => Self::HashMapIntoIter,
             "std::collections::hash::map::Iter" | "alloc::collections::btree::map::Iter" => {

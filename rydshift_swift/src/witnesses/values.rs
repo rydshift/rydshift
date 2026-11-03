@@ -16,6 +16,7 @@ use crate::swift::Type as SwiftType;
 /// A small value type of the standard library's whose impls the runtime has.
 pub(super) enum Valued {
     Reverse,
+    AssertUnwindSafe,
     Bound,
     PhantomData,
     Cow,
@@ -65,6 +66,18 @@ impl SwiftCodegen<'_> {
                 | Witnessed::Ord
                 | Witnessed::Hash => made(),
                 Witnessed::Format(_) | Witnessed::Hasher => unsupported(),
+            },
+            // The wrapper's only derived value operation writes its name and held value.
+            Valued::AssertUnwindSafe => match witnessed {
+                Witnessed::Format(FmtTrait::Debug) => made(),
+                Witnessed::Format(_)
+                | Witnessed::Clone
+                | Witnessed::Copy
+                | Witnessed::PartialEq
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
+                | Witnessed::Hash
+                | Witnessed::Hasher => unsupported(),
             },
             Valued::Bound => match witnessed {
                 Witnessed::Format(FmtTrait::Debug)

@@ -88,3 +88,6 @@ holds them in a program of one thread and otherwise a copy written back under th
 `IslandCodecs` is the host's half of
 `mirror/island/src/wire/`, held to `corpus.txt` (`IslandWireTests`), and a formatter crosses
 as its options (`Island.formatter`, `Island.formatted`).
+`panic/AssertUnwindSafe.swift` holds the marked value and supplies the witnesses for its
+formatting, default, dereference and future impls; its mutable projection writes the field back
+through the wrapper's place.

@@ -158,6 +158,9 @@ impl SwiftCodegen<'_> {
                 .iter()
                 .find(|erased| erased.param == *param)
                 .map(|erased| (erased.params.clone(), erased.output.clone())),
+            Type::Std(StdType::AssertUnwindSafe, arguments) => arguments
+                .first()
+                .and_then(|held| self.callable_signature(held)),
             Type::Unit
             | Type::Never
             | Type::Bool
@@ -188,6 +191,9 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Box, held) => held
                 .first()
                 .is_some_and(|held| self.callable_signature(held).is_some()),
+            Type::Std(StdType::AssertUnwindSafe, held) => {
+                held.first().is_some_and(|held| self.is_owning(held))
+            }
             Type::Unit
             | Type::Never
             | Type::Bool

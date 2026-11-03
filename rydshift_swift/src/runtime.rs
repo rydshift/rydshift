@@ -244,6 +244,7 @@ pub(crate) enum Runtime {
     ErrorWitness,
     Sourceless,
     AnyWitness,
+    AssertUnwindSafe,
     Identified,
     TypeId,
     ExitCode,

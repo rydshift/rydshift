@@ -82,6 +82,7 @@ impl SwiftCodegen<'_> {
             Type::Std(
                 StdType::Box
                 | StdType::Reverse
+                | StdType::AssertUnwindSafe
                 | StdType::Rc
                 | StdType::Cell
                 | StdType::RefCell

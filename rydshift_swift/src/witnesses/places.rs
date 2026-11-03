@@ -130,6 +130,24 @@ impl SwiftCodegen<'_> {
     /// window of them, and a string's text.
     pub(super) fn deref_mut_witness(&self, held: &Type, span: SpanId) -> Option<SwiftType> {
         match held {
+            Type::Std(StdType::AssertUnwindSafe, _) if crate::types::erased_assertion(held) => self
+                .unsupported(
+                    Some(span),
+                    "an `AssertUnwindSafe` of a function handed to generic code as `DerefMut`: Swift 6.4 cannot compile a function of typed throws as a generic argument",
+                ),
+            Type::Std(StdType::AssertUnwindSafe, arguments)
+                if let Some(inner) = arguments.first() =>
+            {
+                let witness = if changed_in_place(inner) {
+                    "DerefMutHeld"
+                } else {
+                    "DerefMut"
+                };
+                Some(
+                    self.swift_type(held, Some(span))?
+                        .member(witness, Vec::new()),
+                )
+            }
             Type::Std(StdType::Vec, arguments) if let Some(element) = arguments.first() => Some(
                 runtime_type(Runtime::Vec, vec![self.swift_type(element, Some(span))?])
                     .member("AsMutSlice", Vec::new()),

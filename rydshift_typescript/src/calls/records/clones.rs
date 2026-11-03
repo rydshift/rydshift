@@ -216,6 +216,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::VecDeque
                 | StdType::BinaryHeap
                 | StdType::Reverse
+                | StdType::AssertUnwindSafe
                 | StdType::HashEntry(_)
                 | StdType::BTreeEntry(_)
                 | StdType::RangeTo

@@ -185,6 +185,8 @@ pub enum StdField {
     RangeEnd,
     /// `cmp::Reverse`'s one field.
     ReverseValue,
+    /// `panic::AssertUnwindSafe`'s one field.
+    AssertUnwindSafeValue,
 }
 
 /// How an array repeat makes each element.

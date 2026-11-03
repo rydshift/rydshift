@@ -43,3 +43,8 @@ the text of `mirror/island`'s sources.
     translated in it, where its generated code is and how its island is built.
   - `src/translation/`: the translation decisions a build configures, read once into typed
     `Settings`.
+
+`StdTrait::UnwindSafe` and `StdTrait::RefUnwindSafe` are marker traits, selected through rustc's
+diagnostic items and represented without a run-time record. `StdType::AssertUnwindSafe` is the
+one-field standard type; its constructor and field remain explicit in the IR so a back end can
+preserve its dereference, callable, formatting, default and future behavior.
