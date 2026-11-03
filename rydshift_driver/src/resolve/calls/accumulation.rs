@@ -152,6 +152,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             proofs: vec![proof, taken_proof],
             layouts: None,
             caller: None,
+            site: None,
         })
     }
 }

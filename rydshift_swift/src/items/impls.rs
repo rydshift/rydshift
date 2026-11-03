@@ -13,6 +13,8 @@ use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
+use super::names::tracked_requirement;
+use super::shims::located_overload;
 use super::{Member, Placed};
 use crate::SwiftCodegen;
 use crate::drops::glues::{VALUE, drops_self};
@@ -119,6 +121,18 @@ impl<'ir> SwiftCodegen<'ir> {
             // requirements.
             if let (TraitId::User(_), Some(requirement)) = (trait_id, function.requirement) {
                 members.extend(self.caller_members(&declared, requirement, function.caller)?);
+            }
+            // A requirement of the runtime's that takes the location is met, for a method that
+            // tracks none, by one that drops it.
+            if let TraitId::Std(_) = trait_id
+                && !function.caller.tracks()
+                && self
+                    .context
+                    .index
+                    .item_name(self.context.krate, function.symbol)
+                    .is_some_and(|name| tracked_requirement(trait_id, &name))
+            {
+                members.extend(located_overload(&declared));
             }
             members.push(declared);
         }

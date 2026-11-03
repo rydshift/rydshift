@@ -13,6 +13,10 @@ public protocol IteratorWitness {
     static func nth(_ iterator: MutRef<Value>, _ index: Swift.UInt) throws(Panic) -> Item?
     static func count(_ iterator: Value) throws(Panic) -> Swift.UInt
     static func last(_ iterator: Value) throws(Panic) -> Item?
+    /// `count` of a call through a bound, handed its location, which `Repeat`'s reports.
+    static func count(_ iterator: Value, at location: Location) throws(Panic) -> Swift.UInt
+    /// `last` of a call through a bound, handed its location, which `Repeat`'s reports.
+    static func last(_ iterator: Value, at location: Location) throws(Panic) -> Item?
     static func fold<Accumulated>(
         _ iterator: Value, _ initial: Accumulated, _ folder: Owning<Accumulated, Item, Accumulated>
     ) throws(Panic) -> Accumulated
@@ -26,6 +30,16 @@ public protocol IteratorWitness {
 extension IteratorWitness {
     public static func sizeHint(_ iterator: Value) throws(Panic) -> SizeHint {
         (0, nil)
+    }
+
+    /// An impl of the program's tracks no caller of `count`.
+    public static func count(_ iterator: Value, at location: Location) throws(Panic) -> Swift.UInt {
+        try count(iterator)
+    }
+
+    /// An impl of the program's tracks no caller of `last`.
+    public static func last(_ iterator: Value, at location: Location) throws(Panic) -> Item? {
+        try last(iterator)
     }
 }
 
@@ -134,6 +148,12 @@ public final class Stepped<Witness: IteratorWitness>: Iter<Witness.Item> {
     override public func nth(_ index: Swift.UInt) throws(Panic) -> Witness.Item? { try Witness.nth(place, index) }
     override public func count() throws(Panic) -> Swift.UInt { try Witness.count(iterator) }
     override public func last() throws(Panic) -> Witness.Item? { try Witness.last(iterator) }
+    override public func count(at location: Location) throws(Panic) -> Swift.UInt {
+        try Witness.count(iterator, at: location)
+    }
+    override public func last(at location: Location) throws(Panic) -> Witness.Item? {
+        try Witness.last(iterator, at: location)
+    }
     override public func fold<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Witness.Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {

@@ -136,6 +136,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         },
                     )),
                     caller: None,
+                    site: None,
                 },
                 arguments: self.resolved_operands(operands),
             }
@@ -165,6 +166,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     .collect(),
                     layouts: None,
                     caller: None,
+                    site: None,
                 },
                 arguments: self.resolved_operands(operands),
             }
@@ -267,6 +269,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                                 proofs: self.std_impls(item, def_id, generic_args, site),
                                 layouts: None,
                                 caller: None,
+                                site: None,
                             },
                             arguments: self.std_arguments(def_id, generic_args, site, operands),
                         }
@@ -297,6 +300,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                                 proofs: self.std_impls(item, def_id, generic_args, site),
                                 layouts: None,
                                 caller: None,
+                                site: None,
                             },
                             arguments: self.std_arguments(def_id, generic_args, site, operands),
                         }
@@ -309,6 +313,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             proofs: self.std_impls(item, def_id, generic_args, site),
                             layouts: self.std_layouts(item, generic_args, span),
                             caller: None,
+                            site: None,
                         },
                         arguments: self.std_arguments(def_id, generic_args, site, operands),
                     },
@@ -328,6 +333,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let mut kind = kind;
         if let ExpressionKind::Call { call, .. } = &mut kind {
             call.caller = caller;
+            call.site = Some(self.caller(site.fn_span));
         }
         let expression = Expression {
             kind,

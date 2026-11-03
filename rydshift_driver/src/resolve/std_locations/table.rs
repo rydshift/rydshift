@@ -827,6 +827,24 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
         StdPanicSite::Library(LibrarySite::MutRefGeValue) => {
             (File::Library("library/core/src/cmp.rs"), 2529, 13)
         }
+        StdPanicSite::Library(LibrarySite::RefEqValue) => {
+            (File::Library("library/core/src/cmp.rs"), 2431, 13)
+        }
+        StdPanicSite::Library(LibrarySite::RefPartialCmpValue) => {
+            (File::Library("library/core/src/cmp.rs"), 2446, 13)
+        }
+        StdPanicSite::Library(LibrarySite::RefLtValue) => {
+            (File::Library("library/core/src/cmp.rs"), 2450, 13)
+        }
+        StdPanicSite::Library(LibrarySite::RefLeValue) => {
+            (File::Library("library/core/src/cmp.rs"), 2454, 13)
+        }
+        StdPanicSite::Library(LibrarySite::RefGtValue) => {
+            (File::Library("library/core/src/cmp.rs"), 2458, 13)
+        }
+        StdPanicSite::Library(LibrarySite::RefGeValue) => {
+            (File::Library("library/core/src/cmp.rs"), 2462, 13)
+        }
         StdPanicSite::Library(LibrarySite::ReverseCloneValue) => {
             (File::Library("library/core/src/cmp.rs"), 740, 24)
         }

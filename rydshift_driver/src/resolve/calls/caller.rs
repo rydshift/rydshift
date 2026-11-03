@@ -6,15 +6,10 @@ use rustc_hir::def_id::DefId;
 use rustc_middle::thir::ExprId;
 use rustc_middle::ty::{GenericArgs, GenericArgsRef, Instance, TyKind};
 use rustc_span::Span;
-use rydshift_ir::operator::{BinaryOp, UnaryOp};
-use rydshift_ir::std_item::clone::CloneFunction;
-use rydshift_ir::std_item::cmp::CmpFunction;
-use rydshift_ir::std_item::ops::OpsFunction;
 use rydshift_ir::std_sites::LibrarySite;
 use rydshift_ir::symbol::{CallerLocation, StdPanicSite};
 
 use super::super::body::{BodyResolver, FnTrait};
-use super::super::paths::std_key;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     pub(in crate::resolve) fn call_caller(
@@ -119,93 +114,19 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         def_id: DefId,
         generic_args: GenericArgsRef<'tcx>,
     ) -> bool {
-        // A method whose requirement takes the location is handed it whichever impl is chosen,
-        // as the standard library's tracked traits are: an impl that does not track ignores it.
-        if trait_call_may_track(&std_key(self.resolver.tcx, def_id))
-            || (self.resolver.tcx.trait_of_assoc(def_id).is_some()
-                && self.resolver.requirement_caller(def_id).handed())
-        {
-            return true;
+        let tcx = self.resolver.tcx;
+        let instance = Instance::try_resolve(tcx, self.typing_env, def_id, generic_args)
+            .ok()
+            .flatten();
+        match instance {
+            // A call Rust resolves hands what the function it reaches takes.
+            Some(instance) => instance.def.requires_caller_location(tcx),
+            // A call through a bound hands its location where the impl it reaches tracks, which
+            // any impl in the trait's crate may.
+            None if tcx.trait_of_assoc(def_id).is_some() => {
+                self.resolver.requirement_caller(def_id).handed()
+            }
+            None => self.resolver.tracks(def_id),
         }
-        let instance =
-            Instance::try_resolve(self.resolver.tcx, self.typing_env, def_id, generic_args)
-                .ok()
-                .flatten();
-        instance.map_or_else(
-            || self.resolver.tracks(def_id),
-            |instance| instance.def.requires_caller_location(self.resolver.tcx),
-        )
     }
-}
-
-/// A trait method with a tracked standard-library impl. Its caller is handed through the
-/// witness even when the selected impl is not known until monomorphization.
-fn trait_call_may_track(path: &str) -> bool {
-    match OpsFunction::parse(path) {
-        Some(
-            OpsFunction::Binary(
-                BinaryOp::Add
-                | BinaryOp::Sub
-                | BinaryOp::Mul
-                | BinaryOp::Div
-                | BinaryOp::Rem
-                | BinaryOp::Shl
-                | BinaryOp::Shr
-                | BinaryOp::Eq
-                | BinaryOp::Ne
-                | BinaryOp::Lt
-                | BinaryOp::Le
-                | BinaryOp::Gt
-                | BinaryOp::Ge,
-            )
-            | OpsFunction::Assign(
-                BinaryOp::Add
-                | BinaryOp::Sub
-                | BinaryOp::Mul
-                | BinaryOp::Div
-                | BinaryOp::Rem
-                | BinaryOp::Shl
-                | BinaryOp::Shr,
-            )
-            | OpsFunction::Unary(UnaryOp::Neg)
-            | OpsFunction::Index
-            | OpsFunction::IndexMut,
-        ) => return true,
-        Some(
-            OpsFunction::Binary(BinaryOp::BitAnd | BinaryOp::BitOr | BinaryOp::BitXor)
-            | OpsFunction::Assign(
-                BinaryOp::BitAnd
-                | BinaryOp::BitOr
-                | BinaryOp::BitXor
-                | BinaryOp::Eq
-                | BinaryOp::Ne
-                | BinaryOp::Lt
-                | BinaryOp::Le
-                | BinaryOp::Gt
-                | BinaryOp::Ge,
-            )
-            | OpsFunction::Unary(UnaryOp::Not)
-            | OpsFunction::DerefMut
-            | OpsFunction::AsRef,
-        )
-        | None => {}
-    }
-    if matches!(
-        CloneFunction::parse(path),
-        Some(CloneFunction::Clone | CloneFunction::CloneFrom)
-    ) {
-        return true;
-    }
-    matches!(
-        CmpFunction::parse(path),
-        Some(
-            CmpFunction::Clamp
-                | CmpFunction::PartialEq
-                | CmpFunction::PartialLt
-                | CmpFunction::PartialLe
-                | CmpFunction::PartialGt
-                | CmpFunction::PartialGe
-                | CmpFunction::PartialCmp
-        )
-    )
 }

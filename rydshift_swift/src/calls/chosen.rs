@@ -13,6 +13,7 @@ use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
 use crate::body::locations::std_location;
+use crate::calls::located::handed_location;
 use crate::calls::proof_of;
 use crate::drops::drop_each;
 use crate::runtime::{Runtime, panic_type};
@@ -174,7 +175,7 @@ impl<'ir> Lowering<'ir, '_> {
             comparing: witness.member("Comparing"),
             values: held,
             span,
-            caller: call.caller,
+            caller: handed_location(call),
         };
         match choice {
             Choice::Max => {

@@ -208,6 +208,14 @@ impl<'ir> Lowering<'ir, '_> {
         if dropped.is_empty() {
             return Some(made);
         }
+        // The location is the method's, not that of the cleanup that drops after it.
+        let made = match call.caller {
+            Some(caller) if !self.caller_consumed => {
+                self.caller_consumed = true;
+                self.hand_runtime_caller(made, caller, span)?
+            }
+            Some(_) | None => made,
+        };
         self.dropping_after_made(made, dropped, output, span)
     }
 

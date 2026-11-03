@@ -39,24 +39,23 @@ impl Resolver<'_> {
         }
     }
 
-    /// Whether a call of the trait method `method` hands the caller's location. Only the impls
-    /// in the trait's own crate are counted, so every crate that sees the trait agrees on it. A
-    /// trait of the standard library's hands what the runtime's protocols say
-    /// (`calls/caller.rs`'s `trait_call_may_track`), whatever its impls in the library do.
+    /// Whether a call of the trait method `method` hands the caller's location. The impls counted
+    /// are those of the trait's own crate, and for a trait of the standard library's those of
+    /// every crate of it, so every crate that sees the trait agrees on it.
     pub(in crate::resolve) fn requirement_caller(&self, method: DefId) -> RequirementCaller {
         let tcx = self.tcx;
         let Some(trait_id) = tcx.trait_of_assoc(method) else {
             return RequirementCaller::Own;
         };
-        if !self.is_user(trait_id) {
-            return RequirementCaller::Own;
-        }
+        let standard = !self.is_user(trait_id);
         if self.tracks(method) {
             return RequirementCaller::Tracked;
         }
         let impl_tracks = tcx
             .all_impls(trait_id)
-            .filter(|impl_id| impl_id.krate == trait_id.krate)
+            .filter(|impl_id| {
+                impl_id.krate == trait_id.krate || (standard && !self.is_user(*impl_id))
+            })
             .any(|impl_id| {
                 tcx.impl_item_implementor_ids(impl_id)
                     .get(&method)

@@ -60,6 +60,7 @@ pub(super) fn non_zero_function(
             proofs: Vec::new(),
             layouts: None,
             caller: None,
+            site: None,
         },
         arguments,
     }

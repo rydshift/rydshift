@@ -13,7 +13,11 @@ conformance runner holds each panic's header to Rust's.
   either the call's own (`CallerLocation::At`) or the one the caller was handed
   (`CallerLocation::Inherited`). In Swift, such a function takes `at location: Location`, and so do
   the runtime's tracked traits: the operators, `Index`, `Clone`, `PartialEq` and `PartialOrd` of
-  `RefCell`, and `Ord::clamp` of an integer. A call whose lowering does not pass the location on
+  `RefCell`, and `Ord::clamp` of an integer. `Call::site` is the location the call would hand a
+  callee that tracks, whether or not the one it reaches does: Swift hands it to a requirement of
+  the runtime's that takes one whichever impl meets it, which an impl that tracks none ignores,
+  and hands nothing to one that takes none, whose impls of the crate's it refuses to track
+  (`rydshift_swift/src/calls/located.rs`). A call whose lowering does not pass the location on
   is an error at its span (`rydshift_swift/src/calls/mod.rs`). A call that cannot panic, as
   `NonZero`'s `into` gives the integer itself, hands its location to nothing.
 - **A `#[track_caller]` function as a value.** Rust reports the method of the `Fn` trait it is
@@ -24,8 +28,9 @@ conformance runner holds each panic's header to Rust's.
   `CallerLocation::Unlocated`, which the Swift back end refuses.
 - **A trait's method that an impl tracks.** `TraitMethod::caller` (`RequirementCaller`) says
   whether a call of it hands the location: `Tracked` where the trait declares it
-  `#[track_caller]`, `ImplTracked` where only an impl in the trait's own crate does, so every
-  crate that sees the trait agrees. A call through a bound hands the location of the call; an
+  `#[track_caller]`, `ImplTracked` where only an impl in the trait's own crate does (for a
+  trait of the standard library's, in any of its crates), so every crate that sees the trait
+  agrees. A call through a bound hands the location of the call; an
   impl that does not track ignores it. Through a trait object Rust hands nothing for
   `ImplTracked`: the vtable holds a shim that calls a tracked impl with its own definition
   (`CallerKind::Tracked`'s `definition`). In Swift the protocol has a second requirement,

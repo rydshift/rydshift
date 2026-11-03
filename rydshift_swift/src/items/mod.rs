@@ -377,7 +377,7 @@ impl<'ir> SwiftCodegen<'ir> {
             });
         }
         swift_params.extend(self.projected_drop_params());
-        if function.caller.tracks() || protocol_caller {
+        if function.caller.tracks() {
             let label = match member {
                 Member::TraitImpl {
                     trait_id: TraitId::Std(_),

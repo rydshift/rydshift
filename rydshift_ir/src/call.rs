@@ -20,6 +20,9 @@ pub struct Call {
     pub layouts: Option<LayoutSite>,
     /// The caller location handed to a `#[track_caller]` callee.
     pub caller: Option<CallerLocation>,
+    /// The location this call would hand a callee that tracks its caller, whether or not the one
+    /// it reaches does: none for a call the IR makes itself or a function named as a value.
+    pub site: Option<CallerLocation>,
 }
 
 /// What a trait method used as a value is handed for the generics it declares itself.

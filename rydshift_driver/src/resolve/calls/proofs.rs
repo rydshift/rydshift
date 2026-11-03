@@ -36,6 +36,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 },
             )),
             caller: self.call_caller(def_id, generic_args, span),
+            site: Some(self.caller(span)),
         }
     }
 
@@ -50,6 +51,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     ) -> Call {
         let mut call = self.function_call(symbol, def_id, generic_args, span);
         call.caller = self.value_caller(id, def_id, generic_args);
+        call.site = None;
         call
     }
 

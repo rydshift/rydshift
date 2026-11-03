@@ -17,7 +17,7 @@ use crate::generics::callables::owning_params;
 use crate::generics::handed::Callee;
 use crate::generics::{own_bound, type_params};
 use crate::index::Owner;
-use crate::items::names::{method_name, tracked_requirement};
+use crate::items::names::method_name;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 use crate::types::substituted;
 use crate::witnesses::Instantiated;
@@ -270,21 +270,10 @@ impl<'ir> Lowering<'ir, '_> {
         }
         values.extend(drops);
         let mut arguments: Vec<_> = values.into_iter().map(Argument::unlabelled).collect();
-        // The callee takes a location where it tracks its caller or meets a requirement of the
-        // runtime's that does; any other call that tracks one, as `Into` does on its way to a
-        // `from` that does not, hands it to nothing.
-        let takes_caller = function.caller.tracks()
-            || match owner {
-                Owner::TraitImpl(implementation) => {
-                    implementation.trait_ref.as_ref().is_some_and(|trait_ref| {
-                        matches!(trait_ref.trait_id, TraitId::Std(_))
-                            && context.index.item_name(context.krate, symbol).is_some_and(
-                                |rust_name| tracked_requirement(trait_ref.trait_id, &rust_name),
-                            )
-                    })
-                }
-                Owner::Module | Owner::Inherent(_) | Owner::Trait(_) => false,
-            };
+        // The callee takes a location where it tracks its caller; a call that hands one to a
+        // function that does not, as `Into` does on its way to a `from` that does not, hands it
+        // to nothing.
+        let takes_caller = function.caller.tracks();
         if !takes_caller {
             self.caller_consumed |= call.caller.is_some();
         }

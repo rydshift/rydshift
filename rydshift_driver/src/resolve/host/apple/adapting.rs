@@ -96,6 +96,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     layouts: None,
                     // A value the platform cannot hold panics where the binding is called.
                     caller: Some(self.caller(site.fn_span)),
+                    site: Some(self.caller(site.fn_span)),
                 },
                 arguments: self.resolved_operands(operands),
             },

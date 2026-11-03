@@ -21,6 +21,7 @@ mod iterators;
 mod joins;
 mod lending;
 mod library;
+mod located;
 mod mem;
 mod non_zero;
 mod numbers;
@@ -54,6 +55,7 @@ use rydshift_ir::types::Type;
 
 use self::discarded::Discarding;
 use self::dropped::drops_given_up;
+use self::located::handed_location;
 use crate::body::Lowering;
 use crate::runtime::{Runtime, panic_type};
 use crate::swift::{Expression as SwiftExpression, Statement};
@@ -86,7 +88,7 @@ impl<'ir> Lowering<'ir, '_> {
         let made = self.dispatched(call, arguments, expression, out);
         let consumed = std::mem::replace(&mut self.caller_consumed, outer);
         let made = made?;
-        if call.caller.is_some() && !consumed {
+        if handed_location(call).is_some() && !consumed {
             return self.module.unsupported(
                 Some(span),
                 "a `#[track_caller]` call whose Swift lowering does not hand on its caller location",
@@ -152,7 +154,7 @@ impl<'ir> Lowering<'ir, '_> {
         call: &Call,
         span: SpanId,
     ) -> Option<SwiftExpression> {
-        match call.caller {
+        match handed_location(call) {
             Some(caller) if !self.caller_consumed => self.hand_runtime_caller(made, caller, span),
             Some(_) | None => Some(made),
         }

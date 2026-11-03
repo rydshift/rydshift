@@ -74,6 +74,12 @@ public struct LibraryLocations: Sendable {
     public let mutRefLeValue: Location
     public let mutRefGtValue: Location
     public let mutRefGeValue: Location
+    public let refEqValue: Location
+    public let refPartialCmpValue: Location
+    public let refLtValue: Location
+    public let refLeValue: Location
+    public let refGtValue: Location
+    public let refGeValue: Location
     public let reverseCloneValue: Location
     public let reverseEqValue: Location
     public let reversePartialCmpValue: Location
@@ -248,6 +254,12 @@ public struct LibraryLocations: Sendable {
         mutRefLeValue: Location,
         mutRefGtValue: Location,
         mutRefGeValue: Location,
+        refEqValue: Location,
+        refPartialCmpValue: Location,
+        refLtValue: Location,
+        refLeValue: Location,
+        refGtValue: Location,
+        refGeValue: Location,
         reverseCloneValue: Location,
         reverseEqValue: Location,
         reversePartialCmpValue: Location,
@@ -421,6 +433,12 @@ public struct LibraryLocations: Sendable {
         self.mutRefLeValue = mutRefLeValue
         self.mutRefGtValue = mutRefGtValue
         self.mutRefGeValue = mutRefGeValue
+        self.refEqValue = refEqValue
+        self.refPartialCmpValue = refPartialCmpValue
+        self.refLtValue = refLtValue
+        self.refLeValue = refLeValue
+        self.refGtValue = refGtValue
+        self.refGeValue = refGeValue
         self.reverseCloneValue = reverseCloneValue
         self.reverseEqValue = reverseEqValue
         self.reversePartialCmpValue = reversePartialCmpValue

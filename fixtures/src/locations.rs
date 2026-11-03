@@ -195,6 +195,81 @@ pub fn panic_case_track_caller_impl_trait_object() {
     value.call();
 }
 
+struct TrackedStd;
+
+impl Clone for TrackedStd {
+    #[track_caller]
+    fn clone(&self) -> Self {
+        panic!("tracked clone");
+    }
+}
+
+impl PartialEq for TrackedStd {
+    #[track_caller]
+    fn eq(&self, _other: &Self) -> bool {
+        panic!("tracked eq");
+    }
+}
+
+impl PartialOrd for TrackedStd {
+    #[track_caller]
+    fn partial_cmp(&self, _other: &Self) -> Option<std::cmp::Ordering> {
+        panic!("tracked partial_cmp");
+    }
+}
+
+fn clone_through_bound<T: Clone>(value: &T) -> T {
+    value.clone()
+}
+
+fn equal_through_bound<T: PartialEq>(left: &T, right: &T) -> bool {
+    left == right
+}
+
+pub fn panic_case_track_caller_std_impl_direct() {
+    let _clone = TrackedStd.clone();
+}
+
+pub fn panic_case_track_caller_std_impl_through_bound() {
+    let _clone = clone_through_bound(&TrackedStd);
+}
+
+pub fn panic_case_track_caller_std_operator_through_bound() {
+    let _equal = equal_through_bound(&TrackedStd, &TrackedStd);
+}
+
+fn less_through_bound<T: PartialOrd>(left: &T, right: &T) -> bool {
+    left < right
+}
+
+#[expect(
+    clippy::eq_op,
+    reason = "the fixture compares a value with itself to reach the tracked `eq` through `ne`"
+)]
+pub fn panic_case_track_caller_std_ne() {
+    let _unequal = TrackedStd != TrackedStd;
+}
+
+pub fn panic_case_track_caller_std_less_through_bound() {
+    let _less = less_through_bound(&TrackedStd, &TrackedStd);
+}
+
+fn count_through_bound<I: Iterator>(items: I) -> usize {
+    items.count()
+}
+
+fn last_through_bound<I: Iterator>(items: I) -> Option<I::Item> {
+    items.last()
+}
+
+pub fn panic_case_repeat_count_through_bound() {
+    let _count = count_through_bound(std::iter::repeat(1_u8));
+}
+
+pub fn panic_case_repeat_last_through_bound() {
+    let _last = last_through_bound(std::iter::repeat(String::from("held")));
+}
+
 pub fn main() {
     let caller = Location::caller();
     println!("{}:{}:{}", caller.file(), caller.line(), caller.column());

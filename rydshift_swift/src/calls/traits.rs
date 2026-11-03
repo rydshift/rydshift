@@ -9,6 +9,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::indexing::Access;
+use super::located::handed_location;
 use crate::body::Lowering;
 use crate::items::names::method_name;
 use crate::items::objects::errors::boxes_error;
@@ -48,9 +49,9 @@ impl<'ir> Lowering<'ir, '_> {
                     return None;
                 };
                 if method.method == StdTraitMethodName::IndexMut {
-                    return self.index_mut(base, index, call.caller, span, out);
+                    return self.index_mut(base, index, handed_location(call), span, out);
                 }
-                self.indexed(base, index, Access::Read, call.caller, span, out)
+                self.indexed(base, index, Access::Read, handed_location(call), span, out)
             }
             StdTraitMethodName::From | StdTraitMethodName::Into => {
                 // `Into` hands its caller to `From::from`, which tracks none in an impl that is

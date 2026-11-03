@@ -37,6 +37,30 @@ pub(super) fn reference_sites() -> io::Result<()> {
         let (left, right) = (&mut Probe(1), &mut Probe(0));
         let _value = left >= right;
     })?;
+    site("refEqValue", 2, 1, || {
+        let (left, right) = (&Probe(0), &Probe(0));
+        let _value = left == right;
+    })?;
+    site("refPartialCmpValue", 3, 1, || {
+        let (left, right) = (&Probe(0), &Probe(0));
+        let _value = PartialOrd::partial_cmp(&left, &right);
+    })?;
+    site("refLtValue", 4, 1, || {
+        let (left, right) = (&Probe(0), &Probe(1));
+        let _value = left < right;
+    })?;
+    site("refLeValue", 5, 1, || {
+        let (left, right) = (&Probe(0), &Probe(1));
+        let _value = left <= right;
+    })?;
+    site("refGtValue", 6, 1, || {
+        let (left, right) = (&Probe(1), &Probe(0));
+        let _value = left > right;
+    })?;
+    site("refGeValue", 7, 1, || {
+        let (left, right) = (&Probe(1), &Probe(0));
+        let _value = left >= right;
+    })?;
     site("reverseCloneValue", 1, 1, || {
         let _value = Reverse(Probe(0)).clone();
     })?;

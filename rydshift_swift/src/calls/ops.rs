@@ -10,6 +10,7 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::located::handed_location;
 use crate::body::Lowering;
 use crate::body::operators::{BinaryOperation, assign_method, by_witness, operator_method};
 use crate::items::DISCRIMINANT;
@@ -74,7 +75,7 @@ impl<'ir> Lowering<'ir, '_> {
         match function {
             OpsFunction::Binary(op) => {
                 let proof = self.operator_proof(call, operator_trait(op), span)?;
-                self.operator_by(op, proof, arguments, call.caller, span, out)
+                self.operator_by(op, proof, arguments, handed_location(call), span, out)
             }
             // `AddAssign::add_assign(&mut place, value)` of a primitive is `place += value`.
             OpsFunction::Assign(op) => {
@@ -96,7 +97,7 @@ impl<'ir> Lowering<'ir, '_> {
                     );
                 };
                 if timed(&place.ty) {
-                    self.assign_operated(op, place, value, call.caller, span, out)?;
+                    self.assign_operated(op, place, value, handed_location(call), span, out)?;
                     return Some(SwiftExpression::Tuple(Vec::new()));
                 }
                 let proof = self.operator_proof(call, StdTrait::Assign(op), span)?;
@@ -107,7 +108,7 @@ impl<'ir> Lowering<'ir, '_> {
                     let witness = self.witness(proof, span)?;
                     let values = self.operands(arguments.iter(), out)?;
                     let called = witness.member(&assign_method(op)).call(values).tried();
-                    let called = match call.caller {
+                    let called = match handed_location(call) {
                         Some(caller) => self.hand_runtime_caller(called, caller, span)?,
                         None => called,
                     };
@@ -115,9 +116,9 @@ impl<'ir> Lowering<'ir, '_> {
                     return Some(SwiftExpression::Tuple(Vec::new()));
                 }
                 if string {
-                    self.caller_consumed |= call.caller.is_some();
+                    self.caller_consumed |= handed_location(call).is_some();
                 }
-                self.compound_assign(op, place, value, call.caller, span, out)?;
+                self.compound_assign(op, place, value, handed_location(call), span, out)?;
                 Some(SwiftExpression::Tuple(Vec::new()))
             }
             OpsFunction::Unary(op) => {
@@ -129,7 +130,7 @@ impl<'ir> Lowering<'ir, '_> {
                     );
                     return None;
                 };
-                self.unary_by(op, operand, proof, call.caller, span, out)
+                self.unary_by(op, operand, proof, handed_location(call), span, out)
             }
             OpsFunction::Index
             | OpsFunction::IndexMut
@@ -183,7 +184,7 @@ impl<'ir> Lowering<'ir, '_> {
         match Comparison::of(function) {
             Comparison::Operator(op) => {
                 let proof = self.operator_proof(call, operator_trait(op), span)?;
-                self.operator_by(op, proof, arguments, call.caller, span, out)
+                self.operator_by(op, proof, arguments, handed_location(call), span, out)
             }
             Comparison::Witness(method, trait_id) => {
                 let proof = self.operator_proof(call, trait_id, span)?;

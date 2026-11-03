@@ -8,6 +8,7 @@ use rydshift_ir::std_sites::LibrarySite;
 use rydshift_ir::symbol::{SpanId, StdPanicSite};
 use rydshift_ir::types::Type;
 
+use super::located::handed_location;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::body::expressions::tuple_field;
@@ -36,7 +37,7 @@ impl<'ir> Lowering<'ir, '_> {
             CloneFunction::Clone => "clone",
             CloneFunction::Default => "default",
             CloneFunction::CloneFrom => {
-                return self.clone_from(proof, arguments, call.caller, span, out);
+                return self.clone_from(proof, arguments, handed_location(call), span, out);
             }
         };
         if function == CloneFunction::Default {
@@ -50,7 +51,7 @@ impl<'ir> Lowering<'ir, '_> {
             && let Some(element) = elements.first()
             && let Some(dropping) = self.glue_drop(element, span)?
         {
-            self.caller_consumed |= call.caller.is_some();
+            self.caller_consumed |= handed_location(call).is_some();
             let Some(element_proof) = proof.nested.first() else {
                 self.module.error(
                     span,
@@ -79,7 +80,7 @@ impl<'ir> Lowering<'ir, '_> {
         if let Type::Tuple(fields) = &proof.trait_ref.self_ty
             && self.module.drops_partial_clones(fields, span)?
         {
-            self.caller_consumed |= call.caller.is_some();
+            self.caller_consumed |= handed_location(call).is_some();
             return self.tuple_clone(proof, fields, arguments, span, out);
         }
         let witness = self.witness(proof, span)?;

@@ -69,6 +69,18 @@ public enum IteratingAs<Item, Source: Iter<Item>>: IteratorWitness {
     public static func last(_ iterator: Source) throws(Panic) -> Item? {
         try Panics.withCleanup({ () throws(Panic) in try iterator.last() }) { () throws(Panic) in try iterator.drop() }
     }
+
+    public static func count(_ iterator: Source, at location: Location) throws(Panic) -> Swift.UInt {
+        try Panics.withCleanup({ () throws(Panic) in try iterator.count(at: location) }) {
+            () throws(Panic) in try iterator.drop()
+        }
+    }
+
+    public static func last(_ iterator: Source, at location: Location) throws(Panic) -> Item? {
+        try Panics.withCleanup({ () throws(Panic) in try iterator.last(at: location) }) {
+            () throws(Panic) in try iterator.drop()
+        }
+    }
     public static func fold<Accumulated>(
         _ iterator: Source, _ initial: Accumulated,
         _ folder: Owning<Accumulated, Item, Accumulated>
@@ -324,6 +336,16 @@ public final class SteppedOwning<Witness: IteratorWitness>: Iter<Witness.Item> {
     override public func last() throws(Panic) -> Witness.Item? {
         taken = true
         return try Witness.last(iterator)
+    }
+
+    override public func count(at location: Location) throws(Panic) -> Swift.UInt {
+        taken = true
+        return try Witness.count(iterator, at: location)
+    }
+
+    override public func last(at location: Location) throws(Panic) -> Witness.Item? {
+        taken = true
+        return try Witness.last(iterator, at: location)
     }
     override public func fold<Accumulated>(
         _ initial: Accumulated,

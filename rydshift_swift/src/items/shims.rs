@@ -59,6 +59,51 @@ pub(super) fn requirement_shim(declared: &Declaration) -> Option<Declaration> {
     }))
 }
 
+/// The function `declared` is, and what puts a member beside it as `declared` is put: on the
+/// main actor where it is.
+fn declared_function(
+    declared: &Declaration,
+) -> Option<(&SwiftFunction, impl Fn(Declaration) -> Declaration + '_)> {
+    let function = if let Declaration::Function(function) = declared {
+        function
+    } else if let Declaration::MainActor(inner) = declared
+        && let Declaration::Function(function) = &**inner
+    {
+        function
+    } else {
+        return None;
+    };
+    let isolated = matches!(declared, Declaration::MainActor(_));
+    Some((function, move |member: Declaration| {
+        if isolated {
+            Declaration::MainActor(Box::new(member))
+        } else {
+            member
+        }
+    }))
+}
+
+/// The member that meets a requirement of the runtime's protocol which takes the caller's
+/// location, `at`, for `declared`, a method of an impl that does not track: it drops the location
+/// and calls the method.
+pub(super) fn located_overload(declared: &Declaration) -> Option<Declaration> {
+    let (function, wrapped) = declared_function(declared)?;
+    let arguments = forwarded(&function.params);
+    let mut located = function.params.clone();
+    located.push(Param {
+        label: Some("at".to_owned()),
+        name: CALLER.to_owned(),
+        ty: Runtime::Location.ty(Vec::new()),
+        inout: false,
+    });
+    Some(wrapped(forwarding(
+        function,
+        function.name.clone(),
+        located,
+        arguments,
+    )))
+}
+
 impl SwiftCodegen<'_> {
     /// What a witness adds to `declared`, its method that meets a requirement `requirement` and
     /// tracks as `caller` says: for a method only some impl tracks, the requirement it does not
@@ -89,17 +134,8 @@ fn shim_members(
     caller: CallerKind,
     source_files: &[String],
 ) -> Option<Vec<Declaration>> {
-    let function = match declared {
-        Declaration::Function(function) => function,
-        Declaration::MainActor(inner) => match &**inner {
-            Declaration::Function(function) => function,
-            _ => return Some(Vec::new()),
-        },
-        _ => return Some(Vec::new()),
-    };
-    let wrapped = |member: Declaration| match declared {
-        Declaration::MainActor(_) => Declaration::MainActor(Box::new(member)),
-        _ => member,
+    let Some((function, wrapped)) = declared_function(declared) else {
+        return Some(Vec::new());
     };
     match (requirement, caller) {
         (RequirementCaller::Own | RequirementCaller::Tracked, _) => Some(Vec::new()),

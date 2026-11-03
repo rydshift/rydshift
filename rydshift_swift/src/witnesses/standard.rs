@@ -68,9 +68,32 @@ impl SwiftCodegen<'_> {
                         Some(referred) => self.witness_type(referred, span)?,
                         None => self.standard_witness(witnessed, pointee, proof, span)?,
                     };
-                    // A `&mut` of a value that is not changed in place is a `MutRef` of it.
+                    // A reference Swift holds as what it refers to compares it by the impl of
+                    // its own, which hands what it refers to the line that calls it; a `&mut`
+                    // of a value that is not changed in place is a `MutRef` of it.
                     if !*mutable || types::changed_in_place(pointee) {
-                        return Some(inner);
+                        let sites = if *mutable {
+                            Runtime::MutableReference
+                        } else {
+                            Runtime::SharedReference
+                        };
+                        return Some(match witnessed {
+                            Witnessed::PartialEq | Witnessed::PartialOrd | Witnessed::Ord => {
+                                runtime_type(
+                                    Runtime::Referred,
+                                    vec![
+                                        self.swift_type(pointee, Some(span))?,
+                                        runtime_type(sites, Vec::new()),
+                                    ],
+                                )
+                                .member(name, vec![inner])
+                            }
+                            Witnessed::Format(_)
+                            | Witnessed::Hash
+                            | Witnessed::Clone
+                            | Witnessed::Copy
+                            | Witnessed::Hasher => inner,
+                        });
                     }
                     match witnessed {
                         Witnessed::Format(FmtTrait::Debug | FmtTrait::Display)

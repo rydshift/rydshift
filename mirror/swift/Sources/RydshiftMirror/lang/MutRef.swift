@@ -83,6 +83,14 @@ extension MutRef {
         public static func ge(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
             try Held.ge(value.value, other.value, at: StdLocations.current.library.mutRefGeValue)
         }
+
+        public static func chainingLess(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool? {
+            try Held.chainingLess(value.value, other.value)
+        }
+
+        public static func chainingGreater(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool? {
+            try Held.chainingGreater(value.value, other.value)
+        }
     }
 
     /// `Ord`: its value's `cmp`, and Rust's `max`, `min` and `clamp` by the reference's
