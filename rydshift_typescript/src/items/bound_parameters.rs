@@ -3,7 +3,6 @@
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::types::Type;
 
 use super::super::calls::records::members::runtime_dictionary;
 use super::super::js::Param as JsParam;
@@ -38,25 +37,10 @@ impl<'a> TsCodegen<'_, 'a> {
     /// The parameter that takes the dictionary of `bound`, the bound with this index among
     /// its item's. None for a bound that has no dictionary.
     pub(crate) fn bound_dictionary(&self, index: usize, bound: &TraitRef) -> Option<JsParam<'a>> {
-        match &bound.self_ty {
-            Type::Parameter(_) | Type::Projection { .. } => {}
-            Type::Unit
-            | Type::Never
-            | Type::Bool
-            | Type::Char
-            | Type::Str
-            | Type::Int(_)
-            | Type::Float(_)
-            | Type::Reference { .. }
-            | Type::Tuple(_)
-            | Type::Array { .. }
-            | Type::Slice(_)
-            | Type::Function { .. }
-            | Type::TraitObject(_)
-            | Type::Host(_)
-            | Type::Adt(_, _)
-            | Type::Std(_, _) => return None,
-        };
+        // A bound naming no type parameter is proved where it is written.
+        if !bound.mentions_parameters() {
+            return None;
+        }
         let name = Positional::Dictionary.name(index);
         let ty = match bound.trait_id {
             TraitId::Std(StdTrait::Copy) => {

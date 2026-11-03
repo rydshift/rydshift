@@ -33,6 +33,17 @@ pub struct TraitRef {
 }
 
 impl TraitRef {
+    /// Whether it names a type parameter anywhere, in its type or its arguments, as a projection
+    /// does: generic code is then handed what proves it, which only its caller can choose.
+    pub fn mentions_parameters(&self) -> bool {
+        let mut mentioned = Vec::new();
+        self.self_ty.collect_parameters(&mut mentioned);
+        for argument in &self.arguments {
+            argument.collect_parameters(&mut mentioned);
+        }
+        !mentioned.is_empty()
+    }
+
     pub fn map_types(&self, replace: impl Fn(&Type) -> Type) -> Self {
         Self {
             trait_id: self.trait_id,

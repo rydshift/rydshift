@@ -105,12 +105,12 @@ impl Witnesses {
 }
 
 impl SwiftCodegen<'_> {
-    /// Whether generic code is handed a witness of `bound`: one on a type parameter or a
-    /// projection, as a bound on any other type is proved where it is written, and not by a
-    /// marker, a trait a closure meets, or one that stands for a protocol Swift's own types
-    /// conform to, which bounds Swift's generic code as itself.
+    /// Whether generic code is handed a witness of `bound`: one that names a type parameter, as
+    /// `T: Neg`, `&'a T: Neg` and `u8: From<T>` do, while a bound naming none is proved where it
+    /// is written, and not by a marker, a trait a closure meets, or one that stands for a
+    /// protocol Swift's own types conform to, which bounds Swift's generic code as itself.
     pub(crate) fn witnessed(&self, bound: &TraitRef) -> bool {
-        matches!(bound.self_ty, Type::Parameter(_) | Type::Projection { .. })
+        bound.mentions_parameters()
             && runtime_bound(bound.trait_id)
             && self.direct_protocol(bound.trait_id).is_none()
     }

@@ -2,8 +2,8 @@
 
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{
-    self, EarlyBinder, GenericArgsRef, GenericParamDefKind, TraitRef as RustTraitRef, TypingEnv,
-    Upcast,
+    self, EarlyBinder, GenericArgsRef, GenericParamDefKind, TraitRef as RustTraitRef,
+    TypeVisitableExt, TypingEnv, Upcast,
 };
 use rustc_span::{Span, kw};
 use rustc_type_ir::elaborate::supertraits;
@@ -149,7 +149,7 @@ impl<'tcx> Resolver<'tcx> {
         for (clause, span) in clauses {
             elaborated.push((clause, span));
             let Some(bound) = trait_ref_of(tcx, clause)
-                .filter(|bound| !self.is_user(bound.def_id) && dictionary_self(*bound))
+                .filter(|bound| !self.is_user(bound.def_id) && dictionary_bound(*bound))
             else {
                 continue;
             };
@@ -240,7 +240,7 @@ impl<'tcx> Resolver<'tcx> {
             .into_iter()
             // A bound on a concrete type is proved where it is written: the item is handed
             // nothing for it, as it declares nothing for it.
-            .filter(|(clause, _)| trait_ref_of(self.tcx, *clause).is_some_and(dictionary_self))
+            .filter(|(clause, _)| trait_ref_of(self.tcx, *clause).is_some_and(dictionary_bound))
             .filter_map(|(clause, _clause_span)| {
                 let trait_clause = clause.as_trait_clause()?;
                 let trait_ref = self
@@ -268,11 +268,9 @@ fn trait_ref_of<'tcx>(
     )
 }
 
-/// Dictionary parameters exist for a parameter or a projection. A concrete bound is proved
-/// where it is written and is not a record the item receives.
-fn dictionary_self(trait_ref: RustTraitRef<'_>) -> bool {
-    matches!(
-        trait_ref.self_ty().kind(),
-        ty::TyKind::Param(_) | ty::TyKind::Alias(..)
-    )
+/// Dictionary parameters exist for a bound that names a type parameter or a projection
+/// anywhere, in its type or its arguments, which only the caller can prove. A concrete bound is
+/// proved where it is written and is not a record the item receives.
+fn dictionary_bound(trait_ref: RustTraitRef<'_>) -> bool {
+    trait_ref.args.has_param() || trait_ref.args.has_aliases()
 }
