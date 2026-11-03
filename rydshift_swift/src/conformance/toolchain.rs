@@ -101,8 +101,27 @@ pub(super) fn build_runtime(root: &Path) -> Result<(), String> {
 /// `swiftc`, optimizing a whole module at once, against the runtime built in `runtime`, for this
 /// Mac at the oldest version of macOS `deployment` the build runs on. Each diagnostic is named,
 /// which the check tells the warnings it allows from the rest by.
+/// How many threads the machine runs, as swiftc's options take it; none where it cannot say, and
+/// swiftc then runs on one.
+pub(super) fn threads() -> Option<String> {
+    match std::thread::available_parallelism() {
+        Ok(threads) => Some(threads.to_string()),
+        Err(error) => {
+            eprintln!(
+                "rydshift: cannot read how many threads this machine runs ({error}), so swiftc compiles on one"
+            );
+            None
+        }
+    }
+}
+
 pub(super) fn swiftc(runtime: &Path, deployment: &str) -> Command {
     let mut command = Command::new("swiftc");
+    // A whole-module build runs LLVM on one thread unless told how many: the same code, split
+    // across the machine's cores.
+    if let Some(threads) = threads() {
+        command.args(["-num-threads", &threads]);
+    }
     command
         .args(["-O", "-wmo", "-swift-version", "6"])
         .args([

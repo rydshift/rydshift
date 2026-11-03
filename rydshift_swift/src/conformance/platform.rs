@@ -119,6 +119,11 @@ fn swiftc(platform: Checked, deployment: &str, sdk: &Path, modules: &Path) -> Co
         .arg(sdk)
         .arg("-I")
         .arg(modules);
+    // A build of many files type-checks them in batches at once: the same diagnostics, on every
+    // core.
+    if let Some(threads) = super::toolchain::threads() {
+        command.args(["-j", &threads]);
+    }
     if let Checked::Catalyst = platform {
         // Mac Catalyst's UIKit is the macOS SDK's iOS support.
         command
