@@ -43,17 +43,6 @@ impl Landed {
         }
     }
 
-    /// Whether any binary of `package` is held.
-    pub(super) fn any_binary(&self, package: &str) -> bool {
-        match self {
-            Landed::All => true,
-            Landed::Listed(names) => {
-                let prefix = format!("{package}::bin::");
-                names.iter().any(|name| name.starts_with(&prefix))
-            }
-        }
-    }
-
     fn holds(&self, listed: &str) -> bool {
         match self {
             Landed::All => true,

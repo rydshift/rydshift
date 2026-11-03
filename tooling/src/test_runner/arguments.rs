@@ -49,6 +49,8 @@ pub(super) struct Config {
     pub(super) requested_modules: Vec<String>,
     /// The back ends to check, by name; every one of the repository when empty.
     pub(super) back_ends: Vec<String>,
+    /// Whether the run covers only what the record of the last runs says failed.
+    pub(super) failed: bool,
 }
 
 /// The back ends of the repository, which the runner checks when none is named.
@@ -81,7 +83,7 @@ pub(super) enum Arguments {
     Help,
 }
 
-pub(super) const USAGE: &str = "usage: test-runner [-v|--verbose] [--no-run] [--jobs <count>] [--suite <package>] [--backend <name>] [MODULE ...]";
+pub(super) const USAGE: &str = "usage: test-runner [-v|--verbose] [--no-run] [--jobs <count>] [--backend <name>] [--failed | [--suite <package>] [MODULE ...]]";
 
 pub(super) fn parse_arguments() -> Result<Arguments, RunnerError> {
     let mut verbose = false;
@@ -90,12 +92,14 @@ pub(super) fn parse_arguments() -> Result<Arguments, RunnerError> {
     let mut requested_suites = Vec::new();
     let mut requested_modules = Vec::new();
     let mut back_ends = Vec::new();
+    let mut failed = false;
     let mut arguments = env::args().skip(1);
     while let Some(argument) = arguments.next() {
         match argument.as_str() {
             "-v" | "--verbose" => verbose = true,
             "--no-run" => no_run = true,
             "-h" | "--help" => return Ok(Arguments::Help),
+            "--failed" => failed = true,
             "--jobs" => {
                 let value = arguments
                     .next()
@@ -123,6 +127,11 @@ pub(super) fn parse_arguments() -> Result<Arguments, RunnerError> {
             _ => requested_modules.push(argument),
         }
     }
+    if failed && !(requested_suites.is_empty() && requested_modules.is_empty()) {
+        return Err(RunnerError::Message(
+            "--failed runs what the record names, with no suite or module".to_owned(),
+        ));
+    }
     let jobs = match jobs {
         Some(jobs) => jobs,
         None => thread::available_parallelism()
@@ -136,5 +145,6 @@ pub(super) fn parse_arguments() -> Result<Arguments, RunnerError> {
         requested_suites,
         requested_modules,
         back_ends,
+        failed,
     }))
 }

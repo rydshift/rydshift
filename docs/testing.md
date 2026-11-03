@@ -4,6 +4,14 @@ The conformance runner, the fixtures, the oracles that hold the runtimes to Rust
 
 ## The conformance runner
 
+Each run records, per back end, what failed: the module, binary or part of each suite's build
+(its plain build, published, or a strategy's), and each rejection and layout, in
+`target/test-runner/<back end>.failed` (`RYDSHIFT_TEST_RECORD` moves it). A run replaces what
+the record says of everything it covered and keeps the rest, and `--failed` runs exactly what it
+names again: a part that failed by what belongs to no one module, a build failure or a type
+error outside every fixture, is built whole. A run with `--no-run` clears nothing it did not
+run. The run ends with the parts that took longest.
+
 The runner is the conformance runner: it checks every back end in the tree, or those `--backend`
 names, one after another, and knows nothing of an output language. What it must know of one it
 asks the back end's plugin (`rydshift-<name> conformance <command>`, `rydshift_ir`'s

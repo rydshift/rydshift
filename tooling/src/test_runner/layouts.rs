@@ -14,6 +14,7 @@ use super::process::{
     BUILD_TIMEOUT, BackEnd, Compiler, process_failure, remove_directory, run_command,
 };
 use super::rejections::list_fixtures;
+use super::selection::Checks;
 
 pub(super) struct LayoutReport {
     pub(super) name: String,
@@ -27,13 +28,15 @@ pub(super) fn check_layouts(
     rydshift: &Compiler,
     back_end: &BackEnd,
     config: &Config,
+    checks: &Checks<'_>,
 ) -> Result<Vec<LayoutReport>, RunnerError> {
     let crates: Vec<_> = list_fixtures(&root.join("fixtures/crates"))?
         .into_iter()
         .filter(|fixture| {
-            fixture
-                .file_name()
-                .is_some_and(|name| back_end.landed.layout(&name.to_string_lossy()))
+            fixture.file_name().is_some_and(|name| {
+                let name = name.to_string_lossy();
+                back_end.landed.layout(&name) && checks.covers(&name)
+            })
         })
         .collect();
     run_in_pool(crates, config.jobs, |fixture| {

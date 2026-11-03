@@ -14,15 +14,17 @@ mod layouts;
 mod pool;
 mod process;
 mod published;
+mod record;
 mod rejections;
 mod reports;
+mod selection;
 mod strategies;
 mod suite;
 #[path = "../suites.rs"]
 mod suites;
 
 use std::collections::BTreeMap;
-use std::time::Instant;
+use std::time::{Duration, Instant};
 
 use rydshift_ir::plugin::conformance::StrategyRun;
 
@@ -31,9 +33,11 @@ use fixtures::{Entries, check_requests, declared_modules, list_entries, prepare,
 use layouts::check_layouts;
 use process::{BackEnd, Compiler, required_binary, workspace_root};
 use published::Variant;
+use record::{Part, Record};
 use rejections::check_rejections;
-use reports::print_reports;
-use suite::{SuiteReport, Tools, run_suite};
+use reports::{Verdict, print_reports};
+use selection::{Coverage, Scope, Selected};
+use suite::{SuiteReport, Tools, landed_binaries, run_suite};
 use suites::Suite;
 use suites::{Run, SUITES};
 
@@ -79,15 +83,22 @@ fn run(config: Config) -> Result<bool, RunnerError> {
     );
     Ok(passed)
 }
-/// Runs every suite with the back end of `tools`, and reports what each did.
+/// Runs every suite with the back end of `tools`, reports what each did, and records what failed.
 fn run_back_end(tools: &Tools, config: &Config, entries: &Entries) -> Result<bool, RunnerError> {
-    let mut reports = Vec::new();
-    let landed = |suite: &Suite| -> Vec<String> {
-        select_modules(config, suite, entries)
-            .into_iter()
-            .filter(|module| tools.back_end.landed.module(suite.package, module))
-            .collect()
+    let path = Record::path(&tools.root, &tools.back_end.name);
+    let previous = Record::load(&path)?;
+    let scope = match (&previous, config.failed) {
+        (Some(record), true) => Scope::Failed(record),
+        (None, true) => {
+            return Err(RunnerError::Message(format!(
+                "no record of a run of `{}` at {}: run without --failed first",
+                tools.back_end.name,
+                path.display()
+            )));
+        }
+        (Some(_) | None, false) => Scope::Named,
     };
+    let mut ran = Ran::default();
     for suite in SUITES {
         // A suite of a platform's bindings is built only by a back end that reaches it, one of a
         // back end's own decisions only by a back end that declares them, and one of needs only
@@ -106,68 +117,203 @@ fn run_back_end(tools: &Tools, config: &Config, entries: &Entries) -> Result<boo
         {
             continue;
         }
-        let modules = landed(suite);
-        // A suite of binaries alone runs whenever binaries do.
-        let binaries_only = suite.run == Run::Binaries
-            && config.is_full()
-            && config.names_suite(suite.package)
-            && tools.back_end.landed.any_binary(suite.package);
-        let Some(suite_entries) = entries
-            .get(suite.package)
-            .filter(|_| !modules.is_empty() || binaries_only)
-        else {
+        let Some(suite_entries) = entries.get(suite.package) else {
             continue;
         };
-        let republished = published::has_published(suite)
-            && config.is_full()
-            && tools.back_end.landed.published(suite.package);
-        let named = republished.then(|| modules.clone());
-        reports.push(run_suite(
-            suite,
-            modules,
-            suite_entries,
-            tools,
-            config,
-            &Variant::plain(),
-        )?);
-        if let Some(modules) = named {
-            reports.push(run_published(suite, modules, suite_entries, tools, config)?);
+        let modules: Vec<String> = select_modules(config, suite, entries)
+            .into_iter()
+            .filter(|module| tools.back_end.landed.module(suite.package, module))
+            .collect();
+        let binaries = if config.names_suite(suite.package) {
+            landed_binaries(suite, tools)?
+        } else {
+            Vec::new()
+        };
+        let plain = Part::plain(suite.package);
+        let selected = scope.plain(config, &plain, modules.clone(), binaries.clone());
+        if runs(suite, &scope, &selected) {
+            let started = Instant::now();
+            let report = run_suite(
+                suite,
+                selected.clone(),
+                suite_entries,
+                tools,
+                config,
+                &Variant::plain(),
+            )?;
+            ran.take(&plain, &selected, report, config.no_run, started.elapsed());
         }
-        if config.is_full() {
-            for strategy in strategies::strategies_of(&tools.back_end, suite) {
-                let variant = strategies::variant(strategy, &tools.back_end, &tools.root)?;
-                let mut report =
-                    run_suite(suite, landed(suite), suite_entries, tools, config, &variant)?;
-                report.name_for(&strategy.suffix);
-                reports.push(report);
+        if published::has_published(suite) && tools.back_end.landed.published(suite.package) {
+            let part = Part::variant(suite.package, "published");
+            if let Some(selected) = scope.variant(config, &part, modules.clone(), binaries.clone())
+                && runs(suite, &scope, &selected)
+            {
+                let started = Instant::now();
+                let report = run_published(suite, selected.clone(), suite_entries, tools, config)?;
+                ran.take(&part, &selected, report, config.no_run, started.elapsed());
             }
         }
+        for strategy in strategies::strategies_of(&tools.back_end, suite) {
+            let part = Part::variant(suite.package, &strategy.suffix);
+            let Some(selected) = scope.variant(config, &part, modules.clone(), binaries.clone())
+            else {
+                continue;
+            };
+            if !runs(suite, &scope, &selected) {
+                continue;
+            }
+            let started = Instant::now();
+            let variant = strategies::variant(strategy, &tools.back_end, &tools.root)?;
+            let mut report = run_suite(
+                suite,
+                selected.clone(),
+                suite_entries,
+                tools,
+                config,
+                &variant,
+            )?;
+            report.name_for(&strategy.suffix);
+            ran.take(&part, &selected, report, config.no_run, started.elapsed());
+        }
     }
-    // The rejection and layout suites run with everything, not for a subset of modules or
-    // suites.
-    let everything = config.is_full() && config.requested_suites.is_empty();
-    let rejections = if everything {
-        check_rejections(&tools.root, &tools.rydshift, &tools.back_end, config)?
-    } else {
-        Vec::new()
+    let rejections = match scope.rejections(config) {
+        Some(checks) => check_rejections(
+            &tools.root,
+            &tools.rydshift,
+            &tools.back_end,
+            config,
+            &checks,
+        )?,
+        None => Vec::new(),
     };
-    let layouts = if everything {
-        check_layouts(&tools.root, &tools.rydshift, &tools.back_end, config)?
-    } else {
-        Vec::new()
+    let layouts = match scope.layouts(config) {
+        Some(checks) => check_layouts(
+            &tools.root,
+            &tools.rydshift,
+            &tools.back_end,
+            config,
+            &checks,
+        )?,
+        None => Vec::new(),
     };
-    print_reports(&tools.back_end, &reports, &rejections, &layouts, config);
-    Ok(reports.iter().all(|report| report.passed(config.no_run))
+    for rejection in &rejections {
+        ran.covered.rejections.insert(rejection.name.clone());
+        if rejection.problem.is_some() {
+            ran.failed.rejections.insert(rejection.name.clone());
+        }
+    }
+    for layout in &layouts {
+        ran.covered.layouts.insert(layout.name.clone());
+        if layout.problem.is_some() {
+            ran.failed.layouts.insert(layout.name.clone());
+        }
+    }
+    print_reports(&tools.back_end, &ran.reports, &rejections, &layouts, config);
+    ran.print_slowest();
+    let passed = ran
+        .reports
+        .iter()
+        .all(|report| report.passed(config.no_run))
         && rejections
             .iter()
             .all(|rejection| rejection.problem.is_none())
-        && layouts.iter().all(|layout| layout.problem.is_none()))
+        && layouts.iter().all(|layout| layout.problem.is_none());
+    let Ran {
+        covered, failed, ..
+    } = ran;
+    let record = previous.unwrap_or_default().merged(&covered, failed);
+    record.save(&path)?;
+    if record.count() > 0 {
+        println!(
+            "{} failures of `{}` recorded in {}: `--failed` runs them again",
+            record.count(),
+            tools.back_end.name,
+            path.display()
+        );
+    }
+    Ok(passed)
+}
+
+/// Whether a part of a suite has anything to run: a module, or a binary of a suite of binaries
+/// or of what failed. A named run builds no suite for its binaries alone otherwise.
+fn runs(suite: &Suite, scope: &Scope<'_>, selected: &Selected) -> bool {
+    !selected.modules.is_empty()
+        || (!selected.binaries.is_empty()
+            && (suite.run == Run::Binaries || matches!(scope, Scope::Failed(_))))
+}
+
+/// What a run ran: its reports, what it covered, what of that failed, and how long each part
+/// took.
+#[derive(Default)]
+struct Ran {
+    reports: Vec<SuiteReport>,
+    covered: Record,
+    failed: Record,
+    took: Vec<(Part, Duration)>,
+}
+
+/// How many of the slowest parts a run lists.
+const SLOWEST: usize = 8;
+
+impl Ran {
+    /// Takes in `report`, of `selected` of `part`. A run told not to run its entries covers
+    /// nothing, so it clears no failure of them it never ran.
+    fn take(
+        &mut self,
+        part: &Part,
+        selected: &Selected,
+        report: SuiteReport,
+        no_run: bool,
+        took: Duration,
+    ) {
+        self.took.push((part.clone(), took));
+        if !no_run {
+            for module in &selected.modules {
+                self.covered.modules.insert((part.clone(), module.clone()));
+            }
+            for binary in &selected.binaries {
+                self.covered.binaries.insert((part.clone(), binary.clone()));
+            }
+            if selected.coverage == Coverage::Whole {
+                self.covered.wholes.insert(part.clone());
+            }
+        }
+        let ran_nothing = report.ran_nothing(no_run);
+        // A report lists what it was asked for, in order, named for its variant.
+        for (module, reported) in selected.modules.iter().zip(&report.modules) {
+            if !reported.passed(ran_nothing) {
+                self.failed.modules.insert((part.clone(), module.clone()));
+            }
+        }
+        for (binary, reported) in selected.binaries.iter().zip(&report.binaries) {
+            if !reported.passed(ran_nothing) {
+                self.failed.binaries.insert((part.clone(), binary.clone()));
+            }
+        }
+        if !report.global.is_empty() {
+            self.failed.wholes.insert(part.clone());
+        }
+        self.reports.push(report);
+    }
+
+    /// The parts that took longest, where the run's time went.
+    fn print_slowest(&self) {
+        let mut took: Vec<&(Part, Duration)> = self.took.iter().collect();
+        took.sort_by_key(|(_, duration)| std::cmp::Reverse(*duration));
+        for (part, duration) in took.into_iter().take(SLOWEST) {
+            let name = match &part.variant {
+                Some(variant) => format!("{} ({variant})", part.package),
+                None => part.package.clone(),
+            };
+            println!("{name:<40} {:>8.1}s", duration.as_secs_f64());
+        }
+    }
 }
 
 /// Runs `suite` again against its dependencies published, with every report named for it.
 fn run_published(
     suite: &Suite,
-    modules: Vec<String>,
+    selected: Selected,
     entries: &BTreeMap<String, Vec<String>>,
     tools: &Tools,
     config: &Config,
@@ -179,7 +325,7 @@ fn run_published(
         &tools.back_end,
         config.verbose,
     )? {
-        Ok(variant) => run_suite(suite, modules, entries, tools, config, &variant)?,
+        Ok(variant) => run_suite(suite, selected, entries, tools, config, &variant)?,
         Err(failure) => SuiteReport {
             modules: Vec::new(),
             binaries: Vec::new(),

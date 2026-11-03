@@ -79,13 +79,14 @@ pixi run test:sorts-swift  # the Swift runtime's sorts, selection and binary hea
 pixi run test:btrees-swift # the Swift runtime's B-tree, against Rust's
 pixi run test:unit     # Rust unit tests, and the gates on the tree (500 lines, diagnostics, unwinding)
 pixi run test:generator # the bindings generators' rules
-./target/debug/test-runner [-v] [--no-run] [--jobs <count>] [--suite <package>] [--backend <name>] [MODULE ...]
+./target/debug/test-runner [-v] [--no-run] [--jobs <count>] [--backend <name>] [--failed | [--suite <package>] [MODULE ...]]
 ```
 
 The runner builds every fixture package with each back end, runs every entry natively and
 through the back end, and compares output, exit status and panic message byte for byte. With no
 modules named it also checks reject fixtures, layouts, binaries, island identity and published
 builds. `fixtures/landed/<back end>.txt` lists what a back end that is still landing is held to.
+Each run records what failed, and `--failed` runs exactly that again (`docs/testing.md`).
 How the runner works, how fixtures are written and what each suite is for is `docs/testing.md`.
 
 A reject fixture in `fixtures/fail/` names its diagnostics in comments, each at its line:

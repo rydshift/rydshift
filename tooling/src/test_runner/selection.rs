@@ -1,0 +1,131 @@
+//! What a run covers of each suite: what the command line names, or what the record of the last
+//! runs says failed.
+
+use std::collections::BTreeSet;
+
+use super::arguments::Config;
+use super::record::{Part, Record};
+
+/// Where a run's selection comes from.
+pub(super) enum Scope<'record> {
+    /// The command line: everything, or the suites and modules it names.
+    Named,
+    /// What the last runs failed.
+    Failed(&'record Record),
+}
+
+/// How much of a suite's part a run builds.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum Coverage {
+    /// All of it, so what belongs to no one module or binary is judged too.
+    Whole,
+    /// Some modules or binaries of it.
+    Partial,
+}
+
+/// What a run covers of a suite in one variant.
+#[derive(Clone)]
+pub(super) struct Selected {
+    pub(super) modules: Vec<String>,
+    pub(super) binaries: Vec<String>,
+    pub(super) coverage: Coverage,
+}
+
+/// Which of a kind of check, rejections or layouts, a run covers.
+pub(super) enum Checks<'record> {
+    Every,
+    Only(&'record BTreeSet<String>),
+}
+
+impl Checks<'_> {
+    pub(super) fn covers(&self, name: &str) -> bool {
+        match self {
+            Self::Every => true,
+            Self::Only(names) => names.contains(name),
+        }
+    }
+}
+
+impl<'record> Scope<'record> {
+    /// What the run covers of the plain build of a suite, of its `modules` and `binaries`
+    /// (each the landed ones the command line names).
+    pub(super) fn plain(
+        &self,
+        config: &Config,
+        part: &Part,
+        modules: Vec<String>,
+        binaries: Vec<String>,
+    ) -> Selected {
+        match self {
+            Self::Named if config.is_full() => Selected {
+                modules,
+                binaries,
+                coverage: Coverage::Whole,
+            },
+            Self::Named => Selected {
+                modules,
+                binaries: Vec::new(),
+                coverage: Coverage::Partial,
+            },
+            Self::Failed(record) => failed(record, part, modules, binaries),
+        }
+    }
+
+    /// What the run covers of a variant of a suite, published or of a strategy: all of it in a
+    /// full run, what failed of it with `--failed`, and nothing otherwise.
+    pub(super) fn variant(
+        &self,
+        config: &Config,
+        part: &Part,
+        modules: Vec<String>,
+        binaries: Vec<String>,
+    ) -> Option<Selected> {
+        match self {
+            Self::Named => config.is_full().then_some(Selected {
+                modules,
+                binaries,
+                coverage: Coverage::Whole,
+            }),
+            Self::Failed(record) => record
+                .touches(part)
+                .then(|| failed(record, part, modules, binaries)),
+        }
+    }
+
+    /// The rejections the run checks, if any.
+    pub(super) fn rejections(&self, config: &Config) -> Option<Checks<'record>> {
+        match self {
+            Self::Named => everything(config).then_some(Checks::Every),
+            Self::Failed(record) => {
+                (!record.rejections.is_empty()).then_some(Checks::Only(&record.rejections))
+            }
+        }
+    }
+
+    /// The layouts the run checks, if any.
+    pub(super) fn layouts(&self, config: &Config) -> Option<Checks<'record>> {
+        match self {
+            Self::Named => everything(config).then_some(Checks::Every),
+            Self::Failed(record) => {
+                (!record.layouts.is_empty()).then_some(Checks::Only(&record.layouts))
+            }
+        }
+    }
+}
+
+/// Whether the command line names everything: no module and no suite.
+fn everything(config: &Config) -> bool {
+    config.is_full() && config.requested_suites.is_empty()
+}
+
+fn failed(record: &Record, part: &Part, modules: Vec<String>, binaries: Vec<String>) -> Selected {
+    Selected {
+        modules: record.named_of(part, modules, &record.modules),
+        binaries: record.named_of(part, binaries, &record.binaries),
+        coverage: if record.wholes.contains(part) {
+            Coverage::Whole
+        } else {
+            Coverage::Partial
+        },
+    }
+}

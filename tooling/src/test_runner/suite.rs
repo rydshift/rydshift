@@ -7,6 +7,7 @@ use std::path::PathBuf;
 
 use super::arguments::{Config, RunnerError};
 use super::binaries::{BinaryReport, list_binaries, native_binaries, run_binary};
+use super::selection::{Coverage, Selected};
 use rydshift_ir::plugin::conformance::CheckReport;
 
 use super::check::{Checked, check};
@@ -66,6 +67,14 @@ impl SuiteReport {
     }
 }
 
+/// The binaries of `suite` the back end is held to.
+pub(super) fn landed_binaries(suite: &Suite, tools: &Tools) -> Result<Vec<String>, RunnerError> {
+    Ok(list_binaries(&tools.root, suite)?
+        .into_iter()
+        .filter(|binary| tools.back_end.landed.binary(suite.package, binary))
+        .collect())
+}
+
 /// What a suite's output is named, among the back end's.
 fn output_name(suite: &Suite, variant: &Variant) -> String {
     match &variant.suffix {
@@ -83,21 +92,18 @@ fn output_directory(suite: &Suite, variant: &Variant, tools: &Tools) -> PathBuf 
 
 pub(super) fn run_suite(
     suite: &Suite,
-    modules: Vec<String>,
+    selected: Selected,
     entries: &BTreeMap<String, Vec<String>>,
     tools: &Tools,
     config: &Config,
     variant: &Variant,
 ) -> Result<SuiteReport, RunnerError> {
     let root = tools.root.as_path();
-    let binary_names = if config.is_full() {
-        list_binaries(root, suite)?
-            .into_iter()
-            .filter(|binary| tools.back_end.landed.binary(suite.package, binary))
-            .collect()
-    } else {
-        Vec::new()
-    };
+    let Selected {
+        modules,
+        binaries: binary_names,
+        coverage,
+    } = selected;
     let generated_directory = output_directory(suite, variant, tools);
     let FixtureCompilation {
         modules: mut failures,
@@ -205,7 +211,7 @@ pub(super) fn run_suite(
         && !has_settings
         && tools.back_end.description.identity
         && suite.run == Run::Compared
-        && config.is_full()
+        && coverage == Coverage::Whole
         && global.is_empty()
         && compiled_everything
     {
