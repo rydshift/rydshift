@@ -13,6 +13,7 @@ use rydshift_ir::generics::TraitRef;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
+use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::generics::callables::owning_params;
 use crate::generics::handed::Callee;
@@ -92,7 +93,8 @@ impl<'ir> Lowering<'ir, '_> {
                 drops
             }
             // A method of a trait of the crate's is handed the drops its requirement takes, of
-            // its own type parameters; one of a trait of the standard library's none.
+            // its own type parameters; one of a trait of the standard library's none, but drops
+            // the iterator or the iterable it takes through that one's witness.
             Owner::TraitImpl(implementation) => {
                 let held = type_params(&implementation.generics).count();
                 let own = call.type_arguments.get(held..).unwrap_or_default();
@@ -102,9 +104,15 @@ impl<'ir> Lowering<'ir, '_> {
                             .method_drop_glues(trait_item, &method.generics, own, span)?
                     }
                     None => {
+                        let mut dropping_themselves = owning_params(&function.generics);
+                        dropping_themselves.extend(
+                            SwiftCodegen::iterated_glues(implementation, function)
+                                .into_iter()
+                                .map(|(param, _)| param),
+                        );
                         self.module.refuse_glue_but_owning(
                             function.generics.params.iter(),
-                            &owning_params(&function.generics),
+                            &dropping_themselves,
                             own,
                             span,
                         )?;

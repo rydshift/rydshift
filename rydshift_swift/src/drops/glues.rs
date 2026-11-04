@@ -5,14 +5,14 @@
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParam, GenericParamId};
-use rydshift_ir::item::{Impl, Trait};
+use rydshift_ir::item::{Function, Impl, Trait};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::Glue;
 use crate::SwiftCodegen;
-use crate::generics::type_params;
+use crate::generics::{type_params, witness_parameter};
 use crate::paths;
 use crate::runtime::{Runtime, panics};
 use crate::swift::{
@@ -159,6 +159,48 @@ impl SwiftCodegen<'_> {
                     param.id.clone(),
                     HeldGlue::Kind(drop_glue_parameter(&param.id)),
                 )
+            })
+            .collect()
+    }
+
+    /// What `function`, a member of the witness of `implementation`, drops the iterator or the
+    /// iterable it takes with, where it is `Sum::sum`, `Product::product`,
+    /// `FromIterator::from_iter` or `Extend::extend`: the runtime's protocol hands it no glue type,
+    /// so it drops one through the witness of its bound by `Iterator` or `IntoIterator`.
+    pub(crate) fn iterated_glues(
+        implementation: &Impl,
+        function: &Function,
+    ) -> Vec<(GenericParamId, HeldGlue)> {
+        let Some(trait_ref) = &implementation.trait_ref else {
+            return Vec::new();
+        };
+        let (stepping, glue) = if matches!(
+            trait_ref.trait_id,
+            TraitId::Std(StdTrait::Sum | StdTrait::Product)
+        ) {
+            (StdTrait::Iterator, Runtime::IteratedGlue)
+        } else if matches!(
+            trait_ref.trait_id,
+            TraitId::Std(StdTrait::FromIterator | StdTrait::Extend)
+        ) {
+            (StdTrait::IntoIterator, Runtime::IntoIteratedGlue)
+        } else {
+            return Vec::new();
+        };
+        let offset = implementation.generics.bounds.len();
+        function
+            .generics
+            .bounds
+            .iter()
+            .enumerate()
+            .filter(|(_, bound)| bound.trait_id == TraitId::Std(stepping))
+            .filter_map(|(position, bound)| {
+                let Type::Parameter(param) = &bound.self_ty else {
+                    return None;
+                };
+                let witness =
+                    SwiftType::named(&witness_parameter(offset.saturating_add(position)), &[]);
+                Some((param.clone(), HeldGlue::Kind(glue.ty(vec![witness]))))
             })
             .collect()
     }

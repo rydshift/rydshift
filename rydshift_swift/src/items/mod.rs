@@ -11,6 +11,7 @@ mod isolated;
 mod lent;
 pub(crate) mod names;
 pub(crate) mod objects;
+mod scope;
 mod shims;
 mod standard;
 mod traits;
@@ -19,7 +20,6 @@ pub(crate) use adts::{DISCRIMINANT, VARIANT, accessor, field_name};
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::Generics;
 use rydshift_ir::item::{Code, Function, RequirementCaller, Trait};
-use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SymbolId;
 
 use self::inout::member_place;
@@ -31,8 +31,6 @@ use crate::body::references::mut_ref;
 use crate::body::{Dest, Lowering, MachineScope};
 use crate::drops::glues::drop_glue_parameter;
 use crate::generics::callables::{ErasedOf, erased};
-use crate::generics::drop_glue_value_name;
-use crate::layouts::LayoutScope;
 use crate::runtime::{Runtime, panics};
 use crate::swift::{
     Declaration, Expression as SwiftExpression, Function as SwiftFunction, Param, Statement,
@@ -97,138 +95,17 @@ impl<'ir> SwiftCodegen<'ir> {
             .enumerate()
             .collect();
         let outer = self.bounds.replace(bounds);
-        // A function of a module or of a type's own impl is handed the glue type of each type
-        // of each type parameter whose values it may drop, and so is a destructor, by its type's
-        // `_drop`; a method of a trait of the crate's of each of its own its requirement takes one
-        // for, and any other trait's method of none.
-        let dropped = match member {
-            Member::Module
-            | Member::Inherent(_)
-            | Member::Platform(_)
-            | Member::TraitImpl {
-                trait_id: TraitId::Std(StdTrait::Drop),
-                ..
-            } => self
-                .dropped_params(
-                    parent
-                        .into_iter()
-                        .flat_map(|generics| &generics.params)
-                        .chain(&function.generics.params),
-                    parent
-                        .into_iter()
-                        .flat_map(|generics| &generics.bounds)
-                        .chain(&function.generics.bounds),
-                )
-                .into_iter()
-                .map(|param| (param.id.clone(), drop_glue_value_name(&param.id)))
-                .collect(),
-            Member::TraitImpl { implementation, .. } => self
-                .context
-                .index
-                .implementation(implementation)
-                .map(|implementation| self.impl_method_dropped(implementation, function))
-                .unwrap_or_default()
-                .into_iter()
-                .map(|param| (param.id.clone(), drop_glue_value_name(&param.id)))
-                .collect(),
-            Member::TraitDefault(trait_item) => self
-                .method_dropped(trait_item, &function.generics)
-                .into_iter()
-                .map(|param| (param.id.clone(), drop_glue_value_name(&param.id)))
-                .collect(),
-        };
-        // And so is each handed the glue type of what a bound by `Iterator` or `Future` gives.
-        let projected = match member {
-            Member::Module
-            | Member::Inherent(_)
-            | Member::Platform(_)
-            | Member::TraitImpl {
-                trait_id: TraitId::Std(StdTrait::Drop),
-                ..
-            } => {
-                let projections: Vec<_> = parent
-                    .into_iter()
-                    .flat_map(|generics| &generics.projections)
-                    .chain(&function.generics.projections)
-                    .cloned()
-                    .collect();
-                self.projected_drops(
-                    parent
-                        .into_iter()
-                        .flat_map(|generics| &generics.bounds)
-                        .chain(&function.generics.bounds),
-                    &projections,
-                )
-            }
-            // A member of a witness drops what the impl's bounds give by the glue the witness holds.
-            Member::TraitImpl { implementation, .. } => self
-                .context
-                .index
-                .implementation(implementation)
-                .map(|implementation| self.witness_projected(implementation))
-                .unwrap_or_default(),
-            // A default drops what the trait's bounds on `Self` give by the enum of its protocol.
-            Member::TraitDefault(trait_item) => self.default_projected(trait_item),
-        };
-        // A function of a module, of a type's own impl or of a trait's defaults is handed the
-        // layouts its sorts read; a member of a witness reads those its record hands it of the
-        // witness's, as a protocol's requirement takes no more, and a destructor reads none.
-        let layouts = match member {
-            Member::Module
-            | Member::Inherent(_)
-            | Member::Platform(_)
-            | Member::TraitDefault(_) => {
-                LayoutScope::Function(self.needed_layouts(function.symbol))
-            }
-            Member::TraitImpl {
-                trait_id: TraitId::Std(StdTrait::Drop),
-                ..
-            } => LayoutScope::None,
-            Member::TraitImpl { implementation, .. } => LayoutScope::Member {
-                site: self
-                    .member_layouts(implementation, function.symbol)
-                    .unwrap_or_default()
-                    .to_vec(),
-                witness: self.witness_needs(implementation),
-            },
-        };
-        // A member of a witness drops a value of the impl's type parameters by the glue the
-        // witness is handed of it, and a default its `Self` by the witness it is the default of.
-        let glues = match member {
-            Member::TraitImpl {
-                implementation,
-                trait_id,
-                ..
-            } if trait_id != TraitId::Std(StdTrait::Drop) => self
-                .context
-                .index
-                .implementation(implementation)
-                .map(|implementation| self.witness_glues(implementation))
-                .unwrap_or_default(),
-            Member::TraitDefault(trait_item) => self.default_glues(trait_item),
-            Member::Module
-            | Member::Inherent(_)
-            | Member::Platform(_)
-            | Member::TraitImpl { .. } => Vec::new(),
-        };
-        let outer_glues = self.held_glues.replace(glues);
-        let dropping = self.dropping.replace(dropped);
-        let outer_projected = self.projected.replace(projected);
-        let outer_layouts = self.layouts.replace(layouts);
-        // A member of a witness reads the constants the witness is generic at.
-        let consts = match member {
-            Member::TraitImpl { implementation, .. } => self
-                .context
-                .index
-                .implementation(implementation)
-                .map(|implementation| self.witness_consts(implementation))
-                .unwrap_or_default(),
-            Member::Module
-            | Member::Inherent(_)
-            | Member::Platform(_)
-            | Member::TraitDefault(_) => Vec::new(),
-        };
-        let outer_consts = self.consts.replace(consts);
+        let dropping = self
+            .dropping
+            .replace(self.member_dropped(function, member, parent));
+        let outer_projected = self
+            .projected
+            .replace(self.member_projected(function, member, parent));
+        let outer_layouts = self
+            .layouts
+            .replace(self.member_layout_scope(function, member));
+        let outer_glues = self.held_glues.replace(self.member_glues(function, member));
+        let outer_consts = self.consts.replace(self.member_consts(member));
         let main_actor = self.context.main_actor.runs_on_main(function.symbol);
         let outer_main_actor = self.on_main_actor.replace(main_actor);
         let declared = self.declared_function(function, member);

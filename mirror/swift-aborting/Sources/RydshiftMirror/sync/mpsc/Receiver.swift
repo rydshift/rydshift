@@ -146,6 +146,11 @@ extension Receiver {
         public static func intoIter(_ value: Receiver<T>) -> Iter<T> {
             value.intoIter().dropping { (message: T) in Glue.drop(message) }
         }
+
+        /// The receiver, as its iterator drops it.
+        public static func _dropValue(_ iterable: Receiver<T>) {
+            intoIter(iterable).drop()
+        }
     }
 
     /// `IntoIterator` of a shared borrow of a receiver: what `recv` gives until every sender is
@@ -159,5 +164,8 @@ extension Receiver {
         public static func intoIter(_ value: Receiver<T>) -> Iter<T> {
             value.iter().dropping { (message: T) in Glue.drop(message) }
         }
+
+        /// A borrow drops nothing of the receiver it borrows.
+        public static func _dropValue(_ iterable: Receiver<T>) {}
     }
 }

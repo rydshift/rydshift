@@ -51,6 +51,10 @@ private enum DispatchInto: IntoIteratorWitness {
     static func _dropIntoIter(_ iterator: Int32) throws(Panic) {
         DispatchRecord.entries.append("into drop at \(iterator)")
     }
+
+    static func _dropValue(_ iterable: Int32) throws(Panic) {
+        DispatchRecord.entries.append("iterable drop at \(iterable)")
+    }
 }
 
 @Suite(.serialized) struct IteratorDispatch {
@@ -76,5 +80,24 @@ private enum DispatchInto: IntoIteratorWitness {
         let iterator = try madeIterator(0, DispatchInto.self)
         #expect(try iterator.collectVec().elements == [1, 2, 3])
         #expect(DispatchRecord.entries == ["into drop at 3"])
+    }
+
+    @Test func genericCodeDropsAnIteratorOrIterableThroughItsWitness() throws {
+        try IteratedGlue<DispatchCounting>.drop(2)
+        try IntoIteratedGlue<DispatchInto>.drop(5)
+        #expect(DispatchRecord.entries == ["drop at 2", "iterable drop at 5"])
+    }
+
+    @Test func aStandardIteratorTakenByValueDropsWhatItHolds() throws {
+        var dropped: [Int32] = []
+        let iterator = Elements([Int32(7), 8], .sequential).dropping { (element: Int32) throws(Panic) in
+            dropped.append(element)
+        }
+        try IteratingAs<Int32, Iter<Int32>>._dropValue(iterator)
+        try Iterable<IteratingAs<Int32, Iter<Int32>>>._dropValue(
+            Elements([Int32(9)], .sequential).dropping { (element: Int32) throws(Panic) in
+                dropped.append(element)
+            })
+        #expect(dropped == [7, 8, 9])
     }
 }

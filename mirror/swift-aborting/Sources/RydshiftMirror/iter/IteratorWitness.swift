@@ -26,6 +26,15 @@ public protocol IteratorWitness {
         _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop>
     static func forEach(_ iterator: Value, _ visitor: Owning<Item, Void>)
+    /// Drops an iterator taken by value, which generic code over the bound drops through it.
+    static func _dropValue(_ iterator: Value)
+}
+
+/// The glue of an iterator generic code takes by value, which drops through its bound's witness.
+public enum IteratedGlue<Witness: IteratorWitness>: DropGlue {
+    public static func drop(_ value: Witness.Value) {
+        Witness._dropValue(value)
+    }
 }
 
 extension IteratorWitness {
@@ -49,7 +58,6 @@ extension IteratorWitness {
 /// iterator it takes by value by `_dropValue`.
 public protocol IteratorImplWitness: IteratorWitness {
     static func _dropItem(_ item: Item)
-    static func _dropValue(_ iterator: Value)
 }
 
 extension IteratorImplWitness {

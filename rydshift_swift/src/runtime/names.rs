@@ -69,6 +69,8 @@ impl Runtime {
             Runtime::Iter => "Iter",
             Runtime::IteratorWitness => "IteratorWitness",
             Runtime::IteratorImplWitness => "IteratorImplWitness",
+            Runtime::IteratedGlue => "IteratedGlue",
+            Runtime::IntoIteratedGlue => "IntoIteratedGlue",
             Runtime::ChainIter => "ChainIter",
             Runtime::CycleIter => "CycleIter",
             Runtime::EnumerateIter => "EnumerateIter",

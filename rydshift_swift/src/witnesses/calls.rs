@@ -196,8 +196,9 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// `value`, what a collection, a sum or a product is made of or a collection takes in, as the
-    /// impl `taken` hands it: refused where what is iterated has a destructor, which nothing the
-    /// witness is handed runs.
+    /// impl `taken` hands it. A sum or a product drops the iterator through its witness, which
+    /// every iterator's has; what a collection is made of is refused where it has a destructor,
+    /// which nothing the witness is handed runs.
     fn iterated_by(
         &self,
         value: SwiftExpression,
@@ -213,7 +214,7 @@ impl<'ir> Lowering<'ir, '_> {
         };
         // An iterator of the runtime's drops what it holds once it is gathered.
         let gathered = taking == Taking::Iterable && yielded(&iterated).is_some();
-        if !gathered && self.module.has_glue(&iterated, span)? {
+        if taking == Taking::Iterable && !gathered && self.module.has_glue(&iterated, span)? {
             return self.module.unsupported(
                 Some(span),
                 "an iterator with a destructor handed to an impl a bound hands in or the crate writes",

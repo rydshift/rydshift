@@ -13,6 +13,16 @@ public protocol IntoIteratorWitness {
         where IntoIterBound0.Value == IntoIter, IntoIterBound0.Item == Item
     static func intoIter(_ value: Value) throws(Panic) -> IntoIter
     static func _dropIntoIter(_ iterator: IntoIter) throws(Panic)
+    /// Drops an iterable taken by value and never made into its iterator, which generic code
+    /// over the bound drops through it: what that iterator would own.
+    static func _dropValue(_ iterable: Value) throws(Panic)
+}
+
+/// The glue of an iterable generic code takes by value, which drops through its bound's witness.
+public enum IntoIteratedGlue<Witness: IntoIteratorWitness>: DropGlue {
+    public static func drop(_ value: Witness.Value) throws(Panic) {
+        try Witness._dropValue(value)
+    }
 }
 
 /// What `into_iter` makes of a collection of the standard library's is one of the runtime's
@@ -108,6 +118,10 @@ public enum IteratingAs<Item, Source: Iter<Item>>: IteratorWitness {
             try iterator.drop()
         }
     }
+
+    public static func _dropValue(_ iterator: Source) throws(Panic) {
+        try iterator.drop()
+    }
 }
 
 /// What a `&mut` of a standard iterator of the class `Source` is to a bound by `Iterator`, Rust's
@@ -157,6 +171,8 @@ public enum IteratingThrough<Item, Source: Iter<Item>>: IteratorWitness {
             try visitor.call(item)
         }, drop: nil))
     }
+    /// A borrow drops nothing of the iterator it borrows.
+    public static func _dropValue(_ iterator: Source) throws(Panic) {}
 }
 
 /// What a standard iterator of the class `Source` is to a bound by `DoubleEndedIterator`.
@@ -186,6 +202,8 @@ where Stepping.Value: Iter<Stepping.Item> {
     public static func intoIter(_ value: Stepping.Value) throws(Panic) -> Stepping.Value { value }
 
     public static func _dropIntoIter(_ iterator: Stepping.Value) throws(Panic) { try iterator.drop() }
+
+    public static func _dropValue(_ iterable: Stepping.Value) throws(Panic) { try iterable.drop() }
 }
 
 /// `impl<I: Iterator> IntoIterator for I` of an iterator of the program's, or one a bound hands
@@ -201,6 +219,8 @@ where Glue.Value == Stepping.Value {
     public static func intoIter(_ value: Stepping.Value) throws(Panic) -> Stepping.Value { value }
 
     public static func _dropIntoIter(_ iterator: Stepping.Value) throws(Panic) { try Glue.drop(iterator) }
+
+    public static func _dropValue(_ iterable: Stepping.Value) throws(Panic) { try Glue.drop(iterable) }
 }
 
 extension Vec {
@@ -215,6 +235,9 @@ extension Vec {
         public static func intoIter(_ value: Vec<T>) throws(Panic) -> Iter<T> {
             Elements(value.elements, .sequential)
         }
+
+        /// Its elements have no glue.
+        public static func _dropValue(_ iterable: Vec<T>) throws(Panic) {}
     }
 
     /// `IntoIterator` of a vector of `Copy` elements, which the standard library may read by
@@ -228,6 +251,9 @@ extension Vec {
         public static func intoIter(_ value: Vec<T>) throws(Panic) -> Iter<T> {
             Elements(value.elements, .positional)
         }
+
+        /// Its elements have no glue.
+        public static func _dropValue(_ iterable: Vec<T>) throws(Panic) {}
     }
 
     /// `IntoIterator` of a vector whose elements have glue: what remains is dropped when its
@@ -243,6 +269,11 @@ extension Vec {
                 try Glue.drop(element)
             }
         }
+
+        /// Each element, in order, as the vector's drop drops them.
+        public static func _dropValue(_ iterable: Vec<T>) throws(Panic) {
+            try intoIter(iterable).drop()
+        }
     }
 }
 
@@ -257,6 +288,9 @@ extension Arrays {
         public static func intoIter(_ value: [T]) throws(Panic) -> Iter<T> {
             Elements(value, .sequential)
         }
+
+        /// Its elements have no glue.
+        public static func _dropValue(_ iterable: [T]) throws(Panic) {}
     }
 
     /// `IntoIterator` of an array of `Copy` elements, read by position where it is not coerced.
@@ -269,6 +303,9 @@ extension Arrays {
         public static func intoIter(_ value: [T]) throws(Panic) -> Iter<T> {
             Elements(value, .positional)
         }
+
+        /// Its elements have no glue.
+        public static func _dropValue(_ iterable: [T]) throws(Panic) {}
     }
 
     /// `IntoIterator` of an array whose elements have glue: what remains is dropped when its
@@ -284,6 +321,11 @@ extension Arrays {
                 try Glue.drop(element)
             }
         }
+
+        /// Each element, in order, as the vector's drop drops them.
+        public static func _dropValue(_ iterable: [T]) throws(Panic) {
+            try intoIter(iterable).drop()
+        }
     }
 }
 
@@ -298,6 +340,9 @@ extension Option {
         public static func intoIter(_ value: T?) throws(Panic) -> Iter<T> {
             Elements(optional: value)
         }
+
+        /// Its elements have no glue.
+        public static func _dropValue(_ iterable: T?) throws(Panic) {}
     }
 }
 

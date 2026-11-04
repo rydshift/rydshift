@@ -1,8 +1,9 @@
 //! Traits that extend iterators, as `itertools` does: defaults over what `Self: Iterator`
-//! gives, a blanket impl for every iterator and one for an iterator of the crate's, an impl
-//! generic over an iterator whose items it does not fix, and generic code over an associated
-//! type whose bound fixes them. Each item says when it is dropped, so every item a default
-//! passes over or lets go of is dropped where Rust drops it.
+//! gives, one that chains the first item back onto the rest, a blanket impl for every iterator
+//! and one for an iterator of the crate's, an impl generic over an iterator whose items it does
+//! not fix, and generic code over an associated type whose bound fixes them. Each item says when
+//! it is dropped, so every item a default passes over or lets go of is dropped where Rust drops
+//! it.
 
 use std::fmt::Display;
 
@@ -38,6 +39,16 @@ pub trait Extra: Iterator {
         Self: Sized,
     {
         self.nth(index)
+    }
+
+    /// The sum of the items, as `itertools`'s `sum1`: the first is chained back onto the rest.
+    fn sum1<S>(mut self) -> Option<S>
+    where
+        Self: Sized,
+        S: std::iter::Sum<Self::Item>,
+    {
+        self.next()
+            .map(|first| std::iter::once(first).chain(self).sum())
     }
 
     /// The items written one after another, each dropped once written.
@@ -154,6 +165,14 @@ pub fn main() {
     println!("at {}", at.as_ref().map_or("none", |item| item.0));
     drop(at);
     println!("{}", noisy(&["p", "q"]).joined(", "));
+    println!("{:?}", [3_u32, 9, 4].into_iter().sum1::<u32>());
+    println!("{:?}", std::iter::empty::<u32>().sum1::<u32>());
+    println!(
+        "{:?}",
+        Names(vec!["s", "t"])
+            .map(|item| item.0.len())
+            .sum1::<usize>()
+    );
     let own = Names(vec!["m", "n", "o"]).item_at(2);
     println!("own {}", own.as_ref().map_or("none", |item| item.0));
     drop(own);

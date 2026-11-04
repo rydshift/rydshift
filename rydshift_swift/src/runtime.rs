@@ -64,6 +64,8 @@ pub(crate) enum Runtime {
     Iter,
     IteratorWitness,
     IteratorImplWitness,
+    IteratedGlue,
+    IntoIteratedGlue,
     ChainIter,
     CycleIter,
     EnumerateIter,

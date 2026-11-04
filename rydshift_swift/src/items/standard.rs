@@ -10,6 +10,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
 
 use crate::SwiftCodegen;
+use crate::drops::glues::VALUE;
 use crate::runtime::{Runtime, panics};
 use crate::swift::{
     Argument, Declaration, Expression, Function as SwiftFunction, Generic, Param, Relation,
@@ -55,13 +56,19 @@ impl SwiftCodegen<'_> {
                     ty: self.witness_type(hashing, place)?,
                 });
             }
-            // Generic code that owns what `into_iter` made drops it through the witness.
+            // Generic code that owns what `into_iter` made drops it through the witness, and an
+            // iterable it never made into one too.
             TraitId::Std(StdTrait::IntoIterator) => {
                 let made =
                     self.associated_value(implementation, StdAssociatedType::IntoIter, place)?;
                 members.push(self.given_drop_member(
                     StdAssociatedType::IntoIter,
                     &made.ty,
+                    place,
+                )?);
+                members.push(self.associated_drop_function(
+                    VALUE,
+                    &implementation.self_ty,
                     place,
                 )?);
             }

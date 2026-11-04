@@ -378,7 +378,8 @@ impl SwiftCodegen<'_> {
 
     /// Reports generic code handed, for a type parameter of `params` that may need to drop its
     /// values, a type of `arguments` with drop glue, which it drops none of, but for a parameter of
-    /// `owning`, which is the runtime's `Owning` and drops what it holds itself.
+    /// `owning`, whose values drop themselves: the runtime's `Owning`, or an iterator or an
+    /// iterable generic code drops through its witness.
     pub(crate) fn refuse_glue_but_owning<'param>(
         &self,
         params: impl Iterator<Item = &'param GenericParam>,
