@@ -84,6 +84,17 @@ fn run(config: Config) -> Result<bool, RunnerError> {
     Ok(passed)
 }
 /// Runs every suite with the back end of `tools`, reports what each did, and records what failed.
+/// Says why a module the command line names is not run: an error where the back end is named
+/// too, and a note where the run covers every back end, which may hold each to other modules.
+fn report_unrun(config: &Config, tools: &Tools, reason: String) -> Result<(), RunnerError> {
+    let name = &tools.back_end.name;
+    if config.back_ends.contains(name) {
+        return Err(RunnerError::Message(reason));
+    }
+    println!("{reason}: not run by `{name}`");
+    Ok(())
+}
+
 fn run_back_end(tools: &Tools, config: &Config, entries: &Entries) -> Result<bool, RunnerError> {
     let path = Record::path(&tools.root, &tools.back_end.name);
     let previous = Record::load(&path)?;
@@ -103,27 +114,43 @@ fn run_back_end(tools: &Tools, config: &Config, entries: &Entries) -> Result<boo
         // A suite of a platform's bindings is built only by a back end that reaches it, one of a
         // back end's own decisions only by a back end that declares them, and one of needs only
         // by a back end that expresses them.
-        if suite
+        let built = suite
             .platform
-            .is_some_and(|platform| !tools.back_end.description.reaches.contains(&platform))
-            || suite
+            .is_none_or(|platform| tools.back_end.description.reaches.contains(&platform))
+            && suite
                 .decides
                 .iter()
-                .any(|key| !tools.back_end.description.decisions.contains(*key))
-            || suite
+                .all(|key| tools.back_end.description.decisions.contains(*key))
+            && suite
                 .needs
                 .iter()
-                .any(|need| !tools.back_end.description.expresses.contains(need))
-        {
+                .all(|need| tools.back_end.description.expresses.contains(need));
+        let (modules, unrun): (Vec<String>, Vec<String>) = select_modules(config, suite, entries)
+            .into_iter()
+            .partition(|module| built && tools.back_end.landed.module(suite.package, module));
+        // A module the command line names is run, or the run says why it is not.
+        if !config.is_full() {
+            for module in &unrun {
+                let reason = if built {
+                    format!(
+                        "`{module}` is not listed in fixtures/landed/{}.txt",
+                        tools.back_end.name
+                    )
+                } else {
+                    format!(
+                        "`{module}` is of `{}`, a suite `{}` does not build",
+                        suite.package, tools.back_end.name
+                    )
+                };
+                report_unrun(config, tools, reason)?;
+            }
+        }
+        if !built {
             continue;
         }
         let Some(suite_entries) = entries.get(suite.package) else {
             continue;
         };
-        let modules: Vec<String> = select_modules(config, suite, entries)
-            .into_iter()
-            .filter(|module| tools.back_end.landed.module(suite.package, module))
-            .collect();
         let binaries = if config.names_suite(suite.package) {
             landed_binaries(suite, tools)?
         } else {
