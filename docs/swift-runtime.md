@@ -91,3 +91,23 @@ as its options (`Island.formatter`, `Island.formatted`).
 `panic/AssertUnwindSafe.swift` holds the marked value and supplies the witnesses for its
 formatting, default, dereference and future impls; its mutable projection writes the field back
 through the wrapper's place.
+
+## `mirror/swift-aborting/`
+
+The runtime of a program that aborts on a panic: `mirror/swift`'s modules, of the same names, so
+that a program links one or the other and generated code names nothing differently, as Rust's
+panic strategy is the final binary's. Under abort a panic ends the process where it begins
+(`Panics.raise`), so nothing throws but a future's cancellation, and a call pays for no error it
+cannot throw. `pixi run generate:aborting` writes it with `tooling/aborting`, a SwiftSyntax
+rewriter: it takes `throws(Panic)` out of every declaration, accessor, closure and function type
+but what takes a `Resumption` and `Resumption`'s own members, then type-checks each module for
+macOS and iOS and settles what the compiler says by its diagnostics' names, until it says
+nothing. A `try` covering nothing goes, a `catch` that cannot be reached goes and leaves its `do`,
+a `throw` nothing reaches ends the process naming what it threw, and a `try` of the cancellation
+path in what no longer throws is forced, which only `Future.poll` is, as a poll never cancels. A
+`try` or a `throw` in an `#if` clause neither platform compiles is refused. The tests are the
+runtime's but each that observes a panic, by catching one, expecting a throw or an exit, or
+panicking on purpose, itself or through what it names (`pixi run test:mirror-swift-aborting`).
+The sources are checked in; `sources.hash` records the code, comments and blank lines aside,
+they were written from (`tooling/src/swift_source.rs`), and `tooling/tests/aborting.rs` fails
+where it is stale.

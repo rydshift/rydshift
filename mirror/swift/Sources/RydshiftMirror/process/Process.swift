@@ -90,20 +90,25 @@ public enum Process {
     /// moment while it ran is let go of once it ends, as an app's run loop lets go of it after
     /// each event, so a Rust value only that kept is dropped before the process ends.
     static func drained(_ body: () throws(Panic) -> Void) throws(Panic) {
+        let ended = pooled { () -> Panic? in
+            do throws(Panic) {
+                try body()
+            } catch let panic {
+                return panic
+            }
+            return nil
+        }
+        if let ended {
+            throw ended
+        }
+    }
+
+    /// `body` in an autorelease pool where the platform has them, and as it is elsewhere.
+    private static func pooled<Result>(_ body: () -> Result) -> Result {
         #if canImport(ObjectiveC)
-            var thrown: Panic?
-            autoreleasepool { () -> Void in
-                do throws(Panic) {
-                    try body()
-                } catch let panic {
-                    thrown = panic
-                }
-            }
-            if let thrown {
-                throw thrown
-            }
+            autoreleasepool(invoking: body)
         #else
-            try body()
+            body()
         #endif
     }
 
