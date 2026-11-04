@@ -1,7 +1,7 @@
 //! rustc types to IR types.
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::ty::{self, FloatTy, IntTy, Ty, TyKind, TypingEnv, UintTy};
+use rustc_middle::ty::{self, FloatTy, IntTy, Ty, TyKind, TypeVisitableExt, TypingEnv, UintTy};
 use rustc_span::{Span, kw};
 use rydshift_ir::call::ConstArgument;
 use rydshift_ir::call::TraitId;
@@ -393,11 +393,17 @@ impl<'tcx> Resolver<'tcx> {
             TyKind::Adt(adt, args) if !self.is_user(adt.did()) => {
                 self.std_adt_type(adt, args, ty, span)
             }
+            // An alias of concrete types is normalized; one that names a parameter of the item it
+            // is in stays a projection, as generic code names it, and so does one of a binder's
+            // variables, which nothing has instantiated.
             TyKind::Alias(..)
-                if let Ok(normalized) = self.tcx.try_normalize_erasing_regions(
-                    TypingEnv::fully_monomorphized(),
-                    ty::Unnormalized::new_wip(ty),
-                ) && normalized != ty =>
+                if !ty.has_param()
+                    && !ty.has_escaping_bound_vars()
+                    && let Ok(normalized) = self.tcx.try_normalize_erasing_regions(
+                        TypingEnv::fully_monomorphized(),
+                        ty::Unnormalized::new_wip(ty),
+                    )
+                    && normalized != ty =>
             {
                 self.resolve_type(normalized, span)
             }

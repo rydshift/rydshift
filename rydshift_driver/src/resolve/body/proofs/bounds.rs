@@ -2,7 +2,9 @@
 //! associated type, and the supertrait steps from that bound.
 
 use rustc_hir::def_id::{DefId, LocalDefId};
-use rustc_middle::ty::{Clause, GenericArgs, GenericArgsRef, TraitRef as RustTraitRef, Ty, TyKind};
+use rustc_middle::ty::{
+    Clause, GenericArgs, GenericArgsRef, TraitRef as RustTraitRef, Ty, TyKind, Unnormalized,
+};
 use rustc_span::{Span, sym};
 use rydshift_ir::Termination;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
@@ -76,12 +78,23 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             .collect()
     }
 
+    /// `trait_ref` normalized where the body is, or as it is where rustc cannot normalize it.
+    fn normalized(&self, trait_ref: RustTraitRef<'tcx>) -> RustTraitRef<'tcx> {
+        self.resolver
+            .tcx
+            .try_normalize_erasing_regions(self.typing_env, Unnormalized::new_wip(trait_ref))
+            .unwrap_or(trait_ref)
+    }
+
     pub(super) fn enclosing_bound_source(
         &self,
         selected: RustTraitRef<'tcx>,
         span: Span,
     ) -> Option<(usize, Vec<TraitId>)> {
-        // The bound itself is taken before one that only implies it.
+        // The bound itself is taken before one that only implies it. What rustc selected it
+        // for may name it otherwise, as `<T as IntoIterator>::Item` names `<T as Iterator>::Item`
+        // of an iterator: both are compared normalized where the body is.
+        let selected = self.normalized(selected);
         let mut implied = None;
         for (index, clause) in self.enclosing_rust_clauses().into_iter().enumerate() {
             let Some(steps) = self.supertrait_steps(clause, selected, span) else {
@@ -103,11 +116,12 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         selected: RustTraitRef<'tcx>,
         span: Span,
     ) -> Option<Vec<TraitId>> {
-        let root = self
-            .resolver
-            .tcx
-            .instantiate_bound_regions_with_erased(clause.as_trait_clause()?)
-            .trait_ref;
+        let root = self.normalized(
+            self.resolver
+                .tcx
+                .instantiate_bound_regions_with_erased(clause.as_trait_clause()?)
+                .trait_ref,
+        );
         let path = self.supertrait_path(root, selected)?;
         Some(
             path.into_iter()
@@ -290,8 +304,15 @@ pub(in crate::resolve) fn associated_value_proofs(
         .type_of(impl_associated)
         .instantiate_identity()
         .skip_normalization();
+    // The declaration's bounds are of the trait's arguments and, where it is generic, its own:
+    // the impl's item's own parameters, after the trait's.
+    let args = GenericArgs::identity_for_item(tcx, impl_associated).rebase_onto(
+        tcx,
+        impl_id.to_def_id(),
+        trait_ref.args,
+    );
     let cx = ProofCx::new(resolver, impl_id.to_def_id());
-    cx.associated_runtime_clauses(associated_declaration, trait_ref.args)
+    cx.associated_runtime_clauses(associated_declaration, args)
         .into_iter()
         .map(|(_, bound, bound_span)| {
             let proof_span = if bound_span.is_dummy() {

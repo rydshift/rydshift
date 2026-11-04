@@ -233,7 +233,7 @@ pub(super) fn constant_read<'tcx>(
 
     let copy = resolver
         .tcx
-        .type_is_copy_modulo_regions(TypingEnv::fully_monomorphized(), rust_ty);
+        .type_is_copy_modulo_regions(resolver.typing_env(), rust_ty);
     if copy
         && (matches!(
             ty.peel_references(),
