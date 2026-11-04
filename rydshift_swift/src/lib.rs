@@ -160,9 +160,9 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// The type parameters of the function being generated whose values it may drop, each with
     /// its glue metatype parameter, which its caller hands it.
     pub(crate) dropping: RefCell<Vec<(rydshift_ir::generics::GenericParamId, String)>>,
-    /// What the bounds of the function being generated give, each with its glue metatype
-    /// parameter and glue type, which its caller hands it (`drops/projected.rs`).
-    pub(crate) projected: RefCell<Vec<(rydshift_ir::types::Type, String, String)>>,
+    /// What the bounds of the code being generated give, each with how its glue is reached
+    /// (`drops/projected.rs`).
+    pub(crate) projected: RefCell<Vec<drops::projected::Projected>>,
     /// The const parameters of the code being generated, each with what gives its value: the
     /// parameter that holds it, or the witness's type that gives it (`items/consts.rs`).
     pub(crate) consts: RefCell<

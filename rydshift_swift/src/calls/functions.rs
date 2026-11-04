@@ -112,12 +112,16 @@ impl<'ir> Lowering<'ir, '_> {
                     }
                 }
             }
-            // A default drops none of its trait's type parameters, and is handed the drops of its
-            // own as its requirement is.
+            // A default drops none of its trait's type parameters but `Self`, which its witness
+            // drops, and is handed the drops of its own as its requirement is.
             Owner::Trait(trait_item) => {
                 let held = type_params(&trait_item.generics).count();
                 self.module.refuse_glue_but_owning(
-                    trait_item.generics.params.iter(),
+                    trait_item
+                        .generics
+                        .params
+                        .iter()
+                        .filter(|param| !param.id.is_self),
                     &[],
                     call.type_arguments.get(..held).unwrap_or_default(),
                     span,

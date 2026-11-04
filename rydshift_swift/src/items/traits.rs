@@ -176,6 +176,7 @@ impl<'ir> SwiftCodegen<'ir> {
             }
         }
         let glue = drops_self(trait_item).then(|| SwiftCodegen::default_glue_declaration(&name));
+        let given_glues = SwiftCodegen::self_projection_glues(&name, trait_item);
         let mut placed = vec![Placed::Member(Declaration::Protocol {
             name,
             primary_associated: Vec::new(),
@@ -183,6 +184,7 @@ impl<'ir> SwiftCodegen<'ir> {
             members,
         })];
         placed.extend(glue.map(Placed::Member));
+        placed.extend(given_glues.into_iter().map(Placed::Member));
         placed.extend(self.trait_object(trait_item));
         if !defaults.is_empty() {
             let Some(path) = self
@@ -333,6 +335,8 @@ impl<'ir> SwiftCodegen<'ir> {
                 SwiftType::unit(),
             ));
         }
+        // And so does it what the trait's bounds on `Self` give that a default holds.
+        drops.extend(Self::self_projection_requirements(trait_item));
         let mut declarations = vec![associated_type(VALUE.to_owned(), value)];
         declarations.extend(types);
         declarations.extend(drops);

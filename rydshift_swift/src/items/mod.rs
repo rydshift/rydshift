@@ -160,7 +160,15 @@ impl<'ir> SwiftCodegen<'ir> {
                     &projections,
                 )
             }
-            Member::TraitImpl { .. } | Member::TraitDefault(_) => Vec::new(),
+            // A member of a witness drops what the impl's bounds give by the glue the witness holds.
+            Member::TraitImpl { implementation, .. } => self
+                .context
+                .index
+                .implementation(implementation)
+                .map(|implementation| self.witness_projected(implementation))
+                .unwrap_or_default(),
+            // A default drops what the trait's bounds on `Self` give by the enum of its protocol.
+            Member::TraitDefault(trait_item) => self.default_projected(trait_item),
         };
         // A function of a module, of a type's own impl or of a trait's defaults is handed the
         // layouts its sorts read; a member of a witness reads those its record hands it of the

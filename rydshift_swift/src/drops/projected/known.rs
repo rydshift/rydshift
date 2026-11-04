@@ -1,0 +1,84 @@
+//! What a projection of what a bound by the standard library gives is, where the type the bound
+//! is of says: an iterator or a future of the runtime's, an associated type of the crate's whose
+//! bound fixes it, or a type with an impl of the crate's.
+
+use rydshift_ir::call::TraitId;
+use rydshift_ir::generics::TraitRef;
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+
+use super::given;
+use crate::SwiftCodegen;
+use crate::types::{runtime_future_output, substituted, yielded};
+
+impl SwiftCodegen<'_> {
+    /// What `projected`, a projection of what a bound by the standard library gives, is where the
+    /// type the bound is of is known: the resolver leaves one of the runtime's future or iterator,
+    /// or of a type with an impl of the crate's, written as the projection.
+    pub(crate) fn known_projection(&self, projected: &Type) -> Option<Type> {
+        let Type::Projection {
+            trait_ref,
+            associated: AssociatedTypeId::Std(associated),
+        } = projected
+        else {
+            return None;
+        };
+        if !given(trait_ref.trait_id).contains(associated) {
+            return None;
+        }
+        // An iterator of the runtime's is what its `into_iter` makes, and gives what it does.
+        let known = match associated {
+            StdAssociatedType::Output => runtime_future_output(&trait_ref.self_ty).cloned(),
+            StdAssociatedType::Item => yielded(&trait_ref.self_ty),
+            StdAssociatedType::IntoIter => yielded(&trait_ref.self_ty)
+                .is_some()
+                .then(|| trait_ref.self_ty.clone()),
+            StdAssociatedType::Target
+            | StdAssociatedType::Err
+            | StdAssociatedType::Error
+            | StdAssociatedType::Hasher
+            | StdAssociatedType::Owned => None,
+        };
+        known
+            .or_else(|| self.declared_projection(projected, trait_ref))
+            .or_else(|| {
+                self.context
+                    .index
+                    .impl_of(trait_ref.trait_id, &trait_ref.self_ty)?
+                    .associated_types
+                    .iter()
+                    .find(|value| value.id == AssociatedTypeId::Std(*associated))
+                    .map(|value| value.ty.clone())
+            })
+    }
+
+    /// What `projected`, of `trait_ref`, is where the type it is of is an associated type of the
+    /// crate's whose bound fixes it: `u8` of `<S::Bytes as Iterator>::Item` for
+    /// `type Bytes: Iterator<Item = u8>`.
+    fn declared_projection(&self, projected: &Type, trait_ref: &TraitRef) -> Option<Type> {
+        let Type::Projection {
+            trait_ref: owner,
+            associated: associated @ AssociatedTypeId::User(_),
+        } = &trait_ref.self_ty
+        else {
+            return None;
+        };
+        let TraitId::User(symbol) = owner.trait_id else {
+            return None;
+        };
+        let trait_item = self.context.index.trait_item(symbol)?;
+        let declaration = trait_item
+            .associated_types
+            .iter()
+            .find(|declaration| declaration.id == *associated)?;
+        // Its bounds are written of the trait's own parameters, `Self` first.
+        let arguments: Vec<Type> = std::iter::once(owner.self_ty.clone())
+            .chain(owner.arguments.iter().cloned())
+            .collect();
+        let params = &trait_item.generics.params;
+        declaration
+            .projections
+            .iter()
+            .find(|equality| substituted(&equality.projection, params, &arguments) == *projected)
+            .map(|equality| substituted(&equality.value, params, &arguments))
+    }
+}

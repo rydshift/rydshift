@@ -23,7 +23,7 @@ use glues::HeldGlue;
 mod adts;
 pub(crate) mod glues;
 mod kept;
-mod projected;
+pub(crate) mod projected;
 mod shared;
 mod standard;
 

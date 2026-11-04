@@ -140,6 +140,9 @@ pub mod impl_selection;
 // Bounds read through a binder over every lifetime and through a generic associated type
 pub mod binder_bounds;
 
+// Traits that extend iterators: defaults over what `Self: Iterator` gives, and impls generic over one
+pub mod extension_traits;
+
 // Supertraits: a bound reached through a later supertrait, and through two steps
 pub mod supertrait_paths;
 
