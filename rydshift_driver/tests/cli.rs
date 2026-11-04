@@ -218,6 +218,73 @@ fn a_file_with_what_needs_an_island_is_refused_without_the_opt_in() -> Result<()
     Ok(())
 }
 
+/// Compiles `source` to `out` with the plugin of `back_end` found by its name in `plugins`, as
+/// `RYDSHIFT_PLUGIN_DIR` names it, and no plugin named by its path.
+fn compiled_from_plugin_directory(
+    plugins: &Path,
+    back_end: &str,
+    source: &Path,
+    out: &Path,
+) -> Result<Output, String> {
+    let mut command = driver();
+    command
+        .env_remove("RYDSHIFT_PLUGIN")
+        .env("RYDSHIFT_PLUGIN_DIR", plugins)
+        .args(["compile", "--backend", back_end])
+        .arg(source)
+        .arg("--out")
+        .arg(out)
+        .env(
+            "RYDSHIFT_COMPILE_DIR",
+            Path::new(env!("CARGO_TARGET_TMPDIR")).join("compile"),
+        )
+        .output()
+        .map_err(|error| format!("cannot run rydshift: {error}"))
+}
+
+#[test]
+fn a_plugin_is_found_by_its_back_ends_name_in_the_plugin_directory() -> Result<(), String> {
+    let directory = scratch("plugin_directory")?;
+    let source = directory.join("plain.rs");
+    write(
+        &source,
+        "pub fn doubled(value: u32) -> u32 {\n    value * 2\n}\n",
+    )?;
+    let out = directory.join("out");
+    let plugins = Path::new(env!("CARGO_BIN_EXE_rydshift-driver"))
+        .parent()
+        .ok_or("the driver is in no directory")?;
+    let compiled = compiled_from_plugin_directory(plugins, "typescript", &source, &out)?;
+    assert!(compiled.status.success(), "{}", text(&compiled.stderr));
+    assert!(out.join("index.ts").is_file());
+    Ok(())
+}
+
+#[test]
+fn a_back_end_whose_plugin_the_plugin_directory_lacks_is_refused() -> Result<(), String> {
+    let directory = scratch("plugin_directory_lacking")?;
+    let source = directory.join("plain.rs");
+    write(&source, "pub fn one() -> u32 {\n    1\n}\n")?;
+    let plugins = directory.join("plugins");
+    std::fs::create_dir_all(&plugins)
+        .map_err(|error| format!("cannot make {}: {error}", plugins.display()))?;
+    let compiled =
+        compiled_from_plugin_directory(&plugins, "typescript", &source, &directory.join("out"))?;
+    assert_eq!(
+        compiled.status.code(),
+        Some(1),
+        "{}",
+        text(&compiled.stderr)
+    );
+    let stderr = text(&compiled.stderr);
+    assert!(
+        stderr.contains("rydshift: no plugin of the back end `typescript` is in")
+            && stderr.contains("rydshift-typescript"),
+        "{stderr}"
+    );
+    Ok(())
+}
+
 #[test]
 fn an_option_the_command_line_does_not_have_is_refused() -> Result<(), String> {
     let refused = rydshift(&["compile", "--wsam", "file.rs", "--out", "out"])?;

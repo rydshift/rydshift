@@ -108,8 +108,9 @@ that generic code receives as dictionaries.
   launcher, builds on stable: it installs the pinned nightly where it is missing and
   runs the driver with it. A back end is a plugin, installed with
   `cargo rydshift install <crate>` and named by a build's `backend` setting. In this
-  repository `pixi run rydshift` runs the launcher with the driver and the TypeScript
-  plugin built from the tree, and `pixi run install:typescript` installs that plugin.
+  repository `pixi run rydshift` runs the launcher with the driver and the plugins built
+  from the tree, and `pixi run install:typescript` and `pixi run install:swift` install
+  them.
 
 ## Usage
 
@@ -122,8 +123,8 @@ pixi run build
 Compile a crate, one TypeScript module per Rust module:
 
 ```bash
-pixi run rydshift build --manifest-path path/to/Cargo.toml --out out/
-pixi run rydshift build -p my_crate --out out/      # one package of a workspace
+pixi run rydshift build --backend typescript --manifest-path path/to/Cargo.toml --out out/
+pixi run rydshift build --backend typescript -p my_crate --out out/      # one package of a workspace
 ```
 
 A library's root module is `out/index.ts`, and its module `a::b` is
@@ -142,8 +143,8 @@ generated code imports the library's modules from the same output.
 Compile a single file, as a library or as a binary:
 
 ```bash
-pixi run rydshift compile src/shapes.rs --out out/
-pixi run rydshift compile --bin src/main.rs --out out/
+pixi run rydshift compile --backend typescript src/shapes.rs --out out/
+pixi run rydshift compile --backend typescript --bin src/main.rs --out out/
 ```
 
 Rust that TypeScript cannot express exactly (raw pointers, unions, memory layout

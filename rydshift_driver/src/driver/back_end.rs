@@ -20,6 +20,9 @@ use rydshift_ir::plugin::{HOME_ENV, INSTALLED_FILE};
 
 /// The plugin a build generates with, as a path to its executable.
 pub(super) const PLUGIN_ENV: &str = "RYDSHIFT_PLUGIN";
+/// A directory holding each back end's plugin as `rydshift-<name>`, as a cargo build of the
+/// plugins' crates leaves them, read when `RYDSHIFT_PLUGIN` names none.
+const PLUGIN_DIR_ENV: &str = "RYDSHIFT_PLUGIN_DIR";
 /// A build's back end's capabilities, as JSON, which every session of it reads in place of
 /// asking again.
 pub(super) const CAPABILITIES_ENV: &str = "RYDSHIFT_CAPABILITIES";
@@ -36,11 +39,15 @@ pub(super) struct Plugin {
 
 impl Plugin {
     /// The plugin of the back end `name`, for a build with `options`: the one `RYDSHIFT_PLUGIN`
-    /// names, or the one installed for it.
+    /// names, the one of that name in `RYDSHIFT_PLUGIN_DIR`, or the one installed for it.
     pub(super) fn named(name: &str, options: Options) -> Result<Plugin, String> {
-        let path = match std::env::var_os(PLUGIN_ENV) {
-            Some(path) => PathBuf::from(path),
-            None => installed(name)?,
+        let path = match (
+            std::env::var_os(PLUGIN_ENV),
+            std::env::var_os(PLUGIN_DIR_ENV),
+        ) {
+            (Some(path), _) => PathBuf::from(path),
+            (None, Some(directory)) => in_directory(Path::new(&directory), name)?,
+            (None, None) => installed(name)?,
         };
         // Every session of the build runs it, from wherever cargo runs the session.
         let path = std::path::absolute(&path)
@@ -117,6 +124,20 @@ fn installed(name: &str) -> Result<PathBuf, String> {
             "rydshift: no plugin of the back end `{name}` is installed: install it with `cargo rydshift install <crate>`"
         )
     })
+}
+
+/// The plugin of the back end `name` in `directory`, named as its crate's executable is.
+fn in_directory(directory: &Path, name: &str) -> Result<PathBuf, String> {
+    let path = directory.join(format!("rydshift-{name}{}", std::env::consts::EXE_SUFFIX));
+    if path.is_file() {
+        Ok(path)
+    } else {
+        Err(format!(
+            "rydshift: no plugin of the back end `{name}` is in {} ({PLUGIN_DIR_ENV}): it is looked for at {}",
+            directory.display(),
+            path.display()
+        ))
+    }
 }
 
 /// That the back end answered `asked` with another answer.

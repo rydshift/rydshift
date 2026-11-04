@@ -34,8 +34,8 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     `link.rs` keeps each crate's IR for the crates that link it and finds it for one, and
     keeps what each crate of the package reaches of its dependencies. `back_end.rs` is the
     plugin as a `Codegen`: the build names it (`--backend`, or `backend =` in rydshift.toml,
-    which has no default), finds it (`RYDSHIFT_PLUGIN`, or the one listed under the launcher's
-    home), holds its capabilities to the driver's
+    which has no default), finds it (`RYDSHIFT_PLUGIN`, else `rydshift-<name>` in
+    `RYDSHIFT_PLUGIN_DIR`, else the one listed under the launcher's home), holds its capabilities to the driver's
     `rydshift_ir` and to rustc's targets, and hands every session the plugin and what it can
     do (`RYDSHIFT_CAPABILITIES`); a session asks it to generate. The driver is built of no back
     end, which `tooling/tests/back_ends.rs` holds it to.
