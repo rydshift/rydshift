@@ -9,6 +9,7 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
+use super::iterators::owning::Called;
 use crate::body::Lowering;
 use crate::calls::proof_of;
 use crate::items::names::method_name;
@@ -28,10 +29,14 @@ impl<'ir> Lowering<'ir, '_> {
         function: OptionResultFunction,
         call: &'ir Call,
         arguments: &'ir [Expression],
+        output: &Type,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let mut values = self.operands(arguments.iter(), out)?.into_iter();
+        let mut values = self.operands(arguments.iter(), out)?;
+        let owned =
+            self.owned_closures(&mut values, arguments, None, Called::ByValue, span, out)?;
+        let mut values = values.into_iter();
         let (Some(receiver), Some(held)) = (values.next(), arguments.first()) else {
             self.module.error(
                 span,
@@ -82,7 +87,7 @@ impl<'ir> Lowering<'ir, '_> {
             }
             Some(method(name, rest, panics))
         };
-        Some(match function {
+        let made = match function {
             OptionResultFunction::BoolThenSome => method("thenSome", rest, Panics::Never),
             OptionResultFunction::BoolThen => method("then", rest, Panics::May),
             OptionResultFunction::OptionUnwrap => method("unwrap", rest, Panics::May),
@@ -211,7 +216,12 @@ impl<'ir> Lowering<'ir, '_> {
                     &format!("the standard library's `{function:?}`"),
                 );
             }
-        })
+        };
+        // A closure the method never calls is dropped as it returns.
+        if owned.is_empty() {
+            return Some(made);
+        }
+        self.dropping_after_made(made, owned, output, span)
     }
 
     /// `as_deref` of `option`, of `ty`: an option of what its payload dereferences to, as the

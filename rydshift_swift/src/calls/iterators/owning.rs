@@ -1,7 +1,7 @@
 //! A closure that owns a value with a destructor handed to the standard library by value: the
 //! runtime's `Owning`, which the library calls through a closure of what it takes, and which is
-//! dropped where Rust drops the closure: as the adapter that holds it drops, or once the method
-//! it is handed to returns or panics.
+//! dropped where Rust drops the closure: as the adapter that holds it drops, once the method
+//! it is handed to returns or panics, or, for one called by value, as that call ends.
 
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
@@ -14,6 +14,17 @@ use crate::drops::drop_each;
 use crate::runtime::{Runtime, panics};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
+/// How the library calls a closure it is handed.
+#[derive(Clone, Copy)]
+pub(crate) enum Called {
+    /// By reference, as often as it calls it: what the closure owns is dropped once the library
+    /// lets go of it.
+    ByReference,
+    /// By value, once at most: what its body leaves of what it owns is dropped as that call ends,
+    /// and the whole of it as the method returns where it is never called.
+    ByValue,
+}
+
 impl<'ir> Lowering<'ir, '_> {
     /// `values`, of `arguments`, each that is a closure owning a value with glue held in a
     /// constant of its own, made where Rust makes it, and replaced by a closure that calls it:
@@ -24,6 +35,7 @@ impl<'ir> Lowering<'ir, '_> {
         values: &mut [SwiftExpression],
         arguments: &'ir [Expression],
         function: Option<IterFunction>,
+        called: Called,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<Vec<SwiftExpression>> {
@@ -64,7 +76,7 @@ impl<'ir> Lowering<'ir, '_> {
                 }
             }
             let owning = self.spill(value.clone(), out);
-            *value = self.owning_called(owning.clone(), &argument.ty, span)?;
+            *value = self.owning_called(owning.clone(), &argument.ty, called, span)?;
             // One that owns nothing with glue, made again by its clone, has nothing to drop.
             if self.module.has_glue(&argument.ty, span)? {
                 held.push(owning);
@@ -74,11 +86,12 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// A closure that calls `owning`, the runtime's `Owning` of a value of `ty`, with what it
-    /// takes.
+    /// takes, and drops it as the call ends where it is `called` by value.
     fn owning_called(
         &mut self,
         owning: SwiftExpression,
         ty: &Type,
+        called: Called,
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let function = match ty {
@@ -119,13 +132,17 @@ impl<'ir> Lowering<'ir, '_> {
             .iter()
             .map(|(name, _)| SwiftExpression::Name(name.clone()))
             .collect();
+        let output = self.ty(&output, span)?;
+        let made = owning.clone().member("call").call(handed).tried();
+        let made = match called {
+            Called::ByReference => made,
+            Called::ByValue => cleaned_up(made, output.clone(), vec![owning]),
+        };
         Some(SwiftExpression::Closure {
             params: taken,
             throws: Some(panics()),
-            output: self.ty(&output, span)?,
-            body: vec![Statement::Return(Some(
-                owning.member("call").call(handed).tried(),
-            ))],
+            output,
+            body: vec![Statement::Return(Some(made))],
         })
     }
 
@@ -137,31 +154,39 @@ impl<'ir> Lowering<'ir, '_> {
         output: &Type,
         span: SpanId,
     ) -> Option<SwiftExpression> {
-        let drops = dropped
-            .into_iter()
-            .map(|value| {
-                vec![Statement::Expression(
-                    value.member("drop").call(Vec::new()).tried(),
-                )]
-            })
-            .collect();
-        let closure = |output: SwiftType, body: Vec<Statement>| SwiftExpression::Closure {
-            params: Vec::new(),
-            throws: Some(panics()),
-            output,
-            body,
-        };
-        Some(
-            Runtime::Panics
-                .value()
-                .member("withCleanup")
-                .call(vec![
-                    closure(self.ty(output, span)?, vec![Statement::Return(Some(made))]),
-                    closure(SwiftType::unit(), drop_each(drops)),
-                ])
-                .tried(),
-        )
+        Some(cleaned_up(made, self.ty(output, span)?, dropped))
     }
+}
+
+/// `made`, of `output`, then the drop of each of `dropped`, the runtime's `Owning`s, once it is
+/// made, and as it panics.
+fn cleaned_up(
+    made: SwiftExpression,
+    output: SwiftType,
+    dropped: Vec<SwiftExpression>,
+) -> SwiftExpression {
+    let drops = dropped
+        .into_iter()
+        .map(|value| {
+            vec![Statement::Expression(
+                value.member("drop").call(Vec::new()).tried(),
+            )]
+        })
+        .collect();
+    let closure = |output: SwiftType, body: Vec<Statement>| SwiftExpression::Closure {
+        params: Vec::new(),
+        throws: Some(panics()),
+        output,
+        body,
+    };
+    Runtime::Panics
+        .value()
+        .member("withCleanup")
+        .call(vec![
+            closure(output, vec![Statement::Return(Some(made))]),
+            closure(SwiftType::unit(), drop_each(drops)),
+        ])
+        .tried()
 }
 
 /// Whether `function` makes an iterator that keeps a closure in its remakable `Owning` form.

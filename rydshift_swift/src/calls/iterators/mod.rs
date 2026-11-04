@@ -6,7 +6,7 @@ mod coerced;
 mod collect;
 mod given_up;
 mod methods;
-mod owning;
+pub(in crate::calls) mod owning;
 mod receivers;
 mod sources;
 
@@ -19,6 +19,7 @@ use rydshift_ir::symbol::{CallerLocation, SpanId, StdPanicSite};
 use rydshift_ir::types::{ArrayLength, IntType, Type};
 
 use self::methods::Method;
+use self::owning::Called;
 use self::receivers::trait_proof;
 use crate::body::Lowering;
 use crate::runtime::{Runtime, panics};
@@ -45,7 +46,14 @@ impl<'ir> Lowering<'ir, '_> {
         let output = &expression.ty;
         let mut values = self.operands(arguments.iter(), out)?;
         self.called_through(&mut values, arguments, span, out)?;
-        let owned = self.owned_closures(&mut values, arguments, Some(function), span, out)?;
+        let owned = self.owned_closures(
+            &mut values,
+            arguments,
+            Some(function),
+            Called::ByReference,
+            span,
+            out,
+        )?;
         // What drops an iterator is what its type says it holds, which a closure is not.
         if !owned.is_empty() && yielded(output).is_some() && !self.module.has_glue(output, span)? {
             return self.module.unsupported(

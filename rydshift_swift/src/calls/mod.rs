@@ -180,14 +180,16 @@ impl<'ir> Lowering<'ir, '_> {
             return self.discarding_call(discarding, call, arguments, &expression.ty, span, out);
         }
         // A closure that owns a value with glue, which the library would call and drop where it
-        // lets go of it: boxing one, `std::mem`'s moves of one, what the iterators' methods and
-        // the slices' sorts are handed, and what a thread, a scope, a thread's own value or a
-        // catch runs, which drop it where Rust's do, are translated.
+        // lets go of it: boxing one, `std::mem`'s moves of one, what the iterators' methods, the
+        // slices' sorts and the methods of an option or a result are handed, and what a thread, a
+        // scope, a thread's own value or a catch runs, which drop it where Rust's do, are
+        // translated.
         if !matches!(
             item,
             StdItem::Vec(VecFunction::BoxNew)
                 | StdItem::Mem(_)
                 | StdItem::Iter(_)
+                | StdItem::OptionResult(_)
                 | StdItem::Thread(
                     ThreadFunction::Spawn
                         | ThreadFunction::Scope
@@ -246,7 +248,7 @@ impl<'ir> Lowering<'ir, '_> {
             }
             StdItem::Iter(function) => self.iter_call(function, call, arguments, expression, out),
             StdItem::OptionResult(function) => {
-                self.option_result_call(function, call, arguments, span, out)
+                self.option_result_call(function, call, arguments, &expression.ty, span, out)
             }
             StdItem::Num(function) => self.num_call(function, arguments, &expression.ty, span, out),
             StdItem::Mem(function) => self.mem_call(function, call, arguments, span, out),
