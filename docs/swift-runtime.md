@@ -43,6 +43,8 @@ holds is handed the `EntryDrops` of its keys and values, and its drain is a `Tab
 drop drops what it still holds until one panics, leaving the table no buckets, as hashbrown's
 `RawDrain` does; a `VecDeque` is a ring, and its
 sorts, selection, `BinaryHeap` and B-tree (`slice/sort/`, `collections/`) are ports of Rust's,
+a heap's `PeekMut` setting the rest of the heap aside as it lends the greatest mutably, as
+Rust's leaks it, and sifting the greatest down as it drops,
 held to the same oracles as `mirror/typescript`'s, the B-tree's drops made with the glue a
 collection is made with (`EntryDrops`); its `Future` (`future/`) is an open base class whose
 generated state-machine subclass overrides `step(_:)`; the base steps it once per poll, owns its

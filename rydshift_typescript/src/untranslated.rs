@@ -1,11 +1,13 @@
-//! What of the standard library TypeScript does not translate: threads, waits, unwinding, and
-//! `NonZero::from_str_radix`.
+//! What of the standard library TypeScript does not translate: threads, waits, unwinding,
+//! `NonZero::from_str_radix` and a heap's `PeekMut`.
 //! The runtime has one thread, so some of it would be exact there, but only a thread's own
 //! statics are generated: each other call is rejected where it is, and each type where an item
 //! declares it.
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::item::{Code, Constant, ConstantKind, Function, Item};
+use rydshift_ir::std_item::collection::CollectionFunction;
+use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
 use rydshift_ir::std_item::sync::SyncFunction;
 use rydshift_ir::std_item::thread::ThreadFunction;
 use rydshift_ir::std_item::unwind::UnwindFunction;
@@ -31,6 +33,7 @@ pub(crate) enum Untranslated {
     IoErrors,
     AssertUnwindSafe,
     NonZeroFromStrRadix,
+    PeekMut,
 }
 
 impl Untranslated {
@@ -47,6 +50,7 @@ impl Untranslated {
             Self::IoErrors => "`io::Error`",
             Self::AssertUnwindSafe => "`AssertUnwindSafe`",
             Self::NonZeroFromStrRadix => "`NonZero::from_str_radix`",
+            Self::PeekMut => "`BinaryHeap::peek_mut`",
         }
     }
 
@@ -148,6 +152,13 @@ impl Untranslated {
             StdItem::Sync(function) => Some(Self::of_sync(function)),
             StdItem::Atomic(_) => Some(Self::Atomics),
             StdItem::Unwind(function) => Some(Self::of_unwind(function)),
+            StdItem::Collection(
+                CollectionFunction::PeekMutPop | CollectionFunction::PeekMutRefresh,
+            )
+            | StdItem::CollectionMethod(CollectionCall {
+                operation: CollectionOperation::PeekMut,
+                ..
+            }) => Some(Self::PeekMut),
             StdItem::Any(_)
             | StdItem::Cell(_)
             | StdItem::Char(_)
@@ -196,6 +207,7 @@ impl Untranslated {
             StdType::PanicHookInfo | StdType::PanicLocation => Self::PanicHooks,
             StdType::IoError => Self::IoErrors,
             StdType::AssertUnwindSafe => Self::AssertUnwindSafe,
+            StdType::PeekMut => Self::PeekMut,
             StdType::LocalKey
             | StdType::AccessError
             | StdType::Option

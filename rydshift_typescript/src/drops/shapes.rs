@@ -131,7 +131,8 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::BuildHasherDefault
         | StdType::LocalKey => StdDrop::Nothing,
         // No value of these is generated: the back end rejects each where it is made.
-        StdType::JoinHandle
+        StdType::PeekMut
+        | StdType::JoinHandle
         | StdType::ScopedJoinHandle
         | StdType::ThreadScope
         | StdType::ThreadBuilder

@@ -63,6 +63,7 @@ pub fn collection_member(operation: CollectionOperation) -> &'static str {
         CollectionOperation::Push => "push",
         CollectionOperation::Pop => "pop",
         CollectionOperation::Peek => "peek",
+        CollectionOperation::PeekMut => "peekMut",
         CollectionOperation::IntoSortedVec => "intoSortedVec",
         CollectionOperation::IntoVec => "intoVec",
     }

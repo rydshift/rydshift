@@ -239,6 +239,9 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::BinaryHeap, arguments) => {
                 Runtime::BinaryHeap.ty(self.swift_types(arguments, span)?)
             }
+            Type::Std(StdType::PeekMut, arguments) => {
+                Runtime::PeekMut.ty(self.swift_types(arguments, span)?)
+            }
             Type::Std(
                 StdType::BTreeEntry(
                     EntryVariant::Entry | EntryVariant::Occupied | EntryVariant::Vacant,

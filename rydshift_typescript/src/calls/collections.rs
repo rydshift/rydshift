@@ -185,6 +185,9 @@ impl<'a> TsCodegen<'_, 'a> {
             CollectionFunction::AssertUnwindSafeNew => {
                 return self.reject_untranslated(Untranslated::AssertUnwindSafe, span);
             }
+            CollectionFunction::PeekMutPop | CollectionFunction::PeekMutRefresh => {
+                return self.reject_untranslated(Untranslated::PeekMut, span);
+            }
             CollectionFunction::From(kind) => {
                 for bound in collection_proofs(function, impls) {
                     values.extend(self.trait_record(bound, span));

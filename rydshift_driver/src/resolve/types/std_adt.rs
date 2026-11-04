@@ -135,6 +135,7 @@ impl<'tcx> Resolver<'tcx> {
                     StdType::BTreeSet
                     | StdType::VecDeque
                     | StdType::BinaryHeap
+                    | StdType::PeekMut
                     | StdType::Reverse
                     | StdType::AssertUnwindSafe => 1,
                     StdType::HashMapIntoIter

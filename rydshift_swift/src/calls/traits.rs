@@ -221,12 +221,28 @@ impl<'ir> Lowering<'ir, '_> {
                             | StdType::RefMut
                             | StdType::MutexGuard
                             | StdType::RwLockReadGuard
-                            | StdType::RwLockWriteGuard,
+                            | StdType::RwLockWriteGuard
+                            | StdType::PeekMut,
                         _
                     ))
                 ) =>
             {
                 Some(self.one(arguments, span, out)?.member("value"))
+            }
+            // A heap's guard sets the rest of the heap aside as it lends the greatest mutably;
+            // a `&mut` of the guard is the guard.
+            StdTraitMethodName::DerefMut
+                if let Some(Type::Std(StdType::PeekMut, held)) = self_type =>
+            {
+                let place = self
+                    .one(arguments, span, out)?
+                    .member("place")
+                    .call(Vec::new());
+                Some(if held.first().is_some_and(changed_in_place) {
+                    place.member("value")
+                } else {
+                    place
+                })
             }
             // The guard is reached through the `MutRef` of it a `&mut` of one is.
             StdTraitMethodName::DerefMut

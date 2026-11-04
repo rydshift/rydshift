@@ -128,6 +128,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::BTreeEntry(_)
             | StdType::RangeTo
             | StdType::RangeToInclusive
+            | StdType::PeekMut
             | StdType::JoinHandle
             | StdType::ScopedJoinHandle
             | StdType::ThreadScope
@@ -260,6 +261,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::BTreeEntry(_)
             | StdType::RangeTo
             | StdType::RangeToInclusive
+            | StdType::PeekMut
             | StdType::JoinHandle
             | StdType::ScopedJoinHandle
             | StdType::ThreadScope

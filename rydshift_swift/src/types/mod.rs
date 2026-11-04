@@ -104,6 +104,7 @@ pub(crate) fn changed_in_place(ty: &Type) -> bool {
                 | StdType::BTreeMap
                 | StdType::BTreeSet
                 | StdType::BinaryHeap
+                | StdType::PeekMut
                 | StdType::Future
                 | StdType::Context
                 | StdType::Waker
@@ -256,6 +257,7 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::BTreeSet
         | StdType::VecDeque
         | StdType::BinaryHeap
+        | StdType::PeekMut
         | StdType::Reverse
         | StdType::AssertUnwindSafe
         | StdType::HashEntry(_)

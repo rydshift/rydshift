@@ -343,6 +343,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdType::RangeFrom
                     | StdType::Peekable
                     | StdType::Iterator
+                    | StdType::PeekMut
                     | StdType::JoinHandle
                     | StdType::ScopedJoinHandle
                     | StdType::ThreadScope
@@ -431,7 +432,8 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             // The back end rejects each of these where an item declares it or a call makes it.
             Type::Std(
-                StdType::JoinHandle
+                StdType::PeekMut
+                | StdType::JoinHandle
                 | StdType::ScopedJoinHandle
                 | StdType::ThreadScope
                 | StdType::ThreadBuilder

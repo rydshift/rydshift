@@ -74,6 +74,8 @@ pub enum CollectionOperation {
     Push,
     Pop,
     Peek,
+    /// `BinaryHeap::peek_mut`: the guard of the greatest element, where there is one.
+    PeekMut,
     IntoSortedVec,
     IntoVec,
 }
@@ -215,6 +217,7 @@ impl CollectionOperation {
             "push" => Self::Push,
             "pop" => Self::Pop,
             "peek" => Self::Peek,
+            "peek_mut" => Self::PeekMut,
             "into_sorted_vec" => Self::IntoSortedVec,
             "into_vec" => Self::IntoVec,
             _ => return None,

@@ -46,7 +46,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | CollectionFunction::AndModify(_)
             | CollectionFunction::Index(_)
             | CollectionFunction::ReverseNew
-            | CollectionFunction::AssertUnwindSafeNew => None,
+            | CollectionFunction::AssertUnwindSafeNew
+            | CollectionFunction::PeekMutPop
+            | CollectionFunction::PeekMutRefresh => None,
         };
         let mut proofs = match (kind, self.container_element(ty)) {
             (Some(kind), Some(element)) => self.building_proofs(kind, element, span),

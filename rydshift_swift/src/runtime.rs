@@ -15,6 +15,7 @@ pub(crate) enum Runtime {
     Arguments,
     Arrays,
     BinaryHeap,
+    PeekMut,
     Boolean,
     Borrowed,
     Bounds,

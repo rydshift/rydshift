@@ -325,6 +325,7 @@ fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::BTreeEntry(_)
         | StdType::Peekable
         | StdType::Iterator
+        | StdType::PeekMut
         | StdType::JoinHandle
         | StdType::ScopedJoinHandle
         | StdType::ThreadScope

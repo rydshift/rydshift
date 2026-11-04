@@ -86,6 +86,11 @@ pub enum CollectionFunction {
     Index(CollectionKind),
     ReverseNew,
     AssertUnwindSafeNew,
+    /// `PeekMut::pop`: the greatest element, taken out of the heap.
+    PeekMutPop,
+    /// `PeekMut::refresh`: the greatest element sifted down where it was lent mutably, and
+    /// whether another took its place.
+    PeekMutRefresh,
 }
 
 impl CollectionFunction {
@@ -156,6 +161,8 @@ impl CollectionFunction {
             "alloc::collections::btree::map::entry::VacantEntry::insert_entry" => {
                 Self::InsertEntry(BTreeMap)
             }
+            "alloc::collections::binary_heap::PeekMut::pop" => Self::PeekMutPop,
+            "alloc::collections::binary_heap::PeekMut::refresh" => Self::PeekMutRefresh,
             _ => return None,
         })
     }

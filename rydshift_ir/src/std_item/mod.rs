@@ -223,6 +223,9 @@ pub enum StdType {
     BTreeSet,
     VecDeque,
     BinaryHeap,
+    /// `binary_heap::PeekMut<T>`, the guard of a mutable borrow of a heap's greatest element,
+    /// which sifts it down as it drops where it was lent mutably.
+    PeekMut,
     Reverse,
     /// `panic::AssertUnwindSafe<T>`, the value it marks as safe across an unwind boundary.
     AssertUnwindSafe,

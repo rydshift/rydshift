@@ -88,9 +88,11 @@ public final class BinaryHeap<T> {
         }
     }
 
-    /// `sift_down_range`: the element at `position` sinks below `end` while a child is above it.
-    func siftDownRange(_ position: Swift.Int, _ end: Swift.Int) throws(Panic) {
-        _ = try withHole(position) { (element: T, hole: inout Swift.Int) throws(Panic) in
+    /// `sift_down_range`: the element at `position` sinks below `end` while a child is above it,
+    /// and where it comes to rest.
+    @discardableResult
+    func siftDownRange(_ position: Swift.Int, _ end: Swift.Int) throws(Panic) -> Swift.Int {
+        try withHole(position) { (element: T, hole: inout Swift.Int) throws(Panic) in
             var child = 2 * hole + 1
             while child <= Swift.max(end - 2, 0) {
                 if try le(
@@ -177,6 +179,9 @@ public final class BinaryHeap<T> {
     }
 
     public func peek() -> T? { values.first }
+
+    /// `peek_mut`: the guard of the greatest element, where there is one.
+    public func peekMut() -> PeekMut<T>? { values.isEmpty ? nil : PeekMut(self) }
     public var len: Swift.UInt { Swift.UInt(values.count) }
     public var isEmpty: Swift.Bool { values.isEmpty }
     public func iter() -> Elements<T> { Elements(values, .coercible) }

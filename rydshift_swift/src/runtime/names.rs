@@ -22,6 +22,7 @@ impl Runtime {
             Runtime::Arguments => "Arguments",
             Runtime::Arrays => "Arrays",
             Runtime::BinaryHeap => "BinaryHeap",
+            Runtime::PeekMut => "PeekMut",
             Runtime::Boolean => "Boolean",
             Runtime::Borrowed => "Borrowed",
             Runtime::Bounds => "Bounds",

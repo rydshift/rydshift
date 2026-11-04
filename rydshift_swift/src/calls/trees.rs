@@ -232,6 +232,7 @@ impl<'ir> Lowering<'ir, '_> {
             (Ordered::Heap, CollectionOperation::Push) => called("push", values.collect()).tried(),
             (Ordered::Heap, CollectionOperation::Pop) => called("pop", element_drop(self)?).tried(),
             (Ordered::Heap, CollectionOperation::Peek) => called("peek", Vec::new()),
+            (Ordered::Heap, CollectionOperation::PeekMut) => called("peekMut", Vec::new()),
             (Ordered::Heap, CollectionOperation::Drain) => match parts.first() {
                 Some(element) => {
                     self.module
@@ -297,6 +298,7 @@ impl<'ir> Lowering<'ir, '_> {
                 | CollectionOperation::Push
                 | CollectionOperation::Pop
                 | CollectionOperation::Peek
+                | CollectionOperation::PeekMut
                 | CollectionOperation::IntoSortedVec
                 | CollectionOperation::IntoVec,
             ) => return unsupported(self),
@@ -416,6 +418,22 @@ impl<'ir> Lowering<'ir, '_> {
             | CollectionFunction::OccupiedRemoveEntry(_)
             | CollectionFunction::VacantIntoKey(_) => {
                 self.entry_variant_function(function, receiver, values.collect(), arguments, span)?
+            }
+            // A heap's guard: its greatest taken out, which a comparison that panics drops by the
+            // heap's drop of its values, or sifted down.
+            CollectionFunction::PeekMutPop => {
+                let element = match arguments.first().map(|guard| guard.ty.peel_references()) {
+                    Some(Type::Std(_, parts)) => parts.first(),
+                    Some(_) | None => None,
+                };
+                let handed = match element {
+                    Some(element) => self.glue_drop(element, span)?.into_iter().collect(),
+                    None => Vec::new(),
+                };
+                receiver.member("pop").call(handed).tried()
+            }
+            CollectionFunction::PeekMutRefresh => {
+                receiver.member("refresh").call(Vec::new()).tried()
             }
             CollectionFunction::CollectOption(_)
             | CollectionFunction::CollectResult(_)

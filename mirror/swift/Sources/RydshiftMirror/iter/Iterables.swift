@@ -272,7 +272,7 @@ extension Vec {
 
         /// Each element, in order, as the vector's drop drops them.
         public static func _dropValue(_ iterable: Vec<T>) throws(Panic) {
-            try intoIter(iterable).drop()
+            try Panics.dropAll(iterable.elements, Glue.drop)
         }
     }
 }
@@ -322,9 +322,9 @@ extension Arrays {
             }
         }
 
-        /// Each element, in order, as the vector's drop drops them.
+        /// Each element, in order, as the array's drop drops them.
         public static func _dropValue(_ iterable: [T]) throws(Panic) {
-            try intoIter(iterable).drop()
+            try Panics.dropAll(iterable, Glue.drop)
         }
     }
 }

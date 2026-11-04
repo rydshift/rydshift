@@ -121,6 +121,7 @@ impl StdType {
             "std::collections::BinaryHeap" | "alloc::collections::binary_heap::BinaryHeap" => {
                 Self::BinaryHeap
             }
+            "alloc::collections::binary_heap::PeekMut" => Self::PeekMut,
             "core::cmp::Reverse" => Self::Reverse,
             "core::panic::unwind_safe::AssertUnwindSafe" => Self::AssertUnwindSafe,
             "std::collections::hash::map::IntoIter"

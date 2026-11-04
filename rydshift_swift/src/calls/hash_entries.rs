@@ -159,7 +159,9 @@ impl<'ir> Lowering<'ir, '_> {
             CollectionFunction::CollectOption(_)
             | CollectionFunction::CollectResult(_)
             | CollectionFunction::ReverseNew
-            | CollectionFunction::AssertUnwindSafeNew => return unsupported(self),
+            | CollectionFunction::AssertUnwindSafeNew
+            | CollectionFunction::PeekMutPop
+            | CollectionFunction::PeekMutRefresh => return unsupported(self),
         })
     }
 }

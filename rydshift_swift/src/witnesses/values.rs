@@ -1,6 +1,6 @@
 //! The witnesses of the standard library's impls of its small value types: `Reverse`, `Bound`,
-//! `PhantomData` and `Cow`, the runtime's of each, at the witnesses of what their impls' bounds
-//! hold.
+//! `PhantomData`, `Cow` and a heap's `PeekMut`, the runtime's of each, at the witnesses of what
+//! their impls' bounds hold.
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::StdTrait;
@@ -20,6 +20,7 @@ pub(super) enum Valued {
     Bound,
     PhantomData,
     Cow,
+    PeekMut,
 }
 
 impl SwiftCodegen<'_> {
@@ -98,6 +99,33 @@ impl SwiftCodegen<'_> {
                 | Witnessed::Ord
                 | Witnessed::Hash => made(),
                 Witnessed::Format(_) | Witnessed::Copy | Witnessed::Hasher => unsupported(),
+            },
+            // A heap's guard writes its name and the greatest element, by the element's `Debug`
+            // alone of the `Ord` and the `Debug` its impl is bounded by.
+            Valued::PeekMut => match witnessed {
+                Witnessed::Format(FmtTrait::Debug) => {
+                    let Some(debug) = proof.nested.iter().find(|nested| {
+                        nested.trait_ref.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Debug))
+                    }) else {
+                        self.error(
+                            span,
+                            "rydshift: the `Debug` of a `PeekMut` without its element's",
+                        );
+                        return None;
+                    };
+                    Some(
+                        self.swift_type(ty, Some(span))?
+                            .member(name, vec![self.witness_type(debug, span)?]),
+                    )
+                }
+                Witnessed::Format(_)
+                | Witnessed::Clone
+                | Witnessed::Copy
+                | Witnessed::PartialEq
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
+                | Witnessed::Hash
+                | Witnessed::Hasher => unsupported(),
             },
             // A marker holds nothing its impls read.
             Valued::PhantomData => match witnessed {

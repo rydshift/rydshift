@@ -37,6 +37,9 @@ fn function_kind(function: CollectionFunction) -> Option<CollectionKind> {
         | CollectionFunction::CollectOption(kind)
         | CollectionFunction::CollectResult(kind)
         | CollectionFunction::Index(kind) => Some(kind),
+        CollectionFunction::PeekMutPop | CollectionFunction::PeekMutRefresh => {
+            Some(CollectionKind::BinaryHeap)
+        }
         CollectionFunction::ReverseNew | CollectionFunction::AssertUnwindSafeNew => None,
     }
 }

@@ -162,6 +162,7 @@ impl<'ir> Lowering<'ir, '_> {
             | CollectionOperation::Push
             | CollectionOperation::Pop
             | CollectionOperation::Peek
+            | CollectionOperation::PeekMut
             | CollectionOperation::IntoSortedVec
             | CollectionOperation::IntoVec => {
                 return self.module.unsupported(
@@ -219,7 +220,9 @@ impl<'ir> Lowering<'ir, '_> {
             | CollectionFunction::CollectOption(_)
             | CollectionFunction::CollectResult(_)
             | CollectionFunction::ReverseNew
-            | CollectionFunction::AssertUnwindSafeNew => {
+            | CollectionFunction::AssertUnwindSafeNew
+            | CollectionFunction::PeekMutPop
+            | CollectionFunction::PeekMutRefresh => {
                 return self.module.unsupported(
                     Some(span),
                     &format!("the standard library's `{function:?}`"),

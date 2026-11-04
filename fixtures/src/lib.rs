@@ -6,7 +6,8 @@
     deref_pure_trait,
     async_fn_track_caller,
     closure_track_caller,
-    stmt_expr_attributes
+    stmt_expr_attributes,
+    binary_heap_peek_mut_refresh
 )]
 #![expect(
     incomplete_features,
@@ -309,6 +310,7 @@ pub mod option_closure_drops;
 pub mod option_result_rest;
 pub mod owning_closures;
 pub mod param_pattern_drops;
+pub mod peek_mut;
 pub mod phantom_names;
 pub mod pointer_identity;
 pub mod poll_values;

@@ -60,6 +60,9 @@ enum Held {
     Weak,
     /// A guard's borrow or lock, given back.
     Guard,
+    /// A heap's guard, which sifts the greatest down where it was lent mutably, by comparisons
+    /// that may panic.
+    Sifting,
     /// A thread's handle let go of, which drops what the thread gives, or its panic's payload,
     /// where nothing joined it.
     Joined,
@@ -115,6 +118,7 @@ impl Held {
             | StdType::MutexGuard
             | StdType::RwLockReadGuard
             | StdType::RwLockWriteGuard => Held::Guard,
+            StdType::PeekMut => Held::Sifting,
             StdType::Future => Held::Suspended,
             StdType::JoinHandle | StdType::ScopedJoinHandle => Held::Joined,
             StdType::Sender | StdType::SyncSender | StdType::Receiver => Held::Channel,
@@ -230,6 +234,7 @@ impl SwiftCodegen<'_> {
             Held::Counted | Held::Weak | Held::Guard | Held::Joined => {
                 Glue::Runs.and(self.parts_glue(arguments, visiting))
             }
+            Held::Sifting => Glue::Runs,
             Held::Suspended => self.parts_glue(arguments.get(1..).unwrap_or_default(), visiting),
             Held::Iterated => {
                 self.parts_glue(Type::owned_by_iterator(std_type, arguments), visiting)
@@ -383,7 +388,7 @@ impl SwiftCodegen<'_> {
             Held::Guard | Held::Joined => {
                 vec![Statement::Expression(value.member("drop").call(Vec::new()))]
             }
-            Held::Channel => dropped(value),
+            Held::Channel | Held::Sifting => dropped(value),
             // A future suspended unwinds its body from where it stopped.
             Held::Suspended if runtime_future_output(ty).is_some() => dropped(value),
             Held::Iterated | Held::Made => dropped(value),

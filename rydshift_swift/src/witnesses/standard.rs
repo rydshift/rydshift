@@ -351,6 +351,9 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Reverse, _) => {
                 return self.value_witness(Valued::Reverse, witnessed, ty, proof, span);
             }
+            Type::Std(StdType::PeekMut, _) => {
+                return self.value_witness(Valued::PeekMut, witnessed, ty, proof, span);
+            }
             Type::Std(StdType::AssertUnwindSafe, _) => {
                 return self.value_witness(Valued::AssertUnwindSafe, witnessed, ty, proof, span);
             }

@@ -11,4 +11,17 @@ private enum DispatchRecord {
     init() {
         DispatchRecord.entries = []
     }
+
+    @Test func aStandardIteratorTakenByValueDropsWhatItHolds() throws {
+        var dropped: [Int32] = []
+        let iterator = Elements([Int32(7), 8], .sequential).dropping { (element: Int32) in
+            dropped.append(element)
+        }
+        IteratingAs<Int32, Iter<Int32>>._dropValue(iterator)
+        Iterable<IteratingAs<Int32, Iter<Int32>>>._dropValue(
+            Elements([Int32(9)], .sequential).dropping { (element: Int32) in
+                dropped.append(element)
+            })
+        #expect(dropped == [7, 8, 9])
+    }
 }

@@ -145,7 +145,9 @@ impl Lowering<'_, '_> {
             | CollectionFunction::CollectResult(_)
             | CollectionFunction::Index(_)
             | CollectionFunction::ReverseNew
-            | CollectionFunction::AssertUnwindSafeNew => {
+            | CollectionFunction::AssertUnwindSafeNew
+            | CollectionFunction::PeekMutPop
+            | CollectionFunction::PeekMutRefresh => {
                 self.module.error(
                     span,
                     "rydshift: a function of a map taken for a method of an occupied or a vacant entry",

@@ -189,6 +189,7 @@ impl Type {
             | StdType::BTreeSet
             | StdType::VecDeque
             | StdType::BinaryHeap
+            | StdType::PeekMut
             | StdType::Reverse
             | StdType::AssertUnwindSafe
             | StdType::HashMapIntoIter
