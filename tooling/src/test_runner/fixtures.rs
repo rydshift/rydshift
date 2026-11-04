@@ -172,6 +172,12 @@ pub(super) fn prepare(back_end: &BackEnd, root: &Path, verbose: bool) -> Result<
     require_success(&format!("the preparation of `{}`", back_end.name), output)
 }
 
+/// What a module or binary the build never reached fails with.
+const STOPPED: &[u8] = b"not compiled: the build stopped before this target";
+
+/// How cargo sums up the errors of a crate, which points at no source.
+const SUMMARY: &str = "error: could not compile";
+
 /// Why one module or binary of a build did not compile, or `None` when it did: its file is
 /// there and no error points into its source.
 fn target_failure(
@@ -188,7 +194,7 @@ fn target_failure(
     } else if build.status.success() && !build.timed_out {
         b"the compiler reported success and wrote no file".to_vec()
     } else {
-        b"not compiled: the build stopped before this target".to_vec()
+        STOPPED.to_vec()
     };
     Some(CompileFailure {
         status: build.status,
@@ -270,11 +276,34 @@ pub(super) fn compile_fixtures(
         binary_failures.extend(failure.map(|failure| (binary.clone(), failure)));
     }
     let failed = !build.status.success() || build.timed_out;
-    let unattributed = (failed && module_failures.is_empty() && binary_failures.is_empty())
-        .then_some(CompileFailure {
+    // What stopped the build where it points into no module or binary the run covers, an error
+    // of a module not named, say, is the suite's: else nothing would say why the build stopped.
+    let sources: Vec<String> = modules
+        .iter()
+        .map(|module| package_directory.join("src").join(format!("{module}.rs")))
+        .chain(binaries.iter().map(|binary| {
+            package_directory
+                .join("src/bin")
+                .join(format!("{binary}.rs"))
+        }))
+        .map(|source| source.to_string_lossy().into_owned())
+        .collect();
+    let elsewhere = errors_where(&build.stderr, |block| {
+        !block.starts_with(SUMMARY) && !sources.iter().any(|source| block.contains(source))
+    });
+    let explained = module_failures
+        .values()
+        .chain(binary_failures.values())
+        .any(|failure| failure.stderr != STOPPED);
+    let unattributed =
+        (failed && (!elsewhere.is_empty() || !explained)).then_some(CompileFailure {
             status: build.status,
             stdout: build.stdout,
-            stderr: build.stderr,
+            stderr: if elsewhere.is_empty() {
+                build.stderr
+            } else {
+                elsewhere
+            },
             timed_out: build.timed_out,
         });
     Ok(FixtureCompilation {
@@ -286,27 +315,27 @@ pub(super) fn compile_fixtures(
 
 /// The errors in `stderr` that point into `file`, each with its message line.
 fn errors_in(stderr: &[u8], file: &str) -> Vec<u8> {
+    errors_where(stderr, |block| block.contains(file))
+}
+
+/// The errors in `stderr`, each its message line and what follows it, that `kept` keeps.
+fn errors_where(stderr: &[u8], kept: impl Fn(&str) -> bool) -> Vec<u8> {
     let text = text(stderr);
     let mut selected = String::new();
     let mut current = String::new();
     let mut is_error = false;
-    let mut matches = false;
     for line in text.lines() {
         if line.starts_with("error") || line.starts_with("warning") {
-            if is_error && matches {
+            if is_error && kept(&current) {
                 selected.push_str(&current);
             }
             current.clear();
             is_error = line.starts_with("error");
-            matches = false;
-        }
-        if line.contains(file) {
-            matches = true;
         }
         current.push_str(line);
         current.push('\n');
     }
-    if is_error && matches {
+    if is_error && kept(&current) {
         selected.push_str(&current);
     }
     selected.into_bytes()
@@ -314,7 +343,7 @@ fn errors_in(stderr: &[u8], file: &str) -> Vec<u8> {
 
 #[cfg(test)]
 mod tests {
-    use super::errors_in;
+    use super::{SUMMARY, errors_in, errors_where};
 
     #[test]
     fn only_errors_that_point_into_the_file_are_selected() {
@@ -332,5 +361,23 @@ error: could not compile `fixtures` (lib) due to 2 previous errors
             "error: rydshift: first\n --> fixtures/src/strings.rs:7:5\n"
         );
         assert!(errors_in(stderr.as_bytes(), "fixtures/src/vec_slices.rs").is_empty());
+    }
+
+    #[test]
+    fn errors_that_point_into_no_covered_source_are_found_without_the_summary() {
+        let stderr = "\
+error: rydshift: covered
+ --> fixtures/src/strings.rs:7:5
+error: rydshift: a module not named
+ --> fixtures/src/peek_mut.rs:2:1
+error: could not compile `fixtures` (lib) due to 2 previous errors
+";
+        let elsewhere = errors_where(stderr.as_bytes(), |block| {
+            !block.starts_with(SUMMARY) && !block.contains("fixtures/src/strings.rs")
+        });
+        assert_eq!(
+            String::from_utf8_lossy(&elsewhere),
+            "error: rydshift: a module not named\n --> fixtures/src/peek_mut.rs:2:1\n"
+        );
     }
 }

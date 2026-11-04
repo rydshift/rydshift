@@ -43,6 +43,11 @@ again with `fixtures_dependency_base` packaged by `rydshift package` and named b
 (`test_runner/published.rs`): the TypeScript check finds the package through tsconfig `paths`
 and Deno through an import map, and every entry and binary is run again.
 
+Modules named on the command line are built, checked and run in every build of their suite,
+its plain build, published and each strategy's, and nothing else of it is: a change is held to
+the build that aborts on a panic, say, without compiling the rest of the suite that way. Where
+their build stops at an error in no module named, that error is the suite's.
+
 With no modules named, it checks that every program in `fixtures/fail/` is rejected with
 exactly the diagnostics its comments name, each at the line of its comment:
 

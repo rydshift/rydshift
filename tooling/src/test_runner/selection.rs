@@ -92,8 +92,9 @@ impl<'record> Scope<'record> {
         }
     }
 
-    /// What the run covers of a variant of a suite, published or of a strategy: all of it in a
-    /// full run, what failed of it with `--failed`, and nothing otherwise.
+    /// What the run covers of a variant of a suite, published or of a strategy: what it covers
+    /// of the plain build, the modules named built as the variant builds them, so a change is
+    /// checked in every variant without the rest of the suite; what failed of it with `--failed`.
     pub(super) fn variant(
         &self,
         config: &Config,
@@ -102,13 +103,7 @@ impl<'record> Scope<'record> {
         binaries: Vec<String>,
     ) -> Option<Selected> {
         match self {
-            Self::Named => config.is_full().then_some(Selected {
-                modules,
-                binaries,
-                coverage: Coverage::Whole,
-                gone_modules: Vec::new(),
-                gone_binaries: Vec::new(),
-            }),
+            Self::Named => Some(self.plain(config, part, modules, binaries)),
             Self::Failed(record) => record
                 .touches(part)
                 .then(|| failed(record, part, modules, binaries)),
@@ -159,5 +154,56 @@ fn failed(record: &Record, part: &Part, modules: Vec<String>, binaries: Vec<Stri
         } else {
             Coverage::Partial
         },
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Config, Coverage, Part, Scope};
+
+    fn naming(modules: &[&str]) -> Config {
+        Config {
+            verbose: false,
+            no_run: false,
+            jobs: 1,
+            requested_suites: Vec::new(),
+            requested_modules: modules.iter().map(|module| (*module).to_owned()).collect(),
+            back_ends: Vec::new(),
+            failed: false,
+        }
+    }
+
+    #[test]
+    fn a_named_module_is_built_in_each_variant_of_its_suite_and_nothing_else_is()
+    -> Result<(), String> {
+        let config = naming(&["peek_mut"]);
+        let selected = Scope::Named
+            .variant(
+                &config,
+                &Part::variant("fixtures", "abort"),
+                vec!["peek_mut".to_owned()],
+                vec!["binary_unit".to_owned()],
+            )
+            .ok_or("a named module is not selected in the variant")?;
+        assert_eq!(selected.modules, ["peek_mut"]);
+        assert!(selected.binaries.is_empty());
+        assert!(selected.coverage == Coverage::Partial);
+        Ok(())
+    }
+
+    #[test]
+    fn a_full_run_builds_each_variant_whole() -> Result<(), String> {
+        let config = naming(&[]);
+        let selected = Scope::Named
+            .variant(
+                &config,
+                &Part::variant("fixtures", "abort"),
+                vec!["peek_mut".to_owned(), "sum_drops".to_owned()],
+                vec!["binary_unit".to_owned()],
+            )
+            .ok_or("a full run does not select a variant")?;
+        assert_eq!(selected.binaries, ["binary_unit"]);
+        assert!(selected.coverage == Coverage::Whole);
+        Ok(())
     }
 }
