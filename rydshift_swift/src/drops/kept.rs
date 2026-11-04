@@ -15,7 +15,7 @@ use crate::SwiftCodegen;
 use crate::generics::callables::callable;
 use crate::generics::type_params;
 use crate::items::inout::member_place;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panic_type, panics};
 use crate::swift::{Argument, Expression, Statement, Type as SwiftType};
 use crate::types::substituted;
 
@@ -171,7 +171,7 @@ impl SwiftCodegen<'_> {
             label: Some(KEPT_DESTRUCTOR.to_owned()),
             value: Expression::Closure {
                 params,
-                throws: Some(panic_type()),
+                throws: Some(panics()),
                 output: SwiftType::unit(),
                 body: vec![Statement::Expression(call)],
             },

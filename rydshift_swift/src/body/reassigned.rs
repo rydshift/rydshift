@@ -8,7 +8,7 @@ use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::symbol::{LocalId, SpanId};
 
 use super::Lowering;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panic_type, panics};
 use crate::swift::throws::may_throw;
 use crate::swift::{Catch, Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
 
@@ -179,7 +179,7 @@ impl<'ir> Lowering<'ir, '_> {
                         SwiftExpression::Name(panic.clone()),
                         SwiftExpression::Closure {
                             params: Vec::new(),
-                            throws: Some(panic_type()),
+                            throws: Some(panics()),
                             output: SwiftType::unit(),
                             body: vec![Statement::If {
                                 condition: Runtime::Live

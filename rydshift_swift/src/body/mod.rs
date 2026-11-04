@@ -39,7 +39,7 @@ use rydshift_ir::symbol::{LocalId, SpanId, SymbolId, TargetId};
 use rydshift_ir::types::Type;
 
 use crate::SwiftCodegen;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::swift::{Generic, Param, Requirement};
 
@@ -191,7 +191,7 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             SwiftExpression::Name(panic.to_owned()),
             SwiftExpression::Closure {
                 params: Vec::new(),
-                throws: Some(panic_type()),
+                throws: Some(panics()),
                 output: SwiftType::unit(),
                 body: cleanup,
             },

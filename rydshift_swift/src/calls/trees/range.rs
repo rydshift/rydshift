@@ -9,7 +9,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
 impl Lowering<'_, '_> {
@@ -97,7 +97,7 @@ impl Lowering<'_, '_> {
         }
         let closure = |output: SwiftType, body: Vec<Statement>| SwiftExpression::Closure {
             params: Vec::new(),
-            throws: Some(panic_type()),
+            throws: Some(panics()),
             output,
             body,
         };

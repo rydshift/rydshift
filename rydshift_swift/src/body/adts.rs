@@ -13,7 +13,7 @@ use rydshift_ir::types::Type;
 use super::Lowering;
 use super::patterns::Matched;
 use crate::items::{VARIANT, accessor, field_name};
-use crate::runtime::panic_type;
+use crate::runtime::panics;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::substituted;
 
@@ -166,7 +166,7 @@ impl<'ir> Lowering<'ir, '_> {
         let output = self.ty(output, span)?;
         Some(SwiftExpression::Closure {
             params: taken,
-            throws: Some(panic_type()),
+            throws: Some(panics()),
             body: vec![Statement::Return(Some(built(
                 kind,
                 declared,

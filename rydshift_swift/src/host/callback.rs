@@ -14,7 +14,7 @@ use super::APPLE;
 use super::conversion::{Handing, callback_signature};
 use super::future::PolledBy;
 use crate::body::Lowering;
-use crate::runtime::panic_type;
+use crate::runtime::panics;
 use crate::swift::{Argument, Expression, Statement, Type as SwiftType};
 
 /// `RydshiftApple.name` as a value.
@@ -131,7 +131,7 @@ impl<'ir> Lowering<'ir, '_> {
                             .member("entered")
                             .call(vec![Expression::Closure {
                                 params: Vec::new(),
-                                throws: Some(panic_type()),
+                                throws: Some(panics()),
                                 output: platform_output,
                                 body,
                             }]),
@@ -159,7 +159,7 @@ impl<'ir> Lowering<'ir, '_> {
                     body: vec![Statement::Expression(apple("Boundary").member("hop").call(
                         vec![Expression::Closure {
                             params: Vec::new(),
-                            throws: Some(panic_type()),
+                            throws: Some(panics()),
                             output: SwiftType::unit(),
                             body: vec![Statement::Expression(call)],
                         }],

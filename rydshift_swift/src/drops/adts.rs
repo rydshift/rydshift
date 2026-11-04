@@ -19,7 +19,7 @@ use crate::generics::{drop_glue_value_name, type_params};
 use crate::index::Owner;
 use crate::island::wire::HANDLE;
 use crate::items::inout::member_place;
-use crate::runtime::panic_type;
+use crate::runtime::panics;
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Param, Statement, Type as SwiftType,
 };
@@ -318,7 +318,7 @@ impl SwiftCodegen<'_> {
             is_static: true,
             generics,
             params,
-            throws: Some(panic_type()),
+            throws: Some(panics()),
             output: SwiftType::unit(),
             requirements,
             body: Some(statements),
@@ -343,7 +343,7 @@ impl SwiftCodegen<'_> {
                 ty: SwiftType::Conforming,
                 inout: false,
             }],
-            throws: Some(panic_type()),
+            throws: Some(panics()),
             output: SwiftType::unit(),
             requirements: Vec::new(),
             body: Some(vec![release]),

@@ -21,7 +21,7 @@ use rydshift_ir::types::{ArrayLength, IntType, Type};
 use self::methods::Method;
 use self::receivers::trait_proof;
 use crate::body::Lowering;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{Expression as SwiftExpression, Literal, Statement};
 use crate::types::{changed_in_place, integer, yielded};
 
@@ -271,7 +271,7 @@ impl<'ir> Lowering<'ir, '_> {
         )?;
         let into = SwiftExpression::Closure {
             params: vec![(name, self.ty(inner, span)?)],
-            throws: Some(panic_type()),
+            throws: Some(panics()),
             output: Runtime::Iter.ty(vec![self.ty(&item, span)?]),
             body: vec![Statement::Return(Some(made))],
         };
@@ -457,7 +457,7 @@ impl<'ir> Lowering<'ir, '_> {
                 .collect();
             *value = SwiftExpression::Closure {
                 params: taken,
-                throws: Some(panic_type()),
+                throws: Some(panics()),
                 output: self.ty(&output, span)?,
                 body: vec![Statement::Return(Some(
                     if self.module.is_owning(pointee) {

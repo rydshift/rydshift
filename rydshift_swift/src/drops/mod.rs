@@ -14,7 +14,7 @@ use rydshift_ir::types::{AssociatedTypeId, Captures, Type};
 use crate::SwiftCodegen;
 use crate::drops::glues::drop_glue_parameter;
 use crate::generics::callables::callable;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panic_type, panics};
 use crate::swift::throws::may_throw;
 use crate::swift::{Catch, Expression, Statement, Type as SwiftType};
 use crate::types::runtime_future_output;
@@ -346,7 +346,7 @@ impl SwiftCodegen<'_> {
     pub(crate) fn dropping_closure(&self, ty: &Type, span: SpanId) -> Option<Expression> {
         Some(Expression::Closure {
             params: vec![("dropped".to_owned(), self.swift_type(ty, Some(span))?)],
-            throws: Some(panic_type()),
+            throws: Some(panics()),
             output: SwiftType::unit(),
             body: self.drop_value(ty, Expression::name("dropped"), span)?,
         })
@@ -375,7 +375,7 @@ impl SwiftCodegen<'_> {
                     values,
                     Expression::Closure {
                         params: vec![("element".to_owned(), ty)],
-                        throws: Some(panic_type()),
+                        throws: Some(panics()),
                         output: SwiftType::unit(),
                         body: glue,
                     },
@@ -409,7 +409,7 @@ pub(crate) fn drop_each(drops: Vec<Vec<Statement>>) -> Vec<Statement> {
                         Expression::name("dropping"),
                         Expression::Closure {
                             params: Vec::new(),
-                            throws: Some(panic_type()),
+                            throws: Some(panics()),
                             output: SwiftType::unit(),
                             body: rest,
                         },

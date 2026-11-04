@@ -15,7 +15,7 @@ use super::APPLE;
 use super::conversion::Handing;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
-use crate::runtime::panic_type;
+use crate::runtime::panics;
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Param, Statement, Type as SwiftType,
 };
@@ -144,7 +144,7 @@ impl<'ir> Lowering<'ir, '_> {
             .member("entered")
             .call(vec![Expression::Closure {
                 params: Vec::new(),
-                throws: Some(panic_type()),
+                throws: Some(panics()),
                 output: output.clone(),
                 body,
             }]);

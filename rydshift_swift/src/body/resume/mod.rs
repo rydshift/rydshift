@@ -18,8 +18,8 @@ use rydshift_ir::symbol::SpanId;
 
 use super::Lowering;
 use super::suspend::poll_location;
-use crate::runtime::panic_type;
-use crate::swift::{Catch, Expression, Function, Param, Statement, Type};
+use crate::runtime::{cancels, panics};
+use crate::swift::{Catch, Expression, Function, Param, Statement, Thrown, Type};
 
 pub(crate) struct Machine {
     pub(crate) ended: Type,
@@ -59,7 +59,7 @@ impl Machine {
             is_static: false,
             generics: Vec::new(),
             params: Vec::new(),
-            throws: Some(panic_type()),
+            throws: Some(cancels()),
             output: self.ended.clone(),
             requirements: Vec::new(),
             body: Some(body),
@@ -185,7 +185,7 @@ fn local(name: &str, params: Vec<Param>, machine: &Machine, body: Vec<Statement>
         is_static: false,
         generics: Vec::new(),
         params,
-        throws: Some(panic_type()),
+        throws: Some(panics()),
         output: machine.ended.clone(),
         requirements: Vec::new(),
         body: Some(body),
@@ -306,7 +306,7 @@ impl Lowering<'_, '_> {
                     value: Expression::name(&machine.resumed)
                         .member("polled")
                         .call(Vec::new())
-                        .tried(),
+                        .tried_as(Thrown::Cancellation),
                 }];
                 if let Some(caller) = &machine.caller {
                     resumed.push(Statement::Assign {

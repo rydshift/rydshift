@@ -11,7 +11,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{Argument, Expression as SwiftExpression, Literal, Statement};
 
 /// The case of the runtime's `Alignment` that `align` is.
@@ -311,7 +311,7 @@ impl<'ir> Lowering<'ir, '_> {
         let formatter = self.fresh("formatter");
         Some(wrapper.value().call(vec![SwiftExpression::Closure {
             params: vec![(formatter.clone(), Runtime::Formatter.ty(Vec::new()))],
-            throws: Some(panic_type()),
+            throws: Some(panics()),
             output: Runtime::FmtResult.ty(Vec::new()),
             body: vec![Statement::Return(Some(
                 witness

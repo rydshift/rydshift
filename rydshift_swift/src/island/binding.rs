@@ -25,7 +25,7 @@ use crate::items::inout::member_place;
 use crate::items::names::method_name;
 use crate::paths::island_module;
 use crate::runtime::island::{ENTRY_LABELS, IslandMember};
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{
     Argument, Declaration, Expression, Function as SwiftFunction, Literal, Param, Statement,
     Type as SwiftType,
@@ -207,7 +207,7 @@ impl SwiftCodegen<'_> {
             is_static: true,
             generics: Vec::new(),
             params,
-            throws: Some(panic_type()),
+            throws: Some(panics()),
             output: self.swift_type(&function.output, Some(place))?,
             requirements: Vec::new(),
             body: Some(body),
@@ -398,7 +398,7 @@ impl SwiftCodegen<'_> {
                     ty: Runtime::IslandReader.ty(Vec::new()),
                     inout: true,
                 }],
-                throws: Some(panic_type()),
+                throws: Some(panics()),
                 output: SwiftType::unit(),
                 requirements: Vec::new(),
                 body: Some(written_back),

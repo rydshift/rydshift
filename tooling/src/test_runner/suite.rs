@@ -103,6 +103,7 @@ pub(super) fn run_suite(
         modules,
         binaries: binary_names,
         coverage,
+        ..
     } = selected;
     let generated_directory = output_directory(suite, variant, tools);
     let FixtureCompilation {

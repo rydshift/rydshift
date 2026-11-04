@@ -20,7 +20,7 @@ use crate::SwiftCodegen;
 use crate::drops::glues::VALUE;
 use crate::items::inout::requirement_place;
 use crate::items::names::shim_name;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panic_type, panics};
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Generic, Literal, Param, Statement,
     Type as SwiftType,
@@ -196,7 +196,7 @@ impl<'ir> SwiftCodegen<'ir> {
                         parameter
                     })
                     .collect(),
-                throws: Some(panic_type()),
+                throws: Some(panics()),
                 output: signature.output,
                 requirements: Vec::new(),
                 body: None,
@@ -453,7 +453,7 @@ impl<'ir> SwiftCodegen<'ir> {
             is_static: false,
             generics: Vec::new(),
             params,
-            throws: Some(panic_type()),
+            throws: Some(panics()),
             output: signature.output,
             requirements: Vec::new(),
             body: Some(body),

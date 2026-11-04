@@ -72,7 +72,7 @@ impl Lowering<'_, '_> {
         let location = self.caller_location(caller, span)?;
         let called = match &mut expression {
             Expression::Call { arguments, .. } => Some(arguments),
-            Expression::Try(inner) => match inner.as_mut() {
+            Expression::Try { value: inner, .. } => match inner.as_mut() {
                 Expression::Call { arguments, .. } => Some(arguments),
                 Expression::Literal(_)
                 | Expression::Name(_)
@@ -87,7 +87,7 @@ impl Lowering<'_, '_> {
                 | Expression::Closure { .. }
                 | Expression::Asynchronous { .. }
                 | Expression::Await(_)
-                | Expression::Try(_)
+                | Expression::Try { .. }
                 | Expression::Typed { .. }
                 | Expression::Forced(_)
                 | Expression::InOut(_)

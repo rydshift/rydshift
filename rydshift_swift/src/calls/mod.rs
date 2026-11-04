@@ -58,7 +58,7 @@ use self::discarded::Discarding;
 use self::dropped::drops_given_up;
 use self::located::handed_location;
 use crate::body::Lowering;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{Expression as SwiftExpression, Statement};
 
 impl<'ir> Lowering<'ir, '_> {
@@ -318,7 +318,7 @@ impl<'ir> Lowering<'ir, '_> {
                 .member("made")
                 .call(vec![SwiftExpression::Closure {
                     params: Vec::new(),
-                    throws: Some(panic_type()),
+                    throws: Some(panics()),
                     output: self.ty(ty, span)?,
                     body: vec![Statement::Return(Some(made))],
                 }])

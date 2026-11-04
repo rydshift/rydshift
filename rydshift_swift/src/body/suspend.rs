@@ -18,9 +18,9 @@ use super::resume::{Machine, lifted, suspends_in};
 use super::{Dest, Lowering};
 use crate::drops::drop_each;
 use crate::paths;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, cancels};
 use crate::swift::{
-    Declaration, Expression as SwiftExpression, Function, Literal, Param, Statement,
+    Declaration, Expression as SwiftExpression, Function, Literal, Param, Statement, Thrown,
     Type as SwiftType,
 };
 
@@ -30,7 +30,7 @@ pub(super) fn poll_location(resumed: &str) -> SwiftExpression {
     SwiftExpression::name(resumed)
         .member("caller")
         .call(Vec::new())
-        .tried()
+        .tried_as(Thrown::Cancellation)
 }
 
 impl<'ir> Lowering<'ir, '_> {
@@ -120,7 +120,7 @@ impl<'ir> Lowering<'ir, '_> {
             is_static: false,
             generics: Vec::new(),
             params: Vec::new(),
-            throws: Some(panic_type()),
+            throws: Some(cancels()),
             output: ended.clone(),
             requirements: Vec::new(),
             body: Some(started),
@@ -313,7 +313,7 @@ impl<'ir> Lowering<'ir, '_> {
         let polled = SwiftExpression::name(&machine.resumed)
             .member("polled")
             .call(Vec::new())
-            .tried();
+            .tried_as(Thrown::Cancellation);
         // The context is the poll's, which each suspension sets again; a body that never suspends
         // never reads it.
         let mut statements = vec![if suspends_in(&lowered) {

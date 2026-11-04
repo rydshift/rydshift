@@ -24,6 +24,7 @@ mod witnesses;
 
 use std::cell::{Cell, RefCell};
 use std::collections::{BTreeMap, BTreeSet};
+use std::path::PathBuf;
 
 use decisions::SwiftProgram;
 use index::CrateIndex;
@@ -38,6 +39,7 @@ use rydshift_ir::host::swift::isolation::MainActorItems;
 use rydshift_ir::item::Item;
 use rydshift_ir::plugin::Islands;
 use rydshift_ir::symbol::{SpanId, SymbolId};
+use rydshift_ir::translation::Panics;
 use rydshift_ir::{Crate, Module};
 use swift::{Declaration, File};
 
@@ -108,6 +110,15 @@ impl Codegen for Swift {
             .filter_map(|module| SwiftCodegen::new(&context, module).generate())
             .collect();
         files.extend(island::header::header_files(&krate)?);
+        // A program that aborts on a panic links the runtime written for it, which its output
+        // names for what builds it.
+        match krate.program.panics {
+            Panics::Throw => {}
+            Panics::Abort | Panics::ImmediateAbort => files.push(OutputFile {
+                path: PathBuf::from(paths::RUNTIME_FILE),
+                code: format!("{}\n", paths::ABORTING_RUNTIME),
+            }),
+        }
         Ok(GeneratedCrate {
             files,
             island_file: paths::island_file(&krate),
@@ -273,6 +284,11 @@ impl<'ir> SwiftCodegen<'ir> {
                 .chain(file_scope)
                 .chain(entry)
                 .collect(),
+        };
+        // A program that aborts on a panic links the runtime that throws none.
+        let file = match self.context.krate.program.panics {
+            Panics::Throw => file,
+            Panics::Abort | Panics::ImmediateAbort => swift::aborting(file),
         };
         Some(OutputFile {
             path: paths::module_file(self.context.krate, self.module),

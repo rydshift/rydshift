@@ -11,7 +11,7 @@ use rydshift_ir::plugin::conformance::{Arguments, CheckReport, required};
 use super::dependencies::dependencies;
 use super::islands::{Islands, binary_archive, library_archive, link};
 use super::platform::Checked;
-use super::toolchain::{runtime, swiftc};
+use super::toolchain::{RuntimePackage, runtime, swiftc};
 use super::{build_directory, description};
 use crate::entry::STD_LOCATIONS;
 use crate::paths::{EXTENSION, ROOT};
@@ -84,8 +84,13 @@ fn quoted(name: &str) -> String {
     format!("`{name}`")
 }
 
-/// The source of the program that runs one of `cases` of the crate `krate` by name.
-fn entries_source(krate: &str, cases: &[(String, String)]) -> String {
+/// The source of the program that runs one of `cases` of the crate `krate` by name, against
+/// `package`: the runtime written for a program that aborts on a panic throws none.
+fn entries_source(krate: &str, cases: &[(String, String)], package: RuntimePackage) -> String {
+    let run = match package {
+        RuntimePackage::Unwinding => "() throws(Panic) in try Entries.awaited(try",
+        RuntimePackage::Aborting => "() in Entries.awaited(",
+    };
     let mut source = format!(
         "import RydshiftApple\nimport RydshiftMirror\nimport {krate}\n\n@main\nenum ConformanceEntries {{\n    \
          static func main() {{\n        StdLocations.set({}.{}.{})\n        let arguments = CommandLine.arguments\n        \
@@ -99,7 +104,7 @@ fn entries_source(krate: &str, cases: &[(String, String)]) -> String {
     for (module, entry) in cases {
         source.push_str(&format!(
             "        case ({module:?}, {entry:?}):\n            \
-             Process.runEntry({{ () throws(Panic) in try Entries.awaited(try {}.{}.{}.{}()) }}, panicFile: arguments[3])\n",
+             Process.runEntry({{ {run} {}.{}.{}.{}()) }}, panicFile: arguments[3])\n",
             quoted(krate),
             ROOT,
             quoted(module),
@@ -190,8 +195,8 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
     }
     let root = arguments.root()?;
     let deployment = super::platform::deployment(&arguments.options, MACOS_BASELINE);
-    let runtime = runtime(root)?;
     let out = required(arguments.out.as_deref(), "--out")?;
+    let runtime = runtime(root, RuntimePackage::of(out)?)?;
     let krate = required(arguments.krate.as_deref(), "--crate")?;
     let build = build_directory(out);
     if build.exists() {
@@ -292,8 +297,11 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
         .collect();
     if !library.is_empty() && !cases.is_empty() {
         let source = build.join(format!("{ENTRIES}.{EXTENSION}"));
-        std::fs::write(&source, entries_source(krate, &cases))
-            .map_err(|error| format!("cannot write {}: {error}", source.display()))?;
+        std::fs::write(
+            &source,
+            entries_source(krate, &cases, RuntimePackage::of(out)?),
+        )
+        .map_err(|error| format!("cannot write {}: {error}", source.display()))?;
         let mut command = swiftc(&runtime, deployment);
         islands.include(&mut command);
         link(&mut command, None, &library_archive(out, krate));

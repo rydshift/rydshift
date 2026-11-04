@@ -248,7 +248,7 @@ impl<'ir> Lowering<'ir, '_> {
         // was never used: what an `.await` is ready with, which a statement discards.
         let effectful = matches!(
             value,
-            SwiftExpression::Try(_) | SwiftExpression::Call { .. } | SwiftExpression::Name(_)
+            SwiftExpression::Try { .. } | SwiftExpression::Call { .. } | SwiftExpression::Name(_)
         );
         match dest {
             Dest::Discard => {

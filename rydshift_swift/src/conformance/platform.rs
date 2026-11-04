@@ -10,7 +10,7 @@ use rydshift_ir::plugin::conformance::{Arguments, CheckReport, required};
 use super::SUPPORT;
 use super::check::{Owner, attribute, compiled, owner, swift_files};
 use super::islands::Islands;
-use super::toolchain::printed;
+use super::toolchain::{RuntimePackage, printed};
 
 /// The oldest version of iOS, and of Mac Catalyst, the runtime supports.
 const IOS_BASELINE: &str = "18.0";
@@ -152,9 +152,10 @@ fn every_swift_file(directory: &Path) -> Result<Vec<PathBuf>, String> {
     Ok(found)
 }
 
-/// Builds the runtime's modules for `platform` into `modules`, each of its sources.
+/// Builds the modules of `package`, a runtime, for `platform` into `modules`, each of its sources.
 fn runtime_modules(
     root: &Path,
+    package: RuntimePackage,
     platform: Checked,
     sdk: &Path,
     modules: &Path,
@@ -162,7 +163,7 @@ fn runtime_modules(
     std::fs::create_dir_all(modules)
         .map_err(|error| format!("cannot make {}: {error}", modules.display()))?;
     for module in ["RydshiftMirror", "RydshiftApple"] {
-        let sources = every_swift_file(&root.join("mirror/swift/Sources").join(module))?;
+        let sources = every_swift_file(&root.join(package.package()).join("Sources").join(module))?;
         let mut command = swiftc(platform, IOS_BASELINE, sdk, modules);
         command
             .args(["-emit-module", "-module-name", module])
@@ -187,10 +188,12 @@ pub(super) fn check(arguments: &Arguments, platform: Checked) -> Result<CheckRep
     let krate = required(arguments.krate.as_deref(), "--crate")?;
     let sdk = sdk(platform)?;
     let deployment = deployment(&arguments.options, IOS_BASELINE);
-    let modules = root
-        .join(SUPPORT)
-        .join(format!("runtime-{}", platform.name()));
-    runtime_modules(root, platform, &sdk, &modules)?;
+    let package = RuntimePackage::of(out)?;
+    let modules = root.join(SUPPORT).join(match package {
+        RuntimePackage::Unwinding => format!("runtime-{}", platform.name()),
+        RuntimePackage::Aborting => format!("runtime-aborting-{}", platform.name()),
+    });
+    runtime_modules(root, package, platform, &sdk, &modules)?;
     let mut report = CheckReport::default();
     // Each crate's C module, which its code imports its island's functions from: a type-check
     // reads the declarations alone, and nothing is linked.

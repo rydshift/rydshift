@@ -10,7 +10,7 @@ use rydshift_ir::types::{TraitObject, Type};
 use super::made::{Made, Making, Pointer, shared_receiver};
 use super::standard::{Principal, Standard};
 use crate::body::Lowering;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
 
 /// How `Error::source` of an error is reached, by the impl that selects it.
@@ -146,7 +146,7 @@ impl<'ir> Lowering<'ir, '_> {
         };
         Some(SwiftExpression::Closure {
             params: Vec::new(),
-            throws: Some(panic_type()),
+            throws: Some(panics()),
             output: source_type(),
             body: vec![Statement::Return(Some(given))],
         })

@@ -9,8 +9,52 @@ use super::SUPPORT;
 /// is tested.
 const OLDEST: (u32, u32) = (6, 4);
 
-/// The runtime's package, under the root.
-const RUNTIME_PACKAGE: &str = "mirror/swift";
+/// The runtime a program links: the one in which a panic unwinds, or the one written for a
+/// program that aborts on one, which its output names (`paths::RUNTIME_FILE`).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(super) enum RuntimePackage {
+    Unwinding,
+    Aborting,
+}
+
+impl RuntimePackage {
+    const ALL: [RuntimePackage; 2] = [RuntimePackage::Unwinding, RuntimePackage::Aborting];
+
+    /// The runtime the program whose output is in `out` links.
+    pub(super) fn of(out: &Path) -> Result<RuntimePackage, String> {
+        let named = out.join(crate::paths::RUNTIME_FILE);
+        if !named.exists() {
+            return Ok(RuntimePackage::Unwinding);
+        }
+        let text = std::fs::read_to_string(&named)
+            .map_err(|error| format!("cannot read {}: {error}", named.display()))?;
+        if text.trim() == crate::paths::ABORTING_RUNTIME {
+            Ok(RuntimePackage::Aborting)
+        } else {
+            Err(format!(
+                "{} names a runtime that is none of the Swift back end's: {}",
+                named.display(),
+                text.trim()
+            ))
+        }
+    }
+
+    /// Its package, under the root.
+    pub(super) fn package(self) -> &'static str {
+        match self {
+            RuntimePackage::Unwinding => "mirror/swift",
+            RuntimePackage::Aborting => "mirror/swift-aborting",
+        }
+    }
+
+    /// Where it is built, under the support directory.
+    fn build(self) -> &'static str {
+        match self {
+            RuntimePackage::Unwinding => "runtime",
+            RuntimePackage::Aborting => "runtime-aborting",
+        }
+    }
+}
 
 /// What a command printed, for an error.
 pub(super) fn printed(output: &std::process::Output) -> String {
@@ -50,26 +94,21 @@ pub(super) fn require_swift() -> Result<(), String> {
     Ok(())
 }
 
-/// Where the runtime is built, under the root.
-fn runtime_build(root: &Path) -> PathBuf {
-    root.join(SUPPORT).join("runtime")
-}
-
-/// `swift build` of the runtime's release build, as `build_runtime` builds it.
-fn swift_build(root: &Path) -> Command {
+/// `swift build` of `package`'s release build, as `build_runtime` builds it.
+fn swift_build(root: &Path, package: RuntimePackage) -> Command {
     let mut command = Command::new("swift");
     command
         .args(["build", "-c", "release"])
         .arg("--package-path")
-        .arg(root.join(RUNTIME_PACKAGE))
+        .arg(root.join(package.package()))
         .arg("--scratch-path")
-        .arg(runtime_build(root));
+        .arg(root.join(SUPPORT).join(package.build()));
     command
 }
 
-/// The directory of the runtime's library and module, as SwiftPM lays out its build.
-pub(super) fn runtime(root: &Path) -> Result<PathBuf, String> {
-    let output = swift_build(root)
+/// The directory of `package`'s library and module, as SwiftPM lays out its build.
+pub(super) fn runtime(root: &Path, package: RuntimePackage) -> Result<PathBuf, String> {
+    let output = swift_build(root, package)
         .arg("--show-bin-path")
         .output()
         .map_err(|error| format!("cannot run swift build: {error}"))?;
@@ -84,15 +123,21 @@ pub(super) fn runtime(root: &Path) -> Result<PathBuf, String> {
     Ok(PathBuf::from(text.trim()))
 }
 
-/// Builds the runtime, optimized, as every program compiled from the output links it.
+/// Builds each runtime, optimized, as every program compiled from the output links one.
 pub(super) fn build_runtime(root: &Path) -> Result<(), String> {
-    for product in ["RydshiftMirror", "RydshiftApple"] {
-        let output = swift_build(root)
-            .args(["--product", product])
-            .output()
-            .map_err(|error| format!("cannot run swift build: {error}"))?;
-        if !output.status.success() {
-            return Err(format!("{product} did not build\n{}", printed(&output)));
+    for package in RuntimePackage::ALL {
+        for product in ["RydshiftMirror", "RydshiftApple"] {
+            let output = swift_build(root, package)
+                .args(["--product", product])
+                .output()
+                .map_err(|error| format!("cannot run swift build: {error}"))?;
+            if !output.status.success() {
+                return Err(format!(
+                    "{product} of {} did not build\n{}",
+                    package.package(),
+                    printed(&output)
+                ));
+            }
         }
     }
     Ok(())

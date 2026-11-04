@@ -3,7 +3,7 @@
 use super::{GLUE, Holder, VALUE_FIELD, format_method_name, param, witness_value};
 use crate::drops::glues::VALUE;
 use crate::items::objects::shape::{Formatted, Receiver};
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{
     Argument, Declaration, Expression, Function as SwiftFunction, Statement, Type as SwiftType,
 };
@@ -64,7 +64,7 @@ pub(super) fn drop_requirement() -> SwiftFunction {
         is_static: false,
         generics: Vec::new(),
         params: Vec::new(),
-        throws: Some(panic_type()),
+        throws: Some(panics()),
         output: SwiftType::unit(),
         requirements: Vec::new(),
         body: None,
@@ -85,7 +85,7 @@ pub(super) fn format_requirement(formatted: Formatted) -> SwiftFunction {
         is_static: false,
         generics: Vec::new(),
         params: vec![param("formatter", Runtime::Formatter.ty(Vec::new()))],
-        throws: Some(panic_type()),
+        throws: Some(panics()),
         output: Runtime::FmtResult.ty(Vec::new()),
         requirements: Vec::new(),
         body: None,
@@ -176,7 +176,7 @@ pub(super) fn format_witness(
                     param("value", object.clone()),
                     param("formatter", Runtime::Formatter.ty(Vec::new())),
                 ],
-                throws: Some(panic_type()),
+                throws: Some(panics()),
                 output: Runtime::FmtResult.ty(Vec::new()),
                 requirements: Vec::new(),
                 body: Some(vec![Statement::Return(Some(

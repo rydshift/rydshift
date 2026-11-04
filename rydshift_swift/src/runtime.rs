@@ -3,7 +3,7 @@
 pub(crate) mod island;
 mod names;
 
-use crate::swift::{Argument, Expression, Literal, Type};
+use crate::swift::{Argument, Expression, Literal, Thrown, Throws, Type};
 
 /// The Swift module of the runtime.
 pub(crate) const MODULE: &str = "RydshiftMirror";
@@ -318,6 +318,23 @@ impl Runtime {
 /// What every function and closure of generated code throws: a panic.
 pub(crate) fn panic_type() -> Type {
     Runtime::Panic.ty(Vec::new())
+}
+
+/// What a function or a closure that may panic throws.
+pub(crate) fn panics() -> Throws {
+    Throws {
+        ty: panic_type(),
+        thrown: Thrown::Panic,
+    }
+}
+
+/// What a function or a closure that reads a resumption throws: the cancellation of the future
+/// whose body it steps, as well as a panic.
+pub(crate) fn cancels() -> Throws {
+    Throws {
+        ty: panic_type(),
+        thrown: Thrown::Cancellation,
+    }
 }
 
 /// `function`, which owns nothing, as the runtime's `Owning` of a `dyn Fn…`, with nothing to drop.

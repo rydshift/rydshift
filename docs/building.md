@@ -47,7 +47,10 @@ author's word (the runtime's `indexUnchecked`, `unwrapUnchecked`, `expectUncheck
 (`Resolver::program`): under an abort every module tells the runtime so first
 (`abortOnPanic`), the runtime's `panic` reports and aborts where it is, and an island is
 compiled with the same strategy (`driver/island/panics.rs`), its support's hook leaving the
-host the panic's message before it traps. What an item is translated with of the decisions a
+host the panic's message before it traps. Swift output under an abort links the runtime written
+for one (`mirror/swift-aborting`, registry identity `rydshift.mirror-aborting`), which throws no
+panic, and so throws none itself; its output names that runtime in `runtime.txt`, which the
+conformance runner builds against and a package `rydshift package` writes depends on. What an item is translated with of the decisions a
 narrower scope can set is `rydshift_ir::decisions::Decided`, which `Decisions` keeps for the
 crate and every item that differs, a back end's own as they are written (`Chosen`), and the
 TypeScript back end reads it into its own strategies once (`rydshift_typescript/src/decisions.rs`)

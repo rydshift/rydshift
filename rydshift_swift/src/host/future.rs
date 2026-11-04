@@ -12,7 +12,7 @@ use rydshift_ir::types::Type;
 use super::APPLE;
 use super::call::Lowered;
 use crate::body::Lowering;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{Argument, Expression, Statement, Type as SwiftType};
 use crate::types::runtime_future_output;
 
@@ -50,7 +50,7 @@ impl Lowering<'_, '_> {
             Expression::name(APPLE)
                 .member("awaiting")
                 .call(vec![Expression::Asynchronous {
-                    throws: Some(panic_type()),
+                    throws: Some(panics()),
                     output: self.ty(output, span)?,
                     body,
                 }]),
@@ -107,7 +107,7 @@ impl Lowering<'_, '_> {
         let held = self.fresh("future");
         let dropping = Expression::Closure {
             params: vec![(held.clone(), self.ty(ty, span)?)],
-            throws: Some(panic_type()),
+            throws: Some(panics()),
             output: SwiftType::unit(),
             body: self.module.drop_value(ty, Expression::Name(held), span)?,
         };

@@ -126,7 +126,7 @@ fn expression(value: &Expression, counts: &mut BTreeMap<String, usize>) {
         }
         Expression::Asynchronous { body, .. } => statements(body, counts),
         Expression::Member(base, _)
-        | Expression::Try(base)
+        | Expression::Try { value: base, .. }
         | Expression::Await(base)
         | Expression::Forced(base)
         | Expression::InOut(base)

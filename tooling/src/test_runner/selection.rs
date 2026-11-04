@@ -29,6 +29,10 @@ pub(super) struct Selected {
     pub(super) modules: Vec<String>,
     pub(super) binaries: Vec<String>,
     pub(super) coverage: Coverage,
+    /// What the record names of the part that the suite no longer has, which the run covers:
+    /// nothing can fail of it any more.
+    pub(super) gone_modules: Vec<String>,
+    pub(super) gone_binaries: Vec<String>,
 }
 
 /// Which of a kind of check, rejections or layouts, a run covers.
@@ -43,6 +47,19 @@ impl Checks<'_> {
             Self::Every => true,
             Self::Only(names) => names.contains(name),
         }
+    }
+
+    /// What of `recorded` a run of these checks covers: each it checks, and each whose fixture
+    /// no longer exists, which nothing can fail of any more.
+    pub(super) fn covered<'names>(
+        &'names self,
+        recorded: &'names BTreeSet<String>,
+    ) -> impl Iterator<Item = &'names String> {
+        let names = match self {
+            Self::Every => recorded,
+            Self::Only(names) => *names,
+        };
+        names.iter()
     }
 }
 
@@ -61,11 +78,15 @@ impl<'record> Scope<'record> {
                 modules,
                 binaries,
                 coverage: Coverage::Whole,
+                gone_modules: Vec::new(),
+                gone_binaries: Vec::new(),
             },
             Self::Named => Selected {
                 modules,
                 binaries: Vec::new(),
                 coverage: Coverage::Partial,
+                gone_modules: Vec::new(),
+                gone_binaries: Vec::new(),
             },
             Self::Failed(record) => failed(record, part, modules, binaries),
         }
@@ -85,6 +106,8 @@ impl<'record> Scope<'record> {
                 modules,
                 binaries,
                 coverage: Coverage::Whole,
+                gone_modules: Vec::new(),
+                gone_binaries: Vec::new(),
             }),
             Self::Failed(record) => record
                 .touches(part)
@@ -119,7 +142,16 @@ fn everything(config: &Config) -> bool {
 }
 
 fn failed(record: &Record, part: &Part, modules: Vec<String>, binaries: Vec<String>) -> Selected {
+    let gone = |named: &BTreeSet<(Part, String)>, all: &[String]| -> Vec<String> {
+        named
+            .iter()
+            .filter(|(named_part, name)| named_part == part && !all.contains(name))
+            .map(|(_, name)| name.clone())
+            .collect()
+    };
     Selected {
+        gone_modules: gone(&record.modules, &modules),
+        gone_binaries: gone(&record.binaries, &binaries),
         modules: record.named_of(part, modules, &record.modules),
         binaries: record.named_of(part, binaries, &record.binaries),
         coverage: if record.wholes.contains(part) {

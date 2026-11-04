@@ -83,7 +83,10 @@ function manifest(targets: readonly Target[]): string {
 	const runtime = [`.product(name: "RydshiftMirror", package: "swift")`, `.product(name: "RydshiftApple", package: "swift")`];
 	const written = targets.map((target) => {
 		const dependencies = [...runtime, ...target.uses.map((name) => JSON.stringify(name))].join(", ");
-		return `        .target(name: ${JSON.stringify(target.name)}, dependencies: [${dependencies}], path: ${JSON.stringify(target.path)}),`;
+		// Rust's borrow checker proved each access exclusive, so a release build checks none as it
+		// runs; a debug build, and the conformance suite, check each, as an oracle of aliasing.
+		const settings = `swiftSettings: [.unsafeFlags(["-enforce-exclusivity=unchecked"], .when(configuration: .release))]`;
+		return `        .target(name: ${JSON.stringify(target.name)}, dependencies: [${dependencies}], path: ${JSON.stringify(target.path)}, ${settings}),`;
 	});
 	return `// swift-tools-version: 6.3
 // Written by scripts/transpile.ts: the playground crate's translation, and the crates it uses.
@@ -169,7 +172,13 @@ async function main(): Promise<void> {
 	for (const platform of app.platforms) {
 		const out = join(ROOT_DIR, "target/apple-playground", APP, platform.config);
 		await translate(platform.config, out);
-		translations.push({ platform, files: await tree(out) });
+		const files = await tree(out);
+		// A program that aborts on a panic links the runtime written for it, which each project's
+		// `Runtime` package is not.
+		if (files.has("runtime.txt")) {
+			throw new Error(`the ${APP} crate aborts on a panic, so it links mirror/swift-aborting, but its project builds over mirror/swift`);
+		}
+		translations.push({ platform, files });
 	}
 	for (const [path, text] of merged(translations)) {
 		await Deno.mkdir(dirname(join(crateDir, path)), { recursive: true });

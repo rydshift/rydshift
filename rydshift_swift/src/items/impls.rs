@@ -22,7 +22,7 @@ use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::{Protocol, own_bound};
 use crate::index::witness_name;
 use crate::layouts::LayoutScope;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{Declaration, Expression, Function as SwiftFunction, Param, Type as SwiftType};
 use crate::types::parameter;
 use crate::witnesses::associated::{
@@ -457,7 +457,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 ty: self.swift_type(ty, Some(place))?,
                 inout: false,
             }],
-            throws: Some(panic_type()),
+            throws: Some(panics()),
             output: SwiftType::unit(),
             requirements: Vec::new(),
             body: Some(self.drop_value(ty, Expression::Name(dropped), place)?),

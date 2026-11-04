@@ -27,7 +27,7 @@ use crate::body::locations::CALLER;
 use crate::drops::glues::{VALUE, drop_glue_parameter, drops_self};
 use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::{drop_glue_value_name, own_bound};
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{
     Declaration, Function as SwiftFunction, Param, Relation, Requirement, Type as SwiftType,
 };
@@ -52,7 +52,7 @@ fn static_requirement(name: String, params: Vec<Param>, output: SwiftType) -> De
         is_static: true,
         generics: Vec::new(),
         params,
-        throws: Some(panic_type()),
+        throws: Some(panics()),
         output,
         requirements: Vec::new(),
         body: None,
@@ -448,7 +448,7 @@ impl<'ir> SwiftCodegen<'ir> {
             is_static: true,
             generics: witnesses.generics,
             params,
-            throws: Some(panic_type()),
+            throws: Some(panics()),
             output: self.swift_type(&method.output, span)?,
             requirements: witnesses.requirements,
             body: None,

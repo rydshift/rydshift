@@ -20,7 +20,7 @@ use crate::SwiftCodegen;
 use crate::drops::drop_each;
 use crate::index::Owner;
 use crate::items::inout::{handed, takes_inout};
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{
     Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
 };
@@ -249,7 +249,7 @@ impl<'ir> Lowering<'ir, '_> {
         self.part_flags = outer;
         Some(SwiftExpression::Closure {
             params: Vec::new(),
-            throws: Some(panic_type()),
+            throws: Some(panics()),
             output: SwiftType::unit(),
             body: drop_each(dropped?),
         })
@@ -326,7 +326,7 @@ impl<'ir> Lowering<'ir, '_> {
         }
         Some(SwiftExpression::Closure {
             params: swift_params,
-            throws: Some(panic_type()),
+            throws: Some(panics()),
             output: self.ty(output, span)?,
             body: statements,
         })
@@ -414,7 +414,7 @@ impl<'ir> Lowering<'ir, '_> {
                 arguments.push(self.caller_location(caller, span)?);
                 Some(SwiftExpression::Closure {
                     params,
-                    throws: Some(panic_type()),
+                    throws: Some(panics()),
                     output: self.ty(&function.output, span)?,
                     body: vec![Statement::Return(Some(
                         SwiftExpression::qualified(&path)?.call(arguments).tried(),
@@ -442,7 +442,7 @@ impl<'ir> Lowering<'ir, '_> {
                 }
                 Some(SwiftExpression::Closure {
                     params,
-                    throws: Some(panic_type()),
+                    throws: Some(panics()),
                     output: self.ty(&function.output, span)?,
                     body: vec![Statement::Return(Some(callee.call(arguments).tried()))],
                 })

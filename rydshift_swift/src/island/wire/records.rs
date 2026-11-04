@@ -12,7 +12,7 @@ use crate::SwiftCodegen;
 use crate::generics::type_params;
 use crate::items::field_name;
 use crate::runtime::island::{Codec, IslandMember};
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{
     Argument, Declaration, Expression, Function as SwiftFunction, Literal, Param, Statement,
     Type as SwiftType,
@@ -83,7 +83,7 @@ impl SwiftCodegen<'_> {
                 is_static: false,
                 generics: Vec::new(),
                 params,
-                throws: Some(panic_type()),
+                throws: Some(panics()),
                 output,
                 requirements: Vec::new(),
                 body: Some(body),

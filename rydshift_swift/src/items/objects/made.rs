@@ -11,7 +11,7 @@ use super::object_behind;
 use super::shape::Formatted;
 use super::standard::Principal;
 use crate::body::Lowering;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{Argument, Cast, Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::changed_in_place;
 
@@ -232,7 +232,7 @@ impl<'ir> Lowering<'ir, '_> {
         };
         Some(SwiftExpression::Closure {
             params: Vec::new(),
-            throws: Some(panic_type()),
+            throws: Some(panics()),
             output: SwiftType::unit(),
             body: dropped,
         })
@@ -340,7 +340,7 @@ impl<'ir> Lowering<'ir, '_> {
             .tried();
         SwiftExpression::Closure {
             params: vec![(formatter, Runtime::Formatter.ty(Vec::new()))],
-            throws: Some(panic_type()),
+            throws: Some(panics()),
             output: Runtime::FmtResult.ty(Vec::new()),
             body: vec![Statement::Return(Some(called))],
         }

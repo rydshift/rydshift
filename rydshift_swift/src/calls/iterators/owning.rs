@@ -11,7 +11,7 @@ use rydshift_ir::types::{Cloning, Type};
 
 use crate::body::Lowering;
 use crate::drops::drop_each;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
 impl<'ir> Lowering<'ir, '_> {
@@ -121,7 +121,7 @@ impl<'ir> Lowering<'ir, '_> {
             .collect();
         Some(SwiftExpression::Closure {
             params: taken,
-            throws: Some(panic_type()),
+            throws: Some(panics()),
             output: self.ty(&output, span)?,
             body: vec![Statement::Return(Some(
                 owning.member("call").call(handed).tried(),
@@ -147,7 +147,7 @@ impl<'ir> Lowering<'ir, '_> {
             .collect();
         let closure = |output: SwiftType, body: Vec<Statement>| SwiftExpression::Closure {
             params: Vec::new(),
-            throws: Some(panic_type()),
+            throws: Some(panics()),
             output,
             body,
         };

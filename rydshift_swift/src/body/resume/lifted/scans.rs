@@ -3,7 +3,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use super::expressions::expression_uses;
+use crate::swift::names::{Locals, statement_names};
 use crate::swift::{Expression, Statement, Type};
 
 pub(super) fn declarations(
@@ -69,7 +69,7 @@ fn inferred_type(value: &Expression) -> Option<Type> {
             Expression::Name(_)
             | Expression::Member(..)
             | Expression::Call { .. }
-            | Expression::Try(_)
+            | Expression::Try { .. }
             | Expression::Await(_)
             | Expression::Literal(_)
             | Expression::Binary { .. }
@@ -97,7 +97,7 @@ fn inferred_type(value: &Expression) -> Option<Type> {
             .map(Type::Tuple),
         Expression::Name(_)
         | Expression::Member(..)
-        | Expression::Try(_)
+        | Expression::Try { .. }
         | Expression::Await(_)
         | Expression::Literal(_)
         | Expression::Binary { .. }
@@ -118,78 +118,13 @@ fn inferred_type(value: &Expression) -> Option<Type> {
     }
 }
 
+/// Records `owner` as a user of each name `statements` reads or writes.
 pub(super) fn uses(
     statements: &[Statement],
     owner: usize,
     used: &mut BTreeMap<String, BTreeSet<usize>>,
 ) {
-    for statement in statements {
-        match statement {
-            Statement::Let { value, .. } | Statement::Var { value, .. } => {
-                if let Some(value) = value {
-                    expression_uses(value, owner, used);
-                }
-            }
-            Statement::Expression(value) | Statement::Throw(value) => {
-                expression_uses(value, owner, used)
-            }
-            Statement::Assign { target, value } => {
-                expression_uses(target, owner, used);
-                expression_uses(value, owner, used);
-            }
-            Statement::Return(value) => {
-                if let Some(value) = value {
-                    expression_uses(value, owner, used);
-                }
-            }
-            Statement::If {
-                condition,
-                then,
-                otherwise,
-            } => {
-                expression_uses(condition, owner, used);
-                uses(then, owner, used);
-                uses(otherwise.as_deref().unwrap_or_default(), owner, used);
-            }
-            Statement::Switch {
-                value,
-                cases,
-                default,
-            } => {
-                expression_uses(value, owner, used);
-                for (_, body) in cases {
-                    uses(body, owner, used);
-                }
-                uses(default, owner, used);
-            }
-            Statement::IfAvailable {
-                then, otherwise, ..
-            } => {
-                uses(then, owner, used);
-                uses(otherwise, owner, used);
-            }
-            Statement::Loop { body, .. } | Statement::Defer(body) => uses(body, owner, used),
-            Statement::ForIn { sequence, body, .. } => {
-                expression_uses(sequence, owner, used);
-                uses(body, owner, used);
-            }
-            Statement::WhileLet { value, body, .. }
-            | Statement::IfCase {
-                value, then: body, ..
-            } => {
-                expression_uses(value, owner, used);
-                uses(body, owner, used);
-            }
-            Statement::Do { body, catch, .. } => {
-                uses(body, owner, used);
-                if let Some(catch) = catch {
-                    uses(&catch.body, owner, used);
-                }
-            }
-            Statement::Break(_)
-            | Statement::Continue(_)
-            | Statement::Local(_)
-            | Statement::Suspend { .. } => {}
-        }
-    }
+    statement_names(statements, Locals::Skipped, &mut |name, _| {
+        used.entry(name.to_owned()).or_default().insert(owner);
+    });
 }

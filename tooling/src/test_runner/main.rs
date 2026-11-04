@@ -176,24 +176,41 @@ fn run_back_end(tools: &Tools, config: &Config, entries: &Entries) -> Result<boo
             ran.take(&part, &selected, report, config.no_run, started.elapsed());
         }
     }
+    let recorded = previous
+        .as_ref()
+        .map(|record| (&record.rejections, &record.layouts));
     let rejections = match scope.rejections(config) {
-        Some(checks) => check_rejections(
-            &tools.root,
-            &tools.rydshift,
-            &tools.back_end,
-            config,
-            &checks,
-        )?,
+        Some(checks) => {
+            if let Some((recorded, _)) = recorded {
+                ran.covered
+                    .rejections
+                    .extend(checks.covered(recorded).cloned());
+            }
+            check_rejections(
+                &tools.root,
+                &tools.rydshift,
+                &tools.back_end,
+                config,
+                &checks,
+            )?
+        }
         None => Vec::new(),
     };
     let layouts = match scope.layouts(config) {
-        Some(checks) => check_layouts(
-            &tools.root,
-            &tools.rydshift,
-            &tools.back_end,
-            config,
-            &checks,
-        )?,
+        Some(checks) => {
+            if let Some((_, recorded)) = recorded {
+                ran.covered
+                    .layouts
+                    .extend(checks.covered(recorded).cloned());
+            }
+            check_layouts(
+                &tools.root,
+                &tools.rydshift,
+                &tools.back_end,
+                config,
+                &checks,
+            )?
+        }
         None => Vec::new(),
     };
     for rejection in &rejections {
@@ -272,6 +289,12 @@ impl Ran {
                 self.covered.modules.insert((part.clone(), module.clone()));
             }
             for binary in &selected.binaries {
+                self.covered.binaries.insert((part.clone(), binary.clone()));
+            }
+            for module in &selected.gone_modules {
+                self.covered.modules.insert((part.clone(), module.clone()));
+            }
+            for binary in &selected.gone_binaries {
                 self.covered.binaries.insert((part.clone(), binary.clone()));
             }
             if selected.coverage == Coverage::Whole {

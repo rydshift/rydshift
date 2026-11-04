@@ -7,7 +7,7 @@ use rydshift_ir::{CrateKind, Termination};
 use crate::SwiftCodegen;
 use crate::body::locations::location_literal;
 use crate::paths;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{Argument, Declaration, Expression, Function, Statement, Type as SwiftType};
 
 /// The static of a crate's root module that holds its table of the standard library's panic
@@ -58,7 +58,7 @@ impl SwiftCodegen<'_> {
         let report = self.termination_report(&entry.termination, symbol.span)?;
         let run = Expression::Closure {
             params: Vec::new(),
-            throws: Some(panic_type()),
+            throws: Some(panics()),
             output: self.swift_type(&main.output, Some(symbol.span))?,
             body: vec![Statement::Return(Some(
                 Expression::path("crate", &["main"])

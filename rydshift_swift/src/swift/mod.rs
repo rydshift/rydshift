@@ -1,9 +1,12 @@
 //! A small Swift syntax tree: what the back end builds, and `print` writes as source.
 
+mod abort;
 mod build;
+pub mod names;
 mod print;
 pub mod throws;
 
+pub use abort::aborting;
 pub use print::print_file;
 
 /// A source file of one Swift module.
@@ -172,8 +175,8 @@ pub struct Function {
     pub is_static: bool,
     pub generics: Vec<Generic>,
     pub params: Vec<Param>,
-    /// The error the function throws, when it throws.
-    pub throws: Option<Type>,
+    /// What the function throws, when it throws.
+    pub throws: Option<Throws>,
     pub output: Type,
     pub requirements: Vec<Requirement>,
     /// What it runs; none for a protocol's requirement.
@@ -350,8 +353,11 @@ pub enum Expression {
         callee: Box<Expression>,
         arguments: Vec<Argument>,
     },
-    /// `try value`.
-    Try(Box<Expression>),
+    /// `try value`, of what throws as `thrown` says.
+    Try {
+        thrown: Thrown,
+        value: Box<Expression>,
+    },
     /// `await value`.
     Await(Box<Expression>),
     Literal(Literal),
@@ -407,16 +413,36 @@ pub enum Expression {
     },
     Closure {
         params: Vec<(String, Type)>,
-        throws: Option<Type>,
+        throws: Option<Throws>,
         output: Type,
         body: Vec<Statement>,
     },
     /// A closure of no parameters that awaits what it calls: `{ () async throws(T) -> O in .. }`.
     Asynchronous {
-        throws: Option<Type>,
+        throws: Option<Throws>,
         output: Type,
         body: Vec<Statement>,
     },
+}
+
+/// What a `try` covers a throw of: what decides whether a program that aborts on a panic keeps
+/// it, as only a panic stops throwing there.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Thrown {
+    /// A panic, which unwinds.
+    Panic,
+    /// The cancellation of a future dropped while its body is suspended, which unwinds the body
+    /// whatever the program does with a panic: a resumption's reads.
+    Cancellation,
+    /// An error of the platform's, which a binding gives as a `Result`.
+    Platform,
+}
+
+/// What a function or a closure throws: `ty`, as `thrown` says why.
+#[derive(Clone, Debug)]
+pub struct Throws {
+    pub ty: Type,
+    pub thrown: Thrown,
 }
 
 /// Which way a cast goes.

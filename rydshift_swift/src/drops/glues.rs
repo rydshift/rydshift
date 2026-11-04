@@ -14,7 +14,7 @@ use super::Glue;
 use crate::SwiftCodegen;
 use crate::generics::type_params;
 use crate::paths;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Generic, Param, Relation, Requirement,
     Statement, Type as SwiftType,
@@ -227,7 +227,7 @@ impl SwiftCodegen<'_> {
                         ty: value,
                         inout: false,
                     }],
-                    throws: Some(panic_type()),
+                    throws: Some(panics()),
                     output: SwiftType::unit(),
                     requirements: Vec::new(),
                     body: Some(vec![Statement::Expression(
@@ -392,7 +392,7 @@ impl SwiftCodegen<'_> {
                         ty: value,
                         inout: false,
                     }],
-                    throws: Some(panic_type()),
+                    throws: Some(panics()),
                     output: SwiftType::unit(),
                     requirements: Vec::new(),
                     body: Some(body),

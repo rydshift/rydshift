@@ -33,7 +33,7 @@ use crate::drops::glues::drop_glue_parameter;
 use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::drop_glue_value_name;
 use crate::layouts::LayoutScope;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{
     Declaration, Expression as SwiftExpression, Function as SwiftFunction, Param, Statement,
     Type as SwiftType,
@@ -483,7 +483,7 @@ impl<'ir> SwiftCodegen<'ir> {
             is_static: true,
             generics: witnesses.generics,
             params: swift_params,
-            throws: Some(panic_type()),
+            throws: Some(panics()),
             output,
             requirements: witnesses.requirements,
             body: Some(statements),

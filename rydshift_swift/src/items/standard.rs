@@ -10,7 +10,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
 
 use crate::SwiftCodegen;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{
     Argument, Declaration, Expression, Function as SwiftFunction, Generic, Param, Relation,
     Requirement, Statement, Type,
@@ -154,7 +154,7 @@ fn chosen_by_own(method: &str, others: &[&str], dropping: &str, caller: CallerKi
             conforms: Some(Runtime::DropGlue.ty(Vec::new())),
         }],
         params,
-        throws: Some(panic_type()),
+        throws: Some(panics()),
         output: value(),
         requirements: vec![Requirement {
             left: glue().member("Value", Vec::new()),

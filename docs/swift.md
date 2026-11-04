@@ -263,6 +263,14 @@ A span or a point of time is a value of the runtime's (`RustDuration`, `Instant`
 made by its statics and asked by its methods (`calls/time.rs`), and an operator of one is its
 witness's (`witnesses/operators.rs`), a compound assignment what the operator gives, as Rust's
 impls assign it.
+A program that aborts on a panic is printed through `swift/abort/`: its runtime throws nothing
+but a future's cancellation (`docs/swift-runtime.md`), so each `try` of a panic goes (a `try`
+says what it covers, `Thrown`: a panic, the cancellation a resumption's reads and a machine's
+state methods throw, or the platform's error), a function or a closure that throws only a panic
+throws nothing (`Throws`), and a function type does too but one that takes a resumption; a
+`catch` of what can then throw nothing goes, a `throw` with nothing left to throw out of ends the
+process, and a `let` only a `catch` taken out read binds `_`. The conformance suite checks every
+fixture module so (`fixtures`' `abort` strategy) and runs `fixtures_abort`'s binaries.
 `UnwindSafe` and `RefUnwindSafe` are marker bounds and hand Swift no witness. An
 `AssertUnwindSafe<T>` is the runtime's one-field value: dereferencing and calling it reach its
 field, and its runtime witnesses forward `Debug`, `Default`, `Deref`, `DerefMut` and `Future`

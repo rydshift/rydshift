@@ -41,7 +41,7 @@ impl Printer {
                     arguments.join(", ")
                 )
             }
-            Expression::Try(value) => parenthesized(
+            Expression::Try { value, .. } => parenthesized(
                 format!("try {}", self.expression(value, Position::Alone)),
                 position,
             ),

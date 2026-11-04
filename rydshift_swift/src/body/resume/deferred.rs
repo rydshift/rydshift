@@ -242,7 +242,10 @@ fn read_of(expression: Expression, names: &BTreeSet<String>) -> Expression {
             callee: boxed(callee),
             arguments: arguments(given),
         },
-        Expression::Try(value) => Expression::Try(boxed(value)),
+        Expression::Try { thrown, value } => Expression::Try {
+            thrown,
+            value: boxed(value),
+        },
         Expression::Await(value) => Expression::Await(boxed(value)),
         Expression::Binary { operator, lhs, rhs } => Expression::Binary {
             operator,

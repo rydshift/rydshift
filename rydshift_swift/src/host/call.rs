@@ -13,7 +13,9 @@ use super::APPLE;
 use super::conversion::Handing;
 use super::future::PolledBy;
 use crate::body::Lowering;
-use crate::swift::{Argument, Cast, Expression as SwiftExpression, Statement, Type as SwiftType};
+use crate::swift::{
+    Argument, Cast, Expression as SwiftExpression, Statement, Thrown, Throws, Type as SwiftType,
+};
 
 impl<'ir> Lowering<'ir, '_> {
     /// The call `call` makes over `arguments`, which gives `expression`'s value. A value the
@@ -387,11 +389,11 @@ impl<'ir> Lowering<'ir, '_> {
                 let value_type = parts.first()?;
                 let platform = self.platform_type(value, value_type, span)?;
                 let rust = self.ty(value_type, span)?;
-                let thrown = Some(SwiftType::Existential(Box::new(SwiftType::named(
-                    "Swift",
-                    &["Error"],
-                ))));
-                let body = vec![Statement::Return(Some(called.tried()))];
+                let thrown = Some(Throws {
+                    ty: SwiftType::Existential(Box::new(SwiftType::named("Swift", &["Error"]))),
+                    thrown: Thrown::Platform,
+                });
+                let body = vec![Statement::Return(Some(called.tried_as(Thrown::Platform)))];
                 let attempt = match call.completion {
                     Completion::Returned => SwiftExpression::Closure {
                         params: Vec::new(),
@@ -410,7 +412,7 @@ impl<'ir> Lowering<'ir, '_> {
                     self.rust_value(value, SwiftExpression::Name(name.clone()), value_type, span)?;
                 let convert = SwiftExpression::Closure {
                     params: vec![(name, platform)],
-                    throws: Some(crate::runtime::Runtime::Panic.ty(Vec::new())),
+                    throws: Some(crate::runtime::panics()),
                     output: rust,
                     body: vec![Statement::Return(Some(converted))],
                 };

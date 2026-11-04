@@ -7,7 +7,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::Lowering;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::changed_in_place;
 
@@ -114,13 +114,13 @@ impl<'ir> Lowering<'ir, '_> {
                 .call(vec![
                     SwiftExpression::Closure {
                         params: Vec::new(),
-                        throws: Some(panic_type()),
+                        throws: Some(panics()),
                         output: ty,
                         body: vec![Statement::Return(Some(call))],
                     },
                     SwiftExpression::Closure {
                         params: Vec::new(),
-                        throws: Some(panic_type()),
+                        throws: Some(panics()),
                         output: SwiftType::unit(),
                         body: vec![Statement::Expression(
                             held.member("drop").call(Vec::new()).tried(),

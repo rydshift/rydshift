@@ -14,7 +14,7 @@ use crate::drops::glues::{VALUE, drops_self};
 use crate::items::inout::requirement_place;
 use crate::items::objects::WITNESS;
 use crate::items::objects::shape::{ObjectShape, Receiver, fixing};
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Generic, Relation, Requirement, Statement,
     Type as SwiftType,
@@ -112,7 +112,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 is_static: true,
                 generics: Vec::new(),
                 params,
-                throws: Some(panic_type()),
+                throws: Some(panics()),
                 output: self
                     .swift_type(&fixing(&method.method.output, shape.symbol, &opened), span)?,
                 requirements: Vec::new(),
@@ -194,7 +194,7 @@ fn associated_drop_implementation(name: &str, glue: &str) -> Declaration {
         is_static: true,
         generics: Vec::new(),
         params: vec![param("param0", SwiftType::named(name, &[]))],
-        throws: Some(panic_type()),
+        throws: Some(panics()),
         output: SwiftType::unit(),
         requirements: Vec::new(),
         body: Some(vec![Statement::Expression(

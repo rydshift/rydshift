@@ -13,7 +13,7 @@ use super::type_params;
 use crate::body::Lowering;
 use crate::index::Owner;
 use crate::items::inout::handed;
-use crate::runtime::panic_type;
+use crate::runtime::panics;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::{changed_in_place, substituted};
 
@@ -147,7 +147,7 @@ impl<'ir> Lowering<'ir, '_> {
         body.push(Statement::Return(Some(callee.call(values).tried())));
         Some(SwiftExpression::Closure {
             params: taken,
-            throws: Some(panic_type()),
+            throws: Some(panics()),
             output: self.ty(&output, span)?,
             body,
         })
@@ -256,7 +256,7 @@ impl<'ir> Lowering<'ir, '_> {
         )?);
         Some(SwiftExpression::Closure {
             params: taken,
-            throws: Some(panic_type()),
+            throws: Some(panics()),
             output: self.ty(output, span)?,
             body: vec![Statement::Return(Some(member.call(arguments).tried()))],
         })

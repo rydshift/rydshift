@@ -13,7 +13,7 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 use crate::SwiftCodegen;
 use crate::generics::Witnesses;
 use crate::generics::callables::callable;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Generic, Param, Relation, Requirement,
     Type as SwiftType,
@@ -139,7 +139,7 @@ impl SwiftCodegen<'_> {
                 ty: self.swift_type(ty, Some(place))?,
                 inout: false,
             }],
-            throws: Some(panic_type()),
+            throws: Some(panics()),
             output: SwiftType::unit(),
             requirements: Vec::new(),
             body: Some(self.drop_value(ty, Expression::name("value"), place)?),

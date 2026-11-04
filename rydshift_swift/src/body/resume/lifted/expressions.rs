@@ -1,10 +1,11 @@
 //! Expression traversal for locals lifted onto an async machine.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeSet;
 
 use crate::swift::{Argument, Expression, Statement};
 
-use super::{field, rewrite_statements, uses};
+use super::{field, rewrite_statements};
+use crate::swift::names::{Locals, statement_names};
 
 pub(super) enum Use {
     Read,
@@ -95,12 +96,12 @@ fn closed_in_expression(value: &Expression, names: &mut BTreeSet<String>) {
     let mut visit = |value: &Expression| closed_in_expression(value, names);
     match value {
         Expression::Closure { body, .. } | Expression::Asynchronous { body, .. } => {
-            let mut used = BTreeMap::new();
-            uses(body, 0, &mut used);
-            names.extend(used.into_keys());
+            statement_names(body, Locals::Skipped, &mut |name, _| {
+                names.insert(name.to_owned());
+            });
         }
         Expression::Member(base, _)
-        | Expression::Try(base)
+        | Expression::Try { value: base, .. }
         | Expression::Await(base)
         | Expression::Forced(base)
         | Expression::InOut(base)
@@ -134,62 +135,6 @@ fn closed_in_expression(value: &Expression, names: &mut BTreeSet<String>) {
         Expression::Cast { value, .. } => visit(value),
         Expression::Name(_)
         | Expression::Literal(_)
-        | Expression::TypeName(_)
-        | Expression::Implicit(_)
-        | Expression::SelfValue
-        | Expression::SuperInit
-        | Expression::Metatype(_)
-        | Expression::Typed { .. } => {}
-    }
-}
-
-pub(super) fn expression_uses(
-    value: &Expression,
-    owner: usize,
-    used: &mut BTreeMap<String, BTreeSet<usize>>,
-) {
-    let mut visit = |value: &Expression| expression_uses(value, owner, used);
-    match value {
-        Expression::Name(name) => {
-            used.entry(name.clone()).or_default().insert(owner);
-        }
-        Expression::Member(base, _)
-        | Expression::Try(base)
-        | Expression::Await(base)
-        | Expression::Forced(base)
-        | Expression::InOut(base)
-        | Expression::Whole(base) => visit(base),
-        Expression::Call { callee, arguments } => {
-            visit(callee);
-            for argument in arguments {
-                visit(&argument.value);
-            }
-        }
-        Expression::Binary { lhs, rhs, .. } => {
-            visit(lhs);
-            visit(rhs);
-        }
-        Expression::Prefix { operand, .. } => visit(operand),
-        Expression::Tuple(parts) | Expression::Array(parts) => {
-            for part in parts {
-                visit(part);
-            }
-        }
-        Expression::Subscript { base, index } => {
-            visit(base);
-            visit(index);
-        }
-        Expression::Indexed { base, arguments } => {
-            visit(base);
-            for argument in arguments {
-                visit(&argument.value);
-            }
-        }
-        Expression::Cast { value, .. } => visit(value),
-        Expression::Closure { body, .. } | Expression::Asynchronous { body, .. } => {
-            uses(body, owner, used);
-        }
-        Expression::Literal(_)
         | Expression::TypeName(_)
         | Expression::Implicit(_)
         | Expression::SelfValue
@@ -236,7 +181,10 @@ pub(super) fn rewrite_expression(
             callee: boxed(callee),
             arguments: arguments(given),
         },
-        Expression::Try(value) => Expression::Try(boxed(value)),
+        Expression::Try { thrown, value } => Expression::Try {
+            thrown,
+            value: boxed(value),
+        },
         Expression::Await(value) => Expression::Await(boxed(value)),
         Expression::Binary { operator, lhs, rhs } => Expression::Binary {
             operator,

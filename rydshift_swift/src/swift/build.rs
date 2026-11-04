@@ -1,6 +1,6 @@
 //! What makes the syntax tree's types and expressions, and what is asked of a type.
 
-use super::{Argument, Expression, Literal, Type};
+use super::{Argument, Expression, Literal, Thrown, Type};
 
 impl Type {
     /// Whether an opaque type is in this one, which Swift infers where a value is bound and names
@@ -84,8 +84,17 @@ impl Expression {
         }
     }
 
+    /// `try self`, of what throws a panic.
     pub fn tried(self) -> Expression {
-        Expression::Try(Box::new(self))
+        self.tried_as(Thrown::Panic)
+    }
+
+    /// `try self`, of what throws as `thrown` says.
+    pub fn tried_as(self, thrown: Thrown) -> Expression {
+        Expression::Try {
+            thrown,
+            value: Box::new(self),
+        }
     }
 
     /// `index`, a position or a count, as a Swift `Int`. No platform's `usize` is wider than

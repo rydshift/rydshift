@@ -1,6 +1,6 @@
 //! Names, types and literals as Swift writes them.
 
-use super::super::{Case, Generic, Literal, Param, Relation, Requirement, Type};
+use super::super::{Case, Generic, Literal, Param, Relation, Requirement, Throws, Type};
 
 /// The words Swift reserves, which a name takes in backticks.
 const KEYWORDS: &[&str] = &[
@@ -177,9 +177,9 @@ pub(super) fn param_text(param: &Param) -> String {
     )
 }
 
-pub(super) fn throws_text(throws: Option<&Type>) -> String {
+pub(super) fn throws_text(throws: Option<&Throws>) -> String {
     throws
-        .map(|error| format!(" throws({})", type_text(error)))
+        .map(|throws| format!(" throws({})", type_text(&throws.ty)))
         .unwrap_or_default()
 }
 

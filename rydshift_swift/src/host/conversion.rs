@@ -10,7 +10,7 @@ use rydshift_ir::types::Type;
 use super::APPLE;
 use crate::body::Lowering;
 use crate::items::adts::field_name;
-use crate::runtime::Runtime;
+use crate::runtime::panics;
 use crate::swift::{Argument, Expression, Literal, Statement, Type as SwiftType};
 
 /// `Bridge.function(arguments)` of `RydshiftApple`.
@@ -77,10 +77,11 @@ impl<'ir> Lowering<'ir, '_> {
         Some(match conversion {
             Conversion::Same | Conversion::Unit => value,
             Conversion::Count => match handing {
-                Handing::Call(location) => Expression::Try(Box::new(bridge(
+                Handing::Call(location) => bridge(
                     "platformCount",
                     vec![Argument::unlabelled(value), located(location)],
-                ))),
+                )
+                .tried(),
                 Handing::Entry => bridge(
                     "platformCount",
                     vec![Argument {
@@ -98,16 +99,13 @@ impl<'ir> Lowering<'ir, '_> {
                     return Some(value);
                 }
                 let closure = self.converting(inner, held, Direction::ToPlatform(handing), span)?;
-                Expression::Try(Box::new(value.member("map").call(vec![closure])))
+                value.member("map").call(vec![closure]).tried()
             }
             Conversion::Sequence(inner) => {
                 let element = held(ty)?;
                 let closure =
                     self.converting(inner, element, Direction::ToPlatform(handing), span)?;
-                Expression::Try(Box::new(bridge(
-                    "platformArray",
-                    unlabelled(vec![value, closure]),
-                )))
+                bridge("platformArray", unlabelled(vec![value, closure])).tried()
             }
             Conversion::Raw {
                 adt,
@@ -126,12 +124,11 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 match (kind, handing) {
                     (RawKind::Options, _) => made,
-                    (RawKind::Enumeration, Handing::Call(location)) => {
-                        Expression::Try(Box::new(bridge(
-                            "raw",
-                            vec![Argument::unlabelled(made), of, located(location)],
-                        )))
-                    }
+                    (RawKind::Enumeration, Handing::Call(location)) => bridge(
+                        "raw",
+                        vec![Argument::unlabelled(made), of, located(location)],
+                    )
+                    .tried(),
                     (RawKind::Enumeration, Handing::Entry) => bridge(
                         "raw",
                         vec![
@@ -227,14 +224,11 @@ impl<'ir> Lowering<'ir, '_> {
                     return Some(value);
                 }
                 let closure = self.converting(inner, held(ty)?, Direction::FromPlatform, span)?;
-                Expression::Try(Box::new(value.member("map").call(vec![closure])))
+                value.member("map").call(vec![closure]).tried()
             }
             Conversion::Sequence(inner) => {
                 let closure = self.converting(inner, held(ty)?, Direction::FromPlatform, span)?;
-                Expression::Try(Box::new(bridge(
-                    "rustVec",
-                    unlabelled(vec![value, closure]),
-                )))
+                bridge("rustVec", unlabelled(vec![value, closure])).tried()
             }
             Conversion::Raw { adt, .. } => {
                 let fields = self.record_fields(*adt, span)?;
@@ -414,7 +408,7 @@ impl<'ir> Lowering<'ir, '_> {
         };
         Some(Expression::Closure {
             params: vec![(name, from)],
-            throws: Some(Runtime::Panic.ty(Vec::new())),
+            throws: Some(panics()),
             output: to,
             body: vec![Statement::Return(Some(converted))],
         })

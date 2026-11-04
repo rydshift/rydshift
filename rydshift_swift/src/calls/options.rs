@@ -12,7 +12,6 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 use crate::body::Lowering;
 use crate::calls::proof_of;
 use crate::items::names::method_name;
-use crate::runtime::panic_type;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::{changed_in_place, substituted};
 
@@ -310,7 +309,7 @@ impl<'ir> Lowering<'ir, '_> {
         let params = vec![(name, self.named_ty(held, span)?)];
         let throws = match panics {
             Panics::Never => None,
-            Panics::May => Some(panic_type()),
+            Panics::May => Some(crate::runtime::panics()),
         };
         let mapped = option.member("map").call(vec![SwiftExpression::Closure {
             params,

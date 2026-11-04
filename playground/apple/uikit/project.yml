@@ -12,6 +12,11 @@ packages:
   Generated:
     path: generated
 settings:
+  # Rust's borrow checker proved each access exclusive, so a release build checks none as it runs;
+  # a debug build, and the conformance suite, check each, as an oracle of aliasing.
+  configs:
+    Release:
+      OTHER_SWIFT_FLAGS: "$(inherited) -enforce-exclusivity=unchecked"
   base:
     SWIFT_VERSION: "6.0"
     # The apps declare no App Intents, so there is no metadata to extract.

@@ -12,7 +12,7 @@ use rydshift_ir::types::Type;
 
 use super::hash_maps::Hashed;
 use crate::body::Lowering;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
 /// The collection `function` is of.
@@ -290,7 +290,7 @@ pub(super) fn collection_parts(collection: &Type) -> &[Type] {
 fn made_state(state: SwiftExpression, ty: SwiftType) -> SwiftExpression {
     SwiftExpression::Closure {
         params: Vec::new(),
-        throws: Some(panic_type()),
+        throws: Some(panics()),
         output: ty,
         body: vec![Statement::Return(Some(state))],
     }

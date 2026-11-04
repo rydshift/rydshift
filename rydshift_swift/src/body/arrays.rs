@@ -6,7 +6,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::ArrayLength;
 
 use super::Lowering;
-use crate::runtime::panic_type;
+use crate::runtime::panics;
 use crate::swift::{
     Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
 };
@@ -77,7 +77,7 @@ impl<'ir> Lowering<'ir, '_> {
                         .member("map")
                         .call(vec![SwiftExpression::Closure {
                             params: vec![(position, int)],
-                            throws: Some(panic_type()),
+                            throws: Some(panics()),
                             output: element,
                             body,
                         }])

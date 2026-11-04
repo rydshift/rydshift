@@ -14,7 +14,7 @@ use rydshift_ir::types::Type;
 
 use crate::SwiftCodegen;
 use crate::body::{Dest, Lowering};
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{
     Argument, Declaration, Expression, Function as SwiftFunction, Statement, Type as SwiftType,
 };
@@ -46,7 +46,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 value: Runtime::Panics.value().member("evaluated").call(vec![
                     Expression::Closure {
                         params: Vec::new(),
-                        throws: Some(panic_type()),
+                        throws: Some(panics()),
                         output: ty.clone(),
                         body,
                     },
@@ -79,7 +79,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let (name, ty, body) = self.constant_value(constant)?;
         let mut handed = vec![Argument::unlabelled(Expression::Closure {
             params: Vec::new(),
-            throws: Some(panic_type()),
+            throws: Some(panics()),
             output,
             body,
         })];
@@ -129,7 +129,7 @@ fn constant_function(name: String, ty: SwiftType, body: Vec<Statement>) -> Decla
         is_static: true,
         generics: Vec::new(),
         params: Vec::new(),
-        throws: Some(panic_type()),
+        throws: Some(panics()),
         output: ty,
         requirements: Vec::new(),
         body: Some(body),

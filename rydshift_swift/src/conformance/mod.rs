@@ -52,6 +52,16 @@ fn description() -> Description {
                 options: vec![format!("{}26.0", platform::DEPLOYMENT)],
                 run: StrategyRun::Run,
             }])
+            // Every module as a program that aborts on a panic writes it, against the runtime
+            // written for one, which throws none. Its entries panic and catch on purpose, so it is
+            // only checked: `fixtures_abort`'s binaries run.
+            .chain([Strategy {
+                package: "fixtures".to_owned(),
+                suffix: "abort".to_owned(),
+                settings: "[translation]\npanics = \"abort\"\n".to_owned(),
+                options: Vec::new(),
+                run: StrategyRun::Check,
+            }])
             .collect(),
         identity: false,
         decisions: crate::decisions::declared()

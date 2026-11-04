@@ -11,7 +11,7 @@ use rydshift_ir::types::Type;
 
 use super::receivers::iterable_item;
 use crate::body::Lowering;
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, panics};
 use crate::swift::{Expression as SwiftExpression, Literal, Statement};
 use crate::types::{float, integer};
 
@@ -128,7 +128,7 @@ impl<'ir> Lowering<'ir, '_> {
                     payloads.to_owned(),
                     Runtime::Iter.ty(vec![self.ty(payload, span)?]),
                 )],
-                throws: Some(panic_type()),
+                throws: Some(panics()),
                 output: self.ty(collection, span)?,
                 body: vec![Statement::Return(Some(collected))],
             };

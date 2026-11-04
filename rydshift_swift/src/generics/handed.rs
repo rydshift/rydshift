@@ -16,7 +16,7 @@ use rydshift_ir::types::{Captures, Type};
 use super::callables::owning_params;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
-use crate::runtime::{Runtime, owning_of, panic_type};
+use crate::runtime::{Runtime, owning_of, panics};
 use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::{changed_in_place, substituted};
 
@@ -362,7 +362,7 @@ impl<'ir> Lowering<'ir, '_> {
             .collect();
         Some(owning_of(SwiftExpression::Closure {
             params: taken,
-            throws: Some(panic_type()),
+            throws: Some(panics()),
             output: self.ty(&output, span)?,
             body: vec![Statement::Return(Some(
                 target.member("call").call(handed).tried(),

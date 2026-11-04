@@ -1,9 +1,10 @@
 //! An async body's machine's own methods: `step`, which runs the method of the state the machine
 //! is in for each poll, and `drop_owned`, which drops what the body owns.
 
-use crate::runtime::{Runtime, panic_type};
+use crate::runtime::{Runtime, cancels, panic_type, panics};
 use crate::swift::{
-    Catch, Expression as SwiftExpression, Function, Literal, Param, Statement, Type as SwiftType,
+    Catch, Expression as SwiftExpression, Function, Literal, Param, Statement, Thrown,
+    Type as SwiftType,
 };
 
 /// Where an async body's steps run.
@@ -58,7 +59,7 @@ pub(super) fn machine_step(
                     .clone()
                     .member(&format!("resume_{state}"))
                     .call(Vec::new())
-                    .tried(),
+                    .tried_as(Thrown::Cancellation),
             }],
         ));
     }
@@ -81,7 +82,7 @@ pub(super) fn machine_step(
                     SwiftExpression::name(&names.panic),
                     SwiftExpression::Closure {
                         params: Vec::new(),
-                        throws: Some(panic_type()),
+                        throws: Some(panics()),
                         output: SwiftType::unit(),
                         body: vec![Statement::Expression(
                             receiver
@@ -159,12 +160,12 @@ pub(super) fn machine_step(
                             ),
                             (names.resumption.clone(), Runtime::Resumption.ty(Vec::new())),
                         ],
-                        throws: Some(panic_type()),
+                        throws: Some(cancels()),
                         output: poll.clone(),
                         body,
                     },
                 ])
-                .tried(),
+                .tried_as(Thrown::Cancellation),
         ))];
     }
     Function {
@@ -177,7 +178,7 @@ pub(super) fn machine_step(
             ty: Runtime::Resumption.ty(Vec::new()),
             inout: false,
         }],
-        throws: Some(panic_type()),
+        throws: Some(cancels()),
         output: poll,
         requirements: Vec::new(),
         body: Some(body),
@@ -190,7 +191,7 @@ pub(super) fn drop_machine(body: Vec<Statement>) -> Function {
         is_static: false,
         generics: Vec::new(),
         params: Vec::new(),
-        throws: Some(panic_type()),
+        throws: Some(panics()),
         output: SwiftType::unit(),
         requirements: Vec::new(),
         body: Some(body),

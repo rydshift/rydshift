@@ -1,17 +1,31 @@
 //! A library packaged for SwiftPM: its manifest, and the module code imports it by. It depends
 //! on the runtime's package by its registry identity, `rydshift.mirror`, as a TypeScript one
-//! does on `@rydshift/mirror`, and on both its libraries, since a binding imports `RydshiftApple`.
+//! does on `@rydshift/mirror`, or, translated for a program that aborts on a panic, on the
+//! runtime written for one, `rydshift.mirror-aborting`, which its output names; and on both
+//! of its libraries, since a binding imports `RydshiftApple`.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use rydshift_ir::backend::{Described, OutputFile, Package};
 use rydshift_ir::host::swift::ApplePlatform;
 
-use crate::paths::package_module;
+use crate::paths::{ABORTING_RUNTIME, RUNTIME_FILE, package_module};
+
+/// The registry identity of the runtime in which a panic unwinds.
+const RUNTIME: &str = "rydshift.mirror";
 
 /// What describes `package` to SwiftPM.
 pub(crate) fn package(package: &Package<'_>) -> Result<Described, String> {
     let module = package_module(package.name);
+    let runtime = if package
+        .files
+        .iter()
+        .any(|file| file.as_path() == Path::new(RUNTIME_FILE))
+    {
+        ABORTING_RUNTIME
+    } else {
+        RUNTIME
+    };
     let sources = package
         .files
         .iter()
@@ -52,14 +66,14 @@ pub(crate) fn package(package: &Package<'_>) -> Result<Described, String> {
                  .library(name: {module:?}, type: .static, targets: [{module:?}]),\n\
              ],\n\
              dependencies: [\n\
-                 .package(id: \"rydshift.mirror\", from: \"0.1.0\"),\n\
+                 .package(id: \"{runtime}\", from: \"0.1.0\"),\n\
              ],\n\
              targets: [\n\
                  .target(\n\
                      name: {module:?},\n\
                      dependencies: [\n\
-                         .product(name: \"RydshiftMirror\", package: \"rydshift.mirror\"),\n\
-                         .product(name: \"RydshiftApple\", package: \"rydshift.mirror\"),\n\
+                         .product(name: \"RydshiftMirror\", package: \"{runtime}\"),\n\
+                         .product(name: \"RydshiftApple\", package: \"{runtime}\"),\n\
                      ],\n\
                      path: \".\",\n\
                      sources: [\n\
@@ -81,4 +95,38 @@ pub(crate) fn package(package: &Package<'_>) -> Result<Described, String> {
 /// A Swift string literal for a generated file path.
 fn swift_string(value: &str) -> String {
     format!("{:?}", value.replace('\\', "/"))
+}
+
+#[cfg(test)]
+mod tests {
+    use std::path::PathBuf;
+
+    use rydshift_ir::backend::Package;
+
+    use super::package;
+
+    fn manifest(files: &[PathBuf]) -> String {
+        let described = package(&Package {
+            name: "@scope/library",
+            version: "0.1.0",
+            files,
+        })
+        .unwrap_or_else(|error| panic!("the package is described: {error}"));
+        described.files.into_iter().map(|file| file.code).collect()
+    }
+
+    #[test]
+    fn a_library_depends_on_the_runtime_its_program_links() {
+        let unwinding = manifest(&[PathBuf::from("lib.swift")]);
+        assert!(unwinding.contains(".package(id: \"rydshift.mirror\", from: \"0.1.0\")"));
+        assert!(!unwinding.contains("rydshift.mirror-aborting"));
+        let aborting = manifest(&[PathBuf::from("lib.swift"), PathBuf::from("runtime.txt")]);
+        assert!(aborting.contains(".package(id: \"rydshift.mirror-aborting\", from: \"0.1.0\")"));
+        assert!(
+            aborting.contains(
+                ".product(name: \"RydshiftMirror\", package: \"rydshift.mirror-aborting\")"
+            )
+        );
+        assert!(!aborting.contains("runtime.txt"));
+    }
 }
