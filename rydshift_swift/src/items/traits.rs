@@ -267,7 +267,12 @@ impl<'ir> SwiftCodegen<'ir> {
                 } else if self.witnessed(bound) {
                     let member = associated_bound_member(&name, position);
                     names.push(member.clone());
-                    witnesses.push(self.bound_declaration(member, bound, &[], place)?);
+                    witnesses.push(self.bound_declaration(
+                        member,
+                        bound,
+                        &declaration.projections,
+                        place,
+                    )?);
                 }
             }
             names.push(name.clone());

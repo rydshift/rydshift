@@ -3,12 +3,13 @@
 
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::ty::{
-    Clause, GenericArgs, GenericArgsRef, TraitRef as RustTraitRef, Ty, TyKind, Unnormalized,
+    Clause, GenericArgs, GenericArgsRef, IsRigid, TraitRef as RustTraitRef, Ty, TyKind,
+    Unnormalized,
 };
 use rustc_span::{Span, sym};
 use rydshift_ir::Termination;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
-use rydshift_ir::generics::TraitRef;
+use rydshift_ir::generics::{ProjectionEquality, TraitRef};
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 
@@ -285,6 +286,34 @@ pub(in crate::resolve) fn associated_item_bounds(
         .associated_runtime_clauses(associated_def, args)
         .into_iter()
         .filter_map(|(_, trait_ref, _)| resolver.resolve_trait_ref(trait_ref, span))
+        .collect()
+}
+
+/// What the bounds of the associated type `associated_def` fix their own associated types as.
+pub(in crate::resolve) fn associated_item_projections(
+    resolver: &Resolver<'_>,
+    associated_def: DefId,
+) -> Vec<ProjectionEquality> {
+    let tcx = resolver.tcx;
+    let span = tcx.def_span(associated_def);
+    tcx.explicit_item_bounds(associated_def)
+        .iter_identity_copied()
+        .map(|clause| clause.skip_normalization())
+        .filter_map(|(clause, _span)| {
+            let projection =
+                tcx.instantiate_bound_regions_with_erased(clause.as_projection_clause()?);
+            let value = projection.term.as_type()?;
+            let projected = Ty::new_projection(
+                tcx,
+                IsRigid::No,
+                projection.def_id(),
+                projection.projection_term.args,
+            );
+            Some(ProjectionEquality {
+                projection: resolver.resolve_type(projected, span),
+                value: resolver.resolve_type(value, span),
+            })
+        })
         .collect()
 }
 

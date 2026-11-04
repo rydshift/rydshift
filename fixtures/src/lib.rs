@@ -137,6 +137,9 @@ pub mod item_values;
 // Impl selection: default methods, supertraits, blanket impls, copies through a type parameter
 pub mod impl_selection;
 
+// Bounds read through a binder over every lifetime and through a generic associated type
+pub mod binder_bounds;
+
 // Supertraits: a bound reached through a later supertrait, and through two steps
 pub mod supertrait_paths;
 

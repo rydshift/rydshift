@@ -14,7 +14,8 @@ use rydshift_ir::types::StdAssociatedType;
 
 use super::super::Resolver;
 use super::super::body::proofs::bounds::{
-    associated_item_bounds, associated_value_proofs, trait_bound_proofs, trait_record_supertraits,
+    associated_item_bounds, associated_item_projections, associated_value_proofs,
+    trait_bound_proofs, trait_record_supertraits,
 };
 use super::super::body::proofs::copy_impl_parts;
 use super::associated_type_id;
@@ -71,6 +72,7 @@ pub(super) fn resolve_trait(resolver: &Resolver<'_>, def_id: LocalDefId) -> Opti
             DefKind::AssocTy => associated_types.push(AssociatedTypeDeclaration {
                 id: associated_type_id(resolver, associated.def_id)?,
                 bounds: associated_item_bounds(resolver, associated.def_id),
+                projections: associated_item_projections(resolver, associated.def_id),
                 default: associated.defaultness(tcx).has_value().then(|| {
                     resolver.resolve_type(
                         tcx.type_of(local)

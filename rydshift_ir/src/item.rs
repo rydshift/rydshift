@@ -6,7 +6,7 @@ use super::adt::Adt;
 use super::body::Body;
 use super::call::{ConstArgument, Proof};
 use super::expression::{Expression, ExpressionKind};
-use super::generics::{Generics, TraitRef};
+use super::generics::{Generics, ProjectionEquality, TraitRef};
 use super::host::HostProtocol;
 use super::symbol::{LocalId, PanicLocation, SpanId, SymbolId};
 use super::types::{AssociatedTypeId, Type};
@@ -214,6 +214,9 @@ pub struct TraitMethod {
 pub struct AssociatedTypeDeclaration {
     pub id: AssociatedTypeId,
     pub bounds: Vec<TraitRef>,
+    /// What its bounds fix their own associated types as: `Item = u8` of
+    /// `type Bytes: Iterator<Item = u8>`.
+    pub projections: Vec<ProjectionEquality>,
     pub default: Option<Type>,
 }
 
