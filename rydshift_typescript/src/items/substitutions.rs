@@ -2,7 +2,7 @@
 
 use rydshift_ir::generics::{GenericParam, GenericParamId, GenericParamKind, Generics, TraitRef};
 use rydshift_ir::item::Trait;
-use rydshift_ir::types::{Captures, Type};
+use rydshift_ir::types::Type;
 
 pub(super) fn substitute_trait_ref(
     trait_ref: &TraitRef,
@@ -13,7 +13,7 @@ pub(super) fn substitute_trait_ref(
 }
 
 pub(crate) fn substitute_trait_type(ty: &Type, declaration: &Trait, selected: &TraitRef) -> Type {
-    substitute_parameters(ty, &|parameter| {
+    ty.with_parameters(&|parameter| {
         if parameter.is_self {
             return Some(selected.self_ty.clone());
         }
@@ -32,102 +32,7 @@ pub(crate) fn substitute_trait_type(ty: &Type, declaration: &Trait, selected: &T
 }
 
 pub(super) fn substitute_self(ty: &Type, self_ty: &Type) -> Type {
-    substitute_parameters(ty, &|parameter| parameter.is_self.then(|| self_ty.clone()))
-}
-
-pub(crate) fn substitute_parameters(
-    ty: &Type,
-    replace: &impl Fn(&GenericParamId) -> Option<Type>,
-) -> Type {
-    substitute_types(ty, &|ty| {
-        if let Type::Parameter(parameter) = ty {
-            replace(parameter)
-        } else {
-            None
-        }
-    })
-}
-
-/// `ty` with each type in it that `replace` gives a replacement for replaced, outermost first.
-pub(crate) fn substitute_types(ty: &Type, replace: &impl Fn(&Type) -> Option<Type>) -> Type {
-    if let Some(replaced) = replace(ty) {
-        return replaced;
-    }
-    match ty {
-        Type::Parameter(_) => ty.clone(),
-        Type::Reference { mutable, pointee } => Type::Reference {
-            mutable: *mutable,
-            pointee: Box::new(substitute_types(pointee, replace)),
-        },
-        Type::Tuple(fields) => Type::Tuple(
-            fields
-                .iter()
-                .map(|field| substitute_types(field, replace))
-                .collect(),
-        ),
-        Type::Array { element, length } => Type::Array {
-            element: Box::new(substitute_types(element, replace)),
-            length: length.clone(),
-        },
-        Type::Slice(element) => Type::Slice(Box::new(substitute_types(element, replace))),
-        Type::Function {
-            params,
-            output,
-            captures,
-            cloning,
-            caller,
-        } => Type::Function {
-            params: params
-                .iter()
-                .map(|param| substitute_types(param, replace))
-                .collect(),
-            output: Box::new(substitute_types(output, replace)),
-            captures: match captures {
-                Captures::Owned(owned) => Captures::Owned(
-                    owned
-                        .iter()
-                        .map(|owned| substitute_types(owned, replace))
-                        .collect(),
-                ),
-                Captures::None => Captures::None,
-                Captures::Unknown => Captures::Unknown,
-            },
-            cloning: *cloning,
-            caller: *caller,
-        },
-        Type::Adt(symbol, arguments) => Type::Adt(
-            *symbol,
-            arguments
-                .iter()
-                .map(|argument| substitute_types(argument, replace))
-                .collect(),
-        ),
-        Type::Std(std_type, arguments) => Type::Std(
-            *std_type,
-            arguments
-                .iter()
-                .map(|argument| substitute_types(argument, replace))
-                .collect(),
-        ),
-        Type::Projection {
-            trait_ref,
-            associated,
-        } => Type::Projection {
-            trait_ref: Box::new(trait_ref.map_types(|ty| substitute_types(ty, replace))),
-            associated: associated.clone(),
-        },
-        Type::Host(host) => Type::Host(Box::new(
-            host.map_arguments(|argument| substitute_types(argument, replace)),
-        )),
-        Type::Unit
-        | Type::Never
-        | Type::Bool
-        | Type::Char
-        | Type::Str
-        | Type::Int(_)
-        | Type::Float(_)
-        | Type::TraitObject(_) => ty.clone(),
-    }
+    ty.with_parameters(&|parameter| parameter.is_self.then(|| self_ty.clone()))
 }
 
 /// Whether `ty` names the `Self` of the trait it is written in.
@@ -215,7 +120,7 @@ pub(super) fn renamed_apart(
 
 /// `ty` with the parameters `renaming` renames.
 pub(super) fn renamed(ty: &Type, renaming: &[(GenericParamId, GenericParamId)]) -> Type {
-    substitute_parameters(ty, &|parameter| {
+    ty.with_parameters(&|parameter| {
         renaming
             .iter()
             .find(|(from, _)| from == parameter)

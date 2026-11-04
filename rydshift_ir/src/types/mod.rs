@@ -11,6 +11,7 @@ use super::std_item::{StdTrait, StdType};
 use super::symbol::SymbolId;
 
 mod queries;
+mod replace;
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum IntType {

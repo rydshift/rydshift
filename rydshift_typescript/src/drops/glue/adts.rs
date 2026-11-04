@@ -8,7 +8,6 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use crate::calls::records::members::runtime_dictionary;
-use crate::items::substitutions::substitute_parameters;
 use crate::runtime::RuntimeValue;
 use crate::runtime::dynamic::{DestructorMember, DynField};
 use crate::runtime::island::IslandMember;
@@ -147,11 +146,11 @@ impl<'a> TsCodegen<'_, 'a> {
             .filter_map(|(index, bound)| {
                 let bound = TraitRef {
                     trait_id: bound.trait_id,
-                    self_ty: substitute_parameters(&bound.self_ty, &of_type),
+                    self_ty: bound.self_ty.with_parameters(&of_type),
                     arguments: bound
                         .arguments
                         .iter()
-                        .map(|argument| substitute_parameters(argument, &of_type))
+                        .map(|argument| argument.with_parameters(&of_type))
                         .collect(),
                 };
                 self.bound_dictionary(index, &bound)?.ty

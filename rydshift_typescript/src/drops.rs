@@ -26,7 +26,6 @@ use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::{Captures, Type};
 
 use super::TsCodegen;
-use super::items::substitutions::substitute_parameters;
 use super::runtime::javascript::AdtField;
 use shapes::{StdDrop, std_drop};
 
@@ -164,7 +163,7 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     fn adt_field_type(&self, adt: &Adt, arguments: &[Type], field: &Type) -> Type {
-        substitute_parameters(field, &|parameter| {
+        field.with_parameters(&|parameter| {
             let position = adt
                 .generics
                 .params

@@ -22,7 +22,6 @@ use super::super::runtime::records::RecordParameter;
 use super::super::runtime::{RuntimeType, RuntimeValue};
 use super::substitutions::{
     mentions_self, renamed, renamed_apart, substitute_trait_ref, substitute_trait_type,
-    substitute_types,
 };
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -39,7 +38,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.js.ty_never();
         };
         let known = |ty: &Type| {
-            substitute_types(ty, &|ty| match ty {
+            ty.replaced(&|ty| match ty {
                 Type::Projection {
                     trait_ref,
                     associated: id,

@@ -58,45 +58,15 @@ pub(crate) fn parameter(id: &GenericParamId) -> String {
 
 /// `ty`, a type written with the parameters `params`, at `arguments`.
 pub(crate) fn substituted(ty: &Type, params: &[GenericParam], arguments: &[Type]) -> Type {
-    let each = |types: &[Type]| -> Vec<Type> {
-        types
-            .iter()
-            .map(|part| substituted(part, params, arguments))
-            .collect()
-    };
-    match ty {
-        // Arguments are of type parameters only: a const parameter is none of Swift's.
-        Type::Parameter(id) => params
+    // Arguments are of type parameters only: a const parameter is none of Swift's.
+    ty.with_parameters(&|parameter| {
+        params
             .iter()
             .filter(|param| matches!(param.kind, GenericParamKind::Type))
-            .position(|param| param.id == *id)
+            .position(|param| param.id == *parameter)
             .and_then(|position| arguments.get(position))
             .cloned()
-            .unwrap_or_else(|| ty.clone()),
-        Type::Reference { mutable, pointee } => Type::Reference {
-            mutable: *mutable,
-            pointee: Box::new(substituted(pointee, params, arguments)),
-        },
-        Type::Tuple(parts) => Type::Tuple(each(parts)),
-        Type::Array { element, length } => Type::Array {
-            element: Box::new(substituted(element, params, arguments)),
-            length: length.clone(),
-        },
-        Type::Slice(element) => Type::Slice(Box::new(substituted(element, params, arguments))),
-        Type::Adt(symbol, parts) => Type::Adt(*symbol, each(parts)),
-        Type::Std(std_type, parts) => Type::Std(*std_type, each(parts)),
-        Type::Unit
-        | Type::Never
-        | Type::Bool
-        | Type::Char
-        | Type::Str
-        | Type::Int(_)
-        | Type::Float(_)
-        | Type::Projection { .. }
-        | Type::Function { .. }
-        | Type::TraitObject(_)
-        | Type::Host(_) => ty.clone(),
-    }
+    })
 }
 
 /// Whether `ty` is an `AssertUnwindSafe` of a function or a closure, which Swift holds as what it
