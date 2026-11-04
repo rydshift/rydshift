@@ -155,8 +155,8 @@ fn arguments(given: Vec<Argument>) -> Vec<Argument> {
         .collect()
 }
 
-fn boxed(value: Box<Expression>) -> Box<Expression> {
-    Box::new(expression(*value))
+fn boxed(value: Expression) -> Box<Expression> {
+    Box::new(expression(value))
 }
 
 pub(super) fn expression(written: Expression) -> Expression {
@@ -167,7 +167,7 @@ pub(super) fn expression(written: Expression) -> Expression {
         } => expression(*value),
         Expression::Try { thrown, value } => Expression::Try {
             thrown,
-            value: boxed(value),
+            value: boxed(*value),
         },
         Expression::Closure {
             params: taken,
@@ -201,41 +201,41 @@ pub(super) fn expression(written: Expression) -> Expression {
                 body: unread(statements(body, thrower)),
             }
         }
-        Expression::Member(base, name) => Expression::Member(boxed(base), name),
+        Expression::Member(base, name) => Expression::Member(boxed(*base), name),
         Expression::Call {
             callee,
             arguments: given,
         } => Expression::Call {
-            callee: boxed(callee),
+            callee: boxed(*callee),
             arguments: arguments(given),
         },
-        Expression::Await(value) => Expression::Await(boxed(value)),
+        Expression::Await(value) => Expression::Await(boxed(*value)),
         Expression::Binary { operator, lhs, rhs } => Expression::Binary {
             operator,
-            lhs: boxed(lhs),
-            rhs: boxed(rhs),
+            lhs: boxed(*lhs),
+            rhs: boxed(*rhs),
         },
         Expression::Prefix { operator, operand } => Expression::Prefix {
             operator,
-            operand: boxed(operand),
+            operand: boxed(*operand),
         },
         Expression::Tuple(parts) => Expression::Tuple(parts.into_iter().map(expression).collect()),
         Expression::Array(elements) => {
             Expression::Array(elements.into_iter().map(expression).collect())
         }
         Expression::TypeName(named) => Expression::TypeName(ty(named)),
-        Expression::Forced(value) => Expression::Forced(boxed(value)),
-        Expression::InOut(place) => Expression::InOut(boxed(place)),
-        Expression::Whole(base) => Expression::Whole(boxed(base)),
+        Expression::Forced(value) => Expression::Forced(boxed(*value)),
+        Expression::InOut(place) => Expression::InOut(boxed(*place)),
+        Expression::Whole(base) => Expression::Whole(boxed(*base)),
         Expression::Subscript { base, index } => Expression::Subscript {
-            base: boxed(base),
-            index: boxed(index),
+            base: boxed(*base),
+            index: boxed(*index),
         },
         Expression::Indexed {
             base,
             arguments: given,
         } => Expression::Indexed {
-            base: boxed(base),
+            base: boxed(*base),
             arguments: arguments(given),
         },
         Expression::Cast {
@@ -243,7 +243,7 @@ pub(super) fn expression(written: Expression) -> Expression {
             ty: target,
             cast,
         } => Expression::Cast {
-            value: boxed(value),
+            value: boxed(*value),
             ty: ty(target),
             cast,
         },
