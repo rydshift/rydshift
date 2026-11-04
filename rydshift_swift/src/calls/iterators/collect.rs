@@ -1,11 +1,8 @@
-//! What an iterator's items are gathered into: a collection by its `FromIterator`, and a number
-//! by its `Sum` or its `Product`.
+//! What an iterator's items are gathered into: a collection by its `FromIterator`.
 
 use rydshift_ir::call::Call;
-use rydshift_ir::operator::Overflow;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::collection::CollectionKind;
-use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -13,11 +10,10 @@ use super::receivers::iterable_item;
 use crate::body::Lowering;
 use crate::runtime::{Runtime, panics};
 use crate::swift::{Expression as SwiftExpression, Literal, Statement};
-use crate::types::{float, integer};
 
 /// What a gathering stops at: nothing, a `None`, or an `Err`.
 #[derive(Clone, Copy)]
-enum Stops {
+pub(super) enum Stops {
     Never,
     AtNone,
     AtErr,
@@ -26,7 +22,7 @@ enum Stops {
 impl Stops {
     /// What `output` is gathered as, and where it gathers into an `Option` or a `Result`, what
     /// it holds.
-    fn of(output: &Type) -> (Stops, &Type) {
+    pub(super) fn of(output: &Type) -> (Stops, &Type) {
         match output {
             Type::Std(StdType::Option, parts) if let [held] = parts.as_slice() => {
                 (Stops::AtNone, held)
@@ -177,102 +173,6 @@ impl<'ir> Lowering<'ir, '_> {
             iterator
                 .member(&stops.method(name))
                 .call(Vec::new())
-                .tried(),
-        )
-    }
-
-    /// `sum` or `product` of `iterator` into `output`: a fold from the operation's identity, in
-    /// a crate without overflow checks a fold that wraps.
-    pub(crate) fn accumulated(
-        &self,
-        function: IterFunction,
-        iterator: SwiftExpression,
-        output: &Type,
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
-        let sum = function == IterFunction::Sum;
-        let (stops, number) = Stops::of(output);
-        let (identity, operation) = match number {
-            Type::Int(int) => {
-                let wraps = match self.overflow() {
-                    Overflow::Checked => false,
-                    Overflow::Wrapping | Overflow::Unchecked => true,
-                };
-                let operation = match (sum, wraps) {
-                    (true, false) => "sumAdd",
-                    (true, true) => "wrappingAdd",
-                    (false, false) => "productMul",
-                    (false, true) => "wrappingMul",
-                };
-                let identity = SwiftExpression::Typed {
-                    literal: Literal::Integer {
-                        magnitude: if sum { 0 } else { 1 },
-                        negative: false,
-                    },
-                    ty: integer(*int),
-                };
-                (
-                    identity,
-                    SwiftExpression::TypeName(Runtime::Integer.ty(vec![integer(*int)]))
-                        .member(operation),
-                )
-            }
-            // Durations add as Rust's `sum_durations!` does, through the iterator's `next`.
-            Type::Std(StdType::Duration, _) if sum => {
-                let method = match stops {
-                    Stops::Never => "sumDurations",
-                    Stops::AtNone => "sumDurationsSome",
-                    Stops::AtErr => "sumDurationsOk",
-                };
-                return Some(iterator.member(method).call(Vec::new()).tried());
-            }
-            Type::Float(float_type) => {
-                let floating =
-                    SwiftExpression::TypeName(Runtime::Floating.ty(vec![float(*float_type)]));
-                // A float's sum starts at negative zero, and its product at one.
-                let identity = if sum {
-                    floating.clone().member("sumIdentity")
-                } else {
-                    SwiftExpression::Typed {
-                        literal: Literal::Integer {
-                            magnitude: 1,
-                            negative: false,
-                        },
-                        ty: float(*float_type),
-                    }
-                };
-                (identity, floating.member(if sum { "add" } else { "mul" }))
-            }
-            Type::Unit
-            | Type::Never
-            | Type::Bool
-            | Type::Char
-            | Type::Str
-            | Type::Reference { .. }
-            | Type::Tuple(_)
-            | Type::Array { .. }
-            | Type::Slice(_)
-            | Type::Function { .. }
-            | Type::TraitObject(_)
-            | Type::Adt(..)
-            | Type::Std(..)
-            | Type::Parameter(_)
-            | Type::Projection { .. }
-            | Type::Host(_) => {
-                return self
-                    .module
-                    .unsupported(Some(span), "a sum or a product of other than numbers");
-            }
-        };
-        let fold = match stops {
-            Stops::Never => "fold",
-            Stops::AtNone => "foldSome",
-            Stops::AtErr => "foldOk",
-        };
-        Some(
-            iterator
-                .member(fold)
-                .call(vec![identity, operation])
                 .tried(),
         )
     }

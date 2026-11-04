@@ -8,6 +8,7 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::receivers::iterable_item;
 use super::{Panics, gathers_vectors};
 use crate::body::Lowering;
 use crate::calls::proof_of;
@@ -264,7 +265,19 @@ impl<'ir> Lowering<'ir, '_> {
                 call_method("nextIfEq", handed, Panics::May)
             }
             IterFunction::Sum | IterFunction::Product => {
-                return self.accumulated(function, iterator, output, span);
+                let accumulating = if function == IterFunction::Sum {
+                    StdTrait::Sum
+                } else {
+                    StdTrait::Product
+                };
+                return self.accumulated(
+                    function,
+                    iterator,
+                    output,
+                    iterable_item(&receiver.ty).as_ref(),
+                    proof_of(&call.proofs, accumulating),
+                    span,
+                );
             }
             IterFunction::CollectVec
             | IterFunction::CollectOptionVec

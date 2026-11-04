@@ -206,11 +206,20 @@ extension Iter {
         return .ok(())
     }
 
-    /// `Sum` and `Product` of options: the fold of a shunt, which ends at the first `None`.
+    /// `Sum` and `Product` of numbers: a fold that takes the iterator, which is dropped as the
+    /// fold ends or unwinds, with whatever it still holds, as Rust's `fold` takes it by value.
+    public func accumulate<Total>(_ initial: Total, _ combine: (Total, Item) -> Total)-> Total
+    {
+        Panics.withCleanup(
+            { () in fold(initial, combine) }, { () in drop() })
+    }
+
+    /// `Sum` and `Product` of options: the fold of a shunt, which ends at the first `None`, the
+    /// iterator dropped with the shunt before the `None` is told.
     public func foldSome<Payload>(_ initial: Payload, _ combine: (Payload, Payload) -> Payload)-> Payload? where Item == Payload?
     {
         let shunt = Shunt(self, optionBranch, someOf)
-        let total = shunt.fold(initial, combine)
+        let total = shunt.accumulate(initial, combine)
         return shunt.residual == nil ? total : nil
     }
 
@@ -219,7 +228,7 @@ extension Iter {
         _ initial: Payload, _ combine: (Payload, Payload) -> Payload
     ) -> RustResult<Payload, Failure> where Item == RustResult<Payload, Failure> {
         let shunt = Shunt(self, resultBranch, okOf)
-        let total = shunt.fold(initial, combine)
+        let total = shunt.accumulate(initial, combine)
         if let failure = shunt.residual { return .err(failure) }
         return .ok(total)
     }

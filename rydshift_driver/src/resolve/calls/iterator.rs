@@ -156,6 +156,22 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         {
             impls.push(self.prove(StdTrait::IntoIterator, flattened, &[], span));
         }
+        // What a sum or a product makes is proved `Sum` or `Product` of the items: an option's
+        // or a result's impl names in its own proof the impl of what it holds, which may be one
+        // of the crate's or one a bound hands in.
+        let accumulating = if function == IterFunction::Sum {
+            Some(StdTrait::Sum)
+        } else if function == IterFunction::Product {
+            Some(StdTrait::Product)
+        } else {
+            None
+        };
+        if let Some(accumulating) = accumulating
+            && let Some(made) = generic_args.types().nth(1)
+            && let Some(item) = self.iterator_item_source_type(site)
+        {
+            impls.push(self.prove(accumulating, made, &[item], span));
+        }
         // What `cloned` clones is its second type argument.
         if function == IterFunction::Cloned
             && let Some(element) = generic_args.types().nth(1)

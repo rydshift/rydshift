@@ -129,3 +129,20 @@ private final class Dropped {
     try peekable.drop()
     #expect(dropped.items == [2, 3, 1])
 }
+
+@Test(.stdLocations) func aSumDropsWhatItsIteratorStillHoldsWhereANoneEndsIt() throws {
+    let dropped = Dropped()
+    let total = try dropped.owned([1, 2, 3, 4])
+        .map { (item: Int32) throws(Panic) -> Int32? in item == 2 ? nil : item }
+        .foldSome(0, Integer<Int32>.sumAdd)
+    #expect(total == nil)
+    #expect(dropped.items == [3, 4])
+}
+
+@Test(.stdLocations) func aSumThatOverflowsDropsWhatItsIteratorStillHolds() throws {
+    let dropped = Dropped()
+    #expect(throws: Panic.self) {
+        try dropped.owned([Int32.max, 1, 5]).accumulate(0, Integer<Int32>.sumAdd)
+    }
+    #expect(dropped.items == [5])
+}

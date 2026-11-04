@@ -2,6 +2,7 @@
 //! of the runtime's `Iter` on the iterator it is called on; and what `collect`, `sum` and
 //! `product` gather.
 
+mod accumulated;
 mod coerced;
 mod collect;
 mod given_up;

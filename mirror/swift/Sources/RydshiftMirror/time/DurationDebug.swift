@@ -117,9 +117,12 @@ extension RustDuration {
 }
 
 extension Iter where Item == RustDuration {
-    /// `Sum` of the durations it gives, each taken by `next`, as Rust's `for` takes them.
+    /// `Sum` of the durations it gives, each taken by `next`, as Rust's `for` takes them, which
+    /// drops the iterator as it ends or unwinds.
     public func sumDurations() throws(Panic) -> RustDuration {
-        try RustDuration.summed { () throws(Panic) in try self.next() }
+        try Panics.withCleanup(
+            { () throws(Panic) in try RustDuration.summed { () throws(Panic) in try self.next() } },
+            { () throws(Panic) in try self.drop() })
     }
 }
 

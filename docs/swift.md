@@ -129,8 +129,11 @@ drops a value it steps or makes one of through `_dropValue` (`IteratingAs` by th
 `try_fold` and `for_each` to it, so the runtime's consumers call an impl's own where Rust's do,
 a `&mut` of a standard one that a method takes by
 value is the runtime's `ByRef`, as Rust's `impl Iterator for &mut I`, and what is only
-`IntoIterator` is made one as its impl makes it (`receivers.rs`); `collect`, `sum` and `product` gather into the standard
-library's types (`collect.rs`). A standard iterator's `Clone` is the runtime's witness of the
+`IntoIterator` is made one as its impl makes it (`receivers.rs`); `collect` gathers into the standard
+library's types (`collect.rs`), and `sum` and `product` into numbers, durations and options and
+results of any type that is `Sum` or `Product`, nested or of the crate's, whose own impl the
+innermost is made by (`accumulated.rs`); each drops its iterator as its fold ends or unwinds,
+and the total a `None` or an `Err` ended, as Rust's do. A standard iterator's `Clone` is the runtime's witness of the
 class its Rust type makes it (`witnesses/iterators.rs`, the runtime's `iter/Clones.swift`), at
 the witnesses of what its impl's bounds clone, each iterator it adapts held as an `Iter` of its
 items, which `IterClone` narrows to the class it is; a closure it calls is itself where it holds

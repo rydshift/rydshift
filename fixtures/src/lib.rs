@@ -326,6 +326,7 @@ pub mod std_coverage;
 pub mod std_durations;
 pub mod std_objects;
 pub mod sum_drops;
+pub mod sum_wrapped;
 pub mod sync_poisoning;
 pub mod text_boundaries;
 pub mod text_case_mapping;
