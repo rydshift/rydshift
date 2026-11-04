@@ -13,7 +13,10 @@ Stable Rust: it knows neither rustc nor any output language, and depends on `ser
 the text of `mirror/island`'s sources.
   - `src/`: the IR at the crate's root. Owned data, independent of rustc and of any output
     language. `std_item/` holds the std library's items as enums, one file per family;
-    `std_item/ownership.rs` says what each can drop inside the library. `host/` is what the
+    `std_item/ownership.rs` says what each can drop inside the library. A type is substituted
+    by one walk, `Type::replaced` and `Type::with_parameters` (`types/replace.rs`), which every
+    back end uses, so a projection, a function's types and a trait object's are reached as the
+    rest are. `host/` is what the
     platforms provide, a module per platform (`web.rs`, `swift.rs`): `HostCall` and `HostType`
     are an enum of them, and each back end matches its own.
   - `src/backend.rs`: `Codegen`, the trait an output language implements: what it can

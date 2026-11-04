@@ -122,9 +122,10 @@ index slices, vectors and text, drain them and bound a B-tree's `range` as Rust'
 (`calls/ranges.rs`, `calls/indexing/ranges.rs`, `calls/trees/range.rs`); each adapter and consumer is a
 method of it (`calls/iterators/`). An iterator of the crate's, or one a bound hands in, is
 stepped by its witness of the runtime's `IteratorWitness` where the standard library holds it
-(`Stepped`, and `Borrowed` behind a `&mut`), a crate impl's witness an `IteratorImplWitness`,
-whose `_dropItem` and `_dropValue` let Rust's default `nth`, `count` and `last` drop what they
-pass over and the iterator they take, the holders forwarding `count`, `last`, `fold`,
+(`Stepped`, and `Borrowed` behind a `&mut`). Every `IteratorWitness` and `IntoIteratorWitness`
+drops a value it steps or makes one of through `_dropValue` (`IteratingAs` by the iterator's own
+`drop`, a borrow's not at all), and a crate impl's witness is an `IteratorImplWitness`, whose
+`_dropItem` lets Rust's default `nth`, `count` and `last` drop what they pass over, the holders forwarding `count`, `last`, `fold`,
 `try_fold` and `for_each` to it, so the runtime's consumers call an impl's own where Rust's do,
 a `&mut` of a standard one that a method takes by
 value is the runtime's `ByRef`, as Rust's `impl Iterator for &mut I`, and what is only
@@ -189,11 +190,18 @@ whose values it may drop, as a witness is: a type parameter of the runtime's `Dr
 call (`DropT.drop(value)`), so it can hand its own glue on to a witness it names; and so is a
 destructor, by its type's `_drop`. In a trait's default, `Self` drops through the trait's glue
 enum beside its protocol (`<Trait>_Glue<Self>`, which calls the witness's `_dropValue`); any
-other trait's method is handed none, and a parameter of a protocol of Swift's needs none. It is
+other trait's method is handed none, but a crate's `Sum::sum`, `Product::product`,
+`FromIterator::from_iter` and `Extend::extend` drop the iterator or the iterable they take
+through the witness of its bound (`IteratedGlue`, `IntoIteratedGlue`,
+`drops/glues.rs::iterated_glues`), and a parameter of a protocol of Swift's needs none. It is
 handed the same for what each bound by `Iterator` or `Future` of a type parameter gives
 (`DropItem0`, `DropOutput1`, `drops/projected.rs`), which a call makes of the type its proof's
 impl gives, or hands on from its own; where the type the bound is of is known, what it gives is
-dropped as that type. A type's glue as a type is `drop_glue_type` (`drops/glues.rs`): a type
+dropped as that type, and where it is an associated type of the crate's, as what that type's
+bound fixes it to. A witness holds that glue for its impl's bounds (`Drop<Name><index>`,
+`drops/projected/witnesses.rs`), and a trait's default reaches what its bounds on `Self` give
+through an enum beside its protocol that calls the witness's `_dropBound<index><Name>`
+(`drops/projected/defaults.rs`). A type's glue as a type is `drop_glue_type` (`drops/glues.rs`): a type
 parameter's, the runtime's `NoGlue`, or a glue enum of the module. A `&mut` of an object of the
 runtime's handed to generic code is a `MutRef` whose writes the object takes in place
 (`replace(with:)`), as an assignment through one does. A temporary with glue is
@@ -227,7 +235,9 @@ drop that calls it (`generics/handed.rs`). A closure whose clone copies what it 
 with their clones and a copy of it with them as they are (`body/closures/remade.rs`); a call
 reads it in its place. An iterator of the standard library's holds one it
 is handed (`Iter.holding`) and drops it after what it adapts, as Rust's adapters do, and a
-consumer or a sort drops it once it ends (`calls/iterators/owning.rs`). Operands evaluated
+consumer or a sort drops it once it ends (`calls/iterators/owning.rs`); a method of an option, a
+result or a `bool`, which takes its closures by value, drops one as the call of it ends, or as
+the method returns where it never calls it. Operands evaluated
 before one that leaves early are held in optionals the jump drops (`body/operands.rs`). A value
 the standard library takes as `impl RangeBounds` that is no range of the runtime's is its
 `RangeView`, asked its ends as Rust's are and dropped once they are checked, as `slice::range`

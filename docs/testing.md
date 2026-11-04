@@ -117,7 +117,9 @@ does the same through the runtime's `Future.drive`.
 `crates/` holds packages that pin the output layout: each lists in its `layout/<back end>.txt`
 every file its build writes with that back end. `landed/<back end>.txt` lists what a back end
 that is still landing is held to (`test_runner/landed.rs`): only those modules, binaries,
-published runs, reject fixtures and layouts run for it, and its suites are built from a
+published runs, reject fixtures and layouts run for it (a module the command line names that a
+back end does not run, missing from its list or of a suite it does not build, is an error where
+`--backend` names that back end, and a note in a run of every back end), and its suites are built from a
 package of only the modules listed, whose sources are the suite's own, since one module a
 back end cannot translate leaves its whole crate unwritten: its private modules, which the
 fixture modules share, and its `rydshift.toml` come with them, its dependencies at a path
