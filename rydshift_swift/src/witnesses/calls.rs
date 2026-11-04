@@ -7,7 +7,6 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::StdAssociatedType;
 
 use crate::body::Lowering;
 use crate::runtime::Runtime;
@@ -196,9 +195,8 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// `value`, what a collection, a sum or a product is made of or a collection takes in, as the
-    /// impl `taken` hands it. A sum or a product drops the iterator through its witness, which
-    /// every iterator's has; what a collection is made of is refused where it has a destructor,
-    /// which nothing the witness is handed runs.
+    /// impl `taken` hands it. The impl drops it, and the iterator it makes of it, through the
+    /// witness it is handed with it.
     fn iterated_by(
         &self,
         value: SwiftExpression,
@@ -206,20 +204,6 @@ impl<'ir> Lowering<'ir, '_> {
         taking: Taking,
         span: SpanId,
     ) -> Option<SwiftExpression> {
-        let iterated = match taking {
-            Taking::Iterable => self
-                .module
-                .given_type(taken, StdAssociatedType::IntoIter, span)?,
-            Taking::Iterator => taken.trait_ref.self_ty.clone(),
-        };
-        // An iterator of the runtime's drops what it holds once it is gathered.
-        let gathered = taking == Taking::Iterable && yielded(&iterated).is_some();
-        if taking == Taking::Iterable && !gathered && self.module.has_glue(&iterated, span)? {
-            return self.module.unsupported(
-                Some(span),
-                "an iterator with a destructor handed to an impl a bound hands in or the crate writes",
-            );
-        }
         // A standard iterator is stepped by the runtime's witness of an `Iter` of its items.
         let held = &taken.trait_ref.self_ty;
         if taking == Taking::Iterator

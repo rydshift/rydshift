@@ -1,7 +1,7 @@
 //! Iterables with a destructor handed to `FromIterator` and `Extend` impls of the crate's, which
 //! take them by value: an impl drops what it never made into an iterator where its body lets go
 //! of it, and what it made and left unread as that drops, called directly or through a bound,
-//! and as it panics.
+//! and as it panics, an iterator of the crate's with a destructor among them.
 
 use std::iter::FromIterator;
 
@@ -85,6 +85,45 @@ impl IntoIterator for Shelf {
     }
 }
 
+/// An iterator of the crate's that says where it stopped as it drops, counting down.
+struct Countdown(usize);
+
+impl Iterator for Countdown {
+    type Item = usize;
+
+    fn next(&mut self) -> Option<usize> {
+        if self.0 == 0 {
+            None
+        } else {
+            self.0 -= 1;
+            Some(self.0)
+        }
+    }
+}
+
+impl Drop for Countdown {
+    fn drop(&mut self) {
+        println!("drop countdown at {}", self.0);
+    }
+}
+
+/// A collection of the crate's whose iterator is one of the crate's with a destructor.
+struct Stack(usize);
+
+impl IntoIterator for Stack {
+    type Item = usize;
+    type IntoIter = Countdown;
+
+    fn into_iter(self) -> Countdown {
+        println!("stack into_iter");
+        Countdown(self.0)
+    }
+}
+
+fn extended<E: Extend<usize>>(target: &mut E, from: Stack) {
+    target.extend(from);
+}
+
 fn noisy(names: &[&'static str]) -> Vec<Noisy> {
     names.iter().map(|name| Noisy(name)).collect()
 }
@@ -118,6 +157,22 @@ pub fn main() {
     let mut deaf = Deaf(0);
     deaf.extend(lengths(noisy(&["aa", "b"])));
     println!("deaf {}", deaf.0);
+    let head: Head = Countdown(3).collect();
+    println!("head of a countdown {}", head.0);
+    let _ignored: Ignored = Countdown(2).collect();
+    println!("after ignored countdown");
+    let head = Head::from_iter(Stack(4));
+    println!("head of a stack {}", head.0);
+    let _ignored = Ignored::from_iter(Stack(2));
+    println!("after ignored stack");
+    deaf.extend(Countdown(2));
+    extended(&mut deaf, Stack(1));
+    println!("deaf of countdowns {}", deaf.0);
+}
+
+pub fn panic_case_from_iter_panics_holding_a_countdown() {
+    let checked: Checked = Countdown(3).collect();
+    println!("{}", checked.0);
 }
 
 pub fn panic_case_from_iter_panics_holding_the_iterator() {

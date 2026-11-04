@@ -42,7 +42,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         {
             return Ok(ExpressionKind::Call {
                 call,
-                arguments: self.std_arguments(def_id, generic_args, site, operands),
+                arguments: self.resolved_operands(operands),
             });
         }
         let mut types = generic_args.types();

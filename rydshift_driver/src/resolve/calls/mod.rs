@@ -221,9 +221,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         if let Some(call) =
                             self.recorded_accumulation(item, generic_args, site) =>
                     {
+                        // The impl is handed what it takes as it is, and makes it an iterator
+                        // itself, if ever.
                         ExpressionKind::Call {
                             call,
-                            arguments: self.std_arguments(def_id, generic_args, site, operands),
+                            arguments: self.resolved_operands(operands),
                         }
                     }
                     Some(StdItem::Iter(
