@@ -8,7 +8,7 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::Type;
 
 use super::super::body::BodyResolver;
-use super::super::selection::{select_impl, std_trait_def};
+use super::super::selection::{reveal_opaque, select_impl, std_trait_def};
 use super::site::CallSite;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
@@ -162,7 +162,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         {
             impls.push(self.prove(StdTrait::Clone, element, &[], span));
         }
-        if let Some(receiver) = self.call_argument_source_type(site) {
+        if !function.makes_source()
+            && let Some(receiver) = self.call_argument_source_type(site)
+        {
             let receiver = receiver.peel_refs();
             if self.program_iterable(receiver) {
                 impls.push(self.prove(StdTrait::Iterator, receiver, &[], span));
@@ -327,7 +329,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         self.iterator_item(iterator, self.typing_env)
     }
 
-    /// What `iterator` yields, as `typing_env` normalizes it.
+    /// What `iterator` yields, as `typing_env` normalizes it: an `impl Iterator` yields what the
+    /// type it hides does, which normalizing a rigid alias does not reach.
     pub(super) fn iterator_item(
         &self,
         iterator: Ty<'tcx>,
@@ -339,7 +342,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .associated_items(iterator_trait)
             .in_definition_order()
             .find(|item| item.name() == sym::Item)?;
-        let projection = Ty::new_projection(tcx, IsRigid::No, item.def_id, [iterator]);
+        let projection = Ty::new_projection(
+            tcx,
+            IsRigid::No,
+            item.def_id,
+            [reveal_opaque(tcx, iterator)],
+        );
         tcx.try_normalize_erasing_regions(typing_env, Unnormalized::new_wip(projection))
             .ok()
     }

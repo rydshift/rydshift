@@ -136,6 +136,20 @@ impl IterFunction {
         )
     }
 
+    /// Whether the function makes an iterator of what is none: its first argument, where it has
+    /// one, is an item, a closure or an `Option`, never an iterator.
+    pub fn makes_source(self) -> bool {
+        matches!(
+            self,
+            Self::Once
+                | Self::Empty
+                | Self::FromFn
+                | Self::Successors
+                | Self::Repeat
+                | Self::RepeatN
+        )
+    }
+
     /// Whether the method takes a second `IntoIterator`, after the iterator it is called on.
     pub fn takes_other_iterator(self) -> bool {
         matches!(
