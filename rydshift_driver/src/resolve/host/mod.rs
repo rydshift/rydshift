@@ -136,4 +136,6 @@ pub struct Reach {
     pub backend: String,
     pub hosts: BTreeSet<HostPlatform>,
     pub expresses: BTreeSet<Need>,
+    /// How generic code is handed the layouts it sorts by (`layouts/composed.rs`).
+    pub layouts: rydshift_ir::backend::LayoutHanding,
 }

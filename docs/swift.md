@@ -75,8 +75,14 @@ of the allocation it was made of and the borrows of its cell (`lang/Unsized.swif
 parameter is none of Swift's: a type keeps none, and a function of a module or of a type's own
 impl is handed the value of each of its impl's and its own after its witnesses
 (`items/consts.rs`), then the layout of each a sort in it reads (`layouts/`, `layout<index>`),
-which a call passes from its const arguments and its site. A layout is a type too
-(`SortLayout.Named`, of the runtime's `TypeLayoutKind`), and a trait impl's witness is generic at
+which a call passes from its const arguments and its site. A layout is a type too, of the
+runtime's `TypeLayoutKind`: one the module knows is a caseless enum of it (`_Layout<index>`),
+and one of a type built of parameters (a tuple, an array, a struct or an enum of them) a caseless
+enum generic at the layouts of its atoms, the parameters and projections it holds, which
+composes theirs as rustc lays the type out (`_Composed<index>`, `layouts/kinds.rs`); so what an
+item is handed is only its atoms' layouts, finite whatever types reach it. One only a hash
+map's growth reads, which may be missing, is a type of the runtime's `TableItemsKind`, and a
+trait impl's witness is generic at
 each one its record is handed, which a proof's site gives, and at the drop glue of each type
 parameter whose values it may drop (`DropGlue`, `drops/glues.rs`), as a protocol's requirement
 takes no more than its own, and at a type of each const parameter of its impl (`ConstValue`,

@@ -69,6 +69,7 @@ fn method(member: &mut Declaration) -> Option<&mut Function> {
         | Declaration::Enum { .. }
         | Declaration::Stored { .. }
         | Declaration::Computed { .. }
+        | Declaration::StaticComputed { .. }
         | Declaration::Initializer { .. }
         | Declaration::OverridingInitializer { .. }
         | Declaration::Static { .. }

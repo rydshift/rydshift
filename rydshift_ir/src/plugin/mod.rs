@@ -22,7 +22,7 @@ use crate::symbol::{CrateKey, SpanId};
 
 /// The version of `rydshift_ir` a back end is built against: the driver runs only one built
 /// against its own.
-pub const IR_VERSION: &str = "0.3.0";
+pub const IR_VERSION: &str = "0.4.0";
 
 /// Whether the build opted in to islands for what the back end's language cannot express.
 #[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug)]

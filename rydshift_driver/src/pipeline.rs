@@ -154,6 +154,7 @@ impl<'tcx> Classified<'tcx> {
                     backend: capabilities.name.clone(),
                     hosts: capabilities.hosts.clone(),
                     expresses: capabilities.expresses.clone(),
+                    layouts: capabilities.layouts,
                 }),
             modules: self.modules,
             island: selection.build,

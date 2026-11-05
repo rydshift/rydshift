@@ -15,58 +15,21 @@ public struct SortLayout: Sendable {
 }
 
 /// A sort's layout as a type: what a witness that sorts is handed in place of the value a call is.
+/// It says what composing a type built of it reads too (`layout/`).
 public protocol SortLayoutKind {
     static var layout: SortLayout { get }
+    static var rust: RustLayout { get }
 }
 
 /// The layout of a type generic code is handed, as a type: what its sorts read, and the type's
-/// name, which `PhantomData`'s `Debug` writes.
+/// name, which `PhantomData`'s `Debug` writes. The generated code declares one for each type it
+/// knows, and one for each it composes of what it is handed.
 public protocol TypeLayoutKind: SortLayoutKind, TypeName {}
 
-/// A size in bytes as a type, its bits written from the highest.
-public protocol SortSizeKind {
-    static var size: Swift.Int { get }
-}
-
-/// Whether a type is `Copy`, or `Freeze`, as a type.
-public protocol SortFlagKind {
-    static var isSet: Swift.Bool { get }
-}
-
 extension SortLayout {
-    public enum Of<Size: SortSizeKind, Copying: SortFlagKind, Freezing: SortFlagKind>: SortLayoutKind {
-        public static var layout: SortLayout {
-            SortLayout(size: Size.size, copy: Copying.isSet, freeze: Freezing.isSet)
-        }
-    }
-
-    /// The layout `Laid` gives of the type `Naming` names.
-    public enum Named<Laid: SortLayoutKind, Naming: TypeName>: TypeLayoutKind {
-        public static var layout: SortLayout { Laid.layout }
-
-        public static func name() -> Str { Naming.name() }
-    }
-
-    public enum Zero: SortSizeKind {
-        public static var size: Swift.Int { 0 }
-    }
-
-    /// The size `Half` is followed by a zero bit.
-    public enum Twice<Half: SortSizeKind>: SortSizeKind {
-        public static var size: Swift.Int { Half.size * 2 }
-    }
-
-    /// The size `Half` is followed by a one bit.
-    public enum TwicePlusOne<Half: SortSizeKind>: SortSizeKind {
-        public static var size: Swift.Int { Half.size * 2 + 1 }
-    }
-
-    public enum Yes: SortFlagKind {
-        public static var isSet: Swift.Bool { true }
-    }
-
-    public enum No: SortFlagKind {
-        public static var isSet: Swift.Bool { false }
+    /// A composed type's name, of its pieces, as rustc writes it.
+    public static func joinedName(_ pieces: [Str]) -> Str {
+        Str(bytes: pieces.flatMap { (piece: Str) in piece.bytes }[...])
     }
 }
 

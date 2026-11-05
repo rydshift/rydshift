@@ -51,10 +51,12 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
 
     fn selected_proof(&self, selected: RustTraitRef<'tcx>, span: Span) -> Proof {
         let tcx = self.resolver.tcx;
-        let selected = tcx.erase_and_anonymize_regions(revealed_obligation(
+        // Written as the body sees it: a callee's bound at what the call instantiates it at may
+        // name a projection rustc normalizes there, as `<Enumerate<I> as Iterator>::Item`.
+        let selected = self.normalized(tcx.erase_and_anonymize_regions(revealed_obligation(
             tcx,
             tcx.erase_and_anonymize_regions(selected),
-        ));
+        )));
         let trait_ref = self
             .resolver
             .resolve_trait_ref(selected, span)

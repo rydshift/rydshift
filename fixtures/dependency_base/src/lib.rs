@@ -46,6 +46,13 @@ pub fn ranked<T: Ord>(items: Vec<T>) -> Vec<T> {
     pairs.into_iter().map(|(item, _)| item).collect()
 }
 
+/// Sorts pairs of a key and a callback by their keys, equal keys in the order they came: a
+/// caller hands the layout of the pairs, whose callbacks are trait objects.
+pub fn by_key<T: Ord>(mut items: Vec<(T, Box<dyn Fn() -> u8>)>) -> Vec<(T, Box<dyn Fn() -> u8>)> {
+    items.sort_by(|left, right| left.0.cmp(&right.0));
+    items
+}
+
 pub async fn doubled(value: u32) -> u32 {
     value * 2
 }

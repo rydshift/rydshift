@@ -365,6 +365,7 @@ pub fn declare_crate(
             backend: String::new(),
             hosts: BTreeSet::new(),
             expresses: BTreeSet::new(),
+            layouts: rydshift_ir::backend::LayoutHanding::Whole,
         },
         islands: BTreeMap::new(),
         opaque: BTreeMap::new(),

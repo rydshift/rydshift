@@ -41,9 +41,13 @@ calls a linked one rebuilds what it needs from what that crate wrote (`PortableT
 trait's method needs those built from its own type parameters that its default or a local
 impl's method sorts by of each call through the trait (`Layouts::requirements`,
 `resolve/layouts/requirements.rs`), as a generic function needs its callers to hand them, and
-the member that meets it reads them from what the call handed. One built from an impl's
-parameters and the method's own both, which neither the record nor the call knows whole, and
-any a destructor needs are still errors where a sort reads it. A hash map reads the size of its entries only to grow
+the member that meets it reads them from what the call handed. A back end that composes layouts
+(`LayoutHanding::Composed`, Swift) is handed only those of atoms, the parameters and projections
+a type holds, and composes the rest of them (`ArgumentLayout::Composed`,
+`resolve/layouts/composed.rs`), so one built from an impl's parameters and the method's own
+both, or a function that calls itself at ever larger types, needs nothing more. For one that
+takes layouts whole (TypeScript) those are errors where a sort reads them, and for every back
+end any a destructor needs are. A hash map reads the size of its entries only to grow
 as std's does, so where nothing can hand it that need is `Unknown` and the map grows as for
 entries of four bytes or more.
 

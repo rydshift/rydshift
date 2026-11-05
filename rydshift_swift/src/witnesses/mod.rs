@@ -264,10 +264,11 @@ impl SwiftCodegen<'_> {
                 {
                     return self.closure_clone_witness(&proof.trait_ref.self_ty, span);
                 }
-                // The compiler's own `Clone` and `Copy` of a tuple are those of its fields.
+                // The compiler's own `Clone` and `Copy` of a tuple are those of its fields, and
+                // the unit's the runtime's.
                 if let Some(witnessed @ (Witnessed::Clone | Witnessed::Copy)) =
                     Witnessed::of(proof.trait_ref.trait_id)
-                    && matches!(proof.trait_ref.self_ty, Type::Tuple(_))
+                    && matches!(proof.trait_ref.self_ty, Type::Tuple(_) | Type::Unit)
                 {
                     return self.standard_witness(witnessed, &proof.trait_ref.self_ty, proof, span);
                 }

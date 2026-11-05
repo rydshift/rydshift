@@ -74,6 +74,12 @@ pub enum Declaration {
         get: Vec<Statement>,
         set: Option<Vec<Statement>>,
     },
+    /// A computed property of the type itself: what reading it runs.
+    StaticComputed {
+        name: String,
+        ty: Type,
+        get: Vec<Statement>,
+    },
     Initializer {
         params: Vec<Param>,
         body: Vec<Statement>,

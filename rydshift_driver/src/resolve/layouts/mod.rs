@@ -4,6 +4,7 @@
 //! that its sites demand, and each site hands on what it demands: the layout, where the type is
 //! known, and one of what its item needs otherwise.
 
+mod composed;
 mod portable;
 mod records;
 mod requirements;
@@ -14,6 +15,7 @@ use rustc_middle::ty::{
     EarlyBinder, GenericArgKind, GenericArgsRef, Ty, TypeVisitableExt, TypingEnv, Unnormalized,
 };
 use rustc_span::Span;
+use rydshift_ir::backend::LayoutHanding;
 use rydshift_ir::layout::{ArgumentLayout, LayoutSite, Layouts, TypeLayout};
 use rydshift_ir::link::PortableNeed;
 use rydshift_ir::symbol::SymbolId;
@@ -141,14 +143,18 @@ impl<'tcx> Resolver<'tcx> {
                     continue;
                 };
                 for need in demanded {
-                    changed |= add_need(&mut needs, &mut overgrown, demand.owner, need);
+                    for need in self.needed(demand.owner, need) {
+                        changed |= add_need(&mut needs, &mut overgrown, demand.owner, need);
+                    }
                 }
             }
             for record in &records {
                 for member in &record.members {
                     for need in self.member_needs(record, member, &needs) {
-                        changed |=
-                            add_need(&mut needs, &mut overgrown, record.implementation, need);
+                        for need in self.needed(record.implementation, need) {
+                            changed |=
+                                add_need(&mut needs, &mut overgrown, record.implementation, need);
+                        }
                     }
                 }
             }
@@ -173,7 +179,7 @@ impl<'tcx> Resolver<'tcx> {
             let handed = match self.demanded(demand, &needs, &requirements) {
                 Ok(demanded) => demanded
                     .into_iter()
-                    .filter_map(|need| self.handed(demand.owner, need.ty, &needs, demand.span))
+                    .filter_map(|need| self.handed(demand.owner, need, &needs, demand.span))
                     .collect(),
                 Err(written) => {
                     self.error_in(
@@ -239,6 +245,23 @@ impl<'tcx> Resolver<'tcx> {
             layouts,
             needs: portable,
             requirements: required,
+        }
+    }
+
+    /// What `owner` needs for `need`: the type itself, or, where the back end composes layouts
+    /// and the need must be handed, the atoms it is built of. Composing reads all of each atom's
+    /// layout, so one only a hash map's growth reads, which may be missing, stays whole.
+    fn needed(&self, owner: DefId, need: LayoutNeed<'tcx>) -> Vec<LayoutNeed<'tcx>> {
+        match self.reach.layouts {
+            LayoutHanding::Composed if need.hard => self
+                .atoms(owner, need.ty)
+                .into_iter()
+                .map(|ty| LayoutNeed {
+                    ty,
+                    hard: need.hard,
+                })
+                .collect(),
+            LayoutHanding::Composed | LayoutHanding::Whole => vec![need],
         }
     }
 
@@ -353,16 +376,27 @@ impl<'tcx> Resolver<'tcx> {
         rebuilt
     }
 
-    /// What a site in `owner` hands on for `ty`: its layout where it is known, and the need of
+    /// What a site in `owner` hands on for `need`: its layout where it is known, and the need of
     /// `owner` that holds it otherwise.
     fn handed(
         &self,
         owner: DefId,
-        ty: Ty<'tcx>,
+        need: LayoutNeed<'tcx>,
         needs: &Needs<'tcx>,
         span: Span,
     ) -> Option<ArgumentLayout> {
+        let ty = need.ty;
         if ty.has_param() {
+            // A back end that composes layouts is handed atoms, and composes the rest of them
+            // where they must be handed.
+            if self.reach.layouts == LayoutHanding::Composed
+                && need.hard
+                && self.atoms(owner, ty) != [ty]
+            {
+                return self
+                    .recipe(owner, ty, needs, span)
+                    .map(|recipe| ArgumentLayout::Composed(Box::new(recipe)));
+            }
             let position = needs
                 .get(&owner)
                 .and_then(|needed| needed.iter().position(|need| need.ty == ty));
@@ -382,7 +416,7 @@ impl<'tcx> Resolver<'tcx> {
             return None;
         };
         Some(ArgumentLayout::Known(TypeLayout {
-            size: layout.size.bytes(),
+            memory: composed::memory_layout(tcx, &layout),
             copy: tcx.type_is_copy_modulo_regions(typing_env, ty),
             freeze: ty.is_freeze(tcx, typing_env),
             name: rustc_const_eval::util::type_name(tcx, ty),

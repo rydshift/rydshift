@@ -4,7 +4,7 @@ use std::collections::BTreeSet;
 
 use rydshift_ir::backend::{
     Capabilities, CrateType, IslandArtifact, IslandHost, IslandMemory, IslandSupport, IslandTarget,
-    OptInHint,
+    LayoutHanding, OptInHint,
 };
 use rydshift_ir::host::HostPlatform;
 use rydshift_ir::need::Need;
@@ -33,6 +33,7 @@ pub(super) fn capabilities(islands: Islands) -> Result<Capabilities, String> {
         ir_version: IR_VERSION.to_owned(),
         conventions: CONVENTIONS,
         expresses: expressed(),
+        layouts: LayoutHanding::Composed,
         islands: match islands {
             Islands::Enabled => {
                 let target = native_target()?;

@@ -6,28 +6,24 @@ use rydshift_ir::symbol::SymbolId;
 
 use super::Wanted;
 use crate::SwiftCodegen;
-use crate::runtime::Runtime;
 use crate::swift::{Generic, Param, Type};
 
 /// The parameter of the layout at `index` among those a call of a trait's method hands the
 /// member or the default that meets it.
-pub(super) fn required_parameter(index: usize) -> String {
+fn required_parameter(index: usize) -> String {
     format!("required{index}")
+}
+
+/// The name of the type parameter of the same.
+fn required_kind_name(index: usize) -> String {
+    format!("Required{index}")
 }
 
 /// The type parameter of the same.
 pub(super) fn required_kind_parameter(index: usize) -> Type {
     Type::Named {
-        path: vec![required_kind_generic(index).name],
+        path: vec![required_kind_name(index)],
         arguments: Vec::new(),
-    }
-}
-
-/// The declaration of the type parameter of the same.
-fn required_kind_generic(index: usize) -> Generic {
-    Generic {
-        name: format!("Required{index}"),
-        conforms: Some(Runtime::TypeLayoutKind.ty(Vec::new())),
     }
 }
 
@@ -67,20 +63,14 @@ impl SwiftCodegen<'_> {
         let mut generics = Vec::new();
         let mut params = Vec::new();
         for (index, must) in required.iter().enumerate() {
-            let ty = match Wanted::from(*must) {
-                Wanted::Always => {
-                    generics.push(required_kind_generic(index));
-                    Type::Metatype(Box::new(required_kind_parameter(index)))
-                }
-                Wanted::Possibly => Type::Named {
-                    path: vec!["Swift".to_owned(), "Optional".to_owned()],
-                    arguments: vec![Runtime::SortLayout.ty(Vec::new())],
-                },
-            };
+            generics.push(Generic {
+                name: required_kind_name(index),
+                conforms: Some(Wanted::from(*must).kind()),
+            });
             params.push(Param {
                 label: None,
                 name: required_parameter(index),
-                ty,
+                ty: Type::Metatype(Box::new(required_kind_parameter(index))),
                 inout: false,
             });
         }

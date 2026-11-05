@@ -2,27 +2,42 @@ import Testing
 
 @testable import RydshiftMirror
 
-private enum PairName: TypeName {
+/// Eight bytes, `Copy` and `Freeze`, as the generated code declares a layout it knows.
+private enum PairLayout: TypeLayoutKind {
+    static var layout: SortLayout { SortLayout(size: 8, copy: true, freeze: true) }
+    static var rust: RustLayout { RustLayout(size: 8, align: 4) }
     static func name() -> Str { Str("(u8, u32)") }
 }
 
-/// Eight bytes, `Copy` and `Freeze`: a size of 0b1000.
-private typealias PairLayout = SortLayout.Named<
-    SortLayout.Of<
-        SortLayout.Twice<SortLayout.Twice<SortLayout.Twice<SortLayout.TwicePlusOne<SortLayout.Zero>>>>,
-        SortLayout.Yes, SortLayout.Yes
-    >,
-    PairName
->
+/// `(Left, Right)`, composed of what it is handed, as the generated code composes one.
+private enum Composed<Left: TypeLayoutKind, Right: TypeLayoutKind>: TypeLayoutKind {
+    static var rust: RustLayout { RustLayout.univariant([Left.rust, Right.rust], .rust, maybeUnsized: true) }
+    static var layout: SortLayout {
+        SortLayout(size: rust.size, copy: Left.layout.copy && Right.layout.copy, freeze: Left.layout.freeze && Right.layout.freeze)
+    }
+    static func name() -> Str {
+        SortLayout.joinedName([Str("("), Left.name(), Str(", "), Right.name(), Str(")")])
+    }
+}
 
 private func handedLayout<Layout: TypeLayoutKind>(_ layout: Layout.Type) -> (SortLayout, Str) {
     (Layout.layout, Layout.name())
+}
+
+@Test func aLayoutComposedOfWhatItIsHandedIsRustcs() {
+    let (layout, name) = handedLayout(Composed<PairLayout, PairLayout>.self)
+    #expect(layout.size == 16 && layout.copy && layout.freeze)
+    #expect(name == Str("((u8, u32), (u8, u32))"))
 }
 
 @Test(.stdLocations) func aLayoutHandedAsATypeGivesWhatItsSortsReadAndItsName() {
     let (layout, name) = handedLayout(PairLayout.self)
     #expect(layout.size == 8 && layout.copy && layout.freeze)
     #expect(name == Str("(u8, u32)"))
+}
+
+@Test func aTableMadeInGenericCodeGrowsByTheSizeItIsHanded() {
+    #expect(TableItems.Of<PairLayout>.itemSize == 8)
 }
 
 /// Panics as it drops a three, which shows it ran.

@@ -324,18 +324,20 @@ impl<'ir> Lowering<'ir, '_> {
         match handed.first() {
             Some(ArgumentLayout::Known(layout)) => Some(SwiftExpression::Typed {
                 literal: Literal::Integer {
-                    magnitude: u128::from(layout.size),
+                    magnitude: u128::from(layout.memory.size),
                     negative: false,
                 },
                 ty: SwiftType::named("Swift", &["Int"]),
             }),
             Some(ArgumentLayout::Unknown) => Some(SwiftExpression::Literal(Literal::Nil)),
-            Some(ArgumentLayout::Need(_) | ArgumentLayout::Requirement(_)) => {
-                self.module.unsupported(
-                    Some(span),
-                    "a hash map made in generic code, which is handed the size of its entries",
-                )
-            }
+            Some(
+                layout @ (ArgumentLayout::Need(_)
+                | ArgumentLayout::Requirement(_)
+                | ArgumentLayout::Composed(_)),
+            ) => Some(
+                SwiftExpression::TypeName(self.module.growth_kind(layout, span)?)
+                    .member("itemSize"),
+            ),
             None => {
                 self.module.error(span, missing);
                 None

@@ -311,16 +311,14 @@ impl<'ir> SwiftCodegen<'ir> {
 }
 
 impl SwiftCodegen<'_> {
-    /// The witness of the crate's `PartialOrd` of the type `implementation`, an impl of `Ord`,
-    /// is of: the supertrait its defaults compare by.
+    /// The witness of the `PartialOrd` of the type `implementation`, an impl of `Ord`, is of:
+    /// the supertrait its defaults compare by, as the impl's proof of its trait's bounds names it.
     fn partial_ord_witness(&self, implementation: &Impl, place: SpanId) -> Option<SwiftType> {
-        if !implementation.generics.params.is_empty() {
-            return self.unsupported(Some(place), "an impl of `Ord` of a generic type");
-        }
-        let Some(partial) = self
-            .context
-            .index
-            .impl_of(TraitId::Std(StdTrait::PartialOrd), &implementation.self_ty)
+        let Some(proof) = implementation
+            .trait_bounds
+            .iter()
+            .flatten()
+            .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::PartialOrd))
         else {
             self.error(
                 place,
@@ -328,9 +326,6 @@ impl SwiftCodegen<'_> {
             );
             return None;
         };
-        if !partial.generics.params.is_empty() {
-            return self.unsupported(Some(place), "an impl of `Ord` of a generic type");
-        }
-        self.impl_witness(partial, &[], &[], place)
+        self.witness_type(proof, place)
     }
 }

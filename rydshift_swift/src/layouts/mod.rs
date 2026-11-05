@@ -1,10 +1,10 @@
 //! The layouts generic code is handed (`rydshift_ir::layout`). A function is handed each layout it
-//! needs after its const parameters: one that must be there as a type parameter `Layout<index>`,
-//! of the runtime's `TypeLayoutKind`, and its metatype, and one that may be missing as an optional
-//! `SortLayout`. A witness is generic at each layout its impl's record must be handed, which the
-//! proof that selects it hands on, and a member reads the layouts its record hands it from those
-//! (`LayoutScope`), and those its trait's method's own type parameters build from what each call
-//! of the method hands it (`required.rs`).
+//! needs after its const parameters as a type parameter `Layout<index>` and its metatype: one
+//! that must be there of the runtime's `TypeLayoutKind`, and one that may be missing, which only
+//! a hash map's growth reads, of its `TableItemsKind`. A witness is generic at each layout its
+//! impl's record is handed, which the proof that selects it hands on, and a member reads the
+//! layouts its record hands it from those (`LayoutScope`), and those its trait's method's own type
+//! parameters build from what each call of the method hands it (`required.rs`).
 
 use rydshift_ir::layout::{ArgumentLayout, LayoutSite, TypeLayout};
 use rydshift_ir::symbol::{SpanId, SymbolId};
@@ -12,37 +12,47 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
-use crate::swift::{Expression, Generic, Literal, Param, Type};
-use known::{known_layout, sort_layout_kind};
-use required::{required_kind_parameter, required_parameter};
+use crate::swift::{Expression, Generic, Param, Type};
+use known::known_layout;
 
+pub(crate) use kinds::ComposedLayout;
+use required::required_kind_parameter;
+
+mod composer;
+mod kinds;
 mod known;
 mod required;
 
 /// What refuses a layout a site hands on where nothing hands it to the code the site is in.
 const UNHANDED: &str = "a sort in generic code, which is handed the layout it sorts by";
 
-/// What refuses a layout that may be missing where only a type can hand it on.
-const MAY_MISS_KIND: &str = "a layout that may be missing, which only a hash map's growth reads, handed on through a witness";
+/// What a layout that may be missing is read as where one must be: the driver hands none there.
+const MAY_MISS: &str = "rydshift: a layout that may be missing handed where one must be";
 
 /// The parameter of the layout at `index` among those a function needs.
 fn layout_parameter(index: usize) -> String {
     format!("layout{index}")
 }
 
+/// The name of the type parameter of the layout at `index` among those a function or a witness
+/// is handed.
+fn layout_kind_name(index: usize) -> String {
+    format!("Layout{index}")
+}
+
 /// The type parameter of the layout at `index` among those a function or a witness is handed.
 fn layout_kind_parameter(index: usize) -> Type {
     Type::Named {
-        path: vec![layout_kind_generic(index).name],
+        path: vec![layout_kind_name(index)],
         arguments: Vec::new(),
     }
 }
 
-/// The declaration of the type parameter of the layout at `index`.
-fn layout_kind_generic(index: usize) -> Generic {
+/// The declaration of the type parameter of the layout at `index`, wanted as `wanted`.
+fn layout_kind_generic(index: usize, wanted: Wanted) -> Generic {
     Generic {
-        name: format!("Layout{index}"),
-        conforms: Some(Runtime::TypeLayoutKind.ty(Vec::new())),
+        name: layout_kind_name(index),
+        conforms: Some(wanted.kind()),
     }
 }
 
@@ -72,6 +82,17 @@ enum Wanted {
     Possibly,
 }
 
+impl Wanted {
+    /// The runtime's protocol of a layout handed as a type: all of it where it must be there, and
+    /// what a hash map's growth reads where it may be missing.
+    fn kind(self) -> Type {
+        match self {
+            Wanted::Always => Runtime::TypeLayoutKind.ty(Vec::new()),
+            Wanted::Possibly => Runtime::TableItemsKind.ty(Vec::new()),
+        }
+    }
+}
+
 impl From<bool> for Wanted {
     fn from(must: bool) -> Self {
         if must {
@@ -85,16 +106,16 @@ impl From<bool> for Wanted {
 /// A layout a site hands on, as the code it is in holds it.
 enum Held {
     Known(TypeLayout),
+    /// The module's enum that composes it, of what the code it is composed in holds.
+    Composed(Type),
     Unknown,
-    /// The type parameter `Layout<index>` of the function or the witness.
-    Kind(usize),
-    /// The optional parameter `layout<index>` of the function.
-    Optional(usize),
-    /// The type parameter `Required<index>` of the member or the default that meets a trait's
-    /// method, which each call of the method hands.
-    Required(usize),
-    /// The optional parameter `required<index>` of the same.
-    RequiredOptional(usize),
+    /// A type parameter of the code: `Layout<index>` of the function or the witness, or
+    /// `Required<index>` of the member or the default that meets a trait's method, which each
+    /// call of the method hands; of all of it or only of what a hash map's growth reads.
+    Parameter {
+        kind: Type,
+        wanted: Wanted,
+    },
 }
 
 impl Lowering<'_, '_> {
@@ -107,20 +128,11 @@ impl Lowering<'_, '_> {
         let mut generics = Vec::new();
         let mut params = Vec::new();
         for (index, must) in needs.into_iter().enumerate() {
-            let ty = match Wanted::from(must) {
-                Wanted::Always => {
-                    generics.push(layout_kind_generic(index));
-                    Type::Metatype(Box::new(layout_kind_parameter(index)))
-                }
-                Wanted::Possibly => Type::Named {
-                    path: vec!["Swift".to_owned(), "Optional".to_owned()],
-                    arguments: vec![Runtime::SortLayout.ty(Vec::new())],
-                },
-            };
+            generics.push(layout_kind_generic(index, Wanted::from(must)));
             params.push(Param {
                 label: None,
                 name: self.fresh(&layout_parameter(index)),
-                ty,
+                ty: Type::Metatype(Box::new(layout_kind_parameter(index))),
                 inout: false,
             });
         }
@@ -184,9 +196,12 @@ impl<'ir> SwiftCodegen<'ir> {
         handed
             .iter()
             .zip(needs)
-            .map(|(layout, must)| match Wanted::from(*must) {
-                Wanted::Always => Some(Expression::Metatype(self.layout_kind(layout, span)?)),
-                Wanted::Possibly => self.layout_value(layout, Wanted::Possibly, span),
+            .map(|(layout, must)| {
+                Some(Expression::Metatype(self.wanted_kind(
+                    layout,
+                    Wanted::from(*must),
+                    span,
+                )?))
             })
             .collect()
     }
@@ -205,7 +220,10 @@ impl<'ir> SwiftCodegen<'ir> {
         };
         match self.site_layouts(site, span)?.get(position) {
             Some(ArgumentLayout::Unknown) => self.unsupported(Some(span), UNHANDED),
-            Some(layout) => self.layout_value(layout, Wanted::Always, span),
+            Some(ArgumentLayout::Known(known)) => Some(known_layout(known)),
+            Some(layout) => {
+                Some(Expression::TypeName(self.layout_kind(layout, span)?).member("layout"))
+            }
             None => {
                 self.error(span, missing);
                 None
@@ -214,7 +232,7 @@ impl<'ir> SwiftCodegen<'ir> {
     }
 
     /// The layouts of the type parameters a witness of `implementation` is generic at, from the
-    /// site `site` of the proof that selects it: one for each its record must be handed.
+    /// site `site` of the proof that selects it: one for each its record is handed.
     pub(crate) fn witness_layouts(
         &self,
         implementation: SymbolId,
@@ -243,8 +261,7 @@ impl<'ir> SwiftCodegen<'ir> {
         handed
             .iter()
             .zip(&needs)
-            .filter(|(_, must)| **must)
-            .map(|(layout, _)| self.layout_kind(layout, span))
+            .map(|(layout, must)| self.wanted_kind(layout, Wanted::from(*must), span))
             .collect()
     }
 
@@ -267,8 +284,7 @@ impl<'ir> SwiftCodegen<'ir> {
         self.witness_needs(implementation)
             .into_iter()
             .enumerate()
-            .filter(|(_, must)| *must)
-            .map(|(index, _)| layout_kind_generic(index))
+            .map(|(index, must)| layout_kind_generic(index, Wanted::from(must)))
             .collect()
     }
 
@@ -283,7 +299,7 @@ impl<'ir> SwiftCodegen<'ir> {
         span: SpanId,
     ) -> Option<Vec<Type>> {
         let needs = self.witness_needs(implementation);
-        if !needs.iter().any(|must| *must) {
+        if needs.is_empty() {
             return Some(Vec::new());
         }
         let member = self
@@ -294,7 +310,7 @@ impl<'ir> SwiftCodegen<'ir> {
             None => &[],
         };
         let mut kinds = Vec::new();
-        for (index, _) in needs.iter().enumerate().filter(|(_, must)| **must) {
+        for (index, must) in needs.iter().enumerate() {
             let position = member
                 .iter()
                 .position(|layout| *layout == ArgumentLayout::Need(index));
@@ -304,7 +320,7 @@ impl<'ir> SwiftCodegen<'ir> {
                     "a call of a method of an impl whose other methods need a layout this one is not handed",
                 );
             };
-            kinds.push(self.layout_kind(layout, span)?);
+            kinds.push(self.wanted_kind(layout, Wanted::from(*must), span)?);
         }
         Some(kinds)
     }
@@ -330,7 +346,6 @@ impl<'ir> SwiftCodegen<'ir> {
     /// the type it is handed hands on.
     pub(crate) fn handed_type_name(&self, site: LayoutSite, span: SpanId) -> Option<Type> {
         match self.site_layouts(site, span)?.first() {
-            Some(ArgumentLayout::Known(layout)) => Some(self.type_name_witness(&layout.name)),
             Some(layout) => self.layout_kind(layout, span),
             None => {
                 self.error(
@@ -346,6 +361,9 @@ impl<'ir> SwiftCodegen<'ir> {
     fn held(&self, layout: &ArgumentLayout, span: SpanId) -> Option<Held> {
         let index = match layout {
             ArgumentLayout::Known(known) => return Some(Held::Known(known.clone())),
+            ArgumentLayout::Composed(recipe) => {
+                return self.composed_layout_kind(recipe, span).map(Held::Composed);
+            }
             ArgumentLayout::Unknown => return Some(Held::Unknown),
             ArgumentLayout::Requirement(position) => {
                 return match self
@@ -355,8 +373,10 @@ impl<'ir> SwiftCodegen<'ir> {
                     .copied()
                     .map(Wanted::from)
                 {
-                    Some(Wanted::Always) => Some(Held::Required(*position)),
-                    Some(Wanted::Possibly) => Some(Held::RequiredOptional(*position)),
+                    Some(wanted) => Some(Held::Parameter {
+                        kind: required_kind_parameter(*position),
+                        wanted,
+                    }),
                     None => {
                         self.error(
                             span,
@@ -369,9 +389,8 @@ impl<'ir> SwiftCodegen<'ir> {
             ArgumentLayout::Need(index) => *index,
         };
         let scope = self.layouts.borrow().clone();
-        let (needs, function) = match &scope {
-            LayoutScope::Function(needs) => (needs, true),
-            LayoutScope::Witness(needs) => (needs, false),
+        let needs = match &scope {
+            LayoutScope::Function(needs) | LayoutScope::Witness(needs) => needs,
             // What the record hands no member is built of the member's own type parameters.
             LayoutScope::Member { site, witness } => {
                 let Some(handed) = site
@@ -388,9 +407,10 @@ impl<'ir> SwiftCodegen<'ir> {
             LayoutScope::None => return self.unsupported(Some(span), UNHANDED),
         };
         match needs.get(index).copied().map(Wanted::from) {
-            Some(Wanted::Always) => Some(Held::Kind(index)),
-            Some(Wanted::Possibly) if function => Some(Held::Optional(index)),
-            Some(Wanted::Possibly) => self.unsupported(Some(span), MAY_MISS_KIND),
+            Some(wanted) => Some(Held::Parameter {
+                kind: layout_kind_parameter(index),
+                wanted,
+            }),
             None if needs.is_empty() => self.unsupported(Some(span), UNHANDED),
             None => {
                 self.error(
@@ -406,53 +426,50 @@ impl<'ir> SwiftCodegen<'ir> {
     /// parameter it is handed as.
     pub(crate) fn layout_kind(&self, layout: &ArgumentLayout, span: SpanId) -> Option<Type> {
         match self.held(layout, span)? {
-            Held::Known(known) => Some(Runtime::SortLayout.ty(Vec::new()).member(
-                "Named",
-                vec![
-                    sort_layout_kind(&known),
-                    self.type_name_witness(&known.name),
-                ],
-            )),
-            Held::Kind(index) => Some(layout_kind_parameter(index)),
-            Held::Required(index) => Some(required_kind_parameter(index)),
-            Held::Unknown => {
-                self.error(
-                    span,
-                    "rydshift: a layout that may be missing handed where one must be",
-                );
+            Held::Known(known) => Some(self.known_layout_kind(&known)),
+            Held::Composed(kind)
+            | Held::Parameter {
+                kind,
+                wanted: Wanted::Always,
+            } => Some(kind),
+            Held::Unknown
+            | Held::Parameter {
+                wanted: Wanted::Possibly,
+                ..
+            } => {
+                self.error(span, MAY_MISS);
                 None
-            }
-            Held::Optional(_) | Held::RequiredOptional(_) => {
-                self.unsupported(Some(span), MAY_MISS_KIND)
             }
         }
     }
 
-    /// `layout` as a value of what is handed where it is `wanted`.
-    fn layout_value(
-        &self,
-        layout: &ArgumentLayout,
-        wanted: Wanted,
-        span: SpanId,
-    ) -> Option<Expression> {
-        let may_miss = "rydshift: a layout that may be missing handed where one must be";
-        match self.held(layout, span)? {
-            Held::Known(known) => Some(known_layout(&known)),
-            Held::Kind(index) => {
-                Some(Expression::TypeName(layout_kind_parameter(index)).member("layout"))
-            }
-            Held::Required(index) => {
-                Some(Expression::TypeName(required_kind_parameter(index)).member("layout"))
-            }
-            Held::Unknown | Held::Optional(_) | Held::RequiredOptional(_)
-                if wanted == Wanted::Always =>
-            {
-                self.error(span, may_miss);
-                None
-            }
-            Held::Unknown => Some(Expression::Literal(Literal::Nil)),
-            Held::Optional(index) => Some(Expression::Name(layout_parameter(index))),
-            Held::RequiredOptional(index) => Some(Expression::Name(required_parameter(index))),
+    /// `layout` as a type of what a hash map's growth reads of it, the size of its entries, where
+    /// it may be missing.
+    pub(crate) fn growth_kind(&self, layout: &ArgumentLayout, span: SpanId) -> Option<Type> {
+        let items = |name: &str, arguments: Vec<Type>| {
+            Runtime::TableItems.ty(Vec::new()).member(name, arguments)
+        };
+        Some(match self.held(layout, span)? {
+            Held::Known(known) if known.memory.size <= 1 => items("UpToOne", Vec::new()),
+            Held::Known(known) if known.memory.size <= 3 => items("UpToThree", Vec::new()),
+            Held::Known(_) | Held::Unknown => items("Wider", Vec::new()),
+            Held::Composed(kind)
+            | Held::Parameter {
+                kind,
+                wanted: Wanted::Always,
+            } => items("Of", vec![kind]),
+            Held::Parameter {
+                kind,
+                wanted: Wanted::Possibly,
+            } => kind,
+        })
+    }
+
+    /// `layout` as a type of what is handed where it is `wanted`.
+    fn wanted_kind(&self, layout: &ArgumentLayout, wanted: Wanted, span: SpanId) -> Option<Type> {
+        match wanted {
+            Wanted::Always => self.layout_kind(layout, span),
+            Wanted::Possibly => self.growth_kind(layout, span),
         }
     }
 }

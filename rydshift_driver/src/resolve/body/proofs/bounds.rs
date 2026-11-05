@@ -80,7 +80,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
     }
 
     /// `trait_ref` normalized where the body is, or as it is where rustc cannot normalize it.
-    fn normalized(&self, trait_ref: RustTraitRef<'tcx>) -> RustTraitRef<'tcx> {
+    pub(super) fn normalized(&self, trait_ref: RustTraitRef<'tcx>) -> RustTraitRef<'tcx> {
         self.resolver
             .tcx
             .try_normalize_erasing_regions(self.typing_env, Unnormalized::new_wip(trait_ref))

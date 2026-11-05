@@ -1,7 +1,9 @@
 //! Drop glue as a type, the runtime's `DropGlue`: what generic code that may drop values of a type
 //! parameter is handed, so a protocol's requirements and their implementations use one
 //! representation. Other glue is a caseless enum of the module, generic at every type
-//! parameter its value names.
+//! parameter and projection its value names.
+
+use std::cell::RefCell;
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParam, GenericParamId};
@@ -64,6 +66,16 @@ fn default_glue_name(protocol: &str) -> String {
 /// The enum that drops a value of the `index`th type whose glue a module hands on.
 fn drop_glue_enum(index: usize) -> String {
     format!("drop_glue_{index}")
+}
+
+/// The type parameter a module's enum of drop glue is generic at for the projection at `index`
+/// among those the type it drops holds: past every parameter an item declares, told apart by name.
+fn projected_parameter(index: usize) -> GenericParamId {
+    GenericParamId {
+        index: u32::MAX,
+        name: format!("Projected{index}"),
+        is_self: false,
+    }
 }
 
 /// The name of the type parameter of a witness that is the glue of its type parameter `param`.
@@ -317,8 +329,26 @@ impl SwiftCodegen<'_> {
         if let Type::Parameter(param) = ty {
             return self.parameter_drop_glue_type(param, span);
         }
+        // The module's enum names no projection, which only the code it is in can: it is generic
+        // at each, as at each type parameter.
+        let projected = RefCell::new(Vec::new());
+        let shape = ty.replaced(&|part| {
+            let Type::Projection { .. } = part else {
+                return None;
+            };
+            let mut projections = projected.borrow_mut();
+            let position = projections
+                .iter()
+                .position(|known| known == part)
+                .unwrap_or_else(|| {
+                    projections.push(part.clone());
+                    projections.len().saturating_sub(1)
+                });
+            Some(Type::Parameter(projected_parameter(position)))
+        });
+        let projections = projected.into_inner();
         let mut named = Vec::new();
-        ty.collect_parameters(&mut named);
+        shape.collect_parameters(&mut named);
         let mut parameters = Vec::new();
         for param in named {
             if parameters.contains(&param) {
@@ -328,24 +358,36 @@ impl SwiftCodegen<'_> {
         }
         let mut arguments = Vec::new();
         for param in &parameters {
-            arguments.push(SwiftType::Named {
-                path: vec![parameter(param)],
-                arguments: Vec::new(),
-            });
-            arguments.push(self.parameter_drop_glue_type(param, span)?);
+            match projections
+                .iter()
+                .enumerate()
+                .find(|(position, _)| projected_parameter(*position) == *param)
+            {
+                Some((_, projection)) => {
+                    arguments.push(self.swift_type(projection, Some(span))?);
+                    arguments.push(self.drop_glue_type(projection, span)?);
+                }
+                None => {
+                    arguments.push(SwiftType::Named {
+                        path: vec![parameter(param)],
+                        arguments: Vec::new(),
+                    });
+                    arguments.push(self.parameter_drop_glue_type(param, span)?);
+                }
+            }
         }
         let index = {
             let known = self
                 .drop_glues
                 .borrow()
                 .iter()
-                .position(|(glued, _)| glued == ty);
+                .position(|(glued, _)| *glued == shape);
             match known {
                 Some(index) => index,
                 None => {
-                    let declaration = self.drop_glue_declaration(ty, &parameters, span)?;
+                    let declaration = self.drop_glue_declaration(&shape, &parameters, span)?;
                     let mut glues = self.drop_glues.borrow_mut();
-                    glues.push((ty.clone(), declaration));
+                    glues.push((shape, declaration));
                     glues.len().saturating_sub(1)
                 }
             }

@@ -44,4 +44,9 @@ public enum TableItems {
     public enum Wider: TableItemsKind {
         public static var itemSize: Swift.Int? { nil }
     }
+
+    /// Items of the layout generic code is handed.
+    public enum Of<Layout: SortLayoutKind>: TableItemsKind {
+        public static var itemSize: Swift.Int? { Layout.layout.size }
+    }
 }

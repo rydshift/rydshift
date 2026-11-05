@@ -6,7 +6,7 @@ use std::path::PathBuf;
 use super::{Export, Rejection, select};
 use crate::backend::{
     Capabilities, CrateType, IslandArtifact, IslandHost, IslandMemory, IslandSupport, IslandTarget,
-    OptInHint,
+    LayoutHanding, OptInHint,
 };
 use crate::island::classification::{
     Candidate, Classification, Crossing, Home, Hosting, ItemNeeds, Owner, Place, Safety, Session,
@@ -100,6 +100,7 @@ pub(super) fn opt_in(expresses: &[Need]) -> Capabilities {
         decisions: Vec::new(),
         hosts: BTreeSet::new(),
         expresses: expresses.iter().copied().collect(),
+        layouts: LayoutHanding::Whole,
         islands: IslandSupport::OptIn(OptInHint {
             error: "no {need} without the opt-in".to_owned(),
             help: "opt in".to_owned(),
@@ -133,6 +134,7 @@ pub(super) fn enabled() -> Capabilities {
         decisions: Vec::new(),
         hosts: BTreeSet::new(),
         expresses: BTreeSet::new(),
+        layouts: LayoutHanding::Whole,
         islands: IslandSupport::Enabled(Box::new(IslandHost {
             target: target("wasm32-wasip1"),
             threaded: target("wasm32-wasip1-threads"),

@@ -2,7 +2,6 @@
 
 use rydshift_ir::TableGroup;
 use rydshift_ir::call::{Proof, TraitId};
-use rydshift_ir::layout::ArgumentLayout;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -225,21 +224,12 @@ impl SwiftCodegen<'_> {
             self.error(span, "rydshift: a site of layouts its crate does not have");
             return None;
         };
-        let kind = match handed.first() {
-            Some(ArgumentLayout::Known(layout)) if layout.size <= 1 => "UpToOne",
-            Some(ArgumentLayout::Known(layout)) if layout.size <= 3 => "UpToThree",
-            Some(ArgumentLayout::Known(_) | ArgumentLayout::Unknown) => "Wider",
-            Some(ArgumentLayout::Need(_) | ArgumentLayout::Requirement(_)) => {
-                return self.unsupported(
-                    Some(span),
-                    "a hash map made in generic code, which is handed the size of its entries",
-                );
-            }
+        match handed.first() {
+            Some(entry) => self.growth_kind(entry, span),
             None => {
                 self.error(span, missing);
-                return None;
+                None
             }
-        };
-        Some(runtime_type(Runtime::TableItems, Vec::new()).member(kind, Vec::new()))
+        }
     }
 }

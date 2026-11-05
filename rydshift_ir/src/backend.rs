@@ -78,6 +78,19 @@ pub struct Capabilities {
     /// The decisions of how its output is written, which the driver reads from every scope
     /// beside its own.
     pub decisions: Vec<Declared>,
+    /// How generic code is handed the layouts it sorts by.
+    pub layouts: LayoutHanding,
+}
+
+/// How generic code is handed the layouts of the types it sorts by.
+#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum LayoutHanding {
+    /// Each type whole, as its callers know it.
+    Whole,
+    /// The layouts of the parameters and projections a type is built of, which it composes as
+    /// rustc lays out the type (`layout/recipe.rs`): what it needs stays finite whatever types
+    /// reach it.
+    Composed,
 }
 
 /// How a back end runs what its language cannot express.

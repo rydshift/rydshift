@@ -107,6 +107,28 @@ impl<'ir> SwiftCodegen<'ir> {
                 self.error(place, "rydshift: a method the symbol table does not name");
                 return None;
             };
+            // The requirement's generics are named apart from the witness's, which they would
+            // shadow.
+            let names: Vec<(String, String)> = requirement
+                .generics
+                .iter()
+                .map(|generic| (generic.name.clone(), format!("Lent{}", generic.name)))
+                .collect();
+            for generic in &mut requirement.generics {
+                generic.name = format!("Lent{}", generic.name);
+                generic.conforms = generic.conforms.as_ref().map(|kind| kind.renamed(&names));
+            }
+            for param in &mut requirement.params {
+                param.ty = param.ty.renamed(&names);
+            }
+            for clause in &mut requirement.requirements {
+                clause.left = clause.left.renamed(&names);
+                clause.right = clause.right.renamed(&names);
+            }
+            requirement.output = requirement.output.renamed(&names);
+            if let Some(throws) = &mut requirement.throws {
+                throws.ty = throws.ty.renamed(&names);
+            }
             // The requirement's parameters are the method's, then what it is handed beside them,
             // which the method is handed alike.
             let arguments = requirement

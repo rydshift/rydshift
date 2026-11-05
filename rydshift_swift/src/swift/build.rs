@@ -21,6 +21,51 @@ impl Type {
         }
     }
 
+    /// This type with each generic parameter named first of a pair in `names` named second.
+    pub fn renamed(&self, names: &[(String, String)]) -> Type {
+        let each = |types: &[Type]| types.iter().map(|ty| ty.renamed(names)).collect();
+        match self {
+            Type::Named { path, arguments } => Type::Named {
+                path: path
+                    .iter()
+                    .enumerate()
+                    .map(|(position, segment)| {
+                        names
+                            .iter()
+                            .find(|(from, _)| position == 0 && from == segment)
+                            .map_or_else(|| segment.clone(), |(_, to)| to.clone())
+                    })
+                    .collect(),
+                arguments: each(arguments),
+            },
+            Type::Tuple(parts) => Type::Tuple(each(parts)),
+            Type::Metatype(base) => Type::Metatype(Box::new(base.renamed(names))),
+            Type::Existential(base) => Type::Existential(Box::new(base.renamed(names))),
+            Type::Opaque(protocols) => Type::Opaque(each(protocols)),
+            Type::Function {
+                params,
+                throws,
+                output,
+            } => Type::Function {
+                params: each(params),
+                throws: throws
+                    .as_ref()
+                    .map(|thrown| Box::new(thrown.renamed(names))),
+                output: Box::new(output.renamed(names)),
+            },
+            Type::Member {
+                base,
+                name,
+                arguments,
+            } => Type::Member {
+                base: Box::new(base.renamed(names)),
+                name: name.clone(),
+                arguments: each(arguments),
+            },
+            Type::Conforming => Type::Conforming,
+        }
+    }
+
     /// The type `root.members`, which takes no arguments.
     pub fn named(root: &str, members: &[&str]) -> Type {
         Type::Named {

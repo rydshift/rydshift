@@ -137,6 +137,15 @@ fn declaration(declaration: Declaration) -> Declaration {
             get: unread(statements(get, Thrower::Nothing)),
             set: set.map(|set| unread(statements(set, Thrower::Nothing))),
         },
+        Declaration::StaticComputed {
+            name,
+            ty: computed,
+            get,
+        } => Declaration::StaticComputed {
+            name,
+            ty: ty(computed),
+            get: unread(statements(get, Thrower::Nothing)),
+        },
         Declaration::Initializer {
             params: taken,
             body,

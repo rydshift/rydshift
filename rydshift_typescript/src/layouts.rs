@@ -87,6 +87,11 @@ impl<'a> TsCodegen<'_, 'a> {
             ArgumentLayout::Requirement(_) => {
                 self.reject_untranslated(Untranslated::RequiredLayouts, span)
             }
+            // This back end takes layouts whole (`LayoutHanding::Whole`), so none is composed.
+            ArgumentLayout::Composed(_) => self.rejected(
+                span,
+                "rydshift: a composed layout handed to a back end that takes layouts whole",
+            ),
         }
     }
 
@@ -95,7 +100,7 @@ impl<'a> TsCodegen<'_, 'a> {
         js.object([
             (
                 SortLayoutField::Size.as_str().to_string(),
-                js.number(layout.size.to_string().parse().unwrap_or_default()),
+                js.number(layout.memory.size.to_string().parse().unwrap_or_default()),
             ),
             (
                 SortLayoutField::Copy.as_str().to_string(),

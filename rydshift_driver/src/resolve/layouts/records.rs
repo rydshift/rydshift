@@ -136,7 +136,7 @@ impl<'tcx> Resolver<'tcx> {
                 .into_iter()
                 .map(|need| match self.held(record, member, need) {
                     Some(held) => self
-                        .handed(record.implementation, held.ty, needs, span)
+                        .handed(record.implementation, held, needs, span)
                         .unwrap_or(ArgumentLayout::Unknown),
                     None => self
                         .required_position(member.function, need, requirements)

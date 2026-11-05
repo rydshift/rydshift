@@ -6,12 +6,16 @@ use std::collections::BTreeMap;
 
 use super::symbol::{CrateKey, SymbolId};
 
+pub mod recipe;
+
+use recipe::{LayoutRecipe, MemoryLayout};
+
 /// What Rust's sorts read of the type they sort, which decides how they compare: its size in
-/// bytes, whether it is `Copy`, and whether it is `Freeze`; and its name, as rustc writes it,
-/// which `PhantomData`'s `Debug` writes.
+/// bytes, whether it is `Copy`, and whether it is `Freeze`; its name, as rustc writes it, which
+/// `PhantomData`'s `Debug` writes; and what composing a type built of it reads (`recipe.rs`).
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 pub struct TypeLayout {
-    pub size: u64,
+    pub memory: MemoryLayout,
     pub copy: bool,
     pub freeze: bool,
     pub name: String,
@@ -27,6 +31,8 @@ pub enum ArgumentLayout {
     /// by its position among what the method requires (`Layouts::requirements`): one built from
     /// the method's own type parameters, which only the call knows.
     Requirement(usize),
+    /// A layout composed of what the item knows and is handed (`recipe.rs`).
+    Composed(Box<LayoutRecipe>),
     /// A layout nothing can hand on: only a hash map reads one there, to grow, and it grows as
     /// for entries of four bytes or more.
     Unknown,

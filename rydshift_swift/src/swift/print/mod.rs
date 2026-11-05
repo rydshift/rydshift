@@ -198,6 +198,15 @@ impl Printer {
                     Some(value),
                 );
             }
+            Declaration::StaticComputed { name, ty, get } => {
+                self.line(&format!(
+                    "public static var {}: {} {{",
+                    identifier(name),
+                    type_text(ty)
+                ));
+                self.indented(|printer| printer.block(get));
+                self.line("}");
+            }
             Declaration::Computed { name, ty, get, set } => {
                 self.line(&format!(
                     "public var {}: {} {{",
