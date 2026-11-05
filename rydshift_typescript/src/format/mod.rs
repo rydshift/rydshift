@@ -17,6 +17,7 @@ use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::std_item::clone::CloneFunction;
 use rydshift_ir::std_item::duration::DurationFunction;
 use rydshift_ir::std_item::hint::HintFunction;
+use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::num::NumFunction;
 use rydshift_ir::std_item::ops::OpsFunction;
 use rydshift_ir::std_item::ownership::Drops;
@@ -161,6 +162,12 @@ impl<'a> TsCodegen<'_, 'a> {
             StdItem::CollectionMethod(call) => {
                 self.collection_method(call, impls, layouts, arguments, values.collect(), span)
             }
+            // `array::from_fn` is made of the length its array's type gives, which the runtime is
+            // not handed yet.
+            StdItem::Library(LibraryFunction::ArrayFromFn) => self.rejected(
+                span,
+                "rydshift: the TypeScript back end does not translate `array::from_fn`",
+            ),
             StdItem::Library(function) => {
                 let mut values = values.peekable();
                 let (namespace, member) = match self.cow_member(function, arguments) {

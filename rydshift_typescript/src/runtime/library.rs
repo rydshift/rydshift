@@ -196,5 +196,6 @@ pub fn library_member(function: LibraryFunction) -> (RuntimeValue, &'static str)
         LibraryFunction::SliceSplitFirst => (RuntimeValue::Vec, "splitFirst"),
         LibraryFunction::SliceSplitLast => (RuntimeValue::Vec, "splitLast"),
         LibraryFunction::ArrayMap => (RuntimeValue::Vec, "map"),
+        LibraryFunction::ArrayFromFn => (RuntimeValue::Vec, "fromFn"),
     }
 }

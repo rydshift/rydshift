@@ -183,6 +183,7 @@ parsed_items! {
         SliceSplitFirst = "core::slice::slice::split_first",
         SliceSplitLast = "core::slice::slice::split_last",
         ArrayMap = "core::array::array::map",
+        ArrayFromFn = "core::array::from_fn",
     }
 }
 

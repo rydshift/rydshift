@@ -105,6 +105,9 @@ impl<'ir> Lowering<'ir, '_> {
                 }
                 return self.one(arguments, span, out);
             }
+            LibraryFunction::ArrayFromFn => {
+                return self.array_from_fn(arguments, output, span, out);
+            }
             // Each element mapped in order, by Swift's own `map`; what a panic leaves is dropped
             // by Rust's guard, which no element here has glue for.
             LibraryFunction::ArrayMap => {

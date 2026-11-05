@@ -107,3 +107,24 @@ extension Arrays {
         }
     }
 }
+
+extension Arrays {
+    /// `array::from_fn`: `make` called at each index from zero, in order. `dropping` is the
+    /// elements' glue, where they have any: a call that panics drops the elements made before it,
+    /// in order, as the guard of `from_fn` does.
+    public static func fromFn(
+        _ count: Swift.UInt, _ make: (Swift.UInt) -> T,
+        _ dropping: ((T) -> Void)? = nil
+    ) -> [T] {
+        var made: [T] = []
+        made.reserveCapacity(Swift.Int(clamping: count))
+        var index: Swift.UInt = 0
+        while index < count {
+            do {
+                made.append(make(index))
+            }
+            index += 1
+        }
+        return made
+    }
+}

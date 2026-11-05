@@ -255,6 +255,7 @@ pub mod wide_derives;
 pub mod name_collisions;
 
 // The pressure-test campaign
+pub mod array_from_fn;
 pub mod assignment_order;
 pub mod btree_order;
 pub mod clone_drops;

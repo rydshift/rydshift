@@ -1,5 +1,6 @@
 //! Calls: of the crate's functions, and of the standard library's, by family.
 
+mod arrays;
 mod atomics;
 mod cells;
 mod chars;
