@@ -187,13 +187,16 @@ impl Resolver<'_> {
                 if failed.contains_key(&unit.symbol) {
                     continue;
                 }
+                // What fails with what it uses says why that does too, down to the cause.
                 let cause = unit.uses.iter().find_map(|used| {
                     let own = free.get(used).copied().unwrap_or(*used);
-                    if own != unit.symbol && failed.contains_key(&own) {
-                        return Some(self.described(own));
+                    if own != unit.symbol
+                        && let Some(why) = failed.get(&own)
+                    {
+                        return Some((self.described(own), why.clone()));
                     }
                     self.linked_failure(*used)
-                        .map(|failure| failure.path.clone())
+                        .map(|failure| (failure.path.clone(), failure.diagnostics.clone()))
                 });
                 if let Some(cause) = cause {
                     newly.push((unit.symbol, cause));
@@ -202,7 +205,7 @@ impl Resolver<'_> {
             if newly.is_empty() {
                 break;
             }
-            for (symbol, cause) in newly {
+            for (symbol, (cause, why)) in newly {
                 let diagnostic = Diagnostic {
                     message: format!(
                         "rydshift: `{}` uses `{cause}`, which cannot be translated",
@@ -212,7 +215,7 @@ impl Resolver<'_> {
                     help: None,
                     note: None,
                 };
-                failed.insert(symbol, vec![diagnostic]);
+                failed.insert(symbol, std::iter::once(diagnostic).chain(why).collect());
             }
         }
         for module in modules.iter_mut() {
