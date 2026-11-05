@@ -31,6 +31,8 @@ pub struct Resolution {
     /// The types each function and impl of the crate needs the layouts of, for the crates
     /// that call them.
     pub needs: Vec<(SymbolId, Vec<PortableNeed>)>,
+    /// The types each call of each of the crate's traits' methods hands the layouts of.
+    pub requirements: Vec<(SymbolId, Vec<PortableNeed>)>,
 }
 
 /// Resolves the items the crate translates.
@@ -126,6 +128,7 @@ pub fn resolve_crate<'tcx>(
         failures,
         absent,
         needs: settled.needs,
+        requirements: settled.requirements,
         krate: Crate {
             name: tcx.crate_name(LOCAL_CRATE).to_string(),
             key: local_crate_key(tcx),

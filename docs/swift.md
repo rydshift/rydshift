@@ -74,14 +74,17 @@ of one (`Rc<dyn T>`, `Rc<RefCell<dyn T>>`) is the runtime's `unsized`, which sha
 of the allocation it was made of and the borrows of its cell (`lang/Unsized.swift`). A const
 parameter is none of Swift's: a type keeps none, and a function of a module or of a type's own
 impl is handed the value of each of its impl's and its own after its witnesses
-(`items/consts.rs`), then the layout of each a sort in it reads (`layouts.rs`, `layout<index>`),
+(`items/consts.rs`), then the layout of each a sort in it reads (`layouts/`, `layout<index>`),
 which a call passes from its const arguments and its site. A layout is a type too
 (`SortLayout.Named`, of the runtime's `TypeLayoutKind`), and a trait impl's witness is generic at
 each one its record is handed, which a proof's site gives, and at the drop glue of each type
 parameter whose values it may drop (`DropGlue`, `drops/glues.rs`), as a protocol's requirement
 takes no more than its own, and at a type of each const parameter of its impl (`ConstValue`,
 a caseless enum of the module per constant a proof names, `items/consts.rs`); a destructor's is
-refused. A trait method's own type parameters whose values it may drop are handed their drops
+refused. What a trait method's own type parameters build that an impl's method or its default
+sorts by, each call of the method hands after the witnesses of its bounds, by requirement,
+member and default alike (`Required<index>`, `layouts/required.rs`), and a direct call of the
+member hands it from its site after what the function itself needs. A trait method's own type parameters whose values it may drop are handed their drops
 after its witnesses, by requirement, impl and default alike (`generics/methods.rs`), generic code
 asks an `Ord` it is handed for its `maxDropping`, `minDropping` and `clampDropping`, handed the
 glue of what they drop, as an iterator's `max` and `min` of items with glue do, a bound by

@@ -23,6 +23,10 @@ pub enum ArgumentLayout {
     Known(TypeLayout),
     /// One of the layouts the item was handed, by its position among what the item needs.
     Need(usize),
+    /// One of the layouts a call of a trait's method hands the member of a record that meets it,
+    /// by its position among what the method requires (`Layouts::requirements`): one built from
+    /// the method's own type parameters, which only the call knows.
+    Requirement(usize),
     /// A layout nothing can hand on: only a hash map reads one there, to grow, and it grows as
     /// for entries of four bytes or more.
     Unknown,
@@ -49,6 +53,11 @@ pub struct Layouts {
     /// the impl's methods, or a method its trait provides.
     #[serde(with = "pairs")]
     pub members: BTreeMap<(SymbolId, SymbolId), usize>,
+    /// The layouts each call of a trait's method hands it, by the method: those of the types
+    /// built from the method's own type parameters that its default or a local impl's method
+    /// needs, whether each must be handed.
+    #[serde(with = "pairs")]
+    pub requirements: BTreeMap<SymbolId, Vec<bool>>,
 }
 
 impl Layouts {
@@ -59,6 +68,11 @@ impl Layouts {
 
     pub fn site(&self, index: usize) -> Option<&[ArgumentLayout]> {
         self.sites.get(index).map(Vec::as_slice)
+    }
+
+    /// The layouts each call of the trait method `method` hands it: whether each must be.
+    pub fn requirement(&self, method: SymbolId) -> &[bool] {
+        self.requirements.get(&method).map_or(&[], Vec::as_slice)
     }
 
     /// The site of what the record of `implementation` hands `function`.

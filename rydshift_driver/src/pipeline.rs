@@ -205,6 +205,7 @@ impl<'tcx> Selected<'tcx> {
             failures: resolution.failures,
             absent: resolution.absent,
             needs: resolution.needs,
+            requirements: resolution.requirements,
         }
     }
 }
@@ -223,6 +224,8 @@ pub struct Resolved<'tcx> {
     absent: Vec<ItemPath>,
     /// The types each function and impl needs the layouts of, for the crates that call them.
     needs: Vec<(SymbolId, Vec<PortableNeed>)>,
+    /// The types each call of each of its traits' methods hands the layouts of.
+    requirements: Vec<(SymbolId, Vec<PortableNeed>)>,
 }
 
 impl Resolved<'_> {
@@ -257,6 +260,7 @@ impl Resolved<'_> {
             island: self.island.as_ref(),
             layouts: &self.krate.layouts,
             needs: &self.needs,
+            requirements: &self.requirements,
         }
     }
 

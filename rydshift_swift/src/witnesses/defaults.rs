@@ -229,7 +229,7 @@ impl SwiftCodegen<'_> {
             Some(ArgumentLayout::Known(layout)) if layout.size <= 1 => "UpToOne",
             Some(ArgumentLayout::Known(layout)) if layout.size <= 3 => "UpToThree",
             Some(ArgumentLayout::Known(_) | ArgumentLayout::Unknown) => "Wider",
-            Some(ArgumentLayout::Need(_)) => {
+            Some(ArgumentLayout::Need(_) | ArgumentLayout::Requirement(_)) => {
                 return self.unsupported(
                     Some(span),
                     "a hash map made in generic code, which is handed the size of its entries",

@@ -246,6 +246,11 @@ impl<'ir> Lowering<'ir, '_> {
             &own.proofs,
             span,
         )?);
+        arguments.extend(self.module.handed_layouts(
+            own.layouts,
+            &self.module.required_layouts(method),
+            span,
+        )?);
         // The trait's type arguments come first, then the method's own.
         let held = type_params(&trait_item.generics).count();
         arguments.extend(self.module.method_drop_glues(

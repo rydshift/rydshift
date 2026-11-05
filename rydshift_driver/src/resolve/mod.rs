@@ -95,6 +95,11 @@ pub struct Resolver<'tcx> {
     linked_needs: FxHashMap<SymbolId, Vec<PortableNeed>>,
     /// Those rebuilt here, or what of them cannot be.
     rebuilt_needs: RefCell<FxHashMap<DefId, Result<Vec<LayoutNeed<'tcx>>, String>>>,
+    /// The types each call of a linked crate's trait method hands the layouts of, as its crate
+    /// wrote them.
+    linked_requirements: FxHashMap<SymbolId, Vec<PortableNeed>>,
+    /// Those rebuilt here, or what of them cannot be.
+    rebuilt_requirements: RefCell<FxHashMap<DefId, Result<Vec<LayoutNeed<'tcx>>, String>>>,
     /// The platforms whose bindings the back end reaches and the needs it expresses, which
     /// selection says.
     reach: host::Reach,
@@ -334,11 +339,13 @@ pub fn declare_crate(
     let mut linked_failures = BTreeMap::new();
     let mut linked_failure_list = Vec::new();
     let mut linked_needs = FxHashMap::default();
+    let mut linked_requirements = FxHashMap::default();
     for library in linked {
         let parts = library.into_linked();
         symbols.link(parts.linked.key, parts.symbols);
         keys.extend(parts.keys);
         linked_needs.extend(parts.needs);
+        linked_requirements.extend(parts.requirements);
         linked_crates.push(parts.linked);
         for failure in parts.failures {
             let index = linked_failure_list.len();
@@ -381,6 +388,8 @@ pub fn declare_crate(
         layout_demands: RefCell::default(),
         linked_needs,
         rebuilt_needs: RefCell::default(),
+        linked_requirements,
+        rebuilt_requirements: RefCell::default(),
         host_items: RefCell::default(),
         translation,
         attribute_settings: RefCell::default(),

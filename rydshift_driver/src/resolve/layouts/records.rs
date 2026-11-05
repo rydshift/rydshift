@@ -109,11 +109,13 @@ impl<'tcx> Resolver<'tcx> {
     }
 
     /// The site of what each member of a record hands its function: a layout the record holds
-    /// or knows, and none for a need no call through the trait can hand.
+    /// or knows, one the call of the trait's method hands for what its own type parameters
+    /// build, and none for a need nothing can hand.
     pub(super) fn member_sites(
         &self,
         record: &Record<'tcx>,
         needs: &Needs<'tcx>,
+        requirements: &Needs<'tcx>,
         layouts: &mut Layouts,
     ) {
         let Some(implementation) = self.symbol_of(record.implementation) else {
@@ -136,7 +138,9 @@ impl<'tcx> Resolver<'tcx> {
                     Some(held) => self
                         .handed(record.implementation, held.ty, needs, span)
                         .unwrap_or(ArgumentLayout::Unknown),
-                    None => ArgumentLayout::Unknown,
+                    None => self
+                        .required_position(member.function, need, requirements)
+                        .map_or(ArgumentLayout::Unknown, ArgumentLayout::Requirement),
                 })
                 .collect();
             layouts
@@ -146,10 +150,31 @@ impl<'tcx> Resolver<'tcx> {
         }
     }
 
+    /// The position of `need`, one of `function`'s built from its own type parameters, among
+    /// what each call of the trait's method it meets hands it.
+    fn required_position(
+        &self,
+        function: DefId,
+        need: LayoutNeed<'tcx>,
+        requirements: &Needs<'tcx>,
+    ) -> Option<usize> {
+        let (method, required) = self.requirement_of(function, need)?;
+        self.requirements_of(method, requirements)
+            .ok()?
+            .iter()
+            .position(|known| known.ty == required.ty)
+    }
+
     /// Reports the functions that need what nothing hands them, where it decides what they do:
-    /// a method of a trait's impl whose needs are built from its own type parameters, and a
-    /// destructor, which drop glue calls.
-    pub(super) fn reject_unhanded(&self, records: &[Record<'tcx>], needs: &Needs<'tcx>) {
+    /// a method of a trait's impl whose needs are built from its impl's parameters and its own
+    /// both, or from its own where its trait's crate requires them of no call, and a destructor,
+    /// which drop glue calls.
+    pub(super) fn reject_unhanded(
+        &self,
+        records: &[Record<'tcx>],
+        needs: &Needs<'tcx>,
+        requirements: &Needs<'tcx>,
+    ) {
         let tcx = self.tcx;
         let destructor = tcx.lang_items().drop_trait();
         for record in records {
@@ -166,15 +191,18 @@ impl<'tcx> Resolver<'tcx> {
                         tcx.def_span(member.function),
                         "rydshift: a destructor that sorts values of types built from its type's parameters is not generated: drop glue hands it no layouts",
                     );
-                } else if let Some(own) = needed
-                    .iter()
-                    .find(|need| need.hard && !below(need.ty, parent))
-                {
+                } else if let Some(own) = needed.iter().find(|need| {
+                    need.hard
+                        && !below(need.ty, parent)
+                        && self
+                            .required_position(member.function, **need, requirements)
+                            .is_none()
+                }) {
                     self.error_in(
                         member.function,
                         tcx.def_span(member.function),
                         format!(
-                            "rydshift: this method sorts values of `{}`, built from its own type parameters, whose layout a call through its trait cannot hand it",
+                            "rydshift: this method sorts values of `{}`, built from its impl's type parameters and its own both, whose layout neither its impl's record nor a call through its trait knows whole",
                             own.ty
                         ),
                     );

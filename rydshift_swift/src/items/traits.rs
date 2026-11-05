@@ -436,6 +436,12 @@ impl<'ir> SwiftCodegen<'ir> {
             });
         }
         params.extend(witnesses.params);
+        // What each call hands the impl that meets the method, for the types its own type
+        // parameters build that it sorts by.
+        let (required_generics, required) =
+            Self::required_params(&self.required_layouts(method.symbol));
+        witnesses.generics.extend(required_generics);
+        params.extend(required);
         for param in dropped {
             params.push(Param {
                 label: None,

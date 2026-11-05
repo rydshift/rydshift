@@ -277,7 +277,8 @@ impl<'ir> Lowering<'ir, '_> {
         )?;
         values.extend(witnesses);
         // A function of a module or of a type's own impl is handed its const arguments and the
-        // layouts it needs; a member of a witness neither.
+        // layouts it needs; a member of a witness, what any call of the trait's method it meets
+        // hands it, which the call's site hands after what the function needs.
         match owner {
             Owner::Module | Owner::Inherent(_) => {
                 values.extend(self.const_arguments(&call.const_arguments, span, out)?);
@@ -287,7 +288,20 @@ impl<'ir> Lowering<'ir, '_> {
                     span,
                 )?);
             }
-            Owner::TraitImpl(_) | Owner::Trait(_) => {}
+            Owner::TraitImpl(implementation) => {
+                let trait_symbol = implementation.trait_ref.as_ref().and_then(|trait_ref| {
+                    match trait_ref.trait_id {
+                        TraitId::User(trait_symbol) => Some(trait_symbol),
+                        TraitId::Std(_) => None,
+                    }
+                });
+                if let Some(trait_symbol) = trait_symbol {
+                    values.extend(self.member_required(trait_symbol, symbol, call, span)?);
+                }
+            }
+            Owner::Trait(trait_item) => {
+                values.extend(self.member_required(trait_item.symbol, symbol, call, span)?);
+            }
         }
         values.extend(drops);
         let mut arguments: Vec<_> = std::mem::take(values)
@@ -394,6 +408,12 @@ impl<'ir> Lowering<'ir, '_> {
             self.module
                 .proof_witnesses(declared.generics.bounds.iter(), own, span)?,
         );
+        // What the method's own type parameters build that the impl meeting it sorts by.
+        values.extend(self.module.handed_layouts(
+            call.layouts,
+            &self.module.required_layouts(method),
+            span,
+        )?);
         // The trait's type arguments come first, then the method's own, whose drops it is handed.
         if let Some(trait_item) = trait_item {
             let held = type_params(&trait_item.generics).count();
@@ -412,6 +432,33 @@ impl<'ir> Lowering<'ir, '_> {
             .call(std::mem::take(values))
             .tried();
         self.finish_passed(passed_arguments, called, output, span, out)
+    }
+
+    /// What a direct call of `function`, which meets a method of the trait `trait_symbol`, hands
+    /// it for what any call of the method hands: what the call's site hands after the layouts
+    /// `function` needs itself.
+    fn member_required(
+        &self,
+        trait_symbol: SymbolId,
+        function: SymbolId,
+        call: &Call,
+        span: SpanId,
+    ) -> Option<Vec<SwiftExpression>> {
+        let required = self.module.met_required(trait_symbol, function);
+        if required.is_empty() {
+            return Some(Vec::new());
+        }
+        let Some(site) = call.layouts else {
+            self.module.error(
+                span,
+                "rydshift: a call of what meets a trait's method without the layouts the method's calls hand",
+            );
+            return None;
+        };
+        let own = self.module.needed_layouts(function).len();
+        let handed = self.module.site_layouts(site, span)?;
+        self.module
+            .handed_from(handed.get(own..).unwrap_or_default(), &required, span)
     }
 
     /// The name the crate gives `symbol`.

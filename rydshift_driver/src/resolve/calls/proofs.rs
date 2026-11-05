@@ -68,6 +68,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 .resolver
                 .own_const_arguments(def_id, generic_args, span),
             proofs: self.own_proofs(def_id, generic_args, span),
+            layouts: Some(self.resolver.layout_site(
+                self.owner,
+                span,
+                DemandKind::Requirement {
+                    method: def_id,
+                    arguments: generic_args,
+                },
+            )),
         }
     }
 

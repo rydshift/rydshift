@@ -62,7 +62,11 @@ impl<'ir> SwiftCodegen<'ir> {
                 };
                 handed
             };
-            let layouts = self.handed_from(handed, &needs, place)?;
+            // What the call hands the member for the method's own type parameters, it hands on.
+            let outer_required = self.required.replace(self.required_layouts(method.symbol));
+            let layouts = self.handed_from(handed, &needs, place);
+            self.required.replace(outer_required);
+            let layouts = layouts?;
             let mut statements = Vec::new();
             let consts = Lowering::new(self, body, default.symbol).const_arguments(
                 &implementation.trait_consts,
@@ -96,11 +100,18 @@ impl<'ir> SwiftCodegen<'ir> {
                     }
                 })
                 .collect();
+            // What the call hands for the method's own type parameters, which come before the
+            // drops, the member hands on to the default as its layouts rather than forwards.
             let dropped = self.method_dropped(trait_item, &method.generics).len();
+            let required = self.required_layouts(method.symbol).len();
             let Some((taken, drops)) = forwarded
                 .len()
                 .checked_sub(dropped)
                 .and_then(|split| forwarded.split_at_checked(split))
+                .and_then(|(taken, drops)| {
+                    let kept = taken.len().checked_sub(required)?;
+                    Some((taken.get(..kept)?, drops))
+                })
             else {
                 self.error(
                     place,

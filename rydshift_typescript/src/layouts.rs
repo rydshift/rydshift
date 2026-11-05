@@ -10,6 +10,7 @@ use super::js::Param as JsParam;
 use super::names::Positional;
 use super::runtime::RuntimeType;
 use super::runtime::vec::SortLayoutField;
+use super::untranslated::Untranslated;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The layout parameters of the function or the record of the impl `symbol`.
@@ -56,7 +57,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         handed
             .iter()
-            .map(|layout| self.layout_value(layout))
+            .map(|layout| self.layout_value(layout, span))
             .collect()
     }
 
@@ -78,11 +79,14 @@ impl<'a> TsCodegen<'_, 'a> {
         self.site_layouts(site, span)
     }
 
-    fn layout_value(&self, layout: &ArgumentLayout) -> JsExpression<'a> {
+    fn layout_value(&self, layout: &ArgumentLayout, span: SpanId) -> JsExpression<'a> {
         match layout {
             ArgumentLayout::Known(known) => self.known_layout(known),
             ArgumentLayout::Need(index) => self.js.ident(&Positional::Layout.name(*index)),
             ArgumentLayout::Unknown => self.js.undefined(),
+            ArgumentLayout::Requirement(_) => {
+                self.reject_untranslated(Untranslated::RequiredLayouts, span)
+            }
         }
     }
 

@@ -38,8 +38,12 @@ hands on: the layout where the type is known, and otherwise a layout its functio
 handed, since a generic item needs the layouts of the types built from its parameters that
 its sites demand and its callers, or whoever builds its impl's record, hand them. A crate that
 calls a linked one rebuilds what it needs from what that crate wrote (`PortableType`). A
-trait's method cannot be handed one built from its own type parameters, nor a destructor any:
-both are errors where a sort reads it. A hash map reads the size of its entries only to grow
+trait's method needs those built from its own type parameters that its default or a local
+impl's method sorts by of each call through the trait (`Layouts::requirements`,
+`resolve/layouts/requirements.rs`), as a generic function needs its callers to hand them, and
+the member that meets it reads them from what the call handed. One built from an impl's
+parameters and the method's own both, which neither the record nor the call knows whole, and
+any a destructor needs are still errors where a sort reads it. A hash map reads the size of its entries only to grow
 as std's does, so where nothing can hand it that need is `Unknown` and the map grows as for
 entries of four bytes or more.
 

@@ -36,6 +36,9 @@ pub(crate) enum Untranslated {
     PeekMut,
     Wrapping,
     Saturating,
+    /// A trait's method that sorts what its own type parameters build, which each call through
+    /// the trait hands the impl that meets it.
+    RequiredLayouts,
 }
 
 impl Untranslated {
@@ -55,6 +58,9 @@ impl Untranslated {
             Self::PeekMut => "`BinaryHeap::peek_mut`",
             Self::Wrapping => "`num::Wrapping`",
             Self::Saturating => "`num::Saturating`",
+            Self::RequiredLayouts => {
+                "a trait's method that sorts what its own type parameters build"
+            }
         }
     }
 

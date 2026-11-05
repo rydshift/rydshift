@@ -104,6 +104,9 @@ impl<'ir> SwiftCodegen<'ir> {
         let outer_layouts = self
             .layouts
             .replace(self.member_layout_scope(function, member));
+        let outer_required = self
+            .required
+            .replace(self.member_required(function, member));
         let outer_glues = self.held_glues.replace(self.member_glues(function, member));
         let outer_consts = self.consts.replace(self.member_consts(member));
         let main_actor = self.context.main_actor.runs_on_main(function.symbol);
@@ -115,6 +118,7 @@ impl<'ir> SwiftCodegen<'ir> {
         self.dropping.replace(dropping);
         self.projected.replace(outer_projected);
         self.layouts.replace(outer_layouts);
+        self.required.replace(outer_required);
         self.held_glues.replace(outer_glues);
         self.consts.replace(outer_consts);
         // A member of a witness runs where the witness conforms, which says so for all of them.
@@ -320,6 +324,11 @@ impl<'ir> SwiftCodegen<'ir> {
             });
         }
         swift_params.extend(witnesses.params);
+        // What each call of the trait's method hands the member that meets it, after the
+        // witnesses as the requirement takes it.
+        let (required_generics, required) = Self::required_params(&self.required.borrow());
+        witnesses.generics.extend(required_generics);
+        swift_params.extend(required);
         swift_params.extend(consts);
         swift_params.extend(layouts);
         for (param, name) in self.dropping.borrow().iter() {

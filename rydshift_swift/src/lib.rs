@@ -192,6 +192,9 @@ pub(crate) struct SwiftCodegen<'ir> {
     pub(crate) drop_glues: RefCell<Vec<(rydshift_ir::types::Type, Declaration)>>,
     /// What the layouts the code being generated hands on are read in (`layouts.rs`).
     pub(crate) layouts: RefCell<layouts::LayoutScope>,
+    /// The layouts a call of the trait method being met hands the member or the default that
+    /// meets it, whether each must be: what the method's own type parameters build.
+    pub(crate) required: RefCell<Vec<bool>>,
     /// The names of types the module's witnesses format, each a type of its own
     /// (`witnesses/names.rs`).
     pub(crate) type_names: RefCell<Vec<String>>,
@@ -219,6 +222,7 @@ impl<'ir> SwiftCodegen<'ir> {
             held_glues: RefCell::new(Vec::new()),
             drop_glues: RefCell::new(Vec::new()),
             layouts: RefCell::new(layouts::LayoutScope::None),
+            required: RefCell::new(Vec::new()),
             type_names: RefCell::new(Vec::new()),
             imports: RefCell::new(BTreeSet::new()),
             machines: RefCell::new(Vec::new()),

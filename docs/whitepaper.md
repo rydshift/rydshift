@@ -437,8 +437,9 @@ one that keeps exact parity.
   layout of the element type, which the compiler gives each call. Generic code is handed the
   layouts of the types built from its parameters that it sorts by whoever calls it, or builds
   the record of its impl, as it is handed dictionaries; a method of a trait that sorts values
-  built from its own type parameters, and a destructor that sorts any, are rejected, since
-  nothing that calls them knows those types. An iterator gives the size hint Rust's does, which is what a
+  built from its own type parameters is handed them by each call through the trait, which
+  knows those parameters, and a destructor that sorts any is rejected, since drop glue knows
+  nothing to hand it. An iterator gives the size hint Rust's does, which is what a
   collection reserves by, also through the record generic code is handed. A
   standard iterator is typed as the runtime's class for its Rust type, and its
   clone is a function of the runtime's for that class, which the compiler hands

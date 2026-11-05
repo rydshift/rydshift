@@ -1,9 +1,10 @@
 //! The layouts generic code is handed (`rydshift_ir::layout`). A function is handed each layout it
 //! needs after its const parameters: one that must be there as a type parameter `Layout<index>`,
 //! of the runtime's `TypeLayoutKind`, and its metatype, and one that may be missing as an optional
-//! `SortLayout`. A witness, whose members a protocol's requirements hand nothing more, is generic
-//! at each layout its impl's record must be handed, which the proof that selects it hands on, and
-//! a member reads the layouts its record hands it from those (`LayoutScope`).
+//! `SortLayout`. A witness is generic at each layout its impl's record must be handed, which the
+//! proof that selects it hands on, and a member reads the layouts its record hands it from those
+//! (`LayoutScope`), and those its trait's method's own type parameters build from what each call
+//! of the method hands it (`required.rs`).
 
 use rydshift_ir::layout::{ArgumentLayout, LayoutSite, TypeLayout};
 use rydshift_ir::symbol::{SpanId, SymbolId};
@@ -11,7 +12,12 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
-use crate::swift::{Argument, Expression, Generic, Literal, Param, Type};
+use crate::swift::{Expression, Generic, Literal, Param, Type};
+use known::{known_layout, sort_layout_kind};
+use required::{required_kind_parameter, required_parameter};
+
+mod known;
+mod required;
 
 /// What refuses a layout a site hands on where nothing hands it to the code the site is in.
 const UNHANDED: &str = "a sort in generic code, which is handed the layout it sorts by";
@@ -84,53 +90,11 @@ enum Held {
     Kind(usize),
     /// The optional parameter `layout<index>` of the function.
     Optional(usize),
-}
-
-/// The runtime's `SortLayout` of `layout`.
-fn known_layout(layout: &TypeLayout) -> Expression {
-    let flag = |value: bool| Expression::Literal(Literal::Bool(value));
-    Runtime::SortLayout.value().call_with(vec![
-        Argument {
-            label: Some("size".to_owned()),
-            value: Expression::Typed {
-                literal: Literal::Integer {
-                    magnitude: u128::from(layout.size),
-                    negative: false,
-                },
-                ty: Type::named("Swift", &["Int"]),
-            },
-        },
-        Argument {
-            label: Some("copy".to_owned()),
-            value: flag(layout.copy),
-        },
-        Argument {
-            label: Some("freeze".to_owned()),
-            value: flag(layout.freeze),
-        },
-    ])
-}
-
-/// The runtime's type of what Rust's sorts read of `layout`: its size, written bit by bit from
-/// the highest, and whether it is `Copy` and `Freeze`.
-fn sort_layout_kind(layout: &TypeLayout) -> Type {
-    let kind = |name: &str, arguments: Vec<Type>| {
-        Runtime::SortLayout.ty(Vec::new()).member(name, arguments)
-    };
-    let flag = |set: bool| kind(if set { "Yes" } else { "No" }, Vec::new());
-    let size = (0..u64::BITS)
-        .rev()
-        .filter_map(|shift| layout.size.checked_shr(shift))
-        .skip_while(|rest| *rest == 0)
-        .fold(kind("Zero", Vec::new()), |half, rest| {
-            let bit = if rest & 1 == 1 {
-                "TwicePlusOne"
-            } else {
-                "Twice"
-            };
-            kind(bit, vec![half])
-        });
-    kind("Of", vec![size, flag(layout.copy), flag(layout.freeze)])
+    /// The type parameter `Required<index>` of the member or the default that meets a trait's
+    /// method, which each call of the method hands.
+    Required(usize),
+    /// The optional parameter `required<index>` of the same.
+    RequiredOptional(usize),
 }
 
 impl Lowering<'_, '_> {
@@ -346,7 +310,11 @@ impl<'ir> SwiftCodegen<'ir> {
     }
 
     /// What the site `site` hands on.
-    fn site_layouts(&self, site: LayoutSite, span: SpanId) -> Option<&'ir [ArgumentLayout]> {
+    pub(crate) fn site_layouts(
+        &self,
+        site: LayoutSite,
+        span: SpanId,
+    ) -> Option<&'ir [ArgumentLayout]> {
         let handed = self
             .context
             .krate
@@ -379,6 +347,25 @@ impl<'ir> SwiftCodegen<'ir> {
         let index = match layout {
             ArgumentLayout::Known(known) => return Some(Held::Known(known.clone())),
             ArgumentLayout::Unknown => return Some(Held::Unknown),
+            ArgumentLayout::Requirement(position) => {
+                return match self
+                    .required
+                    .borrow()
+                    .get(*position)
+                    .copied()
+                    .map(Wanted::from)
+                {
+                    Some(Wanted::Always) => Some(Held::Required(*position)),
+                    Some(Wanted::Possibly) => Some(Held::RequiredOptional(*position)),
+                    None => {
+                        self.error(
+                            span,
+                            "rydshift: a layout a call of a trait's method hands, read where nothing meets the method",
+                        );
+                        None
+                    }
+                };
+            }
             ArgumentLayout::Need(index) => *index,
         };
         let scope = self.layouts.borrow().clone();
@@ -427,6 +414,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 ],
             )),
             Held::Kind(index) => Some(layout_kind_parameter(index)),
+            Held::Required(index) => Some(required_kind_parameter(index)),
             Held::Unknown => {
                 self.error(
                     span,
@@ -434,7 +422,9 @@ impl<'ir> SwiftCodegen<'ir> {
                 );
                 None
             }
-            Held::Optional(_) => self.unsupported(Some(span), MAY_MISS_KIND),
+            Held::Optional(_) | Held::RequiredOptional(_) => {
+                self.unsupported(Some(span), MAY_MISS_KIND)
+            }
         }
     }
 
@@ -451,12 +441,18 @@ impl<'ir> SwiftCodegen<'ir> {
             Held::Kind(index) => {
                 Some(Expression::TypeName(layout_kind_parameter(index)).member("layout"))
             }
-            Held::Unknown | Held::Optional(_) if wanted == Wanted::Always => {
+            Held::Required(index) => {
+                Some(Expression::TypeName(required_kind_parameter(index)).member("layout"))
+            }
+            Held::Unknown | Held::Optional(_) | Held::RequiredOptional(_)
+                if wanted == Wanted::Always =>
+            {
                 self.error(span, may_miss);
                 None
             }
             Held::Unknown => Some(Expression::Literal(Literal::Nil)),
             Held::Optional(index) => Some(Expression::Name(layout_parameter(index))),
+            Held::RequiredOptional(index) => Some(Expression::Name(required_parameter(index))),
         }
     }
 }

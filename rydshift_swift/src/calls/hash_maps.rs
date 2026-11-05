@@ -330,10 +330,12 @@ impl<'ir> Lowering<'ir, '_> {
                 ty: SwiftType::named("Swift", &["Int"]),
             }),
             Some(ArgumentLayout::Unknown) => Some(SwiftExpression::Literal(Literal::Nil)),
-            Some(ArgumentLayout::Need(_)) => self.module.unsupported(
-                Some(span),
-                "a hash map made in generic code, which is handed the size of its entries",
-            ),
+            Some(ArgumentLayout::Need(_) | ArgumentLayout::Requirement(_)) => {
+                self.module.unsupported(
+                    Some(span),
+                    "a hash map made in generic code, which is handed the size of its entries",
+                )
+            }
             None => {
                 self.module.error(span, missing);
                 None

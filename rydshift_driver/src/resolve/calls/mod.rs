@@ -128,12 +128,16 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     type_arguments: selected_args.types().map(|ty| self.ty(ty, span)).collect(),
                     const_arguments: self.resolver.const_arguments(selected_args, span),
                     proofs: self.call_proofs(target, selected_args, span),
+                    // What the impl's method or the default needs, then what any call of the
+                    // trait's method hands the member that meets it.
                     layouts: Some(self.resolver.layout_site(
                         self.owner,
                         span,
-                        DemandKind::Function {
+                        DemandKind::Member {
                             callee: target,
                             arguments: selected_args,
+                            method: def_id,
+                            method_arguments: generic_args,
                         },
                     )),
                     caller: None,
@@ -165,7 +169,16 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     ))
                     .chain(self.own_proofs(def_id, generic_args, span))
                     .collect(),
-                    layouts: None,
+                    // What the method's own type parameters build, which the impl that meets it
+                    // may sort by.
+                    layouts: Some(self.resolver.layout_site(
+                        self.owner,
+                        span,
+                        DemandKind::Requirement {
+                            method: def_id,
+                            arguments: generic_args,
+                        },
+                    )),
                     caller: None,
                     site: None,
                 },

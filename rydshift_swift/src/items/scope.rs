@@ -1,9 +1,10 @@
 //! What a function is handed while it is generated, by what it is a member of: the glue of
 //! each type parameter whose values it drops, the glue of what its bounds give, the layouts its
-//! sorts read, the glue its witness holds, and the constants its witness is generic at.
+//! sorts read and those a call of the trait's method it meets hands it, the glue its witness
+//! holds, and the constants its witness is generic at.
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParamId, Generics};
+use rydshift_ir::generics::{GenericParamId, GenericParamKind, Generics};
 use rydshift_ir::item::Function;
 use rydshift_ir::std_item::StdTrait;
 
@@ -134,6 +135,38 @@ impl<'ir> SwiftCodegen<'ir> {
                     .to_vec(),
                 witness: self.witness_needs(implementation),
             },
+        }
+    }
+
+    /// The layouts each call of the trait's method that `function` meets hands it: a member of a
+    /// witness of a trait of the crate's, and a default that meets the requirement itself, handed
+    /// neither layouts nor constants of its own (`defaults.rs` meets it for one that is). None for
+    /// any other function.
+    pub(super) fn member_required(
+        &self,
+        function: &'ir Function,
+        member: Member<'ir>,
+    ) -> Vec<bool> {
+        match member {
+            Member::TraitImpl {
+                trait_id: TraitId::User(trait_symbol),
+                ..
+            } => self.met_required(trait_symbol, function.symbol),
+            Member::TraitDefault(trait_item)
+                if self.needed_layouts(function.symbol).is_empty()
+                    && !trait_item
+                        .generics
+                        .params
+                        .iter()
+                        .any(|param| matches!(param.kind, GenericParamKind::Const(_))) =>
+            {
+                self.met_required(trait_item.symbol, function.symbol)
+            }
+            Member::TraitImpl { .. }
+            | Member::TraitDefault(_)
+            | Member::Module
+            | Member::Inherent(_)
+            | Member::Platform(_) => Vec::new(),
         }
     }
 

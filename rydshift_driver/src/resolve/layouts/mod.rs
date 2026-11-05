@@ -6,6 +6,7 @@
 
 mod portable;
 mod records;
+mod requirements;
 
 use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def_id::DefId;
@@ -36,6 +37,21 @@ pub(in crate::resolve) enum DemandKind<'tcx> {
     Impl {
         implementation: DefId,
         arguments: GenericArgsRef<'tcx>,
+    },
+    /// A call of a crate's trait method through its trait, at these arguments: whatever impl
+    /// meets it is handed what its own type parameters build.
+    Requirement {
+        method: DefId,
+        arguments: GenericArgsRef<'tcx>,
+    },
+    /// A call of the trait method `method`, at `method_arguments`, that selects the function
+    /// `callee` meets it with, at `arguments`: what the callee needs, then what the method
+    /// requires of any call, which the member that meets it takes.
+    Member {
+        callee: DefId,
+        arguments: GenericArgsRef<'tcx>,
+        method: DefId,
+        method_arguments: GenericArgsRef<'tcx>,
     },
 }
 
@@ -68,6 +84,8 @@ pub(super) struct LayoutDemands<'tcx> {
 pub(super) struct Settled {
     pub layouts: Layouts,
     pub needs: Vec<(SymbolId, Vec<PortableNeed>)>,
+    /// The types each call of each of its traits' methods hands the layouts of.
+    pub requirements: Vec<(SymbolId, Vec<PortableNeed>)>,
 }
 
 type Needs<'tcx> = FxHashMap<DefId, Vec<LayoutNeed<'tcx>>>;
@@ -113,11 +131,13 @@ impl<'tcx> Resolver<'tcx> {
         let demands = std::mem::take(&mut self.layout_demands.borrow_mut().demands);
         let records = self.records();
         let mut needs: Needs<'tcx> = FxHashMap::default();
+        let mut requirements: Needs<'tcx>;
         let mut overgrown: Vec<DefId> = Vec::new();
         loop {
             let mut changed = false;
+            requirements = self.settled_requirements(&needs);
             for demand in &demands {
-                let Ok(demanded) = self.demanded(demand, &needs) else {
+                let Ok(demanded) = self.demanded(demand, &needs, &requirements) else {
                     continue;
                 };
                 for need in demanded {
@@ -150,7 +170,7 @@ impl<'tcx> Resolver<'tcx> {
                 layouts.sites.push(Vec::new());
                 continue;
             }
-            let handed = match self.demanded(demand, &needs) {
+            let handed = match self.demanded(demand, &needs, &requirements) {
                 Ok(demanded) => demanded
                     .into_iter()
                     .filter_map(|need| self.handed(demand.owner, need.ty, &needs, demand.span))
@@ -169,9 +189,9 @@ impl<'tcx> Resolver<'tcx> {
             layouts.sites.push(handed);
         }
         for record in &records {
-            self.member_sites(record, &needs, &mut layouts);
+            self.member_sites(record, &needs, &requirements, &mut layouts);
         }
-        self.reject_unhanded(&records, &needs);
+        self.reject_unhanded(&records, &needs, &requirements);
         let mut portable = Vec::new();
         for (owner, types) in &needs {
             if types.is_empty() {
@@ -195,9 +215,30 @@ impl<'tcx> Resolver<'tcx> {
             ));
         }
         portable.sort_by_key(|(symbol, _)| *symbol);
+        let mut required = Vec::new();
+        for (method, types) in &requirements {
+            let Some(symbol) = self.symbol_of(*method) else {
+                continue;
+            };
+            layouts
+                .requirements
+                .insert(symbol, types.iter().map(|need| need.hard).collect());
+            required.push((
+                symbol,
+                types
+                    .iter()
+                    .map(|need| PortableNeed {
+                        ty: portable::portable(self.tcx, need.ty),
+                        hard: need.hard,
+                    })
+                    .collect(),
+            ));
+        }
+        required.sort_by_key(|(symbol, _)| *symbol);
         Settled {
             layouts,
             needs: portable,
+            requirements: required,
         }
     }
 
@@ -207,26 +248,54 @@ impl<'tcx> Resolver<'tcx> {
         &self,
         demand: &Demand<'tcx>,
         needs: &Needs<'tcx>,
+        requirements: &Needs<'tcx>,
     ) -> Result<Vec<LayoutNeed<'tcx>>, String> {
-        let (needed, arguments) = match &demand.kind {
-            DemandKind::Standard(types) => {
-                return Ok(types
-                    .iter()
-                    .map(|ty| LayoutNeed {
-                        ty: self.settled_type(demand.owner, *ty),
-                        hard: demand.hard,
-                    })
-                    .collect());
-            }
+        Ok(match &demand.kind {
+            DemandKind::Standard(types) => types
+                .iter()
+                .map(|ty| LayoutNeed {
+                    ty: self.settled_type(demand.owner, *ty),
+                    hard: demand.hard,
+                })
+                .collect(),
             DemandKind::Function { callee, arguments } => {
-                (self.needs_of(*callee, needs)?, *arguments)
+                self.instantiated(demand, self.needs_of(*callee, needs)?, arguments)
             }
             DemandKind::Impl {
                 implementation,
                 arguments,
-            } => (self.needs_of(*implementation, needs)?, *arguments),
-        };
-        Ok(needed
+            } => self.instantiated(demand, self.needs_of(*implementation, needs)?, arguments),
+            DemandKind::Requirement { method, arguments } => self.instantiated(
+                demand,
+                self.requirements_of(*method, requirements)?,
+                arguments,
+            ),
+            DemandKind::Member {
+                callee,
+                arguments,
+                method,
+                method_arguments,
+            } => {
+                let mut demanded =
+                    self.instantiated(demand, self.needs_of(*callee, needs)?, arguments);
+                demanded.extend(self.instantiated(
+                    demand,
+                    self.requirements_of(*method, requirements)?,
+                    method_arguments,
+                ));
+                demanded
+            }
+        })
+    }
+
+    /// `needed`, in the generics of an item, at `arguments`, in the generics of `demand`'s owner.
+    fn instantiated(
+        &self,
+        demand: &Demand<'tcx>,
+        needed: Vec<LayoutNeed<'tcx>>,
+        arguments: GenericArgsRef<'tcx>,
+    ) -> Vec<LayoutNeed<'tcx>> {
+        needed
             .into_iter()
             .map(|need| {
                 let instantiated = EarlyBinder::bind(self.tcx, need.ty)
@@ -237,7 +306,7 @@ impl<'tcx> Resolver<'tcx> {
                     hard: need.hard,
                 }
             })
-            .collect())
+            .collect()
     }
 
     /// `ty` normalized in the generics of `owner`, its lifetimes erased, so that two sites that
@@ -365,18 +434,28 @@ fn add_need<'tcx>(
 
 /// Whether every parameter `ty` is built from is one of the first `count` of its item's.
 fn below(ty: Ty<'_>, count: usize) -> bool {
-    ty.walk().all(|part| {
+    parameter_indexes(ty).all(|index| index < count)
+}
+
+/// Whether any parameter `ty` is built from is one of the first `count` of its item's.
+fn mentions_below(ty: Ty<'_>, count: usize) -> bool {
+    parameter_indexes(ty).any(|index| index < count)
+}
+
+/// The index of each parameter `ty` is built from, among its item's, as it meets them.
+fn parameter_indexes(ty: Ty<'_>) -> impl Iterator<Item = usize> {
+    ty.walk().filter_map(|part| {
         let index = match part.kind() {
             GenericArgKind::Type(ty) => match ty.kind() {
                 rustc_middle::ty::TyKind::Param(parameter) => parameter.index,
-                _ => return true,
+                _ => return None,
             },
             GenericArgKind::Const(constant) => match constant.kind() {
                 rustc_middle::ty::ConstKind::Param(parameter) => parameter.index,
-                _ => return true,
+                _ => return None,
             },
-            GenericArgKind::Lifetime(_) => return true,
+            GenericArgKind::Lifetime(_) => return None,
         };
-        usize::try_from(index).is_ok_and(|index| index < count)
+        usize::try_from(index).ok()
     })
 }

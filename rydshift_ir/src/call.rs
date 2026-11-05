@@ -34,6 +34,9 @@ pub struct MethodArguments {
     pub const_arguments: Vec<ConstArgument>,
     /// The proof of each bound the method declares.
     pub proofs: Vec<Proof>,
+    /// What the method's own type parameters build that the impl meeting it may sort by
+    /// (`Layouts::requirements`).
+    pub layouts: Option<crate::layout::LayoutSite>,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]

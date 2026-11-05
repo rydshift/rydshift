@@ -163,6 +163,9 @@ pub struct Library {
     pub layouts: Layouts,
     /// The types each of its functions and impls needs the layouts of, in its own generics.
     pub needs: Vec<(SymbolId, Vec<PortableNeed>)>,
+    /// The types each call of each of its traits' methods hands the layouts of, in the method's
+    /// generics.
+    pub requirements: Vec<(SymbolId, Vec<PortableNeed>)>,
 }
 
 impl Library {
@@ -181,6 +184,7 @@ impl Library {
             keys: self.keys,
             failures: self.failures,
             needs: self.needs,
+            requirements: self.requirements,
         }
     }
 }
@@ -192,6 +196,7 @@ pub struct LinkedParts {
     pub keys: Vec<(ItemKey, SymbolId)>,
     pub failures: Vec<Failure>,
     pub needs: Vec<(SymbolId, Vec<PortableNeed>)>,
+    pub requirements: Vec<(SymbolId, Vec<PortableNeed>)>,
 }
 
 /// `Library`, written from the session that holds the crate's IR.
@@ -216,6 +221,7 @@ pub struct LibraryRef<'ir> {
     pub island: Option<&'ir IslandBuild>,
     pub layouts: &'ir Layouts,
     pub needs: &'ir [(SymbolId, Vec<PortableNeed>)],
+    pub requirements: &'ir [(SymbolId, Vec<PortableNeed>)],
 }
 
 /// The file the crate `key` is kept in: two crates of one name, of two versions, never share

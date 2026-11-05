@@ -1,16 +1,18 @@
 // How Rust sorts depends on the layout of what it sorts. Generic code is handed the layouts it
-// needs by whoever calls it, or builds the record of its impl; a call through a trait cannot
-// hand a method the layout of a type built from the method's own parameters, drop glue hands a
-// destructor none, and a function that calls itself at ever larger types needs ever more.
+// needs by whoever calls it, or builds the record of its impl, and a trait's method those its own
+// parameters build by each call through the trait; neither knows a type built from an impl's
+// parameters and the method's own both, drop glue hands a destructor none, and a function that
+// calls itself at ever larger types needs ever more.
 
 pub trait Arrange {
-    fn arrange_with<U: Ord>(&mut self, extra: &mut [U]);
+    fn arrange_with<U: Ord + Copy>(&mut self, extra: &[U]);
 }
 
-impl Arrange for u32 {
-    fn arrange_with<U: Ord>(&mut self, extra: &mut [U]) {
-        //~^ ERROR rydshift: this method sorts values of `U`, built from its own type parameters, whose layout a call through its trait cannot hand it
-        extra.sort();
+impl<T: Ord + Copy> Arrange for Vec<T> {
+    fn arrange_with<U: Ord + Copy>(&mut self, extra: &[U]) {
+        //~^ ERROR rydshift: this method sorts values of `(T, U)`, built from its impl's type parameters and its own both, whose layout neither its impl's record nor a call through its trait knows whole
+        let mut pairs: Vec<(T, U)> = self.iter().copied().zip(extra.iter().copied()).collect();
+        pairs.sort();
     }
 }
 
