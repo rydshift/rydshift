@@ -379,6 +379,8 @@ impl SwiftCodegen<'_> {
             Type::Std(std_type, arguments) if let Some(runtime) = threaded(*std_type) => {
                 runtime.ty(self.swift_types(arguments.get(..1).unwrap_or_default(), span)?)
             }
+            // A projection a type's declaration or inherent impl holds is its parameter.
+            Type::Projection { .. } if let Some(held) = self.held_projection(ty) => held,
             // What the runtime's future gives is known where the future is.
             Type::Projection {
                 trait_ref,

@@ -31,13 +31,14 @@ mod types;
 
 use std::cell::{Cell, Ref, RefCell};
 use std::collections::{BTreeMap, BTreeSet};
+use std::rc::Rc;
 
 use deferred::{Deferred, Errors};
 use layouts::{LayoutDemands, LayoutNeed};
 use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{CRATE_DEF_ID, DefId, LOCAL_CRATE, LocalDefId};
-use rustc_middle::ty::{TyCtxt, TypingEnv};
+use rustc_middle::ty::{Ty, TyCtxt, TypingEnv};
 use rustc_span::{ErrorGuaranteed, Span};
 use rydshift_ir::adt::Representation;
 use rydshift_ir::crossing::{IntegerSites, StdCallee};
@@ -112,6 +113,13 @@ pub struct Resolver<'tcx> {
     /// Where each standard function called so far has integers of its own that the program
     /// holds otherwise than the runtime.
     integer_sites: RefCell<FxHashMap<StdCallee, IntegerSites>>,
+    /// The projections each type's fields name (`types/projected.rs`).
+    adt_projections: RefCell<FxHashMap<DefId, Rc<[Ty<'tcx>]>>>,
+    /// The projections met while a type's fields are searched for theirs.
+    recorded_projections: RefCell<Option<Vec<Ty<'tcx>>>>,
+    /// Whether what cannot be translated goes unreported, while a type's fields are searched
+    /// for their projections: resolving the type reports it.
+    quiet: Cell<bool>,
 }
 
 /// Restores the item that was being resolved before the one it was made for.
@@ -135,7 +143,6 @@ impl<'tcx> Resolver<'tcx> {
         }
     }
 
-    /// The typing environment of the item being resolved.
     /// The id of an or-pattern, which no other of the crate has.
     pub fn alternatives_id(&self) -> AlternativesId {
         let id = self.alternatives.get();
@@ -143,6 +150,7 @@ impl<'tcx> Resolver<'tcx> {
         AlternativesId(id)
     }
 
+    /// The typing environment of the item being resolved.
     pub fn typing_env(&self) -> TypingEnv<'tcx> {
         match self.owner.get() {
             Some(owner) => TypingEnv::post_analysis(self.tcx, owner),
@@ -395,6 +403,9 @@ pub fn declare_crate(
         translation,
         attribute_settings: RefCell::default(),
         integer_sites: RefCell::default(),
+        adt_projections: RefCell::default(),
+        recorded_projections: RefCell::default(),
+        quiet: Cell::new(false),
     };
     for module in &module_defs {
         resolver.current.set(resolver.module_of(*module));

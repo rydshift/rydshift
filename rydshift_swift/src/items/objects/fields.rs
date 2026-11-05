@@ -20,7 +20,7 @@ use crate::body::references::mut_ref;
 use crate::items::field_name;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
-use crate::types::{changed_in_place, substituted};
+use crate::types::changed_in_place;
 
 /// The pointer a struct that holds a trait object is behind.
 #[derive(Clone, Copy)]
@@ -111,8 +111,8 @@ impl<'ir> SwiftCodegen<'ir> {
             }) else {
                 return self.unsupported(Some(span), "a trait object held in this type");
             };
-            let next_source = substituted(&field.ty, &adt.generics.params, source_arguments);
-            let next_target = substituted(&field.ty, &adt.generics.params, target_arguments);
+            let next_source = adt.field_type(&field.ty, source_arguments);
+            let next_target = adt.field_type(&field.ty, target_arguments);
             levels.push(Level {
                 declared,
                 target: target.clone(),

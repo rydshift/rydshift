@@ -19,9 +19,10 @@ use crate::drops::glues::VALUE;
 use crate::generics::Protocol;
 use crate::generics::callables::{ErasedOf, erased};
 use crate::index::witness_name;
+use crate::items::projected::{projected_drop_parameter, projected_parameter};
 use crate::layouts::LayoutScope;
 use crate::runtime::Runtime;
-use crate::swift::{Declaration, Type as SwiftType};
+use crate::swift::{Declaration, Generic, Relation, Requirement, Type as SwiftType};
 
 mod associated;
 
@@ -33,7 +34,21 @@ impl<'ir> SwiftCodegen<'ir> {
         }
     }
 
+    /// The witness of a trait impl, generic at each projection its self type holds that its
+    /// bounds do not prove, which its members name as those parameters.
     fn trait_impl(&self, implementation: &'ir Impl, trait_id: TraitId) -> Option<Vec<Placed>> {
+        let projections = self.witness_projections(implementation);
+        self.holding_projections(&projections, || {
+            self.held_trait_impl(implementation, trait_id, projections.len())
+        })
+    }
+
+    fn held_trait_impl(
+        &self,
+        implementation: &'ir Impl,
+        trait_id: TraitId,
+        projections: usize,
+    ) -> Option<Vec<Placed>> {
         let span = self.symbol_span(implementation.symbol);
         let Some(place) = span else {
             self.error_unplaced("rydshift: a trait impl with no place in the source");
@@ -172,6 +187,24 @@ impl<'ir> SwiftCodegen<'ir> {
         })?;
         witnesses.generics.extend(projected);
         witnesses.requirements.extend(held);
+        witnesses
+            .generics
+            .extend((0..projections).map(|index| Generic {
+                name: projected_parameter(index),
+                conforms: None,
+            }));
+        for index in 0..projections {
+            witnesses.generics.push(Generic {
+                name: projected_drop_parameter(index),
+                conforms: Some(Runtime::DropGlue.ty(Vec::new())),
+            });
+            witnesses.requirements.push(Requirement {
+                left: SwiftType::named(&projected_drop_parameter(index), &[])
+                    .member("Value", Vec::new()),
+                relation: Relation::Same,
+                right: SwiftType::named(&projected_parameter(index), &[]),
+            });
+        }
         placed.push(Placed::Member(Declaration::Witness {
             name: witness_name(implementation.symbol),
             generics: witnesses.generics,
@@ -288,6 +321,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let bounds = self
             .bounds
             .replace(generics.bounds.iter().cloned().enumerate().collect());
+        let pinned = self.pinned.replace(generics.projections.clone());
         let functions = self.erased.replace(erased(generics, ErasedOf::Parent));
         let dropping = self.dropping.replace(Vec::new());
         let layouts = self.layouts.replace(LayoutScope::Witness(
@@ -301,6 +335,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let made = make();
         self.projected.replace(projected);
         self.bounds.replace(bounds);
+        self.pinned.replace(pinned);
         self.erased.replace(functions);
         self.dropping.replace(dropping);
         self.layouts.replace(layouts);

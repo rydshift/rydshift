@@ -16,7 +16,10 @@ the text of `mirror/island`'s sources.
     `std_item/ownership.rs` says what each can drop inside the library. A type is substituted
     by one walk, `Type::replaced` and `Type::with_parameters` (`types/replace.rs`), which every
     back end uses, so a projection, a function's types and a trait object's are reached as the
-    rest are. `host/` is what the
+    rest are. A type of the crate's lists the projections its fields name (`Adt::projections`,
+    as `Fuse<I>` names `<I as Iterator>::Item`), and a `Type::Adt` holds each, normalized where
+    the type is named, after its type arguments; a field's type at a value's arguments is
+    `Adt::field_type`. `host/` is what the
     platforms provide, a module per platform (`web.rs`, `swift.rs`): `HostCall` and `HostType`
     are an enum of them, and each back end matches its own.
   - `src/backend.rs`: `Codegen`, the trait an output language implements: what it can

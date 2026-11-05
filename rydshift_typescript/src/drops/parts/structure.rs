@@ -108,7 +108,7 @@ impl<'a> TsCodegen<'_, 'a> {
                                 Some((
                                     PartStep::Field { variant, field },
                                     place.clone().field(key),
-                                    self.adt_field_type(adt, arguments, &declared.ty),
+                                    adt.field_type(&declared.ty, arguments),
                                 ))
                             })
                             .collect(),

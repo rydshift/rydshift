@@ -98,7 +98,8 @@ pub enum Type {
     },
     /// A dynamically dispatched value.
     TraitObject(TraitObject),
-    /// An algebraic data type declared by this crate, with its type arguments.
+    /// An algebraic data type declared by this crate, with its type arguments, then each of its
+    /// projections (`Adt::projections`) at them, as the code that names it normalizes it.
     Adt(SymbolId, Vec<Type>),
     /// A type of the standard library, with its type arguments.
     Std(StdType, Vec<Type>),

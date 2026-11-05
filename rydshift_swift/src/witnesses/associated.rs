@@ -310,6 +310,31 @@ impl<'ir> SwiftCodegen<'ir> {
     /// The witness of the impl that proves `trait_ref`: a bound in scope, or one an associated
     /// type of the trait of a bound in scope is declared with.
     fn projected_witness(&self, trait_ref: &TraitRef, span: Option<SpanId>) -> Option<SwiftType> {
+        match self.bound_projected_witness(trait_ref) {
+            Some(witness) => Some(witness),
+            None => self.unsupported(span, "an associated type of no bound in scope"),
+        }
+    }
+
+    /// The associated type `projection` names, where a bound in scope proves its trait: none
+    /// where none does.
+    pub(crate) fn proven_projection_type(&self, projection: &Type) -> Option<SwiftType> {
+        let Type::Projection {
+            trait_ref,
+            associated,
+        } = projection
+        else {
+            return None;
+        };
+        let name = self.associated_name(associated)?;
+        Some(
+            self.bound_projected_witness(trait_ref)?
+                .member(&name, Vec::new()),
+        )
+    }
+
+    /// The same, where a bound in scope proves `trait_ref`.
+    fn bound_projected_witness(&self, trait_ref: &TraitRef) -> Option<SwiftType> {
         let index = self
             .bounds
             .borrow()
@@ -337,7 +362,7 @@ impl<'ir> SwiftCodegen<'ir> {
             } = &trait_ref.self_ty
             && made.trait_id == TraitId::Std(StdTrait::IntoIterator)
         {
-            return Some(self.projected_witness(made, span)?.member(
+            return Some(self.bound_projected_witness(made)?.member(
                 &associated_bound_member(StdAssociatedType::IntoIter.as_str(), 0),
                 Vec::new(),
             ));
@@ -353,11 +378,11 @@ impl<'ir> SwiftCodegen<'ir> {
             && let Some(name) = self.associated_name(associated)
         {
             return Some(
-                self.projected_witness(inner, span)?
+                self.bound_projected_witness(inner)?
                     .member(&associated_bound_member(&name, position), Vec::new()),
             );
         }
-        self.unsupported(span, "an associated type of no bound in scope")
+        None
     }
 
     /// What dropping a value of the associated type `associated` of `trait_ref` runs: the drop

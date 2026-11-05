@@ -16,7 +16,7 @@ impl TsCodegen<'_, '_> {
                     .symbols
                     .get(*symbol)
                     .map_or_else(|| "unknown".to_string(), |symbol| symbol.name.clone());
-                self.applied_drop_type_name(name, arguments)
+                self.applied_drop_type_name(name, self.adt_type_arguments(*symbol, arguments))
             }
             Type::Std(std_type, arguments) => {
                 self.applied_drop_type_name(format!("{std_type:?}"), arguments)

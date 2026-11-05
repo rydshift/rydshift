@@ -94,6 +94,9 @@ pub(crate) struct Instantiated<'held> {
     pub(crate) types: &'held [Type],
     pub(crate) proofs: &'held [Proof],
     pub(crate) consts: &'held [ConstArgument],
+    /// The type the impl is named for, which gives what its witness is handed for the
+    /// projections it holds: none where the code that names it has none.
+    pub(crate) self_type: Option<&'held Type>,
 }
 
 /// The runtime's declaration `runtime` as a type with `arguments`.
@@ -121,6 +124,7 @@ impl SwiftCodegen<'_> {
                         types: &proof.type_arguments,
                         proofs: &proof.nested,
                         consts: &proof.const_arguments,
+                        self_type: Some(&proof.trait_ref.self_ty),
                     },
                     layouts,
                     span,
@@ -311,6 +315,7 @@ impl SwiftCodegen<'_> {
             types: type_arguments,
             proofs,
             consts: &[],
+            self_type: None,
         };
         self.laid_witness(implementation, instantiated, layouts, span)
     }
@@ -328,6 +333,7 @@ impl SwiftCodegen<'_> {
             types: type_arguments,
             proofs,
             consts,
+            self_type,
         } = instantiated;
         let Some(path) = self
             .context
@@ -370,6 +376,7 @@ impl SwiftCodegen<'_> {
             witnesses,
             span,
         )?);
+        arguments.extend(self.witness_projection_arguments(implementation, self_type, span)?);
         Some(SwiftType::Named { path, arguments })
     }
 }

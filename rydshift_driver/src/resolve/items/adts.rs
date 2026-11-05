@@ -33,10 +33,17 @@ pub(super) fn resolve_adt(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option
             .and_then(|destructor| resolver.symbol_of(destructor.did)),
         Representation::Opaque(_) => None,
     };
+    let span = tcx.def_span(def_id);
+    let projections = resolver
+        .adt_projections(tcx.adt_def(def_id))
+        .iter()
+        .map(|projection| resolver.resolve_type(*projection, span))
+        .collect();
     Some(Adt {
         symbol: resolver.symbol_of(def_id.to_def_id())?,
         destructor,
         generics: resolver.generics(def_id.to_def_id()),
+        projections,
         representation,
         reachable: tcx.effective_visibilities(()).is_reachable(def_id),
     })

@@ -26,7 +26,12 @@ identity, `rydshift.mirror`, and the runtime's platforms), whose module is named
 name (`Rydshift_<name>`, `paths.rs`'s `package_module`), which code importing a published crate
 imports, and which the check compiles from each `--package` it is handed. A struct is a Swift struct, and an enum a Swift enum whose
 variants' fields are reached through its accessors (`_Variant_field`, and
-`_variant` and `_discriminant` of a value, `items/adts.rs`). An impl of no trait extends its
+`_variant` and `_discriminant` of a value, `items/adts.rs`). A type whose fields name projections
+of its parameters is generic at each (`_Projected<index>`, `items/projected.rs`), as a drop glue
+enum is, its `_drop` handed the glue of each; an impl of no trait sees each as that parameter,
+equal to its witness's where a bound proves it, and a trait impl's witness is generic at each
+its bounds do not prove, and at its glue, which a proof reads from the type it proves the trait
+of. An impl of no trait extends its
 type. A shared reference is the value it refers to, and a `&mut` of a place the runtime's
 `MutRef`, which reads and writes the place through closures that capture its variable
 (`body/references.rs`). A `&mut T` parameter whose borrow ends with the call (`Lending::Passed`)

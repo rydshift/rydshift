@@ -157,6 +157,8 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// The bounds of the item being generated, by the index its witness is named by, which a
     /// projection of one of them reads its witness's associated type through.
     pub(crate) bounds: RefCell<Vec<(usize, rydshift_ir::generics::TraitRef)>>,
+    /// What the bounds of the item being generated pin each projection they name to.
+    pub(crate) pinned: RefCell<Vec<rydshift_ir::generics::ProjectionEquality>>,
     /// The type parameters of the function being generated whose values it may drop, each with
     /// its glue metatype parameter, which its caller hands it.
     pub(crate) dropping: RefCell<Vec<(rydshift_ir::generics::GenericParamId, String)>>,
@@ -188,6 +190,9 @@ pub(crate) struct SwiftCodegen<'ir> {
             drops::glues::HeldGlue,
         )>,
     >,
+    /// The projections the code being generated holds as parameters of its type's: within a
+    /// type's declaration and its inherent impls (`items/projected.rs`).
+    pub(crate) held_projections: RefCell<Vec<(rydshift_ir::types::Type, swift::Type)>>,
     /// The glue of each type the module hands a witness, with the enum that drops a value of it.
     pub(crate) drop_glues: RefCell<Vec<(rydshift_ir::types::Type, Declaration)>>,
     /// What the layouts the code being generated hands on are read in (`layouts.rs`).
@@ -224,6 +229,8 @@ impl<'ir> SwiftCodegen<'ir> {
             consts: RefCell::new(Vec::new()),
             const_values: RefCell::new(Vec::new()),
             held_glues: RefCell::new(Vec::new()),
+            held_projections: RefCell::new(Vec::new()),
+            pinned: RefCell::new(Vec::new()),
             drop_glues: RefCell::new(Vec::new()),
             layouts: RefCell::new(layouts::LayoutScope::None),
             required: RefCell::new(Vec::new()),

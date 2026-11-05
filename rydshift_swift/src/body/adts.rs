@@ -15,7 +15,6 @@ use super::patterns::Matched;
 use crate::items::{VARIANT, accessor, field_name};
 use crate::runtime::panics;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
-use crate::types::substituted;
 
 /// The value of `declared`, a variant of a type of `kind` written `swift_type`, made of `fields`,
 /// each its index among the variant's and its value, in their declared order, then what it
@@ -254,7 +253,7 @@ impl<'ir> Lowering<'ir, '_> {
                 AdtKind::Struct => field_name(field, *index),
                 AdtKind::Enum => accessor(declared, *index),
             };
-            let field_type = substituted(&field.ty, &adt.generics.params, arguments);
+            let field_type = adt.field_type(&field.ty, arguments);
             self.pattern(
                 pattern,
                 place.clone().member(&member),

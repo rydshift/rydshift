@@ -5,6 +5,7 @@
 //! that an adapter holds is cloned by its own impl, through the runtime's `SteppedClone`.
 
 use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -63,16 +64,31 @@ impl SwiftCodegen<'_> {
         Some(runtime_type(Runtime::IterClone, vec![item, class]))
     }
 
-    /// What the iterator `ty` gives, as Swift holds it: a standard iterator, or one of the
-    /// crate's whose impl of `Iterator` is not generic.
+    /// What the iterator `ty` gives, as Swift holds it: a standard iterator, one of the crate's
+    /// whose impl of `Iterator` is not generic, or one whose `Item` the code holds as a
+    /// parameter of its type's or a bound proves.
     fn iterated(&self, ty: &Type, span: SpanId) -> Option<SwiftType> {
-        let Some(item) = types::yielded(ty).or_else(|| self.program_item(ty)) else {
-            return self.unsupported(
+        if let Some(item) = types::yielded(ty).or_else(|| self.program_item(ty)) {
+            return self.swift_type(&item, Some(span));
+        }
+        let projection = Type::Projection {
+            trait_ref: Box::new(TraitRef {
+                trait_id: TraitId::Std(StdTrait::Iterator),
+                self_ty: ty.clone(),
+                arguments: Vec::new(),
+            }),
+            associated: AssociatedTypeId::Std(StdAssociatedType::Item),
+        };
+        match self
+            .held_projection(&projection)
+            .or_else(|| self.proven_projection_type(&projection))
+        {
+            Some(item) => Some(item),
+            None => self.unsupported(
                 Some(span),
                 "a clone of an iterator of the crate's, or of one a bound hands in, that the standard library holds",
-            );
-        };
-        self.swift_type(&item, Some(span))
+            ),
+        }
     }
 
     /// What the crate's impl of `Iterator` for exactly `ty` gives, where it is not generic.

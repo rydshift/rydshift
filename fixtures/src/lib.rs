@@ -317,6 +317,7 @@ pub mod peek_mut;
 pub mod phantom_names;
 pub mod pointer_identity;
 pub mod poll_values;
+pub mod projected_fields;
 pub mod radix_formatting;
 pub mod size_hints;
 pub mod slice_ranges;

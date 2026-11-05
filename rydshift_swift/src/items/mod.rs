@@ -11,6 +11,7 @@ mod isolated;
 mod lent;
 pub(crate) mod names;
 pub(crate) mod objects;
+pub(crate) mod projected;
 mod scope;
 mod shims;
 mod standard;
@@ -33,8 +34,8 @@ use crate::drops::glues::drop_glue_parameter;
 use crate::generics::callables::{ErasedOf, erased};
 use crate::runtime::{Runtime, panics};
 use crate::swift::{
-    Declaration, Expression as SwiftExpression, Function as SwiftFunction, Param, Statement,
-    Type as SwiftType,
+    Declaration, Expression as SwiftExpression, Function as SwiftFunction, Param, Relation,
+    Requirement, Statement, Type as SwiftType,
 };
 
 /// Where a declaration of an item goes in its module's file.
@@ -95,6 +96,14 @@ impl<'ir> SwiftCodegen<'ir> {
             .enumerate()
             .collect();
         let outer = self.bounds.replace(bounds);
+        let outer_pinned = self.pinned.replace(
+            parent
+                .into_iter()
+                .flat_map(|generics| &generics.projections)
+                .chain(&function.generics.projections)
+                .cloned()
+                .collect(),
+        );
         let dropping = self
             .dropping
             .replace(self.member_dropped(function, member, parent));
@@ -115,6 +124,7 @@ impl<'ir> SwiftCodegen<'ir> {
         self.on_main_actor.set(outer_main_actor);
         self.erased.replace(previous);
         self.bounds.replace(outer);
+        self.pinned.replace(outer_pinned);
         self.dropping.replace(dropping);
         self.projected.replace(outer_projected);
         self.layouts.replace(outer_layouts);
@@ -160,6 +170,16 @@ impl<'ir> SwiftCodegen<'ir> {
             Member::Module => None,
             Member::Inherent(parent) => {
                 self.bound_witnesses(parent, 0, place, &mut witnesses)?;
+                // A projection of its type's a bound proves is the parameter the type holds it as.
+                for (projection, parameter) in self.held_projections.borrow().iter() {
+                    if let Some(proven) = self.proven_projection_type(projection) {
+                        witnesses.requirements.push(Requirement {
+                            left: proven,
+                            relation: Relation::Same,
+                            right: parameter.clone(),
+                        });
+                    }
+                }
                 Some(parent)
             }
             Member::Platform(parent) => {

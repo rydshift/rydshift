@@ -13,6 +13,7 @@ use crate::SwiftCodegen;
 use crate::drops::KEPT_DESTRUCTOR;
 use crate::generics::type_params;
 use crate::island::wire::HANDLE;
+use crate::items::projected::projected_parameters;
 use crate::runtime::Runtime;
 use crate::swift::{
     Argument, Case, Declaration, Expression, Literal, Param, Requirement, Statement,
@@ -61,12 +62,17 @@ fn case_value(variant: &Variant, values: Vec<Expression>) -> Expression {
 }
 
 impl<'ir> SwiftCodegen<'ir> {
-    /// A struct or an enum of the module.
+    /// A struct or an enum of the module, generic at each projection it holds.
     pub(crate) fn adt(&self, adt: &'ir Adt) -> Option<Declaration> {
+        self.holding_projections(&adt.projections, || self.adt_declaration(adt))
+    }
+
+    fn adt_declaration(&self, adt: &'ir Adt) -> Option<Declaration> {
         let span = self.symbol_span(adt.symbol);
         // A value carries nothing of a const parameter: the type's functions are handed it.
         let generics: Vec<String> = type_params(&adt.generics)
             .map(|param| parameter(&param.id))
+            .chain(projected_parameters(adt))
             .collect();
         let mut requirements = Vec::new();
         if let Some(place) = span {

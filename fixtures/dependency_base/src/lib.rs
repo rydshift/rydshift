@@ -53,6 +53,37 @@ pub fn by_key<T: Ord>(mut items: Vec<(T, Box<dyn Fn() -> u8>)>) -> Vec<(T, Box<d
     items
 }
 
+/// An iterator that can look at its next item without taking it, holding what it looked at.
+pub struct Peeking<I: Iterator> {
+    inner: I,
+    peeked: Option<Option<I::Item>>,
+}
+
+impl<I: Iterator> Peeking<I> {
+    pub fn new(inner: I) -> Self {
+        Peeking {
+            inner,
+            peeked: None,
+        }
+    }
+
+    pub fn peek(&mut self) -> Option<&I::Item> {
+        let inner = &mut self.inner;
+        self.peeked.get_or_insert_with(|| inner.next()).as_ref()
+    }
+}
+
+impl<I: Iterator> Iterator for Peeking<I> {
+    type Item = I::Item;
+
+    fn next(&mut self) -> Option<I::Item> {
+        match self.peeked.take() {
+            Some(peeked) => peeked,
+            None => self.inner.next(),
+        }
+    }
+}
+
 pub async fn doubled(value: u32) -> u32 {
     value * 2
 }

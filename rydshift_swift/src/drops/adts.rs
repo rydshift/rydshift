@@ -1,8 +1,9 @@
 //! The glue of a struct or an enum of the crate's: its `_drop`, which runs its destructor on a
 //! variable of the value, then the glue of each field of its variant. A generic type's `_drop` is
 //! handed, as generic code is, the glue type of each type parameter whose values
-//! it may drop, and hands its destructor those of the destructor's impl. A value that stays in
-//! an island is the island's to drop, which its `_drop` asks of it.
+//! it may drop and of each projection it holds, and hands its destructor those of the
+//! destructor's impl. A value that stays in an island is the island's to drop, which its `_drop`
+//! asks of it.
 
 use rydshift_ir::adt::{Adt, AdtKind, Opaque, Representation};
 use rydshift_ir::call::TraitId;
@@ -15,7 +16,8 @@ use super::{DROP, Glue, KEPT_DESTRUCTOR, drop_each};
 use crate::SwiftCodegen;
 use crate::body::references::mut_ref;
 use crate::drops::glues::{drop_glue_generic, drop_glue_parameter};
-use crate::generics::{drop_glue_value_name, type_params};
+use crate::drops::projected::{Projected, ProjectedGlue};
+use crate::generics::{Witnesses, drop_glue_value_name, type_params};
 use crate::index::Owner;
 use crate::island::wire::HANDLE;
 use crate::items::inout::member_place;
@@ -25,14 +27,30 @@ use crate::swift::{
 };
 use crate::types::substituted;
 
-/// `adt` at its own parameters.
+/// `adt` at its own parameters, and its projections of them.
 fn own_type(adt: &Adt) -> Type {
     Type::Adt(
         adt.symbol,
         type_params(&adt.generics)
             .map(|param| Type::Parameter(param.id.clone()))
+            .chain(adt.projections.iter().cloned())
             .collect(),
     )
+}
+
+/// What a type's `_drop` is handed for each projection it holds: the glue of the projection.
+fn projected_glues(adt: &Adt) -> Vec<Projected> {
+    adt.projections
+        .iter()
+        .enumerate()
+        .map(|(index, projection)| Projected {
+            projection: projection.clone(),
+            glue: ProjectedGlue::Handed {
+                param: format!("dropProjected{index}"),
+                glue: format!("DropProjected{index}"),
+            },
+        })
+        .collect()
 }
 
 /// The types of the fields of every variant of `adt`, at its own parameters.
@@ -68,7 +86,7 @@ impl SwiftCodegen<'_> {
         }
         let fields: Vec<Type> = declared_fields(adt)
             .iter()
-            .map(|field| substituted(field, &adt.generics.params, arguments))
+            .map(|field| adt.field_type(field, arguments))
             .collect();
         let glue = destructor_glue(adt).and(self.parts_glue(&fields, visiting));
         if glue != Glue::Runs {
@@ -109,7 +127,7 @@ impl SwiftCodegen<'_> {
             .collect();
         following.push(marker);
         let outer = self.dropping.replace(self.type_dropping(adt));
-        let projected = self.projected.replace(Vec::new());
+        let projected = self.projected.replace(projected_glues(adt));
         let fields = declared_fields(adt);
         let glue = destructor_glue(adt).and(self.parts_glue(&fields, &mut following));
         self.dropping.replace(outer);
@@ -175,7 +193,11 @@ impl SwiftCodegen<'_> {
         let Some(adt) = self.context.index.adt(symbol) else {
             return self.no_glue(span);
         };
-        if arguments.len() != type_params(&adt.generics).count() {
+        if arguments.len()
+            != adt
+                .type_argument_count()
+                .saturating_add(adt.projections.len())
+        {
             self.error(
                 span,
                 "rydshift: the drop of a type without an argument of each of its parameters",
@@ -191,6 +213,12 @@ impl SwiftCodegen<'_> {
             );
             handed.push(Expression::Metatype(self.drop_glue_type(&argument, span)?));
         }
+        for projected in arguments
+            .get(adt.type_argument_count()..)
+            .unwrap_or_default()
+        {
+            handed.push(Expression::Metatype(self.drop_glue_type(projected, span)?));
+        }
         Some(vec![Statement::Expression(
             Expression::TypeName(self.swift_type(ty, Some(span))?)
                 .member(DROP)
@@ -204,7 +232,7 @@ impl SwiftCodegen<'_> {
     /// refused where it is dropped.
     pub(crate) fn type_drop(&self, adt: &Adt, span: SpanId) -> Option<Option<Declaration>> {
         let outer = self.dropping.replace(self.type_dropping(adt));
-        let projected = self.projected.replace(Vec::new());
+        let projected = self.projected.replace(projected_glues(adt));
         let declared = self.type_drop_within(adt, span);
         self.dropping.replace(outer);
         self.projected.replace(projected);
@@ -313,6 +341,18 @@ impl SwiftCodegen<'_> {
                 inout: false,
             });
         }
+        let mut projected = Witnesses {
+            generics,
+            requirements,
+            params: Vec::new(),
+        };
+        self.projected_drop_generics(&mut projected, span)?;
+        let Witnesses {
+            generics,
+            requirements,
+            ..
+        } = projected;
+        params.extend(self.projected_drop_params());
         Some(Declaration::Function(SwiftFunction {
             name: DROP.to_owned(),
             is_static: true,

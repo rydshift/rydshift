@@ -15,11 +15,10 @@ mod unwinding;
 use std::collections::HashSet;
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
-use rydshift_ir::adt::{Adt, Representation};
+use rydshift_ir::adt::Representation;
 use rydshift_ir::body::{LocalInitialization, Statement as IrStatement, UnsupportedMoveKind};
 use rydshift_ir::constructor::TaggedVariant;
 use rydshift_ir::expression::{Expression, ExpressionKind};
-use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::pattern::Pattern;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{LocalId, SpanId};
@@ -74,7 +73,7 @@ impl<'a> TsCodegen<'_, 'a> {
                             DropSupport::None
                         },
                         |support, field| {
-                            let field_ty = self.adt_field_type(adt, arguments, &field.ty);
+                            let field_ty = adt.field_type(&field.ty, arguments);
                             merge_support(support, self.drop_support(&field_ty, visiting))
                         },
                     )
@@ -160,18 +159,6 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             DropSupport::None
         }
-    }
-
-    fn adt_field_type(&self, adt: &Adt, arguments: &[Type], field: &Type) -> Type {
-        field.with_parameters(&|parameter| {
-            let position = adt
-                .generics
-                .params
-                .iter()
-                .filter(|param| matches!(param.kind, GenericParamKind::Type))
-                .position(|param| param.id == *parameter)?;
-            arguments.get(position).cloned()
-        })
     }
 
     pub(super) fn local_drop(&self, local: LocalId) -> Option<Statement<'a>> {

@@ -19,7 +19,6 @@ use crate::drops::drop_each;
 use crate::items::adts::field_name;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
-use crate::types::substituted;
 
 /// The flag of a part of a local, by the local and the part's path.
 pub(super) type PartFlag = ((LocalId, Vec<PartStep>), String);
@@ -374,7 +373,7 @@ impl Lowering<'_, '_> {
                     variant
                         .fields
                         .iter()
-                        .map(|field| substituted(&field.ty, &adt.generics.params, arguments))
+                        .map(|field| adt.field_type(&field.ty, arguments))
                         .collect()
                 };
                 let steps = |index: usize, variant: &Variant| -> Vec<(PartStep, Type)> {

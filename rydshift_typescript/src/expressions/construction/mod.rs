@@ -14,7 +14,6 @@ use rydshift_ir::types::{IntType, Type};
 
 use super::super::TsCodegen;
 use super::super::body::Dest;
-use super::super::calls::instantiate::instantiate_type;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::integer::IntMethod;
 use crate::runtime::javascript::AdtField;
@@ -116,7 +115,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 let value = self.js.member(self.js.ident(&base), key);
                 let value = if copied_base_fields.contains(&field_index) {
                     let field_ty = if let Type::Adt(_, arguments) = ty {
-                        instantiate_type(&field.ty, arguments)
+                        adt.field_type(&field.ty, arguments)
                     } else {
                         field.ty.clone()
                     };

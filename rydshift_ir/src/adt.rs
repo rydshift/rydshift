@@ -1,5 +1,6 @@
 //! Algebraic data types declared by the crate.
 
+use super::generics::{GenericParam, GenericParamKind};
 use super::symbol::SymbolId;
 use super::types::{IntType, Type};
 
@@ -15,6 +16,9 @@ pub struct Adt {
     /// The user `Drop::drop` method, when the type declares one.
     pub destructor: Option<SymbolId>,
     pub generics: super::generics::Generics,
+    /// The projections its fields name, in its own parameters, as `Fuse<I>` names
+    /// `<I as Iterator>::Item`: a `Type::Adt` of it holds each after its type arguments.
+    pub projections: Vec<Type>,
     pub representation: Representation,
     /// Whether code outside this crate can name the type.
     pub reachable: bool,
@@ -70,6 +74,39 @@ impl Adt {
     /// Whether the type is an enum none of whose variants holds anything.
     pub fn is_fieldless_enum(&self) -> bool {
         self.fields().is_some_and(Fields::is_fieldless_enum)
+    }
+
+    /// How many of the arguments of a `Type::Adt` of it are its type arguments, before those of
+    /// its projections.
+    pub fn type_argument_count(&self) -> usize {
+        self.generics
+            .params
+            .iter()
+            .filter(|param| matches!(param.kind, GenericParamKind::Type))
+            .count()
+    }
+
+    /// The type of a field declared `declared` of a value of it at `arguments`, those of a
+    /// `Type::Adt`: each projection it names is its argument, and each type parameter its own.
+    pub fn field_type(&self, declared: &Type, arguments: &[Type]) -> Type {
+        let count = self.type_argument_count();
+        let projected = declared.replaced(&|part| {
+            let position = self.projections.iter().position(|known| known == part)?;
+            arguments.get(count.saturating_add(position)).cloned()
+        });
+        let params: Vec<&GenericParam> = self
+            .generics
+            .params
+            .iter()
+            .filter(|param| matches!(param.kind, GenericParamKind::Type))
+            .collect();
+        projected.with_parameters(&|parameter| {
+            params
+                .iter()
+                .position(|param| param.id == *parameter)
+                .and_then(|position| arguments.get(position))
+                .cloned()
+        })
     }
 }
 

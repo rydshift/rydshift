@@ -52,7 +52,11 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     `thread_local!`: the constant of its `LocalKey` is one `ConstantKind::ThreadLocal`,
     valued by the item the standard library's expansion writes the initializer into, each
     use of it a read of that constant; the rest of the expansion is no item of the IR and
-    is not classified, and the key holds state. `deferred.rs` keeps what cannot be
+    is not classified, and the key holds state. `types/projected.rs` finds the projections a
+    type's fields name by resolving them once, quietly, in its own typing environment, and
+    names the type at each of them, normalized where it is named; a standard adapter a type
+    holds at a parameter it does not bound by `Iterator` yields that parameter's item
+    (`types/std_adt.rs`). `deferred.rs` keeps what cannot be
     translated in a dependency with the item it is in. `host/` reads each platform's attribute, `#[rydshift_tool::web(..)]` and
     `#[rydshift_tool::apple(..)]` (`attribute/`: every attribute of the crate once, whether its
     item is used or not, and a vocabulary per platform), checks that the back end reaches the

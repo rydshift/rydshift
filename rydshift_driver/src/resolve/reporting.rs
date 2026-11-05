@@ -13,6 +13,9 @@ impl Resolver<'_> {
     /// Reports something the IR cannot express. The module being resolved is left out of the
     /// crate, and the build fails once the rest is done.
     pub fn error(&self, span: Span, message: impl Into<String>) {
+        if self.quiet.get() {
+            return;
+        }
         if self.errors == Errors::Deferred {
             self.defer(span, self.owner.get(), message.into(), None, None);
             return;
@@ -26,6 +29,9 @@ impl Resolver<'_> {
 
     /// Reports something the IR cannot express, with what the author can do about it.
     pub fn error_with_help(&self, span: Span, message: String, help: String) {
+        if self.quiet.get() {
+            return;
+        }
         if self.errors == Errors::Deferred {
             self.defer(span, self.owner.get(), message, Some(help), None);
             return;
@@ -40,6 +46,9 @@ impl Resolver<'_> {
 
     /// Reports what is wrong with the crate as a whole, at no place in it.
     pub fn error_unplaced(&self, message: impl Into<String>) {
+        if self.quiet.get() {
+            return;
+        }
         if self.errors == Errors::Deferred {
             let root = self.tcx.def_span(CRATE_DEF_ID);
             self.defer(root, None, message.into(), None, None);

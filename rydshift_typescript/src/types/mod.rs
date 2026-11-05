@@ -8,6 +8,7 @@ use oxc_ast::ast::TSType;
 use rydshift_ir::adt::Adt;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::{AssociatedTypeId, Cloning, IntType, StdAssociatedType, Type};
 
 use super::TsCodegen;
@@ -127,6 +128,21 @@ pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
 }
 
 impl<'a> TsCodegen<'_, 'a> {
+    /// The type arguments of a `Type::Adt` of the crate's type `symbol`, without those of its
+    /// projections, which a TypeScript class is not generic at.
+    pub(crate) fn adt_type_arguments<'arguments>(
+        &self,
+        symbol: SymbolId,
+        arguments: &'arguments [Type],
+    ) -> &'arguments [Type] {
+        match self.index.adt(symbol) {
+            Some(adt) => arguments
+                .get(..adt.type_argument_count())
+                .unwrap_or(arguments),
+            None => arguments,
+        }
+    }
+
     /// Whether `ty` is a mutable reference to a type parameter or an associated type. Generic
     /// code cannot know whether its caller holds such a value behind a reference object or as
     /// an object in place, so the reference is either, and is read and written through the
@@ -331,7 +347,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 js.ty_ref(
                     &self.type_name(*symbol, span),
-                    arguments
+                    self.adt_type_arguments(*symbol, arguments)
                         .iter()
                         .map(|argument| self.compile_type(argument))
                         .collect(),

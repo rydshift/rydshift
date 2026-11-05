@@ -321,6 +321,9 @@ impl SwiftCodegen<'_> {
                 if let Some(glue) = self.projected_drop_glue(&projected) {
                     return Some(glue);
                 }
+                if let Some(known) = self.known_projection(&projected) {
+                    return self.drop_glue_type(&known, span);
+                }
             }
             return self.unsupported(
                 Some(span),

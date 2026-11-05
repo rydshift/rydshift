@@ -238,7 +238,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .iter()
             .enumerate()
             .filter_map(|(field_index, field)| {
-                let ty = self.adt_field_type(adt, arguments, &field.ty);
+                let ty = adt.field_type(&field.ty, arguments);
                 let key = self
                     .naming
                     .fields

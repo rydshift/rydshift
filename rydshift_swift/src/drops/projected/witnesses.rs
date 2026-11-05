@@ -6,6 +6,7 @@ use rydshift_ir::symbol::SpanId;
 
 use super::{Projected, ProjectedGlue, projected_bounds, projected_glue_name, projection};
 use crate::SwiftCodegen;
+use crate::items::projected::projected_drop_parameter;
 use crate::runtime::Runtime;
 use crate::swift::{Generic, Relation, Requirement, Type as SwiftType};
 
@@ -13,7 +14,7 @@ impl SwiftCodegen<'_> {
     /// What the witness of `implementation` holds of the glue of what its bounds give: a type
     /// parameter of its own each, which whoever names the witness hands it.
     pub(crate) fn witness_projected(&self, implementation: &Impl) -> Vec<Projected> {
-        projected_bounds(
+        let bounded = projected_bounds(
             implementation.generics.bounds.iter(),
             &implementation.generics.projections,
         )
@@ -24,8 +25,17 @@ impl SwiftCodegen<'_> {
                 &projected_glue_name(index, associated),
                 &[],
             )),
-        })
-        .collect()
+        });
+        // Each projection its self type holds that no bound proves has its glue beside it.
+        let held = self
+            .witness_projections(implementation)
+            .into_iter()
+            .enumerate()
+            .map(|(index, projection)| Projected {
+                projection,
+                glue: ProjectedGlue::Held(SwiftType::named(&projected_drop_parameter(index), &[])),
+            });
+        bounded.chain(held).collect()
     }
 
     /// The type parameters the witness of `implementation` holds that glue as, and what each is

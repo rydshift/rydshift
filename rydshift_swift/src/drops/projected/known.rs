@@ -1,6 +1,6 @@
-//! What a projection of what a bound by the standard library gives is, where the type the bound
-//! is of says: an iterator or a future of the runtime's, an associated type of the crate's whose
-//! bound fixes it, or a type with an impl of the crate's.
+//! What a projection of what a bound by the standard library gives is, where the code's bounds
+//! pin it or the type the bound is of says: an iterator or a future of the runtime's, an
+//! associated type of the crate's whose bound fixes it, or a type with an impl of the crate's.
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::TraitRef;
@@ -15,6 +15,15 @@ impl SwiftCodegen<'_> {
     /// type the bound is of is known: the resolver leaves one of the runtime's future or iterator,
     /// or of a type with an impl of the crate's, written as the projection.
     pub(crate) fn known_projection(&self, projected: &Type) -> Option<Type> {
+        // One the code's bounds pin to a type is that type.
+        if let Some(equality) = self
+            .pinned
+            .borrow()
+            .iter()
+            .find(|equality| equality.projection == *projected)
+        {
+            return Some(equality.value.clone());
+        }
         let Type::Projection {
             trait_ref,
             associated: AssociatedTypeId::Std(associated),

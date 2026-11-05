@@ -73,7 +73,10 @@ impl<'ir> SwiftCodegen<'ir> {
                 .count()
         };
         if !placed
-            || arguments.len() != type_params(&adt.generics).count()
+            || arguments.len()
+                != adt
+                    .type_argument_count()
+                    .saturating_add(adt.projections.len())
             || type_params(&implementation.generics).count() != own
             || consts(&implementation.generics) != consts(&adt.generics)
         {
@@ -106,21 +109,28 @@ impl<'ir> SwiftCodegen<'ir> {
             );
             return None;
         };
-        let mut members = Vec::new();
-        for function in implementation
-            .functions
-            .iter()
-            .filter(|function| self.context.items.includes(function.symbol))
-        {
-            members.push(self.function(function, Member::Inherent(&implementation.generics))?);
-        }
-        for constant in implementation
-            .associated_constants
-            .iter()
-            .filter(|constant| self.context.items.includes(constant.symbol))
-        {
-            members.push(self.constant(constant)?);
-        }
+        // What the type holds of its projections its functions name as the type's parameters.
+        let projections = arguments
+            .get(adt.type_argument_count()..)
+            .unwrap_or_default();
+        let members = self.holding_projections(projections, || {
+            let mut members = Vec::new();
+            for function in implementation
+                .functions
+                .iter()
+                .filter(|function| self.context.items.includes(function.symbol))
+            {
+                members.push(self.function(function, Member::Inherent(&implementation.generics))?);
+            }
+            for constant in implementation
+                .associated_constants
+                .iter()
+                .filter(|constant| self.context.items.includes(constant.symbol))
+            {
+                members.push(self.constant(constant)?);
+            }
+            Some(members)
+        })?;
         Some(vec![Placed::FileScope(Declaration::Extension {
             path,
             members,
@@ -131,8 +141,11 @@ impl<'ir> SwiftCodegen<'ir> {
     /// parameters are not: its functions are called on the type at the types the call names.
     pub(crate) fn specializes(&self, implementation: &Impl) -> bool {
         implementation.trait_ref.is_none()
-            && matches!(&implementation.self_ty, Type::Adt(_, arguments)
-                if arguments.iter().any(|argument| !matches!(argument, Type::Parameter(_))))
+            && matches!(&implementation.self_ty, Type::Adt(symbol, arguments)
+                if self
+                    .type_arguments(*symbol, arguments)
+                    .iter()
+                    .any(|argument| !matches!(argument, Type::Parameter(_))))
     }
 
     /// Whether a call of a function of `implementation`, an impl of no trait, names the type at

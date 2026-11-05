@@ -203,6 +203,7 @@ impl<'ir> Lowering<'ir, '_> {
                     types: &call.type_arguments,
                     proofs: &call.proofs,
                     consts: &call.const_arguments,
+                    self_type: None,
                 };
                 let witness =
                     self.module

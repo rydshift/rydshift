@@ -21,6 +21,7 @@ use super::Resolver;
 use super::items::associated_type_id;
 use super::selection::select_impl;
 
+mod projected;
 mod std_adt;
 
 impl<'tcx> Resolver<'tcx> {
@@ -381,15 +382,9 @@ impl<'tcx> Resolver<'tcx> {
             TyKind::Adt(adt, args) if let Some(host) = self.host_type(adt.did(), args, span) => {
                 host
             }
-            TyKind::Adt(adt, args) if self.is_user(adt.did()) => match self.symbol_of(adt.did()) {
-                Some(symbol) => Type::Adt(
-                    symbol,
-                    args.types()
-                        .map(|argument| self.resolve_type(argument, span))
-                        .collect(),
-                ),
-                None => self.unresolved_type(ty, span),
-            },
+            TyKind::Adt(adt, args) if self.is_user(adt.did()) => {
+                self.user_adt_type(*adt, args, ty, span)
+            }
             TyKind::Adt(adt, args) if !self.is_user(adt.did()) => {
                 self.std_adt_type(adt, args, ty, span)
             }
@@ -411,6 +406,7 @@ impl<'tcx> Resolver<'tcx> {
                 let Some(associated_def) = alias.kind.try_to_projection() else {
                     return self.unresolved_type(ty, span);
                 };
+                self.record_projection(ty);
                 let Some(trait_def) = self.tcx.trait_of_assoc(associated_def) else {
                     return self.unresolved_type(ty, span);
                 };
@@ -493,7 +489,7 @@ impl<'tcx> Resolver<'tcx> {
     }
 
     #[track_caller]
-    fn unresolved_type(&self, ty: Ty<'tcx>, span: Span) -> Type {
+    pub(super) fn unresolved_type(&self, ty: Ty<'tcx>, span: Span) -> Type {
         self.error(span, format!("rydshift: the type `{ty}` is not supported"));
         Type::Never
     }
