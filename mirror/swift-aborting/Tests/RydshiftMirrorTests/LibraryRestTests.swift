@@ -85,3 +85,26 @@ import Testing
     left.append(right)
     #expect(left.elements == [1, 2, 3] && right.elements.isEmpty)
 }
+
+@Test func aCharEscapeWritesWhatIsLeftAndALiteralWhole() throws {
+    let literal = Char.escapeDebug("a")
+    _ = literal.next()
+    #expect(try displayed(literal, CharEscapeDebug.Display.self) == "a")
+    #expect(literal.sizeHint() == (0, 0))
+    let escaped = Char.escapeDebug("\n")
+    _ = escaped.next()
+    let copy = CharEscapeDebug.Clone.clone(escaped, at: testPanicLocation)
+    #expect(try displayed(escaped, CharEscapeDebug.Display.self) == "n")
+    #expect(copy.next() == "n" && escaped.front == 1)
+}
+
+@Test func aStringEscapeWritesWhatIsLeftWithoutSteppingIt() throws {
+    let text = Str("a\nb").escapeDebug()
+    #expect(text.sizeHint() == (0, nil))
+    _ = text.next()
+    _ = text.next()
+    #expect(text.sizeHint() == (1, nil))
+    #expect(try displayed(text, StrEscapeDebug.Display.self) == "nb")
+    #expect(try taken(text) == ["n", "b"])
+    #expect(text.sizeHint() == (0, 0))
+}

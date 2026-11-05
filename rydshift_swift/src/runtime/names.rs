@@ -171,6 +171,8 @@ impl Runtime {
             Runtime::TypeName => "TypeName",
             Runtime::StaticStrIdentity => "StaticStrIdentity",
             Runtime::StringIdentity => "StringIdentity",
+            Runtime::CharEscapeDebug => "CharEscapeDebug",
+            Runtime::StrEscapeDebug => "StrEscapeDebug",
             Runtime::PhantomData => "PhantomData",
             Runtime::OwnedSlice => "OwnedSlice",
             Runtime::OwnedClone => "OwnedClone",

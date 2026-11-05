@@ -6,7 +6,7 @@
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::TraitRef;
-use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
+use rydshift_ir::std_item::iterator_type::{Lender, Owner, StdIterator};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, Cloning, StdAssociatedType, Type};
@@ -390,8 +390,23 @@ impl SwiftCodegen<'_> {
                     vec![held(0)?, value(1)?],
                 )
             }
+            // A `char`'s escape and a string's are the runtime's classes, which clone what they
+            // have left.
+            StdIterator::Borrowing(Lender::CharEscapeDebug) => {
+                Some(runtime_type(Runtime::CharEscapeDebug, Vec::new()).member("Clone", Vec::new()))
+            }
+            StdIterator::StrEscapeDebug => {
+                Some(runtime_type(Runtime::StrEscapeDebug, Vec::new()).member("Clone", Vec::new()))
+            }
             StdIterator::Owning(Owner::Result | Owner::BinaryHeap)
-            | StdIterator::Borrowing(_)
+            | StdIterator::Borrowing(
+                Lender::Result
+                | Lender::VecDeque
+                | Lender::BinaryHeap
+                | Lender::BTreeSet
+                | Lender::HashSet
+                | Lender::ChunksExact,
+            )
             | StdIterator::BTreeSetRange
             | StdIterator::StrPieces
             | StdIterator::HashSetDifference
@@ -402,7 +417,6 @@ impl SwiftCodegen<'_> {
             | StdIterator::BTreeSetIntersection
             | StdIterator::BTreeSetUnion
             | StdIterator::BTreeSetSymmetricDifference
-            | StdIterator::StrEscapeDebug
             | StdIterator::HashDrain => self.unsupported(
                 Some(span),
                 "a clone of this iterator of the standard library's",

@@ -2,6 +2,7 @@
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::std_item::iterator_type::{Lender, StdIterator};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -343,6 +344,15 @@ impl SwiftCodegen<'_> {
                     | Witnessed::Ord
                     | Witnessed::Hasher => return unsupported(),
                 }
+            }
+            // A `char`'s escape and a string's write what they have left.
+            Type::Std(
+                StdType::Iterated(
+                    StdIterator::Borrowing(Lender::CharEscapeDebug) | StdIterator::StrEscapeDebug,
+                ),
+                _,
+            ) if witnessed == Witnessed::Format(FmtTrait::Display) => {
+                self.swift_type(ty, Some(span))?.member(name, Vec::new())
             }
             // A standard iterator's is the runtime's of the class it is.
             Type::Std(..) if witnessed == Witnessed::Clone && types::yielded(ty).is_some() => {

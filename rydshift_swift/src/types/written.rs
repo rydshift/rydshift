@@ -7,6 +7,7 @@ use rydshift_ir::adt::AdtKind;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::host::HostType;
 use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::std_item::iterator_type::{Lender, StdIterator};
 use rydshift_ir::std_item::{EntryVariant, StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -365,6 +366,14 @@ impl SwiftCodegen<'_> {
             // `ToUppercase` and `ToLowercase` are Rust's `array::IntoIter` of the `char`s.
             Type::Std(StdType::CharToLowercase | StdType::CharToUppercase, _) => {
                 Runtime::Elements.ty(vec![self.swift_type(&Type::Char, span)?])
+            }
+            // A `char`'s escape and a string's are classes of their own, which write what they
+            // have left.
+            Type::Std(StdType::Iterated(StdIterator::Borrowing(Lender::CharEscapeDebug)), _) => {
+                Runtime::CharEscapeDebug.ty(Vec::new())
+            }
+            Type::Std(StdType::Iterated(StdIterator::StrEscapeDebug), _) => {
+                Runtime::StrEscapeDebug.ty(Vec::new())
             }
             Type::Std(StdType::Peekable, arguments) => {
                 let Some(item) = arguments.first() else {
