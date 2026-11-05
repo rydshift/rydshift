@@ -133,8 +133,12 @@ pub(super) fn shared_modules(root: &Path, suite: &Suite) -> Result<Vec<String>, 
         .collect())
 }
 
-/// Checks that every suite and module named on the command line exists.
-pub(super) fn check_requests(config: &Config, entries: &Entries) -> Result<(), RunnerError> {
+/// Checks that every suite, module and reject fixture named on the command line exists.
+pub(super) fn check_requests(
+    root: &Path,
+    config: &Config,
+    entries: &Entries,
+) -> Result<(), RunnerError> {
     for package in &config.requested_suites {
         if !SUITES.iter().any(|suite| suite.package == package) {
             return Err(RunnerError::Message(format!("unknown suite `{package}`")));
@@ -144,6 +148,14 @@ pub(super) fn check_requests(config: &Config, entries: &Entries) -> Result<(), R
         if !entries.values().any(|modules| modules.contains_key(module)) {
             return Err(RunnerError::Message(format!(
                 "unknown fixture module `{module}`"
+            )));
+        }
+    }
+    let failing = root.join("fixtures/fail");
+    for rejection in &config.requested_rejections {
+        if !failing.join(format!("{rejection}.rs")).is_file() && !failing.join(rejection).is_dir() {
+            return Err(RunnerError::Message(format!(
+                "unknown reject fixture `fail/{rejection}`"
             )));
         }
     }

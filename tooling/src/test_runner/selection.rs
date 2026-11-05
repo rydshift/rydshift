@@ -110,9 +110,16 @@ impl<'record> Scope<'record> {
         }
     }
 
-    /// The rejections the run checks, if any.
-    pub(super) fn rejections(&self, config: &Config) -> Option<Checks<'record>> {
+    /// The rejections the run checks, if any: those the command line names, or every one where it
+    /// names nothing.
+    pub(super) fn rejections<'checks>(&self, config: &'checks Config) -> Option<Checks<'checks>>
+    where
+        'record: 'checks,
+    {
         match self {
+            Self::Named if !config.requested_rejections.is_empty() => {
+                Some(Checks::Only(&config.requested_rejections))
+            }
             Self::Named => everything(config).then_some(Checks::Every),
             Self::Failed(record) => {
                 (!record.rejections.is_empty()).then_some(Checks::Only(&record.rejections))
@@ -168,6 +175,7 @@ mod tests {
             jobs: 1,
             requested_suites: Vec::new(),
             requested_modules: modules.iter().map(|module| (*module).to_owned()).collect(),
+            requested_rejections: std::collections::BTreeSet::new(),
             back_ends: Vec::new(),
             failed: false,
         }
@@ -189,6 +197,22 @@ mod tests {
         assert!(selected.binaries.is_empty());
         assert!(selected.coverage == Coverage::Partial);
         Ok(())
+    }
+
+    #[test]
+    fn a_named_reject_fixture_is_checked_alone() {
+        let mut config = naming(&[]);
+        config
+            .requested_rejections
+            .insert("typescript_wrapping".to_owned());
+        assert!(!config.is_full());
+        let checks = Scope::Named.rejections(&config);
+        assert!(
+            checks
+                .as_ref()
+                .is_some_and(|checks| checks.covers("typescript_wrapping"))
+        );
+        assert!(!checks.is_some_and(|checks| checks.covers("type_error")));
     }
 
     #[test]

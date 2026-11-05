@@ -1,5 +1,6 @@
 //! Runner errors and command-line argument parsing.
 
+use std::collections::BTreeSet;
 use std::env;
 use std::fmt;
 use std::io;
@@ -47,6 +48,8 @@ pub(super) struct Config {
     /// The suites to run, by package; every suite when empty.
     pub(super) requested_suites: Vec<String>,
     pub(super) requested_modules: Vec<String>,
+    /// The reject fixtures named `fail/<name>`, by name: each checked alone.
+    pub(super) requested_rejections: BTreeSet<String>,
     /// The back ends to check, by name; every one of the repository when empty.
     pub(super) back_ends: Vec<String>,
     /// Whether the run covers only what the record of the last runs says failed.
@@ -69,7 +72,7 @@ impl Config {
     /// Whether the run covers everything: only then do the checks that belong to no one
     /// module (binaries, rejections) run.
     pub(super) fn is_full(&self) -> bool {
-        self.requested_modules.is_empty()
+        self.requested_modules.is_empty() && self.requested_rejections.is_empty()
     }
 
     /// Whether the run covers the suite of `package`.
@@ -83,7 +86,7 @@ pub(super) enum Arguments {
     Help,
 }
 
-pub(super) const USAGE: &str = "usage: test-runner [-v|--verbose] [--no-run] [--jobs <count>] [--backend <name>] [--failed | [--suite <package>] [MODULE ...]]";
+pub(super) const USAGE: &str = "usage: test-runner [-v|--verbose] [--no-run] [--jobs <count>] [--backend <name>] [--failed | [--suite <package>] [MODULE | fail/<reject fixture> ...]]";
 
 pub(super) fn parse_arguments() -> Result<Arguments, RunnerError> {
     let mut verbose = false;
@@ -91,6 +94,7 @@ pub(super) fn parse_arguments() -> Result<Arguments, RunnerError> {
     let mut jobs = None;
     let mut requested_suites = Vec::new();
     let mut requested_modules = Vec::new();
+    let mut requested_rejections = BTreeSet::new();
     let mut back_ends = Vec::new();
     let mut failed = false;
     let mut arguments = env::args().skip(1);
@@ -124,10 +128,19 @@ pub(super) fn parse_arguments() -> Result<Arguments, RunnerError> {
                     "unknown option `{argument}`; use --help for usage"
                 )));
             }
-            _ => requested_modules.push(argument),
+            _ => match argument.strip_prefix("fail/") {
+                Some(rejection) => {
+                    requested_rejections.insert(rejection.trim_end_matches(".rs").to_owned());
+                }
+                None => requested_modules.push(argument),
+            },
         }
     }
-    if failed && !(requested_suites.is_empty() && requested_modules.is_empty()) {
+    if failed
+        && !(requested_suites.is_empty()
+            && requested_modules.is_empty()
+            && requested_rejections.is_empty())
+    {
         return Err(RunnerError::Message(
             "--failed runs what the record names, with no suite or module".to_owned(),
         ));
@@ -144,6 +157,7 @@ pub(super) fn parse_arguments() -> Result<Arguments, RunnerError> {
         jobs,
         requested_suites,
         requested_modules,
+        requested_rejections,
         back_ends,
         failed,
     }))

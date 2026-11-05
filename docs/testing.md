@@ -49,7 +49,8 @@ the build that aborts on a panic, say, without compiling the rest of the suite t
 their build stops at an error in no module named, that error is the suite's.
 
 With no modules named, it checks that every program in `fixtures/fail/` is rejected with
-exactly the diagnostics its comments name, each at the line of its comment:
+exactly the diagnostics its comments name, each at the line of its comment; `fail/<name>` on
+the command line checks that one alone:
 
 - `//~ ERROR <text>`: an error whose message contains the text, at this line.
 - `//~^ ERROR <text>`: the same one line up; each further `^` is one line higher.

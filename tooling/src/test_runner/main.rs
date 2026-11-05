@@ -63,7 +63,7 @@ fn run(config: Config) -> Result<bool, RunnerError> {
             }
         }
     }
-    check_requests(&config, &entries)?;
+    check_requests(&root, &config, &entries)?;
     let mut passed = true;
     for name in config.back_ends() {
         let back_end = BackEnd::of(&root, &name, config.verbose)?;
@@ -206,6 +206,19 @@ fn run_back_end(tools: &Tools, config: &Config, entries: &Entries) -> Result<boo
     let recorded = previous
         .as_ref()
         .map(|record| (&record.rejections, &record.layouts));
+    // A reject fixture the command line names is checked, or the run says why it is not.
+    for rejection in &config.requested_rejections {
+        if !tools.back_end.landed.rejection(rejection) {
+            report_unrun(
+                config,
+                tools,
+                format!(
+                    "`fail/{rejection}` is not listed in fixtures/landed/{}.txt",
+                    tools.back_end.name
+                ),
+            )?;
+        }
+    }
     let rejections = match scope.rejections(config) {
         Some(checks) => {
             if let Some((recorded, _)) = recorded {
