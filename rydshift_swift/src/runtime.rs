@@ -187,6 +187,8 @@ pub(crate) enum Runtime {
     OwnedSlice,
     PhantomData,
     TypeName,
+    StaticStrIdentity,
+    StringIdentity,
     DebugStruct,
     DebugTuple,
     DebugList,
@@ -367,24 +369,18 @@ pub(crate) fn owning_of(function: Expression) -> Expression {
 
 #[cfg(test)]
 mod tests {
-    use rydshift_ir::std_item::StdType;
-    use rydshift_ir::types::Type;
+    use super::Runtime;
 
-    /// The runtime tells a panic's `&str` and `String` payloads apart by the identities the back
-    /// end gives those types, the IR's text of each, which it writes out.
+    /// The runtime tells a panic's `&str` and `String` payloads apart by the identities it
+    /// declares for those types, which the back end hands the program's `Any` of each.
     #[test]
-    fn the_runtime_names_the_payload_types_as_the_back_end_does() {
+    fn the_runtime_declares_the_payload_identities_the_back_end_names() {
         let panics = include_str!("../../mirror/swift/Sources/RydshiftMirror/lang/Panic.swift");
-        let literal = Type::Reference {
-            mutable: false,
-            pointee: Box::new(Type::Str),
-        };
-        let formatted = Type::Std(StdType::String, Vec::new());
-        for payload in [literal, formatted] {
-            let identity = format!("TypeId(Str(\"{payload:?}\"))");
+        for identity in [Runtime::StaticStrIdentity, Runtime::StringIdentity] {
+            let declared = format!("public enum {}: TypeName", identity.as_str());
             assert!(
-                panics.contains(&identity),
-                "{identity} is not in Panic.swift"
+                panics.contains(&declared),
+                "`{declared}` is not in Panic.swift"
             );
         }
     }

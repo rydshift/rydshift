@@ -1,6 +1,6 @@
 //! The witnesses of the standard library's impls of `Any`, a type's identity, and of `Error`.
 
-use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::call::{Proof, TraitId, TypeIdentity};
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -13,16 +13,28 @@ use crate::runtime::Runtime;
 use crate::swift::Type as SwiftType;
 
 impl SwiftCodegen<'_> {
-    /// The witness of the standard library's `Any` of `held`, a type the program names: its
-    /// identity is the text the IR writes of it, which names each type of the program apart, and
-    /// which a caseless enum of the module gives.
-    pub(super) fn any_witness(&self, held: &Type, span: SpanId) -> Option<SwiftType> {
+    /// The witness of the standard library's `Any` of `held`, a type the program names, whose
+    /// `identity` a caseless enum of the module gives. The runtime names the identities of the
+    /// types it makes a panic's payload of, `&'static str` and `String`.
+    pub(super) fn any_witness(
+        &self,
+        held: &Type,
+        identity: TypeIdentity,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let named = if matches!(
+            held,
+            Type::Reference { mutable: false, pointee } if **pointee == Type::Str
+        ) {
+            Runtime::StaticStrIdentity.ty(Vec::new())
+        } else if matches!(held, Type::Std(StdType::String, arguments) if arguments.is_empty()) {
+            Runtime::StringIdentity.ty(Vec::new())
+        } else {
+            self.type_name_witness(&identity.to_string())
+        };
         Some(runtime_type(
             Runtime::Identified,
-            vec![
-                self.swift_type(held, Some(span))?,
-                self.type_name_witness(&format!("{held:?}")),
-            ],
+            vec![self.swift_type(held, Some(span))?, named],
         ))
     }
 

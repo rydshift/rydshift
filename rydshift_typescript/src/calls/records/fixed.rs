@@ -194,7 +194,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 ProofSource::Standard
                 | ProofSource::Builtin
                 | ProofSource::TypeName(_)
-                | ProofSource::HandedTypeName(_) => {}
+                | ProofSource::HandedTypeName(_)
+                | ProofSource::TypeIdentity(_) => {}
             }
         }
         let method = if self.unchecked() {
@@ -224,7 +225,7 @@ pub(crate) fn fixed_namespace(ty: &Type, holding: IntegerHolding) -> Option<Runt
         Type::Float(float) => RuntimeValue::of_float(*float),
         Type::Bool => RuntimeValue::Bool,
         Type::Char => RuntimeValue::Char,
-        // A `TypeId` is the text that names its type, compared and copied as text.
+        // A `TypeId` is its hash written as text, compared and copied as text.
         Type::Str | Type::Std(StdType::String | StdType::TypeId, _) => RuntimeValue::Str,
         Type::Unit => RuntimeValue::Unit,
         Type::Std(StdType::Ordering, _) => RuntimeValue::Ordering,

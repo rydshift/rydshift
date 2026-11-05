@@ -297,6 +297,9 @@ impl SwiftCodegen<'_> {
                     .ty(Vec::new())
                     .member("Debug", vec![self.handed_type_name(*site, span)?]),
             ),
+            ProofSource::TypeIdentity(identity) => {
+                self.any_witness(&proof.trait_ref.self_ty, *identity, span)
+            }
         }
     }
 

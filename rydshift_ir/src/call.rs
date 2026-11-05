@@ -245,6 +245,19 @@ pub enum ProofSource {
     TypeName(String),
     /// The same in generic code, where the name is that of the layout the site hands on.
     HandedTypeName(super::layout::LayoutSite),
+    /// The standard library's `Any` of a type the program names: the type's identity.
+    TypeIdentity(TypeIdentity),
+}
+
+/// What rustc's `TypeId` of a type holds: a hash of the type, the same in every crate and every
+/// build, which tells each type of the program apart.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub struct TypeIdentity(pub u128);
+
+impl std::fmt::Display for TypeIdentity {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(formatter, "{:032x}", self.0)
+    }
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]

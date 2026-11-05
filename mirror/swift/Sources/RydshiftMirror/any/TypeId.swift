@@ -1,8 +1,8 @@
 // `Any` as a witness, `TypeId`, the identity of a type, and `dyn Any`, a value told apart by it.
 
-/// `any::TypeId`: the identity of a type, as the text the compiler writes of it, which names each
-/// type of the program apart. Rust's is a hash a program can only compare: its `Debug`, its order
-/// and its `Hash` follow from the hash and are not had here.
+/// `any::TypeId`: the identity of a type, the hash rustc's holds of it written as text, which names
+/// each type of the program apart. Its `Debug`, its order and its `Hash`, which Rust's has of the
+/// hash itself, are not had here.
 public struct TypeId: Equatable {
     let identity: Str
 

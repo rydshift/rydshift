@@ -1,5 +1,5 @@
-//! `Any` and `TypeId`: a type's identity is the text the IR writes of the type, which names each
-//! type of the program apart.
+//! `Any` and `TypeId`: a type's identity is the hash rustc's `TypeId` holds of it, which names
+//! each type of the program apart.
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, ProofSource};
@@ -101,16 +101,13 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// The identity of the type `proof` proves `Any` of: what the record of a bound holds, or the
-    /// text of a type the program names.
+    /// identity of a type the program names.
     fn type_identity(&self, proof: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
         match proof.source {
+            ProofSource::TypeIdentity(identity) => Some(self.js.string(&identity.to_string())),
             ProofSource::Standard | ProofSource::Builtin => {
-                let named = &proof.trait_ref.self_ty;
-                if !named.is_one_type() {
-                    self.error(span, "rydshift: an `Any` proof of no one type");
-                    return None;
-                }
-                Some(self.js.string(&format!("{named:?}")))
+                self.error(span, "rydshift: an `Any` proof without its type's identity");
+                None
             }
             ProofSource::Local(_)
             | ProofSource::EnclosingBound { .. }

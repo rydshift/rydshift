@@ -128,7 +128,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | ProofSource::AssociatedTypeBound { .. }
             | ProofSource::Vtable { .. }
             | ProofSource::TypeName(_)
-            | ProofSource::HandedTypeName(_) => {
+            | ProofSource::HandedTypeName(_)
+            | ProofSource::TypeIdentity(_) => {
                 Some(member(self.associated_drop_member_name(&made)?))
             }
         };

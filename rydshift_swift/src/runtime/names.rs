@@ -169,6 +169,8 @@ impl Runtime {
             Runtime::DebugTuple => "DebugTuple",
             Runtime::DebugStruct => "DebugStruct",
             Runtime::TypeName => "TypeName",
+            Runtime::StaticStrIdentity => "StaticStrIdentity",
+            Runtime::StringIdentity => "StringIdentity",
             Runtime::PhantomData => "PhantomData",
             Runtime::OwnedSlice => "OwnedSlice",
             Runtime::OwnedClone => "OwnedClone",

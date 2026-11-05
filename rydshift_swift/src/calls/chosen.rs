@@ -212,7 +212,8 @@ impl<'ir> Lowering<'ir, '_> {
             | ProofSource::AssociatedTypeBound { .. }
             | ProofSource::Vtable { .. }
             | ProofSource::TypeName(_)
-            | ProofSource::HandedTypeName(_) => None,
+            | ProofSource::HandedTypeName(_)
+            | ProofSource::TypeIdentity(_) => None,
         }
     }
 

@@ -9,7 +9,7 @@ mod standard;
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{GenericArgsRef, TraitRef as RustTraitRef, Ty, TyKind, TypingEnv};
 use rustc_span::Span;
-use rydshift_ir::call::{Proof, ProofSource, TraitId};
+use rydshift_ir::call::{Proof, ProofSource, TraitId, TypeIdentity};
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::Type;
@@ -65,8 +65,8 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                 self_ty: Type::Never,
                 arguments: Vec::new(),
             });
-        // A `TypeId` is the text that names its type, which hashes, orders and writes otherwise
-        // than Rust's does.
+        // A `TypeId` is its hash written as text, which hashes, orders and writes otherwise than
+        // Rust's does.
         if trait_ref.self_ty.peel_references() == &Type::Std(StdType::TypeId, Vec::new())
             && matches!(
                 trait_ref.trait_id,
@@ -172,17 +172,27 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                 ProofSource::Standard
             }
         };
-        // The standard library's `Any` of a type is its identity, which generic code knows only
-        // through a bound that hands it, and which a closure has of its own alone.
-        if trait_ref.trait_id == TraitId::Std(StdTrait::Any)
-            && matches!(source, ProofSource::Standard | ProofSource::Builtin)
-            && !trait_ref.self_ty.is_one_type()
-        {
-            self.resolver.error(
-                span,
-                "rydshift: the `TypeId` of a type parameter with no `Any` bound, or of a closure, is not supported",
-            );
-        }
+        // The standard library's `Any` of a type is its identity, rustc's `TypeId` of it, which
+        // generic code knows only through a bound that hands it, and which a closure has of its
+        // own alone.
+        let source = match source {
+            ProofSource::Standard | ProofSource::Builtin
+                if trait_ref.trait_id == TraitId::Std(StdTrait::Any) =>
+            {
+                if trait_ref.self_ty.is_one_type() {
+                    ProofSource::TypeIdentity(TypeIdentity(
+                        tcx.type_id_hash(selected.self_ty()).as_u128(),
+                    ))
+                } else {
+                    self.resolver.error(
+                        span,
+                        "rydshift: the `TypeId` of a type parameter with no `Any` bound, or of a closure, is not supported",
+                    );
+                    source
+                }
+            }
+            source => source,
+        };
         Proof {
             trait_ref,
             source,

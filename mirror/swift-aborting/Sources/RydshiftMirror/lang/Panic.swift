@@ -89,11 +89,20 @@ public final class PanicValue: @unchecked Sendable {
     }
 }
 
+/// The identity of `&'static str`, a literal panic message's payload: the runtime makes payloads
+/// of it, so the runtime names it, and the back end hands this to the program's `Any` of it.
+public enum StaticStrIdentity: TypeName {
+    public static func name() -> Str { Str("&'static str") }
+}
+
+/// The identity of `String`, a formatted panic message's payload, named as `&'static str`'s is.
+public enum StringIdentity: TypeName {
+    public static func name() -> Str { Str("String") }
+}
+
 extension TypeId {
-    /// The identities the back end gives `&str` and `String`, which a panic's text is told apart
-    /// by: the IR's text of each type.
-    static var staticStr: TypeId { TypeId(Str("Reference { mutable: false, pointee: Str }")) }
-    static var string: TypeId { TypeId(Str("Std(String, [])")) }
+    static var staticStr: TypeId { TypeId(StaticStrIdentity.name()) }
+    static var string: TypeId { TypeId(StringIdentity.name()) }
 }
 
 /// A panic's message as the runtime writes it: a literal is Rust's `&'static str` payload, and

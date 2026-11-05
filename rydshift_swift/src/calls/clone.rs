@@ -297,7 +297,8 @@ impl SwiftCodegen<'_> {
             | ProofSource::AssociatedTypeBound { .. }
             | ProofSource::Vtable { .. }
             | ProofSource::TypeName(_)
-            | ProofSource::HandedTypeName(_) => false,
+            | ProofSource::HandedTypeName(_)
+            | ProofSource::TypeIdentity(_) => false,
         }
     }
 

@@ -166,7 +166,10 @@ impl SwiftCodegen<'_> {
             Library::Extend => self.extend_witness(proof, span),
             Library::RangeBounds => self.range_bounds_witness(proof, span),
             Library::Error => self.error_witness(proof, span),
-            Library::Any => self.any_witness(held, span),
+            Library::Any => {
+                self.error(span, "rydshift: an `Any` proof without its type's identity");
+                None
+            }
         }
     }
 

@@ -121,7 +121,8 @@ impl<'ir> Lowering<'ir, '_> {
             | ProofSource::EnclosingBound { .. }
             | ProofSource::AssociatedTypeBound { .. }
             | ProofSource::TypeName(_)
-            | ProofSource::HandedTypeName(_) => self
+            | ProofSource::HandedTypeName(_)
+            | ProofSource::TypeIdentity(_) => self
                 .module
                 .unsupported(Some(span), "the source of this error"),
         }

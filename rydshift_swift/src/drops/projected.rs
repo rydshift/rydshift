@@ -428,7 +428,8 @@ impl SwiftCodegen<'_> {
             | ProofSource::AssociatedTypeBound { .. }
             | ProofSource::Vtable { .. }
             | ProofSource::TypeName(_)
-            | ProofSource::HandedTypeName(_) => self.unsupported(
+            | ProofSource::HandedTypeName(_)
+            | ProofSource::TypeIdentity(_) => self.unsupported(
                 Some(span),
                 "generic code handed what this impl of the standard library's gives",
             ),

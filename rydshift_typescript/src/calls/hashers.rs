@@ -94,7 +94,8 @@ impl<'a> TsCodegen<'_, 'a> {
             ProofSource::Builtin
             | ProofSource::Vtable { .. }
             | ProofSource::TypeName(_)
-            | ProofSource::HandedTypeName(_) => {
+            | ProofSource::HandedTypeName(_)
+            | ProofSource::TypeIdentity(_) => {
                 self.error(span, "rydshift: this hasher is not supported");
                 None
             }
@@ -242,7 +243,8 @@ fn wraps(proof: &Proof) -> bool {
         | ProofSource::AssociatedTypeBound { .. }
         | ProofSource::Vtable { .. }
         | ProofSource::TypeName(_)
-        | ProofSource::HandedTypeName(_) => false,
+        | ProofSource::HandedTypeName(_)
+        | ProofSource::TypeIdentity(_) => false,
     }
 }
 
