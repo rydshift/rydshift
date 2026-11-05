@@ -7,7 +7,6 @@
 
 use std::borrow::Cow;
 
-use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::{GenericParam, GenericParamId, Generics};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
@@ -134,12 +133,13 @@ impl SwiftCodegen<'_> {
 }
 
 impl<'ir> Lowering<'ir, '_> {
-    /// `values`, the arguments of a call of `callee` at `type_arguments`, each handed as the
-    /// runtime's `Owning` where the callee takes its parameter, or what it borrows, as one.
+    /// `values`, the arguments of a call of `callee` at `type_arguments`, of the types
+    /// `argument_types`, each handed as the runtime's `Owning` where the callee takes its
+    /// parameter, or what it borrows, as one.
     pub(crate) fn handed_callables(
         &mut self,
         values: &mut [SwiftExpression],
-        arguments: &'ir [Expression],
+        argument_types: &[&Type],
         callee: &Callee<'_>,
         type_arguments: &[Type],
         span: SpanId,
@@ -161,10 +161,12 @@ impl<'ir> Lowering<'ir, '_> {
             params: &params,
             arguments: type_arguments,
         };
-        for ((value, argument), declared) in values.iter_mut().zip(arguments).zip(&callee.params) {
+        for ((value, argument), declared) in
+            values.iter_mut().zip(argument_types).zip(&callee.params)
+        {
             *value = match &**declared {
                 Type::Parameter(param) if owning.contains(param) => {
-                    self.owning_moved_in(value.clone(), &argument.ty, span, out)?
+                    self.owning_moved_in(value.clone(), argument, span, out)?
                 }
                 Type::Reference { mutable, pointee }
                     if owning_param(pointee, &owning).is_some() =>
@@ -172,7 +174,7 @@ impl<'ir> Lowering<'ir, '_> {
                     let Type::Reference {
                         mutable: borrowed,
                         pointee: held,
-                    } = &argument.ty
+                    } = argument
                     else {
                         self.module.error(
                             span,

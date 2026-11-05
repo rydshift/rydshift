@@ -237,6 +237,7 @@ pub mod closure_clones;
 pub mod closure_copies;
 pub mod closure_panic_drops;
 pub mod closure_part_drops;
+pub mod closure_taking_values;
 pub mod discarded_parts;
 pub mod fat_pointers;
 pub mod into_iter_refs;

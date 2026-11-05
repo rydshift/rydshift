@@ -3,12 +3,15 @@
 //! names it at, with the witnesses of its bounds, its const arguments, its layouts and the drops
 //! of its type parameters, and a method of a trait on the witness of the impl its proof selects.
 
+use std::borrow::Cow;
+
 use rydshift_ir::call::{Call, MethodArguments, Proof, TraitId};
 use rydshift_ir::generics::GenericParam;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
-use super::callables::{ErasedOf, erased, owning_params};
+use super::callables::owning_params;
+use super::handed::Callee;
 use super::type_params;
 use crate::body::Lowering;
 use crate::index::Owner;
@@ -41,16 +44,6 @@ impl<'ir> Lowering<'ir, '_> {
                     .unsupported(Some(span), "a generic method of a trait as a value");
             }
         };
-        // A type parameter taken as a function is handed as one, which only a call's argument is.
-        let takes_closures = parent
-            .is_some_and(|generics| !erased(generics, ErasedOf::Parent).is_empty())
-            || !erased(&function.generics, ErasedOf::Function).is_empty();
-        if takes_closures {
-            return self.module.unsupported(
-                Some(span),
-                "a generic function that takes a closure as a value",
-            );
-        }
         let params: Vec<GenericParam> = parent
             .into_iter()
             .flat_map(|generics| &generics.params)
@@ -88,6 +81,7 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         let mut taken = Vec::new();
+        let mut instantiated = Vec::new();
         for declared in function.parameter_types() {
             let ty = substituted(&declared, &params, &call.type_arguments);
             // Generic code writes a `&mut` of an object of the runtime's through a `MutRef`.
@@ -105,6 +99,7 @@ impl<'ir> Lowering<'ir, '_> {
                 );
             }
             taken.push((self.fresh("argument"), self.ty(&ty, span)?));
+            instantiated.push(ty);
         }
         let mut body = Vec::new();
         let mut values: Vec<SwiftExpression> = taken
@@ -114,6 +109,22 @@ impl<'ir> Lowering<'ir, '_> {
                 handed(function, position, SwiftExpression::Name(name.clone()))
             })
             .collect();
+        // A closure is handed as a call hands its argument of the same type.
+        let signature = Callee {
+            parent,
+            own: &function.generics,
+            params: function.parameter_types(),
+            output: &function.output,
+        };
+        let argument_types: Vec<&Type> = instantiated.iter().collect();
+        self.handed_callables(
+            &mut values,
+            &argument_types,
+            &signature,
+            &call.type_arguments,
+            span,
+            &mut body,
+        )?;
         values.extend(self.module.call_witnesses(bounds(), call, span)?);
         values.extend(self.const_arguments(&call.const_arguments, span, &mut body)?);
         values.extend(self.module.handed_layouts(
@@ -190,13 +201,12 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        // A type parameter taken as a function is handed as one, which only a call's argument is,
-        // and a constant only a function of a module or of a type's own impl is handed.
-        let takes_closures = !erased(&declared.generics, ErasedOf::Function).is_empty();
-        if takes_closures || !own.const_arguments.is_empty() {
-            return self
-                .module
-                .unsupported(Some(span), "a generic method of a trait as a value");
+        // A constant is handed only to a function of a module or of a type's own impl.
+        if !own.const_arguments.is_empty() {
+            return self.module.unsupported(
+                Some(span),
+                "a method of a trait with const parameters of its own as a value",
+            );
         }
         let Type::Function { params, output, .. } = ty else {
             self.module.error(
@@ -229,6 +239,7 @@ impl<'ir> Lowering<'ir, '_> {
         for param in params {
             taken.push((self.fresh("argument"), self.ty(param, span)?));
         }
+        let mut body = Vec::new();
         let mut arguments: Vec<SwiftExpression> = taken
             .iter()
             .enumerate()
@@ -241,6 +252,22 @@ impl<'ir> Lowering<'ir, '_> {
                 }
             })
             .collect();
+        // A closure is handed as a call hands its argument of the same type.
+        let signature = Callee {
+            parent: Some(&trait_item.generics),
+            own: &declared.generics,
+            params: declared.params.iter().map(Cow::Borrowed).collect(),
+            output: &declared.output,
+        };
+        let argument_types: Vec<&Type> = params.iter().collect();
+        self.handed_callables(
+            &mut arguments,
+            &argument_types,
+            &signature,
+            &own.type_arguments,
+            span,
+            &mut body,
+        )?;
         arguments.extend(self.module.proof_witnesses(
             declared.generics.bounds.iter(),
             &own.proofs,
@@ -259,11 +286,12 @@ impl<'ir> Lowering<'ir, '_> {
             own.type_arguments.get(held..).unwrap_or_default(),
             span,
         )?);
+        body.push(Statement::Return(Some(member.call(arguments).tried())));
         Some(SwiftExpression::Closure {
             params: taken,
             throws: Some(panics()),
             output: self.ty(output, span)?,
-            body: vec![Statement::Return(Some(member.call(arguments).tried()))],
+            body,
         })
     }
 }

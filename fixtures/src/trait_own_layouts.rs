@@ -93,6 +93,10 @@ fn handed_on<R: Ranking, K: Ord + Copy + Debug>(
     ranking.ranked(key)
 }
 
+fn by_six(value: u32) -> Logged {
+    Logged(value % 6)
+}
+
 fn values() -> Vec<u32> {
     vec![
         17, 3, 25, 8, 11, 30, 2, 19, 6, 14, 27, 1, 22, 9, 16, 4, 28, 12, 20, 5,
@@ -113,6 +117,12 @@ pub fn main() {
         overriding.ranked(|value| Logged(value % 4))
     );
     println!("overriding bound {:?}", through_bound(&overriding));
+    #[expect(
+        clippy::type_complexity,
+        reason = "the fixture names the method as a value at a function pointer's type"
+    )]
+    let taken: fn(&Plain, fn(u32) -> Logged) -> Vec<(Logged, u32)> = Plain::ranked;
+    println!("taken {:?}", taken(&plain, by_six));
     println!(
         "overriding handed {:?}",
         handed_on(&overriding, |value| Logged(value / 3))
