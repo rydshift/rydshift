@@ -1224,6 +1224,18 @@ pub(super) fn location(site: StdPanicSite) -> (File, u32, u32) {
         StdPanicSite::Library(LibrarySite::IntegerFromStrRadixUsize) => {
             (File::Library("library/core/src/num/mod.rs"), 1885, 1)
         }
+        StdPanicSite::Library(LibrarySite::WrappingDiv) => {
+            (File::Library("library/core/src/num/wrapping.rs"), 566, 1)
+        }
+        StdPanicSite::Library(LibrarySite::WrappingRem) => {
+            (File::Library("library/core/src/num/wrapping.rs"), 566, 1)
+        }
+        StdPanicSite::Library(LibrarySite::SaturatingDiv) => {
+            (File::Library("library/core/src/num/saturating.rs"), 555, 1)
+        }
+        StdPanicSite::Library(LibrarySite::SaturatingRem) => {
+            (File::Library("library/core/src/num/saturating.rs"), 555, 1)
+        }
         StdPanicSite::Slices(SlicesSite::ArrayCloneElement) => {
             (File::Library("library/core/src/array/mod.rs"), 486, 21)
         }

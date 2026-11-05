@@ -66,6 +66,8 @@ impl Runtime {
             Runtime::HashSet => "HashSet",
             Runtime::Instant => "Instant",
             Runtime::Integer => "Integer",
+            Runtime::Wrapping => "Wrapping",
+            Runtime::Saturating => "Saturating",
             Runtime::Io => "Io",
             Runtime::Iter => "Iter",
             Runtime::IteratorWitness => "IteratorWitness",

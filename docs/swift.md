@@ -271,7 +271,12 @@ is asked of the platform's, through the runtime's `RustFloat` (`num/float/Libm.s
 `NonZero` is the integer it holds, in both back ends, and its methods the integer's
 (`rydshift_ir`'s `std_item/non_zero.rs`, `calls/non_zero.rs`). Through a bound, its `|` and `|=`
 are the integer's witnesses, and its `-` the runtime's `Integer<T>.NonZeroNeg`, which checks at
-the line of `NonZero`'s impl, as that impl tracks no caller.
+the line of `NonZero`'s impl, as that impl tracks no caller. A `Wrapping` or a `Saturating` is
+the integer it holds too: built, read at `.0`, written there and matched as the integer itself,
+written, compared, hashed and defaulted by the integer's witnesses, its operators the runtime's
+`Wrapping<T>` and `Saturating<T>` (`num/integer/Wrapping.swift`, `Saturating.swift`), whose `/`
+and `%` panic at the line of their impl, and `Saturating`'s own methods the integer's methods
+its impl calls (`rydshift_ir`'s `std_item/saturating.rs`); TypeScript refuses both for now.
 A span or a point of time is a value of the runtime's (`RustDuration`, `Instant`, `SystemTime`),
 made by its statics and asked by its methods (`calls/time.rs`), and an operator of one is its
 witness's (`witnesses/operators.rs`), a compound assignment what the operator gives, as Rust's

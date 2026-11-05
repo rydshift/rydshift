@@ -89,6 +89,8 @@ fn collect(pattern: &Pattern, path: &mut Walk, parts: &mut Vec<Taken>) -> bool {
                 StdConstructor::ResultOk => Some(PartStep::Payload(StdPayload::Ok)),
                 StdConstructor::ResultErr => Some(PartStep::Payload(StdPayload::Err)),
                 StdConstructor::Reverse => Some(PartStep::StdField(StdField::ReverseValue)),
+                StdConstructor::Wrapping => Some(PartStep::StdField(StdField::WrappingValue)),
+                StdConstructor::Saturating => Some(PartStep::StdField(StdField::SaturatingValue)),
                 StdConstructor::AssertUnwindSafe => {
                     Some(PartStep::StdField(StdField::AssertUnwindSafeValue))
                 }

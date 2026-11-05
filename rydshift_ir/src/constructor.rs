@@ -19,6 +19,10 @@ pub enum StdConstructor {
     AssertNe,
     AssertMatch,
     Reverse,
+    /// `num::Wrapping(value)`.
+    Wrapping,
+    /// `num::Saturating(value)`.
+    Saturating,
     AssertUnwindSafe,
     RangeFull,
     PhantomData,
@@ -96,6 +100,12 @@ impl StdConstructor {
         }
         if ty == StdType::Reverse && variant == "Reverse" {
             return Some(Self::Reverse);
+        }
+        if ty == StdType::Wrapping && variant == "Wrapping" {
+            return Some(Self::Wrapping);
+        }
+        if ty == StdType::Saturating && variant == "Saturating" {
+            return Some(Self::Saturating);
         }
         if ty == StdType::AssertUnwindSafe && variant == "AssertUnwindSafe" {
             return Some(Self::AssertUnwindSafe);

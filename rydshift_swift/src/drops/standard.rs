@@ -27,7 +27,7 @@ enum Held {
     Tree,
     /// The key a vacant entry of a tree holds, which it drops with its map's drops.
     TreeKey,
-    /// What a `Reverse` or a `SendError` wraps.
+    /// What a `Reverse`, a `Wrapping`, a `Saturating` or a `SendError` wraps.
     Wrapped,
     /// What the variants named hold.
     Variants(&'static [&'static str]),
@@ -95,7 +95,11 @@ impl Held {
             StdType::BinaryHeap => Held::Heap,
             StdType::BTreeMap | StdType::BTreeSet => Held::Tree,
             StdType::BTreeEntry(EntryVariant::Entry | EntryVariant::Vacant) => Held::TreeKey,
-            StdType::Reverse | StdType::AssertUnwindSafe | StdType::SendError => Held::Wrapped,
+            StdType::Reverse
+            | StdType::Wrapping
+            | StdType::Saturating
+            | StdType::AssertUnwindSafe
+            | StdType::SendError => Held::Wrapped,
             StdType::Bound => Held::Variants(&["Included", "Excluded"]),
             StdType::TrySendError => Held::Variants(&["Full", "Disconnected"]),
             StdType::Range | StdType::RangeInclusive => Held::Span(&["start", "end"]),

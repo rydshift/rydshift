@@ -336,3 +336,4 @@ pub mod text_utf8_conversion;
 pub mod thread_locals;
 pub mod trait_self_bounds;
 pub mod usize_limits;
+pub mod wrapping_saturating;

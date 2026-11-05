@@ -137,6 +137,8 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::BinaryHeap
                     | StdType::PeekMut
                     | StdType::Reverse
+                    | StdType::Wrapping
+                    | StdType::Saturating
                     | StdType::AssertUnwindSafe => 1,
                     StdType::HashMapIntoIter
                     | StdType::HashMapIter

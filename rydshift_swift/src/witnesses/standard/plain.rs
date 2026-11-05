@@ -1,7 +1,7 @@
 //! The witnesses of the standard library's impls of its plain values: spans and points of time,
 //! the errors of conversions and parses, an `Ordering`, a `TypeId`, a `Discriminant`, a `Poll`,
-//! a `NonZero`, what has no values, and a thread's and what threads wait on and hand each other,
-//! each the runtime's of the type it is.
+//! a `NonZero`, a `Wrapping` or a `Saturating`, what has no values, and a thread's and what
+//! threads wait on and hand each other, each the runtime's of the type it is.
 
 use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::StdType;
@@ -29,8 +29,9 @@ pub(super) enum Plain {
     Discriminant,
     /// A `Poll`, as its derives make its impls, over those of what it holds.
     Poll,
-    /// A `NonZero`, the integer it holds, whose impls write, compare and hash it as the integer.
-    NonZero,
+    /// A `NonZero`, a `Wrapping` or a `Saturating`, the integer it holds, whose impls write,
+    /// compare and hash it as the integer.
+    Integer,
     /// `!` or `Infallible`, which no value has, so no impl of it is asked of one: Swift's `Never`
     /// copies, compares and orders as itself.
     Never,
@@ -108,7 +109,9 @@ impl Plain {
             (StdType::Ordering, Plain::Ordering),
             (StdType::Discriminant, Plain::Discriminant),
             (StdType::Poll, Plain::Poll),
-            (StdType::NonZero, Plain::NonZero),
+            (StdType::NonZero, Plain::Integer),
+            (StdType::Wrapping, Plain::Integer),
+            (StdType::Saturating, Plain::Integer),
             (StdType::ExitCode, Plain::Error(Runtime::ExitCode)),
             (
                 StdType::ThreadId,
@@ -319,13 +322,16 @@ impl SwiftCodegen<'_> {
                 | Witnessed::Hash
                 | Witnessed::Hasher => unsupported(),
             },
-            Plain::NonZero => {
+            Plain::Integer => {
                 if let Type::Std(_, held) = ty
                     && let Some(integer) = held.first()
                 {
                     return self.standard_witness(witnessed, integer, proof, span);
                 }
-                self.error(span, "rydshift: a `NonZero` without the integer it holds");
+                self.error(
+                    span,
+                    "rydshift: a wrapper of an integer without the integer it holds",
+                );
                 None
             }
             Plain::Poll => match witnessed {

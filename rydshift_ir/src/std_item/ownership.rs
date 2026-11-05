@@ -206,6 +206,8 @@ impl CollectionFunction {
             | Self::VacantIntoKey(_)
             | Self::Index(_)
             | Self::ReverseNew
+            | Self::WrappingNew
+            | Self::SaturatingNew
             | Self::AssertUnwindSafeNew
             | Self::PeekMutPop
             | Self::PeekMutRefresh => true,

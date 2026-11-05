@@ -153,6 +153,8 @@ impl Type {
             | StdType::TypeId
             | StdType::Discriminant
             | StdType::NonZero
+            | StdType::Wrapping
+            | StdType::Saturating
             | StdType::Alignment
             | StdType::AssertKind
             | StdType::Chars

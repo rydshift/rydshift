@@ -145,6 +145,8 @@ impl Lowering<'_, '_> {
             | CollectionFunction::CollectResult(_)
             | CollectionFunction::Index(_)
             | CollectionFunction::ReverseNew
+            | CollectionFunction::WrappingNew
+            | CollectionFunction::SaturatingNew
             | CollectionFunction::AssertUnwindSafeNew
             | CollectionFunction::PeekMutPop
             | CollectionFunction::PeekMutRefresh => {

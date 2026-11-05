@@ -8,7 +8,7 @@ use rydshift_ir::operator::Overflow;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{IntType, Type};
 
 use super::collect::Stops;
 use crate::body::Lowering;
@@ -146,10 +146,33 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// What `function`, a sum or a product, of `number`s starts from and combines with, where it
-    /// is a number: in a crate without overflow checks an integer's wraps.
+    /// is a number: in a crate without overflow checks an integer's wraps, and a `Wrapping`'s or a
+    /// `Saturating`'s is its own operator's from zero or one, as the integer Swift holds it as.
     fn folding(&self, function: IterFunction, number: &Type) -> Option<Folding> {
         let sum = function == IterFunction::Sum;
+        let identity = |int: IntType| SwiftExpression::Typed {
+            literal: Literal::Integer {
+                magnitude: if sum { 0 } else { 1 },
+                negative: false,
+            },
+            ty: integer(int),
+        };
         match number {
+            Type::Std(wrapper @ (StdType::Wrapping | StdType::Saturating), held)
+                if let Some(Type::Int(int)) = held.first() =>
+            {
+                let operation = match (*wrapper == StdType::Wrapping, sum) {
+                    (true, true) => "wrappingAdd",
+                    (true, false) => "wrappingMul",
+                    (false, true) => "saturatingAdd",
+                    (false, false) => "saturatingMul",
+                };
+                Some(Folding {
+                    identity: identity(*int),
+                    operation: SwiftExpression::TypeName(Runtime::Integer.ty(vec![integer(*int)]))
+                        .member(operation),
+                })
+            }
             Type::Int(int) => {
                 let wraps = match self.overflow() {
                     Overflow::Checked => false,
@@ -162,13 +185,7 @@ impl<'ir> Lowering<'ir, '_> {
                     (false, true) => "wrappingMul",
                 };
                 Some(Folding {
-                    identity: SwiftExpression::Typed {
-                        literal: Literal::Integer {
-                            magnitude: if sum { 0 } else { 1 },
-                            negative: false,
-                        },
-                        ty: integer(*int),
-                    },
+                    identity: identity(*int),
                     operation: SwiftExpression::TypeName(Runtime::Integer.ty(vec![integer(*int)]))
                         .member(operation),
                 })

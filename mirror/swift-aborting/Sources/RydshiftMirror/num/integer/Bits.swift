@@ -81,6 +81,28 @@ extension Integer {
         toLeBytes(value).reversed()
     }
 
+    /// `to_be`: the integer with its bytes in big-endian order, swapped on a little-endian target.
+    @inlinable
+    public static func toBe(_ value: T) -> T {
+        value.bigEndian
+    }
+
+    @inlinable
+    public static func toLe(_ value: T) -> T {
+        value.littleEndian
+    }
+
+    /// `from_be`: the integer whose big-endian bytes `value` holds.
+    @inlinable
+    public static func fromBe(_ value: T) -> T {
+        T(bigEndian: value)
+    }
+
+    @inlinable
+    public static func fromLe(_ value: T) -> T {
+        T(littleEndian: value)
+    }
+
     @inlinable
     public static func toNeBytes(_ value: T) -> [UInt8] {
         #if _endian(little)

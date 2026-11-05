@@ -104,7 +104,9 @@ pub const fn std_field_member(field: StdField) -> &'static str {
         StdField::RangeStart => "start",
         StdField::RangeEnd => "end",
         StdField::ReverseValue => "0",
-        StdField::AssertUnwindSafeValue => "0",
+        StdField::AssertUnwindSafeValue | StdField::WrappingValue | StdField::SaturatingValue => {
+            "0"
+        }
     }
 }
 

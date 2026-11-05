@@ -1,5 +1,5 @@
 //! What of the standard library TypeScript does not translate: threads, waits, unwinding,
-//! `NonZero::from_str_radix` and a heap's `PeekMut`.
+//! `NonZero::from_str_radix`, a heap's `PeekMut`, and `Wrapping` and `Saturating`.
 //! The runtime has one thread, so some of it would be exact there, but only a thread's own
 //! statics are generated: each other call is rejected where it is, and each type where an item
 //! declares it.
@@ -34,6 +34,8 @@ pub(crate) enum Untranslated {
     AssertUnwindSafe,
     NonZeroFromStrRadix,
     PeekMut,
+    Wrapping,
+    Saturating,
 }
 
 impl Untranslated {
@@ -51,6 +53,8 @@ impl Untranslated {
             Self::AssertUnwindSafe => "`AssertUnwindSafe`",
             Self::NonZeroFromStrRadix => "`NonZero::from_str_radix`",
             Self::PeekMut => "`BinaryHeap::peek_mut`",
+            Self::Wrapping => "`num::Wrapping`",
+            Self::Saturating => "`num::Saturating`",
         }
     }
 
@@ -208,6 +212,8 @@ impl Untranslated {
             StdType::IoError => Self::IoErrors,
             StdType::AssertUnwindSafe => Self::AssertUnwindSafe,
             StdType::PeekMut => Self::PeekMut,
+            StdType::Wrapping => Self::Wrapping,
+            StdType::Saturating => Self::Saturating,
             StdType::LocalKey
             | StdType::AccessError
             | StdType::Option

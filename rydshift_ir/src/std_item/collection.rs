@@ -85,6 +85,10 @@ pub enum CollectionFunction {
     /// none.
     Index(CollectionKind),
     ReverseNew,
+    /// `num::Wrapping(value)`.
+    WrappingNew,
+    /// `num::Saturating(value)`.
+    SaturatingNew,
     AssertUnwindSafeNew,
     /// `PeekMut::pop`: the greatest element, taken out of the heap.
     PeekMutPop,

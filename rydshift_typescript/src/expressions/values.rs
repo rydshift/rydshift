@@ -236,6 +236,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdConstructor::AssertMatch
                     | StdConstructor::Reverse
                     | StdConstructor::AssertUnwindSafe
+                    | StdConstructor::Wrapping
+                    | StdConstructor::Saturating
                     | StdConstructor::RangeFull
                     | StdConstructor::PhantomData
                     | StdConstructor::FmtError
@@ -264,6 +266,8 @@ impl<'a> TsCodegen<'_, 'a> {
             StdConstructor::AssertUnwindSafe => {
                 self.reject_untranslated(Untranslated::AssertUnwindSafe, span)
             }
+            StdConstructor::Wrapping => self.reject_untranslated(Untranslated::Wrapping, span),
+            StdConstructor::Saturating => self.reject_untranslated(Untranslated::Saturating, span),
             StdConstructor::RangeFull => self.js.call(
                 self.runtime_member(RuntimeValue::RangeFull, RangeMethod::New.as_str()),
                 [],

@@ -68,6 +68,7 @@ pub mod option_result;
 pub mod ownership;
 pub mod panic;
 pub mod range;
+mod saturating;
 pub mod slice;
 pub mod special;
 pub mod string;
@@ -247,6 +248,12 @@ pub enum StdType {
     /// `num::NonZero` of an integer, its argument: a value of the integer that is not zero, held
     /// as the integer, which its impls write, compare and hash as the integer.
     NonZero,
+    /// `num::Wrapping` of an integer, its argument: its arithmetic wraps, and it writes,
+    /// compares and hashes as the integer.
+    Wrapping,
+    /// `num::Saturating` of an integer, its argument: its arithmetic saturates, and it writes,
+    /// compares and hashes as the integer.
+    Saturating,
     /// An iterator of the standard library that has no type of its own here. Its first
     /// argument is the type of its items, then the types `StdIterator::named_types` names,
     /// then the types of the values it owns, which are dropped with it.

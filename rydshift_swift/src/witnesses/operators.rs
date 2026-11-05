@@ -207,6 +207,12 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::NonZero, held) => {
                 return self.non_zero_witness(operation, held, other, &name, span);
             }
+            Type::Std(StdType::Wrapping, held) => {
+                return self.wrapper_witness(Runtime::Wrapping, held, &name, span);
+            }
+            Type::Std(StdType::Saturating, held) => {
+                return self.wrapper_witness(Runtime::Saturating, held, &name, span);
+            }
             Type::Float(float) if operation.of_floats() => {
                 runtime_type(Runtime::Floating, vec![types::float(*float)])
             }
@@ -316,6 +322,26 @@ impl SwiftCodegen<'_> {
             Some(span),
             &format!("the standard library's `{name}` of this type"),
         )
+    }
+
+    /// The witness named `name` of `wrapper`, the runtime's operators of a `Wrapping` or a
+    /// `Saturating` of the integer `held` holds: whichever of it or of the integer is on the right,
+    /// Swift holds both as the integer, and a shift of a `Wrapping` is by a `usize` alone.
+    fn wrapper_witness(
+        &self,
+        wrapper: Runtime,
+        held: &[Type],
+        name: &str,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let Some(Type::Int(int)) = held.first() else {
+            self.error(
+                span,
+                "rydshift: a wrapper of an integer without the integer it holds",
+            );
+            return None;
+        };
+        Some(runtime_type(wrapper, vec![types::integer(*int)]).member(name, Vec::new()))
     }
 
     /// Whether an integer's operator handed on as a witness checks for overflow: as the crate

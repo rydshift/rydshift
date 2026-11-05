@@ -107,11 +107,15 @@ pub fn std_key(tcx: TyCtxt<'_>, def_id: DefId) -> String {
 
 fn self_type_key(tcx: TyCtxt<'_>, self_ty: Ty<'_>) -> String {
     match self_ty.kind() {
-        // The impl of a `NonZero` of one integer names the integer, whose methods its own may be.
+        // The impl of a `NonZero` or a `Saturating` of one integer names the integer, whose
+        // methods its own may be.
         TyKind::Adt(adt, arguments)
             if let Some(held) = arguments.types().next()
                 && held.is_integral()
-                && StdType::parse(&std_path(tcx, adt.did())) == Some(StdType::NonZero) =>
+                && matches!(
+                    StdType::parse(&std_path(tcx, adt.did())),
+                    Some(StdType::NonZero | StdType::Saturating)
+                ) =>
         {
             format!("{}<{held}>", std_path(tcx, adt.did()))
         }

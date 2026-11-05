@@ -370,6 +370,10 @@ fn throws(numeric: Numeric, method: NumMethod) -> bool {
         | NumMethod::FromLeBytes
         | NumMethod::FromBeBytes
         | NumMethod::FromNeBytes
+        | NumMethod::ToBe
+        | NumMethod::ToLe
+        | NumMethod::FromBe
+        | NumMethod::FromLe
         | NumMethod::IsPowerOfTwo
         | NumMethod::IsMultipleOf
         | NumMethod::CheckedNextPowerOfTwo

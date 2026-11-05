@@ -348,5 +348,9 @@ func testStdLocationsTable() -> StdLocations {
             integerFromStrRadixU32: testPanicLocation,
             integerFromStrRadixU64: testPanicLocation,
             integerFromStrRadixU128: testPanicLocation,
-            integerFromStrRadixUsize: testPanicLocation))
+            integerFromStrRadixUsize: testPanicLocation,
+            wrappingDiv: testPanicLocation,
+            wrappingRem: testPanicLocation,
+            saturatingDiv: testPanicLocation,
+            saturatingRem: testPanicLocation))
 }

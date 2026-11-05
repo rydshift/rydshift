@@ -61,6 +61,10 @@ pub(crate) enum Runtime {
     HashSet,
     Instant,
     Integer,
+    /// The operators of `num::Wrapping` of an integer, which Swift holds as the integer.
+    Wrapping,
+    /// The operators of `num::Saturating` of an integer.
+    Saturating,
     Io,
     Iter,
     IteratorWitness,

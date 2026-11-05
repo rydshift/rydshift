@@ -1,5 +1,6 @@
 //! Rust's types as Swift writes them.
 
+mod copied;
 mod threads;
 mod written;
 
@@ -76,6 +77,15 @@ pub(crate) fn substituted(ty: &Type, params: &[GenericParam], arguments: &[Type]
 pub(crate) fn erased_assertion(ty: &Type) -> bool {
     matches!(ty, Type::Std(StdType::AssertUnwindSafe, held)
         if held.first().is_some_and(|held| matches!(held, Type::Function { .. })))
+}
+
+/// The integer a `Wrapping` or a `Saturating` holds, as which Swift holds it.
+pub(crate) fn wrapped_integer(ty: &Type) -> Option<&Type> {
+    if let Type::Std(StdType::Wrapping | StdType::Saturating, held) = ty {
+        held.first()
+    } else {
+        None
+    }
 }
 
 /// What `value`, an `AssertUnwindSafe` of `ty`, holds: its field, or the value itself where
@@ -259,6 +269,8 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::BinaryHeap
         | StdType::PeekMut
         | StdType::Reverse
+        | StdType::Wrapping
+        | StdType::Saturating
         | StdType::AssertUnwindSafe
         | StdType::HashEntry(_)
         | StdType::BTreeEntry(_)

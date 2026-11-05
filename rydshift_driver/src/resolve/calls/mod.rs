@@ -19,6 +19,7 @@ mod std_traits;
 mod templates;
 mod threads;
 mod values;
+mod wrapped;
 
 use rustc_hir::def_id::DefId;
 use rustc_middle::thir::{ExprId, ExprKind};

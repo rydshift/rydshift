@@ -40,7 +40,10 @@ fn function_kind(function: CollectionFunction) -> Option<CollectionKind> {
         CollectionFunction::PeekMutPop | CollectionFunction::PeekMutRefresh => {
             Some(CollectionKind::BinaryHeap)
         }
-        CollectionFunction::ReverseNew | CollectionFunction::AssertUnwindSafeNew => None,
+        CollectionFunction::ReverseNew
+        | CollectionFunction::WrappingNew
+        | CollectionFunction::SaturatingNew
+        | CollectionFunction::AssertUnwindSafeNew => None,
     }
 }
 
@@ -111,12 +114,16 @@ impl<'ir> Lowering<'ir, '_> {
             // A one-field wrapper is its runtime type around the value.
             None if matches!(
                 function,
-                CollectionFunction::ReverseNew | CollectionFunction::AssertUnwindSafeNew
+                CollectionFunction::ReverseNew
+                    | CollectionFunction::WrappingNew
+                    | CollectionFunction::SaturatingNew
+                    | CollectionFunction::AssertUnwindSafeNew
             ) =>
             {
                 let mut values = self.operands(arguments.iter(), out)?;
                 // One Swift holds as what it holds is that.
-                if crate::types::erased_assertion(output)
+                if (crate::types::erased_assertion(output)
+                    || crate::types::wrapped_integer(output).is_some())
                     && arguments.len() == 1
                     && let Some(held) = values.pop()
                 {

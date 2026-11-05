@@ -1,12 +1,12 @@
 //! The sites of the rest of the library: comparisons and clones of wrappers, `Ord`'s defaults,
-//! `NonZero`, clamps, radixes and the `Fn` traits.
+//! `NonZero`, `Wrapping` and `Saturating`, clamps, radixes and the `Fn` traits.
 mod probes;
 mod wrappers;
 
 use std::future::Future;
 use std::hint::black_box;
 use std::io;
-use std::num::NonZero;
+use std::num::{NonZero, Saturating, Wrapping};
 use std::pin::Pin;
 use std::task::{Context, Waker};
 
@@ -162,6 +162,18 @@ fn non_zero_sites() -> io::Result<()> {
     record_caught("integerFromStrRadixUsize", || {
         let _value = usize::from_str_radix("1", black_box(37));
     })?;
+    record_caught("wrappingDiv", || {
+        let _value = Wrapping(1_u8) / Wrapping(black_box(0));
+    })?;
+    record_caught("wrappingRem", || {
+        let _value = Wrapping(1_u8) % Wrapping(black_box(0));
+    })?;
+    record_caught("saturatingDiv", || {
+        let _value = Saturating(1_u8) / Saturating(black_box(0));
+    })?;
+    record_caught("saturatingRem", || {
+        let _value = Saturating(1_u8) % Saturating(black_box(0));
+    })?;
     Ok(())
 }
 
@@ -216,7 +228,8 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "integerFromStrRadixI16", "integerFromStrRadixI32", "integerFromStrRadixI64",
         "integerFromStrRadixI128", "integerFromStrRadixIsize", "integerFromStrRadixU8",
         "integerFromStrRadixU16", "integerFromStrRadixU32", "integerFromStrRadixU64",
-        "integerFromStrRadixU128", "integerFromStrRadixUsize",
+        "integerFromStrRadixU128", "integerFromStrRadixUsize", "wrappingDiv", "wrappingRem",
+        "saturatingDiv", "saturatingRem",
     )
 }
 

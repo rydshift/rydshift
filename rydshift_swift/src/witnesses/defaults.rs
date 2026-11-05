@@ -28,6 +28,12 @@ impl SwiftCodegen<'_> {
             Type::Int(int) => Runtime::Integer
                 .ty(vec![types::integer(*int)])
                 .member("Default", Vec::new()),
+            // A `Wrapping` or a `Saturating` is its integer, whose default is its own.
+            Type::Std(StdType::Wrapping | StdType::Saturating, held)
+                if let Some(integer) = held.first() =>
+            {
+                return self.default_witness(integer, proof, span);
+            }
             Type::Float(float) => Runtime::Floating
                 .ty(vec![types::float(*float)])
                 .member("Default", Vec::new()),

@@ -447,12 +447,12 @@ fn std_fields(fields: &[StdField], arguments: &[Type], value: &SwiftExpression) 
             .first()
             .into_iter()
             .flat_map(|held| {
-                fields.iter().map(move |field| {
-                    (
+                fields.iter().filter_map(move |field| {
+                    Some((
                         PartStep::StdField(*field),
                         held.clone(),
-                        value.clone().member(std_field_member(*field)),
-                    )
+                        value.clone().member(std_field_member(*field)?),
+                    ))
                 })
             })
             .collect(),

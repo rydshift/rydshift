@@ -1,6 +1,7 @@
 //! Numeric functions.
 
 use super::non_zero::{self, NonZeroFunction};
+use super::saturating;
 use crate::types::{FloatType, IntType};
 
 /// A numeric type.
@@ -110,6 +111,10 @@ named_methods! {
         FromLeBytes = "from_le_bytes",
         FromBeBytes = "from_be_bytes",
         FromNeBytes = "from_ne_bytes",
+        ToBe = "to_be",
+        ToLe = "to_le",
+        FromBe = "from_be",
+        FromLe = "from_le",
         IsPowerOfTwo = "is_power_of_two",
         IsMultipleOf = "is_multiple_of",
         NextPowerOfTwo = "next_power_of_two",
@@ -227,7 +232,7 @@ pub enum NumFunction {
 
 impl NumFunction {
     pub fn parse(path: &str) -> Option<Self> {
-        if let Some(function) = non_zero::parse(path) {
+        if let Some(function) = non_zero::parse(path).or_else(|| saturating::parse(path)) {
             return Some(function);
         }
         match path {

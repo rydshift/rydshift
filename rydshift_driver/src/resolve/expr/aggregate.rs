@@ -55,6 +55,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 Some(StdField::RangeEnd)
             } else if field == 0 && std_type == Some(StdType::Reverse) {
                 Some(StdField::ReverseValue)
+            } else if field == 0 && std_type == Some(StdType::Wrapping) {
+                Some(StdField::WrappingValue)
+            } else if field == 0 && std_type == Some(StdType::Saturating) {
+                Some(StdField::SaturatingValue)
             } else if field == 0 && std_type == Some(StdType::AssertUnwindSafe) {
                 Some(StdField::AssertUnwindSafeValue)
             } else {
@@ -180,6 +184,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                                 | StdType::RangeTo
                                 | StdType::RangeToInclusive
                                 | StdType::Reverse
+                                | StdType::Wrapping
+                                | StdType::Saturating
                                 | StdType::AssertUnwindSafe
                         )
                     ) {
@@ -191,6 +197,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             StdItem::Range(RangeFunction::ToInclusive)
                         } else if std_type == Some(StdType::Reverse) {
                             StdItem::Collection(CollectionFunction::ReverseNew)
+                        } else if std_type == Some(StdType::Wrapping) {
+                            StdItem::Collection(CollectionFunction::WrappingNew)
+                        } else if std_type == Some(StdType::Saturating) {
+                            StdItem::Collection(CollectionFunction::SaturatingNew)
                         } else {
                             StdItem::Collection(CollectionFunction::AssertUnwindSafeNew)
                         };

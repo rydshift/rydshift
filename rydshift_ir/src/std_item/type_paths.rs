@@ -123,6 +123,8 @@ impl StdType {
             }
             "alloc::collections::binary_heap::PeekMut" => Self::PeekMut,
             "core::cmp::Reverse" => Self::Reverse,
+            "core::num::wrapping::Wrapping" => Self::Wrapping,
+            "core::num::saturating::Saturating" => Self::Saturating,
             "core::panic::unwind_safe::AssertUnwindSafe" => Self::AssertUnwindSafe,
             "std::collections::hash::map::IntoIter"
             | "alloc::collections::btree::map::IntoIter" => Self::HashMapIntoIter,

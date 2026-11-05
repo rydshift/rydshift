@@ -188,6 +188,12 @@ impl<'a> TsCodegen<'_, 'a> {
             CollectionFunction::PeekMutPop | CollectionFunction::PeekMutRefresh => {
                 return self.reject_untranslated(Untranslated::PeekMut, span);
             }
+            CollectionFunction::WrappingNew => {
+                return self.reject_untranslated(Untranslated::Wrapping, span);
+            }
+            CollectionFunction::SaturatingNew => {
+                return self.reject_untranslated(Untranslated::Saturating, span);
+            }
             CollectionFunction::From(kind) => {
                 for bound in collection_proofs(function, impls) {
                     values.extend(self.trait_record(bound, span));

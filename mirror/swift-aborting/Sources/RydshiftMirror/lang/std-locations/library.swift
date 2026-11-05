@@ -181,6 +181,10 @@ public struct LibraryLocations: Sendable {
     public let integerFromStrRadixU64: Location
     public let integerFromStrRadixU128: Location
     public let integerFromStrRadixUsize: Location
+    public let wrappingDiv: Location
+    public let wrappingRem: Location
+    public let saturatingDiv: Location
+    public let saturatingRem: Location
 
     public init(
         integerPowI8Overflow: Location,
@@ -360,7 +364,11 @@ public struct LibraryLocations: Sendable {
         integerFromStrRadixU32: Location,
         integerFromStrRadixU64: Location,
         integerFromStrRadixU128: Location,
-        integerFromStrRadixUsize: Location
+        integerFromStrRadixUsize: Location,
+        wrappingDiv: Location,
+        wrappingRem: Location,
+        saturatingDiv: Location,
+        saturatingRem: Location
     ) {
         self.integerPowI8Overflow = integerPowI8Overflow
         self.integerPowI16Overflow = integerPowI16Overflow
@@ -540,5 +548,9 @@ public struct LibraryLocations: Sendable {
         self.integerFromStrRadixU64 = integerFromStrRadixU64
         self.integerFromStrRadixU128 = integerFromStrRadixU128
         self.integerFromStrRadixUsize = integerFromStrRadixUsize
+        self.wrappingDiv = wrappingDiv
+        self.wrappingRem = wrappingRem
+        self.saturatingDiv = saturatingDiv
+        self.saturatingRem = saturatingRem
     }
 }

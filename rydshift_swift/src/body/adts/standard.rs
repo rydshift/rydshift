@@ -108,6 +108,8 @@ impl<'ir> Lowering<'ir, '_> {
             StdConstructor::AssertEq => Some(comparison("==")),
             StdConstructor::AssertNe => Some(comparison("!=")),
             StdConstructor::AssertMatch => Some(comparison("matches")),
+            // A `Wrapping` or a `Saturating` is the integer it holds.
+            StdConstructor::Wrapping | StdConstructor::Saturating => values.into_iter().next(),
             StdConstructor::Reverse
             | StdConstructor::AssertUnwindSafe
             | StdConstructor::RangeFull => {
@@ -216,6 +218,9 @@ impl<'ir> Lowering<'ir, '_> {
             ),
             // Each wrapper is a struct of the value it holds.
             StdConstructor::Reverse => (None, Some(place.member("_0")), arguments.first().cloned()),
+            StdConstructor::Wrapping | StdConstructor::Saturating => {
+                (None, Some(place), arguments.first().cloned())
+            }
             StdConstructor::AssertUnwindSafe => (
                 None,
                 Some(crate::types::asserted(
@@ -307,24 +312,30 @@ pub(in crate::body) fn entry_held(
     Some(Type::Std(entry, arguments.to_vec()))
 }
 
-/// `field` of `value`, of `ty`: the member that holds it, or the value itself where Swift holds an
-/// `AssertUnwindSafe` as what it holds.
+/// `field` of `value`, of `ty`: the member that holds it, or the value itself where Swift holds the
+/// type as what it holds: a `Wrapping`, a `Saturating`, and an `AssertUnwindSafe` of a function.
 fn field_of(value: SwiftExpression, field: StdField, ty: &Type) -> SwiftExpression {
     match field {
         StdField::AssertUnwindSafeValue => crate::types::asserted(value, ty.peel_references()),
-        StdField::RangeStart | StdField::RangeEnd | StdField::ReverseValue => {
-            value.member(std_field_member(field))
-        }
+        StdField::RangeStart
+        | StdField::RangeEnd
+        | StdField::ReverseValue
+        | StdField::WrappingValue
+        | StdField::SaturatingValue => match std_field_member(field) {
+            Some(member) => value.member(member),
+            None => value,
+        },
     }
 }
 
-/// The member of the runtime's type that holds `field`: `Reverse`'s value, or a range's end.
-pub(in crate::body) fn std_field_member(field: StdField) -> &'static str {
+/// The member of the runtime's type that holds `field`: a wrapper's value, or a range's end. A
+/// `Wrapping` or a `Saturating` has none: Swift holds it as the integer it holds.
+pub(in crate::body) fn std_field_member(field: StdField) -> Option<&'static str> {
     match field {
-        StdField::RangeStart => "start",
-        StdField::RangeEnd => "end",
-        StdField::ReverseValue => "_0",
-        StdField::AssertUnwindSafeValue => "_0",
+        StdField::RangeStart => Some("start"),
+        StdField::RangeEnd => Some("end"),
+        StdField::ReverseValue | StdField::AssertUnwindSafeValue => Some("_0"),
+        StdField::WrappingValue | StdField::SaturatingValue => None,
     }
 }
 
@@ -365,6 +376,8 @@ fn ordering_case(constructor: &StdConstructor) -> Option<&'static str> {
         | StdConstructor::AssertNe
         | StdConstructor::AssertMatch
         | StdConstructor::Reverse
+        | StdConstructor::Wrapping
+        | StdConstructor::Saturating
         | StdConstructor::AssertUnwindSafe
         | StdConstructor::RangeFull
         | StdConstructor::PhantomData

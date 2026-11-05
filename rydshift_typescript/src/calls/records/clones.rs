@@ -222,6 +222,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::RangeTo
                 | StdType::RangeToInclusive
                 | StdType::PeekMut
+                | StdType::Wrapping
+                | StdType::Saturating
                 | StdType::JoinHandle
                 | StdType::ScopedJoinHandle
                 | StdType::ThreadScope

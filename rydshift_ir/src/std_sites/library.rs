@@ -181,5 +181,13 @@ sites! {
         IntegerFromStrRadixU64,
         IntegerFromStrRadixU128,
         IntegerFromStrRadixUsize,
+        /// `Wrapping`'s `/`, which divides by zero inside its impl, for every width.
+        WrappingDiv,
+        /// `Wrapping`'s `%`.
+        WrappingRem,
+        /// `Saturating`'s `/`.
+        SaturatingDiv,
+        /// `Saturating`'s `%`, the integer's own `%`, which also overflows.
+        SaturatingRem,
     }
 }
