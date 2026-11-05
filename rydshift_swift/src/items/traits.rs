@@ -442,6 +442,17 @@ impl<'ir> SwiftCodegen<'ir> {
             Self::required_params(&self.required_layouts(method.symbol));
         witnesses.generics.extend(required_generics);
         params.extend(required);
+        // The value of each of the method's own const parameters, which each call hands.
+        for param in &method.generics.params {
+            if let GenericParamKind::Const(ty) = &param.kind {
+                params.push(Param {
+                    label: None,
+                    name: parameter(&param.id),
+                    ty: self.swift_type(ty, span)?,
+                    inout: false,
+                });
+            }
+        }
         for param in dropped {
             params.push(Param {
                 label: None,

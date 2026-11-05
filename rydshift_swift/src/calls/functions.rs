@@ -7,9 +7,10 @@
 
 use std::borrow::Cow;
 
-use rydshift_ir::call::{Call, CallItem, ProofSource, TraitId};
+use rydshift_ir::call::{Call, CallItem, ConstArgument, ProofSource, TraitId};
 use rydshift_ir::expression::Expression;
-use rydshift_ir::generics::TraitRef;
+use rydshift_ir::generics::{GenericParamKind, TraitRef};
+use rydshift_ir::item::Function;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
@@ -300,9 +301,11 @@ impl<'ir> Lowering<'ir, '_> {
                 if let Some(trait_symbol) = trait_symbol {
                     values.extend(self.member_required(trait_symbol, symbol, call, span)?);
                 }
+                values.extend(self.const_arguments(own_consts(function, call), span, out)?);
             }
             Owner::Trait(trait_item) => {
                 values.extend(self.member_required(trait_item.symbol, symbol, call, span)?);
+                values.extend(self.const_arguments(own_consts(function, call), span, out)?);
             }
         }
         values.extend(drops);
@@ -411,12 +414,14 @@ impl<'ir> Lowering<'ir, '_> {
             self.module
                 .proof_witnesses(declared.generics.bounds.iter(), own, span)?,
         );
-        // What the method's own type parameters build that the impl meeting it sorts by.
+        // What the method's own type parameters build that the impl meeting it sorts by, then
+        // the values of its own const parameters.
         values.extend(self.module.handed_layouts(
             call.layouts,
             &self.module.required_layouts(method),
             span,
         )?);
+        values.extend(self.const_arguments(&call.const_arguments, span, out)?);
         // The trait's type arguments come first, then the method's own, whose drops it is handed.
         if let Some(trait_item) = trait_item {
             let held = type_params(&trait_item.generics).count();
@@ -475,4 +480,18 @@ impl<'ir> Lowering<'ir, '_> {
         }
         name
     }
+}
+
+/// The const arguments `call` hands `function`'s own const parameters, after those of its impl
+/// or its trait.
+fn own_consts<'call>(function: &Function, call: &'call Call) -> &'call [ConstArgument] {
+    let own = function
+        .generics
+        .params
+        .iter()
+        .filter(|param| matches!(param.kind, GenericParamKind::Const(_)))
+        .count();
+    call.const_arguments
+        .get(call.const_arguments.len().saturating_sub(own)..)
+        .unwrap_or_default()
 }

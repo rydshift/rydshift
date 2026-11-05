@@ -173,7 +173,7 @@ impl<'ir> Lowering<'ir, '_> {
         &mut self,
         method: SymbolId,
         proof: &Proof,
-        own: &MethodArguments,
+        own: &'ir MethodArguments,
         ty: &Type,
         span: SpanId,
     ) -> Option<SwiftExpression> {
@@ -201,13 +201,6 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        // A constant is handed only to a function of a module or of a type's own impl.
-        if !own.const_arguments.is_empty() {
-            return self.module.unsupported(
-                Some(span),
-                "a method of a trait with const parameters of its own as a value",
-            );
-        }
         let Type::Function { params, output, .. } = ty else {
             self.module.error(
                 span,
@@ -278,6 +271,7 @@ impl<'ir> Lowering<'ir, '_> {
             &self.module.required_layouts(method),
             span,
         )?);
+        arguments.extend(self.const_arguments(&own.const_arguments, span, &mut body)?);
         // The trait's type arguments come first, then the method's own.
         let held = type_params(&trait_item.generics).count();
         arguments.extend(self.module.method_drop_glues(

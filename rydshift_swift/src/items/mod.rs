@@ -19,7 +19,7 @@ mod traits;
 
 pub(crate) use adts::{DISCRIMINANT, VARIANT, accessor, field_name};
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::Generics;
+use rydshift_ir::generics::{GenericParamKind, Generics};
 use rydshift_ir::item::{Code, Function, RequirementCaller, Trait};
 use rydshift_ir::symbol::SymbolId;
 
@@ -236,21 +236,39 @@ impl<'ir> SwiftCodegen<'ir> {
         witnesses.generics.extend(layout_generics);
         // A function of a module or of a type's own impl is handed the value of each const
         // parameter, its impl's first, and a default of a trait generic over constants the
-        // trait's; a member of a witness is handed none.
+        // trait's; a method of a trait is handed its own, which each call through the trait
+        // hands, after the trait's.
+        let trait_consts = match member {
+            Member::TraitDefault(trait_item) => trait_item
+                .generics
+                .params
+                .iter()
+                .any(|param| matches!(param.kind, GenericParamKind::Const(_))),
+            Member::Module
+            | Member::Inherent(_)
+            | Member::Platform(_)
+            | Member::TraitImpl { .. } => false,
+        };
         let consts = match member {
-            Member::Module => lowering.const_params(function.generics.params.iter(), place)?,
+            Member::Module | Member::TraitImpl { .. } => {
+                lowering.const_params(function.generics.params.iter(), place)?
+            }
             Member::Inherent(parent) | Member::Platform(parent) => lowering
                 .const_params(parent.params.iter().chain(&function.generics.params), place)?,
-            Member::TraitDefault(trait_item) => {
-                lowering.const_params(trait_item.generics.params.iter(), place)?
-            }
-            Member::TraitImpl { .. } => Vec::new(),
+            Member::TraitDefault(trait_item) => lowering.const_params(
+                trait_item
+                    .generics
+                    .params
+                    .iter()
+                    .chain(&function.generics.params),
+                place,
+            )?,
         };
-        // A default handed layouts or constants is reached through the member each impl that
-        // takes it writes.
+        // A default handed layouts or the trait's constants is reached through the member each
+        // impl that takes it writes.
         let name = match member {
             Member::TraitImpl { trait_id, .. } => method_name(&rust_name, trait_id),
-            Member::TraitDefault(_) if !layouts.is_empty() || !consts.is_empty() => {
+            Member::TraitDefault(_) if !layouts.is_empty() || trait_consts => {
                 laid_default(&rust_name)
             }
             Member::Module

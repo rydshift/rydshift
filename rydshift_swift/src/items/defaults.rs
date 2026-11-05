@@ -100,17 +100,26 @@ impl<'ir> SwiftCodegen<'ir> {
                     }
                 })
                 .collect();
-            // What the call hands for the method's own type parameters, which come before the
-            // drops, the member hands on to the default as its layouts rather than forwards.
+            // What the call hands for the method's own type parameters, which come before its
+            // own constants and the drops, the member hands on to the default as its layouts
+            // rather than forwards; the method's own constants follow the trait's.
             let dropped = self.method_dropped(trait_item, &method.generics).len();
             let required = self.required_layouts(method.symbol).len();
-            let Some((taken, drops)) = forwarded
+            let own_consts = method
+                .generics
+                .params
+                .iter()
+                .filter(|param| matches!(param.kind, GenericParamKind::Const(_)))
+                .count();
+            let Some((taken, own, drops)) = forwarded
                 .len()
                 .checked_sub(dropped)
                 .and_then(|split| forwarded.split_at_checked(split))
-                .and_then(|(taken, drops)| {
-                    let kept = taken.len().checked_sub(required)?;
-                    Some((taken.get(..kept)?, drops))
+                .and_then(|(before, drops)| {
+                    let (rest, own) =
+                        before.split_at_checked(before.len().checked_sub(own_consts)?)?;
+                    let kept = rest.len().checked_sub(required)?;
+                    Some((rest.get(..kept)?, own, drops))
                 })
             else {
                 self.error(
@@ -123,6 +132,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 .iter()
                 .cloned()
                 .chain(consts)
+                .chain(own.iter().cloned())
                 .chain(layouts)
                 .chain(drops.iter().cloned())
                 .collect();
