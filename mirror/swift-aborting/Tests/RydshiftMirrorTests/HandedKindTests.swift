@@ -39,6 +39,25 @@ private func handedLayout<Layout: TypeLayoutKind>(_ layout: Layout.Type) -> (Sor
 
 @Test func aTableMadeInGenericCodeGrowsByTheSizeItIsHanded() {
     #expect(TableItems.Of<PairLayout>.itemSize == 8)
+    #expect(TableItems.Missing.itemSize == nil)
+}
+
+/// `(Left, Right)` of layouts that may be missing, as the generated code composes the entry of a
+/// table it makes: missing where either part is.
+private enum MaybeComposed<Left: TableItemsKind, Right: TableItemsKind>: TableItemsKind {
+    static var rust: RustLayout? {
+        if case .some(let left) = Left.rust {
+            if case .some(let right) = Right.rust {
+                return RustLayout.univariant([left, right], .rust, maybeUnsized: true)
+            }
+        }
+        return nil
+    }
+}
+
+@Test func anEntryComposedOfLayoutsThatMayBeMissingIsMissingWhereAPartIs() {
+    #expect(MaybeComposed<TableItems.Of<PairLayout>, TableItems.Of<PairLayout>>.itemSize == 16)
+    #expect(MaybeComposed<TableItems.Of<PairLayout>, TableItems.Missing>.itemSize == nil)
 }
 
 private func dropBoth<Glue: DropGlue>(_ first: Glue.Value, _ second: Glue.Value, _ glue: Glue.Type) {

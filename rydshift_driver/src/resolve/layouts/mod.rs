@@ -248,12 +248,12 @@ impl<'tcx> Resolver<'tcx> {
         }
     }
 
-    /// What `owner` needs for `need`: the type itself, or, where the back end composes layouts
-    /// and the need must be handed, the atoms it is built of. Composing reads all of each atom's
-    /// layout, so one only a hash map's growth reads, which may be missing, stays whole.
+    /// What `owner` needs for `need`: the type itself, or, where the back end composes layouts,
+    /// the atoms it is built of, each needed as `need` is. What only a hash map's growth reads is
+    /// composed of atoms that may be missing, and is missing where one is.
     fn needed(&self, owner: DefId, need: LayoutNeed<'tcx>) -> Vec<LayoutNeed<'tcx>> {
         match self.reach.layouts {
-            LayoutHanding::Composed if need.hard => self
+            LayoutHanding::Composed => self
                 .atoms(owner, need.ty)
                 .into_iter()
                 .map(|ty| LayoutNeed {
@@ -261,7 +261,7 @@ impl<'tcx> Resolver<'tcx> {
                     hard: need.hard,
                 })
                 .collect(),
-            LayoutHanding::Composed | LayoutHanding::Whole => vec![need],
+            LayoutHanding::Whole => vec![need],
         }
     }
 
@@ -387,12 +387,8 @@ impl<'tcx> Resolver<'tcx> {
     ) -> Option<ArgumentLayout> {
         let ty = need.ty;
         if ty.has_param() {
-            // A back end that composes layouts is handed atoms, and composes the rest of them
-            // where they must be handed.
-            if self.reach.layouts == LayoutHanding::Composed
-                && need.hard
-                && self.atoms(owner, ty) != [ty]
-            {
+            // A back end that composes layouts is handed atoms, and composes the rest of them.
+            if self.reach.layouts == LayoutHanding::Composed && self.atoms(owner, ty) != [ty] {
                 return self
                     .recipe(owner, ty, needs, span)
                     .map(|recipe| ArgumentLayout::Composed(Box::new(recipe)));

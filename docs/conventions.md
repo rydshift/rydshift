@@ -48,8 +48,8 @@ a type holds, and composes the rest of them (`ArgumentLayout::Composed`,
 both, or a function that calls itself at ever larger types, needs nothing more. For one that
 takes layouts whole (TypeScript) those are errors where a sort reads them, and for every back
 end any a destructor needs are. A hash map reads the size of its entries only to grow
-as std's does, so where nothing can hand it that need is `Unknown` and the map grows as for
-entries of four bytes or more.
+as std's does, so where nothing can hand it that need is `Unknown`, as is one composed of atoms
+where any atom's is, and the map grows as for entries of four bytes or more.
 
 ## Cleanup aborts as Rust's does
 

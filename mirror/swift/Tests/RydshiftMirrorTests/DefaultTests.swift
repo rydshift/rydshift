@@ -2,12 +2,30 @@ import Testing
 
 @testable import RydshiftMirror
 
+/// Items of one byte.
+private enum OneByte: SortLayoutKind {
+    static var layout: SortLayout { SortLayout(size: 1, copy: true, freeze: true) }
+    static var rust: RustLayout { RustLayout(size: 1, align: 1) }
+}
+
+/// Items of three bytes.
+private enum ThreeBytes: SortLayoutKind {
+    static var layout: SortLayout { SortLayout(size: 3, copy: true, freeze: true) }
+    static var rust: RustLayout { RustLayout(size: 3, align: 1) }
+}
+
+/// Items of four bytes.
+private enum FourBytes: SortLayoutKind {
+    static var layout: SortLayout { SortLayout(size: 4, copy: true, freeze: true) }
+    static var rust: RustLayout { RustLayout(size: 4, align: 4) }
+}
+
 // Each capacity is what Rust's table gives once it holds one entry, on x86-64 for a wide group
 // and on AArch64 for NEON.
 @Test(.stdLocations) func aDefaultMapGrowsAsOneWithTheHasherOfItsState() throws {
     typealias Made = HashMap<UInt32, UInt8, Seen>.Default<
         Seen.Default, Integer<UInt32>.Hash, Primitive<UInt32>, SeenBuilding, TableGroup.Wide,
-        TableItems.Wider
+        TableItems.Missing
     >
     let map = try Made.default()
     #expect(map.len == 0)
@@ -33,16 +51,17 @@ import Testing
         _ = try map.insert(1, ())
         return map.capacity
     }
-    #expect(try capacity(TableGroup.Wide.self, TableItems.UpToOne.self) == 14)
-    #expect(try capacity(TableGroup.Wide.self, TableItems.UpToThree.self) == 7)
-    #expect(try capacity(TableGroup.Wide.self, TableItems.Wider.self) == 3)
-    #expect(try capacity(TableGroup.Neon.self, TableItems.UpToOne.self) == 7)
-    #expect(try capacity(TableGroup.Neon.self, TableItems.UpToThree.self) == 3)
+    #expect(try capacity(TableGroup.Wide.self, TableItems.Of<OneByte>.self) == 14)
+    #expect(try capacity(TableGroup.Wide.self, TableItems.Of<ThreeBytes>.self) == 7)
+    #expect(try capacity(TableGroup.Wide.self, TableItems.Of<FourBytes>.self) == 3)
+    #expect(try capacity(TableGroup.Wide.self, TableItems.Missing.self) == 3)
+    #expect(try capacity(TableGroup.Neon.self, TableItems.Of<OneByte>.self) == 7)
+    #expect(try capacity(TableGroup.Neon.self, TableItems.Of<ThreeBytes>.self) == 3)
 }
 
 @Test(.stdLocations) func aDefaultSetIsEmpty() throws {
     let set = try HashSet<UInt8, Seen>.Default<
-        Seen.Default, Integer<UInt8>.Hash, Primitive<UInt8>, SeenBuilding, TableGroup.Wide, TableItems.UpToOne
+        Seen.Default, Integer<UInt8>.Hash, Primitive<UInt8>, SeenBuilding, TableGroup.Wide, TableItems.Of<OneByte>
     >.default()
     #expect(set.isEmpty)
     #expect(try set.insert(4))

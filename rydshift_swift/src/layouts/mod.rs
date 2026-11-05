@@ -6,7 +6,7 @@
 //! layouts its record hands it from those (`LayoutScope`), and those its trait's method's own type
 //! parameters build from what each call of the method hands it (`required.rs`).
 
-use rydshift_ir::layout::{ArgumentLayout, LayoutSite, TypeLayout};
+use rydshift_ir::layout::{ArgumentLayout, LayoutSite};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 
 use crate::SwiftCodegen;
@@ -16,9 +16,9 @@ use crate::swift::{Expression, Generic, Param, Type};
 use known::known_layout;
 
 pub(crate) use kinds::ComposedLayout;
-use required::required_kind_parameter;
 
 mod composer;
+mod held;
 mod kinds;
 mod known;
 mod required;
@@ -101,21 +101,6 @@ impl From<bool> for Wanted {
             Wanted::Possibly
         }
     }
-}
-
-/// A layout a site hands on, as the code it is in holds it.
-enum Held {
-    Known(TypeLayout),
-    /// The module's enum that composes it, of what the code it is composed in holds.
-    Composed(Type),
-    Unknown,
-    /// A type parameter of the code: `Layout<index>` of the function or the witness, or
-    /// `Required<index>` of the member or the default that meets a trait's method, which each
-    /// call of the method hands; of all of it or only of what a hash map's growth reads.
-    Parameter {
-        kind: Type,
-        wanted: Wanted,
-    },
 }
 
 impl Lowering<'_, '_> {
@@ -354,122 +339,6 @@ impl<'ir> SwiftCodegen<'ir> {
                 );
                 None
             }
-        }
-    }
-
-    /// `layout`, a layout a site hands on, as the code being generated holds it.
-    fn held(&self, layout: &ArgumentLayout, span: SpanId) -> Option<Held> {
-        let index = match layout {
-            ArgumentLayout::Known(known) => return Some(Held::Known(known.clone())),
-            ArgumentLayout::Composed(recipe) => {
-                return self.composed_layout_kind(recipe, span).map(Held::Composed);
-            }
-            ArgumentLayout::Unknown => return Some(Held::Unknown),
-            ArgumentLayout::Requirement(position) => {
-                return match self
-                    .required
-                    .borrow()
-                    .get(*position)
-                    .copied()
-                    .map(Wanted::from)
-                {
-                    Some(wanted) => Some(Held::Parameter {
-                        kind: required_kind_parameter(*position),
-                        wanted,
-                    }),
-                    None => {
-                        self.error(
-                            span,
-                            "rydshift: a layout a call of a trait's method hands, read where nothing meets the method",
-                        );
-                        None
-                    }
-                };
-            }
-            ArgumentLayout::Need(index) => *index,
-        };
-        let scope = self.layouts.borrow().clone();
-        let needs = match &scope {
-            LayoutScope::Function(needs) | LayoutScope::Witness(needs) => needs,
-            // What the record hands no member is built of the member's own type parameters.
-            LayoutScope::Member { site, witness } => {
-                let Some(handed) = site
-                    .get(index)
-                    .filter(|handed| **handed != ArgumentLayout::Unknown)
-                else {
-                    return self.unsupported(Some(span), UNHANDED);
-                };
-                let outer = self.layouts.replace(LayoutScope::Witness(witness.clone()));
-                let held = self.held(handed, span);
-                self.layouts.replace(outer);
-                return held;
-            }
-            LayoutScope::None => return self.unsupported(Some(span), UNHANDED),
-        };
-        match needs.get(index).copied().map(Wanted::from) {
-            Some(wanted) => Some(Held::Parameter {
-                kind: layout_kind_parameter(index),
-                wanted,
-            }),
-            None if needs.is_empty() => self.unsupported(Some(span), UNHANDED),
-            None => {
-                self.error(
-                    span,
-                    "rydshift: a site that hands on a layout its item is not handed",
-                );
-                None
-            }
-        }
-    }
-
-    /// `layout` as a type, which must be there: the runtime's of what is known of it, or the type
-    /// parameter it is handed as.
-    pub(crate) fn layout_kind(&self, layout: &ArgumentLayout, span: SpanId) -> Option<Type> {
-        match self.held(layout, span)? {
-            Held::Known(known) => Some(self.known_layout_kind(&known)),
-            Held::Composed(kind)
-            | Held::Parameter {
-                kind,
-                wanted: Wanted::Always,
-            } => Some(kind),
-            Held::Unknown
-            | Held::Parameter {
-                wanted: Wanted::Possibly,
-                ..
-            } => {
-                self.error(span, MAY_MISS);
-                None
-            }
-        }
-    }
-
-    /// `layout` as a type of what a hash map's growth reads of it, the size of its entries, where
-    /// it may be missing.
-    pub(crate) fn growth_kind(&self, layout: &ArgumentLayout, span: SpanId) -> Option<Type> {
-        let items = |name: &str, arguments: Vec<Type>| {
-            Runtime::TableItems.ty(Vec::new()).member(name, arguments)
-        };
-        Some(match self.held(layout, span)? {
-            Held::Known(known) if known.memory.size <= 1 => items("UpToOne", Vec::new()),
-            Held::Known(known) if known.memory.size <= 3 => items("UpToThree", Vec::new()),
-            Held::Known(_) | Held::Unknown => items("Wider", Vec::new()),
-            Held::Composed(kind)
-            | Held::Parameter {
-                kind,
-                wanted: Wanted::Always,
-            } => items("Of", vec![kind]),
-            Held::Parameter {
-                kind,
-                wanted: Wanted::Possibly,
-            } => kind,
-        })
-    }
-
-    /// `layout` as a type of what is handed where it is `wanted`.
-    fn wanted_kind(&self, layout: &ArgumentLayout, wanted: Wanted, span: SpanId) -> Option<Type> {
-        match wanted {
-            Wanted::Always => self.layout_kind(layout, span),
-            Wanted::Possibly => self.growth_kind(layout, span),
         }
     }
 }

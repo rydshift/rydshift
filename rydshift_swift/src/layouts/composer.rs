@@ -18,6 +18,11 @@ pub(super) fn part_name(index: usize) -> String {
     format!("Part{index}")
 }
 
+/// The value the same is bound to where it may be missing.
+pub(super) fn bound_name(index: usize) -> String {
+    format!("part{index}")
+}
+
 fn number(value: u128, ty: &str) -> Expression {
     Expression::Typed {
         literal: Literal::Integer {
@@ -200,10 +205,21 @@ pub(super) enum Read {
     Name,
 }
 
+/// Where a composed layout reads its parts' layouts.
+#[derive(Clone, Copy)]
+pub(super) enum Parts {
+    /// Each part's type parameter, all of whose layout is there.
+    Kinds,
+    /// The runtime layout each part's may-be-missing layout is bound to, which is all that is read
+    /// of it.
+    Bound,
+}
+
 /// What reads a composed layout's parts, at the span that composes it.
 pub(super) struct Composer<'codegen, 'ir> {
     pub(super) codegen: &'codegen SwiftCodegen<'ir>,
     pub(super) span: SpanId,
+    pub(super) parts: Parts,
 }
 
 impl Composer<'_, '_> {
@@ -220,11 +236,19 @@ impl Composer<'_, '_> {
                     path: vec![part_name(*part)],
                     arguments: Vec::new(),
                 });
-                match read {
-                    Read::Rust => kind.member("rust"),
-                    Read::Copy => kind.member("layout").member("copy"),
-                    Read::Freeze => kind.member("layout").member("freeze"),
-                    Read::Name => kind.member("name").call(Vec::new()),
+                match (self.parts, read) {
+                    (Parts::Kinds, Read::Rust) => kind.member("rust"),
+                    (Parts::Kinds, Read::Copy) => kind.member("layout").member("copy"),
+                    (Parts::Kinds, Read::Freeze) => kind.member("layout").member("freeze"),
+                    (Parts::Kinds, Read::Name) => kind.member("name").call(Vec::new()),
+                    (Parts::Bound, Read::Rust) => Expression::Name(bound_name(*part)),
+                    (Parts::Bound, Read::Copy | Read::Freeze | Read::Name) => {
+                        self.codegen.error(
+                            self.span,
+                            "rydshift: a composed layout that may be missing read for more than its size",
+                        );
+                        return None;
+                    }
                 }
             }
             LayoutRecipe::Part(

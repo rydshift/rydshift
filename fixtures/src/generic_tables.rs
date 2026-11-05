@@ -47,6 +47,52 @@ fn indexed<K: Hash + Eq + Clone>(keys: &[K]) -> Vec<usize> {
         .collect()
 }
 
+/// Tables of an iterator's items, through a blanket impl at every iterator that reaches itself at
+/// the iterator's enumeration, as itertools' does: what each table grows by is composed of the
+/// items' layout.
+trait Tallied: Iterator + Sized {
+    fn distinct(self) -> HashSet<Self::Item>
+    where
+        Self::Item: Hash + Eq,
+    {
+        self.collect()
+    }
+
+    fn tallied(self) -> HashMap<Self::Item, usize>
+    where
+        Self::Item: Hash + Eq,
+    {
+        let mut tallies = HashMap::new();
+        for item in self {
+            *tallies.entry(item).or_insert(0) += 1;
+        }
+        tallies
+    }
+
+    fn tallied_positions(self) -> Vec<((usize, Self::Item), usize)>
+    where
+        Self::Item: Hash + Eq + Ord,
+    {
+        let tallies = self.enumerate().tallied();
+        println!("positions {}", tallies.capacity());
+        let mut entries: Vec<((usize, Self::Item), usize)> = tallies.into_iter().collect();
+        entries.sort();
+        entries
+    }
+}
+
+impl<T: Iterator> Tallied for T {}
+
+/// The capacities of a set and a map of `T`, made by `Tallied`, once each holds one item.
+fn tallied_one<T: Hash + Eq + Ord + Copy + Debug>(item: T) {
+    println!(
+        "{} {}",
+        [item].into_iter().distinct().capacity(),
+        [item].into_iter().tallied().capacity()
+    );
+    println!("{:?}", [item, item].into_iter().tallied_positions());
+}
+
 pub fn main() {
     let bytes: Vec<u8> = (0..20).collect();
     let pairs: Vec<u16> = (0..20).collect();
@@ -60,4 +106,9 @@ pub fn main() {
     println!("{:?}", indexed(&bytes));
     println!("{:?}", indexed(&pairs));
     println!("{:?}", indexed(&wide));
+    tallied_one(());
+    tallied_one(7u8);
+    tallied_one(7u16);
+    tallied_one([7u8; 3]);
+    tallied_one(7u64);
 }

@@ -1,16 +1,21 @@
 //! The layouts a module hands on as types. Each layout it knows is a caseless enum of its own,
 //! and each it composes of what it is handed (`ArgumentLayout::Composed`) a caseless enum generic
-//! at the layouts of the atoms it reads, whose members compose theirs (`composer.rs`).
+//! at the layouts of the atoms it reads, whose members compose theirs (`composer.rs`): all of a
+//! layout where each atom's must be there, and of one an atom's may be missing from, only the
+//! layout a hash map's growth reads, missing where any atom's is.
 
 use rydshift_ir::layout::TypeLayout;
 use rydshift_ir::layout::recipe::LayoutRecipe;
 use rydshift_ir::symbol::SpanId;
 
-use super::composer::{Composer, Read, canonical, flag, labelled, part_name, rust_layout, text};
+use super::Wanted;
+use super::composer::{
+    Composer, Parts, Read, bound_name, canonical, flag, labelled, part_name, rust_layout, text,
+};
 use crate::SwiftCodegen;
 use crate::paths;
 use crate::runtime::Runtime;
-use crate::swift::{Declaration, Expression, Function, Generic, Statement, Type};
+use crate::swift::{Declaration, Expression, Function, Generic, Literal, Statement, Type};
 
 /// The name of the module's enum of the layout it knows at `index`.
 fn known_name(index: usize) -> String {
@@ -22,9 +27,11 @@ fn composed_name(index: usize) -> String {
     format!("_Composed{index}")
 }
 
-/// A layout the module composes: its canonical recipe and the enum that composes it.
+/// A layout the module composes: its canonical recipe, whether each atom's must be there, and
+/// the enum that composes it.
 pub(crate) struct ComposedLayout {
     recipe: LayoutRecipe,
+    wanted: Wanted,
     declaration: Declaration,
 }
 
@@ -48,50 +55,128 @@ impl SwiftCodegen<'_> {
     }
 
     /// The module's enum that composes `recipe`, at the layouts of the atoms it reads as the code
-    /// being generated holds them.
-    pub(super) fn composed_layout_kind(&self, recipe: &LayoutRecipe, span: SpanId) -> Option<Type> {
+    /// being generated holds them, and whether it is all of the layout, each atom's being there.
+    pub(super) fn composed_layout_kind(
+        &self,
+        recipe: &LayoutRecipe,
+        span: SpanId,
+    ) -> Option<(Type, Wanted)> {
         let mut atoms = Vec::new();
         let shape = canonical(recipe, &mut atoms);
-        let arguments = atoms
+        let held = atoms
             .iter()
-            .map(|atom| self.layout_kind(atom, span))
+            .map(|atom| self.held(atom, span))
+            .collect::<Option<Vec<_>>>()?;
+        let wanted = if held
+            .iter()
+            .all(|part| Self::held_wanted(part) == Wanted::Always)
+        {
+            Wanted::Always
+        } else {
+            Wanted::Possibly
+        };
+        let arguments = held
+            .into_iter()
+            .map(|part| match wanted {
+                Wanted::Always => self.held_layout_kind(part, span),
+                Wanted::Possibly => Some(self.held_growth_kind(part)),
+            })
             .collect::<Option<Vec<_>>>()?;
         let declared = self
             .composed_layouts
             .borrow()
             .iter()
-            .position(|composed| composed.recipe == shape);
+            .position(|composed| composed.recipe == shape && composed.wanted == wanted);
         let index = match declared {
             Some(index) => index,
             None => {
-                let composer = Composer {
-                    codegen: self,
-                    span,
-                };
-                let generics = (0..atoms.len())
-                    .map(|part| Generic {
-                        name: part_name(part),
-                        conforms: Some(Runtime::TypeLayoutKind.ty(Vec::new())),
-                    })
-                    .collect();
-                let members = LayoutMembers {
-                    rust: composer.read(&shape, Read::Rust)?,
-                    copy: composer.read(&shape, Read::Copy)?,
-                    freeze: composer.read(&shape, Read::Freeze)?,
-                    name: composer.read(&shape, Read::Name)?,
+                let name = composed_name(self.composed_layouts.borrow().len());
+                let declaration = match wanted {
+                    Wanted::Always => self.composed_enum(name, &shape, atoms.len(), span)?,
+                    Wanted::Possibly => self.growth_enum(name, &shape, atoms.len(), span)?,
                 };
                 let mut composed = self.composed_layouts.borrow_mut();
-                let index = composed.len();
                 composed.push(ComposedLayout {
                     recipe: shape,
-                    declaration: layout_enum(composed_name(index), generics, members),
+                    wanted,
+                    declaration,
                 });
-                index
+                composed.len().saturating_sub(1)
             }
         };
         let mut path = paths::namespace(self.module);
         path.push(composed_name(index));
-        Some(Type::Named { path, arguments })
+        Some((Type::Named { path, arguments }, wanted))
+    }
+
+    /// The enum `name` that composes all of `shape` of the layouts of its `parts` atoms.
+    fn composed_enum(
+        &self,
+        name: String,
+        shape: &LayoutRecipe,
+        parts: usize,
+        span: SpanId,
+    ) -> Option<Declaration> {
+        let composer = Composer {
+            codegen: self,
+            span,
+            parts: Parts::Kinds,
+        };
+        let members = LayoutMembers {
+            rust: composer.read(shape, Read::Rust)?,
+            copy: composer.read(shape, Read::Copy)?,
+            freeze: composer.read(shape, Read::Freeze)?,
+            name: composer.read(shape, Read::Name)?,
+        };
+        Some(layout_enum(
+            name,
+            part_generics(parts, Wanted::Always),
+            members,
+        ))
+    }
+
+    /// The enum `name` that composes the layout of `shape` a hash map's growth reads, of those of
+    /// its `parts` atoms, which may be missing: it binds each, and is missing where one is.
+    fn growth_enum(
+        &self,
+        name: String,
+        shape: &LayoutRecipe,
+        parts: usize,
+        span: SpanId,
+    ) -> Option<Declaration> {
+        let composer = Composer {
+            codegen: self,
+            span,
+            parts: Parts::Bound,
+        };
+        let mut body = vec![Statement::Return(Some(composer.read(shape, Read::Rust)?))];
+        for part in (0..parts).rev() {
+            body = vec![Statement::IfCase {
+                case: "some".to_owned(),
+                bindings: vec![Some(bound_name(part))],
+                value: Expression::TypeName(Type::Named {
+                    path: vec![part_name(part)],
+                    arguments: Vec::new(),
+                })
+                .member("rust"),
+                then: body,
+            }];
+        }
+        body.push(Statement::Return(Some(Expression::Literal(Literal::Nil))));
+        Some(Declaration::Witness {
+            name,
+            generics: part_generics(parts, Wanted::Possibly),
+            conforms: vec![Runtime::TableItemsKind.ty(Vec::new())],
+            requirements: Vec::new(),
+            members: vec![Declaration::StaticComputed {
+                name: "rust".to_owned(),
+                ty: Type::Named {
+                    path: vec!["Swift".to_owned(), "Optional".to_owned()],
+                    arguments: vec![Runtime::RustLayout.ty(Vec::new())],
+                },
+                get: body,
+            }],
+        })
     }
 
     /// The enums of the layouts this module knows and composes.
@@ -120,6 +205,16 @@ impl SwiftCodegen<'_> {
             .map(|composed| composed.declaration);
         known.chain(composed).collect()
     }
+}
+
+/// The type parameters of a composed layout's enum of its `parts` atoms, `wanted` as each is.
+fn part_generics(parts: usize, wanted: Wanted) -> Vec<Generic> {
+    (0..parts)
+        .map(|part| Generic {
+            name: part_name(part),
+            conforms: Some(wanted.kind()),
+        })
+        .collect()
 }
 
 /// What a layout's enum gives: its runtime layout, whether it is `Copy` and `Freeze`, and its
