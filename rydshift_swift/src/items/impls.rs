@@ -18,7 +18,6 @@ use crate::SwiftCodegen;
 use crate::drops::glues::VALUE;
 use crate::generics::Protocol;
 use crate::generics::callables::{ErasedOf, erased};
-use crate::index::witness_name;
 use crate::items::projected::{projected_drop_parameter, projected_parameter};
 use crate::layouts::LayoutScope;
 use crate::runtime::Runtime;
@@ -206,7 +205,10 @@ impl<'ir> SwiftCodegen<'ir> {
             });
         }
         placed.push(Placed::Member(Declaration::Witness {
-            name: witness_name(implementation.symbol),
+            name: self
+                .context
+                .index
+                .item_name(self.context.krate, implementation.symbol)?,
             generics: witnesses.generics,
             conforms,
             requirements: witnesses.requirements,

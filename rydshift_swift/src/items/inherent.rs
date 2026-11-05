@@ -11,7 +11,6 @@ use super::{Member, Placed};
 use crate::SwiftCodegen;
 use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::type_params;
-use crate::index::witness_name;
 use crate::swift::Declaration;
 use crate::types::parameter;
 
@@ -37,7 +36,10 @@ impl<'ir> SwiftCodegen<'ir> {
                 members.push(self.constant(constant)?);
             }
             return Some(vec![Placed::Member(Declaration::Namespace {
-                name: witness_name(implementation.symbol),
+                name: self
+                    .context
+                    .index
+                    .item_name(self.context.krate, implementation.symbol)?,
                 members,
             })]);
         }

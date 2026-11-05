@@ -40,6 +40,7 @@ pub fn declare_items(resolver: &Resolver<'_>, module: LocalDefId) {
     let Some(module_id) = resolver.module_of(module) else {
         return;
     };
+    let mut impls = 0_usize;
     for def_id in free_items(resolver, module) {
         match tcx.def_kind(def_id) {
             DefKind::Fn
@@ -68,7 +69,8 @@ pub fn declare_items(resolver: &Resolver<'_>, module: LocalDefId) {
                 }
             }
             DefKind::Impl { .. } => {
-                declare_impl_symbol(resolver, module_id, def_id);
+                declare_impl_symbol(resolver, module_id, def_id, impls);
+                impls = impls.saturating_add(1);
                 for associated in tcx.associated_item_def_ids(def_id) {
                     if matches!(
                         tcx.def_kind(*associated),

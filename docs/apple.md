@@ -357,7 +357,7 @@ extension crate.ui {
         public var count: SwiftUI.State<Swift.Int32>
     }
 
-    @MainActor public enum impl_3 {
+    @MainActor public enum impl0 {
         public static func body(_ this: crate.ui.Counter, _ main: MainThread) throws(Panic) -> some SwiftUI.View {
             let count = this.count
             let label = SwiftUI.Text(verbatim: "Count: \(count.wrappedValue)")
@@ -371,7 +371,7 @@ extension crate.ui {
 
 extension crate.ui.Counter: SwiftUI.View {
     public var body: some SwiftUI.View {
-        Boundary.view { () throws(Panic) in try crate.ui.impl_3.body(self, MainThread()) }
+        Boundary.view { () throws(Panic) in try crate.ui.impl0.body(self, MainThread()) }
     }
 }
 ```

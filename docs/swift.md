@@ -109,7 +109,8 @@ A function generic code is handed as a value is a closure that hands it what the
 (`generics/values.rs`), and an inherent impl at given types extends the type
 (`items/inherent.rs`). `PhantomData`'s `Debug` writes the name of the type
 it marks, which a caseless enum of the module gives (`witnesses/names.rs`).
-A trait impl is its witness, a caseless enum named for the impl (`impl_<index>`) that
+A trait impl is its witness, a caseless enum named for the impl's place among its module's
+impls (`impl0`, renumbered where an item of the module has the name) that
 conforms to the protocol, generic at the impl's type parameters and the witnesses of its
 bounds (`items/impls.rs`), whose methods are named as the protocol names them
 (`partialCmp`). Generic code is handed the witness of each bound on a type parameter or a
@@ -375,7 +376,7 @@ protocol with builders makes content of Rust's tuples and `()` where it crosses 
 (`host/builder.rs`: `TupleView`, `EmptyView`), as a builder's argument, a closure of what Rust
 made, and as what a requirement gives. An impl of a type of the
 platform's is a namespace of its own
-(`impl_<index>`), which nothing the framework declares can collide with. What runs on the main
+(`impl<n>`), which nothing the framework declares can collide with. What runs on the main
 actor is decided per item (`rydshift_ir`'s `host/swift/isolation/`, applied in
 `items/isolated.rs`): an item is the main actor's where it takes or holds a value bound to the
 main thread, calls a binding of the main actor's or one Swift awaits, names such an item or a

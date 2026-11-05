@@ -15,9 +15,16 @@ pub(super) fn declare_symbol(resolver: &Resolver<'_>, module: ModuleId, def_id: 
     resolver.name_symbol(def_id.to_def_id(), symbol);
 }
 
-pub(super) fn declare_impl_symbol(resolver: &Resolver<'_>, module: ModuleId, def_id: LocalDefId) {
+/// An impl, named by its place among its module's impls: what other modules of the build hold
+/// leaves its name, and the code that names it, as it is.
+pub(super) fn declare_impl_symbol(
+    resolver: &Resolver<'_>,
+    module: ModuleId,
+    def_id: LocalDefId,
+    place: usize,
+) {
     let symbol = resolver.symbols.borrow_mut().add(Symbol {
-        name: format!("impl{}", def_id.local_def_index.as_u32()),
+        name: format!("impl{place}"),
         module,
         span: resolver.span(resolver.tcx.def_span(def_id)),
     });

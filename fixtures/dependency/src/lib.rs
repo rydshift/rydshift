@@ -41,3 +41,8 @@ pub fn boxed_named(name: &str) -> Box<dyn Describe> {
 pub fn base_greeting() -> String {
     format!("{GREETING} from the middle")
 }
+
+/// Named as the module's first impl is in generated code, which yields the name to it.
+pub fn impl0() -> &'static str {
+    "the dependency's own impl0"
+}

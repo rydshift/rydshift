@@ -46,12 +46,16 @@ pub(crate) struct CrateIndex<'ir> {
 }
 
 /// The names of the items of `module` that take another than their own, each the first numbered
-/// form of its name no item of the module has.
+/// form of its name no item of the module has. An impl's namespace yields to an item named as
+/// the program wrote it.
 fn renamed_items(krate: &Crate, module: &Module) -> BTreeMap<SymbolId, String> {
-    let named: Vec<(SymbolId, &str)> = module
+    let (impls, written): (Vec<&Item>, Vec<&Item>) = module
         .items
         .iter()
-        .filter(|item| !matches!(item, Item::Impl(_)))
+        .partition(|item| matches!(item, Item::Impl(_)));
+    let named: Vec<(SymbolId, &str)> = written
+        .into_iter()
+        .chain(impls)
         .filter_map(|item| {
             let symbol = item.symbol();
             Some((symbol, krate.symbols.get(symbol)?.name.as_str()))
@@ -73,11 +77,6 @@ fn renamed_items(krate: &Crate, module: &Module) -> BTreeMap<SymbolId, String> {
         }
     }
     renamed
-}
-
-/// The namespace of a trait impl's methods, named for the impl.
-pub(crate) fn witness_name(implementation: SymbolId) -> String {
-    format!("impl_{}", implementation.index)
 }
 
 impl<'ir> CrateIndex<'ir> {
@@ -225,7 +224,7 @@ impl<'ir> CrateIndex<'ir> {
     /// The Swift path of the namespace of the trait impl `implementation`.
     pub(crate) fn witness(&self, krate: &Crate, implementation: SymbolId) -> Option<Vec<String>> {
         let mut path = self.namespace(krate, implementation)?;
-        path.push(witness_name(implementation));
+        path.push(self.item_name(krate, implementation)?);
         Some(path)
     }
 

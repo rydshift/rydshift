@@ -252,6 +252,7 @@ pub mod vec_slices;
 pub mod wide_derives;
 
 // Names a program chooses that the generated code also has a use for
+pub mod impl_names;
 pub mod name_collisions;
 
 // The pressure-test campaign
